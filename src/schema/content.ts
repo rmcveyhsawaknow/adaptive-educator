@@ -123,6 +123,14 @@ const placeSchema = z.strictObject({
 /** Ids of the course or bank sources that back a statement. */
 const cites = ids.optional().describe('Ids of the sources that back this')
 
+const difficulty = z
+  .number()
+  .min(-3)
+  .max(10)
+  .describe(
+    'In logits, from the grade table in docs/adaptive/model.md. Kindergarten is 0 and grade 12 is 6.9',
+  )
+
 // --- Lab procedures, shared by labs and in-scene assessment tasks ---
 
 /** What the learner does. The environments team extends this list with the interaction system. */
@@ -239,11 +247,7 @@ const itemFields = {
       'Hint costs add up to more than 1',
     ),
   explanation: markdown.describe('Shown in review. Say why the answer is right'),
-  difficulty: z
-    .number()
-    .min(-6)
-    .max(6)
-    .describe('Rasch difficulty in logits, estimated by the author. See docs/adaptive/model.md'),
+  difficulty,
   points: z.number().int().min(1).max(20).optional().describe('1 unless set'),
 }
 
@@ -479,6 +483,7 @@ export const labSchema = z.strictObject({
   standards: standards.optional(),
   sources: cites,
   minutes,
+  difficulty,
   place: placeSchema.optional(),
   ...procedureFields,
   guidance: z

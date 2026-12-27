@@ -4,12 +4,13 @@
 import * as z from 'zod/mini'
 import type { ActivityType, EventSummary, LearningEvent, LearningVerb } from '../../engine/events.ts'
 import type { EngineRecords, MasteryRecord, PlanRecord } from '../../engine/records.ts'
-import type { GradeBand } from '../../schema/content.ts'
+import type { GradeBand, Modality } from '../../schema/content.ts'
 
 // The security policy forbids the generated code Zod would otherwise try to use.
 z.config({ jitless: true })
 
-const id = z.string().check(z.regex(/^[a-zA-Z0-9]+([-._][a-zA-Z0-9]+)*$/), z.maxLength(200))
+const ID = /^[a-zA-Z0-9]+([-._][a-zA-Z0-9]+)*$/
+const id = z.string().check(z.regex(ID), z.maxLength(200))
 const time = z.number().check(z.int(), z.nonnegative())
 const band = z.enum(['k-2', '3-5', '6-8', '9-12', 'adult'] as const satisfies readonly GradeBand[])
 
@@ -78,46 +79,73 @@ const placeFields = {
   type: z.enum(['lesson', 'lab', 'assessment', 'placement'] satisfies ActivityType[]),
   activity: id,
 }
+const modality = z.enum(['read', 'watch', 'listen', 'interact', 'hands-on'] satisfies Modality[])
+const skills = z.array(id).check(z.maxLength(100))
 const scoredFields = {
   object: id,
-  skills: z.array(id).check(z.maxLength(20)),
+  skills,
+  difficulty: z.number(),
   score: share,
-  seconds,
   hints: count,
   attempt: count,
+  seconds,
+  readAloud: z.boolean(),
+  modality,
 }
 
 /** Only ids, numbers and fixed words, so no free text or personal data can be saved. */
 export const eventSchema = z.discriminatedUnion('verb', [
   z.strictObject({ time, verb: z.literal('started'), ...placeFields }),
-  z.strictObject({ time, verb: z.literal('completed'), ...placeFields, seconds, score: z.optional(share) }),
+  z.strictObject({
+    time,
+    verb: z.literal('completed'),
+    ...placeFields,
+    seconds,
+    score: z.optional(share),
+    modality: z.optional(modality),
+  }),
   z.strictObject({ time, verb: z.literal('left'), ...placeFields, seconds }),
   z.strictObject({
     time,
     verb: z.literal('answered'),
     ...placeFields,
     ...scoredFields,
-    difficulty: z.number(),
+    guess: share,
     notLearned: z.optional(z.boolean()),
   }),
   z.strictObject({ time, verb: z.literal('performed'), ...placeFields, ...scoredFields }),
+  z.strictObject({ time, verb: z.literal('skipped'), ...placeFields, object: id, skills, seconds }),
   z.strictObject({ time, verb: z.literal('endangered'), ...placeFields, object: id }),
   z.strictObject({
     time,
     verb: z.literal('chose'),
     among: z.enum(['course', 'plan-item', 'pathway', 'subject', 'space', 'modality', 'widget']),
     object: id,
+    offered: z.array(id).check(z.maxLength(200)),
   }),
 ]) satisfies z.ZodMiniType<LearningEvent>
 
 const orEmpty = z.union([id, z.literal('')])
-const verbs = ['started', 'completed', 'left', 'answered', 'performed', 'endangered', 'chose'] as const
+const verbs = [
+  'started',
+  'completed',
+  'left',
+  'answered',
+  'performed',
+  'skipped',
+  'endangered',
+  'chose',
+] as const
 export const summarySchema = z.strictObject({
-  day: count,
+  // Can be below zero on a device whose clock was reset.
+  week: z.number().check(z.int()),
   verb: z.enum(verbs satisfies readonly LearningVerb[]),
   course: orEmpty,
   skill: orEmpty,
+  // Two ids joined by a dot.
+  object: z.union([z.string().check(z.regex(ID), z.maxLength(401)), z.literal('')]),
   count,
+  scored: count,
   score: seconds,
   seconds,
   hints: count,

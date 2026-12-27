@@ -39,8 +39,8 @@ export interface Transaction {
   count(table: OwnedTable, profile: string): Promise<number>
   put<T extends Table>(table: T, row: Rows[T]): Promise<void>
   remove(table: 'profiles' | 'settings', key: string): Promise<void>
-  /** Removes the events of one learner up to and including this sequence. */
-  removeEvents(profile: string, through: number): Promise<void>
+  /** Removes the oldest events of one learner. */
+  removeEvents(profile: string, count: number): Promise<void>
   /** Removes every row of one learner. */
   clear(table: OwnedTable, profile: string): Promise<void>
 }
@@ -67,7 +67,7 @@ interface Tables extends DBSchema {
   records: { key: [string, string]; value: Rows['records']; indexes: { profile: string } }
   events: { key: number; value: Rows['events']; indexes: { profile: string } }
   summaries: {
-    key: [string, number, string, string, string]
+    key: [string, number, string, string, string, string]
     value: Rows['summaries']
     indexes: { profile: string }
   }
@@ -92,7 +92,7 @@ export const migrations: readonly Migration[] = [
     owned('preferences', { keyPath: 'profile' })
     owned('mastery', { keyPath: ['profile', 'skill'] })
     owned('records', { keyPath: ['profile', 'name'] })
-    owned('summaries', { keyPath: ['profile', 'day', 'verb', 'course', 'skill'] })
+    owned('summaries', { keyPath: ['profile', 'week', 'verb', 'course', 'skill', 'object'] })
     owned('events', { keyPath: 'sequence', autoIncrement: true })
   },
 ]
@@ -157,12 +157,11 @@ export async function openIndexedDatabase(
           count: (table, profile) => open(table).index('profile').count(profile),
           put: async (table, row) => void (await open(table).put(row as Rows['events'])),
           remove: (table, key) => open(table).delete(key as never),
-          async removeEvents(profile, through) {
-            const rows = open('events').index('profile')
-            for await (const cursor of rows.iterate(profile)) {
-              if (cursor.primaryKey > through) break
-              await cursor.delete()
-            }
+          async removeEvents(profile, count) {
+            // Several times faster than a cursor, which waits for each row.
+            const events = open('events')
+            const keys = await events.index('profile').getAllKeys(profile, count)
+            await Promise.all(keys.map((key) => events.delete(key)))
           },
           async clear(table, profile) {
             for await (const cursor of open(table).index('profile').iterate(profile)) await cursor.delete()
@@ -200,7 +199,8 @@ export function openMemoryDatabase(): Database {
     mastery: (row) => JSON.stringify([row.profile, row.skill]),
     records: (row) => JSON.stringify([row.profile, row.name]),
     events: (row) => String(row.sequence),
-    summaries: (row) => JSON.stringify([row.profile, row.day, row.verb, row.course, row.skill]),
+    summaries: (row) =>
+      JSON.stringify([row.profile, row.week, row.verb, row.course, row.skill, row.object]),
     settings: (row) => row.name,
   }
   const transaction: Transaction = {
@@ -217,9 +217,9 @@ export function openMemoryDatabase(): Database {
       if (table === 'events') (saved as Rows['events']).sequence = ++sequence
       tables[table].set(keys[table](saved), saved)
     },
-    async removeEvents(profile, through) {
-      for (const [key, row] of tables.events)
-        if (row.profile === profile && row.sequence! <= through) tables.events.delete(key)
+    async removeEvents(profile, count) {
+      const own = [...tables.events].filter(([, row]) => row.profile === profile)
+      for (const [key] of own.slice(0, count)) tables.events.delete(key)
     },
     remove: async (table, key) => void tables[table].delete(key),
     async clear(table, profile) {

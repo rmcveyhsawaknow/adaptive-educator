@@ -35,7 +35,10 @@ const events: LearningEvent[] = [
     seconds: 12.5,
     hints: 0,
     attempt: 1,
-    difficulty: -1,
+    difficulty: 2.5,
+    guess: 0.25,
+    readAloud: false,
+    modality: 'read',
   },
   { time: 2, verb: 'completed', ...place, seconds: 300 },
 ]
@@ -129,7 +132,10 @@ describe.each([
     const attempts = [
       () => store.updateProfile(id, { nickname: 'x'.repeat(25) }),
       () => store.addEvents(id, [events[0], { ...events[0], time: 1.5 }]),
-      () => store.addEvents(id, [{ time: 1, verb: 'chose', among: 'course', object: 'My name is Bob' }]),
+      () =>
+        store.addEvents(id, [
+          { time: 1, verb: 'chose', among: 'course', object: 'My name is Bob', offered: [] },
+        ]),
       () => store.addEvents(id, [{ ...events[0], email: 'x' } as never]),
       () =>
         store.saveEngine(id, {

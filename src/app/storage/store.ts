@@ -1,6 +1,6 @@
 // Everything the app remembers about its learners. It never leaves the device (docs/privacy.md, P2).
 import { summarize, type EventSummary, type LearningEvent } from '../../engine/events.ts'
-import type { EngineRecords, MasteryRecord } from '../../engine/records.ts'
+import type { EngineChanges, EngineRecords, Learn, MasteryRecord } from '../../engine/records.ts'
 import {
   openIndexedDatabase,
   openMemoryDatabase,
@@ -25,19 +25,12 @@ import {
 export type NewProfile = Pick<Profile, 'nickname' | 'avatar' | 'ageBand'> &
   Partial<Pick<Profile, 'goals' | 'interests'>>
 
-/** What the engine saves after it has taken in some evidence. */
-export interface EngineChanges {
-  /** These skills are saved and the others are left as they are. */
-  mastery?: readonly MasteryRecord[]
-  records?: Partial<EngineRecords>
-}
-
 /**
- * Events kept one by one for each learner. Past the ceiling, the oldest are folded into daily totals until
+ * Events kept one by one for each learner. Past the ceiling, the oldest are folded into weekly totals until
  * only this many are left. Folding in batches keeps most saves quick.
  */
-export const EVENTS_KEPT = 10_000
-export const EVENTS_CEILING = 12_000
+export const EVENTS_KEPT = 5_000
+export const EVENTS_CEILING = 6_000
 
 /** Private study is the calmer room, so it is used until the learner chooses (docs/design/flows.md). */
 export const defaultPreferences: Preferences = {
@@ -194,8 +187,7 @@ export class LearnerStore {
   }
 
   async saveEngine(profile: string, changes: EngineChanges): Promise<void> {
-    const mastery = (changes.mastery ?? []).map((record) => masterySchema.parse(record))
-    const records = engineRecordsSchema.parse(withoutUndefined(changes.records ?? {}))
+    const { mastery, records } = checkChanges(changes)
     await this.#database.run(['profiles', 'mastery', 'records'], 'readwrite', async (transaction) => {
       await requireProfile(transaction, profile)
       await putEngine(transaction, profile, mastery, records)
@@ -215,21 +207,38 @@ export class LearnerStore {
     return this.#database.run(['events'], 'readonly', (transaction) => readEvents(transaction, profile))
   }
 
-  /** Daily totals of the events that are no longer kept one by one, oldest day first. */
+  /** Weekly totals of the events that are no longer kept one by one, oldest first. */
   async eventSummaries(profile: string): Promise<EventSummary[]> {
     return this.#database.run(['summaries'], 'readonly', (transaction) =>
       readSummaries(transaction, profile),
     )
   }
 
-  /** Use EventLog.record, which also tells the engine. */
-  async addEvents(profile: string, events: readonly LearningEvent[]): Promise<void> {
+  /**
+   * Saves events, and what the engine learns from them, together. Use EventLog.record, which also tells the
+   * subscribers. Returns how many events are kept one by one.
+   */
+  async addEvents(profile: string, events: readonly LearningEvent[], learn?: Learn): Promise<number> {
     const checked = events.map((event) => eventSchema.parse(event))
-    await this.#database.run(['profiles', 'events', 'summaries'], 'readwrite', async (transaction) => {
+    const tables = ['profiles', 'events', ...(learn ? (['mastery', 'records'] as const) : [])] as const
+    return this.#database.run(tables, 'readwrite', async (transaction) => {
       await requireProfile(transaction, profile)
       await Promise.all(checked.map((event) => transaction.put('events', { ...event, profile })))
-      await compactEvents(transaction, profile)
+      if (learn) {
+        const mastery = await readMastery(transaction, profile)
+        const records = await readRecords(transaction, profile)
+        const changes = tryToLearn(learn, { mastery, records }, checked)
+        await putEngine(transaction, profile, changes.mastery, changes.records)
+      }
+      return transaction.count('events', profile)
     })
+  }
+
+  /** Folds the oldest events into weekly totals once there are more than the ceiling. */
+  async compactEvents(profile: string): Promise<void> {
+    await this.#database.run(['events', 'summaries'], 'readwrite', (transaction) =>
+      compactEvents(transaction, profile),
+    )
   }
 
   // --- Progress files ---
@@ -286,6 +295,23 @@ export class LearnerStore {
   }
 }
 
+function checkChanges(changes: EngineChanges) {
+  return {
+    mastery: (changes.mastery ?? []).map((record) => masterySchema.parse(record)),
+    records: engineRecordsSchema.parse(withoutUndefined(changes.records ?? {})),
+  }
+}
+
+/** A fault in the engine must not cost the learner their answer, so the events are saved without it. */
+function tryToLearn(learn: Learn, state: Parameters<Learn>[0], events: readonly LearningEvent[]) {
+  try {
+    return checkChanges(learn(state, events))
+  } catch (error) {
+    console.error('The engine could not learn from these events.', error)
+    return { mastery: [], records: {} }
+  }
+}
+
 async function requireProfile(transaction: Transaction, id: string): Promise<Profile> {
   const profile = await transaction.get('profiles', id)
   if (!profile) throw new Error(`There is no profile ${id}`)
@@ -321,7 +347,7 @@ async function readEvents(transaction: Transaction, profile: string): Promise<Le
 
 async function readSummaries(transaction: Transaction, profile: string): Promise<EventSummary[]> {
   const rows = (await transaction.owned('summaries', profile)).map(withoutOwner)
-  return rows.sort((a, b) => a.day - b.day)
+  return rows.sort((a, b) => a.week - b.week)
 }
 
 async function compactEvents(transaction: Transaction, profile: string): Promise<void> {
@@ -330,7 +356,7 @@ async function compactEvents(transaction: Transaction, profile: string): Promise
   const old = await transaction.owned('events', profile, count - EVENTS_KEPT)
   const changed = summarize(old, await transaction.owned('summaries', profile))
   await Promise.all(changed.map((row) => transaction.put('summaries', { ...row, profile })))
-  await transaction.removeEvents(profile, old.at(-1)!.sequence!)
+  await transaction.removeEvents(profile, old.length)
 }
 
 async function putEngine(
