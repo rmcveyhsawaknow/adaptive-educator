@@ -147,7 +147,7 @@ function report(): string {
     })
   })
   // A standard counts once, whichever of its lettered parts is cited.
-  const whole = (code: string) => code.replace(/\.[a-g]$/, '')
+  const whole = (code: string) => code.replace(/\.[a-j]$/, '')
   const byStandard = [...lists].map(([framework, codes]) => {
     const cited = new Set(
       skills.flatMap(({ standards }) =>
@@ -167,7 +167,7 @@ function report(): string {
     table('By subject and grade band', bySubject, ['Subject', ...bands, 'All']),
     table('By domain', byDomain, ['Subject', 'Domain', 'Skills', 'Grades']),
     table('Standards cited', byStandard, ['Framework', 'Cited by a skill', 'In our code list']),
-    'The code lists for English, C3, computing and the arts are not complete yet, and a skill may cover only part of a standard it cites. [Standards](standards.md) says what is missing.',
+    'The code lists for computing and the arts are not complete yet, and a skill may cover only part of a standard it cites. [Standards](standards.md) says what is missing.',
     '',
   ].join('\n')
 }
