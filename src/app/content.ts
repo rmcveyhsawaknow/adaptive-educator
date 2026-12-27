@@ -50,6 +50,9 @@ export class Content {
   /** The address of a picture or sound named in a file of the course. */
   media = (course: string, src: string) => portableAddress(`${this.#base}courses/${course}/${src}`)
 
+  /** The address of a picture named in an item bank. */
+  bankMedia = (src: string) => portableAddress(`${this.#base}banks/${src}`)
+
   /** The address of a picture named in a wing. */
   wingMedia = (src: string) => portableAddress(`${this.#base}wings/${src}`)
 
