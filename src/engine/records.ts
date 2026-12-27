@@ -1,5 +1,6 @@
 // What the engine keeps about a learner between sessions. Saved on the device by src/app/storage.
-// The adaptive engine team owns these shapes. A change needs an upgrade step in src/app/storage/database.ts.
+// The adaptive engine team owns these shapes. To add one, extend EngineRecords here and engineRecordsSchema in
+// src/app/storage/schema.ts. A change to a released shape also needs an upgrade step in src/app/storage/database.ts.
 
 /** The estimate for one skill, on the same logit scale as item difficulty. */
 export interface MasteryRecord {
@@ -29,4 +30,9 @@ export interface PlanItem {
 export interface PlanRecord {
   created: number
   items: PlanItem[]
+}
+
+/** One of each per learner, saved under its name. */
+export interface EngineRecords {
+  plan: PlanRecord
 }

@@ -1,8 +1,8 @@
 // The shape of everything saved about a learner. docs/privacy.md, P3: no field may hold personal data.
-// Zod is only needed to read a progress file, so other code imports types from here, not values. The mini
-// build is smaller and leaves out code that names other hosts, which npm run check:hosts would refuse.
+// Checked when data is saved and when a progress file is read, so an export can always be imported again.
+// The mini build of Zod is about 7 KB and leaves out code that names other hosts (npm run check:hosts).
 import * as z from 'zod/mini'
-import type { MasteryRecord, PlanRecord } from '../../engine/records.ts'
+import type { EngineRecords, MasteryRecord, PlanRecord } from '../../engine/records.ts'
 import type { GradeBand } from '../../schema/content.ts'
 
 // The security policy forbids the generated code Zod would otherwise try to use.
@@ -12,9 +12,11 @@ const id = z.string().check(z.regex(/^[a-zA-Z0-9]+([-._][a-zA-Z0-9]+)*$/), z.max
 const time = z.number().check(z.int(), z.nonnegative())
 const band = z.enum(['k-2', '3-5', '6-8', '9-12', 'adult'] as const satisfies readonly GradeBand[])
 
+export const NICKNAME_LENGTH = 24
+
 export const profileSchema = z.strictObject({
   id,
-  nickname: z.string().check(z.regex(/^[^\p{Cc}]*\S[^\p{Cc}]*$/u), z.maxLength(24)),
+  nickname: z.string().check(z.regex(/^[^\p{Cc}]*\S[^\p{Cc}]*$/u), z.maxLength(NICKNAME_LENGTH)),
   /** One of the built-in avatars. Never a photo or a link. */
   avatar: id,
   /** Where the learning starts. */
@@ -36,7 +38,7 @@ export const preferencesSchema = z.strictObject({
   reducedMotion: z.boolean(),
 })
 
-const masterySchema = z.strictObject({
+export const masterySchema = z.strictObject({
   skill: id,
   ability: z.number(),
   uncertainty: z.number().check(z.nonnegative()),
@@ -62,6 +64,10 @@ const planSchema = z.strictObject({
     .check(z.maxLength(500)),
 }) satisfies z.ZodMiniType<PlanRecord>
 
+export const engineRecordsSchema = z.strictObject({
+  plan: z.optional(planSchema),
+}) satisfies z.ZodMiniType<Partial<EngineRecords>>
+
 /** The envelope of a learning event. The event log (#15) defines the verbs and results. */
 export const eventSchema = z.strictObject({
   time,
@@ -74,7 +80,7 @@ export const learnerSchema = z.strictObject({
   profile: profileSchema,
   preferences: preferencesSchema,
   mastery: z.array(masterySchema),
-  plan: z.nullable(planSchema),
+  records: engineRecordsSchema,
   events: z.array(eventSchema),
 })
 

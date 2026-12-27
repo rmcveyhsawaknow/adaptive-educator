@@ -31,8 +31,8 @@ const events = [
 async function fill(store: LearnerStore, nickname = 'Comet') {
   const { id } = await store.createProfile({ nickname, avatar: 'fox', ageBand: '3-5', goals: ['catch-up'] })
   await store.setPreferences(id, { space: 'shared', narration: true })
-  await store.saveMastery(id, [mastery])
-  await store.savePlan(id, plan)
+  await store.saveEngine(id, { mastery: [mastery] })
+  await store.saveEngine(id, { records: { plan } })
   await store.addEvents(id, events)
   return id
 }
@@ -61,14 +61,14 @@ describe.each([
     expect(await store.activeProfile()).toMatchObject({ id, nickname: 'Comet', goals: ['catch-up'] })
     expect(await store.preferences(id)).toEqual({ ...defaultPreferences, space: 'shared', narration: true })
     expect(await store.mastery(id)).toEqual([mastery])
-    expect(await store.plan(id)).toEqual(plan)
+    expect(await store.records(id)).toEqual({ plan })
     expect(await store.events(id)).toEqual(events)
   })
 
   it('updates one skill without touching the others', async () => {
     const id = await fill(store)
-    await store.saveMastery(id, [{ ...mastery, skill: 'math.shapes' }])
-    await store.saveMastery(id, [{ ...mastery, ability: 1 }])
+    await store.saveEngine(id, { mastery: [{ ...mastery, skill: 'math.shapes' }] })
+    await store.saveEngine(id, { mastery: [{ ...mastery, ability: 1 }] })
     expect((await store.mastery(id)).map(({ skill, ability }) => [skill, ability])).toEqual([
       ['math.fractions.unit-fractions', 1],
       ['math.shapes', 0.4],
@@ -95,13 +95,65 @@ describe.each([
   it('starts with defaults', async () => {
     const { id } = await store.createProfile({ nickname: 'Comet', avatar: 'fox', ageBand: 'k-2' })
     expect(await store.preferences(id)).toEqual(defaultPreferences)
-    expect(await store.plan(id)).toBeUndefined()
+    expect(await store.records(id)).toEqual({})
+  })
+
+  it('keeps every change made at the same time', async () => {
+    const id = await fill(store)
+    await Promise.all([
+      store.setPreferences(id, { flatView: true }),
+      store.setPreferences(id, { look: 'adult' }),
+      store.updateProfile(id, { nickname: 'Maple' }),
+      store.updateProfile(id, { avatar: 'owl' }),
+    ])
+    expect(await store.preferences(id)).toMatchObject({ flatView: true, look: 'adult', space: 'shared' })
+    expect(await store.activeProfile()).toMatchObject({ nickname: 'Maple', avatar: 'owl' })
+  })
+
+  it('refuses data that a progress file could not hold, and saves none of it', async () => {
+    const id = await fill(store)
+    const before = await contents(store)
+    const attempts = [
+      () => store.updateProfile(id, { nickname: 'x'.repeat(25) }),
+      () => store.addEvents(id, [events[0], { ...events[0], time: 1.5 }]),
+      () => store.addEvents(id, [{ ...events[0], object: 'My name is Bob' }]),
+      () => store.addEvents(id, [{ ...events[0], email: 'x' } as never]),
+      () =>
+        store.saveEngine(id, {
+          mastery: [
+            { ...mastery, ability: 9 },
+            { ...mastery, uncertainty: Infinity },
+          ],
+        }),
+    ]
+    for (const attempt of attempts) await expect(attempt()).rejects.toThrow()
+    await store.updateProfile(id, { nickname: undefined })
+    expect(await contents(store)).toEqual(before)
+  })
+
+  it('saves all of an import or none of it', async () => {
+    await fill(store)
+    const file = await store.exportProgress()
+    const before = await contents(store)
+    const learner = structuredClone(file.learners[0])
+    // Functions cannot be stored, so the last write fails.
+    learner.events.push((() => {}) as never, { ...events[0], value: (() => {}) as never })
+    await expect(
+      store.importProgress({ ...file, learners: [learner] }, { replace: true }),
+    ).rejects.toThrow()
+    expect(await contents(store)).toEqual(before)
+  })
+
+  it('forgets the estimates and keeps the rest on a reset', async () => {
+    const id = await fill(store)
+    await store.resetEngine(id)
+    expect(await contents(store)).toMatchObject([{ profile: { id }, mastery: [], records: {}, events }])
   })
 
   it('does not share objects with the caller', async () => {
     const id = await fill(store)
-    ;(await store.plan(id))!.items[0].done = true
-    expect((await store.plan(id))!.items[0].done).toBe(false)
+    ;(await store.records(id)).plan!.items[0].done = true
+    expect((await store.records(id)).plan!.items[0].done).toBe(false)
   })
 
   it('restores the same state from a progress file in a clean browser', async () => {
@@ -109,7 +161,7 @@ describe.each([
     await fill(store, 'Maple')
     const text = JSON.stringify(await store.exportProgress())
     const clean = new LearnerStore(openMemoryDatabase())
-    await clean.importProgress(await readProgressFile(text))
+    await clean.importProgress(readProgressFile(text))
     expect(await contents(clean)).toEqual(await contents(store))
     expect(await clean.activeProfile()).toEqual((await clean.listProfiles())[0])
   })
@@ -125,7 +177,7 @@ describe.each([
   it('keeps both learners when the file holds one who is already here', async () => {
     const id = await fill(store)
     const file = await store.exportProgress()
-    await store.saveMastery(id, [{ ...mastery, ability: 2 }])
+    await store.saveEngine(id, { mastery: [{ ...mastery, ability: 2 }] })
     const [copy] = await store.importProgress(file)
     expect(copy.id).not.toBe(id)
     expect((await store.mastery(id))[0].ability).toBe(2)
@@ -136,7 +188,7 @@ describe.each([
   it('replaces the learner when asked, leaving nothing behind', async () => {
     const id = await fill(store)
     const file = await store.exportProgress()
-    await store.saveMastery(id, [{ ...mastery, skill: 'math.shapes' }])
+    await store.saveEngine(id, { mastery: [{ ...mastery, skill: 'math.shapes' }] })
     await store.addEvents(id, events)
     await store.importProgress(file, { replace: true })
     expect(await contents(store)).toEqual(file.learners)
@@ -163,19 +215,22 @@ describe('IndexedDB', () => {
     // A later version that adds a table and rewrites every plan.
     const next: Migration = async (database, transaction) => {
       database.createObjectStore('extra' as 'settings', { keyPath: 'name' })
-      const plans = transaction.objectStore('plans')
-      for (const row of await plans.getAll()) await plans.put({ ...row, created: row.created + 1 })
+      const records = transaction.objectStore('records')
+      for (const row of await records.getAll())
+        await records.put({ ...row, value: { ...row.value, created: row.value.created + 1 } })
     }
     const second = new LearnerStore(await openIndexedDatabase(name, [...migrations, next]))
-    expect(await contents(second)).toEqual([{ ...before[0], plan: { ...plan, created: 1001 } }])
+    expect(await contents(second)).toEqual([
+      { ...before[0], records: { plan: { ...plan, created: 1001 } } },
+    ])
     second.close()
   })
 
   it('steps aside when another tab upgrades', async () => {
-    const onOutdated = vi.fn()
-    await openStore({ name, onOutdated })
+    const onClosed = vi.fn()
+    await openStore({ name, onClosed })
     const next = await openIndexedDatabase(name, [...migrations, () => {}])
-    expect(onOutdated).toHaveBeenCalledOnce()
+    expect(onClosed).toHaveBeenCalledOnce()
     next.close()
   })
 
@@ -184,13 +239,41 @@ describe('IndexedDB', () => {
     await expect(openStore({ name })).rejects.toMatchObject({ name: 'VersionError' })
   })
 
-  it('saves all of a change or none of it', async () => {
-    const store = await openStore({ name })
-    const id = await fill(store)
-    const unsavable = { ...mastery, skill: undefined as unknown as string }
-    await expect(store.saveMastery(id, [{ ...mastery, ability: 9 }, unsavable])).rejects.toThrow()
-    expect(await store.mastery(id)).toEqual([mastery])
-    store.close()
+  it('undoes an upgrade that fails, so the data is not lost', async () => {
+    const first = await openStore({ name })
+    await fill(first)
+    const before = await contents(first)
+    first.close()
+    const broken: Migration = async (_, transaction) => {
+      await transaction.objectStore('mastery').clear()
+      throw new Error('mistake in a step')
+    }
+    await expect(openIndexedDatabase(name, [...migrations, broken])).rejects.toThrow('mistake in a step')
+    const second = await openStore({ name })
+    expect(await contents(second)).toEqual(before)
+    second.close()
+  })
+
+  it('reports a failure instead of showing an empty store', async () => {
+    vi.spyOn(indexedDB, 'open').mockImplementation(() => {
+      throw new DOMException('Disk error', 'UnknownError')
+    })
+    await expect(openStore({ name })).rejects.toThrow('Disk error')
+  })
+
+  it('does not bring back a learner deleted from another tab', async () => {
+    const [one, two] = [await openStore({ name }), await openStore({ name })]
+    const id = await fill(one)
+    await Promise.allSettled([
+      one.deleteProfile(id),
+      two.updateProfile(id, { nickname: 'Maple' }),
+      two.addEvents(id, events),
+      two.setPreferences(id, { narration: false }),
+    ])
+    expect(await contents(two)).toEqual([])
+    expect(await two.events(id)).toEqual([])
+    one.close()
+    two.close()
   })
 
   it('falls back to memory when storage is blocked', async () => {
@@ -206,6 +289,15 @@ describe('IndexedDB', () => {
 })
 
 describe('reading a progress file', () => {
+  it('takes in a very long history', async () => {
+    const store = new LearnerStore(openMemoryDatabase())
+    await fill(store)
+    const file = await store.exportProgress()
+    file.learners[0].events = Array.from({ length: 200_000 }, (_, time) => ({ ...events[0], time }))
+    const [copy] = await store.importProgress(file)
+    expect(await store.events(copy.id)).toHaveLength(200_000)
+  })
+
   const file = async (edit: (data: any) => void = () => {}) => {
     const store = new LearnerStore(openMemoryDatabase())
     await fill(store)
@@ -224,7 +316,8 @@ describe('reading a progress file', () => {
     ['a missing part', () => file((data) => delete data.learners[0].mastery), 'damaged'],
     ['the same learner twice', () => file((data) => data.learners.push(data.learners[0])), 'damaged'],
   ])('refuses %s', async (_, text, problem) => {
-    await expect(readProgressFile(await text())).rejects.toMatchObject({ problem })
+    const contents = await text()
+    expect(() => readProgressFile(contents)).toThrow(expect.objectContaining({ problem }))
   })
 })
 
@@ -246,6 +339,12 @@ it('has no personal data fields', () => {
     'flatView',
     'reducedMotion',
   ])
-  expect(Object.keys(learnerSchema.shape)).toEqual(['profile', 'preferences', 'mastery', 'plan', 'events'])
+  expect(Object.keys(learnerSchema.shape)).toEqual([
+    'profile',
+    'preferences',
+    'mastery',
+    'records',
+    'events',
+  ])
   expect(Object.keys(eventSchema.shape)).toEqual(['time', 'verb', 'object', 'value'])
 })

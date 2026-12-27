@@ -1,6 +1,13 @@
 // Tables on the device, with a memory version for browsers that block storage.
-import { openDB, type DBSchema, type IDBPDatabase, type IDBPTransaction, type StoreNames } from 'idb'
-import type { MasteryRecord, PlanRecord } from '../../engine/records.ts'
+import {
+  openDB,
+  type DBSchema,
+  type IDBPDatabase,
+  type IDBPObjectStore,
+  type IDBPTransaction,
+  type StoreNames,
+} from 'idb'
+import type { EngineRecords, MasteryRecord } from '../../engine/records.ts'
 import type { LearningEvent, Preferences, Profile } from './schema.ts'
 
 type Owned<T> = T & { profile: string }
@@ -10,30 +17,40 @@ export interface Rows {
   profiles: Profile
   preferences: Owned<Preferences>
   mastery: Owned<MasteryRecord>
-  plans: Owned<PlanRecord>
+  records: Owned<{ [N in keyof EngineRecords]: { name: N; value: EngineRecords[N] } }[keyof EngineRecords]>
+  /** The sequence is given on saving and keeps the order. */
   events: Owned<LearningEvent> & { sequence?: number }
   settings: { name: 'active-profile'; value: string }
 }
 export type Table = keyof Rows
 /** Tables with rows that belong to one learner. */
-export type OwnedTable = Exclude<Table, 'profiles' | 'settings'>
+export type OwnedTable = 'preferences' | 'mastery' | 'records' | 'events'
+/** Tables whose rows are read one at a time by a single key. */
+export type KeyedTable = 'profiles' | 'preferences' | 'settings'
 
-export type Change =
-  | { [T in Table]: { put: T; row: Rows[T] } }[Table]
-  | { remove: 'profiles' | 'settings'; key: string }
-  | { clear: OwnedTable; profile: string }
+/** Reads and writes that see one consistent state and are saved together. */
+export interface Transaction {
+  get<T extends KeyedTable>(table: T, key: string): Promise<Rows[T] | undefined>
+  profiles(): Promise<Profile[]>
+  owned<T extends OwnedTable>(table: T, profile: string): Promise<Rows[T][]>
+  put<T extends Table>(table: T, row: Rows[T]): Promise<void>
+  remove(table: 'profiles' | 'settings', key: string): Promise<void>
+  /** Removes every row of one learner. */
+  clear(table: OwnedTable, profile: string): Promise<void>
+}
 
 export interface Database {
   /** False when nothing outlives the page, so the app can tell the learner. */
   readonly persistent: boolean
-  get<T extends 'profiles' | 'settings' | 'preferences' | 'plans'>(
-    table: T,
-    key: string,
-  ): Promise<Rows[T] | undefined>
-  profiles(): Promise<Profile[]>
-  owned<T extends OwnedTable>(table: T, profile: string): Promise<Rows[T][]>
-  /** Applies every change or none. */
-  write(changes: readonly Change[]): Promise<void>
+  /**
+   * Runs the work in one transaction. If it throws, nothing is saved. The work may only await calls on the
+   * transaction it is given, because a browser ends a transaction that is left idle.
+   */
+  run<T>(
+    tables: readonly Table[],
+    mode: 'readonly' | 'readwrite',
+    work: (transaction: Transaction) => Promise<T>,
+  ): Promise<T>
   close(): void
 }
 
@@ -41,7 +58,7 @@ interface Tables extends DBSchema {
   profiles: { key: string; value: Rows['profiles'] }
   preferences: { key: string; value: Rows['preferences']; indexes: { profile: string } }
   mastery: { key: [string, string]; value: Rows['mastery']; indexes: { profile: string } }
-  plans: { key: string; value: Rows['plans']; indexes: { profile: string } }
+  records: { key: [string, string]; value: Rows['records']; indexes: { profile: string } }
   events: { key: number; value: Rows['events']; indexes: { profile: string } }
   settings: { key: string; value: Rows['settings'] }
 }
@@ -57,78 +74,100 @@ export type Migration = (
  */
 export const migrations: readonly Migration[] = [
   (database) => {
+    const owned = (table: OwnedTable, options: IDBObjectStoreParameters) =>
+      database.createObjectStore(table as 'events', options).createIndex('profile', 'profile')
     database.createObjectStore('profiles', { keyPath: 'id' })
     database.createObjectStore('settings', { keyPath: 'name' })
-    database.createObjectStore('preferences', { keyPath: 'profile' }).createIndex('profile', 'profile')
-    database.createObjectStore('plans', { keyPath: 'profile' }).createIndex('profile', 'profile')
-    database
-      .createObjectStore('mastery', { keyPath: ['profile', 'skill'] })
-      .createIndex('profile', 'profile')
-    database
-      .createObjectStore('events', { keyPath: 'sequence', autoIncrement: true })
-      .createIndex('profile', 'profile')
+    owned('preferences', { keyPath: 'profile' })
+    owned('mastery', { keyPath: ['profile', 'skill'] })
+    owned('records', { keyPath: ['profile', 'name'] })
+    owned('events', { keyPath: 'sequence', autoIncrement: true })
   },
 ]
+
+export interface ConnectionEvents {
+  /**
+   * The connection is gone: another tab has a newer version of the app, or the browser closed the storage.
+   * Later calls fail, so ask the learner to reload.
+   */
+  onClosed?: () => void
+  /** Another tab holds an older version open. Opening waits until that tab is closed. */
+  onBlocked?: () => void
+}
 
 export async function openIndexedDatabase(
   name: string,
   steps: readonly Migration[] = migrations,
-  onOutdated: () => void = () => {},
+  { onClosed, onBlocked }: ConnectionEvents = {},
 ): Promise<Database> {
+  let failure: unknown
   const database = await openDB<Tables>(name, steps.length, {
     async upgrade(database, from, _to, transaction) {
-      for (const step of steps.slice(from)) await step(database, transaction)
+      // The browser would save a half-finished upgrade unless it is told to undo it.
+      transaction.done.catch(() => {})
+      try {
+        for (const step of steps.slice(from)) await step(database, transaction)
+      } catch (error) {
+        failure = error
+        transaction.abort()
+      }
     },
-    // Another tab has a newer version of the app. Let it upgrade, and ask this one to reload.
+    blocked: () => onBlocked?.(),
     blocking() {
       database.close()
-      onOutdated()
+      onClosed?.()
     },
+    terminated: () => onClosed?.(),
+  }).catch((error) => {
+    throw failure ?? error
   })
+
   return {
     persistent: true,
-    get: (table, key) => database.get(table, key) as Promise<never>,
-    profiles: () => database.getAll('profiles'),
-    owned: (table, profile) =>
-      database.getAllFromIndex(table as 'events', 'profile', profile) as Promise<never>,
-    async write(changes) {
-      if (changes.length === 0) return
-      const names = changes.map((change) =>
-        'put' in change ? change.put : 'remove' in change ? change.remove : change.clear,
-      )
-      const transaction = database.transaction([...new Set(names)], 'readwrite')
-      const apply = async (change: Change) => {
-        if ('put' in change) await transaction.objectStore(change.put).put(change.row)
-        else if ('remove' in change) await transaction.objectStore(change.remove).delete(change.key)
-        else {
-          const rows = transaction.objectStore(change.clear).index('profile')
-          for await (const cursor of rows.iterate(change.profile)) await cursor.delete()
-        }
-      }
+    async run(tables, mode, work) {
+      const transaction = database.transaction([...tables], mode)
+      // Every table is used through one signature. Rows keeps the calls in store.ts typed.
+      const open = (table: Table) =>
+        transaction.objectStore(table) as unknown as IDBPObjectStore<
+          Tables,
+          ['events'],
+          'events',
+          'readwrite'
+        >
+      // The failure is reported by the work or by the last line, never as an unhandled rejection.
+      transaction.done.catch(() => {})
       try {
-        // Clearing reads as it goes, so each change finishes before the next one starts.
-        for (const change of changes) await apply(change)
+        const result = await work({
+          get: (table, key) => open(table).get(key as never) as Promise<never>,
+          profiles: () => open('profiles').getAll() as Promise<never>,
+          owned: (table, profile) => open(table).index('profile').getAll(profile) as Promise<never>,
+          put: async (table, row) => void (await open(table).put(row as Rows['events'])),
+          remove: (table, key) => open(table).delete(key as never),
+          async clear(table, profile) {
+            for await (const cursor of open(table).index('profile').iterate(profile)) await cursor.delete()
+          },
+        })
+        await transaction.done
+        return result
       } catch (error) {
         try {
           transaction.abort()
         } catch {
-          // A failed write has already ended the transaction.
+          // A failed request has already ended the transaction.
         }
-        await transaction.done.catch(() => {})
         throw error
       }
-      await transaction.done
     },
     close: () => database.close(),
   }
 }
 
 export function openMemoryDatabase(): Database {
-  const tables: { [T in Table]: Map<string, Rows[T]> } = {
+  let tables: { [T in Table]: Map<string, Rows[T]> } = {
     profiles: new Map(),
     preferences: new Map(),
     mastery: new Map(),
-    plans: new Map(),
+    records: new Map(),
     events: new Map(),
     settings: new Map(),
   }
@@ -137,26 +176,42 @@ export function openMemoryDatabase(): Database {
     profiles: (row) => row.id,
     preferences: (row) => row.profile,
     mastery: (row) => JSON.stringify([row.profile, row.skill]),
-    plans: (row) => row.profile,
+    records: (row) => JSON.stringify([row.profile, row.name]),
     events: () => String(++sequence),
     settings: (row) => row.name,
   }
-  const put = <T extends Table>(table: T, row: Rows[T]) =>
-    tables[table].set(keys[table](row), structuredClone(row))
-  return {
-    persistent: false,
+  const transaction: Transaction = {
     get: async (table, key) => structuredClone(tables[table].get(key)) as never,
     profiles: async () => structuredClone([...tables.profiles.values()]),
     owned: async (table, profile) =>
       structuredClone([...tables[table].values()].filter((row) => row.profile === profile)) as never,
-    async write(changes) {
-      for (const change of changes) {
-        if ('put' in change) put(change.put, change.row)
-        else if ('remove' in change) tables[change.remove].delete(change.key)
-        else
-          for (const [key, row] of tables[change.clear])
-            if (row.profile === change.profile) tables[change.clear].delete(key)
-      }
+    put: async (table, row) => void tables[table].set(keys[table](row), structuredClone(row)),
+    remove: async (table, key) => void tables[table].delete(key),
+    async clear(table, profile) {
+      for (const [key, row] of tables[table]) if (row.profile === profile) tables[table].delete(key)
+    },
+  }
+  // One at a time, as a browser does for transactions on the same tables.
+  let queue: Promise<unknown> = Promise.resolve()
+  return {
+    persistent: false,
+    run(_tables, mode, work) {
+      const result = queue.then(async () => {
+        if (mode === 'readonly') return work(transaction)
+        const before = tables
+        // Rows are never changed in place, so copying the maps is enough to undo.
+        tables = Object.fromEntries(
+          Object.entries(tables).map(([table, rows]) => [table, new Map<string, unknown>(rows)]),
+        ) as typeof tables
+        try {
+          return await work(transaction)
+        } catch (error) {
+          tables = before
+          throw error
+        }
+      })
+      queue = result.catch(() => {})
+      return result
     },
     close() {},
   }

@@ -23,7 +23,7 @@ npm run format   # Prettier
 - `src/env/` three.js environments, interaction and labs. Loaded on demand.
 - `src/app/` shell, routing, storage and players. `src/ui/` tokens and components.
 - `src/schema/` content schema and validator. Import types only, so Zod stays out of the first load.
-- `src/app/storage/` learner profiles and progress on the device. Use `openStore()`. Change a table only by adding a step to `migrations`.
+- `src/app/storage/` learner profiles and progress on the device. Use `openStore()`. Once a release is out, change a table only by adding a step to `migrations`.
 - `scripts/` Node scripts behind the npm commands.
 - `content/` course data validated against the schema. No code.
 - `tests/` unit tests. `browser/` browser tests.
