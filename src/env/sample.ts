@@ -112,8 +112,9 @@ export const loadSampleNook: EnvironmentLoader = async ({ assets }) => {
   return {
     scene,
     camera,
-    update({ elapsed, reducedMotion }) {
-      const sway = reducedMotion ? 0 : Math.sin(elapsed / 4) * 0.35
+    update({ reducedMotion }) {
+      // Follows the page clock instead of `elapsed`, so a browser test can repeat a frame exactly.
+      const sway = reducedMotion ? 0 : Math.sin(performance.now() / 4000) * 0.35
       camera.position.set(1.6 + sway, 1.7, 2.6)
       camera.lookAt(-0.3, 0.9, -1.5)
     },

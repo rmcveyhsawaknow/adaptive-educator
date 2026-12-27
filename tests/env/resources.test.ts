@@ -1,6 +1,7 @@
 import {
   BoxGeometry,
   DirectionalLight,
+  SpotLight,
   Group,
   Mesh,
   MeshBasicMaterial,
@@ -42,6 +43,14 @@ describe('disposeTree', () => {
     expect(freed).toBe(true)
   })
 
+  it('frees the picture a spotlight projects', () => {
+    const light = new SpotLight()
+    light.map = new Texture()
+    const state = watch(light.map)
+    disposeTree(light)
+    expect(state.disposed).toBe(1)
+  })
+
   it('leaves what the caller keeps', () => {
     const geometry = new BoxGeometry()
     const material = new MeshBasicMaterial()
@@ -52,13 +61,19 @@ describe('disposeTree', () => {
 })
 
 describe('LeakWatch', () => {
-  it('reports leftovers that grow on every switch, and nothing else', () => {
-    const steady = new LeakWatch()
-    expect([3, 5, 3, 5, 3, 5, 5, 5].some((count) => steady.left(count))).toBe(false)
-    const leaking = new LeakWatch()
-    expect([1, 2, 3, 4, 5, 6].map((count) => leaking.left(count))).toEqual([
-      ...[false, false, false, false, false, true],
-    ])
+  const warns = (counts: number[]) => {
+    const watch = new LeakWatch()
+    return counts.map((count) => watch.left(count)).includes(true)
+  }
+  const switches = Array.from({ length: 60 }, (_, i) => i)
+
+  it('accepts leftovers that vary but do not build up', () => {
+    expect(warns(switches.map((i) => [3, 5, 9][i % 3]))).toBe(false)
+  })
+
+  it('reports leftovers that build up, even when only one of two scenes leaks', () => {
+    expect(warns(switches)).toBe(true)
+    expect(warns(switches.map((i) => 10 * Math.floor(i / 2)))).toBe(true)
   })
 })
 

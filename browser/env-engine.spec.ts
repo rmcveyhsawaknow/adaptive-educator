@@ -1,8 +1,10 @@
-import { expect, test, type Page } from '@playwright/test'
+import type { Page } from '@playwright/test'
 import type {} from './fixtures/engine'
+import { expect, keepFrames, openFixture, test } from './helpers'
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/browser/fixtures/engine.html')
+  await keepFrames(page)
+  await openFixture(page, 'engine.html')
   await page.waitForFunction(() => window.engine)
 })
 
@@ -16,12 +18,14 @@ async function heapAfterCollection(page: Page): Promise<number> {
 
 test('draws the sample scene and reports loading from 0 to 1', async ({ page }) => {
   const result = await page.evaluate(async () => {
-    const { stage, events, recorded, countColors } = window.engine
+    const { stage, events, recorded, countColors, loopDraws } = window.engine
     const entered = await stage.goTo(recorded('a'))
+    const animated = await loopDraws(3)
     const progress = events.flatMap((event) => (event.type === 'loading' ? [event.progress] : []))
-    return { entered, progress, colors: countColors() }
+    return { entered, animated, progress, colors: countColors() }
   })
   expect(result.entered).toBe(true)
+  expect(result.animated).toBe(true)
   expect(result.progress[0]).toBe(0)
   expect(result.progress.at(-1)).toBe(1)
   expect(result.progress).toEqual([...result.progress].sort((a, b) => a - b))
@@ -77,6 +81,94 @@ test('a scene that fails to load leaves the current one running', async ({ page 
   expect(result.colors).toBeGreaterThan(20)
 })
 
+test('a scene that throws while leaving is still freed', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const { stage, recorded, loopDraws } = window.engine
+    const fail = () => {
+      throw new Error('broken hook')
+    }
+    await stage.goTo(async (context) => ({ ...(await recorded('a')(context)), pause: fail, dispose: fail }))
+    const moved = await stage.goTo(() => stageless())
+    async function stageless() {
+      return recorded('b')({
+        assets: { load: async (_key, load) => load(), release() {} },
+        quality: stage.quality,
+        signal: new AbortController().signal,
+      })
+    }
+    return { moved, assets: stage.stats.assets, animated: await loopDraws(2) }
+  })
+  expect(result).toEqual({ moved: true, assets: 0, animated: true })
+})
+
+test('a scene that throws on entering is freed and the stage still works', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const { stage, calls, recorded, loopDraws } = window.engine
+    const broken = stage.goTo(async (context) => ({
+      ...(await recorded('broken')(context)),
+      enter() {
+        throw new Error('broken enter')
+      },
+    }))
+    const error = await broken.catch((reason: Error) => reason.message)
+    const assets = stage.stats.assets
+    const moved = await stage.goTo(recorded('next'))
+    return { error, assets, moved, calls, animated: await loopDraws(2) }
+  })
+  expect(result).toEqual({
+    error: 'broken enter',
+    assets: 0,
+    moved: true,
+    calls: ['broken:dispose', 'next:enter', 'next:resume'],
+    animated: true,
+  })
+})
+
+test('a paused stage does not animate, but still shows new places, sizes and quality', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const { stage, frames, recorded, countColors } = window.engine
+    const twoFrames = () =>
+      new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(null))))
+    const canvas = document.querySelector('canvas')!
+    stage.pause()
+    await stage.goTo(recorded('a'))
+    const entered = countColors()
+    await twoFrames()
+    const settled = frames.count
+    await twoFrames()
+    const drawnWhilePaused = frames.count - settled
+    stage.setQuality(stage.quality.tier === 'low' ? 'high' : 'low')
+    const quality = countColors()
+    canvas.style.width = '50vw'
+    await twoFrames()
+    return { entered, drawnWhilePaused, quality, resized: countColors(), width: canvas.width }
+  })
+  expect(result.drawnWhilePaused).toBe(0)
+  for (const colors of [result.entered, result.quality, result.resized]) expect(colors).toBeGreaterThan(20)
+})
+
+test('a scene can load more after entering, and can end the stage from its own update', async ({
+  page,
+}) => {
+  const result = await page.evaluate(async () => {
+    const { stage, events, loadSampleNook } = window.engine
+    let more = () => Promise.resolve()
+    let leave = false
+    stage.pause()
+    await stage.goTo(async (context) => {
+      const environment = await loadSampleNook(context)
+      more = async () => void (await context.assets.load('late', () => ({ dispose() {} })))
+      return { ...environment, update: () => leave && stage.dispose() }
+    })
+    await more()
+    const last = events.at(-1)!.type
+    leave = true
+    stage.step(16)
+    return { last, geometries: stage.stats.geometries }
+  })
+  expect(result).toEqual({ last: 'entered', geometries: 0 })
+})
+
 test('switching scenes 50 times does not grow memory', async ({ page }) => {
   test.setTimeout(120_000)
   const visit = (times: number) =>
@@ -105,7 +197,7 @@ test('switching scenes 50 times does not grow memory', async ({ page }) => {
 test('recovers from a lost graphics context', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' }) // no camera sway, so the frames can be compared
   const result = await page.evaluate(async () => {
-    const { stage, events, calls, recorded, countColors } = window.engine
+    const { stage, events, calls, recorded, countColors, loopDraws } = window.engine
     const canvas = document.querySelector('canvas')!
     await stage.goTo(recorded('a'))
     const before = countColors()
@@ -123,15 +215,17 @@ test('recovers from a lost graphics context', async ({ page }) => {
     await restored
 
     const after = countColors()
+    const animated = await loopDraws(3)
     const contextEvents = events.map((event) => event.type).filter((type) => type.startsWith('context'))
     const recoveryCalls = [...calls]
     const moved = await stage.goTo(recorded('b'))
-    return { before, after, contextEvents, recoveryCalls, moved, colorsInNext: countColors() }
+    return { before, after, animated, contextEvents, recoveryCalls, moved, colorsInNext: countColors() }
   })
   expect(result.contextEvents).toEqual(['context-lost', 'context-restored'])
   expect(result.recoveryCalls).toEqual(['a:enter', 'a:resume', 'a:pause', 'a:contextRestored', 'a:resume'])
   expect(result.before).toBeGreaterThan(20)
   expect(result.after).toBe(result.before)
+  expect(result.animated).toBe(true)
   expect(result.moved).toBe(true)
   expect(result.colorsInNext).toBeGreaterThan(20)
 })
@@ -155,23 +249,21 @@ test('changing quality changes the drawing buffer and keeps drawing', async ({ p
 
 test('holds 30 frames per second on a phone with a slowed processor', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'The budget is for phones')
+  test.skip(
+    !!process.env.CI,
+    'Shared CI machines are too uneven to time. Performance budgets are issue #67',
+  )
   const session = await page.context().newCDPSession(page)
   await session.send('Emulation.setCPUThrottlingRate', { rate: 4 })
   const { medianMs, tier } = await page.evaluate(async () => {
-    const { stage, loadSampleNook } = window.engine
-    await stage.goTo(loadSampleNook)
-    const nextFrame = () => new Promise<number>(requestAnimationFrame)
-    // Give the quality governor time to settle, then measure.
-    const start = performance.now()
-    let last = start
-    while (last - start < 5000) last = await nextFrame()
-    const times: number[] = []
-    for (let i = 0; i < 90; i++) {
-      const now = await nextFrame()
-      times.push(now - last)
-      last = now
-    }
-    return { medianMs: times.sort((a, b) => a - b)[45], tier: stage.quality.tier }
+    const { stage, frames, recorded } = window.engine
+    await stage.goTo(recorded('a'))
+    await new Promise((resolve) => setTimeout(resolve, 5000)) // the quality governor settles
+    const start = frames.times.length
+    await new Promise((resolve) => setTimeout(resolve, 3000))
+    const times = frames.times.slice(start)
+    const gaps = times.slice(1).map((time, i) => time - times[i])
+    return { medianMs: gaps.sort((a, b) => a - b)[gaps.length >> 1], tier: stage.quality.tier }
   })
   info.annotations.push({ type: 'frame time', description: `${medianMs.toFixed(1)} ms at ${tier} quality` })
   expect(medianMs).toBeLessThanOrEqual(1000 / 30 + 1)

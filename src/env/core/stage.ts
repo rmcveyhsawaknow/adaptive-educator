@@ -95,6 +95,15 @@ function readCapability(renderer: WebGLRenderer): DeviceCapability {
   }
 }
 
+/** Runs a scene's hook. A mistake in one environment must not stop the stage from cleaning up or moving on. */
+function attempt(hook: () => void) {
+  try {
+    hook()
+  } catch (error) {
+    console.error('An environment hook failed', error)
+  }
+}
+
 /**
  * The one renderer and canvas that every environment shares. Create it once, keep the canvas in the page across
  * routes, and call `goTo` to change places.
@@ -132,7 +141,10 @@ export class Stage {
     canvas.addEventListener('webglcontextlost', () => this.#onContextLost(), { signal })
     canvas.addEventListener('webglcontextrestored', () => this.#onContextRestored(), { signal })
     document.addEventListener('visibilitychange', () => this.#syncRunning(), { signal })
-    this.#resizeObserver = new ResizeObserver(() => this.#resize())
+    this.#resizeObserver = new ResizeObserver(() => {
+      this.#resize()
+      this.step(0)
+    })
     this.#resizeObserver.observe(canvas)
   }
 
@@ -155,7 +167,8 @@ export class Stage {
   /**
    * Loads an environment while the current one stays on screen, then swaps and frees the old one. Resolves to
    * true once the new one is live, or false when a later `goTo` or `dispose` replaced this call. When loading
-   * fails the promise rejects and the current environment stays.
+   * fails the promise rejects and the current environment stays. When the new scene throws on its first frame
+   * the promise also rejects, but the old scene is gone by then and the stage is empty.
    */
   async goTo(load: EnvironmentLoader): Promise<boolean> {
     if (this.#disposed) throw new Error('The stage has been disposed')
@@ -166,8 +179,9 @@ export class Stage {
 
     let progress = 0
     const report = (value: number) => {
+      if (this.#loading !== loading) return // replaced, or live and loading more on demand
       progress = Math.max(progress, value)
-      if (!signal.aborted) this.#onEvent({ type: 'loading', progress })
+      this.#onEvent({ type: 'loading', progress })
     }
     const assets = this.#assets.scope((loaded, total) => report(loaded / (total + 1)))
     report(0)
@@ -187,14 +201,22 @@ export class Stage {
       return false
     }
 
+    report(1)
     this.#loading = null
     this.#leave()
     this.#live = next
-    this.#resize()
-    environment.setQuality?.(this.quality) // the tier may have moved while loading
-    environment.enter?.()
+    try {
+      this.#resize()
+      environment.setQuality?.(this.quality) // the tier may have moved while loading
+      environment.enter?.()
+      this.step(0) // shows the new place even while paused
+    } catch (error) {
+      if (this.#live === next) this.#live = null
+      this.#free(next)
+      throw error
+    }
+    if (this.#live !== next) return false // the scene itself moved on
     this.#syncRunning()
-    report(1)
     this.#onEvent({ type: 'entered' })
     return true
   }
@@ -224,6 +246,7 @@ export class Stage {
     const delta = Math.min(ms, MAX_DELTA_MS) / 1000
     live.elapsed += delta
     live.environment.update?.({ delta, elapsed: live.elapsed, reducedMotion: this.#motion.matches })
+    if (this.#live !== live) return // the update left this place, so it must not be drawn again
     this.#renderer.render(live.environment.scene, live.environment.camera)
   }
 
@@ -256,8 +279,8 @@ export class Stage {
     this.#lastFrame = null
     this.#governor.reset()
     this.#renderer.setAnimationLoop(run ? this.#frame : null)
-    if (run) this.#live?.environment.resume?.()
-    else this.#live?.environment.pause?.()
+    const environment = this.#live?.environment
+    attempt(() => (run ? environment?.resume?.() : environment?.pause?.()))
   }
 
   #leave() {
@@ -277,7 +300,7 @@ export class Stage {
   }
 
   #free({ environment, assets }: Live) {
-    environment.dispose?.()
+    attempt(() => environment.dispose?.())
     // Everything the scene owns is freed here, so an environment cannot forget to.
     disposeTree(environment.scene, (resource) => this.#assets.owns(resource))
     assets.release()
@@ -299,9 +322,11 @@ export class Stage {
       }
       this.#live.environment.setQuality?.(quality)
     }
+    this.step(0)
     this.#onEvent({ type: 'quality', quality })
   }
 
+  /** Resizing clears the canvas, so draw a frame afterwards, even while paused. */
   #resize() {
     const { clientWidth: width, clientHeight: height } = this.#canvas
     if (!width || !height) return // hidden by a 2D screen
@@ -311,8 +336,6 @@ export class Stage {
     if (!live) return
     live.environment.camera.aspect = width / height
     live.environment.camera.updateProjectionMatrix()
-    // Resizing clears the canvas. Draw at once so it does not flash.
-    if (this.#running) this.#renderer.render(live.environment.scene, live.environment.camera)
   }
 
   #onContextLost() {
@@ -323,8 +346,10 @@ export class Stage {
 
   #onContextRestored() {
     this.#contextLost = false
+    this.#leaks.reset() // the renderer starts counting again from zero
     this.#resize()
-    this.#live?.environment.contextRestored?.()
+    attempt(() => this.#live?.environment.contextRestored?.())
+    this.step(0)
     this.#syncRunning()
     this.#onEvent({ type: 'context-restored' })
   }
