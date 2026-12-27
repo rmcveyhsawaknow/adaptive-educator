@@ -4,7 +4,7 @@ import {
   type EnvironmentId,
   type LearnerSpacePreference,
 } from '../engine/environment'
-import type { Course, Lesson } from '../schema/content'
+import type { Course, GradeBand, Lesson } from '../schema/content'
 import type { EnvironmentContext, Stage } from './core/stage'
 import type { InteractionHost, InteractiveEnvironment } from './interaction/interactive'
 import type { World } from './interaction/world'
@@ -17,6 +17,8 @@ export interface RoomRequest {
   variant?: string
   /** The station to start at, such as "welding-booth". */
   bay?: string
+  /** Rooms that seat other people match their age to it. */
+  gradeBand?: GradeBand
 }
 
 export interface Place extends RoomRequest {
@@ -47,6 +49,10 @@ export type Rooms = Partial<Record<EnvironmentId, Room>> & Record<'study-nook', 
 
 /** Every room that is built. A kind without a room yet uses the study nook. */
 export const ROOMS: Rooms = {
+  classroom: {
+    world: () => import('./rooms/classroom.world'),
+    scene: () => import('./rooms/classroom'),
+  },
   'study-nook': {
     world: () => import('./rooms/study-nook.world'),
     scene: () => import('./rooms/study-nook'),
@@ -55,7 +61,7 @@ export const ROOMS: Rooms = {
 
 /** The part of a course and its lesson, lab or assessment that says where it happens. */
 export interface Setting {
-  course: Pick<Course, 'environment'>
+  course: Pick<Course, 'environment'> & Partial<Pick<Course, 'gradeBand'>>
   /** Set by a lesson or lab that happens somewhere else in the room than the course does. */
   place?: Lesson['place']
 }
@@ -63,7 +69,12 @@ export interface Setting {
 /** Works out where an activity happens, from course data and the learner's choice of space. */
 export function placeFor({ course, place }: Setting, preference: LearnerSpacePreference): Place {
   const { kind, variant, bay } = { ...course.environment, ...place }
-  return { environment: pickEnvironment(kind as CourseKind, preference), variant, bay }
+  return {
+    environment: pickEnvironment(kind as CourseKind, preference),
+    variant,
+    bay,
+    gradeBand: course.gradeBand,
+  }
 }
 
 /** The room that is used for a kind of environment. */
@@ -105,9 +116,9 @@ export class EnvironmentGuide {
    * never retry a file that failed once, so after a second failure offer to reload the page.
    */
   enter(setting: Setting): Promise<boolean> {
-    const { environment, variant, bay } = placeFor(setting, this.#preference())
+    const { environment, ...request } = placeFor(setting, this.#preference())
     const { id, room } = roomFor(environment, this.#rooms)
-    const to = JSON.stringify([id, variant, bay])
+    const to = JSON.stringify([id, request.variant, request.bay, request.gradeBand])
     if (this.#moving?.to === to) return this.#moving.entered
     if (this.#here === to) {
       this.#stage.cancelLoading()
@@ -115,7 +126,6 @@ export class EnvironmentGuide {
       return Promise.resolve(true)
     }
 
-    const request = { variant, bay }
     const entered = this.#stage
       .goTo(async (context) => {
         const [{ interactive }, { createWorld }, { create }] = await Promise.all([
