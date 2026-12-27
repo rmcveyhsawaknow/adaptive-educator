@@ -6,6 +6,8 @@ An assessment opens in the room of its course, or in the room its `place` names.
 
 The question and its picture are on the board of the classroom and the study nook. The other rooms have no free wall, so a clipboard is held up at the bottom left. The page beside the room has the same words and all the controls. The board is only a picture of the question, so a screen reader and the flat view lose nothing.
 
+Lessons use the board too. It shows the title of the open step with its words, its picture, or the question of a quick check. The board keeps its letters large, so it shows only the first sentences of a long step. An example shows its problem but not the steps of its answer, and an activity shows its text for when it cannot run. Rooms without a board show no clipboard during a lesson, because it would cover what the lesson is about.
+
 The room is calm during an assessment. Classmates and everything else that moves by itself stand still, in the same way as with reduced motion.
 
 ## Practical tasks

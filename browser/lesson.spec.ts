@@ -172,6 +172,34 @@ test('a lesson carries on at the same step after a reload, also in flat view', a
   await expect(page.locator('.flat-view')).toBeVisible()
 })
 
+test('the board of the room shows the open step', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  // A busy machine makes the scene sharper or coarser while it runs. Here all but the best quality look the same,
+  // and the scene starts from the lowest.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 2 })
+    Object.defineProperty(window, 'devicePixelRatio', { get: () => 1 })
+  })
+  await withLearner(page)
+  await page.goto(LESSON)
+  await expect(page.locator('[data-scene=ready]')).toBeVisible()
+  const scene = page.locator('.scene-box canvas')
+  // Nothing moves by itself, so two pictures only differ by what is on the board.
+  let last = ''
+  await expect
+    .poll(async () => {
+      const [before, now] = [last, (await scene.screenshot()).toString('base64')]
+      last = now
+      return now === before
+    })
+    .toBe(true)
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect.poll(async () => (await scene.screenshot()).toString('base64') === last).toBe(false)
+  // Back at the first step, the board is as it was.
+  await page.locator('.lesson-actions').getByRole('button', { name: 'Back', exact: true }).click()
+  await expect.poll(async () => (await scene.screenshot()).toString('base64') === last).toBe(true)
+})
+
 test('reads aloud only with a voice on the device, at the chosen speed', async ({ page }) => {
   await withVoices(page)
   await withLearner(page)

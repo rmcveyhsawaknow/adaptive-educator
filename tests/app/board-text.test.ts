@@ -1,0 +1,21 @@
+import { describe, expect, it } from 'vitest'
+import { boardMath, boardText } from '../../src/app/text/board-text.ts'
+
+describe('text for the board of a room', () => {
+  it('writes fractions the way a teacher would', () => {
+    expect(boardText('Add $1\\frac{5}{6} + 2\\frac{3}{4}$.')).toBe('Add 1 5/6 + 2 3/4.')
+    expect(boardMath('\\frac{1}{2} \\times 3 = \\frac{3}{2}')).toBe('1/2 × 3 = 3/2')
+    expect(boardMath('6 \\div 2')).toBe('6 ÷ 2')
+  })
+
+  it('says a formula in words when signs in a line cannot show it', () => {
+    for (const tex of ['x^{12}', '\\sqrt{2}', '\\frac{\\frac{1}{2}}{3}']) {
+      expect(boardMath(tex)).not.toMatch(/[\\{}^_]/)
+      expect(boardMath(tex)).not.toBe('')
+    }
+  })
+
+  it('gives each part of a list a line', () => {
+    expect(boardText('Do **this**:\n\n- one\n- two')).toBe('Do this:\n• one\n• two')
+  })
+})

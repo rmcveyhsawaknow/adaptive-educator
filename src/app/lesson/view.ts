@@ -5,6 +5,7 @@ import { button, choices, el, note, progress, type Child } from '../../ui'
 import { createItemView, type ItemView } from '../assessment/item-view.ts'
 import { feedbackFor, isEmpty } from '../assessment/score.ts'
 import { SPEEDS, type Narration, type Narrator } from '../narrator.ts'
+import { boardMath, boardText } from '../text/board-text.ts'
 import { itemWords } from '../text/item-words.ts'
 import { pictureElement } from '../picture.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
@@ -29,9 +30,19 @@ export interface LessonViewOptions {
   nextUp?: { title: string; href: string }
   /** Points at things in the room beside the lesson. The words of each step stand on their own without it. */
   onCue?: (cues: readonly Cue[]) => void
+  /** Shows the open step on the board of the room, or nothing after the last one. The page has the same words. */
+  onBoard?: (card: BoardCard | null) => void
   /** Called after every change, so `session.snapshot()` can be saved. */
   onProgress?: () => void
   onExit: () => void
+}
+
+/** Plain words, and the address of a picture. */
+export interface BoardCard {
+  title: string
+  text: string
+  image?: string
+  alt?: string
 }
 
 export interface LessonView {
@@ -72,6 +83,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
     findReview,
     nextUp,
     onCue,
+    onBoard,
     onProgress,
     onExit,
   } = options
@@ -133,6 +145,32 @@ export function createLessonView(options: LessonViewOptions): LessonView {
         return { words: body }
     }
   }
+  /** The part of a step that a teacher would put on the board. It gives away nothing that the page still hides. */
+  const boardCard = (step: LessonStep): BoardCard => {
+    const card = (text = '', image?: { src: string; alt: string }) => ({
+      title: titleOf(step),
+      text,
+      image: image && media(image.src),
+      alt: image?.alt,
+    })
+    const body = 'body' in step && step.body ? boardText(step.body) : ''
+    switch (step.type) {
+      case 'image':
+        return card(body, step.image)
+      case 'math':
+        return card([boardMath(step.tex), body].filter(Boolean).join('\n'))
+      case 'narrated':
+        return card(boardText(step.transcript))
+      case 'example':
+        return card(boardText(step.problem))
+      case 'check':
+        return card(boardText(session.item.prompt), session.item.image)
+      case 'widget':
+        return card(boardText(step.fallback))
+      default:
+        return card(body)
+    }
+  }
   const autoRead = () => {
     if (narrate) narrator.playByItself(narrationOf(session.step), heard)
   }
@@ -148,7 +186,10 @@ export function createLessonView(options: LessonViewOptions): LessonView {
   const draw = () => {
     clear()
     const { step, position } = session
-    if (entered) onCue?.(cuesAt(steps, position))
+    if (entered) {
+      onCue?.(cuesAt(steps, position))
+      onBoard?.(boardCard(step))
+    }
     const listen =
       // A narrated step has its own controls.
       step.type !== 'narrated' && narrator.can(narrationOf(step))
@@ -407,6 +448,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
   const end = () => {
     clear()
     onCue?.([])
+    onBoard?.(null)
     title = el('h2', { tabindex: -1 }, 'Lesson done')
     element.replaceChildren(
       title,
@@ -433,7 +475,10 @@ export function createLessonView(options: LessonViewOptions): LessonView {
     enter() {
       session.begin()
       entered = true
-      if (session.open) onCue?.(cuesAt(steps, session.position))
+      if (session.open) {
+        onCue?.(cuesAt(steps, session.position))
+        onBoard?.(boardCard(session.step))
+      }
       onVisibility() // it may have opened in a tab behind this one
       onProgress?.()
       autoRead()
