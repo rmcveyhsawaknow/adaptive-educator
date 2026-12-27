@@ -1,6 +1,6 @@
 # Browser tests
 
-`npm run e2e` runs every `browser/*.spec.ts` in Chromium, once as a desktop (1280 by 800) and once as a phone (Pixel 7). CI runs it on every pull request. On your own computer, run `npx playwright install chromium` once first.
+`npm run e2e` runs every `browser/*.spec.ts` in Chromium, once as a desktop (1280 by 800) and once as a phone (Pixel 7). CI runs it on every pull request, split over several machines (`browser-part` in `.github/workflows/ci.yml`). The check "Browser tests" passes when every part has passed. On your own computer, run `npx playwright install chromium` once first.
 
 The command starts two servers itself:
 
