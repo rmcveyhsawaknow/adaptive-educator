@@ -43,3 +43,5 @@ Do not put human remains on show, and take care with sacred objects. When people
 - **Lesson**: a `scene` step with the cue `focus` and the id of an exhibit takes the learner there and turns the view toward it.
 
 All three work in flat view and with the keyboard.
+
+When another activity starts in the same room, an open label closes and the learner is back at the entrance.
