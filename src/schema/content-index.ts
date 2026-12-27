@@ -35,6 +35,8 @@ export interface PathwayCard extends Pick<
 
 export interface ContentIndex {
   subjects: Subject[]
+  /** Subjects with a placement check, and the item banks it is made of, from the lowest grades up. */
+  placements: { subject: string; banks: string[] }[]
   /** Subjects that have a file of skills. */
   skills: string[]
   /** Museum wings that the courses use. */

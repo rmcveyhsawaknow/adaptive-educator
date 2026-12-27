@@ -2,6 +2,12 @@
 
 `src/engine/placement.ts` follows section 3 of the [model](model.md#3-placement-21). It has no UI, storage or renderer imports. The assessment runtime shows the items and keeps the session.
 
+## In the app
+
+`src/app/placement.ts` joins the banks of one subject into an `Assessment`, and `src/app/screens/placement.ts` runs it. A bank takes part when its id starts with `placement-`. The content index lists them under `placements`, and `catalogOf` tells the planner which subjects have a check.
+
+What is read aloud: everything, except items that measure decoding or fluency, and in the reading check every item of a skill from grade 3 up. For spelling, and for reading items that say "Look at", only the prompt is read. Someone who listens to a passage has not shown that they can read it, and the result of the reading check decides which answers in other subjects count.
+
 ## Running one
 
 Build an `Assessment` from the item bank of one subject and give it `PLACEMENT_DELIVERY`. Then pass the chooser to the session:
@@ -33,7 +39,7 @@ new AssessmentSession({ assessment, choose, state: saved, record })
 > We have a good idea of your level.
 > You can take this check again at any time.
 
-It is undefined before the first result, and also when no answer of a finished placement could be counted. Then say that the check could not tell, and offer it again read aloud.
+It is undefined before the first result, and also when fewer than four answers of a finished placement could be counted. Then say that the check could not tell, and offer it again read aloud.
 
 It reports the moment of placement. For what the learner knows today, read [mastery](mastery.md).
 

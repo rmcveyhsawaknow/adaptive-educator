@@ -127,9 +127,15 @@ Route: `onboarding`. The learner chooses a shared classroom or a private study s
 
 Route: `placement`. One subject is checked now and a plan follows straight away. The other subjects become short checks in the first week of the plan. Reasoning items for spatial, mechanical and procedural strength use pictures and narration, so reading level does not hold them down.
 
+- `#placement` lists the subjects that have a check, with the next one on top: one that was begun, or else reading first. `#placement=<subject>` runs it. A subject without a check says so and starts at the grade.
+- Skipping is always possible and costs nothing. The plan then starts at the grade and offers the checks one a day.
+- Questions are read aloud by themselves unless the learner turns it off. Items that measure reading are not.
+- Pause is on every question. Kindergarten to grade 2 are offered a break after every five.
+- A question whose picture does not load is replaced and does not count. After three in a row the check stops and can be carried on later.
+- Without a voice on the device, the check asks whether someone is reading to the learner. Those answers count as read aloud.
 - Every item offers a way to say it has not been learned yet, which gives cleaner evidence than a guess.
 - No timer, no running score, and no right or wrong marks during the check.
-- The result leads with what the learner can do and says how sure it is.
+- The result leads with what the learner can do and says how sure it is. The grade it matches is one tap away from grade 6 up, and is not shown to younger learners. The answers cannot be looked over, because the same questions can come again.
 
 ![Placement wireframes by age band](wireframes/05-placement.png)
 
@@ -142,7 +148,7 @@ Route: `plan`. The home of a returning learner. It shows a small number of items
 - Labels from grade 6 up: Core is the baseline, Stretch is harder work in a strength, Try is something new. Grades 3-5 see the reason without the label, and K-2 sees it under the first activity and hears it from the listen button.
 - Finishing the plan is a real end. There are no streaks, points or lost progress.
 - Adults say how long they have. From grade 6 up, any item can be swapped, and the rest of the week is one tap away.
-- Until a subject has a placement assessment, Today offers to make a plan from the grade.
+- Before there is a plan, Today leads to the placement check, or makes a plan from the grade.
 - When the plan changes by itself, it says so and offers to put it back. A baseline item that is put back returns later.
 
 ![Plan wireframes by age band](wireframes/06-plan.png)

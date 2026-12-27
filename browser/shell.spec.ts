@@ -7,7 +7,7 @@ const heading = (page: Page) => page.getByRole('heading', { level: 1 })
 const ADDRESSES = {
   '#home': 'Learn in a way that fits you',
   '#onboarding': 'What grade are you in?',
-  '#placement': 'What do you know?',
+  '#placement': 'Find your start',
   '#plan': 'Today',
   '#course': 'Courses',
   '#strengths': 'Strengths',
