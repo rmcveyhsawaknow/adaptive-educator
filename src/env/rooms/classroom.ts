@@ -10,16 +10,17 @@ interface Age {
   /** Standing height of the classmates in meters. */
   height: number
   desk: number
+  seat: number
   /** Bright cubbies and a rug for young children, plain shelves later. */
   young: boolean
 }
 
 const AGES: Record<GradeBand, Age> = {
-  'k-2': { height: 1.12, desk: 0.6, young: true },
-  '3-5': { height: 1.25, desk: 0.66, young: true },
-  '6-8': { height: 1.45, desk: 0.72, young: false },
-  '9-12': { height: 1.62, desk: SIZE.deskHeight, young: false },
-  adult: { height: SIZE.adult, desk: SIZE.deskHeight, young: false },
+  'k-2': { height: 1.12, desk: 0.6, seat: 0.34, young: true },
+  '3-5': { height: 1.25, desk: 0.66, seat: 0.38, young: true },
+  '6-8': { height: 1.45, desk: 0.72, seat: 0.43, young: false },
+  '9-12': { height: 1.62, desk: SIZE.deskHeight, seat: SIZE.seatHeight, young: false },
+  adult: { height: SIZE.adult, desk: SIZE.deskHeight, seat: SIZE.seatHeight, young: false },
 }
 
 /** Chair positions. The learner has the one at the back, so classmates are seen from behind. */
@@ -35,11 +36,10 @@ const PRESENT: Record<(typeof COMPANY)[number], number> = { full: CLASSMATES.len
 
 const SHELF = { x: -2.95, z: -1.1 }
 
-function buildRoom({ desk, young }: Age): Group {
+function buildRoom({ desk, seat, young }: Age): Group {
   const kit = new Kit()
   shell(kit, COLOR.plaster, COLOR.pine, { side: COLOR.sky })
   kit.box([6.3, 0.9, 0.02], COLOR.sky, { at: [0, 0.57, -2.585] })
-  kit.box([2.9, 1.3, 0.05], COLOR.oak, { at: [0.35, 1.72, -2.56] }) // frame of the board
   kit.box([2.9, 0.04, 0.12], COLOR.oak, { at: [0.35, 1.06, -2.5] })
   window(kit, -2.25, 1.75, 0.95, 1.2, COLOR.daylight)
 
@@ -66,7 +66,7 @@ function buildRoom({ desk, young }: Age): Group {
   const seats = [...CLASSMATES, { ...LEARNER, look: null }]
   for (const [i, { x, z, look }] of seats.entries()) {
     table(kit, [x, 0, z - 0.45], [0.75, desk, 0.5], COLOR.pine, COLOR.iron)
-    if (!look?.wheelchair) chair(kit, x, z + 0.1, i % 2 ? COLOR.teal : COLOR.coral)
+    if (!look?.wheelchair) chair(kit, x, z + 0.1, i % 2 ? COLOR.teal : COLOR.coral, seat)
     if (!look) continue
     kit.box([0.21, 0.012, 0.28], COLOR.paper, {
       at: [x - 0.05, desk + 0.007, z - 0.45],
@@ -124,18 +124,22 @@ export const create: SceneModule['create'] = (_context, { gradeBand = '3-5' }, w
   const age = AGES[gradeBand]
   const scene = new Scene()
   const things = buildThings(age)
-  const board = new Surface(2.76, 1.16)
-  board.object.position.set(0.35, 1.72, -2.53)
+  // The outline that shows focus needs a solid shape, so the frame carries the flat picture.
+  const board = new Kit().box([2.9, 1.3, 0.05], COLOR.oak).build()
+  board.position.set(0.35, 1.72, -2.56)
+  const wall = new Surface(2.76, 1.16)
+  wall.object.position.z = 0.03
+  board.add(wall.object)
   const page = new Surface(0.29, 0.21)
   page.object.rotation.x = -Math.PI / 2
   page.object.position.y = 0.014
   things.notebook.add(page.object)
   const classmates = CLASSMATES.map(({ x, z, look }) => {
-    const classmate = person({ ...look, height: age.height })
-    classmate.position.set(x, 0, z + 0.06)
+    const classmate = person({ ...look, ...age })
+    classmate.object.position.set(x, 0, z + 0.06)
     return classmate
   })
-  scene.add(buildRoom(age), ...Object.values(things), board.object, ...classmates)
+  scene.add(buildRoom(age), ...Object.values(things), board, ...classmates.map(({ object }) => object))
   lightRoom(scene, 'day', { shadows: true })
 
   return {
@@ -143,18 +147,18 @@ export const create: SceneModule['create'] = (_context, { gradeBand = '3-5' }, w
     camera: new PerspectiveCamera(46, 1, 0.1, 40),
     update({ elapsed, reducedMotion }) {
       const present = PRESENT[world.value('seating', 'company') as (typeof COMPANY)[number]]
-      for (const [i, classmate] of classmates.entries()) {
-        classmate.visible = i < present
+      for (const [i, { object, upper }] of classmates.entries()) {
+        object.visible = i < present
         // They lean over their work a little and back, each at their own slow pace.
         const phase = elapsed / (2.6 + i * 0.4) + i * 1.7
-        classmate.rotation.x = reducedMotion ? 0 : -0.025 + Math.sin(phase) * 0.025
-        classmate.rotation.y = reducedMotion ? 0 : Math.sin(phase * 0.6) * 0.04
+        upper.rotation.x = reducedMotion ? 0 : -0.0175 + Math.sin(phase) * 0.0175
+        upper.rotation.y = reducedMotion ? 0 : Math.sin(phase * 0.6) * 0.04
       }
     },
-    surfaces: { wall: board, desk: page },
+    surfaces: { wall, desk: page },
     interaction: {
       world,
-      objects: { ...things, board: board.object },
+      objects: { ...things, board },
       views: {
         seat: { eye: new Vector3(0.2, 1.7, 2.35), target: new Vector3(0.2, 1.1, -1.6) },
         library: { eye: new Vector3(-1.7, 1.55, 0.45), target: new Vector3(-2.95, 0.8, -1.35) },

@@ -132,6 +132,48 @@ test('holding a key never repeats an action, so lights cannot flicker', async ({
   expect(await page.evaluate(() => window.room.world.value('window', 'time'))).toBe('night')
 })
 
+test('the classroom fits its grade band', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const seen = []
+  for (const band of ['k-2', '3-5', '6-8', '9-12', 'adult']) {
+    await openFixture(page, `room.html?room=classroom&band=${band}`)
+    await page.waitForFunction(() => window.room)
+    seen.push(
+      await page.evaluate(() => {
+        const { stage, environment } = window.room
+        stage.pause()
+        stage.step(0)
+        return {
+          desk: environment.interaction.objects.notebook.position.y,
+          picture: document.querySelector<HTMLCanvasElement>('#stage')!.toDataURL(),
+        }
+      }),
+    )
+  }
+  expect(seen[0].desk).toBeLessThan(seen[4].desk)
+  expect(new Set(seen.map(({ picture }) => picture)).size).toBe(5)
+})
+
+test('the board shows when it is in focus', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openFixture(page, 'room.html?room=classroom&bay=seat')
+  await page.waitForFunction(() => window.room)
+  const changed = await page.evaluate(() => {
+    const { stage, world } = window.room
+    const canvas = document.querySelector<HTMLCanvasElement>('#stage')!
+    const picture = () => {
+      stage.step(0)
+      return canvas.toDataURL()
+    }
+    stage.pause()
+    world.setFocus(null)
+    const plain = picture()
+    world.setFocus('board')
+    return picture() !== plain
+  })
+  expect(changed).toBe(true)
+})
+
 test('classmates can be reduced or turned off, and move only when motion is welcome', async ({ page }) => {
   await openFixture(page, 'room.html?room=classroom&bay=seat')
   await page.waitForFunction(() => window.room)

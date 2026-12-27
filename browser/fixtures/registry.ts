@@ -35,7 +35,11 @@ const guide = new EnvironmentGuide(
   stage,
   { canvas, overlay: element('overlay'), panel: element('panel') },
   () => preference,
-  { 'study-nook': room('study-nook'), classroom: room('classroom'), workshop: room('workshop') },
+  {
+    'study-nook': room('study-nook'),
+    classroom: { ...room('classroom'), followsGradeBand: true },
+    workshop: room('workshop'),
+  },
 )
 
 const registry = { guide, stage, preference, visits, downloads, offline }

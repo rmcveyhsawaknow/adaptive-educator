@@ -31,6 +31,26 @@ test('takes the learner to the room that fits each course', async ({ page }) => 
   expect(result.triangles).toBeGreaterThan(100)
 })
 
+test('a new grade band rebuilds only a room that follows it', async ({ page }) => {
+  const visits = await page.evaluate(async () => {
+    const { guide, preference, visits } = window.registry
+    const book = (gradeBand: 'k-2' | 'adult') => ({
+      course: { environment: { kind: 'book' as const }, gradeBand },
+    })
+    await guide.enter(book('k-2'))
+    await guide.enter(book('adult')) // the learner's choices in the nook stay as they are
+    preference.space = 'shared'
+    await guide.enter(book('k-2'))
+    await guide.enter(book('adult'))
+    return visits.map(({ room, request }) => [room, request.gradeBand])
+  })
+  expect(visits).toEqual([
+    ['study-nook', 'k-2'],
+    ['classroom', 'k-2'],
+    ['classroom', 'adult'],
+  ])
+})
+
 test('prepares the next room without leaving this one', async ({ page }) => {
   const result = await page.evaluate(async () => {
     const { guide, visits, downloads } = window.registry

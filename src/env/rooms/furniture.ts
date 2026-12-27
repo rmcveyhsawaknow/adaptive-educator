@@ -1,5 +1,5 @@
 // Furniture shared by the rooms, built from the kit. Taken from the art direction's reference scenes.
-import { ConeGeometry, type Group } from 'three'
+import { ConeGeometry, type Group, type Object3D } from 'three'
 import { COLOR, HAIR, Kit, SIZE, SKIN, type Vec3 } from '../look'
 
 /** Floor, back wall and left wall. The other two sides stay open for the camera. */
@@ -59,16 +59,19 @@ export function books(kit: Kit, x: number, y: number, z: number, count: number, 
   }
 }
 
-export function chair(kit: Kit, x: number, z: number, color: number) {
-  kit.box([0.4, 0.04, 0.38], color, { at: [x, SIZE.seatHeight - 0.02, z] })
-  kit.box([0.38, 0.24, 0.035], color, { at: [x, 0.74, z + 0.2], turn: [0.1, 0, 0] })
+export function chair(kit: Kit, x: number, z: number, color: number, seat = SIZE.seatHeight as number) {
+  kit.box([0.4, 0.04, 0.38], color, { at: [x, seat - 0.02, z] })
+  kit.box([0.38, 0.24, 0.035], color, { at: [x, seat + 0.29, z + 0.2], turn: [0.1, 0, 0] })
   for (const sx of [-1, 1]) {
-    kit.box([0.03, 0.44, 0.03], COLOR.iron, { at: [x + sx * 0.17, 0.22, z - 0.15] })
-    kit.box([0.03, 0.8, 0.03], COLOR.iron, { at: [x + sx * 0.17, 0.4, z + 0.18] })
+    kit.box([0.03, seat - 0.01, 0.03], COLOR.iron, { at: [x + sx * 0.17, (seat - 0.01) / 2, z - 0.15] })
+    kit.box([0.03, seat + 0.35, 0.03], COLOR.iron, { at: [x + sx * 0.17, (seat + 0.35) / 2, z + 0.18] })
   }
 }
 
-/** A simulated classmate. Simple shapes, two dots for eyes, and never a likeness of a real person. */
+/**
+ * A simulated classmate, seated with both hands on a desk. Simple shapes, two dots for eyes, and never a
+ * likeness of a real person. `upper` is everything above the seat, so leaning leaves feet and wheels in place.
+ */
 export function person({
   skin = 0,
   hair = 0,
@@ -76,26 +79,55 @@ export function person({
   style = 'short' as 'short' | 'bun' | 'wrap' | 'long',
   height = SIZE.child as number,
   wheelchair = false,
-}): Group {
-  const kit = new Kit()
+  seat = SIZE.seatHeight as number,
+  desk = SIZE.deskHeight as number,
+}): { object: Group; upper: Object3D } {
   const s = height / 1.25
-  const seat = SIZE.seatHeight
-  kit.cylinder([0.115 * s, 0.155 * s], 0.42 * s, shirt, { at: [0, seat + 0.21 * s, 0] })
-  kit.box([0.28 * s, 0.13 * s, 0.4 * s], COLOR.denim, { at: [0, seat + 0.05, -0.16 * s] })
+  const lower = new Kit()
+  lower.box([0.28 * s, 0.13 * s, 0.4 * s], COLOR.denim, { at: [0, seat + 0.05, -0.16 * s] })
   for (const side of [-1, 1]) {
-    kit.box([0.11 * s, seat, 0.12 * s], COLOR.denim, { at: [side * 0.08 * s, seat / 2, -0.32 * s] })
-    kit.box([0.12 * s, 0.07, 0.2 * s], COLOR.rubber, { at: [side * 0.08 * s, 0.035, -0.37 * s] })
+    lower.box([0.11 * s, seat, 0.12 * s], COLOR.denim, { at: [side * 0.08 * s, seat / 2, -0.32 * s] })
+    lower.box([0.12 * s, 0.07, 0.2 * s], COLOR.rubber, { at: [side * 0.08 * s, 0.035, -0.37 * s] })
+  }
+  if (wheelchair) {
+    for (const side of [-1, 1]) {
+      lower.ring(0.29, 0.018, COLOR.rubber, { at: [side * 0.27, 0.31, 0.06], turn: [0, Math.PI / 2, 0] })
+      lower.cylinder(
+        0.05,
+        0.03,
+        COLOR.steel,
+        { at: [side * 0.27, 0.31, 0.06], turn: [0, 0, Math.PI / 2] },
+        8,
+      )
+      lower.ring(0.06, 0.018, COLOR.rubber, { at: [side * 0.2, 0.08, -0.36], turn: [0, Math.PI / 2, 0] })
+      lower.box([0.03, 0.03, 0.42], COLOR.iron, { at: [side * 0.22, seat - 0.03, -0.08] })
+    }
+    lower.box([0.42, 0.04, 0.4], COLOR.iron, { at: [0, seat - 0.02, 0] })
+    lower.box([0.42, 0.4, 0.035], COLOR.iron, { at: [0, seat + 0.23, 0.2] })
+  }
+
+  // From here on, heights are measured from the seat.
+  const kit = new Kit()
+  kit.cylinder([0.115 * s, 0.155 * s], 0.42 * s, shirt, { at: [0, 0.21 * s, 0] })
+  const shoulder = { y: 0.36 * s, z: -0.03 * s }
+  const hand = { y: desk - seat + 0.055 * s, z: -0.35 }
+  const reach = { y: hand.y - shoulder.y, z: hand.z - shoulder.z }
+  for (const side of [-1, 1]) {
+    const x = side * 0.16 * s
     kit.cylinder(
       0.042 * s,
-      0.3 * s,
+      Math.hypot(reach.y, reach.z),
       shirt,
-      { at: [side * 0.17 * s, seat + 0.27 * s, -0.1 * s], turn: [0.95, 0, side * 0.12] },
+      {
+        at: [x, shoulder.y + reach.y / 2, shoulder.z + reach.z / 2],
+        turn: [Math.atan2(reach.z, reach.y), 0, 0],
+      },
       8,
     )
-    kit.ball(0.05 * s, SKIN[skin], { at: [side * 0.16 * s, seat + 0.19 * s, -0.25 * s] })
+    kit.ball(0.05 * s, SKIN[skin], { at: [x, hand.y, hand.z] })
   }
-  const y = seat + 0.56 * s
-  kit.cylinder(0.05 * s, 0.1 * s, SKIN[skin], { at: [0, seat + 0.44 * s, 0] }, 8)
+  const y = 0.56 * s
+  kit.cylinder(0.05 * s, 0.1 * s, SKIN[skin], { at: [0, 0.44 * s, 0] }, 8)
   kit.ball(0.145 * s, SKIN[skin], { at: [0, y, 0] }, 2)
   for (const side of [-1, 1])
     kit.ball(0.016 * s, COLOR.rubber, { at: [side * 0.052 * s, y + 0.01, -0.138 * s] })
@@ -115,15 +147,7 @@ export function person({
   if (style === 'long') kit.box([0.26 * s, 0.26 * s, 0.09 * s], cap, { at: [0, y - 0.09 * s, 0.1 * s] })
   if (style === 'wrap')
     kit.cylinder([0.13 * s, 0.17 * s], 0.13 * s, cap, { at: [0, y - 0.14 * s, 0.03 * s] })
-  if (wheelchair) {
-    for (const side of [-1, 1]) {
-      kit.ring(0.29, 0.018, COLOR.rubber, { at: [side * 0.27, 0.31, 0.06], turn: [0, Math.PI / 2, 0] })
-      kit.cylinder(0.05, 0.03, COLOR.steel, { at: [side * 0.27, 0.31, 0.06], turn: [0, 0, Math.PI / 2] }, 8)
-      kit.ring(0.06, 0.018, COLOR.rubber, { at: [side * 0.2, 0.08, -0.36], turn: [0, Math.PI / 2, 0] })
-      kit.box([0.03, 0.03, 0.42], COLOR.iron, { at: [side * 0.22, 0.42, -0.08] })
-    }
-    kit.box([0.42, 0.04, 0.4], COLOR.iron, { at: [0, SIZE.seatHeight - 0.02, 0] })
-    kit.box([0.42, 0.4, 0.035], COLOR.iron, { at: [0, 0.68, 0.2] })
-  }
-  return kit.build()
+  const upper = kit.build()
+  upper.position.y = seat
+  return { object: lower.build().add(upper), upper }
 }

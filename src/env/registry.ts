@@ -43,6 +43,8 @@ export interface SceneModule {
 export interface Room {
   world(): Promise<WorldModule>
   scene(): Promise<SceneModule>
+  /** Looks different for each grade band, so it is built again when the band changes. */
+  followsGradeBand?: boolean
 }
 
 export type Rooms = Partial<Record<EnvironmentId, Room>> & Record<'study-nook', Room>
@@ -52,6 +54,7 @@ export const ROOMS: Rooms = {
   classroom: {
     world: () => import('./rooms/classroom.world'),
     scene: () => import('./rooms/classroom'),
+    followsGradeBand: true,
   },
   'study-nook': {
     world: () => import('./rooms/study-nook.world'),
@@ -118,7 +121,12 @@ export class EnvironmentGuide {
   enter(setting: Setting): Promise<boolean> {
     const { environment, ...request } = placeFor(setting, this.#preference())
     const { id, room } = roomFor(environment, this.#rooms)
-    const to = JSON.stringify([id, request.variant, request.bay, request.gradeBand])
+    const to = JSON.stringify([
+      id,
+      request.variant,
+      request.bay,
+      room.followsGradeBand && request.gradeBand,
+    ])
     if (this.#moving?.to === to) return this.#moving.entered
     if (this.#here === to) {
       this.#stage.cancelLoading()
