@@ -1,18 +1,22 @@
 // Test page for the environment registry. The real study nook, with stand-ins for a classroom and a workshop.
 import type { LearnerSpacePreference } from '../../src/engine/environment'
-import { Stage } from '../../src/env/core/stage'
+import { PlaceView } from '../../src/env/place-view'
 import { EnvironmentGuide, ROOMS, type Room, type RoomRequest } from '../../src/env/registry'
 
 const visits: { room: string; request: RoomRequest }[] = []
 const downloads: string[] = []
-/** Rooms whose next download fails. */
+/** Rooms whose next download of the scene, or of the world, fails. */
 const offline = new Set<string>()
+const noWorld = new Set<string>()
 
 /** The study nook under another name, recording each visit. */
 function room(name: string): Room {
   const nook = ROOMS['study-nook']
   return {
-    world: nook.world,
+    async world() {
+      if (noWorld.delete(name)) throw new Error('offline')
+      return nook.world()
+    },
     async scene() {
       downloads.push(name)
       if (offline.delete(name)) throw new Error('offline')
@@ -30,15 +34,19 @@ function room(name: string): Room {
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const preference: LearnerSpacePreference = { space: 'private' }
 const canvas = element<HTMLCanvasElement>('stage')
-const stage = new Stage(canvas)
-const guide = new EnvironmentGuide(
-  stage,
-  { canvas, overlay: element('overlay'), panel: element('panel') },
-  () => preference,
-  { 'study-nook': room('study-nook'), classroom: room('classroom'), workshop: room('workshop') },
-)
+const view = new PlaceView({
+  view: element('view'),
+  canvas,
+  overlay: element('overlay'),
+  panel: element('panel'),
+})
+const guide = new EnvironmentGuide(view, () => preference, {
+  'study-nook': room('study-nook'),
+  classroom: room('classroom'),
+  workshop: room('workshop'),
+})
 
-const registry = { guide, stage, preference, visits, downloads, offline }
+const registry = { guide, view, canvas, preference, visits, downloads, offline, noWorld }
 declare global {
   interface Window {
     registry: typeof registry

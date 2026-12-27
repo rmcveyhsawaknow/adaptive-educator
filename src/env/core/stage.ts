@@ -232,6 +232,12 @@ export class Stage {
     this.#loading = null
   }
 
+  /** Leaves the current place, stops any loading and frees both, for example when the 2D mode takes over. */
+  clear(): void {
+    this.cancelLoading()
+    this.#leave()
+  }
+
   /** Stops drawing, for example while a 2D screen covers the canvas. */
   pause(): void {
     this.#pausedByApp = true

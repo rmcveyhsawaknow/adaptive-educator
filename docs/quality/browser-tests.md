@@ -25,4 +25,4 @@ Every new scene needs a test that it draws, and a test that its content is reach
 
 `@playwright/test` is pinned to 1.63.0 because hosted agent sessions have the matching browser installed and cannot download another. Check that before raising it.
 
-Tests use software WebGL. They show that a scene works, not how fast it is. Performance budgets are issue #67.
+Tests use software WebGL. They show that a scene works, not how fast it is. See [performance budgets](performance.md).
