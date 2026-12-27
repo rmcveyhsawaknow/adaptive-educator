@@ -13,6 +13,8 @@ export interface Basics {
   /** Skills of the baseline that are secure, out of all that are needed up to the learner's grade. */
   secure: number
   needed: number
+  /** Of the secure ones, those that rest only on the grade chosen at setup. No answer or check backs them. */
+  assumed: number
   /** False until the learner has done something in this subject. Until then nothing is really known. */
   checked: boolean
 }
@@ -28,9 +30,18 @@ export function basicsBySubject(
   const bySubject = new Map<string, Basics>()
   for (const { id } of planner.required(records)) {
     const subject = subjectOf(id)
-    const basics = bySubject.get(subject) ?? { subject, secure: 0, needed: 0, checked: known.has(subject) }
+    const basics = bySubject.get(subject) ?? {
+      subject,
+      secure: 0,
+      needed: 0,
+      assumed: 0,
+      checked: known.has(subject),
+    }
     basics.needed++
-    if (mastery.isSecure(id, time)) basics.secure++
+    if (mastery.isSecure(id, time)) {
+      basics.secure++
+      if (!mastery.get(id).attempts && !records.placement?.results[subject]) basics.assumed++
+    }
     bySubject.set(subject, basics)
   }
   return [...bySubject.values()]
