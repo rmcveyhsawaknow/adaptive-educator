@@ -250,10 +250,7 @@ test('changing quality changes the drawing buffer and keeps drawing', async ({ p
 
 test('holds 30 frames per second on a phone with a slowed processor', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'The budget is for phones')
-  test.skip(
-    !!process.env.CI,
-    'Shared CI machines are too uneven to time. Performance budgets are issue #67',
-  )
+  test.skip(!!process.env.CI, 'Shared CI machines are too uneven to time. See docs/quality/performance.md')
   const session = await page.context().newCDPSession(page)
   await session.send('Emulation.setCPUThrottlingRate', { rate: 4 })
   const { medianMs, tier } = await page.evaluate(async () => {
