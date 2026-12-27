@@ -10,6 +10,9 @@ npm run dev      # local server
 npm run check    # type check
 npm test         # unit tests (Vitest, tests/**/*.test.ts)
 npm run content:check   # validate content/ (docs/content/schema.md)
+npm run content:new     # start a course from templates (docs/content/authoring.md)
+npm run content:lint    # compare courses with the authoring guide
+npm run content:coverage # skills that have no course yet
 npm run content:schema  # rewrite the JSON Schema files after a schema change
 npm run e2e      # browser tests (Playwright, browser/*.spec.ts), see docs/quality/browser-tests.md
 npm run build    # type check and production build into dist/

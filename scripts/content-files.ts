@@ -1,7 +1,7 @@
 // Puts the content folder into the app. A build gets published courses only. The development server also
 // shows drafts, so authors can see their work.
 import { readdirSync, readFileSync } from 'node:fs'
-import { join, relative, sep } from 'node:path'
+import { join, relative, resolve, sep } from 'node:path'
 import type { Plugin } from 'vite'
 import type { Pathway } from '../src/schema/content.ts'
 import type { ContentIndex, CourseCard } from '../src/schema/content-index.ts'
@@ -142,6 +142,11 @@ export function contentFiles(root = 'content', drafts = !!process.env.DRAFTS): P
     },
     // The development server already serves the folder itself, so only the index is missing.
     configureServer(server) {
+      // Saved content shows up in the open page at once, which keeps its place in the address.
+      const reload = (file: string) => {
+        if (!relative(resolve(root), file).startsWith('..')) server.ws.send({ type: 'full-reload' })
+      }
+      server.watcher.on('change', reload).on('add', reload).on('unlink', reload)
       server.middlewares.use((request, response, next) => {
         if (request.url?.split('?')[0] !== '/content/index.json') return next()
         try {
