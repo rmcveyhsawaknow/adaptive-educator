@@ -1,5 +1,5 @@
 // Everything the app remembers about its learners. It never leaves the device (docs/privacy.md, P2).
-import { summarize, type EventSummary, type LearningEvent } from '../../engine/events.ts'
+import { summarize, type EventPlace, type EventSummary, type LearningEvent } from '../../engine/events.ts'
 import type { EngineChanges, EngineRecords, Learn, MasteryRecord } from '../../engine/records.ts'
 import {
   openIndexedDatabase,
@@ -11,11 +11,13 @@ import {
   type Transaction,
 } from './database.ts'
 import {
+  bookmarkSchema,
   engineRecordsSchema,
   eventSchema,
   masterySchema,
   preferencesSchema,
   profileSchema,
+  type Bookmark,
   type Learner,
   type Preferences,
   type Profile,
@@ -44,7 +46,14 @@ export const defaultPreferences: Preferences = {
   room: {},
 }
 
-const ownedTables: readonly OwnedTable[] = ['preferences', 'mastery', 'records', 'events', 'summaries']
+const ownedTables: readonly OwnedTable[] = [
+  'preferences',
+  'mastery',
+  'records',
+  'events',
+  'summaries',
+  'bookmarks',
+]
 const everyTable = ['profiles', 'settings', ...ownedTables] as const
 
 /** crypto.randomUUID is missing on plain http, such as a school server. */
@@ -244,6 +253,36 @@ export class LearnerStore {
     )
   }
 
+  // --- Where the learner stopped ---
+
+  /** Every activity the learner has open, the most recent first. */
+  async bookmarks(profile: string): Promise<Bookmark[]> {
+    return this.#database.run(['bookmarks'], 'readonly', (transaction) =>
+      readBookmarks(transaction, profile),
+    )
+  }
+
+  /**
+   * Saves where the learner stopped. With `onlyIfOpen` it changes a bookmark but never makes one, so a tab that
+   * was left open cannot bring back an activity that was finished in another tab.
+   */
+  async setBookmark(profile: string, bookmark: Bookmark, { onlyIfOpen = false } = {}): Promise<void> {
+    const checked = bookmarkSchema.parse(bookmark)
+    await this.#database.run(['profiles', 'bookmarks'], 'readwrite', async (transaction) => {
+      await requireProfile(transaction, profile)
+      const key = bookmarkKey(checked)
+      if (onlyIfOpen && !(await transaction.owned('bookmarks', profile)).some((row) => row.key === key))
+        return
+      await transaction.put('bookmarks', { ...checked, profile, key })
+    })
+  }
+
+  async removeBookmark(profile: string, place: EventPlace): Promise<void> {
+    await this.#database.run(['bookmarks'], 'readwrite', (transaction) =>
+      transaction.removeBookmark(profile, bookmarkKey(place)),
+    )
+  }
+
   // --- Progress files ---
 
   /** Everything about these learners, or about all of them, ready to save as one JSON file. */
@@ -254,14 +293,15 @@ export class LearnerStore {
         : await sortedProfiles(transaction)
       return Promise.all(
         profiles.map(async (profile): Promise<Learner> => {
-          const [preferences, mastery, records, events, summaries] = await Promise.all([
+          const [preferences, mastery, records, events, summaries, bookmarks] = await Promise.all([
             readPreferences(transaction, profile.id),
             readMastery(transaction, profile.id),
             readRecords(transaction, profile.id),
             readEvents(transaction, profile.id),
             readSummaries(transaction, profile.id),
+            readBookmarks(transaction, profile.id),
           ])
-          return { profile, preferences, mastery, records, events, summaries }
+          return { profile, preferences, mastery, records, events, summaries, bookmarks }
         }),
       )
     })
@@ -287,6 +327,11 @@ export class LearnerStore {
         )
         await Promise.all(
           learner.summaries.map((row) => transaction.put('summaries', { ...row, profile: profile.id })),
+        )
+        await Promise.all(
+          learner.bookmarks.map((row) =>
+            transaction.put('bookmarks', { ...row, profile: profile.id, key: bookmarkKey(row) }),
+          ),
         )
         await compactEvents(transaction, profile.id)
         imported.push(profile)
@@ -351,6 +396,18 @@ async function readEvents(transaction: Transaction, profile: string): Promise<Le
 async function readSummaries(transaction: Transaction, profile: string): Promise<EventSummary[]> {
   const rows = (await transaction.owned('summaries', profile)).map(withoutOwner)
   return rows.sort((a, b) => a.week - b.week)
+}
+
+const bookmarkKey = ({ course = '', type, activity }: EventPlace) => `${course}/${type}/${activity}`
+
+async function readBookmarks(transaction: Transaction, profile: string): Promise<Bookmark[]> {
+  const rows = await transaction.owned('bookmarks', profile)
+  return rows
+    .map((row) => {
+      const { key: _key, ...bookmark } = withoutOwner(row)
+      return bookmark
+    })
+    .sort((a, b) => b.time - a.time)
 }
 
 async function compactEvents(transaction: Transaction, profile: string): Promise<void> {

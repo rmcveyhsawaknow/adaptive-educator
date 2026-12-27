@@ -130,9 +130,11 @@ export async function startApp(root: HTMLElement): Promise<void> {
     nav.replaceChildren(...(screen.tab ? [mainNav(Object.values(tabs), tabs[screen.tab]?.href ?? '')] : []))
     void scene.show(screen.scene, screen.sceneIsDecoration)
     // After a change of screen, a screen reader starts at the new heading. On the first one the browser does.
-    if (first) return
-    if (screen.focus) screen.focus()
-    else heading.focus()
+    if (!first) {
+      if (screen.focus) screen.focus()
+      else heading.focus()
+    }
+    screen.enter?.()
   }
 
   const open = async () => {
