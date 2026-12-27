@@ -14,7 +14,6 @@ Every third-party file or package shipped with the app is listed here with its l
 
 ## Assets and content
 
-None yet. The placeholder scene is built from code.
-
 | File or folder | Author | License | Source | Changes made |
 | --- | --- | --- | --- | --- |
+| `src/env/places/land.ts` | Natural Earth | Public domain | https://www.naturalearthdata.com/ (1:110m land, version 4.1.0), through the package world-atlas 2.0.2 | Simplified, rounded and turned into an SVG path |
