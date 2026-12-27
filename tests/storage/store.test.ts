@@ -431,6 +431,12 @@ describe('reading a progress file', () => {
   })
 })
 
+it('reads preferences from before the rooms had sound', () => {
+  const { sound, captions, ...older } = defaultPreferences
+  expect(preferencesSchema.parse(older)).toEqual({ ...older, sound: 'off', captions: true })
+  expect([sound, captions]).toEqual(['off', true])
+})
+
 // docs/privacy.md, P3. A new field here needs a check against that rule, and against privacy.html (P12).
 it('has no personal data fields', () => {
   expect(Object.keys(profileSchema.shape)).toEqual([
@@ -447,6 +453,8 @@ it('has no personal data fields', () => {
     'look',
     'narration',
     'flatView',
+    'sound',
+    'captions',
     'reducedMotion',
     'theme',
     'contrast',
