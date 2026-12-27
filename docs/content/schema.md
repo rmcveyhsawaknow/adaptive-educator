@@ -18,6 +18,8 @@ content/
   skills/<subject>.json           the skill graph (docs/adaptive/skill-graph.md)
   banks/<bank>.json               items used outside a course, such as placement
   banks/media/
+  wings/<wing>.json               a wing of the museum, shared by history courses
+  wings/media/
   standards/                      reference lists of standards codes, with their own format (#44)
   courses/<course>/
     course.json                   details, sources, and units that list the activities in order
@@ -31,19 +33,19 @@ The `id` in a file matches its file name, and the id in `course.json` matches th
 
 ## Course
 
-| Field                               | Meaning                                                                                                                                                                                       |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`, `subject`, `title`, `summary` | `subject` is the id of a file in `subjects/`                                                                                                                                                  |
-| `status`                            | `draft` or `published`. Learners only see published courses. Drafts are checked just as strictly                                                                                              |
-| `gradeBand`                         | `k-2`, `3-5`, `6-8`, `9-12` or `adult`                                                                                                                                                        |
-| `environment`                       | `kind` is `book`, `trade`, `science`, `history` or `geography`, and picks the environment. Optional `variant` (a theme, such as a museum wing) and `bay` (a station, such as a welding booth) |
-| `skills`                            | Skill ids the course teaches, such as `math.fractions.unit-fractions`                                                                                                                         |
-| `prerequisites`                     | Optional skill ids the learner should already have                                                                                                                                            |
-| `standards`                         | At least one `{ "framework": "ccss-math", "code": "3.NF.A.1" }`. Codes only, never the text of a standard                                                                                     |
-| `modalities`                        | Any of `read`, `watch`, `listen`, `interact`, `hands-on`                                                                                                                                      |
-| `minutes`                           | Total of all lessons, labs and assessments                                                                                                                                                    |
-| `sources`                           | At least one. See below                                                                                                                                                                       |
-| `units`                             | Each has an ordered list of `activities`, `{ "type": "lesson", "id": "one-part" }`                                                                                                            |
+| Field                               | Meaning                                                                                                                                                                                                                                                                    |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`, `subject`, `title`, `summary` | `subject` is the id of a file in `subjects/`                                                                                                                                                                                                                               |
+| `status`                            | `draft` or `published`. Learners only see published courses. Drafts are checked just as strictly                                                                                                                                                                           |
+| `gradeBand`                         | `k-2`, `3-5`, `6-8`, `9-12` or `adult`                                                                                                                                                                                                                                     |
+| `environment`                       | `kind` is `book`, `trade`, `science`, `history` or `geography`, and picks the environment. Optional `variant` (a theme) and `bay` (a station, such as a welding booth). A `history` course must name its museum wing as `variant`, and a `bay` there is a room of the wing |
+| `skills`                            | Skill ids the course teaches, such as `math.fractions.unit-fractions`                                                                                                                                                                                                      |
+| `prerequisites`                     | Optional skill ids the learner should already have                                                                                                                                                                                                                         |
+| `standards`                         | At least one `{ "framework": "ccss-math", "code": "3.NF.A.1" }`. Codes only, never the text of a standard                                                                                                                                                                  |
+| `modalities`                        | Any of `read`, `watch`, `listen`, `interact`, `hands-on`                                                                                                                                                                                                                   |
+| `minutes`                           | Total of all lessons, labs and assessments                                                                                                                                                                                                                                 |
+| `sources`                           | At least one. See below                                                                                                                                                                                                                                                    |
+| `units`                             | Each has an ordered list of `activities`, `{ "type": "lesson", "id": "one-part" }`                                                                                                                                                                                         |
 
 A **source** has an `id`, `title`, `publisher`, `https` link in `url`, and the date it was `accessed`. `use` is `reference` when facts were checked against it, or `adapted` when its text or media is reused. Adapted material needs a `license` of `public-domain`, `cc0` or `cc-by`, plus a row in `THIRD-PARTY-NOTICES.md`. See the [licensing policy](../licensing.md).
 
@@ -116,8 +118,20 @@ An option can carry `feedback`, shown when the learner picks it.
 
 An **item bank** in `banks/` has an `id`, `title`, `subject`, `gradeBand`, `items` and optional `sources`.
 
+## Museum wing
+
+A wing is the place of a history course. The museum builds its rooms from this file alone, so a new exhibit needs no code. It has an `id`, `title`, `summary`, `sources` as in a course, and 1 to 6 `rooms`.
+
+| Part    | Fields                                                                                                                                                                                                        |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| room    | `id`, `title`, 1 to 8 `exhibits`. Optional `panel`, the text on the wall in Markdown, and `timeline`, a list of `{ "year": -1750, "label": "..." }` with the earliest first and years BCE as negative numbers |
+| exhibit | `id`, `name`, `about` (what a visitor sees, in plain text), `story` (Markdown), `form` (a built-in 3D shape such as `jar`), and at least one of the wing's `sources`. Optional `image`, `date` and `origin`   |
+
+Rooms and exhibits share one set of ids, because lessons and labs refer to both. A wing goes out with the app when a published course names it. Images are files in `wings/media/`.
+
 ## Rules across files
 
+- A history course names a wing that exists, and every `bay` in it is a room of that wing.
 - Every course has at least one lab and one assessment.
 - Every activity in `course.json` has a file, and every file is used exactly once.
 - Every course skill is taught by a lesson or lab and covered by an assessment item. Items may also use the course prerequisites.

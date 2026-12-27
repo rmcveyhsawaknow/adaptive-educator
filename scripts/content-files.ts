@@ -34,13 +34,29 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
       )
       return { id, status, subject, title, summary, gradeBand, environment, skills, minutes, activities }
     })
-  return { subjects: [...library.subjects.values()], skills: [...library.skills.keys()], courses }
+  const wings = new Set<string>()
+  for (const { id } of courses) {
+    const { course, lessons, labs, assessments } = library.courses.get(id)!
+    if (course.environment.kind !== 'history') continue
+    const parts = [...lessons.values(), ...labs.values(), ...assessments.values()]
+    for (const place of [course.environment, ...parts.map((part) => part.place)])
+      if (place?.variant) wings.add(place.variant)
+  }
+  return {
+    subjects: [...library.subjects.values()],
+    skills: [...library.skills.keys()],
+    wings: [...wings].sort(),
+    courses,
+  }
 }
 
 /** Whether the app needs this file at run time. */
 export function isShipped(file: string, index: ContentIndex): boolean {
   const [top, course] = file.split('/')
   if (top === 'courses') return index.courses.some(({ id }) => id === course)
+  // Wings share one folder of pictures.
+  if (top === 'wings')
+    return course === 'media' ? index.wings.length > 0 : index.wings.includes(course.replace('.json', ''))
   return top === 'subjects' || top === 'skills' || top === 'banks'
 }
 

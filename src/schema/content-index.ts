@@ -12,5 +12,7 @@ export interface ContentIndex {
   subjects: Subject[]
   /** Subjects that have a file of skills. */
   skills: string[]
+  /** Museum wings that the courses use. */
+  wings: string[]
   courses: CourseCard[]
 }

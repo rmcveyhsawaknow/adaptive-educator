@@ -3,6 +3,7 @@ import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync }
 import { tmpdir } from 'node:os'
 import { join, relative, sep } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { buildIndex, isShipped } from '../../scripts/content-files'
 import type { CourseKind } from '../../src/engine/environment'
 import { itemSchema, lessonStepSchema, type Course } from '../../src/schema/content'
 import { contentJsonSchemas } from '../../src/schema/json-schema'
@@ -315,6 +316,103 @@ describe('rules across files', () => {
     expect(problems(files)).toEqual([
       'banks/math-3-5.json items[5].image.src: There is no banks/media/four-parts.svg',
     ])
+  })
+})
+
+describe('museum wings', () => {
+  const wingFile = 'wings/rivers.json'
+  const source = {
+    id: 'museum',
+    title: 'Collection',
+    publisher: 'A museum',
+    url: 'https://example.org/jar',
+    accessed: '2026-12-27',
+    use: 'reference',
+  }
+  const exhibit = {
+    id: 'grain-jar',
+    name: 'Grain jar',
+    about: 'A tall clay jar with two handles.',
+    story: 'Families kept **barley** in jars like this one.',
+    form: 'jar',
+    sources: ['museum'],
+  }
+  const room = {
+    id: 'farming',
+    title: 'Farming',
+    timeline: [
+      { year: -3000, label: 'Canals' },
+      { year: 1950, label: 'Dig' },
+    ],
+    exhibits: [exhibit],
+  }
+  const wing = { id: 'rivers', title: 'Rivers', summary: 'Early cities.', sources: [source], rooms: [room] }
+
+  /** The sample course moved to the museum. */
+  function museum(edit: Edit = () => {}, environment: object = { variant: 'rivers', bay: 'farming' }) {
+    const files = sample()
+    const course = JSON.parse(files.get(courseFile)!)
+    course.environment = { kind: 'history', ...environment }
+    files.set(courseFile, JSON.stringify(course))
+    for (const file of [lessonFile, labFile, assessmentFile]) {
+      const document = JSON.parse(files.get(file)!)
+      delete document.place
+      files.set(file, JSON.stringify(document))
+    }
+    const document = structuredClone(wing)
+    edit(document)
+    return files.set(wingFile, JSON.stringify(document))
+  }
+
+  it('loads a wing that a course names', () => {
+    const { library, problems } = validateContent(museum())
+    expect(problems).toEqual([])
+    expect(library.wings.get('rivers')?.rooms[0].exhibits[0].form).toBe('jar')
+  })
+
+  it.each<[string, Edit, string]>([
+    ['an exhibit with the id of a room', (w) => (w.rooms[0].exhibits[0].id = 'farming'), 'same id'],
+    ['an exhibit without a source', (w) => (w.rooms[0].exhibits[0].sources = []), 'sources'],
+    ['an unknown source', (w) => (w.rooms[0].exhibits[0].sources = ['book']), 'not listed in the sources'],
+    ['a timeline out of order', (w) => w.rooms[0].timeline.reverse(), 'earliest year first'],
+    ['a year 0', (w) => (w.rooms[0].timeline[0].year = 0), 'no year 0'],
+    ['HTML in a description', (w) => (w.rooms[0].exhibits[0].about = '<b>Jar</b>'), 'HTML'],
+    [
+      'a missing picture',
+      (w) => (w.rooms[0].exhibits[0].image = { src: 'media/jar.webp', alt: 'A jar' }),
+      'There is no wings/media/jar.webp',
+    ],
+  ])('refuses %s', (_, edit, expected) => {
+    const found = problems(museum(edit))
+    expect(found).toHaveLength(1)
+    expect(found[0]).toContain(expected)
+  })
+
+  it('refuses a place that is not in the museum', () => {
+    expect(problems(museum(undefined, {}))).toEqual([
+      `${courseFile} environment.variant: A history course names its museum wing`,
+    ])
+    expect(problems(museum(undefined, { variant: 'castles' }))).toEqual([
+      `${courseFile} environment.variant: There is no wings/castles.json`,
+    ])
+    const files = museum()
+    const lesson = JSON.parse(files.get(lessonFile)!)
+    files.set(lessonFile, JSON.stringify({ ...lesson, place: { bay: 'trade' } }))
+    expect(problems(files)).toEqual([
+      `${lessonFile} place.bay: There is no room "trade" in wings/rivers.json`,
+    ])
+  })
+
+  it('goes out with the app only when a course that goes out names it', () => {
+    const { library } = validateContent(museum())
+    const drafts = buildIndex(library, true)
+    expect(drafts.wings).toEqual(['rivers'])
+    expect(isShipped(wingFile, drafts)).toBe(true)
+    expect(isShipped('wings/castles.json', drafts)).toBe(false)
+    expect(isShipped('wings/media/jar.webp', drafts)).toBe(true)
+    const published = buildIndex(library, false)
+    expect(isShipped(wingFile, published)).toBe(false)
+    expect(isShipped('wings/media/jar.webp', published)).toBe(false)
   })
 })
 
