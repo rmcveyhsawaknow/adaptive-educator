@@ -22,7 +22,7 @@ ftr/<issue>-<slug>  →  develop  →  main  →  GitHub Pages
 ## Pull requests
 
 - Target `develop`, and name the issue with `Closes #<issue>`. A workflow closes the issue when the pull request merges, because GitHub only does that by itself for the default branch.
-- Run `npm run check`, `npm test` and `npm run build` before asking for review. CI runs the same.
+- Run `npm run check`, `npm run content:check`, `npm test` and `npm run build` before asking for review. CI runs the same.
 - One issue per pull request.
 
 ## Licenses
