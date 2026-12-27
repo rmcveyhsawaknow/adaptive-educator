@@ -5,12 +5,14 @@ import sample from '../../content/courses/sample-fractions/labs/fraction-strips.
 import type { NewEvent } from '../../src/app/storage/event-log'
 import type { World } from '../../src/env/interaction/world'
 import { ProcedureSession, type Guidance, type Procedure, type Step } from '../../src/env/procedure/session'
-import { inches, TABLETOP } from '../../src/env/equipment/tabletop'
+import { inches } from '../../src/env/equipment/inches'
+import { TABLETOP } from '../../src/env/equipment/tabletop'
 import { isSized, TABLETOP_MODELS } from '../../src/env/equipment/tabletop-models'
 import { placeFor, roomFor, ROOMS } from '../../src/env/registry'
 import { createWorld as nook } from '../../src/env/rooms/study-nook.world'
 import { createWorld as science } from '../../src/env/rooms/science-lab.world'
 import { createWorld as workshop } from '../../src/env/rooms/workshop.world'
+import { follow } from './follow'
 import type { Lab, LabAction } from '../../src/schema/content'
 
 const SAMPLE = sample as unknown as Lab
@@ -181,33 +183,22 @@ describe('a lab from a content file', () => {
     }
   })
 
-  it('can finish every lab of the circuits course by following its steps', async () => {
-    const labs = LABS.filter(({ file }) => file.includes('electric-circuits'))
-    expect(labs.length).toBeGreaterThan(0)
-    for (const { file, lab, room, request } of labs) {
+  /** Without sizes, what these compare can never be right. They are played here once their file has them. */
+  const NEED_SIZES = ['make-a-border', 'match-the-strips', 'sort-the-boards']
+  const isWaiting = ({ id, materials }: Lab) =>
+    NEED_SIZES.includes(id) && !materials.some(({ values }) => values)
+  // The sample lab puts several pieces in one place, and has its own test above.
+  const PLAYED = LABS.filter(({ lab }) => lab.id !== SAMPLE.id && !isWaiting(lab))
+
+  it.each(PLAYED)(
+    'is finished by a learner who follows the steps: $lab.id',
+    async ({ lab, room, request }) => {
       const world = (await room.room.world()).createWorld(request)
       const { session } = start(lab, world)
-      for (const step of lab.stages.flatMap(({ steps }) => steps)) {
-        const { action, target, to, with: tool, check } = step
-        if (action === 'connect') world.perform(`pick-up:${target}`)
-        if (tool && world.held !== tool) {
-          if (world.held) world.perform(`put-back:${world.held}`)
-          world.perform(`pick-up:${tool}`)
-        }
-        const value = check.type === 'equals' ? check.value : undefined
-        if (action === 'set' && typeof value === 'number' && check.type === 'equals')
-          world.set(target, check.property, value)
-        else {
-          const does = world
-            .actionsFor(to ?? target)
-            .find(({ deed }) => deed.action === action && (action !== 'set' || deed.value === value))
-          expect(does, `${file}, ${step.id}`).toBeDefined()
-          world.perform(does!.id)
-        }
-      }
-      expect(session.result, file).toMatchObject({ accuracy: 1, safety: 1, passed: true })
-    }
-  })
+      follow(world, lab.stages)
+      expect(session.result).toMatchObject({ accuracy: 1, safety: 1, passed: true })
+    },
+  )
 
   it('gives each piece of a material an id of its own', () => {
     const material = (id: string, quantity?: number) => ({
