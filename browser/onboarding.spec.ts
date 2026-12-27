@@ -72,7 +72,7 @@ test('a second grader finishes without typing, and the choices are saved', async
   await expect(page.getByText('The kids in class are pretend. No one can see you.')).toBeVisible()
   await pick(page, 'With a class')
   await next(page)
-  await expect(heading(page)).toHaveText('What do you know?')
+  await expect(heading(page)).toHaveText('Find your start')
   await expect(page.locator('html')).toHaveAttribute('data-band', 'k-2')
   expect(await saved(page)).toMatchObject({
     all: 1,
@@ -100,7 +100,7 @@ test('an adult adds goals and experience, and starts at grade 8', async ({ page 
   await pick(page, 'Repairs')
   await next(page)
   await next(page) // no space chosen
-  await expect(heading(page)).toHaveText('What do you know?')
+  await expect(heading(page)).toHaveText('Find your start')
   const { profile, preferences, records } = await saved(page)
   expect(profile).toMatchObject({
     nickname: 'Welder',
@@ -130,7 +130,7 @@ for (const [choice, room, other] of [
     await expect(heading(page)).toHaveText('Where do you want to learn?')
     await page.getByLabel(choice!).check({ force: true })
     await next(page)
-    await expect(heading(page)).toHaveText('What do you know?')
+    await expect(heading(page)).toHaveText('Find your start')
     rooms.length = 0
     await page.goto(`${DEV_URL}/#course=sample-fractions&lesson=one-part`)
     await expect(page.locator('.scene-layout')).toHaveAttribute('data-scene', 'ready')
@@ -159,7 +159,7 @@ test('a nickname that is in use gets a free one to press', async ({ page }) => {
       await expect(heading(page)).toHaveText(title)
       await next(page)
     }
-    await expect(heading(page)).toHaveText('What do you know?')
+    await expect(heading(page)).toHaveText('Find your start')
     expect((await saved(page)).profile.nickname).toBe(name)
   }
   expect((await saved(page)).all).toBe(2)
@@ -204,7 +204,7 @@ test('a failed save keeps the answers, and trying again makes one learner', asyn
   await next(page)
   await expect(page.getByRole('alert')).toContainText('We could not save this.')
   await next(page)
-  await expect(heading(page)).toHaveText('What do you know?')
+  await expect(heading(page)).toHaveText('Find your start')
   expect(await saved(page)).toMatchObject({ all: 1, profile: { nickname: 'Fox' } })
 })
 
@@ -258,7 +258,7 @@ for (const [grade, speed] of [
     }
     for (;;) {
       const title = await heading(page).textContent()
-      if (title === 'What do you know?') break
+      if (title === 'Find your start') break
       // The grade question shows numbers that are scanned, not read one by one.
       const text = (await page.locator('.screen').innerText()).split(/\s+/)
       words += text.filter((word) => /[a-z]{2}|^[aI]$/i.test(word)).length
@@ -285,7 +285,7 @@ test('every step passes the accessibility checks and fits a small phone', async 
     await pick(page, grade)
     for (;;) {
       const title = await heading(page).textContent()
-      if (title === 'What do you know?') break
+      if (title === 'Find your start') break
       const { violations } = await new AxeBuilder({ page }).analyze()
       expect
         .soft(

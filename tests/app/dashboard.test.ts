@@ -149,6 +149,7 @@ it('names subjects as they are read inside a sentence, and marks trades', () => 
       { ...subject, title: 'Math' },
       { ...subject, title: 'English language arts' },
     ],
+    placements: [],
     courses: [{ ...card, id: 'c' }],
     pathways: [],
   } as unknown as Parameters<typeof catalogOf>[0])

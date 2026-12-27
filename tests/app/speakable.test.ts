@@ -25,7 +25,7 @@ it.each([
 
 it('reads choices in the order on screen, not the order of the answer', () => {
   const entries = ['one', 'two', 'three', 'four'].map((text) => ({ id: text, text }))
-  const base = { id: 'sort', skills: [], prompt: 'Sort.', explanation: '', difficulty: 0 }
+  const base = { id: 'sort', skills: ['math.a'], prompt: 'Sort.', explanation: '', difficulty: 0 }
   const order = { ...base, type: 'order' as const, entries }
   const shown = shuffleEntries(entries, 1, 'sort').map(({ text }) => `${text}.`)
   expect(itemWords(order, 1)).toBe(['Sort.', ...shown].join(' '))

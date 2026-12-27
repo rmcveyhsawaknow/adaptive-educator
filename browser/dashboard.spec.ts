@@ -57,7 +57,7 @@ const skill = (id: string, above: number, information = 40) => ({
 const open = (page: Page, hash: string) => page.goto(`${DEV_URL}/${hash}`)
 const makePlan = async (page: Page) => {
   await open(page, '#plan')
-  await page.getByRole('button', { name: /^(Make my plan|Go)$/ }).click()
+  await page.getByRole('button', { name: /^(Make my plan|Skip the questions)$/ }).click()
 }
 const items = (page: Page) => page.locator('.plan-item')
 
@@ -87,8 +87,9 @@ test('before placement, Today offers to make a plan and Strengths says what is m
   for (const { reason, day } of records.plan.items)
     if (day === records.plan.day)
       await expect(items(page).filter({ hasText: reason }).first()).toBeVisible()
+  // A check comes first until there is a result.
   await page.locator('.next-step a').click()
-  await expect(page).toHaveURL(/course=sample-fractions/)
+  await expect(page).toHaveURL(/placement=ela/)
 })
 
 test('what is finished shows as done, and a finished day is an end', async ({ page }) => {

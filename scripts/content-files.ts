@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import type { Plugin } from 'vite'
-import type { Pathway } from '../src/schema/content.ts'
+import { gradeBandSchema, type Pathway } from '../src/schema/content.ts'
 import type { ContentIndex, CourseCard } from '../src/schema/content-index.ts'
 import { validateContent, type ContentLibrary } from '../src/schema/validate.ts'
 
@@ -62,6 +62,7 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
   }
   return {
     subjects: [...library.subjects.values()],
+    placements: placementsOf(library),
     skills: [...library.skills.keys()],
     wings: [...wings].sort(),
     courses,
@@ -78,6 +79,17 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
     ),
   }
 }
+
+const BANDS = Object.values(gradeBandSchema.enum)
+
+/** A bank is part of a placement check when its name starts with "placement-" (docs/content/authoring.md). */
+const placementsOf = ({ subjects, banks }: ContentLibrary): ContentIndex['placements'] =>
+  [...subjects.keys()].flatMap((subject) => {
+    const own = [...banks.values()]
+      .filter((bank) => bank.subject === subject && bank.id.startsWith('placement-'))
+      .sort((a, b) => BANDS.indexOf(a.gradeBand) - BANDS.indexOf(b.gradeBand))
+    return own.length ? [{ subject, banks: own.map(({ id }) => id) }] : []
+  })
 
 /** Whether the app needs this file at run time. */
 export function isShipped(file: string, index: ContentIndex, library: ContentLibrary): boolean {
