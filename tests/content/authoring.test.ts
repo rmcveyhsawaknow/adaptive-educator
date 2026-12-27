@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { TEMPLATE_TEXT } from '../../scripts/advice'
 import { readContentFolder } from '../../scripts/content-files'
 import { validateContent } from '../../src/schema/validate'
 
@@ -41,7 +42,7 @@ describe('authoring templates', () => {
 describe('courses', () => {
   it('have no template text left in them', () => {
     const left = [...content].filter(
-      ([path, text]) => path.startsWith('courses/') && /REPLACE|example\.org|"replace-/.test(text),
+      ([path, text]) => path.startsWith('courses/') && TEMPLATE_TEXT.test(text),
     )
     expect(left.map(([path]) => path)).toEqual([])
   })

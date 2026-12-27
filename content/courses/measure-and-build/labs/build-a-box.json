@@ -1,0 +1,329 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "build-a-box",
+  "minutes": 22,
+  "place": {
+    "bay": "woodworking-bench"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "title": "Build a small box",
+  "summary": "Mark the nail lines, nail four boards together and check that the corner is square.",
+  "skills": [
+    "practical.tools.layout-mark",
+    "practical.measuring.square-level",
+    "practical.tools.fasteners",
+    "practical.safety.protective-gear",
+    "practical.tools.name-tools"
+  ],
+  "difficulty": 0.5,
+  "goal": "Join two sides and two ends into a box of 9 by $6\\frac{1}{4}$ inches with square corners. The holes for the nails are already drilled.",
+  "materials": [
+    {
+      "id": "tape",
+      "name": "Tape measure",
+      "equipment": "tape-measure"
+    },
+    {
+      "id": "square",
+      "name": "Combination square",
+      "equipment": "combination-square"
+    },
+    {
+      "id": "pencil",
+      "name": "Carpenter’s pencil",
+      "equipment": "pencil"
+    },
+    {
+      "id": "side-one",
+      "name": "Side 1",
+      "equipment": "pine-board"
+    },
+    {
+      "id": "side-two",
+      "name": "Side 2",
+      "equipment": "pine-board"
+    },
+    {
+      "id": "end-one",
+      "name": "End 1",
+      "equipment": "pine-board"
+    },
+    {
+      "id": "end-two",
+      "name": "End 2",
+      "equipment": "pine-board"
+    },
+    {
+      "id": "hammer-tool",
+      "name": "Hammer",
+      "equipment": "hammer"
+    },
+    {
+      "id": "bench-vise",
+      "name": "Vise",
+      "equipment": "vise"
+    },
+    {
+      "id": "glasses",
+      "name": "Safety glasses",
+      "equipment": "safety-glasses"
+    }
+  ],
+  "stages": [
+    {
+      "id": "get-safe",
+      "title": "Get ready",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "glasses-on",
+          "instruction": "Put on the safety glasses.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They hang at the gear wall."
+        },
+        {
+          "id": "check-hammer",
+          "instruction": "Look at the hammer. Check the head and the handle.",
+          "action": "inspect",
+          "target": "hammer-tool",
+          "check": {
+            "type": "done"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lay-out",
+      "title": "Mark the nail lines",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "mark-one-left",
+          "instruction": "Mark a nail line on side 1, $\\frac{3}{8}$ inch from the left end.",
+          "action": "mark",
+          "target": "side-one",
+          "with": "pencil",
+          "check": {
+            "type": "range",
+            "property": "mark-at",
+            "min": 0.32,
+            "max": 0.43,
+            "unit": "in"
+          },
+          "hint": "The end board is $\\frac{3}{4}$ inch thick. The nails go into its middle.",
+          "feedback": "Half of $\\frac{3}{4}$ is $\\frac{3}{8}$. Measure from the end that the instruction names."
+        },
+        {
+          "id": "mark-one-right",
+          "instruction": "Mark a nail line on side 1, $\\frac{3}{8}$ inch from the right end.",
+          "action": "mark",
+          "target": "side-one",
+          "with": "pencil",
+          "check": {
+            "type": "range",
+            "property": "mark-at",
+            "min": 0.32,
+            "max": 0.43,
+            "unit": "in"
+          },
+          "hint": "The end board is $\\frac{3}{4}$ inch thick. The nails go into its middle.",
+          "feedback": "Half of $\\frac{3}{4}$ is $\\frac{3}{8}$. Measure from the end that the instruction names."
+        },
+        {
+          "id": "mark-two-left",
+          "instruction": "Mark a nail line on side 2, $\\frac{3}{8}$ inch from the left end.",
+          "action": "mark",
+          "target": "side-two",
+          "with": "pencil",
+          "check": {
+            "type": "range",
+            "property": "mark-at",
+            "min": 0.32,
+            "max": 0.43,
+            "unit": "in"
+          },
+          "hint": "The end board is $\\frac{3}{4}$ inch thick. The nails go into its middle.",
+          "feedback": "Half of $\\frac{3}{4}$ is $\\frac{3}{8}$. Measure from the end that the instruction names."
+        },
+        {
+          "id": "mark-two-right",
+          "instruction": "Mark a nail line on side 2, $\\frac{3}{8}$ inch from the right end.",
+          "action": "mark",
+          "target": "side-two",
+          "with": "pencil",
+          "check": {
+            "type": "range",
+            "property": "mark-at",
+            "min": 0.32,
+            "max": 0.43,
+            "unit": "in"
+          },
+          "hint": "The end board is $\\frac{3}{4}$ inch thick. The nails go into its middle.",
+          "feedback": "Half of $\\frac{3}{4}$ is $\\frac{3}{8}$. Measure from the end that the instruction names."
+        }
+      ]
+    },
+    {
+      "id": "first-side",
+      "title": "Nail side 1",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "stand-end-one",
+          "instruction": "Stand end 1 in the vise.",
+          "action": "place",
+          "target": "end-one",
+          "to": "bench-vise",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Stand it with a cut end up. Keep your fingers out from between the jaws as you close them."
+        },
+        {
+          "id": "nail-end-one",
+          "instruction": "Lay side 1 on end 1 and line up the edges. Drive the nails.",
+          "action": "use",
+          "target": "side-one",
+          "with": "hammer-tool",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Start with light taps until the nail stands by itself. Then move your fingers away."
+        },
+        {
+          "id": "free-end-one",
+          "instruction": "Take the boards out of the vise.",
+          "action": "pick-up",
+          "target": "end-one",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "stand-end-two",
+          "instruction": "Stand end 2 in the vise.",
+          "action": "place",
+          "target": "end-two",
+          "to": "bench-vise",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Stand it with a cut end up. Keep your fingers out from between the jaws as you close them."
+        },
+        {
+          "id": "nail-end-two",
+          "instruction": "Lay the other end of side 1 on end 2. Drive the nails.",
+          "action": "use",
+          "target": "side-one",
+          "with": "hammer-tool",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Start with light taps until the nail stands by itself. Then move your fingers away."
+        }
+      ]
+    },
+    {
+      "id": "second-side",
+      "title": "Nail side 2",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "free-end-two",
+          "instruction": "Take the frame out of the vise and stand it on side 1.",
+          "action": "pick-up",
+          "target": "end-two",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "nail-side-two",
+          "instruction": "Lay side 2 on both ends and line up the edges. Drive the nails.",
+          "action": "use",
+          "target": "side-two",
+          "with": "hammer-tool",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Start with light taps until the nail stands by itself. Then move your fingers away."
+        }
+      ]
+    },
+    {
+      "id": "prove-it",
+      "title": "Check the box",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "check-square",
+          "instruction": "Check the corner of side 2 with the square.",
+          "action": "measure",
+          "target": "side-two",
+          "with": "square",
+          "check": {
+            "type": "range",
+            "property": "angle",
+            "min": 89,
+            "max": 91,
+            "unit": "degrees"
+          },
+          "hint": "One arm of the square lies on the side. Look for light under the other.",
+          "feedback": "If light shows, the corner is not square. Measure corner to corner both ways. Then push the corners of the longer diagonal toward each other."
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "no-glasses",
+      "name": "Hammering without safety glasses",
+      "severity": "danger",
+      "teaching": "A nail can jump out from under the hammer, and chips can fly from the wood. An eye can be hurt for good in a moment. Put the glasses on before you pick up the hammer, and keep them on until the work is done, the chips are swept up and nobody near you is working.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "nail-end-one"
+      },
+      "sources": ["osha-3080"]
+    },
+    {
+      "id": "bad-hammer",
+      "name": "Using a hammer you did not check",
+      "severity": "danger",
+      "teaching": "If the handle is loose or cracked, the head can fly off and hit someone. Look at the handle and the head each time, before the first swing. Give a damaged one to your teacher.",
+      "rule": {
+        "type": "require-before",
+        "step": "check-hammer",
+        "before": "nail-end-one"
+      },
+      "sources": ["osha-3080"]
+    },
+    {
+      "id": "loose-work",
+      "name": "Hammering on a board that can move",
+      "severity": "caution",
+      "teaching": "If you hold the board with your hand, the hammer can hit your fingers, or the board can slip. Let the vise hold the work. Hold only the nail, only for the first light taps, and make sure nobody stands within your swing.",
+      "rule": {
+        "type": "require-before",
+        "step": "stand-end-one",
+        "before": "nail-end-one"
+      },
+      "sources": ["ccohs-hammers", "osu-vise", "sh-hammer"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.5,
+      "order": 0.2,
+      "safety": 0.3,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.75
+  }
+}
