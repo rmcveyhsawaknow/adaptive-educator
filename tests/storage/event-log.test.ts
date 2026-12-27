@@ -83,7 +83,19 @@ describe('recording', () => {
 })
 
 describe('learning', () => {
-  const estimate = { ability: 1, uncertainty: 1, halfLife: 7, lastSeen: 0 }
+  const estimate = {
+    ability: 1,
+    uncertainty: 1,
+    halfLife: 7,
+    lastSeen: 0,
+    startAbility: 1,
+    startUncertainty: 1,
+    updated: 0,
+    successDays: 0,
+    lastSuccess: 0,
+    information: 0,
+    weighted: 0,
+  }
   /** Counts answers per skill. */
   const learn: Learn = ({ mastery }, events) => {
     const attempts = new Map(mastery.map((row) => [row.skill, row.attempts]))

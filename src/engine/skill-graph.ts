@@ -106,11 +106,13 @@ function findCycle(byId: ReadonlyMap<string, SkillNode>): string[] | undefined {
   return undefined
 }
 
-/** Questions the engine and authors ask about the skills. Results are in learning order. */
+/** Questions the engine and authors ask about the skills. Lists run in learning order. */
 export class SkillGraph {
   /** Every skill, with prerequisites always before what builds on them. */
   readonly skills: readonly SkillNode[]
   readonly #byId = new Map<string, SkillNode>()
+  /** Prerequisites in learning order. */
+  readonly #needs = new Map<string, string[]>()
   readonly #unlocks = new Map<string, string[]>()
   readonly #byStandard = new Map<string, string[]>()
 
@@ -130,6 +132,12 @@ export class SkillGraph {
     this.skills = [...this.#byId.values()]
     for (const skill of this.skills) {
       for (const id of skill.prerequisites) append(this.#unlocks, id, skill.id)
+      const needs = new Set(skill.prerequisites)
+      if (needs.size)
+        this.#needs.set(
+          skill.id,
+          this.skills.filter((other) => needs.has(other.id)).map((other) => other.id),
+        )
       for (const { framework, code } of skill.standards)
         append(this.#byStandard, standardKey(framework, code), skill.id)
     }
@@ -153,7 +161,7 @@ export class SkillGraph {
 
   /** The skills this one builds on directly, or with `all`, everything beneath it. */
   prerequisites(id: string, all = false): SkillNode[] {
-    return this.#collect(id, (next) => this.get(next).prerequisites, all)
+    return this.#collect(id, (next) => this.#needs.get(next) ?? [], all)
   }
 
   /** The skills that build on this one directly, or with `all`, everything above it. */
@@ -189,12 +197,13 @@ export class SkillGraph {
 
   #collect(id: string, next: (id: string) => readonly string[], all: boolean): SkillNode[] {
     this.get(id)
+    if (!all) return next(id).map((at) => this.get(at))
     const found = new Set<string>()
     const queue = [...next(id)]
     for (let at = queue.pop(); at !== undefined; at = queue.pop()) {
       if (found.has(at)) continue
       found.add(at)
-      if (all) queue.push(...next(at))
+      queue.push(...next(at))
     }
     return this.skills.filter((skill) => found.has(skill.id))
   }

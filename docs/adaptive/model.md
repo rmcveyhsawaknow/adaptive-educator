@@ -45,15 +45,17 @@ This is an Elo-style update in which the step size comes from the uncertainty: l
 | Event | How it counts |
 | --- | --- |
 | First answer, no hint | Full |
-| Right after a hint | `s = 0.5`. This lowers the estimate when success was expected, on purpose: the learner needed help |
-| Right on a second try | `s = 0.5`, and further tries are not scored |
+| Right after a hint | `s = 0.5`, or the score itself when that is lower. This lowers the estimate when success was expected, on purpose: the learner needed help |
+| Second try | Right counts as `s = 0.5`. Wrong is not counted again, and further tries are not scored |
+| "I have not learned this yet" | `s = 0` with `c = 0`, because it is not a guess |
+| An item with several skills | Each skill gets an equal share of the pull and the information, because we cannot tell which one decided it |
 | Lab step | One item with `c = 0`, `s` from the rubric |
 | Skipped or timed out | Not scored. Counts only as a behavior signal |
-| Text not read aloud, reading level above the reading estimate minus 1.0, and the skill has a verbal weight under 0.3 | Changes nothing in the learner model. See section 10 |
+| Text not read aloud, on-grade difficulty of the skill above the reading estimate minus 1.0, and the skill has a verbal weight under 0.3 | Changes nothing in the learner model. See section 10 |
 
 Where a rule needs right or wrong, a score of 0.7 or more is right.
 
-The **reading estimate** is today's mean over the language arts skills that have direct evidence, weighted by their information. It moves as the learner improves.
+The **reading estimate** is today's mean over the skills with a verbal weight of 0.6 or more and direct evidence, weighted by their information. Until there is any, no text is held back. It moves as the learner improves.
 
 ## 3. Placement (#21)
 
@@ -77,11 +79,11 @@ A learner can stop between items and resume. Grades K to 2 are offered a break e
 | | |
 | --- | --- |
 | Inputs | Scored events, day, skill graph |
-| Cold start | The placement seed. Without placement, `L(grade)` with variance `1.5² + 0.5²` |
+| Cold start | The placement seed. Without placement, `L(grade)` of the learner with variance `1.5² + 0.5²`. Without a grade, the grade of the skill |
 | Update | Before each scored answer add 0.04 to the mean, the expected gain from practice, and 0.01 to the variance. Then apply section 2 |
 | Outputs | Mean, variance, state and recall per skill |
 
-**Spread to neighbors.** When a mean rises by `x`, prerequisites with no direct answers yet rise by `0.3x`. When it falls, skills that build on it and have no direct answers fall by the same share. It goes one step only and never changes a variance. The rules below need direct answers or the placement seed, so spread alone cannot create a claim.
+**Spread to neighbors.** When a mean rises by `x`, prerequisites with no direct answers yet rise by `0.3x`. When it falls, skills that build on it and have no direct answers fall by the same share. When an item has several skills, all of them are updated before any change spreads. It goes one step only and never changes a variance. The rules below need direct answers or the placement seed, so spread alone cannot create a claim.
 
 **States.** `b` is the skill's own difficulty.
 
@@ -93,7 +95,7 @@ A learner can stop between items and resume. Grades K to 2 are offered a break e
 | Mastered | The same at 0.85, and success on at least 2 different days |
 | Needs review | Meets the proficient rule today, and predicted recall is under 0.80 |
 
-A skill with no answers counts as *already known* when the placement seed gives a 95 percent chance that it is proficient. The plan then skips it, and the learner can still open it.
+A skill with no answers counts as *already known* when the placement seed gives a 95 percent chance that it is proficient. The plan then skips it, and the learner can still open it. It stays secure through its first three answers, as long as today's estimate still gives an 80 percent chance that it is proficient.
 
 **Forgetting.** Recall after `d` days is `2^(-d / h)`, the form used in half-life regression [2]. The half-life `h` starts at 7 days (*assumed*) and changes at the first scored answer of a new day:
 
@@ -101,7 +103,7 @@ A skill with no answers counts as *already known* when the placement seed gives 
 
 - Right: `h × (1.2 + 2 × (1 - recall))`. Recalling something nearly forgotten strengthens it most.
 - Wrong: `h × 0.6`.
-- `h` stays between 3 and 180 days. The variance grows by 0.003 per day away. This applies whenever a state is read, and is stored at the next answer. An old estimate becomes less certain, not lower.
+- `h` stays between 3 and 180 days. The variance grows by 0.003 per day since the last answer or placement. This applies whenever a state is read, and is stored at the next answer. An old estimate becomes less certain, not lower.
 
 A proficient skill is due for review when recall drops below 0.80, which is after about a third of its half-life.
 
