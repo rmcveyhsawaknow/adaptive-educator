@@ -63,10 +63,12 @@ Lists hold codes only, never statement text, and only for sources marked codes-o
 | [`ngss.json`](../../content/standards/ngss.json) | All 208 performance expectations, K-12 | None |
 | [`ccss-ela.json`](../../content/standards/ccss-ela.json) | 702 codes: literature, informational text and writing K-12, foundational reading K-5, literacy in history and science for grades 6-10, speaking and listening for grades 1, 4, 7 and 9-10, and language for grades K, 2, 4, 6 and 9-10 | The other speaking and language grades, literacy in history and science for grades 11-12, anchor standards, subject writing |
 | [`c3.json`](../../content/standards/c3.json) | 247 codes: questions (dimension 1), civics, economics and geography for all bands, history 1 to 6 for all bands and 7 to 17 for the upper bands (7 and 8 start in grades 9-12), and dimensions 3 and 4 for grades 6-12. Read from the copy hosted by the Los Angeles County Office of Education and from "C3 at a Glance" at Eastern Illinois University | History 9 to 17 and dimensions 3 and 4 for grades K-5 |
+| [`csta.json`](../../content/standards/csta.json) | All 91 foundational codes for middle and high school, from the 2026 edition | Kindergarten to grade 5, and the specialty standards |
+| [`ncas.json`](../../content/standards/ncas.json) | 60 visual arts codes: grades 2, 5 and 8, and the first high school level | Other visual arts grades, music, dance, theatre and media arts |
 
 Common Core pages print some placeholder codes with no standard behind them. `RL.*.8` does not apply to literature, and in writing `W.K.4`, `W.K.9`, `W.K.10` (the same in grades 1 and 2) and `W.3.9` only start in a later grade, as do `L.K.3` and `L.1.3`. These are left out, so do not cite them.
 
-Geography for Life, the arts and computing have no list yet. Cite their codes from the publisher's page.
+Geography for Life has no list yet. Cite its codes from the publisher's page.
 
 In these files `4.NF.B.3.a` is the short form of the official `CCSS.Math.Content.4.NF.B.3.a`.
 

@@ -27,6 +27,8 @@ const inBand = (grade: number, [from, to]: readonly [number, number]) => grade >
 function gradesOf(code: string): [number, number] {
   if (code.startsWith('HS')) return [9, 12]
   if (code.startsWith('MS')) return [6, 8]
+  const arts = /^[A-Z]{2}:[A-Z][a-z]\d+\.\d\.(\d|I)/.exec(code)?.[1]
+  if (arts) return arts === 'I' ? [9, 12] : [Number(arts), Number(arts)]
   const match = /(?:^|\.)(K|\d+)(?:-(\d+))?(?=[.-]|$)/.exec(
     code.replace(/^D\d\.((Civ|Eco|Geo|His)\.)?\d+/, ''),
   )
@@ -163,7 +165,7 @@ function report(): string {
     table('By subject and grade band', bySubject, ['Subject', ...bands, 'All']),
     table('By domain', byDomain, ['Subject', 'Domain', 'Skills', 'Grades']),
     table('Standards cited', byStandard, ['Framework', 'Cited by a skill', 'In our code list']),
-    'The code lists for English and C3 are not complete yet, and a skill may cover only part of a standard it cites. [Standards](standards.md) says what is missing.',
+    'The code lists for English, C3, computing and the arts are not complete yet, and a skill may cover only part of a standard it cites. [Standards](standards.md) says what is missing.',
     '',
   ].join('\n')
 }

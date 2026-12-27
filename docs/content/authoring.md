@@ -88,6 +88,7 @@ A lab is done, not read about. It must give the learner something to decide, mea
 - Do not write instructions for a child to do dangerous work at home. Say that real work needs training, protective equipment and a trained adult.
 - The first lesson of each trade course says: "This simulation teaches ideas, steps and safety. It does not replace hands-on training with a qualified teacher."
 - Give safety a rubric weight of at least 0.3 in a trades lab.
+- List every tool skill that an activity uses in its `skills`. The planner reads that list to hold tool work back until the safety skills beneath it are shown (#122).
 
 ## Facts and sources
 
