@@ -37,7 +37,7 @@ export interface AppContext {
 export interface ScreenScene {
   /** Takes the learner somewhere else. */
   show(setting: Setting | Promise<Setting>): Promise<void>
-  /** Puts a question on the board of the room, or takes it down. The page has the same words. */
+  /** Puts a question or a step of a lesson on the board of the room, or takes it down. The page has the same words. */
   present(card: QuestionCard | null): void
 }
 

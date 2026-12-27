@@ -73,11 +73,12 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
           view?.lookToward(subject),
         )
         leaveBoard =
-          host.board?.follow((card) => {
+          host.board?.follow((card, boardOnly) => {
             const { wall } = environment.surfaces ?? {}
             if (wall) return wall.show(card)
+            if (!clipboard && (!card || boardOnly)) return
             clipboard ??= new Clipboard(environment.scene)
-            clipboard.show(card)
+            clipboard.show(boardOnly ? null : card)
           }) ?? leaveBoard
         environment.enter?.()
       },

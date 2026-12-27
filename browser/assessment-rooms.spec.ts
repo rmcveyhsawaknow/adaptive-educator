@@ -98,17 +98,35 @@ for (const [name, environment] of Object.entries(ROOMS))
       const before = await picture()
       await wait(900)
       const later = await picture()
+      const step = {
+        title: 'Read',
+        text: 'Three eighths plus two eighths is five eighths.',
+        boardOnly: true,
+      }
+      place.present(step)
+      await wait(400)
+      const opened = differs(later, await picture())
+      place.present(null)
       place.present({ title: 'Question 1 of 2', text: 'A bar is split into 6 equal parts. '.repeat(3) })
       await wait(400)
       const asked = await picture()
       place.present(null)
       await wait(400)
+      const cleared = differs(later, await picture())
+      place.present(step)
+      await wait(400)
       return {
         moved: differs(before, later),
         card: differs(later, asked),
-        cleared: differs(later, await picture()),
+        cleared,
+        opened,
+        lesson: differs(later, await picture()),
       }
     }, environment)
     expect(seen).toMatchObject({ moved: 0, cleared: 0 })
     expect(seen.card).toBeGreaterThan(100)
+    // A lesson uses the board of a room, and no clipboard.
+    expect(seen.opened).toBe(seen.lesson)
+    if (name === 'classroom') expect(seen.lesson).toBeGreaterThan(100)
+    else expect(seen.lesson).toBe(0)
   })

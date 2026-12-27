@@ -4,7 +4,7 @@ import { createLessonView } from '../lesson/view.ts'
 import { settingOf } from '../place.ts'
 import { Narrator } from '../narrator.ts'
 import { hrefTo, type ActivityRoute } from '../router.ts'
-import type { AppContext, ShowScreen } from '../screen.ts'
+import type { AppContext, ScreenScene, ShowScreen } from '../screen.ts'
 import { findSpeaker } from '../speech.ts'
 
 /** Plays a lesson. It carries on at the step where the learner stopped. */
@@ -31,6 +31,7 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
   const session = new LessonSession({ lesson, course: courseId, state, coach, record })
   const back = { name: 'course', course: courseId } as const
   const band = learner?.preferences.look ?? learner?.profile.ageBand
+  let scene: ScreenScene | undefined
   const view = createLessonView({
     session,
     media: (src) => content.media(courseId, src),
@@ -42,6 +43,7 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
       href: hrefTo({ name: following.type, course: courseId, id: following.id }),
     },
     onCue: context.cue,
+    onBoard: (card) => scene?.present(card && { ...card, boardOnly: true }),
     onProgress: () => save(session.snapshot()),
     onExit: () => go(back),
   })
@@ -53,8 +55,15 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
     scene: settingOf(content, course, lesson.place),
     step: () => (session.open ? `step ${session.step.id}` : undefined),
     focus: view.focus,
-    enter: view.enter,
-    destroy: view.destroy,
+    enter(beside) {
+      scene = beside
+      view.enter()
+    },
+    destroy() {
+      scene?.present(null)
+      scene = undefined
+      view.destroy()
+    },
   }
 }
 

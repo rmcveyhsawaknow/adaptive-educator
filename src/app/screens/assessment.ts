@@ -7,7 +7,7 @@ import { Narrator } from '../narrator.ts'
 import type { ActivityRoute } from '../router.ts'
 import type { ScreenScene, ShowScreen } from '../screen.ts'
 import { findSpeaker } from '../speech.ts'
-import { speakable } from '../text/speakable.ts'
+import { boardText } from '../text/board-text.ts'
 
 /** Counts the times a task is opened, because each needs its room as it was at first. */
 let sittings = 0
@@ -43,7 +43,7 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
         question
           ? {
               title: question.title,
-              text: speakable(question.item.prompt),
+              text: boardText(question.item.prompt),
               image: question.item.image && media(question.item.image.src),
             }
           : null,
