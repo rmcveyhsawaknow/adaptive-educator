@@ -231,13 +231,32 @@ describe.each(courses)('course %s', (id, content) => {
   if (wing)
     it('points at exhibits that its wing has, and shows every one of its rooms', () => {
       const exhibits = wing.rooms.flatMap((room) => room.exhibits.map((exhibit) => exhibit.id))
-      for (const lesson of lessons.values())
+      const inside = [...lessons.values()].filter(({ place }) => !place?.journey)
+      for (const lesson of inside)
         for (const step of lesson.steps)
           if (step.type === 'scene') expect(exhibits, lesson.id).toContain(step.target)
-      const activities = [...lessons.values(), ...labs.values(), ...assessments.values()]
+      const activities = [...inside, ...labs.values(), ...assessments.values()]
       expect(new Set(activities.map(({ place }) => place?.bay))).toEqual(
         new Set(wing.rooms.map(({ id }) => id)),
       )
+    })
+
+  const travels = [...lessons.values()].flatMap((lesson) => {
+    const journey = lesson.place?.journey ?? course.environment.journey
+    return journey ? [{ lesson, journey }] : []
+  })
+  if (travels.length)
+    it('points at places that its journey has', () => {
+      for (const { lesson, journey } of travels) {
+        const locations = library.journeys.get(journey)?.locations
+        expect(locations, `${lesson.id} names the journey ${journey}`).toBeDefined()
+        const places = locations!.flatMap(({ id, site }) => [
+          id,
+          ...(site?.points ?? []).map(({ id }) => id),
+        ])
+        for (const step of lesson.steps)
+          if (step.type === 'scene') expect(places, lesson.id).toContain(step.target)
+      }
     })
 
   if (course.environment.kind === 'trade')
@@ -295,8 +314,42 @@ describe('the Fractions course', () => {
         check.type === 'range' ? (check.min + check.max) / 2 : NaN,
       ]),
     )
-    const rest = 5 - lengths['red-strip'] - lengths['blue-strip']
-    expect(lengths['green-strip']).toBeCloseTo(rest)
-    expect(Math.abs(lengths['yellow-strip'] - rest)).toBeGreaterThan(0.1)
+    const rest = 5 - lengths['strip-a'] - lengths['strip-b']
+    expect(lengths['strip-c']).toBeCloseTo(rest)
+    expect(Math.abs(lengths['strip-d'] - rest)).toBeGreaterThan(0.1)
+  })
+})
+
+describe('building a box', () => {
+  it('stops the hammer on every board that lies loose', async () => {
+    const { course, labs } = library.courses.get('measure-and-build')!
+    const lab = labs.get('build-a-box')!
+    for (const target of ['side-one', 'side-two', 'end-one', 'end-two']) {
+      const { environment, ...request } = placeFor(
+        { course, place: lab.place, materials: lab.materials },
+        { space: 'private' },
+      )
+      const world = (await roomFor(environment).room.world()).createWorld(request)
+      const session = new ProcedureSession({
+        procedure: lab,
+        place: { course: course.id, type: 'lab', activity: lab.id },
+        skills: [],
+        difficulty: 0,
+        guidance: 'guided',
+        now: () => 0,
+      })
+      session.attach(world)
+      session.begin()
+      for (const step of lab.stages.flatMap(({ steps }) => steps))
+        if (['glasses-on', 'check-hammer'].includes(step.id)) doStep(world, session, step, [step.target])
+      expect(session.alarm, target).toBeFalsy()
+      if (world.held !== 'hammer-tool') world.perform('pick-up:hammer-tool')
+      world.pointAt(target)
+      const swing = world
+        .actionsFor(target)
+        .find(({ deed }) => deed.action === 'use' && deed.with === 'hammer-tool')
+      world.perform(swing!.id)
+      expect(session.alarm?.name, target).toBe('Hammering on a board that can move')
+    }
   })
 })

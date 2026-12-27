@@ -37,32 +37,32 @@
       }
     },
     {
-      "id": "red-strip",
-      "name": "Red strip",
+      "id": "strip-a",
+      "name": "Strip A",
       "equipment": "paper-strip",
       "values": {
         "length": 1.5
       }
     },
     {
-      "id": "blue-strip",
-      "name": "Blue strip",
+      "id": "strip-b",
+      "name": "Strip B",
       "equipment": "paper-strip",
       "values": {
         "length": 2.375
       }
     },
     {
-      "id": "green-strip",
-      "name": "Green strip",
+      "id": "strip-c",
+      "name": "Strip C",
       "equipment": "paper-strip",
       "values": {
         "length": 1.125
       }
     },
     {
-      "id": "yellow-strip",
-      "name": "Yellow strip",
+      "id": "strip-d",
+      "name": "Strip D",
       "equipment": "paper-strip",
       "values": {
         "length": 1.25
@@ -76,10 +76,10 @@
       "ordered": false,
       "steps": [
         {
-          "id": "measure-red",
-          "instruction": "Measure the red strip, in inches.",
+          "id": "measure-a",
+          "instruction": "Measure strip A, in inches.",
           "action": "measure",
-          "target": "red-strip",
+          "target": "strip-a",
           "with": "ruler",
           "check": {
             "type": "range",
@@ -92,10 +92,10 @@
           "feedback": "Check that the strip starts at 0, not at the edge of the ruler. Then count the small spaces after the last whole inch."
         },
         {
-          "id": "measure-blue",
-          "instruction": "Measure the blue strip, in inches.",
+          "id": "measure-b",
+          "instruction": "Measure strip B, in inches.",
           "action": "measure",
-          "target": "blue-strip",
+          "target": "strip-b",
           "with": "ruler",
           "check": {
             "type": "range",
@@ -108,10 +108,10 @@
           "feedback": "Check that the strip starts at 0, not at the edge of the ruler. Then count the small spaces after the last whole inch."
         },
         {
-          "id": "measure-green",
-          "instruction": "Measure the green strip, in inches.",
+          "id": "measure-c",
+          "instruction": "Measure strip C, in inches.",
           "action": "measure",
-          "target": "green-strip",
+          "target": "strip-c",
           "with": "ruler",
           "check": {
             "type": "range",
@@ -124,10 +124,10 @@
           "feedback": "Check that the strip starts at 0, not at the edge of the ruler. Then count the small spaces after the last whole inch."
         },
         {
-          "id": "measure-yellow",
-          "instruction": "Measure the yellow strip, in inches.",
+          "id": "measure-d",
+          "instruction": "Measure strip D, in inches.",
           "action": "measure",
-          "target": "yellow-strip",
+          "target": "strip-d",
           "with": "ruler",
           "check": {
             "type": "range",
@@ -147,10 +147,10 @@
       "ordered": true,
       "steps": [
         {
-          "id": "place-red",
-          "instruction": "Place the red strip at the left end of the card.",
+          "id": "place-a",
+          "instruction": "Place strip A at the left end of the card.",
           "action": "place",
-          "target": "red-strip",
+          "target": "strip-a",
           "to": "card",
           "check": {
             "type": "done"
@@ -158,10 +158,10 @@
           "hint": "Line up the left ends."
         },
         {
-          "id": "place-blue",
-          "instruction": "Place the blue strip next to the red one.",
+          "id": "place-b",
+          "instruction": "Place strip B next to strip A.",
           "action": "place",
-          "target": "blue-strip",
+          "target": "strip-b",
           "to": "card",
           "check": {
             "type": "done"
@@ -172,15 +172,15 @@
           "id": "place-last",
           "instruction": "Place the strip that fits the bare part of the edge.",
           "action": "place",
-          "target": "green-strip",
+          "target": "strip-c",
           "to": "card",
           "check": {
             "type": "equals",
             "property": "placed",
             "value": 1
           },
-          "hint": "Work out how much is bare first. Add the red and blue lengths in eighths. Then take the sum from 5 inches.",
-          "feedback": "Red and blue make $3\\frac{7}{8}$ inches. The bare part is $5 - 3\\frac{7}{8}$. Which strip is that long?"
+          "hint": "Work out how much is bare first. Add the lengths of strips A and B in eighths. Then take the sum from 5 inches.",
+          "feedback": "Strips A and B make $3\\frac{7}{8}$ inches. The bare part is $5 - 3\\frac{7}{8}$. Which strip is that long?"
         }
       ]
     },
@@ -202,7 +202,7 @@
             "max": 5.03,
             "unit": "in"
           },
-          "hint": "Measure from the left end of the red strip to the right end of the last strip.",
+          "hint": "Measure from the left end of strip A to the right end of the last strip.",
           "feedback": "If it is longer or shorter than 5 inches, check the last strip first."
         }
       ]
