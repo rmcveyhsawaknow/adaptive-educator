@@ -3,7 +3,7 @@ import { cuesAt, type Cue } from './cues.ts'
 import type { LessonStep } from '../../schema/content.ts'
 import { button, choices, el, note, progress, type Child } from '../../ui'
 import { createItemView, imageElement, type ItemView } from '../assessment/item-view.ts'
-import { isEmpty } from '../assessment/score.ts'
+import { feedbackFor, isEmpty } from '../assessment/score.ts'
 import { SPEEDS, type Narration, type Narrator } from '../narrator.ts'
 import { itemWords } from '../text/item-words.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
@@ -336,10 +336,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
       narrator.stop()
       const { response } = session.check
       const right = result.score >= 1 - 1e-9
-      const picked =
-        item.type === 'choice' && response?.type === 'choice'
-          ? item.options.find(({ id }) => id === response.picked)?.feedback
-          : undefined
+      const named = feedbackFor(item, response)
       const head = right
         ? 'Right.'
         : result.score > 0
@@ -352,7 +349,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
         right ? 'good' : 'info',
         el('b', {}, head),
         ' ',
-        ...(picked ? inlineMarkdown(picked) : []),
+        ...(named ? inlineMarkdown(named) : []),
         // The new help is not where the focus goes, so it is said here.
         ...(result.hint ? [' Here is a hint: ', ...inlineMarkdown(result.hint)] : []),
         offersWays && ' You can also see it another way first.',
@@ -364,7 +361,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
         narrator.play({
           words: [
             head,
-            picked && speakable(picked),
+            named && speakable(named),
             result.hint && `Here is a hint: ${speakable(result.hint)}`,
             offersWays && 'You can also see it another way first.',
           ]

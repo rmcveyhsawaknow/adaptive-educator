@@ -4,6 +4,7 @@ import {
   fits,
   guessChance,
   isEmpty,
+  feedbackFor,
   parseNumber,
   scoreItem,
 } from '../../src/app/assessment/score'
@@ -160,6 +161,20 @@ it.each([
   ['1e5', undefined],
 ])('reads "%s" as %s', (text, value) => {
   expect(parseNumber(text)).toBe(value)
+})
+
+describe('feedback on a typed answer', () => {
+  const item = { ...numeric, answer: '3/4', mistakes: [{ answer: '2/8', feedback: 'Bottoms added.' }] }
+  it.each([
+    ['2/8', 'Bottoms added.'],
+    ['1/4', 'Bottoms added.'],
+    [' 0.25 ', 'Bottoms added.'],
+    ['0.26', undefined],
+    ['3/4', undefined],
+    ['two', undefined],
+  ])('for "%s" is %s', (text, expected) => {
+    expect(feedbackFor(item, { type: 'numeric', text })).toBe(expected)
+  })
 })
 
 describe('shuffling', () => {
