@@ -58,6 +58,16 @@ const recorded = (page: Page) =>
     return events as { verb: string; attempt?: number; object?: string }[]
   })
 
+const savedPreferences = (page: Page) =>
+  page.evaluate(async () => {
+    const path = '/src/app/storage/store.ts'
+    const { openStore } = await import(/* @vite-ignore */ path)
+    const store = await openStore()
+    const preferences = await store.preferences((await store.activeProfile()).id)
+    store.close()
+    return preferences
+  })
+
 const savedChecks = (page: Page) =>
   page.evaluate(async () => {
     const path = '/src/app/storage/store.ts'
@@ -156,6 +166,7 @@ test('a lesson carries on at the same step after a reload, also in flat view', a
   await page.getByRole('button', { name: 'Flat view' }).click()
   await expect(page.locator('.flat-view')).toBeVisible()
   await expect(title(page)).toHaveText('In numbers')
+  await expect.poll(() => savedPreferences(page)).toMatchObject({ flatView: true })
   await page.reload()
   await expect(title(page)).toHaveText('In numbers')
   await expect(page.locator('.flat-view')).toBeVisible()
