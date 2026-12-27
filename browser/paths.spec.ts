@@ -276,3 +276,16 @@ test('a project goes on over several sittings and ends in the portfolio', async 
   await expect(page.locator('.app-header')).toBeHidden()
   if (process.env.SHOTS) await page.pdf({ path: `${process.env.SHOTS}/portfolio.pdf`, format: 'Letter' })
 })
+
+test('going back closes an open dialog and does not go anywhere else', async ({ page }) => {
+  await seed(page, '9-12', true)
+  await open(page, '#strengths')
+  await expect(heading(page)).toHaveText('Strengths')
+  await open(page, '#pathway=welding')
+  await page.getByRole('button', { name: 'Not for me' }).click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.goBack()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(heading(page)).toHaveText('Strengths')
+  await expect(page).toHaveURL(/#strengths$/)
+})
