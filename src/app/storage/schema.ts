@@ -2,7 +2,13 @@
 // Checked when data is saved and when a progress file is read, so an export can always be imported again.
 // The mini build of Zod is about 7 KB and leaves out code that names other hosts (npm run check:hosts).
 import * as z from 'zod/mini'
-import type { ActivityType, EventSummary, LearningEvent, LearningVerb } from '../../engine/events.ts'
+import type {
+  ActivityType,
+  Adaptation,
+  EventSummary,
+  LearningEvent,
+  LearningVerb,
+} from '../../engine/events.ts'
 import { DIMENSIONS } from '../../engine/skill-graph.ts'
 import type {
   EngineRecords,
@@ -199,6 +205,7 @@ const interestSchema = z.strictObject({
 export const engineRecordsSchema = z.strictObject({
   start: z.optional(
     z.strictObject({
+      /** The grade given at setup, or 8 for an adult. It is only where the work starts (P3). */
       grade: z.number().check(z.int(), z.minimum(0), z.maximum(12)),
       minutes: z.optional(minutes),
     }),
@@ -257,6 +264,14 @@ export const eventSchema = z.discriminatedUnion('verb', [
   }),
   z.strictObject({ time, verb: z.literal('performed'), ...placeFields, ...scoredFields }),
   z.strictObject({ time, verb: z.literal('skipped'), ...placeFields, object: id, skills, seconds }),
+  z.strictObject({
+    time,
+    verb: z.literal('adapted'),
+    ...placeFields,
+    change: z.enum(['easier', 'harder', 'hint', 'example', 'prerequisite', 'form'] satisfies Adaptation[]),
+    object: id,
+    skills,
+  }),
   z.strictObject({ time, verb: z.literal('endangered'), ...placeFields, object: id }),
   z.strictObject({
     time,
@@ -275,6 +290,7 @@ const verbs = [
   'answered',
   'performed',
   'skipped',
+  'adapted',
   'endangered',
   'chose',
 ] as const
@@ -316,8 +332,19 @@ export const bookmarkSchema = z.strictObject({
       step: id,
       checks: z.record(
         id,
-        z.strictObject({ response, misses: count, hints: count, seconds, settled: z.boolean() }),
+        z.strictObject({
+          item: z.optional(id),
+          response,
+          misses: count,
+          hints: count,
+          given: z.optional(count),
+          seconds,
+          settled: z.boolean(),
+          help: z.optional(z.enum(['example', 'review'])),
+          review: z.optional(id),
+        }),
       ),
+      run: z.optional(z.strictObject({ misses: count, streak: count })),
     }),
     z.strictObject({
       kind: z.literal('assessment'),
