@@ -4,7 +4,14 @@
 import * as z from 'zod/mini'
 import type { ActivityType, EventSummary, LearningEvent, LearningVerb } from '../../engine/events.ts'
 import { DIMENSIONS } from '../../engine/skill-graph.ts'
-import type { EngineRecords, MasteryRecord, PlacementRecord, PlanRecord } from '../../engine/records.ts'
+import type {
+  EngineRecords,
+  InterestRecord,
+  MasteryRecord,
+  PlacementRecord,
+  PlanRecord,
+} from '../../engine/records.ts'
+import { INTERESTS } from '../../engine/interests.ts'
 import type { GradeBand, Modality } from '../../schema/content.ts'
 
 // The security policy forbids the generated code Zod would otherwise try to use.
@@ -140,10 +147,27 @@ const placementSchema = z.strictObject({
   ),
 }) satisfies z.ZodMiniType<PlacementRecord>
 
+const profileWeights = z.partialRecord(z.enum(INTERESTS), z.number().check(z.minimum(0), z.maximum(1)))
+const interestSchema = z.strictObject({
+  values: z.record(z.enum(INTERESTS), z.number()),
+  answers: z.number().check(z.int(), z.nonnegative()),
+  choices: z.number().check(z.int(), z.nonnegative()),
+  inventoryAt: z.optional(time),
+  updated: time,
+  stay: z.optional(
+    z.strictObject({
+      course: id,
+      offered: z.array(profileWeights).check(z.maxLength(200)),
+      seconds: z.number().check(z.nonnegative()),
+    }),
+  ),
+}) satisfies z.ZodMiniType<InterestRecord>
+
 export const engineRecordsSchema = z.strictObject({
   start: z.optional(z.strictObject({ grade: z.number().check(z.int(), z.minimum(0), z.maximum(12)) })),
   placement: z.optional(placementSchema),
   behavior: z.optional(behaviorSchema),
+  interests: z.optional(interestSchema),
   strengthHistory: z.optional(strengthHistorySchema),
   dismissedStrengths: z.optional(z.array(z.enum(DIMENSIONS))),
   plan: z.optional(planSchema),

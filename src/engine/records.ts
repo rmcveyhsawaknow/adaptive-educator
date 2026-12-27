@@ -1,5 +1,6 @@
 import type { Modality } from '../schema/content.ts'
 import type { LearningEvent } from './events.ts'
+import type { InterestProfile, InterestValues } from './interests.ts'
 import type { Dimension } from './skill-graph.ts'
 
 // What the engine keeps about a learner between sessions. Saved on the device by src/app/storage.
@@ -113,11 +114,26 @@ export interface PlacementRecord {
   results: Record<string, PlacementResult>
 }
 
+/** What the learner likes. Read it with interestsAt and rankInterests in interests.ts. */
+export interface InterestRecord {
+  /** As they were at `updated`. They fade from there. */
+  values: InterestValues
+  /** Statements rated in the latest inventory. */
+  answers: number
+  /** Free choices that said something about interest. */
+  choices: number
+  inventoryAt?: number
+  updated: number
+  /** The course chosen last, until enough time was spent there to count. */
+  stay?: { course: string; offered: InterestProfile[]; seconds: number }
+}
+
 /** One of each per learner, saved under its name. */
 export interface EngineRecords {
   start: StartRecord
   placement: PlacementRecord
   behavior: BehaviorRecord
+  interests: InterestRecord
   strengthHistory: StrengthHistory
   /** Strengths the learner said do not fit. The app does not name them or plan from them. */
   dismissedStrengths: Dimension[]
