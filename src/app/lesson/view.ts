@@ -131,6 +131,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
       el('div', { class: 'lesson-step' }, ...drawStep(step)),
       actions(position > 0 && button('Back', { onPress: () => openStep(position - 1) }), next),
     )
+    element.scrollIntoView({ block: 'start' }) // the last step may have been scrolled down
     title.focus()
     if (narrate && speaker) read()
   }
@@ -359,6 +360,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
         nextUp && el('a', { class: 'button main', href: nextUp.href }, `Next: ${nextUp.title}`),
       ),
     )
+    element.scrollIntoView({ block: 'start' })
     title.focus()
   }
 

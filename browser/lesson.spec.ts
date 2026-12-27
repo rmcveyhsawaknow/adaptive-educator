@@ -126,6 +126,7 @@ test('a quick check gives feedback, then explains and offers another way', async
   await expect(check).toBeHidden()
   await page.getByRole('button', { name: 'Worked example' }).click()
   await expect(title(page)).toHaveText('Worked example')
+  await expect(page.getByRole('progressbar')).toBeInViewport()
   await expect
     .poll(async () => (await recorded(page)).flatMap(({ attempt }) => attempt ?? []))
     .toEqual([1, 2])

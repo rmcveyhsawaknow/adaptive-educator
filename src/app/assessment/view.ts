@@ -51,6 +51,7 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
     title = el('h2', { tabindex: -1 }, text)
     element.replaceChildren()
     element.append(title, ...content.filter((node): node is Node => node instanceof Node))
+    element.scrollIntoView({ block: 'start' }) // the last screen may have been scrolled down
     title.focus()
   }
   const clear = () => {
