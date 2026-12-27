@@ -1,6 +1,7 @@
 // Screens that other issues build. Each says so plainly and leads to something that works. Replace one by
 // pointing its route in ./index.ts at the real screen.
 import { el } from '../../ui'
+import { settingOf } from '../place.ts'
 import { hrefTo, type ActivityRoute, type Route } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
 
@@ -18,6 +19,6 @@ export const lab: ShowScreen<ActivityRoute> = async ({ content }, { course: cour
       link('Back to the course', { name: 'course', course: courseId }),
     ],
     back: { name: 'course', course: courseId },
-    scene: { course, place },
+    scene: settingOf(content, course, place),
   }
 }
