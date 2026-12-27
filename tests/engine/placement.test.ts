@@ -406,6 +406,8 @@ describe('the report', () => {
   it('says when it is rough', () => {
     const device = new Device()
     device.answer(device.session(), 0, { seconds: 250 })
+    expect(report(device.state)).toBeUndefined() // three answers are too few
+    device.answer(device.session(), 0, { seconds: 160 })
     expect(report(device.state)!.certainty).toBe('rough')
     expect(report(device.state)!.text.join(' ')).toContain('rough estimate')
   })

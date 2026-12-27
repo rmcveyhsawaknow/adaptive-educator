@@ -2,8 +2,26 @@ import type { Item } from '../../schema/content.ts'
 import { shuffle, shuffleEntries, shuffleOptions } from '../assessment/shuffle.ts'
 import { speakable, speakableLine } from './speakable.ts'
 
-/** An item in words. Choices come in the order on screen, because the order in the file gives answers away. */
+const READING = new Set(
+  ['decode-short', 'decode-long', 'multisyllable', 'fluency', 'fluency-grade-5'].map(
+    (skill) => `ela.foundations.${skill}`,
+  ),
+)
+
+/** How much of an item may be read aloud. */
+export type Aloud = 'all' | 'prompt' | 'none'
+
+/** Hearing an item that measures reading or spelling gives its answer away. */
+export function aloudOf({ skills: [skill], prompt }: Item): Aloud {
+  if (READING.has(skill)) return 'none'
+  const seen = skill.startsWith('ela.') && prompt.startsWith('Look at')
+  return seen || skill === 'ela.foundations.spelling' ? 'prompt' : 'all'
+}
+
+/** An item in words, or nothing when it may not be heard. What a picture shows is left out, because it can
+ * give the answer away. A screen reader reads it with the picture. Choices come in the order on screen, because the order in the file gives answers away. */
 export function itemWords(item: Item, seed: number): string {
+  if (aloudOf(item) === 'none') return ''
   const choices = () => {
     switch (item.type) {
       case 'choice':
@@ -22,6 +40,6 @@ export function itemWords(item: Item, seed: number): string {
         return []
     }
   }
-  const image = item.image ? [speakableLine(item.image.alt)] : []
-  return [speakable(item.prompt), ...image, ...choices().map(speakableLine)].join(' ')
+  const options = aloudOf(item) === 'all' ? choices().map(speakableLine) : []
+  return [speakable(item.prompt), ...options].join(' ')
 }
