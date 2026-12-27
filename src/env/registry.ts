@@ -90,6 +90,12 @@ export const ROOMS: Rooms = {
     scene: () => import('./rooms/workshop'),
     follows: ['materials'],
   },
+  'science-lab': {
+    world: () => import('./rooms/science-lab.world'),
+    scene: () => import('./rooms/science-lab'),
+    words: () => import('./lab/notebook'),
+    follows: ['materials'],
+  },
   museum: {
     world: () => import('./rooms/museum.world'),
     scene: () => import('./rooms/museum'),
