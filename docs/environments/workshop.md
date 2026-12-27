@@ -14,7 +14,7 @@ A course names its bay, and a lesson or lab can name another one:
 | --- | --- |
 | `gear-wall` | All safety gear and the first aid kit. The workshop starts here when no bay is named |
 | `welding-booth` | Steel table, `welder`, `fume-hood`, `fire-extinguisher`, amber curtain |
-| `electrical-bench` | Bench, `practice-board`, `breaker` |
+| `electrical-bench` | Bench, `practice-board`, `breaker`, and `test-point`, an outlet that always has power |
 | `woodworking-bench` | Bench, `vise`, `band-saw` |
 | `automotive-bay` | Bench, `car` on a lift, `car-wheel` |
 
@@ -40,11 +40,44 @@ A lab's `materials` are its tool set. They replace the tools that usually lie th
 | Bay | `equipment` ids |
 | --- | --- |
 | Welding | `steel-plate`, `wire-brush`, `welding-gun` |
-| Electrical | `electrical-cable`, `light-switch`, `outlet`, `wire-strippers`, `screwdriver`, `multimeter` |
+| Electrical | `electrical-cable`, `light-switch`, `outlet`, `wire-strippers`, `screwdriver`, `multimeter`, `breaker-lock` |
 | Woodworking | `pine-board`, `box-base`, `tape-measure`, `pencil`, `combination-square`, `hand-saw`, `hammer`, `clamp` |
 | Automotive | `lug-wrench`, `torque-wrench`, `tire-gauge`, `oil-filter`, `drain-pan` |
 
 Settings a step can check: `amperage` on `welder` (30 to 200 A, in steps of 5), `torque` on `torque-wrench` (20 to 200 N·m, in steps of 5), and `on` for `welder`, `fume-hood`, `breaker` and `band-saw`.
+
+## Wiring
+
+The `practice-board` takes up to four parts: cables, a switch and outlets. The first cable brings the power. A second one goes to the lamp. With `"values": { "wired": 1 }` the board comes with a cable from the breaker, for a lab that only measures.
+
+Every wire starts loose, so the wiring is the learner's own work. Wires can only be moved with the breaker off.
+
+| Work | How | What a step can check |
+| --- | --- | --- |
+| Connect a part | `connect` a cable, `light-switch` or `outlet` to the `practice-board` | `done` |
+| Wire an outlet | `set` on the `outlet` | `hot-to`, `neutral-to` and `ground-to`: `none`, `brass`, `silver` or `green` |
+| Wire a switch | `set` on the `light-switch` | `wire`: `none`, `hot`, `neutral`, or `across` for one black and one white wire |
+| Tighten | `use` the `screwdriver` on the `practice-board` | `tight`. Moving a wire or a part makes it loose again |
+| Lock | `place` the `breaker-lock` on the `breaker`, which must be off | `done`. The breaker stays off until the lock is picked up |
+| Test | `measure` the `practice-board`, an `outlet` or the `test-point` with the `multimeter` | `voltage` (hot to neutral), `voltage-to-ground` and, except at the `test-point`, `voltage-at-feed`. Each is 0 or 120 |
+| Light the lamp | `switch-on` the `light-switch` or the `breaker` | `lit` |
+
+The board shows the voltage at the lamp when there is a cable to it. Without one, it shows the first outlet, or else the ends of the cable.
+
+- **Prove a board dead with `voltage-at-feed`.** `voltage` is also 0 when the wall switch is off, although the cable from the breaker is still live. The message warns about that.
+- Check `on` when a step switches on the `breaker`. A breaker that trips has been switched on, so `done` would count.
+- Use one switch for each board. The lamp only follows the first one.
+
+| Mistake | What happens |
+| --- | --- |
+| Hot shares a screw with neutral or ground, or a switch joins hot and neutral | The breaker trips at once and says why |
+| Switch in the neutral wire | It works, but with the switch off the holder is live: 0 V to neutral, 120 V to ground |
+| Loose screws | Nothing runs, but the wires are live: 0 V to neutral, 120 V to ground |
+| Hot and neutral swapped on an outlet | 120 V to neutral, 0 V from the brass screw to ground. The message says which side is live |
+| Ground on the silver screw | 120 V to neutral. The message explains why the ground wire must not carry current |
+| No ground on an outlet | 120 V to neutral, 0 V to ground |
+
+Screws are only loose when the lab has a `screwdriver`. The model uses exactly 120 V, and a real meter shows a few volts more or less. It is for learning to read a meter, and not a guide to real wiring.
 
 ## Wood
 

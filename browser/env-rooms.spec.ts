@@ -506,3 +506,26 @@ test('a learner finds places by latitude and longitude, and reads about them', a
   await actions.getByRole('button', { name: 'Go to the site “Kyoto”' }).click()
   await expect(words.getByRole('heading')).toHaveText('Kyoto')
 })
+
+test('a long list of choices stays beside the thing it belongs to', async ({ page }, info) => {
+  test.skip(info.project.name === 'phone', 'A phone has no room beside the thing')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openFixture(page, 'room.html?room=workshop&bay=electrical-bench')
+  await page.waitForFunction(() => window.room)
+  for (const action of ['pick-up:outlet', 'receive:practice-board', 'inspect:outlet']) {
+    await page.evaluate((id) => {
+      window.room.world.perform(id)
+      window.room.stage.step(16)
+    }, action)
+  }
+  await page.evaluate(() => {
+    window.room.world.pointAt('outlet')
+    window.room.stage.step(16)
+  })
+  // Looking closely puts the thing in the middle of the view.
+  const view = (await page.locator('#stage').boundingBox())!
+  const list = (await page.locator('.env-bubble').boundingBox())!
+  const middle = view.x + view.width / 2
+  expect(list.height).toBeGreaterThan(view.height / 2)
+  expect(list.x > middle || list.x + list.width < middle).toBe(true)
+})
