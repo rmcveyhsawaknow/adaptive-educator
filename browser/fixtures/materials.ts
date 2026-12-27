@@ -24,3 +24,13 @@ export const MATERIALS: Lab['materials'] = [
   material('highlighter'),
   material('mystery'),
 ]
+
+/** For a small box: two long and two short sides, one of them still to be cut. */
+export const WOODWORK: Lab['materials'] = [
+  material('pine-board', 2, { length: 12 }, 'long-board'),
+  material('pine-board', 1, { length: 7 }, 'short-board'),
+  material('pine-board', 1, { length: 24 }, 'uncut-board'),
+  ...['box-base', 'tape-measure', 'pencil', 'combination-square', 'hand-saw', 'hammer'].map((id) =>
+    material(id),
+  ),
+]

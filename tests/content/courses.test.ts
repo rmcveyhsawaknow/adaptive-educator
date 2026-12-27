@@ -47,9 +47,7 @@ const ROOMS = { science: scienceLab, trade: workshop }
  * Readings that a course asks for and its room does not give yet. The steps are still done. When a room learns to
  * give one, this list has to be changed, and the reading is checked from then on.
  */
-const NOT_SIMULATED: Record<string, string[]> = {
-  'measure-and-build': ['angle', 'length', 'mark-at'],
-}
+const NOT_SIMULATED: Record<string, string[]> = {}
 
 /** Does one step the way a learner would, by the actions on offer. Returns why it could not be done. */
 function doStep(world: World, step: ProcedureStep, missing: Set<string>): string | undefined {
@@ -58,6 +56,9 @@ function doStep(world: World, step: ProcedureStep, missing: Set<string>): string
   world.pointAt(to ?? target)
   const carried = tool ?? (action === 'connect' || action === 'place' ? target : undefined)
   const outcomes = []
+  // Where the pencil draws is set on the board first.
+  if (action === 'mark' && check.type === 'range')
+    outcomes.push(world.set(target, check.property, (check.min + check.max) / 2))
   if (carried !== undefined && world.held !== carried) outcomes.push(world.perform(`pick-up:${carried}`))
   for (let tries = 0; tries < 100; tries++) {
     if (action === 'set' && check.type === 'equals' && world.value(target, check.property) === wanted) break
@@ -82,7 +83,10 @@ function doStep(world: World, step: ProcedureStep, missing: Set<string>): string
   const refused = outcomes.find(({ done }) => !done)
   if (refused) return refused.message
   if (check.type === 'done') return
-  const value = world.value(target, check.property)
+  const shown = outcomes.flatMap(({ readings = [] }) => readings)
+  const value =
+    world.value(target, check.property) ??
+    shown.findLast(({ property }) => property === check.property)?.value
   if (value === undefined) {
     missing.add(check.property)
     return

@@ -6,6 +6,8 @@ import { DEV_URL, expect, test } from './helpers'
 // check is in docs/quality/accessibility.md. Add new screens here.
 
 const COURSE = '#course=sample-fractions'
+const STRIPS = `${COURSE}&lab=fraction-strips`
+const CIRCUIT = '#course=electric-circuits&lab=push-and-flow-lab'
 const LESSON = `${COURSE}&lesson=one-part`
 const ASSESSMENT = `${COURSE}&assessment=unit-check`
 const press = async (page: Page, name: string, times = 1) => {
@@ -14,6 +16,36 @@ const press = async (page: Page, name: string, times = 1) => {
 const question = (number: number) => async (page: Page) => {
   await press(page, 'Start')
   await press(page, 'Next', number - 1)
+}
+
+const act = (page: Page, id: string) => page.locator(`.env-actions [data-action="${id}"]`).press('Enter')
+
+/** A circuit with the power on and one measurement in the notebook. */
+async function measureCurrent(page: Page) {
+  await press(page, 'Start')
+  await act(page, 'pick-up:small-resistor')
+  await act(page, 'receive:board')
+  await page.getByRole('slider', { name: 'Voltage' }).fill('2')
+  await press(page, 'Check')
+  await act(page, 'switch.on:supply')
+  await act(page, 'pick-up:amp-meter')
+  await act(page, 'measure:small-resistor')
+  await expect(page.getByRole('cell', { name: '20.0 mA' })).toBeVisible()
+}
+
+async function finishStrips(page: Page) {
+  await press(page, 'Start')
+  await act(page, 'inspect:whole')
+  await act(page, 'inspect:fourths')
+  for (const id of ['fourths', 'fourths-2', 'fourths-3', 'fourths-4']) {
+    await act(page, `pick-up:${id}`)
+    await act(page, 'receive:whole')
+  }
+  await act(page, 'pick-up:fourths')
+  await act(page, 'put-back:fourths')
+  await act(page, 'pick-up:whole')
+  await act(page, 'measure:fourths')
+  await expect(page.getByRole('heading', { name: 'Lab done' })).toBeVisible()
 }
 
 /** Address, and what to press there. */
@@ -33,7 +65,6 @@ const SCREENS: Record<string, [string, ((page: Page) => Promise<void>)?]> = {
   offline: ['#settings=offline'],
   accessibility: ['#settings=accessibility'],
   'a wrong address': ['#nowhere'],
-  lab: [`${COURSE}&lab=fraction-strips`],
   'a large picture': [
     LESSON,
     async (page) => {
@@ -41,6 +72,27 @@ const SCREENS: Record<string, [string, ((page: Page) => Promise<void>)?]> = {
       await press(page, 'See it large')
     },
   ],
+  lab: [STRIPS],
+  'lab step with a hint': [
+    STRIPS,
+    async (page) => {
+      await press(page, 'Start')
+      await act(page, 'inspect:whole')
+      await act(page, 'inspect:fourths')
+      await press(page, 'Hint')
+    },
+  ],
+  'lab with a measurement': [CIRCUIT, measureCurrent],
+  'lab stopped at a hazard': [
+    CIRCUIT,
+    async (page) => {
+      await measureCurrent(page)
+      await act(page, 'put-back:amp-meter')
+      await act(page, 'disconnect:small-resistor')
+      await expect(page.getByRole('heading', { name: /^Stop\./ })).toBeVisible()
+    },
+  ],
+  'lab result': [STRIPS, finishStrips],
   ...Object.fromEntries(
     Array.from({ length: 8 }, (_, i) => [
       `lesson step ${i + 1}`,
