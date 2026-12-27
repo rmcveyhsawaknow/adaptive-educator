@@ -690,6 +690,15 @@ describe('journeys', () => {
     expect(found[0]).toContain(expected)
   })
 
+  it('keeps a history course in its museum, and wants a journey for a location', () => {
+    expect(problems(travel(undefined, { kind: 'history', variant: 'rivers', journey: 'nile' }))).toContain(
+      `${courseFile} environment.journey: A history course happens in its wing. Name the journey in the lessons that leave it`,
+    )
+    expect(problems(travel(undefined, { bay: 'giza' }))).toEqual([
+      `${courseFile} environment.bay: A bay in a geography course is a location, so name its journey too`,
+    ])
+  })
+
   it('refuses a place that is not on the journey', () => {
     expect(problems(travel(undefined, { journey: 'amazon' }))).toEqual([
       `${courseFile} environment.journey: There is no journeys/amazon.json`,

@@ -63,7 +63,7 @@ Images and recordings that are not original name their `source`, which must be o
 
 ## Lesson
 
-A lesson has `skills`, `modalities`, `minutes`, an optional `place` (`variant` and `bay`), and `steps`. Every step has an `id` and a `type`, and may have a `title` and `sources` (ids from `course.json`).
+A lesson has `skills`, `modalities`, `minutes`, an optional `place` (`variant`, `bay` and `journey`), and `steps`. Every step has an `id` and a `type`, and may have a `title` and `sources` (ids from `course.json`).
 
 | Step type | Fields |
 | --- | --- |
@@ -162,7 +162,7 @@ A pathway leads from the baseline to a kind of work or study. The [recommender](
 - A pathway has a baseline skill in its first stage, lists no skill twice, and never lists a skill before something it needs. Its taster only uses skills of the pathway, or skills they build on.
 
 - A history course names a wing that exists, and every `bay` in it is a room of that wing.
-- A journey that is named exists, and a `bay` beside it is a location with a site.
+- A journey that is named exists, and a `bay` beside it is a location with a site. A history course names its wing, and only its lessons, labs and assessments name a journey.
 - Every course has at least one lab and one assessment.
 - Every activity in `course.json` has a file, and every file is used exactly once.
 - Every course skill is taught by a lesson or lab and covered by an assessment item. Items may also use the course prerequisites.

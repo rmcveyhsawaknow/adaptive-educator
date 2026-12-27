@@ -479,7 +479,7 @@ function checkWings(
       )
   }
   const courseFile = `courses/${courseId}/course.json`
-  if (course.environment.variant === undefined && course.environment.journey === undefined)
+  if (course.environment.variant === undefined)
     report(courseFile, ['environment', 'variant'], 'A history course names its museum wing')
   check(courseFile, ['environment'], course.environment)
   for (const folder of Object.values(folders))
@@ -497,7 +497,11 @@ function checkJourneys(
 ) {
   const check = (file: string, path: Path, place: NonNullable<Lesson['place']>) => {
     const id = place.journey ?? course.environment.journey
-    if (id === undefined) return
+    if (id === undefined) {
+      if (course.environment.kind === 'geography' && place.bay !== undefined)
+        report(file, [...path, 'bay'], 'A bay in a geography course is a location, so name its journey too')
+      return
+    }
     const name = `journeys/${id}.json`
     if (!files.has(name)) {
       // One that the lesson takes from its course is reported there.
@@ -512,7 +516,14 @@ function checkJourneys(
     else if (!location.site)
       report(file, [...path, 'bay'], `"${bay}" in ${name} has no site, so nobody can go there`)
   }
-  check(`courses/${courseId}/course.json`, ['environment'], course.environment)
+  const courseFile = `courses/${courseId}/course.json`
+  if (course.environment.kind === 'history' && course.environment.journey !== undefined)
+    report(
+      courseFile,
+      ['environment', 'journey'],
+      'A history course happens in its wing. Name the journey in the lessons that leave it',
+    )
+  check(courseFile, ['environment'], course.environment)
   for (const folder of Object.values(folders))
     for (const [id, { place }] of parts[folder])
       if (place) check(`courses/${courseId}/${folder}/${id}.json`, ['place'], place)

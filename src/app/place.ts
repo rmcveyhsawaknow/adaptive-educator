@@ -12,6 +12,8 @@ export async function settingOf(
   place?: Lesson['place'],
 ): Promise<Setting> {
   const { kind, variant, journey } = { ...course.environment, ...place }
+  // Then the bay of the course is a place somewhere else.
+  if (place?.journey !== undefined) place = { ...place, bay: place.bay }
   try {
     if (journey !== undefined)
       return { course, place, journey: await content.journey(journey), media: content.journeyMedia }

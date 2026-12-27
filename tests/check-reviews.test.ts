@@ -1,3 +1,6 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { checkCourses, courseFiles, fingerprint, reviewProblems } from '../scripts/check-reviews'
 
@@ -62,4 +65,22 @@ it('every published course has passed its review', () => {
     ({ status, problems }) => status === 'published' && problems.length > 0,
   )
   expect(missing).toEqual([])
+})
+
+it('counts the wing and the journey that a course names as parts of it', () => {
+  const content = mkdtempSync(join(tmpdir(), 'reviews-'))
+  const write = (path: string, value: object) => {
+    mkdirSync(dirname(join(content, path)), { recursive: true })
+    writeFileSync(join(content, path), JSON.stringify(value, null, 2))
+  }
+  write('courses/cities/course.json', { environment: { kind: 'history', variant: 'rivers' } })
+  write('courses/cities/lessons/visit.json', { place: { journey: 'nile' } })
+  for (const path of ['wings/rivers.json', 'journeys/nile.json', 'journeys/amazon.json']) write(path, {})
+  expect([...courseFiles('cities', content).keys()].sort()).toEqual([
+    'courses/cities/course.json',
+    'courses/cities/lessons/visit.json',
+    'journeys/nile.json',
+    'wings/rivers.json',
+  ])
+  rmSync(content, { recursive: true })
 })
