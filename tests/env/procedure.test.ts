@@ -528,7 +528,10 @@ describe('real work, which is not always straight', () => {
     })
     const world = nook({ materials: strips })
     const steps = [step('fit', 'place', 'paper-strip', { to: 'paper-card', feedback: 'Which one fits?' })]
-    const { session } = start({ ...SAMPLE, stages: [{ id: 's', title: 'S', ordered: true, steps }] }, world)
+    const { session } = start(
+      { ...SAMPLE, materials: strips, stages: [{ id: 's', title: 'S', ordered: true, steps }] },
+      world,
+    )
     world.perform('pick-up:other')
     world.perform('receive:paper-card')
     expect(session.feedback).toEqual({ kind: 'miss', text: 'Which one fits?' })
