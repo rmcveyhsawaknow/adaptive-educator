@@ -1,13 +1,14 @@
-import { World } from '../interaction/world'
+import { tableRoom } from '../equipment/tabletop'
 import type { WorldModule } from '../registry'
 
 /** How many simulated classmates are in the room. */
 export const COMPANY = ['full', 'few', 'none'] as const
 
 /** Book work among simulated classmates. They work on their own things and never react to the learner. */
-export const createWorld: WorldModule['createWorld'] = ({ bay }) =>
-  new World({
+export const createWorld: WorldModule['createWorld'] = ({ bay, materials }) =>
+  tableRoom({
     start: bay,
+    materials,
     stations: [
       { id: 'seat', name: 'desk' },
       { id: 'library', name: 'book corner' },

@@ -51,6 +51,10 @@ export interface Thing {
   station: string
   /** Which model shows it, from a room's equipment list. */
   equipment?: string
+  /** The material of a lab that it is one of. */
+  material?: string
+  /** What it measures, such as its length. A room's simulation and lab checks read them like settings. */
+  values?: Record<string, number>
   /** What the learner reads when inspecting it. */
   about: string
   movable?: boolean
@@ -104,6 +108,8 @@ export interface Outcome {
   done: boolean
   /** One or two plain sentences for the screen and for screen readers. */
   message: string
+  /** It was refused because it would hurt someone. */
+  unsafe?: boolean
   readings?: Reading[]
 }
 
@@ -117,8 +123,14 @@ export interface Action {
   adjusts?: string
 }
 
+export interface Refusal {
+  message: string
+  /** It would hurt someone, and is not only impossible or too early. */
+  unsafe?: boolean
+}
+
 /** Returns the reason to refuse, or null to allow. */
-export type Guard = (deed: Deed) => string | null
+export type Guard = (deed: Deed) => string | Refusal | null
 
 type Place = { at: 'home' } | { at: 'hand' } | { at: 'worn' } | { at: 'on'; id: string; slot: number }
 
@@ -153,6 +165,8 @@ export class World {
     this.things = things
     this.#station = (stations.find(({ id }) => id === start) ?? stations[0]).id
     this.#thingById = new Map(things.map((thing) => [thing.id, thing]))
+    for (const { id, values = {} } of things)
+      for (const [property, value] of Object.entries(values)) this.#values.set(`${id}.${property}`, value)
     const ids = [...stations, ...things].map(({ id }) => id)
     const names = things.flatMap(({ controls = [] }) =>
       controls.flatMap((control) => [
@@ -448,10 +462,11 @@ export class World {
   }
 
   #attempt(deed: Deed): Outcome {
-    for (const guard of this.#guards) {
+    // The newest first: a lab explains a danger in its own words, before the room does.
+    for (const guard of [...this.#guards].reverse()) {
       const reason = guard(deed)
       if (reason === null) continue
-      const refused = { deed, done: false, message: reason }
+      const refused = { deed, done: false, ...(typeof reason === 'string' ? { message: reason } : reason) }
       this.#notify(refused)
       return refused
     }

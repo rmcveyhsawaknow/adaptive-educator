@@ -156,6 +156,12 @@ const materialSchema = z.strictObject({
   name: label,
   equipment: id.describe('Equipment id from the environment registry'),
   quantity: z.number().int().min(1).optional().describe('1 unless set'),
+  values: z
+    .record(id, z.number())
+    .optional()
+    .describe(
+      'What each piece measures, such as its length. docs/environments/ says which values each kind has',
+    ),
 })
 
 const stepCheckSchema = z.discriminatedUnion('type', [

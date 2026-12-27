@@ -1,13 +1,14 @@
-import { World } from '../interaction/world'
+import { tableRoom } from '../equipment/tabletop'
 import type { WorldModule } from '../registry'
 
 export const NOOK_THEMES = ['spruce', 'clay', 'plum'] as const
 export const NOOK_TIMES = ['day', 'evening', 'night'] as const
 
 /** The learner's own room. They set its colors, the light and the time of day with the things in it. */
-export const createWorld: WorldModule['createWorld'] = ({ bay }) =>
-  new World({
+export const createWorld: WorldModule['createWorld'] = ({ bay, materials }) =>
+  tableRoom({
     start: bay,
+    materials,
     stations: [
       { id: 'desk', name: 'desk' },
       { id: 'chair', name: 'reading chair' },

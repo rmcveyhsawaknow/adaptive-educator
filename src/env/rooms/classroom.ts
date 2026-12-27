@@ -1,6 +1,8 @@
 import { Group, PerspectiveCamera, Scene, Vector3 } from 'three'
+import { addWorkTable } from '../equipment/work-table'
 import type { GradeBand } from '../../schema/content'
 import { COLOR, contactShadows, Kit, lightRoom, SIZE } from '../look'
+import type { InteractionSetup } from '../interaction/view'
 import type { SceneModule } from '../registry'
 import { Surface } from '../surface'
 import { books, chair, person, plant, shell, table, window } from './furniture'
@@ -141,11 +143,21 @@ export const create: SceneModule['create'] = (_context, { gradeBand = '3-5' }, w
   })
   scene.add(buildRoom(age), ...Object.values(things), board, ...classmates.map(({ object }) => object))
   lightRoom(scene, 'day', { shadows: true })
+  const interaction: InteractionSetup = {
+    world,
+    objects: { ...things, board },
+    views: {
+      seat: { eye: new Vector3(0.2, 1.7, 2.35), target: new Vector3(0.2, 1.1, -1.6) },
+      library: { eye: new Vector3(-1.7, 1.55, 0.45), target: new Vector3(-2.95, 0.8, -1.35) },
+    },
+  }
+  const setTable = addWorkTable(scene, world, interaction, [0.2, 0, 1.6])
 
   return {
     scene,
     camera: new PerspectiveCamera(46, 1, 0.1, 40),
     update({ elapsed, reducedMotion }) {
+      setTable()
       const present = PRESENT[world.value('seating', 'company') as (typeof COMPANY)[number]]
       for (const [i, { object, upper }] of classmates.entries()) {
         object.visible = i < present
@@ -156,13 +168,6 @@ export const create: SceneModule['create'] = (_context, { gradeBand = '3-5' }, w
       }
     },
     surfaces: { wall, desk: page },
-    interaction: {
-      world,
-      objects: { ...things, board },
-      views: {
-        seat: { eye: new Vector3(0.2, 1.7, 2.35), target: new Vector3(0.2, 1.1, -1.6) },
-        library: { eye: new Vector3(-1.7, 1.55, 0.45), target: new Vector3(-2.95, 0.8, -1.35) },
-      },
-    },
+    interaction,
   }
 }

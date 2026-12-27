@@ -269,6 +269,9 @@ test('a hidden room is not drawn', async ({ page }) => {
 test('what a learner changes in their room is there again next time', async ({ page }) => {
   await addLearner(page, 'Ana')
   await page.goto(`${DEV_URL}/${COURSE}&lab=fraction-strips`)
+  // A lab starts at its work table.
+  const toDesk = page.locator('.env-actions').getByRole('button', { name: 'Go to the desk' })
+  await toDesk.click()
   const off = page.locator('.env-actions').getByRole('button', { name: 'Switch off the desk lamp' })
   await page.locator('.env-actions').getByRole('button', { name: 'Set the time of day to night' }).click()
   await off.click()
@@ -286,6 +289,7 @@ test('what a learner changes in their room is there again next time', async ({ p
     })
   await expect.poll(saved).toEqual({ time: 'night', lamp: false })
   await page.reload()
+  await toDesk.click()
   await expect(on).toBeVisible()
 })
 

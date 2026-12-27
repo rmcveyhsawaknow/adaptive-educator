@@ -113,6 +113,16 @@ export const ROOMS: Rooms = {
   },
 }
 
+/** For an activity that happens in the room itself, such as a lab. It always gets a room as it was at first. */
+export interface VisitPlan {
+  /** Another one for each sitting. */
+  id: string
+  /** Hears of the room once it is set out, in 3D or in flat view. */
+  arrived(world: World): void
+  /** The room could not be opened. */
+  failed?(): void
+}
+
 /** The part of a course and its lesson, lab or assessment that says where it happens. */
 export interface Setting {
   course: Pick<Course, 'environment'> & Partial<Pick<Course, 'gradeBand'>>
@@ -125,6 +135,7 @@ export interface Setting {
   /** Takes the learner to the globe and its sites, also in a history course that otherwise uses the museum. */
   journey?: Journey
   media?: (src: string) => string
+  visit?: VisitPlan
 }
 
 /** Works out where an activity happens, from course data and the learner's choice of space. */
@@ -201,6 +212,7 @@ export class EnvironmentGuide {
       request.variant,
       request.bay,
       preference.learner,
+      setting.visit?.id,
       ...(room.follows ?? []).map((part) => request[part]),
     ])
     const latest = this.#visits.at(-1)
@@ -212,15 +224,22 @@ export class EnvironmentGuide {
     }
     const visit: Visit = { to, place: null, entered: Promise.resolve(false) }
     this.#visits = here ? [here, visit] : [visit]
-    return (visit.entered = this.#go(visit, id, room, request))
+    return (visit.entered = this.#go(visit, id, room, request, setting.visit))
   }
 
-  async #go(visit: Visit, environment: EnvironmentId, room: Room, request: RoomRequest): Promise<boolean> {
+  async #go(
+    visit: Visit,
+    environment: EnvironmentId,
+    room: Room,
+    request: RoomRequest,
+    plan?: VisitPlan,
+  ): Promise<boolean> {
     try {
       const [{ createWorld }, words] = await Promise.all([room.world(), room.words?.()])
       if (this.#visits.at(-1) !== visit) return false
       const world = createWorld(request)
       this.#furnish(world, room)
+      plan?.arrived(world)
       visit.place = {
         environment,
         world,
