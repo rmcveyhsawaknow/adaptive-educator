@@ -1,10 +1,13 @@
 import type { EnvironmentId } from '../engine/environment'
+import type { LessonStep } from '../schema/content'
 import type { Stage, StageEvent } from './core/stage'
 import type { QualityMode } from './core/quality'
 import { mountFlatView } from './flat/flat-view'
 import type { InteractionHost, InteractiveLoader } from './interaction/interactive'
 import type { World } from './interaction/world'
 import { supportsWebGL2 } from './support'
+
+export type SceneCue = Extract<LessonStep, { type: 'scene' }>['cue']
 
 export interface PlaceHost extends InteractionHost {
   /** The positioned box around the canvas and overlay. The drawing of the 2D mode goes in it. */
@@ -17,6 +20,8 @@ export interface PlaceToShow {
   world: World
   /** Downloads the 3D scene. It is never called in 2D mode, so a device without WebGL skips the download. */
   load: () => Promise<InteractiveLoader> | InteractiveLoader
+  /** Adds words that belong to the place, such as museum labels. They stay when the view changes. */
+  words?: (root: HTMLElement) => () => void
 }
 
 /** Why the 2D mode is on. The learner chose it, or 3D is missing, stopped, or did not load for this place. */
@@ -54,6 +59,8 @@ export class PlaceView {
   readonly #host: PlaceHost
   readonly #options: PlaceViewOptions
   readonly #notice = document.createElement('p')
+  readonly #words = document.createElement('div')
+  #removeWords: (() => void) | null = null
   #stage: Promise<Stage> | null = null
   /** Where the learner is going, and how it should be shown. */
   #place: PlaceToShow | null = null
@@ -76,6 +83,7 @@ export class PlaceView {
     this.#notice.className = 'env-notice'
     this.#notice.setAttribute('role', 'status')
     host.panel.before(this.#notice)
+    host.panel.prepend(this.#words)
   }
 
   /** The place on screen, which stays the old one while the next is loading. */
@@ -104,6 +112,24 @@ export class PlaceView {
     if (this.#flat === 'failed' || (this.#flat === 'stopped' && !this.#contextLost)) this.#flat = null
     await this.#render()
     return this.#place === place
+  }
+
+  /**
+   * Does what a `scene` step of a lesson asks for in the place on screen, in 3D and in 2D. `focus` and `play` go to
+   * the thing and highlight it, `highlight` does so only when it is within reach, and `show` and `hide` do what they
+   * say. Returns false when that is not possible here, and the words of the step say what matters.
+   */
+  cue(cue: SceneCue, target: string): boolean {
+    const world = this.shown?.world
+    if (!world) return false
+    if (cue === 'focus' || cue === 'play') return world.pointAt(target)
+    if (!world.things.some(({ id }) => id === target)) return false
+    if (cue === 'show' || cue === 'hide') {
+      world.setHidden(target, cue === 'hide')
+      return true
+    }
+    const near = world.stationOf(target) === null || world.stationOf(target) === world.station
+    return near && world.pointAt(target)
   }
 
   /** The learner's switch. Going back to 3D does nothing while `can3D` is false. */
@@ -139,6 +165,8 @@ export class PlaceView {
     this.#removeFlat?.()
     this.#removeFlat = null
     this.#notice.remove()
+    this.#removeWords?.()
+    this.#words.remove()
     const stage = await this.#openedStage()
     stage?.dispose()
   }
@@ -177,7 +205,7 @@ export class PlaceView {
         this.#removeFlat?.()
         this.#removeFlat = null
       })
-      this.#shown = { place, flat: null }
+      this.#arrive({ place, flat: null })
       this.#announce()
     } catch (error) {
       if (turn !== this.#turn) return
@@ -194,11 +222,19 @@ export class PlaceView {
       this.#removeFlat = mountFlatView(view, panel, place.environment, place.world)
     })
     canvas.hidden = true
-    this.#shown = { place, flat: this.#flat }
+    this.#arrive({ place, flat: this.#flat })
     this.#announce()
     const stage = await this.#openedStage()
     // Frees the scene, and with it the action list that belonged to the 3D view.
     if (turn === this.#turn) this.#keepingFocus(() => stage?.clear())
+  }
+
+  #arrive(shown: { place: PlaceToShow; flat: FlatReason | null }) {
+    if (shown.place !== this.#shown?.place) {
+      this.#removeWords?.()
+      this.#removeWords = shown.place.words?.(this.#words) ?? null
+    }
+    this.#shown = shown
   }
 
   /** The stage, if one was ever needed. */
@@ -251,7 +287,8 @@ export class PlaceView {
     change()
     if (!action || panel.contains(document.activeElement)) return
     const same = panel.querySelector<HTMLElement>(`[data-action="${CSS.escape(action)}"]`)
-    const next = same?.querySelector('input') ?? same ?? panel.querySelector('button')
+    const next =
+      same?.querySelector('input') ?? same ?? panel.querySelector<HTMLElement>('.env-actions button')
     next?.focus()
   }
 }

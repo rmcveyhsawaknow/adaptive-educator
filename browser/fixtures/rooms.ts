@@ -4,6 +4,7 @@ import type { EnvironmentId } from '../../src/engine/environment'
 import { Stage } from '../../src/env/core/stage'
 import { interactive } from '../../src/env/interaction/interactive'
 import { ROOMS } from '../../src/env/registry'
+import { media, WING } from './wing'
 
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const canvas = element<HTMLCanvasElement>('stage')
@@ -31,11 +32,13 @@ function textureMegabytes(scene: Scene): number {
 async function measure(id: EnvironmentId, variant?: string) {
   const room = ROOMS[id]!
   const [{ createWorld }, { create }] = await Promise.all([room.world(), room.scene()])
-  const world = createWorld({ variant })
+  // A museum is empty without a wing. This one fills a gallery to its limit.
+  const request = { variant, ...(id === 'museum' && { wing: WING, media }) }
+  const world = createWorld(request)
   let scene!: Scene
   await stage.goTo(
     interactive(async (context) => {
-      const environment = await create(context, { variant }, world)
+      const environment = await create(context, request, world)
       scene = environment.scene
       return environment
     }, host),

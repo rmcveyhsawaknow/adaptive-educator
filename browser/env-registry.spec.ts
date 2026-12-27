@@ -124,3 +124,78 @@ test('a world can be made without downloading three.js', async ({ page }) => {
   await expect(page.locator('body')).toHaveAttribute('data-station', 'desk')
   expect(requests.filter((url) => /three/.test(url))).toEqual([])
 })
+
+test('a room looks the way each learner left it, and reports what they change', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const { guide, preference, view, saved } = window.registry
+    const book = { course: { environment: { kind: 'book' as const } } }
+    const theme = () => view.shown!.world.value('paint', 'theme')
+    Object.assign(preference, {
+      learner: 'ana',
+      room: { theme: 'plum', lamp: false, company: 'few', time: 'noon' },
+    })
+    await guide.enter(book)
+    const { world } = view.shown!
+    const ana = [theme(), world.value('lamp', 'on'), world.value('window', 'time')]
+    world.perform('travel:chair')
+    world.perform('choose.theme.clay:paint')
+    preference.room = { ...preference.room, ...saved.at(-1)![0] }
+    await guide.enter(book)
+    const kept = view.shown!.world === world
+    Object.assign(preference, { learner: 'ben', room: {} })
+    await guide.enter(book)
+    return { ana, kept, ben: theme(), saved }
+  })
+  expect(result).toEqual({
+    ana: ['plum', false, 'evening'], // a time that is not on offer is ignored
+    kept: true,
+    ben: 'spruce',
+    saved: [[{ theme: 'clay' }, 'ana']], // only what changed
+  })
+})
+
+test('a lesson step can point at, show and hide things, in 3D and in 2D', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const { guide, view } = window.registry
+    const early = view.cue('focus', 'globe')
+    await guide.enter({ course: { environment: { kind: 'book' } } })
+    const { world } = view.shown!
+    const steps = [early]
+    const step = (...cue: Parameters<typeof view.cue>) => {
+      steps.push(view.cue(...cue))
+      return `${world.station} ${world.focus}`
+    }
+    const seen = [step('highlight', 'lamp'), step('highlight', 'globe'), step('focus', 'globe')]
+    await view.setFlat(true)
+    seen.push(step('hide', 'globe'), step('focus', 'globe'), step('show', 'globe'), step('focus', 'desk'))
+    seen.push(step('focus', 'no-such-thing'))
+    return { steps, seen }
+  })
+  expect(result.steps).toEqual([false, true, false, true, true, false, true, true, false])
+  expect(result.seen).toEqual([
+    'desk lamp',
+    'desk lamp',
+    'chair globe',
+    'chair null',
+    'chair null',
+    'chair null',
+    'desk null',
+    'desk null',
+  ])
+})
+
+test('the words of a museum stay when the view changes, and go with the museum', async ({ page }) => {
+  const enter = (kind: 'geography' | 'book') =>
+    page.evaluate((kind) => window.registry.guide.enter({ course: { environment: { kind } } }), kind)
+  const words = page.getByRole('region', { name: 'Museum tour' })
+  await enter('geography')
+  await expect(words).toHaveCount(1)
+  const same = await page.evaluate(async () => {
+    const before = document.querySelector('.museum-words')
+    await window.registry.view.setFlat(true)
+    return before === document.querySelector('.museum-words')
+  })
+  expect(same).toBe(true)
+  await enter('book')
+  await expect(words).toHaveCount(0)
+})

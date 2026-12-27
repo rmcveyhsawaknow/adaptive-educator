@@ -1,3 +1,4 @@
+import budgets from '../scripts/asset-budgets.json' with { type: 'json' }
 import type {} from './fixtures/room'
 import { countColors, expect, keepFrames, openFixture, test } from './helpers'
 
@@ -261,4 +262,55 @@ test('scenes follow the movement setting of the app before that of the device', 
   expect(await moves('less')).toBe(false)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   expect(await moves('normal')).toBe(true)
+})
+
+test('a full museum room stays within the scene budget', async ({ page }) => {
+  await openFixture(page, 'room.html?room=museum&wing=1&bay=room-1')
+  await page.waitForFunction(() => window.room)
+  for (const room of ['room-1', 'room-2', 'room-3']) {
+    const { drawCalls, triangles } = await page.evaluate((id) => {
+      const { stage, world } = window.room
+      stage.pause()
+      stage.setQuality('high')
+      if (world.station !== id) world.perform(`travel:${id}`)
+      for (let i = 0; i < 20; i++) stage.step(100)
+      return stage.stats
+    }, room)
+    expect(drawCalls).toBeLessThanOrEqual(budgets.scene.drawCalls)
+    expect(triangles).toBeLessThanOrEqual(budgets.scene.triangles)
+    expect(triangles).toBeGreaterThan(1000)
+  }
+})
+
+test('the museum tour leads through every room, and labels open for what the learner looks at', async ({
+  page,
+}) => {
+  await openFixture(page, 'room.html?room=museum&wing=1')
+  await page.waitForFunction(() => window.room)
+  const words = page.getByRole('region', { name: 'Museum tour' })
+  const here = () => page.evaluate(() => [window.room.world.station, window.room.world.focus])
+  await expect(words.getByRole('heading')).toHaveText('Sample wing')
+  await words.getByRole('button', { name: 'Start the tour' }).click()
+  await expect(words.getByRole('heading')).toBeFocused()
+  await expect(words).toContainText('Welcome to room 1.')
+  await expect(words.getByRole('listitem').first()).toHaveText('3100 BCE First event')
+  for (let i = 0; i < 9; i++) await words.getByRole('button', { name: 'Next' }).click()
+  await expect(words).toContainText('Welcome to room 2.')
+  expect(await here()).toEqual(['room-2', 'room-2-panel'])
+
+  await page.locator('.env-actions').getByRole('button', { name: 'Go to the room “Room 3”' }).click()
+  await page.getByRole('button', { name: 'Look closely at the sample picture' }).first().click()
+  await expect(words.getByRole('heading')).toHaveText('sample picture')
+  await expect(words.getByRole('img', { name: 'A red circle' })).toBeVisible()
+  await expect(words.getByRole('link', { name: 'Museum handbook' })).toHaveAttribute(
+    'href',
+    'https://example.org/handbook',
+  )
+  await words.getByRole('button', { name: 'Previous' }).click()
+  expect(await here()).toEqual(['room-3', 'sample-machine'])
+
+  // A lesson that points at an exhibit opens its label too.
+  await page.evaluate(() => void window.room.world.pointAt('sample-boat'))
+  await expect(words.getByRole('heading')).toHaveText('sample boat')
+  expect(await here()).toEqual(['room-2', 'sample-boat'])
 })
