@@ -1,0 +1,238 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "sun-rain-and-life",
+  "title": "Sun, rain and life",
+  "summary": "Why places differ, and what a biome is.",
+  "skills": ["geography.environment.biomes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-latitude",
+        "type": "choice",
+        "skills": ["geography.maps.lat-long"],
+        "prompt": "Which of these places is closest to the equator?",
+        "options": [
+          {
+            "id": "a",
+            "text": "60° N, 10° E",
+            "feedback": "60 degrees is far from the equator."
+          },
+          {
+            "id": "b",
+            "text": "3° S, 60° W"
+          },
+          {
+            "id": "c",
+            "text": "35° S, 18° E",
+            "feedback": "35 degrees is more than 3."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which number tells you how far from the equator?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Closest to the equator means the smallest latitude. North or south does not matter.",
+        "difficulty": -0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One Sun, two Januaries",
+      "body": "Aklavik is in the north of Canada. Its average for January is -27 °C. Manaus is in Brazil. Its average for January is about 27 °C. Both places get their warmth from the same Sun. What makes the difference?",
+      "sources": ["nasa-tundra", "nasa-rainforest"]
+    },
+    {
+      "id": "beams",
+      "type": "image",
+      "title": "The same light, spread out",
+      "image": {
+        "src": "media/sun-angle.svg",
+        "alt": "A round Earth with two equal beams of sunlight. At the equator the beam covers a short piece of ground. Near the pole it covers a much longer piece."
+      },
+      "body": "Follow the two beams. Both carry the same amount of sunlight. Near the equator it falls on a small piece of ground. Near the pole the round Earth curves away from the Sun, so the same light is spread over a larger piece. Each square meter gets less.\n\nThe picture shows the Earth in March or September. The axis of the Earth is tilted, so each half leans toward the Sun for part of the year and away for the other part. That makes the seasons. In midwinter, the far north gets no sunlight at all for a while.",
+      "sources": ["jpl-earth"]
+    },
+    {
+      "id": "rain",
+      "type": "text",
+      "title": "Rain, and what a biome is",
+      "body": "Warmth is only half of the story. The other half is **rain**. Places at the same latitude can be wet or dry. It depends on winds, mountains and the distance to the sea.\n\nWarmth and rain together decide which plants can grow. The plants decide which animals can live there. A large region with its own climate, plants and animals is a **biome**."
+    },
+    {
+      "id": "four",
+      "type": "text",
+      "title": "Four biomes",
+      "body": "Here are four biomes. There are others, such as forests that lose their leaves in winter.\n\n- **Tropical rainforest**: warm all year, with 2,000 mm of rain or more. Tall trees, vines and orchids. Cooler rainforests exist too.\n\n- **Desert**: usually less than 300 mm of rain. Often hot by day and cold by night. Plants that save water.\n\n- **Grassland**: about 500 to 950 mm of rain. Enough for grass, but not for many trees.\n\n- **Tundra**: very cold, with a short summer. Below the top layer, the ground stays frozen. Mosses and low shrubs.",
+      "sources": ["nasa-rainforest", "nasa-desert", "nasa-grassland", "nasa-tundra"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Aklavik gets about 266 mm of rain and snow in a year. The average is -27 °C in January and 14 °C in July. Which biome is it in?",
+      "work": [
+        "Rain and snow: 266 mm is little. That fits a desert **or** tundra.",
+        "Warmth: a very cold winter and a cool summer. That fits tundra.",
+        "Both clues have to fit."
+      ],
+      "answer": "Tundra. The rain alone would not have told you.",
+      "sources": ["nasa-tundra"]
+    },
+    {
+      "id": "try-biome",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "name-biome",
+        "type": "choice",
+        "skills": ["geography.environment.biomes"],
+        "prompt": "A place gets 700 mm of rain in a year. Summers are warm and winters are cold. Tall grass grows everywhere, and trees stand only along the streams. Which biome is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Grassland"
+          },
+          {
+            "id": "b",
+            "text": "Desert",
+            "feedback": "700 mm is far too much rain for a desert."
+          },
+          {
+            "id": "c",
+            "text": "Tundra",
+            "feedback": "Tundra has a cool, short summer and only low plants."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Is there enough rain for a forest? Is there more than in a desert?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The rain is enough for grass but not for many trees. Trees grow only where there is extra water.",
+        "difficulty": 0.5
+      },
+      "others": [
+        {
+          "id": "biome-meaning",
+          "type": "choice",
+          "skills": ["geography.environment.biomes"],
+          "prompt": "Which one is a biome?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Brazil",
+              "feedback": "This is a country. It holds several biomes."
+            },
+            {
+              "id": "b",
+              "text": "A rainy Monday",
+              "feedback": "This is weather on one day."
+            },
+            {
+              "id": "c",
+              "text": "The rainforest"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one is about climate, plants and animals together?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A biome is a large region with its own climate, plants and animals. It can cross many borders.",
+          "difficulty": 0
+        },
+        {
+          "id": "two-dry-places",
+          "type": "choice",
+          "skills": ["geography.environment.biomes"],
+          "prompt": "Deserts and tundra both get little rain or snow. Yet in summer, much of the tundra is wet and boggy. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It rains every day in summer",
+              "feedback": "The whole year brings only about 150 to 270 mm of rain and snow."
+            },
+            {
+              "id": "b",
+              "text": "Water dries up slowly in the cold and cannot sink into the frozen ground"
+            },
+            {
+              "id": "c",
+              "text": "The sea floods it each summer",
+              "feedback": "Some tundra is near the sea, but tundra far inland is boggy too."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of where the water can go: up into the air, or down into the ground.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Little water comes, but it also leaves slowly. That is why rain alone does not tell you how wet a place feels.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "try-sun",
+      "type": "check",
+      "item": {
+        "id": "why-cold-poles",
+        "type": "choice",
+        "skills": ["geography.environment.biomes"],
+        "prompt": "Why is it colder near the poles than near the equator?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The poles are much farther from the Sun",
+            "feedback": "The difference in distance is tiny next to the distance to the Sun."
+          },
+          {
+            "id": "b",
+            "text": "The Sun gives off colder light there",
+            "feedback": "It is the same light."
+          },
+          {
+            "id": "c",
+            "text": "The same sunlight is spread over more ground"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look at the picture with the two beams again.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Near the poles, the light comes in at a low angle. It covers more ground, so each piece gets less warmth.",
+        "difficulty": 0.5,
+        "sources": ["jpl-earth"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "High mountains near the equator can have snow on top. What does that tell you about latitude?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you will visit all four."
+    }
+  ]
+}
