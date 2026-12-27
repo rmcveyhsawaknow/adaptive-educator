@@ -1,0 +1,414 @@
+import type { LabAction } from '../../schema/content'
+
+// What the learner can do, with no three.js and no DOM. The 3D view, the action list and the 2D mode all read
+// from this one model and act through it, so none of them can offer something the others cannot.
+
+export interface Station {
+  id: string
+  /** Read after "Go to the", such as "workbench". */
+  name: string
+}
+
+export interface NumberControl {
+  type: 'number'
+  /** Matches `property` in lab checks, such as "amperage". */
+  property: string
+  name: string
+  min: number
+  max: number
+  step: number
+  value: number
+  unit?: string
+}
+
+export interface SwitchControl {
+  type: 'switch'
+  property: string
+  on: boolean
+}
+
+export type Control = NumberControl | SwitchControl
+
+/** Something in the scene. A thing can have several abilities, and every thing can be inspected. */
+export interface Thing {
+  id: string
+  /** Read after "the", such as "screwdriver". */
+  name: string
+  station: string
+  /** What the learner reads when inspecting it. */
+  about: string
+  movable?: boolean
+  wearable?: boolean
+  /** Held things that work on this one, and the wording, such as "Tighten the screw with the screwdriver". */
+  accepts?: { with: string; action: 'use' | 'measure' | 'mark'; label?: string }[]
+  /** Held things can be placed on, or connected to, this one. */
+  holds?: { action: 'place' | 'connect'; only?: string[]; capacity?: number }
+  controls?: Control[]
+}
+
+/** Something the learner did. The fields match a lab step, so the lab framework can compare them directly. */
+export interface Deed {
+  action: LabAction
+  target: string
+  with?: string
+  to?: string
+  property?: string
+  value?: number | boolean
+}
+
+export interface Outcome {
+  deed: Deed
+  /** False when a guard refused, for example because safety glasses are not on. Nothing changed then. */
+  done: boolean
+  /** One or two plain sentences for the screen and for screen readers. */
+  message: string
+}
+
+export interface Action {
+  id: string
+  label: string
+  /** The thing or station it belongs to. */
+  subject: string
+  deed: Deed
+  /** Set for the smaller and larger steps of a number control. A slider can stand in for the pair. */
+  adjusts?: string
+}
+
+/** Returns the reason to refuse, or null to allow. */
+export type Guard = (deed: Deed) => string | null
+
+type Place = { at: 'home' } | { at: 'hand' } | { at: 'worn' } | { at: 'on'; id: string }
+
+const HOME: Place = { at: 'home' }
+
+function sentence(text: string): string {
+  return text[0].toUpperCase() + text.slice(1)
+}
+
+export class World {
+  readonly stations: readonly Station[]
+  readonly things: readonly Thing[]
+  #thingById: Map<string, Thing>
+  #station: string
+  #places = new Map<string, Place>()
+  /** Where the held thing came from, so it can go back. */
+  #origin: Place = HOME
+  #values = new Map<string, number | boolean>()
+  #hidden = new Set<string>()
+  #focus: string | null = null
+  #guards = new Set<Guard>()
+  #listeners = new Set<(outcome: Outcome | null) => void>()
+
+  constructor({ stations, things }: { stations: Station[]; things: Thing[] }) {
+    if (!stations.length) throw new Error('A world needs at least one station')
+    this.stations = stations
+    this.things = things
+    this.#station = stations[0].id
+    this.#thingById = new Map(things.map((thing) => [thing.id, thing]))
+    const ids = [...stations, ...things].map(({ id }) => id)
+    const repeated = ids.find((id, i) => ids.indexOf(id) !== i)
+    if (repeated) throw new Error(`The id "${repeated}" is used twice`)
+    for (const { id, station, controls = [] } of things) {
+      if (!stations.some((known) => known.id === station)) {
+        throw new Error(`"${id}" is at the unknown station "${station}"`)
+      }
+      for (const control of controls) {
+        this.#values.set(
+          `${id}.${control.property}`,
+          control.type === 'switch' ? control.on : control.value,
+        )
+      }
+    }
+  }
+
+  get station(): string {
+    return this.#station
+  }
+
+  get held(): string | null {
+    return this.things.find(({ id }) => this.placeOf(id).at === 'hand')?.id ?? null
+  }
+
+  /** The thing or station that is highlighted. */
+  get focus(): string | null {
+    return this.#focus
+  }
+
+  placeOf(id: string): Place {
+    return this.#places.get(id) ?? HOME
+  }
+
+  thing(id: string): Thing {
+    const thing = this.#thingById.get(id)
+    if (!thing) throw new Error(`There is no "${id}" here`)
+    return thing
+  }
+
+  value(id: string, property: string): number | boolean | undefined {
+    return this.#values.get(`${id}.${property}`)
+  }
+
+  /** The station a thing is at now. Null while it is in the learner's hand or worn. */
+  stationOf(id: string): string | null {
+    const place = this.placeOf(id)
+    if (place.at === 'home') return this.thing(id).station
+    return place.at === 'on' ? this.stationOf(place.id) : null
+  }
+
+  isHidden(id: string): boolean {
+    return this.#hidden.has(id)
+  }
+
+  /** Things the learner can reach from here, without the held one. */
+  get reachable(): Thing[] {
+    return this.things.filter(({ id }) => !this.#hidden.has(id) && this.stationOf(id) === this.#station)
+  }
+
+  /** Everything the learner can do now, in reading order: the hand, what is worn, things here, other stations. */
+  get actions(): Action[] {
+    const { held } = this
+    const worn = this.things.filter(({ id }) => this.placeOf(id).at === 'worn')
+    return [
+      ...(held ? this.actionsFor(held) : []),
+      ...worn.flatMap(({ id }) => this.actionsFor(id)),
+      ...this.reachable.flatMap(({ id }) => this.actionsFor(id)),
+      ...this.stations.filter(({ id }) => id !== this.#station).flatMap(({ id }) => this.actionsFor(id)),
+    ]
+  }
+
+  /** What can be done with one thing or station now. The most likely action comes first. */
+  actionsFor(subject: string): Action[] {
+    const station = this.stations.find(({ id }) => id === subject)
+    if (station) {
+      if (subject === this.#station) return []
+      return [
+        {
+          id: `travel:${subject}`,
+          label: `Go to the ${station.name}`,
+          subject,
+          deed: { action: 'travel', target: subject },
+        },
+      ]
+    }
+
+    const thing = this.thing(subject)
+    const at = this.placeOf(subject).at
+    const here = this.stationOf(subject) === this.#station
+    if (this.#hidden.has(subject) || (!here && at !== 'hand' && at !== 'worn')) return []
+
+    const actions: Action[] = []
+    const add = (key: string, label: string, deed: Deed, adjusts?: string) =>
+      actions.push({ id: `${key}:${subject}`, label, subject, deed, adjusts })
+    const { held } = this
+    const the = `the ${thing.name}`
+
+    if (at === 'hand') add('put-back', `Put ${the} back`, { action: 'place', target: subject })
+    if (at === 'worn') add('take-off', `Take off ${the}`, { action: 'place', target: subject })
+    if (held && held !== subject && at !== 'worn') {
+      const tool = this.thing(held).name
+      for (const { with: needed, action, label } of thing.accepts ?? []) {
+        if (needed !== held) continue
+        const wording = { use: `Use the ${tool} on`, measure: `Measure with the ${tool}:`, mark: 'Mark' }[
+          action
+        ]
+        add(action, label ?? `${wording} ${the}`, { action, target: subject, with: held })
+      }
+      if (this.#fits(held, thing)) {
+        const label =
+          thing.holds!.action === 'connect'
+            ? `Connect the ${tool} to ${the}`
+            : `Place the ${tool} on ${the}`
+        add('receive', label, { action: thing.holds!.action, target: held, to: subject })
+      }
+    }
+    if (here && thing.movable) {
+      const place = this.placeOf(subject)
+      const connected = place.at === 'on' && this.thing(place.id).holds?.action === 'connect'
+      if (connected) add('disconnect', `Disconnect ${the}`, { action: 'disconnect', target: subject })
+      else add('pick-up', `Pick up ${the}`, { action: 'pick-up', target: subject })
+    }
+    if (here && thing.wearable) add('wear', `Put on ${the}`, { action: 'wear', target: subject })
+    if (here || at === 'hand') {
+      for (const control of thing.controls ?? []) this.#addControl(thing, control, add)
+    }
+    add('inspect', `Look closely at ${the}`, { action: 'inspect', target: subject })
+    return actions
+  }
+
+  #addControl(
+    thing: Thing,
+    control: Control,
+    add: (k: string, l: string, d: Deed, adjusts?: string) => void,
+  ) {
+    const { property } = control
+    const value = this.value(thing.id, property)
+    if (control.type === 'switch') {
+      add(`switch.${property}`, `Switch ${value ? 'off' : 'on'} the ${thing.name}`, {
+        action: value ? 'switch-off' : 'switch-on',
+        target: thing.id,
+        property,
+        value: !value,
+      })
+      return
+    }
+    for (const [key, word, change] of [
+      ['raise', 'Raise', control.step],
+      ['lower', 'Lower', -control.step],
+    ] as const) {
+      const next = this.#clamp(control, (value as number) + change)
+      if (next === value) continue
+      const label = `${word} the ${control.name} to ${next}${control.unit ? ` ${control.unit}` : ''}`
+      add(`${key}.${property}`, label, { action: 'set', target: thing.id, property, value: next }, property)
+    }
+  }
+
+  /** Does an action that is on offer now. */
+  perform(actionId: string): Outcome {
+    const action = this.actionsFor(actionId.slice(actionId.indexOf(':') + 1)).find(
+      ({ id }) => id === actionId,
+    )
+    if (!action) throw new Error(`"${actionId}" is not possible now`)
+    return this.#attempt(action.deed)
+  }
+
+  /** Sets a number control directly, as a slider does. The value is moved to the nearest step in range. */
+  set(id: string, property: string, value: number): Outcome {
+    const control = this.thing(id).controls?.find((candidate) => candidate.property === property)
+    if (control?.type !== 'number') throw new Error(`"${id}" has no number control "${property}"`)
+    if (!this.actionsFor(id).some(({ adjusts }) => adjusts === property)) {
+      throw new Error(`"${id}" cannot be set now`)
+    }
+    return this.#attempt({ action: 'set', target: id, property, value: this.#clamp(control, value) })
+  }
+
+  /** Highlights a thing or station, or nothing. It never changes what is possible. */
+  setFocus(subject: string | null): void {
+    if (subject === this.#focus) return
+    this.#focus = subject
+    this.#notify(null)
+  }
+
+  /** Shows or hides a thing, for example when a lab step reveals it. */
+  setHidden(id: string, hidden: boolean): void {
+    if (hidden === this.#hidden.has(this.thing(id).id)) return
+    if (hidden) this.#hidden.add(id)
+    else this.#hidden.delete(id)
+    if (hidden && this.#focus === id) this.#focus = null
+    this.#notify(null)
+  }
+
+  /** Adds a rule that can refuse a deed before it happens. Returns a function that removes it. */
+  addGuard(guard: Guard): () => void {
+    this.#guards.add(guard)
+    return () => void this.#guards.delete(guard)
+  }
+
+  /** Calls back with each outcome, and with null when only the focus or visibility changed. */
+  subscribe(listener: (outcome: Outcome | null) => void): () => void {
+    this.#listeners.add(listener)
+    return () => void this.#listeners.delete(listener)
+  }
+
+  #notify(outcome: Outcome | null) {
+    for (const listener of [...this.#listeners]) listener(outcome)
+  }
+
+  #attempt(deed: Deed): Outcome {
+    for (const guard of this.#guards) {
+      const reason = guard(deed)
+      if (reason === null) continue
+      const refused = { deed, done: false, message: reason }
+      this.#notify(refused)
+      return refused
+    }
+    const outcome = { deed, done: true, message: this.#apply(deed) }
+    if (this.#focus !== null && !this.actionsFor(this.#focus).length) this.#focus = null
+    this.#notify(outcome)
+    return outcome
+  }
+
+  #apply({ action, target, with: tool, to, property, value }: Deed): string {
+    if (action === 'travel') {
+      this.#station = target
+      const names = this.reachable.map(({ name }) => name)
+      const here = names.length ? ` Here: ${names.join(', ')}.` : ''
+      return `You are at the ${this.stations.find(({ id }) => id === target)!.name}.${here}`
+    }
+    const thing = this.thing(target)
+    switch (action) {
+      case 'inspect':
+        return thing.about
+      case 'wear':
+        this.#places.set(target, { at: 'worn' })
+        return `You are wearing the ${thing.name}.`
+      case 'pick-up':
+      case 'disconnect': {
+        const { held } = this
+        const origin = this.placeOf(target)
+        if (held) this.#places.set(held, this.#returnPlace(held))
+        this.#origin = origin
+        this.#places.set(target, { at: 'hand' })
+        const swapped = held ? ` The ${this.thing(held).name} is back in its place.` : ''
+        return `You are holding the ${thing.name}.${swapped}`
+      }
+      case 'place':
+      case 'connect': {
+        if (to) {
+          this.#places.set(target, { at: 'on', id: to })
+          const joined = action === 'connect' ? 'connected to' : 'on'
+          return `The ${thing.name} is ${joined} the ${this.thing(to).name}.`
+        }
+        this.#places.set(target, this.placeOf(target).at === 'hand' ? this.#returnPlace(target) : HOME)
+        return `The ${thing.name} is back in its place.`
+      }
+      case 'switch-on':
+      case 'switch-off':
+      case 'set': {
+        this.#values.set(`${target}.${property}`, value!)
+        if (action !== 'set') return `The ${thing.name} is ${value ? 'on' : 'off'}.`
+        const control = thing.controls!.find(
+          (candidate) => candidate.property === property,
+        ) as NumberControl
+        return `${sentence(control.name)}: ${value}${control.unit ? ` ${control.unit}` : ''}.`
+      }
+      default:
+        return `You used the ${this.thing(tool!).name} on the ${thing.name}.`
+    }
+  }
+
+  /** The held thing goes back where it was, or home if something else has taken that spot since. */
+  #returnPlace(held: string): Place {
+    const origin = this.#origin
+    return origin.at === 'on' && !this.#fits(held, this.thing(origin.id)) ? HOME : origin
+  }
+
+  #fits(held: string, target: Thing): boolean {
+    const { holds } = target
+    if (!holds || (holds.only && !holds.only.includes(held))) return false
+    if (this.#isOn(target.id, held)) return false // a tray cannot be placed on what it carries
+    return this.#carried(target.id).length < (holds.capacity ?? 1)
+  }
+
+  #carried(id: string): Thing[] {
+    return this.things.filter((thing) => {
+      const place = this.placeOf(thing.id)
+      return place.at === 'on' && place.id === id
+    })
+  }
+
+  /** Which spot of its holder a placed thing takes, counting from 0. */
+  slotOf(id: string): number {
+    const place = this.placeOf(id)
+    return place.at === 'on' ? this.#carried(place.id).findIndex((thing) => thing.id === id) : 0
+  }
+
+  #isOn(id: string, carrier: string): boolean {
+    const place = this.placeOf(id)
+    return place.at === 'on' && (place.id === carrier || this.#isOn(place.id, carrier))
+  }
+
+  #clamp({ min, max, step }: NumberControl, value: number): number {
+    const stepped = min + Math.round((value - min) / step) * step
+    return Number(Math.min(max, Math.max(min, stepped)).toFixed(6))
+  }
+}

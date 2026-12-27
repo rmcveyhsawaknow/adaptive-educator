@@ -1,0 +1,514 @@
+import {
+  BackSide,
+  Box3,
+  InstancedMesh,
+  MathUtils,
+  Mesh,
+  MeshBasicMaterial,
+  Quaternion,
+  Raycaster,
+  SkinnedMesh,
+  Vector2,
+  Vector3,
+  type Object3D,
+  type PerspectiveCamera,
+  type Scene,
+} from 'three'
+import type { FrameInfo } from '../core/stage'
+import { GamepadReader, listen, type Command } from './input'
+import type { Outcome, World } from './world'
+
+export interface StationView {
+  /** Where the learner's eyes are, in world units (meters). */
+  eye: Vector3
+  /** The point in the middle of the picture. */
+  target: Vector3
+}
+
+/** What an environment provides so its scene can be used. Everything is looked up by the ids in `world`. */
+export interface InteractionSetup {
+  world: World
+  /** A thing with no object can still be used from the action list. */
+  objects: Record<string, Object3D>
+  /** One view for each station. */
+  views: Record<string, StationView>
+  /** Empty objects that mark where placed things go, one per slot. Without them, things go on top. */
+  slots?: Record<string, Object3D[]>
+}
+
+interface Pose {
+  position: Vector3
+  quaternion: Quaternion
+  scale: number
+}
+
+interface Movable {
+  object: Object3D
+  /** As the environment built it, in world space. */
+  home: Pose
+  /** Local scale at home, which held things shrink from. */
+  baseScale: Vector3
+  /** Longest side in meters. */
+  size: number
+  /** From the object's origin to its middle, at home. */
+  middle: Vector3
+  now: Pose
+}
+
+const TRAVEL_SECONDS = 0.9
+const GESTURE_SECONDS = 0.7
+const LOOK_YAW = 1.1
+const LOOK_PITCH = 0.6
+const HELD_SIZE = 0.28
+/** Narrow screens widen the vertical field of view until the picture is this wide, in degrees. */
+const MIN_HORIZONTAL_FOV = 48
+const MAX_VERTICAL_FOV = 78
+const OUTLINE_METERS = 0.012
+/** Where else to look when a finger just misses, in pixels. */
+const NEAR_MISSES = [12, 24]
+
+const damp = (delta: number, speed: number) => 1 - Math.exp(-delta * speed)
+
+const scratch = new Vector3()
+const scratchTurn = new Quaternion()
+
+function shown(object: Object3D | null): boolean {
+  for (let node = object; node; node = node.parent) if (!node.visible) return false
+  return true
+}
+
+/** Draws the world's state in the scene, and turns pointer, keyboard and gamepad input into its actions. */
+export class InteractionView {
+  readonly #world: World
+  readonly #setup: InteractionSetup
+  readonly #scene: Scene
+  readonly #camera: PerspectiveCamera
+  readonly #canvas: HTMLCanvasElement
+  readonly #bubble = document.createElement('div')
+  readonly #listeners = new AbortController()
+  readonly #unsubscribe: () => void
+  readonly #gamepad = new GamepadReader()
+  readonly #raycaster = new Raycaster()
+  readonly #movables = new Map<string, Movable>()
+  readonly #subjects = new Map<Object3D, string>()
+  readonly #outlineMaterial = new MeshBasicMaterial({ color: 0xffd23f, side: BackSide })
+  #outlines: Mesh[] = []
+  #outlined: string | null = null
+  #baseFov: number
+  #hoverAt: Vector2 | null = null
+  #from: { eye: Vector3; yaw: number; pitch: number }
+  #travel = 1
+  #look = { yaw: 0, pitch: 0 }
+  #lookGoal = { yaw: 0, pitch: 0 }
+  #gesture: { tool: string; target: string; time: number } | null = null
+
+  constructor(
+    setup: InteractionSetup,
+    scene: Scene,
+    camera: PerspectiveCamera,
+    canvas: HTMLCanvasElement,
+    overlay: HTMLElement,
+  ) {
+    this.#setup = setup
+    this.#world = setup.world
+    this.#scene = scene
+    this.#camera = camera
+    this.#canvas = canvas
+    this.#baseFov = camera.fov
+    this.#from = this.#stationPose()
+
+    scene.updateMatrixWorld(true)
+    for (const thing of this.#world.things) {
+      const object = setup.objects[thing.id]
+      if (!object) continue
+      this.#subjects.set(object, thing.id)
+      if (!thing.movable) continue
+      const home: Pose = { position: new Vector3(), quaternion: new Quaternion(), scale: 1 }
+      object.matrixWorld.decompose(home.position, home.quaternion, scratch)
+      const bounds = new Box3().setFromObject(object)
+      this.#movables.set(thing.id, {
+        object,
+        home,
+        baseScale: object.scale.clone(),
+        size: Math.max(...bounds.getSize(scratch).toArray(), 0.001),
+        middle: bounds.getCenter(new Vector3()).sub(home.position),
+        now: { ...home, position: home.position.clone(), quaternion: home.quaternion.clone() },
+      })
+    }
+
+    this.#bubble.className = 'env-bubble'
+    this.#bubble.hidden = true
+    // The action list offers the same buttons to the keyboard and to screen readers.
+    this.#bubble.setAttribute('aria-hidden', 'true')
+    overlay.append(this.#bubble)
+
+    const { signal } = this.#listeners
+    listen(
+      canvas,
+      {
+        command: (command) => this.command(command),
+        hover: (x, y) => (this.#hoverAt = new Vector2(x, y)),
+        tap: (x, y, precise) => this.#tap(x, y, precise),
+      },
+      signal,
+    )
+    this.#unsubscribe = this.#world.subscribe((outcome) => this.#onChange(outcome))
+    this.#fillBubble()
+  }
+
+  command(command: Command): void {
+    const world = this.#world
+    switch (command.type) {
+      case 'look':
+        this.#lookGoal.yaw = MathUtils.clamp(this.#lookGoal.yaw + command.yaw, -LOOK_YAW, LOOK_YAW)
+        this.#lookGoal.pitch = MathUtils.clamp(
+          this.#lookGoal.pitch + command.pitch,
+          -LOOK_PITCH,
+          LOOK_PITCH,
+        )
+        return
+      case 'next':
+      case 'previous': {
+        const subjects = [...new Set(world.actions.map(({ subject }) => subject))]
+        if (!subjects.length) return
+        const at = world.focus === null ? -1 : subjects.indexOf(world.focus)
+        const step = command.type === 'next' ? 1 : -1
+        const from = at === -1 && step === -1 ? 0 : at
+        world.setFocus(subjects[(from + step + subjects.length) % subjects.length])
+        this.#lookToward(world.focus!)
+        return
+      }
+      case 'act':
+        if (world.focus !== null) this.#act(world.focus)
+        return
+      case 'raise':
+      case 'lower': {
+        const { focus } = world
+        const action =
+          focus === null
+            ? null
+            : world.actionsFor(focus).find(({ id }) => id.startsWith(`${command.type}.`))
+        if (action) world.perform(action.id)
+        return
+      }
+      case 'cancel':
+        if (world.held) world.perform(`put-back:${world.held}`)
+        else world.setFocus(null)
+    }
+  }
+
+  update({ delta, reducedMotion }: FrameInfo): void {
+    const pads = navigator.getGamepads?.() ?? []
+    const pad = pads.find((candidate) => candidate?.mapping === 'standard') ?? null
+    for (const command of this.#gamepad.read(pad, delta)) this.command(command)
+
+    this.#moveCamera(delta, reducedMotion)
+    if (this.#hoverAt) {
+      const subject = this.#pick(this.#hoverAt.x, this.#hoverAt.y)
+      this.#hoverAt = null
+      // Leaving a thing keeps its highlight, so the mouse can reach the buttons beside it.
+      if (subject) this.#world.setFocus(subject)
+      this.#canvas.style.cursor = subject ? 'pointer' : ''
+    }
+    this.#moveThings(delta, reducedMotion)
+    this.#placeBubble()
+  }
+
+  dispose(): void {
+    this.#listeners.abort()
+    this.#unsubscribe()
+    this.#clearOutline()
+    this.#outlineMaterial.dispose()
+    this.#bubble.remove()
+    this.#canvas.style.cursor = ''
+  }
+
+  // --- Input ---
+
+  #tap(x: number, y: number, precise: boolean) {
+    const subject = this.#pick(x, y, !precise)
+    // A finger covers what it touches, so the first tap highlights and shows the choices. A mouse has already
+    // shown them by hovering.
+    if (subject && (precise || subject === this.#world.focus)) this.#act(subject)
+    else this.#world.setFocus(subject)
+  }
+
+  #act(subject: string) {
+    this.#world.setFocus(subject)
+    const action = this.#world.actionsFor(subject)[0]
+    if (action) this.#world.perform(action.id)
+  }
+
+  /** The thing at a point of the canvas, or the station it belongs to when that is somewhere else. */
+  #pick(x: number, y: number, forgiving = false): string | null {
+    const exact = this.#pickExact(x, y)
+    if (exact || !forgiving) return exact
+    for (const distance of NEAR_MISSES) {
+      for (let i = 0; i < 8; i++) {
+        const angle = (i * Math.PI) / 4
+        const near = this.#pickExact(x + Math.cos(angle) * distance, y + Math.sin(angle) * distance)
+        if (near) return near
+      }
+    }
+    return null
+  }
+
+  #pickExact(x: number, y: number): string | null {
+    const { clientWidth, clientHeight } = this.#canvas
+    this.#raycaster.setFromCamera(
+      new Vector2((x / clientWidth) * 2 - 1, 1 - (y / clientHeight) * 2),
+      this.#camera,
+    )
+    const hit = this.#raycaster.intersectObject(this.#scene).find(({ object }) => shown(object))
+    for (let node = hit?.object ?? null; node; node = node.parent) {
+      const id = this.#subjects.get(node)
+      if (id === undefined) continue
+      if (this.#world.actionsFor(id).length) return id
+      return this.#world.stationOf(id)
+    }
+    return null
+  }
+
+  // --- Reactions to the world ---
+
+  #onChange(outcome: Outcome | null) {
+    if (outcome?.done) {
+      const { action, target, with: tool } = outcome.deed
+      if (action === 'travel') {
+        const { x, y } = this.#camera.rotation
+        this.#from = { eye: this.#camera.position.clone(), yaw: y, pitch: x }
+        this.#travel = 0
+        this.#look = { yaw: 0, pitch: 0 }
+        this.#lookGoal = { yaw: 0, pitch: 0 }
+      } else if (tool) {
+        this.#gesture = { tool, target, time: 0 }
+      }
+    }
+    this.#fillBubble()
+    this.#outline(this.#world.focus)
+    const active = document.activeElement
+    if (!outcome && this.#world.focus && active !== this.#canvas && active?.closest('.env-actions')) {
+      this.#lookToward(this.#world.focus) // chosen in the action list, so it may be out of view
+    }
+  }
+
+  #outline(subject: string | null) {
+    if (subject === this.#outlined) return
+    this.#clearOutline()
+    this.#outlined = subject
+    const object = subject ? this.#setup.objects[subject] : undefined
+    const meshes: Mesh[] = []
+    object?.traverse((node) => {
+      if (node instanceof Mesh && !(node instanceof InstancedMesh) && !(node instanceof SkinnedMesh))
+        meshes.push(node)
+    })
+    for (const mesh of meshes) {
+      const { geometry } = mesh
+      if (!geometry.boundingBox) geometry.computeBoundingBox()
+      const size = geometry.boundingBox!.getSize(new Vector3())
+      const center = geometry.boundingBox!.getCenter(new Vector3())
+      // The same shape, a little larger and seen from inside, shows only as a rim around the thing.
+      const outline = new Mesh(geometry, this.#outlineMaterial)
+      const world = mesh.getWorldScale(new Vector3())
+      for (const axis of ['x', 'y', 'z'] as const) {
+        const extent = Math.max(size[axis] * Math.abs(world[axis]), 0.001)
+        outline.scale[axis] = 1 + (2 * OUTLINE_METERS) / extent
+        outline.position[axis] = center[axis] * (1 - outline.scale[axis])
+      }
+      outline.raycast = () => {}
+      mesh.add(outline)
+      this.#outlines.push(outline)
+    }
+  }
+
+  #clearOutline() {
+    for (const outline of this.#outlines) outline.removeFromParent()
+    this.#outlines = []
+    this.#outlined = null
+  }
+
+  #fillBubble() {
+    const { focus } = this.#world
+    const actions = focus ? this.#world.actionsFor(focus) : []
+    if (!focus || !actions.length) {
+      this.#bubble.replaceChildren()
+      return
+    }
+    const station = this.#world.stations.find(({ id }) => id === focus)
+    const name = station?.name ?? this.#world.thing(focus).name
+    const title = document.createElement('strong')
+    title.textContent = name[0].toUpperCase() + name.slice(1)
+    const buttons = actions.map(({ id, label }) => {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.tabIndex = -1
+      button.textContent = label
+      button.addEventListener('click', () => this.#world.perform(id))
+      return button
+    })
+    this.#bubble.replaceChildren(title, ...buttons)
+  }
+
+  // --- Per frame ---
+
+  #stationPose() {
+    const view = this.#setup.views[this.#world.station]
+    if (!view) throw new Error(`The station "${this.#world.station}" has no view`)
+    const { eye } = view
+    const direction = view.target.clone().sub(eye)
+    return {
+      eye,
+      yaw: Math.atan2(-direction.x, -direction.z),
+      pitch: Math.atan2(direction.y, Math.hypot(direction.x, direction.z)),
+    }
+  }
+
+  #lookToward(subject: string) {
+    const object = this.#setup.objects[subject]
+    if (!object || this.#world.stationOf(subject) === null) return // in the hand, so always in view
+    const { eye, yaw, pitch } = this.#stationPose()
+    const direction = new Box3().setFromObject(object).getCenter(new Vector3()).sub(eye)
+    const toYaw = Math.atan2(-direction.x, -direction.z)
+    const toPitch = Math.atan2(direction.y, Math.hypot(direction.x, direction.z))
+    // Half way is enough to see it, and keeps the picture calm.
+    const turn = MathUtils.euclideanModulo(toYaw - yaw + Math.PI, Math.PI * 2) - Math.PI
+    this.#lookGoal.yaw = MathUtils.clamp(turn / 2, -LOOK_YAW, LOOK_YAW)
+    this.#lookGoal.pitch = MathUtils.clamp((toPitch - pitch) / 2, -LOOK_PITCH, LOOK_PITCH)
+  }
+
+  #moveCamera(delta: number, reducedMotion: boolean) {
+    const camera = this.#camera
+    const goal = this.#stationPose()
+    this.#travel = reducedMotion ? 1 : Math.min(1, this.#travel + delta / TRAVEL_SECONDS)
+    const t = MathUtils.smoothstep(this.#travel, 0, 1)
+    const turn = MathUtils.euclideanModulo(goal.yaw - this.#from.yaw + Math.PI, Math.PI * 2) - Math.PI
+    const k = reducedMotion ? 1 : damp(delta, 12)
+    this.#look.yaw += (this.#lookGoal.yaw - this.#look.yaw) * k
+    this.#look.pitch += (this.#lookGoal.pitch - this.#look.pitch) * k
+
+    camera.position.lerpVectors(this.#from.eye, goal.eye, t)
+    camera.rotation.set(
+      MathUtils.lerp(this.#from.pitch, goal.pitch, t) + this.#look.pitch,
+      this.#from.yaw + turn * t + this.#look.yaw,
+      0,
+      'YXZ',
+    )
+    const wide = Math.tan(MathUtils.degToRad(MIN_HORIZONTAL_FOV / 2)) / camera.aspect
+    const fov = MathUtils.clamp(MathUtils.radToDeg(Math.atan(wide)) * 2, this.#baseFov, MAX_VERTICAL_FOV)
+    if (Math.abs(fov - camera.fov) > 0.01) {
+      camera.fov = fov
+      camera.updateProjectionMatrix()
+    }
+    camera.updateMatrixWorld()
+  }
+
+  #moveThings(delta: number, reducedMotion: boolean) {
+    const world = this.#world
+    for (const { id } of world.things) {
+      const object = this.#setup.objects[id]
+      if (object) object.visible = !world.isHidden(id) && world.placeOf(id).at !== 'worn'
+    }
+    if (this.#gesture) {
+      this.#gesture.time += delta
+      const over = this.#gesture.time >= GESTURE_SECONDS || this.#gesture.tool !== world.held
+      if (over || reducedMotion) this.#gesture = null
+    }
+    const settled = new Set<string>()
+    const move = (id: string) => {
+      const movable = this.#movables.get(id)
+      if (!movable || settled.has(id)) return
+      settled.add(id)
+      const place = world.placeOf(id)
+      if (place.at === 'on') move(place.id) // a tray moves before what it carries
+      const goal = this.#goalFor(id, movable)
+      const k = reducedMotion ? 1 : damp(delta, 10)
+      movable.now.position.lerp(goal.position, k)
+      movable.now.quaternion.slerp(goal.quaternion, k)
+      movable.now.scale += (goal.scale - movable.now.scale) * k
+      this.#apply(id, movable)
+    }
+    for (const id of this.#movables.keys()) move(id)
+  }
+
+  #goalFor(id: string, { home, size, middle }: Movable): Pose {
+    const place = this.#world.placeOf(id)
+    if (place.at === 'hand') {
+      const camera = this.#camera
+      const depth = 0.75
+      const halfHeight = Math.tan(MathUtils.degToRad(camera.fov / 2)) * depth
+      const scale = Math.min(1, HELD_SIZE / size)
+      const right = Math.min(0.3, halfHeight * camera.aspect - (size * scale) / 2 - 0.02)
+      const turn = new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), camera.rotation.y)
+      const position = camera.localToWorld(new Vector3(right, -halfHeight * 0.55, -depth))
+      position.sub(middle.clone().multiplyScalar(scale).applyQuaternion(turn))
+      return { position, quaternion: turn.multiply(home.quaternion), scale }
+    }
+    if (place.at === 'on') {
+      const slot = this.#setup.slots?.[place.id]?.[this.#world.slotOf(id)]
+      if (slot) {
+        slot.updateWorldMatrix(true, false)
+        const position = slot.getWorldPosition(new Vector3())
+        return { position, quaternion: slot.getWorldQuaternion(new Quaternion()), scale: 1 }
+      }
+      const holder = this.#setup.objects[place.id]
+      if (holder) {
+        const box = new Box3().setFromObject(holder)
+        const position = box.getCenter(new Vector3()).setY(box.max.y)
+        return { position, quaternion: home.quaternion, scale: 1 }
+      }
+    }
+    return home
+  }
+
+  #apply(id: string, { object, baseScale, now }: Movable) {
+    const position = scratch.copy(now.position)
+    if (this.#gesture?.tool === id) {
+      const target = this.#setup.objects[this.#gesture.target]
+      if (target) {
+        const reach = Math.sin((Math.PI * this.#gesture.time) / GESTURE_SECONDS)
+        const center = new Box3().setFromObject(target).getCenter(new Vector3())
+        const near = center.lerp(this.#camera.position, 0.12) // stop just in front of it
+        position.lerp(near, reach)
+      }
+    }
+    const { parent } = object
+    if (parent) {
+      parent.updateWorldMatrix(true, false)
+      parent.worldToLocal(position)
+      parent.getWorldQuaternion(scratchTurn).invert()
+      object.quaternion.copy(scratchTurn).multiply(now.quaternion)
+    } else {
+      object.quaternion.copy(now.quaternion)
+    }
+    object.position.copy(position)
+    object.scale.copy(baseScale).multiplyScalar(now.scale)
+    object.updateMatrixWorld(true)
+  }
+
+  #placeBubble() {
+    const { focus } = this.#world
+    const { clientWidth: width, clientHeight: height } = this.#canvas
+    const bubble = this.#bubble
+    if (!focus || !bubble.childElementCount) {
+      bubble.hidden = true
+      return
+    }
+    let x = width / 2
+    let y = height - 16
+    const object = this.#setup.objects[focus]
+    if (object && shown(object)) {
+      const box = new Box3().setFromObject(object)
+      const point = box.getCenter(new Vector3()).setY(box.max.y).project(this.#camera)
+      if (Math.abs(point.z) > 1) {
+        bubble.hidden = true // behind the learner
+        return
+      }
+      x = ((point.x + 1) / 2) * width
+      y = ((1 - point.y) / 2) * height - 12
+    }
+    bubble.hidden = false
+    const left = MathUtils.clamp(x - bubble.offsetWidth / 2, 8, Math.max(8, width - bubble.offsetWidth - 8))
+    const top = MathUtils.clamp(y - bubble.offsetHeight, 8, Math.max(8, height - bubble.offsetHeight - 8))
+    bubble.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`
+  }
+}
