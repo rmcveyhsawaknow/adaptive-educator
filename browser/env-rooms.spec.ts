@@ -2,7 +2,11 @@ import type {} from './fixtures/room'
 import { countColors, expect, keepFrames, openFixture, test } from './helpers'
 
 /** Every room in the registry, with the stations it can start at. */
-const ROOMS = { 'study-nook': ['desk', 'chair'], classroom: ['seat', 'library'] }
+const ROOMS = {
+  'study-nook': ['desk', 'chair'],
+  classroom: ['seat', 'library'],
+  workshop: ['gear-wall', 'welding-booth', 'electrical-bench', 'woodworking-bench', 'automotive-bay'],
+}
 
 for (const [room, bays] of Object.entries(ROOMS)) {
   test(`the ${room} draws at each station`, async ({ page }) => {
@@ -193,4 +197,68 @@ test('classmates can be reduced or turned off, and move only when motion is welc
   await page.evaluate(() => void window.room.world.perform('choose.company.full:seating'))
   await page.emulateMedia({ reducedMotion: 'reduce' })
   expect((await draw()).moved).toBe(false)
+})
+
+test('welding shows a steady arc, and sparks only when motion is welcome', async ({ page }) => {
+  await openFixture(page, 'room.html?room=workshop&bay=welding-booth')
+  await page.waitForFunction(() => window.room)
+  const weld = () =>
+    page.evaluate(() => {
+      const { stage, world, environment } = window.room
+      stage.pause()
+      for (const id of ['welding-helmet', 'welding-gloves', 'welding-jacket']) {
+        if (world.placeOf(id).at === 'worn') continue
+        if (world.station !== 'gear-wall') world.perform('travel:gear-wall')
+        world.perform(`wear:${id}`)
+      }
+      if (world.station !== 'welding-booth') world.perform('travel:welding-booth')
+      if (!world.value('welder', 'on')) world.perform('switch.on:welder')
+      if (!world.held) world.perform('pick-up:welding-gun')
+      world.setFocus(null)
+      for (let i = 0; i < 30; i++) stage.step(100)
+      const drawn = () => {
+        let [arc, sparks] = [false, false]
+        for (const child of environment.scene.children) {
+          if (child.name === 'arc') arc = child.visible
+          if (child.name === 'particles') sparks = child.visible
+        }
+        return { arc, sparks }
+      }
+      const frames = [drawn()]
+      world.perform('use:steel-plate')
+      for (let i = 0; i < 40; i++) {
+        stage.step(100)
+        frames.push(drawn())
+      }
+      return {
+        // How often it goes from dark to bright or back. Anything above 2 would be a flicker.
+        changes: frames.filter(({ arc }, i) => i > 0 && arc !== frames[i - 1].arc).length,
+        sparks: frames.some(({ sparks }) => sparks),
+        last: frames.at(-1),
+      }
+    })
+  const dark = { arc: false, sparks: false }
+  expect(await weld()).toEqual({ changes: 2, sparks: true, last: dark })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  expect(await weld()).toEqual({ changes: 2, sparks: false, last: dark })
+})
+
+test('scenes follow the movement setting of the app before that of the device', async ({ page }) => {
+  await openFixture(page, 'room.html?room=classroom&bay=seat')
+  await page.waitForFunction(() => window.room)
+  const moves = (setting: string) =>
+    page.evaluate((motion) => {
+      document.documentElement.dataset.motion = motion
+      const { stage } = window.room
+      stage.pause()
+      const pictures = new Set<string>()
+      for (let i = 0; i < 10; i++) {
+        stage.step(100)
+        pictures.add(document.querySelector<HTMLCanvasElement>('#stage')!.toDataURL())
+      }
+      return pictures.size > 1
+    }, setting)
+  expect(await moves('less')).toBe(false)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  expect(await moves('normal')).toBe(true)
 })

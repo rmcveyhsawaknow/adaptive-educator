@@ -1,5 +1,6 @@
 import { Mesh, WebGLRenderer, type PerspectiveCamera, type Scene } from 'three'
 import { AssetCache, type AssetScope } from './assets'
+import { prefersLessMotion } from '../../ui/look'
 import {
   FrameGovernor,
   pickTier,
@@ -126,6 +127,8 @@ export class Stage {
   #contextLost = false
   #disposed = false
   #lastFrame: number | null = null
+  /** The size on the page that the canvas was last drawn for. */
+  #size = ''
 
   /** Throws when WebGL2 is not available. Check `supportsWebGL2` first and use the 2D mode instead. */
   constructor(canvas: HTMLCanvasElement, { quality = 'auto', onEvent = () => {} }: StageOptions = {}) {
@@ -142,6 +145,8 @@ export class Stage {
     canvas.addEventListener('webglcontextrestored', () => this.#onContextRestored(), { signal })
     document.addEventListener('visibilitychange', () => this.#syncRunning(), { signal })
     this.#resizeObserver = new ResizeObserver(() => {
+      // The first report after the canvas appears is often the size the new place was just drawn at.
+      if (this.#size === this.#canvasSize) return
       this.#resize()
       this.step(0)
     })
@@ -256,13 +261,20 @@ export class Stage {
     this.#applyQuality()
   }
 
+  /** The learner's own setting comes first. A page that has not applied it follows the device. */
+  get #reducedMotion(): boolean {
+    return document.documentElement.dataset.motion === undefined
+      ? this.#motion.matches
+      : prefersLessMotion()
+  }
+
   /** Advances the scene by `ms` and draws one frame. Pause first to control time exactly, as the tests do. */
   step(ms: number): void {
     const live = this.#live
     if (!live || this.#contextLost) return
     const delta = Math.min(ms, MAX_DELTA_MS) / 1000
     live.elapsed += delta
-    live.environment.update?.({ delta, elapsed: live.elapsed, reducedMotion: this.#motion.matches })
+    live.environment.update?.({ delta, elapsed: live.elapsed, reducedMotion: this.#reducedMotion })
     if (this.#live !== live) return // the update left this place, so it must not be drawn again
     this.#renderer.render(live.environment.scene, live.environment.camera)
   }
@@ -343,8 +355,13 @@ export class Stage {
     this.#onEvent({ type: 'quality', quality })
   }
 
+  get #canvasSize(): string {
+    return `${this.#canvas.clientWidth}x${this.#canvas.clientHeight}`
+  }
+
   /** Resizing clears the canvas, so draw a frame afterwards, even while paused. */
   #resize() {
+    this.#size = this.#canvasSize
     const { clientWidth: width, clientHeight: height } = this.#canvas
     if (!width || !height) return // hidden by a 2D screen
     const pixelRatio = Math.min(devicePixelRatio, this.quality.maxPixelRatio)
