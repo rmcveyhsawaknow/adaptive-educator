@@ -174,6 +174,12 @@ test('a lesson carries on at the same step after a reload, also in flat view', a
 
 test('the board of the room shows the open step', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
+  // A busy machine makes the scene sharper or coarser while it runs. Here all but the best quality look the same,
+  // and the scene starts from the lowest.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 2 })
+    Object.defineProperty(window, 'devicePixelRatio', { get: () => 1 })
+  })
   await withLearner(page)
   await page.goto(LESSON)
   await expect(page.locator('[data-scene=ready]')).toBeVisible()
