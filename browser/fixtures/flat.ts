@@ -24,13 +24,15 @@ const place = (environment: EnvironmentId, broken = false) => ({
   load: async () => {
     if (broken) throw new Error('offline')
     const { buildBench } = await import('./bench')
-    return () => buildBench(world)
+    return () => ({ ...buildBench(world), update: () => void frames.count++ })
   },
 })
+/** Frames the 3D scene was asked to draw. */
+const frames = { count: 0 }
 const bench = place('workshop', query.has('broken'))
 await view.show(bench)
 
-const flat = { view, world, outcomes, states, canvas, place, bench, applyLook }
+const flat = { view, world, outcomes, states, canvas, place, bench, frames, applyLook }
 declare global {
   interface Window {
     flat: typeof flat

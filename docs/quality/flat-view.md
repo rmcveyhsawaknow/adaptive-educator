@@ -25,6 +25,7 @@ const view = new PlaceView(
 const guide = new EnvironmentGuide(view, () => preferences)
 await guide.enter({ course })
 await view.setFlat(true) // the switch in the scene and in settings
+view.pause() // while a screen without a scene is open, then view.resume()
 ```
 
 `sceneBox` must be positioned, and holds the canvas and the overlay. Save the learner's choice only when they press the switch, not when `onChange` reports another reason.
