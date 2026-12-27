@@ -2,10 +2,11 @@
 import { cuesAt, type Cue } from './cues.ts'
 import type { LessonStep } from '../../schema/content.ts'
 import { button, choices, el, note, progress, type Child } from '../../ui'
-import { createItemView, imageElement, type ItemView } from '../assessment/item-view.ts'
+import { createItemView, type ItemView } from '../assessment/item-view.ts'
 import { feedbackFor, isEmpty } from '../assessment/score.ts'
 import { SPEEDS, type Narration, type Narrator } from '../narrator.ts'
 import { itemWords } from '../text/item-words.ts'
+import { pictureElement } from '../picture.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
 import { mathElement } from '../text/math.ts'
 import { speakable, speakableLine } from '../text/speakable.ts'
@@ -184,7 +185,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
       case 'scene':
         return markdown(step.body)
       case 'image':
-        return [imageElement(step.image, media), ...markdown(step.body ?? '')]
+        return [pictureElement(step.image, media), ...markdown(step.body ?? '')]
       case 'math':
         return [
           el(
@@ -228,7 +229,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
       ),
     ]
     return [
-      image && imageElement(image, media),
+      image && pictureElement(image, media),
       ...(controls || []),
       el(
         'details',

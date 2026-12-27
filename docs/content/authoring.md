@@ -283,5 +283,6 @@ Before a course is published, someone who did not write it takes it from start t
 - [ ] Reading level and text length fit the band
 - [ ] People, places and examples are fair and varied
 - [ ] It works by keyboard, by screen reader and in the flat view, and every image has a useful `alt`
+- [ ] Text in every picture is at least 1/25 as tall as the picture is wide, for example 24 in a drawing 600 wide. Learners can open a picture large, but should not have to
 - [ ] Assessment items cover every skill at three difficulties
 - [ ] Nothing is copied, and adapted media is listed in `THIRD-PARTY-NOTICES.md`

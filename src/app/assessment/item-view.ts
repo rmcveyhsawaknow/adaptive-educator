@@ -1,7 +1,8 @@
 // Draws one item and reads the learner's answer. Used by assessments, placement and quick checks.
 // Everything is a native control or a button, so touch, mouse, keyboard and screen readers all work.
-import type { ContentImage, Item } from '../../schema/content.ts'
+import type { Item } from '../../schema/content.ts'
 import { button, el, uniqueId, type Child } from '../../ui'
+import { imageElement, largerButton, pictureElement } from '../picture.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
 import './assessment.css'
 import { feedbackFor, parseNumber, type Response } from './score.ts'
@@ -52,15 +53,6 @@ interface Context<T extends Item['type']> extends Omit<ItemViewOptions, 'item' |
   promptId: string
 }
 
-export function imageElement(image: ContentImage, media: (src: string) => string): HTMLElement {
-  return el(
-    'figure',
-    { class: 'content-image' },
-    el('img', { src: media(image.src), alt: image.alt }),
-    image.caption && el('figcaption', {}, image.caption),
-  )
-}
-
 export function createItemView(options: ItemViewOptions): ItemView {
   const { item, media, response } = options
   const promptId = uniqueId('prompt')
@@ -71,7 +63,7 @@ export function createItemView(options: ItemViewOptions): ItemView {
       'div',
       { class: 'item' },
       el('div', { class: 'item-prompt', id: promptId }, ...markdown(item.prompt)),
-      item.type !== 'hotspot' && item.image && imageElement(item.image, media),
+      item.type !== 'hotspot' && item.image && pictureElement(item.image, media),
       'destroy' in body ? body.element : body,
     ),
     destroy: 'destroy' in body ? body.destroy : () => {},
@@ -319,13 +311,14 @@ function drawHotspot({ item, media, given, change, review, promptId }: Context<'
     return element
   }
   const percent = (share: number) => `${share * 100}%`
+  const picture = el('img', { src: media(item.image.src), alt: item.image.alt })
   const element = el(
     'div',
     { role: 'group', 'aria-labelledby': promptId },
     el(
       'div',
       { class: 'item-hotspot' },
-      el('img', { src: media(item.image.src), alt: item.image.alt }),
+      picture,
       ...item.regions.map(({ id, label, x, y, width, height }) => {
         const area = el('button', { type: 'button', class: 'item-region', 'aria-label': label })
         Object.assign(area.style, {
@@ -337,6 +330,7 @@ function drawHotspot({ item, media, given, change, review, promptId }: Context<'
         return control(id, area)
       }),
     ),
+    largerButton(item.image, media, picture),
     review
       ? el(
           'ul',

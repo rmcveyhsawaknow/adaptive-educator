@@ -34,6 +34,13 @@ const SCREENS: Record<string, [string, ((page: Page) => Promise<void>)?]> = {
   accessibility: ['#settings=accessibility'],
   'a wrong address': ['#nowhere'],
   lab: [`${COURSE}&lab=fraction-strips`],
+  'a large picture': [
+    LESSON,
+    async (page) => {
+      await press(page, 'Next')
+      await press(page, 'See it large')
+    },
+  ],
   ...Object.fromEntries(
     Array.from({ length: 8 }, (_, i) => [
       `lesson step ${i + 1}`,
