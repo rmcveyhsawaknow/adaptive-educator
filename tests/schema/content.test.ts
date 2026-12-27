@@ -16,7 +16,12 @@ const assessmentFile = `${root}/assessments/unit-check.json`
 
 /** The sample course alone, so other content cannot change these results. */
 function sample(): Map<string, string> {
-  const files = new Map([['subjects/math.json', readFileSync('content/subjects/math.json', 'utf8')]])
+  const files = new Map(
+    ['subjects/math.json', 'skills/math.json'].map((file) => [
+      file,
+      readFileSync(`content/${file}`, 'utf8'),
+    ]),
+  )
   for (const entry of readdirSync(`content/${root}`, { recursive: true, withFileTypes: true })) {
     if (!entry.isFile()) continue
     const path = join(entry.parentPath, entry.name)
@@ -164,22 +169,22 @@ describe('rules across files', () => {
     [
       'a skill that nothing teaches',
       {
-        [courseFile]: (c) => c.skills.push('math.fractions.compare'),
-        [assessmentFile]: (a) => a.items[0].skills.push('math.fractions.compare'),
+        [courseFile]: (c) => c.skills.push('math.fractions.equivalence'),
+        [assessmentFile]: (a) => a.items[0].skills.push('math.fractions.equivalence'),
       },
-      'No lesson or lab teaches "math.fractions.compare"',
+      'No lesson or lab teaches "math.fractions.equivalence"',
     ],
     [
       'a skill that nothing assesses',
       {
-        [courseFile]: (c) => c.skills.push('math.fractions.compare'),
-        [lessonFile]: (l) => l.skills.push('math.fractions.compare'),
+        [courseFile]: (c) => c.skills.push('math.fractions.equivalence'),
+        [lessonFile]: (l) => l.skills.push('math.fractions.equivalence'),
       },
-      'No assessment item covers "math.fractions.compare"',
+      'No assessment item covers "math.fractions.equivalence"',
     ],
     [
       'an item skill missing from the course',
-      { [assessmentFile]: (a) => a.items[0].skills.push('math.decimals') },
+      { [assessmentFile]: (a) => a.items[0].skills.push('math.fractions.equivalence') },
       'items[0].skills[1]',
     ],
     ['an unknown source', { [lessonFile]: (l) => (l.steps[2].sources = ['nope']) }, 'steps[2].sources[0]'],
@@ -324,6 +329,7 @@ describe('npm run content:check', () => {
     const folder = mkdtempSync(join(tmpdir(), 'content-'))
     try {
       cpSync('content/subjects', join(folder, 'subjects'), { recursive: true })
+      cpSync('content/skills', join(folder, 'skills'), { recursive: true })
       expect(run(folder).status).toBe(0)
       writeFileSync(join(folder, 'subjects/math.json'), '{ "id": "math", "title": "Math" }')
       const { status, stderr } = run(folder)

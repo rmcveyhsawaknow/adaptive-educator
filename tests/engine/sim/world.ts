@@ -1,23 +1,12 @@
+import { GRADE_LEVEL } from '../../../src/engine/scale'
+import { DIMENSIONS, type Dimension } from '../../../src/engine/skill-graph'
 import { Rng } from './rng'
+
+export { DIMENSIONS, GRADE_LEVEL }
 
 /** The synthetic curriculum the simulated learners study. It has the shape of the real one, not its content. */
 
-export const DIMENSIONS = [
-  'verbal',
-  'quantitative',
-  'spatial',
-  'mechanical',
-  'procedural',
-  'scientific',
-  'creative',
-  'social',
-] as const
-export type Dimension = (typeof DIMENSIONS)[number]
-
 export const RIASEC = ['R', 'I', 'A', 'S', 'E', 'C'] as const
-
-/** Difficulty of on-grade work in logits, kindergarten to grade 12. Zero is grade 5. Growth shrinks with age. */
-export const GRADE_LEVEL = [-4.3, -3.1, -2.1, -1.3, -0.6, 0, 0.5, 0.95, 1.35, 1.7, 2, 2.3, 2.6]
 
 export interface Skill {
   id: number
