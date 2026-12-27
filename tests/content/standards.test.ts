@@ -26,6 +26,9 @@ const shapes: Record<string, RegExp> = {
   c3: /^D[1-4](\.(Civ|Eco|Geo|His))?\.\d{1,2}\.(K-2|3-5|6-8|9-12)$/,
 }
 
+/** Codes in each list as read from the source pages. Change a total only after reading the page again. */
+const totals: Record<string, number> = { 'ccss-math': 509, 'ccss-ela': 457, ngss: 208, c3: 48 }
+
 describe('standards sources', () => {
   it('has unique ids and a known reuse rule', () => {
     expect(new Set(sources.map((s) => s.id)).size).toBe(sources.length)
@@ -55,6 +58,19 @@ describe.each(lists)('code list %s', (file) => {
         s.codes.filter((code) => !/^[.-]/.test(code.slice(s.set.length)) || !code.startsWith(s.set)),
       ).toEqual([])
     }
+  })
+
+  it('has the number of codes that was read, and nothing but codes', () => {
+    expect(list.sets.flatMap((s) => s.codes)).toHaveLength(totals[list.source] ?? -1)
+    expect(Object.keys(list).sort()).toEqual(
+      ['checked', 'codePrefix', 'pending', 'sets', 'source', 'textIncluded', 'version'].sort(),
+    )
+    expect(read(file).textIncluded).toBe(false)
+  })
+
+  it('leaves out placeholder codes that have no standard behind them', () => {
+    const codes = list.sets.flatMap((s) => s.codes)
+    expect(codes.filter((code) => /^RL\..+\.8$|^W\.[K12]\.(4|9|10)$|^W\.3\.9$/.test(code))).toEqual([])
   })
 
   it('does not list a set as both checked and pending', () => {

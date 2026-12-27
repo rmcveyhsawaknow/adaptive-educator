@@ -61,17 +61,18 @@ Lists hold codes only, never statement text, and only for sources marked codes-o
 | --- | --- | --- |
 | [`ccss-math.json`](../../content/standards/ccss-math.json) | All 509 K-12 content codes. The eight Standards for Mathematical Practice are not listed | None |
 | [`ngss.json`](../../content/standards/ngss.json) | All 208 performance expectations, K-12 | None |
-| [`ccss-ela.json`](../../content/standards/ccss-ela.json) | 457 codes: reading K-8 (literature, informational, foundational), writing K-8, and literacy in history and science for grades 6-8 | Speaking and listening, language, high school, anchor standards, subject writing |
+| [`ccss-ela.json`](../../content/standards/ccss-ela.json) | 457 codes: literature K-8, informational text K-12, foundational reading K-5, writing K-8, and literacy in history and science for grades 6-8 | Speaking and listening, language, other high school strands, anchor standards, subject writing |
 | [`c3.json`](../../content/standards/c3.json) | 48 geography codes, read from the copy of the framework hosted by the Los Angeles County Office of Education | Dimensions 1, 3 and 4, civics, economics and history |
 
 Common Core pages print some placeholder codes with no standard behind them. `RL.*.8` does not apply to literature, and in writing `W.K.4`, `W.K.9`, `W.K.10` (the same in grades 1 and 2) and `W.3.9` only start in a later grade. These are left out, so do not cite them.
 
-Geography, arts and computing have no list yet. Cite their codes from the publisher's page.
+Geography for Life, the arts and computing have no list yet. Cite their codes from the publisher's page.
 
 In these files `4.NF.B.3.a` is the short form of the official `CCSS.Math.Content.4.NF.B.3.a`.
 
 ## Still to confirm
 
+- **Exact notice wording.** The notices in `sources.json` were taken from summaries of the publishers' pages. Compare them with the pages before the app shows them to learners.
 - **Common Core public license.** The original page is offline and its archive could not be opened, so the summary relies on the unofficial mirror and on New York's page. Codes-only is safe either way.
 - **PISA licence.** OECD's terms page and the framework PDF could not be read. Treat it as codes-only until someone reads the licence page inside the PDF.
 - **ISCED revision.** Check for a new edition before each release.
