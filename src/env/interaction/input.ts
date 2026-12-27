@@ -62,7 +62,8 @@ export function listen(canvas: HTMLCanvasElement, handlers: PointerHandlers, sig
       // Escape with nothing to cancel still reaches the page, which may close a dialog with it.
       if (!command) return
       if (command.type !== 'cancel') event.preventDefault()
-      if (command.type === 'act' && event.repeat) return
+      // Holding a key moves around, but never repeats an action. Lights that flip quickly could cause a seizure.
+      if (event.repeat && !['next', 'previous', 'look'].includes(command.type)) return
       handlers.command(command)
     },
     { signal },

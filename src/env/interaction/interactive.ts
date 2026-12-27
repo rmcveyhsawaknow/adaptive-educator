@@ -1,10 +1,13 @@
 import type { EnvironmentContext, EnvironmentLoader, EnvironmentScene } from '../core/stage'
 import { mountActionList } from './action-list'
+import type { Surface } from '../surface'
 import { InteractionView, type InteractionSetup } from './view'
 
 /** An environment the learner can use. It only builds a scene and names what is in it. */
 export interface InteractiveEnvironment extends EnvironmentScene {
   interaction: InteractionSetup
+  /** Places in the scene that can show a picture from the lesson, by name, such as "wall" and "desk". */
+  surfaces?: Record<string, Surface>
 }
 
 export type InteractiveLoader = (

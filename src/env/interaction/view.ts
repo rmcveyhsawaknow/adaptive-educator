@@ -87,6 +87,12 @@ function boundsOf(object: Object3D): Box3 {
   return bounds
 }
 
+function isInside(node: Object3D, root: Object3D): boolean {
+  let at: Object3D | null = node
+  while (at && at !== root) at = at.parent
+  return at === root
+}
+
 function shown(object: Object3D | null): boolean {
   for (let node = object; node; node = node.parent) if (!node.visible) return false
   return true
@@ -218,10 +224,7 @@ export class InteractionView {
       case 'raise':
       case 'lower': {
         const { focus } = world
-        const action =
-          focus === null
-            ? null
-            : world.actionsFor(focus).find(({ id }) => id.startsWith(`${command.type}.`))
+        const action = focus === null ? undefined : this.#adjustment(focus, command.type)
         if (action) world.perform(action.id)
         return
       }
@@ -245,6 +248,11 @@ export class InteractionView {
       this.#canvas.style.cursor = subject ? 'pointer' : ''
     }
     this.#moveThings(delta, reducedMotion)
+    // An environment may build a thing again, for example in another color, which drops its outline.
+    if (this.#outlines.some((outline) => !isInside(outline, this.#scene))) {
+      this.#clearOutline()
+      this.#outline(this.#world.focus)
+    }
     this.#placeBubble()
   }
 
@@ -272,6 +280,14 @@ export class InteractionView {
     this.#world.setFocus(subject)
     const action = this.#world.actionsFor(subject)[this.#choice]
     if (action) this.#world.perform(action.id)
+  }
+
+  /** The action that turns a thing's control up or down. For a choice, that is the next or previous option. */
+  #adjustment(subject: string, direction: 'raise' | 'lower') {
+    const actions = this.#world.actionsFor(subject)
+    const step = actions.find(({ id }) => id.startsWith(`${direction}.`))
+    const options = actions.filter(({ id }) => id.startsWith('choose.'))
+    return step ?? options.at(direction === 'raise' ? 0 : -1)
   }
 
   #announce() {
