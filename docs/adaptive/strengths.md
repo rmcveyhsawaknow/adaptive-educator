@@ -24,7 +24,7 @@ Rules for screens and plans:
 - Leave out the dimensions in the `dismissedStrengths` record. The learner said they do not fit.
 - `unsure` is not a low score. Say that the app does not know yet, and offer something to try.
 - `strengthHistory` holds the scores of each week, for growth over time.
-- `resetStrengths(state)` returns the changes for "Reset my strengths" (P11 in the [privacy baseline](../privacy.md)). Save them with `store.saveEngine`.
+- `resetStrengths(state)` returns the changes for "Reset my strengths" (P11 in the [privacy baseline](../privacy.md)). Save them with `store.saveEngine`, after any answers still being saved, because it writes every mastery row.
 
 ## Behavior
 
@@ -32,7 +32,7 @@ Rules for screens and plans:
 const { persistence, pace, hintUse, hintSuccess, modality, handsOnLead } = describeBehavior(record)
 ```
 
-`record` is the saved `behavior` record. A signal is missing until 20 events support it. Describe these, never rank them.
+`record` is the saved `behavior` record. A signal is missing until 20 events support it, and again after a long break. Describe these, never rank them.
 
 | Field | Meaning |
 | --- | --- |

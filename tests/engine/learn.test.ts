@@ -3,9 +3,11 @@ import { engineRecordsSchema, masterySchema } from '../../src/app/storage/schema
 import { BEHAVIOR, describeBehavior } from '../../src/engine/behavior'
 import type { LearningEvent } from '../../src/engine/events'
 import { createLearn, resetStrengths } from '../../src/engine/learn'
-import type { EngineState } from '../../src/engine/records'
+import type { BehaviorRecord, EngineState } from '../../src/engine/records'
 import { DIMENSIONS, SkillGraph, type SkillNode } from '../../src/engine/skill-graph'
 import { rankStrengths } from '../../src/engine/strengths'
+import { GRADE_LEVEL } from '../../src/engine/scale'
+import { Rng } from './sim/rng'
 
 type Answer = Extract<LearningEvent, { verb: 'answered' }>
 
@@ -124,6 +126,20 @@ describe('ranked strengths', () => {
     expect(of('social').uncertainty).toBeGreaterThan(1.3 * of('verbal').uncertainty)
   })
 
+  it('match the regression worked by hand, at any grade', () => {
+    // One skill of one dimension: y = G + A, with the priors of the specification.
+    for (const grade of [2, 5, 9]) {
+      const { mastery } = after(times(5))
+      const { information, weighted } = mastery.find((r) => r.skill === 's.quantitative.a')!
+      const above = weighted / information - GRADE_LEVEL[grade]!
+      const gain = 0.64 / (1.44 + 0.64 + 1 / information + 0.25)
+      const top = rankStrengths(graph, mastery, grade).find((s) => s.dimension === 'quantitative')!
+      expect(top.score).toBeCloseTo((7 / 8) * gain * above)
+      const variance = 0.64 * (1 - gain)
+      expect(top.uncertainty ** 2).toBeCloseTo((49 * variance + 7 * 0.64) / 64)
+    }
+  })
+
   it('split a mixed skill by what the other skills say', () => {
     const mixed = times(8, { skills: ['s.mixed.a'], difficulty: 1 })
     const spatial = ['a', 'b', 'c'].flatMap((k) => times(8, { skills: [`s.spatial.${k}`], score: 0 }))
@@ -142,6 +158,22 @@ describe('strength history', () => {
     expect(strengthHistory![1]!.scores.quantitative).toBeGreaterThan(
       strengthHistory![0]!.scores.quantitative,
     )
+  })
+})
+
+describe('strength history at other grades and over years', () => {
+  it('uses the grade of the learner', () => {
+    const state = after(times(6), { mastery: [], records: { start: { grade: 9 } } })
+    const top = rankStrengths(graph, state.mastery, 9)[0]!
+    expect(state.records.strengthHistory![0]!.scores[top.dimension]).toBeCloseTo(top.score, 3)
+  })
+
+  it('keeps five years', () => {
+    const { strengthHistory } = after(
+      Array.from({ length: 270 }, (_, i) => answer({ time: noon(7 * i) })),
+    ).records
+    expect(strengthHistory).toHaveLength(260)
+    expect(strengthHistory!.at(-1)!.week - strengthHistory![0]!.week).toBe(259)
   })
 })
 
@@ -198,6 +230,64 @@ describe('behavior', () => {
     ]
     expect(behavior(surprise).modality).toBe('hands-on')
     expect(behavior(surprise).handsOnLead).toBeGreaterThan(0)
+  })
+
+  it('rarely names a form when all work equally well', () => {
+    const rng = new Rng(1)
+    let named = 0
+    for (let learner = 0; learner < 3000; learner++) {
+      const record: BehaviorRecord = { modality: {} }
+      for (const form of ['read', 'watch'] as const) {
+        const right = Array.from({ length: 30 }, () => (rng.chance(0.5) ? 0.5 : -0.5))
+        record.modality![form] = {
+          sum: right.reduce((a, b) => a + b, 0),
+          weight: 30,
+          events: 30,
+          updated: 1,
+        }
+      }
+      if (describeBehavior(record).modality) named++
+    }
+    expect(named / 3000).toBeLessThan(0.12)
+  })
+
+  it('compares hands-on work with book work, on the same day', () => {
+    const mean = (value: number, weight: number, day: number) => ({
+      sum: value * weight,
+      weight,
+      events: 100,
+      updated: noon(day),
+    })
+    const lead = (interact: number) =>
+      describeBehavior({
+        modality: {
+          interact: mean(0.3, 100, interact),
+          'hands-on': mean(-0.2, 30, 365),
+          read: mean(0.1, 50, 365),
+        },
+      })
+    expect(lead(0).handsOnLead).toBeCloseTo(-0.3, 1)
+    expect(lead(0).modality).not.toBe('interact')
+    expect(lead(365).handsOnLead).toBeCloseTo((30 - 6) / 130 - 0.1)
+  })
+
+  it('leaves out answers that are not a fair measure of the form', () => {
+    const form = (events: LearningEvent[]) => after(events).records.behavior?.modality
+    const third = times(3, { attempt: 3, score: 0 })
+    expect(after(third).records.behavior).toBeUndefined()
+    expect(form(times(3, { hints: 1 }))).toBeUndefined()
+    // Text a weak reader may not have been able to read.
+    const weak = after(times(8, { skills: ['s.verbal.a'], score: 0 }))
+    const blocked = times(5, { skills: ['s.mechanical.a'], score: 0, readAloud: false, modality: 'watch' })
+    expect(after(blocked, weak).records.behavior!.modality!.watch).toBeUndefined()
+    const unknown = after([answer({ notLearned: true, score: 1 })]).records.behavior!
+    expect(unknown.modality!.read!.sum).toBeLessThan(0)
+    expect(unknown.pace).toBeUndefined()
+  })
+
+  it('says nothing again after a long break', () => {
+    const habits = times(200)
+    expect(behavior([...habits, answer({ hints: 4, time: noon(300) })]).hintUse).toBeUndefined()
   })
 
   it('lets old habits fade', () => {

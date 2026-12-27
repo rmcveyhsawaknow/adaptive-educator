@@ -129,9 +129,9 @@ export class Mastery {
     return record
   }
 
-  /** Whether the skill is in the graph. */
-  knows(skill: string): boolean {
-    return this.#graph.has(skill)
+  /** The skills an answer is evidence for: those in the graph, unless the text may have been in the way. */
+  countedSkills(event: ScoredEvent): string[] {
+    return event.skills.filter((id) => this.#graph.has(id) && !this.#blockedByReading(id, event))
   }
 
   /** Every record with an estimate of its own. */
@@ -187,7 +187,7 @@ export class Mastery {
     if (score === undefined) return undefined
     const guess = event.verb === 'answered' && !event.notLearned ? event.guess : 0
     // Several skills share the evidence of one item, because we cannot tell which one decided it.
-    const skills = event.skills.filter((id) => this.#graph.has(id) && !this.#blockedByReading(id, event))
+    const skills = this.countedSkills(event)
     return { skills, score, guess, share: 1 / event.skills.length }
   }
 
