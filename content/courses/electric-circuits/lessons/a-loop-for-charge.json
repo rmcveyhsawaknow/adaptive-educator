@@ -1,0 +1,189 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-loop-for-charge",
+  "title": "A loop for charge",
+  "summary": "Charge flows only around a full loop. The flow is called current.",
+  "skills": ["science.electricity.current-voltage"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What does a switch do?",
+      "body": "You flip a switch and a lamp lights up at once. You flip it back and the lamp goes dark. Nothing was added and nothing was taken away. So what did the switch change?"
+    },
+    {
+      "id": "compare",
+      "type": "image",
+      "title": "Follow the wire",
+      "image": {
+        "src": "media/open-and-closed.svg",
+        "alt": "Two circuits with a power supply and a bulb. In A, the wire makes a full loop and the bulb is lit. In B, an open switch leaves a gap and the bulb is dark."
+      },
+      "body": "Follow the wire with your finger. In A you get back to where you started. In B you reach a gap. A full loop is a **closed circuit**. With a gap, it is an **open circuit**, and nothing flows anywhere in it."
+    },
+    {
+      "id": "current",
+      "type": "text",
+      "title": "Current",
+      "body": "Wires are full of tiny charges that can move. In a closed circuit, the supply makes them drift around the loop. This flow of charge is the **current**. It is measured in **amperes**, or amps. Small currents are measured in **milliamperes** (mA). There are 1000 mA in 1 amp.",
+      "sources": ["openstax-19-1"]
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "title": "Where the word comes from",
+      "body": "The ampere is named after André-Marie Ampère, a French scientist. He worked out how electric currents and magnets are linked. You will use his idea in the last lesson.",
+      "sources": ["openstax-19-1", "nist-ampere"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "From milliamps to amps",
+      "problem": "A meter shows 250 mA. How many amps is that?",
+      "work": ["1 amp is 1000 mA.", "$250 \\div 1000 = 0.25$"],
+      "answer": "It is 0.25 amps, a fourth of an amp."
+    },
+    {
+      "id": "try-units",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "motor-amps",
+        "type": "numeric",
+        "skills": ["science.electricity.current-voltage"],
+        "prompt": "A small motor carries 500 mA. How many amps is that?",
+        "answer": 0.5,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "How many milliamps are in 1 amp?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 amp is 1000 mA. $500 \\div 1000 = 0.5$ amps.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "heater-amps",
+          "type": "numeric",
+          "skills": ["science.electricity.current-voltage"],
+          "prompt": "A heater carries 2000 mA. How many amps is that?",
+          "answer": 2,
+          "unit": "A",
+          "hints": [
+            {
+              "text": "How many milliamps are in 1 amp?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 amp is 1000 mA, so 2000 mA is 2 amps.",
+          "difficulty": -0.8
+        },
+        {
+          "id": "sensor-amps",
+          "type": "numeric",
+          "skills": ["science.electricity.current-voltage"],
+          "prompt": "Four sensors each carry 15 mA. How many amps is that in all?",
+          "answer": 0.06,
+          "unit": "A",
+          "hints": [
+            {
+              "text": "Find the total in mA first. Then divide by 1000.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$4 \\times 15 = 60$ mA. $60 \\div 1000 = 0.06$ amps.",
+          "difficulty": 0.8
+        },
+        {
+          "id": "bridge-the-gap",
+          "type": "choice",
+          "skills": ["science.electricity.conductors"],
+          "prompt": "A circuit has a gap. Which of these, laid across the gap, lets the bulb light up?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A wooden ruler",
+              "feedback": "Wood is an insulator. It does not let enough charge through."
+            },
+            {
+              "id": "b",
+              "text": "A steel spoon"
+            },
+            {
+              "id": "c",
+              "text": "A rubber band",
+              "feedback": "Rubber is an insulator. That is why wires are often covered with it or with plastic."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which material lets charge pass?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Steel is a metal, and metals conduct. The spoon closes the loop.",
+          "difficulty": -0.6
+        }
+      ]
+    },
+    {
+      "id": "try-gap",
+      "type": "check",
+      "item": {
+        "id": "gap-in-the-loop",
+        "type": "choice",
+        "skills": ["science.electricity.current-voltage"],
+        "prompt": "A wire is cut at the far side of the loop, just **after** the bulb. What happens to the bulb?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It goes out."
+          },
+          {
+            "id": "b",
+            "text": "It stays lit, because the charge reaches it first.",
+            "feedback": "The charge does not run out and stop at the gap. It moves everywhere at once or not at all."
+          },
+          {
+            "id": "c",
+            "text": "It gets half as bright.",
+            "feedback": "A gap stops the whole flow, not half of it."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Is there still a full loop?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A gap anywhere opens the circuit. The charge moves around the whole loop together, so it stops everywhere.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A switch is a gap that you can open and close. Does it matter where in a single loop you put it? Why?"
+    },
+    {
+      "id": "safety",
+      "type": "text",
+      "title": "When the loop goes through you",
+      "body": "A person can become part of a loop too. That is how an electric shock happens. The circuits you build in this course use 12 volts or less. Never try these steps with a wall outlet or anything plugged into one.",
+      "sources": ["osha-3075"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You know what flows. Next: what makes it flow, and what holds it back?"
+    }
+  ]
+}

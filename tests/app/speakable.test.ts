@@ -1,7 +1,8 @@
 import { expect, it } from 'vitest'
 import { shuffleEntries } from '../../src/app/assessment/shuffle'
 import { itemWords } from '../../src/app/text/item-words'
-import { mathInWords, speakable } from '../../src/app/text/speakable'
+import { canSay, mathInWords } from '../../src/app/text/math-words'
+import { speakable } from '../../src/app/text/speakable'
 
 it.each([
   ['\\frac{1}{4}', '1 over 4'],
@@ -21,6 +22,12 @@ it.each([
   ['\\sqrt{9}', 'the square root of 9'],
 ])('says %s', (tex, words) => {
   expect(mathInWords(tex)).toBe(words)
+})
+
+it('knows which formulas it cannot say', () => {
+  expect(canSay('1\\frac{1}{2} \\leq x^2')).toBe(true)
+  expect(canSay('\\sum_{i=1}^{n} i')).toBe(false)
+  expect(canSay('\\left\\lfloor x \\right\\rfloor')).toBe(false)
 })
 
 it('reads choices in the order on screen, not the order of the answer', () => {
