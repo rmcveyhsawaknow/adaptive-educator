@@ -70,37 +70,12 @@ export interface Deed {
   value?: number | boolean | string
 }
 
-/** Something an instrument showed. */
-export interface Reading {
-  /** What was measured, as a property that lab checks can use, such as "mass". */
-  property: string
-  /** The thing it belongs to. Its id, and its name at that time. */
-  of: string
-  name: string
-  value: number
-  /** The value as the instrument shows it, with its unit, such as "54.0 g". */
-  text: string
-  /** What the result depends on, such as "ramp at 10°". */
-  setup?: string
-}
-
-/** What a deed leads to in a room that simulates something. */
-export interface Consequence {
-  /** Full sentences, read after the message of the deed. */
-  message?: string
-  readings?: Reading[]
-}
-
-/** Called after each deed that was done, before anyone hears of it. It can change values with `setValue`. */
-export type Effect = (deed: Deed) => Consequence | undefined
-
 export interface Outcome {
   deed: Deed
   /** False when a guard refused, for example because safety glasses are not on. Nothing changed then. */
   done: boolean
   /** One or two plain sentences for the screen and for screen readers. */
   message: string
-  readings?: Reading[]
 }
 
 export interface Action {
@@ -140,8 +115,6 @@ export class World {
   #focus: string | null = null
   #pointed = 0
   #guards = new Set<Guard>()
-  #effects = new Set<Effect>()
-  #readings: readonly Reading[] = []
   #listeners = new Set<(outcome: Outcome | null) => void>()
 
   /** Starts at `start` when there is such a station, and otherwise at the first one. */
@@ -412,27 +385,6 @@ export class World {
     return () => void this.#guards.delete(guard)
   }
 
-  /** Adds a simulation. Returns a function that removes it. */
-  addEffect(effect: Effect): () => void {
-    this.#effects.add(effect)
-    return () => void this.#effects.delete(effect)
-  }
-
-  /** Sets what a simulation works out, such as a temperature. The learner cannot set it directly. */
-  setValue(id: string, property: string, value: number | boolean | string): void {
-    this.#values.set(`${this.thing(id).id}.${property}`, value)
-  }
-
-  /** Everything measured since the notebook was last cleared, oldest first. */
-  get readings(): readonly Reading[] {
-    return this.#readings
-  }
-
-  clearReadings(): void {
-    this.#readings = []
-    this.#notify(null)
-  }
-
   /** Calls back with each outcome, and with null when only the focus or visibility changed. */
   subscribe(listener: (outcome: Outcome | null) => void): () => void {
     this.#listeners.add(listener)
@@ -461,18 +413,7 @@ export class World {
         swapped = ` ${returned.message}`
       }
     }
-    const messages = [this.#apply(deed) + swapped]
-    const readings: Reading[] = []
-    for (const effect of this.#effects) {
-      const consequence = effect(deed)
-      if (consequence?.message) messages.push(consequence.message)
-      readings.push(...(consequence?.readings ?? []))
-    }
-    const outcome: Outcome = { deed, done: true, message: messages.join(' ') }
-    if (readings.length) {
-      outcome.readings = readings
-      this.#readings = [...this.#readings, ...readings]
-    }
+    const outcome = { deed, done: true, message: this.#apply(deed) + swapped }
     if (this.#focus !== null && !this.actionsFor(this.#focus).length) this.#focus = null
     this.#notify(outcome)
     return outcome

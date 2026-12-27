@@ -22,7 +22,6 @@ export interface Spray {
 
 export const SPARKS: Spray = { color: 0xffc46b, speed: 1.1, life: 0.6, size: 0.014, glow: true }
 export const SAWDUST: Spray = { color: 0xe0b67c, speed: 0.45, life: 0.8, size: 0.012 }
-export const FOAM: Spray = { color: 0xf7f1e3, speed: 0.22, life: 0.5, size: 0.014 }
 
 /**
  * Small grains that fly from a point for a moment. It costs one draw call, and none at rest. The grains keep the
