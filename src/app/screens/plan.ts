@@ -88,9 +88,14 @@ async function beforePlan(context: AppContext, learner: Learner, data: Dashboard
         el(
           'p',
           {},
-          'It starts at your grade and changes with every activity you do. You can swap what does not fit.',
+          'A short check finds your best place to start. Or start at your grade. Either way, your plan changes with every activity you do.',
         ),
-      button(young ? 'Go' : 'Make my plan', { kind: 'main', onPress: () => void make() }),
+      el(
+        'a',
+        { class: 'button main', href: hrefTo({ name: 'placement' }) },
+        young ? 'Go' : 'Find my start',
+      ),
+      button(young ? 'Skip the questions' : 'Make my plan', { onPress: () => void make() }),
       el('a', { class: 'button plain', href: hrefTo({ name: 'course' }) }, 'Look around first'),
     ],
     tab: 'today',

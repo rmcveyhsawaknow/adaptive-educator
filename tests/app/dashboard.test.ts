@@ -145,6 +145,7 @@ it('checks reading before other subjects', () => {
   const subject = (id: string) => ({ id, title: id, summary: '' })
   const { subjects } = catalogOf({
     subjects: ['art', 'ela', 'math'].map(subject),
+    placements: [],
     courses: [],
     pathways: [],
   } as unknown as Parameters<typeof catalogOf>[0])
@@ -159,6 +160,7 @@ it('names subjects as they are read inside a sentence, and marks trades', () => 
       { ...subject, title: 'Math' },
       { ...subject, title: 'English language arts' },
     ],
+    placements: [],
     courses: [{ ...card, id: 'c' }],
     pathways: [],
   } as unknown as Parameters<typeof catalogOf>[0])

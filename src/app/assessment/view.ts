@@ -1,11 +1,21 @@
 // The screens of an assessment: start, questions, blanks, result and review (docs/design/flows.md, 10).
-import { button, el, type Child } from '../../ui'
+import { button, el, loading, progress, type Child } from '../../ui'
 import type { Narrator } from '../narrator.ts'
-import { itemWords } from '../text/item-words.ts'
+import { aloudOf, itemWords, type Aloud } from '../text/item-words.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
 import { speakable } from '../text/speakable.ts'
 import { createItemView, type ItemView, type ItemViewOptions } from './item-view.ts'
+import type { Item } from '../../schema/content.ts'
 import type { AssessmentResult, AssessmentSession, ItemResult } from './session.ts'
+
+export interface ResultScreen {
+  title: string
+  body: Child[]
+  /** Read aloud when `narrate` is on. */
+  words?: string
+  /** Other places to go, beside the main button. */
+  actions?: Child[]
+}
 
 export interface AssessmentViewOptions extends Pick<ItemViewOptions, 'media' | 'renderTask'> {
   session: AssessmentSession
@@ -16,8 +26,21 @@ export interface AssessmentViewOptions extends Pick<ItemViewOptions, 'media' | '
   onExit: () => void
   /** Reads questions aloud. Without one, or a recording, there is no listen button. */
   narrator?: Narrator
+  /** Reads each question by itself. Asked before every question. */
+  narrate?: () => boolean
+  /** Whether someone beside the learner reads what may be heard. Asked before every question. */
+  hasReader?: () => boolean
+  /** How much of an item may be heard. */
+  aloud?: (item: Item) => Aloud
+  /** Shown above the start button. */
+  intro?: Child[]
+  /** Whether to offer a break after this many answers. With it, there is also a pause button. */
+  offerBreak?: (answered: number) => boolean
+  words?: Partial<typeof WORDS>
   /** Replaces the words of the result. Placement shows what the learner can do and how sure it is (#21). */
-  renderResult?: (result: AssessmentResult) => { title: string; body: Child[] }
+  renderResult?: (result: AssessmentResult) => ResultScreen | Promise<ResultScreen>
+  /** Whether the learner can look over the answers at the end. Not when the same questions may come again. */
+  review?: boolean
 }
 
 export interface AssessmentView {
@@ -28,9 +51,14 @@ export interface AssessmentView {
   destroy(): void
 }
 
+const WORDS = { notLearned: 'I have not learned this yet', done: 'Continue' }
+
+/** After this many the connection is the likely cause, and other questions would fail too. */
+const MOST_FAILURES = 3
+
 const points = (value: number) => `${Math.round(value * 10) / 10}`
 
-function defaultResult(result: AssessmentResult): { title: string; body: Child[] } {
+function defaultResult(result: AssessmentResult): ResultScreen {
   const { passed, earned, possible } = result
   // An adaptive check aims for a mix of right and wrong answers, so its share says nothing by itself.
   if (passed === undefined)
@@ -44,10 +72,23 @@ function defaultResult(result: AssessmentResult): { title: string; body: Child[]
 export function createAssessmentView(options: AssessmentViewOptions): AssessmentView {
   const { session, media, renderTask, onProgress, onFinish, onExit, narrator } = options
   const { assessment } = session
+  const {
+    aloud = aloudOf,
+    narrate = () => false,
+    hasReader = () => false,
+    offerBreak,
+    review: canReview = true,
+  } = options
+  const wording = { ...WORDS, ...options.words }
   const element = el('section', { class: 'assessment', 'aria-label': assessment.title })
   let title: HTMLElement
   let drawn: ItemView[] = []
   let listen: ReturnType<Narrator['button']> | undefined
+  /** On a break, or at a question that could not be shown. The clock stands still. */
+  let resting = false
+  let closed = false
+  /** Questions in a row that could not be shown. */
+  let failures = 0
 
   /** Shows a screen and moves the focus to its title, so a screen reader starts there. */
   const show = (text: string, ...content: Child[]) => {
@@ -69,14 +110,19 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
   const start = () => {
     const { resumed, position, total } = session
     const length = total === undefined ? 'A short check that adapts to you.' : `${total} questions.`
+    const say = resumed
+      ? 'Your answers so far are saved.'
+      : `${length} No timer. You can stop and carry on later.`
+    if (narrator?.can())
+      listen = narrator.button(() => ({
+        words: `${assessment.title}. ${speakable(assessment.summary)} ${say}`,
+      }))
     show(
       assessment.title,
+      listen?.element,
       ...markdown(assessment.summary),
-      el(
-        'p',
-        {},
-        resumed ? 'Your answers so far are saved.' : `${length} No timer. You can stop and carry on later.`,
-      ),
+      el('p', {}, say),
+      ...(options.intro ?? []),
       actions(
         button('Not now', { onPress: onExit }),
         button(resumed ? `Carry on at question ${position + 1}` : 'Start', {
@@ -92,6 +138,8 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
 
   const question = () => {
     clear()
+    if (resting) session.resume()
+    resting = false
     const { current: item, position, total } = session
     const next = button(session.isLast ? 'Finish' : 'Next', { kind: 'main', onPress: goOn })
     const allowNext = () => {
@@ -110,6 +158,9 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
       },
     })
     drawn = [view]
+    // Without its picture a question may make no sense.
+    if (total === undefined)
+      view.element.addEventListener('error', () => view === drawn[0] && !session.result && broken(), true)
 
     const opened = () =>
       (item.hints ?? [])
@@ -129,23 +180,31 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
     })
     allowNext()
     const sound = item.narration && media(item.narration.src)
-    if (narrator?.can({ sound }))
-      listen = narrator.button(
-        () => {
-          // A recording has only the prompt, so it is used where there are no hints to add.
-          const hints = (item.hints ?? []).slice(0, session.answer.hints).map(({ text }) => speakable(text))
-          return {
-            words: [itemWords(item, session.seed), ...hints].join(' '),
-            sound: hints.length ? undefined : sound,
-          }
-        },
-        () => {
-          session.markReadAloud()
-          onProgress?.()
-        },
-      )
+    const heard = () => {
+      session.markReadAloud()
+      onProgress?.()
+    }
+    if (narrator?.can({ sound }) && aloud(item) !== 'none') {
+      const narration = () => {
+        // A recording has only the prompt, so it is used where there are no hints to add.
+        const hints = (item.hints ?? []).slice(0, session.answer.hints).map(({ text }) => speakable(text))
+        return {
+          words: [itemWords(item, session.seed), ...hints].join(' '),
+          sound: hints.length ? undefined : sound,
+        }
+      }
+      listen = narrator.button(narration, heard)
+      if (narrate() && !document.hidden) narrator.play(narration(), heard)
+    }
+    if (hasReader() && aloud(item) !== 'none') session.markReadAloud()
+    const { delivery } = assessment
     show(
       `Question ${position + 1}${total === undefined ? '' : ` of ${total}`}`,
+      delivery.mode === 'adaptive' &&
+        progress('How far you are', position / delivery.maxItems, {
+          text: `${delivery.maxItems} questions at most`,
+        }),
+      narrate() && !listen && narrator?.can() && el('p', {}, 'Read this one by yourself.'),
       listen?.element,
       view.element,
       hints,
@@ -161,13 +220,14 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
         (item.hints?.length ?? 0) > session.answer.hints && hintButton,
         next,
       ),
-      button('I have not learned this yet', {
+      button(wording.notLearned, {
         kind: 'quiet',
         onPress() {
           session.sayNotLearned()
           goOn()
         },
       }),
+      offerBreak && button('Pause', { kind: 'quiet', icon: 'pause', onPress: rest }),
     )
   }
 
@@ -179,11 +239,55 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
       return
     }
     session.next()
+    failures = 0
     if (session.result) finish(session.result)
     else {
-      question()
+      if (offerBreak?.(session.position)) rest()
+      else question()
       onProgress?.()
     }
+  }
+
+  const stop = (title: string, text: string, onward?: Child) => {
+    clear()
+    resting = true
+    session.pause()
+    show(
+      title,
+      el('p', {}, text),
+      actions(button('Finish later', { kind: onward ? undefined : 'main', onPress: onExit }), onward),
+    )
+    if (narrate()) narrator?.play({ words: `${title} ${text}` })
+  }
+
+  const rest = () =>
+    stop(
+      'Nice focus. Take a breath.',
+      'Your answers are saved.',
+      button('Keep going', { kind: 'main', onPress: question }),
+    )
+
+  const broken = () => {
+    if (++failures >= MOST_FAILURES)
+      return stop(
+        'The pictures do not load.',
+        'Your answers are saved. Carry on when you are online again.',
+      )
+    stop(
+      'That question did not load.',
+      'We skipped it. It does not count.',
+      button('Next question', {
+        kind: 'main',
+        onPress() {
+          session.replace()
+          if (session.result) finish(session.result)
+          else {
+            question()
+            onProgress?.()
+          }
+        },
+      }),
+    )
   }
 
   const blanks = () => {
@@ -214,17 +318,33 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
     clear()
     onProgress?.()
     onFinish?.(result)
-    showResult(result)
+    void showResult(result)
   }
 
-  const showResult = (result: AssessmentResult) => {
-    const { title, body } = (options.renderResult ?? defaultResult)(result)
+  const showResult = async (result: AssessmentResult) => {
+    const made = (options.renderResult ?? defaultResult)(result)
+    if (made instanceof Promise) show('One moment', loading('Looking at your answers…'))
+    const {
+      title,
+      body,
+      words,
+      actions: more = [],
+    } = await Promise.resolve(made).catch((error: unknown): ResultScreen => {
+      console.error(error)
+      return {
+        title: 'All done',
+        body: [el('p', {}, 'We could not show your result. Your answers are saved.')],
+      }
+    })
+    if (closed) return
+    if (words && narrate()) narrator?.play({ words })
     show(
       title,
       ...body,
       actions(
-        button('Look over my answers', { onPress: () => review(result) }),
-        button('Continue', { kind: 'main', onPress: onExit }),
+        canReview && button('Look over my answers', { onPress: () => review(result) }),
+        ...more,
+        button(wording.done, { kind: 'main', onPress: onExit }),
       ),
     )
   }
@@ -233,7 +353,7 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
     show(
       'Your answers',
       el('ol', { class: 'assessment-review' }, ...result.items.map(reviewItem)),
-      actions(button('Back to the result', { kind: 'main', onPress: () => showResult(result) })),
+      actions(button('Back to the result', { kind: 'main', onPress: () => void showResult(result) })),
     )
 
   const reviewItem = ({ item, answer, blank, score }: ItemResult) => {
@@ -257,7 +377,7 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
 
   // The time a learner spends in another tab says nothing about their pace.
   const onVisibility = () => {
-    if (!document.hidden) return session.resume()
+    if (!document.hidden) return resting ? undefined : session.resume()
     narrator?.stop()
     session.pause()
   }
@@ -267,6 +387,7 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
     element,
     focus: () => title.focus(),
     destroy() {
+      closed = true
       document.removeEventListener('visibilitychange', onVisibility)
       clear()
       if (session.open) onProgress?.() // keeps the time since the last answer

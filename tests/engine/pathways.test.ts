@@ -181,6 +181,7 @@ describe('the published paths', () => {
 it('counts opening a path as a free choice', () => {
   const catalog = catalogOf({
     subjects: [],
+    placements: [],
     skills: [],
     wings: [],
     courses: [],
