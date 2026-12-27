@@ -1,10 +1,13 @@
 // Validates every file under content/, or under the folder given as an argument.
 import { validateContent } from '../src/schema/validate.ts'
 import { readContentFolder } from './content-files.ts'
+import { linkProblems } from './states.ts'
+import hosts from './outbound-hosts.json' with { type: 'json' }
 
 const root = process.argv[2] ?? 'content'
 const files = readContentFolder(root)
 const { library, problems } = validateContent(files)
+problems.push(...linkProblems(library.states, hosts.links))
 
 /** Escapes text for a GitHub Actions annotation, which shows the problem on the pull request. */
 const escape = (value: string) =>
@@ -26,6 +29,6 @@ if (problems.length > 0) {
   process.exitCode = 1
 } else {
   console.log(
-    `Content is valid: ${library.subjects.size} subjects, ${library.courses.size} courses, ${library.banks.size} item banks, ${library.wings.size} museum wings, ${library.journeys.size} journeys, ${library.pathways.size} pathways.`,
+    `Content is valid: ${library.subjects.size} subjects, ${library.courses.size} courses, ${library.banks.size} item banks, ${library.wings.size} museum wings, ${library.journeys.size} journeys, ${library.pathways.size} pathways, facts for ${library.states.size} of 51 states.`,
   )
 }
