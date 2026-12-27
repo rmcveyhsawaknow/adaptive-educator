@@ -62,7 +62,6 @@ const COST = { danger: 0.5, caution: 0.25 }
 const FREE: ReadonlySet<LabAction> = new Set([
   'inspect',
   'pick-up',
-  'travel',
   'wear',
   'measure',
   'set',
