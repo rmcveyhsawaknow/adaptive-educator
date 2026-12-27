@@ -144,12 +144,15 @@ test('a plan for a course that is not here is made new', async ({ page }) => {
   await seed(page)
   await makePlan(page)
   await expect(items(page).first()).toBeVisible()
+  // Which course comes first depends on the drafts there are, so remember the one this learner gets.
+  const course = items(page).locator('a[href^="#course="]').first()
+  const link = await course.getAttribute('href')
   const { plan } = (await saved(page)).records
   const item = plan.items.find(({ type }: { type: string }) => type !== 'placement')
   for (const items of [[{ ...item, course: 'gone' }], []]) {
     await seed(page, { records: { plan: { ...plan, items } } })
     await open(page, '#plan')
-    await expect(page.getByText(/one part of a whole/i).first()).toBeVisible()
+    await expect(course).toHaveAttribute('href', link!)
     expect(JSON.stringify((await saved(page)).records.plan)).not.toContain('gone')
   }
 })
