@@ -29,6 +29,8 @@ content/
 
 The `id` in a file matches its file name, and the id in `course.json` matches the folder. Ids are lowercase words joined by hyphens. Do not change an id once a course is published, because saved progress refers to it.
 
+A subject has an `id`, `title`, `summary` and `interests`, which says what kind of interests its work appeals to. See [Interests](../adaptive/interests.md#interest-profiles).
+
 ## Course
 
 | Field | Meaning |
@@ -37,6 +39,7 @@ The `id` in a file matches its file name, and the id in `course.json` matches th
 | `status` | `draft` or `published`. Learners only see published courses. Drafts are checked just as strictly |
 | `gradeBand` | `k-2`, `3-5`, `6-8`, `9-12` or `adult` |
 | `environment` | `kind` is `book`, `trade`, `science`, `history` or `geography`, and picks the environment. Optional `variant` (a theme, such as a museum wing) and `bay` (a station, such as a welding booth) |
+| `interests` | Optional. Only when the course appeals to other interests than its subject. See [Interests](../adaptive/interests.md#interest-profiles) |
 | `skills` | Skill ids the course teaches, such as `math.fractions.unit-fractions` |
 | `prerequisites` | Optional skill ids the learner should already have |
 | `standards` | At least one `{ "framework": "ccss-math", "code": "3.NF.A.1" }`. Codes only, never the text of a standard |
