@@ -62,6 +62,7 @@ export class PlaceView {
   #shown: { place: PlaceToShow; flat: FlatReason | null } | null = null
   #removeFlat: (() => void) | null = null
   #contextLost = false
+  #paused = false
   #restoreTimer: ReturnType<typeof setTimeout> | undefined
   /** Counts draws, so a slow one that was replaced does nothing when it finishes. */
   #turn = 0
@@ -110,6 +111,24 @@ export class PlaceView {
     if (flat === (this.#flat !== null) || (!flat && !this.state.can3D)) return
     this.#flat = flat ? 'chosen' : null
     await this.#render()
+  }
+
+  /**
+   * Stops drawing while a screen without a scene covers the room, which saves battery. It can be called at any
+   * time, and holds for scenes that load later.
+   */
+  pause(): void {
+    this.#setPaused(true)
+  }
+
+  resume(): void {
+    this.#setPaused(false)
+  }
+
+  #setPaused(paused: boolean) {
+    this.#paused = paused
+    // Reads the latest value when the stage is ready, so quick calls cannot finish in the wrong order.
+    void this.#openedStage().then((stage) => (this.#paused ? stage?.pause() : stage?.resume()))
   }
 
   async dispose(): Promise<void> {
@@ -188,16 +207,17 @@ export class PlaceView {
   }
 
   #openStage(): Promise<Stage> {
-    this.#stage ??= import('./core/stage').then(
-      ({ Stage }) =>
-        new Stage(this.#host.canvas, {
-          quality: this.#options.quality,
-          onEvent: (event) => {
-            this.#onStageEvent(event)
-            this.#options.onStageEvent?.(event)
-          },
-        }),
-    )
+    this.#stage ??= import('./core/stage').then(({ Stage }) => {
+      const stage = new Stage(this.#host.canvas, {
+        quality: this.#options.quality,
+        onEvent: (event) => {
+          this.#onStageEvent(event)
+          this.#options.onStageEvent?.(event)
+        },
+      })
+      if (this.#paused) stage.pause()
+      return stage
+    })
     this.#stage.catch(() => (this.#stage = null)) // a failed download can be tried again
     return this.#stage
   }

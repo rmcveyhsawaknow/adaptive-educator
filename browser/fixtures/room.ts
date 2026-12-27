@@ -3,11 +3,16 @@ import type { EnvironmentId } from '../../src/engine/environment'
 import { Stage } from '../../src/env/core/stage'
 import { interactive, type InteractiveEnvironment } from '../../src/env/interaction/interactive'
 import { ROOMS } from '../../src/env/registry'
+import type { GradeBand } from '../../src/schema/content'
 
 const query = new URLSearchParams(location.search)
 const { world: loadWorld, scene: loadScene } = ROOMS[query.get('room') as EnvironmentId]!
 const [{ createWorld }, { create }] = await Promise.all([loadWorld(), loadScene()])
-const request = { bay: query.get('bay') ?? undefined, variant: query.get('variant') ?? undefined }
+const request = {
+  bay: query.get('bay') ?? undefined,
+  variant: query.get('variant') ?? undefined,
+  gradeBand: (query.get('band') ?? undefined) as GradeBand | undefined,
+}
 const world = createWorld(request)
 
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
