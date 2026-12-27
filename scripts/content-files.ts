@@ -59,17 +59,20 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
       }
     })
   const wings = new Set<string>()
+  const journeys = new Set<string>()
   for (const { id } of courses) {
     const { course, lessons, labs, assessments } = library.courses.get(id)!
-    if (course.environment.kind !== 'history') continue
     const parts = [...lessons.values(), ...labs.values(), ...assessments.values()]
-    for (const place of [course.environment, ...parts.map((part) => part.place)])
-      if (place?.variant) wings.add(place.variant)
+    for (const place of [course.environment, ...parts.map((part) => part.place)]) {
+      if (place?.variant && course.environment.kind === 'history') wings.add(place.variant)
+      if (place?.journey) journeys.add(place.journey)
+    }
   }
   return {
     subjects: [...library.subjects.values()],
     skills: [...library.skills.keys()],
     wings: [...wings].sort(),
+    journeys: [...journeys].sort(),
     courses,
     pathways: [...library.pathways.values()].map(
       ({ id, title, summary, family, aptitudes, interests, stages }) => ({
@@ -98,6 +101,18 @@ export function isShipped(file: string, index: ContentIndex, library: ContentLib
           .get(id)
           ?.rooms.some(({ exhibits }) =>
             exhibits.some(({ image }) => image && file === `wings/${image.src}`),
+          ),
+    )
+  if (top === 'journeys')
+    return index.journeys.some(
+      (id) =>
+        file === `journeys/${id}.json` ||
+        library.journeys
+          .get(id)
+          ?.locations.some(({ image, site }) =>
+            [image, ...(site?.points ?? []).map((point) => point.image)].some(
+              (picture) => picture && file === `journeys/${picture.src}`,
+            ),
           ),
     )
   return top === 'subjects' || top === 'skills' || top === 'banks' || top === 'pathways'

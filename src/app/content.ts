@@ -3,6 +3,7 @@ import type {
   Assessment,
   Course,
   ItemBank,
+  Journey,
   Lab,
   Lesson,
   Pathway,
@@ -37,6 +38,8 @@ export class Content {
   bank = (id: string) => this.#read<ItemBank>(`banks/${id}.json`)
   /** A wing of the museum, which a history course names as its `variant`. */
   wing = (id: string) => this.#read<Wing>(`wings/${id}.json`)
+  /** Places on the globe, which a course or an activity names as its `journey`. */
+  journey = (id: string) => this.#read<Journey>(`journeys/${id}.json`)
   pathway = (id: string) => this.#read<Pathway>(`pathways/${id}.json`)
   course = (id: string) => this.#read<Course>(`courses/${id}/course.json`)
   lesson = (course: string, id: string) => this.#read<Lesson>(`courses/${course}/lessons/${id}.json`)
@@ -49,6 +52,9 @@ export class Content {
 
   /** The address of a picture named in a wing. */
   wingMedia = (src: string) => portableAddress(`${this.#base}wings/${src}`)
+
+  /** The address of a picture named in a journey. */
+  journeyMedia = (src: string) => portableAddress(`${this.#base}journeys/${src}`)
 
   /** Each file is fetched once. One that failed is fetched again the next time. */
   #read<T>(path: string): Promise<T> {

@@ -39,6 +39,8 @@ export interface ContentIndex {
   skills: string[]
   /** Museum wings that the courses use. */
   wings: string[]
+  /** Journeys on the globe that the courses use. */
+  journeys: string[]
   courses: CourseCard[]
   /** Everything needed to rank pathways without opening their files. */
   pathways: PathwayCard[]

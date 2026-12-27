@@ -42,7 +42,7 @@ Where geography courses happen, and where a history lesson goes when it visits a
 }
 ```
 
-The types are in `src/env/places/journey.ts`. The content check does not know this file yet: Platform adds it to the schema.
+The file is `content/journeys/<id>.json`, and `npm run content:check` checks it. A course or an activity goes there by naming it as `journey`. The types for the rooms are in `src/env/places/journey.ts`.
 
 - **Coordinates** are in degrees. South and west are negative.
 - **Ids** of locations and points must all be different, because lessons point at them. `globe`, `globe-room` and `world-map` are taken, and so is the id of any location followed by `-site`.
@@ -75,7 +75,7 @@ A site is a simple picture of a place, not a reconstruction. Say in the story wh
 ## In a course
 
 - A **geography** course opens at the globe. `bay` names a location, and the course then starts at its site.
-- A **history** lesson stays in the museum until its journey is passed along. Then it happens at the globe, or at the site that `bay` names.
+- A **history** lesson leaves the museum when its `place` names a `journey`. It then happens at the globe, or at the site that `bay` names.
 - A `scene` step with the cue `focus` and the id of a location turns the globe to it. With the id of a point, it takes the learner to that site.
 
 The land, water, time of day and kinds of scenery are described in words by themselves.

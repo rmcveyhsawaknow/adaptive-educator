@@ -120,7 +120,12 @@ const placeSchema = z.strictObject({
   variant: id.optional().describe('Themed variant. In a history course, the id of a museum wing in wings/'),
   bay: id
     .optional()
-    .describe('Station inside the environment, for example "welding-booth" or a room of the wing'),
+    .describe(
+      'Station inside the environment, for example "welding-booth", a room of the wing or a location',
+    ),
+  journey: id
+    .optional()
+    .describe('Id of a file in journeys/. The activity then happens at the globe and the places in it'),
 })
 
 /** Ids of the course or bank sources that back a statement. */
@@ -621,6 +626,74 @@ const wingRoomSchema = z.strictObject({
   exhibits: z.array(exhibitSchema).min(1).max(8),
 })
 
+const meters = (min: number, max: number) => z.number().min(min).max(max)
+
+/** Matches Site in src/env/places/journey.ts, which draws it. */
+const siteSchema = z.strictObject({
+  land: z.enum(['desert', 'grass', 'forest', 'rock', 'snow']),
+  water: z.enum(['river', 'sea']).optional(),
+  time: z.enum(['day', 'evening']).optional(),
+  period: label.optional().describe('When it is, for example "About 2500 BCE"'),
+  scenery: z
+    .array(
+      z.strictObject({
+        form: id.describe('A built-in 3D shape, for example "palm"'),
+        x: meters(-80, 80),
+        z: meters(-8, 80),
+        height: meters(0.1, 45).optional(),
+      }),
+    )
+    .max(30)
+    .optional()
+    .describe('What stands around, without words of its own'),
+  points: z
+    .array(
+      exhibitSchema.omit({ origin: true }).extend({
+        x: meters(-80, 80).describe('Meters to the right of the middle'),
+        z: meters(-8, 80).describe('Meters away from the learner, who stands at -8'),
+        height: meters(0.1, 45).optional().describe('In meters. Each form has a usual height'),
+      }),
+    )
+    .min(1)
+    .max(8)
+    .describe('What the learner can look at closely'),
+})
+
+const locationSchema = exhibitSchema.omit({ form: true, origin: true }).extend({
+  id: id.describe('Lessons name it as "bay"'),
+  latitude: z.number().min(-90).max(90).describe('Degrees north. South is negative'),
+  longitude: z.number().min(-180).max(180).describe('Degrees east. West is negative'),
+  site: siteSchema.optional().describe('Set when the learner can go there'),
+})
+
+/** Ids of the globe room itself (docs/environments/places.md). */
+const GLOBE_IDS = ['globe', 'globe-room', 'world-map']
+
+export const journeySchema = z
+  .strictObject({
+    ...editorSchema,
+    id,
+    title: label,
+    summary: markdown,
+    sources: sources.min(1),
+    locations: z
+      .array(locationSchema)
+      .min(1)
+      .refine(
+        (locations) =>
+          uniqueValues([
+            ...GLOBE_IDS,
+            ...locations.flatMap(({ id, site }) => [
+              id,
+              `${id}-site`,
+              ...(site?.points.map((point) => point.id) ?? []),
+            ]),
+          ]),
+        'Two locations or points have the same id, or one is taken by the globe (docs/environments/places.md)',
+      ),
+  })
+  .describe('Places on the globe, with the sites a learner can visit')
+
 export const wingSchema = z
   .strictObject({
     ...editorSchema,
@@ -788,6 +861,7 @@ export const fileSchemas = {
   assessment: assessmentSchema,
   bank: bankSchema,
   wing: wingSchema,
+  journey: journeySchema,
   pathway: pathwaySchema,
 }
 
@@ -810,6 +884,7 @@ export type Lab = z.infer<typeof labSchema>
 export type Assessment = z.infer<typeof assessmentSchema>
 export type ItemBank = z.infer<typeof bankSchema>
 export type Pathway = z.infer<typeof pathwaySchema>
+export type Journey = z.infer<typeof journeySchema>
 export type Wing = z.infer<typeof wingSchema>
 export type WingRoom = z.infer<typeof wingRoomSchema>
 export type Exhibit = z.infer<typeof exhibitSchema>
