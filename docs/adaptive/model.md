@@ -21,9 +21,9 @@ An author gives each item a grade and one of three levels. On-grade difficulty (
 
 | Grade | K | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `L(grade)` | 0 | 1.2 | 2.2 | 3.0 | 3.7 | 4.3 | 4.8 | 5.25 | 5.65 | 6.0 | 6.3 | 6.6 | 6.9 |
+| `L(grade)` | -4.3 | -3.1 | -2.1 | -1.3 | -0.6 | 0 | 0.5 | 0.95 | 1.35 | 1.7 | 2.0 | 2.3 | 2.6 |
 
-An easier item is 0.5 below and a harder one 0.5 above. The steps shrink because yearly growth on standardized tests falls sharply after the early grades [1]. An adult profile starts at grade 8 unless the learner picks another level.
+Zero is on-grade work in grade 5, so every item fits the -6 to 6 range of the [content schema](../content/schema.md). An easier item is 0.5 below and a harder one 0.5 above. The steps shrink because yearly growth on standardized tests falls sharply after the early grades [1]. An adult profile starts at grade 8 unless the learner picks another level.
 
 So a placement error of half a logit is less than one grade in grade 2, but more than one grade in grade 10. Screens show a grade range, never a single grade, in the upper years.
 
@@ -281,15 +281,15 @@ These change two starting choices from the issue. Plain Rasch gains a fixed gues
 | Baseline truly known after 36 weeks, average | at least 80% | 89% |
 | The same as estimated by the engine | at least 80% | 88% |
 | Stretch work above grade | at least 40% | 50% |
-| Strength rank correlation with the truth | at least 0.65 | 0.74 |
-| True top strength in the top three (chance: 38%) | at least 80% | 87% |
-| Named strengths that are real (chance: 50%) | at least 85% | 95% |
+| Strength rank correlation with the truth | at least 0.65 | 0.76 |
+| True top strength in the top three (chance: 38%) | at least 80% | 89% |
+| Named strengths that are real (chance: 50%) | at least 85% | 94% |
 | Interest rank correlation with the truth | at least 0.75 | 0.86 |
-| The same from choices alone, with random inventory answers | at least 0.30 | 0.46 |
+| The same from choices alone, with random inventory answers | at least 0.30 | 0.48 |
 | Pathway ranked first from the true profile is in the top three (chance: 33%) | at least 80% | 90% |
-| Hands-on level lost to a severe reading difficulty | within 0.3 logits | 0.22 |
+| Hands-on level lost to a severe reading difficulty | within 0.3 logits | 0.20 |
 | Authors misjudge aptitude weights: rank correlation | at least 0.55 | 0.68 |
-| Authors misjudge aptitude weights: named strengths that are real | at least 80% | 89% |
+| Authors misjudge aptitude weights: named strengths that are real | at least 80% | 91% |
 | Authors misjudge whole subjects: named strengths that are real | at least 75% | 84% |
 | Authors misjudge whole subjects: proficient claims that are true | at least 85% | 97% |
 
