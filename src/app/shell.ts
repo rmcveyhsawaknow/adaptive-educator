@@ -167,7 +167,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       if (screen.focus) screen.focus()
       else heading.focus()
     }
-    screen.enter?.()
+    screen.enter?.(scene)
   }
 
   const open = async () => {

@@ -104,10 +104,10 @@ test('the learner and the open question survive a reload', async ({ page }) => {
   await page.getByRole('button', { name: 'Start' }).click()
   await page.getByRole('button', { name: 'Next' }).click()
   // As a learner would. Without this, the page can be gone before the click has saved anything.
-  await expect(page.getByRole('heading', { name: 'Question 2 of 6' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Question 2 of 7' })).toBeVisible()
   await page.reload()
   await page.getByRole('button', { name: 'Carry on at question 2' }).click()
-  await expect(page.getByRole('heading', { name: 'Question 2 of 6' })).toBeFocused()
+  await expect(page.getByRole('heading', { name: 'Question 2 of 7' })).toBeFocused()
   await page.goto(`${DEV_URL}/#home`)
   await expect(page.getByRole('button', { name: 'Comet' })).toBeVisible()
 })
@@ -154,7 +154,7 @@ test('answers reach the engine', async ({ page }) => {
   await page.goto(`${DEV_URL}/${COURSE}&assessment=unit-check`)
   await page.getByRole('button', { name: 'Start' }).click()
   await page.locator('input[value="b"]').check({ force: true })
-  for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Next' }).click()
+  for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Next' }).click()
   await page.getByRole('button', { name: 'Finish' }).click()
   await page.getByRole('button', { name: 'Hand in anyway' }).click()
   await expect(page.getByRole('heading', { name: 'Not there yet' })).toBeVisible()
@@ -227,7 +227,7 @@ test('text can be read on a short screen', async ({ page }) => {
   expect(scene!.height).toBeLessThanOrEqual(360)
   await page.setViewportSize({ width: 320, height: 256 })
   await page.getByRole('button', { name: 'Next' }).click()
-  await expect(page.getByRole('heading', { name: 'Question 2 of 6' })).toBeInViewport()
+  await expect(page.getByRole('heading', { name: 'Question 2 of 7' })).toBeInViewport()
 })
 
 test('the app explains when saved progress cannot be opened', async ({ page }) => {
@@ -309,7 +309,7 @@ test('every screen works without WebGL', async ({ page }) => {
   await disableWebGL(page)
   await page.goto(`${DEV_URL}/${COURSE}&assessment=unit-check`)
   await page.getByRole('button', { name: 'Start' }).click()
-  await expect(page.getByRole('heading', { name: 'Question 1 of 6' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Question 1 of 7' })).toBeVisible()
   await expect(page.locator('#stage')).toBeHidden()
 })
 

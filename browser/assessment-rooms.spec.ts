@@ -1,0 +1,118 @@
+import type { Page } from '@playwright/test'
+import { DEV_URL, disableWebGL, expect, openFixture, test } from './helpers'
+
+const heading = (page: Page) => page.getByRole('heading', { level: 2 })
+const press = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click()
+const act = (page: Page, id: string) => page.locator(`.env-actions [data-action="${id}"]`).press('Enter')
+
+/** Opens the sample assessment and goes to its last question, which is a practical task. */
+async function toTheTask(page: Page) {
+  await page.goto(`${DEV_URL}/#course=sample-fractions&assessment=unit-check`)
+  await expect(page.locator('[data-scene=ready], [data-scene=flat]')).toBeVisible()
+  await press(page, 'Start')
+  for (let i = 1; i < 7; i++) {
+    await expect(heading(page)).toHaveText(`Question ${i} of 7`)
+    await press(page, 'Next')
+  }
+  await expect(heading(page)).toHaveText('Question 7 of 7')
+}
+
+for (const flat of [false, true])
+  test(`a practical task is done in the room and scored at the end, ${flat ? 'flat view' : '3D'}`, async ({
+    page,
+  }) => {
+    if (flat) await disableWebGL(page)
+    await toTheTask(page)
+    const task = page.locator('.item-task')
+    await expect(task).toContainText('You need: Whole strip, One-fourth strips (4).')
+    await act(page, 'pick-up:fourths')
+    await act(page, 'receive:whole')
+    await act(page, 'pick-up:fourths-2')
+    await act(page, 'receive:whole')
+    await expect(task).not.toContainText(/right|not yet/i)
+
+    // The work is kept when the learner looks at another question, and can be done again from the start.
+    await page.locator('.assessment').getByRole('button', { name: 'Back', exact: true }).click()
+    await expect(page.locator('.env-actions [data-action="inspect:book"]')).toBeAttached()
+    await press(page, 'Next')
+    await expect(task).toContainText('Your work on this task is saved.')
+    await press(page, 'Do the task again')
+    await expect(page.locator('.item-goal')).toBeFocused()
+    await act(page, 'pick-up:fourths')
+    await act(page, 'receive:whole')
+
+    await press(page, 'Finish')
+    await press(page, 'Hand in anyway')
+    await press(page, 'Look over my answers')
+    await expect(page.locator('.assessment-review > li').last()).toContainText('Place one strip. Right')
+  })
+
+test('a learner can go on when the room of a task does not open', async ({ page }) => {
+  await page.route(/study-nook\.world/, (route) => route.abort())
+  await page.goto(`${DEV_URL}/#course=sample-fractions&assessment=unit-check`)
+  await press(page, 'Start')
+  for (let i = 1; i < 7; i++) {
+    await expect(heading(page)).toHaveText(`Question ${i} of 7`)
+    await press(page, 'Next')
+  }
+  await expect(page.locator('.item-task').getByRole('status')).toContainText('The room did not open.')
+  await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
+  await press(page, 'Finish')
+  await expect(page.getByRole('button', { name: 'Hand in anyway' })).toBeVisible()
+})
+
+test('the question is on the board, and nothing moves by itself', async ({ page }) => {
+  await openFixture(page, 'empty.html')
+  const seen = await page.evaluate(async () => {
+    const load = (path: string) => import(/* @vite-ignore */ path)
+    const [{ PlaceView }, { EnvironmentGuide }] = await Promise.all([
+      load('/src/env/place-view.ts'),
+      load('/src/env/registry.ts'),
+    ])
+    document.body.innerHTML =
+      '<div style="position:relative;width:800px;height:450px"><canvas style="width:100%;height:100%"></canvas><div></div></div><div></div>'
+    const [view, panel] = document.body.children
+    const [canvas, overlay] = view.children
+    const place = new PlaceView({ view, canvas, overlay, panel }, { quality: 'medium' })
+    const guide = new EnvironmentGuide(place, () => ({ space: 'shared' }))
+    const frame = () => new Promise(requestAnimationFrame)
+    const picture = async () => {
+      // Pixels can only be read in the frame that drew them.
+      await frame()
+      const copy = document.createElement('canvas')
+      copy.width = 200
+      copy.height = 112
+      const context = copy.getContext('2d')!
+      context.drawImage(canvas as HTMLCanvasElement, 0, 0, 200, 112)
+      return context.getImageData(0, 0, 200, 112).data
+    }
+    const differs = (a: Uint8ClampedArray, b: Uint8ClampedArray) =>
+      a.reduce((sum, value, i) => sum + (Math.abs(value - b[i]!) > 24 ? 1 : 0), 0)
+    const result: Record<string, number> = {}
+    const rooms = {
+      classroom: { kind: 'classroom' },
+      workshop: { kind: 'trade', bay: 'welding-booth' },
+    }
+    for (const [name, environment] of Object.entries(rooms)) {
+      await guide.enter({ course: { environment }, calm: true })
+      await new Promise((done) => setTimeout(done, 600))
+      const before = await picture()
+      await new Promise((done) => setTimeout(done, 900))
+      const later = await picture()
+      place.present({ title: 'Question 1 of 2', text: 'A bar is split into 6 equal parts. '.repeat(3) })
+      await new Promise((done) => setTimeout(done, 400))
+      const asked = await picture()
+      place.present(null)
+      await new Promise((done) => setTimeout(done, 400))
+      result[`${name} moved`] = differs(before, later)
+      result[`${name} card`] = differs(later, asked)
+      result[`${name} cleared`] = differs(later, await picture())
+    }
+    return result
+  })
+  expect(seen).toMatchObject({ 'classroom moved': 0, 'workshop moved': 0 })
+  for (const room of ['classroom', 'workshop']) {
+    expect(seen[`${room} card`]).toBeGreaterThan(100)
+    expect(seen[`${room} cleared`]).toBe(0)
+  }
+})

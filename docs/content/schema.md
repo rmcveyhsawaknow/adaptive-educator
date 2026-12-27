@@ -116,7 +116,7 @@ Every item has an `id`, `skills`, `prompt`, `explanation` and `difficulty`. Diff
 | `order` | `entries`, listed in the right order. The app shuffles them |
 | `match` | `pairs`, each with `left` and `right` |
 | `hotspot` | `image`, `regions` and the `answers` region ids. `x`, `y`, `width` and `height` are shares of the image from 0 to 1. Each region has a `label` for keyboard and screen reader use |
-| `task` | A practical task done in the scene, with `goal`, `materials`, `stages` and `hazards` as in a lab |
+| `task` | A practical task done in the scene, with `goal`, `materials`, `stages` and `hazards` as in a lab. See [assessments in a room](../environments/assessments.md) |
 
 An option can carry `feedback`, shown when the learner picks it.
 

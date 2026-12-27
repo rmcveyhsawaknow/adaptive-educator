@@ -124,6 +124,7 @@ export class Stage {
   #loading: AbortController | null = null
   #running = false
   #pausedByApp = false
+  #calm = false
   #contextLost = false
   #disposed = false
   #lastFrame: number | null = null
@@ -261,8 +262,14 @@ export class Stage {
     this.#applyQuality()
   }
 
+  /** Moves as little as when the learner asked for less motion, for example during an assessment. */
+  setCalm(calm: boolean): void {
+    this.#calm = calm
+  }
+
   /** The learner's own setting comes first. A page that has not applied it follows the device. */
   get #reducedMotion(): boolean {
+    if (this.#calm) return true
     return document.documentElement.dataset.motion === undefined
       ? this.#motion.matches
       : prefersLessMotion()

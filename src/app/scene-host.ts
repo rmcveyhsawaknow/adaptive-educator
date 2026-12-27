@@ -1,6 +1,7 @@
 // Owns the one place where rooms are shown. It stays in the page while screens come and go. The code for
 // rooms is downloaded the first time a screen has a place, and three.js only when that place is shown in 3D.
 import type { PlaceView } from '../env/place-view.ts'
+import type { QuestionCard } from '../env/question-card.ts'
 import type { EnvironmentGuide, GuidePreference, RoomChoices } from '../env/registry.ts'
 import { button, el, sceneLayout } from '../ui'
 import type { Cue } from './lesson/cues.ts'
@@ -121,6 +122,10 @@ export class SceneHost {
       clearTimeout(loading)
       if (turn === this.#turn) this.#status.textContent = ''
     }
+  }
+
+  present(card: QuestionCard | null): void {
+    this.#engine?.then(({ view }) => view.present(card)).catch(() => {})
   }
 
   async #toggle() {

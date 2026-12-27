@@ -58,8 +58,12 @@ describe('EnvironmentGuide', () => {
       shown: null as { world: World } | null,
       show: async (place: { world: World }) => {
         view.shown = place
+        view.showings++
         return true
       },
+      showings: 0,
+      setCalm: (_: unknown, calm = false) => void (view.calm = calm),
+      calm: false,
     }
     const guide = new EnvironmentGuide(
       view as unknown as PlaceView,
@@ -93,5 +97,14 @@ describe('EnvironmentGuide', () => {
     view.shown!.world.perform('travel:shelf')
     await guide.enter(lab)
     expect(view.shown!.world.station).toBe('shelf')
+  })
+
+  it('turns movement down for an assessment in the same room, without showing it again', async () => {
+    const { view, guide } = start()
+    await guide.enter(inside({ kind: 'book' }))
+    await guide.enter({ ...inside({ kind: 'book' }), calm: true })
+    expect([view.calm, view.showings]).toEqual([true, 1])
+    await guide.enter(inside({ kind: 'book' }))
+    expect([view.calm, view.showings]).toEqual([false, 1])
   })
 })
