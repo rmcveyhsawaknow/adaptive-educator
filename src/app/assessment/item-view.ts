@@ -10,6 +10,8 @@ import { shuffle, shuffleEntries, shuffleOptions } from './shuffle.ts'
 type Of<T extends Item['type']> = Extract<Item, { type: T }>
 type Given<T extends Item['type']> = Extract<Response, { type: T }>
 
+export type TaskAnswer = Given<'task'>
+
 export interface TaskView {
   element: Node
   /** Frees the scene. Called when the learner moves on. */
@@ -17,13 +19,12 @@ export interface TaskView {
 }
 
 /**
- * Runs a practical task in the scene or in 2D. The lab framework provides it (#40). `passed` holds the steps
- * already done, when the learner comes back to the task.
+ * Runs a practical task in the scene or in 2D (`task-view.ts`). `before` is the answer of an earlier visit.
  */
 export type RenderTask = (
   item: Of<'task'>,
-  passed: readonly string[],
-  onChange: (passed: string[]) => void,
+  before: TaskAnswer | undefined,
+  onChange: (answer: TaskAnswer) => void,
 ) => TaskView
 
 export interface ItemViewOptions {
@@ -359,6 +360,29 @@ function drawHotspot({ item, media, given, change, review, promptId }: Context<'
 }
 
 function drawTask({ item, given, change, review, renderTask }: Context<'task'>): Node | TaskView {
-  if (review || !renderTask) return el('p', {}, ...inlineMarkdown(item.goal))
-  return renderTask(item, given?.passed ?? [], (passed) => change({ type: 'task', passed }))
+  if (review)
+    return el(
+      'div',
+      {},
+      el('p', {}, ...inlineMarkdown(item.goal)),
+      el(
+        'ul',
+        {},
+        ...item.stages
+          .flatMap(({ steps }) => steps)
+          .map(({ id, instruction, feedback }) => {
+            const right = given?.passed.includes(id)
+            return el(
+              'li',
+              {},
+              ...inlineMarkdown(instruction),
+              ' ',
+              mark(right ? 'Right' : 'Not yet'),
+              !right && feedback && el('span', {}, ' ', ...inlineMarkdown(feedback)),
+            )
+          }),
+      ),
+    )
+  if (!renderTask) return el('p', {}, ...inlineMarkdown(item.goal))
+  return renderTask(item, given, change)
 }

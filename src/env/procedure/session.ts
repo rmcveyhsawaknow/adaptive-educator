@@ -1,15 +1,15 @@
 import type { EventPlace } from '../../engine/events'
 import type { NewEvent } from '../../app/storage/event-log'
 import { speakable } from '../../app/text/speakable'
-import type { Hazard, Lab, LabAction } from '../../schema/content'
+import type { Lab, LabAction } from '../../schema/content'
 import type { Deed, Guard, Outcome, World } from '../interaction/world'
+import { isSetting, StepChecks, type Hazard, type Procedure, type Stage, type Step } from './checks'
 
 // Follows a learner through the steps of a lab or a practical task, whatever room it happens in. It only
 // watches the `World` and may refuse a deed. No three.js and no DOM.
 
-export type Procedure = Pick<Lab, 'goal' | 'materials' | 'stages' | 'hazards'>
-export type Stage = Procedure['stages'][number]
-export type Step = Stage['steps'][number]
+export type { Procedure, Stage, Step }
+
 /** Guided and hinted labs show each step. Independent ones show the goal only. */
 export type Guidance = Lab['guidance'][number]
 
@@ -96,6 +96,8 @@ export class ProcedureSession {
   #shownStep = ''
   #guidance: Guidance
   #world: World | undefined
+  /** Set together with the room. */
+  #checks: StepChecks | undefined
   #detach = () => {}
   #feedback: Feedback | undefined
   #alarm: Hazard | undefined
@@ -175,6 +177,7 @@ export class ProcedureSession {
     if (this.#left || this.#result) return // the room took longer than the learner
     this.#detach()
     this.#world = world
+    this.#checks = new StepChecks(world, this.#steps)
     const removeGuard = world.addGuard(this.#guard)
     const unsubscribe = world.subscribe((outcome) => outcome && this.#follow(outcome))
     this.#detach = () => {
@@ -183,7 +186,8 @@ export class ProcedureSession {
       this.#world = undefined
     }
     // A machine can start above a limit. That is not the learner's doing.
-    for (const hazard of this.procedure.hazards) if (this.#isBeyond(hazard)) this.#beyond.add(hazard.id)
+    for (const hazard of this.procedure.hazards)
+      if (this.#checks!.isBeyond(hazard)) this.#beyond.add(hazard.id)
     this.resume()
     this.#settle()
     this.#changed()
@@ -244,9 +248,10 @@ export class ProcedureSession {
     // First the tool, then the place for it, as the learner would do it.
     const held = this.#world.held
     const order = [step.with, ['place', 'connect'].includes(step.action) ? step.target : undefined, step.to]
-    const next = order.find((id) => id && !(held && this.#material(held) === id)) ?? step.target
+    const next = order.find((id) => id && !(held && this.#checks!.material(held) === id)) ?? step.target
     const thing =
-      this.#units(next).find((id) => this.#world!.placeOf(id).at === 'home') ?? this.#units(next)[0]
+      this.#checks!.units(next).find((id) => this.#world!.placeOf(id).at === 'home') ??
+      this.#checks!.units(next)[0]
     return thing ?? next
   }
 
@@ -254,7 +259,7 @@ export class ProcedureSession {
   check(): void {
     const { step } = this
     if (!this.open || this.#alarm || !step || !isSetting(step)) return
-    if (this.#passes(step)) this.#complete(step)
+    if (this.#checks!.passes(step)) this.#complete(step)
     else this.#miss(step)
     this.#changed()
   }
@@ -271,14 +276,15 @@ export class ProcedureSession {
   readonly #guard: Guard = (deed) => {
     if (!this.open) return null
     if (this.#alarm) return 'Read why the work stopped first.'
-    const hazard = this.procedure.hazards.find((candidate) => this.#isUnsafe(candidate, deed))
+    const wasDone = (id: string) => this.#done.has(id) || this.#early.has(id)
+    const hazard = this.procedure.hazards.find((one) => this.#checks!.isUnsafe(one, deed, wasDone))
     if (hazard) {
       this.#stop(hazard)
       this.#changed()
       return { message: `Stop. ${hazard.name}. ${speakable(hazard.teaching)}`, unsafe: true }
     }
-    const matching = this.#steps.filter((step) => this.#matches(step, deed))
-    for (const step of matching) this.#before.set(step.id, this.#valueFor(step, deed.target))
+    const matching = this.#steps.filter((step) => this.#checks!.matches(step, deed))
+    for (const step of matching) this.#before.set(step.id, this.#checks!.valueFor(step, deed.target))
     if (this.#openSteps().some((step) => matching.includes(step))) return null
     const later = matching.find(({ id }) => !this.#done.has(id))
     if (!later) return null
@@ -289,7 +295,7 @@ export class ProcedureSession {
       matching.some(({ id }) => this.#done.has(id))
     // Going on to the next thing says that the settings before it are right.
     for (let { step } = this; step && step !== later && isSetting(step); step = this.step) {
-      if (!this.#passes(step)) {
+      if (!this.#checks!.passes(step)) {
         if (free) return null
         this.#miss(step)
         this.#changed()
@@ -329,9 +335,9 @@ export class ProcedureSession {
     this.#feedback = undefined
     this.#checkLimits()
     const steps = this.#openSteps()
-    const matching = steps.filter((candidate) => this.#matches(candidate, deed))
+    const matching = steps.filter((candidate) => this.#checks!.matches(candidate, deed))
     // Two steps can ask for the same thing with different results, in any order.
-    const passes = (candidate: Step) => this.#passes(candidate, readings, deed.target)
+    const passes = (candidate: Step) => this.#checks!.passes(candidate, readings, deed.target)
     const step = matching.find((candidate) => !isSetting(candidate) && passes(candidate)) ?? matching[0]
     if (step) {
       if (isSetting(step)) {
@@ -339,7 +345,7 @@ export class ProcedureSession {
       } else if (passes(step)) this.#complete(step)
       else if (!this.#isCloser(step, deed)) this.#miss(step)
     } else {
-      const others = this.#steps.filter((other) => this.#matches(other, deed))
+      const others = this.#steps.filter((other) => this.#checks!.matches(other, deed))
       if (!others.some(({ id }) => this.#done.has(id))) for (const { id } of others) this.#early.add(id)
       // The same thing with another tool or in another place, or another thing in its place. Doing any step again or early is no mistake.
       const almost =
@@ -347,11 +353,12 @@ export class ProcedureSession {
         steps.find(
           ({ action, target, to }) =>
             action === deed.action &&
-            (target === this.#material(deed.target)
+            (target === this.#checks!.material(deed.target)
               ? !to || deed.to
-              : to && deed.to && to === this.#material(deed.to)) &&
+              : to && deed.to && to === this.#checks!.material(deed.to)) &&
             // A vise or a shelf of the room is not a wrong place, only a stop on the way.
-            (!deed.to || this.procedure.materials.some(({ id }) => id === this.#material(deed.to!))),
+            (!deed.to ||
+              this.procedure.materials.some(({ id }) => id === this.#checks!.material(deed.to!))),
         )
       if (almost) this.#miss(almost)
     }
@@ -374,7 +381,8 @@ export class ProcedureSession {
       const step = this.#openSteps().find(
         (candidate) =>
           !isSetting(candidate) &&
-          (this.#holds(candidate) || (candidate.action === 'inspect' && this.#early.has(candidate.id))),
+          (this.#checks!.holds(candidate) ||
+            (candidate.action === 'inspect' && this.#early.has(candidate.id))),
       )
       if (!step) return
       // When the room was like this from the start, it says nothing about the learner.
@@ -431,41 +439,10 @@ export class ProcedureSession {
     this.#options.record?.({ verb: 'endangered', ...this.#options.place, object: hazard.id })
   }
 
-  #isUnsafe({ rule }: Hazard, deed: Deed): boolean {
-    switch (rule.type) {
-      case 'forbid':
-        return rule.action === deed.action && rule.target === this.#material(deed.target)
-      case 'limit':
-        return (
-          rule.target === this.#material(deed.target) &&
-          rule.property === deed.property &&
-          typeof deed.value === 'number' &&
-          deed.value > rule.max &&
-          // Turning it down is right, even when it is still too high.
-          deed.value > Number(this.#world!.value(deed.target, rule.property) ?? -Infinity)
-        )
-      case 'require-before': {
-        const [first, then] = [rule.step, rule.before].map((id) =>
-          this.#steps.find((step) => step.id === id),
-        )
-        if (!first || !then || !this.#matches(then, deed)) return false
-        // The next board gets the same treatment, and what held the last one is out of the way.
-        const isNext =
-          this.#done.has(then.id) &&
-          this.#steps.some((step) => !this.#done.has(step.id) && this.#matches(step, deed))
-        if (isNext && ['place', 'connect'].includes(first.action)) return false
-        // Gear that was taken off again protects nobody.
-        if (LASTING.has(first.action)) return !this.#holds(first)
-        if (isSetting(first)) return !this.#passes(first)
-        return !this.#done.has(first.id) && !this.#early.has(first.id)
-      }
-    }
-  }
-
   /** A limit can also be passed by what follows from a deed, such as a temperature that rises. */
   #checkLimits() {
     for (const hazard of this.procedure.hazards) {
-      if (!this.#isBeyond(hazard)) this.#beyond.delete(hazard.id)
+      if (!this.#checks!.isBeyond(hazard)) this.#beyond.delete(hazard.id)
       else if (!this.#beyond.has(hazard.id)) {
         this.#beyond.add(hazard.id)
         this.#stop(hazard)
@@ -473,20 +450,10 @@ export class ProcedureSession {
     }
   }
 
-  #isBeyond({ rule }: Hazard): boolean {
-    return (
-      rule.type === 'limit' &&
-      this.#units(rule.target).some((id) => {
-        const value = this.#world!.value(id, rule.property)
-        return typeof value === 'number' && value > rule.max
-      })
-    )
-  }
-
   /** Some steps take several goes, such as filling a beaker. Getting closer without going past is no mistake. */
   #isCloser(step: Step, { target }: Deed): boolean {
     const { check } = step
-    const after = this.#valueFor(step, target)
+    const after = this.#checks!.valueFor(step, target)
     if (step.action === 'measure' || check.type === 'done' || typeof after !== 'number') return false
     // These judge one attempt, so a better one that is still not right needs its feedback too.
     if (JUDGED.test(check.property)) return false
@@ -495,123 +462,6 @@ export class ProcedureSession {
     const start = this.#before.get(step.id)
     const before = typeof start === 'number' ? start : 0
     return before < min ? after > before && after < min : after < before && after > max
-  }
-
-  #matches(step: Step, deed: Deed): boolean {
-    const { action, target, with: tool, to, check } = step
-    return (
-      action === deed.action &&
-      target === this.#material(deed.target) &&
-      (!tool || (deed.with !== undefined && tool === this.#material(deed.with))) &&
-      (['place', 'connect'].includes(action)
-        ? to === (deed.to === undefined ? undefined : this.#material(deed.to))
-        : true) &&
-      // A machine can have several switches or settings.
-      (!['set', 'switch-on', 'switch-off'].includes(action) ||
-        check.type === 'done' ||
-        !this.#hasControl(deed.target, check.property) ||
-        check.property === deed.property)
-    )
-  }
-
-  #hasControl(id: string, property: string): boolean {
-    return this.#world!.thing(id).controls?.some((control) => control.property === property) ?? false
-  }
-
-  /** The material a thing is one of. Stations and things of the room stand for themselves. */
-  #material(id: string): string {
-    return this.#world!.things.find((thing) => thing.id === id)?.material ?? id
-  }
-
-  /** The things that a material was set out as. */
-  #units(material: string): string[] {
-    return this.#world!.things.filter(({ id }) => this.#material(id) === material).map(({ id }) => id)
-  }
-
-  /** What the step leads to is the case now. */
-  #holds(step: Step): boolean {
-    const world = this.#world!
-    const { action, target, to } = step
-    const units = this.#units(target)
-    const some = (test: (id: string) => boolean) => units.some(test)
-    const isOn = (id: string) =>
-      world
-        .thing(id)
-        .controls?.some(({ type, property }) => type === 'switch' && world.value(id, property) === true) ??
-      false
-    const state = () => {
-      switch (action) {
-        case 'travel':
-          return world.station === target
-        case 'wear':
-          return some((id) => world.placeOf(id).at === 'worn')
-        case 'pick-up':
-          return some((id) => world.placeOf(id).at === 'hand')
-        case 'switch-on':
-          return some(isOn)
-        case 'switch-off':
-          return units.length > 0 && !some(isOn)
-        case 'disconnect':
-          return units.length > 0 && !some((id) => world.placeOf(id).at === 'on')
-        case 'place':
-        case 'connect':
-          return to
-            ? this.#placed(step) > 0
-            : units.length > 0 && units.every((id) => world.placeOf(id).at === 'home')
-        default:
-          return false
-      }
-    }
-    return state() && this.#passes(step)
-  }
-
-  /** How many of the material are on what the step names, or on anything. */
-  #placed({ target, to }: Step): number {
-    const world = this.#world!
-    return this.#units(target).filter((id) => {
-      const place = world.placeOf(id)
-      return place.at === 'on' && (!to || this.#material(place.id) === to)
-    }).length
-  }
-
-  /** `readings` are what an instrument just showed. `unit` is the piece that was worked on. */
-  #passes(step: Step, readings: Outcome['readings'] = [], unit?: string): boolean {
-    const { check } = step
-    if (check.type === 'done') return true
-    const reading = readings.findLast(({ property }) => property === check.property)
-    if (step.action === 'measure' && !reading) return false
-    const values = reading ? [reading.value] : this.#valuesFor(step, unit)
-    return values.some((value) =>
-      check.type === 'range'
-        ? typeof value === 'number' && value >= check.min - 1e-9 && value <= check.max + 1e-9
-        : typeof value === 'number' && typeof check.value === 'number'
-          ? Math.abs(value - check.value) < 1e-6
-          : value === check.value,
-    )
-  }
-
-  #valueFor(step: Step, unit?: string) {
-    return this.#valuesFor(step, unit)[0]
-  }
-
-  /** What the check of a step looks at now: the target, or else what it is on or was done with. */
-  #valuesFor(step: Step, unit?: string): (number | boolean | string)[] {
-    const { check, target, to, with: tool } = step
-    if (check.type === 'done') return []
-    if (check.property === 'placed') return [this.#placed(step)]
-    const read = (ids: string[]) => ids.flatMap((id) => this.#world!.value(id, check.property) ?? [])
-    // Laying one thing on another changes the lower one, such as how much of it is covered.
-    if (step.action === 'place' && to) {
-      const below = read(this.#units(to))
-      if (below.length) return below
-    }
-    const own = unit !== undefined && this.#material(unit) === target ? read([unit]) : []
-    if (own.length) return own
-    for (const material of [target, to, tool]) {
-      const found = material ? read(this.#units(material)) : []
-      if (found.length) return found
-    }
-    return []
   }
 
   #tick() {
@@ -673,8 +523,3 @@ export class ProcedureSession {
     this.#options.onChange?.()
   }
 }
-
-/** Deeds that leave something the way it should stay. */
-const LASTING: ReadonlySet<LabAction> = new Set(['wear', 'switch-on', 'switch-off', 'place', 'connect'])
-
-const isSetting = ({ action, check }: Step) => action === 'set' && check.type !== 'done'

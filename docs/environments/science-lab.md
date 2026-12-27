@@ -43,7 +43,7 @@ The properties always hold the true value, also before the learner measures. To 
 
 A beaker also has `volume` (mL) and `color` (`clear`, `red`, `pink`, `purple`, `blue`, `green` or `yellow`).
 
-Settings: `on` for the `hot-plate` and the `power-supply`, `voltage` on the `power-supply` (1 to 12 V), `layout` on the `circuit-board` (`series` or `parallel`), `angle` on the `ramp` (5 to 30 degrees, in steps of 5) and `length` on the `pendulum` (20 to 80 cm, in steps of 10).
+Settings: `on` for the `hot-plate` and the `power-supply`, `voltage` on the `power-supply` (1 to 12 V), `layout` on the `circuit-board` (`series` or `parallel`), `angle` on the `ramp` (5 to 30 degrees, in steps of 5) and `length` on the `pendulum` (20 to 80 cm, in steps of 10). The room refuses to change the `layout`, or to connect and disconnect parts, while the power supply is on.
 
 ## The models, and what they leave out
 

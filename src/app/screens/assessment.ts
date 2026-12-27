@@ -1,11 +1,16 @@
 import { AssessmentSession } from '../assessment/session.ts'
 import { createAssessmentView } from '../assessment/view.ts'
+import { createTaskView, type OpenRoom } from '../assessment/task-view.ts'
 import { bookmarkSaver, readBookmark } from '../bookmark.ts'
 import { settingOf } from '../place.ts'
 import { Narrator } from '../narrator.ts'
 import type { ActivityRoute } from '../router.ts'
-import type { ShowScreen } from '../screen.ts'
+import type { ScreenScene, ShowScreen } from '../screen.ts'
 import { findSpeaker } from '../speech.ts'
+import { speakable } from '../text/speakable.ts'
+
+/** Counts the times a task is opened, because each needs its room as it was at first. */
+let sittings = 0
 
 /** Runs an assessment of a course. It carries on at the question where the learner stopped. */
 export const assessment: ShowScreen<ActivityRoute> = async (context, { course: courseId, id }) => {
@@ -18,11 +23,31 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
     findSpeaker(),
   ])
   const save = bookmarkSaver(context, place)
-  const session = new AssessmentSession({ assessment, course: courseId, state, record })
+  const session = new AssessmentSession({ assessment, course: courseId, state, tasks: true, record })
   const back = { name: 'course', course: courseId } as const
+  const media = (src: string) => content.media(courseId, src)
+  // Movement is turned down, so nothing in the room takes the attention.
+  const room = settingOf(content, course, assessment.place).then((usual) => ({ ...usual, calm: true }))
+  let scene: ScreenScene | undefined
+  const openRoom: OpenRoom = ({ materials }, { arrived, shown, failed }) => {
+    const visit = { id: `${courseId}/${id}/${++sittings}`, arrived, failed }
+    void scene?.show(room.then((usual) => ({ ...usual, materials, visit }))).then(shown)
+    return () => void scene?.show(room)
+  }
   const view = createAssessmentView({
     session,
-    media: (src) => content.media(courseId, src),
+    media,
+    renderTask: (item, before, onChange) => createTaskView({ item, before, openRoom, onChange }),
+    onQuestion: (question) =>
+      scene?.present(
+        question
+          ? {
+              title: question.title,
+              text: speakable(question.item.prompt),
+              image: question.item.image && media(question.item.image.src),
+            }
+          : null,
+      ),
     narrator: new Narrator(speaker),
     onProgress() {
       const now = session.snapshot()
@@ -35,9 +60,15 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
     hideTitle: true,
     content: [view.element],
     back,
-    scene: settingOf(content, course, assessment.place),
+    scene: room,
+    enter: (beside) => (scene = beside),
     step: () => (session.open ? `question ${session.current.id}` : undefined),
     focus: view.focus,
-    destroy: view.destroy,
+    destroy() {
+      // The next screen says where it happens.
+      scene?.present(null)
+      scene = undefined
+      view.destroy()
+    },
   }
 }

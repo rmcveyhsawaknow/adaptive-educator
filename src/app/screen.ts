@@ -1,4 +1,5 @@
 // What a screen is. docs/app-shell.md shows how to add one.
+import type { QuestionCard } from '../env/question-card.ts'
 import type { Cue } from './lesson/cues.ts'
 import type { Setting } from '../env/registry.ts'
 import type { Child } from '../ui'
@@ -32,6 +33,14 @@ export interface AppContext {
   reloadLearner(): Promise<void>
 }
 
+/** The place beside the screen, for one that changes it while it is open. */
+export interface ScreenScene {
+  /** Takes the learner somewhere else. */
+  show(setting: Setting | Promise<Setting>): Promise<void>
+  /** Puts a question on the board of the room, or takes it down. The page has the same words. */
+  present(card: QuestionCard | null): void
+}
+
 export type TabId = 'today' | 'courses' | 'strengths' | 'paths'
 
 export interface Screen {
@@ -53,7 +62,7 @@ export interface Screen {
   /** Replaces moving the focus to the heading after a change of screen. */
   focus?(): void
   /** Called once the screen is on the page, after the last one has closed. Start clocks and sound here. */
-  enter?(): void
+  enter?(scene: ScreenScene): void
   /** Called when the learner leaves, also when `enter` never ran because they moved on too fast. */
   destroy?(): void
 }
