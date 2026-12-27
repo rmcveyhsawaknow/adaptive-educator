@@ -18,13 +18,20 @@ export function shuffle<T>(list: readonly T[], seed: number, name: string): T[] 
   return out
 }
 
-/** Numbers stay in the order the author gave, because a jumbled number line is harder to read. */
+/** "A", "A goes down" and "Only A" name a part of the picture. Two of them in a row, so "A pear" is not one. */
+const lettered = (options: readonly { text: string }[]) =>
+  ['A', 'B'].every((letter, i) => new RegExp(`^(Only )?${letter}\\b`).test(options[i]?.text ?? ''))
+
+/**
+ * Numbers stay in the order the author gave, because a jumbled number line is harder to read. So do the letters
+ * of a picture, with any "Both the same" after them.
+ */
 export function shuffleOptions<T extends { text: string }>(
   options: readonly T[],
   seed: number,
   name: string,
 ) {
-  return options.every((option) => parseNumber(option.text) !== undefined)
+  return lettered(options) || options.every((option) => parseNumber(option.text) !== undefined)
     ? [...options]
     : shuffle(options, seed, name)
 }

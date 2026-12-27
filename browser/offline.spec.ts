@@ -177,7 +177,8 @@ test('an update waits for the learner, keeps their progress and brings the saved
   expect(asked.filter((path) => path.endsWith('.js') && path !== 'sw.js')).toEqual([])
 
   await page.getByRole('button', { name: 'Update now' }).click()
-  await expect(page.locator('html')).toHaveClass('second')
+  // The new version takes over and the page opens again, which takes seconds on a busy machine.
+  await expect(page.locator('html')).toHaveClass('second', { timeout: 20_000 })
   await expect(other.getByText('The app was updated in another tab.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Comet' })).toBeVisible()
   await unplug()

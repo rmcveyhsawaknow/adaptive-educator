@@ -24,8 +24,8 @@ export class Narrator {
   }
 
   /** Whether anything would be heard. Hide the listen button otherwise. */
-  can({ sound }: Partial<Narration> = {}): boolean {
-    return !!sound || !!this.#speaker
+  can({ sound, words }: Partial<Narration> = {}): boolean {
+    return !!sound || (!!this.#speaker && words?.trim() !== '')
   }
 
   get speed(): number {
