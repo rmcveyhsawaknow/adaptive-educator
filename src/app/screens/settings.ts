@@ -1,4 +1,5 @@
 import { choices, el, toast, type Choice } from '../../ui'
+import { hrefTo } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
 import type { Preferences } from '../storage/schema.ts'
 
@@ -14,7 +15,10 @@ const LOOKS: Choice<Look>[] = [
 ]
 
 /** Comfort settings (docs/design/flows.md, 13). They belong to one learner and apply at once. */
-export const settings: ShowScreen = ({ learner, store, reloadLearner }) => {
+export const settings: ShowScreen = async (context, route) => {
+  if (route.name === 'settings' && route.id === 'data')
+    return (await import('./my-data.ts')).myData(context, route)
+  const { learner, store, reloadLearner } = context
   const privacy = el('p', {}, el('a', { href: './privacy.html' }, 'Privacy'))
   const back = { name: learner ? 'plan' : 'home' } as const
   if (!learner)
@@ -117,6 +121,8 @@ export const settings: ShowScreen = ({ learner, store, reloadLearner }) => {
         (space) => ({ space }),
       ),
       el('small', {}, 'Classmates in the classroom are computer characters. No one can see you.'),
+      el('a', { class: 'button plain', href: hrefTo({ name: 'settings', id: 'data' }) }, 'My data'),
+      el('a', { class: 'button quiet', href: hrefTo({ name: 'home' }) }, 'Switch learner'),
       privacy,
       status,
     ],

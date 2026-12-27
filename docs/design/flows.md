@@ -88,7 +88,9 @@ Route: `home`. Says what the app is, that it is free and has no account, and get
 
 Route: `onboarding`. Grade comes first, because it decides how every later screen looks and reads. Then a nickname and avatar. Learners from grade 6 up can add goals.
 
-- The grade sets the starting level and the age band. Only the band is saved, never the grade, an age or a birth date.
+- The grade sets the age band and the starting level. Both are saved on the device, because each subject starts at the grade until its own check is done, which can take a week or more. An age or a birth date is never asked. See [decision 9](#9-whether-to-keep-the-grade).
+- Kindergarten to grade 2 pick a friend, and its name becomes their nickname. No typing. A second fox is called Fox 2.
+- The answers are kept in this tab until the last step, so a reload or the back button loses nothing. Only then is a learner made.
 - Ready-made names come first, so a learner who cannot type can finish and fewer learners enter a real name.
 - Goals change the weights in the plan. They never hide a course.
 
@@ -101,7 +103,9 @@ Route: `onboarding`. Grade comes first, because it decides how every later scree
 Route: `onboarding`. A quick pick of things to do, not job titles. It takes under a minute. The full interest inventory (#24) takes up to five minutes, so it arrives later as a plan item for grades 6 and up.
 
 - K-2 picks up to three pictures. Older learners pick up to five activities.
-- Picking nothing is accepted and gives a wider mix of try-outs.
+- Picking nothing is accepted and gives a wider mix of try-outs. Next does this, so there is no second button for it.
+- Adults are also asked what they already do. Those answers are saved with the interests.
+- The options are in `src/app/screens/onboarding/options.ts`. From grade 3 up they cover all six interest types, so the engine can count them once it gives each one a profile.
 
 ![Interests wireframes by age band](wireframes/03-interests.png)
 
@@ -112,6 +116,8 @@ Route: `onboarding`. A quick pick of things to do, not job titles. It takes unde
 Route: `onboarding`. The learner chooses a shared classroom or a private study space for book work. See [Choosing a learning space](#choosing-a-learning-space).
 
 - This choice does not affect labs, museums or historic places. The course decides those.
+- The two pictures are taken from the real rooms. After a room changes, run `node docs/design/reference/rooms.ts`.
+- Light, time of day and sound for private study are added with #35.
 
 ![Learning space wireframes by age band](wireframes/04-space.png)
 
@@ -135,6 +141,8 @@ Route: `plan`. The home of a returning learner. It shows a small number of items
 
 - Labels from grade 6 up: Core is the baseline, Stretch is harder work in a strength, Try is something new. Grades 3-5 see the reason without the label, and K-2 hears it from the listen button.
 - Finishing the plan is a real end. There are no streaks, points or lost progress.
+- Adults say how long they have. From grade 6 up, any item can be swapped, and the rest of the week is one tap away.
+- Until a subject has a placement assessment, Today offers to make a plan from the grade.
 - When the plan changes by itself, it says so and offers to put it back. A baseline item that is put back returns later.
 
 ![Plan wireframes by age band](wireframes/06-plan.png)
@@ -197,6 +205,8 @@ Route: `strengths`. Ranks strengths and shows how sure the app is. The evidence 
 - A wide band means unsure. A rank and its confidence are always shown together.
 - K-2 sees things they have done. Grades 3-5 see three areas they are growing in. Ranks and estimates for K-5 are in the grown-ups page.
 - Behavior, such as persistence or pace, is described and never ranked.
+- From grade 6 up, strengths come in three groups: strong, not sure yet, and room to grow. Only the first is numbered. A subject shows how many of its basics are secure, up to the learner's grade.
+- `#strengths=<strength>` shows where one comes from. `#strengths=grown-ups` is the page for grown-ups, linked from the K-2 and grades 3-5 screens.
 
 ![Strengths wireframes by age band](wireframes/11-strengths.png)
 
@@ -239,7 +249,7 @@ Checked against the rules in [privacy.md](../privacy.md).
 | --- | --- |
 | P1 No accounts | No sign-in anywhere. Setup asks for a grade, not an age or birth date |
 | P2 Data stays on the device | Welcome and My data both say so. My data saves a progress file and erases the learner. Welcome opens a file |
-| P3 No personal data fields | Setup stores a nickname, an avatar from a set, an age band and preferences. The grade is used once and not kept. It suggests made-up names and says not to use a real one |
+| P3 No personal data fields | Setup stores a nickname, an avatar from a set, an age band and preferences. The grade is saved only as the level where the engine starts. It suggests made-up names and says not to use a real one |
 | P4 Free text is never sent | The nickname, course search and typed answers are the only text fields. None is added to a link |
 | P5 Only this site is contacted | No screen needs another host. Narration needs care, see below |
 | P6 No contact between users | No messages, other users or leaderboards. The classroom says its classmates are computer characters |
@@ -248,9 +258,9 @@ Checked against the rules in [privacy.md](../privacy.md).
 | P9 Feedback warns first | Feedback sits in Settings under Privacy and feedback. Its warning screen belongs to the feedback issue |
 | P10 No persuasion tricks | No streaks, points or countdowns. Finishing the plan offers Stop here first |
 | P11 Strengths are the learner's own | Each shows its evidence. My data has Reset my strengths. On a shared device the learner list warns that anyone can open a profile |
-| P12 The privacy page stays true | No change yet, because these are drawings. The issue that builds each screen updates `privacy.html` |
+| P12 The privacy page stays true | The issue that builds each screen updates `privacy.html`. Setup (#18) added what it saves and how reading aloud works |
 
-One point for the improvements team: some browsers offer speech voices that run on a server, which would send lesson text off the device. The security policy may not stop that. Use only voices the browser marks as local, or bundled audio.
+One point for the improvements team: some browsers offer speech voices that run on a server, which would send lesson text off the device. The security policy may not stop that. Use only voices the browser marks as local, or bundled audio. `findSpeaker()` in `src/app/speech.ts` does this, so use it for all reading aloud.
 
 ## Decisions
 
@@ -304,11 +314,37 @@ Each was made on the owner's standing instruction to proceed with the best choic
 2. Score time as one of four parts, as the lab framework issue first proposed. It rewards rushing.
 3. Do not record time. It loses the pace signal that the engine uses.
 
+### 9. Whether to keep the grade
+
+This changes the first version of this page, which said the grade would not be kept.
+
+1. **Save it as the level where the engine starts.** Subjects are checked over the first weeks, and until then each starts at the grade. The baseline also needs to know which grade to reach. It stays on the device, and it is not an age or a name.
+2. Save only the middle of the age band. It keeps less, but a kindergartner and a second grader would start with the same work.
+3. Use the grade once and forget it. It keeps the least, but every subject that is not checked on day one would start without any level.
+
+### 10. When a device has no voice of its own
+
+1. **Hide the listen button. For kindergarten to grade 2, say that a grown-up can read along.** No text leaves the device, and nothing on the screen fails when pressed.
+2. Use a voice that runs on a server. It sounds better, but it sends text away and breaks P5.
+3. Record every sentence. It works everywhere, but it adds a large download, and each change of wording needs a new recording. Lessons can still bring recordings.
+
+### 11. How strengths are listed
+
+1. **Three groups by how clear the evidence is, and only real strengths get a number.** A learner never reads "sixth of eight" about something the app hardly knows.
+2. All eight in one ranked list. It is complete, but the bottom half reads like a verdict.
+3. Only the strengths. It is kind, but it hides what the plan is working on.
+
+### 12. How progress against the baseline is shown
+
+1. **Skills that are secure, out of all that are needed up to the grade.** It is a count the learner can check, and full means done.
+2. An estimated score with a line for the baseline, as the wireframe shows. It needs an explanation, and the line moves with the grade.
+3. A grade level for each subject. It is familiar, but it sounds more certain than it is and invites comparison.
+
 ## Notes for other teams
 
 - **Platform (#10):** `course` without an id is the course list. The current tab and learner must survive a refresh. Setup is one route with steps.
 - **Platform (#11):** the profile needs age band, look band, goals, starting interests, space and comfort settings, beside the nickname and avatar.
-- **Adaptive (#21, #25):** setup passes the chosen grade once, to seed the starting level. A plan must be possible with only one subject placed, and unplaced subjects need a check item in the plan. Each item needs a short reason in plain words. The learner can undo a plan change.
+- **Adaptive (#21, #25):** setup saves the chosen grade as the engine record `start`. For an adult it is grade 8, as the learning model says. A plan must be possible with only one subject placed, and unplaced subjects need a check item in the plan. Each item needs a short reason in plain words. The learner can undo a plan change.
 - **Adaptive (#23, #27):** return a confidence with every estimate and a clear "not enough evidence" answer. The first pathway list includes a trade, a technical field and advanced study.
 - **Environments (#33, #40, #41):** tool then target must work without dragging. The action list is always available. Keep time out of the lab score.
 - **Content:** lab steps need a one-line instruction that can be read aloud, and a real-life consequence for each hazard.

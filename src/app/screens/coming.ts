@@ -20,36 +20,12 @@ const coming =
   })
 
 const home: Route = { name: 'home' }
-/** #18 */
-export const onboarding = coming(
-  'Set up',
-  'Soon you can pick a nickname, your interests and a place to learn.',
-  {
-    back: home,
-  },
-)
 /** #21 */
 export const placement = coming(
   'What do you know?',
   'Soon a short check will find the best place to start.',
   {
     back: home,
-  },
-)
-/** #19 and #25 */
-export const plan = coming(
-  'Today',
-  'Soon your plan for the day will be here, with a reason for each step.',
-  {
-    tab: 'today',
-  },
-)
-/** #19 and #23 */
-export const strengths = coming(
-  'Strengths',
-  'Soon you can see here what you are good at, and how we know.',
-  {
-    tab: 'strengths',
   },
 )
 /** #27 */

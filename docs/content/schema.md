@@ -20,6 +20,7 @@ content/
   banks/media/
   wings/<wing>.json               a wing of the museum, shared by history courses
   wings/media/
+  pathways/<pathway>.json         a route toward a trade, technical field or advanced study
   standards/                      reference lists of standards codes, with their own format (#44)
   courses/<course>/
     course.json                   details, sources, and units that list the activities in order
@@ -132,7 +133,27 @@ A wing is the place of a history course. The museum builds its rooms from this f
 
 Rooms and exhibits share one set of ids, because lessons and labs refer to both. The check covers rooms named as `bay`, but not yet exhibits named as a `target`. A wing goes out with the app, with its pictures, when a published course names it. Images are files in `wings/media/`.
 
+## Pathway
+
+A pathway leads from the baseline to a kind of work or study. The [recommender](../adaptive/model.md#9-pathways-27) ranks pathways by `aptitudes` and `interests`. Both are our own estimates, informed by the interest codes on O*NET.
+
+| Field | Meaning |
+| --- | --- |
+| `id`, `title`, `summary` | As in a subject |
+| `family` | `trade`, `technical` or `advanced` |
+| `aptitudes` | How much each kind of strength matters. Adds up to 1, as in a skill |
+| `interests` | As in a subject, but required |
+| `stages` | In learning order. Each has an `id`, `title`, `summary` and `skills` from the graph |
+| `taster` | A first try of at most 10 minutes: `title`, `minutes`, `body` and `skills`. The `body` holds the whole activity, needs only things found at home and must be safe alone. Optional `course` and `activity`, given together, link to a fuller version. The link is left out of the app until that course is published |
+| `careers` | `{ "code": "51-4121.00", "title": "..." }` with the code and title from O*NET. List O*NET in the sources. Its license also asks for the credit line in `public/licenses/onet.txt`, which the pathway screen has to show or link to |
+| `nextSteps` | Real steps such as an apprenticeship: `id`, `kind`, `title`, `body`, and `sources` for every fact. `region` is a two-letter country code, left out when the step holds anywhere |
+| `sources` | As in a course. The app links to them, so add each new host to `links` in `scripts/outbound-hosts.json` |
+
+`kind` is `school-course`, `training`, `apprenticeship`, `certification`, `license`, `college` or `job`. Give every pathway at least one step without a `region`, so a learner outside the US has somewhere to start.
+
 ## Rules across files
+
+- A pathway has a baseline skill in its first stage, lists no skill twice, and never lists a skill before something it needs. Its taster only uses skills of the pathway, or skills they build on.
 
 - A history course names a wing that exists, and every `bay` in it is a room of that wing.
 - Every course has at least one lab and one assessment.

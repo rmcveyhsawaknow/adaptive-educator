@@ -639,6 +639,122 @@ export const wingSchema = z
   })
   .describe('A wing of the museum, with its rooms and exhibits')
 
+const aptitudesSchema = z
+  .strictObject(
+    Object.fromEntries(DIMENSIONS.map((name) => [name, share.optional()])) as Record<
+      Dimension,
+      z.ZodOptional<typeof share>
+    >,
+  )
+  .describe('How much each kind of strength matters here. Adds up to 1. See docs/adaptive/skill-graph.md')
+
+const pathwayStageSchema = z.strictObject({
+  id,
+  title: label,
+  summary: markdown,
+  skills: skills.describe('Skills from the graph, learned in this stage'),
+})
+
+const tasterSchema = z
+  .strictObject({
+    title: label,
+    minutes: z.number().int().min(1).max(10),
+    body: markdown.describe('The whole activity in text, so it works without a scene'),
+    skills,
+    course: id
+      .optional()
+      .describe('Course that holds a fuller version. Left out of the app until published'),
+    activity: activitySchema.optional().describe('The activity in that course'),
+  })
+  .refine((taster) => (taster.course === undefined) === (taster.activity === undefined), {
+    path: ['activity'],
+    error: 'Give the course and the activity together, or neither',
+  })
+
+const countries = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' })
+
+const nextStepSchema = z
+  .strictObject({
+    id,
+    kind: z.enum([
+      'school-course',
+      'training',
+      'apprenticeship',
+      'certification',
+      'license',
+      'college',
+      'job',
+    ]),
+    title: label,
+    body: markdown,
+    region: z
+      .string()
+      .refine(
+        // "UK" is a common slip. The code is "GB".
+        (code) => /^[A-Z]{2}$/.test(code) && code !== 'UK' && countries.of(code) !== undefined,
+        'Use a two-letter country code such as "US" or "GB"',
+      )
+      .optional()
+      .describe('Country it applies to. Left out when it holds anywhere'),
+    sources: cites.describe(
+      'Ids of the sources that back this. The app links to them. Needed for every fact',
+    ),
+  })
+  .refine((step) => step.region === undefined || step.sources !== undefined, {
+    path: ['sources'],
+    error: 'A step for one country needs a source',
+  })
+
+/** The recommender compares profiles by their shape, so one with no high or low points matches nobody. */
+const isFlat = <T extends string>(weights: Partial<Record<T, number>>, names: readonly T[]) =>
+  new Set(names.map((name) => weights[name] ?? 0)).size === 1
+const flatMessage = 'Give some a higher weight than others'
+
+export const pathwaySchema = z
+  .strictObject({
+    ...editorSchema,
+    id,
+    title: label,
+    summary: markdown,
+    family: z.enum(['trade', 'technical', 'advanced']),
+    aptitudes: aptitudesSchema
+      .refine(
+        (weights) => Math.abs(Object.values(weights).reduce((sum, weight) => sum + weight, 0) - 1) < 1e-6,
+        'The weights must add up to 1',
+      )
+      .refine((weights) => !isFlat(weights, DIMENSIONS), flatMessage),
+    interests: interestsSchema.refine((weights) => !isFlat(weights, INTERESTS), flatMessage),
+    stages: z
+      .array(pathwayStageSchema)
+      .min(1)
+      .refine(uniqueIds, uniqueIdsMessage)
+      .refine(
+        (stages) => uniqueValues(stages.flatMap((stage) => stage.skills)),
+        'A skill is listed in two stages',
+      )
+      .describe('In learning order'),
+    taster: tasterSchema,
+    careers: z
+      .array(
+        z.strictObject({
+          code: z.string().regex(/^\d{2}-\d{4}\.\d{2}$/, 'Use an O*NET-SOC code such as "51-4121.00"'),
+          title: label,
+        }),
+      )
+      .min(1)
+      .refine((careers) => uniqueValues(careers.map(({ code }) => code)), 'A career is listed twice'),
+    nextSteps: z
+      .array(nextStepSchema)
+      .min(1)
+      .refine(uniqueIds, uniqueIdsMessage)
+      .refine(
+        (steps) => steps.some(({ region }) => region === undefined),
+        'Add a step without a region, so learners in any country have somewhere to start',
+      ),
+    sources: sources.min(1),
+  })
+  .describe('A route toward a trade, a technical field or advanced study')
+
 const skillSchema = z.strictObject({
   id: skillId.regex(/^[^.]+\.[^.]+\.[^.]+$/, 'Use three parts: subject, domain and skill'),
   name: label.describe('What the learner can do, for example "Compare fractions"'),
@@ -654,16 +770,7 @@ const skillSchema = z.strictObject({
     .describe('Difficulty within its grade. "on-grade" unless set'),
   prerequisites: z.array(skillId).refine(uniqueValues, 'The same skill is listed twice'),
   standards,
-  aptitudes: z
-    .strictObject(
-      Object.fromEntries(DIMENSIONS.map((name) => [name, share.optional()])) as Record<
-        Dimension,
-        z.ZodOptional<typeof share>
-      >,
-    )
-    .describe(
-      'How much each kind of strength matters here. Adds up to 1. See docs/adaptive/skill-graph.md',
-    ),
+  aptitudes: aptitudesSchema,
   baseline: z.boolean().describe('Part of the fundamentals every learner is guaranteed'),
 })
 
@@ -681,6 +788,7 @@ export const fileSchemas = {
   assessment: assessmentSchema,
   bank: bankSchema,
   wing: wingSchema,
+  pathway: pathwaySchema,
 }
 
 export type GradeBand = z.infer<typeof gradeBandSchema>
@@ -701,6 +809,7 @@ export type Lesson = z.infer<typeof lessonSchema>
 export type Lab = z.infer<typeof labSchema>
 export type Assessment = z.infer<typeof assessmentSchema>
 export type ItemBank = z.infer<typeof bankSchema>
+export type Pathway = z.infer<typeof pathwaySchema>
 export type Wing = z.infer<typeof wingSchema>
 export type WingRoom = z.infer<typeof wingRoomSchema>
 export type Exhibit = z.infer<typeof exhibitSchema>

@@ -257,26 +257,25 @@ test('a learner who is stuck gets an easier question, a hint, an example and a w
   page,
 }) => {
   // The sample has one check. Give it a second one, and a published lesson on the prerequisite.
-  await page.route('**/content/courses/sample-fractions/lessons/*.json', async (route) => {
-    const lesson = await (
-      await route.fetch({ url: route.request().url().replace('equal', 'one-part') })
-    ).json()
+  await page.route('**/lessons/one-part.json', async (route) => {
+    const lesson = await (await route.fetch()).json()
     const check = lesson.steps.at(-1)
     const rename = (item: { id: string }) => ({ ...item, id: `${item.id}-again` })
     const again = { ...check, id: 'again', item: rename(check.item), others: check.others.map(rename) }
-    const equal = { ...lesson, id: 'equal', skills: ['math.fractions.equal-shares'] }
-    await route.fulfill({
-      json: route.request().url().includes('equal')
-        ? equal
-        : { ...lesson, steps: [...lesson.steps, again] },
-    })
+    await route.fulfill({ json: { ...lesson, steps: [...lesson.steps, again] } })
   })
   await page.route('**/content/index.json', async (route) => {
     const index = await (await route.fetch()).json()
     const [course] = index.courses
     course.status = 'published'
     course.skills.push('math.fractions.equal-shares')
-    course.activities.push({ type: 'lesson', id: 'equal', title: 'Equal parts', minutes: 5 })
+    course.activities.push({
+      type: 'lesson',
+      id: 'equal',
+      title: 'Equal parts',
+      minutes: 5,
+      skills: ['math.fractions.equal-shares'],
+    })
     await route.fulfill({ json: index })
   })
   await withLearner(page)

@@ -6,6 +6,7 @@ import {
   courseSchema,
   labSchema,
   lessonSchema,
+  pathwaySchema,
   skillsSchema,
   subjectSchema,
   wingSchema,
@@ -16,6 +17,7 @@ import {
   type ItemBank,
   type Lab,
   type Lesson,
+  type Pathway,
   type SkillFile,
   type Source,
   type Subject,
@@ -45,6 +47,7 @@ export interface ContentLibrary {
   banks: Map<string, ItemBank>
   /** Wings of the museum, which history courses share. */
   wings: Map<string, Wing>
+  pathways: Map<string, Pathway>
 }
 
 export interface ContentResult {
@@ -56,7 +59,7 @@ type Path = readonly PropertyKey[]
 type Report = (file: string, path: Path, message: string) => void
 
 const layout =
-  'Files belong in subjects/<id>.json, skills/<subject>.json, banks/<id>.json, wings/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments}/<id>.json or a media/ folder beside them'
+  'Files belong in subjects/<id>.json, skills/<subject>.json, banks/<id>.json, wings/<id>.json, pathways/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments}/<id>.json or a media/ folder beside them'
 
 const mediaFile = /^(banks|wings|courses\/[^/]+)\/media\/.+$/
 
@@ -88,6 +91,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     courses: new Map(),
     banks: new Map(),
     wings: new Map(),
+    pathways: new Map(),
   }
   const problems: ContentProblem[] = []
   const report: Report = (file, path, message) => problems.push({ file, path: formatPath(path), message })
@@ -134,7 +138,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
       if (courseId) partsOf(courseId)
       continue
     }
-    const top = /^(subjects|skills|banks|wings)\/([^/]+)\.json$/.exec(file)
+    const top = /^(subjects|skills|banks|wings|pathways)\/([^/]+)\.json$/.exec(file)
     const part = /^courses\/([^/]+)\/(?:(course)|(lessons|labs|assessments)\/([^/]+))\.json$/.exec(file)
     if (top?.[1] === 'subjects') {
       const subject = read(file, subjectSchema, top[2])
@@ -146,6 +150,9 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     } else if (top?.[1] === 'wings') {
       const wing = read(file, wingSchema, top[2])
       if (wing) library.wings.set(top[2], wing)
+    } else if (top?.[1] === 'pathways') {
+      const pathway = read(file, pathwaySchema, top[2])
+      if (pathway) library.pathways.set(top[2], pathway)
     } else if (top) {
       const bank = read(file, bankSchema, top[2])
       if (bank) library.banks.set(top[2], bank)
@@ -219,7 +226,59 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
   for (const [id, wing] of library.wings)
     checkReferences(wing, `wings/${id}.json`, 'wings', wing.sources, files, report)
 
+  const skillsById = new Map([...library.skills.values()].flatMap((f) => f.skills).map((s) => [s.id, s]))
+  for (const [id, pathway] of library.pathways) {
+    const file = `pathways/${id}.json`
+    checkReferences(pathway, file, 'pathways', pathway.sources, files, report)
+    checkSkillIds(file, pathway)
+    if (!skillsBroken) checkStages(pathway, file, skillsById, report)
+    const { course, activity } = pathway.taster
+    if (course === undefined || activity === undefined || broken.has(course)) continue
+    const found = library.courses.get(course)
+    if (!found) report(file, ['taster', 'course'], `There is no courses/${course}/course.json`)
+    else if (!found[folders[activity.type]].has(activity.id))
+      report(file, ['taster', 'activity'], `Course "${course}" has no ${activity.type} "${activity.id}"`)
+  }
+
   return { library, problems }
+}
+
+/** A pathway starts from the fundamentals, and never lists a skill before one that it needs. */
+function checkStages(
+  { stages, taster }: Pathway,
+  file: string,
+  skillsById: ReadonlyMap<string, SkillFile['skills'][number]>,
+  report: Report,
+) {
+  const order = new Map(stages.flatMap(({ skills }) => skills).map((skill, i) => [skill, i]))
+  /** Includes prerequisites that the pathway leaves out, because the learner still needs them in between. */
+  const everyNeed = (skill: string) => {
+    const needs = new Set<string>()
+    const open = [skill]
+    for (let next = open.pop(); next !== undefined; next = open.pop())
+      for (const need of skillsById.get(next)?.prerequisites ?? [])
+        if (!needs.has(need)) {
+          needs.add(need)
+          open.push(need)
+        }
+    return needs
+  }
+  const covered = new Set(order.keys())
+  stages.forEach(({ skills }, stage) =>
+    skills.forEach((skill, i) => {
+      for (const need of everyNeed(skill)) {
+        covered.add(need)
+        if ((order.get(need) ?? -1) > order.get(skill)!)
+          report(file, ['stages', stage, 'skills', i], `Needs "${need}", which comes later`)
+      }
+    }),
+  )
+  if (!stages[0].skills.some((skill) => skillsById.get(skill)?.baseline))
+    report(file, ['stages', 0], 'Start from at least one baseline skill')
+  taster.skills.forEach((skill, i) => {
+    if (skillsById.has(skill) && !covered.has(skill))
+      report(file, ['taster', 'skills', i], 'This skill is not part of the pathway')
+  })
 }
 
 function checkSkillFiles(

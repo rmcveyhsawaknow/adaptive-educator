@@ -3,8 +3,9 @@ import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync }
 import { tmpdir } from 'node:os'
 import { join, relative, sep } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { buildIndex, isShipped } from '../../scripts/content-files'
+import { buildIndex, isShipped, shippedPathway } from '../../scripts/content-files'
 import type { CourseKind } from '../../src/engine/environment'
+import { DIMENSIONS } from '../../src/engine/skill-graph'
 import { itemSchema, lessonStepSchema, type Course } from '../../src/schema/content'
 import { contentJsonSchemas } from '../../src/schema/json-schema'
 import { validateContent } from '../../src/schema/validate'
@@ -449,6 +450,146 @@ describe('museum wings', () => {
     expect(shipped()).toEqual([])
     files.set(courseFile, files.get(courseFile)!.replace('"status":"draft"', '"status":"published"'))
     expect(shipped()).toEqual([wingFile, 'wings/media/jar.webp'])
+  })
+})
+
+describe('pathways', () => {
+  const skill = (id: string, prerequisites: string[], baseline: boolean) => ({
+    id: `wood.shop.${id}`,
+    name: id,
+    grade: 5,
+    prerequisites: prerequisites.map((name) => `wood.shop.${name}`),
+    standards: [{ framework: 'x', code: '1' }],
+    aptitudes: { spatial: 1 },
+    baseline,
+  })
+  const pathway = {
+    id: 'carpentry',
+    title: 'Carpentry',
+    summary: 'Build things.',
+    family: 'trade',
+    aptitudes: { spatial: 0.6, mechanical: 0.4 },
+    interests: { realistic: 1 },
+    stages: [
+      { id: 'start', title: 'Start', summary: 'Measure.', skills: ['wood.shop.measure'] },
+      { id: 'build', title: 'Build', summary: 'Join.', skills: ['wood.shop.join'] },
+    ],
+    taster: { title: 'Try it', minutes: 5, body: 'Measure a book.', skills: ['wood.shop.measure'] },
+    careers: [{ code: '47-2031.00', title: 'Carpenters' }],
+    nextSteps: [{ id: 'club', kind: 'training', title: 'Join a club', body: 'Ask nearby.' }],
+    sources: [
+      {
+        id: 'onet',
+        title: 'Carpenters',
+        publisher: 'O*NET',
+        url: 'https://example.org/carpenters',
+        accessed: '2026-12-27',
+        use: 'reference',
+      },
+    ],
+  }
+  function withPathway(edit: Edit = () => {}) {
+    const document = structuredClone(pathway)
+    edit(document)
+    return sample()
+      .set('subjects/wood.json', JSON.stringify({ id: 'wood', title: 'Wood', summary: 'Wood.' }))
+      .set(
+        'skills/wood.json',
+        JSON.stringify({
+          id: 'wood',
+          skills: [
+            skill('measure', [], true),
+            skill('cut', ['measure'], false),
+            skill('join', ['cut'], false),
+          ],
+        }),
+      )
+      .set('pathways/carpentry.json', JSON.stringify(document))
+  }
+  const link = (p: any) => {
+    p.taster.course = 'sample-fractions'
+    p.taster.activity = { type: 'lesson', id: 'one-part' }
+  }
+
+  it('loads and goes into the index with the skills of every stage', () => {
+    const { library, problems } = validateContent(withPathway())
+    expect(problems).toEqual([])
+    const index = buildIndex(library, false)
+    expect(index.pathways).toMatchObject([
+      { id: 'carpentry', family: 'trade', skills: ['wood.shop.measure', 'wood.shop.join'] },
+    ])
+    expect(isShipped('pathways/carpentry.json', index, library)).toBe(true)
+  })
+
+  it('links a taster to its course only when learners can open it', () => {
+    const { library, problems } = validateContent(withPathway(link))
+    expect(problems).toEqual([])
+    const taster = (drafts: boolean) =>
+      shippedPathway(library.pathways.get('carpentry')!, buildIndex(library, drafts)).taster
+    expect(taster(true).course).toBe('sample-fractions')
+    expect(taster(false)).toEqual(pathway.taster)
+  })
+
+  it.each<[string, Edit, string]>([
+    ['an unknown skill', (p) => p.stages[0].skills.push('wood.shop.nope'), 'wood.shop.nope'],
+    ['a skill in two stages', (p) => p.stages[1].skills.push('wood.shop.measure'), 'two stages'],
+    [
+      'a skill before one it needs, even through another',
+      (p) => p.stages.splice(0, 2, { ...p.stages[0], skills: ['wood.shop.join', 'wood.shop.measure'] }),
+      'comes later',
+    ],
+    ['no baseline skill', (p) => p.stages.shift(), 'baseline skill'],
+    ['weights that miss 1', (p) => (p.aptitudes.spatial = 0.9), 'add up to 1'],
+    ['no interests', (p) => (p.interests = {}), 'higher weight'],
+    [
+      'the same weight for everything',
+      (p) => (p.aptitudes = Object.fromEntries(DIMENSIONS.map((name) => [name, 1 / DIMENSIONS.length]))),
+      'higher weight',
+    ],
+    [
+      'steps for one country only',
+      (p) => Object.assign(p.nextSteps[0], { region: 'US', sources: ['onet'] }),
+      'any country',
+    ],
+    [
+      'a step for one country without a source',
+      (p) => p.nextSteps.push({ ...p.nextSteps[0], id: 'other', region: 'US' }),
+      'needs a source',
+    ],
+    [
+      'a taster from another subject',
+      (p) => (p.taster.skills = ['math.counting.count-to-100']),
+      'not part of the pathway',
+    ],
+    ['a long taster', (p) => (p.taster.minutes = 20), 'taster.minutes'],
+    ['a course without an activity', (p) => (p.taster.course = 'sample-fractions'), 'together'],
+    ['a career code in another form', (p) => (p.careers[0].code = '47-2031'), 'O*NET-SOC'],
+    [
+      'a country code that is not one',
+      (p) => p.nextSteps.push({ ...p.nextSteps[0], id: 'other', region: 'UK', sources: ['onet'] }),
+      'country code',
+    ],
+    ['an unknown source', (p) => (p.nextSteps[0].sources = ['book']), 'not listed in the sources'],
+    [
+      'a course that does not exist',
+      (p) => {
+        link(p)
+        p.taster.course = 'nope'
+      },
+      'There is no courses/nope',
+    ],
+    [
+      'an activity that does not exist',
+      (p) => {
+        link(p)
+        p.taster.activity.id = 'nope'
+      },
+      'has no lesson "nope"',
+    ],
+  ])('refuses %s', (_, edit, expected) => {
+    const found = problems(withPathway(edit))
+    expect(found).toHaveLength(1)
+    expect(found[0]).toContain(expected)
   })
 })
 

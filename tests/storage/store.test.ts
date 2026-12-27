@@ -224,6 +224,29 @@ describe.each([
     expect(await contents(store)).toEqual(before)
   })
 
+  it('gives a nickname that is taken a number, inside the limit and without cutting an emoji', async () => {
+    const long = `${'a'.repeat(21)}\u{1F98A}x` // 24 units, with the fox across the cut
+    await fill(store, long)
+    const { learners, ...file } = await store.exportProgress()
+    const other = { ...learners[0], profile: { ...learners[0].profile, id: 'someone-else' } }
+    const [added] = await store.importProgress({ ...file, learners: [other] })
+    expect(added).toMatchObject({ id: 'someone-else', nickname: `${'a'.repeat(21)} 2` })
+  })
+
+  it('changes the estimates from what they are, together with answers saved at the same moment', async () => {
+    const id = await fill(store)
+    await Promise.all([
+      store.changeEngine(id, ({ mastery }) => ({
+        mastery: mastery.map((row) => ({ ...row, weighted: 0 })),
+      })),
+      store.saveEngine(id, { mastery: [{ ...mastery, skill: 'math.shapes' }] }),
+    ])
+    expect(await store.mastery(id)).toEqual([
+      { ...mastery, weighted: 0 },
+      { ...mastery, skill: 'math.shapes' },
+    ])
+  })
+
   it('forgets the estimates and keeps the rest on a reset', async () => {
     const id = await fill(store)
     await store.resetEngine(id)
@@ -262,6 +285,8 @@ describe.each([
     await store.saveEngine(id, { mastery: [{ ...mastery, ability: 2 }] })
     const [copy] = await store.importProgress(file)
     expect(copy.id).not.toBe(id)
+    expect(copy.nickname).toBe('Comet 2')
+    expect((await store.importProgress(file))[0].nickname).toBe('Comet 3')
     expect((await store.mastery(id))[0].ability).toBe(2)
     expect((await store.mastery(copy.id))[0].ability).toBe(0.4)
     expect((await store.activeProfile())?.id).toBe(id)

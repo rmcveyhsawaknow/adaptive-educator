@@ -6,7 +6,7 @@ const heading = (page: Page) => page.getByRole('heading', { level: 1 })
 /** Every address, with its heading. The course ones need the drafts that only the development server shows. */
 const ADDRESSES = {
   '#home': 'Learn in a way that fits you',
-  '#onboarding': 'Set up',
+  '#onboarding': 'What grade are you in?',
   '#placement': 'What do you know?',
   '#plan': 'Today',
   '#course': 'Courses',
@@ -182,6 +182,18 @@ test('the switch beside the scene changes to flat view and is remembered', async
   await page.goto(`${DEV_URL}/${COURSE}&lesson=one-part`)
   await page.getByRole('button', { name: 'Show in 3D' }).click()
   await expect(layout).toHaveAttribute('data-scene', 'ready')
+})
+
+test('settings opened right after the switch already show the choice', async ({ page }) => {
+  await addLearner(page, 'Comet')
+  await page.goto(`${DEV_URL}/${COURSE}&lesson=one-part`)
+  await expect(page.locator('.scene-layout')).toHaveAttribute('data-scene', 'ready')
+  // Before the choice can be saved.
+  await page.getByRole('button', { name: 'Flat view' }).evaluate((element: HTMLElement) => {
+    element.click()
+    location.hash = '#settings'
+  })
+  await expect(page.getByRole('group', { name: 'Flat view' }).getByLabel('On')).toBeChecked()
 })
 
 test('the room stays on screen while a slow page opens', async ({ page }) => {

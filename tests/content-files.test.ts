@@ -12,14 +12,15 @@ it('lists drafts only when asked', () => {
   expect(buildIndex(library, false).courses.map(({ id }) => id)).not.toContain('sample-fractions')
 })
 
-it('gives each activity its title and length, in order', () => {
+it('gives each activity its title, length and skills, in order', () => {
   const card = buildIndex(library, true).courses.find(({ id }) => id === 'sample-fractions')!
   expect(card.activities.map(({ type, id }) => `${type}/${id}`)).toEqual([
     'lesson/one-part',
     'lab/fraction-strips',
     'assessment/unit-check',
   ])
-  for (const { title, minutes } of card.activities) {
+  for (const { title, minutes, skills } of card.activities) {
+    expect(skills).not.toHaveLength(0)
     expect(title).not.toBe('')
     expect(minutes).toBeGreaterThan(0)
   }
