@@ -21,6 +21,8 @@ export interface CourseCard extends Pick<
     minutes: number
     /** The main one first. */
     skills: string[]
+    /** From 0 to 1. A lesson has none. */
+    passScore?: number
   }[]
 }
 
@@ -31,6 +33,8 @@ export interface PathwayCard extends Pick<
 > {
   /** Skills of all stages, in learning order. */
   skills: string[]
+  /** The parts are labs, each as "course.lab". */
+  project?: { title: string; parts: string[] }
 }
 
 export interface ContentIndex {

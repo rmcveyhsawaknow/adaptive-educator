@@ -321,6 +321,7 @@ export const summarySchema = z.strictObject({
   count,
   scored: count,
   score: seconds,
+  best: z.optional(share),
   seconds,
   hints: count,
 }) satisfies z.ZodMiniType<EventSummary>

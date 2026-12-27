@@ -173,6 +173,14 @@ describe('weekly totals', () => {
     ])
   })
 
+  it('keeps the best score, so a bad day cannot take a pass away', () => {
+    const lab = (score: number, time = 10 * DAY) =>
+      ({ time, verb: 'completed', course: 'c', type: 'lab', activity: 'bead', seconds: 60, score }) as const
+    const first = summarize([lab(0.9), lab(0.2)], [])
+    expect(first).toMatchObject([{ best: 0.9, scored: 2 }])
+    expect(summarize([lab(0.4)], first)).toMatchObject([{ best: 0.9, scored: 3 }])
+  })
+
   it('starts weeks on Monday in the time zone of the device', () => {
     const monday = weekOf(new Date(2026, 5, 1, 0, 1).getTime())
     expect(weekOf(new Date(2026, 5, 7, 23, 59).getTime())).toBe(monday)

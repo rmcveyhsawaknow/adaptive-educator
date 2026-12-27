@@ -3,7 +3,7 @@ import { Mastery } from '../../../engine/mastery.ts'
 import { explainPathway, isDismissed, isFollowed, suggestPathways } from '../../../engine/pathways.ts'
 import type { PathwayDoubt, PathwayNote } from '../../../engine/records.ts'
 import { STRENGTH_LABELS } from '../../../engine/strengths.ts'
-import type { PathwayCard } from '../../../schema/content-index.ts'
+import type { CourseCard, PathwayCard } from '../../../schema/content-index.ts'
 import type { Pathway } from '../../../schema/content.ts'
 import { button, choices, el, icon, note, openDialog, progress, toast, type Child } from '../../../ui'
 import { Narrator } from '../../narrator.ts'
@@ -13,6 +13,7 @@ import { findSpeaker } from '../../speech.ts'
 import { markdown } from '../../text/markdown.ts'
 import { speakable } from '../../text/speakable.ts'
 import { bandOf, ICONS, type Dashboard } from '../dashboard/load.ts'
+import { activitiesOf, percent, projectParts, resultsOf, type Results } from '../dashboard/work.ts'
 import { familyTag, pageOf, type Notes } from './load.ts'
 
 const DOUBTS: Record<PathwayDoubt, string> = {
@@ -27,7 +28,7 @@ const COUNTRIES = new Intl.DisplayNames(['en'], { type: 'region' })
 const place = (region: string) => (region === 'US' ? 'the United States' : (COUNTRIES.of(region) ?? region))
 
 export async function detail(
-  { content, learner, go }: AppContext,
+  { content, learner, go, store }: AppContext,
   card: PathwayCard,
   data: Dashboard | undefined,
   notes: Notes | undefined,
@@ -145,6 +146,9 @@ export async function detail(
       tasterPart,
       ...(decide ?? []),
       ...work(path, data),
+      ...(path.project
+        ? project(path.project, courses, learner && (await resultsOf(store, learner.profile.id)))
+        : []),
       ...world(path),
       family === 'trade' &&
         note('stop', 'Practice here teaches steps and safety. It does not replace hands-on training.'),
@@ -273,6 +277,64 @@ function work(path: Pathway, data: Dashboard | undefined): Child[] {
           ]
         : [el('p', {}, 'You have every skill on this path. The next step is outside this app.')]),
     stages(known, (id) => (graph.has(id) ? graph.get(id).name : undefined)),
+  ]
+}
+
+/** A bigger job in several labs. Every part is open, and the next one is suggested. */
+function project(
+  { title, summary, parts }: NonNullable<Pathway['project']>,
+  courses: readonly CourseCard[],
+  results: Results = new Map(),
+): Child[] {
+  const labs = projectParts(
+    parts.map(({ course, lab }) => `${course}.${lab}`),
+    activitiesOf(courses),
+    results,
+  )
+  const next = labs.find(({ passed }) => !passed)
+  const done = labs.filter(({ passed }) => passed).length
+  return [
+    el('h2', {}, `Project: ${title}`),
+    ...markdown(summary),
+    done > 0 && progress('Parts done', done / labs.length, { text: `${done} of ${labs.length}` }),
+    el(
+      'ol',
+      { class: 'link-list' },
+      ...labs.map((part, i) =>
+        el(
+          'li',
+          {},
+          el(
+            'a',
+            { href: hrefTo(part.route) },
+            icon(part.passed ? 'check' : 'tool'),
+            el(
+              'span',
+              {},
+              el('b', {}, `Part ${i + 1}. ${part.title}`),
+              el(
+                'small',
+                {},
+                part.passed
+                  ? `Done, ${percent(part.best!)}`
+                  : `${part.minutes} min.${part.best === undefined ? '' : ` Best so far: ${percent(part.best, false)}. You need ${percent(part.passScore)}.`}${part === next && i > 0 ? ' Next' : ''}`,
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+    next
+      ? el(
+          'p',
+          {},
+          'Finish one part at a time, on as many days as you like. A part you leave in the middle starts again.',
+        )
+      : el(
+          'a',
+          { class: 'button plain', href: hrefTo({ name: 'strengths', id: 'portfolio' }) },
+          'See it in your portfolio',
+        ),
   ]
 }
 

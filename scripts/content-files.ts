@@ -41,7 +41,16 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
           const { title, minutes } = part
           // An assessment teaches nothing of its own, so it counts for what its items ask.
           const skills = 'items' in part ? skillsOf(part.items) : part.skills
-          return { type: activity.type, id: activity.id, title, minutes, skills }
+          const passScore =
+            'rubric' in part ? part.rubric.passScore : 'passScore' in part ? part.passScore : undefined
+          return {
+            type: activity.type,
+            id: activity.id,
+            title,
+            minutes,
+            skills,
+            ...(passScore !== undefined && { passScore }),
+          }
         }),
       )
       return {
@@ -76,7 +85,7 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
     journeys: [...journeys].sort(),
     courses,
     pathways: [...library.pathways.values()].map(
-      ({ id, title, summary, family, aptitudes, interests, stages }) => ({
+      ({ id, title, summary, family, aptitudes, interests, stages, project }) => ({
         id,
         title,
         summary,
@@ -84,6 +93,13 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
         aptitudes,
         interests,
         skills: stages.flatMap(({ skills }) => skills),
+        ...(project &&
+          canDo(project, courses) && {
+            project: {
+              title: project.title,
+              parts: project.parts.map(({ course, lab }) => `${course}.${lab}`),
+            },
+          }),
       }),
     ),
   }
@@ -130,11 +146,20 @@ export function isShipped(file: string, index: ContentIndex, library: ContentLib
   return top === 'subjects' || top === 'skills' || top === 'banks' || top === 'pathways'
 }
 
-/** A pathway without the link from its taster, when that course is not in the app. */
+/** Whether every part of a project is in the app. */
+const canDo = ({ parts }: NonNullable<Pathway['project']>, courses: readonly { id: string }[]) =>
+  parts.every(({ course }) => courses.some(({ id }) => id === course))
+
+/** A pathway without the link from its taster, or without its project, when those courses are not in the app. */
 export function shippedPathway(pathway: Pathway, index: ContentIndex): Pathway {
   const { course, activity, ...taster } = pathway.taster
   const open = course !== undefined && index.courses.some(({ id }) => id === course)
-  return { ...pathway, taster: open ? { ...taster, course, activity } : taster }
+  const { project, ...rest } = pathway
+  return {
+    ...rest,
+    taster: open ? { ...taster, course, activity } : taster,
+    ...(project && canDo(project, index.courses) && { project }),
+  }
 }
 
 /** `drafts` puts unpublished courses into a build too, for a private look at them or a test. */

@@ -157,6 +157,7 @@ A pathway leads from the baseline to a kind of work or study. The [recommender](
 | `interests` | As in a subject, but required |
 | `stages` | In learning order. Each has an `id`, `title`, `summary` and `skills` from the graph |
 | `taster` | A first try of at most 10 minutes: `title`, `minutes`, `body` and `skills`. The `body` holds the whole activity, needs only things found at home and must be safe alone. Optional `course` and `activity`, given together, link to a fuller version. The link is left out of the app until that course is published |
+| `project` | Optional capstone: `title`, `summary` and 2 to 8 `parts` in working order, each `{ "course": "...", "lab": "..." }`. Each part is a lab for one sitting, and it is done when the learner reaches its `passScore` once. What one part makes should be used in the next. Left out of the app until every course in it is published |
 | `careers` | `{ "code": "51-4121.00", "title": "..." }` with the code and title from O*NET. List O*NET in the sources. Its license also asks for the credit line in `public/licenses/onet.txt`, which the pathway screen has to show or link to |
 | `nextSteps` | Real steps such as an apprenticeship: `id`, `kind`, `title`, `body`, and `sources` for every fact. `region` is a two-letter country code, left out when the step holds anywhere |
 | `sources` | As in a course. The app links to them, so add each new host to `links` in `scripts/outbound-hosts.json` |

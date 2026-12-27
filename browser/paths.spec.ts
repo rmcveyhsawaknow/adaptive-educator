@@ -223,3 +223,56 @@ for (const [band, hash] of [
     const { violations } = await new AxeBuilder({ page }).analyze()
     expect(violations).toEqual([])
   })
+
+test('a project goes on over several sittings and ends in the portfolio', async ({ page }) => {
+  const finish = (activity: string, score: number) =>
+    page.evaluate(
+      async ({ activity, score }) => {
+        const path = '/src/app/storage/store.ts'
+        const { openStore } = await import(/* @vite-ignore */ path)
+        const store = await openStore()
+        const { id } = await store.activeProfile()
+        const at = { course: 'measure-and-build', type: 'lab', activity }
+        await store.addEvents(id, [{ time: Date.now(), verb: 'completed', ...at, seconds: 600, score }])
+        store.close()
+      },
+      { activity, score },
+    )
+  const part = (number: number) => page.getByRole('link', { name: `Part ${number}.` })
+  await seed(page, '9-12')
+  await open(page, '#strengths=portfolio')
+  await expect(page.getByText('Your portfolio is empty so far.')).toBeVisible()
+
+  await open(page, '#pathway=carpentry')
+  await expect(page.getByRole('heading', { name: 'Project: Build a box from a plan' })).toBeVisible()
+  await expect(part(1)).toContainText('min.')
+  await finish('sort-the-boards', 0.3)
+  await page.reload()
+  await expect(part(1)).toContainText('Best so far: 30%')
+  await finish('sort-the-boards', 0.95)
+  // A worse try later takes nothing away.
+  await finish('sort-the-boards', 0.2)
+  await page.reload()
+  await expect(part(1)).toContainText('Done, 95%')
+  await expect(page.getByText('1 of 2')).toBeVisible()
+  await open(page, '#strengths=portfolio')
+  await expect(page.locator('.screen')).toContainText('1 of 2 parts done so far')
+  await expect(page.locator('.screen')).toContainText('Not done yet.')
+
+  await open(page, '#pathway=carpentry')
+  await part(2).click()
+  await expect(page).toHaveURL(/course=measure-and-build&lab=build-a-box/)
+  await expect(heading(page)).toBeVisible()
+  await finish('build-a-box', 0.9)
+  await open(page, '#pathway=carpentry')
+  await page.getByRole('link', { name: 'See it in your portfolio' }).click()
+  await expect(heading(page)).toHaveText('Portfolio')
+  await expect(page.locator('.screen')).toContainText('Work by Comet.')
+  await expect(page.locator('.screen')).toContainText('Carpentry. Finished.')
+  await expect(page.locator('.screen')).toContainText('It is not a certificate')
+
+  await page.emulateMedia({ media: 'print' })
+  await expect(page.getByRole('button', { name: 'Print' })).toBeHidden()
+  await expect(page.locator('.app-header')).toBeHidden()
+  if (process.env.SHOTS) await page.pdf({ path: `${process.env.SHOTS}/portfolio.pdf`, format: 'Letter' })
+})
