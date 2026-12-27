@@ -1,50 +1,14 @@
-import {
-  Box3,
-  Group,
-  Mesh,
-  MeshBasicMaterial,
-  Object3D,
-  PerspectiveCamera,
-  Scene,
-  SphereGeometry,
-  Vector3,
-} from 'three'
+import { Mesh, MeshBasicMaterial, SphereGeometry, Vector3 } from 'three'
 import { Particles, SAWDUST, SPARKS } from '../effects'
-import { COLOR, contactShadows, Kit, lightRoom, SAFETY, SIZE, type Vec3 } from '../look'
+import { fireExtinguisher, firstAidKit } from '../equipment/models'
+import { buildShop, placed, WALL, type Bay } from '../equipment/shop'
+import { COLOR, Kit, SAFETY, SIZE, type Vec3 } from '../look'
 import type { SceneModule } from '../registry'
 import { table } from './furniture'
-import { buildTool, firstAidKit, poseOf } from './workshop-tools'
+import { WORKSHOP_MODELS } from './workshop-tools'
 
-// One long shop. Each bay is 6 meters wide and draws itself around its own middle, so bays can be added or moved.
-
-const BAY_WIDTH = 6
-const WALL = -2.6
 const BENCH = SIZE.benchHeight
 const { PI } = Math
-
-type Spot = { at: Vec3; turn?: Vec3 }
-
-interface Bay {
-  wall: number
-  /** Parts that never move. */
-  build(kit: Kit): void
-  /** Machines and gear that stay here, by equipment id. */
-  fixed: Record<string, Object3D>
-  /** Where a thing goes that is placed on or connected to one of them. */
-  slots?: Record<string, Spot[]>
-  /** The middle of the tool board and of the bench top, for the tools that are set out. */
-  board?: Spot['at']
-  bench: { at: Vec3; width: number; depth: number }
-  shadows: { at: Vec3; size: readonly [number, number] }[]
-  /** The lamp that shows where to look. */
-  lamp: Vec3
-}
-
-function placed(kit: Kit, [x, y, z]: Vec3): Group {
-  const object = kit.build()
-  object.position.set(x, y, z)
-  return object
-}
 
 function hazardStripes(kit: Kit, x: number, z: number, length: number) {
   const count = Math.round(length / 0.12)
@@ -56,7 +20,7 @@ function hazardStripes(kit: Kit, x: number, z: number, length: number) {
 
 function gearWall(): Bay {
   const hang = (equipment: string, x: number, y: number) => {
-    const object = buildTool(equipment)
+    const object = WORKSHOP_MODELS.build(equipment)
     object.position.set(x, y, WALL + 0.16)
     return object
   }
@@ -128,12 +92,6 @@ function weldingBooth(): Bay {
     .cylinder([0.1, 0.34], 0.28, COLOR.steel, { finish: 'metal' })
     .cylinder(0.1, 0.8, COLOR.steel, { at: [0, 0.53, 0], finish: 'metal' })
     .box([0.12, 0.08, 0.03], COLOR.iron, { at: [0, 0.02, 0.24] })
-  const extinguisher = new Kit()
-    .cylinder(0.075, 0.38, SAFETY.stop)
-    .cylinder([0.03, 0.07], 0.07, SAFETY.stop, { at: [0, 0.22, 0] })
-    .box([0.05, 0.05, 0.12], COLOR.rubber, { at: [0, 0.29, 0.02] })
-    .box([0.3, 0.3, 0.02], SAFETY.stop, { at: [0, 0.65, -0.1] })
-    .cone(0.07, 0.15, COLOR.paper, { at: [0, 0.65, -0.08] }, 6)
   return {
     wall: COLOR.slate,
     build(kit) {
@@ -160,7 +118,7 @@ function weldingBooth(): Bay {
     fixed: {
       welder: placed(welder, [0.9, 0, -1.75]),
       'fume-hood': placed(hood, [-1.4, 1.75, -1.75]),
-      'fire-extinguisher': placed(extinguisher, [1.85, 1, WALL + 0.12]),
+      'fire-extinguisher': placed(fireExtinguisher(), [1.85, 1, WALL + 0.12]),
     },
     board: [-0.3, 1.75, WALL + 0.03],
     bench: { at: [-0.45, BENCH, -1.6], width: 1.5, depth: 0.75 },
@@ -326,173 +284,17 @@ const BAYS: Record<string, () => Bay> = {
   'woodworking-bench': woodworkingBench,
   'automotive-bay': automotiveBay,
 }
-const bayX = (station: string) => (Object.keys(BAYS).indexOf(station) - 2) * BAY_WIDTH
-
-const GAP = 0.05
-
-/**
- * Finds places for boxes in rows, so that none overlap and all stay inside the area. Returns the middle of each
- * one, measured from the middle of the area, or null for one that does not fit any more.
- */
-export function pack(sizes: { w: number; h: number }[], width: number, height: number) {
-  const rows: { w: number; h: number; items: number[] }[] = []
-  sizes.forEach(({ w, h }, i) => {
-    let row = rows.at(-1)
-    if (!row || row.w + GAP + w > width) {
-      row = { w: -GAP, h: 0, items: [] }
-      rows.push(row)
-    }
-    row.w += GAP + w
-    row.h = Math.max(row.h, h)
-    row.items.push(i)
-  })
-  const places: ({ x: number; y: number } | null)[] = sizes.map(() => null)
-  let used = -GAP
-  const fitting = rows.filter(({ w, h }) => {
-    if (w > width || used + GAP + h > height) return false
-    used += GAP + h
-    return true
-  })
-  let y = -used / 2
-  for (const { w, h, items } of fitting) {
-    // Room to spare goes between them, which makes small tools easier to tap.
-    const spare = Math.min(0.15, (width - w) / items.length)
-    let x = -(w + spare * (items.length - 1)) / 2
-    for (const i of items) {
-      places[i] = { x: x + sizes[i].w / 2, y: y + h / 2 }
-      x += sizes[i].w + GAP + spare
-    }
-    y += h + GAP
-  }
-  return places
-}
-
-/** Hangs flat tools on the board and lays the rest on the bench. What does not fit stands on the floor in front. */
-function setOut(tools: { object: Object3D; flat: boolean }[], { board, bench }: Bay) {
-  const arrange = (
-    list: typeof tools,
-    size: [number, number],
-    put: (o: Object3D, x: number, y: number) => void,
-  ) => {
-    const boxes = list.map(({ object }) => new Box3().setFromObject(object))
-    const upright = put === hang
-    const places = pack(
-      boxes.map(({ min, max }) => ({ w: max.x - min.x, h: upright ? max.y - min.y : max.z - min.z })),
-      ...size,
-    )
-    return list.filter(({ object }, i) => {
-      const [place, middle] = [places[i], boxes[i].getCenter(new Vector3())]
-      if (place) put(object, place.x - middle.x, place.y - (upright ? middle.y : middle.z))
-      return !place
-    })
-  }
-  const hang = (object: Object3D, x: number, y: number) =>
-    object.position.set(board![0] + x, board![1] + y, board![2] + 0.04)
-  const flat = tools.filter((tool) => tool.flat)
-  const left = board ? arrange(flat, [1.3, 0.86], hang) : flat
-  for (const { object } of left) object.rotation.x = -PI / 2
-  const [x, y, z] = bench.at
-  const lay = (at: Vec3) => (object: Object3D, dx: number, dz: number) => {
-    const { min } = new Box3().setFromObject(object)
-    object.position.set(at[0] + dx, at[1] + 0.001 - min.y, at[2] + dz)
-  }
-  const extra = arrange(
-    tools.filter((tool) => !tool.flat || left.includes(tool)),
-    [bench.width, bench.depth],
-    lay([x, y, z]),
-  )
-  arrange(extra, [3, 0.9], lay([x, 0, -0.6]))
-}
 
 export const create: SceneModule['create'] = (_context, _request, world) => {
-  const scene = new Scene()
-  const objects: Record<string, Object3D> = {}
-  const slots: Record<string, Object3D[]> = {}
-  const views: Record<string, { eye: Vector3; target: Vector3 }> = {}
-  const lamps: Record<string, Vec3> = {}
-  const bays: Group[] = []
-  const holders: { id: string; holder: Group }[] = []
-  /** Small lights on machines that are switched on. */
-  const running: { id: string; light: Object3D }[] = []
-
-  const building = new Kit()
-  const length = BAY_WIDTH * Object.keys(BAYS).length
-  for (const x of [-length / 2, length / 2])
-    building.box([0.12, SIZE.wallHeight, 5.4], COLOR.slate, { at: [x, SIZE.wallHeight / 2, 0] })
-  scene.add(building.build())
-
-  for (const [station, make] of Object.entries(BAYS)) {
-    const x = bayX(station)
-    const bay = make()
-    const kit = new Kit()
-      .box([BAY_WIDTH, 0.1, 5.4], COLOR.concrete, { at: [0, -0.05, 0] })
-      .box([BAY_WIDTH, SIZE.wallHeight, 0.12], bay.wall, { at: [0, SIZE.wallHeight / 2, WALL - 0.06] })
-      .box([0.14, SIZE.wallHeight, 0.1], COLOR.iron, {
-        at: [-BAY_WIDTH / 2, SIZE.wallHeight / 2, WALL + 0.05],
-      })
-    if (bay.board) {
-      const [boardX, boardY, boardZ] = bay.board
-      kit.box([1.36, 0.92, 0.04], COLOR.pine, { at: [boardX, boardY, boardZ - 0.01] })
-    }
-    bay.build(kit)
-    const group = new Group().add(kit.build(), contactShadows(bay.shadows))
-    group.position.x = x
-    scene.add(group)
-
-    const here = world.things.filter((thing) => thing.station === station)
-    const tools: { id: string; object: Object3D; flat: boolean }[] = []
-    for (const { id, equipment } of here) {
-      const machine = bay.fixed[equipment!]
-      // A lab can bring a second one of something that is fixed here. It is set out like a tool.
-      if (machine && !machine.parent) {
-        objects[id] = machine
-        group.add(machine)
-        slots[id] = (bay.slots?.[equipment!] ?? []).map(({ at, turn = [0, 0, 0] }) => {
-          const slot = new Object3D()
-          slot.position.set(...at)
-          slot.rotation.set(...turn)
-          machine.add(slot)
-          return slot
-        })
-        if (!slots[id].length) delete slots[id]
-        if (world.value(id, 'on') !== undefined) {
-          const light = new Mesh(
-            new SphereGeometry(0.02, 10, 8),
-            new MeshBasicMaterial({ color: COLOR.lamplight }),
-          )
-          light.position.set(...(INDICATOR[equipment!] ?? [0, 0, 0]))
-          machine.add(light)
-          running.push({ id, light })
-        }
-        continue
-      }
-      const object = buildTool(equipment)
-      tools.push({ id, object, flat: poseOf(equipment) === 'flat' })
-      objects[id] = object
-    }
-    setOut(tools, bay)
-    // In the scene itself and not in the bay, because the learner can carry them to another one.
-    for (const { id, object } of tools) {
-      object.position.x += x
-      // Too small for their shadows to be missed, and each one would double what a tool costs to draw.
-      object.traverse((part) => (part.castShadow = false))
-      const holder = new Group().add(object)
-      scene.add(holder)
-      holders.push({ id, holder })
-    }
-    bays.push(group)
-    views[station] = { eye: new Vector3(x + 0.1, 1.7, 2.1), target: new Vector3(x, 1.2, -1.9) }
-    lamps[station] = bay.lamp
-  }
-
-  const {
-    key,
-    lamps: [lamp],
-  } = lightRoom(scene, 'workshop', {
-    shadows: true,
-    lamps: [{ at: [0, 2.3, -1], strength: 4 }],
+  const shop = buildShop(world, {
+    bays: BAYS,
+    models: WORKSHOP_MODELS,
+    indicators: INDICATORS,
+    ends: COLOR.slate,
+    floor: COLOR.concrete,
+    post: COLOR.iron,
   })
-  const keyFrom = key.position.clone()
+  const { scene, camera, objects, views, slots } = shop
 
   const particles = new Particles()
   const arc = new Mesh(new SphereGeometry(0.022, 12, 8), new MeshBasicMaterial({ color: COLOR.arc }))
@@ -520,28 +322,11 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
     }
   })
 
-  const camera = new PerspectiveCamera(46, 1, 0.1, 40)
-  camera.position.x = bayX(world.station)
   return {
     scene,
     camera,
     update({ delta, reducedMotion }) {
-      const x = bayX(world.station)
-      // The bays the learner cannot see now are left out.
-      for (const bay of bays) {
-        const near = (from: number) => Math.abs(bay.position.x - from) < BAY_WIDTH * 1.2
-        bay.visible = near(x) || near(camera.position.x)
-      }
-      // Tools are drawn one by one, so those of a bay show only when the learner is about there.
-      for (const { id, holder } of holders) {
-        const at = world.stationOf(id)
-        holder.visible = at === null || Math.abs(bayX(at) - camera.position.x) < BAY_WIDTH * 0.7
-      }
-      key.position.set(keyFrom.x + x, keyFrom.y, keyFrom.z)
-      key.target.position.set(x, 0, 0)
-      const [lampX, lampY, lampZ] = lamps[world.station]
-      lamp.position.set(x + lampX, lampY, lampZ)
-      for (const { id, light } of running) light.visible = world.value(id, 'on') === true
+      shop.update()
       arcLeft = Math.max(0, arcLeft - delta)
       arc.visible = arcLeft > 0
       particles.update(delta)
@@ -554,7 +339,7 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
 
 const WELD_SECONDS = 2
 /** Where the light sits on each machine. */
-const INDICATOR: Record<string, Vec3> = {
+const INDICATORS: Record<string, Vec3> = {
   welder: [0, 0.57, 0.35],
   'fume-hood': [0, 0.02, 0.26],
   breaker: [0, -0.15, 0.065],
