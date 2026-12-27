@@ -231,9 +231,14 @@ For each activity, every track earns its current share as credit. The track with
 | Outputs | Difficulty of the next item, scaffold, form of presentation, and an event for each change |
 
 - **Target success** is 78 percent, or 72 percent for stretch work. The band is 70 to 85 percent over a week. Theory puts the best rate for learning near 85 percent, but only for two-choice tasks and certain kinds of learner model [5], and at least one adaptive practice system has aimed for 75 [6]. The target sits between them.
-- **Next item:** choose the answer format first, then solve section 1 with its `c` for the difficulty that gives the target: `known = (target - c) / (1 - c)`. Items stay within 1.5 of the skill's difficulty.
-- **Two misses in a row:** the next item is 0.7 easier and comes with a hint. **Three:** a worked example. **Four:** switch to a prerequisite. This meets the "within three attempts" rule in #26.
-- **Four right in a row without hints:** the next item is 0.5 harder.
+- **Next item:** choose the answer format first, then solve section 1 with its `c` for the difficulty that gives the target: `known = (target - c) / (1 - c)`. The result stays within 1.5 of the skill's difficulty, before the steps below.
+- **Two misses in a row:** the next item is 0.7 easier and comes with a hint. **Three:** a worked example. **Four:** switch to a prerequisite, with an item on it and a lesson to go back to when the content has them. This meets the "within three attempts" rule in #26.
+- A second try that misses counts as a miss. A right answer, or a partly right one from 0.7 up, ends the row. Where one kind of help is missing, the kind before it is used.
+- **Four right in a row without hints:** the next item is 0.5 harder, for as long as the row lasts. Second tries neither add to the row nor end it.
+- **Behavior signals.** Below 50 percent persistence, each kind of help comes one miss sooner. The easier item does not, so the success target stays the same. Below 40 percent success after hints, worked examples take the place of hints. The form that has worked best is offered first when a learner looks for another way in (*all assumed*).
+- **From a fixed set.** Lessons hold written items, so the engine takes the one closest to the wanted difficulty. When two are equally close, the item the author planned is used.
+- **A hint the app opened** is not a sign that the learner needed help. The item counts as 0.5 easier (*assumed*), and the score counts in full. A hint the learner asks for follows section 2.
+- **Each change is an event** (`adapted`), recorded once: an item with a better or worse chance of success than the planned one, a hint opened by the app, a worked example, a prerequisite, or a form put first.
 
 ## 9. Pathways (#27)
 
@@ -290,6 +295,17 @@ Placement was built later, in #21, and measured on 300 learners with a fixed ban
 | How good must an item be to be used for balance? | Half the information of the best: error 0.66, 96% reach the confidence target | No balance between domains: 0.66 and 97%. A fifth of the best: 0.66 and 91% |
 | Estimate domains apart from the subject? | Yes. Error per domain 0.70, the same as using the subject level. With large gaps between domains (0.8 logits), 0.90 | Subject level only: 0.70, and 0.93 with large gaps. The gain is small, so nothing should be claimed about a domain from placement alone |
 
+How many items a quick check needs was measured in #26 on 100 learners, with items 0.8 logits apart, hints and second tries. Success is that of first tries:
+
+| Items per check | Mean success | Learner-weeks inside the 70 to 85% band |
+| --- | --- | --- |
+| Written to order, without hints or second tries | 76% | 89% |
+| 5 | 77% | 91% |
+| 3 | 77% | 85% |
+| 1, so nothing to choose from | 77% | 75% |
+
+Three items get most of the gain, so authors are asked for one easier and one harder item beside the planned one.
+
 ### Thresholds enforced by #28
 
 | Measure | Threshold | Measured |
@@ -299,7 +315,8 @@ Placement was built later, in #21, and measured on 300 learners with a fixed ban
 | Placements within one logit | at least 80% | 87% |
 | Placements that reach the 0.6 confidence target within 15 items | at least 85% | 96% |
 | Mean success rate after week 2 | 70 to 85% | 77% |
-| Learner-weeks inside that band | at least 80% | 87% |
+| Learner-weeks inside that band | at least 80% | 86% |
+| The same with three fixed items per check | at least 80% | 85% |
 | Proficient claims that are true | at least 90% | 99% |
 | Already known claims that are true | at least 95% | 99% |
 | Baseline share for any learner while under 80% secure | at least 50% | 58% |
@@ -307,20 +324,20 @@ Placement was built later, in #21, and measured on 300 learners with a fixed ban
 | Baseline coverage gained in 12 weeks, 10th percentile | at least 10 points | 16 |
 | Baseline truly known after 36 weeks, average | at least 80% | 90% |
 | The same as estimated by the engine | at least 80% | 89% |
-| Stretch work above grade | at least 40% | 52% |
-| Strength rank correlation with the truth | at least 0.65 | 0.72 |
+| Stretch work above grade | at least 40% | 51% |
+| Strength rank correlation with the truth | at least 0.65 | 0.73 |
 | True top strength in the top three (chance: 38%) | at least 80% | 87% |
 | Named strengths that are real (chance: 50%) | at least 85% | 94% |
 | Interest rank correlation with the truth | at least 0.75 | 0.82 |
-| The same from choices alone, with random inventory answers | at least 0.30 | 0.50 |
-| Pathway ranked first from the true profile is in the top three (chance: 33%) | at least 80% | 85% |
-| Hands-on level lost to a severe reading difficulty | within 0.3 logits | 0.16 |
-| Authors misjudge aptitude weights: rank correlation | at least 0.55 | 0.68 |
+| The same from choices alone, with random inventory answers | at least 0.30 | 0.48 |
+| Pathway ranked first from the true profile is in the top three (chance: 33%) | at least 80% | 90% |
+| Hands-on level lost to a severe reading difficulty | within 0.3 logits | 0.14 |
+| Authors misjudge aptitude weights: rank correlation | at least 0.55 | 0.66 |
 | Authors misjudge aptitude weights: named strengths that are real | at least 80% | 89% |
-| Authors misjudge whole subjects: named strengths that are real | at least 75% | 84% |
+| Authors misjudge whole subjects: named strengths that are real | at least 75% | 85% |
 | Authors misjudge whole subjects: proficient claims that are true | at least 85% | 98% |
 
-200 learners over 12 weeks, 60 for the 36-week rows, and 80 to 100 for choices alone and the rows below it except pathways. Learning gains in these rows come from the simulation's assumed learning rate. They are not a forecast.
+200 learners over 12 weeks, 60 for the 36-week rows, and 80 to 100 for three fixed items, for choices alone, and for the rows below it except pathways. Learning gains in these rows come from the simulation's assumed learning rate. They are not a forecast.
 
 In the 400-learner run, pathway recommendations appeared for 83 percent of learners by week 4 and nearly all by week 12. The pathway row shows that the engine finds the pathway its own matching rule would choose from the true profile. It does not show that the rule suits real people.
 

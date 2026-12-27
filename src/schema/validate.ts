@@ -174,6 +174,11 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
 
   checkSkillFiles(library.skills, skillsBroken, checkSubject, report)
   const knownSkills = new Set([...library.skills.values()].flatMap((file) => file.skills.map((s) => s.id)))
+  const needs = skillsBroken
+    ? undefined
+    : new Map(
+        [...library.skills.values()].flatMap((file) => file.skills.map((s) => [s.id, s.prerequisites])),
+      )
   const checkSkillIds = (file: string, document: unknown) => {
     if (!skillsBroken) checkSkillsExist(document, file, knownSkills, report)
   }
@@ -187,7 +192,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     if (broken.has(courseId)) continue
     const content = { course, ...entry }
     library.courses.set(courseId, content)
-    checkCourse(courseId, content, files, report)
+    checkCourse(courseId, content, files, needs, report)
     checkSkillIds(file, course)
     for (const folder of Object.values(folders))
       for (const [id, document] of entry[folder])
@@ -258,6 +263,8 @@ function checkCourse(
   courseId: string,
   content: CourseContent,
   files: ReadonlyMap<string, string>,
+  /** Direct prerequisites of each skill. Undefined while a skills file is broken. */
+  needs: ReadonlyMap<string, readonly string[]> | undefined,
   report: Report,
 ) {
   const { course } = content
@@ -317,7 +324,19 @@ function checkCourse(
     checkSkills(file, [], lesson.skills, new Set(course.skills))
     lesson.skills.forEach((skill) => taught.add(skill))
     lesson.steps.forEach((step, s) => {
-      if (step.type === 'check') courseItem(step.item, file, ['steps', s, 'item'])
+      if (step.type !== 'check') return
+      courseItem(step.item, file, ['steps', s, 'item'])
+      const fitting = new Set(step.item.skills.flatMap((id) => [id, ...(needs?.get(id) ?? [])]))
+      step.others?.forEach((item, i) => {
+        const at = ['steps', s, 'others', i]
+        courseItem(item, file, at)
+        if (needs && !item.skills.some((id) => fitting.has(id)))
+          report(
+            file,
+            [...at, 'skills'],
+            'Use a skill of the planned item, or one of its direct prerequisites',
+          )
+      })
     })
     checkReferences(lesson, file, root, course.sources, files, report)
   }

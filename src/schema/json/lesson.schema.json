@@ -198,7 +198,8 @@
             "title": { "$ref": "#/definitions/__schema9" },
             "sources": { "$ref": "#/definitions/__schema10" },
             "type": { "$ref": "#/definitions/__schema16" },
-            "item": { "$ref": "#/definitions/__schema17" }
+            "item": { "$ref": "#/definitions/__schema17" },
+            "others": { "$ref": "#/definitions/__schema69" }
           },
           "required": ["id", "type", "item"],
           "additionalProperties": false,
@@ -254,206 +255,44 @@
     "__schema16": { "type": "string", "const": "check" },
     "__schema17": {
       "oneOf": [
-        {
-          "type": "object",
-          "properties": {
-            "id": { "$ref": "#/definitions/__schema1" },
-            "skills": { "$ref": "#/definitions/__schema4" },
-            "standards": { "$ref": "#/definitions/__schema18" },
-            "sources": { "$ref": "#/definitions/__schema10" },
-            "prompt": { "$ref": "#/definitions/__schema3" },
-            "narration": { "$ref": "#/definitions/__schema19" },
-            "image": { "$ref": "#/definitions/__schema20" },
-            "hints": { "$ref": "#/definitions/__schema21" },
-            "explanation": { "$ref": "#/definitions/__schema24" },
-            "difficulty": { "$ref": "#/definitions/__schema25" },
-            "points": { "$ref": "#/definitions/__schema26" },
-            "type": { "$ref": "#/definitions/__schema28" },
-            "options": { "$ref": "#/definitions/__schema29" },
-            "answer": { "$ref": "#/definitions/__schema1" }
-          },
-          "required": ["id", "skills", "prompt", "explanation", "difficulty", "type", "options", "answer"],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "id": { "$ref": "#/definitions/__schema1" },
-            "skills": { "$ref": "#/definitions/__schema4" },
-            "standards": { "$ref": "#/definitions/__schema18" },
-            "sources": { "$ref": "#/definitions/__schema10" },
-            "prompt": { "$ref": "#/definitions/__schema3" },
-            "narration": { "$ref": "#/definitions/__schema19" },
-            "image": { "$ref": "#/definitions/__schema20" },
-            "hints": { "$ref": "#/definitions/__schema21" },
-            "explanation": { "$ref": "#/definitions/__schema24" },
-            "difficulty": { "$ref": "#/definitions/__schema25" },
-            "points": { "$ref": "#/definitions/__schema26" },
-            "type": { "$ref": "#/definitions/__schema31" },
-            "options": { "$ref": "#/definitions/__schema29" },
-            "answers": { "$ref": "#/definitions/__schema11" }
-          },
-          "required": ["id", "skills", "prompt", "explanation", "difficulty", "type", "options", "answers"],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "id": { "$ref": "#/definitions/__schema1" },
-            "skills": { "$ref": "#/definitions/__schema4" },
-            "standards": { "$ref": "#/definitions/__schema18" },
-            "sources": { "$ref": "#/definitions/__schema10" },
-            "prompt": { "$ref": "#/definitions/__schema3" },
-            "narration": { "$ref": "#/definitions/__schema19" },
-            "image": { "$ref": "#/definitions/__schema20" },
-            "hints": { "$ref": "#/definitions/__schema21" },
-            "explanation": { "$ref": "#/definitions/__schema24" },
-            "difficulty": { "$ref": "#/definitions/__schema25" },
-            "points": { "$ref": "#/definitions/__schema26" },
-            "type": { "type": "string", "const": "numeric" },
-            "answer": {
-              "anyOf": [{ "$ref": "#/definitions/__schema32" }, { "$ref": "#/definitions/__schema33" }],
-              "description": "A number, or an exact fraction such as \"1/3\""
-            },
-            "tolerance": {
-              "description": "Largest accepted distance from the answer. 0, an exact answer, unless set",
-              "allOf": [{ "$ref": "#/definitions/__schema34" }]
-            },
-            "unit": {
-              "description": "Shown beside the input",
-              "allOf": [{ "$ref": "#/definitions/__schema2" }]
-            }
-          },
-          "required": ["id", "skills", "prompt", "explanation", "difficulty", "type", "answer"],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "id": { "$ref": "#/definitions/__schema1" },
-            "skills": { "$ref": "#/definitions/__schema4" },
-            "standards": { "$ref": "#/definitions/__schema18" },
-            "sources": { "$ref": "#/definitions/__schema10" },
-            "prompt": { "$ref": "#/definitions/__schema3" },
-            "narration": { "$ref": "#/definitions/__schema19" },
-            "image": { "$ref": "#/definitions/__schema20" },
-            "hints": { "$ref": "#/definitions/__schema21" },
-            "explanation": { "$ref": "#/definitions/__schema24" },
-            "difficulty": { "$ref": "#/definitions/__schema25" },
-            "points": { "$ref": "#/definitions/__schema26" },
-            "type": { "type": "string", "const": "order" },
-            "entries": {
-              "minItems": 3,
-              "maxItems": 8,
-              "type": "array",
-              "items": { "$ref": "#/definitions/__schema35" },
-              "description": "Listed in the right order. The app shuffles them"
-            }
-          },
-          "required": ["id", "skills", "prompt", "explanation", "difficulty", "type", "entries"],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "id": { "$ref": "#/definitions/__schema1" },
-            "skills": { "$ref": "#/definitions/__schema4" },
-            "standards": { "$ref": "#/definitions/__schema18" },
-            "sources": { "$ref": "#/definitions/__schema10" },
-            "prompt": { "$ref": "#/definitions/__schema3" },
-            "narration": { "$ref": "#/definitions/__schema19" },
-            "image": { "$ref": "#/definitions/__schema20" },
-            "hints": { "$ref": "#/definitions/__schema21" },
-            "explanation": { "$ref": "#/definitions/__schema24" },
-            "difficulty": { "$ref": "#/definitions/__schema25" },
-            "points": { "$ref": "#/definitions/__schema26" },
-            "type": { "type": "string", "const": "match" },
-            "pairs": {
-              "minItems": 2,
-              "maxItems": 8,
-              "type": "array",
-              "items": { "$ref": "#/definitions/__schema36" }
-            }
-          },
-          "required": ["id", "skills", "prompt", "explanation", "difficulty", "type", "pairs"],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "id": { "$ref": "#/definitions/__schema1" },
-            "skills": { "$ref": "#/definitions/__schema4" },
-            "standards": { "$ref": "#/definitions/__schema18" },
-            "sources": { "$ref": "#/definitions/__schema10" },
-            "prompt": { "$ref": "#/definitions/__schema3" },
-            "narration": { "$ref": "#/definitions/__schema19" },
-            "image": { "$ref": "#/definitions/__schema12" },
-            "hints": { "$ref": "#/definitions/__schema21" },
-            "explanation": { "$ref": "#/definitions/__schema24" },
-            "difficulty": { "$ref": "#/definitions/__schema25" },
-            "points": { "$ref": "#/definitions/__schema26" },
-            "type": { "$ref": "#/definitions/__schema37" },
-            "regions": { "$ref": "#/definitions/__schema38" },
-            "answers": { "$ref": "#/definitions/__schema11" }
-          },
-          "required": [
-            "id",
-            "skills",
-            "prompt",
-            "image",
-            "explanation",
-            "difficulty",
-            "type",
-            "regions",
-            "answers"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "id": { "$ref": "#/definitions/__schema1" },
-            "skills": { "$ref": "#/definitions/__schema4" },
-            "standards": { "$ref": "#/definitions/__schema18" },
-            "sources": { "$ref": "#/definitions/__schema10" },
-            "prompt": { "$ref": "#/definitions/__schema3" },
-            "narration": { "$ref": "#/definitions/__schema19" },
-            "image": { "$ref": "#/definitions/__schema20" },
-            "hints": { "$ref": "#/definitions/__schema21" },
-            "explanation": { "$ref": "#/definitions/__schema24" },
-            "difficulty": { "$ref": "#/definitions/__schema25" },
-            "points": { "$ref": "#/definitions/__schema26" },
-            "goal": { "$ref": "#/definitions/__schema3" },
-            "materials": { "$ref": "#/definitions/__schema41" },
-            "stages": { "$ref": "#/definitions/__schema44" },
-            "hazards": { "$ref": "#/definitions/__schema55" },
-            "type": { "$ref": "#/definitions/__schema61" }
-          },
-          "required": [
-            "id",
-            "skills",
-            "prompt",
-            "explanation",
-            "difficulty",
-            "goal",
-            "materials",
-            "stages",
-            "hazards",
-            "type"
-          ],
-          "additionalProperties": false,
-          "description": "A practical task done in the scene and scored from the actions"
-        }
+        { "$ref": "#/definitions/__schema18" },
+        { "$ref": "#/definitions/__schema32" },
+        { "$ref": "#/definitions/__schema34" },
+        { "$ref": "#/definitions/__schema38" },
+        { "$ref": "#/definitions/__schema40" },
+        { "$ref": "#/definitions/__schema42" },
+        { "$ref": "#/definitions/__schema47" }
       ]
     },
-    "__schema18": { "allOf": [{ "$ref": "#/definitions/__schema6" }] },
-    "__schema19": {
+    "__schema18": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema1" },
+        "skills": { "$ref": "#/definitions/__schema4" },
+        "standards": { "$ref": "#/definitions/__schema19" },
+        "sources": { "$ref": "#/definitions/__schema10" },
+        "prompt": { "$ref": "#/definitions/__schema3" },
+        "narration": { "$ref": "#/definitions/__schema20" },
+        "image": { "$ref": "#/definitions/__schema21" },
+        "hints": { "$ref": "#/definitions/__schema22" },
+        "explanation": { "$ref": "#/definitions/__schema25" },
+        "difficulty": { "$ref": "#/definitions/__schema26" },
+        "points": { "$ref": "#/definitions/__schema27" },
+        "type": { "$ref": "#/definitions/__schema29" },
+        "options": { "$ref": "#/definitions/__schema30" },
+        "answer": { "$ref": "#/definitions/__schema1" }
+      },
+      "required": ["id", "skills", "prompt", "explanation", "difficulty", "type", "options", "answer"],
+      "additionalProperties": false
+    },
+    "__schema19": { "allOf": [{ "$ref": "#/definitions/__schema6" }] },
+    "__schema20": {
       "description": "Recorded prompt. Without it the app reads the prompt aloud",
       "allOf": [{ "$ref": "#/definitions/__schema13" }]
     },
-    "__schema20": { "allOf": [{ "$ref": "#/definitions/__schema12" }] },
-    "__schema21": { "allOf": [{ "$ref": "#/definitions/__schema22" }] },
-    "__schema22": {
+    "__schema21": { "allOf": [{ "$ref": "#/definitions/__schema12" }] },
+    "__schema22": { "allOf": [{ "$ref": "#/definitions/__schema23" }] },
+    "__schema23": {
       "type": "array",
       "items": {
         "type": "object",
@@ -461,34 +300,34 @@
           "text": { "$ref": "#/definitions/__schema3" },
           "cost": {
             "description": "Share of the points this hint takes away",
-            "allOf": [{ "$ref": "#/definitions/__schema23" }]
+            "allOf": [{ "$ref": "#/definitions/__schema24" }]
           }
         },
         "required": ["text", "cost"],
         "additionalProperties": false
       }
     },
-    "__schema23": { "type": "number", "minimum": 0, "maximum": 1 },
-    "__schema24": {
+    "__schema24": { "type": "number", "minimum": 0, "maximum": 1 },
+    "__schema25": {
       "description": "Shown in review. Say why the answer is right",
       "allOf": [{ "$ref": "#/definitions/__schema3" }]
     },
-    "__schema25": {
+    "__schema26": {
       "type": "number",
       "minimum": -6,
       "maximum": 6,
       "description": "In logits, from the grade table in docs/adaptive/model.md, where grade 5 is 0"
     },
-    "__schema26": { "description": "1 unless set", "allOf": [{ "$ref": "#/definitions/__schema27" }] },
-    "__schema27": { "type": "integer", "minimum": 1, "maximum": 20 },
-    "__schema28": { "type": "string", "const": "choice" },
-    "__schema29": {
+    "__schema27": { "description": "1 unless set", "allOf": [{ "$ref": "#/definitions/__schema28" }] },
+    "__schema28": { "type": "integer", "minimum": 1, "maximum": 20 },
+    "__schema29": { "type": "string", "const": "choice" },
+    "__schema30": {
       "minItems": 2,
       "maxItems": 8,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema30" }
+      "items": { "$ref": "#/definitions/__schema31" }
     },
-    "__schema30": {
+    "__schema31": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
@@ -502,11 +341,89 @@
       "required": ["id", "text"],
       "additionalProperties": false
     },
-    "__schema31": { "type": "string", "const": "multi" },
-    "__schema32": { "type": "number" },
-    "__schema33": { "type": "string", "pattern": "^-?\\d+\\/[1-9]\\d*$" },
-    "__schema34": { "type": "number", "minimum": 0 },
-    "__schema35": {
+    "__schema32": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema1" },
+        "skills": { "$ref": "#/definitions/__schema4" },
+        "standards": { "$ref": "#/definitions/__schema19" },
+        "sources": { "$ref": "#/definitions/__schema10" },
+        "prompt": { "$ref": "#/definitions/__schema3" },
+        "narration": { "$ref": "#/definitions/__schema20" },
+        "image": { "$ref": "#/definitions/__schema21" },
+        "hints": { "$ref": "#/definitions/__schema22" },
+        "explanation": { "$ref": "#/definitions/__schema25" },
+        "difficulty": { "$ref": "#/definitions/__schema26" },
+        "points": { "$ref": "#/definitions/__schema27" },
+        "type": { "$ref": "#/definitions/__schema33" },
+        "options": { "$ref": "#/definitions/__schema30" },
+        "answers": { "$ref": "#/definitions/__schema11" }
+      },
+      "required": ["id", "skills", "prompt", "explanation", "difficulty", "type", "options", "answers"],
+      "additionalProperties": false
+    },
+    "__schema33": { "type": "string", "const": "multi" },
+    "__schema34": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema1" },
+        "skills": { "$ref": "#/definitions/__schema4" },
+        "standards": { "$ref": "#/definitions/__schema19" },
+        "sources": { "$ref": "#/definitions/__schema10" },
+        "prompt": { "$ref": "#/definitions/__schema3" },
+        "narration": { "$ref": "#/definitions/__schema20" },
+        "image": { "$ref": "#/definitions/__schema21" },
+        "hints": { "$ref": "#/definitions/__schema22" },
+        "explanation": { "$ref": "#/definitions/__schema25" },
+        "difficulty": { "$ref": "#/definitions/__schema26" },
+        "points": { "$ref": "#/definitions/__schema27" },
+        "type": { "type": "string", "const": "numeric" },
+        "answer": {
+          "anyOf": [{ "$ref": "#/definitions/__schema35" }, { "$ref": "#/definitions/__schema36" }],
+          "description": "A number, or an exact fraction such as \"1/3\""
+        },
+        "tolerance": {
+          "description": "Largest accepted distance from the answer. 0, an exact answer, unless set",
+          "allOf": [{ "$ref": "#/definitions/__schema37" }]
+        },
+        "unit": {
+          "description": "Shown beside the input",
+          "allOf": [{ "$ref": "#/definitions/__schema2" }]
+        }
+      },
+      "required": ["id", "skills", "prompt", "explanation", "difficulty", "type", "answer"],
+      "additionalProperties": false
+    },
+    "__schema35": { "type": "number" },
+    "__schema36": { "type": "string", "pattern": "^-?\\d+\\/[1-9]\\d*$" },
+    "__schema37": { "type": "number", "minimum": 0 },
+    "__schema38": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema1" },
+        "skills": { "$ref": "#/definitions/__schema4" },
+        "standards": { "$ref": "#/definitions/__schema19" },
+        "sources": { "$ref": "#/definitions/__schema10" },
+        "prompt": { "$ref": "#/definitions/__schema3" },
+        "narration": { "$ref": "#/definitions/__schema20" },
+        "image": { "$ref": "#/definitions/__schema21" },
+        "hints": { "$ref": "#/definitions/__schema22" },
+        "explanation": { "$ref": "#/definitions/__schema25" },
+        "difficulty": { "$ref": "#/definitions/__schema26" },
+        "points": { "$ref": "#/definitions/__schema27" },
+        "type": { "type": "string", "const": "order" },
+        "entries": {
+          "minItems": 3,
+          "maxItems": 8,
+          "type": "array",
+          "items": { "$ref": "#/definitions/__schema39" },
+          "description": "Listed in the right order. The app shuffles them"
+        }
+      },
+      "required": ["id", "skills", "prompt", "explanation", "difficulty", "type", "entries"],
+      "additionalProperties": false
+    },
+    "__schema39": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
@@ -515,7 +432,32 @@
       "required": ["id", "text"],
       "additionalProperties": false
     },
-    "__schema36": {
+    "__schema40": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema1" },
+        "skills": { "$ref": "#/definitions/__schema4" },
+        "standards": { "$ref": "#/definitions/__schema19" },
+        "sources": { "$ref": "#/definitions/__schema10" },
+        "prompt": { "$ref": "#/definitions/__schema3" },
+        "narration": { "$ref": "#/definitions/__schema20" },
+        "image": { "$ref": "#/definitions/__schema21" },
+        "hints": { "$ref": "#/definitions/__schema22" },
+        "explanation": { "$ref": "#/definitions/__schema25" },
+        "difficulty": { "$ref": "#/definitions/__schema26" },
+        "points": { "$ref": "#/definitions/__schema27" },
+        "type": { "type": "string", "const": "match" },
+        "pairs": {
+          "minItems": 2,
+          "maxItems": 8,
+          "type": "array",
+          "items": { "$ref": "#/definitions/__schema41" }
+        }
+      },
+      "required": ["id", "skills", "prompt", "explanation", "difficulty", "type", "pairs"],
+      "additionalProperties": false
+    },
+    "__schema41": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
@@ -525,32 +467,98 @@
       "required": ["id", "left", "right"],
       "additionalProperties": false
     },
-    "__schema37": { "type": "string", "const": "hotspot" },
-    "__schema38": {
-      "minItems": 2,
-      "maxItems": 12,
-      "type": "array",
-      "items": { "$ref": "#/definitions/__schema39" }
-    },
-    "__schema39": {
+    "__schema42": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
-        "label": { "$ref": "#/definitions/__schema40" },
-        "x": { "$ref": "#/definitions/__schema23" },
-        "y": { "$ref": "#/definitions/__schema23" },
-        "width": { "$ref": "#/definitions/__schema23" },
-        "height": { "$ref": "#/definitions/__schema23" }
+        "skills": { "$ref": "#/definitions/__schema4" },
+        "standards": { "$ref": "#/definitions/__schema19" },
+        "sources": { "$ref": "#/definitions/__schema10" },
+        "prompt": { "$ref": "#/definitions/__schema3" },
+        "narration": { "$ref": "#/definitions/__schema20" },
+        "image": { "$ref": "#/definitions/__schema12" },
+        "hints": { "$ref": "#/definitions/__schema22" },
+        "explanation": { "$ref": "#/definitions/__schema25" },
+        "difficulty": { "$ref": "#/definitions/__schema26" },
+        "points": { "$ref": "#/definitions/__schema27" },
+        "type": { "$ref": "#/definitions/__schema43" },
+        "regions": { "$ref": "#/definitions/__schema44" },
+        "answers": { "$ref": "#/definitions/__schema11" }
+      },
+      "required": [
+        "id",
+        "skills",
+        "prompt",
+        "image",
+        "explanation",
+        "difficulty",
+        "type",
+        "regions",
+        "answers"
+      ],
+      "additionalProperties": false
+    },
+    "__schema43": { "type": "string", "const": "hotspot" },
+    "__schema44": {
+      "minItems": 2,
+      "maxItems": 12,
+      "type": "array",
+      "items": { "$ref": "#/definitions/__schema45" }
+    },
+    "__schema45": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema1" },
+        "label": { "$ref": "#/definitions/__schema46" },
+        "x": { "$ref": "#/definitions/__schema24" },
+        "y": { "$ref": "#/definitions/__schema24" },
+        "width": { "$ref": "#/definitions/__schema24" },
+        "height": { "$ref": "#/definitions/__schema24" }
       },
       "required": ["id", "label", "x", "y", "width", "height"],
       "additionalProperties": false
     },
-    "__schema40": {
+    "__schema46": {
       "description": "Names the region for keyboard and screen reader use, without giving the answer away",
       "allOf": [{ "$ref": "#/definitions/__schema2" }]
     },
-    "__schema41": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema42" } },
-    "__schema42": {
+    "__schema47": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema1" },
+        "skills": { "$ref": "#/definitions/__schema4" },
+        "standards": { "$ref": "#/definitions/__schema19" },
+        "sources": { "$ref": "#/definitions/__schema10" },
+        "prompt": { "$ref": "#/definitions/__schema3" },
+        "narration": { "$ref": "#/definitions/__schema20" },
+        "image": { "$ref": "#/definitions/__schema21" },
+        "hints": { "$ref": "#/definitions/__schema22" },
+        "explanation": { "$ref": "#/definitions/__schema25" },
+        "difficulty": { "$ref": "#/definitions/__schema26" },
+        "points": { "$ref": "#/definitions/__schema27" },
+        "goal": { "$ref": "#/definitions/__schema3" },
+        "materials": { "$ref": "#/definitions/__schema48" },
+        "stages": { "$ref": "#/definitions/__schema51" },
+        "hazards": { "$ref": "#/definitions/__schema62" },
+        "type": { "$ref": "#/definitions/__schema68" }
+      },
+      "required": [
+        "id",
+        "skills",
+        "prompt",
+        "explanation",
+        "difficulty",
+        "goal",
+        "materials",
+        "stages",
+        "hazards",
+        "type"
+      ],
+      "additionalProperties": false,
+      "description": "A practical task done in the scene and scored from the actions"
+    },
+    "__schema48": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema49" } },
+    "__schema49": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
@@ -559,14 +567,14 @@
           "description": "Equipment id from the environment registry",
           "allOf": [{ "$ref": "#/definitions/__schema1" }]
         },
-        "quantity": { "description": "1 unless set", "allOf": [{ "$ref": "#/definitions/__schema43" }] }
+        "quantity": { "description": "1 unless set", "allOf": [{ "$ref": "#/definitions/__schema50" }] }
       },
       "required": ["id", "name", "equipment"],
       "additionalProperties": false
     },
-    "__schema43": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
-    "__schema44": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema45" } },
-    "__schema45": {
+    "__schema50": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "__schema51": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema52" } },
+    "__schema52": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
@@ -575,17 +583,17 @@
           "type": "boolean",
           "description": "Whether the steps must be done in the order listed"
         },
-        "steps": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema46" } }
+        "steps": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema53" } }
       },
       "required": ["id", "title", "ordered", "steps"],
       "additionalProperties": false
     },
-    "__schema46": {
+    "__schema53": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
         "instruction": { "$ref": "#/definitions/__schema3" },
-        "action": { "$ref": "#/definitions/__schema47" },
+        "action": { "$ref": "#/definitions/__schema54" },
         "target": {
           "description": "Material id the action is done to",
           "allOf": [{ "$ref": "#/definitions/__schema1" }]
@@ -602,7 +610,7 @@
           "oneOf": [
             {
               "type": "object",
-              "properties": { "type": { "$ref": "#/definitions/__schema48" } },
+              "properties": { "type": { "$ref": "#/definitions/__schema55" } },
               "required": ["type"],
               "additionalProperties": false,
               "description": "Doing the action is enough"
@@ -610,9 +618,9 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema49" },
+                "type": { "$ref": "#/definitions/__schema56" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "value": { "$ref": "#/definitions/__schema50" }
+                "value": { "$ref": "#/definitions/__schema57" }
               },
               "required": ["type", "property", "value"],
               "additionalProperties": false,
@@ -621,11 +629,11 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema51" },
+                "type": { "$ref": "#/definitions/__schema58" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "min": { "$ref": "#/definitions/__schema52" },
-                "max": { "$ref": "#/definitions/__schema53" },
-                "unit": { "$ref": "#/definitions/__schema54" }
+                "min": { "$ref": "#/definitions/__schema59" },
+                "max": { "$ref": "#/definitions/__schema60" },
+                "unit": { "$ref": "#/definitions/__schema61" }
               },
               "required": ["type", "property", "min", "max"],
               "additionalProperties": false,
@@ -642,7 +650,7 @@
       "required": ["id", "instruction", "action", "target", "check"],
       "additionalProperties": false
     },
-    "__schema47": {
+    "__schema54": {
       "type": "string",
       "enum": [
         "inspect",
@@ -660,15 +668,15 @@
         "travel"
       ]
     },
-    "__schema48": { "type": "string", "const": "done" },
-    "__schema49": { "type": "string", "const": "equals" },
-    "__schema50": { "type": ["string", "number", "boolean"] },
-    "__schema51": { "type": "string", "const": "range" },
-    "__schema52": { "type": "number" },
-    "__schema53": { "type": "number" },
-    "__schema54": { "allOf": [{ "$ref": "#/definitions/__schema2" }] },
-    "__schema55": { "type": "array", "items": { "$ref": "#/definitions/__schema56" } },
-    "__schema56": {
+    "__schema55": { "type": "string", "const": "done" },
+    "__schema56": { "type": "string", "const": "equals" },
+    "__schema57": { "type": ["string", "number", "boolean"] },
+    "__schema58": { "type": "string", "const": "range" },
+    "__schema59": { "type": "number" },
+    "__schema60": { "type": "number" },
+    "__schema61": { "allOf": [{ "$ref": "#/definitions/__schema2" }] },
+    "__schema62": { "type": "array", "items": { "$ref": "#/definitions/__schema63" } },
+    "__schema63": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
@@ -684,7 +692,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema57" },
+                "type": { "$ref": "#/definitions/__schema64" },
                 "step": { "$ref": "#/definitions/__schema1" },
                 "before": { "$ref": "#/definitions/__schema1" }
               },
@@ -695,8 +703,8 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema58" },
-                "action": { "$ref": "#/definitions/__schema47" },
+                "type": { "$ref": "#/definitions/__schema65" },
+                "action": { "$ref": "#/definitions/__schema54" },
                 "target": { "$ref": "#/definitions/__schema1" }
               },
               "required": ["type", "action", "target"],
@@ -706,10 +714,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema59" },
+                "type": { "$ref": "#/definitions/__schema66" },
                 "target": { "$ref": "#/definitions/__schema1" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "max": { "$ref": "#/definitions/__schema60" }
+                "max": { "$ref": "#/definitions/__schema67" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -721,10 +729,21 @@
       "required": ["id", "name", "severity", "teaching", "rule"],
       "additionalProperties": false
     },
-    "__schema57": { "type": "string", "const": "require-before" },
-    "__schema58": { "type": "string", "const": "forbid" },
-    "__schema59": { "type": "string", "const": "limit" },
-    "__schema60": { "type": "number" },
-    "__schema61": { "type": "string", "const": "task" }
+    "__schema64": { "type": "string", "const": "require-before" },
+    "__schema65": { "type": "string", "const": "forbid" },
+    "__schema66": { "type": "string", "const": "limit" },
+    "__schema67": { "type": "number" },
+    "__schema68": { "type": "string", "const": "task" },
+    "__schema69": {
+      "description": "Items the app may use in place of `item`: on the same skills but easier or harder, or on a prerequisite. See docs/adaptive/lessons.md",
+      "allOf": [{ "$ref": "#/definitions/__schema70" }]
+    },
+    "__schema70": {
+      "minItems": 1,
+      "maxItems": 20,
+      "type": "array",
+      "items": { "$ref": "#/definitions/__schema71" }
+    },
+    "__schema71": { "allOf": [{ "$ref": "#/definitions/__schema17" }] }
   }
 }

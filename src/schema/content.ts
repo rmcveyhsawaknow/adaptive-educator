@@ -413,7 +413,26 @@ export const lessonStepSchema = z.discriminatedUnion('type', [
     target: id.describe('Object id in the environment'),
     body: markdown.describe('Describes what the scene shows, so the step works in 2D mode'),
   }),
-  z.strictObject({ ...stepFields, type: z.literal('check'), item: itemSchema }).describe('A quick check'),
+  z
+    .strictObject({
+      ...stepFields,
+      type: z.literal('check'),
+      item: itemSchema,
+      others: z
+        .array(
+          itemSchema.refine(
+            (item) => item.type !== 'task',
+            'A practical task cannot stand in for a question',
+          ),
+        )
+        .min(1)
+        .max(20)
+        .optional()
+        .describe(
+          'Items the app may use in place of `item`: on the same skills but easier or harder, or on a prerequisite. See docs/adaptive/lessons.md',
+        ),
+    })
+    .describe('A quick check'),
 ])
 
 // --- Files ---

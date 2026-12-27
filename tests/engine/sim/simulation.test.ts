@@ -27,6 +27,8 @@ describe('simulated learners', { timeout: 60_000 }, () => {
     const m = twelveWeeks()
     check('Mean success rate', m.successMean, { min: 0.7, max: 0.85 })
     check('Learner-weeks inside the band', m.successInBand, { min: 0.8 })
+    const fixed = measure(population(100, 12, { itemsPerCheck: 3 }))
+    check('Learner-weeks inside the band, three fixed items per check', fixed.successInBand, { min: 0.8 })
   })
 
   it('are called proficient only when they are', () => {
