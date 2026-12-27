@@ -4,7 +4,7 @@ import {
   type EnvironmentId,
   type LearnerSpacePreference,
 } from '../engine/environment'
-import type { Course, GradeBand, Lesson } from '../schema/content'
+import type { Course, GradeBand, Lab, Lesson } from '../schema/content'
 import type { EnvironmentContext } from './core/stage'
 import type { InteractiveEnvironment } from './interaction/interactive'
 import type { World } from './interaction/world'
@@ -20,6 +20,8 @@ export interface RoomRequest {
   bay?: string
   /** Rooms that seat other people match their age to it. */
   gradeBand?: GradeBand
+  /** What a lab works with. Rooms with equipment set these out instead of their usual tools. */
+  materials?: Lab['materials']
 }
 
 export interface Place extends RoomRequest {
@@ -44,8 +46,8 @@ export interface SceneModule {
 export interface Room {
   world(): Promise<WorldModule>
   scene(): Promise<SceneModule>
-  /** Looks different for each grade band, so it is built again when the band changes. */
-  followsGradeBand?: boolean
+  /** What else the room is built from, apart from the variant and bay. It is built again when one changes. */
+  follows?: ('gradeBand' | 'materials')[]
 }
 
 export type Rooms = Partial<Record<EnvironmentId, Room>> & Record<'study-nook', Room>
@@ -55,11 +57,16 @@ export const ROOMS: Rooms = {
   classroom: {
     world: () => import('./rooms/classroom.world'),
     scene: () => import('./rooms/classroom'),
-    followsGradeBand: true,
+    follows: ['gradeBand'],
   },
   'study-nook': {
     world: () => import('./rooms/study-nook.world'),
     scene: () => import('./rooms/study-nook'),
+  },
+  workshop: {
+    world: () => import('./rooms/workshop.world'),
+    scene: () => import('./rooms/workshop'),
+    follows: ['materials'],
   },
 }
 
@@ -68,16 +75,19 @@ export interface Setting {
   course: Pick<Course, 'environment'> & Partial<Pick<Course, 'gradeBand'>>
   /** Set by a lesson or lab that happens somewhere else in the room than the course does. */
   place?: Lesson['place']
+  /** The materials of a lab. */
+  materials?: Lab['materials']
 }
 
 /** Works out where an activity happens, from course data and the learner's choice of space. */
-export function placeFor({ course, place }: Setting, preference: LearnerSpacePreference): Place {
+export function placeFor({ course, place, materials }: Setting, preference: LearnerSpacePreference): Place {
   const { kind, variant, bay } = { ...course.environment, ...place }
   return {
     environment: pickEnvironment(kind as CourseKind, preference),
     variant,
     bay,
     gradeBand: course.gradeBand,
+    materials,
   }
 }
 
@@ -127,7 +137,7 @@ export class EnvironmentGuide {
       id,
       request.variant,
       request.bay,
-      room.followsGradeBand && request.gradeBand,
+      ...(room.follows ?? []).map((part) => request[part]),
     ])
     const latest = this.#visits.at(-1)
     if (latest?.to === to) return latest.entered
