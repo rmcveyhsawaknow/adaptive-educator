@@ -13,7 +13,7 @@ const planner = new Planner(graph, catalog)
 ```
 
 - `subjects` run in the order they should be checked, so reading comes first. `name` is the subject inside a sentence, such as "math". `placement` names its placement assessment and how long it takes.
-- `courses` are the published ones. `trade` is true for courses in the `trade` environment. `activities` keep the order of the course, and `skills` start with the main one.
+- `courses` are the published ones. `trade` is true for courses in the `trade` environment. `activities` keep the order of the course, and `skills` start with the main one. A lesson is planned for its other skills only when the learner is ready for its main skill.
 - Leave a course out when it cannot run on this device.
 
 ## When it is made
@@ -24,11 +24,11 @@ The event log makes a new plan after every session, in the same step as the save
 | --- | --- |
 | The learner skips placement, or opens the app on a new day (`plan.day` is not today) | `makePlan(planner, state, now)` |
 | The learner says how much time there is today | `makePlan(planner, state, now, { minutes: 45 })` |
-| The day is done and the learner wants one more | `makePlan(planner, state, now, { minutes: plan.minutes + 10 })` |
+| The day is done and the learner wants one more | `makePlan(planner, state, now, { more: true })` |
 | The learner swaps an item | `makePlan(planner, state, now, { swap: [item.id] })` |
 | A saved plan cannot be used | `makePlan` with a state without `plan` |
 
-`start.minutes` in the learner's records is the usual time a day.
+`start.minutes` in the learner's records is the usual time a day. Always save `start.grade`, also for adults. Without it, every baseline skill from kindergarten up is required.
 
 Record a finished lesson, lab or assessment with a `completed` event that has its `course` and `activity`. That ticks the item off, also when the learner did it on another day or outside the plan.
 
@@ -45,6 +45,6 @@ Record a finished lesson, lab or assessment with a `completed` event that has it
 
 When the learner opens the offer and picks, record a `chose` event among `course` with the courses of the offer. If they start the suggestion without seeing the others, record nothing.
 
-To say what changed, compare the item ids of the old and new plan. To put it back, save the old plan.
+To say what changed, compare the item ids of the old and new plan. To put it back, save `planner.restore(state, oldPlan)`, which keeps what was finished since.
 
 `planner.secured(state, now)` is the share of the required baseline that is secure, from 0 to 1.

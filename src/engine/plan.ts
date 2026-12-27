@@ -22,6 +22,8 @@ export const PLAN = {
   offer: 3,
   /** An activity may run over the day by up to this share of its length. */
   overrun: 0.5,
+  /** A skill shows a strength when that strength has at least this weight in it. */
+  showsStrength: 0.3,
 } as const
 
 const DAY = 86_400_000
@@ -40,6 +42,8 @@ interface Offered {
   course: CatalogCourse
   activity: CatalogActivity
   key: string
+  /** The first of its skills that is in the graph. */
+  skill: string
 }
 
 export interface PlanOptions {
@@ -47,6 +51,8 @@ export interface PlanOptions {
   minutes?: number
   /** Ids of items to swap for something else today. */
   swap?: readonly string[]
+  /** One activity more than planned, however long it is. */
+  more?: boolean
   days?: number
 }
 
@@ -61,7 +67,9 @@ export class Planner {
     this.#catalog = catalog
     for (const course of catalog.courses)
       for (const activity of course.activities) {
-        const offered = { course, activity, key: keyOf(course.id, activity.id) }
+        const main = activity.skills.find((id) => graph.has(id))
+        if (!main) continue
+        const offered = { course, activity, key: keyOf(course.id, activity.id), skill: main }
         this.#byKey.set(offered.key, offered)
         for (const skill of activity.skills) {
           if (!graph.has(skill)) continue
@@ -122,25 +130,72 @@ export class Planner {
       ...state.records.finished,
       ...(course && { [keyOf(course, activity)]: time }),
     }
-    const matches = (entry: { course?: string; activity?: string }) =>
-      entry.course === course && entry.activity === activity
-    const item = plan?.items.find((entry) => !entry.done && (matches(entry) || entry.offer?.some(matches)))
+    const item = plan?.items.find((entry) => !entry.done && optionOf(entry, course, activity))
     if (!plan || !item) return { finished }
-    const credit = { ...plan.credit }
-    if (item.kind !== 'check') {
-      const shares = sharesFor(this.secured(state, time, mastery))
-      for (const track of TRACKS) credit[track] += shares[track]
-      credit[item.kind]--
-      for (const track of TRACKS)
-        credit[track] = Math.max(-PLAN.maxCredit, Math.min(PLAN.maxCredit, credit[track]))
-    }
-    const option = item.offer?.find(matches)
-    const done: PlanItem = { ...item, ...option, day: dayOf(time), done: true }
-    return {
-      finished,
-      plan: { ...plan, credit, items: plan.items.map((entry) => (entry === item ? done : entry)) },
-    }
+    const shares = sharesFor(this.secured(state, time, mastery))
+    return { finished, plan: settle(plan, item, optionOf(item, course, activity)!, time, shares) }
   }
+
+  /**
+   * The learner wants an earlier plan back. Takes its items, but keeps what was finished since and the shares
+   * that are owed.
+   */
+  restore(state: EngineState, earlier: PlanRecord): PlanRecord {
+    const { plan, finished } = state.records
+    const { items } = settleFinished(earlier, finished, sharesFor(0))
+    return { ...earlier, items, credit: plan?.credit ?? earlier.credit }
+  }
+}
+
+type Option = Pick<PlanOption, 'activity'> & Partial<PlanOption>
+
+/** The option of an item that is this activity, or undefined. */
+const optionOf = (item: PlanItem, course: string | undefined, activity: string): Option | undefined =>
+  [item, ...(item.offer ?? [])].find((entry) => entry.course === course && entry.activity === activity)
+
+/** Ticks an item off, and pays for it from its track. */
+function settle(
+  plan: PlanRecord,
+  item: PlanItem,
+  { course, activity, subject, type, skill, minutes }: Option,
+  time: number,
+  shares: Record<Track, number>,
+): PlanRecord {
+  const credit = { ...plan.credit }
+  if (item.kind !== 'check') {
+    for (const track of TRACKS) credit[track] += shares[track]
+    credit[item.kind]--
+    for (const track of TRACKS)
+      credit[track] = Math.max(-PLAN.maxCredit, Math.min(PLAN.maxCredit, credit[track]))
+  }
+  const done: PlanItem = {
+    ...item,
+    activity,
+    ...(course && { course }),
+    ...(subject && { subject }),
+    ...(type && { type }),
+    ...(skill && { skill }),
+    ...(minutes !== undefined && { minutes }),
+    day: dayOf(time),
+    done: true,
+  }
+  return { ...plan, credit, items: plan.items.map((entry) => (entry === item ? done : entry)) }
+}
+
+/** Ticks off what was finished after the plan was made, in case it was saved over a newer one. */
+function settleFinished(
+  plan: PlanRecord,
+  finished: Readonly<Record<string, number>> = {},
+  shares: Record<Track, number>,
+): PlanRecord {
+  const at = ({ course = '', activity }: Option) => finished[keyOf(course, activity)] ?? 0
+  let settled = plan
+  for (const item of plan.items) {
+    if (item.done) continue
+    const option = [item, ...(item.offer ?? [])].find((entry) => at(entry) > plan.created)
+    if (option) settled = settle(settled, item, option, at(option), shares)
+  }
+  return settled
 }
 
 /** One plan being made. */
@@ -190,36 +245,48 @@ class Draft {
     this.#names = new Map(catalog.subjects.map(({ id, name }) => [id, name]))
   }
 
-  build({ minutes, swap = [], days = PLAN.days }: PlanOptions): PlanRecord {
+  build({ minutes, swap = [], more = false, days = PLAN.days }: PlanOptions): PlanRecord {
     const today = dayOf(this.#time)
-    const before = this.#records.plan
+    const saved = this.#records.plan
+    const before = saved && settleFinished(saved, this.#records.finished, this.#shares)
     const same = before?.day === today ? before : undefined
     const usual = this.#records.start?.minutes ?? PLAN.minutes
-    const budget = minutes ?? same?.minutes ?? usual
+    let budget = minutes ?? same?.minutes ?? usual
     const swapped = same?.items.filter(({ id, done }) => !done && swap.includes(id)) ?? []
     const skipped = [
       ...(same?.skipped ?? []),
-      ...swapped.flatMap(({ skill, course, activity, subject, offer }) => [
+      ...swapped.flatMap(({ kind, skill, course, activity, subject, offer }) => [
         ...(skill ? [skill] : []),
         ...(course && activity ? [keyOf(course, activity)] : []),
-        ...(!course && subject ? [subject] : []),
-        ...(offer ?? []).map((option) => keyOf(option.course, option.activity)),
+        ...(kind === 'check' ? [`check.${subject}`] : []),
+        // Another lesson of the same course would not be a change.
+        ...(offer ?? []).map((option) => option.course),
       ]),
     ]
     this.#skipped = new Set(skipped)
     const credit = { ...(before?.credit ?? { baseline: 0, stretch: 0, exploration: 0 }) }
-    const saved = { ...credit }
+    const owed = { ...credit }
 
-    const done = same?.items.filter((item) => item.done && item.day === today) ?? []
+    // Also what was finished today from yesterday's plan.
+    const done = before?.items.filter((item) => item.done && item.day === today) ?? []
+    const planned = same?.items.filter((item) => item.day === today) ?? []
+    // Once everything is done the day is over, unless the learner asks for more.
+    const over = planned.length > 0 && planned.every((item) => item.done) && !more && minutes === undefined
     const items: PlanItem[] = []
     for (let i = 0; i < days; i++) {
       this.#now = this.#time + i * DAY
       this.#today = new Set()
       const kept = i ? [] : this.#keep(same, today, swapped, done, budget)
-      items.push(...this.#fill(today + i, kept, i ? usual : budget, credit))
-      if (i === 0) this.#skipped = new Set()
+      if (i) {
+        items.push(...this.#fill(today + i, kept, usual, credit))
+        continue
+      }
+      const filled = this.#fill(today, kept, over ? 0 : budget, credit, more)
+      items.push(...filled)
+      if (more) budget = Math.max(budget, sumOf(filled))
+      this.#skipped = new Set()
     }
-    return { created: this.#time, day: today, minutes: budget, credit: saved, skipped, items }
+    return { created: this.#time, day: today, minutes: budget, credit: owed, skipped, items }
   }
 
   /** What stays of today's plan: everything done, and open items that still make sense and fit. */
@@ -231,7 +298,7 @@ class Draft {
     budget: number,
   ): PlanItem[] {
     const kept = [...done]
-    let used = done.reduce((sum, item) => sum + item.minutes, 0)
+    let used = sumOf(done)
     for (const item of same?.items ?? []) {
       if (item.done || item.day !== today || swapped.includes(item) || !this.#stillFits(item)) continue
       if (kept.length && !fits(item.minutes, budget - used)) continue
@@ -242,16 +309,31 @@ class Draft {
   }
 
   #stillFits({ kind, skill, course, activity, subject, offer }: PlanItem): boolean {
-    if (kind === 'check') return this.#unchecked().some(({ id }) => id === subject)
+    if (kind === 'check')
+      return !this.#placedOn(dayOf(this.#now)) && this.#unchecked().some(({ id }) => id === subject)
     if (offer?.some((option) => !this.#byKey.has(keyOf(option.course, option.activity)))) return false
     if (!this.#byKey.has(keyOf(course ?? '', activity ?? ''))) return false
     if (kind === 'exploration') return true
     if (!skill || !this.#graph.has(skill)) return false
-    if (kind === 'stretch') return !this.#mastery.isSecure(skill, this.#now)
+    if (kind === 'stretch') {
+      const { aptitudes } = this.#graph.get(skill)
+      const dismissed = this.#records.dismissedStrengths ?? []
+      return (
+        !this.#mastery.isSecure(skill, this.#now) &&
+        !dismissed.some((dimension) => (aptitudes[dimension] ?? 0) >= PLAN.showsStrength)
+      )
+    }
+    if (!this.#required.some(({ id }) => id === skill)) return false
     return this.#mastery.state(skill, this.#now) === 'needs-review' || this.#isOpen(this.#graph.get(skill))
   }
 
-  #fill(day: number, kept: readonly PlanItem[], budget: number, credit: Record<Track, number>): PlanItem[] {
+  #fill(
+    day: number,
+    kept: readonly PlanItem[],
+    budget: number,
+    credit: Record<Track, number>,
+    more = false,
+  ): PlanItem[] {
     const items: PlanItem[] = []
     let left = budget
     const add = (item: PlanItem) => {
@@ -259,6 +341,7 @@ class Draft {
       left -= item.minutes
       if (item.skill) {
         this.#today.add(item.skill)
+        for (const { skill } of item.offer ?? []) this.#today.add(skill)
         if (!item.done) this.#visits.set(item.skill, (this.#visits.get(item.skill) ?? 0) + 1)
       }
       if (item.course && item.activity) this.#used.add(keyOf(item.course, item.activity))
@@ -270,18 +353,20 @@ class Draft {
       }
     }
     kept.forEach(add)
-    if (!items.some(({ kind }) => kind === 'check')) {
+    if (left > 0 && !items.some(({ kind }) => kind === 'check')) {
       const check = this.#check(day)
       if (check && (!items.length || fits(check.minutes, left))) add(check)
     }
-    // A track with nothing to offer today gives its turn away.
+    // A track with nothing to offer today, or nothing short enough, gives its turn away. It keeps its credit.
     const open = new Set(TRACKS)
-    while (open.size) {
+    let extra = more
+    while (open.size && (left > 0 || extra)) {
       const track = this.#nextTrack(credit, open)
       const item = this.#pick(track, day)
-      if (!item) open.delete(track)
-      else if (items.length && !fits(item.minutes, left)) break
-      else add(item)
+      if (item && (!items.length || extra || fits(item.minutes, left))) {
+        add(item)
+        extra = false
+      } else open.delete(track)
     }
     return items
   }
@@ -319,11 +404,15 @@ class Draft {
     )
   }
 
+  #placedOn(day: number): boolean {
+    const results = Object.values(this.#records.placement?.results ?? {})
+    return results.some(({ time }) => dayOf(time) === day)
+  }
+
   /** One a day. Not on a day when a placement was already taken. */
   #check(day: number): PlanItem | undefined {
-    const results = Object.values(this.#records.placement?.results ?? {})
-    if (results.some(({ time }) => dayOf(time) === day)) return undefined
-    if (this.#catalog.subjects.some(({ id }) => this.#skipped.has(id))) return undefined
+    if (this.#placedOn(day)) return undefined
+    if (this.#catalog.subjects.some(({ id }) => this.#skipped.has(`check.${id}`))) return undefined
     const subject = this.#unchecked()[0]
     if (!subject) return undefined
     return {
@@ -378,8 +467,7 @@ class Draft {
   /** Not secure, and ready to be learned. */
   #isOpen(skill: SkillNode): boolean {
     return (
-      !this.#isDone(skill.id) &&
-      skill.prerequisites.every((id) => this.#isDone(id) || !this.#bySkill.has(id))
+      !this.#isDone(skill.id) && skill.prerequisites.every((id) => this.#isDone(id) || !this.#teaches(id))
     )
   }
 
@@ -389,21 +477,35 @@ class Draft {
     return planned || this.#mastery.isSecure(id, this.#now)
   }
 
+  /** How far the skill is above the learner, in logits. */
+  #above(id: string): number {
+    return this.#graph.difficulty(id) - this.#mastery.get(id).ability
+  }
+
+  /** Whether some activity has it as its main skill. */
+  #teaches(id: string): boolean {
+    return !!this.#bySkill.get(id)?.some(({ skill }) => skill === id)
+  }
+
   /** There is something to do for it today that the plan does not have yet. */
   #available({ id }: SkillNode): boolean {
     return !this.#today.has(id) && !this.#skipped.has(id) && !!this.#activityFor(id)
   }
 
-  /** The next activity of a skill: a new one in course order, or else the one done longest ago. */
-  #activityFor(skill: string): Offered | undefined {
-    const free = (this.#bySkill.get(skill) ?? []).filter(
-      ({ key }) => !this.#used.has(key) && !this.#skipped.has(key),
-    )
+  /**
+   * The next activity of a skill: a new one in course order, or else the one done longest ago. Activities that
+   * are mainly about something else come after the others, and only when the learner is ready for that too.
+   */
+  #activityFor(id: string): Offered | undefined {
     const finished = ({ key }: Offered) => this.#records.finished?.[key] ?? 0
-    return free.reduce<Offered | undefined>(
-      (best, option) => (!best || finished(option) < finished(best) ? option : best),
-      undefined,
-    )
+    const side = ({ skill }: Offered) => Number(skill !== id)
+    return (this.#bySkill.get(id) ?? [])
+      .filter(({ key, skill }) => {
+        if (this.#used.has(key) || this.#skipped.has(key)) return false
+        if (skill === id || this.#isDone(skill)) return true
+        return this.#isOpen(this.#graph.get(skill)) && this.#above(skill) < PLAN.stretchReach
+      })
+      .sort((a, b) => finished(a) - finished(b) || side(a) - side(b))[0]
   }
 
   // --- Stretch ---
@@ -420,7 +522,7 @@ class Draft {
     const top = this.#strengths()
     const value = ({ aptitudes }: SkillNode) =>
       top.reduce((sum, { dimension, score }) => sum + (aptitudes[dimension] ?? 0) * (1 + score), 0)
-    const above = ({ id }: SkillNode) => this.#graph.difficulty(id) - this.#mastery.get(id).ability
+    const above = ({ id }: SkillNode) => this.#above(id)
     const grade = this.#grade ?? 0
     const available = this.#graph.skills.filter((skill) => this.#available(skill))
     const reachable = available.filter(
@@ -434,12 +536,16 @@ class Draft {
     const pool = reachable.length ? reachable : available.filter((skill) => Math.abs(above(skill)) < 1)
     if (!pool.length) return undefined
     const skill = pool.reduce((a, b) => (value(b) > value(a) + 1e-9 ? b : a))
-    const strength = top.find(({ dimension, sure }) => sure && (skill.aptitudes[dimension] ?? 0) >= 0.3)
+    const strength = top.find(
+      ({ dimension, sure }) => sure && (skill.aptitudes[dimension] ?? 0) >= PLAN.showsStrength,
+    )
     const reason = strength
       ? `You are strong in ${STRENGTH_LABELS[strength.dimension]}, so this goes further.`
       : this.#grade !== undefined && skill.grade > this.#grade
         ? 'This goes beyond your grade.'
-        : 'This is a bit harder. See how far you get.'
+        : above(skill) > 0
+          ? 'This is a bit harder. See how far you get.'
+          : 'This is good practice for you.'
     return { skill, reason }
   }
 
@@ -450,17 +556,21 @@ class Draft {
     const known = new Map<string, number>()
     for (const { skill, information } of this.#mastery.all())
       known.set(subjectOf(skill), (known.get(subjectOf(skill)) ?? 0) + information)
-    const options = this.#catalog.subjects
-      .flatMap(({ id }) => {
-        const first = this.#firstIn(id)
-        return first ? [{ subject: id, ...first, evidence: known.get(id) ?? 0 }] : []
-      })
-      .sort((a, b) => a.evidence - b.evidence || mix(day, a.subject) - mix(day, b.subject))
-    const trade = options.find(({ course }) => course.trade)
-    const offered = [...(trade ? [trade] : []), ...options.filter((option) => option !== trade)].slice(
-      0,
-      PLAN.offer,
-    )
+    const optionsFrom = (tradeOnly: boolean) =>
+      this.#catalog.subjects
+        .flatMap(({ id }) => {
+          const first = this.#firstIn(id, tradeOnly)
+          return first ? [{ ...first, evidence: known.get(id) ?? 0 }] : []
+        })
+        .sort((a, b) => a.evidence - b.evidence || mix(day, a.course.subject) - mix(day, b.course.subject))
+    const offered = optionsFrom(false).slice(0, PLAN.offer)
+    const [trade] = optionsFrom(true)
+    if (trade && !offered.some(({ course }) => course.trade)) {
+      // It takes the place of its own subject, or of the one we know most about.
+      const own = offered.findIndex(({ course }) => course.subject === trade.course.subject)
+      if (own >= 0) offered[own] = trade
+      else offered.splice(PLAN.offer - 1, 1, trade)
+    }
     if (!offered.length) return undefined
     const { interests } = this.#records
     const liked = interestsAt(interests, this.#now)
@@ -475,12 +585,18 @@ class Draft {
     return {
       ...entry(first.course, first.activity, day),
       kind: 'exploration',
-      reason: suited ? 'This fits what you like to do.' : 'This is something new to try.',
-      offer: offered.map(({ course, activity }): PlanOption => ({
+      skill: first.skill,
+      reason: suited
+        ? 'This fits what you like to do.'
+        : first.evidence
+          ? 'This is a change from your other work.'
+          : 'This is something new to try.',
+      offer: offered.map(({ course, activity, skill }): PlanOption => ({
         course: course.id,
         activity: activity.id,
         subject: course.subject,
         type: activity.type,
+        skill,
         minutes: activity.minutes,
       })),
       done: false,
@@ -488,21 +604,26 @@ class Draft {
   }
 
   /** The first activity not done yet in the course of a subject that fits the learner best. */
-  #firstIn(subject: string): Offered | undefined {
+  #firstIn(subject: string, tradeOnly: boolean): Offered | undefined {
     let best: { offered: Offered; gap: number } | undefined
     for (const course of this.#catalog.courses) {
-      if (course.subject !== subject) continue
-      const activity = course.activities.find(({ id, skills }) => {
-        const key = keyOf(course.id, id)
-        const free = !this.#records.finished?.[key] && !this.#used.has(key) && !this.#skipped.has(key)
-        return free && skills.some((skill) => this.#graph.has(skill) && !this.#isDone(skill))
-      })
-      if (!activity) continue
-      const skill = activity.skills.find((id) => this.#graph.has(id))!
+      if (course.subject !== subject || (tradeOnly && !course.trade) || this.#skipped.has(course.id))
+        continue
+      const offered = course.activities
+        .flatMap(({ id }) => this.#byKey.get(keyOf(course.id, id)) ?? [])
+        .find(
+          ({ key, skill }) =>
+            !this.#records.finished?.[key] &&
+            !this.#used.has(key) &&
+            !this.#skipped.has(key) &&
+            !this.#today.has(skill) &&
+            !this.#isDone(skill),
+        )
+      if (!offered) continue
       // Something new should go well, so it sits about one logit below the learner.
+      const { skill } = offered
       const gap = Math.abs(this.#mastery.get(skill).ability - this.#graph.difficulty(skill) - 1)
-      if (!best || gap < best.gap)
-        best = { offered: { course, activity, key: keyOf(course.id, activity.id) }, gap }
+      if (!best || gap < best.gap) best = { offered, gap }
     }
     return best?.offered
   }
@@ -512,6 +633,7 @@ class Draft {
   }
 }
 
+const sumOf = (items: readonly PlanItem[]) => items.reduce((sum, { minutes }) => sum + minutes, 0)
 const subjectOf = (skill: string) => skill.slice(0, skill.indexOf('.'))
 const fits = (minutes: number, left: number) => left > 0 && minutes * (1 - PLAN.overrun) <= left
 

@@ -301,8 +301,10 @@ describe('after a session', () => {
     for (const item of on(state.records.plan!, 0)) state = work(state, item, 1, noon(0) + 1000)
     const done = on(state.records.plan!, 0)
     expect(done.every((item) => item.done)).toBe(true)
-    const more = planner.plan(state, noon(0) + 2000, { minutes: state.records.plan!.minutes + 10 })
-    expect(on(more, 0)).toHaveLength(done.length + 1)
+    expect(on(planner.plan(state, noon(0) + 2000), 0)).toEqual(done)
+    const more = withPlan(state, noon(0) + 2000, { more: true })
+    expect(on(more.records.plan!, 0)).toHaveLength(done.length + 1)
+    expect(on(planner.plan(more, noon(0) + 3000), 0)).toHaveLength(done.length + 1)
   })
 
   it('reacts when a learner falls behind the baseline', () => {
@@ -363,7 +365,127 @@ describe('after a session', () => {
   })
 })
 
+describe('lessons of many shapes', () => {
+  /** A catalog with one course, made of activities with the given skills and length. */
+  const single = (activities: [id: string, skills: string[], minutes: number][]): Catalog => ({
+    subjects: catalog.subjects,
+    courses: [
+      {
+        id: 'mixed',
+        subject: 'math',
+        trade: false,
+        activities: activities.map(([id, skills, minutes]) => ({ type: 'lesson', id, skills, minutes })),
+      },
+    ],
+  })
+
+  it('does not teach a skill through a lesson that is mainly about something out of reach', () => {
+    const mixed = single([
+      ['review', ['math.number.g7', 'math.number.g3'], 10],
+      ['first', ['math.number.g3'], 10],
+    ])
+    const plan = (c: Catalog) => new Planner(graph, c).plan(placedAt(-3), noon(0), { days: 1 }).items
+    expect(plan(mixed)[0]).toMatchObject({ activity: 'first', skill: 'math.number.g3' })
+    const only = single([['review', ['math.number.g7', 'math.number.g3'], 10]])
+    expect(plan(only).filter(({ kind }) => kind === 'baseline')).toEqual([])
+  })
+
+  it.each([5, 15, 45])('fills days with lessons of %i minutes, and always has one more', (minutes) => {
+    const long: Catalog = {
+      ...catalog,
+      courses: catalog.courses.map((c) => ({
+        ...c,
+        activities: c.activities.map((a) => ({ ...a, minutes: c.subject === 'math' ? minutes : 10 })),
+      })),
+    }
+    const other = new Planner(graph, long)
+    const state = placedAt(0)
+    const plan = other.plan(state, noon(0))
+    for (let day = 0; day < PLAN.days; day++)
+      expect(on(plan, day).reduce((sum, item) => sum + item.minutes, 0)).toBeGreaterThanOrEqual(20)
+    const items = plan.items.map((item) => ({ ...item, done: item.day === plan.day }))
+    const done = { ...state, records: { ...state.records, plan: { ...plan, items } } }
+    const today = on(plan, 0).length
+    expect(on(other.plan(done, noon(0)), 0)).toHaveLength(today)
+    expect(on(other.plan(done, noon(0), { more: true }), 0)).toHaveLength(today + 1)
+  })
+
+  it('asks for each skill once a day', () => {
+    const { items } = planner.plan(placedAt(0), noon(0), { minutes: 60 })
+    for (let day = 0; day < PLAN.days; day++) {
+      const skills = items.filter((item) => item.day === dayOf(noon(day))).map(({ skill }) => skill)
+      expect(new Set(skills).size).toBe(skills.length)
+    }
+  })
+
+  it('offers a trade also when its subject has other courses that fit better', () => {
+    const both: Catalog = {
+      ...catalog,
+      courses: [{ ...course('art.draw'), subject: 'wood' }, ...catalog.courses],
+    }
+    const items = new Planner(graph, both).plan(placedAt(0), noon(0)).items
+    const trades = new Set(['wood-saw', 'metal-weld'])
+    for (const { offer } of items.filter(({ kind }) => kind === 'exploration'))
+      expect(offer!.some((option) => trades.has(option.course))).toBe(true)
+  })
+})
+
+describe('saved plans', () => {
+  const state = withPlan(placedAt(0))
+  const old = state.records.plan!
+  const first = on(old, 0)[0]!
+
+  it('counts work that ends after midnight for the new day', () => {
+    const after = work(state, first, 1, noon(1))
+    const today = on(after.records.plan!, 1)
+    expect(today[0]).toMatchObject({ skill: first.skill, done: true })
+    expect(today.reduce((sum, item) => sum + item.minutes, 0)).toBeLessThanOrEqual(30)
+  })
+
+  it('can be put back without losing finished work', () => {
+    const after = work(state, first, 1, noon(0) + 1000)
+    const restored = planner.restore(after, old)
+    expect(restored.items.map(({ id }) => id)).toEqual(old.items.map(({ id }) => id))
+    expect(restored.items[0]!.done).toBe(true)
+    expect(restored.credit).toEqual(after.records.plan!.credit)
+  })
+
+  it('repairs a plan that was saved over a finished item', () => {
+    const after = work(state, first, 1, noon(0) + 1000)
+    const stale = { ...after, records: { ...after.records, plan: old } }
+    const plan = planner.plan(stale, noon(0) + 2000)
+    expect(plan.items.find(({ id }) => id === first.id)!.done).toBe(true)
+    expect(plan.credit.baseline).toBeCloseTo(after.records.plan!.credit.baseline)
+  })
+
+  it('drops items the learner no longer needs', () => {
+    const lower = { ...state, records: { ...state.records, start: { grade: 3 } } }
+    for (const { kind, skill } of on(planner.plan(lower, noon(0)), 0))
+      if (kind === 'baseline') expect(graph.get(skill!).grade).toBeLessThanOrEqual(3)
+    const stretch = planner.plan(state, noon(0), { minutes: 90 }).items.find((i) => i.kind === 'stretch')!
+    const dimension = Object.keys(graph.get(stretch.skill!).aptitudes)[0] as 'spatial'
+    const plan = { ...old, items: [{ ...stretch, reason: 'You are strong in this.' }] }
+    const kept = (records: Partial<EngineState['records']>) =>
+      planner
+        .plan({ ...state, records: { ...state.records, plan, ...records } }, noon(0))
+        .items.some(({ reason }) => reason === 'You are strong in this.')
+    expect(kept({})).toBe(true)
+    expect(kept({ dismissedStrengths: [dimension] })).toBe(false)
+  })
+})
+
 describe('swapping', () => {
+  it('offers other courses in place of an exploration item', () => {
+    const state = withPlan(placedAt(0), noon(0), { minutes: 100 })
+    const item = on(state.records.plan!, 0).find(({ kind }) => kind === 'exploration')!
+    const plan = planner.plan(state, noon(0), { swap: [item.id] })
+    const before = new Set(item.offer!.map(({ course }) => course))
+    const old = new Set(on(state.records.plan!, 0).map(({ id }) => id))
+    const after = on(plan, 0).flatMap(({ id, offer }) => (old.has(id) ? [] : (offer ?? [])))
+    expect(on(plan, 0).map(({ id }) => id)).not.toContain(item.id)
+    expect(after.some(({ course }) => before.has(course))).toBe(false)
+  })
+
   it('replaces the item for today, and brings a baseline skill back later', () => {
     const state = withPlan(placedAt(0))
     const [first] = on(state.records.plan!, 0)

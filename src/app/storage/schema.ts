@@ -90,7 +90,16 @@ const planSchema = z.strictObject({
         skill: z.optional(id),
         offer: z.optional(
           z
-            .array(z.strictObject({ course: id, activity: id, subject: id, type: activityType, minutes }))
+            .array(
+              z.strictObject({
+                course: id,
+                activity: id,
+                subject: id,
+                type: activityType,
+                skill: id,
+                minutes,
+              }),
+            )
             .check(z.maxLength(20)),
         ),
         minutes,

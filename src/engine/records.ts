@@ -39,6 +39,7 @@ export interface PlanOption {
   activity: string
   subject: string
   type: ActivityType
+  skill: string
   minutes: number
 }
 
@@ -71,7 +72,7 @@ export interface PlanRecord {
   minutes: number
   /** How much of its share each track is still owed, in activities. */
   credit: Record<Track, number>
-  /** Skills, activities and subjects the learner swapped away that day. */
+  /** Skills, activities, courses and checks the learner swapped away that day. */
   skipped: string[]
   items: PlanItem[]
 }
