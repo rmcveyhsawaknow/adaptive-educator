@@ -13,5 +13,5 @@ export const screens: { [N in Route['name']]: () => Promise<ShowScreen<Extract<R
   placement: async () => (await import('./coming.ts')).placement,
   plan: async () => (await import('./plan.ts')).plan,
   strengths: async () => (await import('./strengths.ts')).strengths,
-  pathway: async () => (await import('./coming.ts')).pathway,
+  pathway: async () => (await import('./pathway.ts')).pathway,
 }

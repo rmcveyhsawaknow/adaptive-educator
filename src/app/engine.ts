@@ -19,7 +19,7 @@ async function loadGraph(content: Content): Promise<SkillGraph> {
 }
 
 /** What the engine can plan with. No subject has a placement assessment yet (docs/adaptive/plan.md). */
-export const catalogOf = ({ subjects, courses }: ContentIndex): Catalog => ({
+export const catalogOf = ({ subjects, courses, pathways }: ContentIndex): Catalog => ({
   subjects: subjects.map(({ id, title, interests }) => ({
     id,
     // Inside a sentence, but English is always written with a capital.
@@ -33,6 +33,7 @@ export const catalogOf = ({ subjects, courses }: ContentIndex): Catalog => ({
     ...(interests && { interests }),
     activities,
   })),
+  pathways: pathways.map(({ id, title, interests, skills }) => ({ id, title, interests, skills })),
 })
 
 export interface Engine {

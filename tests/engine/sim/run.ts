@@ -1,5 +1,7 @@
 import { randomTraits, SimulatedLearner, type LearnerTraits } from './learner'
-import { rankPathways, ReferenceEngine, type Options } from './reference'
+import { rankPathways } from '../../../src/engine/pathways'
+import { INTERESTS } from '../../../src/engine/interests'
+import { SimulatedEngine, type Options } from './engine'
 import { COACH } from '../../../src/engine/coach'
 import type { Track } from '../../../src/engine/records'
 import { PLACEMENT_DELIVERY } from '../../../src/engine/placement'
@@ -10,10 +12,14 @@ import {
   makeFormat,
   makeItem,
   skillOf,
+  PATHWAYS,
   SUBJECTS,
   type Item,
   type Skill,
 } from './world'
+
+const byName = <T extends string>(names: readonly T[], values: readonly number[]) =>
+  Object.fromEntries(names.map((name, i) => [name, values[i]])) as Record<T, number>
 
 export const SKILLS = buildSkills(7)
 /** Subjects tested at the start: the four baseline subjects and the narrated hands-on reasoning set. */
@@ -26,7 +32,7 @@ const ITEM_STEP = 0.8
 
 export interface LearnerResult {
   traits: LearnerTraits
-  engine: ReferenceEngine
+  engine: SimulatedEngine
   learner: SimulatedLearner
   /** True ability per skill before any lesson. */
   startAbility: number[]
@@ -76,7 +82,7 @@ export function simulate(traits: LearnerTraits, seed: number, weeks: number, opt
     const total = raw.reduce((a, b) => a + b, 0)
     return { ...s, weights: raw.map((w) => w / total) }
   })
-  const engine = new ReferenceEngine(believed, traits.grade, options)
+  const engine = new SimulatedEngine(believed, traits.grade, options)
 
   const bias = SUBJECTS.map(() => rng.normal(0, options.subjectBias ?? 0))
   const make = (skill: Skill, level: (guess: number) => number) => {
@@ -258,8 +264,12 @@ export function measure(results: LearnerResult[]) {
     const suggested = r.engine.pathways()
     if (suggested.length) {
       shown++
-      const right = rankPathways(r.traits.aptitude, r.traits.interest)[0].pathway.name
-      pathwayFound.push(suggested.slice(0, 3).some((p) => p.pathway.name === right) ? 1 : 0)
+      const right = rankPathways(
+        byName(DIMENSIONS, r.traits.aptitude),
+        byName(INTERESTS, r.traits.interest),
+        PATHWAYS,
+      )[0].pathway.id
+      pathwayFound.push(suggested.slice(0, 3).some((p) => p.pathway.id === right) ? 1 : 0)
     }
   }
   const known = results.flatMap((r) =>

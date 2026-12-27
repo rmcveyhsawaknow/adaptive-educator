@@ -97,8 +97,8 @@ export function mountActionList(
     return { key, element: label }
   }
 
-  /** True while `render` gives the focus back, which is not a choice the learner made. */
-  let restoring = false
+  /** The control that had the focus, while `render` gives it back. That is not a choice the learner made. */
+  let restoring: Element | null = null
 
   const render = () => {
     const active = body.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null
@@ -139,10 +139,10 @@ export function mountActionList(
 
     if (!active) return
     // The keyboard stays where it was. If that button is gone, it moves to the same thing, then to a neighbor.
-    restoring = true
+    restoring = active.closest('[data-action]') ?? active
     if (body.contains(active)) active.focus({ preventScroll: true })
     else moveFocus(activeGroup, activeIndex)
-    restoring = false
+    restoring = null
   }
 
   const moveFocus = (subject: string | undefined, index: number) => {
@@ -168,6 +168,8 @@ export function mountActionList(
     const id = element?.dataset.action
     if (!id) return
     const subject = id.slice(id.indexOf(':') + 1)
+    // A lesson may have pointed at something else, so the same button does not take the attention back.
+    if (restoring === element) return
     world.setFocus(subject)
     if (!restoring) onChoose(subject)
   })
