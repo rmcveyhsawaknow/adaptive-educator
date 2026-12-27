@@ -115,10 +115,11 @@ const placementSchema = z.strictObject({
     id,
     z.strictObject({
       subject: id,
-      start: z.strictObject(estimate),
+      start: z.strictObject({ ...estimate, reading: z.optional(z.number()) }),
       answers: z
         .array(
           z.strictObject({
+            item: id,
             domain: id,
             difficulty: z.number(),
             guess: z.number().check(z.minimum(0), z.maximum(1)),

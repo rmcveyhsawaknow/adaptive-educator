@@ -40,6 +40,7 @@ const graph = new SkillGraph([
     grades.map((g) => node(`math.${domain}.g${g}`, g, g ? [`math.${domain}.g${g - 1}`] : [])),
   ),
   node('ela.reading.text', 5, [], 1),
+  node('ela.phonics.sounds', 5, []),
 ])
 const learn = createLearn(graph)
 const start: EngineState = { mastery: [], records: { start: { grade: 5 } } }
@@ -70,6 +71,25 @@ const assessment: Assessment = {
   delivery: PLACEMENT_DELIVERY,
   items,
 }
+
+/** A wrong answer to an item nobody read aloud. */
+const silent = (object: string, skills: string[]) =>
+  ({
+    time: noon(0),
+    verb: 'answered',
+    type: 'placement',
+    activity: 'math-check',
+    object,
+    skills,
+    difficulty: 0,
+    guess: 0,
+    score: 0,
+    hints: 0,
+    attempt: 1,
+    seconds: 20,
+    readAloud: false,
+    modality: 'read',
+  }) satisfies LearningEvent
 
 /** A learner on a device: every event is learned from as soon as it is recorded. */
 class Device {
@@ -127,7 +147,7 @@ const place = (level: number, state = start) => {
   return device
 }
 const answers = (list: [difficulty: number, score: number][], domain = 'number'): PlacementAnswer[] =>
-  list.map(([difficulty, score]) => ({ domain, difficulty, guess: 0, score }))
+  list.map(([difficulty, score], i) => ({ item: `i${i}`, domain, difficulty, guess: 0, score }))
 
 describe('the estimate', () => {
   const from = { ability: 0, uncertainty: 1.5 }
@@ -301,13 +321,48 @@ describe('a placement', () => {
     }
     const device = new Device({ ...start, mastery: [reading] })
     const session = device.session()
-    for (let i = 0; i < 15 && !session.result; i++) {
+    for (let i = 0; i < 5; i++) {
       session.respond({ type: 'numeric', text: '0' })
       session.next()
     }
-    expect(session.result).toBeDefined()
+    // It does not go on when nothing it asks can count.
+    expect(session.result!.items).toHaveLength(5)
     expect(device.result).toBeUndefined()
     expect(new Mastery(graph, device.state).get('math.number.g5').updated).toBe(0)
+  })
+
+  it('counts an item for its first skill only', () => {
+    const reading = { ...new Mastery(graph, start).get('ela.reading.text'), ability: -4, information: 3 }
+    const learned = learn({ ...start, mastery: [reading] }, [
+      silent('math-1', ['math.number.g5', 'ela.reading.text']),
+    ])
+    expect(learned.records!.placement!.running['math-check']!.answers).toEqual([])
+  })
+
+  it('decides by the reading level at the start, not by what the answers show', () => {
+    // Failed reading items make the learner a weak reader from here on, but this run keeps its rule.
+    const list = ['ela.reading.text', 'ela.reading.text', 'ela.phonics.sounds', 'ela.phonics.sounds']
+    const device = new Device()
+    list.forEach((skill, i) => device.record(silent(`r${i}`, [skill])))
+    expect(new Mastery(graph, device.state).readingLevel()).toBeLessThan(1)
+    expect(device.state.records.placement!.running['math-check']!.answers).toHaveLength(4)
+  })
+
+  it('counts an item once when it comes back after a crash', () => {
+    const device = new Device()
+    device.record(silent('i', ['math.number.g5']))
+    const { information } = new Mastery(graph, device.state).get('math.number.g5')
+    device.record({ ...silent('i', ['math.number.g5']), score: 1 })
+    const { answers } = device.state.records.placement!.running['math-check']!
+    expect(answers.map(({ item, score }) => [item, score])).toEqual([['i', 1]])
+    expect(new Mastery(graph, device.state).get('math.number.g5').information).toBe(information)
+  })
+
+  it('does not take one lesson for the level of a subject when the grade is not known', () => {
+    const state: EngineState = { mastery: [], records: {} }
+    const mastery = new Mastery(graph, state)
+    mastery.answer({ ...silent('i', ['math.number.g0']), type: 'lesson' })
+    expect(placementStart(graph, mastery, state, 'math', 0)).toEqual({ ability: -0.6, uncertainty: 2.5 })
   })
 
   it('refuses items of two subjects, and leaves out unknown skills', () => {
@@ -337,15 +392,22 @@ describe('the report', () => {
     expect(canDo[0]!.grade).toBeLessThan(next[0]!.grade)
     expect(certainty).toBe('clear')
     expect(text[0]).toMatch(/^You can most likely do this already: Do math/)
-    expect(text[1]).toMatch(/^In math, work at grade \d+ to grade \d+ level fits you now\.$/)
-    expect(text[2]).toMatch(/^Good next steps/)
+    expect(text[1]).toMatch(/^In math, your answers are typical for grade \d+ to grade \d+\.$/)
+    expect(text[2]).toMatch(/^Good places to start/)
   })
 
-  it('says when it is a first guess', () => {
+  it.each([-3.5, -1, 0, 1, 2.3])('never contradicts itself at level %s', (level) => {
+    const { grades, canDo, next } = report(place(level).state)!
+    expect(next[0]!.grade).toBeLessThanOrEqual(grades[1])
+    expect(next[0]!.grade).toBeGreaterThanOrEqual(grades[0] - 2)
+    for (const done of canDo) expect(done.grade).toBeLessThan(next[0]!.grade)
+  })
+
+  it('says when it is rough', () => {
     const device = new Device()
     device.answer(device.session(), 0, { seconds: 250 })
     expect(report(device.state)!.certainty).toBe('rough')
-    expect(report(device.state)!.text.join(' ')).toContain('first guess from 3 answers')
+    expect(report(device.state)!.text.join(' ')).toContain('rough estimate')
   })
 
   it('has nothing to say before a placement', () => {

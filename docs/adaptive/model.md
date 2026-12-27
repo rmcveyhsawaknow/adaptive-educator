@@ -65,18 +65,20 @@ The **reading estimate** is today's mean over the skills with a verbal weight of
 | Cold start | Mean `L(grade)`, standard deviation 1.5. With no grade, mean -0.6 and standard deviation 2.5, which covers the whole scale |
 | Next item | Only items that give at least half the information of the best one take part. Among them: the domain asked about least, then the skill asked about least, then the most information. The best item is as hard as the estimate for typed answers, and 0.31 easier with four options |
 | Update | Exact Bayesian update on a grid from 6 below to 6 above the starting level, in steps of 0.1. Each point is multiplied by `P^s × (1 - P)^(1 - s)` |
-| Stop | After 8 items or more once the standard deviation is 0.6 or less, or at 15 items, or when 10 minutes have passed. An item that is open at 10 minutes may be finished |
+| Stop | After 8 items or more once the standard deviation is 0.6 or less, or at 15 items, or when 10 minutes have passed. An item that is open at 10 minutes may be finished. Also after 5 answers that the reading rule left out |
 | Outputs | Ability and standard deviation per subject and per domain, and a plain-language report with a grade range |
 
-Every baseline subject is placed, plus a short hands-on reasoning set for spatial, mechanical and procedural work. The set needs no reading. The reading test comes first, because the reading rule in section 2 depends on it. An answer that rule leaves out does not count towards the estimate either. One placement measures one subject.
+Every baseline subject is placed, plus a short hands-on reasoning set for spatial, mechanical and procedural work. The set needs no reading. The reading test comes first, because the reading rule in section 2 depends on it. An answer that rule leaves out does not count towards the estimate either. The rule uses the reading level at the start of the placement for all of its answers. One placement measures one subject, and an item measures its first skill.
 
 **Domains.** A domain is the second part of a skill id, such as fractions in math. It is expected to sit within 0.35 of its subject (*assumed*). Its answers are compared with the subject estimate: with `G = Σ pull` and `I = Σ information` from section 2, the domain differs by `v × G`, where `v = 1 / (1 / 0.35² + I)`. Its variance is `sd² + v`. Three or four answers per domain say little, so this difference stays small. Mastery finds the real gaps.
 
-**Stopping and retaking.** A learner can stop between items and carry on, from the same start. Kindergarten to grade 2 are offered a break every 5 items. Estimates change only when a placement is complete. A retake starts from the average estimate over the subject today. Its standard deviation is that of the last placement, grown as in section 4, and kept between 1.0 and 1.5.
+**Stopping and retaking.** A learner can stop between items and carry on, from the same start. Kindergarten to grade 2 are offered a break every 5 items. Estimates change only when a placement is complete. A retake starts from the average estimate over the subject today. Its standard deviation is that of the last placement, grown as in section 4, and kept between 1.0 and 1.5. A first placement after some lessons starts from the same average with standard deviation 1.5, unless the grade is not known.
 
-**Seeding mastery.** Every skill starts with the mean of its domain, and variance `domain variance + 0.5² - 0.35²`. A skill in a domain without answers gets the subject mean and variance `sd² + 0.5²`. This seed is also kept unchanged for the *already known* rule below. The 0.5 is how far single skills are expected to sit from the subject level (*assumed*).
+**Seeding mastery.** Every skill without answers from lessons starts with the mean of its domain, and variance `domain variance + 0.5² - 0.35²`. A skill in a domain without answers gets the subject mean and variance `sd² + 0.5²`. This seed is also kept unchanged for the *already known* rule below. The 0.5 is how far single skills are expected to sit from the subject level (*assumed*).
 
-**The report** names up to three skills the learner has with at least 80 percent chance, hardest first, then the grades whose level is within one standard deviation, then up to three skills that come next. It says the result is a first guess when the standard deviation is above 0.6.
+A skill with answers of its own knows more than a placement does. Its estimate and the seed are averaged, each weighted by one over its variance. A retake can therefore not erase what lessons showed.
+
+**The report** names up to three skills that the learner is proficient in with at least 80 percent chance, hardest first. Then it names the grades whose level is within one standard deviation: those the answers are typical for. Then it lists up to three places to start: the easiest skills with less than an even chance of proficiency whose prerequisites have more. Work at the learner's own level goes right only about half the time, so these can sit a grade or two below that range. It says the result is rough when the standard deviation is above 0.6.
 
 ## 4. Mastery (#22)
 

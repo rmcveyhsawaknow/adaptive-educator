@@ -111,7 +111,8 @@ export class ReferenceEngine {
       this.placed = observePlacement(this.graph, this.mastery, state, this.placed, event)
     }
     const place = { type: 'placement', activity, time: timeOf(0) } as const
-    let left = bank.map((source): BankItem => ({
+    let left = bank.map((source, i): BankItem => ({
+      id: `i${i}`,
       source,
       skills: [this.ids[source.skill]],
       difficulty: source.level,
@@ -125,7 +126,7 @@ export class ReferenceEngine {
       left = left.filter((other) => other !== item)
       const event = this.event(item.source, ask(item.source), 0)
       answered.push({ item, score: event.score, answer: event })
-      observe({ ...event, ...place })
+      observe({ ...event, object: item.id, ...place })
     }
     observe({ verb: 'completed', ...place, seconds: 0 })
   }

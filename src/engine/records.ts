@@ -78,6 +78,8 @@ export type StrengthHistory = { week: number; scores: Record<Dimension, number> 
 
 /** One placement answer that counted. */
 export interface PlacementAnswer {
+  /** Item id. An item that is answered again after a crash replaces its first answer. */
+  item: string
   /** The second part of the skill id. */
   domain: string
   difficulty: number
@@ -89,7 +91,8 @@ export interface PlacementAnswer {
 /** A placement that is not finished. */
 export interface PlacementRun {
   subject: string
-  start: { ability: number; uncertainty: number }
+  /** `reading` is how well the learner read at the start, when known. It decides which answers count. */
+  start: { ability: number; uncertainty: number; reading?: number }
   answers: PlacementAnswer[]
 }
 

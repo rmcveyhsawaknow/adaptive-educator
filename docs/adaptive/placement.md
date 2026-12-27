@@ -16,7 +16,7 @@ new AssessmentSession({ assessment, choose, state: saved, record })
 - Keep the assessment id the same between a break and carrying on. The engine finds the unfinished run by it.
 - Put the items of every grade in it, not only those near the learner's grade. A learner in grade 8 may work at grade 3 level.
 - An item measures its first skill. It is left out while that skill is not in the graph.
-- Mark an answer as read aloud when the prompt was narrated or needs no reading. Otherwise answers of a learner who finds reading hard may not count.
+- Read every prompt aloud, except when reading is what is measured, and mark its answer as read aloud. Do the same when a prompt needs no reading. Otherwise answers of a learner who finds reading hard may not count, and after five of those the placement stops.
 - Place reading first.
 
 `offerBreak(grade, answered)` says when to offer a break. Pause the session during it.
@@ -27,10 +27,16 @@ new AssessmentSession({ assessment, choose, state: saved, record })
 
 `reportPlacement(graph, state, subject, name)` returns the grade range, what the learner can do, what comes next, how sure it is, and `text`, whole sentences that say the same. For example:
 
-> You can most likely do this already: Add fractions with the same denominator; Compare two fractions.
-> In math, work at grade 3 to grade 5 level fits you now.
-> Good next steps: Add fractions with different denominators.
-> Your 11 answers point to the same level, so this is a good place to start.
+> You can most likely do this already: Compare two fractions; Read a number line.
+> In math, your answers are typical for grade 4 to grade 6.
+> Good places to start: Add fractions with the same denominator.
+> We have a good idea of your level.
 > You can take this check again at any time.
 
+It is undefined before the first result, and also when no answer of a finished placement could be counted. Then say that the check could not tell, and offer it again read aloud.
+
 It reports the moment of placement. For what the learner knows today, read [mastery](mastery.md).
+
+## Known limit
+
+Events carry the assessment id, not the session. If one learner runs the same placement in two tabs at once, the answers mix and the result is wrong. Taking it again repairs it.

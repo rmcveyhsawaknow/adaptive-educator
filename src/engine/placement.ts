@@ -29,6 +29,8 @@ export const PLACEMENT = {
   /** How far one domain is expected to sit from the level of its subject. Part of MASTERY.skillSpread. */
   domainSpread: 0.35,
   maxSeconds: 600,
+  /** Stop after this many answers that text may have blocked. More of them tell nothing. */
+  maxBlocked: 5,
   /** Kindergarten to grade 2 are offered a break this often. */
   breakEvery: 5,
   breakUpToGrade: 2,
@@ -49,7 +51,22 @@ export interface Start {
   uncertainty: number
 }
 
-/** Where a placement begins: the learner's grade, or for a retake, what is known today. */
+/** The start of a run, with what the reading rule needs. Fixed for the whole run, also after a break. */
+function startRun(
+  graph: SkillGraph,
+  mastery: Mastery,
+  state: EngineState,
+  subject: string,
+  time: number,
+): PlacementRun['start'] {
+  const reading = mastery.readingLevel()
+  return {
+    ...placementStart(graph, mastery, state, subject, time),
+    ...(Number.isFinite(reading) && { reading }),
+  }
+}
+
+/** Where a placement begins: the learner's grade, or what is known from an earlier placement or lessons. */
 export function placementStart(
   graph: SkillGraph,
   mastery: Mastery,
@@ -60,7 +77,9 @@ export function placementStart(
   const { startUncertainty, unknownStart, unknownUncertainty, retakeUncertainty } = PLACEMENT
   const skills = skillsOf(graph, subject)
   const last = records.placement?.results[subject]
-  const practiced = skills.some(({ id }) => mastery.get(id).attempts > 0)
+  const grade = records.start?.grade
+  // Without a grade, a few lessons say too little about the whole subject.
+  const practiced = grade !== undefined && skills.some(({ id }) => mastery.get(id).attempts > 0)
   if (skills.length && (last || practiced)) {
     const ability = skills.reduce((sum, { id }) => sum + mastery.get(id).ability, 0) / skills.length
     if (!last) return { ability, uncertainty: startUncertainty }
@@ -68,7 +87,6 @@ export function placementStart(
     const aged = Math.sqrt(last.uncertainty ** 2 + MASTERY.forgetVariancePerDay * days)
     return { ability, uncertainty: Math.min(startUncertainty, Math.max(retakeUncertainty, aged)) }
   }
-  const grade = records.start?.grade
   return grade === undefined
     ? { ability: unknownStart, uncertainty: unknownUncertainty }
     : { ability: GRADE_LEVEL[grade]!, uncertainty: startUncertainty }
@@ -127,27 +145,36 @@ export function estimateDomains(
   )
 }
 
-/** What an answer says about the subject, or undefined when it is not evidence. */
-function asAnswer(mastery: Mastery, item: ScoredTry & { difficulty: number; guess?: number }) {
-  const score = countedScore(item)
-  const [skill] = mastery.countedSkills(item)
-  if (score === undefined || !skill) return undefined
-  const { difficulty, guess = 0, notLearned } = item
-  return { domain: partsOf(skill).domain, difficulty, guess: notLearned ? 0 : guess, score }
+/** What an answer says about the subject, or undefined when it is not evidence. An item measures its first skill. */
+function asAnswer(
+  mastery: Mastery,
+  { reading = Infinity }: PlacementRun['start'],
+  answer: ScoredTry & { object: string; difficulty: number; guess?: number },
+): PlacementAnswer | undefined {
+  const { object, skills, difficulty, guess = 0, notLearned } = answer
+  const score = countedScore(answer)
+  if (score === undefined || !mastery.countedSkills(answer, reading).includes(skills[0]!)) return undefined
+  return {
+    item: object,
+    domain: partsOf(skills[0]!).domain,
+    difficulty,
+    guess: notLearned ? 0 : guess,
+    score,
+  }
 }
 
 // --- Choosing items ---
 
 /** What the choice needs from an item. Content items have it. */
-export type PlacementItem = Pick<Item, 'skills' | 'difficulty'>
+export type PlacementItem = Pick<Item, 'id' | 'skills' | 'difficulty'>
 
 /**
  * The next item: from the domain asked about least, then the skill asked about least, then the most telling one.
  * Only items that tell nearly as much as the best one take part, so no answer is spent on balance alone.
  */
-export function nextItem<T extends PlacementItem>(
+export function nextItem<T extends Omit<PlacementItem, 'id'>>(
   left: readonly T[],
-  asked: readonly PlacementItem[],
+  asked: readonly Omit<PlacementItem, 'id'>[],
   ability: number,
   guessOf: (item: T) => number,
 ): T | undefined {
@@ -185,7 +212,7 @@ export interface ChooserOptions<T> {
 export function createPlacementChooser<T extends PlacementItem>(options: ChooserOptions<T>) {
   const { graph, state, activity, guessOf, now = Date.now } = options
   const mastery = new Mastery(graph, state)
-  let start: Start | undefined
+  let start: PlacementRun['start'] | undefined
   return (
     left: readonly T[],
     answered: readonly {
@@ -202,19 +229,21 @@ export function createPlacementChooser<T extends PlacementItem>(options: Chooser
     if (usable.some((item) => partsOf(item.skills[0]!).subject !== subject))
       throw new Error(`${activity} mixes subjects. A placement measures one`)
     // A session that is carried on keeps the start it had, also when lessons came in between.
-    if (!answered.length) start = placementStart(graph, mastery, state, subject, now())
+    if (!answered.length) start = startRun(graph, mastery, state, subject, now())
     start ??=
-      state.records.placement?.running[activity]?.start ??
-      placementStart(graph, mastery, state, subject, now())
+      state.records.placement?.running[activity]?.start ?? startRun(graph, mastery, state, subject, now())
+    const from = start
     const answers = answered.flatMap(({ item, score, answer }) => {
-      const { skills, difficulty } = item
+      const { id: object, skills, difficulty } = item
+      const guess = guessOf(item)
       return (
-        asAnswer(mastery, { ...answer, skills, difficulty, score, attempt: 1, guess: guessOf(item) }) ?? []
+        asAnswer(mastery, from, { ...answer, object, skills, difficulty, guess, score, attempt: 1 }) ?? []
       )
     })
+    const blocked = answered.length - answers.length
     const { ability, uncertainty } = estimateAbility(start, answers)
     const item =
-      seconds >= PLACEMENT.maxSeconds
+      seconds >= PLACEMENT.maxSeconds || blocked >= PLACEMENT.maxBlocked
         ? undefined
         : nextItem(
             usable,
@@ -253,12 +282,12 @@ export function observePlacement(
       return run ? { ...record, running: others } : record
     case 'answered':
     case 'performed': {
-      const known = event.skills.find((id) => graph.has(id))
-      if (!known) return record
-      const subject = run?.subject ?? partsOf(known).subject
+      const [skill] = event.skills
+      if (!skill || !graph.has(skill)) return record
+      const subject = run?.subject ?? partsOf(skill).subject
       const before: PlacementRun = run ?? {
         subject,
-        start: placementStart(
+        start: startRun(
           graph,
           mastery,
           { ...state, records: { ...state.records, placement: record } },
@@ -267,9 +296,12 @@ export function observePlacement(
         ),
         answers: [],
       }
-      const answer = asAnswer(mastery, event)
-      if (answer) mastery.notePlacement(event, estimateAbility(before.start, before.answers).ability)
-      const answers = answer ? [...before.answers, answer] : before.answers
+      const answer = asAnswer(mastery, before.start, event)
+      // After a crash an item can come back whose answer was already saved.
+      const earlier = before.answers.filter(({ item }) => item !== event.object)
+      if (answer && earlier.length === before.answers.length)
+        mastery.notePlacement(event, estimateAbility(before.start, earlier).ability)
+      const answers = answer ? [...earlier, answer] : before.answers
       return { ...record, running: { ...others, [activity]: { ...before, answers } } }
     }
     case 'completed': {
@@ -304,11 +336,11 @@ function seedSubject(graph: SkillGraph, mastery: Mastery, subject: string, resul
 // --- Explaining the result ---
 
 export interface PlacementReport {
-  /** Lowest and highest grade the work fits, from kindergarten (0) to 12. */
+  /** Lowest and highest grade the answers are typical for, from kindergarten (0) to 12. */
   grades: [number, number]
   /** Skills the learner most likely has, hardest first. */
   canDo: SkillNode[]
-  /** Skills the learner is ready for, easiest first. */
+  /** Good places to start: skills the learner may not have yet, but whose prerequisites they likely do. */
   next: SkillNode[]
   /** "rough" when the answers did not settle on a level. */
   certainty: 'clear' | 'rough'
@@ -348,32 +380,28 @@ export function reportPlacement(
   // A mastery as it was right after placement, so the report does not change with later lessons.
   const mastery = new Mastery(graph, { mastery: [], records: {} })
   seedSubject(graph, mastery, subject, result)
-  const has = (id: string) =>
-    partsOf(id).subject !== subject ||
-    mastery.confidence(id, MASTERY.proficient, result.time) >= MASTERY.claimConfidence
+  const has = (id: string, chance: number) =>
+    partsOf(id).subject !== subject || mastery.confidence(id, MASTERY.proficient, result.time) >= chance
   const skills = skillsOf(graph, subject)
   const canDo = skills
-    .filter(({ id }) => has(id))
+    .filter(({ id }) => has(id, MASTERY.claimConfidence))
     .sort((a, b) => graph.difficulty(b.id) - graph.difficulty(a.id))
     .slice(0, LISTED)
   const next = graph
-    .frontier(has)
+    .frontier((id) => has(id, 0.5))
     .sort((a, b) => graph.difficulty(a.id) - graph.difficulty(b.id))
     .slice(0, LISTED)
   const grades = gradeRange(result)
   const certainty = result.uncertainty <= PLACEMENT_DELIVERY.standardError ? 'clear' : 'rough'
   const names = (list: SkillNode[]) => list.map((skill) => skill.name).join('; ')
-  const range =
-    grades[0] === grades[1]
-      ? `${gradeName(grades[0])} level`
-      : `${gradeName(grades[0])} to ${gradeName(grades[1])} level`
+  const [low, high] = grades.map(gradeName)
   const text = [
     ...(canDo.length ? [`You can most likely do this already: ${names(canDo)}.`] : []),
-    `In ${name}, work at ${range} fits you now.`,
-    ...(next.length ? [`Good next steps: ${names(next)}.`] : []),
+    `In ${name}, your answers are typical for ${low === high ? low : `${low} to ${high}`}.`,
+    ...(next.length ? [`Good places to start: ${names(next)}.`] : []),
     certainty === 'clear'
-      ? `Your ${result.items} answers point to the same level, so this is a good place to start.`
-      : `This is a first guess from ${result.items === 1 ? 'one answer' : `${result.items} answers`}. It gets better as you work.`,
+      ? 'We have a good idea of your level.'
+      : 'This is a rough estimate. It gets better as you work.',
     'You can take this check again at any time.',
   ]
   return { grades, canDo, next, certainty, text }

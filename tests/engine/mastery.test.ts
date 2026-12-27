@@ -239,10 +239,20 @@ describe('forgetting and review', () => {
   it('starts fading again from a new placement', () => {
     const mastery = after({})
     mastery.seed(['m.a.second'], 1, 0.6, noon(100))
-    const fresh = new Mastery(graph, start)
-    fresh.seed(['m.a.second'], 1, 0.6, noon(100))
-    const sure = (m: Mastery) => m.confidence('m.a.second', 0, noon(100))
-    expect(sure(mastery)).toBeCloseTo(sure(fresh))
+    const { uncertainty, updated } = mastery.get('m.a.second')
+    expect(uncertainty).toBeLessThan(0.6)
+    expect(updated).toBe(noon(100))
+  })
+
+  it('keeps what practice showed when a placement says otherwise', () => {
+    const mastery = after(...strong(), ...strong({ time: noon(1) }))
+    const before = mastery.get('m.a.second').ability
+    mastery.seed(['m.a.second', 'm.a.first'], -2, 0.8, noon(1))
+    const { ability, startAbility } = mastery.get('m.a.second')
+    expect(ability).toBeLessThan(before)
+    expect(ability).toBeGreaterThan((before - 2) / 2)
+    expect(startAbility).toBe(-2)
+    expect(mastery.get('m.a.first').ability).toBe(-2)
   })
 
   it('grows less certain with time away, not lower', () => {
