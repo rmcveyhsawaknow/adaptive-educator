@@ -142,6 +142,28 @@
     padding: 0;
   }
 
+  /* The one main button of a screen stays within reach of a thumb while the rest scrolls under it. */
+  .next-step {
+    position: sticky;
+    z-index: 1;
+    inset-block-end: calc(var(--gap) * -1);
+    margin-block-end: calc(var(--gap) * -1);
+    padding-block: var(--gap);
+    background: var(--surface);
+  }
+  .next-step > .button {
+    width: 100%;
+  }
+  /* Keeps what gets the focus clear of the button. */
+  .scene-panel:has(.next-step) {
+    scroll-padding-block-end: calc(var(--target) + var(--gap) * 3);
+  }
+  @media (max-height: 30rem) {
+    .next-step {
+      position: static;
+    }
+  }
+
   /* Cards, tags and notes */
   .card {
     display: grid;

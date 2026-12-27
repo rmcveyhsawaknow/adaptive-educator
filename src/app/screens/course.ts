@@ -1,18 +1,11 @@
 import type { CourseCard } from '../../schema/content-index.ts'
-import type { GradeBand } from '../../schema/content.ts'
 import { el, icon, note, type IconName } from '../../ui'
 import { NotFoundError } from '../content.ts'
 import { hrefTo, type Route } from '../router.ts'
 import type { Screen, ShowScreen } from '../screen.ts'
 import { markdown } from '../text/markdown.ts'
+import { GRADE_BANDS } from './grade-bands.ts'
 
-const BANDS: Record<GradeBand, string> = {
-  'k-2': 'Grades K-2',
-  '3-5': 'Grades 3-5',
-  '6-8': 'Grades 6-8',
-  '9-12': 'Grades 9-12',
-  adult: 'Adults',
-}
 const ICONS: Record<'lesson' | 'lab' | 'assessment', IconName> = {
   lesson: 'book',
   lab: 'tool',
@@ -50,7 +43,7 @@ export const course: ShowScreen<{ name: 'course'; course?: string }> = async ({ 
       el(
         'small',
         {},
-        `${PLACES[card.environment.kind]}. ${BANDS[card.gradeBand]}. About ${card.minutes} minutes.`,
+        `${PLACES[card.environment.kind]}. ${GRADE_BANDS[card.gradeBand]}. About ${card.minutes} minutes.`,
       ),
       ...markdown(card.summary),
       el(
@@ -94,7 +87,7 @@ function list(courses: readonly CourseCard[], subjects: ReadonlyMap<string, stri
                   { name: 'course', course: id },
                   'book',
                   title,
-                  `${BANDS[gradeBand]}${status === 'draft' ? '. Draft' : ''}`,
+                  `${GRADE_BANDS[gradeBand]}${status === 'draft' ? '. Draft' : ''}`,
                 ),
               ),
             ),

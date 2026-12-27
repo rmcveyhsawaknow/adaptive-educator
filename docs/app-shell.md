@@ -7,6 +7,7 @@ The shell (`src/app/shell.ts`) opens the store, follows the address, and draws t
 | Address                                                 | Screen                                   |
 | ------------------------------------------------------- | ---------------------------------------- |
 | `#home` or nothing                                      | Welcome, or who is learning              |
+| `#home=file` | Open a progress file |
 | `#onboarding`, `#onboarding=<step>`                     | Setup                                    |
 | `#placement`, `#placement=<subject>`                    | Placement                                |
 | `#plan`                                                 | Today                                    |
@@ -15,7 +16,8 @@ The shell (`src/app/shell.ts`) opens the store, follows the address, and draws t
 | `#course=<id>&lesson=<id>`, also `lab` and `assessment` | One activity                             |
 | `#strengths`                                            | Strengths                                |
 | `#pathway`, `#pathway=<id>`                             | Pathways                                 |
-| `#settings`, `#settings=<page>`                         | Settings                                 |
+| `#settings` | Settings |
+| `#settings=data` | My data: save, reset or erase a learner |
 | `#kit`                                                  | The component gallery, outside the shell |
 
 Make links with `hrefTo(route)`, and never by hand. `parseRoute` refuses anything that is not a plain id, and ignores parts it does not know.
@@ -42,6 +44,7 @@ export const plan: ShowScreen = async ({ store, learner, go }) => ({
 - After a change to the profile or preferences, call `reloadLearner()`. It applies the look.
 - To switch learners, or after creating one, call `useLearner(id)`. Each tab keeps its own learner, so two children with two tabs never mix their answers.
 - `record(...)` saves learning events and lets the engine learn from them. It does nothing without a learner.
+- `saved()` waits until everything recorded so far is saved. Call it before reading the engine's records, because the learner may have finished something a moment ago.
 
 ## The scene
 

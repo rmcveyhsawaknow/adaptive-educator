@@ -65,10 +65,9 @@ async function findLesson(
   for (const skill of wanted)
     for (const { id: course, status, skills, activities } of courses) {
       if (status !== 'published' || !skills.includes(skill)) continue
-      for (const { type, id, title } of activities) {
+      for (const { type, id, title, skills: taught } of activities) {
         if (type !== 'lesson' || (course === except.course && id === except.activity)) continue
-        if ((await content.lesson(course, id)).skills.includes(skill))
-          return { skill, title, href: hrefTo({ name: 'lesson', course, id }) }
+        if (taught.includes(skill)) return { skill, title, href: hrefTo({ name: 'lesson', course, id }) }
       }
     }
   return undefined

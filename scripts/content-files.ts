@@ -3,6 +3,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import type { Plugin } from 'vite'
+import type { Pathway } from '../src/schema/content.ts'
 import type { ContentIndex, CourseCard } from '../src/schema/content-index.ts'
 import { validateContent, type ContentLibrary } from '../src/schema/validate.ts'
 
@@ -24,15 +25,32 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
   const courses = [...library.courses.values()]
     .filter(({ course }) => drafts || course.status === 'published')
     .map(({ course, lessons, labs, assessments }): CourseCard => {
-      const { id, status, subject, title, summary, gradeBand, environment, skills, minutes } = course
+      const { id, status, subject, title, summary, gradeBand, environment, skills, interests, minutes } =
+        course
       const parts = { lesson: lessons, lab: labs, assessment: assessments }
       const activities = course.units.flatMap((unit) =>
         unit.activities.map((activity) => {
-          const { title, minutes } = parts[activity.type].get(activity.id)!
-          return { type: activity.type, id: activity.id, title, minutes }
+          const part = parts[activity.type].get(activity.id)!
+          const { title, minutes } = part
+          // An assessment teaches nothing of its own, so it counts for what its items ask.
+          const skills =
+            'items' in part ? [...new Set(part.items.flatMap(({ skills }) => skills))] : part.skills
+          return { type: activity.type, id: activity.id, title, minutes, skills }
         }),
       )
-      return { id, status, subject, title, summary, gradeBand, environment, skills, minutes, activities }
+      return {
+        id,
+        status,
+        subject,
+        title,
+        summary,
+        gradeBand,
+        environment,
+        skills,
+        ...(interests && { interests }),
+        minutes,
+        activities,
+      }
     })
   const wings = new Set<string>()
   for (const { id } of courses) {
@@ -47,6 +65,17 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
     skills: [...library.skills.keys()],
     wings: [...wings].sort(),
     courses,
+    pathways: [...library.pathways.values()].map(
+      ({ id, title, summary, family, aptitudes, interests, stages }) => ({
+        id,
+        title,
+        summary,
+        family,
+        aptitudes,
+        interests,
+        skills: stages.flatMap(({ skills }) => skills),
+      }),
+    ),
   }
 }
 
@@ -65,7 +94,14 @@ export function isShipped(file: string, index: ContentIndex, library: ContentLib
             exhibits.some(({ image }) => image && file === `wings/${image.src}`),
           ),
     )
-  return top === 'subjects' || top === 'skills' || top === 'banks'
+  return top === 'subjects' || top === 'skills' || top === 'banks' || top === 'pathways'
+}
+
+/** A pathway without the link from its taster, when that course is not in the app. */
+export function shippedPathway(pathway: Pathway, index: ContentIndex): Pathway {
+  const { course, activity, ...taster } = pathway.taster
+  const open = course !== undefined && index.courses.some(({ id }) => id === course)
+  return { ...pathway, taster: open ? { ...taster, course, activity } : taster }
 }
 
 export function contentFiles(root = 'content'): Plugin {
@@ -88,7 +124,12 @@ export function contentFiles(root = 'content'): Plugin {
       this.emitFile({ type: 'asset', fileName: 'content/index.json', source: JSON.stringify(index) })
       for (const [file, text] of files) {
         if (!isShipped(file, index, library)) continue
-        const source = text ? JSON.stringify(JSON.parse(text)) : readFileSync(join(root, file))
+        const pathway = library.pathways.get(/^pathways\/(.+)\.json$/.exec(file)?.[1] ?? '')
+        const source = pathway
+          ? JSON.stringify(shippedPathway(pathway, index))
+          : text
+            ? JSON.stringify(JSON.parse(text))
+            : readFileSync(join(root, file))
         this.emitFile({ type: 'asset', fileName: `content/${file}`, source })
       }
     },

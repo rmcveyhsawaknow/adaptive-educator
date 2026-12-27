@@ -185,8 +185,11 @@ export async function startApp(root: HTMLElement): Promise<void> {
   }
   if (!store.persistent)
     notice(
-      'This browser is not letting us save. You can still learn, but progress ends when you close the page.',
+      'This browser is not letting us save. You can still learn, but progress ends when you close the page. ',
+      el('a', { href: hrefTo({ name: 'settings', id: 'data' }) }, 'Save a progress file before you do.'),
     )
+
+  let saving: Promise<unknown> = Promise.resolve()
 
   /** The learner of this tab, also after a reload. */
   let learnerId = readTabLearner()
@@ -203,14 +206,16 @@ export async function startApp(root: HTMLElement): Promise<void> {
     store,
     record: (...events) => {
       const { learner } = context
-      if (learner)
-        (log ??= openLog())
-          .then((open) => open.record(learner.profile.id, ...events))
-          .catch((error: unknown) => {
-            console.error(error)
-            toast('Your last step could not be saved.')
-          })
+      if (!learner) return
+      const save = (log ??= openLog())
+        .then((open) => open.record(learner.profile.id, ...events))
+        .catch((error: unknown) => {
+          console.error(error)
+          toast('Your last step could not be saved.')
+        })
+      saving = Promise.all([saving, save])
     },
+    saved: () => saving,
     content,
     learner: undefined,
     go(route, { replace = false } = {}) {

@@ -77,7 +77,12 @@ export function sureness({ low, high }: Estimate): 'Sure' | 'Fairly sure' | 'Not
 }
 
 /** A strength with its uncertainty. A weak estimate must look weak, so the range is always drawn and named. */
-export function strength(title: string, estimate: Estimate, evidence: string): HTMLElement {
+export function strength(
+  title: string,
+  estimate: Estimate,
+  evidence: string,
+  sure: ReturnType<typeof sureness> = sureness(estimate),
+): HTMLElement {
   const { low, value, high } = estimate
   return el(
     'div',
@@ -92,7 +97,7 @@ export function strength(title: string, estimate: Estimate, evidence: string): H
       }),
       el('span', { class: 'point', style: `inset-inline-start: ${percent(value)}%` }),
     ),
-    el('small', {}, `${sureness(estimate)}. ${evidence}`),
+    el('small', {}, `${sure}. ${evidence}`),
   )
 }
 
