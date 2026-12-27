@@ -1,0 +1,197 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "sort-the-biomes",
+  "minutes": 14,
+  "title": "Which biome is it?",
+  "summary": "Eight cards with clues, four biomes. Read the numbers first, then the signs of life. The places are made up.",
+  "guidance": ["hinted", "independent"],
+  "skills": ["geography.environment.biomes"],
+  "sources": ["nasa-rainforest", "nasa-desert", "nasa-grassland", "nasa-tundra"],
+  "difficulty": 0.5,
+  "goal": "Each biome has one card with numbers and one card with signs of life.",
+  "materials": [
+    {
+      "id": "rainforest",
+      "name": "Tropical rainforest",
+      "equipment": "chart"
+    },
+    {
+      "id": "desert",
+      "name": "Desert",
+      "equipment": "chart"
+    },
+    {
+      "id": "grassland",
+      "name": "Grassland",
+      "equipment": "chart"
+    },
+    {
+      "id": "tundra",
+      "name": "Tundra",
+      "equipment": "chart"
+    },
+    {
+      "id": "place-one",
+      "name": "Place 1: 200 mm of rain and snow a year. January average -28 °C, July average 8 °C.",
+      "equipment": "card"
+    },
+    {
+      "id": "place-two",
+      "name": "Place 2: 60 mm of rain a year. Hot days and cold nights.",
+      "equipment": "card"
+    },
+    {
+      "id": "place-three",
+      "name": "Place 3: 2,600 mm of rain a year. About 26 °C in every month.",
+      "equipment": "card"
+    },
+    {
+      "id": "place-four",
+      "name": "Place 4: 600 mm of rain a year. Warm summers, cold winters and a long dry time with many fires.",
+      "equipment": "card"
+    },
+    {
+      "id": "life-one",
+      "name": "Signs of life 1: Grass taller than a person. Its roots go almost as deep. Hardly any trees.",
+      "equipment": "card"
+    },
+    {
+      "id": "life-two",
+      "name": "Signs of life 2: Mosses and low shrubs. A little way down, the ground is frozen all year.",
+      "equipment": "card"
+    },
+    {
+      "id": "life-three",
+      "name": "Signs of life 3: Plants that store water in their stems. Some seeds wait years for rain.",
+      "equipment": "card"
+    },
+    {
+      "id": "life-four",
+      "name": "Signs of life 4: Trees as tall as a 20-story building, with vines and orchids on them.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "numbers",
+      "title": "Read the numbers",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "place-place-one",
+          "instruction": "Read place 1. Put it on its biome.",
+          "action": "place",
+          "target": "place-one",
+          "to": "tundra",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Little rain fits two biomes. What does the temperature say?",
+          "feedback": "Compare the rain and the temperature with this biome. Which one does not fit?"
+        },
+        {
+          "id": "place-place-two",
+          "instruction": "Read place 2. Put it on its biome.",
+          "action": "place",
+          "target": "place-two",
+          "to": "desert",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Compare the rain with 300 mm.",
+          "feedback": "Compare the rain and the temperature with this biome. Which one does not fit?"
+        },
+        {
+          "id": "place-place-three",
+          "instruction": "Read place 3. Put it on its biome.",
+          "action": "place",
+          "target": "place-three",
+          "to": "rainforest",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is there a cold time of the year?",
+          "feedback": "Compare the rain and the temperature with this biome. Which one does not fit?"
+        },
+        {
+          "id": "place-place-four",
+          "instruction": "Read place 4. Put it on its biome.",
+          "action": "place",
+          "target": "place-four",
+          "to": "grassland",
+          "check": {
+            "type": "done"
+          },
+          "hint": "More rain than a desert, and less than a rainforest.",
+          "feedback": "Compare the rain and the temperature with this biome. Which one does not fit?"
+        }
+      ]
+    },
+    {
+      "id": "life",
+      "title": "Read the signs of life",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "place-life-one",
+          "instruction": "Read signs of life 1. Put the card on its biome.",
+          "action": "place",
+          "target": "life-one",
+          "to": "grassland",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What grows where there is too little rain for a forest?",
+          "feedback": "Think about what these plants or this ground need. Is there enough water in this biome? Is it warm or cold enough?"
+        },
+        {
+          "id": "place-life-two",
+          "instruction": "Read signs of life 2. Put the card on its biome.",
+          "action": "place",
+          "target": "life-two",
+          "to": "tundra",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Where is it cold enough for frozen ground?",
+          "feedback": "Think about what these plants or this ground need. Is there enough water in this biome? Is it warm or cold enough?"
+        },
+        {
+          "id": "place-life-three",
+          "instruction": "Read signs of life 3. Put the card on its biome.",
+          "action": "place",
+          "target": "life-three",
+          "to": "desert",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Which plants have to save water?",
+          "feedback": "Think about what these plants or this ground need. Is there enough water in this biome? Is it warm or cold enough?"
+        },
+        {
+          "id": "place-life-four",
+          "instruction": "Read signs of life 4. Put the card on its biome.",
+          "action": "place",
+          "target": "life-four",
+          "to": "rainforest",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Tall trees need a lot of water and warmth.",
+          "feedback": "Think about what these plants or this ground need. Is there enough water in this biome? Is it warm or cold enough?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.7
+  }
+}
