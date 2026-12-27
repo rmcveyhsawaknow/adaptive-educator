@@ -9,6 +9,7 @@ npm ci
 npm run dev      # local server
 npm run check    # type check
 npm test         # unit tests (Vitest, tests/**/*.test.ts)
+npm run e2e      # browser tests (Playwright, browser/*.spec.ts), see docs/quality/browser-tests.md
 npm run build    # type check and production build into dist/
 npm run check:hosts  # after a build: no new outbound hosts
 npm run format   # Prettier
