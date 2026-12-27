@@ -30,19 +30,32 @@ export interface CatalogSubject {
   placement?: { id: string; minutes: number }
 }
 
+export interface CatalogPathway {
+  id: string
+  title: string
+  interests?: InterestProfile
+  /** In learning order. */
+  skills: readonly string[]
+}
+
 export interface Catalog {
   /** Checked for placement in this order, so reading comes first. */
   subjects: readonly CatalogSubject[]
   /** Published courses only. */
   courses: readonly CatalogCourse[]
+  pathways?: readonly CatalogPathway[]
 }
 
-/** Finds the interest profile of a course or subject. */
-export function profilesOf({ subjects, courses }: Catalog): ProfileOf {
+/** Finds the interest profile of a course, subject or pathway. */
+export function profilesOf({ subjects, courses, pathways = [] }: Catalog): ProfileOf {
   const bySubject = new Map(subjects.map(({ id, interests }) => [id, interests]))
   const byCourse = new Map(
     courses.map(({ id, subject, interests }) => [id, interests ?? bySubject.get(subject)]),
   )
-  return (among, id) =>
-    among === 'course' ? byCourse.get(id) : among === 'subject' ? bySubject.get(id) : undefined
+  const byPathway = new Map(pathways.map(({ id, interests }) => [id, interests]))
+  return (among, id) => {
+    if (among === 'course') return byCourse.get(id)
+    if (among === 'subject') return bySubject.get(id)
+    return among === 'pathway' ? byPathway.get(id) : undefined
+  }
 }

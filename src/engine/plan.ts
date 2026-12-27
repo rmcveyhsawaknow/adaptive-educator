@@ -3,6 +3,7 @@
 import type { Catalog, CatalogActivity, CatalogCourse } from './catalog.ts'
 import { dayOf, Mastery, MASTERY } from './mastery.ts'
 import { INTERESTS, interestsAt, interestsKnown, type InterestProfile } from './interests.ts'
+import { isFollowed } from './pathways.ts'
 import type { EngineRecords, EngineState, PlanItem, PlanOption, PlanRecord, Track } from './records.ts'
 import { domainOf, type SkillGraph, type SkillNode } from './skill-graph.ts'
 import { rankStrengths, STRENGTH_LABELS } from './strengths.ts'
@@ -24,6 +25,8 @@ export const PLAN = {
   overrun: 0.5,
   /** A skill shows a strength when that strength has at least this weight in it. */
   showsStrength: 0.3,
+  /** Added to the value of stretch work that belongs to a path the learner follows. */
+  followed: 1,
   /** Skills here come before everything that builds on them. */
   safetyDomain: 'practical.safety',
 } as const
@@ -159,6 +162,23 @@ export class Planner {
     }
   }
 
+  /**
+   * The next activities toward some skills, such as those of a pathway. Each starts from what the learner is
+   * ready for, so an earlier skill or a safety skill can come first.
+   */
+  towards(state: EngineState, skills: readonly string[], time: number, count: number): Step[] {
+    return new Draft(
+      this.#graph,
+      this.#catalog,
+      this.#bySkill,
+      this.#byKey,
+      this,
+      state,
+      time,
+      new Mastery(this.#graph, state),
+    ).towards(skills, count)
+  }
+
   readonly #safety = new Map<string, readonly SkillNode[]>()
 
   /** Every safety skill beneath a skill, the first to learn first. */
@@ -186,6 +206,11 @@ export class Planner {
     return [...missing]
   }
 
+  /** Whether the learner has a skill: secure, and for safety also shown in their own answers. */
+  hasSkill(id: string, mastery: Mastery, time: number): boolean {
+    return isSafety(id) ? mastery.isShown(id, time) : mastery.isSecure(id, time)
+  }
+
   /** Whether some activity has it as its main skill, and every safety skill that activity needs can be learned. */
   teaches(id: string): boolean {
     return !!this.#bySkill.get(id)?.some(
@@ -197,6 +222,12 @@ export class Planner {
           .every((need) => this.#bySkill.get(need.id)?.some((entry) => entry.skill === need.id)),
     )
   }
+}
+
+/** An activity on the way to a skill. */
+export interface Step extends PlanOption {
+  /** The skill it leads to. */
+  towards: string
 }
 
 type Option = Pick<PlanOption, 'activity'> & Partial<PlanOption>
@@ -343,6 +374,24 @@ class Draft {
     return { created: this.#time, day: today, minutes: budget, credit: owed, skipped, items }
   }
 
+  towards(skills: readonly string[], count: number): Step[] {
+    const steps: Step[] = []
+    for (const id of skills) {
+      if (steps.length === count) break
+      if (!this.#graph.has(id) || this.#isDone(id)) continue
+      for (const skill of [...this.#graph.prerequisites(id, true), this.#graph.get(id)]) {
+        const way = this.#isOpen(skill) && this.#wayTo(skill)
+        if (!way) continue
+        const { course, activity, key } = this.#activityFor(way.id)!
+        steps.push({ ...optionFor(course, activity, way.id), towards: id })
+        this.#today.add(way.id)
+        this.#used.add(key)
+        break
+      }
+    }
+    return steps
+  }
+
   // --- Safety ---
 
   #isSafe(offered: Offered): boolean {
@@ -386,7 +435,7 @@ class Draft {
     return kept
   }
 
-  #stillFits({ kind, skill, course, activity, subject, offer }: PlanItem): boolean {
+  #stillFits({ kind, skill, path, course, activity, subject, offer }: PlanItem): boolean {
     if (kind === 'check')
       return !this.#placedOn(dayOf(this.#now)) && this.#unchecked().some(({ id }) => id === subject)
     const usable = (option: { course?: string | undefined; activity: string }) => {
@@ -397,6 +446,7 @@ class Draft {
     if (kind === 'exploration') return true
     if (!skill || !this.#graph.has(skill)) return false
     if (kind === 'stretch') {
+      if (path && !isFollowed(this.#records.pathways?.[path])) return false
       const { aptitudes } = this.#graph.get(skill)
       const dismissed = this.#records.dismissedStrengths ?? []
       return (
@@ -460,14 +510,16 @@ class Draft {
 
   #pick(track: Track, day: number): PlanItem | undefined {
     if (track === 'exploration') return this.#explore(day)
-    const found = track === 'baseline' ? this.#baseline() : this.#stretch()
+    const found: { skill: SkillNode; path?: string; reason: string } | undefined =
+      track === 'baseline' ? this.#baseline() : this.#stretch()
     if (!found) return undefined
-    const { skill, reason } = found
+    const { skill, path, reason } = found
     const { course, activity } = this.#activityFor(skill.id)!
     return {
       ...entry(course, activity, day),
       kind: track,
       skill: skill.id,
+      ...(path && { path }),
       reason,
       done: false,
     }
@@ -561,10 +613,7 @@ class Draft {
   /** Secure, or expected to be by then. A prerequisite nothing teaches yet must not block what follows. */
   #isDone(id: string): boolean {
     const planned = (this.#visits.get(id) ?? 0) >= PLAN.visits && !this.#today.has(id)
-    return (
-      planned ||
-      (isSafety(id) ? this.#mastery.isShown(id, this.#now) : this.#mastery.isSecure(id, this.#now))
-    )
+    return planned || this.#planner.hasSkill(id, this.#mastery, this.#now)
   }
 
   /** How far the skill is above the learner, in logits. */
@@ -609,11 +658,16 @@ class Draft {
       .map(({ dimension, score, status }) => ({ dimension, score, sure: status === 'strength' })))
   }
 
-  #stretch(): { skill: SkillNode; reason: string } | undefined {
+  #stretch(): { skill: SkillNode; path?: string; reason: string } | undefined {
     const top = this.#strengths()
     const value = ({ aptitudes }: SkillNode) =>
       top.reduce((sum, { dimension, score }) => sum + (aptitudes[dimension] ?? 0) * (1 + score), 0)
     const above = ({ id }: SkillNode) => this.#above(id)
+    const followed = (this.#catalog.pathways ?? []).filter(({ id }) =>
+      isFollowed(this.#records.pathways?.[id]),
+    )
+    const pathOf = ({ id }: SkillNode) => followed.find(({ skills }) => skills.includes(id))
+    const worth = (skill: SkillNode) => value(skill) + (pathOf(skill) ? PLAN.followed : 0)
     const grade = this.#grade ?? 0
     const available = this.#graph.skills.filter((skill) => this.#wayTo(skill))
     const reachable = available.filter(
@@ -626,9 +680,11 @@ class Draft {
     )
     const pool = reachable.length ? reachable : available.filter((skill) => Math.abs(above(skill)) < 1)
     if (!pool.length) return undefined
-    const skill = pool.reduce((a, b) => (value(b) > value(a) + 1e-9 ? b : a))
+    const skill = pool.reduce((a, b) => (worth(b) > worth(a) + 1e-9 ? b : a))
     const way = this.#wayTo(skill)!
     if (way !== skill) return { skill: way, reason: safetyReason(skill) }
+    const path = pathOf(skill)
+    if (path) return { skill, path: path.id, reason: `This is part of a path you follow: ${path.title}.` }
     const strength = top.find(
       ({ dimension, sure }) => sure && (skill.aptitudes[dimension] ?? 0) >= PLAN.showsStrength,
     )
@@ -686,14 +742,7 @@ class Draft {
         : first.evidence
           ? 'This is a change from your other work.'
           : 'This is something new to try.',
-      offer: offered.map(({ course, activity, skill }): PlanOption => ({
-        course: course.id,
-        activity: activity.id,
-        subject: course.subject,
-        type: activity.type,
-        skill,
-        minutes: activity.minutes,
-      })),
+      offer: offered.map(({ course, activity, skill }) => optionFor(course, activity, skill)),
       done: false,
     }
   }
@@ -736,6 +785,14 @@ class Draft {
   }
 }
 
+const optionFor = (course: CatalogCourse, activity: CatalogActivity, skill: string): PlanOption => ({
+  course: course.id,
+  activity: activity.id,
+  subject: course.subject,
+  type: activity.type,
+  skill,
+  minutes: activity.minutes,
+})
 const safetyReason = ({ name }: SkillNode) => `Safety comes first. This leads to: ${name}.`
 const isSafety = (skill: string) => domainOf(skill) === PLAN.safetyDomain
 const sumOf = (items: readonly PlanItem[]) => items.reduce((sum, { minutes }) => sum + minutes, 0)

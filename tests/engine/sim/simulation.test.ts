@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { randomTraits } from './learner'
-import { ReferenceEngine } from './reference'
+import { SimulatedEngine } from './engine'
 import { report } from './report'
 import { Rng } from './rng'
 import { measure, population, simulate, SKILLS } from './run'
@@ -61,7 +61,7 @@ describe('simulated learners', { timeout: 60_000 }, () => {
   })
 })
 
-describe('reference engine', { timeout: 60_000 }, () => {
+describe('the engine', { timeout: 60_000 }, () => {
   /** The best pathway family for a learner strong in the given dimensions with the given interests. */
   const families = (strong: string[], interest: number[]) => {
     const traits = {
@@ -90,7 +90,7 @@ describe('reference engine', { timeout: 60_000 }, () => {
   })
 
   it('recommends no pathway and names no strength before there is evidence', () => {
-    const engine = new ReferenceEngine(SKILLS, 6)
+    const engine = new SimulatedEngine(SKILLS, 6)
     expect(engine.pathways()).toEqual([])
     expect(engine.strengths().every((s) => s.confidence < 0.8)).toBe(true)
     for (const r of population(20, 0)) expect(r.engine.pathways()).toEqual([])

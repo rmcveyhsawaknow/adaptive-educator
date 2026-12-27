@@ -4,6 +4,7 @@ import type { EnvironmentId } from '../../src/engine/environment'
 import { Stage } from '../../src/env/core/stage'
 import { interactive } from '../../src/env/interaction/interactive'
 import { ROOMS } from '../../src/env/registry'
+import { JOURNEY } from './journey'
 import { media, WING } from './wing'
 
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -32,8 +33,12 @@ function textureMegabytes(scene: Scene): number {
 async function measure(id: EnvironmentId, variant?: string) {
   const room = ROOMS[id]!
   const [{ createWorld }, { create }] = await Promise.all([room.world(), room.scene()])
-  // A museum is empty without a wing. This one fills a gallery to its limit.
-  const request = { variant, ...(id === 'museum' && { wing: WING, media }) }
+  // These two are empty without content. The samples fill them to their limits.
+  const request = {
+    variant,
+    ...(id === 'museum' && { wing: WING, media }),
+    ...(id === 'world-location' && { journey: JOURNEY }),
+  }
   const world = createWorld(request)
   let scene!: Scene
   await stage.goTo(
