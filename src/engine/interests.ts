@@ -56,7 +56,7 @@ const each = (value: (type: Interest) => number) =>
 
 export const noInterests = (time: number): InterestRecord => ({
   values: each(() => 0),
-  answers: 0,
+  answersPerType: 0,
   choices: 0,
   updated: time,
 })
@@ -70,17 +70,20 @@ export function interestsAt(record: InterestRecord | undefined, time: number): I
 
 /** Whether there is enough evidence to plan or suggest from interests. */
 export const interestsKnown = (record: InterestRecord | undefined): boolean =>
-  !!record && (record.inventoryAt !== undefined || record.choices >= INTEREST.minChoices)
+  !!record && (record.answersPerType > 0 || record.choices >= INTEREST.minChoices)
 
-/** Whether to put the inventory in the plan, for the first time or because interests have faded. */
+/**
+ * Whether to put the inventory in the plan, for the first time or because interests have faded. Not again soon
+ * after the learner skipped it.
+ */
 export const inventoryDue = (record: InterestRecord | undefined, time: number): boolean =>
   record?.inventoryAt === undefined || time - record.inventoryAt >= INTEREST.halfLifeDays * DAY
 
 // --- Inventory ---
 
 /**
- * Counts a finished inventory. Statements without a rating are left out. Save the result as the `interests`
- * record.
+ * Counts an inventory that was finished or skipped. Statements without a rating are left out. Save the result as
+ * the `interests` record.
  * @param ratings From 1 to 5, by statement id.
  */
 export function answerInventory(
@@ -94,14 +97,20 @@ export function answerInventory(
     const rating = ratings[id]
     return rating === undefined ? [] : [{ type, rating }]
   })
-  if (!given.length) return record
+  const perType = INTERESTS.map((type) => given.filter((answer) => answer.type === type).length)
   const values = each((type) => {
     const own = given.filter((answer) => answer.type === type)
     if (!own.length) return now[type]
     const stated = own.reduce((sum, { rating }) => sum + rating - 3, 0) / own.length
     return now[type] + (own.length / (own.length + INTEREST.doubt)) * (stated - now[type])
   })
-  return { ...record, values, answers: given.length, inventoryAt: time, updated: time }
+  return {
+    ...record,
+    values,
+    answersPerType: Math.max(record.answersPerType, Math.min(...perType)),
+    inventoryAt: time,
+    updated: Math.max(record.updated, time),
+  }
 }
 
 // --- Free choices ---
@@ -132,31 +141,35 @@ export function observeInterest(
   profileOf: ProfileOf,
 ): InterestRecord | undefined {
   if (event.verb === 'chose') {
-    // A plan item stands for its course or subject.
-    const target = (id: string) => {
-      if (event.among !== 'plan-item') return { among: event.among, id }
+    // How things look or are presented is not about what the learner likes to do.
+    if (!['course', 'plan-item', 'pathway', 'subject'].includes(event.among)) return record
+    if (!event.offered.includes(event.object)) return record
+    // A plan item stands for its course or subject. Two items of one course are one option.
+    const options = new Map<string, { course?: string; profile: InterestProfile }>()
+    const resolve = (id: string) => {
       const item = records.plan?.items.find((entry) => entry.id === id)
-      if (item?.course) return { among: 'course', id: item.course } as const
-      return item?.subject ? ({ among: 'subject', id: item.subject } as const) : undefined
+      const among = event.among !== 'plan-item' ? event.among : item?.course ? 'course' : 'subject'
+      const target = event.among === 'plan-item' ? (item?.course ?? item?.subject) : id
+      return { key: `${among}.${target}`, among, target }
     }
-    const find = (id: string) => {
-      const found = target(id)
-      return found && profileOf(found.among, found.id)
+    for (const id of event.offered) {
+      const { key, among, target } = resolve(id)
+      const profile = target && profileOf(among, target)
+      if (profile) options.set(key, { profile, ...(among === 'course' && { course: target }) })
     }
-    const chosen = find(event.object)
-    if (!chosen) return record
-    const offered = [...new Set([event.object, ...event.offered])].flatMap((id) => find(id) ?? [])
+    const chosen = options.get(resolve(event.object).key)
+    const offered = [...options.values()].map(({ profile }) => profile)
+    // The learner has moved on from the course chosen before.
+    const { stay, ...rest } = record ?? noInterests(event.time)
     // Choosing between things that appeal to the same interests says nothing about them.
-    if (!differ(offered)) return record
-    const before = record ?? noInterests(event.time)
-    const { stay: _, ...rest } = before
-    const place = target(event.object)!
+    if (!chosen || !differ(offered)) return stay ? rest : record
+    const { course, profile } = chosen
     return {
       ...rest,
-      values: choose(interestsAt(before, event.time), chosen, offered),
-      choices: before.choices + 1,
-      updated: event.time,
-      ...(place.among === 'course' && { stay: { course: place.id, offered, seconds: 0 } }),
+      values: choose(interestsAt(rest, event.time), profile, offered),
+      choices: rest.choices + 1,
+      updated: Math.max(rest.updated, event.time),
+      ...(course && { stay: { course, offered, seconds: 0 } }),
     }
   }
   if ((event.verb !== 'completed' && event.verb !== 'left') || !record?.stay) return record
@@ -169,7 +182,7 @@ export function observeInterest(
   return {
     ...rest,
     values: choose(interestsAt(record, event.time), chosen, stay.offered),
-    updated: event.time,
+    updated: Math.max(record.updated, event.time),
   }
 }
 

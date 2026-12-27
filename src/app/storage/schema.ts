@@ -150,7 +150,7 @@ const placementSchema = z.strictObject({
 const profileWeights = z.partialRecord(z.enum(INTERESTS), z.number().check(z.minimum(0), z.maximum(1)))
 const interestSchema = z.strictObject({
   values: z.record(z.enum(INTERESTS), z.number()),
-  answers: z.number().check(z.int(), z.nonnegative()),
+  answersPerType: z.number().check(z.int(), z.nonnegative()),
   choices: z.number().check(z.int(), z.nonnegative()),
   inventoryAt: z.optional(time),
   updated: time,

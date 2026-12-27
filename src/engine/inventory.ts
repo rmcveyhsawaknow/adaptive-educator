@@ -26,21 +26,25 @@ const YOUNG: Wording = {
   artistic: ['Paint a picture', 'Make up a song'],
   social: ['Help a friend who is sad', 'Show someone how to play a game'],
   enterprising: ['Be the leader in a game', 'Run a pretend shop'],
-  conventional: ['Sort buttons by color', 'Put books back in the right place'],
+  conventional: ['Sort blocks by shape', 'Put books back in the right place'],
 }
 
 const CHILD: Wording = {
   realistic: [
     'Build a birdhouse out of wood',
-    'Take an old machine apart to see its parts',
-    'Grow vegetables in a garden',
+    'Put together a model with moving parts',
+    'Grow vegetables from seeds',
   ],
-  investigative: ['Do an experiment to test an idea', 'Solve a hard puzzle', 'Learn how the planets move'],
-  artistic: ['Draw your own comic', 'Act in a play', 'Make up a dance or a tune'],
+  investigative: [
+    'Do an experiment to test an idea',
+    'Solve a hard puzzle',
+    'Find out what stars are made of',
+  ],
+  artistic: ['Draw your own comic', 'Act in a play', 'Make up a tune of your own'],
   social: [
     'Help a younger child learn to read',
     'Welcome someone who is new at school',
-    'Work with others to help your town',
+    'Cheer up someone who is having a bad day',
   ],
   enterprising: [
     'Plan a sale to raise money for your class',
@@ -58,7 +62,7 @@ const TEEN: Wording = {
   realistic: [
     'Repair a bike that will not shift',
     'Join two pieces of metal into something strong',
-    'Wire a lamp so that it lights up',
+    'Put together a model car with a motor',
     'Build a shelf from a drawing',
     'Look after animals or plants outdoors',
   ],
@@ -72,37 +76,37 @@ const TEEN: Wording = {
   artistic: [
     'Design a poster for a concert',
     'Write a short story',
-    'Edit a video so that it tells a story',
-    'Sing or play music with others',
+    'Make an animated story',
+    'Create a beat for a song',
     'Come up with a new look for a room',
   ],
   social: [
     'Explain homework to a classmate',
-    'Spend time with older people who live alone',
+    'Keep older people company at a care home',
     'Help two friends settle an argument',
-    'Coach younger children in a sport',
+    'Show a new teammate how things are done',
     'Learn first aid so you can help someone who is hurt',
   ],
   enterprising: [
-    'Start a small business with friends',
+    'Sell something you made at a market',
     'Speak up for an idea in front of a crowd',
     'Lead a group project',
     'Get people to support a cause',
-    'Decide what a school shop should sell',
+    'Choose what to sell at a school fair',
   ],
   conventional: [
     'Keep track of what a club spends',
     'Set up a filing system that anyone can use',
     'Check a list for mistakes',
-    'Plan a timetable where everything fits',
-    'Enter results in a spreadsheet',
+    'Plan a schedule where everything fits',
+    'Record the scores for every game in a season',
   ],
 }
 
 const OLDER: Wording = {
   realistic: [
     'Weld a metal frame',
-    'Find out why an engine will not start, and fix it',
+    'Get a broken engine running again',
     'Wire a new room in a house',
     'Build a deck from a plan',
     'Work outdoors with heavy equipment',
@@ -116,9 +120,9 @@ const OLDER: Wording = {
   ],
   artistic: [
     'Design how a product looks and feels',
-    'Write a script',
+    'Write a story that surprises people',
     'Take photographs that tell a story',
-    'Arrange or record music',
+    'Make a soundtrack for a game',
     'Plan the look of a building or a room',
   ],
   social: [
@@ -129,7 +133,7 @@ const OLDER: Wording = {
     'Help newcomers settle into your town',
   ],
   enterprising: [
-    'Start your own business',
+    'Turn an idea into something people will buy',
     'Lead a team through a hard project',
     'Bring two sides to a deal',
     'Win people over to a plan',
@@ -137,10 +141,10 @@ const OLDER: Wording = {
   ],
   conventional: [
     'Keep the accounts of a small company',
-    'Check records and put mistakes right',
-    'Set up a system to track supplies',
+    'Find errors in a long list of figures',
+    'Organize files so anyone can find them',
     'Schedule the work of a busy team',
-    'Make sure a job follows the rules',
+    'Check that paperwork follows the rules',
   ],
 }
 

@@ -170,7 +170,7 @@ These describe how the learner works. They are never mixed into a strength score
 | --- | --- |
 | Inputs | Inventory answers, free choices together with what else was on offer, and time spent in a chosen course |
 | Cold start | Six zeros: Realistic, Investigative, Artistic, Social, Enterprising, Conventional |
-| Outputs | Six values, and the number of inventory answers and choices behind them |
+| Outputs | Six values, and whether there is enough evidence to use them |
 
 **Inventory.** Rated from 1 to 5. Grade 6 and up: five statements per type, 30 in all. Grades 3 to 5: three per type. Kindergarten to grade 2: two per type, with pictures, read aloud and answered with no, maybe or yes (1, 3, 5). For a type with `n` answers, the value moves to the mean answer minus 3 by the share `n / (n + 0.9)` (*assumed*). From zero, five answers give 0.85 times that. So a later inventory mostly replaces what choices suggested, and a skipped type stays as it was.
 
@@ -180,11 +180,11 @@ These describe how the learner works. They are never mixed into a strength score
 i += 0.25 × (x_chosen - expected x over the offer)
 ```
 
-A choice counts only against what was really offered, so interest in a subject the learner has never seen is unknown, not low. Options without a profile are left out. A choice between options with the same profile says nothing.
+A choice counts only against what was really offered, so interest in a subject the learner has never seen is unknown, not low. Options without a profile are left out. A choice between options with the same profile says nothing. Plan items of the same course are one option.
 
 **Time spent.** Ten minutes in a course after choosing it count as choosing it a second time, once per choice (*assumed*). Time beyond what an activity needs is not used, because a learner who finds it hard also takes longer. A new choice ends the count for the one before it.
 
-**Enough evidence.** Interests are used once there is an inventory or 10 choices.
+**Enough evidence.** Interests are used once every type has an inventory answer, or after 10 choices. Skipping the inventory counts as having been offered it.
 
 **Fading.** Values shrink toward zero with a half-life of 180 days (*assumed*), and the inventory is offered again after 180 days.
 

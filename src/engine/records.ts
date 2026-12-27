@@ -118,10 +118,11 @@ export interface PlacementRecord {
 export interface InterestRecord {
   /** As they were at `updated`. They fade from there. */
   values: InterestValues
-  /** Statements rated in the latest inventory. */
-  answers: number
+  /** Inventory ratings behind the type with the fewest. 0 until every type has one. */
+  answersPerType: number
   /** Free choices that said something about interest. */
   choices: number
+  /** When the inventory was last finished or skipped. */
   inventoryAt?: number
   updated: number
   /** The course chosen last, until enough time was spent there to count. */

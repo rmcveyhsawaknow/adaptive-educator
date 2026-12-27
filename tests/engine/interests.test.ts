@@ -87,6 +87,9 @@ describe('choices', () => {
     }
     const offer = chose({ among: 'plan-item', object: 'one', offered: ['one', 'two', 'three', 'gone'] })
     expect(after([offer], { mastery: [], records: { plan } })!.values.realistic).toBeCloseTo(0.125)
+    const twice = { ...plan, items: [...plan.items, item('four', { course: 'welding' })] }
+    const wider = { ...offer, offered: [...offer.offered, 'four'] }
+    expect(after([wider], { mastery: [], records: { plan: twice } })!.values.realistic).toBeCloseTo(0.125)
   })
 })
 
@@ -99,6 +102,20 @@ describe('time spent', () => {
     expect(stayed.values.realistic).toBeGreaterThan(once * 1.5)
     expect(stayed.choices).toBe(1)
     expect(after([chose(), spent(700), spent(3000)])!.values).toEqual(after([chose(), spent(700)])!.values)
+  })
+
+  it('stops counting at the next choice, also one that says nothing', () => {
+    const same = chose({ object: 'painting', offered: ['painting', 'carving'] })
+    const unknown = chose({ object: 'unknown', offered: ['unknown', 'biology'] })
+    for (const next of [same, unknown])
+      expect(after([chose(), next, spent(700)])!.values.realistic).toBe(once)
+    const space = chose({ among: 'space', object: 'own', offered: ['own', 'classroom'] })
+    expect(after([chose(), space, spent(700)])!.values.realistic).toBeGreaterThan(once)
+  })
+
+  it('gives the same result in one batch', () => {
+    const events = [chose(), spent(700), chose({ object: 'biology', time: noon(2) })]
+    expect(learn(empty, events).records!.interests).toEqual(after(events))
   })
 
   it('does not count elsewhere, or in a course the learner did not choose', () => {
@@ -116,7 +133,7 @@ describe('the inventory', () => {
     const record = answerInventory(undefined, inventory, rate((t) => (t === 'social' ? 5 : 2)), noon(0)) // prettier-ignore
     expect(record.values.social).toBeCloseTo((2 * 5) / 5.9)
     expect(record.values.artistic).toBeCloseTo(-5 / 5.9)
-    expect(record).toMatchObject({ answers: 30, choices: 0, inventoryAt: noon(0) })
+    expect(record).toMatchObject({ answersPerType: 5, choices: 0, inventoryAt: noon(0) })
   })
 
   it('outweighs earlier choices without erasing them', () => {
@@ -133,7 +150,11 @@ describe('the inventory', () => {
     const record = answerInventory(before, inventory, { [first!.id]: 5 }, noon(0))
     expect(record.values.realistic).toBeGreaterThan(before.values.realistic)
     expect(record.values.investigative).toBe(before.values.investigative)
-    expect(answerInventory(before, inventory, {}, noon(0))).toBe(before)
+    // One answer is no picture of six interests, but the learner is not asked again at once.
+    expect(interestsKnown(record)).toBe(false)
+    const skipped = answerInventory(before, inventory, {}, noon(0))
+    expect(skipped.values).toEqual(before.values)
+    expect(inventoryDue(skipped, noon(1))).toBe(false)
   })
 
   it('is due at first and again after 180 days', () => {
@@ -169,6 +190,12 @@ describe('the record', () => {
     expect(later.realistic).toBeCloseTo(record.values.realistic / 2)
     const again = after([chose(), chose({ time: noon(0) + 180 * DAY })])!
     expect(again.values.realistic).toBeLessThan(after([chose(), chose()])!.values.realistic)
+  })
+
+  it('does not fade twice when the clock is set back', () => {
+    const { updated, values } = after([chose({ time: noon(360) }), chose({ object: 'biology' })])!
+    expect(updated).toBe(noon(360))
+    expect(values.realistic).toBeGreaterThan(0.05)
   })
 
   it('ranks the types and says when it knows enough', () => {

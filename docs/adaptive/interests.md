@@ -26,23 +26,24 @@ The names in the second column are in `INTEREST_LABELS`. Do not show the first c
 Give `createLearn` a function that finds the profile of anything the app offers:
 
 ```ts
-const learn = createLearn(graph, (among, id) =>
-  among === 'course' ? (courses.get(id)?.interests ?? subjects.get(courses.get(id)?.subject)?.interests)
-  : among === 'subject' ? subjects.get(id)?.interests
-  : undefined)
+const learn = createLearn(graph, (among, id) => {
+  if (among === 'subject') return subjects.get(id)?.interests
+  const course = among === 'course' ? courses.get(id) : undefined
+  return course && (course.interests ?? subjects.get(course.subject)?.interests)
+})
 ```
 
 Then record a `chose` event whenever a learner picks freely, with every option that was on screen in `offered`. Plan items are looked up in the saved plan. Do not record a choice when only one thing could be opened, or when the app opened it.
 
 ## The inventory
 
-`INVENTORIES[gradeBand]` in `src/engine/inventory.ts` has the question, the answers and the statements in the order to show them. Everything can be skipped. When the learner finishes, save this as the `interests` record:
+`INVENTORIES[gradeBand]` in `src/engine/inventory.ts` has the question, the answers and the statements in the order to show them. Every statement and the whole inventory can be skipped. When the learner finishes or skips it, save this as the `interests` record:
 
 ```ts
 answerInventory(state.records.interests, INVENTORIES[band], ratings, Date.now())
 ```
 
-`inventoryDue(record, time)` says when to put it in the plan. The [learner journey](../design/flows.md#3-interests) offers it from grade 6. The versions for younger learners are there for families who want them earlier.
+`inventoryDue(record, time)` says when to put it in the plan. The [learner journey](../design/flows.md#3-interests) offers it from grade 6. The versions for younger learners are there for families who want them earlier. Statements for kindergarten to grade 2 need a picture and a recording for each `id` before they are used. Neither exists yet.
 
 ### Wording
 
