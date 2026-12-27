@@ -129,10 +129,7 @@ export class SceneHost {
     this.#aside.hidden = decoration
     const loading = setTimeout(() => (this.#status.textContent = 'Getting the room ready…'), 300)
     try {
-      const [{ view, guide }] = await Promise.all([
-        (this.#engine ??= this.#start()),
-        decoration || this.#findVoice(),
-      ])
+      const { view, guide } = await (this.#engine ??= this.#start())
       if (turn !== this.#turn) return
       view.resume()
       // The next activity may be in the same room, and finds it as it was.
@@ -211,8 +208,10 @@ export class SceneHost {
     if (speaker) this.#narrator ??= new Narrator(speaker)
   }
 
-  readonly #listen = (words: () => string) =>
-    this.#narrator?.button(() => ({ words: words() }), undefined, 'Read this label aloud')
+  readonly #listen = async (words: () => string) => {
+    await this.#findVoice()
+    return this.#narrator?.button(() => ({ words: words() }), undefined, 'Read this label aloud')
+  }
 
   async #start() {
     try {

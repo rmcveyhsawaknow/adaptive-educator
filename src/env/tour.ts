@@ -3,7 +3,7 @@ import { speakable } from '../app/text/speakable'
 import type { Course, Exhibit } from '../schema/content'
 import { el, type Child } from '../ui'
 import type { World } from './interaction/world'
-import type { Listen } from './registry'
+import type { Listen, Voice } from './registry'
 import './tour.css'
 
 /** One place on a tour, with its words. */
@@ -84,13 +84,18 @@ export function mountTour(
   const position = el('p', { class: 'tour-position' })
   const previous = el('button', { type: 'button' }, 'Previous')
   const next = el('button', { type: 'button' })
-  const voice = listen?.(() => `${open?.title ?? name}. ${speakable(open?.say ?? summary)}`)
-  const section = el(
-    'section',
-    { class: 'tour-words', 'aria-label': label },
-    el('div', { class: 'tour-steps' }, previous, next, position, voice?.element),
-    title,
-    words,
+  const steps = el('div', { class: 'tour-steps' }, previous, next, position)
+  const section = el('section', { class: 'tour-words', 'aria-label': label }, steps, title, words)
+
+  let voice: Voice | undefined
+  let isGone = false
+  listen?.(() => `${open?.title ?? name}. ${speakable(open?.say ?? summary)}`).then(
+    (found) => {
+      if (isGone) return found?.release()
+      voice = found
+      if (found) steps.append(found.element)
+    },
+    () => {}, // the label is still there to read
   )
 
   const render = () => {
@@ -156,6 +161,7 @@ export function mountTour(
   root.append(section)
   return () => {
     unsubscribe()
+    isGone = true
     voice?.stop()
     voice?.release()
     section.remove()

@@ -30,13 +30,16 @@ export interface RoomRequest {
   journey?: Journey
   /** Turns the `src` of a picture in the wing or the journey into an address. */
   media?: (src: string) => string
-  /** Makes a button that reads words aloud, when the device has a voice. */
+  /** Makes a button that reads words aloud, when the device has a voice. The room never waits for it. */
   listen?: Listen
 }
 
-export type Listen = (
-  words: () => string,
-) => { element: HTMLElement; stop(): void; release(): void } | undefined
+export interface Voice {
+  element: HTMLElement
+  stop(): void
+  release(): void
+}
+export type Listen = (words: () => string) => Promise<Voice | undefined>
 
 export interface Place extends RoomRequest {
   environment: EnvironmentId
