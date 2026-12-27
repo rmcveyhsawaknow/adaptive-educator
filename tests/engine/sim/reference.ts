@@ -1,5 +1,5 @@
 import type { LearningEvent } from '../../../src/engine/events'
-import { MASTERY, Mastery, type MasteryState } from '../../../src/engine/mastery'
+import { Mastery, type MasteryState } from '../../../src/engine/mastery'
 import {
   answerInventory,
   INTERESTS,
@@ -15,9 +15,13 @@ import {
   PLACEMENT_DELIVERY,
   type PlacementItem,
 } from '../../../src/engine/placement'
+import { Planner } from '../../../src/engine/plan'
 import type {
   EngineState,
   InterestRecord,
+  PlanItem,
+  PlanRecord,
+  Track,
   MasteryRecord,
   PlacementRecord,
   PlacementResult,
@@ -25,6 +29,7 @@ import type {
 import type { SkillGraph } from '../../../src/engine/skill-graph'
 import { rankStrengths, STRENGTHS } from '../../../src/engine/strengths'
 import {
+  buildCatalog,
   buildGraph,
   DIMENSIONS,
   GRADE_LEVEL,
@@ -57,8 +62,6 @@ export interface Options {
   ignoreReading?: boolean
 }
 
-export type Track = 'baseline' | 'stretch' | 'exploration'
-
 export interface Strength {
   dimension: number
   score: number
@@ -75,19 +78,20 @@ export class ReferenceEngine {
   readonly mastery: Mastery
   private graph: SkillGraph
   private ids: string[]
-  private placed: PlacementRecord = { running: {}, results: {} }
+  private placed: PlacementRecord | undefined
   private interests: InterestRecord | undefined
-  private credit: Record<Track, number> = { baseline: 0, stretch: 0, exploration: 0 }
-  private bySubject: Skill[][]
+  private planner: Planner
+  private plan: PlanRecord | undefined
+  private finished: Record<string, number> | undefined
 
   constructor(skills: Skill[], grade: number, options: Options = {}, params: Params = PARAMS) {
     this.skills = skills
     this.grade = grade
     this.options = options
     this.params = params
-    this.bySubject = SUBJECTS.map((_, s) => skills.filter((k) => k.subject === s))
     this.ids = skills.map(nodeId)
     this.graph = buildGraph(skills)
+    this.planner = new Planner(this.graph, buildCatalog(skills))
     this.mastery = new Mastery(this.graph, { mastery: [], records: { start: { grade } } })
   }
 
@@ -139,7 +143,7 @@ export class ReferenceEngine {
   }
 
   placement(subject: number): PlacementResult | undefined {
-    return this.placed.results[`s${subject}`]
+    return this.placed?.results[`s${subject}`]
   }
 
   // Mastery
@@ -177,10 +181,6 @@ export class ReferenceEngine {
 
   alreadyKnown(skill: number): boolean {
     return this.estimate(skill).attempts === 0 && this.mastery.alreadyKnown(this.ids[skill])
-  }
-
-  private secure(skill: number, day: number): boolean {
-    return this.mastery.isSecure(this.ids[skill], timeOf(day))
   }
 
   // Strengths
@@ -240,86 +240,30 @@ export class ReferenceEngine {
 
   // Planning
 
+  private get saved(): EngineState {
+    const { plan, finished, interests } = this
+    return { mastery: [], records: { start: { grade: this.grade }, plan, finished, interests } }
+  }
+
   required(): Skill[] {
     return this.skills.filter((s) => s.baseline && s.grade <= this.grade)
   }
 
   /** Share of the required skills that are secure. */
   coverage(day: number): number {
-    const required = this.required()
-    return required.filter((s) => this.secure(s.id, day)).length / required.length
+    return this.planner.secured(this.saved, timeOf(day), this.mastery)
   }
 
-  shares(day: number): Record<Track, number> {
-    const covered = this.coverage(day)
-    if (covered < 0.5) return { baseline: 0.7, stretch: 0.18, exploration: 0.12 }
-    // 60/25/15 until 80 percent of the baseline is secure, then a steady move to 25/55/20.
-    const t = Math.max(0, Math.min(1, (covered - 0.8) / 0.2))
-    return { baseline: 0.6 - 0.35 * t, stretch: 0.25 + 0.3 * t, exploration: 0.15 + 0.05 * t }
+  /** Today's activities. */
+  planDay(day: number): readonly PlanItem[] {
+    this.plan = this.planner.plan(this.saved, timeOf(day), { days: 1 }, this.mastery)
+    return this.plan.items
   }
 
-  /**
-   * Every activity credits each track with its share, and the track with the most credit is served.
-   * Credit depends on today's shares, so past baseline work is never held against the baseline.
-   */
-  nextTrack(day: number): Track {
-    const shares = this.shares(day)
-    const tracks: Track[] = ['baseline', 'stretch', 'exploration']
-    for (const t of tracks) this.credit[t] += shares[t]
-    const next = tracks.reduce((a, b) => (this.credit[b] > this.credit[a] ? b : a))
-    this.credit[next]--
-    return next
-  }
-
-  private confidence(skill: number, day: number): number {
-    return this.mastery.confidence(this.ids[skill], MASTERY.proficient, timeOf(day))
-  }
-
-  baselineSkill(day: number): Skill | undefined {
-    const required = this.required()
-    const wanted = new Map(required.map((s) => [this.ids[s.id], s]))
-    const due = this.mastery.dueForReview(timeOf(day)).find((s) => wanted.has(s.id))
-    if (due) return wanted.get(due.id)
-    const open = required.filter(
-      (s) => !this.secure(s.id, day) && s.prerequisites.every((p) => this.secure(p, day)),
-    )
-    // Lowest grade first. Within a grade, the skill closest to done.
-    return open.sort(
-      (a, b) => a.grade - b.grade || this.confidence(b.id, day) - this.confidence(a.id, day),
-    )[0]
-  }
-
-  stretchSkill(day: number): Skill {
-    const strong = this.strengths()
-    const top = strong.slice(0, 2)
-    const value = (s: Skill) => top.reduce((sum, t) => sum + s.weights[t.dimension] * (1 + t.score), 0)
-    const reachable = this.skills.filter(
-      (s) =>
-        !this.secure(s.id, day) &&
-        s.grade > this.grade - (s.baseline ? 0 : 3) &&
-        s.level < this.estimate(s.id).ability + 0.5,
-    )
-    const pool = reachable.length
-      ? reachable
-      : this.skills.filter((s) => Math.abs(s.level - this.estimate(s.id).ability) < 1)
-    return pool.reduce((a, b) => (value(b) > value(a) + 1e-9 ? b : a), pool[0] ?? this.skills[0])
-  }
-
-  /** Three subjects, led by those the app knows least about. Trades are always on offer. */
-  explorationOffer(): number[] {
-    const known = SUBJECTS.map((_, s) =>
-      this.bySubject[s].reduce((sum, k) => sum + this.estimate(k.id).information, 0),
-    )
-    const order = SUBJECTS.map((_, s) => s).sort((a, b) => known[a] - known[b])
-    const offer = [4, ...order.filter((s) => s !== 4)]
-    return offer.slice(0, 3)
-  }
-
-  explorationSkill(subject: number, day: number): Skill {
-    const open = this.bySubject[subject].filter((s) => !this.secure(s.id, day))
-    const pool = open.length ? open : this.bySubject[subject]
-    const gap = (s: Skill) => Math.abs(this.estimate(s.id).ability - s.level - 1)
-    return pool.reduce((a, b) => (gap(b) < gap(a) ? b : a))
+  finish({ course, activity }: { course?: string; activity: string }, day: number) {
+    const { plan, finished } = this.planner.finish(this.saved, course, activity, timeOf(day), this.mastery)
+    this.plan = plan
+    this.finished = finished
   }
 
   /** Difficulty that gives the wanted chance of success. After two misses in a row the next item is easier. */

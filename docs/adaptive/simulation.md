@@ -26,12 +26,12 @@ Every run uses fixed seeds, so a result changes only when the code or the thresh
 
 ## Replacing the reference engine
 
-`reference.ts` stands in for the engine until #25 to #27 are built. Each of those issues replaces its part with a call to the module in `src/engine` and keeps the thresholds passing. When the last part is replaced, the file is deleted.
+`reference.ts` stands in for the engine until #26 and #27 are built. Each of those issues replaces its part with a call to the module in `src/engine` and keeps the thresholds passing. When the last part is replaced, the file is deleted.
 
 | Part | Runs on |
 | --- | --- |
-| Skill graph, placement, mastery and review, strengths, interests | `src/engine/skill-graph.ts`, `placement.ts`, `mastery.ts`, `strengths.ts`, `interests.ts` |
-| Plan, in-session adaptation, pathways | `reference.ts` |
+| Skill graph, placement, mastery and review, strengths, interests, plan | `src/engine/skill-graph.ts`, `placement.ts`, `mastery.ts`, `strengths.ts`, `interests.ts`, `plan.ts` |
+| In-session adaptation, pathways | `reference.ts` |
 
 ## Comparing an alternative
 

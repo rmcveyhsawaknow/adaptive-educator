@@ -3,7 +3,9 @@ import { observeBehavior } from './behavior.ts'
 import { weekOf } from './events.ts'
 import { Mastery } from './mastery.ts'
 import { observePlacement } from './placement.ts'
-import { noInterests, observeInterest, type ProfileOf } from './interests.ts'
+import { profilesOf, type Catalog } from './catalog.ts'
+import { noInterests, observeInterest } from './interests.ts'
+import { Planner, type PlanOptions } from './plan.ts'
 import type { EngineChanges, EngineState, Learn, StrengthHistory } from './records.ts'
 import type { SkillGraph } from './skill-graph.ts'
 import { rankStrengths } from './strengths.ts'
@@ -12,15 +14,19 @@ import { rankStrengths } from './strengths.ts'
 const HISTORY_WEEKS = 260
 
 /**
- * @param profileOf Interest profiles of what the app offers, from content. Without it, choices are not counted.
+ * @param catalog What the app offers, from the published content. Without it, choices are not counted and no plan
+ * is made.
  */
-export const createLearn =
-  (graph: SkillGraph, profileOf: ProfileOf = () => undefined): Learn =>
-  (state, events) => {
+export function createLearn(graph: SkillGraph, catalog?: Catalog): Learn {
+  const profileOf = catalog ? profilesOf(catalog) : () => undefined
+  const planner = catalog && new Planner(graph, catalog)
+  return (state, events) => {
     const mastery = new Mastery(graph, state)
     let behavior = state.records.behavior ?? {}
     let placement = state.records.placement
     let interests = state.records.interests
+    let { plan, finished } = state.records
+    let sessionEnded = false
     for (const event of events) {
       interests = observeInterest(interests, event, state.records, profileOf)
       behavior = observeBehavior(behavior, event, mastery)
@@ -28,6 +34,18 @@ export const createLearn =
       // Placement answers move no estimate by themselves. Its result sets where every skill starts.
       if ((event.verb === 'answered' || event.verb === 'performed') && event.type !== 'placement')
         mastery.answer(event)
+      if (event.verb !== 'completed' && event.verb !== 'left') continue
+      sessionEnded = true
+      if (event.verb === 'completed' && planner) {
+        const now = { ...state, records: { ...state.records, plan, finished, placement } }
+        ;({ plan = plan, finished } = planner.finish(
+          now,
+          event.course,
+          event.activity,
+          event.time,
+          mastery,
+        ))
+      }
     }
     const changes: EngineChanges = { mastery: mastery.changes(), records: {} }
     if (behavior !== state.records.behavior && Object.keys(behavior).length)
@@ -36,8 +54,15 @@ export const createLearn =
     if (placement !== state.records.placement) changes.records!.placement = placement
     if (changes.mastery!.length)
       changes.records!.strengthHistory = snapshot(graph, mastery, state, weekOf(events.at(-1)!.time))
+    if (finished && finished !== state.records.finished) changes.records!.finished = finished
+    // Made again after every session. The first one comes with the first placement, or from makePlan.
+    if (planner && sessionEnded && (plan || placement?.results !== state.records.placement?.results)) {
+      const records = { ...state.records, ...changes.records, plan }
+      changes.records!.plan = planner.plan({ ...state, records }, events.at(-1)!.time, {}, mastery)
+    }
     return changes
   }
+}
 
 /** Keeps the eight scores of each week. The current week is replaced until it is over. */
 function snapshot(graph: SkillGraph, mastery: Mastery, state: EngineState, week: number): StrengthHistory {
@@ -48,6 +73,13 @@ function snapshot(graph: SkillGraph, mastery: Mastery, state: EngineState, week:
   const past = (state.records.strengthHistory ?? []).filter((entry) => entry.week !== week)
   return [...past, { week, scores }].sort((a, b) => a.week - b.week).slice(-HISTORY_WEEKS)
 }
+
+/**
+ * The changes to save for a new plan. Call it when the learner starts without a placement, opens the app on a new
+ * day, says how much time there is, or swaps an item.
+ */
+export const makePlan = (planner: Planner, state: EngineState, time: number, options?: PlanOptions) =>
+  ({ records: { plan: planner.plan(state, time, options) } }) satisfies EngineChanges
 
 /** Forgets what the learner likes. The next inventory or choice starts from nothing. */
 export const resetInterests = (time: number): EngineChanges => ({
