@@ -1,0 +1,117 @@
+/* The design tokens. Screens use these names and never write a color, size or duration of their own.
+   Set preferences with applyLook() in look.ts. Guide: docs/design/design-system.md. */
+:root {
+  /* Follows the device until a theme is chosen. Each color below lists its light value, then its dark one. */
+  color-scheme: light dark;
+
+  --ground: light-dark(#e9f0ed, #0f1f20);
+  --surface: light-dark(#ffffff, #182d2e);
+  --sunken: light-dark(#dde8e4, #0a1617);
+  --ink: light-dark(#16292b, #eef5f2);
+  --ink-soft: light-dark(#48595b, #b2c4c1);
+  /* Edges of things you can press or type in. */
+  --edge: light-dark(#6d807f, #7f9997);
+  /* Quiet lines that carry no meaning. */
+  --hairline: light-dark(#c4d1ce, #345051);
+
+  --primary: light-dark(#1f5559, #8fd3ca);
+  --primary-hover: light-dark(#163f42, #b3e3dc);
+  --on-primary: light-dark(#ffffff, #0b1c1c);
+  --focus: light-dark(#9c3a22, #ffb199);
+
+  /* Chosen: the option, tab or tool that is on. */
+  --chosen: light-dark(#fff1cf, #40340f);
+  --chosen-edge: light-dark(#8a5a00, #e9b949);
+
+  /* Notes. Color never carries the message alone: every note has an icon and words. */
+  --note: light-dark(#fff1cf, #40340f);
+  --note-edge: light-dark(#8a5a00, #e9b949);
+  --good: light-dark(#dff3e6, #12392a);
+  --good-edge: light-dark(#1a6e45, #6fd0a0);
+  --stop: light-dark(#fde4e1, #4a1815);
+  --stop-edge: light-dark(#b3202a, #ff9b91);
+
+  /* Kinds of plan item. */
+  --core: light-dark(#1f5559, #8fd3ca);
+  --stretch: light-dark(#6f3f5c, #e3b3cf);
+  --try: light-dark(#94401f, #ffb896);
+
+  --shade: rgb(10 22 23 / 60%);
+  --lift: 0 1px 2px rgb(10 22 23 / 12%), 0 6px 20px rgb(10 22 23 / 10%);
+
+  --font: Andika, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --text: 1rem;
+  --text-small: calc(var(--text) * 0.875);
+  --text-large: calc(var(--text) * 1.2);
+  --title: calc(var(--text) * 1.45);
+  --display: calc(var(--text) * 2);
+  --leading: 1.5;
+  /* The longest comfortable line. */
+  --measure: 34em;
+
+  /* Smallest height and width of anything that can be pressed. */
+  --target: 3rem;
+  --gap: 0.75rem;
+  --gap-small: calc(var(--gap) * 0.5);
+  --gap-large: calc(var(--gap) * 2);
+  --radius: 0.75rem;
+  --radius-small: 0.5rem;
+
+  --quick: 120ms;
+  --slow: 240ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Age bands change size and spacing, never color or level of work. Grades 6 and up use the defaults. */
+:root[data-band='k-2'] {
+  --text: 1.3125rem;
+  --target: 4rem;
+  --gap: 1rem;
+  --radius: 1.125rem;
+  --measure: 24em;
+}
+:root[data-band='3-5'] {
+  --text: 1.125rem;
+  --target: 3.5rem;
+  --gap: 0.875rem;
+  --radius: 0.9375rem;
+  --measure: 30em;
+}
+
+:root[data-contrast='more'] {
+  --ground: light-dark(#ffffff, #000000);
+  --surface: light-dark(#ffffff, #000000);
+  --sunken: light-dark(#ffffff, #000000);
+  --ink: light-dark(#000000, #ffffff);
+  --ink-soft: light-dark(#000000, #ffffff);
+  --edge: light-dark(#000000, #ffffff);
+  --hairline: light-dark(#000000, #ffffff);
+  --primary: light-dark(#00302f, #ffe45c);
+  --primary-hover: light-dark(#000000, #ffffff);
+  --on-primary: light-dark(#ffffff, #000000);
+  --focus: light-dark(#a80038, #5ce1ff);
+  --chosen: light-dark(#ffe98a, #3a3000);
+  --chosen-edge: light-dark(#000000, #ffe45c);
+  --note: light-dark(#ffffff, #000000);
+  --note-edge: light-dark(#6b3a00, #ffe45c);
+  --good: light-dark(#ffffff, #000000);
+  --good-edge: light-dark(#00502c, #7dffb8);
+  --stop: light-dark(#ffffff, #000000);
+  --stop-edge: light-dark(#8f0012, #ffaaa3);
+  --core: light-dark(#00302f, #a5f2e8);
+  --stretch: light-dark(#4d1238, #ffc4e6);
+  --try: light-dark(#662200, #ffc9ad);
+  --lift: none;
+}
+
+:root[data-motion='less'] {
+  --quick: 0ms;
+  --slow: 0ms;
+}
