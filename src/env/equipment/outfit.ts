@@ -184,7 +184,7 @@ function safetyRules(world: World, catalog: Catalog, gearStation: string) {
     const machines = source ? named(source) : []
     if (machines.length && !machines.some(isOn)) return `Switch on the ${machines[0].name} first.`
 
-    if (['use', 'connect', 'disconnect'].includes(action)) {
+    if (['use', 'connect', 'disconnect', 'set'].includes(action)) {
       // A cable on the practice board is as live as the board.
       const place = world.placeOf(target)
       for (const id of [target, to, place.at === 'on' ? place.id : undefined]) {

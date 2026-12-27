@@ -331,7 +331,7 @@ const responseSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('order'), order: idList }),
   z.strictObject({ type: z.literal('match'), pairs: z.record(id, id) }),
   z.strictObject({ type: z.literal('hotspot'), picked: idList }),
-  z.strictObject({ type: z.literal('task'), passed: idList }),
+  z.strictObject({ type: z.literal('task'), passed: idList, unsafe: z.optional(idList) }),
 ]) satisfies z.ZodMiniType<Response>
 const response = z.optional(responseSchema)
 

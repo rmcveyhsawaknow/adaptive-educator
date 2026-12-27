@@ -1,11 +1,11 @@
 // The screens of an assessment: start, questions, blanks, result and review (docs/design/flows.md, 10).
+import type { Item } from '../../schema/content.ts'
 import { button, el, loading, progress, type Child } from '../../ui'
 import type { Narrator } from '../narrator.ts'
 import { aloudOf, itemWords, type Aloud } from '../text/item-words.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
 import { speakable } from '../text/speakable.ts'
 import { createItemView, type ItemView, type ItemViewOptions } from './item-view.ts'
-import type { Item } from '../../schema/content.ts'
 import type { AssessmentResult, AssessmentSession, ItemResult } from './session.ts'
 
 export interface ResultScreen {
@@ -19,6 +19,8 @@ export interface ResultScreen {
 
 export interface AssessmentViewOptions extends Pick<ItemViewOptions, 'media' | 'renderTask'> {
   session: AssessmentSession
+  /** Called with each question, and with undefined when there is none on screen. */
+  onQuestion?: (question: { item: Item; title: string } | undefined) => void
   /** Called after every change, also when the assessment ends, so `session.snapshot()` can be saved. */
   onProgress?: () => void
   onFinish?: (result: AssessmentResult) => void
@@ -70,7 +72,7 @@ function defaultResult(result: AssessmentResult): ResultScreen {
 }
 
 export function createAssessmentView(options: AssessmentViewOptions): AssessmentView {
-  const { session, media, renderTask, onProgress, onFinish, onExit, narrator } = options
+  const { session, media, renderTask, onQuestion, onProgress, onFinish, onExit, narrator } = options
   const { assessment } = session
   const {
     aloud = aloudOf,
@@ -104,6 +106,7 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
     listen = undefined
     for (const view of drawn) view.destroy()
     drawn = []
+    onQuestion?.(undefined)
   }
   const actions = (...buttons: Child[]) => el('div', { class: 'assessment-actions' }, ...buttons)
 
@@ -198,8 +201,10 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
     }
     if (hasReader() && aloud(item) !== 'none') session.markReadAloud()
     const { delivery } = assessment
+    const title = `Question ${position + 1}${total === undefined ? '' : ` of ${total}`}`
+    onQuestion?.({ item, title })
     show(
-      `Question ${position + 1}${total === undefined ? '' : ` of ${total}`}`,
+      title,
       delivery.mode === 'adaptive' &&
         progress('How far you are', position / delivery.maxItems, {
           text: `${delivery.maxItems} questions at most`,

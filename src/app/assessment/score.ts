@@ -11,8 +11,8 @@ export type Response =
   | { type: 'order'; order: string[] }
   /** For the pair whose left side is the key, the pair whose right side was chosen. */
   | { type: 'match'; pairs: Record<string, string> }
-  /** Ids of the steps that passed their check. */
-  | { type: 'task'; passed: string[] }
+  /** Ids of the steps that passed their check, and of those that were dangerous and stay without points. */
+  | { type: 'task'; passed: string[]; unsafe?: string[] }
 
 /** Reads "0.75", "-2", "1,250", "3/4" and "1 1/2". Undefined when it is not a number. */
 export function parseNumber(text: string): number | undefined {

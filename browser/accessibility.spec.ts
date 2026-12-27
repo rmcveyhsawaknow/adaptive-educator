@@ -102,19 +102,19 @@ const SCREENS: Record<string, [string, ((page: Page) => Promise<void>)?]> = {
   ),
   'assessment start': [ASSESSMENT],
   ...Object.fromEntries(
-    Array.from({ length: 6 }, (_, i) => [`question ${i + 1}`, [ASSESSMENT, question(i + 1)]]),
+    Array.from({ length: 7 }, (_, i) => [`question ${i + 1}`, [ASSESSMENT, question(i + 1)]]),
   ),
   'questions left blank': [
     ASSESSMENT,
     async (page) => {
-      await question(6)(page)
+      await question(7)(page)
       await press(page, 'Finish')
     },
   ],
   'assessment result': [
     ASSESSMENT,
     async (page) => {
-      await question(6)(page)
+      await question(7)(page)
       await press(page, 'Finish')
       await press(page, 'Hand in anyway')
     },

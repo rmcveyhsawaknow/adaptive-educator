@@ -1,6 +1,8 @@
 import type { EnvironmentContext, EnvironmentLoader, EnvironmentScene } from '../core/stage'
 import { mountActionList } from './action-list'
 import { mountDescription } from './describe'
+import { Clipboard } from '../clipboard'
+import type { Board } from '../question-card'
 import type { Surface } from '../surface'
 import { InteractionView, type InteractionSetup } from './view'
 
@@ -21,6 +23,8 @@ export interface InteractionHost {
   overlay: HTMLElement
   /** Where the action list goes. Keep it visible: it is the keyboard and screen reader path. */
   panel: HTMLElement
+  /** What a board in the room shows. A room without one gets a clipboard. */
+  board?: Board
 }
 
 const DESCRIPTION_ID = 'env-scene-description'
@@ -34,6 +38,8 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
     let view: InteractionView | null = null
     let removeList = () => {}
     let removeDescription = () => {}
+    let clipboard: Clipboard | undefined
+    let leaveBoard = () => {}
 
     return {
       scene: environment.scene,
@@ -66,11 +72,19 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
         removeList = mountActionList(panel, environment.interaction.world, (subject) =>
           view?.lookToward(subject),
         )
+        leaveBoard =
+          host.board?.follow((card) => {
+            const { wall } = environment.surfaces ?? {}
+            if (wall) return wall.show(card)
+            clipboard ??= new Clipboard(environment.scene)
+            clipboard.show(card)
+          }) ?? leaveBoard
         environment.enter?.()
       },
       update(frame) {
         environment.update?.(frame)
         view?.update(frame)
+        clipboard?.update(environment.camera)
       },
       pause: () => environment.pause?.(),
       resume: () => environment.resume?.(),
@@ -85,6 +99,7 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
 
     function leave() {
       view?.dispose()
+      leaveBoard()
       removeList()
       removeDescription()
       canvas.removeAttribute('tabindex')
