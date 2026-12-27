@@ -1,0 +1,328 @@
+# Learner journey and wireframes
+
+How a learner gets from a first visit to a running plan, and what every screen shows on the way. It covers issue #8 and feeds the design system (#9), the app shell (#10), onboarding (#18) and the dashboard (#19).
+
+The wireframes fix layout, order and wording intent. They do not fix color, type or the look of the 3D rooms. Those come from #9 and #30.
+
+## The journey
+
+```mermaid
+flowchart TD
+  W[Welcome] --> P[Grade, nickname and avatar]
+  W -->|progress file| T
+  P --> I[Interests]
+  I --> S[Learning space]
+  S --> C[Placement: one subject]
+  C --> T[Today: the plan]
+  C -->|skip| T
+  T --> K[Course]
+  K --> L[Lesson]
+  L --> B[Lab]
+  B --> A[Assessment]
+  A --> T
+  T -->|short checks, first week| C
+  A -.every answer.-> G[Strengths]
+  G --> H[Pathway]
+  H -->|taster or follow| T
+```
+
+Setup has five steps: grade, nickname, goals, interests and space. Learners up to grade 5 skip goals, so they have four. It should take under three minutes on a phone. That is a target to test with people, not a measurement.
+
+## Rules for every screen
+
+1. **The look follows the age band. The difficulty follows the evidence.** An adult who reads at a second-grade level gets adult wording, adult pictures and second-grade skills.
+2. **One main button per screen**, at the bottom, within reach of a thumb.
+3. **Nothing is locked.** The app advises and the learner decides.
+4. **Say why.** Every plan item, strength and pathway carries a reason.
+5. **Text first, scene second.** Every screen can be used before 3D loads and when it never does.
+6. **Anything can be read aloud** in every band. K-2 starts with narration on.
+7. **No pressure.** No timers, streaks, points, leaderboards or red crosses.
+8. **Plain words for errors.** Say what happened, whether progress is safe, and what to press.
+
+## Age bands
+
+| | K-2 | 3-5 | 6-8 | 9-12 | Adult |
+| --- | --- | --- | --- | --- | --- |
+| Narration at start | On | Offered on every screen | Off, one tap | Off, one tap | Off, one tap |
+| Smallest target | 64 px | 56 px | 48 px | 48 px | 48 px |
+| Body text | 21 px | 18 px | 16 px | 16 px | 16 px |
+| Text per screen | One short sentence | Two or three short sentences | A short paragraph | A paragraph and a worked example | A paragraph, starting from a real task |
+| Typing | Never needed | Optional | Yes | Yes | Yes |
+| Main tabs | Today, Try, Me | Today, Courses, Strengths, Try-outs | Today, Courses, Strengths, Paths | Same as 6-8 | Same as 6-8 |
+| Strengths | Things done | Three areas, no numbers | Ranked with confidence | Ranked, with evidence | Ranked, next to baseline |
+| Pathways | Try-outs | Try-outs | Suggestions | Suggestions and next steps | Compare paths |
+
+The learner can change the band under Look and wording in Settings without changing the level of the work.
+
+## Choosing a learning space
+
+- Setup shows both spaces as pictures of equal size, with neither picked in advance.
+- The shared classroom always says that classmates are computer characters and that no one can see the learner. Children should never think they are with real people, or being watched.
+- If the learner skips the question, private study is used because it has the least going on.
+- The Space button in a lesson changes rooms without losing the learner's place. The same sheet has fewer classmates and flat view.
+- The choice covers book work only. Trades, science, history and geography courses set their own place, as the environment registry (#32) describes.
+- Private study can be adjusted for light, time of day and sound (#35).
+
+## States
+
+- **Empty** explains what is missing and gives one useful next step.
+- **Loading** shows words and buttons first. Gray blocks stand only where content will appear. A loading scene never blocks reading.
+- **Error** says what happened and whether progress is safe, then offers a way on. Losing 3D moves the learner to flat view at the same step.
+
+## Screens
+
+Phone frames are 360 by 640, the smallest size to support. Open an image to see it at full size.
+
+### 1. Welcome
+
+Route: `home`. Says what the app is, that it is free and has no account, and gets out of the way. It has one design for everyone because the age band is not known yet. When the device already holds learners, the same route shows who is learning.
+
+- Start leads to the grade question.
+- A progress file is previewed before it is saved. If the same learner is already here, the default keeps both.
+
+![Welcome wireframes by age band](wireframes/01-welcome.png)
+
+![Welcome states: empty, loading, error and others](wireframes/01-welcome-states.png)
+
+### 2. Profile
+
+Route: `onboarding`. Grade comes first, because it decides how every later screen looks and reads. Then a nickname and avatar. Learners from grade 6 up can add goals.
+
+- The app stores the grade, never an age or a birth date.
+- Ready-made names come first, so a learner who cannot type can finish and fewer learners enter a real name.
+- Goals change the weights in the plan. They never hide a course.
+
+![Profile wireframes by age band](wireframes/02-profile.png)
+
+![Profile states: empty, loading, error and others](wireframes/02-profile-states.png)
+
+### 3. Interests
+
+Route: `onboarding`. A quick pick of things to do, not job titles. It takes under a minute. The full interest inventory (#24) takes up to five minutes, so it arrives later as a plan item for grades 6 and up.
+
+- K-2 picks up to three pictures. Older learners pick up to five activities.
+- Picking nothing is accepted and gives a wider mix of try-outs.
+
+![Interests wireframes by age band](wireframes/03-interests.png)
+
+![Interests states: empty, loading, error and others](wireframes/03-interests-states.png)
+
+### 4. Learning space
+
+Route: `onboarding`. The learner chooses a shared classroom or a private study space for book work. See [Choosing a learning space](#choosing-a-learning-space).
+
+- This choice does not affect labs, museums or historic places. The course decides those.
+
+![Learning space wireframes by age band](wireframes/04-space.png)
+
+![Learning space states: empty, loading, error and others](wireframes/04-space-states.png)
+
+### 5. Placement
+
+Route: `placement`. One subject is checked now and a plan follows straight away. The other subjects become short checks in the first week of the plan. Reasoning items for spatial, mechanical and procedural strength use pictures and narration, so reading level does not hold them down.
+
+- Every item offers a way to say it has not been learned yet, which gives cleaner evidence than a guess.
+- No timer, no running score, and no right or wrong marks during the check.
+- The result leads with what the learner can do and says how sure it is.
+
+![Placement wireframes by age band](wireframes/05-placement.png)
+
+![Placement states: empty, loading, error and others](wireframes/05-placement-states.png)
+
+### 6. Plan
+
+Route: `plan`. The home of a returning learner. It shows a small number of items, each with a reason, and one button that starts the next one.
+
+- Labels from grade 6 up: Core is the baseline, Stretch is harder work in a strength, Try is something new. Grades 3-5 see the reason without the label, and K-2 hears it from the listen button.
+- Finishing the plan is a real end. There are no streaks, points or lost progress.
+- When the plan changes by itself, it says so and offers to put it back. A baseline item that is put back returns later.
+
+![Plan wireframes by age band](wireframes/06-plan.png)
+
+![Plan states: empty, loading, error and others](wireframes/06-plan-states.png)
+
+### 7. Course
+
+Route: `course`. Every course has the same three parts in the same order: lessons, lab, assessment. The page names the place where the course happens. Without a course id, this route lists every course.
+
+- Nothing is locked. Opening something early shows what is missing and lets the learner go on.
+- A learner who already knows the material can take the assessment first.
+- Trades courses always show that practice here does not replace supervised hands-on training.
+
+![Course wireframes by age band](wireframes/07-course.png)
+
+![Course states: empty, loading, error and others](wireframes/07-course-states.png)
+
+### 8. Lesson
+
+Route: `lesson`. The scene is on top and the reading panel below it on a phone, side by side on a wide screen. Text never floats over the scene.
+
+- The panel works before the scene has loaded, and after it has failed.
+- Two misses bring a different way in: build it, hear it, or see a worked example.
+- Pause, Space and Flat view are always in the same place. K-2 shows only Pause, and the other two are inside it.
+
+![Lesson wireframes by age band](wireframes/08-lesson.png)
+
+![Lesson states: empty, loading, error and others](wireframes/08-lesson-states.png)
+
+### 9. Lab
+
+Route: `lab`. The scene gets the most room. One step is shown at a time, with a tool tray. Moves work in two taps, tool then target, so nothing needs dragging or fast reflexes.
+
+- Actions opens a list of every possible move. It is the keyboard, switch and screen reader route, and it drives the flat view.
+- An unsafe step pauses the scene, says what would happen in real life, and lets the learner fix it.
+- Time is shown and stored. It does not lower the score, because rushing is unsafe in a shop.
+
+![Lab wireframes by age band](wireframes/09-lab.png)
+
+![Lab states: empty, loading, error and others](wireframes/09-lab-states.png)
+
+### 10. Assessment
+
+Route: `assessment`. Set in the same place as the course, with movement and sound turned down. From grade 9 up, trades assessments include a practical task scored from what the learner does.
+
+- No timer. The learner can pause, go back and change answers.
+- A low result is called not there yet. It names the gap and offers the shortest way to close it.
+- Items that depend on pointing, such as hotspots, have a list version.
+
+![Assessment wireframes by age band](wireframes/10-assessment.png)
+
+![Assessment states: empty, loading, error and others](wireframes/10-assessment-states.png)
+
+### 11. Strengths
+
+Route: `strengths`. Ranks strengths and shows how sure the app is. The evidence is one tap away, and the learner can disagree.
+
+- No rank appears until there is enough evidence.
+- A wide band means unsure. A rank and its confidence are always shown together.
+- K-2 sees things they have done. Grades 3-5 see three areas they are growing in. Ranks and estimates for K-5 are in the grown-ups page.
+- Behavior, such as persistence or pace, is described and never ranked.
+
+![Strengths wireframes by age band](wireframes/11-strengths.png)
+
+![Strengths states: empty, loading, error and others](wireframes/11-strengths-states.png)
+
+### 12. Pathway
+
+Route: `pathway`. Recommendations toward a trade, a technical field or advanced study. They start in grade 6. Younger learners get try-outs with no matching.
+
+- The first suggestions always include all three kinds, so a trade sits next to advanced study.
+- Each path shows why it fits, what is still to build, a ten minute taster and real next steps.
+- Not for me takes effect at once and can be undone.
+
+![Pathway wireframes by age band](wireframes/12-pathway.png)
+
+![Pathway states: empty, loading, error and others](wireframes/12-pathway-states.png)
+
+### 13. Settings
+
+Route: `settings`. Comfort settings first, then data. It opens from the avatar on every main screen. For grown-ups is an ordinary link, because there is nothing behind it that the learner may not see.
+
+- My data lists everything stored, in plain words.
+- Erase offers to save a progress file first.
+
+![Settings wireframes by age band](wireframes/13-settings.png)
+
+![Settings states: empty, loading, error and others](wireframes/13-settings-states.png)
+
+### Wide screens
+
+From 900 px the panel moves beside the scene, in the same reading order. Main tabs move from the bottom to the top.
+
+![Lesson and lab on a wide screen](wireframes/14-wide.png)
+
+## Review against the privacy baseline
+
+Checked against the rules in [privacy.md](../privacy.md).
+
+| Rule | How the screens meet it |
+| --- | --- |
+| P1 No accounts | No sign-in anywhere. Setup asks for a grade, not an age or birth date |
+| P2 Data stays on the device | Welcome and My data both say so. My data saves a progress file and erases the learner. Welcome opens a file |
+| P3 No personal data fields | Setup stores a nickname, an avatar from a set, a grade and preferences. It suggests made-up names and says not to use a real one |
+| P4 Free text is never sent | The nickname, course search and typed answers are the only text fields. None is added to a link |
+| P5 Only this site is contacted | No screen needs another host. Narration needs care, see below |
+| P6 No contact between users | No messages, other users or leaderboards. The classroom says its classmates are computer characters |
+| P7 No device sensors | No screen asks for one. Answers are never spoken |
+| P8 Links out are deliberate | Only the real next steps on a pathway link out, and only when pressed |
+| P9 Feedback warns first | Feedback sits in Settings under Privacy and feedback. Its warning screen belongs to the feedback issue |
+| P10 No persuasion tricks | No streaks, points or countdowns. Finishing the plan offers Stop here first |
+| P11 Strengths are the learner's own | Each shows its evidence. My data has Reset my strengths. On a shared device the learner list warns that anyone can open a profile |
+| P12 The privacy page stays true | No change yet, because these are drawings. The issue that builds each screen updates `privacy.html` |
+
+Two points for the improvements team:
+
+- **Grade.** P3 names an age band. These screens store the grade, which is a little finer, because standards and starting levels are set by grade. If P3 should stay at band level, setup can store only the band and start at its middle grade.
+- **Narration.** Some browsers offer speech voices that run on a server, which would send lesson text off the device. The security policy may not stop that. Use only voices the browser marks as local, or bundled audio.
+
+## Decisions
+
+Each was made on the owner's standing instruction to proceed with the best choice. The first option is the one chosen. Any of them can be reopened on its issue.
+
+### 1. What placement covers on day one
+
+1. **One subject, then a plan. Other subjects are checked during the first week.** The learner reaches real learning in about 13 minutes. Until a subject is checked, its plan starts at the chosen grade.
+2. Every subject before the plan. The first plan is better, but it means 40 minutes or more of testing first, which is too long for young children.
+3. No check, start at grade level. It is the fastest, but it wastes time for anyone far from their grade, and the owner asked for an assessment first.
+
+### 2. How the app learns who it is talking to
+
+1. **Ask the grade, with an adult option.** Learners know the answer and it is not personal by itself.
+2. Ask for an age range. This suits home learners, but it maps less directly to standards.
+3. Ask for a birth date. It is precise, but it is personal data and the baseline rules it out.
+
+### 3. Whether look and difficulty move together
+
+1. **Separate them.** Adults rebuilding basics are not shown children's screens, and a strong ten-year-old gets hard work in a layout that still fits.
+2. One setting for both. It is simpler to build but talks down to adult learners.
+3. Change the look automatically as skill grows. It is hard to predict and confusing.
+
+### 4. How strengths and pathways appear to young children
+
+1. **Show K-5 what they have done and offer try-outs. Keep ranks in the grown-ups page. Start pathway suggestions in grade 6.** Evidence is thin at this age, and a rank can sound like a label.
+2. Show ranks to everyone. It is consistent, but a six-year-old may read a low rank as being bad at something.
+3. Hide strengths until grade 6. It is safe, but families lose something the project is meant to give them.
+
+### 5. The starting learning space
+
+1. **Ask, with neither picked. Use private study if skipped.** It respects the choice the owner asked for and falls back to the calmer room.
+2. Start in the classroom. It is livelier, but heavier to load and more distracting.
+3. Work it out from behavior. There is nothing to go on at the first visit.
+
+### 6. Main navigation
+
+1. **A bottom bar of four tabs, three for K-2.** It is always visible and easy to reach on a phone.
+2. A menu button. It leaves more room but hides the strengths and pathways that make this app different.
+3. A 3D hallway of doors. It is appealing, but slow, and hard to use by keyboard or in flat view. It could be added later as an extra.
+
+### 7. Protecting the grown-ups page
+
+1. **No gate.** It holds the learner's own progress, and there is no payment, contact or outside account to protect.
+2. A simple puzzle. Children solve these, and it gets in the way of some adults.
+3. A PIN. With no account, a forgotten PIN cannot be reset without erasing progress.
+
+### 8. Time in lab scores
+
+1. **Record and show time without scoring it.** Speed is a poor goal for a beginner around real hazards.
+2. Score time as one of four parts, as the lab framework issue first proposed. It rewards rushing.
+3. Do not record time. It loses the pace signal that the engine uses.
+
+## Notes for other teams
+
+- **Platform (#10):** `course` without an id is the course list. The current tab and learner must survive a refresh. Setup is one route with steps.
+- **Platform (#11):** the profile needs grade, look band, goals, starting interests, space and comfort settings, beside the nickname and avatar.
+- **Adaptive (#21, #25):** a plan must be possible with only one subject placed, and unplaced subjects need a check item in the plan. Each item needs a short reason in plain words. The learner can undo a plan change.
+- **Adaptive (#23, #27):** return a confidence with every estimate and a clear "not enough evidence" answer. The first pathway list includes a trade, a technical field and advanced study.
+- **Environments (#33, #40, #41):** tool then target must work without dragging. The action list is always available. Keep time out of the lab score.
+- **Content:** lab steps need a one-line instruction that can be read aloud, and a real-life consequence for each hazard.
+
+## Changing the wireframes
+
+The images are drawn from `wireframes/src/`. Edit `screens.js`, then run this with Playwright available:
+
+```sh
+node docs/design/wireframes/src/render.mjs            # all sheets
+node docs/design/wireframes/src/render.mjs 06-plan    # one sheet
+```
+
+It fails if any frame's content is cut off. The committed images were reduced to 64 colors to keep the repository small.

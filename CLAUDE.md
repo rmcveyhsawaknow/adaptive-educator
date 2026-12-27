@@ -9,6 +9,8 @@ npm ci
 npm run dev      # local server
 npm run check    # type check
 npm test         # unit tests (Vitest, tests/**/*.test.ts)
+npm run content:check   # validate content/ (docs/content/schema.md)
+npm run content:schema  # rewrite the JSON Schema files after a schema change
 npm run e2e      # browser tests (Playwright, browser/*.spec.ts), see docs/quality/browser-tests.md
 npm run build    # type check and production build into dist/
 npm run check:hosts  # after a build: no new outbound hosts
@@ -20,6 +22,8 @@ npm run format   # Prettier
 - `src/engine/` adaptive logic. Pure TypeScript. No three.js, no DOM, runs in Node for tests.
 - `src/env/` three.js environments, interaction and labs. Loaded on demand.
 - `src/app/` shell, routing, storage and players. `src/ui/` tokens and components.
+- `src/schema/` content schema and validator. Import types only, so Zod stays out of the bundle.
+- `scripts/` Node scripts behind the npm commands.
 - `content/` course data validated against the schema. No code.
 - `tests/` unit tests. `browser/` browser tests.
 - `docs/` plan, decisions and guides.

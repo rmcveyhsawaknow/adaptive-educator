@@ -8,6 +8,7 @@ Closes #
 
 - [ ] `npm run check`
 - [ ] `npm test`
+- [ ] `npm run content:check`
 - [ ] `npm run build`
 - [ ] `npm run e2e`
 - [ ] `npm run check:hosts`
