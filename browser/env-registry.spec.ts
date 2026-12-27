@@ -1,0 +1,88 @@
+import type {} from './fixtures/registry'
+import { expect, openFixture, test } from './helpers'
+
+test.beforeEach(async ({ page }) => {
+  await openFixture(page, 'registry.html')
+  await page.waitForFunction(() => window.registry)
+})
+
+test('takes the learner to the room that fits each course', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const { guide, preference, visits, stage } = window.registry
+    const book = { course: { environment: { kind: 'book' as const } } }
+    await guide.enter(book)
+    await guide.enter(book) // the next lesson of the same course stays in the room
+    preference.space = 'shared'
+    const beforeNext = visits.length
+    await guide.enter(book)
+    await guide.enter({ course: { environment: { kind: 'trade', bay: 'welding-booth' } } })
+    await guide.enter({ course: { environment: { kind: 'history' } } }) // no museum in this test
+    stage.step(16)
+    return { beforeNext, visits, triangles: stage.stats.triangles }
+  })
+  expect(result.beforeNext).toBe(1)
+  expect(result.visits.map(({ room }) => room)).toEqual([
+    'study-nook',
+    'classroom',
+    'workshop',
+    'study-nook',
+  ])
+  expect(result.visits[2].request.bay).toBe('welding-booth')
+  expect(result.triangles).toBeGreaterThan(100)
+})
+
+test('prepares the next room without leaving this one', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const { guide, visits, downloads } = window.registry
+    await guide.enter({ course: { environment: { kind: 'book' } } })
+    guide.prepare({ course: { environment: { kind: 'trade' } } })
+    return { visits: visits.length, downloads }
+  })
+  expect(result).toEqual({ visits: 1, downloads: ['study-nook', 'workshop'] })
+})
+
+test('going back before the next room has loaded leaves this one untouched', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const { guide, visits } = window.registry
+    const book = { course: { environment: { kind: 'book' as const } } }
+    await guide.enter(book)
+    const away = guide.enter({ course: { environment: { kind: 'trade' } } })
+    const back = guide.enter(book)
+    return { entered: [await away, await back], visits: visits.map(({ room }) => room) }
+  })
+  expect(result.entered).toEqual([false, true])
+  expect(result.visits[0]).toBe('study-nook')
+  expect(result.visits.filter((room) => room === 'study-nook')).toHaveLength(1) // not built again
+})
+
+test('a room that fails to load can be tried again, and this one stays meanwhile', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const { guide, visits, offline, stage } = window.registry
+    const [book, trade] = (['book', 'trade'] as const).map((kind) => ({
+      course: { environment: { kind } },
+    }))
+    await guide.enter(book)
+    offline.add('workshop')
+    guide.prepare(trade) // fails without an unhandled rejection, which the page guard would report
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    offline.add('workshop')
+    const error = await guide.enter(trade).catch((reason: Error) => reason.message)
+    const stayed = { occupied: stage.occupied, entered: await guide.enter(book), visits: visits.length }
+    const retried = await guide.enter(trade)
+    return { error, stayed, retried, last: visits.at(-1)!.room }
+  })
+  expect(result).toEqual({
+    error: 'offline',
+    stayed: { occupied: true, entered: true, visits: 1 },
+    retried: true,
+    last: 'workshop',
+  })
+})
+
+test('a world can be made without downloading three.js', async ({ page }) => {
+  const requests: string[] = []
+  page.on('request', (request) => requests.push(request.url()))
+  await openFixture(page, 'world-only.html')
+  await expect(page.locator('body')).toHaveAttribute('data-station', 'desk')
+  expect(requests.filter((url) => /three/.test(url))).toEqual([])
+})
