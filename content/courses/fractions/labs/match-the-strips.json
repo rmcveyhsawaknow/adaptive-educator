@@ -26,18 +26,27 @@
     {
       "id": "one-half",
       "name": "One-half strip",
-      "equipment": "fraction-strip"
+      "equipment": "fraction-strip",
+      "values": {
+        "share": 0.5
+      }
     },
     {
       "id": "two-thirds",
       "name": "Two-thirds strip",
-      "equipment": "fraction-strip"
+      "equipment": "fraction-strip",
+      "values": {
+        "share": 0.6666666667
+      }
     },
     {
       "id": "twelfths",
       "name": "One-twelfth strips",
       "equipment": "fraction-strip",
-      "quantity": 18
+      "quantity": 18,
+      "values": {
+        "share": 0.0833333333
+      }
     }
   ],
   "stages": [
@@ -114,22 +123,11 @@
       "ordered": true,
       "steps": [
         {
-          "id": "line-up",
-          "instruction": "Place the one-half strip next to the two-thirds strip. Line up the left ends.",
-          "action": "place",
-          "target": "one-half",
-          "to": "two-thirds",
-          "check": {
-            "type": "done"
-          },
-          "hint": "Both strips start at the same line."
-        },
-        {
           "id": "measure-gap",
-          "instruction": "Use one twelfth to measure how far one strip sticks out past the other. Count in twelfths.",
+          "instruction": "Hold the one-half strip against the two-thirds strip. How many twelfths longer is the two-thirds strip?",
           "action": "measure",
           "target": "two-thirds",
-          "with": "twelfths",
+          "with": "one-half",
           "check": {
             "type": "range",
             "property": "twelfths-longer",
@@ -138,7 +136,7 @@
             "unit": "twelfths"
           },
           "hint": "Count the twelfths on each strip. How many more does one have?",
-          "feedback": "Check that the left ends are in line. Then count only the part that sticks out."
+          "feedback": "Compare it with the one-half strip. Then count only the part that sticks out."
         }
       ]
     }

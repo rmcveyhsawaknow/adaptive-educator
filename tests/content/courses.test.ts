@@ -4,9 +4,9 @@ import { AssessmentSession } from '../../src/app/assessment/session'
 import { parseNumber, scoreItem, type Response } from '../../src/app/assessment/score'
 import { LessonSession } from '../../src/app/lesson/session'
 import type { World } from '../../src/env/interaction/world'
-import { createWorld as scienceLab } from '../../src/env/rooms/science-lab.world'
-import { createWorld as workshop } from '../../src/env/rooms/workshop.world'
-import type { Item, Lab, ProcedureStep } from '../../src/schema/content'
+import { ProcedureSession } from '../../src/env/procedure/session'
+import { placeFor, roomFor } from '../../src/env/registry'
+import type { Course, Item, Lab, ProcedureStep } from '../../src/schema/content'
 import { validateContent, type CourseContent } from '../../src/schema/validate'
 
 const { library } = validateContent(readContentFolder('content'))
@@ -40,9 +40,6 @@ function rightAnswer(item: Item): Response {
   }
 }
 
-/** Rooms that a lab can be played in without the lab framework. */
-const ROOMS = { science: scienceLab, trade: workshop }
-
 /**
  * Readings that a course asks for and its room does not give yet. The steps are still done. When a room learns to
  * give one, this list has to be changed, and the reading is checked from then on.
@@ -52,61 +49,88 @@ const NOT_SIMULATED: Record<string, string[]> = {
 }
 
 /** Does one step the way a learner would, by the actions on offer. Returns why it could not be done. */
-function doStep(world: World, step: ProcedureStep, missing: Set<string>): string | undefined {
+function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pieces: string[]) {
   const { action, target, with: tool, to, check } = step
-  const wanted = check.type === 'equals' ? check.value : undefined
   world.pointAt(to ?? target)
-  const carried = tool ?? (action === 'connect' || action === 'place' ? target : undefined)
-  const outcomes = []
-  if (carried !== undefined && world.held !== carried) outcomes.push(world.perform(`pick-up:${carried}`))
-  for (let tries = 0; tries < 100; tries++) {
-    if (action === 'set' && check.type === 'equals' && world.value(target, check.property) === wanted) break
-    const offered = world.actions.filter(
-      ({ deed }) =>
-        deed.action === action && deed.target === target && deed.with === tool && deed.to === to,
-    )
-    const next =
-      action !== 'set' || typeof wanted !== 'number'
-        ? offered.find(({ deed }) => action !== 'set' || deed.value === wanted)
-        : offered.find(({ id }) =>
-            id.startsWith(
-              (world.value(target, check.type === 'equals' ? check.property : '') as number) < wanted
-                ? 'raise'
-                : 'lower',
-            ),
-          )
-    if (!next) return `nobody can ${action} ${target} now`
-    outcomes.push(world.perform(next.id))
-    if (action !== 'set') break
-  }
-  const refused = outcomes.find(({ done }) => !done)
-  if (refused) return refused.message
-  if (check.type === 'done') return
-  const value = world.value(target, check.property)
-  if (value === undefined) {
-    missing.add(check.property)
+  if (action === 'set') {
+    const value = check.type === 'range' ? (check.min + check.max) / 2 : 'value' in check ? check.value : ''
+    if (typeof value === 'number' && 'property' in check) world.set(target, check.property, value)
+    else {
+      const next = world
+        .actionsFor(target)
+        .find(({ deed }) => deed.action === 'set' && deed.value === value)
+      if (next) world.perform(next.id)
+    }
+    if (session.step?.id === step.id) session.check()
     return
   }
-  const right =
-    check.type === 'equals'
-      ? value === check.value
-      : typeof value === 'number' && value >= check.min && value <= check.max
-  return right ? undefined : `${check.property} of ${target} is ${value}`
+  // Covering something can take many pieces of one material.
+  for (const piece of pieces) {
+    if (session.isDone(step.id)) return
+    const carried = tool ?? (action === 'connect' || action === 'place' ? piece : undefined)
+    if (carried && world.held !== carried) {
+      if (world.held) world.perform(`put-back:${world.held}`)
+      world.perform(`pick-up:${carried}`)
+    }
+    const thing = to ?? target
+    world.pointAt(thing)
+    const next = world
+      .actionsFor(thing)
+      .find(({ deed }) => deed.action === action && deed.with === tool && deed.to === to)
+    if (!next) return `nobody can ${action} ${target} now`
+    world.perform(next.id)
+  }
 }
 
-function play(
-  createWorld: typeof scienceLab,
+/** Plays a lab or a practical task from start to end, by its steps. Returns everything that went wrong. */
+async function play(
+  course: Course,
+  lab: Pick<Lab, 'goal' | 'materials' | 'stages' | 'hazards'>,
   bay: string | undefined,
-  lab: Pick<Lab, 'materials' | 'stages'>,
-  missing: Set<string>,
+  space: 'shared' | 'private',
 ) {
-  const world = createWorld({ bay, materials: lab.materials })
-  return lab.stages.flatMap(({ steps }) =>
-    steps.flatMap((step) => {
-      const problem = doStep(world, step, missing)
-      return problem ? [`${step.id}: ${problem}`] : []
-    }),
+  const { environment, ...request } = placeFor(
+    { course, place: bay ? { bay } : undefined, materials: lab.materials },
+    { space },
   )
+  const world = (await roomFor(environment).room.world()).createWorld(request)
+  const notYet = NOT_SIMULATED[course.id] ?? []
+  const missing = new Set<string>()
+  const problems: string[] = []
+  const stages = lab.stages.map((stage) => ({
+    ...stage,
+    steps: stage.steps.map((step) => {
+      const { check } = step
+      return 'property' in check && notYet.includes(check.property)
+        ? { ...step, check: { type: 'done' as const } }
+        : step
+    }),
+  })) as typeof lab.stages
+  const session = new ProcedureSession({
+    procedure: { ...lab, stages },
+    place: { course: course.id, type: 'lab', activity: 'lab' },
+    skills: [],
+    difficulty: 0,
+    guidance: 'guided',
+    now: () => 0,
+  })
+  session.attach(world)
+  session.begin()
+  const asked = lab.stages.flatMap(({ steps }) => steps)
+  for (const [index, step] of stages.flatMap(({ steps }) => steps).entries()) {
+    const quantity = lab.materials.find(({ id }) => id === step.target)?.quantity ?? 1
+    const pieces = Array.from({ length: quantity }, (_, i) => (i ? `${step.target}-${i + 1}` : step.target))
+    const problem = doStep(world, session, step, pieces)
+    const { check } = asked[index]!
+    if ('property' in check && notYet.includes(check.property)) missing.add(check.property)
+    if (session.alarm) problems.push(`${step.id}: stopped by ${session.alarm.id}`)
+    else if (problem || !session.isDone(step.id))
+      problems.push(`${step.id}: ${problem ?? session.feedback?.text ?? 'not done'}`)
+    if (problems.length) break
+  }
+  if (!problems.length && !(session.result?.accuracy === 1 && session.result.safety === 1))
+    problems.push(`ends with ${JSON.stringify(session.result)}`)
+  return { problems, missing }
 }
 
 describe.each(courses)('course %s', (id, content) => {
@@ -186,17 +210,21 @@ describe.each(courses)('course %s', (id, content) => {
     }
   })
 
-  const room = ROOMS[course.environment.kind as keyof typeof ROOMS]
-  if (room)
-    it('has labs and tasks that can be done in the room, with the readings they expect', () => {
+  it.each(['shared', 'private'] as const)(
+    'has labs and tasks that can be played to the end without a mistake, in the %s room',
+    async (space) => {
       const tasks = [...assessments.values()].flatMap(({ items, place }) =>
         items.flatMap((item) => (item.type === 'task' ? [{ ...item, place }] : [])),
       )
       const missing = new Set<string>()
-      for (const each of [...labs.values(), ...tasks])
-        expect(play(room, each.place?.bay ?? course.environment.bay, each, missing), each.id).toEqual([])
+      for (const each of [...labs.values(), ...tasks]) {
+        const played = await play(course, each, each.place?.bay, space)
+        expect(played.problems, each.id).toEqual([])
+        for (const property of played.missing) missing.add(property)
+      }
       expect([...missing].sort()).toEqual(NOT_SIMULATED[id] ?? [])
-    })
+    },
+  )
 
   const wing = library.wings.get(course.environment.variant ?? '')
   if (wing)
