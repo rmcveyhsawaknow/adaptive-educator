@@ -159,6 +159,18 @@ Difficulty is a number on one scale for all subjects. Start from the skill's gra
 
 The grade is where the skill is usually taught, not the learner's age. The table is copied from the [learning model](../adaptive/model.md#1-the-common-scale), which wins if the two ever differ.
 
+### Placement items
+
+The banks `content/banks/placement-<subject>-<band>.json` find a learner's starting level ([how](../adaptive/placement.md)). The rules above hold, with these changes:
+
+- An item measures its first skill, and its bank covers every skill of the grade band.
+- Write no `feedback` and no `hints`. A placement never says right or wrong. `explanation` is for reviewers and for later practice.
+- From grade 3 up, give four options where a fourth honest mistake exists. Fewer guesses mean a surer result from 15 questions. Three are enough before grade 3, because the learner has to hold them in mind while listening.
+- Keep the right answer from being the longest. A test checks this.
+- Prompts for kindergarten to grade 2 are read aloud by the app, so they need no recording. Say what a picture shows in words, and never rely on spelling or punctuation that cannot be heard. The exceptions measure reading itself and must not be read aloud: the skills `ela.foundations.decode-short`, `decode-long`, `spelling`, `multisyllable` and `fluency`, and items that say "Look at".
+- Cite a source for every date, number, quotation, law and safety rule, and for claims about the past or a place that a reader could doubt. An item that is answered by reasoning or by a plain definition needs none.
+- Practical items ask with a picture and one or two short sentences. Their options are the letters in the picture. Put what a learner needs to answer into `alt`, in 160 characters.
+
 ## A worked example
 
 A whole lesson for grade 3, on the skill `math.fractions.number-line`. It bridges to the woodshop: a ruler is a number line.

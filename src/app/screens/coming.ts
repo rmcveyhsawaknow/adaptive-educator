@@ -29,10 +29,6 @@ export const placement = coming(
     back: home,
   },
 )
-/** #27 */
-export const pathway = coming('Paths', 'Soon you can compare trades, technical work and more study here.', {
-  tab: 'paths',
-})
 
 /** #40. Shows the place already, so rooms can be tried from a link. */
 export const lab: ShowScreen<ActivityRoute> = async ({ content }, { course: courseId, id }) => {
