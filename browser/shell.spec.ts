@@ -187,6 +187,18 @@ test('the switch beside the scene changes to flat view and is remembered', async
   await expect(layout).toHaveAttribute('data-scene', 'ready')
 })
 
+test('settings opened right after the switch already show the choice', async ({ page }) => {
+  await addLearner(page, 'Comet')
+  await page.goto(`${DEV_URL}/${COURSE}&lesson=one-part`)
+  await expect(page.locator('.scene-layout')).toHaveAttribute('data-scene', 'ready')
+  // Before the choice can be saved.
+  await page.getByRole('button', { name: 'Flat view' }).evaluate((element: HTMLElement) => {
+    element.click()
+    location.hash = '#settings'
+  })
+  await expect(page.getByRole('group', { name: 'Flat view' }).getByLabel('On')).toBeChecked()
+})
+
 test('the room stays on screen while a slow page opens', async ({ page }) => {
   await page.goto(`${DEV_URL}/${COURSE}&lesson=one-part`)
   await expect(page.locator('.scene-layout')).toHaveAttribute('data-scene', 'ready')
