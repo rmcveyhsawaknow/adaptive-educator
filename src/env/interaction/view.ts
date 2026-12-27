@@ -130,6 +130,7 @@ export class InteractionView {
   #choice = 0
   #outlined: string | null = null
   #pointed: number
+  #tidied: number
   /** What the learner has stepped up to. */
   #near: { id: string; pose: { eye: Vector3; yaw: number; pitch: number } } | null = null
   #baseFov: number
@@ -150,6 +151,7 @@ export class InteractionView {
     this.#setup = setup
     this.#world = setup.world
     this.#pointed = setup.world.pointed
+    this.#tidied = setup.world.tidied
     this.#scene = scene
     this.#camera = camera
     this.#canvas = canvas
@@ -375,6 +377,10 @@ export class InteractionView {
           } else this.#stepBack()
         }
       }
+    }
+    if (this.#world.tidied !== this.#tidied) {
+      this.#tidied = this.#world.tidied
+      this.#stepBack()
     }
     if (outcome || this.#world.focus !== this.#outlined) this.#choice = 0
     this.#fillBubble()
