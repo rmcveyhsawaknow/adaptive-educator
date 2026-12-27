@@ -131,6 +131,44 @@ test('going back to the place on screen gives up on the next one', async ({ page
   await expect(lists(page)).toHaveCount(1)
 })
 
+test('a paused view draws nothing until it resumes, also after a switch', async ({ page }) => {
+  await open(page)
+  const count = () => page.evaluate(() => window.flat.frames.count)
+  const drawsOn = async () => {
+    const before = await count()
+    await page.evaluate(async () => {
+      for (let i = 0; i < 10; i++) await new Promise(requestAnimationFrame)
+    })
+    return (await count()) > before
+  }
+  const pause = () =>
+    page.evaluate(async () => {
+      window.flat.view.pause()
+      await new Promise(requestAnimationFrame)
+    })
+  expect(await drawsOn()).toBe(true)
+  await pause()
+  expect(await drawsOn()).toBe(false)
+  await page.evaluate(async () => {
+    await window.flat.view.setFlat(true)
+    await window.flat.view.setFlat(false)
+  })
+  expect(await drawsOn()).toBe(false)
+  await page.evaluate(() => window.flat.view.resume())
+  await expect.poll(drawsOn).toBe(true)
+})
+
+test('pausing before any scene has loaded holds for the first one', async ({ page }) => {
+  await open(page, '?flat')
+  await page.evaluate(async () => {
+    window.flat.view.pause()
+    await window.flat.view.setFlat(false)
+    window.flat.frames.count = 0 // the still picture of the new place
+    for (let i = 0; i < 10; i++) await new Promise(requestAnimationFrame)
+  })
+  expect(await page.evaluate(() => window.flat.frames.count)).toBe(0)
+})
+
 test('pressing a card in the drawing goes to its actions', async ({ page }) => {
   await open(page, '?flat')
   await page.locator('.flat-card', { hasText: 'screwdriver' }).click()
