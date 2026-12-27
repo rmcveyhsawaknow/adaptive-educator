@@ -235,6 +235,23 @@ it.each(['a newer version', 'the version before it'])(
   },
 )
 
+it('does not clean up while an update is being installed', async () => {
+  await withSavedCourse()
+  windows = ['old', 'new']
+  const current = publish(second())
+  const updated = await start(current)
+  await updated.install()
+  await updated.activate()
+  windows = ['new']
+  const kept = cache.kept.size
+  held = new Promise(() => {}) // the update has the lock
+  await updated.get('', { mode: 'navigate' })
+  expect(cache.kept.size).toBe(kept)
+  held = undefined
+  await updated.get('', { mode: 'navigate' })
+  expect(cache.kept.size).toBeLessThan(kept)
+})
+
 it('keeps the scripts of the old version while another tab is open', async () => {
   await withSavedCourse()
   windows = ['old']
