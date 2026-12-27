@@ -2,6 +2,7 @@
 // Checked when data is saved and when a progress file is read, so an export can always be imported again.
 // The mini build of Zod is about 7 KB and leaves out code that names other hosts (npm run check:hosts).
 import * as z from 'zod/mini'
+import type { ActivityType, EventSummary, LearningEvent, LearningVerb } from '../../engine/events.ts'
 import type { EngineRecords, MasteryRecord, PlanRecord } from '../../engine/records.ts'
 import type { GradeBand } from '../../schema/content.ts'
 
@@ -68,13 +69,59 @@ export const engineRecordsSchema = z.strictObject({
   plan: z.optional(planSchema),
 }) satisfies z.ZodMiniType<Partial<EngineRecords>>
 
-/** The envelope of a learning event. The event log (#15) defines the verbs and results. */
-export const eventSchema = z.strictObject({
-  time,
-  verb: id,
+const share = z.number().check(z.minimum(0), z.maximum(1))
+const count = z.number().check(z.int(), z.nonnegative())
+const seconds = z.number().check(z.nonnegative())
+
+const placeFields = {
+  course: z.optional(id),
+  type: z.enum(['lesson', 'lab', 'assessment', 'placement'] satisfies ActivityType[]),
+  activity: id,
+}
+const scoredFields = {
   object: id,
-  value: z.optional(z.number()),
-})
+  skills: z.array(id).check(z.maxLength(20)),
+  score: share,
+  seconds,
+  hints: count,
+  attempt: count,
+}
+
+/** Only ids, numbers and fixed words, so no free text or personal data can be saved. */
+export const eventSchema = z.discriminatedUnion('verb', [
+  z.strictObject({ time, verb: z.literal('started'), ...placeFields }),
+  z.strictObject({ time, verb: z.literal('completed'), ...placeFields, seconds, score: z.optional(share) }),
+  z.strictObject({ time, verb: z.literal('left'), ...placeFields, seconds }),
+  z.strictObject({
+    time,
+    verb: z.literal('answered'),
+    ...placeFields,
+    ...scoredFields,
+    difficulty: z.number(),
+    notLearned: z.optional(z.boolean()),
+  }),
+  z.strictObject({ time, verb: z.literal('performed'), ...placeFields, ...scoredFields }),
+  z.strictObject({ time, verb: z.literal('endangered'), ...placeFields, object: id }),
+  z.strictObject({
+    time,
+    verb: z.literal('chose'),
+    among: z.enum(['course', 'plan-item', 'pathway', 'subject', 'space', 'modality', 'widget']),
+    object: id,
+  }),
+]) satisfies z.ZodMiniType<LearningEvent>
+
+const orEmpty = z.union([id, z.literal('')])
+const verbs = ['started', 'completed', 'left', 'answered', 'performed', 'endangered', 'chose'] as const
+export const summarySchema = z.strictObject({
+  day: count,
+  verb: z.enum(verbs satisfies readonly LearningVerb[]),
+  course: orEmpty,
+  skill: orEmpty,
+  count,
+  score: seconds,
+  seconds,
+  hints: count,
+}) satisfies z.ZodMiniType<EventSummary>
 
 export const learnerSchema = z.strictObject({
   profile: profileSchema,
@@ -82,6 +129,8 @@ export const learnerSchema = z.strictObject({
   mastery: z.array(masterySchema),
   records: engineRecordsSchema,
   events: z.array(eventSchema),
+  /** Totals of events that are too old to keep one by one. */
+  summaries: z.array(summarySchema),
 })
 
 export const progressFileSchema = z.strictObject({
@@ -97,6 +146,5 @@ export const progressFileSchema = z.strictObject({
 
 export type Profile = z.infer<typeof profileSchema>
 export type Preferences = z.infer<typeof preferencesSchema>
-export type LearningEvent = z.infer<typeof eventSchema>
 export type Learner = z.infer<typeof learnerSchema>
 export type ProgressFile = z.infer<typeof progressFileSchema>

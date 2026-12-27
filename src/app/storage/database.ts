@@ -7,8 +7,9 @@ import {
   type IDBPTransaction,
   type StoreNames,
 } from 'idb'
+import type { EventSummary, LearningEvent } from '../../engine/events.ts'
 import type { EngineRecords, MasteryRecord } from '../../engine/records.ts'
-import type { LearningEvent, Preferences, Profile } from './schema.ts'
+import type { Preferences, Profile } from './schema.ts'
 
 type Owned<T> = T & { profile: string }
 
@@ -20,11 +21,12 @@ export interface Rows {
   records: Owned<{ [N in keyof EngineRecords]: { name: N; value: EngineRecords[N] } }[keyof EngineRecords]>
   /** The sequence is given on saving and keeps the order. */
   events: Owned<LearningEvent> & { sequence?: number }
+  summaries: Owned<EventSummary>
   settings: { name: 'active-profile'; value: string }
 }
 export type Table = keyof Rows
 /** Tables with rows that belong to one learner. */
-export type OwnedTable = 'preferences' | 'mastery' | 'records' | 'events'
+export type OwnedTable = 'preferences' | 'mastery' | 'records' | 'events' | 'summaries'
 /** Tables whose rows are read one at a time by a single key. */
 export type KeyedTable = 'profiles' | 'preferences' | 'settings'
 
@@ -32,9 +34,13 @@ export type KeyedTable = 'profiles' | 'preferences' | 'settings'
 export interface Transaction {
   get<T extends KeyedTable>(table: T, key: string): Promise<Rows[T] | undefined>
   profiles(): Promise<Profile[]>
-  owned<T extends OwnedTable>(table: T, profile: string): Promise<Rows[T][]>
+  /** Rows of one learner. Events come oldest first, and `limit` keeps only the first ones. */
+  owned<T extends OwnedTable>(table: T, profile: string, limit?: number): Promise<Rows[T][]>
+  count(table: OwnedTable, profile: string): Promise<number>
   put<T extends Table>(table: T, row: Rows[T]): Promise<void>
   remove(table: 'profiles' | 'settings', key: string): Promise<void>
+  /** Removes the events of one learner up to and including this sequence. */
+  removeEvents(profile: string, through: number): Promise<void>
   /** Removes every row of one learner. */
   clear(table: OwnedTable, profile: string): Promise<void>
 }
@@ -60,6 +66,11 @@ interface Tables extends DBSchema {
   mastery: { key: [string, string]; value: Rows['mastery']; indexes: { profile: string } }
   records: { key: [string, string]; value: Rows['records']; indexes: { profile: string } }
   events: { key: number; value: Rows['events']; indexes: { profile: string } }
+  summaries: {
+    key: [string, number, string, string, string]
+    value: Rows['summaries']
+    indexes: { profile: string }
+  }
   settings: { key: string; value: Rows['settings'] }
 }
 
@@ -81,6 +92,7 @@ export const migrations: readonly Migration[] = [
     owned('preferences', { keyPath: 'profile' })
     owned('mastery', { keyPath: ['profile', 'skill'] })
     owned('records', { keyPath: ['profile', 'name'] })
+    owned('summaries', { keyPath: ['profile', 'day', 'verb', 'course', 'skill'] })
     owned('events', { keyPath: 'sequence', autoIncrement: true })
   },
 ]
@@ -140,9 +152,18 @@ export async function openIndexedDatabase(
         const result = await work({
           get: (table, key) => open(table).get(key as never) as Promise<never>,
           profiles: () => open('profiles').getAll() as Promise<never>,
-          owned: (table, profile) => open(table).index('profile').getAll(profile) as Promise<never>,
+          owned: (table, profile, limit) =>
+            open(table).index('profile').getAll(profile, limit) as Promise<never>,
+          count: (table, profile) => open(table).index('profile').count(profile),
           put: async (table, row) => void (await open(table).put(row as Rows['events'])),
           remove: (table, key) => open(table).delete(key as never),
+          async removeEvents(profile, through) {
+            const rows = open('events').index('profile')
+            for await (const cursor of rows.iterate(profile)) {
+              if (cursor.primaryKey > through) break
+              await cursor.delete()
+            }
+          },
           async clear(table, profile) {
             for await (const cursor of open(table).index('profile').iterate(profile)) await cursor.delete()
           },
@@ -169,6 +190,7 @@ export function openMemoryDatabase(): Database {
     mastery: new Map(),
     records: new Map(),
     events: new Map(),
+    summaries: new Map(),
     settings: new Map(),
   }
   let sequence = 0
@@ -177,15 +199,28 @@ export function openMemoryDatabase(): Database {
     preferences: (row) => row.profile,
     mastery: (row) => JSON.stringify([row.profile, row.skill]),
     records: (row) => JSON.stringify([row.profile, row.name]),
-    events: () => String(++sequence),
+    events: (row) => String(row.sequence),
+    summaries: (row) => JSON.stringify([row.profile, row.day, row.verb, row.course, row.skill]),
     settings: (row) => row.name,
   }
   const transaction: Transaction = {
     get: async (table, key) => structuredClone(tables[table].get(key)) as never,
     profiles: async () => structuredClone([...tables.profiles.values()]),
-    owned: async (table, profile) =>
-      structuredClone([...tables[table].values()].filter((row) => row.profile === profile)) as never,
-    put: async (table, row) => void tables[table].set(keys[table](row), structuredClone(row)),
+    owned: async (table, profile, limit) =>
+      structuredClone(
+        [...tables[table].values()].filter((row) => row.profile === profile).slice(0, limit),
+      ) as never,
+    count: async (table, profile) =>
+      [...tables[table].values()].filter((row) => row.profile === profile).length,
+    async put(table, row) {
+      const saved = structuredClone(row)
+      if (table === 'events') (saved as Rows['events']).sequence = ++sequence
+      tables[table].set(keys[table](saved), saved)
+    },
+    async removeEvents(profile, through) {
+      for (const [key, row] of tables.events)
+        if (row.profile === profile && row.sequence! <= through) tables.events.delete(key)
+    },
     remove: async (table, key) => void tables[table].delete(key),
     async clear(table, profile) {
       for (const [key, row] of tables[table]) if (row.profile === profile) tables[table].delete(key)

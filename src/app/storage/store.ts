@@ -1,4 +1,5 @@
 // Everything the app remembers about its learners. It never leaves the device (docs/privacy.md, P2).
+import { summarize, type EventSummary, type LearningEvent } from '../../engine/events.ts'
 import type { EngineRecords, MasteryRecord } from '../../engine/records.ts'
 import {
   openIndexedDatabase,
@@ -16,7 +17,6 @@ import {
   preferencesSchema,
   profileSchema,
   type Learner,
-  type LearningEvent,
   type Preferences,
   type Profile,
   type ProgressFile,
@@ -32,6 +32,13 @@ export interface EngineChanges {
   records?: Partial<EngineRecords>
 }
 
+/**
+ * Events kept one by one for each learner. Past the ceiling, the oldest are folded into daily totals until
+ * only this many are left. Folding in batches keeps most saves quick.
+ */
+export const EVENTS_KEPT = 10_000
+export const EVENTS_CEILING = 12_000
+
 /** Private study is the calmer room, so it is used until the learner chooses (docs/design/flows.md). */
 export const defaultPreferences: Preferences = {
   space: 'private',
@@ -41,7 +48,7 @@ export const defaultPreferences: Preferences = {
   reducedMotion: false,
 }
 
-const ownedTables: readonly OwnedTable[] = ['preferences', 'mastery', 'records', 'events']
+const ownedTables: readonly OwnedTable[] = ['preferences', 'mastery', 'records', 'events', 'summaries']
 const everyTable = ['profiles', 'settings', ...ownedTables] as const
 
 /** crypto.randomUUID is missing on plain http, such as a school server. */
@@ -50,9 +57,12 @@ function createId(): string {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')
 }
 
-function withoutOwner<T extends { profile: string }>(row: T): Omit<T, 'profile'> {
-  const { profile: _, ...rest } = row
-  return rest
+/** Applied to each member of a union, so the kinds of event stay apart. */
+type WithoutOwner<T> = T extends unknown ? Omit<T, 'profile' | 'sequence'> : never
+
+function withoutOwner<T extends { profile: string; sequence?: number }>(row: T): WithoutOwner<T> {
+  const { profile: _profile, sequence: _sequence, ...rest } = row
+  return rest as WithoutOwner<T>
 }
 
 /** Changes set to undefined are left out, so they never erase a value. */
@@ -200,16 +210,25 @@ export class LearnerStore {
     })
   }
 
-  /** In the order they were added. */
+  /** The most recent events, in the order they were added. Older ones are in the summaries. */
   async events(profile: string): Promise<LearningEvent[]> {
     return this.#database.run(['events'], 'readonly', (transaction) => readEvents(transaction, profile))
   }
 
+  /** Daily totals of the events that are no longer kept one by one, oldest day first. */
+  async eventSummaries(profile: string): Promise<EventSummary[]> {
+    return this.#database.run(['summaries'], 'readonly', (transaction) =>
+      readSummaries(transaction, profile),
+    )
+  }
+
+  /** Use EventLog.record, which also tells the engine. */
   async addEvents(profile: string, events: readonly LearningEvent[]): Promise<void> {
     const checked = events.map((event) => eventSchema.parse(event))
-    await this.#database.run(['profiles', 'events'], 'readwrite', async (transaction) => {
+    await this.#database.run(['profiles', 'events', 'summaries'], 'readwrite', async (transaction) => {
       await requireProfile(transaction, profile)
       await Promise.all(checked.map((event) => transaction.put('events', { ...event, profile })))
+      await compactEvents(transaction, profile)
     })
   }
 
@@ -223,13 +242,14 @@ export class LearnerStore {
         : await sortedProfiles(transaction)
       return Promise.all(
         profiles.map(async (profile): Promise<Learner> => {
-          const [preferences, mastery, records, events] = await Promise.all([
+          const [preferences, mastery, records, events, summaries] = await Promise.all([
             readPreferences(transaction, profile.id),
             readMastery(transaction, profile.id),
             readRecords(transaction, profile.id),
             readEvents(transaction, profile.id),
+            readSummaries(transaction, profile.id),
           ])
-          return { profile, preferences, mastery, records, events }
+          return { profile, preferences, mastery, records, events, summaries }
         }),
       )
     })
@@ -253,6 +273,10 @@ export class LearnerStore {
         await Promise.all(
           learner.events.map((event) => transaction.put('events', { ...event, profile: profile.id })),
         )
+        await Promise.all(
+          learner.summaries.map((row) => transaction.put('summaries', { ...row, profile: profile.id })),
+        )
+        await compactEvents(transaction, profile.id)
         imported.push(profile)
       }
       if (!(await readActive(transaction)))
@@ -292,8 +316,21 @@ async function readRecords(transaction: Transaction, profile: string): Promise<P
 }
 
 async function readEvents(transaction: Transaction, profile: string): Promise<LearningEvent[]> {
-  const rows = await transaction.owned('events', profile)
-  return rows.map(({ sequence: _, ...row }) => withoutOwner(row))
+  return (await transaction.owned('events', profile)).map(withoutOwner)
+}
+
+async function readSummaries(transaction: Transaction, profile: string): Promise<EventSummary[]> {
+  const rows = (await transaction.owned('summaries', profile)).map(withoutOwner)
+  return rows.sort((a, b) => a.day - b.day)
+}
+
+async function compactEvents(transaction: Transaction, profile: string): Promise<void> {
+  const count = await transaction.count('events', profile)
+  if (count <= EVENTS_CEILING) return
+  const old = await transaction.owned('events', profile, count - EVENTS_KEPT)
+  const changed = summarize(old, await transaction.owned('summaries', profile))
+  await Promise.all(changed.map((row) => transaction.put('summaries', { ...row, profile })))
+  await transaction.removeEvents(profile, old.at(-1)!.sequence!)
 }
 
 async function putEngine(
