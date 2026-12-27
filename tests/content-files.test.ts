@@ -26,8 +26,8 @@ it('gives each activity its title and length, in order', () => {
 })
 
 it('ships published courses and shared files, and nothing else', () => {
-  expect(isShipped(sample, buildIndex(library, true))).toBe(true)
-  expect(isShipped(sample, buildIndex(library, false))).toBe(false)
-  expect(isShipped('subjects/math.json', buildIndex(library, false))).toBe(true)
-  expect(isShipped('standards/ccss-math.json', buildIndex(library, true))).toBe(false)
+  expect(isShipped(sample, buildIndex(library, true), library)).toBe(true)
+  expect(isShipped(sample, buildIndex(library, false), library)).toBe(false)
+  expect(isShipped('subjects/math.json', buildIndex(library, false), library)).toBe(true)
+  expect(isShipped('standards/ccss-math.json', buildIndex(library, true), library)).toBe(false)
 })
