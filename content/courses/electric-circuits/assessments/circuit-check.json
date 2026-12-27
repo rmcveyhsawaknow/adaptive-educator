@@ -1,0 +1,448 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "circuit-check",
+  "minutes": 20,
+  "title": "Circuit check",
+  "summary": "Eleven questions, one of them a circuit that you build on the bench.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "circuit-bench"
+  },
+  "items": [
+    {
+      "id": "bulb-will-light",
+      "type": "choice",
+      "skills": ["science.electricity.current-voltage"],
+      "prompt": "A bulb is wired to a power supply. When does charge keep flowing through the bulb?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When one wire joins the bulb to the supply",
+          "feedback": "One wire gives charge no way back to the supply."
+        },
+        {
+          "id": "b",
+          "text": "When there is a full loop with no gaps"
+        },
+        {
+          "id": "c",
+          "text": "When the wires are longer than the bulb",
+          "feedback": "The length does not matter here. Charge needs a full path."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the charge need to get back to the supply?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Charge flows only around a complete loop. A gap anywhere stops it everywhere.",
+      "difficulty": 0
+    },
+    {
+      "id": "double-the-voltage",
+      "type": "numeric",
+      "skills": ["science.electricity.current-voltage"],
+      "prompt": "A resistor carries 25 mA at 4 V. You raise the voltage to 8 V. How much current flows now?",
+      "answer": 50,
+      "unit": "mA",
+      "hints": [
+        {
+          "text": "8 V is how many times 4 V?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The voltage is twice as large and the resistance stays the same. So the current is twice as large: $2 \\times 25 = 50$ mA.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "swap-the-resistor",
+      "type": "choice",
+      "skills": ["science.electricity.current-voltage"],
+      "prompt": "At 6 V, a 100 ohm resistor carries 60 mA. You put in a 300 ohm resistor and keep 6 V. How much current flows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "180 mA",
+          "feedback": "That would be 3 times as much. More resistance lets less current through."
+        },
+        {
+          "id": "b",
+          "text": "60 mA",
+          "feedback": "The voltage is the same, but the resistance changed, so the current changes too."
+        },
+        {
+          "id": "c",
+          "text": "20 mA"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Does more resistance let more or less current through?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The resistance is 3 times as large, so the current is one third as large: $60 \\div 3 = 20$ mA.",
+      "difficulty": 1
+    },
+    {
+      "id": "current-in-series",
+      "type": "choice",
+      "skills": ["science.electricity.series-parallel"],
+      "prompt": "Two different resistors are in series. The ammeter shows 15 mA in the first one. What does it show in the second?",
+      "options": [
+        {
+          "id": "a",
+          "text": "15 mA"
+        },
+        {
+          "id": "b",
+          "text": "Less than 15 mA, because some was used up",
+          "feedback": "Charge is not used up. All of it goes on to the next part."
+        },
+        {
+          "id": "c",
+          "text": "30 mA, because there are two parts",
+          "feedback": "The current does not add up in one loop. There is one path."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many paths are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There is only one path, so the same current flows through every part of it.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "total-in-parallel",
+      "type": "numeric",
+      "skills": ["science.electricity.series-parallel"],
+      "prompt": "Two lamps are in parallel. One carries 40 mA and the other carries 70 mA. How much current leaves the supply?",
+      "answer": 110,
+      "unit": "mA",
+      "hints": [
+        {
+          "text": "The supply feeds both branches.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The current from the supply splits between the branches. So the branches add up to it: $40 + 70 = 110$ mA.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "build-for-full-voltage",
+      "type": "task",
+      "skills": ["science.electricity.series-parallel", "science.electricity.current-voltage"],
+      "prompt": "Build a circuit in which the bulb and the resistor each get the full voltage of the supply.",
+      "explanation": "In parallel, each part has a branch of its own, so each gets the full 3 V. At 3 V a 100 ohm resistor carries 30 mA. The bulb has 1.5 times the resistance, so it carries $30 \\div 1.5 = 20$ mA. Together that is 50 mA.",
+      "difficulty": 1.45,
+      "points": 3,
+      "goal": "The bulb and the resistor each get 3 V, and you have measured the total current.",
+      "materials": [
+        {
+          "id": "supply",
+          "name": "Power supply",
+          "equipment": "power-supply"
+        },
+        {
+          "id": "board",
+          "name": "Circuit board",
+          "equipment": "circuit-board"
+        },
+        {
+          "id": "lamp",
+          "name": "Light bulb, 150 ohms",
+          "equipment": "bulb"
+        },
+        {
+          "id": "resistor",
+          "name": "Resistor, 100 ohms",
+          "equipment": "resistor-100"
+        },
+        {
+          "id": "volt-meter",
+          "name": "Voltmeter",
+          "equipment": "voltmeter"
+        },
+        {
+          "id": "amp-meter",
+          "name": "Ammeter",
+          "equipment": "ammeter"
+        }
+      ],
+      "stages": [
+        {
+          "id": "build",
+          "title": "Build it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "connect-lamp",
+              "instruction": "Connect the bulb to the board.",
+              "action": "connect",
+              "target": "lamp",
+              "to": "board",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "connect-resistor",
+              "instruction": "Connect the resistor to the board.",
+              "action": "connect",
+              "target": "resistor",
+              "to": "board",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "choose-wiring",
+              "instruction": "Choose the wiring that gives each part the full voltage.",
+              "action": "set",
+              "target": "board",
+              "check": {
+                "type": "equals",
+                "property": "layout",
+                "value": "parallel"
+              }
+            },
+            {
+              "id": "choose-voltage",
+              "instruction": "Set the supply to 3 V.",
+              "action": "set",
+              "target": "supply",
+              "check": {
+                "type": "equals",
+                "property": "voltage",
+                "value": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "test",
+          "title": "Test it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "power-on",
+              "instruction": "Switch on the supply.",
+              "action": "switch-on",
+              "target": "supply",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              }
+            },
+            {
+              "id": "check-lamp-voltage",
+              "instruction": "Measure the voltage across the bulb.",
+              "action": "measure",
+              "target": "lamp",
+              "with": "volt-meter",
+              "check": {
+                "type": "range",
+                "property": "voltage",
+                "min": 2.9,
+                "max": 3.1,
+                "unit": "V"
+              }
+            },
+            {
+              "id": "check-resistor-voltage",
+              "instruction": "Measure the voltage across the resistor.",
+              "action": "measure",
+              "target": "resistor",
+              "with": "volt-meter",
+              "check": {
+                "type": "range",
+                "property": "voltage",
+                "min": 2.9,
+                "max": 3.1,
+                "unit": "V"
+              }
+            },
+            {
+              "id": "check-total",
+              "instruction": "Measure the total current into the board.",
+              "action": "measure",
+              "target": "board",
+              "with": "amp-meter",
+              "check": {
+                "type": "range",
+                "property": "current",
+                "min": 49,
+                "max": 51,
+                "unit": "mA"
+              }
+            }
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "id": "live-wiring",
+          "name": "Changing a circuit with the power on",
+          "severity": "caution",
+          "teaching": "At 12 volts or less a shock is unlikely. But a wrong connection can damage parts, or make them hot enough to burn you. In stronger circuits, a person who touches two points can become part of the loop. So people who work on circuits switch the power off first, every time.",
+          "rule": {
+            "type": "require-before",
+            "step": "choose-wiring",
+            "before": "power-on"
+          },
+          "sources": ["osha-3075"]
+        }
+      ]
+    },
+    {
+      "id": "one-lamp-fails",
+      "type": "choice",
+      "skills": ["science.electricity.series-parallel"],
+      "prompt": "Three lamps are in parallel. One of them breaks and leaves a gap in its branch. What happens to the other two?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They go out too",
+          "feedback": "That happens in series, where there is only one path."
+        },
+        {
+          "id": "b",
+          "text": "They stay lit"
+        },
+        {
+          "id": "c",
+          "text": "They go dim",
+          "feedback": "Each branch still gets the full voltage, so nothing changes for them."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Do the other lamps still have a full loop?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each lamp has its own path. A gap in one branch does not break the others.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "share-the-voltage",
+      "type": "numeric",
+      "skills": ["science.electricity.series-parallel"],
+      "prompt": "Two resistors are in series on a 12 V supply. The voltmeter shows 5 V across the first. How many volts are across the second?",
+      "answer": 7,
+      "unit": "V",
+      "hints": [
+        {
+          "text": "What do parts in series share?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In series, the parts share the voltage of the supply: $12 - 5 = 7$ V.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "which-is-stronger",
+      "type": "choice",
+      "skills": ["science.forces.electromagnets"],
+      "prompt": "Two electromagnets have the same iron core and the same current. One has 30 turns of wire and the other has 90. Which is stronger?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The one with 30 turns",
+          "feedback": "Each turn adds to the magnet. Fewer turns make it weaker."
+        },
+        {
+          "id": "b",
+          "text": "They are equally strong",
+          "feedback": "The current is the same, but the number of turns matters as well."
+        },
+        {
+          "id": "c",
+          "text": "The one with 90 turns"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does each turn of wire add?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With the same core and current, more turns make a stronger magnet.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "fair-test",
+      "type": "choice",
+      "skills": ["science.forces.electromagnets"],
+      "prompt": "Dilnoza wants to know if more current makes her electromagnet stronger. Which test tells her?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the current, and keep the turns and the core the same"
+        },
+        {
+          "id": "b",
+          "text": "Change the current and the turns together",
+          "feedback": "Then she cannot tell which change made the difference."
+        },
+        {
+          "id": "c",
+          "text": "Keep the current the same, and change the core",
+          "feedback": "That tests the core. The current never changes."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many things may change in a fair test?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In a fair test only one thing changes. Then a change in the result must come from it.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "door-magnet",
+      "type": "choice",
+      "skills": ["science.forces.electromagnets"],
+      "prompt": "A magnet holds a fire door open. The door must close by itself if the power fails. Which magnet fits, and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A permanent magnet, because it needs no power",
+          "feedback": "It would go on holding the door when the power fails."
+        },
+        {
+          "id": "b",
+          "text": "An electromagnet, because it keeps pulling without current",
+          "feedback": "It pulls only while current flows."
+        },
+        {
+          "id": "c",
+          "text": "An electromagnet, because it lets go without current"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What must the magnet do when the power fails?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An electromagnet pulls only while current flows. When the power fails, it lets go and the door can close.",
+      "difficulty": 1.45
+    }
+  ]
+}
