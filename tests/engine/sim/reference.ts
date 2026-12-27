@@ -1,3 +1,4 @@
+import { Coach, type CoachItem } from '../../../src/engine/coach'
 import type { LearningEvent } from '../../../src/engine/events'
 import { Mastery, type MasteryState } from '../../../src/engine/mastery'
 import {
@@ -47,12 +48,6 @@ import {
  * Production modules in src/engine replace these parts as their issues land.
  */
 
-export const PARAMS = {
-  targetSuccess: 0.78,
-  stretchSuccess: 0.72,
-}
-export type Params = typeof PARAMS
-
 export interface Options {
   /** Ignore guessing and use the plain Rasch curve. */
   plainRasch?: boolean
@@ -74,21 +69,20 @@ export class ReferenceEngine {
   readonly skills: Skill[]
   readonly grade: number
   private options: Options
-  private params: Params
   readonly mastery: Mastery
   private graph: SkillGraph
   private ids: string[]
   private placed: PlacementRecord | undefined
   private interests: InterestRecord | undefined
   private planner: Planner
+  private coach: Coach<CoachItem & { source: VisibleItem }> | undefined
   private plan: PlanRecord | undefined
   private finished: Record<string, number> | undefined
 
-  constructor(skills: Skill[], grade: number, options: Options = {}, params: Params = PARAMS) {
+  constructor(skills: Skill[], grade: number, options: Options = {}) {
     this.skills = skills
     this.grade = grade
     this.options = options
-    this.params = params
     this.ids = skills.map(nodeId)
     this.graph = buildGraph(skills)
     this.planner = new Planner(this.graph, buildCatalog(skills))
@@ -148,8 +142,8 @@ export class ReferenceEngine {
 
   // Mastery
 
-  observe(item: VisibleItem, score: number, day: number) {
-    this.mastery.answer(this.event(item, score, day))
+  observe(item: VisibleItem, score: number, day: number, attempt = 1) {
+    this.coach!.observe({ ...this.event(item, score, day), attempt })
   }
 
   private event(item: VisibleItem, score: number, day: number) {
@@ -266,11 +260,33 @@ export class ReferenceEngine {
     this.finished = finished
   }
 
-  /** Difficulty that gives the wanted chance of success. After two misses in a row the next item is easier. */
-  itemLevel(skill: number, track: Track, misses: number, guess: number): number {
-    const target = track === 'stretch' ? this.params.stretchSuccess : this.params.targetSuccess
-    const known = (target - guess) / (1 - guess)
-    return this.estimate(skill).ability - Math.log(known / (1 - known)) - (misses >= 2 ? 0.7 : 0)
+  // Within a session
+
+  /** Starts an activity. The coach works on the same mastery. */
+  begin(track: Track) {
+    this.coach = new Coach({
+      graph: this.graph,
+      state: this.saved,
+      track,
+      guessOf: ({ source }) => this.guess(source),
+      mastery: this.mastery,
+    })
+  }
+
+  /** Picks from fixed items, the one the author planned first. */
+  pick(planned: VisibleItem, others: VisibleItem[]): { item: VisibleItem; hint: boolean } {
+    const wrap = (source: VisibleItem) => ({
+      source,
+      skills: [this.ids[source.skill]],
+      difficulty: source.level,
+      hints: ['hint'],
+    })
+    const { item, hint } = this.coach!.choose(wrap(planned), others.map(wrap))
+    return { item: item.source, hint }
+  }
+
+  itemLevel(skill: number, guess: number): number {
+    return this.coach!.difficultyFor([this.ids[skill]], guess)
   }
 
   // Pathways

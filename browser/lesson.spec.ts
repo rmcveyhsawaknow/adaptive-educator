@@ -58,6 +58,16 @@ const recorded = (page: Page) =>
     return events as { verb: string; attempt?: number; object?: string }[]
   })
 
+const savedChecks = (page: Page) =>
+  page.evaluate(async () => {
+    const path = '/src/app/storage/store.ts'
+    const { openStore } = await import(/* @vite-ignore */ path)
+    const store = await openStore()
+    const [bookmark] = await store.bookmarks((await store.activeProfile()).id)
+    store.close()
+    return bookmark?.state.checks
+  })
+
 test('the sample lesson plays from start to finish by keyboard alone', async ({ page }) => {
   await withLearner(page)
   await page.goto(LESSON)
@@ -243,4 +253,58 @@ test('a lesson finished in one tab stays finished in the other', async ({ page, 
   await other.goto(`${DEV_URL}/#course`)
   await other.goto(LESSON)
   await expect(title(other)).toHaveText('Share it fairly')
+})
+
+test('a learner who is stuck gets an easier question, a hint, an example and a way back', async ({
+  page,
+}) => {
+  // The sample has one check. Give it a second one, and a published lesson on the prerequisite.
+  await page.route('**/lessons/one-part.json', async (route) => {
+    const lesson = await (await route.fetch()).json()
+    const check = lesson.steps.at(-1)
+    const rename = (item: { id: string }) => ({ ...item, id: `${item.id}-again` })
+    const again = { ...check, id: 'again', item: rename(check.item), others: check.others.map(rename) }
+    await route.fulfill({ json: { ...lesson, steps: [...lesson.steps, again] } })
+  })
+  await page.route('**/content/index.json', async (route) => {
+    const index = await (await route.fetch()).json()
+    const [course] = index.courses
+    course.status = 'published'
+    course.skills.push('math.fractions.equal-shares')
+    course.activities.push({
+      type: 'lesson',
+      id: 'equal',
+      title: 'Equal parts',
+      minutes: 5,
+      skills: ['math.fractions.equal-shares'],
+    })
+    await route.fulfill({ json: index })
+  })
+  await withLearner(page)
+  await page.goto(LESSON)
+  await expect(title(page)).toHaveText('Share it fairly')
+  const next = page.getByRole('button', { name: 'Next', exact: true })
+  const miss = async () => {
+    await page.locator('input[value="b"]').check({ force: true })
+    await page.getByRole('button', { name: 'Check my answer' }).click()
+  }
+  for (let i = 0; i < 7; i++) await next.click()
+  await expect(page.locator('.item-prompt')).toContainText('A pizza')
+  await miss()
+  await miss()
+  await next.click()
+  await expect(page.locator('.item-prompt')).toContainText('A sandwich')
+  await expect(page.locator('.lesson-hints li')).toHaveCount(1)
+  await miss()
+  await expect(page.locator('.lesson-ways button').first()).toHaveText('Worked example')
+  await expect(page.getByRole('button', { name: 'Check my answer' })).toBeVisible()
+  await miss()
+  await expect(page.getByRole('link', { name: 'Go back a step: Equal parts' })).toBeVisible()
+  // The place is saved in the background. Wait for it, as a reload this soon would come first.
+  await expect
+    .poll(() => savedChecks(page))
+    .toMatchObject({ again: { review: 'math.fractions.equal-shares' } })
+  await page.reload()
+  await expect(page.locator('.item-prompt')).toContainText('A sandwich')
+  await expect(page.getByRole('link', { name: 'Go back a step: Equal parts' })).toBeVisible()
 })

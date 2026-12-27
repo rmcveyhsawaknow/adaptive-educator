@@ -3,7 +3,7 @@ import { LessonSession } from '../lesson/session.ts'
 import { createLessonView } from '../lesson/view.ts'
 import { Narrator } from '../narrator.ts'
 import { hrefTo, type ActivityRoute } from '../router.ts'
-import type { ShowScreen } from '../screen.ts'
+import type { AppContext, ShowScreen } from '../screen.ts'
 import { findSpeaker } from '../speech.ts'
 
 /** Plays a lesson. It carries on at the step where the learner stopped. */
@@ -21,7 +21,13 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
   const following =
     activities[activities.findIndex((activity) => activity.type === 'lesson' && activity.id === id) + 1]
   const save = bookmarkSaver(context, place)
-  const session = new LessonSession({ lesson, course: courseId, state, record })
+  const coach = await import('../engine.ts')
+    .then(({ loadCoach }) => loadCoach(context, { course: courseId, activity: id, run: state?.run }))
+    .catch((error: unknown) => {
+      console.warn('The engine did not load, so the lesson runs as its author planned it.', error)
+      return undefined
+    })
+  const session = new LessonSession({ lesson, course: courseId, state, coach, record })
   const back = { name: 'course', course: courseId } as const
   const band = learner?.preferences.look ?? learner?.profile.ageBand
   const view = createLessonView({
@@ -29,6 +35,7 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
     media: (src) => content.media(courseId, src),
     narrator: new Narrator(speaker),
     narrate: learner?.preferences.narration ?? band === 'k-2',
+    findReview: (skills) => findLesson(context, skills, place),
     nextUp: following && {
       title: following.title,
       href: hrefTo({ name: following.type, course: courseId, id: following.id }),
@@ -47,4 +54,22 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
     enter: view.enter,
     destroy: view.destroy,
   }
+}
+
+/** A lesson in a published course that teaches one of the skills. Earlier skills come first. */
+async function findLesson(
+  { content }: AppContext,
+  wanted: readonly string[],
+  except: { course: string; activity: string },
+) {
+  const { courses } = await content.index()
+  for (const skill of wanted)
+    for (const { id: course, status, skills, activities } of courses) {
+      if (status !== 'published' || !skills.includes(skill)) continue
+      for (const { type, id, title, skills: taught } of activities) {
+        if (type !== 'lesson' || (course === except.course && id === except.activity)) continue
+        if (taught.includes(skill)) return { skill, title, href: hrefTo({ name: 'lesson', course, id }) }
+      }
+    }
+  return undefined
 }

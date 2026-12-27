@@ -19,6 +19,10 @@ export interface LessonViewOptions {
   narrator: Narrator
   /** Read each step aloud when it opens. */
   narrate?: boolean
+  /** Finds a lesson that teaches one of the skills, the first if possible, for a learner who goes back a step. */
+  findReview?: (
+    skills: readonly string[],
+  ) => Promise<{ skill: string; title: string; href: string } | undefined>
   /** What to do after the lesson. Without it the only way on is `onExit`. */
   nextUp?: { title: string; href: string }
   /** Called after every change, so `session.snapshot()` can be saved. */
@@ -56,7 +60,7 @@ const SEED = 1
 const exampleLines = ({ problem, work, answer }: Of<'example'>) => [problem, ...work, answer].map(speakable)
 
 export function createLessonView(options: LessonViewOptions): LessonView {
-  const { session, media, narrator, narrate = false, nextUp, onProgress, onExit } = options
+  const { session, media, narrator, narrate = false, findReview, nextUp, onProgress, onExit } = options
   const { steps } = session.lesson
   const element = el('section', { class: 'lesson', 'aria-label': session.lesson.title })
   let title: HTMLElement
@@ -98,7 +102,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
       case 'widget':
         return { words: speakable(step.fallback) }
       case 'check': {
-        const { item } = step
+        const { item } = session
         const { hints, settled } = session.check
         const more = (item.hints ?? []).slice(0, hints).map(({ text }) => text)
         if (settled) more.push(item.explanation)
@@ -180,7 +184,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
       case 'widget':
         return drawWidget(step)
       case 'check':
-        return drawCheck(step)
+        return drawCheck()
     }
   }
 
@@ -253,10 +257,13 @@ export function createLessonView(options: LessonViewOptions): LessonView {
     return [box]
   }
 
-  const drawCheck = (step: Of<'check'>): Child[] => {
-    const { item } = step
+  const drawCheck = (): Child[] => {
+    const { item } = session
     const box = el('div', { class: 'lesson-step' })
     let view: ItemView | undefined
+    /** Not `isConnected`: after a reload the lesson can be found before the page shows this. */
+    let openPanel: HTMLElement | undefined
+    cleanUp.push(() => (openPanel = undefined))
     cleanUp.push(() => view?.destroy())
 
     const showItem = (feedback?: HTMLElement) => {
@@ -301,7 +308,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
                 }),
               check,
             ),
-          settled && session.check.misses > 0 && otherWays(),
+          ((settled && session.check.misses > 0) || session.check.help) && otherWays(),
         ].filter((child): child is HTMLElement => child instanceof Node),
       )
     }
@@ -323,33 +330,57 @@ export function createLessonView(options: LessonViewOptions): LessonView {
           : result.settled
             ? 'Not yet. Here is how it works.'
             : 'Not yet. Have another look.'
+      const offersWays = !result.settled && !!session.check.help && session.ways.length > 0
       const feedback = note(
         right ? 'good' : 'info',
         el('b', {}, head),
         ' ',
         ...(picked ? inlineMarkdown(picked) : []),
+        // The new help is not where the focus goes, so it is said here.
+        ...(result.hint ? [' Here is a hint: ', ...inlineMarkdown(result.hint)] : []),
+        offersWays && ' You can also see it another way first.',
       )
       feedback.tabIndex = -1
       showItem(feedback)
       feedback.focus()
-      if (narrate) narrator.play({ words: `${head} ${picked ? speakable(picked) : ''}` })
+      if (narrate)
+        narrator.play({
+          words: [
+            head,
+            picked && speakable(picked),
+            result.hint && `Here is a hint: ${speakable(result.hint)}`,
+            offersWays && 'You can also see it another way first.',
+          ]
+            .filter(Boolean)
+            .join(' '),
+        })
       onProgress?.()
     }
 
-    /** Steps of this lesson that show the idea in another form. */
+    /** Steps of this lesson that show the idea in another form, and a lesson to go back to. */
     const otherWays = () => {
-      const ways = steps.flatMap((other, position) =>
-        ['example', 'widget', 'narrated', 'image'].includes(other.type) ? [{ other, position }] : [],
-      )
-      if (ways.length === 0) return undefined
-      return el(
+      const ways = session.ways.slice(0, 3)
+      const skills = session.reviewSkills
+      if (ways.length === 0 && skills.length === 0) return undefined
+      const panel = el(
         'div',
         { class: 'lesson-ways' },
         el('h3', {}, 'See it another way'),
-        ...ways
-          .slice(0, 3)
-          .map(({ other, position }) => button(titleOf(other), { onPress: () => openStep(position) })),
+        ...ways.map((position) => button(titleOf(steps[position]), { onPress: () => openStep(position) })),
       )
+      panel.hidden = ways.length === 0
+      openPanel = panel
+      if (skills.length > 0)
+        findReview?.(skills)
+          .then((lesson) => {
+            if (!lesson || panel !== openPanel) return
+            panel.append(el('a', { class: 'button', href: lesson.href }, `Go back a step: ${lesson.title}`))
+            panel.hidden = false
+            session.offeredReview(lesson.skill)
+            onProgress?.()
+          })
+          .catch(console.warn)
+      return panel
     }
 
     // Practical tasks need a lab, which arrives with #40.

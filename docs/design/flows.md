@@ -166,7 +166,7 @@ Route: `course`. Every course has the same three parts in the same order: lesson
 Route: `lesson`. The scene is on top and the reading panel below it on a phone, side by side on a wide screen. Text never floats over the scene.
 
 - The panel works before the scene has loaded, and after it has failed.
-- Two misses bring a different way in: build it, hear it, or see a worked example.
+- Two misses bring a different way in: build it, hear it, or see a worked example. More misses bring an easier question with a hint, then a worked example, then a lesson to go back to ([rules](../adaptive/lessons.md)).
 - Pause, Space and Flat view are always in the same place. K-2 shows only Pause, and the other two are inside it.
 
 ![Lesson wireframes by age band](wireframes/08-lesson.png)

@@ -1,5 +1,6 @@
 import { randomTraits, SimulatedLearner, type LearnerTraits } from './learner'
 import { rankPathways, ReferenceEngine, type Options } from './reference'
+import { COACH } from '../../../src/engine/coach'
 import type { Track } from '../../../src/engine/records'
 import { PLACEMENT_DELIVERY } from '../../../src/engine/placement'
 import { Rng } from './rng'
@@ -20,6 +21,8 @@ const PLACED = [1, 0, 2, 3, 4]
 const BANK_ITEMS_PER_SKILL = 4
 const DAYS_PER_WEEK = 5
 const ITEMS_PER_ACTIVITY = 5
+/** Between fixed items of one question, in logits. */
+const ITEM_STEP = 0.8
 
 export interface LearnerResult {
   traits: LearnerTraits
@@ -56,6 +59,11 @@ export interface Conditions extends Options {
   learning?: number
   /** Inventory answers are random, as a young learner's may be. */
   randomInventory?: boolean
+  /**
+   * Items per question, at fixed difficulties, instead of one written to order. 1 is the planned item alone,
+   * 3 adds one easier and one harder. Learners then also get hints and a second try, as in a lesson.
+   */
+  itemsPerCheck?: number
 }
 
 export function simulate(traits: LearnerTraits, seed: number, weeks: number, options: Conditions = {}) {
@@ -77,6 +85,12 @@ export function simulate(traits: LearnerTraits, seed: number, weeks: number, opt
     item.trueLevel += bias[skill.subject]
     return item
   }
+
+  /** Around the planned item, one step apart: -1, 1, -2, 2. */
+  const othersFor = (skill: Skill) =>
+    Array.from({ length: (options.itemsPerCheck ?? 1) - 1 }, (_, i) =>
+      make(skill, () => skill.level + ITEM_STEP * Math.ceil((i + 1) / 2) * (i % 2 ? 1 : -1)),
+    )
 
   const placementErrors: number[] = []
   const placementItems: number[] = []
@@ -137,12 +151,23 @@ export function simulate(traits: LearnerTraits, seed: number, weeks: number, opt
         gap = track === 'baseline' ? 0 : gap + 1
         longestGap = Math.max(longestGap, gap)
         if (track === 'stretch' && skill.grade > traits.grade) above++
-        let misses = 0
+        engine.begin(track)
         for (let i = 0; i < ITEMS_PER_ACTIVITY; i++) {
-          const item = make(skill, (guess) => engine.itemLevel(skill.id, track, misses, guess))
+          let item: Item
+          if (options.itemsPerCheck) {
+            const planned = make(skill, () => skill.level)
+            const picked = engine.pick(planned, othersFor(skill))
+            item = picked.item as Item
+            if (picked.hint) {
+              item.level -= COACH.givenHint
+              item.trueLevel -= COACH.givenHint
+            }
+          } else item = make(skill, (guess) => engine.itemLevel(skill.id, guess))
           const score = learner.answer(item, day, true)
           engine.observe(item, score, day)
-          misses = score ? 0 : misses + 1
+          // Lessons offer a second try. Success is measured on the first.
+          if (options.itemsPerCheck && !score)
+            engine.observe(item, learner.answer(item, day, false), day, 2)
           right += score
           answered++
         }
