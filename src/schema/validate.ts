@@ -8,6 +8,7 @@ import {
   lessonSchema,
   skillsSchema,
   subjectSchema,
+  wingSchema,
   type Assessment,
   type Course,
   type Hazard,
@@ -18,6 +19,7 @@ import {
   type SkillFile,
   type Source,
   type Subject,
+  type Wing,
 } from './content.ts'
 import { checkSkills } from '../engine/skill-graph.ts'
 
@@ -41,6 +43,8 @@ export interface ContentLibrary {
   skills: Map<string, SkillFile>
   courses: Map<string, CourseContent>
   banks: Map<string, ItemBank>
+  /** Wings of the museum, which history courses share. */
+  wings: Map<string, Wing>
 }
 
 export interface ContentResult {
@@ -52,9 +56,9 @@ type Path = readonly PropertyKey[]
 type Report = (file: string, path: Path, message: string) => void
 
 const layout =
-  'Files belong in subjects/<id>.json, skills/<subject>.json, banks/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments}/<id>.json or a media/ folder beside them'
+  'Files belong in subjects/<id>.json, skills/<subject>.json, banks/<id>.json, wings/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments}/<id>.json or a media/ folder beside them'
 
-const mediaFile = /^(banks|courses\/[^/]+)\/media\/.+$/
+const mediaFile = /^(banks|wings|courses\/[^/]+)\/media\/.+$/
 
 /** Plainer wording for the two most common mistakes. Undefined keeps the message from Zod or the schema. */
 const describeIssue: z.core.$ZodErrorMap = (issue) => {
@@ -83,6 +87,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     skills: new Map(),
     courses: new Map(),
     banks: new Map(),
+    wings: new Map(),
   }
   const problems: ContentProblem[] = []
   const report: Report = (file, path, message) => problems.push({ file, path: formatPath(path), message })
@@ -129,7 +134,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
       if (courseId) partsOf(courseId)
       continue
     }
-    const top = /^(subjects|skills|banks)\/([^/]+)\.json$/.exec(file)
+    const top = /^(subjects|skills|banks|wings)\/([^/]+)\.json$/.exec(file)
     const part = /^courses\/([^/]+)\/(?:(course)|(lessons|labs|assessments)\/([^/]+))\.json$/.exec(file)
     if (top?.[1] === 'subjects') {
       const subject = read(file, subjectSchema, top[2])
@@ -138,6 +143,9 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
       const skills = read(file, skillsSchema, top[2])
       if (skills) library.skills.set(top[2], skills)
       else skillsBroken = true
+    } else if (top?.[1] === 'wings') {
+      const wing = read(file, wingSchema, top[2])
+      if (wing) library.wings.set(top[2], wing)
     } else if (top) {
       const bank = read(file, bankSchema, top[2])
       if (bank) library.banks.set(top[2], bank)
@@ -193,6 +201,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     const content = { course, ...entry }
     library.courses.set(courseId, content)
     checkCourse(courseId, content, files, needs, report)
+    checkWings(courseId, content, library.wings, files, report)
     checkSkillIds(file, course)
     for (const folder of Object.values(folders))
       for (const [id, document] of entry[folder])
@@ -206,6 +215,9 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     checkSkillIds(file, bank)
     bank.items.forEach((item, i) => checkItem(item, file, ['items', i], report))
   }
+
+  for (const [id, wing] of library.wings)
+    checkReferences(wing, `wings/${id}.json`, 'wings', wing.sources, files, report)
 
   return { library, problems }
 }
@@ -363,6 +375,45 @@ function checkCourse(
     if (!taught.has(skill)) report(courseFile, ['skills', i], `No lesson or lab teaches "${skill}"`)
     if (!assessed.has(skill)) report(courseFile, ['skills', i], `No assessment item covers "${skill}"`)
   })
+}
+
+/** History courses happen in the museum, so every place they name has to be there. */
+function checkWings(
+  courseId: string,
+  { course, ...parts }: CourseContent,
+  wings: ReadonlyMap<string, Wing>,
+  files: ReadonlyMap<string, string>,
+  report: Report,
+) {
+  if (course.environment.kind !== 'history') return
+  const check = (file: string, path: Path, place: Lesson['place']) => {
+    const { variant, bay } = { ...course.environment, ...place }
+    if (variant === undefined) return
+    // A wing that did not parse has its own problems listed.
+    if (!files.has(`wings/${variant}.json`)) {
+      // A wing the lesson takes from its course is reported there.
+      if (place?.variant !== undefined)
+        report(file, [...path, 'variant'], `There is no wings/${variant}.json`)
+      return
+    }
+    const wing = wings.get(variant)
+    if (!wing || bay === undefined || wing.rooms.some(({ id }) => id === bay)) return
+    if (place?.bay !== undefined)
+      report(file, [...path, 'bay'], `There is no room "${bay}" in wings/${variant}.json`)
+    else if (variant !== course.environment.variant)
+      report(
+        file,
+        path,
+        `Add a bay. The one in course.json, "${bay}", is not a room in wings/${variant}.json`,
+      )
+  }
+  const courseFile = `courses/${courseId}/course.json`
+  if (course.environment.variant === undefined)
+    report(courseFile, ['environment', 'variant'], 'A history course names its museum wing')
+  check(courseFile, ['environment'], course.environment)
+  for (const folder of Object.values(folders))
+    for (const [id, { place }] of parts[folder])
+      if (place) check(`courses/${courseId}/${folder}/${id}.json`, ['place'], place)
 }
 
 function checkItem(item: Item, file: string, path: Path, report: Report) {

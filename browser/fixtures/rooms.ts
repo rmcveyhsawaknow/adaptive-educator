@@ -60,7 +60,7 @@ async function measure(id: EnvironmentId, variant?: string) {
   return cost
 }
 
-const rooms = { ids: Object.keys(ROOMS) as EnvironmentId[], measure }
+const rooms = { measure }
 declare global {
   interface Window {
     rooms: typeof rooms
