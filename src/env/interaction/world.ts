@@ -47,6 +47,8 @@ export interface Thing {
   /** Read after "the", such as "screwdriver". */
   name: string
   station: string
+  /** Which model shows it, from a room's equipment list. */
+  equipment?: string
   /** What the learner reads when inspecting it. */
   about: string
   movable?: boolean

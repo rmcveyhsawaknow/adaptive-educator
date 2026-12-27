@@ -59,7 +59,8 @@ export const MAX_LAMPS = 2
 
 /**
  * Lights a room: soft light from all sides, one key light, and up to two lamps that show where to look.
- * Only the key light casts shadows, and only when the quality tier allows it.
+ * Only the key light casts shadows, and only when the quality tier allows it. Its shadows reach 4.5 meters from
+ * its target, so a long room moves the light along with the learner.
  */
 export function lightRoom(
   scene: Scene,
@@ -68,7 +69,7 @@ export function lightRoom(
     shadows = false,
     lamps = [],
   }: { shadows?: boolean; lamps?: { at: Vec3; color?: number; strength?: number }[] } = {},
-): void {
+): { key: DirectionalLight; lamps: PointLight[] } {
   if (lamps.length > MAX_LAMPS) throw new Error(`A room can have ${MAX_LAMPS} lamps, not ${lamps.length}`)
   const m = MOODS[mood]
   scene.background = new Color(m.background)
@@ -81,10 +82,12 @@ export function lightRoom(
   key.shadow.bias = -0.0005
   key.shadow.normalBias = 0.03
   Object.assign(key.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: 0.5, far: 14 })
-  scene.add(key)
-  for (const { at, color = COLOR.lamplight, strength = 5 } of lamps) {
+  scene.add(key, key.target)
+  const points = lamps.map(({ at, color = COLOR.lamplight, strength = 5 }) => {
     const lamp = new PointLight(color, strength, 6)
     lamp.position.set(...at)
     scene.add(lamp)
-  }
+    return lamp
+  })
+  return { key, lamps: points }
 }
