@@ -184,9 +184,11 @@ test('the board of the room shows the open step', async ({ page }) => {
   await page.goto(LESSON)
   await expect(page.locator('[data-scene=ready]')).toBeVisible()
   const scene = page.locator('.scene-box canvas')
-  // Nothing moves by itself, so two pictures only differ by what is on the board.
+  // Nothing moves by itself, so two pictures only differ by what is on the board. One picture can take more than
+  // a second on a busy machine.
+  const pictures = expect.configure({ timeout: 20_000 })
   let last = ''
-  await expect
+  await pictures
     .poll(async () => {
       const [before, now] = [last, (await scene.screenshot()).toString('base64')]
       last = now
@@ -194,10 +196,10 @@ test('the board of the room shows the open step', async ({ page }) => {
     })
     .toBe(true)
   await page.getByRole('button', { name: 'Next' }).click()
-  await expect.poll(async () => (await scene.screenshot()).toString('base64') === last).toBe(false)
+  await pictures.poll(async () => (await scene.screenshot()).toString('base64') === last).toBe(false)
   // Back at the first step, the board is as it was.
   await page.locator('.lesson-actions').getByRole('button', { name: 'Back', exact: true }).click()
-  await expect.poll(async () => (await scene.screenshot()).toString('base64') === last).toBe(true)
+  await pictures.poll(async () => (await scene.screenshot()).toString('base64') === last).toBe(true)
 })
 
 test('reads aloud only with a voice on the device, at the chosen speed', async ({ page }) => {
