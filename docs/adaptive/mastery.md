@@ -1,0 +1,30 @@
+# Mastery in code
+
+`src/engine/mastery.ts` follows section 4 of the [model](model.md#4-mastery-22). It has no UI, storage or renderer imports.
+
+## Connecting it
+
+`learnMastery(graph)` is a `Learn` function. Pass it to the event log, and every counted answer updates the saved records in the same step as the save:
+
+```ts
+const log = new EventLog(store, learnMastery(graph))
+```
+
+Save `start: { grade }` in the learner's records when a profile is made. Until placement, estimates begin at that grade.
+
+## Reading it
+
+Build a `Mastery` from the saved state. Every question about time takes the time to answer for, in milliseconds.
+
+| Call | Answer |
+| --- | --- |
+| `state(skill, time)` | `not-started`, `learning`, `proficient`, `mastered` or `needs-review` |
+| `isSecure(skill, time)` | The learner has it. Also true when it is due for review, or already known from placement. Use it for the graph's `frontier` |
+| `dueForReview(time)` | Skills to review now, least remembered first |
+| `reviewAt(skill)` | When recall drops to the review line |
+| `confidence(skill, bar, time)` | Chance of being past a bar |
+| `get(skill)` | The estimate itself |
+
+## Placement
+
+Placement (#21) calls `notePlacement` for each answer, which keeps it as evidence for strengths and reading, then `seed` with the result and the time.

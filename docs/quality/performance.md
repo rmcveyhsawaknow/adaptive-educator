@@ -25,9 +25,9 @@ On a 3 Mbps connection, the first load at its limit plus two fonts takes about 0
 
 | Budget | Limit | Study nook now |
 | --- | --- | --- |
-| Draw calls | 100 | 57 |
-| Triangles | 100,000 | 906 |
-| Texture memory | 32 MB | 0.1 MB |
+| Draw calls | 100 | 19 |
+| Triangles | 100,000 | 15,456 |
+| Texture memory | 32 MB | 6.9 MB |
 | Script time per frame | 8 ms | About 2 ms |
 | Script memory after opening the room | 80 MB | 4 MB |
 

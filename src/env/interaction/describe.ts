@@ -10,6 +10,9 @@ export function stateOf(world: World, { id, controls = [] }: Thing): string[] {
     const value = world.value(id, control.property)
     if (control.type === 'number')
       return `${control.name} ${value}${control.unit ? ` ${control.unit}` : ''}`
+    if (control.type === 'choice') {
+      return `${control.name} ${control.options.find((option) => option.value === value)!.label}`
+    }
     const state = value ? 'on' : 'off'
     return control.name ? `${control.name} ${state}` : state
   })

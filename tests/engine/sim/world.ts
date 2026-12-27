@@ -1,5 +1,5 @@
-import { GRADE_LEVEL } from '../../../src/engine/scale'
-import { DIMENSIONS, type Dimension } from '../../../src/engine/skill-graph'
+import { difficultyOf, GRADE_LEVEL, type Challenge } from '../../../src/engine/scale'
+import { DIMENSIONS, SkillGraph, type Dimension } from '../../../src/engine/skill-graph'
 import { Rng } from './rng'
 
 export { DIMENSIONS, GRADE_LEVEL }
@@ -12,6 +12,7 @@ export interface Skill {
   id: number
   subject: number
   grade: number
+  challenge: Challenge
   /** Authored difficulty in logits. */
   level: number
   /** One weight per dimension, summing to 1. */
@@ -142,7 +143,7 @@ export const PATHWAYS: Pathway[] = [
 export const vector = (weights: Partial<Record<Dimension, number>>): number[] =>
   DIMENSIONS.map((d) => weights[d] ?? 0)
 
-const SKILLS_PER_GRADE = 3
+const CHALLENGES = ['easier', 'on-grade', 'harder'] as const
 
 export function buildSkills(seed: number): Skill[] {
   const rng = new Rng(seed)
@@ -151,7 +152,7 @@ export function buildSkills(seed: number): Skill[] {
     let previous: number[] = []
     for (let grade = 0; grade < GRADE_LEVEL.length; grade++) {
       const current: number[] = []
-      for (let k = 0; k < SKILLS_PER_GRADE; k++) {
+      for (let k = 0; k < CHALLENGES.length; k++) {
         // Skills in one subject lean on its dimensions in different proportions.
         const raw = vector(subject.weights).map((w) => (w ? w * Math.exp(rng.normal(0, 0.5)) : 0))
         const total = raw.reduce((a, b) => a + b, 0)
@@ -160,7 +161,8 @@ export function buildSkills(seed: number): Skill[] {
           id,
           subject: s,
           grade,
-          level: GRADE_LEVEL[grade] + (k - 1) * 0.15,
+          challenge: CHALLENGES[k],
+          level: difficultyOf(grade, CHALLENGES[k]),
           weights: raw.map((w) => w / total),
           prerequisites: previous.length ? [previous[k]] : [],
           baseline: subject.baseline,
@@ -171,6 +173,25 @@ export function buildSkills(seed: number): Skill[] {
     }
   })
   return skills
+}
+
+/** The id a simulated skill has in the real skill graph. */
+export const nodeId = (skill: Skill) => `s${skill.subject}.all.k${skill.id}`
+
+/** The real skill graph, built from the synthetic curriculum. */
+export function buildGraph(skills: Skill[]): SkillGraph {
+  return new SkillGraph(
+    skills.map((skill) => ({
+      id: nodeId(skill),
+      name: `Skill ${skill.id}`,
+      grade: skill.grade,
+      challenge: skill.challenge,
+      prerequisites: skill.prerequisites.map((id) => nodeId(skills[id])),
+      standards: [{ framework: 'simulated', code: `${skill.id}` }],
+      aptitudes: Object.fromEntries(skill.weights.flatMap((w, d) => (w ? [[DIMENSIONS[d], w]] : []))),
+      baseline: skill.baseline,
+    })),
+  )
 }
 
 export interface Item {

@@ -18,6 +18,13 @@ const mastery = {
   halfLife: 3,
   attempts: 5,
   lastSeen: 1000,
+  startAbility: 0,
+  startUncertainty: 1.6,
+  updated: 1000,
+  successDays: 1,
+  lastSuccess: 1000,
+  information: 0.9,
+  weighted: 0.3,
 }
 const plan = {
   created: 1000,
@@ -238,7 +245,8 @@ describe('IndexedDB', () => {
       database.createObjectStore('extra' as 'settings', { keyPath: 'name' })
       const records = transaction.objectStore('records')
       for (const row of await records.getAll())
-        await records.put({ ...row, value: { ...row.value, created: row.value.created + 1 } })
+        if (row.name === 'plan')
+          await records.put({ ...row, value: { ...row.value, created: row.value.created + 1 } })
     }
     const second = new LearnerStore(await openIndexedDatabase(name, [...migrations, next]))
     expect(await contents(second)).toEqual([

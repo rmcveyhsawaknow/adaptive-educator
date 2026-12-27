@@ -53,4 +53,31 @@ describe('describePlace', () => {
     world.setHidden('saw', true)
     expect(describePlace(world)).not.toContain('saw')
   })
+
+  it('names the option that is chosen', () => {
+    const world = new World({
+      stations: [{ id: 'desk', name: 'desk' }],
+      things: [
+        {
+          id: 'window',
+          name: 'window',
+          station: 'desk',
+          about: 'It looks out over the garden.',
+          controls: [
+            {
+              type: 'choice',
+              property: 'time',
+              name: 'time of day',
+              options: [
+                { value: 'day', label: 'morning' },
+                { value: 'night', label: 'night' },
+              ],
+              value: 'day',
+            },
+          ],
+        },
+      ],
+    })
+    expect(describePlace(world)).toContain('window (time of day morning)')
+  })
 })

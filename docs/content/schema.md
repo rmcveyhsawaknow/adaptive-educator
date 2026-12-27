@@ -49,7 +49,7 @@ A **source** has an `id`, `title`, `publisher`, `https` link in `url`, and the d
 
 ## Text
 
-Longer text fields, such as `body`, `prompt` and `explanation`, take Markdown, with inline math between dollar signs: `$\\frac{1}{4}$` in JSON. Write a dollar sign for money as `\\$5` in JSON. HTML is refused. Titles, labels and `alt` text are one plain line. Images and audio are files in the `media/` folder. Links and inline images are refused in text. Cite a page in `sources`, where the app can list it for the learner.
+Longer text fields, such as `body`, `prompt` and `explanation`, take Markdown (paragraphs, lists, `###` headings, `>` quotes, bold, italics and code), with inline math between dollar signs: `$\\frac{1}{4}$` in JSON. Write a dollar sign for money as `\\$5` in JSON. HTML is refused. Titles, labels and `alt` text are one plain line. Images and audio are files in the `media/` folder. Links and inline images are refused in text. Cite a page in `sources`, where the app can list it for the learner.
 
 Images and recordings that are not original name their `source`, which must be one marked `adapted`. Audio is written as `{ "src": "media/say-it.mp3" }`.
 

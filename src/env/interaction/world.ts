@@ -29,7 +29,17 @@ export interface SwitchControl {
   on: boolean
 }
 
-export type Control = NumberControl | SwitchControl
+/** A selector with named positions, such as a machine's polarity or the color of a room. */
+export interface ChoiceControl {
+  type: 'choice'
+  property: string
+  name: string
+  /** `label` is read after "Set the <name> to", such as "evening". */
+  options: { value: string; label: string }[]
+  value: string
+}
+
+export type Control = NumberControl | SwitchControl | ChoiceControl
 
 /** Something in the scene. A thing can have several abilities, and every thing can be inspected. */
 export interface Thing {
@@ -55,7 +65,7 @@ export interface Deed {
   with?: string
   to?: string
   property?: string
-  value?: number | boolean
+  value?: number | boolean | string
 }
 
 export interface Outcome {
@@ -83,6 +93,9 @@ type Place = { at: 'home' } | { at: 'hand' } | { at: 'worn' } | { at: 'on'; id: 
 
 const HOME: Place = { at: 'home' }
 
+/** The same form as ids in course content. Action ids are joined with dots and colons, so neither may appear. */
+const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/
+
 function sentence(text: string): string {
   return text[0].toUpperCase() + text.slice(1)
 }
@@ -95,19 +108,28 @@ export class World {
   #places = new Map<string, Place>()
   /** Where the held thing came from, so it can go back. */
   #origin: Place = HOME
-  #values = new Map<string, number | boolean>()
+  #values = new Map<string, number | boolean | string>()
   #hidden = new Set<string>()
   #focus: string | null = null
   #guards = new Set<Guard>()
   #listeners = new Set<(outcome: Outcome | null) => void>()
 
-  constructor({ stations, things }: { stations: Station[]; things: Thing[] }) {
+  /** Starts at `start` when there is such a station, and otherwise at the first one. */
+  constructor({ stations, things, start }: { stations: Station[]; things: Thing[]; start?: string }) {
     if (!stations.length) throw new Error('A world needs at least one station')
     this.stations = stations
     this.things = things
-    this.#station = stations[0].id
+    this.#station = (stations.find(({ id }) => id === start) ?? stations[0]).id
     this.#thingById = new Map(things.map((thing) => [thing.id, thing]))
     const ids = [...stations, ...things].map(({ id }) => id)
+    const names = things.flatMap(({ controls = [] }) =>
+      controls.flatMap((control) => [
+        control.property,
+        ...(control.type === 'choice' ? control.options.map(({ value }) => value) : []),
+      ]),
+    )
+    const unusable = [...ids, ...names].find((id) => !ID.test(id))
+    if (unusable !== undefined) throw new Error(`Use lowercase words joined by hyphens, not "${unusable}"`)
     const repeated = ids.find((id, i) => ids.indexOf(id) !== i)
     if (repeated) throw new Error(`The id "${repeated}" is used twice`)
     for (const { id, station, controls = [] } of things) {
@@ -118,6 +140,9 @@ export class World {
         throw new Error(`"${id}" has two switches without a name`)
       }
       for (const control of controls) {
+        if (control.type === 'choice' && !control.options.some(({ value }) => value === control.value)) {
+          throw new Error(`"${control.value}" is not an option of "${id}"`)
+        }
         this.#values.set(
           `${id}.${control.property}`,
           control.type === 'switch' ? control.on : control.value,
@@ -149,7 +174,7 @@ export class World {
     return thing
   }
 
-  value(id: string, property: string): number | boolean | undefined {
+  value(id: string, property: string): number | boolean | string | undefined {
     return this.#values.get(`${id}.${property}`)
   }
 
@@ -254,6 +279,19 @@ export class World {
         property,
         value: !value,
       })
+      return
+    }
+    if (control.type === 'choice') {
+      // Starting after the current one, so doing the first action again and again visits them all.
+      const at = control.options.findIndex((option) => option.value === value)
+      for (const option of [...control.options.slice(at + 1), ...control.options.slice(0, at)]) {
+        add(`choose.${property}.${option.value}`, `Set the ${control.name} to ${option.label}`, {
+          action: 'set',
+          target: thing.id,
+          property,
+          value: option.value,
+        })
+      }
       return
     }
     for (const [key, word, change] of [
@@ -383,6 +421,10 @@ export class World {
         const control = thing.controls!.find((candidate) => candidate.property === property)!
         if (control.type === 'switch')
           return `The ${control.name ?? thing.name} is ${value ? 'on' : 'off'}.`
+        if (control.type === 'choice') {
+          const { label } = control.options.find((option) => option.value === value)!
+          return `${sentence(control.name)}: ${label}.`
+        }
         return `${sentence(control.name)}: ${value}${control.unit ? ` ${control.unit}` : ''}.`
       }
       default:

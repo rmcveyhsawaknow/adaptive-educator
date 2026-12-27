@@ -1,8 +1,8 @@
 # Simulated learners
 
-Adaptive logic cannot be judged by eye. `tests/engine/sim` runs made-up learners, whose true abilities we know, through placement, weeks of learning and planning. It then measures how close the engine came. It runs with `npm test`, in about 10 seconds.
+Adaptive logic cannot be judged by eye. `tests/engine/sim` runs made-up learners, whose true abilities we know, through placement, weeks of learning and planning. It then measures how close the engine came. It runs with `npm test`, in about 20 seconds.
 
-The thresholds are in the [model specification](model.md#thresholds-enforced-by-28). Change them there first, then in `simulation.test.ts`.
+The thresholds are in the [model specification](model.md#thresholds-enforced-by-28). Change them there first, then in the test files.
 
 | File | What it holds |
 | --- | --- |
@@ -10,7 +10,9 @@ The thresholds are in the [model specification](model.md#thresholds-enforced-by-
 | `learner.ts` | The simulated learner. The engine never sees its true values |
 | `reference.ts` | The specification written in the plainest way that runs |
 | `run.ts` | The simulation loop, the measurements and the harsher conditions |
-| `simulation.test.ts` | The thresholds and the report |
+| `simulation.test.ts` | The thresholds in normal conditions |
+| `conditions.test.ts` | The thresholds in harder conditions |
+| `report.ts` | The checks and the report |
 
 ## Reading the report
 
@@ -26,9 +28,14 @@ Every run uses fixed seeds, so a result changes only when the code or the thresh
 
 `reference.ts` stands in for the engine until #21 to #27 are built. Each of those issues replaces its part with a call to the module in `src/engine` and keeps the thresholds passing. When the last part is replaced, the file is deleted.
 
+| Part | Runs on |
+| --- | --- |
+| Skill graph, mastery and review | `src/engine/skill-graph.ts`, `src/engine/mastery.ts` |
+| Placement, strengths, interests, plan, in-session adaptation, pathways | `reference.ts` |
+
 ## Comparing an alternative
 
-`population(count, weeks, conditions)` takes switches for the options we rejected (`plainRasch`, `naiveAptitude`, `rawGrowth`, `ignoreReading`) and for a harsher world (`subjectBias`, `weightError`, `learning`, `randomInventory`). To propose a change to the specification, add a switch, run both on at least 400 learners, and put both results in the pull request.
+`population(count, weeks, conditions)` takes switches for the options we rejected (`plainRasch`, `naiveAptitude`, `ignoreReading`) and for a harsher world (`subjectBias`, `weightError`, `learning`, `randomInventory`). To propose a change to the specification, add a switch, run both on at least 400 learners, and put both results in the pull request.
 
 ## What it cannot tell us
 

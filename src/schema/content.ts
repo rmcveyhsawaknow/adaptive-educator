@@ -4,6 +4,7 @@
 // field has a schema default: the types describe the JSON exactly as it is written.
 import { z } from 'zod'
 import type { CourseKind } from '../engine/environment.ts'
+import { inlineMath } from './text.ts'
 import { DIMENSIONS, type Dimension } from '../engine/skill-graph.ts'
 
 // --- Shared values ---
@@ -35,8 +36,6 @@ const label = text(160)
   .regex(/^[^\r\n]*$/, 'Must be a single line')
   .refine((value) => !html.test(value), htmlMessage)
 
-/** Inline math between dollar signs. A dollar sign for money is written with a backslash before it. */
-const inlineMath = /(?<!\\)\$(?:\\.|[^$\\\n])+\$/g
 /** Inline links and images, reference links and their definitions, and bare addresses. */
 const link = /\]\s?[([]|^\s*\[[^\]]+\]:|:\/\/|\bwww\./im
 
