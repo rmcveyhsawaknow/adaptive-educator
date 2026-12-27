@@ -39,6 +39,11 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run check:hosts
+      - name: Add the portable edition as a download
+        run: |
+          npm run build:portable
+          mv dist-portable adaptive-educator
+          zip --quiet --recurse-paths dist/adaptive-educator-portable.zip adaptive-educator
       - name: Publish the tested build to the gh-pages branch
         working-directory: dist
         env:

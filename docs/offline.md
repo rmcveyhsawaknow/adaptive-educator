@@ -27,7 +27,14 @@ Other tabs are not reloaded, because someone may be in the middle of a question.
 
 If another app on the same address, or the browser, removes the kept files, the next visit with a connection brings back the app itself. Saved courses then have to be saved again.
 
-## Trying it
+## Portable edition
+
+`npm run build:portable` makes `dist-portable/`, a folder that opens from a disk or USB drive by its `index.html`, without a server. The release puts it on the site as `adaptive-educator-portable.zip`, and Use it offline links to it when it is there.
+
+A page opened from a disk may not load script modules or read other files. So this edition has one plain script, and `files.js` holds the content, pictures and models. Sound is played from the folder. It has no service worker and no updates: a new edition replaces the folder.
+
+Progress is saved by the browser on that computer, not on the drive. A progress file carries it to another one. Browsers may show every page opened from a disk the same storage, so other pages on that computer could read it.
+
 
 The development server has no service worker. Use a build. `DRAFTS=1` puts draft courses in it:
 
@@ -35,10 +42,10 @@ The development server has no service worker. Use a build. `DRAFTS=1` puts draft
 DRAFTS=1 npm run build && npm run preview
 ```
 
-`browser/offline.spec.ts` stops the server and plays a saved lesson, and publishes a second version. The other browser tests block the service worker.
+`browser/offline.spec.ts` stops the server and plays a saved lesson, and publishes a second version. `browser/portable.spec.ts` opens the portable edition from a folder. The other browser tests block the service worker.
 
 ## Limits
 
 - Browsers may clear these files when the device runs low on space. Saving a course asks the browser not to, and it can refuse. Safari also clears sites that were not opened for about a week, unless the app is on the home screen. That includes progress, so a progress file is the safe copy.
-- It needs https or localhost. On plain http, such as some school servers, the app works with a connection only.
+- Saving on the device needs https or localhost. On plain http, such as some school servers, the app works with a connection only. The portable edition is an alternative there.
 - Several apps can share one address, as they do on GitHub Pages. The cache is named after the app's folder, and other caches are left alone.

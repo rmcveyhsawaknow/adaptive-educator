@@ -1,4 +1,4 @@
-import type { Plugin } from 'vite'
+import type { BuildOptions, Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 import { contentFiles } from './scripts/content-files.ts'
 import { offline } from './scripts/offline.ts'
@@ -29,19 +29,36 @@ const addContentPolicy: Plugin = {
   ],
 }
 
-export default defineConfig({
+/** One plain script, because a page opened from a disk may not load modules. See scripts/build-portable.ts. */
+const portableBuild = {
+  chunkSizeWarningLimit: 2000,
+  assetsInlineLimit: 0,
+  cssCodeSplit: false,
+  rolldownOptions: {
+    input: 'index.html',
+    output: { format: 'iife', codeSplitting: false },
+    checks: { emptyImportMeta: false },
+  },
+} as const satisfies BuildOptions
+
+export default defineConfig(({ mode }) => ({
   // Relative URLs so the build runs from any path: GitHub Pages, a sub-folder or a USB drive.
   base: './',
-  plugins: [addContentPolicy, contentFiles(), offline()],
+  plugins: mode === 'portable' ? [addContentPolicy] : [addContentPolicy, contentFiles(), offline()],
   // Without this the development server finds the packages of test pages only when one opens, and then reloads
   // every open page. That breaks whichever browser test is running.
   optimizeDeps: { entries: ['*.html', 'browser/fixtures/*.html', 'docs/design/reference/*.html'] },
   test: { include: ['tests/**/*.test.ts'] },
-  build: {
-    chunkSizeWarningLimit: 800,
-    rolldownOptions: {
-      input: ['index.html', 'privacy.html'],
-      output: { codeSplitting: { groups: [{ name: 'three', test: /node_modules\/three/ }] } },
-    },
-  },
-})
+  build:
+    mode === 'portable'
+      ? portableBuild
+      : {
+          chunkSizeWarningLimit: 800,
+          // The security policy does not allow fonts inside a style sheet.
+          assetsInlineLimit: 0,
+          rolldownOptions: {
+            input: ['index.html', 'privacy.html'],
+            output: { codeSplitting: { groups: [{ name: 'three', test: /node_modules\/three/ }] } },
+          },
+        },
+}))

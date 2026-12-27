@@ -1,4 +1,5 @@
 import { choices, el, toast, type Choice } from '../../ui'
+import { isPortable } from '../offline.ts'
 import { hrefTo } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
 import type { Preferences } from '../storage/schema.ts'
@@ -22,11 +23,9 @@ export const settings: ShowScreen = async (context, route) => {
     return (await import('./saved-courses.ts')).savedCourses(context, route)
   const { learner, store, reloadLearner } = context
   const privacy = el('p', {}, el('a', { href: './privacy.html' }, 'Privacy'))
-  const offline = el(
-    'a',
-    { class: 'button plain', href: hrefTo({ name: 'settings', id: 'offline' }) },
-    'Use it offline',
-  )
+  const offline =
+    !isPortable &&
+    el('a', { class: 'button plain', href: hrefTo({ name: 'settings', id: 'offline' }) }, 'Use it offline')
   const back = { name: learner ? 'plan' : 'home' } as const
   if (!learner)
     return {

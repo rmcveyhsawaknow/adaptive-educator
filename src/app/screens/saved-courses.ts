@@ -1,6 +1,6 @@
 import { button, el, note } from '../../ui'
 import { ChangedFileError, isFull } from '../../offline/files.ts'
-import { canWorkOffline, SavedCourses, type OfflineCourse } from '../offline.ts'
+import { canWorkOffline, portableDownload, SavedCourses, type OfflineCourse } from '../offline.ts'
 import { hrefTo, type Route } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
 
@@ -21,7 +21,7 @@ export const savedCourses: ShowScreen = async ({ content }) => {
       ],
       back,
     }
-  const { courses } = await content.index()
+  const [{ courses }, portable] = await Promise.all([content.index(), portableDownload()])
   const status = el('div', { role: 'status' })
 
   const row = async ({ id, title }: (typeof courses)[number]) => {
@@ -86,6 +86,21 @@ export const savedCourses: ShowScreen = async ({ content }) => {
         ? el('p', {}, 'There are no courses yet. The first ones are being written.')
         : el('ul', { class: 'saved-courses' }, ...(await Promise.all(courses.map(row)))),
       el('small', {}, 'Removing a course only removes its files. Your answers and progress stay.'),
+      ...(portable
+        ? [
+            el('h2', {}, 'Take it on a USB drive'),
+            el(
+              'p',
+              {},
+              'This edition has every course and never needs a connection. Unpack the file and open index.html.',
+            ),
+            el(
+              'a',
+              { class: 'button plain', href: portable.href, download: '' },
+              `Download the portable edition, ${size(portable.bytes)}`,
+            ),
+          ]
+        : []),
       el('a', { class: 'button quiet', href: hrefTo({ name: 'course' }) }, 'All courses'),
     ],
     back,

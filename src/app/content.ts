@@ -10,7 +10,11 @@ import type {
   Wing,
 } from '../schema/content.ts'
 import { CHANGED_STATUS } from '../offline/files.ts'
+import { portableAddress as findPortable } from './portable.ts'
 import type { ContentIndex } from '../schema/content-index.ts'
+
+/** In the portable edition, pictures are inside a script (src/app/portable.ts). */
+const portableAddress = (url: string) => (import.meta.env.MODE === 'portable' ? findPortable(url) : url)
 
 /** The link names something that is not in this edition of the app. */
 export class NotFoundError extends Error {}
@@ -39,10 +43,10 @@ export class Content {
     this.#read<Assessment>(`courses/${course}/assessments/${id}.json`)
 
   /** The address of a picture or sound named in a file of the course. */
-  media = (course: string, src: string) => `${this.#base}courses/${course}/${src}`
+  media = (course: string, src: string) => portableAddress(`${this.#base}courses/${course}/${src}`)
 
   /** The address of a picture named in a wing. */
-  wingMedia = (src: string) => `${this.#base}wings/${src}`
+  wingMedia = (src: string) => portableAddress(`${this.#base}wings/${src}`)
 
   /** Each file is fetched once. One that failed is fetched again the next time. */
   #read<T>(path: string): Promise<T> {

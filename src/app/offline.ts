@@ -12,9 +12,20 @@ import {
 
 const scope = () => new URL('./', document.baseURI).href.replace(/[?#].*$/, '')
 
+/** The portable edition is on the device already. */
+export const isPortable = import.meta.env.MODE === 'portable'
+
 /** Browsers allow it on https and localhost only. The development server has no list of files. */
 export const canWorkOffline = () =>
-  import.meta.env.PROD && 'serviceWorker' in navigator && 'caches' in window
+  import.meta.env.PROD && !isPortable && 'serviceWorker' in navigator && 'caches' in window
+
+/** The portable edition as one file, which only the published site has. Undefined elsewhere and offline. */
+export async function portableDownload(): Promise<{ href: string; bytes: number } | undefined> {
+  const href = './adaptive-educator-portable.zip'
+  const response = await fetch(href, { method: 'HEAD' }).catch(() => undefined)
+  const bytes = Number(response?.headers.get('content-length'))
+  return response?.ok && bytes > 0 ? { href, bytes } : undefined
+}
 
 export interface UpdateEvents {
   /** A new version is on the device. It is used once `update` is called, or when every tab has closed. */
