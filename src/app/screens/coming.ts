@@ -28,22 +28,6 @@ export const placement = coming(
     back: home,
   },
 )
-/** #19 and #25 */
-export const plan = coming(
-  'Today',
-  'Soon your plan for the day will be here, with a reason for each step.',
-  {
-    tab: 'today',
-  },
-)
-/** #19 and #23 */
-export const strengths = coming(
-  'Strengths',
-  'Soon you can see here what you are good at, and how we know.',
-  {
-    tab: 'strengths',
-  },
-)
 /** #27 */
 export const pathway = coming('Paths', 'Soon you can compare trades, technical work and more study here.', {
   tab: 'paths',
