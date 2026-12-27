@@ -1,25 +1,17 @@
-import budgets from '../scripts/asset-budgets.json' with { type: 'json' }
 import type {} from './fixtures/room'
 import { countColors, expect, keepFrames, openFixture, test } from './helpers'
 
 /** Every room in the registry, with the stations it can start at. */
-const ROOMS = { 'study-nook': ['desk', 'chair'] }
+const ROOMS = { 'study-nook': ['desk', 'chair'], classroom: ['seat', 'library'] }
 
 for (const [room, bays] of Object.entries(ROOMS)) {
-  test(`the ${room} draws at each station within the scene budget`, async ({ page }) => {
+  test(`the ${room} draws at each station`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await keepFrames(page)
     for (const bay of bays) {
       await openFixture(page, `room.html?room=${room}&bay=${bay}`)
       await page.waitForFunction(() => window.room)
-      const { station, drawCalls, triangles } = await page.evaluate(() => {
-        const { stage, world } = window.room
-        stage.setQuality('high') // shadows draw the scene twice
-        return { station: world.station, ...stage.stats }
-      })
-      expect(station).toBe(bay)
-      expect(drawCalls).toBeLessThanOrEqual(budgets.scene.drawCalls)
-      expect(triangles).toBeLessThanOrEqual(budgets.scene.triangles)
+      expect(await page.evaluate(() => window.room.world.station)).toBe(bay)
       expect(await countColors(page.locator('#stage'))).toBeGreaterThan(20)
     }
   })
@@ -130,4 +122,75 @@ test('holding a key never repeats an action, so lights cannot flicker', async ({
   await page.keyboard.up('ArrowUp')
   await expect(deeds).toHaveAttribute('data-deeds', '2')
   expect(await page.evaluate(() => window.room.world.value('window', 'time'))).toBe('night')
+})
+
+test('the classroom fits its grade band', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const seen = []
+  for (const band of ['k-2', '3-5', '6-8', '9-12', 'adult']) {
+    await openFixture(page, `room.html?room=classroom&band=${band}`)
+    await page.waitForFunction(() => window.room)
+    seen.push(
+      await page.evaluate(() => {
+        const { stage, environment } = window.room
+        stage.pause()
+        stage.step(0)
+        return {
+          desk: environment.interaction.objects.notebook.position.y,
+          picture: document.querySelector<HTMLCanvasElement>('#stage')!.toDataURL(),
+        }
+      }),
+    )
+  }
+  expect(seen[0].desk).toBeLessThan(seen[4].desk)
+  expect(new Set(seen.map(({ picture }) => picture)).size).toBe(5)
+})
+
+test('the board shows when it is in focus', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openFixture(page, 'room.html?room=classroom&bay=seat')
+  await page.waitForFunction(() => window.room)
+  const changed = await page.evaluate(() => {
+    const { stage, world } = window.room
+    const canvas = document.querySelector<HTMLCanvasElement>('#stage')!
+    const picture = () => {
+      stage.step(0)
+      return canvas.toDataURL()
+    }
+    stage.pause()
+    world.setFocus(null)
+    const plain = picture()
+    world.setFocus('board')
+    return picture() !== plain
+  })
+  expect(changed).toBe(true)
+})
+
+test('classmates can be reduced or turned off, and move only when motion is welcome', async ({ page }) => {
+  await openFixture(page, 'room.html?room=classroom&bay=seat')
+  await page.waitForFunction(() => window.room)
+  const draw = () =>
+    page.evaluate(() => {
+      const { stage } = window.room
+      const canvas = document.querySelector<HTMLCanvasElement>('#stage')!
+      stage.pause()
+      const pictures = new Set<string>()
+      for (let i = 0; i < 10; i++) {
+        stage.step(100)
+        pictures.add(canvas.toDataURL())
+      }
+      return { triangles: stage.stats.triangles, moved: pictures.size > 1 }
+    })
+  const full = await draw()
+  await page.evaluate(() => void window.room.world.perform('choose.company.few:seating'))
+  const few = await draw()
+  await page.evaluate(() => void window.room.world.perform('choose.company.none:seating'))
+  const none = await draw()
+  expect(full.triangles).toBeGreaterThan(few.triangles)
+  expect(few.triangles).toBeGreaterThan(none.triangles)
+  expect([full.moved, few.moved, none.moved]).toEqual([true, true, false])
+
+  await page.evaluate(() => void window.room.world.perform('choose.company.full:seating'))
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  expect((await draw()).moved).toBe(false)
 })

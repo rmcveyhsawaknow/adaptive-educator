@@ -42,7 +42,7 @@ const view = new PlaceView({
 })
 const guide = new EnvironmentGuide(view, () => preference, {
   'study-nook': room('study-nook'),
-  classroom: room('classroom'),
+  classroom: { ...room('classroom'), followsGradeBand: true },
   workshop: room('workshop'),
 })
 
