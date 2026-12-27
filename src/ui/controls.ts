@@ -95,6 +95,10 @@ export interface Choice<T extends string> {
   value: T
   label: string
   icon?: IconName
+  /** Shown above the label instead of an icon. Give an image an empty `alt`. */
+  picture?: Element
+  /** Leaves the label to screen readers, for a picture that everyone knows. */
+  hideLabel?: boolean
   detail?: string
 }
 
@@ -130,13 +134,13 @@ export function choices<T extends string>(
     'fieldset',
     { class: 'choices', style: `--columns: ${columns}` },
     el('legend', { class: hideLegend && 'only-read' }, question),
-    ...options.map(({ label, icon: name, detail }, i) =>
+    ...options.map(({ label, icon: name, picture, hideLabel, detail }, i) =>
       el(
         'label',
         { class: 'tile' },
         inputs[i],
-        name && icon(name),
-        el('span', {}, label),
+        picture ?? (name && icon(name)),
+        el('span', { class: hideLabel && 'only-read' }, label),
         detail && el('small', {}, detail),
       ),
     ),

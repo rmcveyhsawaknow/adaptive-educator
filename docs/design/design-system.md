@@ -53,7 +53,8 @@ Sizes are in `rem`, so they also grow with the browser's own text size.
 | Component | Use it for | Take care |
 | --- | --- | --- |
 | `button`, `iconButton` | Any action | One `main` button per screen |
-| `choices` | Picking one or several answers | Use `most` for a limit. Chosen tiles get a check mark, not only a color |
+| `choices` | Picking one or several answers | Use `most` for a limit. Chosen tiles get a check mark, not only a color. A tile can show a `picture` in place of an icon |
+| `avatar` | The picture of a learner, beside the nickname | Saved by id. Keep the ids, because profiles use them |
 | `textField` | Short typed answers | Call `validate()` when the learner presses the button, not while they type |
 | `tabs` | Switching panels inside one screen | Not for moving around the app |
 | `mainNav` | Moving around the app | Four items, three for K-2 |

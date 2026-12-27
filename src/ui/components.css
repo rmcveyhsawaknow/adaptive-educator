@@ -82,6 +82,11 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+  .avatar {
+    flex: none;
+    width: 2.5em;
+    height: 2.5em;
+  }
 
   /* Buttons */
   .button,
@@ -329,6 +334,19 @@
   .tile > .icon {
     width: 2em;
     height: 2em;
+  }
+  .tile > .avatar {
+    width: min(100%, 3.5em);
+    height: auto;
+  }
+  /* Pictures side by side line up, however long the words under them are. */
+  .tile:has(> img) {
+    justify-content: start;
+  }
+  .tile > img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-small);
   }
   .tile:hover {
     background: var(--sunken);
