@@ -21,6 +21,13 @@ export function readContentFolder(root: string): Map<string, string> {
   return files
 }
 
+/** Each skill once, the main one first: the skill that most items name first. */
+function skillsOf(items: readonly { skills: readonly string[] }[]): string[] {
+  const leads = new Map(items.flatMap(({ skills }) => skills).map((skill) => [skill, 0]))
+  for (const { skills } of items) leads.set(skills[0], leads.get(skills[0])! + 1)
+  return [...leads].sort(([, a], [, b]) => b - a).map(([skill]) => skill)
+}
+
 export function buildIndex(library: ContentLibrary, drafts: boolean): ContentIndex {
   const courses = [...library.courses.values()]
     .filter(({ course }) => drafts || course.status === 'published')
@@ -33,8 +40,7 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
           const part = parts[activity.type].get(activity.id)!
           const { title, minutes } = part
           // An assessment teaches nothing of its own, so it counts for what its items ask.
-          const skills =
-            'items' in part ? [...new Set(part.items.flatMap(({ skills }) => skills))] : part.skills
+          const skills = 'items' in part ? skillsOf(part.items) : part.skills
           return { type: activity.type, id: activity.id, title, minutes, skills }
         }),
       )

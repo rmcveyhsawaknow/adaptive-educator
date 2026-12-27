@@ -20,12 +20,15 @@ async function loadGraph(content: Content): Promise<SkillGraph> {
 
 /** What the engine can plan with. No subject has a placement assessment yet (docs/adaptive/plan.md). */
 export const catalogOf = ({ subjects, courses, pathways }: ContentIndex): Catalog => ({
-  subjects: subjects.map(({ id, title, interests }) => ({
-    id,
-    // Inside a sentence, but English is always written with a capital.
-    name: title.startsWith('English') ? title : title.charAt(0).toLowerCase() + title.slice(1),
-    ...(interests && { interests }),
-  })),
+  // Reading is checked first, because every other check has text to read. The rest keep their order.
+  subjects: [...subjects]
+    .sort((a, b) => +(b.id === 'ela') - +(a.id === 'ela'))
+    .map(({ id, title, interests }) => ({
+      id,
+      // Inside a sentence, but English is always written with a capital.
+      name: title.startsWith('English') ? title : title.charAt(0).toLowerCase() + title.slice(1),
+      ...(interests && { interests }),
+    })),
   courses: courses.map(({ id, subject, environment, activities, interests }) => ({
     id,
     subject,

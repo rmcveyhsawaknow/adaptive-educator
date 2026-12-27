@@ -26,6 +26,16 @@ it('gives each activity its title, length and skills, in order', () => {
   }
 })
 
+it('puts the skill that most questions are about first', () => {
+  const course = library.courses.get('sample-fractions')!
+  const [[id, assessment]] = course.assessments
+  const items = ['a', 'b', 'b'].map((skill) => ({ ...assessment.items[0], skills: [skill, 'shared'] }))
+  const assessments = new Map(course.assessments).set(id, { ...assessment, items })
+  const courses = new Map([['sample-fractions', { ...course, assessments }]])
+  const { activities } = buildIndex({ ...library, courses }, true).courses[0]
+  expect(activities.find((activity) => activity.id === id)!.skills[0]).toBe('b')
+})
+
 it('ships published courses and shared files, and nothing else', () => {
   expect(isShipped(sample, buildIndex(library, true), library)).toBe(true)
   expect(isShipped(sample, buildIndex(library, false), library)).toBe(false)
