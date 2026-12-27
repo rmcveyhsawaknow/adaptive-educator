@@ -41,7 +41,8 @@ export type MasteryState = 'not-started' | 'learning' | 'proficient' | 'mastered
 type ScoredEvent = Extract<LearningEvent, { verb: 'answered' | 'performed' }>
 
 /** The calendar day on this device, as a count of days. */
-const dayOf = (time: number) => Math.floor((time - new Date(time).getTimezoneOffset() * 60_000) / DAY)
+export const dayOf = (time: number) =>
+  Math.floor((time - new Date(time).getTimezoneOffset() * 60_000) / DAY)
 
 /** The parts of an answer that decide whether and how it counts. */
 export interface ScoredTry {

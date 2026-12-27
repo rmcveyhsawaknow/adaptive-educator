@@ -7,6 +7,7 @@ import {
   type Migration,
 } from '../../src/app/storage/database'
 import type { LearningEvent } from '../../src/engine/events'
+import type { PlanRecord } from '../../src/engine/records'
 import { readProgressFile } from '../../src/app/storage/progress-file'
 import {
   learnerSchema,
@@ -31,9 +32,27 @@ const mastery = {
   information: 0.9,
   weighted: 0.3,
 }
-const plan = {
+const plan: PlanRecord = {
   created: 1000,
-  items: [{ id: 'a', kind: 'baseline' as const, course: 'fractions', reason: 'Next in math', done: false }],
+  day: 0,
+  minutes: 25,
+  credit: { baseline: 0.3, stretch: -0.3, exploration: 0 },
+  skipped: [],
+  items: [
+    {
+      id: '0.fractions.one-part',
+      day: 0,
+      kind: 'baseline',
+      type: 'lesson',
+      course: 'fractions',
+      activity: 'one-part',
+      subject: 'math',
+      skill: 'math.fractions.unit-fractions',
+      minutes: 10,
+      reason: 'Next in math',
+      done: false,
+    },
+  ],
 }
 const place = { course: 'fractions', type: 'lesson', activity: 'one-part' } as const
 const bookmark: Bookmark = {
