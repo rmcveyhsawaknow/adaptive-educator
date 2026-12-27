@@ -129,6 +129,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
   let context: AppContext
   /** Whether a screen was on the page before. */
   let drawn = false
+  /** What the frame shows now. The room and the tabs stay while the next screen opens, which often has the same. */
+  let frame: Pick<Screen, 'tab' | 'scene' | 'sceneIsDecoration'> = {}
   /** Counts the changes of screen, so a slow one can tell that it was replaced. */
   let turn = 0
 
@@ -146,6 +148,9 @@ export async function startApp(root: HTMLElement): Promise<void> {
   const draw = (screen: Screen) => {
     leave()
     shown = screen
+    const { tab, scene: place, sceneIsDecoration } = screen
+    frame = { tab, scene: place, sceneIsDecoration }
+    scene.panel.inert = false
     heading.textContent = screen.title
     heading.classList.toggle('only-read', !!screen.hideTitle)
     document.title = screen.title === NAME ? NAME : `${screen.title} · ${NAME}`
@@ -162,21 +167,18 @@ export async function startApp(root: HTMLElement): Promise<void> {
       if (screen.focus) screen.focus()
       else heading.focus()
     }
-    drawn = true
     screen.enter?.()
   }
 
   const open = async () => {
     const mine = ++turn
     // Before the next screen is made, so that it can wait with saved() for what this one records at its end.
-    const from = shown
     leave()
+    // What is still on the page belongs to a screen that has ended.
+    scene.panel.inert = drawn
     const waiting = setTimeout(() => {
       if (mine !== turn) return
-      // The room and the tabs stay, because the next screen often has the same ones.
-      const { tab, scene, sceneIsDecoration } = from ?? {}
-      const content = [loading('Opening…')]
-      draw({ title: 'Opening…', hideTitle: true, content, tab, scene, sceneIsDecoration })
+      draw({ title: 'Opening…', hideTitle: true, content: [loading('Opening…')], ...frame })
     }, PATIENCE_MS)
     let screen: Screen
     try {
@@ -189,7 +191,10 @@ export async function startApp(root: HTMLElement): Promise<void> {
     }
     clearTimeout(waiting)
     if (mine !== turn) screen.destroy?.()
-    else draw(screen)
+    else {
+      draw(screen)
+      drawn = true
+    }
   }
 
   let closeUpdate = () => {}
