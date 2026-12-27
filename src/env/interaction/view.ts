@@ -368,9 +368,13 @@ export class InteractionView {
     const object = subject ? this.#setup.objects[subject] : undefined
     const meshes: Mesh[] = []
     object?.traverse((node) => {
-      if (node instanceof Mesh && !(node instanceof InstancedMesh) && !(node instanceof SkinnedMesh))
-        meshes.push(node)
+      if (!(node instanceof Mesh) || node instanceof InstancedMesh || node instanceof SkinnedMesh) return
+      // A part that changes size would stretch its outline.
+      if (!node.userData.resizes) meshes.push(node)
     })
+    // Far away the rim is wider, so that it still shows.
+    const far = object ? boundsOf(object).getCenter(new Vector3()).distanceTo(this.#stationPose().eye) : 0
+    const rim = OUTLINE_METERS * Math.max(1, far / 5)
     for (const mesh of meshes) {
       const { geometry } = mesh
       if (!geometry.boundingBox) geometry.computeBoundingBox()
@@ -381,7 +385,7 @@ export class InteractionView {
       const world = mesh.getWorldScale(new Vector3())
       for (const axis of ['x', 'y', 'z'] as const) {
         const extent = Math.max(size[axis] * Math.abs(world[axis]), 0.001)
-        outline.scale[axis] = 1 + (2 * OUTLINE_METERS) / extent
+        outline.scale[axis] = 1 + (2 * rim) / extent
         outline.position[axis] = center[axis] * (1 - outline.scale[axis])
       }
       outline.raycast = () => {}

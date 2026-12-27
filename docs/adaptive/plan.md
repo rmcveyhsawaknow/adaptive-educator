@@ -15,6 +15,7 @@ const planner = new Planner(graph, catalog)
 - `subjects` run in the order they should be checked, so reading comes first. `name` is the subject inside a sentence, such as "math". `placement` names its placement assessment and how long it takes.
 - `courses` are the published ones. `trade` is true for courses in the `trade` environment. `activities` keep the order of the course, and `skills` start with the main one. A lesson is planned for its other skills only when the learner is ready for its main skill.
 - Leave a course out when it cannot run on this device.
+- Name every tool skill an activity uses in its `skills`. The plan holds an activity back until the learner has shown the safety skills beneath all of them. A trade with tool work therefore needs a lesson or lab with at least 4 answers or steps for each of those safety skills. Do not make a tool lesson the only way to learn a baseline skill.
 
 ## When it is made
 

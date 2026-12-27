@@ -37,6 +37,7 @@ export function describePlace(world: World): string {
   const [worn, held] = [at('worn'), at('hand')]
   return [
     `You are at the ${station.name}.`,
+    station.about,
     worn.length && `You are wearing ${join(worn)}.`,
     held.length && `You are holding ${join(held)}.`,
     here.length && `Here: ${here.join(', ')}.`,

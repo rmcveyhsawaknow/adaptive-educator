@@ -9,6 +9,7 @@ import type { EnvironmentContext } from './core/stage'
 import type { InteractiveEnvironment } from './interaction/interactive'
 import type { World } from './interaction/world'
 import type { Wing } from './museum/wing'
+import type { Journey } from './places/journey'
 import type { PlaceToShow, PlaceView } from './place-view'
 
 // No three.js here, not even through another file. The flat view uses the rooms' worlds without it.
@@ -25,7 +26,9 @@ export interface RoomRequest {
   materials?: Lab['materials']
   /** What the museum shows. */
   wing?: Wing
-  /** Turns the `src` of a picture in the wing into an address. */
+  /** The places on the globe, and the sites that can be visited. */
+  journey?: Journey
+  /** Turns the `src` of a picture in the wing or the journey into an address. */
   media?: (src: string) => string
 }
 
@@ -52,7 +55,7 @@ export interface Room {
   world(): Promise<WorldModule>
   scene(): Promise<SceneModule>
   /** What else the room is built from, apart from the variant and bay. It is built again when one changes. */
-  follows?: ('gradeBand' | 'materials' | 'wing')[]
+  follows?: ('gradeBand' | 'materials' | 'wing' | 'journey')[]
   /** Words that stand beside the room in 3D and in 2D. */
   words?(): Promise<{
     mountWords(root: HTMLElement, world: World, request: RoomRequest): () => void
@@ -90,11 +93,23 @@ export const ROOMS: Rooms = {
     scene: () => import('./rooms/workshop'),
     follows: ['materials'],
   },
+  'science-lab': {
+    world: () => import('./rooms/science-lab.world'),
+    scene: () => import('./rooms/science-lab'),
+    words: () => import('./lab/notebook'),
+    follows: ['materials'],
+  },
   museum: {
     world: () => import('./rooms/museum.world'),
     scene: () => import('./rooms/museum'),
     words: () => import('./museum/label'),
     follows: ['wing'],
+  },
+  'world-location': {
+    world: () => import('./rooms/world-location.world'),
+    scene: () => import('./rooms/world-location'),
+    words: () => import('./places/words'),
+    follows: ['journey'],
   },
 }
 
@@ -107,22 +122,25 @@ export interface Setting {
   materials?: Lab['materials']
   /** The wing a course names as its `variant`, and where its pictures are. */
   wing?: Wing
+  /** Takes the learner to the globe and its sites, also in a history course that otherwise uses the museum. */
+  journey?: Journey
   media?: (src: string) => string
 }
 
 /** Works out where an activity happens, from course data and the learner's choice of space. */
 export function placeFor(
-  { course, place, materials, wing, media }: Setting,
+  { course, place, materials, wing, journey, media }: Setting,
   preference: LearnerSpacePreference,
 ): Place {
   const { kind, variant, bay } = { ...course.environment, ...place }
   return {
-    environment: pickEnvironment(kind as CourseKind, preference),
+    environment: journey ? 'world-location' : pickEnvironment(kind as CourseKind, preference),
     variant,
     bay,
     gradeBand: course.gradeBand,
     materials,
     wing,
+    journey,
     media,
   }
 }

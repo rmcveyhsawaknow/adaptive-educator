@@ -56,6 +56,8 @@ export interface PlanItem {
   subject: string
   /** The skill it was chosen for. */
   skill?: string
+  /** The followed path it was chosen for. */
+  path?: string
   /** For exploration: everything on offer. The item itself is the suggestion. */
   offer?: PlanOption[]
   minutes: number
@@ -160,6 +162,20 @@ export interface InterestRecord {
   stay?: { course: string; offered: InterestProfile[]; seconds: number }
 }
 
+export const PATHWAY_DOUBTS = ['tried', 'not-interested', 'unsafe', 'changed-mind'] as const
+/** Why the learner said no to a path. */
+export type PathwayDoubt = (typeof PATHWAY_DOUBTS)[number]
+
+/** What the learner decided about a path. A path without one is open like any other. */
+export interface PathwayNote {
+  /** When they finished its taster. */
+  tried?: number
+  /** Followed paths come first and lead the harder work in the plan. Dismissed ones are not suggested. */
+  choice?: 'followed' | 'dismissed'
+  /** Only for a dismissed path, when the learner wants to say. */
+  why?: PathwayDoubt
+}
+
 /** One of each per learner, saved under its name. */
 export interface EngineRecords {
   start: StartRecord
@@ -169,6 +185,8 @@ export interface EngineRecords {
   strengthHistory: StrengthHistory
   /** Strengths the learner said do not fit. The app does not name them or plan from them. */
   dismissedStrengths: Dimension[]
+  /** By pathway id. */
+  pathways: Record<string, PathwayNote>
   plan: PlanRecord
   /** When each activity was last finished, by "course.activity". */
   finished: Record<string, number>
