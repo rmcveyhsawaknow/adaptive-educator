@@ -30,6 +30,8 @@ for (const [room, bays] of Object.entries(ROOMS)) {
 }
 
 test('the study nook follows the choices of the learner without piling up memory', async ({ page }) => {
+  // The memory is the same for a small picture, which is drawn much faster.
+  await page.setViewportSize({ width: 400, height: 300 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await openFixture(page, 'room.html?room=study-nook&bay=desk')
   await page.waitForFunction(() => window.room)
@@ -356,6 +358,8 @@ test('the museum tour leads through every room, and labels open for what the lea
 test('museum labels close for the next activity, and for what a lesson hides', async ({ page }) => {
   await openFixture(page, 'room.html?room=museum&wing=1')
   await page.waitForFunction(() => window.room)
+  // Only the words change here, so nothing has to be drawn.
+  await page.evaluate(() => window.room.stage.pause())
   const words = page.getByRole('region', { name: 'Museum tour' })
   const heading = words.getByRole('heading').first()
   const point = (id: string) => page.evaluate((to) => void window.room.world.pointAt(to), id)
