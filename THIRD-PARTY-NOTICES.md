@@ -8,6 +8,7 @@ Every third-party file or package shipped with the app is listed here with its l
 | --- | --- | --- | --- |
 | three | 3D rendering | MIT | https://github.com/mrdoob/three.js |
 | idb | Saving progress in the browser | ISC | https://github.com/jakearchibald/idb |
+| katex | Math formulas and their fonts | MIT | https://github.com/KaTeX/KaTeX |
 | zod | Checking content and progress files | MIT | https://github.com/colinhacks/zod |
 
 ## Assets and content
