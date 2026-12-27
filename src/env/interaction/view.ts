@@ -52,6 +52,8 @@ interface Movable {
   size: number
   /** From the object's origin to its middle, at home. */
   middle: Vector3
+  /** From the object's origin to the middle of its underside, at home. */
+  underside: Vector3
   now: Pose
 }
 
@@ -72,6 +74,19 @@ const damp = (delta: number, speed: number) => 1 - Math.exp(-delta * speed)
 const scratch = new Vector3()
 const scratchTurn = new Quaternion()
 
+/** The box around an object in world space, without the outlines drawn on it. */
+function boundsOf(object: Object3D): Box3 {
+  const bounds = new Box3()
+  object.updateWorldMatrix(true, true)
+  object.traverse((node) => {
+    if (!(node instanceof Mesh) || node.userData.outline) return
+    const own = node instanceof InstancedMesh ? node : (node as Mesh).geometry
+    if (!own.boundingBox) own.computeBoundingBox()
+    bounds.union(new Box3().copy(own.boundingBox!).applyMatrix4(node.matrixWorld))
+  })
+  return bounds
+}
+
 function shown(object: Object3D | null): boolean {
   for (let node = object; node; node = node.parent) if (!node.visible) return false
   return true
@@ -85,6 +100,7 @@ export class InteractionView {
   readonly #camera: PerspectiveCamera
   readonly #canvas: HTMLCanvasElement
   readonly #bubble = document.createElement('div')
+  readonly #announcer = document.createElement('p')
   readonly #listeners = new AbortController()
   readonly #unsubscribe: () => void
   readonly #gamepad = new GamepadReader()
@@ -93,6 +109,8 @@ export class InteractionView {
   readonly #subjects = new Map<Object3D, string>()
   readonly #outlineMaterial = new MeshBasicMaterial({ color: 0xffd23f, side: BackSide })
   #outlines: Mesh[] = []
+  /** Which of the highlighted thing's actions `act` does. */
+  #choice = 0
   #outlined: string | null = null
   #baseFov: number
   #hoverAt: Vector2 | null = null
@@ -125,13 +143,14 @@ export class InteractionView {
       if (!thing.movable) continue
       const home: Pose = { position: new Vector3(), quaternion: new Quaternion(), scale: 1 }
       object.matrixWorld.decompose(home.position, home.quaternion, scratch)
-      const bounds = new Box3().setFromObject(object)
+      const bounds = boundsOf(object)
       this.#movables.set(thing.id, {
         object,
         home,
         baseScale: object.scale.clone(),
         size: Math.max(...bounds.getSize(scratch).toArray(), 0.001),
         middle: bounds.getCenter(new Vector3()).sub(home.position),
+        underside: bounds.getCenter(new Vector3()).setY(bounds.min.y).sub(home.position),
         now: { ...home, position: home.position.clone(), quaternion: home.quaternion.clone() },
       })
     }
@@ -140,7 +159,13 @@ export class InteractionView {
     this.#bubble.hidden = true
     // The action list offers the same buttons to the keyboard and to screen readers.
     this.#bubble.setAttribute('aria-hidden', 'true')
-    overlay.append(this.#bubble)
+    // The highlight moves without moving the browser's focus, so it is read out here.
+    this.#announcer.className = 'env-announcer'
+    this.#announcer.setAttribute('aria-live', 'polite')
+    overlay.append(this.#bubble, this.#announcer)
+    // The defaults reach a meter, so dust or drawn lines would get in the way of what is behind them.
+    this.#raycaster.params.Line.threshold = 0.01
+    this.#raycaster.params.Points.threshold = 0.01
 
     const { signal } = this.#listeners
     listen(
@@ -175,12 +200,21 @@ export class InteractionView {
         const step = command.type === 'next' ? 1 : -1
         const from = at === -1 && step === -1 ? 0 : at
         world.setFocus(subjects[(from + step + subjects.length) % subjects.length])
-        this.#lookToward(world.focus!)
+        this.lookToward(world.focus!)
+        this.#announce()
         return
       }
       case 'act':
         if (world.focus !== null) this.#act(world.focus)
         return
+      case 'choose': {
+        const count = world.focus === null ? 0 : world.actionsFor(world.focus).length
+        if (!count) return
+        this.#choice = (this.#choice + 1) % count
+        this.#fillBubble()
+        this.#announce()
+        return
+      }
       case 'raise':
       case 'lower': {
         const { focus } = world
@@ -220,6 +254,7 @@ export class InteractionView {
     this.#clearOutline()
     this.#outlineMaterial.dispose()
     this.#bubble.remove()
+    this.#announcer.remove()
     this.#canvas.style.cursor = ''
   }
 
@@ -235,8 +270,20 @@ export class InteractionView {
 
   #act(subject: string) {
     this.#world.setFocus(subject)
-    const action = this.#world.actionsFor(subject)[0]
+    const action = this.#world.actionsFor(subject)[this.#choice]
     if (action) this.#world.perform(action.id)
+  }
+
+  #announce() {
+    const { focus } = this.#world
+    if (focus === null) return
+    const action = this.#world.actionsFor(focus)[this.#choice]
+    this.#announcer.textContent = `${this.#nameOf(focus)}. ${action.label}.`
+  }
+
+  #nameOf(subject: string): string {
+    const { name } = this.#world.stations.find(({ id }) => id === subject) ?? this.#world.thing(subject)
+    return name[0].toUpperCase() + name.slice(1)
   }
 
   /** The thing at a point of the canvas, or the station it belongs to when that is somewhere else. */
@@ -284,12 +331,9 @@ export class InteractionView {
         this.#gesture = { tool, target, time: 0 }
       }
     }
+    if (outcome || this.#world.focus !== this.#outlined) this.#choice = 0
     this.#fillBubble()
     this.#outline(this.#world.focus)
-    const active = document.activeElement
-    if (!outcome && this.#world.focus && active !== this.#canvas && active?.closest('.env-actions')) {
-      this.#lookToward(this.#world.focus) // chosen in the action list, so it may be out of view
-    }
   }
 
   #outline(subject: string | null) {
@@ -316,6 +360,7 @@ export class InteractionView {
         outline.position[axis] = center[axis] * (1 - outline.scale[axis])
       }
       outline.raycast = () => {}
+      outline.userData.outline = true
       mesh.add(outline)
       this.#outlines.push(outline)
     }
@@ -334,14 +379,13 @@ export class InteractionView {
       this.#bubble.replaceChildren()
       return
     }
-    const station = this.#world.stations.find(({ id }) => id === focus)
-    const name = station?.name ?? this.#world.thing(focus).name
     const title = document.createElement('strong')
-    title.textContent = name[0].toUpperCase() + name.slice(1)
-    const buttons = actions.map(({ id, label }) => {
+    title.textContent = this.#nameOf(focus)
+    const buttons = actions.map(({ id, label }, i) => {
       const button = document.createElement('button')
       button.type = 'button'
       button.tabIndex = -1
+      button.classList.toggle('is-chosen', i === this.#choice)
       button.textContent = label
       button.addEventListener('click', () => this.#world.perform(id))
       return button
@@ -363,11 +407,12 @@ export class InteractionView {
     }
   }
 
-  #lookToward(subject: string) {
+  /** Turns the head part of the way toward a thing that may be out of view. */
+  lookToward(subject: string): void {
     const object = this.#setup.objects[subject]
-    if (!object || this.#world.stationOf(subject) === null) return // in the hand, so always in view
+    if (!object || !this.#subjects.has(object) || this.#world.stationOf(subject) === null) return // in the hand, so always in view
     const { eye, yaw, pitch } = this.#stationPose()
-    const direction = new Box3().setFromObject(object).getCenter(new Vector3()).sub(eye)
+    const direction = boundsOf(object).getCenter(new Vector3()).sub(eye)
     const toYaw = Math.atan2(-direction.x, -direction.z)
     const toPitch = Math.atan2(direction.y, Math.hypot(direction.x, direction.z))
     // Half way is enough to see it, and keeps the picture calm.
@@ -430,7 +475,7 @@ export class InteractionView {
     for (const id of this.#movables.keys()) move(id)
   }
 
-  #goalFor(id: string, { home, size, middle }: Movable): Pose {
+  #goalFor(id: string, { home, size, middle, underside }: Movable): Pose {
     const place = this.#world.placeOf(id)
     if (place.at === 'hand') {
       const camera = this.#camera
@@ -444,7 +489,7 @@ export class InteractionView {
       return { position, quaternion: turn.multiply(home.quaternion), scale }
     }
     if (place.at === 'on') {
-      const slot = this.#setup.slots?.[place.id]?.[this.#world.slotOf(id)]
+      const slot = this.#setup.slots?.[place.id]?.[place.slot]
       if (slot) {
         slot.updateWorldMatrix(true, false)
         const position = slot.getWorldPosition(new Vector3())
@@ -452,8 +497,11 @@ export class InteractionView {
       }
       const holder = this.#setup.objects[place.id]
       if (holder) {
-        const box = new Box3().setFromObject(holder)
-        const position = box.getCenter(new Vector3()).setY(box.max.y)
+        const box = boundsOf(holder)
+        const position = box.getCenter(new Vector3()).setY(box.max.y).sub(underside)
+        // Without marked slots, things stand in a row along the top.
+        const capacity = this.#world.thing(place.id).holds?.capacity ?? 1
+        position.x += ((place.slot + 0.5) / capacity - 0.5) * (box.max.x - box.min.x)
         return { position, quaternion: home.quaternion, scale: 1 }
       }
     }
@@ -466,7 +514,7 @@ export class InteractionView {
       const target = this.#setup.objects[this.#gesture.target]
       if (target) {
         const reach = Math.sin((Math.PI * this.#gesture.time) / GESTURE_SECONDS)
-        const center = new Box3().setFromObject(target).getCenter(new Vector3())
+        const center = boundsOf(target).getCenter(new Vector3())
         const near = center.lerp(this.#camera.position, 0.12) // stop just in front of it
         position.lerp(near, reach)
       }
@@ -497,7 +545,7 @@ export class InteractionView {
     let y = height - 16
     const object = this.#setup.objects[focus]
     if (object && shown(object)) {
-      const box = new Box3().setFromObject(object)
+      const box = boundsOf(object)
       const point = box.getCenter(new Vector3()).setY(box.max.y).project(this.#camera)
       if (Math.abs(point.z) > 1) {
         bubble.hidden = true // behind the learner

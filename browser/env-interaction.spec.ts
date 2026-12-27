@@ -20,6 +20,15 @@ const actionButton = (page: Page, name: string) =>
 
 const locate = (page: Page, id: string) => page.evaluate((name) => window.interaction.whereIs(name), id)
 
+/** Lets frames pass between moving and clicking, as a person does. The view must not move meanwhile. */
+async function hoverThenClick(page: Page, { x, y }: { x: number; y: number }) {
+  await page.mouse.move(x, y)
+  await page.evaluate(() => {
+    for (let i = 0; i < 3; i++) window.interaction.stage.step(16)
+  })
+  await page.mouse.click(x, y)
+}
+
 test('picks up a tool and uses it on a target from the action list with the keyboard', async ({ page }) => {
   await actionButton(page, 'Pick up the screwdriver').focus()
   expect(await page.evaluate(() => window.interaction.world.focus)).toBe('screwdriver')
@@ -43,6 +52,7 @@ test('does the same from the 3D view with the keyboard', async ({ page }) => {
     throw new Error(`The arrow keys never reached "${id}"`)
   }
   await choose('screwdriver')
+  await expect(page.locator('.env-announcer')).toHaveText('Screwdriver. Pick up the screwdriver.')
   await choose('panel')
   await choose('outlet')
   expect(await deeds(page)).toEqual(TIGHTENED)
@@ -52,11 +62,11 @@ test('does the same from the 3D view with the keyboard', async ({ page }) => {
 
 test('does the same with the mouse', async ({ page }) => {
   const tool = await locate(page, 'screwdriver')
-  await page.mouse.click(tool.x, tool.y)
+  await hoverThenClick(page, tool)
   await actionButton(page, 'Go to the wall panel').click()
   await page.evaluate(() => scrollTo(0, 0)) // on a phone the list is below the view
   const outlet = await locate(page, 'outlet')
-  await page.mouse.click(outlet.x, outlet.y)
+  await hoverThenClick(page, outlet)
   expect(await deeds(page)).toEqual(TIGHTENED)
 })
 
@@ -72,11 +82,17 @@ test('a tap shows the choices first, and a second tap acts', async ({ page }, in
 
 test('dragging looks around and never acts', async ({ page }) => {
   const { x, y } = await locate(page, 'screwdriver')
+  const heading = () => {
+    window.interaction.stage.step(16)
+    return window.interaction.heading()
+  }
+  const before = await page.evaluate(heading)
   await page.mouse.move(x, y)
   await page.mouse.down()
   await page.mouse.move(x + 80, y + 10, { steps: 4 })
   await page.mouse.up()
   expect(await deeds(page)).toEqual([])
+  expect(await page.evaluate(heading)).toBeGreaterThan(before + 0.1)
 })
 
 test('every action on offer can be done from the action list', async ({ page }) => {
@@ -108,6 +124,34 @@ test('sets a control with the slider, and returns it when a guard refuses', asyn
   await slider.press('ArrowRight')
   await expect(page.getByRole('status')).toHaveText('Switch the power on first.')
   await expect(slider).toHaveValue('1')
+})
+
+test('a gamepad picks up the tool, and can choose another action', async ({ page }) => {
+  const result = await page.evaluate(() => {
+    const { stage, world, outcomes } = window.interaction
+    const pressed = new Set<number>()
+    const pad = {
+      mapping: 'standard',
+      axes: [0, 0, 0, 0],
+      get buttons() {
+        return Array.from({ length: 16 }, (_, i) => ({ pressed: pressed.has(i) }))
+      },
+    }
+    navigator.getGamepads = () => [pad as unknown as Gamepad]
+    const press = (button: number) => {
+      pressed.add(button)
+      stage.step(16)
+      pressed.delete(button)
+      stage.step(16)
+    }
+    for (let i = 0; i < 8 && world.focus !== 'screwdriver'; i++) press(15)
+    press(3) // the second choice is to look closely
+    press(0)
+    press(0) // back to the first choice
+    press(1) // put it back
+    return outcomes.map(({ deed }) => deed.action)
+  })
+  expect(result).toEqual(['inspect', 'pick-up', 'place'])
 })
 
 test('leaving frees everything the interaction added', async ({ page }) => {

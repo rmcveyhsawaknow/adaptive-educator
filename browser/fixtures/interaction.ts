@@ -149,7 +149,7 @@ await stage.goTo(
   }),
 )
 
-const interaction = { stage, world, outcomes, whereIs }
+const interaction = { stage, world, outcomes, whereIs, heading: () => environment.camera.rotation.y }
 declare global {
   interface Window {
     interaction: typeof interaction

@@ -7,6 +7,8 @@ export type Command =
   | { type: 'previous' }
   /** Do the most likely action with the highlighted thing. */
   | { type: 'act' }
+  /** Pick another of the choices for the highlighted thing, for `act` to do. */
+  | { type: 'choose' }
   /** Turn the highlighted control up or down. */
   | { type: 'raise' }
   | { type: 'lower' }
@@ -116,6 +118,7 @@ export function listen(canvas: HTMLCanvasElement, handlers: PointerHandlers, sig
 const BUTTONS: Readonly<Record<number, Command>> = {
   0: { type: 'act' },
   1: { type: 'cancel' },
+  3: { type: 'choose' },
   12: { type: 'raise' },
   13: { type: 'lower' },
   14: { type: 'previous' },

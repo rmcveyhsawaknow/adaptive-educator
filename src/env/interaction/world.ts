@@ -24,6 +24,8 @@ export interface NumberControl {
 export interface SwitchControl {
   type: 'switch'
   property: string
+  /** Read after "Switch on the". The name of the thing unless set. Needed when a thing has two switches. */
+  name?: string
   on: boolean
 }
 
@@ -77,7 +79,7 @@ export interface Action {
 /** Returns the reason to refuse, or null to allow. */
 export type Guard = (deed: Deed) => string | null
 
-type Place = { at: 'home' } | { at: 'hand' } | { at: 'worn' } | { at: 'on'; id: string }
+type Place = { at: 'home' } | { at: 'hand' } | { at: 'worn' } | { at: 'on'; id: string; slot: number }
 
 const HOME: Place = { at: 'home' }
 
@@ -111,6 +113,9 @@ export class World {
     for (const { id, station, controls = [] } of things) {
       if (!stations.some((known) => known.id === station)) {
         throw new Error(`"${id}" is at the unknown station "${station}"`)
+      }
+      if (controls.filter((control) => control.type === 'switch' && !control.name).length > 1) {
+        throw new Error(`"${id}" has two switches without a name`)
       }
       for (const control of controls) {
         this.#values.set(
@@ -243,7 +248,7 @@ export class World {
     const { property } = control
     const value = this.value(thing.id, property)
     if (control.type === 'switch') {
-      add(`switch.${property}`, `Switch ${value ? 'off' : 'on'} the ${thing.name}`, {
+      add(`switch.${property}`, `Switch ${value ? 'off' : 'on'} the ${control.name ?? thing.name}`, {
         action: value ? 'switch-off' : 'switch-on',
         target: thing.id,
         property,
@@ -288,11 +293,14 @@ export class World {
     this.#notify(null)
   }
 
-  /** Shows or hides a thing, for example when a lab step reveals it. */
+  /** Shows or hides a thing, for example when a lab step uses it up. A held or worn thing goes home first. */
   setHidden(id: string, hidden: boolean): void {
     if (hidden === this.#hidden.has(this.thing(id).id)) return
-    if (hidden) this.#hidden.add(id)
-    else this.#hidden.delete(id)
+    if (hidden) {
+      this.#hidden.add(id)
+      const { at } = this.placeOf(id)
+      if (at === 'hand' || at === 'worn') this.#places.set(id, HOME)
+    } else this.#hidden.delete(id)
     if (hidden && this.#focus === id) this.#focus = null
     this.#notify(null)
   }
@@ -321,7 +329,17 @@ export class World {
       this.#notify(refused)
       return refused
     }
-    const outcome = { deed, done: true, message: this.#apply(deed) }
+    let swapped = ''
+    if (deed.action === 'pick-up' || deed.action === 'disconnect') {
+      const { held } = this
+      if (held) {
+        // A deed of its own, so rules and labs see it.
+        const returned = this.#attempt({ action: 'place', target: held })
+        if (!returned.done) return returned
+        swapped = ` ${returned.message}`
+      }
+    }
+    const outcome = { deed, done: true, message: this.#apply(deed) + swapped }
     if (this.#focus !== null && !this.actionsFor(this.#focus).length) this.#focus = null
     this.#notify(outcome)
     return outcome
@@ -342,19 +360,16 @@ export class World {
         this.#places.set(target, { at: 'worn' })
         return `You are wearing the ${thing.name}.`
       case 'pick-up':
-      case 'disconnect': {
-        const { held } = this
-        const origin = this.placeOf(target)
-        if (held) this.#places.set(held, this.#returnPlace(held))
-        this.#origin = origin
+      case 'disconnect':
+        // Putting a lead back must not connect it again unnoticed, so it goes home instead.
+        this.#origin = action === 'disconnect' ? HOME : this.placeOf(target)
         this.#places.set(target, { at: 'hand' })
-        const swapped = held ? ` The ${this.thing(held).name} is back in its place.` : ''
-        return `You are holding the ${thing.name}.${swapped}`
-      }
+        return `You are holding the ${thing.name}.`
+
       case 'place':
       case 'connect': {
         if (to) {
-          this.#places.set(target, { at: 'on', id: to })
+          this.#places.set(target, { at: 'on', id: to, slot: this.#freeSlot(to) })
           const joined = action === 'connect' ? 'connected to' : 'on'
           return `The ${thing.name} is ${joined} the ${this.thing(to).name}.`
         }
@@ -365,10 +380,9 @@ export class World {
       case 'switch-off':
       case 'set': {
         this.#values.set(`${target}.${property}`, value!)
-        if (action !== 'set') return `The ${thing.name} is ${value ? 'on' : 'off'}.`
-        const control = thing.controls!.find(
-          (candidate) => candidate.property === property,
-        ) as NumberControl
+        const control = thing.controls!.find((candidate) => candidate.property === property)!
+        if (control.type === 'switch')
+          return `The ${control.name ?? thing.name} is ${value ? 'on' : 'off'}.`
         return `${sentence(control.name)}: ${value}${control.unit ? ` ${control.unit}` : ''}.`
       }
       default:
@@ -379,7 +393,10 @@ export class World {
   /** The held thing goes back where it was, or home if something else has taken that spot since. */
   #returnPlace(held: string): Place {
     const origin = this.#origin
-    return origin.at === 'on' && !this.#fits(held, this.thing(origin.id)) ? HOME : origin
+    if (origin.at !== 'on') return origin
+    if (!this.#fits(held, this.thing(origin.id))) return HOME
+    const taken = this.#carried(origin.id).includes(origin.slot)
+    return taken ? { ...origin, slot: this.#freeSlot(origin.id) } : origin
   }
 
   #fits(held: string, target: Thing): boolean {
@@ -389,17 +406,19 @@ export class World {
     return this.#carried(target.id).length < (holds.capacity ?? 1)
   }
 
-  #carried(id: string): Thing[] {
-    return this.things.filter((thing) => {
+  /** The slots of a holder that are taken. A thing keeps its slot while others come and go. */
+  #carried(id: string): number[] {
+    return this.things.flatMap((thing) => {
       const place = this.placeOf(thing.id)
-      return place.at === 'on' && place.id === id
+      return place.at === 'on' && place.id === id ? [place.slot] : []
     })
   }
 
-  /** Which spot of its holder a placed thing takes, counting from 0. */
-  slotOf(id: string): number {
-    const place = this.placeOf(id)
-    return place.at === 'on' ? this.#carried(place.id).findIndex((thing) => thing.id === id) : 0
+  #freeSlot(id: string): number {
+    const taken = this.#carried(id)
+    let slot = 0
+    while (taken.includes(slot)) slot++
+    return slot
   }
 
   #isOn(id: string, carrier: string): boolean {

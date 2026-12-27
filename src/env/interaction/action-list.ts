@@ -31,9 +31,14 @@ function groupActions(world: World): Group[] {
 /**
  * The list of everything the learner can do now, as ordinary buttons and sliders. It is the keyboard and
  * screen reader path for every environment, and it works without three.js, so the 2D mode uses it as it is.
+ * `onChoose` hears which thing the learner moved to in the list, so a 3D view can turn toward it.
  * Returns a function that removes it.
  */
-export function mountActionList(root: HTMLElement, world: World): () => void {
+export function mountActionList(
+  root: HTMLElement,
+  world: World,
+  onChoose: (subject: string) => void = () => {},
+): () => void {
   const section = document.createElement('section')
   section.className = 'env-actions'
   section.setAttribute('aria-label', 'What you can do here')
@@ -92,6 +97,9 @@ export function mountActionList(root: HTMLElement, world: World): () => void {
     return { key, element: label }
   }
 
+  /** True while `render` gives the focus back, which is not a choice the learner made. */
+  let restoring = false
+
   const render = () => {
     const active = body.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null
     const order = [...controls.values()]
@@ -131,12 +139,18 @@ export function mountActionList(root: HTMLElement, world: World): () => void {
 
     if (!active) return
     // The keyboard stays where it was. If that button is gone, it moves to the same thing, then to a neighbor.
-    if (body.contains(active)) return active.focus({ preventScroll: true })
+    restoring = true
+    if (body.contains(active)) active.focus({ preventScroll: true })
+    else moveFocus(activeGroup, activeIndex)
+    restoring = false
+  }
+
+  const moveFocus = (subject: string | undefined, index: number) => {
     const all = [...body.querySelectorAll<HTMLElement>('button, input')]
     const sameThing = all.find(
-      (element) => element.closest<HTMLElement>('[data-subject]')?.dataset.subject === activeGroup,
+      (element) => element.closest<HTMLElement>('[data-subject]')?.dataset.subject === subject,
     )
-    ;(sameThing ?? all[Math.min(activeIndex, all.length - 1)])?.focus()
+    ;(sameThing ?? all[Math.min(index, all.length - 1)])?.focus()
   }
 
   const highlight = () => {
@@ -148,7 +162,10 @@ export function mountActionList(root: HTMLElement, world: World): () => void {
   section.addEventListener('focusin', (event) => {
     const element = (event.target as HTMLElement).closest<HTMLElement>('[data-action]')
     const id = element?.dataset.action
-    if (id) world.setFocus(id.slice(id.indexOf(':') + 1))
+    if (!id) return
+    const subject = id.slice(id.indexOf(':') + 1)
+    world.setFocus(subject)
+    if (!restoring) onChoose(subject)
   })
 
   let shown = ''

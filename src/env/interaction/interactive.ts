@@ -24,6 +24,7 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
   return async (context) => {
     const environment = await load(context)
     const { canvas, overlay, panel } = host
+    let entered = false
     let view: InteractionView | null = null
     let removeList = () => {}
 
@@ -31,6 +32,7 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
       scene: environment.scene,
       camera: environment.camera,
       enter() {
+        entered = true
         overlay.classList.add('env-overlay')
         canvas.classList.add('env-canvas')
         canvas.tabIndex = 0
@@ -48,7 +50,9 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
           canvas,
           overlay,
         )
-        removeList = mountActionList(panel, environment.interaction.world)
+        removeList = mountActionList(panel, environment.interaction.world, (subject) =>
+          view?.lookToward(subject),
+        )
         environment.enter?.()
       },
       update(frame) {
@@ -60,16 +64,20 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
       setQuality: (quality) => environment.setQuality?.(quality),
       contextRestored: () => environment.contextRestored?.(),
       dispose() {
+        // A scene that was never entered must not touch the canvas, which belongs to another one.
+        if (entered) leave()
         environment.dispose?.()
-        if (!view) return // never entered, so the canvas belongs to another environment
-        view.dispose()
-        removeList()
-        canvas.removeAttribute('tabindex')
-        canvas.removeAttribute('role')
-        canvas.removeAttribute('aria-label')
-        canvas.setAttribute('aria-hidden', 'true')
-        canvas.style.touchAction = ''
       },
+    }
+
+    function leave() {
+      view?.dispose()
+      removeList()
+      canvas.removeAttribute('tabindex')
+      canvas.removeAttribute('role')
+      canvas.removeAttribute('aria-label')
+      canvas.setAttribute('aria-hidden', 'true')
+      canvas.style.touchAction = ''
     }
   }
 }

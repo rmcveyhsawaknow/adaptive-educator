@@ -87,10 +87,17 @@ describe('World', () => {
 
   it('puts the held thing back when another is picked up', () => {
     const world = bench()
+    const deeds: unknown[] = []
+    world.subscribe((outcome) => deeds.push(outcome?.deed))
     world.perform('pick-up:screwdriver')
     const { message } = world.perform('pick-up:pliers')
     expect(message).toBe('You are holding the pliers. The screwdriver is back in its place.')
     expect([world.held, world.stationOf('screwdriver')]).toEqual(['pliers', 'bench'])
+    expect(deeds).toEqual([
+      { action: 'pick-up', target: 'screwdriver' },
+      { action: 'place', target: 'screwdriver' },
+      { action: 'pick-up', target: 'pliers' },
+    ])
   })
 
   it('places things, limits how many fit, and moves them with their holder', () => {
@@ -108,17 +115,52 @@ describe('World', () => {
 
   it('returns a thing to the place it was taken from', () => {
     const world = bench()
+    world.perform('pick-up:pliers')
+    world.perform('receive:tray')
+    world.perform('pick-up:pliers')
+    world.perform('put-back:pliers')
+    expect(world.placeOf('pliers')).toEqual({ at: 'on', id: 'tray', slot: 0 })
+  })
+
+  it('never connects a wire again without saying so', () => {
+    const world = bench()
     world.perform('travel:panel')
     world.perform('pick-up:wire')
-    expect(world.perform('receive:terminal').deed).toEqual({
-      action: 'connect',
-      target: 'wire',
-      to: 'terminal',
-    })
+    const { deed } = world.perform('receive:terminal')
+    expect(deed).toEqual({ action: 'connect', target: 'wire', to: 'terminal' })
     expect(ids(world)).not.toContain('pick-up:wire')
     world.perform('disconnect:wire')
     world.perform('put-back:wire')
-    expect(world.placeOf('wire')).toEqual({ at: 'on', id: 'terminal' })
+    expect(world.placeOf('wire')).toEqual({ at: 'home' })
+  })
+
+  it('keeps each placed thing in its slot when a neighbor comes or goes', () => {
+    const thing = { station: 'a', about: '', movable: true }
+    const world = new World({
+      stations: [{ id: 'a', name: 'a' }],
+      things: [
+        { ...thing, id: 'x', name: 'x' },
+        { ...thing, id: 'y', name: 'y' },
+        { ...thing, id: 'rack', name: 'rack', movable: false, holds: { action: 'place', capacity: 2 } },
+      ],
+    })
+    for (const id of ['y', 'x']) {
+      world.perform(`pick-up:${id}`)
+      world.perform('receive:rack')
+    }
+    expect(world.placeOf('y')).toMatchObject({ slot: 0 })
+    expect(world.placeOf('x')).toMatchObject({ slot: 1 })
+    world.perform('pick-up:y')
+    expect(world.placeOf('x')).toMatchObject({ slot: 1 })
+  })
+
+  it('empties the hand when the held thing is used up', () => {
+    const world = bench()
+    world.perform('pick-up:screwdriver')
+    world.setHidden('screwdriver', true)
+    expect(world.held).toBeNull()
+    world.perform('travel:panel')
+    expect(ids(world)).not.toContain('use:outlet')
   })
 
   it('operates switches and number controls within their range', () => {
@@ -164,6 +206,22 @@ describe('World', () => {
     world.setHidden('outlet', true)
     expect(world.focus).toBeNull()
     expect(ids(world)).not.toContain('inspect:outlet')
+  })
+
+  it('names each switch of a thing that has several', () => {
+    const station = { id: 'a', name: 'a' }
+    const thing = { id: 'x', name: 'supply', station: 'a', about: '' }
+    const control = (property: string, name?: string) => ({
+      type: 'switch' as const,
+      property,
+      name,
+      on: false,
+    })
+    const twoOf = (controls: ReturnType<typeof control>[]) =>
+      new World({ stations: [station], things: [{ ...thing, controls }] })
+    expect(() => twoOf([control('power'), control('output')])).toThrow('without a name')
+    const world = twoOf([control('power'), control('output', 'supply output')])
+    expect(world.perform('switch.output:x').message).toBe('The supply output is on.')
   })
 
   it('rejects a broken definition', () => {

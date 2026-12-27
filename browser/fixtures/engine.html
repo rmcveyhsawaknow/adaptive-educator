@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="small">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -12,6 +12,11 @@
         display: block;
         width: 100vw;
         height: 100vh;
+      }
+      /* Software rendering is slow, so tests that do not need a full screen ask for engine.html#small. */
+      #small:target canvas {
+        width: 320px;
+        height: 240px;
       }
     </style>
   </head>
