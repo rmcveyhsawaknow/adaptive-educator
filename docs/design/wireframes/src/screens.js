@@ -1730,6 +1730,200 @@ const wide = [
   ),
 ]
 
+// ---------------------------------------------------------------- 15. State standards
+
+// The counts are samples. The tests and credits of Texas were read on tea.texas.gov on 27 Dec 2026.
+const pick = (label, value) =>
+  `<div class="grow"><small>${label}</small><div class="field"><span class="grow">${value}</span>${icon('down')}</div></div>`
+const MARKS = { Covered: 'full', Partly: 'half', 'Not covered yet': 'none', 'Not checked': 'help' }
+const mark = (word) => `<span class="mark">${icon(MARKS[word])}${word}</span>`
+const counted = (title, word, text) =>
+  card(`<div class="row"><b class="grow">${title}</b>${mark(word)}</div>${small(text)}`)
+const line = (title, word) => `<div class="row"><span class="grow">${title}</span>${mark(word)}</div>`
+const out = (text) => `<div class="out">${icon('out')}<span>${text}</span></div>`
+const inTexas = (grades = 'All') => row(pick('State', 'Texas'), pick('Grades', grades))
+const TEXAS_MATH = 'Texas has its own math standards (TEKS).'
+const states = [
+  extra(
+    'adult',
+    'Choose a state',
+    'A plain list that a keyboard and a screen reader can use. Nothing is picked in advance.',
+    head('State standards'),
+    body(
+      h2('How our courses fit your state') +
+        p('For parents and teachers. See what we cover, what is missing, and what your state tests.') +
+        row(pick('State', 'Choose a state')) +
+        small('We do not save your choice or send it anywhere.') +
+        note('No state has approved or endorsed this app.') +
+        btn('How we checked', 'left'),
+    ),
+  ),
+  extra(
+    'adult',
+    'One state',
+    'Results fill in below. Each has a word, not only a color. The counts here are samples.',
+    head('State standards'),
+    body(
+      inTexas() +
+        h2('Texas') +
+        counted('Math', 'Partly', '61 of 140 state standards') +
+        counted('English', 'Partly', '38 of 120 state standards') +
+        counted('Science', 'Not covered yet', '0 of 96 state standards') +
+        counted('Social studies', 'Not checked', 'We have not compared this yet') +
+        small('Facts checked 27 Dec 2026'),
+    ),
+  ),
+  extra(
+    'adult',
+    'One subject, opened',
+    'Grade by grade, and then what is missing, with the codes of the state. The counts here are samples.',
+    head('State standards'),
+    body(
+      inTexas('3-5') +
+        card(
+          `<div class="row"><b class="grow">Math</b>${mark('Partly')}</div>` +
+            small(TEXAS_MATH) +
+            line('Grade 3', 'Covered') +
+            line('Grade 4', 'Partly') +
+            line('Grade 5', 'Not covered yet') +
+            '<b>Missing in grade 4</b>' +
+            small('7 of 25 standards, each with its code') +
+            btn('See all 7', 'left') +
+            btn('Courses that cover the rest', 'left') +
+            out('Read the state standards'),
+        ),
+    ),
+  ),
+  extra(
+    'adult',
+    'Tests and graduation',
+    'Facts from the state, each with its source and the day it was read.',
+    head('State standards'),
+    body(
+      inTexas() +
+        h2('What Texas tests') +
+        card(
+          '<b>STAAR</b>' +
+            small('Math and reading: grades 3-8') +
+            small('Science: grades 5 and 8') +
+            small('Social studies: grade 8') +
+            small('<b>Changes in 2027-28:</b> a new test takes its place') +
+            out('tea.texas.gov'),
+        ) +
+        h2('To graduate') +
+        card(
+          small('22 to 26 credits, depending on the plan') +
+            small('5 tests: Algebra I, English I, English II, Biology, U.S. History') +
+            out('tea.texas.gov'),
+        ) +
+        small('Checked 27 Dec 2026. Your school has the final word.'),
+    ),
+  ),
+  extra(
+    'adult',
+    'How we checked',
+    'Says who did the work and what it cannot tell. Same text for every state.',
+    head('How we checked'),
+    body(
+      p('AI reviewers in four roles read each course. They are not licensed teachers.') +
+        p('No teacher has checked these results yet.') +
+        `<div>${mark('Covered')}<br>${small('Courses teach and test every state standard counted here.')}</div>` +
+        `<div>${mark('Partly')}<br>${small('Some are missing, or only part of one is taught.')}</div>` +
+        `<div>${mark('Not covered yet')}<br>${small('We checked, and no course teaches it.')}</div>` +
+        `<div>${mark('Not checked')}<br>${small('We do not know yet.')}</div>` +
+        note('This does not show that a child is ready for a state test.'),
+    ),
+    foot(btn('Back to Texas', 'main')),
+  ),
+]
+const stateStates = [
+  extra(
+    'k2',
+    'The way in',
+    'On the page for grown-ups, and in Settings for everyone else. Never on Today, Try or Me.',
+    head('For grown-ups'),
+    body(
+      p('This is how the app sees the work so far.') +
+        btn('Make a progress report', 'left') +
+        btn('How our courses fit your state', 'left on') +
+        small('For parents and teachers'),
+    ),
+    tabs('k2', 2),
+  ),
+  extra(
+    'adult',
+    'Empty: not evaluated yet',
+    'The state facts are ready before the courses are compared. No empty bars or zeros.',
+    head('State standards'),
+    body(
+      row(pick('State', 'Vermont'), pick('Grades', 'All')) +
+        h2('Vermont') +
+        note('We have not compared our courses with this state yet.') +
+        btn('What Vermont tests', 'left') +
+        btn('To graduate', 'left') +
+        out('State department of education'),
+    ),
+  ),
+  extra(
+    'adult',
+    'A fact is missing',
+    'Missing facts are named, never guessed. The official link is the next step.',
+    head('State standards'),
+    body(
+      row(pick('State', 'Sample state'), pick('Grades', '9-12')) +
+        h2('To graduate') +
+        note('We did not find this on the state’s own pages. Ask your school.', 'help') +
+        out('State department of education') +
+        small('Looked for on 27 Dec 2026') +
+        h2('What the state tests') +
+        note('Read more than a year ago. It may have changed.', 'clock'),
+    ),
+  ),
+  extra(
+    'adult',
+    'Loading',
+    'The lists work at once. One file holds all states, so loading it does not give away the choice.',
+    head('State standards'),
+    body(inTexas() + h2('Texas') + bones(64, 64, 64, 64)),
+  ),
+  extra(
+    'adult',
+    'Error',
+    'The facts did not load, for example when offline before the first visit.',
+    head('State standards'),
+    body(
+      inTexas() +
+        note('The state facts did not load. Check your connection and try again. Progress is safe.') +
+        btn('Try again', 'main'),
+    ),
+  ),
+]
+const stateWide = [
+  frame(
+    'adult',
+    'State standards, wide screen',
+    'From 900 px the subjects become a table with real row and column headings. Same words, same order.',
+    head('State standards', { right: [] }) +
+      body(
+        inTexas() +
+          `<table><thead><tr><th>Subject</th><th>K-2</th><th>3-5</th><th>6-8</th><th>9-12</th></tr></thead><tbody>${[
+            ['Math', 'Covered', 'Partly', 'Partly', 'Not covered yet'],
+            ['English', 'Partly', 'Partly', 'Not covered yet', 'Not covered yet'],
+            ['Science', 'Not covered yet', 'Not covered yet', 'Not covered yet', 'Not covered yet'],
+            ['Social studies', 'Not checked', 'Not checked', 'Not checked', 'Not checked'],
+          ]
+            .map(
+              ([name, ...words]) =>
+                `<tr><th>${name}</th>${words.map((w) => `<td>${mark(w)}</td>`).join('')}</tr>`,
+            )
+            .join('')}</tbody></table>` +
+          small('Facts checked 27 Dec 2026. No state has approved or endorsed this app.') +
+          row(btn('What Texas tests'), btn('To graduate'), btn('How we checked')),
+      ),
+    true,
+  ),
+]
+
 export const sheets = Object.entries({
   '01-welcome': welcome,
   '01-welcome-states': welcomeStates,
@@ -1758,4 +1952,7 @@ export const sheets = Object.entries({
   '13-settings': settings,
   '13-settings-states': settingsStates,
   '14-wide': wide,
+  '15-state-standards': states,
+  '15-state-standards-states': stateStates,
+  '15-state-standards-wide': stateWide,
 })
