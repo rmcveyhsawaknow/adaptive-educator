@@ -45,7 +45,15 @@ describe('skill files', () => {
       (d) => d.skills[1].prerequisites.push('math.nope.x'),
       'skills[1].prerequisites',
     ],
-    ['a loop', (d) => d.skills[1].prerequisites.push(d.skills[3].id), 'need each other'],
+    [
+      'a loop',
+      (d) => {
+        const later = d.skills.find((skill: any) => skill.prerequisites.length > 0)
+        const earlier = d.skills.find((skill: any) => skill.id === later.prerequisites[0])
+        earlier.prerequisites.push(later.id)
+      },
+      'need each other',
+    ],
     ['an id with two parts', (d) => (d.skills[4].id = 'math.counting'), 'three parts'],
     ['spaces around a code', (d) => (d.skills[0].standards[0].code = ' 2.G.A.3'), 'Remove the spaces'],
     ['a repeated id', (d) => (d.skills[1].id = d.skills[0].id), 'defined twice'],
