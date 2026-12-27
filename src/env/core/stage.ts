@@ -1,0 +1,331 @@
+import { Mesh, WebGLRenderer, type PerspectiveCamera, type Scene } from 'three'
+import { AssetCache, type AssetScope } from './assets'
+import {
+  FrameGovernor,
+  pickTier,
+  QUALITY,
+  type DeviceCapability,
+  type QualityMode,
+  type QualitySettings,
+} from './quality'
+import { disposeTree, LeakWatch } from './resources'
+
+export interface FrameInfo {
+  /** Seconds since the last frame, at most 0.1 so nothing jumps after a stall. */
+  delta: number
+  /** Seconds this scene has been running, not counting pauses. */
+  elapsed: number
+  /** The learner asked for less motion. Skip camera sway, idle animation and long transitions. */
+  reducedMotion: boolean
+}
+
+export interface EnvironmentContext {
+  /** Load every shared texture and model through this. */
+  assets: AssetScope
+  quality: QualitySettings
+  /** Aborted when the learner moves on before the scene is ready. */
+  signal: AbortSignal
+}
+
+/**
+ * One place the learner can be. The stage draws `scene` through `camera`, keeps the camera's aspect ratio
+ * right, and frees everything in `scene` afterwards. The hooks are optional.
+ */
+export interface EnvironmentScene {
+  scene: Scene
+  camera: PerspectiveCamera
+  /** The scene is on screen for the first time. */
+  enter?(): void
+  update?(frame: FrameInfo): void
+  /** Drawing starts: right after `enter`, and again after every pause. Start sound and timers here. */
+  resume?(): void
+  /** Drawing stops: the tab is hidden, the app paused, the graphics context is lost, or the learner is leaving. */
+  pause?(): void
+  /** The tier changed while the scene is live. Pixel ratio and shadows are already handled. */
+  setQuality?(quality: QualitySettings): void
+  /** Textures drawn on the GPU, such as render targets, are empty after a lost context. Draw them again here. */
+  contextRestored?(): void
+  /** Free what is not in the scene graph: listeners, audio, render targets. */
+  dispose?(): void
+}
+
+export type EnvironmentLoader = (
+  context: EnvironmentContext,
+) => Promise<EnvironmentScene> | EnvironmentScene
+
+export type StageEvent =
+  /** `progress` runs from 0 to 1 and never goes back. */
+  | { type: 'loading'; progress: number }
+  | { type: 'entered' }
+  | { type: 'quality'; quality: QualitySettings }
+  /** Nothing can be drawn until `context-restored`. Offer the 2D mode if it does not come soon. */
+  | { type: 'context-lost' }
+  | { type: 'context-restored' }
+
+export interface StageStats {
+  geometries: number
+  textures: number
+  programs: number
+  assets: number
+  drawCalls: number
+  triangles: number
+}
+
+export interface StageOptions {
+  quality?: QualityMode
+  onEvent?: (event: StageEvent) => void
+}
+
+interface Live {
+  environment: EnvironmentScene
+  assets: AssetScope
+  elapsed: number
+}
+
+const MAX_DELTA_MS = 100
+/** A longer gap means the tab was suspended, so it says nothing about how fast the device draws. */
+const SUSPENDED_MS = 1000
+
+function readCapability(renderer: WebGLRenderer): DeviceCapability {
+  return {
+    cores: navigator.hardwareConcurrency,
+    memoryGB: (navigator as { deviceMemory?: number }).deviceMemory,
+    touch: matchMedia('(pointer: coarse)').matches,
+    maxTextureSize: renderer.capabilities.maxTextureSize,
+  }
+}
+
+/**
+ * The one renderer and canvas that every environment shares. Create it once, keep the canvas in the page across
+ * routes, and call `goTo` to change places.
+ */
+export class Stage {
+  readonly #renderer: WebGLRenderer
+  readonly #canvas: HTMLCanvasElement
+  readonly #assets = new AssetCache()
+  readonly #onEvent: (event: StageEvent) => void
+  readonly #motion = matchMedia('(prefers-reduced-motion: reduce)')
+  readonly #leaks = new LeakWatch()
+  readonly #listeners = new AbortController()
+  readonly #resizeObserver: ResizeObserver
+  readonly #governor: FrameGovernor
+  #mode: QualityMode
+  #live: Live | null = null
+  #loading: AbortController | null = null
+  #running = false
+  #pausedByApp = false
+  #contextLost = false
+  #disposed = false
+  #lastFrame: number | null = null
+
+  /** Throws when WebGL2 is not available. Check `supportsWebGL2` first and use the 2D mode instead. */
+  constructor(canvas: HTMLCanvasElement, { quality = 'auto', onEvent = () => {} }: StageOptions = {}) {
+    this.#canvas = canvas
+    this.#onEvent = onEvent
+    this.#mode = quality
+    this.#renderer = new WebGLRenderer({ canvas, antialias: true })
+    this.#governor = new FrameGovernor(pickTier(readCapability(this.#renderer)))
+    this.#applyQuality()
+
+    const { signal } = this.#listeners
+    // Added after the renderer's own listeners, so the renderer has already rebuilt its state when these run.
+    canvas.addEventListener('webglcontextlost', () => this.#onContextLost(), { signal })
+    canvas.addEventListener('webglcontextrestored', () => this.#onContextRestored(), { signal })
+    document.addEventListener('visibilitychange', () => this.#syncRunning(), { signal })
+    this.#resizeObserver = new ResizeObserver(() => this.#resize())
+    this.#resizeObserver.observe(canvas)
+  }
+
+  get quality(): QualitySettings {
+    return QUALITY[this.#mode === 'auto' ? this.#governor.tier : this.#mode]
+  }
+
+  get stats(): StageStats {
+    const { memory, render, programs } = this.#renderer.info
+    return {
+      geometries: memory.geometries,
+      textures: memory.textures,
+      programs: programs?.length ?? 0,
+      assets: this.#assets.size,
+      drawCalls: render.calls,
+      triangles: render.triangles,
+    }
+  }
+
+  /**
+   * Loads an environment while the current one stays on screen, then swaps and frees the old one. Resolves to
+   * true once the new one is live, or false when a later `goTo` or `dispose` replaced this call. When loading
+   * fails the promise rejects and the current environment stays.
+   */
+  async goTo(load: EnvironmentLoader): Promise<boolean> {
+    if (this.#disposed) throw new Error('The stage has been disposed')
+    this.#loading?.abort()
+    const loading = new AbortController()
+    this.#loading = loading
+    const { signal } = loading
+
+    let progress = 0
+    const report = (value: number) => {
+      progress = Math.max(progress, value)
+      if (!signal.aborted) this.#onEvent({ type: 'loading', progress })
+    }
+    const assets = this.#assets.scope((loaded, total) => report(loaded / (total + 1)))
+    report(0)
+
+    let environment: EnvironmentScene
+    try {
+      environment = await load({ assets, quality: this.quality, signal })
+    } catch (error) {
+      assets.release()
+      if (signal.aborted) return false
+      this.#loading = null
+      throw error
+    }
+    const next: Live = { environment, assets, elapsed: 0 }
+    if (signal.aborted) {
+      this.#free(next)
+      return false
+    }
+
+    this.#loading = null
+    this.#leave()
+    this.#live = next
+    this.#resize()
+    environment.setQuality?.(this.quality) // the tier may have moved while loading
+    environment.enter?.()
+    this.#syncRunning()
+    report(1)
+    this.#onEvent({ type: 'entered' })
+    return true
+  }
+
+  /** Stops drawing, for example while a 2D screen covers the canvas. */
+  pause(): void {
+    this.#pausedByApp = true
+    this.#syncRunning()
+  }
+
+  resume(): void {
+    this.#pausedByApp = false
+    this.#syncRunning()
+  }
+
+  setQuality(mode: QualityMode): void {
+    if (mode === this.#mode) return
+    this.#mode = mode
+    this.#governor.reset()
+    this.#applyQuality()
+  }
+
+  /** Advances the scene by `ms` and draws one frame. Pause first to control time exactly, as the tests do. */
+  step(ms: number): void {
+    const live = this.#live
+    if (!live || this.#contextLost) return
+    const delta = Math.min(ms, MAX_DELTA_MS) / 1000
+    live.elapsed += delta
+    live.environment.update?.({ delta, elapsed: live.elapsed, reducedMotion: this.#motion.matches })
+    this.#renderer.render(live.environment.scene, live.environment.camera)
+  }
+
+  dispose(): void {
+    if (this.#disposed) return
+    this.#disposed = true
+    this.#loading?.abort()
+    this.#leave()
+    this.#listeners.abort()
+    this.#resizeObserver.disconnect()
+    this.#renderer.dispose()
+  }
+
+  #frame = (now: number) => {
+    const ms = this.#lastFrame === null ? 0 : now - this.#lastFrame
+    this.#lastFrame = now
+    this.step(ms)
+    if (this.#mode === 'auto' && ms > 0 && ms < SUSPENDED_MS && this.#governor.sample(ms))
+      this.#applyQuality()
+  }
+
+  /** One place decides whether the loop runs, so hidden tabs, app pauses and context loss cannot disagree. */
+  #syncRunning() {
+    this.#setRunning(!!this.#live && !this.#pausedByApp && !this.#contextLost && !document.hidden)
+  }
+
+  #setRunning(run: boolean) {
+    if (run === this.#running) return
+    this.#running = run
+    this.#lastFrame = null
+    this.#governor.reset()
+    this.#renderer.setAnimationLoop(run ? this.#frame : null)
+    if (run) this.#live?.environment.resume?.()
+    else this.#live?.environment.pause?.()
+  }
+
+  #leave() {
+    const old = this.#live
+    if (!old) return
+    this.#setRunning(false)
+    this.#live = null
+    this.#free(old)
+    if (import.meta.env.DEV) {
+      const { geometries, textures } = this.#renderer.info.memory
+      if (this.#leaks.left(geometries + textures)) {
+        console.warn(
+          `Environments are leaking: ${geometries} geometries and ${textures} textures left behind.`,
+        )
+      }
+    }
+  }
+
+  #free({ environment, assets }: Live) {
+    environment.dispose?.()
+    // Everything the scene owns is freed here, so an environment cannot forget to.
+    disposeTree(environment.scene, (resource) => this.#assets.owns(resource))
+    assets.release()
+    this.#renderer.renderLists.dispose()
+  }
+
+  #applyQuality() {
+    const { quality } = this
+    const shadows = this.#renderer.shadowMap
+    const shadowsChanged = shadows.enabled !== quality.shadows
+    shadows.enabled = quality.shadows
+    this.#resize()
+    if (this.#live) {
+      // Materials are compiled with or without shadows, so they must be built again.
+      if (shadowsChanged) {
+        this.#live.environment.scene.traverse((node) => {
+          if (node instanceof Mesh) for (const item of [node.material].flat()) item.needsUpdate = true
+        })
+      }
+      this.#live.environment.setQuality?.(quality)
+    }
+    this.#onEvent({ type: 'quality', quality })
+  }
+
+  #resize() {
+    const { clientWidth: width, clientHeight: height } = this.#canvas
+    if (!width || !height) return // hidden by a 2D screen
+    const pixelRatio = Math.min(devicePixelRatio, this.quality.maxPixelRatio)
+    this.#renderer.setDrawingBufferSize(width, height, pixelRatio)
+    const live = this.#live
+    if (!live) return
+    live.environment.camera.aspect = width / height
+    live.environment.camera.updateProjectionMatrix()
+    // Resizing clears the canvas. Draw at once so it does not flash.
+    if (this.#running) this.#renderer.render(live.environment.scene, live.environment.camera)
+  }
+
+  #onContextLost() {
+    this.#contextLost = true
+    this.#syncRunning()
+    this.#onEvent({ type: 'context-lost' })
+  }
+
+  #onContextRestored() {
+    this.#contextLost = false
+    this.#resize()
+    this.#live?.environment.contextRestored?.()
+    this.#syncRunning()
+    this.#onEvent({ type: 'context-restored' })
+  }
+}
