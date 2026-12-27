@@ -1,0 +1,311 @@
+// Everything the app remembers about its learners. It never leaves the device (docs/privacy.md, P2).
+import type { EngineRecords, MasteryRecord } from '../../engine/records.ts'
+import {
+  openIndexedDatabase,
+  openMemoryDatabase,
+  type ConnectionEvents,
+  type Database,
+  type OwnedTable,
+  type Rows,
+  type Transaction,
+} from './database.ts'
+import {
+  engineRecordsSchema,
+  eventSchema,
+  masterySchema,
+  preferencesSchema,
+  profileSchema,
+  type Learner,
+  type LearningEvent,
+  type Preferences,
+  type Profile,
+  type ProgressFile,
+} from './schema.ts'
+
+export type NewProfile = Pick<Profile, 'nickname' | 'avatar' | 'ageBand'> &
+  Partial<Pick<Profile, 'goals' | 'interests'>>
+
+/** What the engine saves after it has taken in some evidence. */
+export interface EngineChanges {
+  /** These skills are saved and the others are left as they are. */
+  mastery?: readonly MasteryRecord[]
+  records?: Partial<EngineRecords>
+}
+
+/** Private study is the calmer room, so it is used until the learner chooses (docs/design/flows.md). */
+export const defaultPreferences: Preferences = {
+  space: 'private',
+  look: null,
+  narration: null,
+  flatView: false,
+  reducedMotion: false,
+}
+
+const ownedTables: readonly OwnedTable[] = ['preferences', 'mastery', 'records', 'events']
+const everyTable = ['profiles', 'settings', ...ownedTables] as const
+
+/** crypto.randomUUID is missing on plain http, such as a school server. */
+function createId(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')
+}
+
+function withoutOwner<T extends { profile: string }>(row: T): Omit<T, 'profile'> {
+  const { profile: _, ...rest } = row
+  return rest
+}
+
+/** Changes set to undefined are left out, so they never erase a value. */
+function withoutUndefined<T extends object>(changes: T): Partial<T> {
+  return Object.fromEntries(
+    Object.entries(changes).filter(([, value]) => value !== undefined),
+  ) as Partial<T>
+}
+
+/** The browser gives these when it has no storage to offer, for example with cookies blocked. */
+const isUnavailable = (error: unknown) =>
+  typeof indexedDB === 'undefined' ||
+  (error instanceof DOMException && ['SecurityError', 'InvalidStateError'].includes(error.name))
+
+export interface OpenOptions extends ConnectionEvents {
+  name?: string
+}
+
+/**
+ * Opens the store. When the browser offers no storage it still works, but only until the page closes.
+ * Any other failure is thrown, because saved progress may still be there and an empty store would hide it.
+ */
+export async function openStore({
+  name = 'adaptive-educator',
+  ...events
+}: OpenOptions = {}): Promise<LearnerStore> {
+  try {
+    return new LearnerStore(await openIndexedDatabase(name, undefined, events))
+  } catch (error) {
+    if (!isUnavailable(error)) throw error
+    console.warn('Storage is blocked, so progress lasts until this page closes.', error)
+    return new LearnerStore(openMemoryDatabase())
+  }
+}
+
+export class LearnerStore {
+  readonly #database: Database
+
+  constructor(database: Database) {
+    this.#database = database
+  }
+
+  /** False when progress is lost once the page closes. */
+  get persistent(): boolean {
+    return this.#database.persistent
+  }
+
+  close(): void {
+    this.#database.close()
+  }
+
+  // --- Profiles ---
+
+  /** Oldest first. */
+  async listProfiles(): Promise<Profile[]> {
+    return this.#database.run(['profiles'], 'readonly', sortedProfiles)
+  }
+
+  /** Creates a learner and makes it the active one. */
+  async createProfile(input: NewProfile): Promise<Profile> {
+    const profile = profileSchema.parse({
+      goals: [],
+      interests: [],
+      ...withoutUndefined(input),
+      id: createId(),
+      created: Date.now(),
+    })
+    await this.#database.run(['profiles', 'settings'], 'readwrite', async (transaction) => {
+      await transaction.put('profiles', profile)
+      await transaction.put('settings', { name: 'active-profile', value: profile.id })
+    })
+    return profile
+  }
+
+  async updateProfile(id: string, changes: Partial<NewProfile>): Promise<Profile> {
+    return this.#database.run(['profiles'], 'readwrite', async (transaction) => {
+      const current = await requireProfile(transaction, id)
+      const profile = profileSchema.parse({ ...current, ...withoutUndefined(changes) })
+      await transaction.put('profiles', profile)
+      return profile
+    })
+  }
+
+  /** Erases a learner and everything stored about them. */
+  async deleteProfile(id: string): Promise<void> {
+    await this.#database.run(everyTable, 'readwrite', async (transaction) => {
+      for (const table of ownedTables) await transaction.clear(table, id)
+      await transaction.remove('profiles', id)
+      const active = await transaction.get('settings', 'active-profile')
+      if (active?.value === id) await transaction.remove('settings', 'active-profile')
+    })
+  }
+
+  async activeProfile(): Promise<Profile | undefined> {
+    return this.#database.run(['profiles', 'settings'], 'readonly', readActive)
+  }
+
+  async setActiveProfile(id: string): Promise<void> {
+    await this.#database.run(['profiles', 'settings'], 'readwrite', async (transaction) => {
+      await requireProfile(transaction, id)
+      await transaction.put('settings', { name: 'active-profile', value: id })
+    })
+  }
+
+  // --- What belongs to one learner ---
+
+  async preferences(profile: string): Promise<Preferences> {
+    return this.#database.run(['preferences'], 'readonly', (transaction) =>
+      readPreferences(transaction, profile),
+    )
+  }
+
+  async setPreferences(profile: string, changes: Partial<Preferences>): Promise<Preferences> {
+    return this.#database.run(['profiles', 'preferences'], 'readwrite', async (transaction) => {
+      await requireProfile(transaction, profile)
+      const current = await readPreferences(transaction, profile)
+      const preferences = preferencesSchema.parse({ ...current, ...withoutUndefined(changes) })
+      await transaction.put('preferences', { ...preferences, profile })
+      return preferences
+    })
+  }
+
+  async mastery(profile: string): Promise<MasteryRecord[]> {
+    return this.#database.run(['mastery'], 'readonly', (transaction) => readMastery(transaction, profile))
+  }
+
+  async records(profile: string): Promise<Partial<EngineRecords>> {
+    return this.#database.run(['records'], 'readonly', (transaction) => readRecords(transaction, profile))
+  }
+
+  async saveEngine(profile: string, changes: EngineChanges): Promise<void> {
+    const mastery = (changes.mastery ?? []).map((record) => masterySchema.parse(record))
+    const records = engineRecordsSchema.parse(withoutUndefined(changes.records ?? {}))
+    await this.#database.run(['profiles', 'mastery', 'records'], 'readwrite', async (transaction) => {
+      await requireProfile(transaction, profile)
+      await putEngine(transaction, profile, mastery, records)
+    })
+  }
+
+  /** Forgets every estimate, so the engine starts again. Profile, preferences and events stay. */
+  async resetEngine(profile: string): Promise<void> {
+    await this.#database.run(['mastery', 'records'], 'readwrite', async (transaction) => {
+      await transaction.clear('mastery', profile)
+      await transaction.clear('records', profile)
+    })
+  }
+
+  /** In the order they were added. */
+  async events(profile: string): Promise<LearningEvent[]> {
+    return this.#database.run(['events'], 'readonly', (transaction) => readEvents(transaction, profile))
+  }
+
+  async addEvents(profile: string, events: readonly LearningEvent[]): Promise<void> {
+    const checked = events.map((event) => eventSchema.parse(event))
+    await this.#database.run(['profiles', 'events'], 'readwrite', async (transaction) => {
+      await requireProfile(transaction, profile)
+      await Promise.all(checked.map((event) => transaction.put('events', { ...event, profile })))
+    })
+  }
+
+  // --- Progress files ---
+
+  /** Everything about these learners, or about all of them, ready to save as one JSON file. */
+  async exportProgress(ids?: readonly string[]): Promise<ProgressFile> {
+    const learners = await this.#database.run(everyTable, 'readonly', async (transaction) => {
+      const profiles = ids
+        ? await Promise.all(ids.map((id) => requireProfile(transaction, id)))
+        : await sortedProfiles(transaction)
+      return Promise.all(
+        profiles.map(async (profile): Promise<Learner> => {
+          const [preferences, mastery, records, events] = await Promise.all([
+            readPreferences(transaction, profile.id),
+            readMastery(transaction, profile.id),
+            readRecords(transaction, profile.id),
+            readEvents(transaction, profile.id),
+          ])
+          return { profile, preferences, mastery, records, events }
+        }),
+      )
+    })
+    return { app: 'adaptive-educator', version: 1, exported: Date.now(), learners }
+  }
+
+  /**
+   * Saves the learners from a file read with readProgressFile. A learner who is already on this device is
+   * kept, and the one from the file is added beside them, unless `replace` is set.
+   */
+  async importProgress(file: ProgressFile, { replace = false } = {}): Promise<Profile[]> {
+    return this.#database.run(everyTable, 'readwrite', async (transaction) => {
+      const imported: Profile[] = []
+      for (const learner of file.learners) {
+        const exists = await transaction.get('profiles', learner.profile.id)
+        const profile = exists && !replace ? { ...learner.profile, id: createId() } : learner.profile
+        if (exists && replace) for (const table of ownedTables) await transaction.clear(table, profile.id)
+        await transaction.put('profiles', profile)
+        await transaction.put('preferences', { ...learner.preferences, profile: profile.id })
+        await putEngine(transaction, profile.id, learner.mastery, learner.records)
+        await Promise.all(
+          learner.events.map((event) => transaction.put('events', { ...event, profile: profile.id })),
+        )
+        imported.push(profile)
+      }
+      if (!(await readActive(transaction)))
+        await transaction.put('settings', { name: 'active-profile', value: imported[0].id })
+      return imported
+    })
+  }
+}
+
+async function requireProfile(transaction: Transaction, id: string): Promise<Profile> {
+  const profile = await transaction.get('profiles', id)
+  if (!profile) throw new Error(`There is no profile ${id}`)
+  return profile
+}
+
+async function sortedProfiles(transaction: Transaction): Promise<Profile[]> {
+  return (await transaction.profiles()).sort((a, b) => a.created - b.created)
+}
+
+async function readActive(transaction: Transaction): Promise<Profile | undefined> {
+  const active = await transaction.get('settings', 'active-profile')
+  return active && transaction.get('profiles', active.value)
+}
+
+async function readPreferences(transaction: Transaction, profile: string): Promise<Preferences> {
+  const row = await transaction.get('preferences', profile)
+  return { ...defaultPreferences, ...(row && withoutOwner(row)) }
+}
+
+async function readMastery(transaction: Transaction, profile: string): Promise<MasteryRecord[]> {
+  return (await transaction.owned('mastery', profile)).map(withoutOwner)
+}
+
+async function readRecords(transaction: Transaction, profile: string): Promise<Partial<EngineRecords>> {
+  const rows = await transaction.owned('records', profile)
+  return Object.fromEntries(rows.map(({ name, value }) => [name, value]))
+}
+
+async function readEvents(transaction: Transaction, profile: string): Promise<LearningEvent[]> {
+  const rows = await transaction.owned('events', profile)
+  return rows.map(({ sequence: _, ...row }) => withoutOwner(row))
+}
+
+async function putEngine(
+  transaction: Transaction,
+  profile: string,
+  mastery: readonly MasteryRecord[],
+  records: Partial<EngineRecords>,
+): Promise<void> {
+  await Promise.all([
+    ...mastery.map((record) => transaction.put('mastery', { ...record, profile })),
+    ...Object.entries(records).map(([name, value]) =>
+      transaction.put('records', { name, value, profile } as Rows['records']),
+    ),
+  ])
+}
