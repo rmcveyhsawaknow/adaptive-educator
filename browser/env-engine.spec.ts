@@ -2,9 +2,9 @@ import type { Page } from '@playwright/test'
 import type {} from './fixtures/engine'
 import { expect, keepFrames, openFixture, test } from './helpers'
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, info) => {
   await keepFrames(page)
-  await openFixture(page, 'engine.html')
+  await openFixture(page, info.title.includes('30 frames') ? 'engine.html' : 'engine.html#small')
   await page.waitForFunction(() => window.engine)
 })
 

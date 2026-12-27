@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interaction test page</title>
+    <style>
+      body {
+        margin: 0;
+        background: #1d2330;
+        color: #f4efe6;
+        font-family: system-ui, sans-serif;
+      }
+      #view {
+        position: relative;
+        height: 60vh;
+      }
+      #stage {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      @media (min-width: 60rem) {
+        body {
+          display: grid;
+          grid-template-columns: 1fr 24rem;
+          height: 100vh;
+        }
+        #view {
+          height: auto;
+        }
+        #panel {
+          overflow: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="view">
+      <canvas id="stage"></canvas>
+      <div id="overlay"></div>
+    </div>
+    <div id="panel"></div>
+    <script type="module" src="./interaction.ts"></script>
+  </body>
+</html>
