@@ -388,6 +388,9 @@ it('has no personal data fields', () => {
     'narration',
     'flatView',
     'reducedMotion',
+    'theme',
+    'contrast',
+    'room',
   ])
   expect(Object.keys(learnerSchema.shape)).toEqual([
     'profile',

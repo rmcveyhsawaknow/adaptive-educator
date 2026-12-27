@@ -1,29 +1,20 @@
-import { pickEnvironment } from './engine/environment'
-import { supportsWebGL2 } from './env/support'
+import { failure, startApp } from './app/shell'
+import { applyLook, el } from './ui'
 
-const status = document.querySelector<HTMLElement>('#status')!
-const canvas = document.querySelector<HTMLCanvasElement>('#stage')!
+const root = document.querySelector<HTMLElement>('#app')!
 
 async function start() {
   if (location.hash === '#kit') {
-    canvas.hidden = true
     const { showGallery } = await import('./ui/gallery')
-    return showGallery(document.querySelector<HTMLElement>('#app')!)
+    return showGallery(root)
   }
-  if (!supportsWebGL2()) {
-    canvas.hidden = true
-    status.textContent = '3D is not available on this device, so the app is showing text only.'
-    return
-  }
-  // three.js is loaded on demand so the first paint does not wait for it.
-  const { mountPreview } = await import('./env/preview')
-  const environment = pickEnvironment('book', { space: 'private' })
-  mountPreview(canvas)
-  status.textContent = `Preview of the ${environment.replace('-', ' ')}. The app is under construction.`
+  applyLook()
+  await startApp(root)
 }
 
-start().catch((error) => {
-  console.error(error)
-  canvas.hidden = true
-  status.textContent = 'The 3D preview could not start, so the app is showing text only.'
+// Reached only when the app itself cannot start, for example when saved progress cannot be opened.
+start().catch((error: unknown) => {
+  const { title, content } = failure(error)
+  root.className = 'app-stopped'
+  root.replaceChildren(el('main', { class: 'screen' }, el('h1', {}, title), ...content))
 })

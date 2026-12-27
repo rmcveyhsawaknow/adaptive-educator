@@ -46,6 +46,11 @@ export const preferencesSchema = z.strictObject({
   flatView: z.boolean(),
   /** In addition to the setting of the device. */
   reducedMotion: z.boolean(),
+  /** `auto` follows the device. */
+  theme: z.enum(['auto', 'light', 'dark']),
+  contrast: z.enum(['auto', 'normal', 'more']),
+  /** How the learner set up their own room (#35). The room decides which names mean something. */
+  room: z.record(id, z.union([id, z.boolean()])).check(z.refine((room) => Object.keys(room).length <= 20)),
 })
 
 export const masterySchema = z.strictObject({

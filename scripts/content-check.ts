@@ -1,20 +1,9 @@
 // Validates every file under content/, or under the folder given as an argument.
-import { readdirSync, readFileSync } from 'node:fs'
-import { join, relative, sep } from 'node:path'
 import { validateContent } from '../src/schema/validate.ts'
+import { readContentFolder } from './content-files.ts'
 
 const root = process.argv[2] ?? 'content'
-
-const files = new Map<string, string>()
-for (const entry of readdirSync(root, { recursive: true, withFileTypes: true })) {
-  if (!entry.isFile()) continue
-  const path = join(entry.parentPath, entry.name)
-  files.set(
-    relative(root, path).split(sep).join('/'),
-    entry.name.endsWith('.json') ? readFileSync(path, 'utf8') : '',
-  )
-}
-
+const files = readContentFolder(root)
 const { library, problems } = validateContent(files)
 
 /** Escapes text for a GitHub Actions annotation, which shows the problem on the pull request. */
