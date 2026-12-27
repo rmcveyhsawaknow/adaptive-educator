@@ -1,5 +1,11 @@
 import { interestsKnown, inventoryDue } from '../../engine/interests.ts'
-import { isDismissed, isFollowed, suggestPathways, type Suggestion } from '../../engine/pathways.ts'
+import {
+  explainPathway,
+  isDismissed,
+  isFollowed,
+  suggestPathways,
+  type Suggestion,
+} from '../../engine/pathways.ts'
 import type { PathwayCard } from '../../schema/content-index.ts'
 import { button, el, note, type Child } from '../../ui'
 import { NotFoundError } from '../content.ts'
@@ -99,6 +105,8 @@ async function suggested(
   const fresh = (found?.suggestions ?? [])
     .map(({ pathway }) => pathway)
     .filter(({ id }) => !followed.some((other) => other.id === id))
+  const whyFollowed = (card: PathwayCard) =>
+    (found && explainPathway(data!.graph, data!.state, card, now)?.reason) ?? summaryOf(card)
   const { interests } = data?.state.records ?? {}
   const askLikes = !interestsKnown(interests) || inventoryDue(interests, now)
   const survey = (kind: 'main' | 'plain' | 'quiet', label = 'Tell us what you like') =>
@@ -145,7 +153,7 @@ async function suggested(
       askLikes ? survey('plain') : survey('quiet', 'Change what you like'),
     ]
   }
-  const said = (card: PathwayCard) => `${card.title}. ${reasons.get(card.id)?.reason ?? summaryOf(card)}`
+  const said = (card: PathwayCard) => `${card.title}. ${reasons.get(card.id)?.reason ?? whyFollowed(card)}`
   const words = () => [
     ...(followed.length ? ['You follow', ...followed.map(said)] : []),
     ...(!found
@@ -164,7 +172,7 @@ async function suggested(
       ...(followed.length
         ? [
             el('h2', {}, followed.length > 1 ? 'Paths you follow' : 'The path you follow'),
-            pathLinks(followed, (card) => reasons.get(card.id)?.reason ?? summaryOf(card), { notes }),
+            pathLinks(followed, whyFollowed, { notes }),
           ]
         : []),
       ...middle().flat(),

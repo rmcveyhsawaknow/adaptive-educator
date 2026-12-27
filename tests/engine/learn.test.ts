@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { engineRecordsSchema, masterySchema } from '../../src/app/storage/schema'
 import { BEHAVIOR, describeBehavior } from '../../src/engine/behavior'
 import type { LearningEvent } from '../../src/engine/events'
-import { createLearn, resetStrengths } from '../../src/engine/learn'
+import { createLearn, replan, resetStrengths } from '../../src/engine/learn'
+import { Planner } from '../../src/engine/plan'
 import type { BehaviorRecord, EngineState } from '../../src/engine/records'
 import { DIMENSIONS, SkillGraph, type SkillNode } from '../../src/engine/skill-graph'
 import { rankStrengths } from '../../src/engine/strengths'
@@ -318,4 +319,14 @@ describe('what is saved', () => {
     expect(reset.mastery!.map((r) => r.ability)).toEqual(state.mastery.map((r) => r.ability))
     expect(engineRecordsSchema.safeParse(reset.records).error).toBeUndefined()
   })
+})
+
+it('makes the plan new after a decision only when today already has one', () => {
+  const planner = new Planner(graph, { subjects: [], courses: [] })
+  const plan = planner.plan({ mastery: [], records: {} }, noon(0))
+  expect(replan(planner, { mastery: [], records: {} }, noon(0))).toBeUndefined()
+  expect(replan(planner, { mastery: [], records: { plan } }, noon(1))).toBeUndefined()
+  expect(replan(planner, { mastery: [], records: { plan } }, noon(0))!.plan!.day).toBe(plan.day)
+  // Without the evidence for strengths, Today makes its plan again.
+  expect(resetStrengths({ mastery: [], records: { plan } }).records!.plan!.day).toBe(plan.day - 1)
 })

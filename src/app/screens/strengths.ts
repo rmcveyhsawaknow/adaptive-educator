@@ -1,4 +1,5 @@
 import { describeBehavior } from '../../engine/behavior.ts'
+import { replan } from '../../engine/learn.ts'
 import { Mastery } from '../../engine/mastery.ts'
 import { DIMENSIONS, type Dimension } from '../../engine/skill-graph.ts'
 import { rankStrengths, STRENGTH_LABELS, type Strength } from '../../engine/strengths.ts'
@@ -30,6 +31,7 @@ const PICTURES: Record<Dimension, IconName> = {
 /** How many finished things the youngest learners see. */
 const THINGS = 6
 const GROWN_UPS = 'grown-ups'
+const REPORT = 'report'
 
 const nameOf = (dimension: Dimension) => {
   const label = STRENGTH_LABELS[dimension]
@@ -39,11 +41,11 @@ const isDimension = (id: string): id is Dimension => (DIMENSIONS as readonly str
 
 /**
  * What the learner is good at and how the app knows (docs/design/flows.md, 11). `#strengths=<strength>` explains
- * one, and `#strengths=grown-ups` shows what younger learners are not shown.
+ * one, `#strengths=grown-ups` shows what younger learners are not shown, and `#strengths=report` can be printed.
  */
 export const strengths: ShowScreen = async (context, route) => {
   const id = 'id' in route ? route.id : undefined
-  if (id && id !== GROWN_UPS && !isDimension(id)) throw new NotFoundError(id)
+  if (id && id !== GROWN_UPS && id !== REPORT && !isDimension(id)) throw new NotFoundError(id)
   const { learner } = context
   if (!learner)
     return withoutLearner(
@@ -51,6 +53,7 @@ export const strengths: ShowScreen = async (context, route) => {
       'strengths',
       'What you are good at will show here, and how we know. First tell us a little about you.',
     )
+  if (id === REPORT) return (await import('./report.ts')).report(context, learner)
   const data = await loadDashboard(context, learner)
   const { graph, state } = data
   const mastery = new Mastery(graph, state)
@@ -200,10 +203,12 @@ async function report(
   const putBack = (dimension: Dimension) =>
     button(`Show ${STRENGTH_LABELS[dimension]} again`, {
       onPress: () =>
-        void store
-          .saveEngine(profile.id, {
-            records: { dismissedStrengths: dismissed.filter((other) => other !== dimension) },
-          })
+        void saveDismissed(
+          store,
+          profile.id,
+          planner,
+          dismissed.filter((other) => other !== dimension),
+        )
           .then(() => go(grownUps ? { name: 'strengths', id: GROWN_UPS } : { name: 'strengths' }))
           .catch(couldNotSave),
     })
@@ -213,7 +218,11 @@ async function report(
       el('p', {}, 'This is how the app sees the work so far. It is a guess that changes, not a grade.'),
     basics.length > 0 && [
       el('h2', {}, grownUps ? 'The basics' : 'Your basics'),
-      el('p', {}, `Skills everyone needs up to grade ${state.records.start?.grade || 'K'}.`),
+      el(
+        'p',
+        {},
+        `Skills everyone needs up to grade ${state.records.start?.grade || 'K'}.${basics.some(({ checked, assumed }) => checked && assumed) ? ' Easy ones for your grade count before you show them.' : ''}`,
+      ),
       ...basics
         .filter(({ checked }) => checked)
         .map(({ subject, secure, needed }) =>
@@ -243,6 +252,11 @@ async function report(
         el('p', {}, 'Trades, technical work and more study that use what you are good at.'),
         el('a', { class: 'button plain', href: hrefTo({ name: 'pathway' }) }, 'See paths'),
       ),
+    el(
+      'a',
+      { class: 'button plain', href: hrefTo({ name: 'strengths', id: REPORT }) },
+      'Make a progress report',
+    ),
     el('small', {}, 'This is only on this device.'),
   ]
   return {
@@ -254,6 +268,18 @@ async function report(
   }
 }
 
+/** Saves which strengths do not fit, with a plan that no longer rests on them. */
+const saveDismissed = (
+  store: AppContext['store'],
+  id: string,
+  planner: Dashboard['planner'],
+  dismissedStrengths: Dimension[],
+) =>
+  store.changeEngine(id, (state) => {
+    const records = { ...state.records, dismissedStrengths }
+    return { records: { dismissedStrengths, ...replan(planner, { ...state, records }, Date.now()) } }
+  })
+
 const couldNotSave = (error: unknown) => {
   console.error(error)
   toast('This could not be saved. Try again.')
@@ -263,13 +289,12 @@ const couldNotSave = (error: unknown) => {
 function explain(
   { store, go }: AppContext,
   { profile }: Learner,
-  { graph, state }: Dashboard,
+  { graph, state, planner }: Dashboard,
   entry: Strength,
 ): Screen {
   const { dimension, skills } = entry
   const dismissed = state.records.dismissedStrengths ?? []
-  const save = (next: Dimension[]) =>
-    store.saveEngine(profile.id, { records: { dismissedStrengths: next } })
+  const save = (next: Dimension[]) => saveDismissed(store, profile.id, planner, next)
   const dismiss = async () => {
     try {
       await save([...dismissed.filter((other) => other !== dimension), dimension])
