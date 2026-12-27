@@ -224,6 +224,33 @@ describe('World', () => {
     expect(world.perform('switch.output:x').message).toBe('The supply output is on.')
   })
 
+  it('offers the other positions of a choice', () => {
+    const options = ['day', 'evening', 'night'].map((value) => ({ value, label: value }))
+    const world = new World({
+      stations: [{ id: 'a', name: 'a' }],
+      things: [
+        {
+          id: 'window',
+          name: 'window',
+          station: 'a',
+          about: '',
+          controls: [{ type: 'choice', property: 'time', name: 'time of day', options, value: 'day' }],
+        },
+      ],
+    })
+    expect(ids(world)).toEqual(['choose.time.evening:window', 'choose.time.night:window', 'inspect:window'])
+    const { message, deed } = world.perform('choose.time.night:window')
+    expect(message).toBe('Time of day: night.')
+    expect(deed).toEqual({ action: 'set', target: 'window', property: 'time', value: 'night' })
+    expect(world.value('window', 'time')).toBe('night')
+  })
+
+  it('starts at the station asked for, or at the first', () => {
+    const stations = ['a', 'b'].map((id) => ({ id, name: id }))
+    expect(new World({ stations, things: [], start: 'b' }).station).toBe('b')
+    expect(new World({ stations, things: [], start: 'x' }).station).toBe('a')
+  })
+
   it('rejects a broken definition', () => {
     const station = { id: 'a', name: 'a' }
     const thing = { id: 'x', name: 'x', station: 'b', about: '' }

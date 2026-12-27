@@ -87,6 +87,12 @@ function boundsOf(object: Object3D): Box3 {
   return bounds
 }
 
+function isInside(node: Object3D, root: Object3D): boolean {
+  let at: Object3D | null = node
+  while (at && at !== root) at = at.parent
+  return at === root
+}
+
 function shown(object: Object3D | null): boolean {
   for (let node = object; node; node = node.parent) if (!node.visible) return false
   return true
@@ -245,6 +251,11 @@ export class InteractionView {
       this.#canvas.style.cursor = subject ? 'pointer' : ''
     }
     this.#moveThings(delta, reducedMotion)
+    // An environment may build a thing again, for example in another color, which drops its outline.
+    if (this.#outlines.some((outline) => !isInside(outline, this.#scene))) {
+      this.#clearOutline()
+      this.#outline(this.#world.focus)
+    }
     this.#placeBubble()
   }
 
