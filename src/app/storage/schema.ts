@@ -17,6 +17,7 @@ import type {
   PlacementRecord,
   PlanRecord,
 } from '../../engine/records.ts'
+import { PATHWAY_DOUBTS } from '../../engine/records.ts'
 import { INTERESTS } from '../../engine/interests.ts'
 import type { GradeBand, Modality } from '../../schema/content.ts'
 import type { Response } from '../assessment/score.ts'
@@ -96,6 +97,7 @@ const planSchema = z.strictObject({
         activity: id,
         subject: id,
         skill: z.optional(id),
+        path: z.optional(id),
         offer: z.optional(
           z
             .array(
@@ -215,6 +217,16 @@ export const engineRecordsSchema = z.strictObject({
   interests: z.optional(interestSchema),
   strengthHistory: z.optional(strengthHistorySchema),
   dismissedStrengths: z.optional(z.array(z.enum(DIMENSIONS))),
+  pathways: z.optional(
+    z.record(
+      id,
+      z.strictObject({
+        tried: z.optional(time),
+        choice: z.optional(z.enum(['followed', 'dismissed'])),
+        why: z.optional(z.enum(PATHWAY_DOUBTS)),
+      }),
+    ),
+  ),
   plan: z.optional(planSchema),
   finished: z.optional(z.record(finishedKey, time)),
 }) satisfies z.ZodMiniType<Partial<EngineRecords>>

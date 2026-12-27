@@ -210,7 +210,7 @@ Shares depend on how much of the required baseline is secure. Required means eve
 For each activity, every track earns its current share as credit. The track with the most credit is served and pays 1. Only finished work is settled, so skipped baseline work stays owed, up to 3 activities. Credit uses today's shares, so baseline work done earlier never counts against the baseline later. A track with nothing to offer gives its turn away. The 25 percent that remains at the end is review.
 
 - **Baseline:** skills due for review first, least remembered first. Then the lowest-grade open skill whose prerequisites are secure. Within a grade, subjects take turns, and then the skill closest to proficient comes first. A prerequisite that no activity teaches yet does not block what follows.
-- **Stretch:** the open skill with the highest `Σ weight(d) × (1 + score(d))` over the top two dimensions, leaving out those the learner dismissed. Baseline subjects must be above grade. Other subjects may start up to two grades below, because the learner may be new to them. Difficulty is at most 0.5 above the current estimate. If nothing fits, use any skill within 1.0 of the estimate. Apart from safety, stretch does not wait for prerequisites to be secure, because proving that takes many answers. The difficulty limit keeps it within reach.
+- **Stretch:** the open skill with the highest `Σ weight(d) × (1 + score(d))` over the top two dimensions, leaving out those the learner dismissed. Baseline subjects must be above grade. Other subjects may start up to two grades below, because the learner may be new to them. Difficulty is at most 0.5 above the current estimate. If nothing fits, use any skill within 1.0 of the estimate. A skill of a path the learner follows gets 1 more (section 9). Apart from safety, stretch does not wait for prerequisites to be secure, because proving that takes many answers. The difficulty limit keeps it within reach.
 - **Exploration:** an offer of three subjects, led by those with the least evidence. A trade is always one of them while there is one left to try. For each, the offer is the next new activity of the course whose difficulty is closest to 1.0 below the estimate. The one with the least evidence is suggested, or the best match once interests are known. The learner picks.
 
 **Safety first (#122).** An activity is planned only when the learner has shown every `practical.safety` skill beneath each of its skills, however far down, in at least 4 answers of their own. The skill must be secure, and the estimate from those answers alone (`Σ (I × θ + pull) / Σ I`, as in section 5) must be at the proficient bar or above. A placement or a high grade cannot make up for wrong answers, because knowing math or tools says nothing about safe habits. The forecast does not count either. Where an activity is held back, the plan offers its first missing safety skill in the same track. When no activity teaches that, the activity stays out of the plan, and what builds on it is not blocked. After "Reset my strengths" the learner shows safety again, because the answers behind it are gone. The course itself stays open, as section 10 asks.
@@ -246,7 +246,7 @@ For each activity, every track earns its current share as credit. The track with
 
 | | |
 | --- | --- |
-| Inputs | Strength scores, interests, pathway profiles |
+| Inputs | Strength scores, interests, pathway profiles, and what the learner decided about each path |
 | Cold start | No recommendation. The pathway page shows all pathways and tasters |
 | Update | After each session |
 | Outputs | Ranked pathways, each with a match, the evidence for it, a taster and next courses |
@@ -260,7 +260,11 @@ Similarity is the cosine after subtracting each profile's average. Unsure streng
 
 **Evidence needed.** At least 4 of the 8 dimensions have a standard deviation under 0.48, and the learner has finished the inventory or made 10 choices.
 
-**What is shown.** The top three, and also the best match from any family (trade, technical, advanced) missing from them.
+**What is shown.** The top three, and also the best match from any family (trade, technical, advanced) missing from them. The match itself is never shown, because it only orders paths and is not a chance of success.
+
+**Reasons.** A reason names up to two strengths (section 5 calls them one) and up to two interests that matter on the path. One matters when its weight is above the average weight of the path. An interest is named from a value of 0.5 up (*assumed*), when it is also above the learner's own average. The page of a path also names what it needs that is below the learner's average so far.
+
+**The learner decides.** A path that was turned down is not suggested, and the next one takes its place. That can leave a family out, and every path stays on the full list. A strength the learner dismissed counts as neither high nor low. A followed path comes first on the page, and its skills get 1 added to their value in stretch work (*assumed*). Opening one of several paths is a free choice in the sense of section 6, unless the learner already follows it.
 
 ## 10. Fairness rules
 

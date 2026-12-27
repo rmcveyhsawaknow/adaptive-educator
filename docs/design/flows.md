@@ -219,6 +219,7 @@ Route: `pathway`. Recommendations toward a trade, a technical field or advanced 
 - The first suggestions always include all three kinds, so a trade sits next to advanced study.
 - Each path shows why it fits, what is still to build, a ten minute taster and real next steps.
 - Not for me takes effect at once and can be undone.
+- Before there is enough evidence, the page leads to the interest questions and three tasters, one of each kind. The questions come one at a time and can be skipped or stopped.
 
 ![Pathway wireframes by age band](wireframes/12-pathway.png)
 
