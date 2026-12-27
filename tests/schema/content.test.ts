@@ -241,6 +241,11 @@ describe('rules across files', () => {
       '"saw" is not listed in materials',
     ],
     [
+      'a lab step that is a walk to a station',
+      { [labFile]: (l) => (l.stages[0].steps[0].action = 'travel') },
+      'stages[0].steps[0].action',
+    ],
+    [
       'an unknown material in an assessment task',
       { [assessmentFile]: (a) => (a.items[6].stages[0].steps[0].to = 'saw') },
       'items[6].stages[0].steps[0].to',

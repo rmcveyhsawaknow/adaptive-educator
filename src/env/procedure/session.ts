@@ -59,15 +59,7 @@ export interface ProcedureOptions {
 const COST = { danger: 0.5, caution: 0.25 }
 
 /** Doing these before their turn does no harm, and preparing well is good work. */
-const FREE: ReadonlySet<LabAction> = new Set([
-  'inspect',
-  'pick-up',
-  'travel',
-  'wear',
-  'measure',
-  'set',
-  'switch-off',
-])
+const FREE: ReadonlySet<LabAction> = new Set(['inspect', 'pick-up', 'wear', 'measure', 'set', 'switch-off'])
 
 const round = (seconds: number) => Math.round(seconds * 10) / 10
 

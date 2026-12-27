@@ -13,7 +13,7 @@ import { createWorld as nook } from '../../src/env/rooms/study-nook.world'
 import { createWorld as science } from '../../src/env/rooms/science-lab.world'
 import { createWorld as workshop } from '../../src/env/rooms/workshop.world'
 import { follow } from './follow'
-import type { Lab, LabAction } from '../../src/schema/content'
+import type { Lab } from '../../src/schema/content'
 
 const SAMPLE = sample as unknown as Lab
 
@@ -398,7 +398,7 @@ describe('steps', () => {
 })
 
 describe('real work, which is not always straight', () => {
-  const step = (id: string, action: LabAction, target: string, more = {}): Step => ({
+  const step = (id: string, action: Step['action'], target: string, more = {}): Step => ({
     id,
     instruction: `Do ${id}.`,
     action,

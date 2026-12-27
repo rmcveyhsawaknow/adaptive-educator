@@ -156,6 +156,9 @@ export const actionSchema = z.enum([
   'travel',
 ])
 
+/** Every step and safety rule is about a material. Going to a station is not, so learners walk freely. */
+const labActionSchema = actionSchema.exclude(['travel'])
+
 const materialSchema = z.strictObject({
   id,
   name: label,
@@ -193,7 +196,7 @@ const stepCheckSchema = z.discriminatedUnion('type', [
 const procedureStepSchema = z.strictObject({
   id,
   instruction: markdown,
-  action: actionSchema,
+  action: labActionSchema,
   target: id.describe('Material id the action is done to'),
   with: id.optional().describe('Material id of the tool used'),
   to: id.optional().describe('Material id it is placed on or connected to'),
@@ -213,7 +216,7 @@ const hazardSchema = z.strictObject({
       .strictObject({ type: z.literal('require-before'), step: id, before: id })
       .describe('One step must be done before another'),
     z
-      .strictObject({ type: z.literal('forbid'), action: actionSchema, target: id })
+      .strictObject({ type: z.literal('forbid'), action: labActionSchema, target: id })
       .describe('This action on this material is never safe here'),
     z
       .strictObject({ type: z.literal('limit'), target: id, property: id, max: z.number() })
