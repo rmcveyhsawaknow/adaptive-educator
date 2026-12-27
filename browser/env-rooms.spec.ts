@@ -207,6 +207,37 @@ test('classmates can be reduced or turned off, and move only when motion is welc
   expect((await draw()).moved).toBe(false)
 })
 
+test('the view steps up to work in the workshop, and back again', async ({ page }) => {
+  await openFixture(page, 'room.html?room=workshop&bay=woodworking-bench&materials=box')
+  await page.waitForFunction(() => window.room)
+  // How far the eye is from the vise, after each thing the learner does
+  const distances = await page.evaluate(() => {
+    const { stage, world, environment } = window.room
+    stage.pause()
+    const { camera } = environment
+    const vise = environment.interaction.objects.vise
+    const from = () => {
+      for (let i = 0; i < 30; i++) stage.step(100)
+      return camera.position.distanceTo(vise.getWorldPosition(camera.position.clone()))
+    }
+    const press = (key: string) =>
+      document.getElementById('stage')!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
+    const start = from()
+    world.perform('inspect:vise')
+    const close = from()
+    press('Escape')
+    const escaped = from()
+    world.perform('inspect:vise')
+    from()
+    world.pointAt('band-saw')
+    return { start, close, escaped, pointed: from() }
+  })
+  expect(distances.close).toBeLessThan(1.3)
+  expect(distances.start).toBeGreaterThan(2)
+  expect(distances.escaped).toBeCloseTo(distances.start)
+  expect(distances.pointed).toBeCloseTo(distances.start)
+})
+
 test('welding shows a steady arc, and sparks only when motion is welcome', async ({ page }) => {
   await openFixture(page, 'room.html?room=workshop&bay=welding-booth')
   await page.waitForFunction(() => window.room)

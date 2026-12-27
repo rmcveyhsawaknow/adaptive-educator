@@ -1,4 +1,4 @@
-import type { Action, NumberControl, World } from './world'
+import { shown as valueShown, type Action, type NumberControl, type World } from './world'
 import './interaction.css'
 
 function capitalized(text: string): string {
@@ -71,7 +71,7 @@ export function mountActionList(
     const label = existing ?? document.createElement('label')
     const output = existing?.querySelector('span') ?? document.createElement('span')
     const describe = (value: number) => {
-      const text = `${value}${control.unit ? ` ${control.unit}` : ''}`
+      const text = valueShown(control, value)
       output.textContent = text
       input.setAttribute('aria-valuetext', text)
     }

@@ -242,6 +242,11 @@ const MODELS: Partial<Record<EquipmentId, Model>> = {
     },
   },
 
+  'box-base': {
+    pose: 'standing',
+    draw: (kit) => kit.box([0.34, 0.012, 0.24], COLOR.oak, { at: [0, 0.006, 0] }),
+  },
+
   'lug-wrench': {
     pose: 'flat',
     draw: (kit) =>

@@ -21,6 +21,13 @@ export interface NumberControl {
   step: number
   value: number
   unit?: string
+  /** How the value reads, when it is more than the number and its unit. */
+  show?: (value: number) => string
+}
+
+/** The value with its unit, as every view shows it. */
+export function shown({ show, unit }: NumberControl, value: number): string {
+  return show ? show(value) : `${value}${unit ? ` ${unit}` : ''}`
 }
 
 export interface SwitchControl {
@@ -151,6 +158,7 @@ export class World {
   #places = new Map<string, Place>()
   #values = new Map<string, number | boolean | string>()
   #hidden = new Set<string>()
+  #notes = new Map<string, string>()
   #focus: string | null = null
   #pointed = 0
   #guards = new Set<Guard>()
@@ -353,7 +361,7 @@ export class World {
     ] as const) {
       const next = this.#clamp(control, (value as number) + change)
       if (next === value) continue
-      const label = `${word} the ${control.name} to ${next}${control.unit ? ` ${control.unit}` : ''}`
+      const label = `${word} the ${control.name} to ${shown(control, next)}`
       add(`${key}.${property}`, label, { action: 'set', target: thing.id, property, value: next }, property)
     }
   }
@@ -441,6 +449,18 @@ export class World {
     this.#values.set(`${this.thing(id).id}.${property}`, value)
   }
 
+  /**
+   * Says what work has changed about a thing, such as "nailed together". It is read with the state of the thing and
+   * after its description, for learners who cannot see it.
+   */
+  setNote(id: string, note: string): void {
+    this.#notes.set(this.thing(id).id, note)
+  }
+
+  noteOf(id: string): string {
+    return this.#notes.get(id) ?? ''
+  }
+
   /** Everything measured since the notebook was last cleared, oldest first. */
   get readings(): readonly Reading[] {
     return this.#readings
@@ -507,8 +527,10 @@ export class World {
     }
     const thing = this.thing(target)
     switch (action) {
-      case 'inspect':
-        return thing.about
+      case 'inspect': {
+        const note = this.noteOf(target)
+        return note ? `${thing.about} Now: ${note}.` : thing.about
+      }
       case 'wear':
         this.#places.set(target, { at: 'worn' })
         return `You are wearing the ${thing.name}.`
@@ -539,7 +561,7 @@ export class World {
           const { label } = control.options.find((option) => option.value === value)!
           return `${sentence(control.name)}: ${label}.`
         }
-        return `${sentence(control.name)}: ${value}${control.unit ? ` ${control.unit}` : ''}.`
+        return `${sentence(control.name)}: ${shown(control, value as number)}.`
       }
       default:
         return `You used the ${this.thing(tool!).name} on the ${thing.name}.`
