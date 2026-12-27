@@ -88,7 +88,7 @@ Route: `home`. Says what the app is, that it is free and has no account, and get
 
 Route: `onboarding`. Grade comes first, because it decides how every later screen looks and reads. Then a nickname and avatar. Learners from grade 6 up can add goals.
 
-- The app stores the grade, never an age or a birth date.
+- The grade sets the starting level and the age band. Only the band is saved, never the grade, an age or a birth date.
 - Ready-made names come first, so a learner who cannot type can finish and fewer learners enter a real name.
 - Goals change the weights in the plan. They never hide a course.
 
@@ -239,7 +239,7 @@ Checked against the rules in [privacy.md](../privacy.md).
 | --- | --- |
 | P1 No accounts | No sign-in anywhere. Setup asks for a grade, not an age or birth date |
 | P2 Data stays on the device | Welcome and My data both say so. My data saves a progress file and erases the learner. Welcome opens a file |
-| P3 No personal data fields | Setup stores a nickname, an avatar from a set, a grade and preferences. It suggests made-up names and says not to use a real one |
+| P3 No personal data fields | Setup stores a nickname, an avatar from a set, an age band and preferences. The grade is used once and not kept. It suggests made-up names and says not to use a real one |
 | P4 Free text is never sent | The nickname, course search and typed answers are the only text fields. None is added to a link |
 | P5 Only this site is contacted | No screen needs another host. Narration needs care, see below |
 | P6 No contact between users | No messages, other users or leaderboards. The classroom says its classmates are computer characters |
@@ -250,10 +250,7 @@ Checked against the rules in [privacy.md](../privacy.md).
 | P11 Strengths are the learner's own | Each shows its evidence. My data has Reset my strengths. On a shared device the learner list warns that anyone can open a profile |
 | P12 The privacy page stays true | No change yet, because these are drawings. The issue that builds each screen updates `privacy.html` |
 
-Two points for the improvements team:
-
-- **Grade.** P3 names an age band. These screens store the grade, which is a little finer, because standards and starting levels are set by grade. If P3 should stay at band level, setup can store only the band and start at its middle grade.
-- **Narration.** Some browsers offer speech voices that run on a server, which would send lesson text off the device. The security policy may not stop that. Use only voices the browser marks as local, or bundled audio.
+One point for the improvements team: some browsers offer speech voices that run on a server, which would send lesson text off the device. The security policy may not stop that. Use only voices the browser marks as local, or bundled audio.
 
 ## Decisions
 
@@ -310,8 +307,8 @@ Each was made on the owner's standing instruction to proceed with the best choic
 ## Notes for other teams
 
 - **Platform (#10):** `course` without an id is the course list. The current tab and learner must survive a refresh. Setup is one route with steps.
-- **Platform (#11):** the profile needs grade, look band, goals, starting interests, space and comfort settings, beside the nickname and avatar.
-- **Adaptive (#21, #25):** a plan must be possible with only one subject placed, and unplaced subjects need a check item in the plan. Each item needs a short reason in plain words. The learner can undo a plan change.
+- **Platform (#11):** the profile needs age band, look band, goals, starting interests, space and comfort settings, beside the nickname and avatar.
+- **Adaptive (#21, #25):** setup passes the chosen grade once, to seed the starting level. A plan must be possible with only one subject placed, and unplaced subjects need a check item in the plan. Each item needs a short reason in plain words. The learner can undo a plan change.
 - **Adaptive (#23, #27):** return a confidence with every estimate and a clear "not enough evidence" answer. The first pathway list includes a trade, a technical field and advanced study.
 - **Environments (#33, #40, #41):** tool then target must work without dragging. The action list is always available. Keep time out of the lab score.
 - **Content:** lab steps need a one-line instruction that can be read aloud, and a real-life consequence for each hazard.

@@ -1637,7 +1637,7 @@ const settings = [
     body(
       p('All of this is on this device only. Nothing is sent anywhere.') +
         setting('Nickname and avatar', 'Comet') +
-        setting('Grade', '11') +
+        setting('Age band', 'Grades 9-12') +
         setting('Answers and labs', '412') +
         btn('Save a progress file', 'left') +
         btn('Reset my strengths', 'left') +
@@ -1651,7 +1651,7 @@ const settings = [
     'Opened from any K-5 learner: progress, report and what the app does not claim.',
     head('For grown-ups'),
     body(
-      h2('Otter, grade 1') +
+      h2('Otter, K-2') +
         unit('number', 'Math basics', 'On track') +
         unit('book', 'Reading basics', 'Needs practice: letter sounds') +
         unit('tool', 'Strengths so far', 'Building, sorting. Not sure yet') +
@@ -1679,7 +1679,7 @@ const settingsStates = [
     body(
       p('All of this is on this device only. Nothing is sent anywhere.') +
         setting('Nickname and avatar', 'Comet') +
-        setting('Grade', '7') +
+        setting('Age band', 'Grades 6-8') +
         bones(46) +
         btn('Save a progress file', 'left'),
     ),
