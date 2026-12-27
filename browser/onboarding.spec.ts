@@ -88,7 +88,7 @@ test('a second grader finishes without typing, and the choices are saved', async
   })
 })
 
-test('an adult adds goals and experience, and has no grade', async ({ page }) => {
+test('an adult adds goals and experience, and starts at grade 8', async ({ page }) => {
   await start(page, 'I am an adult learner')
   await page.getByLabel('Nickname').fill('  Welder  ')
   await pick(page, 'Robot')
@@ -110,7 +110,7 @@ test('an adult adds goals and experience, and has no grade', async ({ page }) =>
     interests: ['does-repairs', 'machines'],
   })
   expect(preferences.space).toBe('private')
-  expect(records).toEqual({})
+  expect(records).toEqual({ start: { grade: 8 } })
 })
 
 for (const [choice, room, other] of [

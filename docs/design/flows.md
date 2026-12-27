@@ -328,7 +328,7 @@ This changes the first version of this page, which said the grade would not be k
 
 - **Platform (#10):** `course` without an id is the course list. The current tab and learner must survive a refresh. Setup is one route with steps.
 - **Platform (#11):** the profile needs age band, look band, goals, starting interests, space and comfort settings, beside the nickname and avatar.
-- **Adaptive (#21, #25):** setup saves the chosen grade as the engine record `start`. An adult has none, so the check starts in the middle. A plan must be possible with only one subject placed, and unplaced subjects need a check item in the plan. Each item needs a short reason in plain words. The learner can undo a plan change.
+- **Adaptive (#21, #25):** setup saves the chosen grade as the engine record `start`. For an adult it is grade 8, as the learning model says. A plan must be possible with only one subject placed, and unplaced subjects need a check item in the plan. Each item needs a short reason in plain words. The learner can undo a plan change.
 - **Adaptive (#23, #27):** return a confidence with every estimate and a clear "not enough evidence" answer. The first pathway list includes a trade, a technical field and advanced study.
 - **Environments (#33, #40, #41):** tool then target must work without dragging. The action list is always available. Keep time out of the lab score.
 - **Content:** lab steps need a one-line instruction that can be read aloud, and a real-life consequence for each hazard.

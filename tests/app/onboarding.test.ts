@@ -33,7 +33,7 @@ describe('grades', () => {
       '9-12',
       'adult',
     ])
-    expect(schoolYear('adult')).toBeUndefined()
+    expect(schoolYear('adult')).toBe(8)
   })
 
   it('asks for goals from grade 6', () => {

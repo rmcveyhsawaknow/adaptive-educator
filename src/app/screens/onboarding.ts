@@ -237,8 +237,7 @@ async function saveLearner({ store, useLearner }: AppContext, answers: Draft): P
   }
   await store.setPreferences(answers.saved, { space })
   // The engine starts every subject here until its check is done, which can be days later.
-  const year = schoolYear(grade!)
-  if (year !== undefined) await store.saveEngine(answers.saved, { records: { start: { grade: year } } })
+  await store.saveEngine(answers.saved, { records: { start: { grade: schoolYear(grade!) } } })
   await useLearner(answers.saved)
 }
 

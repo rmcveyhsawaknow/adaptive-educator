@@ -6,13 +6,13 @@ import type { AvatarId, IconName } from '../../../ui'
 export type Grade = 'k' | `${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12}` | 'adult'
 export const GRADES: readonly Grade[] = ['k', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
 
-/** The school year as the engine counts it, from kindergarten (0) to 12. An adult has none. */
-export const schoolYear = (grade: Grade): number | undefined =>
-  grade === 'adult' ? undefined : grade === 'k' ? 0 : Number(grade)
+/** The school year where the engine starts, from kindergarten (0) to 12. For adults, see docs/adaptive/model.md. */
+export const schoolYear = (grade: Grade): number =>
+  grade === 'adult' ? 8 : grade === 'k' ? 0 : Number(grade)
 
 export function bandOf(grade: Grade): GradeBand {
+  if (grade === 'adult') return 'adult'
   const year = schoolYear(grade)
-  if (year === undefined) return 'adult'
   return year <= 2 ? 'k-2' : year <= 5 ? '3-5' : year <= 8 ? '6-8' : '9-12'
 }
 
