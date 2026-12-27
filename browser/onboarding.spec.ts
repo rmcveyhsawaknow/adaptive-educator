@@ -257,6 +257,7 @@ for (const [grade, speed] of [
       presses++
     }
     for (;;) {
+      await expect(heading(page)).not.toHaveText('Opening…')
       const title = await heading(page).textContent()
       if (title === 'Find your start') break
       // The grade question shows numbers that are scanned, not read one by one.
@@ -284,6 +285,7 @@ test('every step passes the accessibility checks and fits a small phone', async 
     await expect(heading(page)).toHaveText('What grade are you in?')
     await pick(page, grade)
     for (;;) {
+      await expect(heading(page)).not.toHaveText('Opening…')
       const title = await heading(page).textContent()
       if (title === 'Find your start') break
       const { violations } = await new AxeBuilder({ page }).analyze()
