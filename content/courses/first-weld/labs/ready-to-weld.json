@@ -1,0 +1,258 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "ready-to-weld",
+  "minutes": 12,
+  "place": {
+    "bay": "welding-booth"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.45,
+      "order": 0.2,
+      "safety": 0.35,
+      "time": 0
+    },
+    "targetMinutes": 12,
+    "passScore": 0.75
+  },
+  "title": "Ready to weld",
+  "summary": "Check the booth, dress, clean the steel and set the machine. No arc yet.",
+  "skills": ["practical.welding.safety"],
+  "difficulty": 1.7,
+  "goal": "The booth is safe, you are dressed, the steel is clean and the machine is set to 125 amps, tested and switched off again.",
+  "materials": [
+    {
+      "id": "mig-welder",
+      "name": "MIG welder",
+      "equipment": "welder"
+    },
+    {
+      "id": "extractor",
+      "name": "Fume extractor",
+      "equipment": "fume-hood"
+    },
+    {
+      "id": "extinguisher",
+      "name": "Fire extinguisher",
+      "equipment": "fire-extinguisher"
+    },
+    {
+      "id": "glasses",
+      "name": "Safety glasses",
+      "equipment": "safety-glasses"
+    },
+    {
+      "id": "jacket",
+      "name": "Welding jacket",
+      "equipment": "welding-jacket"
+    },
+    {
+      "id": "helmet",
+      "name": "Welding helmet, shade 10",
+      "equipment": "welding-helmet"
+    },
+    {
+      "id": "gloves",
+      "name": "Welding gloves",
+      "equipment": "welding-gloves"
+    },
+    {
+      "id": "practice-plates",
+      "name": "Practice plates, 1/8 inch",
+      "equipment": "steel-plate",
+      "values": {
+        "thickness": 0.125
+      }
+    },
+    {
+      "id": "brush",
+      "name": "Wire brush",
+      "equipment": "wire-brush"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "Look around",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "check-extinguisher",
+          "instruction": "Look around. Move things that burn at least 35 feet (11 m) away and close the screen. Then find the fire extinguisher.",
+          "action": "inspect",
+          "target": "extinguisher",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It hangs near the welding table. The way to it has to be clear."
+        },
+        {
+          "id": "check-machine",
+          "instruction": "Look at the cables, the gun and the clamp. If you see damage, leave the machine off and tell your teacher.",
+          "action": "inspect",
+          "target": "mig-welder",
+          "check": {
+            "type": "done"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clean",
+      "title": "Clean the steel",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "wear-glasses",
+          "instruction": "Put on the safety glasses.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the gear wall."
+        },
+        {
+          "id": "brush-plates",
+          "instruction": "Brush the plates until the metal is bright.",
+          "action": "use",
+          "target": "practice-plates",
+          "with": "brush",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Take the wire brush first."
+        }
+      ]
+    },
+    {
+      "id": "dress",
+      "title": "Dress",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "wear-jacket",
+          "instruction": "Put on the welding jacket and close the collar.",
+          "action": "wear",
+          "target": "jacket",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the gear wall."
+        },
+        {
+          "id": "wear-helmet",
+          "instruction": "Put on the welding helmet. Lower it before every arc.",
+          "action": "wear",
+          "target": "helmet",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the gear wall."
+        },
+        {
+          "id": "wear-gloves",
+          "instruction": "Put on the welding gloves. Check that they are dry and have no holes.",
+          "action": "wear",
+          "target": "gloves",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the gear wall."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Set and start",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-current",
+          "instruction": "Set the current to 125 amps. In the next unit you will learn why.",
+          "action": "set",
+          "target": "mig-welder",
+          "check": {
+            "type": "equals",
+            "property": "amperage",
+            "value": 125
+          },
+          "hint": "Turn the dial of the welder until it shows 125.",
+          "feedback": "The dial moves in steps of 5. Stop at 125."
+        },
+        {
+          "id": "hood-on",
+          "instruction": "Switch on the fume extractor.",
+          "action": "switch-on",
+          "target": "extractor",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": true
+          }
+        },
+        {
+          "id": "machine-on",
+          "instruction": "Switch on the welder. See that it starts.",
+          "action": "switch-on",
+          "target": "mig-welder",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": true
+          }
+        },
+        {
+          "id": "machine-off",
+          "instruction": "Switch off the welder. Never leave it on when you walk away.",
+          "action": "switch-off",
+          "target": "mig-welder",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": false
+          }
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "no-helmet",
+      "name": "An arc without a helmet",
+      "severity": "danger",
+      "teaching": "The arc can burn your eyes within seconds, and you may not feel it until hours later. The helmet goes on before the machine does.",
+      "rule": {
+        "type": "require-before",
+        "step": "wear-helmet",
+        "before": "machine-on"
+      },
+      "sources": ["tdi-welding", "cfr-1910-252"]
+    },
+    {
+      "id": "no-extraction",
+      "name": "Welding without fume extraction",
+      "severity": "danger",
+      "teaching": "Welding smoke can damage your lungs over time. The extractor has to run before the first smoke, close to the weld.",
+      "rule": {
+        "type": "require-before",
+        "step": "hood-on",
+        "before": "machine-on"
+      },
+      "sources": ["osha-3647"]
+    },
+    {
+      "id": "no-fire-check",
+      "name": "A spark with nothing ready for a fire",
+      "severity": "caution",
+      "teaching": "Sparks can start a fire. Before the first spark, clear away what burns, close the screen and find the extinguisher.",
+      "rule": {
+        "type": "require-before",
+        "step": "check-extinguisher",
+        "before": "machine-on"
+      },
+      "sources": ["cfr-1910-252"]
+    }
+  ]
+}

@@ -1,0 +1,587 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "welding-check",
+  "minutes": 22,
+  "title": "First weld check",
+  "summary": "Nine questions and one bead that you plan and run by yourself.",
+  "passScore": 0.75,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "welding-booth"
+  },
+  "items": [
+    {
+      "id": "check-visitor",
+      "type": "choice",
+      "skills": ["practical.welding.safety"],
+      "prompt": "A visitor walks up to an open booth while you weld. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go on, because you wear a helmet",
+          "feedback": "The visitor does not. The arc can burn their eyes within seconds."
+        },
+        {
+          "id": "b",
+          "text": "Stop the arc until the visitor is behind a screen"
+        },
+        {
+          "id": "c",
+          "text": "Tell them to look at the arc only briefly",
+          "feedback": "Even a brief look can hurt the eyes."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who else can see the arc?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rays reach everyone who can see the arc. You are responsible for the people around you.",
+      "difficulty": 1.2,
+      "sources": ["tdi-welding", "cfr-1910-252"]
+    },
+    {
+      "id": "check-distance",
+      "type": "choice",
+      "skills": ["practical.welding.safety"],
+      "prompt": "A stack of cardboard stands 20 feet from the welding table. What does the US rule ask for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because 20 feet is far enough",
+          "feedback": "Sparks travel farther. The rule asks for 35 feet."
+        },
+        {
+          "id": "b",
+          "text": "Keep an eye on it while you weld",
+          "feedback": "You cannot watch it from inside a helmet."
+        },
+        {
+          "id": "c",
+          "text": "Move it to at least 35 feet away, or use a fire-resistant cover"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How far can sparks be a danger?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Things that burn stay at least 35 feet away. If they cannot be moved, a fire-resistant blanket or shield covers them.",
+      "difficulty": 1.7,
+      "sources": ["cfr-1910-252"]
+    },
+    {
+      "id": "check-headache",
+      "type": "choice",
+      "skills": ["practical.welding.safety"],
+      "prompt": "A welder feels dizzy after an hour in a small closed room. The extractor is off. What comes **first**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Get out into fresh air, and get medical help"
+        },
+        {
+          "id": "b",
+          "text": "Switch on the extractor and go on",
+          "feedback": "The welder has already breathed in too much. Go out first."
+        },
+        {
+          "id": "c",
+          "text": "Drink some water and rest in the room",
+          "feedback": "The bad air is still in the room."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is in the air of the room?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Dizziness is a warning sign. Leave the area, get fresh air and get medical help. In a closed room, the shielding gas can also push out the air you need.",
+      "difficulty": 2.2,
+      "sources": ["osha-3647"]
+    },
+    {
+      "id": "check-stick-place",
+      "type": "choice",
+      "skills": ["practical.welding.joints"],
+      "prompt": "A crew has to weld a steel bridge outdoors in the wind, and nobody can put up a tent. Which process suits this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stick welding"
+        },
+        {
+          "id": "b",
+          "text": "MIG welding with a gas bottle",
+          "feedback": "The wind blows the gas away."
+        },
+        {
+          "id": "c",
+          "text": "TIG welding",
+          "feedback": "It needs a steady gas flow as well."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one brings its own protection?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The coating of the stick makes its protection right at the arc. Wind disturbs it less.",
+      "difficulty": 1.2,
+      "sources": ["miller-choose", "miller-wind"]
+    },
+    {
+      "id": "check-table-leg",
+      "type": "choice",
+      "skills": ["practical.welding.joints"],
+      "prompt": "You weld the leg of a steel table straight down from the middle of a flat plate. Which joint is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lap joint",
+          "feedback": "Nothing overlaps here."
+        },
+        {
+          "id": "b",
+          "text": "Butt joint",
+          "feedback": "The parts would have to lie in one line, edge to edge."
+        },
+        {
+          "id": "c",
+          "text": "Tee joint"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Does the leg overlap the plate, or stand on it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The end of one part meets the face of the other at a right angle. That is a tee joint.",
+      "difficulty": 1.7,
+      "sources": ["wa-joints"]
+    },
+    {
+      "id": "check-process-why",
+      "type": "choice",
+      "skills": ["practical.welding.joints"],
+      "prompt": "A shop makes 500 thick steel frames, indoors, and speed matters. The welds will be painted over. Which choice fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "TIG, because it is the most exact",
+          "feedback": "It is slow, and nobody will see the welds."
+        },
+        {
+          "id": "b",
+          "text": "MIG, because it is quick and there is no wind"
+        },
+        {
+          "id": "c",
+          "text": "Stick, because it works outdoors",
+          "feedback": "They work indoors, and the rods have to be changed often."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What matters most to this shop?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "MIG feeds the wire without a stop, so it is quick. Indoors, the gas stays where it should.",
+      "difficulty": 2.2,
+      "sources": ["miller-choose"]
+    },
+    {
+      "id": "check-bead-wide",
+      "type": "choice",
+      "skills": ["practical.welding.bead"],
+      "prompt": "Look at the three beads. Which one was made by a gun that moved too **slowly**?",
+      "image": {
+        "src": "media/beads.svg",
+        "alt": "Three beads. A is even, with ripples close together. B is thin, with gaps between its ripples. C is very wide and piled up."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "feedback": "A is even. Its speed was right."
+        },
+        {
+          "id": "b",
+          "text": "B",
+          "feedback": "B is thin. The gun moved too fast."
+        },
+        {
+          "id": "c",
+          "text": "C"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens to the metal when the gun hardly moves?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At a slow speed the metal piles up, and the bead gets wide, as in C.",
+      "difficulty": 1.5,
+      "sources": ["miller-tips"]
+    },
+    {
+      "id": "check-amps",
+      "type": "numeric",
+      "skills": ["practical.welding.bead"],
+      "prompt": "Mild steel is $\\frac{1}{16}$ inch thick, which is about 0.063 inch. Which current do you start with, in amps? Round to the nearest 5.",
+      "answer": 65,
+      "unit": "A",
+      "hints": [
+        {
+          "text": "How many thousandths of an inch is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.063 inch is 63 thousandths, so about 63 amps. The nearest 5 is 65.",
+      "difficulty": 2,
+      "sources": ["miller-101"]
+    },
+    {
+      "id": "check-two-faults",
+      "type": "choice",
+      "skills": ["practical.welding.bead"],
+      "prompt": "A bead has an even width, but it is full of small holes. The current was right. What do you check **first**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The gas, and how far the tip was from the steel"
+        },
+        {
+          "id": "b",
+          "text": "Your travel speed",
+          "feedback": "An even width shows that the speed was steady."
+        },
+        {
+          "id": "c",
+          "text": "The thickness of the steel",
+          "feedback": "The current was right, so it fits the steel."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What keeps air out of the puddle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Small holes come from air in the puddle. Either there was too little gas, or the tip was too far away. Dirt on the steel comes next.",
+      "difficulty": 2.5,
+      "sources": ["miller-101", "miller-tips"]
+    },
+    {
+      "id": "weld-to-plan",
+      "type": "task",
+      "skills": ["practical.welding.bead", "practical.welding.safety"],
+      "prompt": "Get ready and set the machine for steel that is 0.100 inch thick. Then run one good bead at 15 inches a minute, with the gun leaning 10 to 15 degrees and $\\frac{3}{8}$ inch of wire showing.",
+      "explanation": "At 1 amp for each thousandth of an inch, 0.100 inch steel starts at 100 amps. The gear and the extractor come before the arc. A steady 15 inches a minute gives an even bead.",
+      "difficulty": 2.4,
+      "points": 4,
+      "goal": "One even bead on 0.100 inch steel, made at the right current and with no unsafe step.",
+      "materials": [
+        {
+          "id": "mig-welder",
+          "name": "MIG welder",
+          "equipment": "welder"
+        },
+        {
+          "id": "extractor",
+          "name": "Fume extractor",
+          "equipment": "fume-hood"
+        },
+        {
+          "id": "extinguisher",
+          "name": "Fire extinguisher",
+          "equipment": "fire-extinguisher"
+        },
+        {
+          "id": "glasses",
+          "name": "Safety glasses",
+          "equipment": "safety-glasses"
+        },
+        {
+          "id": "jacket",
+          "name": "Welding jacket",
+          "equipment": "welding-jacket"
+        },
+        {
+          "id": "helmet",
+          "name": "Welding helmet, shade 10",
+          "equipment": "welding-helmet"
+        },
+        {
+          "id": "gloves",
+          "name": "Welding gloves",
+          "equipment": "welding-gloves"
+        },
+        {
+          "id": "test-plates",
+          "name": "Test plates, 0.100 inch",
+          "equipment": "steel-plate",
+          "values": {
+            "thickness": 0.1
+          }
+        },
+        {
+          "id": "brush",
+          "name": "Wire brush",
+          "equipment": "wire-brush"
+        },
+        {
+          "id": "gun",
+          "name": "Welding gun",
+          "equipment": "welding-gun"
+        }
+      ],
+      "stages": [
+        {
+          "id": "ready",
+          "title": "Get ready",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "check-extinguisher",
+              "instruction": "Make sure that nothing near you can catch fire, and that you could put a fire out.",
+              "action": "inspect",
+              "target": "extinguisher",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "check-machine",
+              "instruction": "Check the machine for damage.",
+              "action": "inspect",
+              "target": "mig-welder",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "wear-glasses",
+              "instruction": "Protect your eyes from chips.",
+              "action": "wear",
+              "target": "glasses",
+              "check": {
+                "type": "done"
+              },
+              "hint": "Look at the gear wall."
+            }
+          ]
+        },
+        {
+          "id": "clean",
+          "title": "Prepare the steel",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "brush-plates",
+              "instruction": "Prepare the plates for a strong weld.",
+              "action": "use",
+              "target": "test-plates",
+              "with": "brush",
+              "check": {
+                "type": "done"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dress",
+          "title": "Dress",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "wear-jacket",
+              "instruction": "Cover your arms and neck.",
+              "action": "wear",
+              "target": "jacket",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "wear-helmet",
+              "instruction": "Protect your eyes and face from the arc.",
+              "action": "wear",
+              "target": "helmet",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "wear-gloves",
+              "instruction": "Protect your hands.",
+              "action": "wear",
+              "target": "gloves",
+              "check": {
+                "type": "done"
+              }
+            }
+          ]
+        },
+        {
+          "id": "weld",
+          "title": "Weld",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "set-current",
+              "instruction": "Set the current for this steel.",
+              "action": "set",
+              "target": "mig-welder",
+              "check": {
+                "type": "equals",
+                "property": "amperage",
+                "value": 100
+              }
+            },
+            {
+              "id": "hood-on",
+              "instruction": "Take care of the smoke.",
+              "action": "switch-on",
+              "target": "extractor",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              }
+            },
+            {
+              "id": "machine-on",
+              "instruction": "Switch on the welder.",
+              "action": "switch-on",
+              "target": "mig-welder",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              }
+            },
+            {
+              "id": "set-speed",
+              "instruction": "Set the travel speed in the plan.",
+              "action": "set",
+              "target": "gun",
+              "check": {
+                "type": "range",
+                "property": "travel-speed",
+                "min": 13,
+                "max": 17,
+                "unit": "in/min"
+              }
+            },
+            {
+              "id": "set-angle",
+              "instruction": "Set the angle in the plan.",
+              "action": "set",
+              "target": "gun",
+              "check": {
+                "type": "range",
+                "property": "travel-angle",
+                "min": 8,
+                "max": 17,
+                "unit": "degrees"
+              }
+            },
+            {
+              "id": "set-distance",
+              "instruction": "Set how much wire shows.",
+              "action": "set",
+              "target": "gun",
+              "check": {
+                "type": "range",
+                "property": "stick-out",
+                "min": 0.375,
+                "max": 0.5,
+                "unit": "in"
+              }
+            },
+            {
+              "id": "run-bead",
+              "instruction": "Run the bead.",
+              "action": "use",
+              "target": "test-plates",
+              "with": "gun",
+              "check": {
+                "type": "range",
+                "property": "bead-score",
+                "min": 0.8,
+                "max": 1
+              }
+            },
+            {
+              "id": "machine-off",
+              "instruction": "Make the machine safe.",
+              "action": "switch-off",
+              "target": "mig-welder",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": false
+              }
+            }
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "id": "no-helmet",
+          "name": "An arc without a helmet",
+          "severity": "danger",
+          "teaching": "The arc can burn your eyes within seconds, and you may not feel it until hours later. The helmet goes on before the machine does.",
+          "rule": {
+            "type": "require-before",
+            "step": "wear-helmet",
+            "before": "machine-on"
+          },
+          "sources": ["tdi-welding", "cfr-1910-252"]
+        },
+        {
+          "id": "no-extraction",
+          "name": "Welding without fume extraction",
+          "severity": "danger",
+          "teaching": "Welding smoke can damage your lungs over time. The extractor has to run before the first smoke, close to the weld.",
+          "rule": {
+            "type": "require-before",
+            "step": "hood-on",
+            "before": "machine-on"
+          },
+          "sources": ["osha-3647"]
+        },
+        {
+          "id": "no-fire-check",
+          "name": "A spark with nothing ready for a fire",
+          "severity": "caution",
+          "teaching": "Sparks can start a fire. Before the first spark, clear away what burns, close the screen and find the extinguisher.",
+          "rule": {
+            "type": "require-before",
+            "step": "check-extinguisher",
+            "before": "machine-on"
+          },
+          "sources": ["cfr-1910-252"]
+        }
+      ]
+    }
+  ]
+}

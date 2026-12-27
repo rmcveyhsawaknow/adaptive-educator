@@ -1,0 +1,264 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "set-the-machine",
+  "title": "Set the machine",
+  "summary": "Clean steel, a good clamp and the right current for the thickness.",
+  "skills": ["practical.welding.bead"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-porosity",
+        "type": "choice",
+        "skills": ["practical.welding.joints"],
+        "prompt": "From the last lesson. What does the gas do in MIG welding?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It makes the arc burn like a gas flame",
+            "feedback": "The heat comes from the current, not from burning gas."
+          },
+          {
+            "id": "b",
+            "text": "It keeps air away from the puddle"
+          },
+          {
+            "id": "c",
+            "text": "It cools the steel",
+            "feedback": "Its job is to protect the melted metal."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What would air do to the puddle?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Air would spoil the melted metal. The gas pushes it away until the metal is solid.",
+        "difficulty": 1.7,
+        "sources": ["miller-101"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Same setting, two problems",
+      "body": "Zanele and Pavel use the same machine with the same setting. Her weld on thick steel sits on top like a worm. His weld on thin steel burns a hole. What went wrong?"
+    },
+    {
+      "id": "heat",
+      "type": "text",
+      "title": "How deep it melts",
+      "body": "The **current** decides how deep the arc melts the steel. Too little, and the weld only sits on top. Too much, and it burns through. So the setting follows the thickness.",
+      "sources": ["miller-101"]
+    },
+    {
+      "id": "rule",
+      "type": "math",
+      "title": "A starting point",
+      "tex": "0.125\\ \\text{in} \\times 1000 = 125\\ \\text{A}",
+      "spoken": "zero point one two five inches times one thousand equals one hundred twenty-five amps",
+      "body": "A starting point for mild steel: **1 amp for each thousandth of an inch**. Steel that is $\\frac{1}{8}$ inch thick (about 3 mm) is 0.125 inch, so start at 125 amps. Then test on scrap and adjust. In metric, that is about 40 amps for each millimeter.\n\nMany MIG machines have no dial for amps. You set the **wire speed**, which controls the amps, and the **voltage**, which shapes the bead. A chart on the machine helps. Our simulator uses one dial for amps.",
+      "sources": ["miller-101"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "From thickness to amps",
+      "problem": "A plate is $\\frac{3}{32}$ inch thick. Which current do you start with?",
+      "work": [
+        "$3 \\div 32 = 0.09375$ inch, about 0.094.",
+        "$0.094 \\times 1000 = 94$ amps.",
+        "The dial moves in steps of 5, so set 95 amps."
+      ],
+      "answer": "About 95 amps, and then a test on scrap.",
+      "sources": ["miller-101"]
+    },
+    {
+      "id": "try-amps",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "sixteenth-amps",
+        "type": "numeric",
+        "skills": ["practical.welding.bead"],
+        "prompt": "Mild steel is 0.080 inch thick. Which current do you start with, in amps?",
+        "answer": 80,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "How many thousandths of an inch is it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.080 inch is 80 thousandths. At 1 amp for each thousandth, that is 80 amps.",
+        "difficulty": 2,
+        "sources": ["miller-101"]
+      },
+      "others": [
+        {
+          "id": "thicker-steel",
+          "type": "choice",
+          "skills": ["practical.welding.bead"],
+          "prompt": "You change from thin steel to thicker steel. What do you do with the current?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Raise it"
+            },
+            {
+              "id": "b",
+              "text": "Lower it",
+              "feedback": "Thicker steel needs more heat, not less."
+            },
+            {
+              "id": "c",
+              "text": "Leave it as it is",
+              "feedback": "Then the weld may only sit on top of the steel."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the current decide?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Thicker steel takes more heat to melt deep enough.",
+          "difficulty": 1.3,
+          "sources": ["miller-101"]
+        },
+        {
+          "id": "burned-through",
+          "type": "choice",
+          "skills": ["practical.welding.bead"],
+          "prompt": "Pavel starts at 125 amps on steel that is 0.060 inch thick, and he burns a hole. What should he do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Move the gun more slowly",
+              "feedback": "That puts even more heat into one place."
+            },
+            {
+              "id": "b",
+              "text": "Hold the wire closer and keep 125 amps",
+              "feedback": "The current is still about twice what it should be."
+            },
+            {
+              "id": "c",
+              "text": "Start again at about 60 amps on scrap"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Work out the starting current for his steel.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.060 inch is 60 thousandths, so about 60 amps is the starting point. 125 amps is about double.",
+          "difficulty": 2.7,
+          "sources": ["miller-101"]
+        },
+        {
+          "id": "check-own-work",
+          "type": "choice",
+          "skills": ["practical.working.quality-check"],
+          "prompt": "You have a new setting. How do you find out if it is right **before** you weld the real part?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ask how it looked last time",
+              "feedback": "The steel or the wire may be different today."
+            },
+            {
+              "id": "b",
+              "text": "Run a test bead on scrap of the same thickness"
+            },
+            {
+              "id": "c",
+              "text": "Weld the part and look at it afterward",
+              "feedback": "Then a mistake is already in the part."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where can a mistake do no harm?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A test on the same kind of steel shows the result without risk to the part.",
+          "difficulty": 0.95
+        }
+      ]
+    },
+    {
+      "id": "clean",
+      "type": "text",
+      "title": "Clean steel",
+      "body": "Rust, paint and oil get into the puddle and weaken the weld. Wipe off oil first. Use only the cleaner that your teacher gives you, and let it dry completely. Vapor from some cleaners turns into poisonous gas near an arc. Then brush until you see bright metal.",
+      "sources": ["miller-tips", "osha-3647", "mass-welding"]
+    },
+    {
+      "id": "clamp",
+      "type": "text",
+      "title": "Close the loop",
+      "body": "The arc needs a full circuit, like a lamp. The **work clamp** brings the current from the steel back to the machine. It has to bite on clean metal. A loose clamp makes a rough, jumpy arc.",
+      "sources": ["miller-tips"]
+    },
+    {
+      "id": "look-back",
+      "type": "check",
+      "item": {
+        "id": "back-to-gloves",
+        "type": "choice",
+        "skills": ["practical.welding.safety"],
+        "prompt": "From an earlier lesson. Your welding gloves are damp from the rain. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Dry them on the warm steel while you weld",
+            "feedback": "Your hands would be bare, or in damp gloves, near the current."
+          },
+          {
+            "id": "b",
+            "text": "Wear them, because leather does not conduct",
+            "feedback": "Damp leather lets current through."
+          },
+          {
+            "id": "c",
+            "text": "Take a dry pair without holes"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does water do to a glove that should block current?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Dry gloves help to keep the current away from your hands. A shock can kill.",
+        "difficulty": 1.7,
+        "sources": ["osu-arc"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "The rule says 125 amps for $\\frac{1}{8}$ inch steel. Why do welders still make a test on scrap?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "The machine is ready. Next, you will learn what your hands do."
+    }
+  ]
+}

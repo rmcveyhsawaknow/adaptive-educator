@@ -134,7 +134,7 @@ for (const [name, [address, act]] of Object.entries(SCREENS))
     await page.goto(`${DEV_URL}/${address}`)
     await expect(page.locator('h1')).not.toHaveText(/^(Opening…)?$/)
     await act?.(page)
-    await expect(page.locator('.loading')).toHaveCount(0)
+    await expect(page.locator('.loading, [data-scene=loading]')).toHaveCount(0)
 
     for (const theme of ['light', 'dark'])
       for (const contrast of ['normal', 'more']) {
@@ -160,6 +160,15 @@ for (const [name, [address, act]] of Object.entries(SCREENS))
     )
     expect(wide).toEqual([])
   })
+
+test('every button has a name while the room is still opening', async ({ page }) => {
+  await page.route('**/env/place-view.ts*', () => {}) // never answers, like a very slow network
+  await page.goto(`${DEV_URL}/${STRIPS}`)
+  await expect(page.locator('[data-scene=loading]')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
+  const { violations } = await new AxeBuilder({ page }).withRules(['button-name']).analyze()
+  expect(violations).toEqual([])
+})
 
 test('the start and the settings lead to the accessibility page', async ({ page }) => {
   for (const from of ['#home', '#settings']) {
