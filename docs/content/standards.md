@@ -59,10 +59,14 @@ Lists hold codes only, never statement text, and only for sources marked codes-o
 
 | File | Checked | Pending |
 | --- | --- | --- |
-| [`ccss-math.json`](../../content/standards/ccss-math.json) | 242 codes in 34 domains: grades K-4 complete, grades 5-8 in part | 9 domains in grades 5-8, and all of high school |
+| [`ccss-math.json`](../../content/standards/ccss-math.json) | All 509 K-12 content codes. The eight Standards for Mathematical Practice are not listed | None |
+| [`ngss.json`](../../content/standards/ngss.json) | All 208 performance expectations, K-12 | None |
+| [`ccss-ela.json`](../../content/standards/ccss-ela.json) | 457 codes: reading K-8 (literature, informational, foundational), writing K-8, and literacy in history and science for grades 6-8 | Speaking and listening, language, high school, anchor standards, subject writing |
 | [`c3.json`](../../content/standards/c3.json) | 48 geography codes, read from the copy of the framework hosted by the Los Angeles County Office of Education | Dimensions 1, 3 and 4, civics, economics and history |
 
-Lists for Common Core ELA, NGSS, geography and the arts have not been started.
+Common Core pages print some placeholder codes with no standard behind them. `RL.*.8` does not apply to literature, and in writing `W.K.4`, `W.K.9`, `W.K.10` (the same in grades 1 and 2) and `W.3.9` only start in a later grade. These are left out, so do not cite them.
+
+Geography, arts and computing have no list yet. Cite their codes from the publisher's page.
 
 In these files `4.NF.B.3.a` is the short form of the official `CCSS.Math.Content.4.NF.B.3.a`.
 

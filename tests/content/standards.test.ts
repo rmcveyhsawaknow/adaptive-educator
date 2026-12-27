@@ -21,6 +21,8 @@ const lists = readdirSync(dir).filter((file) => file.endsWith('.json') && file !
 const shapes: Record<string, RegExp> = {
   'ccss-math':
     /^(K|[1-8])\.[A-Z]{1,3}\.[A-D]\.\d{1,2}(\.[a-d])?$|^HS[NAFGS]\.[A-Z]{1,3}\.[A-D]\.\d{1,2}(\.[a-f])?$/,
+  'ccss-ela': /^(RL|RI|RF|W|SL|L|RH|RST|WHST)\.(K|[1-8]|6-8|9-10|11-12)\.\d{1,2}(\.[a-g])?$/,
+  ngss: /^(K|[1-5]|K-2|3-5|MS|HS)-(PS[1-4]|LS[1-4]|ESS[1-3]|ETS1)-\d$/,
   c3: /^D[1-4](\.(Civ|Eco|Geo|His))?\.\d{1,2}\.(K-2|3-5|6-8|9-12)$/,
 }
 
@@ -49,11 +51,14 @@ describe.each(lists)('code list %s', (file) => {
     for (const s of list.sets) {
       expect(Object.keys(s).sort()).toEqual(['codes', 'set', 'url'])
       expect(s.codes.length).toBeGreaterThan(0)
-      expect(s.codes.filter((code) => !code.startsWith(`${s.set}.`))).toEqual([])
+      expect(
+        s.codes.filter((code) => !/^[.-]/.test(code.slice(s.set.length)) || !code.startsWith(s.set)),
+      ).toEqual([])
     }
   })
 
   it('does not list a set as both checked and pending', () => {
+    expect(new Set(list.sets.map((s) => s.set)).size).toBe(list.sets.length)
     expect(list.sets.filter((s) => list.pending.includes(s.set))).toEqual([])
   })
 })
