@@ -35,7 +35,14 @@ export const plan: ShowScreen = async (context) => {
   const saved = state.records.plan
   if (!saved) return beforePlan(context, learner, data)
   let today = saved
-  if (saved.day !== dayOf(now)) {
+  // An update or a progress file from another device can bring a plan for activities that are not here, and an
+  // empty plan may be one from before there were courses.
+  const isHere = ({ course, activity }: PlanOption) => data.activities.has(`${course}.${activity}`)
+  const usable = saved.items.every(
+    ({ done, type, course, activity, offer = [] }) =>
+      done || type === 'placement' || (data.activities.has(`${course}.${activity}`) && offer.every(isHere)),
+  )
+  if (saved.day !== dayOf(now) || !usable || !saved.items.length) {
     let changes
     try {
       changes = makePlan(planner, state, now)
@@ -43,8 +50,8 @@ export const plan: ShowScreen = async (context) => {
       console.error('The saved plan cannot be used.', error)
       return brokenPlan(context, data)
     }
-    await save(changes)
     today = changes.records.plan
+    if (today.items.length || saved.items.length || saved.day !== today.day) await save(changes)
   }
   return todayScreen(context, learner, data, today)
 }

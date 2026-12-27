@@ -140,6 +140,40 @@ test('an item can be swapped, and yesterday’s plan is made new', async ({ page
   await expect.poll(async () => (await saved(page)).records.plan.day).toBe(day)
 })
 
+test('a plan for a course that is not here is made new', async ({ page }) => {
+  await seed(page)
+  await makePlan(page)
+  await expect(items(page).first()).toBeVisible()
+  const { plan } = (await saved(page)).records
+  const item = plan.items.find(({ type }: { type: string }) => type !== 'placement')
+  for (const items of [[{ ...item, course: 'gone' }], []]) {
+    await seed(page, { records: { plan: { ...plan, items } } })
+    await open(page, '#plan')
+    await expect(page.getByText(/one part of a whole/i).first()).toBeVisible()
+    expect(JSON.stringify((await saved(page)).records.plan)).not.toContain('gone')
+  }
+})
+
+test('what is recorded on leaving is saved before the next screen is made', async ({ page }) => {
+  await seed(page)
+  await open(page, '#course=sample-fractions&lesson=one-part')
+  await page.getByRole('button', { name: 'Next' }).click()
+  // Looks at the events at the moment Today reads the plan. A moment later would prove nothing.
+  await page.evaluate(async () => {
+    const path = '/src/app/storage/store.ts'
+    const { LearnerStore } = await import(/* @vite-ignore */ path)
+    const { records } = LearnerStore.prototype
+    LearnerStore.prototype.records = async function (id: string) {
+      const events: { verb: string }[] = await this.events(id)
+      Object.assign(window, { verbs: events.map(({ verb }) => verb) })
+      return records.call(this, id)
+    }
+    location.hash = '#plan'
+  })
+  await expect(heading(page)).toHaveText('Today')
+  expect(await page.evaluate(() => (window as unknown as { verbs: string[] }).verbs)).toContain('left')
+})
+
 test('an adult says how much time there is', async ({ page }) => {
   await seed(page, { ageBand: 'adult', grade: 8 })
   await makePlan(page)

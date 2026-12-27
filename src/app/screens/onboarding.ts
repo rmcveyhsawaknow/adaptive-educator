@@ -211,7 +211,7 @@ export const onboarding: ShowScreen = async (context, route) => {
     destroy() {
       left = true
       saveDraft()
-      // The next step is already made by now. It has set its look and may be reading aloud.
+      // The next step sets its own look and stops the voice itself.
       if (parseRoute(location.hash)?.name === 'onboarding') return
       stopSpeaking()
       // After the last step, or on giving up, the look of the learner in use returns.

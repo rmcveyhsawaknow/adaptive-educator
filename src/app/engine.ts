@@ -19,17 +19,20 @@ async function loadGraph(content: Content): Promise<SkillGraph> {
   return new SkillGraph(files.flatMap(({ skills }) => skills))
 }
 
-/** What the engine can plan with (docs/adaptive/plan.md). */
+/** What the engine can plan with. See docs/adaptive/plan.md. */
 export const catalogOf = ({ subjects, placements, courses, pathways }: ContentIndex): Catalog => ({
-  subjects: subjects.map(({ id, title, interests }) => ({
-    id,
-    // Inside a sentence, but English is always written with a capital.
-    name: title.startsWith('English') ? title : title.charAt(0).toLowerCase() + title.slice(1),
-    ...(interests && { interests }),
-    ...(placements.some(({ subject }) => subject === id) && {
-      placement: { id: placementId(id), minutes: PLACEMENT_MINUTES },
-    }),
-  })),
+  // Reading is checked first, because every other check has text to read. The rest keep their order.
+  subjects: [...subjects]
+    .sort((a, b) => +(b.id === 'ela') - +(a.id === 'ela'))
+    .map(({ id, title, interests }) => ({
+      id,
+      // Inside a sentence, but English is always written with a capital.
+      name: title.startsWith('English') ? title : title.charAt(0).toLowerCase() + title.slice(1),
+      ...(interests && { interests }),
+      ...(placements.some(({ subject }) => subject === id) && {
+        placement: { id: placementId(id), minutes: PLACEMENT_MINUTES },
+      }),
+    })),
   courses: courses.map(({ id, subject, environment, activities, interests }) => ({
     id,
     subject,
