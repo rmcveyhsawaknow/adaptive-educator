@@ -1,4 +1,5 @@
 import { el } from '../../ui'
+import { WORK_TABLE } from '../equipment/tabletop'
 import type { World } from '../interaction/world'
 import type { RoomRequest } from '../registry'
 import { mountTour, storyWords } from '../tour'
@@ -14,11 +15,11 @@ function svg(name: string, attributes: Record<string, string | number>): SVGElem
   return element
 }
 
-/** The labels of the places, a tour through them, and a map that shows where the middle of the globe is. */
+/** The labels of the places, a tour through them, and a map that shows the place of the site, or the middle of the globe. */
 export function mountWords(
   root: HTMLElement,
   world: World,
-  { journey = EMPTY_JOURNEY, media }: RoomRequest,
+  { bay, journey = EMPTY_JOURNEY, media }: RoomRequest,
 ): () => void {
   const at = (latitude: number, longitude: number) => ({
     cx: ((longitude + 180) / 360) * MAP.width,
@@ -41,7 +42,12 @@ export function mountWords(
   const box = el('div', { class: 'world-map' }, map)
   const globe = globeIn(world)
   const render = () => {
-    const place = at(world.value(globe, 'latitude') as number, world.value(globe, 'longitude') as number)
+    // At a site, the map shows where that is. A table for a lab stands at the site where the visit began.
+    const station = world.station === WORK_TABLE ? siteId(bay ?? '') : world.station
+    const visited = journey.locations.find(({ id, site }) => site && siteId(id) === station)
+    const place = visited
+      ? at(visited.latitude, visited.longitude)
+      : at(world.value(globe, 'latitude') as number, world.value(globe, 'longitude') as number)
     for (const [key, value] of Object.entries(place)) here.setAttribute(key, String(value))
   }
   render()

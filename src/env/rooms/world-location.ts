@@ -18,6 +18,7 @@ import {
 } from 'three'
 import { COLOR, contactShadows, Kit, lightRoom, SIZE } from '../look'
 import { buildSiteForm, clearOf, TALLEST, usualHeight } from '../places/forms'
+import { footprint, GRID, levelGround, RIVER, SEA } from '../places/ground'
 import {
   EMPTY_JOURNEY,
   globeIn,
@@ -92,45 +93,47 @@ const GROUND: Record<Land, readonly [low: number, high: number]> = {
 }
 const SKY = { day: 0xbfe0ec, evening: 0xe8b48a }
 const WATER = 0x4b86a0
-/** Where the water is, in meters from the middle of the view. */
-const RIVER = { far: 18, wide: 9 }
-const SEA = { near: 38, wide: 95 }
 /** Anything farther out would be lost in the haze. */
 const FARTHEST = 80
 
-/** Low hills that rise with distance, and flat ground where things stand. Always the same for the same place. */
-function hills(x: number, z: number, seed: number, water: Site['water']): number {
-  const wave =
-    Math.sin(x * 0.061 + seed) * Math.cos(z * 0.053 - seed * 1.7) +
-    0.5 * Math.sin(x * 0.13 + z * 0.11 + seed * 3)
-  const height = MathUtils.smoothstep(Math.hypot(x, z), 45, 95) * (wave * 5 + 4)
-  // The land stays low along a river, and goes under water at the shore of the sea.
-  if (water === 'river') return height * MathUtils.smoothstep(Math.abs(z + RIVER.far), 6, 30)
-  if (water === 'sea') {
-    const shore = SEA.near + 3 * Math.sin(x * 0.09 + seed)
-    return MathUtils.lerp(height, -1.5, MathUtils.smoothstep(-z, shore - 4, shore + 4))
-  }
-  return height
-}
-
 function buildSite(site: Site, seed: number) {
   const group = new Group()
-  const ground = new PlaneGeometry(240, 240, 48, 48).rotateX(-PI / 2)
+  const shadows: { at: [number, number, number]; size: [number, number] }[] = []
+  const stand = (form: string, x: number, atLeast: number, wanted = usualHeight(form)) => {
+    const height = Math.min(wanted, TALLEST)
+    const z = Math.min(clearOf(atLeast, height), FARTHEST)
+    const object = buildSiteForm(form, height)
+    object.position.set(x, 0, -z)
+    group.add(object)
+    return object
+  }
+  const scenery = (site.scenery ?? []).map(({ form, x, z, height }) => stand(form, x, z, height))
+  const points = site.points.map(({ id, form, x, z, height }) => [id, stand(form, x, z, height)] as const)
+  const things = [...scenery, ...points.map(([, object]) => object)]
+  const land = levelGround(seed, site.water, things.map(footprint))
+  for (const object of things) {
+    const { x, z } = object.position
+    object.position.y = land.under(footprint(object))
+    const size = object.scale.x
+    shadows.push({ at: [x, object.position.y + 0.02, z], size: [size * 0.9, size * 0.7] })
+  }
+
+  const ground = new PlaneGeometry(GRID.size, GRID.size, GRID.parts, GRID.parts).rotateX(-PI / 2)
   const position = ground.getAttribute('position')
   const colors = new Float32Array(position.count * 3)
   const [low, high] = GROUND[site.land].map((color) => new Color(color))
   const mixed = new Color()
   for (let i = 0; i < position.count; i++) {
     const [x, z] = [position.getX(i), position.getZ(i)]
-    position.setY(i, hills(x, z, seed, site.water))
+    position.setY(i, land.height(x, z))
     const patch = 0.5 + 0.5 * Math.sin(x * 0.21 + seed) * Math.sin(z * 0.17 + seed * 2)
     mixed.lerpColors(low, high, patch).toArray(colors, i * 3)
   }
   ground.setAttribute('color', new BufferAttribute(colors, 3))
   ground.computeVertexNormals()
-  const land = new Mesh(ground, new MeshLambertMaterial({ vertexColors: true }))
-  land.receiveShadow = true
-  group.add(land)
+  const surface = new Mesh(ground, new MeshLambertMaterial({ vertexColors: true }))
+  surface.receiveShadow = true
+  group.add(surface)
 
   if (site.water) {
     const river = site.water === 'river'
@@ -144,19 +147,6 @@ function buildSite(site: Site, seed: number) {
     group.add(water)
   }
 
-  const shadows: { at: [number, number, number]; size: [number, number] }[] = []
-  const stand = (form: string, x: number, atLeast: number, wanted = usualHeight(form)) => {
-    const height = Math.min(wanted, TALLEST)
-    const z = Math.min(clearOf(atLeast, height), FARTHEST)
-    const object = buildSiteForm(form, height)
-    object.position.set(x, Math.max(hills(x, -z, seed, site.water), -0.3), -z)
-    group.add(object)
-    const size = object.scale.x
-    shadows.push({ at: [x, object.position.y + 0.02, -z], size: [size * 0.9, size * 0.7] })
-    return object
-  }
-  for (const { form, x, z, height } of site.scenery ?? []) stand(form, x, z, height)
-  const points = site.points.map(({ id, form, x, z, height }) => [id, stand(form, x, z, height)] as const)
   if (shadows.length) group.add(contactShadows(shadows))
   return { group, points }
 }
