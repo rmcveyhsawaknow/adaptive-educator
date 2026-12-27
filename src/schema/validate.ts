@@ -320,11 +320,11 @@ function checkStates(states: ReadonlyMap<string, StateFacts>, sources: string | 
     for (const [subject, entry] of Object.entries(standards))
       if (entry.status === 'found')
         entry.documents.forEach(({ basedOn }, i) => {
-          if (basedOn !== undefined && !known.has(basedOn))
+          for (const id of basedOn?.filter((id) => !known.has(id)) ?? [])
             report(
               `standards/states/${code}.json`,
               ['standards', subject, 'documents', i, 'basedOn'],
-              `There is no "${basedOn}" in standards/sources.json`,
+              `There is no "${id}" in standards/sources.json`,
             )
         })
 }

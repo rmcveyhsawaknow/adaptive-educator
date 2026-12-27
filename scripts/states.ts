@@ -7,7 +7,7 @@ type States = ReadonlyMap<string, StateFacts>
 /** Every https address in a file, with the place where it stands. */
 function* linksIn(value: unknown, path = ''): Generator<{ path: string; url: string }> {
   if (typeof value === 'string') {
-    if (value.startsWith('https://')) yield { path, url: value }
+    if (value.startsWith('https://') && URL.canParse(value)) yield { path, url: value }
   } else if (Array.isArray(value)) {
     for (const [i, entry] of value.entries()) yield* linksIn(entry, `${path}[${i}]`)
   } else if (value && typeof value === 'object') {
@@ -46,8 +46,11 @@ export function gapsOf({ standards, tests, graduation }: StateFacts): string[] {
         : []
     }),
     ...(tests.status === 'not-found' ? ['tests'] : []),
+    ...(tests.status === 'found' ? (tests.notFound ?? []).map((subject) => `tests for ${subject}`) : []),
     ...(tests.status === 'found' ? tests.tests.flatMap(({ name, missing }) => fields(name, missing)) : []),
     ...(graduation.status === 'not-found' ? ['graduation'] : []),
-    ...(graduation.status === 'found' ? fields('graduation', graduation.missing) : []),
+    ...(graduation.status === 'found'
+      ? graduation.diplomas.flatMap(({ name, missing }) => fields(name, missing))
+      : []),
   ]
 }

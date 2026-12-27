@@ -70,6 +70,9 @@ export const STATE_SUBJECTS = [
 ] as const
 export type StateSubject = (typeof STATE_SUBJECTS)[number]
 
+/** What a diploma can ask for: our subjects and the areas we have no courses in. */
+export const DIPLOMA_AREAS = [...STATE_SUBJECTS, 'health-pe', 'languages', 'electives', 'other'] as const
+
 const line = (max: number) =>
   z
     .string()
@@ -81,9 +84,20 @@ const name = line(200)
 const note = line(400).describe('In our own words. Never the text of a standard')
 
 const url = z
-  .url({ protocol: /^https$/, hostname: z.regexes.domain, error: 'Use a full https address' })
+  .string('Add a full https address')
   .max(500)
-const checked = z.iso.date('Use a real date such as "2026-12-27"').describe('The day the source was read')
+  .refine((value) => {
+    if (!value.startsWith('https://') || !URL.canParse(value)) return false
+    return z.regexes.domain.test(new URL(value).hostname)
+  }, 'Use a full https address')
+  .meta({ format: 'uri', pattern: '^https://' })
+const DAY = 86_400_000
+const checked = z.iso
+  .date('Use a real date such as "2026-12-27"')
+  .refine((day) => day >= '2026-01-01', 'This project did not exist yet on this date')
+  // One day more, because it can already be tomorrow where the page was read.
+  .refine((day) => Date.parse(day) <= Date.now() + DAY, 'This date is still to come')
+  .describe('The day the source was read')
 const year = z.number().int().min(1980).max(2050)
 const unique = (list: readonly unknown[]) => new Set(list).size === list.length
 const listOnce = <T extends z.ZodType>(item: T) =>
@@ -97,39 +111,33 @@ const read = {
 }
 
 /**
- * A field that was looked for and not found is named in `missing`, so nobody takes a gap for an oversight or fills
- * it with a guess.
+ * An open field has a value, or it is named in one of two lists, so nobody takes a gap for an oversight or fills it
+ * with a guess: `missing` when it was looked for and not found, `notSet` when the state has no one answer.
  */
 function fact<S extends z.ZodRawShape, const K extends string>(shape: S, open: readonly K[]) {
+  const fieldNames = listOnce(z.enum(open)).optional()
   return z
     .strictObject({
       ...shape,
       ...read,
-      missing: listOnce(z.enum(open)).optional().describe('Fields that were looked for and not found'),
+      missing: fieldNames.describe('Fields that were looked for and not found'),
+      notSet: fieldNames.describe(
+        'Fields without one answer: left open by the state, or not the same throughout',
+      ),
     })
     .superRefine((value, context) => {
       const fields = value as Record<string, unknown>
       const missing = (fields.missing ?? []) as string[]
       const notSet = (fields.notSet ?? []) as string[]
       for (const key of open) {
-        const known = fields[key] !== undefined
-        if (notSet.includes(key)) {
-          if (known || missing.includes(key))
-            context.addIssue({
-              code: 'custom',
-              path: ['notSet'],
-              message: `"${key}" cannot be here or in "missing" as well`,
-            })
-          continue
-        }
-        if (known && missing.includes(key))
-          context.addIssue({ code: 'custom', path: [key], message: 'Listed as missing, but it is here' })
-        if (!known && !missing.includes(key))
-          context.addIssue({
-            code: 'custom',
-            path: [key],
-            message: `Add this field, or list "${key}" in "missing" if it was not found`,
-          })
+        const places = [fields[key] !== undefined, missing.includes(key), notSet.includes(key)]
+        const count = places.filter(Boolean).length
+        if (count === 1) continue
+        const message =
+          count === 0
+            ? `Add this field, or list "${key}" in "missing" if it was not found, or in "notSet" if the state has no one answer`
+            : `Give "${key}" a value or list it in "missing" or "notSet", only one of these`
+        context.addIssue({ code: 'custom', path: [key], message })
       }
     })
 }
@@ -147,27 +155,45 @@ const none = z
   .strictObject({ status: z.literal('none'), ...read, note: note.optional() })
   .describe('The state says it has none')
 
+const grades = listOnce(z.number().int().min(0).max(12))
+
 const documentSchema = fact(
   {
     title: name,
     link: url.describe('Where to read the standards'),
+    grades: grades.optional().describe('Kindergarten is 0'),
     adopted: year.optional().describe('Year the state adopted them'),
     inUse: year.optional().describe('Year schools have to use them, counted from the fall'),
-    until: year.optional().describe('Last school year they are used, when a new version is decided'),
+    until: year
+      .optional()
+      .describe('Year of the spring in which their use ends, when a new version is decided'),
     codeExample: line(80).optional().describe('A code as the state writes it, such as "111.6(b)(3)(A)"'),
     relation: z
       .enum(['adopted', 'adapted', 'own'])
+      .optional()
       .describe(
         'To the shared standards: taken over unchanged, changed or extended, or written by the state itself',
       ),
-    basedOn: z.string().optional().describe('Id from content/standards/sources.json'),
+    basedOn: listOnce(z.string()).optional().describe('Ids from content/standards/sources.json'),
     note: note.optional(),
   },
-  ['adopted', 'inUse', 'codeExample'],
-).refine((entry) => (entry.relation === 'own') === (entry.basedOn === undefined), {
-  path: ['basedOn'],
-  error: 'Name the shared standards for "adopted" and "adapted", and leave this out for "own"',
-})
+  ['grades', 'adopted', 'inUse', 'codeExample', 'relation'],
+)
+  .refine(
+    ({ relation, basedOn }) => ['adopted', 'adapted'].includes(relation!) === (basedOn !== undefined),
+    {
+      path: ['basedOn'],
+      error: 'Name the shared standards for "adopted" and "adapted", and only for these',
+    },
+  )
+  .refine(({ adopted, inUse }) => !(adopted! > inUse!), {
+    path: ['inUse'],
+    error: 'Schools cannot start before the standards are adopted',
+  })
+  .refine(({ inUse, until }) => !(inUse! >= until!), {
+    path: ['until'],
+    error: 'The spring in which the use ends has to come after the fall in which it starts',
+  })
 
 const testSchema = fact(
   {
@@ -175,7 +201,7 @@ const testSchema = fact(
     name,
     link: url.describe('The official page about the test'),
     subjects: listOnce(z.enum(STATE_SUBJECTS)),
-    grades: listOnce(z.number().int().min(0).max(12)).optional().describe('Kindergarten is 0'),
+    grades: grades.optional().describe('Kindergarten is 0'),
     courses: listOnce(name).optional().describe('For a test at the end of a course, such as "Algebra I"'),
     schoolYear: z
       .string()
@@ -194,38 +220,54 @@ const testSchema = fact(
 })
 
 const amount = z.number().positive().max(400)
-const graduationSchema = fact(
+const diplomaSchema = fact(
   {
-    status: z.literal('found'),
+    name: name.describe('The diploma, or the rules, as the state calls them'),
     decidedBy: z
       .enum(['state', 'district', 'both'])
       .describe('"both" when the state sets a minimum and districts add to it'),
-    classOf: year.optional().describe('The graduating class these rules are for'),
+    classOf: year.optional().describe('The first graduating class these rules are for'),
     unit: z.enum(['credits', 'years', 'courses']).optional(),
-    total: amount.optional(),
+    total: amount.optional().describe('Counted in `unit`'),
     subjects: z
-      .array(z.strictObject({ subject: z.enum(STATE_SUBJECTS), amount, note: note.optional() }))
-      .refine((list) => unique(list.map(({ subject }) => subject)), 'A subject is listed twice')
+      .array(
+        z.strictObject({
+          areas: listOnce(z.enum(DIPLOMA_AREAS)).describe(
+            'Several when the student may choose between them',
+          ),
+          amount,
+          note: note.optional(),
+        }),
+      )
+      .min(1)
+      .refine(
+        (list) => unique(list.map(({ areas }) => [...areas].sort().join())),
+        'An entry is listed twice',
+      )
       .optional(),
     test: z
       .enum(['required', 'one-of-several', 'none'])
       .optional()
       .describe('Whether a test has to be passed: always, as one of several ways, or never'),
     testNote: note.optional(),
-    notSet: listOnce(z.enum(['classOf', 'unit', 'total', 'subjects']))
-      .optional()
-      .describe('Fields the state itself leaves open, for example because districts decide'),
     other: listOnce(note).optional().describe('Everything else that is asked, such as a civics course'),
   },
   ['classOf', 'unit', 'total', 'subjects', 'test'],
+).refine(
+  (rules) => rules.unit !== undefined || (rules.total === undefined && rules.subjects === undefined),
+  {
+    path: ['unit'],
+    error: 'Say what the amounts are counted in',
+  },
 )
 
-const found = <K extends string, T extends z.ZodType>(key: K, item: T) =>
-  z.strictObject({ status: z.literal('found'), [key]: z.array(item).min(1) } as {
-    status: z.ZodLiteral<'found'>
-  } & Record<K, z.ZodArray<T>>)
+const found = z.literal('found')
 
-const standardsOf = z.discriminatedUnion('status', [found('documents', documentSchema), none, notFound])
+const standardsOf = z.discriminatedUnion('status', [
+  z.strictObject({ status: found, documents: z.array(documentSchema).min(1) }),
+  none,
+  notFound,
+])
 
 export const stateSchema = z
   .strictObject({
@@ -242,9 +284,25 @@ export const stateSchema = z
       )
       .describe('Every subject is there, also when nothing was found'),
     tests: z
-      .discriminatedUnion('status', [found('tests', testSchema), none, notFound])
+      .discriminatedUnion('status', [
+        z.strictObject({
+          status: found,
+          tests: z.array(testSchema).min(1),
+          notFound: listOnce(z.enum(STATE_SUBJECTS))
+            .optional()
+            .describe('Subjects where the pages leave unclear whether there is a test'),
+        }),
+        none,
+        notFound,
+      ])
       .describe('Every test the state gives to all students of a grade or course'),
-    graduation: z.discriminatedUnion('status', [graduationSchema, none, notFound]),
+    graduation: z
+      .discriminatedUnion('status', [
+        z.strictObject({ status: found, diplomas: z.array(diplomaSchema).min(1) }),
+        none,
+        notFound,
+      ])
+      .describe('What each diploma asks for, the standard one first'),
   })
   .refine((state) => state.name === STATES[state.id], {
     path: ['name'],
