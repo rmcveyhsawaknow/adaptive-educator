@@ -159,8 +159,7 @@ export const WORKSHOP_EQUIPMENT = {
   // Electrical
   breaker: {
     name: 'breaker',
-    about:
-      'A gray steel box with rows of black switches. It feeds the practice board. Off means no current can reach the wires you work on.',
+    about: 'A gray steel box with rows of black switches. It feeds the practice board.',
     holds: { action: 'place', only: ['breaker-lock'] },
     controls: [{ type: 'switch', property: 'on', on: false }],
   },
@@ -186,8 +185,7 @@ export const WORKSHOP_EQUIPMENT = {
   },
   'test-point': {
     name: 'test outlet',
-    about:
-      'An outlet with a yellow frame that always has power. Measure it before and after you test a board, to see that your meter works.',
+    about: 'An outlet with a yellow frame. It always has power, whatever the breaker does.',
     accepts: [{ with: 'multimeter', action: 'measure', label: 'Measure the voltage at the {thing}' }],
   },
   'electrical-cable': {
@@ -198,7 +196,8 @@ export const WORKSHOP_EQUIPMENT = {
   },
   'light-switch': {
     name: 'light switch',
-    about: 'A white switch with a small lever. It opens and closes the hot wire on its way to a lamp.',
+    about:
+      'A white switch with a small lever, two brass screws and a green one. When it is on, it joins the wires under the brass screws.',
     movable: true,
     controls: [
       { type: 'switch', property: 'on', on: false },
@@ -219,7 +218,7 @@ export const WORKSHOP_EQUIPMENT = {
   outlet: {
     name: 'outlet',
     about:
-      'Two sockets in a cream cover. The hot wire goes to the brass screw, the neutral to the silver one and the ground to the green one.',
+      'Two sockets in a cream cover. Its brass screw leads to the short slots, its silver screw to the long slots and its green screw to the round holes.',
     movable: true,
     accepts: [{ with: 'multimeter', action: 'measure', label: 'Measure the voltage at the {thing}' }],
     controls: [

@@ -14,6 +14,7 @@ interface Measured {
   /** Hot to neutral. */
   voltage: number
   toGround: number
+  neutralToGround: number
   /** What the learner can take from it. */
   meaning: string
 }
@@ -67,7 +68,11 @@ function measureOutlet(world: World, outlet: string, board: string): Measured {
   }
   const between = (a: number | null, b: number | null) => (a === null || b === null ? 0 : Math.abs(a - b))
   const [brass, silver, green] = ['brass', 'silver', 'green'].map(at)
-  const seen = { voltage: between(brass, silver), toGround: between(brass, green) }
+  const seen = {
+    voltage: between(brass, silver),
+    toGround: between(brass, green),
+    neutralToGround: between(silver, green),
+  }
   const meaning = () => {
     if (green === VOLTS)
       return 'The green screw is live. The metal of anything plugged in here would be live too.'
@@ -87,8 +92,10 @@ function measureOutlet(world: World, outlet: string, board: string): Measured {
   return { ...seen, meaning: meaning() }
 }
 
-const DEAD = { voltage: 0, toGround: 0 }
-const FULL = { voltage: VOLTS, toGround: VOLTS }
+const DEAD = { voltage: 0, toGround: 0, neutralToGround: 0 }
+const FULL = { voltage: VOLTS, toGround: VOLTS, neutralToGround: 0 }
+/** The white neutral wire is open behind the lamp, so the hot wire makes both sides of the bulb live. */
+const OPEN_NEUTRAL = { voltage: 0, toGround: VOLTS, neutralToGround: VOLTS }
 
 /** What a meter at the lamp holder shows. */
 function measureLamp(world: World, board: string, lightSwitch: string | undefined): Measured {
@@ -103,17 +110,15 @@ function measureLamp(world: World, board: string, lightSwitch: string | undefine
     }
   if (wire === 'neutral' && !closed)
     return {
-      ...DEAD,
-      toGround: VOLTS,
+      ...OPEN_NEUTRAL,
       meaning:
         'The lamp is dark, but its holder is still live. The switch cuts the white neutral wire. It belongs in the black hot wire.',
     }
   if (!isTight(world, board))
     return {
-      ...DEAD,
-      toGround: VOLTS,
+      ...OPEN_NEUTRAL,
       meaning:
-        'The lamp is dark, but its holder is live. The white neutral wire is loose. Switch off the breaker, then tighten the screws.',
+        'The lamp is dark, but its holder is live. The white neutral wire is loose, so the screws have to be tightened.',
     }
   if (wire === 'across')
     return {
@@ -227,7 +232,7 @@ export function simulateWiring(world: World): void {
       if (!short || !live.length) continue
       for (const id of live) world.setValue(id, 'on', false)
       messages.push(
-        `Click! The breaker trips at once and is off again. ${short} So much current flows that the breaker cuts the power before the wires get hot. Find the mistake, then try again.`,
+        `Click! The breaker trips at once and is off again. ${short} So much current flows that the breaker cuts the power before the wires get hot. Leave it off, lock it and prove the board dead. Then find the mistake.`,
       )
     }
     showResult()
@@ -252,15 +257,16 @@ export function simulateWiring(world: World): void {
           readings.push({ property, of: target, name, value, text: `${value} V` })
         add('voltage', measured.voltage)
         add('voltage-to-ground', measured.toGround)
+        add('voltage-neutral-to-ground', measured.neutralToGround)
         const said = [
-          `Hot to neutral: ${measured.voltage} V. Hot to ground: ${measured.toGround} V.`,
+          `Hot to neutral: ${measured.voltage} V. Hot to ground: ${measured.toGround} V. Neutral to ground: ${measured.neutralToGround} V.`,
           measured.meaning,
         ]
         if (circuit) {
           add('voltage-at-feed', circuit.atFeed)
           if (circuit.atFeed && !measured.voltage)
             said.push(
-              `The board is not dead: the cable from the breaker still has ${circuit.atFeed} V. Switch off the breaker before you touch anything.`,
+              `The board is not dead: the cable from the breaker still has ${circuit.atFeed} V. Switch off the breaker, lock it and test again before you touch anything.`,
             )
         }
         messages.push(said.join(' '))
