@@ -26,7 +26,9 @@ export function mountFlatView(
 ): () => void {
   const things = part('flat-things')
   const self = part('flat-self')
-  const picture = part('flat-view', drawBackdrop(environment), things, self)
+  const cards = part('flat-cards', things, self)
+  cards.tabIndex = -1 // some browsers would stop at it with the Tab key, because it scrolls
+  const picture = part('flat-view', drawBackdrop(environment), cards)
   // The description and the action list say and do the same for the keyboard and for screen readers.
   picture.setAttribute('aria-hidden', 'true')
   view.append(picture)
@@ -53,6 +55,17 @@ export function mountFlatView(
     return element
   }
 
+  let shown: string | null = null
+  /** Scrolls to what was just highlighted, without moving the page. */
+  const showFocused = () => {
+    if (world.focus === shown) return
+    shown = world.focus
+    const element = cards.querySelector('.is-focused')
+    if (!element) return
+    const [box, frame] = [element.getBoundingClientRect(), cards.getBoundingClientRect()]
+    if (box.top < frame.top) cards.scrollTop -= frame.top - box.top + 8
+    else if (box.bottom > frame.bottom) cards.scrollTop += box.bottom - frame.bottom + 8
+  }
   const render = () => {
     const at = (where: 'hand' | 'worn') => world.things.filter(({ id }) => world.placeOf(id).at === where)
     self.replaceChildren(
@@ -65,6 +78,7 @@ export function mountFlatView(
         .filter(({ id }) => id !== world.station)
         .map(({ id, name }) => card(id, `Go to the ${name}`, [], 'is-sign')),
     )
+    showFocused()
   }
   render()
   const unsubscribe = world.subscribe(render)

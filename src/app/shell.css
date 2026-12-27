@@ -77,6 +77,11 @@ a.button {
   border-radius: var(--radius-small);
   background: var(--surface);
 }
+/* The strip for the buttons over the scene. Flat view keeps its cards out of it. */
+.scene-box {
+  --scene-bar: calc(var(--target) + 2 * var(--gap-small));
+  container: scene / inline-size;
+}
 .scene-switch {
   position: absolute;
   z-index: 1;
@@ -88,6 +93,27 @@ a.button {
   z-index: 1;
   inset-block-start: var(--gap-small);
   inset-inline-start: var(--gap-small);
+}
+@container scene (max-width: 30rem) {
+  .scene-sound {
+    padding: 0;
+    width: var(--target);
+    justify-content: center;
+  }
+  .scene-sound > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .scene-sound.is-off::after {
+    content: '';
+    position: absolute;
+    width: 1.8em;
+    border-block-start: 2px solid;
+    rotate: 45deg;
+  }
 }
 .scene-caption {
   max-width: 40rem;
@@ -203,7 +229,7 @@ a.button {
   }
   .scene-box {
     position: relative;
-    height: 60dvh;
+    height: max(60dvh, var(--scene-bar) + 8rem);
   }
 }
 /* On paper: the words of the screen, all pages of it, in dark ink on white. */

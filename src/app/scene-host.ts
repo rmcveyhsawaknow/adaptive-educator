@@ -70,6 +70,9 @@ export class SceneHost {
     this.#switch.hidden = true // it has no name until the room is known
     this.#switch.addEventListener('click', () => void this.#toggle())
     this.#soundSwitch.classList.add('scene-sound')
+    // On a narrow screen only the icon is seen.
+    const words = el('span', {}, this.#soundSwitch.lastChild!)
+    this.#soundSwitch.append(words)
     captions.follow((caption) => {
       this.#caption.textContent = this.#options.choice().captions ? (caption?.text ?? '') : ''
       this.#engine?.then(({ view }) => view.duck(!!caption?.isVoice)).catch(() => {})
@@ -175,7 +178,10 @@ export class SceneHost {
   #setSound(sound: Preferences['sound'], isMuted = false) {
     this.#sound = sound
     if (sound !== 'off') this.#loudness = sound
-    this.#soundSwitch.lastChild!.textContent = sound === 'off' ? 'Turn sound on' : 'Turn sound off'
+    const words = sound === 'off' ? 'Turn sound on' : 'Turn sound off'
+    this.#soundSwitch.lastChild!.textContent = words
+    this.#soundSwitch.title = words
+    this.#soundSwitch.classList.toggle('is-off', sound === 'off')
     this.#level = isMuted ? 0 : LEVELS[sound]
     this.#engine?.then(({ view }) => view.setSound(this.#level)).catch(() => {})
   }
