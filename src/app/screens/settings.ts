@@ -1,0 +1,115 @@
+import { choices, el, toast, type Choice } from '../../ui'
+import type { ShowScreen } from '../screen.ts'
+import type { Preferences } from '../storage/schema.ts'
+
+type Look = NonNullable<Preferences['look']> | 'level'
+
+const LOOKS: Choice<Look>[] = [
+  { value: 'level', label: 'As set up' },
+  { value: 'k-2', label: 'Biggest' },
+  { value: '3-5', label: 'Big' },
+  { value: '6-8', label: 'Middle' },
+  { value: '9-12', label: 'Older' },
+  { value: 'adult', label: 'Adult' },
+]
+
+/** Comfort settings (docs/design/flows.md, 13). They belong to one learner and apply at once. */
+export const settings: ShowScreen = ({ learner, store, reloadLearner }) => {
+  const privacy = el('p', {}, el('a', { href: './privacy.html' }, 'Privacy'))
+  const back = { name: learner ? 'plan' : 'home' } as const
+  if (!learner)
+    return {
+      title: 'Settings',
+      content: [
+        el('p', {}, 'Settings belong to a learner. Set one up first.'),
+        el('a', { class: 'button main', href: '#onboarding' }, 'Start'),
+        privacy,
+      ],
+      back,
+    }
+  const { profile, preferences } = learner
+  const status = el('p', { role: 'status', class: 'only-read' })
+  const save = async (changes: Partial<Preferences>) => {
+    status.textContent = 'Saving…'
+    try {
+      await store.setPreferences(profile.id, changes)
+      await reloadLearner()
+      status.textContent = 'Saved.'
+    } catch (error) {
+      console.error(error)
+      status.textContent = ''
+      toast('This change could not be saved. Reload the page and try again.')
+    }
+  }
+  /** Tiles for one setting. */
+  const pick = <T extends string>(
+    question: string,
+    options: Choice<T>[],
+    chosen: T,
+    change: (value: T) => Partial<Preferences>,
+  ) =>
+    choices(question, options, {
+      chosen: [chosen],
+      columns: 2,
+      onChange: ([value]) => void save(change(value)),
+    })
+  const onOff = (question: string, on: boolean, change: (on: boolean) => Partial<Preferences>) =>
+    pick(
+      question,
+      [
+        { value: 'off', label: 'Off' },
+        { value: 'on', label: 'On' },
+      ],
+      on ? 'on' : 'off',
+      (value) => change(value === 'on'),
+    )
+  return {
+    title: 'Settings',
+    content: [
+      el('p', {}, `For ${profile.nickname}. Changes are saved right away.`),
+      pick(
+        'Look and wording. This does not change how hard the work is.',
+        LOOKS,
+        preferences.look ?? 'level',
+        (look) => ({
+          look: look === 'level' ? null : look,
+        }),
+      ),
+      pick(
+        'Colors',
+        [
+          { value: 'auto', label: 'Like my device' },
+          { value: 'light', label: 'Light' },
+          { value: 'dark', label: 'Dark' },
+        ],
+        preferences.theme,
+        (theme) => ({ theme }),
+      ),
+      pick(
+        'Contrast',
+        [
+          { value: 'auto', label: 'Like my device' },
+          { value: 'normal', label: 'Normal' },
+          { value: 'more', label: 'More' },
+        ],
+        preferences.contrast,
+        (contrast) => ({ contrast }),
+      ),
+      onOff('Less movement', preferences.reducedMotion, (reducedMotion) => ({ reducedMotion })),
+      onOff('Flat view, without 3D', preferences.flatView, (flatView) => ({ flatView })),
+      pick(
+        'Where to do book work',
+        [
+          { value: 'private', label: 'My own space' },
+          { value: 'shared', label: 'Classroom' },
+        ],
+        preferences.space,
+        (space) => ({ space }),
+      ),
+      el('small', {}, 'Classmates in the classroom are computer characters. No one can see you.'),
+      privacy,
+      status,
+    ],
+    back,
+  }
+}

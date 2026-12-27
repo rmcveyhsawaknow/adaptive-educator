@@ -1,0 +1,49 @@
+// Reads course data while the app runs. The files are made by scripts/content-files.ts.
+import type { Assessment, Course, ItemBank, Lab, Lesson, SkillFile, Subject } from '../schema/content.ts'
+import type { ContentIndex } from '../schema/content-index.ts'
+
+/** The link names something that is not in this edition of the app. */
+export class NotFoundError extends Error {}
+
+export class Content {
+  readonly #base: string
+  readonly #files = new Map<string, Promise<unknown>>()
+
+  /** `base` is the address of the content folder, with a slash at the end. */
+  constructor(base = new URL('content/', document.baseURI).href) {
+    this.#base = base
+  }
+
+  index = () => this.#read<ContentIndex>('index.json')
+  subject = (id: string) => this.#read<Subject>(`subjects/${id}.json`)
+  skills = (subject: string) => this.#read<SkillFile>(`skills/${subject}.json`)
+  bank = (id: string) => this.#read<ItemBank>(`banks/${id}.json`)
+  course = (id: string) => this.#read<Course>(`courses/${id}/course.json`)
+  lesson = (course: string, id: string) => this.#read<Lesson>(`courses/${course}/lessons/${id}.json`)
+  lab = (course: string, id: string) => this.#read<Lab>(`courses/${course}/labs/${id}.json`)
+  assessment = (course: string, id: string) =>
+    this.#read<Assessment>(`courses/${course}/assessments/${id}.json`)
+
+  /** The address of a picture or sound named in a file of the course. */
+  media = (course: string, src: string) => `${this.#base}courses/${course}/${src}`
+
+  /** Each file is fetched once. One that failed is fetched again the next time. */
+  #read<T>(path: string): Promise<T> {
+    let file = this.#files.get(path)
+    if (!file) {
+      file = fetchJson(this.#base + path)
+      this.#files.set(path, file)
+      file.catch(() => this.#files.delete(path))
+    }
+    return file as Promise<T>
+  }
+}
+
+async function fetchJson(url: string): Promise<unknown> {
+  const response = await fetch(url)
+  // The development server answers an unknown path with the home page.
+  const isJson = response.headers.get('content-type')?.includes('json')
+  if (response.status === 404 || (response.ok && !isJson)) throw new NotFoundError(url)
+  if (!response.ok) throw new Error(`${url} answered ${response.status}`)
+  return response.json()
+}
