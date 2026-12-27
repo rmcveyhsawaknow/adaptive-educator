@@ -1,0 +1,254 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "mark-and-square",
+  "title": "Mark it and square it",
+  "summary": "A good mark is exact, and a good corner is 90 degrees.",
+  "skills": ["practical.tools.layout-mark", "practical.measuring.square-level"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The lid that does not fit",
+      "body": "All four boards are the right length. Still, the lid does not fit the box. The boards are fine. What is wrong with the corners?"
+    },
+    {
+      "id": "v-mark",
+      "type": "text",
+      "title": "An exact mark",
+      "body": "Hook the tape on the end of the board. At the length you want, draw a small **V** with its point on the exact spot. Use a sharp pencil. Then set the square at the point of the V and draw a thin line across. Put an X on the side you do not need. That is the **waste** side, and the saw cuts on that side of the line."
+    },
+    {
+      "id": "nail-line",
+      "type": "image",
+      "title": "Where the nails go",
+      "image": {
+        "src": "media/nail-line.svg",
+        "alt": "The end of a board. A dashed red nail line runs across it, in the middle of the darker strip where the end board sits behind."
+      },
+      "body": "Nails go through the side into the middle of the end board. The end board is $\\frac{3}{4}$ inch thick, so its middle is $\\frac{3}{8}$ inch from the edge. That is where the **nail line** goes."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "An end board is $\\frac{1}{2}$ inch thick. How far from the edge does the nail line go?",
+      "work": [
+        "The nails must hit the middle of the end board.",
+        "Half of $\\frac{1}{2}$ is $\\frac{1}{4}$."
+      ],
+      "answer": "The line goes $\\frac{1}{4}$ inch from the edge."
+    },
+    {
+      "id": "try-marking",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "shift-the-mark",
+        "type": "choice",
+        "skills": ["practical.tools.layout-mark"],
+        "prompt": "You mark 5 inches with a thick line and cut on one side of it. Your partner cuts on the other side. The boards do not match. What do you change?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Mark with the point of a V, and agree which side to cut on"
+          },
+          {
+            "id": "b",
+            "text": "Draw the line darker",
+            "feedback": "A darker line is just as wide."
+          },
+          {
+            "id": "c",
+            "text": "Measure from the other end",
+            "feedback": "The line is still thick, wherever you start."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How wide is the line?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A thick line has two sides. A V shows one spot, and a note such as an X marks the side that is waste.",
+        "difficulty": 0.5
+      },
+      "others": [
+        {
+          "id": "middle-of-board",
+          "type": "numeric",
+          "skills": ["practical.tools.layout-mark"],
+          "prompt": "An end board is 1 inch thick. How far from the edge does the nail line go, in inches?",
+          "answer": "1/2",
+          "unit": "in",
+          "hints": [
+            {
+              "text": "Where is the middle of the end board?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The nails go into the middle, and half of 1 inch is $\\frac{1}{2}$ inch.",
+          "difficulty": -0.3
+        },
+        {
+          "id": "mark-from-end",
+          "type": "numeric",
+          "skills": ["practical.tools.layout-mark"],
+          "prompt": "You need three nails on a line that is 5 inches long. Two go $\\frac{3}{4}$ inch from the ends of the line. The third is in the middle between them. How far is the third nail from an end of the line, in inches?",
+          "answer": "5/2",
+          "unit": "in",
+          "hints": [
+            {
+              "text": "Draw the line and put in the first two nails.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The nails near the ends are the same distance from each end. So the middle nail is in the middle of the line: $2\\frac{1}{2}$ inches.",
+          "difficulty": 1.3
+        }
+      ]
+    },
+    {
+      "id": "diagonals",
+      "type": "image",
+      "title": "Is it square?",
+      "image": {
+        "src": "media/diagonals.svg",
+        "alt": "Two frames with the same sides. A has square corners and both diagonals are 11 inches. B leans to one side. Its diagonals are 9 7/8 and 12 inches."
+      },
+      "body": "A **square** corner is exactly 90 degrees. For one corner, use the square. For a whole box, measure from corner to corner, both ways. These are the **diagonals**. When they are equal, as in A, the box is square. B leans."
+    },
+    {
+      "id": "try-square",
+      "type": "check",
+      "item": {
+        "id": "which-is-square",
+        "type": "choice",
+        "skills": ["practical.measuring.square-level"],
+        "prompt": "Three boxes have opposite sides of equal length. Here are their diagonals. Which box is square?",
+        "options": [
+          {
+            "id": "a",
+            "text": "10 inches and $10\\frac{3}{8}$ inches",
+            "feedback": "The diagonals differ, so this box leans."
+          },
+          {
+            "id": "b",
+            "text": "$10\\frac{1}{4}$ inches and $10\\frac{2}{8}$ inches"
+          },
+          {
+            "id": "c",
+            "text": "$9\\frac{7}{8}$ inches and $10\\frac{1}{8}$ inches",
+            "feedback": "They are both close to 10, but not equal."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look for two names for the same length.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{1}{4}$ and $\\frac{2}{8}$ are the same length, so the diagonals are equal.",
+        "difficulty": 0.5
+      },
+      "others": [
+        {
+          "id": "square-angle",
+          "type": "choice",
+          "skills": ["practical.measuring.square-level"],
+          "prompt": "How many degrees does a square corner have?",
+          "options": [
+            {
+              "id": "a",
+              "text": "45 degrees",
+              "feedback": "That is half of a square corner."
+            },
+            {
+              "id": "b",
+              "text": "180 degrees",
+              "feedback": "That is a straight line."
+            },
+            {
+              "id": "c",
+              "text": "90 degrees"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Think of the corner of a sheet of paper.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A square corner is a right angle, which has 90 degrees.",
+          "difficulty": -0.3
+        },
+        {
+          "id": "push-which-way",
+          "type": "choice",
+          "skills": ["practical.measuring.square-level"],
+          "prompt": "A box leans. Corner to corner it is 12 inches one way and $11\\frac{1}{2}$ inches the other. About what will both be when it is square?",
+          "options": [
+            {
+              "id": "a",
+              "text": "12 inches",
+              "feedback": "The long one has to shrink while the short one grows."
+            },
+            {
+              "id": "b",
+              "text": "About $11\\frac{1}{4}$ inches",
+              "feedback": "That is shorter than both. One gets shorter and the other longer."
+            },
+            {
+              "id": "c",
+              "text": "About $11\\frac{3}{4}$ inches"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "One gets shorter while the other gets longer.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When you push the long diagonal in, the short one grows. They meet about halfway.",
+          "difficulty": 1.3
+        }
+      ]
+    },
+    {
+      "id": "look-back",
+      "type": "check",
+      "item": {
+        "id": "back-to-sizes",
+        "type": "numeric",
+        "skills": ["practical.measuring.add-measurements"],
+        "prompt": "From the last lesson. A box is 8 inches wide on the outside. Its sides are each $\\frac{1}{2}$ inch thick. How long are the end boards between them, in inches?",
+        "answer": 7,
+        "unit": "in",
+        "hints": [
+          {
+            "text": "Add the two sides first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The sides take up 1 inch, and $8 - 1 = 7$.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A square can be dropped and bent. How could you test it with only a board and a pencil? Try to draw the same line from both sides."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Your lines are ready. Next: nails, screws and glue, and how to keep wood from splitting."
+    }
+  ]
+}
