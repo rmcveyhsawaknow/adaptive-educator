@@ -674,3 +674,42 @@ describe('safety', () => {
     expect(ids(next.items)).not.toContain('saw')
   })
 })
+
+describe('paths the learner follows', () => {
+  const welding = { id: 'welding', title: 'Welding', skills: grades.map((grade) => `metal.weld.g${grade}`) }
+  const planner = new Planner(graph, { ...catalog, pathways: [welding] })
+  const start = { grade: 5 }
+  const reasons = (records: EngineState['records']) =>
+    planner
+      .plan({ mastery: [], records: { start, ...records } }, noon(0))
+      .items.filter(({ kind }) => kind === 'stretch')
+      .map(({ reason }) => reason)
+
+  it('lead the stretch work, and the reason says so', () => {
+    const reason = 'This is part of a path you follow: Welding.'
+    expect(reasons({ pathways: { welding: { choice: 'followed' } } })).toContain(reason)
+    expect(reasons({})).not.toContain(reason)
+    expect(reasons({ pathways: { welding: { choice: 'dismissed' } } })).not.toContain(reason)
+  })
+
+  it('leave today’s plan as soon as the learner turns them down', () => {
+    const followed = { start, pathways: { welding: { choice: 'followed' as const } } }
+    const plan = planner.plan({ mastery: [], records: followed }, noon(0))
+    expect(engineRecordsSchema.parse({ plan })).toEqual({ plan })
+    const records = { start, plan, pathways: { welding: { choice: 'dismissed' as const } } }
+    const { items } = planner.plan({ mastery: [], records }, noon(0))
+    expect(plan.items.some(({ path }) => path)).toBe(true)
+    expect(items.some(({ path, reason }) => path || reason.includes('path you follow'))).toBe(false)
+  })
+
+  it('show the next activities, starting from what comes first', () => {
+    const state: EngineState = { mastery: [], records: { start: { grade: 3 } } }
+    const steps = planner.towards(state, ['metal.weld.g7', 'wood.saw.g3'], noon(0), 3)
+    expect(steps.map(({ skill, towards }) => [skill, towards])).toEqual([
+      ['metal.weld.g3', 'metal.weld.g7'],
+      ['wood.saw.g3', 'wood.saw.g3'],
+    ])
+    expect(planner.towards(state, ['metal.weld.g7', 'wood.saw.g3'], noon(0), 1)).toHaveLength(1)
+    expect(planner.towards(state, ['not.in.graph'], noon(0), 3)).toEqual([])
+  })
+})

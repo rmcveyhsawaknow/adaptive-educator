@@ -5,7 +5,6 @@ import {
   answerInventory,
   INTERESTS,
   interestsAt,
-  interestsKnown,
   observeInterest,
   type InterestProfile,
 } from '../../../src/engine/interests'
@@ -16,6 +15,7 @@ import {
   PLACEMENT_DELIVERY,
   type PlacementItem,
 } from '../../../src/engine/placement'
+import { suggestPathways } from '../../../src/engine/pathways'
 import { Planner } from '../../../src/engine/plan'
 import type {
   EngineState,
@@ -28,7 +28,7 @@ import type {
   PlacementResult,
 } from '../../../src/engine/records'
 import type { SkillGraph } from '../../../src/engine/skill-graph'
-import { rankStrengths, STRENGTHS } from '../../../src/engine/strengths'
+import { rankStrengths } from '../../../src/engine/strengths'
 import {
   buildCatalog,
   buildGraph,
@@ -37,15 +37,12 @@ import {
   nodeId,
   PATHWAYS,
   SUBJECTS,
-  vector,
-  type Pathway,
   type Skill,
   type VisibleItem,
 } from './world'
 
 /**
- * The model specification (docs/adaptive/model.md) written out in the plainest way that runs.
- * Production modules in src/engine replace these parts as their issues land.
+ * Connects the modules in src/engine to simulated learners, in the way the app does.
  */
 
 export interface Options {
@@ -65,7 +62,7 @@ export interface Strength {
   confidence: number
 }
 
-export class ReferenceEngine {
+export class SimulatedEngine {
   readonly skills: Skill[]
   readonly grade: number
   private options: Options
@@ -291,15 +288,11 @@ export class ReferenceEngine {
 
   // Pathways
 
-  /** Best matches first, or nothing while the evidence is thin. */
-  pathways(): { pathway: Pathway; match: number }[] {
-    const strengths = this.strengths()
-    const confident = strengths.filter((s) => s.sd < 0.6 * STRENGTHS.dimensionSd).length
-    if (confident < 4) return []
-    if (!interestsKnown(this.interests)) return []
-    const scores = Array<number>(DIMENSIONS.length).fill(0)
-    for (const s of strengths) scores[s.dimension] = s.score
-    return rankPathways(scores, this.interest)
+  /** What the app would suggest, or nothing while the evidence is thin. */
+  pathways() {
+    const state = { ...this.saved, mastery: [...this.mastery.all()] }
+    const time = this.interests?.updated ?? 0
+    return suggestPathways(this.graph, state, PATHWAYS, time, this.mastery).suggestions
   }
 }
 
@@ -310,27 +303,3 @@ const PROFILES = SUBJECTS.map(
 
 /** Noon on a day of the simulation, in milliseconds. */
 const timeOf = (day: number) => (day + 0.5) * 86_400_000
-
-const dot = (a: number[], b: number[]) => a.reduce((sum, v, i) => sum + v * b[i], 0)
-
-function similarity(a: number[], b: number[]): number {
-  const center = (v: number[]) => {
-    const m = v.reduce((x, y) => x + y, 0) / v.length
-    return v.map((x) => x - m)
-  }
-  const x = center(a)
-  const y = center(b)
-  return dot(x, y) / (Math.sqrt(dot(x, x) * dot(y, y)) + 1e-9)
-}
-
-export function rankPathways(aptitude: number[], interest: number[]) {
-  // Faint interests count less than clear ones.
-  const size = Math.sqrt(dot(interest, interest))
-  const clarity = size / (size + 1)
-  return PATHWAYS.map((pathway) => ({
-    pathway,
-    match:
-      0.5 * similarity(aptitude, vector(pathway.aptitude)) +
-      0.5 * clarity * similarity(interest, pathway.interest),
-  })).sort((a, b) => b.match - a.match)
-}

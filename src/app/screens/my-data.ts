@@ -12,6 +12,7 @@ const FINDINGS: [(keyof EngineRecords)[], string][] = [
   [['behavior'], 'How you like to work'],
   [['interests'], 'What you seem to like'],
   [['strengthHistory', 'dismissedStrengths'], 'Your strengths over time'],
+  [['pathways'], 'Paths you follow, tried or turned down'],
   [['plan'], 'Your plan'],
 ]
 
