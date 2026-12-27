@@ -22,7 +22,7 @@ State on 2026-12-27, for issue #66. The aim is WCAG 2.2 level AA. The app has a 
 | --- | --- | --- |
 | An answer such as ⅙ was named by its code, "\frac{1}{6}" | Screen reader users, in every math question | Fixed. School arithmetic is named in words |
 | In high contrast mode the line of a fraction, the shaded parts of a bar and all progress were invisible | People who use high contrast mode, often with low vision | Fixed |
-| At 320 px with wide text spacing, the page scrolled sideways, because the header or a long word in a heading was too wide | People who zoom in or change text spacing | Fixed |
+| At 320 px with wide text spacing, the page scrolled sideways, because the header, a long word in a heading or the list of paths was too wide | People who zoom in or change text spacing | Fixed |
 | The heading "Open book" on the lab page comes straight after the page title, so one level is skipped | Screen reader users, slightly. It is not a WCAG failure | Open. The lab page is a stand-in, and the lab player (#40) replaces it |
 | Formulas with commands outside school arithmetic, such as sums, keep the reading of the browser | Screen reader users in grades 9 to 12 | Open. A `math` step has `spoken` for this. Text and answers do not |
 
