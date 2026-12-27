@@ -4,6 +4,7 @@
 // field has a schema default: the types describe the JSON exactly as it is written.
 import { z } from 'zod'
 import type { CourseKind } from '../engine/environment.ts'
+import { DIMENSIONS, type Dimension } from '../engine/skill-graph.ts'
 
 // --- Shared values ---
 
@@ -73,6 +74,7 @@ export const standardSchema = z.strictObject({
   framework: id.describe('Standards framework, for example "ccss-math" or "ngss"'),
   code: label
     .max(60)
+    .regex(/^\S(.*\S)?$/, 'Remove the spaces around the code')
     .describe('The published code only. Do not copy the text of the standard (docs/licensing.md)'),
 })
 
@@ -542,9 +544,42 @@ export const bankSchema = z
   })
   .describe('Items used outside a course, such as the placement assessment')
 
+const skillSchema = z.strictObject({
+  id: skillId.regex(/^[^.]+\.[^.]+\.[^.]+$/, 'Use three parts: subject, domain and skill'),
+  name: label.describe('What the learner can do, for example "Compare fractions"'),
+  grade: z
+    .number()
+    .int()
+    .min(0)
+    .max(12)
+    .describe('The school year it is usually learned, from kindergarten (0) to 12'),
+  challenge: z
+    .enum(['easier', 'on-grade', 'harder'])
+    .optional()
+    .describe('Difficulty within its grade. "on-grade" unless set'),
+  prerequisites: z.array(skillId).refine(uniqueValues, 'The same skill is listed twice'),
+  standards,
+  aptitudes: z
+    .strictObject(
+      Object.fromEntries(DIMENSIONS.map((name) => [name, share.optional()])) as Record<
+        Dimension,
+        z.ZodOptional<typeof share>
+      >,
+    )
+    .describe(
+      'How much each kind of strength matters here. Adds up to 1. See docs/adaptive/skill-graph.md',
+    ),
+  baseline: z.boolean().describe('Part of the fundamentals every learner is guaranteed'),
+})
+
+export const skillsSchema = z
+  .strictObject({ ...editorSchema, id, skills: z.array(skillSchema).min(1) })
+  .describe('The skills of one subject')
+
 /** The kinds of content file, by the name used for their JSON Schema. */
 export const fileSchemas = {
   subject: subjectSchema,
+  skills: skillsSchema,
   course: courseSchema,
   lesson: lessonSchema,
   lab: labSchema,
@@ -563,6 +598,7 @@ export type ProcedureStep = z.infer<typeof procedureStepSchema>
 export type Item = z.infer<typeof itemSchema>
 export type LessonStep = z.infer<typeof lessonStepSchema>
 export type Subject = z.infer<typeof subjectSchema>
+export type SkillFile = z.infer<typeof skillsSchema>
 export type Unit = z.infer<typeof unitSchema>
 export type Course = z.infer<typeof courseSchema>
 export type Lesson = z.infer<typeof lessonSchema>

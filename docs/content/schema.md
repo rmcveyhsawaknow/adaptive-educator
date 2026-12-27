@@ -15,6 +15,7 @@ The schema is defined once, in [`src/schema/content.ts`](../../src/schema/conten
 ```
 content/
   subjects/<subject>.json
+  skills/<subject>.json           the skill graph (docs/adaptive/skill-graph.md)
   banks/<bank>.json               items used outside a course, such as placement
   banks/media/
   standards/                      reference lists of standards codes, with their own format (#44)
@@ -122,8 +123,7 @@ An **item bank** in `banks/` has an `id`, `title`, `subject`, `gradeBand`, `item
 - Every course skill is taught by a lesson or lab and covered by an assessment item. Items may also use the course prerequisites.
 - Item ids are used once per course, across lesson checks and assessments, because saved answers refer to them.
 - Every source, material, step and media file that is named exists.
-
-Whether a skill id exists in the skill graph is checked once the graph lands (#14).
+- Every skill id named in a course, lesson, lab, item or bank exists in the [skill graph](../adaptive/skill-graph.md).
 
 ## Changing the schema
 

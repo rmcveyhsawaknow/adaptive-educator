@@ -6,6 +6,7 @@ import {
   courseSchema,
   labSchema,
   lessonSchema,
+  skillsSchema,
   subjectSchema,
   type Assessment,
   type Course,
@@ -14,9 +15,11 @@ import {
   type ItemBank,
   type Lab,
   type Lesson,
+  type SkillFile,
   type Source,
   type Subject,
 } from './content.ts'
+import { checkSkills } from '../engine/skill-graph.ts'
 
 export interface ContentProblem {
   file: string
@@ -34,6 +37,8 @@ export interface CourseContent {
 
 export interface ContentLibrary {
   subjects: Map<string, Subject>
+  /** One file of skills per subject. Together they form the skill graph. */
+  skills: Map<string, SkillFile>
   courses: Map<string, CourseContent>
   banks: Map<string, ItemBank>
 }
@@ -47,7 +52,7 @@ type Path = readonly PropertyKey[]
 type Report = (file: string, path: Path, message: string) => void
 
 const layout =
-  'Files belong in subjects/<id>.json, banks/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments}/<id>.json or a media/ folder beside them'
+  'Files belong in subjects/<id>.json, skills/<subject>.json, banks/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments}/<id>.json or a media/ folder beside them'
 
 const mediaFile = /^(banks|courses\/[^/]+)\/media\/.+$/
 
@@ -73,11 +78,18 @@ function formatPath(path: Path): string {
  * carry their text. Other files only need to be present, so their value is ignored.
  */
 export function validateContent(files: ReadonlyMap<string, string>): ContentResult {
-  const library: ContentLibrary = { subjects: new Map(), courses: new Map(), banks: new Map() }
+  const library: ContentLibrary = {
+    subjects: new Map(),
+    skills: new Map(),
+    courses: new Map(),
+    banks: new Map(),
+  }
   const problems: ContentProblem[] = []
   const report: Report = (file, path, message) => problems.push({ file, path: formatPath(path), message })
   /** Courses with a file that did not parse. Their cross references would only repeat that problem. */
   const broken = new Set<string>()
+  /** Set when a skills file did not parse, so a missing skill may only be hidden by that problem. */
+  let skillsBroken = false
 
   const read = <T extends { id: string }>(
     file: string,
@@ -117,11 +129,15 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
       if (courseId) partsOf(courseId)
       continue
     }
-    const top = /^(subjects|banks)\/([^/]+)\.json$/.exec(file)
+    const top = /^(subjects|skills|banks)\/([^/]+)\.json$/.exec(file)
     const part = /^courses\/([^/]+)\/(?:(course)|(lessons|labs|assessments)\/([^/]+))\.json$/.exec(file)
     if (top?.[1] === 'subjects') {
       const subject = read(file, subjectSchema, top[2])
       if (subject) library.subjects.set(top[2], subject)
+    } else if (top?.[1] === 'skills') {
+      const skills = read(file, skillsSchema, top[2])
+      if (skills) library.skills.set(top[2], skills)
+      else skillsBroken = true
     } else if (top) {
       const bank = read(file, bankSchema, top[2])
       if (bank) library.banks.set(top[2], bank)
@@ -156,6 +172,12 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     if (!files.has(`subjects/${id}.json`)) report(file, ['subject'], `There is no subjects/${id}.json`)
   }
 
+  checkSkillFiles(library.skills, skillsBroken, checkSubject, report)
+  const knownSkills = new Set([...library.skills.values()].flatMap((file) => file.skills.map((s) => s.id)))
+  const checkSkillIds = (file: string, document: unknown) => {
+    if (!skillsBroken) checkSkillsExist(document, file, knownSkills, report)
+  }
+
   for (const [courseId, entry] of parts) {
     const file = `courses/${courseId}/course.json`
     if (!files.has(file)) report(file, [], 'This course folder has no course.json')
@@ -166,16 +188,68 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     const content = { course, ...entry }
     library.courses.set(courseId, content)
     checkCourse(courseId, content, files, report)
+    checkSkillIds(file, course)
+    for (const folder of Object.values(folders))
+      for (const [id, document] of entry[folder])
+        checkSkillIds(`courses/${courseId}/${folder}/${id}.json`, document)
   }
 
   for (const [bankId, bank] of library.banks) {
     const file = `banks/${bankId}.json`
     checkSubject(file, bank.subject)
     checkReferences(bank, file, 'banks', bank.sources ?? [], files, report)
+    checkSkillIds(file, bank)
     bank.items.forEach((item, i) => checkItem(item, file, ['items', i], report))
   }
 
   return { library, problems }
+}
+
+function checkSkillFiles(
+  library: ReadonlyMap<string, SkillFile>,
+  incomplete: boolean,
+  checkSubject: (file: string, id: string) => void,
+  report: Report,
+) {
+  const places = new Map<string, { file: string; index: number }>()
+  for (const [subject, { skills }] of library) {
+    const file = `skills/${subject}.json`
+    checkSubject(file, subject)
+    skills.forEach(({ id }, index) => {
+      places.set(id, { file, index })
+      if (!id.startsWith(`${subject}.`))
+        report(file, ['skills', index, 'id'], `Skills in this file start with "${subject}."`)
+    })
+  }
+  // With a file missing, its skills would all be reported as unknown.
+  if (incomplete) return
+  for (const { skill, field, message } of checkSkills([...library.values()].flatMap((f) => f.skills))) {
+    const { file, index } = places.get(skill)!
+    report(file, ['skills', index, field], message)
+  }
+}
+
+/** Checks every list of skill ids anywhere in a document. */
+function checkSkillsExist(
+  document: unknown,
+  file: string,
+  known: ReadonlySet<string>,
+  report: Report,
+  path: Path = [],
+) {
+  if (Array.isArray(document))
+    return document.forEach((entry, i) => checkSkillsExist(entry, file, known, report, [...path, i]))
+  if (typeof document !== 'object' || document === null) return
+  for (const [key, value] of Object.entries(document)) {
+    const at = [...path, key]
+    // Widget settings have names of their own.
+    if (key === 'settings') continue
+    if ((key === 'skills' || key === 'prerequisites') && Array.isArray(value))
+      value.forEach((id, i) => {
+        if (!known.has(id)) report(file, [...at, i], `There is no skill "${id}" in the skills/ folder`)
+      })
+    else checkSkillsExist(value, file, known, report, at)
+  }
 }
 
 const folders = { lesson: 'lessons', lab: 'labs', assessment: 'assessments' } as const
