@@ -7,6 +7,8 @@ Every third-party file or package shipped with the app is listed here with its l
 | Name | Used for | License | Source |
 | --- | --- | --- | --- |
 | three | 3D rendering | MIT | https://github.com/mrdoob/three.js |
+| idb | Saving progress in the browser | ISC | https://github.com/jakearchibald/idb |
+| zod | Checking content and progress files | MIT | https://github.com/colinhacks/zod |
 
 ## Assets and content
 
