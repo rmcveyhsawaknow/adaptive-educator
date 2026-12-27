@@ -7,6 +7,7 @@ The shell (`src/app/shell.ts`) opens the store, follows the address, and draws t
 | Address                                                 | Screen                                   |
 | ------------------------------------------------------- | ---------------------------------------- |
 | `#home` or nothing                                      | Welcome, or who is learning              |
+| `#home=file` | Open a progress file |
 | `#onboarding`, `#onboarding=<step>`                     | Setup                                    |
 | `#placement`, `#placement=<subject>`                    | Placement                                |
 | `#plan`                                                 | Today                                    |
@@ -15,7 +16,8 @@ The shell (`src/app/shell.ts`) opens the store, follows the address, and draws t
 | `#course=<id>&lesson=<id>`, also `lab` and `assessment` | One activity                             |
 | `#strengths`                                            | Strengths                                |
 | `#pathway`, `#pathway=<id>`                             | Pathways                                 |
-| `#settings`, `#settings=<page>`                         | Settings                                 |
+| `#settings` | Settings |
+| `#settings=data` | My data: save, reset or erase a learner |
 | `#kit`                                                  | The component gallery, outside the shell |
 
 Make links with `hrefTo(route)`, and never by hand. `parseRoute` refuses anything that is not a plain id, and ignores parts it does not know.

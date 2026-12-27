@@ -67,15 +67,19 @@ export async function startApp(root: HTMLElement): Promise<void> {
     }),
     onFlat(flatView) {
       const { learner } = context
-      if (!learner) guestFlatView = flatView
-      else
-        store
-          .setPreferences(learner.profile.id, { flatView })
-          .then(context.reloadLearner)
-          .catch((error: unknown) => {
-            console.error(error)
-            toast('This choice could not be saved, so it lasts until you leave.')
-          })
+      if (!learner) {
+        guestFlatView = flatView
+        return
+      }
+      // At once, because another screen can open before the choice is saved.
+      context.learner = { ...learner, preferences: { ...learner.preferences, flatView } }
+      store
+        .setPreferences(learner.profile.id, { flatView })
+        .then(context.reloadLearner)
+        .catch((error: unknown) => {
+          console.error(error)
+          toast('This choice could not be saved, so it lasts until you leave.')
+        })
     },
   })
   const main = el('main', { class: 'app-main' }, scene.element)
@@ -181,7 +185,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
   }
   if (!store.persistent)
     notice(
-      'This browser is not letting us save. You can still learn, but progress ends when you close the page.',
+      'This browser is not letting us save. You can still learn, but progress ends when you close the page. ',
+      el('a', { href: hrefTo({ name: 'settings', id: 'data' }) }, 'Save a progress file before you do.'),
     )
 
   /** The learner of this tab, also after a reload. */

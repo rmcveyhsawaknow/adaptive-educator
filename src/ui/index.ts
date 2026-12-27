@@ -1,3 +1,4 @@
+export * from './avatars'
 export * from './controls'
 export * from './display'
 export * from './dom'
