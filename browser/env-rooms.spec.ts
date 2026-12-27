@@ -488,7 +488,7 @@ test('a learner finds places by latitude and longitude, and reads about them', a
   const here = page.locator('.map-here')
   await expect(here).toHaveAttribute('cx', '900')
   const longitude = actions.getByRole('slider', { name: 'Longitude' })
-  for (let i = 0; i < 3; i++) await longitude.press('ArrowRight')
+  for (let i = 0; i < 6; i++) await longitude.press('ArrowRight')
   await expect(here).toHaveAttribute('cx', '1050')
 
   await actions.getByRole('button', { name: 'Look closely at the marker for Sydney' }).click()
@@ -528,4 +528,28 @@ test('a long list of choices stays beside the thing it belongs to', async ({ pag
   const middle = view.x + view.width / 2
   expect(list.height).toBeGreaterThan(view.height / 2)
   expect(list.x > middle || list.x + list.width < middle).toBe(true)
+})
+
+test('a lab turns the globe under the name that it gave it, in 3D and on the small map', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await keepFrames(page)
+  await openFixture(page, 'room.html?room=world-location&materials=globe')
+  await page.waitForFunction(() => window.room)
+  const look = () =>
+    page.evaluate(() => {
+      window.room.stage.step(1000)
+      return {
+        picture: document.querySelector<HTMLCanvasElement>('#stage')!.toDataURL(),
+        marker: document.querySelector('.world-map .map-here')!.outerHTML,
+      }
+    })
+  const before = await look()
+  const turn = page.getByRole('slider', { name: 'longitude' })
+  await turn.fill('150')
+  await expect(page.getByText('The middle of the globe is at 0°, 150° E.').first()).toBeVisible()
+  const after = await look()
+  expect(after.picture).not.toBe(before.picture)
+  expect(after.marker).not.toBe(before.marker)
 })

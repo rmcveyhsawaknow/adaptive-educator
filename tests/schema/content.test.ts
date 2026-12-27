@@ -788,6 +788,26 @@ describe('journeys', () => {
     ])
   })
 
+  it('allows one globe in a lab, and only where the room has one', () => {
+    const withGlobes = (place: object | undefined, ...quantities: number[]) => {
+      const files = travel(undefined, undefined, true)
+      const lab = JSON.parse(files.get(labFile)!)
+      quantities.forEach((quantity, i) =>
+        lab.materials.push({ id: `globe-${i}`, name: 'Globe', equipment: 'globe', quantity }),
+      )
+      const at = `${labFile} materials[${lab.materials.length - 1}]`
+      files.set(labFile, JSON.stringify({ ...lab, place }))
+      return problems(files).map((problem) => problem.replace(at, 'last'))
+    }
+    const nile = { journey: 'nile' }
+    expect(withGlobes(nile, 1)).toEqual([])
+    expect(withGlobes(nile, 1, 1)).toEqual(['last: The room has only one globe'])
+    expect(withGlobes(nile, 2)).toEqual(['last: The room has only one globe'])
+    expect(withGlobes(undefined, 1)).toEqual([
+      'last: Only a geography course and a place with a journey have the globe',
+    ])
+  })
+
   it('refuses a place that is not on the journey', () => {
     expect(problems(travel(undefined, { journey: 'amazon' }))).toEqual([
       `${courseFile} environment.journey: There is no journeys/amazon.json`,

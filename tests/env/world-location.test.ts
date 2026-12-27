@@ -6,6 +6,7 @@ import { buildSiteForm, clearOf, SITE_FORM_IDS, usualHeight } from '../../src/en
 import { describePlace } from '../../src/env/interaction/describe'
 import { angleBetween, coordinates, GLOBE, GLOBE_ROOM, siteId } from '../../src/env/places/journey'
 import { LAND, MAP } from '../../src/env/places/land'
+import { ProcedureSession } from '../../src/env/procedure/session'
 import { placeFor } from '../../src/env/registry'
 import { createWorld } from '../../src/env/rooms/world-location.world'
 
@@ -13,6 +14,65 @@ const degrees = (world: ReturnType<typeof createWorld>) => [
   world.value(GLOBE, 'latitude'),
   world.value(GLOBE, 'longitude'),
 ]
+
+describe('a lab with the globe', () => {
+  const GLOBE_MATERIAL = { id: 'sphere', name: 'Classroom globe', equipment: 'globe', quantity: 1 }
+  const setting = (id: string, property: string, min: number, max: number) => ({
+    id,
+    instruction: `Set the ${property}.`,
+    action: 'set' as const,
+    target: 'sphere',
+    check: { type: 'range' as const, property, min, max },
+  })
+
+  it('is played and scored by turning the globe to a place', () => {
+    const world = createWorld({ materials: [GLOBE_MATERIAL], journey: JOURNEY })
+    expect(world.station).toBe(GLOBE_ROOM)
+    const session = new ProcedureSession({
+      procedure: {
+        goal: 'The globe shows Sydney.',
+        materials: [GLOBE_MATERIAL],
+        stages: [
+          {
+            id: 'turn',
+            title: 'Turn the globe',
+            ordered: true,
+            steps: [setting('south', 'latitude', -39, -29), setting('east', 'longitude', 146, 156)],
+          },
+        ],
+        hazards: [],
+      },
+      place: { course: 'maps', type: 'lab', activity: 'find-it' },
+      skills: [],
+      difficulty: 0,
+      guidance: 'guided',
+      now: () => 0,
+    })
+    session.attach(world)
+    session.begin()
+    world.set('sphere', 'latitude', 35) // north instead of south
+    session.check()
+    expect(session.feedback?.kind).toBe('miss')
+    expect(world.set('sphere', 'latitude', -34).message).toContain('35° S')
+    session.check()
+    expect(world.set('sphere', 'longitude', 151).message).toContain('35° S, 150° E')
+    session.check()
+    expect(session.result).toMatchObject({ accuracy: 0.75, safety: 1 })
+  })
+
+  it('has a table for its other materials, and the globe keeps the name from the lab', () => {
+    const card = { id: 'coast-card', name: 'Coast', equipment: 'card', quantity: 1 }
+    const world = createWorld({ materials: [card, GLOBE_MATERIAL], journey: JOURNEY })
+    expect(world.station).toBe('work-table')
+    expect(world.stationOf('coast-card')).toBe('work-table')
+    expect(world.stationOf('sphere')).toBe(GLOBE_ROOM)
+    expect(world.thing('sphere')).toMatchObject({ name: 'classroom globe', material: 'sphere' })
+    expect(world.things.filter(({ equipment }) => equipment === 'globe')).toHaveLength(1)
+    // Pointing at a place still turns it.
+    world.pointAt(JOURNEY.locations[0]!.id)
+    expect(world.value('sphere', 'latitude')).toBe(Math.round(JOURNEY.locations[0]!.latitude))
+  })
+})
 
 describe('the globe', () => {
   it('works without a journey', () => {

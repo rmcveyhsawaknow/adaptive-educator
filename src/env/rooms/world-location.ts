@@ -20,7 +20,7 @@ import { COLOR, contactShadows, Kit, lightRoom, SIZE } from '../look'
 import { buildSiteForm, clearOf, TALLEST, usualHeight } from '../places/forms'
 import {
   EMPTY_JOURNEY,
-  GLOBE,
+  globeIn,
   GLOBE_ROOM,
   siteId,
   WORLD_MAP,
@@ -214,7 +214,8 @@ export const create: SceneModule['create'] = (_context, { bay, journey = EMPTY_J
   const { group: room, globe, ball, spin, map } = buildGlobeRoom(texture)
   scene.add(room)
   // The markers are things of their own, so the globe is only the ball.
-  objects[GLOBE] = ball
+  const globeId = globeIn(world)
+  objects[globeId] = ball
   objects[WORLD_MAP] = map
   views[GLOBE_ROOM] = { eye: EYE.clone(), target: new Vector3(-0.05, 1.35, -1.9) }
 
@@ -284,8 +285,8 @@ export const create: SceneModule['create'] = (_context, { bay, journey = EMPTY_J
   arrive()
 
   const goal = () => ({
-    turn: -PI / 2 - MathUtils.degToRad(world.value(GLOBE, 'longitude') as number),
-    tilt: MathUtils.degToRad(world.value(GLOBE, 'latitude') as number),
+    turn: -PI / 2 - MathUtils.degToRad(world.value(globeId, 'longitude') as number),
+    tilt: MathUtils.degToRad(world.value(globeId, 'latitude') as number),
   })
   const face = (turn: number, tilt: number) => {
     spin.rotation.y = turn

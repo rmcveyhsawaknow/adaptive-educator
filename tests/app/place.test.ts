@@ -46,6 +46,8 @@ it('starts at the globe when only the course names a bay, even one with the same
 it('still gives a place when its file does not load', async () => {
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
   expect(await at({ kind: 'geography', journey: 'broken' })).toMatchObject({ room: 'world-location' })
-  expect(warn).toHaveBeenCalledOnce()
+  // A lab in a history course that turns the globe still gets one.
+  expect(await at(history, { journey: 'broken' })).toMatchObject({ room: 'world-location' })
+  expect(warn).toHaveBeenCalledTimes(2)
   warn.mockRestore()
 })
