@@ -68,18 +68,19 @@ export async function startApp(root: HTMLElement): Promise<void> {
     }),
     onFlat(flatView) {
       const { learner } = context
-      if (!learner) guestFlatView = flatView
-      else {
-        // At once, so a screen that opens while this is saved shows the new choice.
-        context.learner = { ...learner, preferences: { ...learner.preferences, flatView } }
-        store
-          .setPreferences(learner.profile.id, { flatView })
-          .then(context.reloadLearner)
-          .catch((error: unknown) => {
-            console.error(error)
-            toast('This choice could not be saved, so it lasts until you leave.')
-          })
+      if (!learner) {
+        guestFlatView = flatView
+        return
       }
+      // At once, because another screen can open before the choice is saved.
+      context.learner = { ...learner, preferences: { ...learner.preferences, flatView } }
+      store
+        .setPreferences(learner.profile.id, { flatView })
+        .then(context.reloadLearner)
+        .catch((error: unknown) => {
+          console.error(error)
+          toast('This choice could not be saved, so it lasts until you leave.')
+        })
     },
   })
   const main = el('main', { class: 'app-main' }, scene.element)

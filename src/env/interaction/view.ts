@@ -44,6 +44,8 @@ interface Pose {
 
 interface Movable {
   object: Object3D
+  /** At home and still, which is most things most of the time. They cost nothing then. */
+  resting: boolean
   /** As the environment built it, in world space. */
   home: Pose
   /** Local scale at home, which held things shrink from. */
@@ -152,6 +154,7 @@ export class InteractionView {
       const bounds = boundsOf(object)
       this.#movables.set(thing.id, {
         object,
+        resting: false,
         home,
         baseScale: object.scale.clone(),
         size: Math.max(...bounds.getSize(scratch).toArray(), 0.001),
@@ -481,11 +484,18 @@ export class InteractionView {
       settled.add(id)
       const place = world.placeOf(id)
       if (place.at === 'on') move(place.id) // a tray moves before what it carries
+      const home = place.at === 'home' && this.#gesture?.tool !== id
+      if (home && movable.resting) return
       const goal = this.#goalFor(id, movable)
       const k = reducedMotion ? 1 : damp(delta, 10)
       movable.now.position.lerp(goal.position, k)
       movable.now.quaternion.slerp(goal.quaternion, k)
       movable.now.scale += (goal.scale - movable.now.scale) * k
+      movable.resting =
+        home &&
+        movable.now.position.distanceTo(goal.position) < 1e-4 &&
+        movable.now.quaternion.angleTo(goal.quaternion) < 1e-3 &&
+        Math.abs(movable.now.scale - goal.scale) < 1e-4
       this.#apply(id, movable)
     }
     for (const id of this.#movables.keys()) move(id)
