@@ -6,6 +6,7 @@ import { World, type Deed, type Station, type Thing } from '../interaction/world
 
 /** One kind of tool, machine or safety gear. Where it names other equipment, it uses equipment ids. */
 export interface Equipment extends Pick<Thing, 'name' | 'about' | 'movable' | 'wearable' | 'controls'> {
+  /** In a label, {thing} and {tool} stand for the names, which a lab can change. */
   accepts?: Thing['accepts']
   holds?: Thing['holds']
   /** Safety gear the learner must have on to pick this up, use it or switch it on. */
@@ -46,7 +47,8 @@ function list(names: string[]): string {
 /**
  * Sets out a room. A lab's materials take over fixed equipment of the same kind, so the lab's own id and name
  * for the welder refer to the welder in the booth. The other materials replace the usual tools. Equipment the
- * catalog does not know still appears, as a plain part that can be picked up, so new content never breaks a room.
+ * catalog does not know still appears, as a plain part that can be picked up. A material must not have the id of
+ * a station. A test sets out every lab in content/ to catch that.
  */
 export function outfit(plan: OutfitPlan): World {
   const { catalog, stations, fixed, tools, gearStation } = plan
@@ -59,7 +61,8 @@ export function outfit(plan: OutfitPlan): World {
     for (const equipment of kinds) {
       const at = open.findIndex((material) => material.equipment === equipment)
       const [material] = at === -1 ? [] : open.splice(at, 1)
-      const id = material?.id ?? (taken.has(equipment) ? `room-${equipment}` : equipment)
+      let id = material?.id ?? equipment
+      while (!material && taken.has(id)) id = `room-${id}`
       items.push({ id, equipment, station, name: material?.name })
     }
   }
@@ -69,26 +72,36 @@ export function outfit(plan: OutfitPlan): World {
       items.push(...kinds.map((equipment) => ({ id: equipment, equipment, station })))
   }
 
-  const idsOf = (equipment: string) =>
-    items.filter((item) => item.equipment === equipment).map(({ id }) => id)
-  const things = items.map(({ id, equipment, station, name }): Thing => {
+  const nameOf = ({ equipment, name }: (typeof items)[number]) =>
+    name ? midSentence(name) : catalog[equipment].name
+  const allOf = (equipment: string) => items.filter((item) => item.equipment === equipment)
+  const things = items.map((item): Thing => {
+    const { id, equipment, station } = item
+    const name = nameOf(item)
     const kind = Object.hasOwn(catalog, equipment) ? catalog[equipment] : null
     if (!kind) {
-      return { id, equipment, station, name: midSentence(name!), about: `${name}.`, movable: true }
+      return { id, equipment, station, name, about: `${item.name}.`, movable: true }
     }
     return {
       id,
       equipment,
       station,
-      name: name ? midSentence(name) : kind.name,
+      name,
       about: kind.about,
       movable: kind.movable,
       wearable: kind.wearable,
       controls: kind.controls,
-      accepts: kind.accepts?.flatMap((entry) =>
-        idsOf(entry.with).map((tool) => ({ ...entry, with: tool })),
+      accepts: kind.accepts?.flatMap(({ with: needed, action, label }) =>
+        allOf(needed).map((tool) => ({
+          with: tool.id,
+          action,
+          label: label?.replace('{thing}', name).replace('{tool}', nameOf(tool)),
+        })),
       ),
-      holds: kind.holds && { ...kind.holds, only: kind.holds.only?.flatMap(idsOf) },
+      holds: kind.holds && {
+        ...kind.holds,
+        only: kind.holds.only?.flatMap((only) => allOf(only).map((other) => other.id)),
+      },
     }
   })
   const world = new World({ stations, things, start })
@@ -102,8 +115,7 @@ function safetyRules(world: World, catalog: Catalog, gearStation: string) {
     const { equipment } = world.thing(id)
     return equipment !== undefined && Object.hasOwn(catalog, equipment) ? catalog[equipment] : undefined
   }
-  const named = (equipment: string) =>
-    world.things.filter((thing) => thing.equipment === equipment && !world.isHidden(thing.id))
+  const named = (equipment: string) => world.things.filter((thing) => thing.equipment === equipment)
   const worn = (equipment: string) => named(equipment).find(({ id }) => world.placeOf(id).at === 'worn')
   const isOn = ({ id, controls = [] }: Thing) =>
     controls.some(({ type, property }) => type === 'switch' && world.value(id, property) === true)
@@ -116,6 +128,7 @@ function safetyRules(world: World, catalog: Catalog, gearStation: string) {
     const takingOff = action === 'place' && world.placeOf(target).at === 'worn'
     if (action === 'wear' || takingOff) {
       for (const other of world.things) {
+        if (world.isHidden(other.id)) continue // nobody could put it back or switch it off
         const held = world.held === other.id
         if (!held && !isOn(other)) continue
         const rule = kindOf(other.id)?.[takingOff ? 'needs' : 'bars']
@@ -144,11 +157,13 @@ function safetyRules(world: World, catalog: Catalog, gearStation: string) {
     if (machines.length && !machines.some(isOn)) return `Switch on the ${machines[0].name} first.`
 
     if (['use', 'connect', 'disconnect'].includes(action)) {
+      // A cable on the practice board is as live as the board.
       const place = world.placeOf(target)
-      const worked = to ?? (action === 'disconnect' && place.at === 'on' ? place.id : target)
-      const rule = kindOf(worked)?.isolatedBy
-      const live = rule && named(rule.source).find(isOn)
-      if (live) return `Switch off the ${live.name} first. ${rule.why}`
+      for (const id of [target, to, place.at === 'on' ? place.id : undefined]) {
+        const rule = id === undefined ? undefined : kindOf(id)?.isolatedBy
+        const live = rule && named(rule.source).find((source) => isOn(source) && !world.isHidden(source.id))
+        if (live) return `Switch off the ${live.name} first. ${rule.why}`
+      }
     }
     return null
   }

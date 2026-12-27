@@ -31,6 +31,8 @@ A lab's `materials` are its tool set. They replace the tools that usually lie th
 - Everything else is set out in the bay, on the tool board or on the bench.
 - Safety gear always hangs at the gear wall. List it in the materials only when a step needs to name it.
 - Equipment that is not in this list appears as a cardboard box with the material's name. Ask the Environments team for a model.
+- A material must not have the id of a bay. A test sets out every lab in `content/` and fails if one does.
+- A lab must not hide safety gear that its tools need. The tools stay locked without it.
 - `quantity` is not used yet. It comes with the lab framework (#40).
 
 ## Tools
@@ -52,8 +54,8 @@ The shop refuses an unsafe action, says why, and says what to do instead. Nothin
 | --- | --- |
 | `welder`, `welding-gun` | Needs `welding-helmet`, `welding-gloves` and `welding-jacket` |
 | `band-saw` | Needs `safety-glasses` and `ear-defenders`. Any gloves (`work-gloves` or `welding-gloves`) must be off |
-| `hand-saw`, `hammer`, `lug-wrench`, `torque-wrench` | Needs `safety-glasses` |
-| `practice-board` | Work on it only with the `breaker` off. Measuring is allowed at any time |
+| `wire-brush`, `hand-saw`, `hammer`, `lug-wrench`, `torque-wrench` | Needs `safety-glasses` |
+| `practice-board` | Work on it, or on anything connected to it, only with the `breaker` off. Measuring is allowed at any time |
 
 Gear cannot come off while a tool that needs it is in hand or running. Switching off always works. The gear wall also has a `first-aid-kit`.
 

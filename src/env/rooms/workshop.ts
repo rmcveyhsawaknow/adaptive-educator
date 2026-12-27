@@ -1,4 +1,5 @@
 import {
+  Box3,
   Group,
   Mesh,
   MeshBasicMaterial,
@@ -33,7 +34,7 @@ interface Bay {
   slots?: Record<string, Spot[]>
   /** The middle of the tool board and of the bench top, for the tools that are set out. */
   board?: Spot['at']
-  bench?: { at: Vec3; width: number }
+  bench: { at: Vec3; width: number; depth: number }
   shadows: { at: Vec3; size: readonly [number, number] }[]
   /** The lamp that shows where to look. */
   lamp: Vec3
@@ -102,6 +103,7 @@ function gearWall(): Bay {
       'work-gloves': hang('work-gloves', 0.85, 1.28),
       'first-aid-kit': aid,
     },
+    bench: { at: [-0.1, SIZE.seatHeight + 0.025, -1.65], width: 2.5, depth: 0.32 },
     shadows: [
       { at: [-0.1, 0, WALL + 0.25], size: [3, 0.5] },
       { at: [-0.1, 0, -1.65], size: [2.7, 0.4] },
@@ -161,7 +163,7 @@ function weldingBooth(): Bay {
       'fire-extinguisher': placed(extinguisher, [1.85, 1, WALL + 0.12]),
     },
     board: [-0.3, 1.75, WALL + 0.03],
-    bench: { at: [-0.45, BENCH, -1.6], width: 1.5 },
+    bench: { at: [-0.45, BENCH, -1.6], width: 1.5, depth: 0.75 },
     shadows: [
       { at: [-0.45, 0, -1.6], size: [1.9, 1.05] },
       { at: [0.9, 0, -1.75], size: [0.7, 0.85] },
@@ -210,7 +212,7 @@ function electricalBench(): Bay {
       ],
     },
     board: [-0.85, 1.65, WALL + 0.03],
-    bench: { at: [-0.2, BENCH, -1.95], width: 2.3 },
+    bench: { at: [-0.2, BENCH, -1.95], width: 2.3, depth: 0.7 },
     shadows: [{ at: [-0.2, 0, -1.95], size: [2.8, 1] }],
     lamp: [0, 2.3, -1.3],
   }
@@ -248,7 +250,7 @@ function woodworkingBench(): Bay {
     fixed: { vise: placed(vise, [-1.3, BENCH - 0.06, -1.38]), 'band-saw': placed(saw, [1.35, 0, -1.95]) },
     slots: { vise: [{ at: [0.2, 0.075, -0.03] }] },
     board: [-0.6, 1.75, WALL + 0.03],
-    bench: { at: [-0.6, BENCH, -1.85], width: 2 },
+    bench: { at: [-0.6, BENCH, -1.85], width: 2, depth: 0.7 },
     shadows: [
       { at: [-0.6, 0, -1.85], size: [2.5, 1] },
       { at: [1.35, 0, -1.95], size: [0.8, 0.7] },
@@ -307,7 +309,7 @@ function automotiveBay(): Bay {
       car: placed(car, [0.1, 0.68, -1.7]),
     },
     board: [-1.3, 1.7, WALL + 0.03],
-    bench: { at: [-1.3, BENCH, -2.1], width: 1.3 },
+    bench: { at: [-1.3, BENCH, -2.1], width: 1.3, depth: 0.6 },
     shadows: [
       { at: [-1.3, 0, -2.1], size: [1.7, 0.9] },
       { at: [1.4, 0, -1.7], size: [3.4, 1.5] },
@@ -326,9 +328,80 @@ const BAYS: Record<string, () => Bay> = {
 }
 const bayX = (station: string) => (Object.keys(BAYS).indexOf(station) - 2) * BAY_WIDTH
 
-/** The place of one thing among several that stand in rows, counted from the left end of the first row. */
-function spread(index: number, columns: number, gapX: number, gapY: number): [number, number] {
-  return [((index % columns) - (columns - 1) / 2) * gapX, Math.floor(index / columns) * gapY]
+const GAP = 0.05
+
+/**
+ * Finds places for boxes in rows, so that none overlap and all stay inside the area. Returns the middle of each
+ * one, measured from the middle of the area, or null for one that does not fit any more.
+ */
+export function pack(sizes: { w: number; h: number }[], width: number, height: number) {
+  const rows: { w: number; h: number; items: number[] }[] = []
+  sizes.forEach(({ w, h }, i) => {
+    let row = rows.at(-1)
+    if (!row || row.w + GAP + w > width) {
+      row = { w: -GAP, h: 0, items: [] }
+      rows.push(row)
+    }
+    row.w += GAP + w
+    row.h = Math.max(row.h, h)
+    row.items.push(i)
+  })
+  const places: ({ x: number; y: number } | null)[] = sizes.map(() => null)
+  let used = -GAP
+  const fitting = rows.filter(({ w, h }) => {
+    if (w > width || used + GAP + h > height) return false
+    used += GAP + h
+    return true
+  })
+  let y = -used / 2
+  for (const { w, h, items } of fitting) {
+    // Room to spare goes between them, which makes small tools easier to tap.
+    const spare = Math.min(0.15, (width - w) / items.length)
+    let x = -(w + spare * (items.length - 1)) / 2
+    for (const i of items) {
+      places[i] = { x: x + sizes[i].w / 2, y: y + h / 2 }
+      x += sizes[i].w + GAP + spare
+    }
+    y += h + GAP
+  }
+  return places
+}
+
+/** Hangs flat tools on the board and lays the rest on the bench. What does not fit stands on the floor in front. */
+function setOut(tools: { object: Object3D; flat: boolean }[], { board, bench }: Bay) {
+  const arrange = (
+    list: typeof tools,
+    size: [number, number],
+    put: (o: Object3D, x: number, y: number) => void,
+  ) => {
+    const boxes = list.map(({ object }) => new Box3().setFromObject(object))
+    const upright = put === hang
+    const places = pack(
+      boxes.map(({ min, max }) => ({ w: max.x - min.x, h: upright ? max.y - min.y : max.z - min.z })),
+      ...size,
+    )
+    return list.filter(({ object }, i) => {
+      const [place, middle] = [places[i], boxes[i].getCenter(new Vector3())]
+      if (place) put(object, place.x - middle.x, place.y - (upright ? middle.y : middle.z))
+      return !place
+    })
+  }
+  const hang = (object: Object3D, x: number, y: number) =>
+    object.position.set(board![0] + x, board![1] + y, board![2] + 0.04)
+  const flat = tools.filter((tool) => tool.flat)
+  const left = board ? arrange(flat, [1.3, 0.86], hang) : flat
+  for (const { object } of left) object.rotation.x = -PI / 2
+  const [x, y, z] = bench.at
+  const lay = (at: Vec3) => (object: Object3D, dx: number, dz: number) => {
+    const { min } = new Box3().setFromObject(object)
+    object.position.set(at[0] + dx, at[1] + 0.001 - min.y, at[2] + dz)
+  }
+  const extra = arrange(
+    tools.filter((tool) => !tool.flat || left.includes(tool)),
+    [bench.width, bench.depth],
+    lay([x, y, z]),
+  )
+  arrange(extra, [3, 0.9], lay([x, 0, -0.6]))
 }
 
 export const create: SceneModule['create'] = (_context, _request, world) => {
@@ -365,9 +438,7 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
     scene.add(group)
 
     const here = world.things.filter((thing) => thing.station === station)
-    const flat = here.filter(({ equipment }) => !bay.fixed[equipment!] && poseOf(equipment) === 'flat')
-    const top = bay.board && flat.length > 4 ? 0.21 : 0
-    let [hung, laid] = [0, 0]
+    const tools: Parameters<typeof setOut>[0] = []
     for (const { id, equipment } of here) {
       const machine = bay.fixed[equipment!]
       // A lab can bring a second one of something that is fixed here. It is set out like a tool.
@@ -394,20 +465,11 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
         continue
       }
       const object = buildTool(equipment)
-      const pose = poseOf(equipment)
-      if (pose === 'flat' && bay.board && hung < 8) {
-        const [dx, dy] = spread(hung++, 4, 0.32, -0.42)
-        object.position.set(bay.board[0] + dx, bay.board[1] + top + dy, bay.board[2] + 0.04)
-      } else {
-        const { at, width } = bay.bench ?? { at: [0, SIZE.seatHeight + 0.03, -1.65] as Vec3, width: 2.4 }
-        const columns = Math.max(2, Math.floor(width / 0.42))
-        const [dx, dz] = spread(laid++, columns, width / columns, -0.3)
-        object.position.set(at[0] + dx, at[1] + (pose === 'flat' ? 0.025 : 0.001), at[2] + 0.18 + dz)
-        if (pose === 'flat') object.rotation.x = -PI / 2
-      }
+      tools.push({ object, flat: poseOf(equipment) === 'flat' })
       objects[id] = object
-      group.add(object)
     }
+    setOut(tools, bay)
+    for (const { object } of tools) group.add(object)
     views[station] = { eye: new Vector3(x + 0.1, 1.7, 2.1), target: new Vector3(x, 1.2, -1.9) }
     lamps[station] = bay.lamp
   }

@@ -320,8 +320,11 @@ export const hasModel = (equipment: string): equipment is EquipmentId => Object.
 const modelOf = (equipment = ''): Model => (hasModel(equipment) && MODELS[equipment]) || PLAIN
 
 export const poseOf = (equipment: string | undefined) => modelOf(equipment).pose
-export const buildTool = (equipment: string | undefined): Group =>
-  modelOf(equipment).draw(new Kit()).build()
+export function buildTool(equipment = ''): Group {
+  const object = modelOf(equipment).draw(new Kit()).build()
+  object.name = hasModel(equipment) ? equipment : 'plain-box'
+  return object
+}
 
 /** First aid is green with a white cross, which is the one use of that green. */
 export function firstAidKit(): Group {

@@ -75,7 +75,7 @@ export const WORKSHOP_EQUIPMENT = {
   'fume-hood': {
     name: 'fume extractor',
     about:
-      'A wide steel funnel over the table that pulls smoke away from your face. Keep your head out of the smoke as well.',
+      'A wide steel funnel beside the table that pulls smoke away from your face. Keep your head out of the smoke as well.',
     controls: [{ type: 'switch', property: 'on', on: false }],
   },
   'welding-gun': {
@@ -91,8 +91,8 @@ export const WORKSHOP_EQUIPMENT = {
     about: 'Two flat gray plates set edge to edge, ready for a butt joint.',
     movable: true,
     accepts: [
-      { with: 'wire-brush', action: 'use', label: 'Brush the steel plates clean' },
-      { with: 'welding-gun', action: 'use', label: 'Weld along the joint' },
+      { with: 'wire-brush', action: 'use', label: 'Brush the {thing} clean' },
+      { with: 'welding-gun', action: 'use', label: 'Weld the {thing} along the joint' },
       { with: 'tape-measure', action: 'measure' },
     ],
   },
@@ -100,6 +100,7 @@ export const WORKSHOP_EQUIPMENT = {
     name: 'wire brush',
     about: 'Stiff steel bristles that take off rust and scale. Clean metal makes a stronger weld.',
     movable: true,
+    needs: { gear: ['safety-glasses'], why: 'Bristles and rust can fly into your eyes.' },
   },
 
   // Electrical
@@ -114,8 +115,12 @@ export const WORKSHOP_EQUIPMENT = {
     about: 'A piece of wall with a box for a switch, a box for an outlet and a lamp holder.',
     holds: { action: 'connect', only: ['electrical-cable', 'light-switch', 'outlet'], capacity: 3 },
     accepts: [
-      { with: 'screwdriver', action: 'use', label: 'Tighten the terminals with the screwdriver' },
-      { with: 'multimeter', action: 'measure', label: 'Measure the voltage with the multimeter' },
+      { with: 'screwdriver', action: 'use', label: 'Tighten the terminals of the {thing} with the {tool}' },
+      {
+        with: 'multimeter',
+        action: 'measure',
+        label: 'Measure the voltage on the {thing} with the {tool}',
+      },
     ],
     isolatedBy: { source: 'breaker', why: 'Live wires can kill, even at home voltage.' },
   },
@@ -123,7 +128,7 @@ export const WORKSHOP_EQUIPMENT = {
     name: 'cable',
     about: 'A black hot wire, a white neutral wire and a bare copper ground wire in one jacket.',
     movable: true,
-    accepts: [{ with: 'wire-strippers', action: 'use', label: 'Strip the ends of the cable' }],
+    accepts: [{ with: 'wire-strippers', action: 'use', label: 'Strip the ends of the {thing}' }],
   },
   'light-switch': {
     name: 'light switch',
@@ -197,10 +202,10 @@ export const WORKSHOP_EQUIPMENT = {
     movable: true,
     accepts: [
       { with: 'tape-measure', action: 'measure' },
-      { with: 'combination-square', action: 'measure', label: 'Check the pine board for square' },
-      { with: 'pencil', action: 'mark', label: 'Mark a cut line on the pine board' },
-      { with: 'hand-saw', action: 'use', label: 'Saw the pine board along the line' },
-      { with: 'hammer', action: 'use', label: 'Drive a nail into the pine board' },
+      { with: 'combination-square', action: 'measure', label: 'Check the {thing} for square' },
+      { with: 'pencil', action: 'mark', label: 'Mark a cut line on the {thing}' },
+      { with: 'hand-saw', action: 'use', label: 'Saw the {thing} along the line' },
+      { with: 'hammer', action: 'use', label: 'Drive a nail into the {thing}' },
     ],
   },
   vise: {
@@ -226,9 +231,13 @@ export const WORKSHOP_EQUIPMENT = {
     about:
       'A black tire on a steel wheel with five brass lug nuts. They are tightened in a star pattern, so the wheel sits flat.',
     accepts: [
-      { with: 'lug-wrench', action: 'use', label: 'Loosen the lug nuts with the lug wrench' },
-      { with: 'torque-wrench', action: 'use', label: 'Tighten the lug nuts with the torque wrench' },
-      { with: 'tire-gauge', action: 'measure', label: 'Measure the tire pressure' },
+      { with: 'lug-wrench', action: 'use', label: 'Loosen the nuts of the {thing} with the {tool}' },
+      { with: 'torque-wrench', action: 'use', label: 'Tighten the nuts of the {thing} with the {tool}' },
+      {
+        with: 'tire-gauge',
+        action: 'measure',
+        label: 'Measure the pressure of the {thing} with the {tool}',
+      },
     ],
   },
   car: {

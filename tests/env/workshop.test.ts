@@ -1,9 +1,10 @@
-import { readFileSync } from 'node:fs'
+import { globSync, readFileSync } from 'node:fs'
+import { Box3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import type { Equipment } from '../../src/env/equipment/outfit'
 import type { World } from '../../src/env/interaction/world'
 import { createWorld, WORKSHOP_EQUIPMENT } from '../../src/env/rooms/workshop.world'
-import { hasModel } from '../../src/env/rooms/workshop-tools'
+import { create } from '../../src/env/rooms/workshop'
 
 const go = (world: World, station: string) =>
   world.station === station ? null : world.perform(`travel:${station}`)
@@ -54,11 +55,87 @@ describe('the workshop', () => {
     })
   })
 
+  it('uses the names of a lab in every action', () => {
+    const world = createWorld({
+      bay: 'woodworking-bench',
+      materials: [
+        { id: 'oak', name: 'Oak board', equipment: 'pine-board' },
+        { id: 'pine', name: 'Pine board', equipment: 'pine-board' },
+        { id: 'marker', name: 'Red pencil', equipment: 'pencil' },
+      ],
+    })
+    world.perform('pick-up:marker')
+    const labels = ['oak', 'pine'].map((id) => world.actionsFor(id)[0].label)
+    expect(labels).toEqual(['Mark a cut line on the oak board', 'Mark a cut line on the pine board'])
+    expect(
+      createWorld({})
+        .things.flatMap(({ accepts = [] }) => accepts.map(({ label }) => label))
+        .join(),
+    ).not.toContain('{')
+  })
+
   it('keeps a lab id that is also the name of something fixed in the shop', () => {
-    const materials = [{ id: 'vise', name: 'Small vise', equipment: 'clamp' }]
+    const materials = [material('vise', 'clamp'), material('room-vise', 'clamp')]
     const world = createWorld({ bay: 'woodworking-bench', materials })
     expect(world.thing('vise').equipment).toBe('clamp')
-    expect(world.thing('room-vise').equipment).toBe('vise')
+    expect(world.thing('room-room-vise').equipment).toBe('vise')
+  })
+})
+
+/** The boxes around everything in the shop, as it is set out at the start. */
+async function boxes(world: World) {
+  const { interaction } = await create({} as Parameters<typeof create>[0], {}, world)
+  return Object.entries(interaction.objects).map(([id, object]) => {
+    object.updateWorldMatrix(true, true)
+    return { id, name: object.name, box: new Box3().setFromObject(object) }
+  })
+}
+
+function overlaps(list: Awaited<ReturnType<typeof boxes>>) {
+  return list.flatMap((one, i) =>
+    list
+      .slice(i + 1)
+      .filter((other) => one.box.clone().expandByScalar(-0.001).intersectsBox(other.box))
+      .map((other) => `${one.id} and ${other.id}`),
+  )
+}
+
+const material = (id: string, equipment: string) => ({ id, name: id, equipment })
+
+describe('setting out', () => {
+  const movable = (world: World) => (entry: { id: string }) => world.thing(entry.id).movable
+
+  it('has a model for all equipment, and keeps the usual tools apart', async () => {
+    const world = createWorld({})
+    const all = await boxes(world)
+    expect(all.map(({ id }) => id).sort()).toEqual(world.things.map(({ id }) => id).sort())
+    expect(all.filter(({ name }) => name === 'plain-box')).toEqual([])
+    expect(overlaps(all.filter(movable(world)))).toEqual([])
+  })
+
+  it.each(['gear-wall', 'welding-booth', 'electrical-bench', 'woodworking-bench', 'automotive-bay'])(
+    'keeps a large set for a lab apart and on something at the %s',
+    async (bay) => {
+      const kinds = ['pine-board', 'drain-pan', 'hand-saw', 'pencil', 'steel-plate', 'hammer', 'pine-board']
+      const world = createWorld({ bay, materials: kinds.map((kind, i) => material(`item-${i}`, kind)) })
+      const tools = (await boxes(world)).filter(movable(world))
+      expect(tools).toHaveLength(kinds.length)
+      expect(overlaps(tools)).toEqual([])
+      const [low, high] = bay === 'gear-wall' ? [0.47, 0.48] : [0.9, 0.905]
+      for (const { id, box } of tools) {
+        const lies = box.min.y > low - 0.001 && box.min.y < high
+        const hangs = box.min.y > 1.1
+        const stands = box.min.y >= 0 && box.min.y < 0.01 && box.min.z > -1.2
+        expect(lies || hangs || stands, `${id} at ${box.min.y}`).toBe(true)
+      }
+    },
+  )
+
+  it('works for the materials of every lab there is', () => {
+    for (const file of globSync('content/courses/*/labs/*.json')) {
+      const { materials } = JSON.parse(readFileSync(file, 'utf8'))
+      expect(() => createWorld({ materials }), file).not.toThrow()
+    }
   })
 })
 
@@ -103,11 +180,21 @@ describe('safety gear', () => {
     const world = createWorld({ bay: 'woodworking-bench' })
     wear(world, 'safety-glasses', 'ear-defenders')
     world.perform('switch.on:band-saw')
-    world.setHidden('safety-glasses', true)
+    world.setHidden('safety-glasses', true) // takes them off
     expect(world.perform('switch.on:band-saw')).toMatchObject({
       done: true,
       deed: { action: 'switch-off' },
     })
+  })
+
+  it('is still needed when a lab hides it, and a hidden machine never keeps it on', () => {
+    const world = createWorld({ bay: 'woodworking-bench' })
+    wear(world, 'safety-glasses', 'ear-defenders')
+    world.perform('switch.on:band-saw')
+    world.setHidden('band-saw', true)
+    expect(world.perform('take-off:ear-defenders').done).toBe(true)
+    world.setHidden('safety-glasses', true)
+    expect(world.perform('pick-up:hammer').done).toBe(false)
   })
 
   it('allows work on wires only with the breaker off, and measuring at any time', () => {
@@ -117,8 +204,12 @@ describe('safety gear', () => {
     expect(world.perform('receive:practice-board').message).toMatch(/^Switch off the breaker first/)
     world.perform('switch.on:breaker')
     expect(world.perform('receive:practice-board').done).toBe(true)
+    world.perform('pick-up:electrical-cable')
+    world.perform('receive:practice-board')
     world.perform('switch.on:breaker')
     expect(world.perform('disconnect:outlet').done).toBe(false)
+    world.perform('pick-up:wire-strippers')
+    expect(world.perform('use:electrical-cable').message).toMatch(/^Switch off the breaker first/)
     world.perform('pick-up:multimeter')
     expect(world.perform('measure:practice-board').done).toBe(true)
   })
@@ -142,11 +233,6 @@ describe('the equipment list', () => {
       expect(known, id).toEqual(expect.arrayContaining(named))
     }
     expect(world.things.map(({ equipment }) => equipment).sort()).toEqual(known.sort())
-  })
-
-  it('has a model for everything a learner can hold, so nothing shows as a plain box', () => {
-    for (const { id, movable, wearable } of world.things)
-      if (movable || wearable) expect(hasModel(id), id).toBe(true)
   })
 
   it('is in the guide for course authors', () => {
