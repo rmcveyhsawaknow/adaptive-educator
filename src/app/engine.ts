@@ -10,6 +10,7 @@ import type { ContentIndex } from '../schema/content-index.ts'
 import type { Item } from '../schema/content.ts'
 import { guessChance } from './assessment/score.ts'
 import type { Content } from './content.ts'
+import { PLACEMENT_MINUTES, placementId } from './placement.ts'
 import type { AppContext } from './screen.ts'
 
 async function loadGraph(content: Content): Promise<SkillGraph> {
@@ -18,8 +19,8 @@ async function loadGraph(content: Content): Promise<SkillGraph> {
   return new SkillGraph(files.flatMap(({ skills }) => skills))
 }
 
-/** What the engine can plan with. No subject has a placement assessment yet (docs/adaptive/plan.md). */
-export const catalogOf = ({ subjects, courses, pathways }: ContentIndex): Catalog => ({
+/** What the engine can plan with. See docs/adaptive/plan.md. */
+export const catalogOf = ({ subjects, placements, courses, pathways }: ContentIndex): Catalog => ({
   // Reading is checked first, because every other check has text to read. The rest keep their order.
   subjects: [...subjects]
     .sort((a, b) => +(b.id === 'ela') - +(a.id === 'ela'))
@@ -28,6 +29,9 @@ export const catalogOf = ({ subjects, courses, pathways }: ContentIndex): Catalo
       // Inside a sentence, but English is always written with a capital.
       name: title.startsWith('English') ? title : title.charAt(0).toLowerCase() + title.slice(1),
       ...(interests && { interests }),
+      ...(placements.some(({ subject }) => subject === id) && {
+        placement: { id: placementId(id), minutes: PLACEMENT_MINUTES },
+      }),
     })),
   courses: courses.map(({ id, subject, environment, activities, interests }) => ({
     id,
@@ -41,6 +45,7 @@ export const catalogOf = ({ subjects, courses, pathways }: ContentIndex): Catalo
 
 export interface Engine {
   graph: SkillGraph
+  catalog: Catalog
   planner: Planner
   learn: Learn
 }
@@ -48,7 +53,7 @@ export interface Engine {
 export async function openEngine(content: Content): Promise<Engine> {
   const [graph, index] = await Promise.all([loadGraph(content), content.index()])
   const catalog = catalogOf(index)
-  return { graph, planner: new Planner(graph, catalog), learn: createLearn(graph, catalog) }
+  return { graph, catalog, planner: new Planner(graph, catalog), learn: createLearn(graph, catalog) }
 }
 
 export const loadEngine = async (content: Content): Promise<Learn> => (await openEngine(content)).learn

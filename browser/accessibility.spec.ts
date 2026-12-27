@@ -1,0 +1,146 @@
+import AxeBuilder from '@axe-core/playwright'
+import type { Page } from '@playwright/test'
+import { DEV_URL, expect, test } from './helpers'
+
+// Checks every screen, and every kind of lesson step and question, against WCAG 2.2 AA. What a machine cannot
+// check is in docs/quality/accessibility.md. Add new screens here.
+
+const COURSE = '#course=sample-fractions'
+const LESSON = `${COURSE}&lesson=one-part`
+const ASSESSMENT = `${COURSE}&assessment=unit-check`
+const press = async (page: Page, name: string, times = 1) => {
+  for (let i = 0; i < times; i++) await page.getByRole('button', { name, exact: true }).click()
+}
+const question = (number: number) => async (page: Page) => {
+  await press(page, 'Start')
+  await press(page, 'Next', number - 1)
+}
+
+/** Address, and what to press there. */
+const SCREENS: Record<string, [string, ((page: Page) => Promise<void>)?]> = {
+  home: ['#home'],
+  setup: ['#onboarding'],
+  placement: ['#placement'],
+  today: ['#plan'],
+  courses: ['#course'],
+  course: [COURSE],
+  strengths: ['#strengths'],
+  'strengths for grown-ups': ['#strengths=grown-ups'],
+  'progress report': ['#strengths=report'],
+  paths: ['#pathway'],
+  settings: ['#settings'],
+  'my data': ['#settings=data'],
+  offline: ['#settings=offline'],
+  accessibility: ['#settings=accessibility'],
+  'a wrong address': ['#nowhere'],
+  lab: [`${COURSE}&lab=fraction-strips`],
+  ...Object.fromEntries(
+    Array.from({ length: 8 }, (_, i) => [
+      `lesson step ${i + 1}`,
+      [LESSON, (page: Page) => press(page, 'Next', i)],
+    ]),
+  ),
+  'assessment start': [ASSESSMENT],
+  ...Object.fromEntries(
+    Array.from({ length: 6 }, (_, i) => [`question ${i + 1}`, [ASSESSMENT, question(i + 1)]]),
+  ),
+  'questions left blank': [
+    ASSESSMENT,
+    async (page) => {
+      await question(6)(page)
+      await press(page, 'Finish')
+    },
+  ],
+  'assessment result': [
+    ASSESSMENT,
+    async (page) => {
+      await question(6)(page)
+      await press(page, 'Finish')
+      await press(page, 'Hand in anyway')
+    },
+  ],
+  'report a problem': ['#settings', (page) => press(page, 'Report a problem')],
+}
+
+/** Sets the look directly, because opening every screen again for each one takes too long. */
+const look = (page: Page, values: Record<string, string>) =>
+  page.evaluate((values) => void Object.assign(document.documentElement.dataset, values), values)
+
+for (const [name, [address, act]] of Object.entries(SCREENS))
+  test(`${name} passes WCAG 2.2 AA checks, also zoomed in`, async ({ page }, { project }) => {
+    test.skip(project.name === 'phone', 'It sets its own sizes, so one run is enough')
+    await page.emulateMedia({ reducedMotion: 'reduce' }) // colors that fade would be measured halfway
+    await page.goto(`${DEV_URL}/browser/fixtures/empty.html`)
+    await page.evaluate(async () => {
+      const path = '/src/app/storage/store.ts'
+      const { openStore } = await import(/* @vite-ignore */ path)
+      const store = await openStore()
+      const { id } = await store.createProfile({ nickname: 'Comet', avatar: 'fox', ageBand: '3-5' })
+      await store.setPreferences(id, { flatView: true })
+      store.close()
+    })
+    await page.goto(`${DEV_URL}/${address}`)
+    await expect(page.locator('h1')).not.toHaveText(/^(Opening…)?$/)
+    await act?.(page)
+    await expect(page.locator('.loading')).toHaveCount(0)
+
+    for (const theme of ['light', 'dark'])
+      for (const contrast of ['normal', 'more']) {
+        await look(page, { theme, contrast })
+        const { violations } = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+          .analyze()
+        const found = violations.flatMap(({ id, nodes }) => nodes.map(({ target }) => `${id}: ${target}`))
+        expect(found, `${theme}, ${contrast} contrast`).toEqual([])
+      }
+
+    // Zoomed to 400% (WCAG 1.4.10), with the largest text and wide spacing (1.4.12).
+    await page.setViewportSize({ width: 320, height: 256 })
+    await look(page, { band: 'k-2' })
+    await page.addStyleTag({
+      content: `* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important }
+        p { margin-block-end: 2em !important }`,
+    })
+    const wide = await page.evaluate(() =>
+      [...document.querySelectorAll('html, .scene-panel, dialog')]
+        .filter((box) => box.scrollWidth > box.clientWidth)
+        .map((box) => `${box.tagName}.${box.className} is ${box.scrollWidth - box.clientWidth}px too wide`),
+    )
+    expect(wide).toEqual([])
+  })
+
+test('the start and the settings lead to the accessibility page', async ({ page }) => {
+  for (const from of ['#home', '#settings']) {
+    await page.goto(`/${from}`)
+    await page.getByRole('link', { name: 'Accessibility' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Accessibility')
+  }
+})
+
+test('a formula has words for a name, not its code', async ({ page }) => {
+  await page.goto(`${DEV_URL}/${ASSESSMENT}`)
+  await press(page, 'Start')
+  for (const name of ['1 over 6', '6 over 1', '1 over 5'])
+    await expect(page.getByRole('radio', { name, exact: true })).toBeAttached()
+})
+
+test('high contrast mode keeps the shapes that carry meaning', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' })
+  await page.goto(`${DEV_URL}/${LESSON}`)
+  await press(page, 'Next', 5)
+  // The colors of the device, and not ours or none.
+  const system = (name: string) =>
+    page.evaluate((name) => {
+      const probe = document.body.appendChild(document.createElement('i'))
+      probe.style.cssText = `forced-color-adjust: none; background: ${name}`
+      const color = getComputedStyle(probe).backgroundColor
+      probe.remove()
+      return color
+    }, name)
+  const highlight = await system('Highlight')
+  await expect(page.locator('.fraction-bar > .shaded').first()).toHaveCSS('background-color', highlight)
+  await expect(page.getByRole('progressbar').locator('.fill')).toHaveCSS('background-color', highlight)
+  // Otherwise the browser puts a solid box behind each number, on top of the line between them.
+  await press(page, 'Next', 2)
+  await expect(page.locator('.math').first()).toHaveCSS('forced-color-adjust', 'none')
+})

@@ -117,7 +117,8 @@ export function createLessonView(options: LessonViewOptions): LessonView {
     }
   }
   const autoRead = () => {
-    if (narrate && !document.hidden) narrator.play(narrationOf(session.step), heard)
+    const narration = narrationOf(session.step)
+    if (narrate && !document.hidden && narrator.can(narration)) narrator.play(narration, heard)
   }
 
   const actions = (...buttons: Child[]) => el('div', { class: 'lesson-actions' }, ...buttons)
