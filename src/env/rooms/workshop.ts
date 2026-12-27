@@ -410,6 +410,8 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
   const slots: Record<string, Object3D[]> = {}
   const views: Record<string, { eye: Vector3; target: Vector3 }> = {}
   const lamps: Record<string, Vec3> = {}
+  const bays: Group[] = []
+  const holders: { id: string; holder: Group }[] = []
   /** Small lights on machines that are switched on. */
   const running: { id: string; light: Object3D }[] = []
 
@@ -438,7 +440,7 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
     scene.add(group)
 
     const here = world.things.filter((thing) => thing.station === station)
-    const tools: Parameters<typeof setOut>[0] = []
+    const tools: { id: string; object: Object3D; flat: boolean }[] = []
     for (const { id, equipment } of here) {
       const machine = bay.fixed[equipment!]
       // A lab can bring a second one of something that is fixed here. It is set out like a tool.
@@ -465,11 +467,20 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
         continue
       }
       const object = buildTool(equipment)
-      tools.push({ object, flat: poseOf(equipment) === 'flat' })
+      tools.push({ id, object, flat: poseOf(equipment) === 'flat' })
       objects[id] = object
     }
     setOut(tools, bay)
-    for (const { object } of tools) group.add(object)
+    // In the scene itself and not in the bay, because the learner can carry them to another one.
+    for (const { id, object } of tools) {
+      object.position.x += x
+      // Too small for their shadows to be missed, and each one would double what a tool costs to draw.
+      object.traverse((part) => (part.castShadow = false))
+      const holder = new Group().add(object)
+      scene.add(holder)
+      holders.push({ id, holder })
+    }
+    bays.push(group)
     views[station] = { eye: new Vector3(x + 0.1, 1.7, 2.1), target: new Vector3(x, 1.2, -1.9) }
     lamps[station] = bay.lamp
   }
@@ -509,11 +520,23 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
     }
   })
 
+  const camera = new PerspectiveCamera(46, 1, 0.1, 40)
+  camera.position.x = bayX(world.station)
   return {
     scene,
-    camera: new PerspectiveCamera(46, 1, 0.1, 40),
+    camera,
     update({ delta, reducedMotion }) {
       const x = bayX(world.station)
+      // The bays the learner cannot see now are left out.
+      for (const bay of bays) {
+        const near = (from: number) => Math.abs(bay.position.x - from) < BAY_WIDTH * 1.2
+        bay.visible = near(x) || near(camera.position.x)
+      }
+      // Tools are drawn one by one, so those of a bay show only when the learner is about there.
+      for (const { id, holder } of holders) {
+        const at = world.stationOf(id)
+        holder.visible = at === null || Math.abs(bayX(at) - camera.position.x) < BAY_WIDTH * 0.7
+      }
       key.position.set(keyFrom.x + x, keyFrom.y, keyFrom.z)
       key.target.position.set(x, 0, 0)
       const [lampX, lampY, lampZ] = lamps[world.station]
