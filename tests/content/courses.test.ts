@@ -44,9 +44,7 @@ function rightAnswer(item: Item): Response {
  * Readings that a course asks for and its room does not give yet. The steps are still done. When a room learns to
  * give one, this list has to be changed, and the reading is checked from then on.
  */
-const NOT_SIMULATED: Record<string, string[]> = {
-  'measure-and-build': ['angle', 'length', 'mark-at'],
-}
+const NOT_SIMULATED: Record<string, string[]> = {}
 
 /** Does one step the way a learner would, by the actions on offer. Returns why it could not be done. */
 function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pieces: string[]) {
@@ -64,6 +62,9 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
     if (session.step?.id === step.id) session.check()
     return
   }
+  // Where the pencil draws is set on the board first.
+  if (action === 'mark' && check.type === 'range')
+    world.set(target, check.property, (check.min + check.max) / 2)
   // Covering something can take many pieces of one material.
   for (const piece of pieces) {
     if (session.isDone(step.id)) return

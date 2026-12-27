@@ -14,9 +14,16 @@ import {
   type PerspectiveCamera,
   type Scene,
 } from 'three'
+import type { LabAction } from '../../schema/content'
 import type { FrameInfo } from '../core/stage'
 import { GamepadReader, listen, type Command } from './input'
 import type { Outcome, World } from './world'
+
+/** Deeds that are done up close, and deeds that leave the learner where they are. */
+const WORK = new Set<LabAction>(['inspect', 'use', 'measure', 'mark'])
+const STILL = new Set<LabAction>(['set', 'switch-on', 'switch-off'])
+/** Meters from the eye to a small thing up close. */
+const NEAREST = 0.95
 
 export interface StationView {
   /** Where the learner's eyes are, in world units (meters). */
@@ -34,6 +41,8 @@ export interface InteractionSetup {
   views: Record<string, StationView>
   /** Empty objects that mark where placed things go, one per slot. Without them, things go on top. */
   slots?: Record<string, Object3D[]>
+  /** Steps up to what the learner looks at closely or works on. For rooms where the work is small and far away. */
+  closeUps?: boolean
 }
 
 interface Pose {
@@ -121,6 +130,8 @@ export class InteractionView {
   #choice = 0
   #outlined: string | null = null
   #pointed: number
+  /** What the learner has stepped up to. */
+  #near: { id: string; pose: { eye: Vector3; yaw: number; pitch: number } } | null = null
   #baseFov: number
   #hoverAt: Vector2 | null = null
   #from: { eye: Vector3; yaw: number; pitch: number }
@@ -235,7 +246,10 @@ export class InteractionView {
       }
       case 'cancel':
         if (world.held) world.perform(`put-back:${world.held}`)
-        else world.setFocus(null)
+        else {
+          this.#stepBack()
+          world.setFocus(null)
+        }
     }
   }
 
@@ -278,7 +292,10 @@ export class InteractionView {
     // A finger covers what it touches, so the first tap highlights and shows the choices. A mouse has already
     // shown them by hovering.
     if (subject && (precise || subject === this.#world.focus)) this.#act(subject)
-    else this.#world.setFocus(subject)
+    else {
+      if (!subject) this.#stepBack()
+      this.#world.setFocus(subject)
+    }
   }
 
   #act(subject: string) {
@@ -343,13 +360,20 @@ export class InteractionView {
     if (outcome?.done) {
       const { action, target, with: tool } = outcome.deed
       if (action === 'travel') {
-        const { x, y } = this.#camera.rotation
-        this.#from = { eye: this.#camera.position.clone(), yaw: y, pitch: x }
-        this.#travel = 0
-        this.#look = { yaw: 0, pitch: 0 }
-        this.#lookGoal = { yaw: 0, pitch: 0 }
+        this.#near = null
+        this.#startMoving()
       } else if (tool) {
         this.#gesture = { tool, target, time: 0 }
+      }
+      if (this.#setup.closeUps && !STILL.has(action)) {
+        if (!WORK.has(action)) this.#stepBack()
+        else if (this.#near?.id !== target) {
+          const pose = this.#closePose(target)
+          if (pose) {
+            this.#near = { id: target, pose }
+            this.#startMoving()
+          } else this.#stepBack()
+        }
       }
     }
     if (outcome || this.#world.focus !== this.#outlined) this.#choice = 0
@@ -424,6 +448,38 @@ export class InteractionView {
 
   // --- Per frame ---
 
+  #startMoving() {
+    const { x, y } = this.#camera.rotation
+    this.#from = { eye: this.#camera.position.clone(), yaw: y, pitch: x }
+    this.#travel = 0
+    this.#look = { yaw: 0, pitch: 0 }
+    this.#lookGoal = { yaw: 0, pitch: 0 }
+  }
+
+  #stepBack() {
+    if (!this.#near) return
+    this.#near = null
+    this.#startMoving()
+  }
+
+  /** In front of a thing and a little above it. Null when the learner is that near already, or cannot see it. */
+  #closePose(subject: string) {
+    const object = this.#setup.objects[subject]
+    if (!object || !shown(object) || this.#world.stationOf(subject) !== this.#world.station) return null
+    const box = boundsOf(object)
+    const middle = box.getCenter(new Vector3())
+    const away = this.#stationPose().eye.clone().sub(middle)
+    const distance = Math.max(NEAREST, box.getSize(new Vector3()).length() * 1.3)
+    if (away.length() <= distance * 1.2) return null
+    away.setY(0).setLength(distance * 0.75)
+    away.y = distance * 0.65
+    return {
+      eye: away.clone().add(middle),
+      yaw: Math.atan2(away.x, away.z),
+      pitch: Math.atan2(-away.y, Math.hypot(away.x, away.z)),
+    }
+  }
+
   #stationPose() {
     const view = this.#setup.views[this.#world.station]
     if (!view) throw new Error(`The station "${this.#world.station}" has no view`)
@@ -440,6 +496,8 @@ export class InteractionView {
   lookToward(subject: string): void {
     const object = this.#setup.objects[subject]
     if (!object || !this.#subjects.has(object) || this.#world.stationOf(subject) === null) return // in the hand, so always in view
+    if (this.#near?.id === subject) return
+    this.#stepBack()
     const { eye, yaw, pitch } = this.#stationPose()
     const direction = boundsOf(object).getCenter(new Vector3()).sub(eye)
     const toYaw = Math.atan2(-direction.x, -direction.z)
@@ -452,7 +510,7 @@ export class InteractionView {
 
   #moveCamera(delta: number, reducedMotion: boolean) {
     const camera = this.#camera
-    const goal = this.#stationPose()
+    const goal = this.#near?.pose ?? this.#stationPose()
     this.#travel = reducedMotion ? 1 : Math.min(1, this.#travel + delta / TRAVEL_SECONDS)
     const t = MathUtils.smoothstep(this.#travel, 0, 1)
     const turn = MathUtils.euclideanModulo(goal.yaw - this.#from.yaw + Math.PI, Math.PI * 2) - Math.PI
