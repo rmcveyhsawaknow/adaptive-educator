@@ -1,0 +1,48 @@
+// What the app can offer, in the few fields the engine needs. The app builds it from the published content.
+import type { ActivityType } from './events.ts'
+import type { InterestProfile, ProfileOf } from './interests.ts'
+
+export interface CatalogActivity {
+  type: Exclude<ActivityType, 'placement'>
+  id: string
+  /** What it teaches, the main skill first. */
+  skills: readonly string[]
+  minutes: number
+}
+
+export interface CatalogCourse {
+  id: string
+  subject: string
+  /** A course that leads to a trade. One is always on offer to explore. */
+  trade: boolean
+  /** Left out when it is the same as for the subject. */
+  interests?: InterestProfile
+  /** In the order of the course. */
+  activities: readonly CatalogActivity[]
+}
+
+export interface CatalogSubject {
+  id: string
+  /** As the learner reads it inside a sentence, such as "math". */
+  name: string
+  interests?: InterestProfile
+  /** Its placement assessment, when there is one. */
+  placement?: { id: string; minutes: number }
+}
+
+export interface Catalog {
+  /** Checked for placement in this order, so reading comes first. */
+  subjects: readonly CatalogSubject[]
+  /** Published courses only. */
+  courses: readonly CatalogCourse[]
+}
+
+/** Finds the interest profile of a course or subject. */
+export function profilesOf({ subjects, courses }: Catalog): ProfileOf {
+  const bySubject = new Map(subjects.map(({ id, interests }) => [id, interests]))
+  const byCourse = new Map(
+    courses.map(({ id, subject, interests }) => [id, interests ?? bySubject.get(subject)]),
+  )
+  return (among, id) =>
+    among === 'course' ? byCourse.get(id) : among === 'subject' ? bySubject.get(id) : undefined
+}
