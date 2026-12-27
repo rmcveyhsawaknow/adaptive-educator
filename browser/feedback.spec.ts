@@ -27,6 +27,7 @@ test('every screen can report a problem, with the place filled in', async ({ pag
     await page.goto('about:blank')
     await page.goto(`${DEV_URL}/${hash}`)
     await expect(page.locator('.screen h1')).toBeAttached()
+    await expect(page.locator('.screen h1')).not.toHaveText('Opening…')
     await open(page)
     expect(await place(page), hash).toBe(expected)
   }
