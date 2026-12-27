@@ -163,10 +163,28 @@ test('pausing before any scene has loaded holds for the first one', async ({ pag
   await page.evaluate(async () => {
     window.flat.view.pause()
     await window.flat.view.setFlat(false)
-    window.flat.frames.count = 0 // the still picture of the new place
+    // The still picture of the new place, and one more when the canvas gets its size back a frame later.
+    for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame)
+    window.flat.frames.count = 0
     for (let i = 0; i < 10; i++) await new Promise(requestAnimationFrame)
   })
   expect(await page.evaluate(() => window.flat.frames.count)).toBe(0)
+})
+
+test('a paused scene that loads before the next layout is drawn once', async ({ page }) => {
+  await open(page) // the scene is downloaded, so it comes back at once
+  const pictures = await page.evaluate(async () => {
+    const { view, frames } = window.flat
+    view.pause()
+    await view.setFlat(true)
+    await new Promise(requestAnimationFrame)
+    await new Promise(requestAnimationFrame)
+    frames.count = 0
+    await view.setFlat(false)
+    for (let i = 0; i < 10; i++) await new Promise(requestAnimationFrame)
+    return frames.count
+  })
+  expect(pictures).toBe(1)
 })
 
 test('pressing a card in the drawing goes to its actions', async ({ page }) => {
