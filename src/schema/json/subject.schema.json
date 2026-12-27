@@ -1,0 +1,17 @@
+{
+  "title": "Adaptive Educator subject",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "Path to the JSON Schema, for editor help",
+      "allOf": [{ "$ref": "#/definitions/__schema0" }]
+    },
+    "id": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "title": { "type": "string", "maxLength": 160, "pattern": "^[^\\r\\n]*$" },
+    "summary": { "type": "string", "maxLength": 6000 }
+  },
+  "required": ["id", "title", "summary"],
+  "additionalProperties": false,
+  "definitions": { "__schema0": { "type": "string" } }
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "fraction-strips",
+  "title": "Build a whole from strips",
+  "summary": "Use paper strips to see how many equal parts make one whole.",
+  "skills": ["math.fractions.unit-fractions"],
+  "minutes": 7,
+  "place": {
+    "bay": "desk"
+  },
+  "goal": "Cover the whole strip with fourths.",
+  "materials": [
+    {
+      "id": "whole",
+      "name": "Whole strip",
+      "equipment": "fraction-strip"
+    },
+    {
+      "id": "fourths",
+      "name": "One-fourth strips",
+      "equipment": "fraction-strip",
+      "quantity": 4
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "Look at the strips",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "inspect-whole",
+          "instruction": "Look at the whole strip.",
+          "action": "inspect",
+          "target": "whole",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "inspect-fourth",
+          "instruction": "Look at a one-fourth strip.",
+          "action": "inspect",
+          "target": "fourths",
+          "check": {
+            "type": "done"
+          }
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Build the whole",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cover-whole",
+          "instruction": "Place one-fourth strips along the whole strip until it is covered.",
+          "action": "place",
+          "target": "fourths",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 4
+          },
+          "hint": "Line the strips up end to end with no gaps.",
+          "feedback": "The strips should reach both ends of the whole with no gap and no overlap.",
+          "to": "whole"
+        },
+        {
+          "id": "measure-one",
+          "instruction": "Measure how much of the whole one strip covers.",
+          "action": "measure",
+          "target": "fourths",
+          "with": "whole",
+          "check": {
+            "type": "range",
+            "property": "share-of-whole",
+            "min": 0.24,
+            "max": 0.26
+          }
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "independent"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.7,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0.1
+    },
+    "targetMinutes": 7,
+    "passScore": 0.7
+  },
+  "sources": ["cde-3-nf-1"]
+}

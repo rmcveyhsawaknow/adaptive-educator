@@ -1,0 +1,344 @@
+import { spawnSync } from 'node:child_process'
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, relative, sep } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import type { CourseKind } from '../../src/engine/environment'
+import { itemSchema, lessonStepSchema, type Course } from '../../src/schema/content'
+import { contentJsonSchemas } from '../../src/schema/json-schema'
+import { validateContent } from '../../src/schema/validate'
+
+const root = 'courses/sample-fractions'
+const courseFile = `${root}/course.json`
+const lessonFile = `${root}/lessons/one-part.json`
+const labFile = `${root}/labs/fraction-strips.json`
+const assessmentFile = `${root}/assessments/unit-check.json`
+
+/** The sample course alone, so other content cannot change these results. */
+function sample(): Map<string, string> {
+  const files = new Map([['subjects/math.json', readFileSync('content/subjects/math.json', 'utf8')]])
+  for (const entry of readdirSync(`content/${root}`, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile()) continue
+    const path = join(entry.parentPath, entry.name)
+    files.set(relative('content', path).split(sep).join('/'), readFileSync(path, 'utf8'))
+  }
+  return files
+}
+
+// Test edits reach into arbitrary JSON, so the document is untyped here.
+type Edit = (document: any) => void
+
+function problemsAfter(edits: Record<string, Edit>): string[] {
+  const files = sample()
+  for (const [file, edit] of Object.entries(edits)) {
+    const document = JSON.parse(files.get(file)!)
+    edit(document)
+    files.set(file, JSON.stringify(document))
+  }
+  return problems(files)
+}
+
+const problems = (files: Map<string, string>) =>
+  validateContent(files).problems.map(({ file, path, message }) => `${file} ${path}: ${message}`)
+
+describe('the sample course', () => {
+  it('validates and loads', () => {
+    const { library, problems } = validateContent(sample())
+    expect(problems).toEqual([])
+    expect(library.courses.get('sample-fractions')?.lessons.get('one-part')?.steps).toHaveLength(8)
+  })
+
+  it('shows every step type and every item type', () => {
+    const { lessons, assessments } = validateContent(sample()).library.courses.get('sample-fractions')!
+    const types = (schema: { options: readonly { shape: { type: { value: string } } }[] }) =>
+      schema.options.map((option) => option.shape.type.value).sort()
+    expect(
+      lessons
+        .get('one-part')!
+        .steps.map((step) => step.type)
+        .sort(),
+    ).toEqual(types(lessonStepSchema))
+    expect(
+      assessments
+        .get('unit-check')!
+        .items.map((item) => item.type)
+        .sort(),
+    ).toEqual(types(itemSchema))
+  })
+})
+
+describe('single file rules', () => {
+  const cases: [string, string, Edit, string][] = [
+    ['a missing field', courseFile, (c) => delete c.gradeBand, 'gradeBand: This field is required'],
+    ['a misspelled field', courseFile, (c) => (c.titel = 'x'), 'titel'],
+    ['no standards', courseFile, (c) => (c.standards = []), 'standards'],
+    ['no sources', courseFile, (c) => (c.sources = []), 'sources'],
+    [
+      'an adapted source without a license',
+      courseFile,
+      (c) => (c.sources[0].use = 'adapted'),
+      'its license',
+    ],
+    ['an insecure link', courseFile, (c) => (c.sources[0].url = 'http://example.org'), 'https://'],
+    ['a blank title', lessonFile, (l) => (l.title = ' '), 'blank'],
+    ['HTML in text', lessonFile, (l) => (l.steps[0].body = 'Hi <img src=x>'), 'HTML is not allowed'],
+    [
+      'a link in text',
+      lessonFile,
+      (l) => (l.steps[0].body = '[go](https://x.org)'),
+      'Links and inline images',
+    ],
+    ['an unknown step type', lessonFile, (l) => (l.steps[0].type = 'video'), 'steps[0].type: Unknown'],
+    ['a repeated step id', lessonFile, (l) => (l.steps[1].id = 'hook'), 'same id'],
+    ['a remote image', lessonFile, (l) => (l.steps[1].image.src = 'https://x.org/a.png'), 'media/'],
+    [
+      'a path that leaves the folder',
+      lessonFile,
+      (l) => (l.steps[1].image.src = 'media/../a.png'),
+      'media/',
+    ],
+    [
+      'an answer that is not an option',
+      assessmentFile,
+      (a) => (a.items[0].answer = 'z'),
+      'items[0].answer',
+    ],
+    ['a zero denominator', assessmentFile, (a) => (a.items[2].answer = '1/0'), 'items[2].answer'],
+    ['an ambiguous match', assessmentFile, (a) => (a.items[4].pairs[1].right = 'One half'), 'ambiguous'],
+    ['a region off the image', assessmentFile, (a) => (a.items[5].regions[3].x = 0.9), 'past the edge'],
+    ['rubric weights that miss 1', labFile, (l) => (l.rubric.weights.time = 0.5), 'add up to 1'],
+    ['a reversed range', labFile, (l) => (l.stages[1].steps[1].check.max = 0), 'max is below min'],
+  ]
+  it.each(cases)('refuses %s', (_, file, edit, expected) => {
+    const found = problemsAfter({ [file]: edit })
+    expect(found).toHaveLength(1)
+    expect(found[0]).toContain(file)
+    expect(found[0]).toContain(expected)
+  })
+
+  const body = (text: string) => problemsAfter({ [lessonFile]: (l) => (l.steps[0].body = text) })
+
+  it.each(['3 < 4 and $a<b$', '$f[2](x)$', 'It costs \\$5 [about]', 'Pick a note [quiet] first'])(
+    'allows %s in text',
+    (text) => expect(body(text)).toEqual([]),
+  )
+
+  it.each(['![x][y]', '[y]: //evil.example/x.png', 'www.evil.example', '\\$5 <b>x</b> \\$6', 'a <!-- b'])(
+    'refuses %s in text',
+    (text) => expect(body(text)).toHaveLength(1),
+  )
+
+  it('refuses HTML in a title', () => {
+    expect(problemsAfter({ [lessonFile]: (l) => (l.title = '<img src=x>') })).toHaveLength(1)
+  })
+
+  it('leaves widget settings alone', () => {
+    expect(problemsAfter({ [lessonFile]: (l) => (l.steps[5].settings = { src: 'desk' }) })).toEqual([])
+  })
+})
+
+describe('rules across files', () => {
+  const activities = (c: Course) => c.units[0].activities
+  const cases: [string, Record<string, Edit>, string][] = [
+    [
+      'an unknown subject',
+      { [courseFile]: (c) => (c.subject = 'maths') },
+      'There is no subjects/maths.json',
+    ],
+    [
+      'a missing lesson',
+      { [courseFile]: (c) => activities(c).push({ type: 'lesson', id: 'gone' }) },
+      `There is no ${root}/lessons/gone.json`,
+    ],
+    [
+      'an activity used twice',
+      { [courseFile]: (c) => activities(c).push(activities(c)[0]) },
+      'already used in this course',
+    ],
+    [
+      'an id that differs from the file name',
+      { [lessonFile]: (l) => (l.id = 'other') },
+      'must match the file or folder name "one-part"',
+    ],
+    ['a wrong time total', { [courseFile]: (c) => (c.minutes = 99) }, 'add up to 25 minutes'],
+    [
+      'a skill that nothing teaches',
+      {
+        [courseFile]: (c) => c.skills.push('math.fractions.compare'),
+        [assessmentFile]: (a) => a.items[0].skills.push('math.fractions.compare'),
+      },
+      'No lesson or lab teaches "math.fractions.compare"',
+    ],
+    [
+      'a skill that nothing assesses',
+      {
+        [courseFile]: (c) => c.skills.push('math.fractions.compare'),
+        [lessonFile]: (l) => l.skills.push('math.fractions.compare'),
+      },
+      'No assessment item covers "math.fractions.compare"',
+    ],
+    [
+      'an item skill missing from the course',
+      { [assessmentFile]: (a) => a.items[0].skills.push('math.decimals') },
+      'items[0].skills[1]',
+    ],
+    ['an unknown source', { [lessonFile]: (l) => (l.steps[2].sources = ['nope']) }, 'steps[2].sources[0]'],
+    [
+      'an uncredited image source',
+      { [lessonFile]: (l) => (l.steps[1].image.source = 'nope') },
+      'steps[1].image.source',
+    ],
+    [
+      'a missing media file',
+      { [lessonFile]: (l) => (l.steps[3].audio = { src: 'media/say.mp3' }) },
+      `There is no ${root}/media/say.mp3`,
+    ],
+    [
+      'an unknown lab material',
+      { [labFile]: (l) => (l.stages[0].steps[0].target = 'saw') },
+      '"saw" is not listed in materials',
+    ],
+    [
+      'an unknown material in an assessment task',
+      { [assessmentFile]: (a) => (a.items[6].stages[0].steps[0].to = 'saw') },
+      'items[6].stages[0].steps[0].to',
+    ],
+    [
+      'a hazard about an unknown step',
+      {
+        [labFile]: (l) =>
+          l.hazards.push({
+            id: 'cut',
+            name: 'Paper cut',
+            severity: 'caution',
+            teaching: 'Hold the flat side.',
+            rule: { type: 'require-before', step: 'gloves', before: 'cover-whole' },
+          }),
+      },
+      'There is no step "gloves"',
+    ],
+    ...(
+      [
+        ['a forbidden action', { type: 'forbid', action: 'place', target: 'fourths' }],
+        ['a value over the limit', { type: 'limit', target: 'fourths', property: 'placed', max: 2 }],
+        ['the reverse order', { type: 'require-before', step: 'measure-one', before: 'cover-whole' }],
+        ['a later stage first', { type: 'require-before', step: 'cover-whole', before: 'inspect-whole' }],
+      ] as const
+    ).map(([name, rule]): [string, Record<string, Edit>, string] => [
+      `a lab whose steps need ${name}`,
+      {
+        [labFile]: (l) =>
+          l.hazards.push({ id: 'h', name: 'Hazard', severity: 'danger', teaching: 'Stop.', rule }),
+      },
+      'hazards[0].rule: ',
+    ]),
+    [
+      'an item id used twice in a course',
+      { [assessmentFile]: (a) => (a.items[0].id = 'one-of-eight') },
+      'items[0].id: Item "one-of-eight" is already used',
+    ],
+    [
+      'reused media credited to a source without a license',
+      { [lessonFile]: (l) => (l.steps[1].image.source = 'cde-3-nf-1') },
+      'marked "adapted"',
+    ],
+    ['an unknown source in a lab', { [labFile]: (l) => (l.sources = ['nope']) }, 'sources[0]'],
+    [
+      'a trade lab without hazards',
+      { [courseFile]: (c) => (c.environment.kind = 'trade' satisfies CourseKind) },
+      'must teach at least one hazard',
+    ],
+    [
+      'an adaptive assessment with too few items',
+      {
+        [assessmentFile]: (a) =>
+          (a.delivery = { mode: 'adaptive', minItems: 3, maxItems: 20, standardError: 0.4 }),
+      },
+      'There are only 7 items',
+    ],
+  ]
+  it.each(cases)('refuses %s', (_, edits, expected) => {
+    const found = problemsAfter(edits)
+    expect(found).toHaveLength(1)
+    expect(found[0]).toContain(expected)
+  })
+
+  it.each([
+    ['lab', labFile, 7],
+    ['assessment', assessmentFile, 10],
+  ])('refuses a course with no %s', (type, file, minutes) => {
+    const files = sample()
+    files.delete(file)
+    const course: Course = JSON.parse(files.get(courseFile)!)
+    course.units[0].activities = course.units[0].activities.filter((activity) => activity.type !== type)
+    course.minutes -= minutes
+    files.set(courseFile, JSON.stringify(course))
+    expect(problems(files)).toContain(`${courseFile} units: Every course needs at least one ${type}`)
+  })
+
+  it('refuses unused, misplaced and orphaned files', () => {
+    const files = sample()
+    files.set(`${root}/lessons/spare.json`, files.get(lessonFile)!.replace('"one-part"', '"spare"'))
+    files.set('notes.txt', '')
+    files.set('courses/empty/media/a.png', '')
+    const found = problems(files)
+    expect(found).toContain(`${root}/lessons/spare.json : No unit in course.json uses this file`)
+    expect(found.some((line) => line.startsWith('notes.txt : Unexpected file.'))).toBe(true)
+    expect(found).toContain('courses/empty/course.json : This course folder has no course.json')
+  })
+
+  it('leaves the standards lists to their own check', () => {
+    expect(problems(sample().set('standards/ccss-math.json', '{}'))).toEqual([])
+  })
+
+  it('reports only the parse error when a file is not JSON', () => {
+    const files = sample()
+    files.set(lessonFile, '{ "id": ')
+    const found = problems(files)
+    expect(found).toHaveLength(1)
+    expect(found[0]).toContain('Not valid JSON')
+  })
+
+  it('checks item banks', () => {
+    const files = sample()
+    const { items } = JSON.parse(files.get(assessmentFile)!)
+    const bank = { id: 'math-3-5', title: 'Math', subject: 'math', gradeBand: '3-5', items }
+    files.set('banks/math-3-5.json', JSON.stringify(bank))
+    files.set('banks/media/four-parts.svg', '')
+    expect(problems(files)).toEqual([])
+    files.delete('banks/media/four-parts.svg')
+    expect(problems(files)).toEqual([
+      'banks/math-3-5.json items[5].image.src: There is no banks/media/four-parts.svg',
+    ])
+  })
+})
+
+describe('npm run content:check', () => {
+  const run = (folder: string) =>
+    spawnSync(process.execPath, ['scripts/content-check.ts', folder], {
+      encoding: 'utf8',
+      env: { ...process.env, GITHUB_ACTIONS: '' },
+    })
+
+  it('fails with the file, the place and the reason', () => {
+    const folder = mkdtempSync(join(tmpdir(), 'content-'))
+    try {
+      cpSync('content/subjects', join(folder, 'subjects'), { recursive: true })
+      expect(run(folder).status).toBe(0)
+      writeFileSync(join(folder, 'subjects/math.json'), '{ "id": "math", "title": "Math" }')
+      const { status, stderr } = run(folder)
+      expect(status).toBe(1)
+      expect(stderr).toContain('subjects/math.json\n  summary: ')
+      expect(stderr).toContain('1 problem.')
+    } finally {
+      rmSync(folder, { recursive: true })
+    }
+  })
+})
+
+describe('JSON Schema files', () => {
+  it.each(Object.entries(contentJsonSchemas()))('%s is up to date', (name, schema) => {
+    const file = readFileSync(`src/schema/json/${name}.schema.json`, 'utf8')
+    expect(JSON.parse(file), 'Run npm run content:schema').toEqual(JSON.parse(JSON.stringify(schema)))
+  })
+})
