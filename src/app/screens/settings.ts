@@ -21,8 +21,16 @@ export const settings: ShowScreen = async (context, route) => {
     return (await import('./my-data.ts')).myData(context, route)
   if (route.name === 'settings' && route.id === 'offline')
     return (await import('./saved-courses.ts')).savedCourses(context, route)
+  if (route.name === 'settings' && route.id === 'accessibility')
+    return (await import('./accessibility.ts')).accessibility(context, route)
   const { learner, store, reloadLearner } = context
-  const privacy = el('p', {}, el('a', { href: './privacy.html' }, 'Privacy'))
+  const about = el(
+    'p',
+    {},
+    el('a', { href: './privacy.html' }, 'Privacy'),
+    ' · ',
+    el('a', { href: hrefTo({ name: 'settings', id: 'accessibility' }) }, 'Accessibility'),
+  )
   const offline =
     !isPortable &&
     el('a', { class: 'button plain', href: hrefTo({ name: 'settings', id: 'offline' }) }, 'Use it offline')
@@ -34,7 +42,7 @@ export const settings: ShowScreen = async (context, route) => {
         el('p', {}, 'Settings belong to a learner. Set one up first.'),
         el('a', { class: 'button main', href: '#onboarding' }, 'Start'),
         offline,
-        privacy,
+        about,
       ],
       back,
     }
@@ -131,7 +139,7 @@ export const settings: ShowScreen = async (context, route) => {
       el('a', { class: 'button plain', href: hrefTo({ name: 'settings', id: 'data' }) }, 'My data'),
       offline,
       el('a', { class: 'button quiet', href: hrefTo({ name: 'home' }) }, 'Switch learner'),
-      privacy,
+      about,
       status,
     ],
     back,
