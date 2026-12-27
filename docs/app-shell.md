@@ -37,6 +37,7 @@ export const plan: ShowScreen = async ({ store, learner, go }) => ({
 - Every screen must open without a learner, because a link can be pasted on a new device.
 - Throw a `NotFoundError` when the address names something that does not exist. Any other error shows a screen with a way to try again.
 - The shell draws `title` as the page heading and moves the focus there, so start your own headings at level 2.
+- Give `step` when the screen has steps or questions, so a [problem report](quality/triage.md) names the right one. It returns an id from the content, and nothing about the learner.
 - `destroy` runs when the learner leaves, also when the page closes. Record unfinished work there.
 - After a change to the profile or preferences, call `reloadLearner()`. It applies the look.
 - To switch learners, or after creating one, call `useLearner(id)`. Each tab keeps its own learner, so two children with two tabs never mix their answers.

@@ -2,6 +2,7 @@
 // the address, and catches what goes wrong.
 import { applyLook, button, el, icon, iconButton, loading, mainNav, note, toast, type NavItem } from '../ui'
 import { Content, NotFoundError } from './content.ts'
+import { describePlace, openFeedback } from './feedback.ts'
 import { hrefTo, parseRoute, type Route } from './router.ts'
 import { SceneHost } from './scene-host.ts'
 import type { AppContext, Screen, ShowScreen, TabId } from './screen.ts'
@@ -45,11 +46,15 @@ function readTabLearner(): string | undefined {
 export async function startApp(root: HTMLElement): Promise<void> {
   const heading = el('h1', { tabindex: -1 })
   const back = iconButton('back', 'Back')
+  let shown: Screen | undefined
   const header = el(
     'header',
     { class: 'app-header' },
     back,
     el('a', { class: 'app-name', href: '#home' }, NAME),
+    iconButton('help', 'Report a problem', () =>
+      openFeedback(describePlace(parseRoute(location.hash), shown?.step?.())),
+    ),
     el(
       'a',
       { class: 'icon-button', href: '#settings', 'aria-label': 'Settings', title: 'Settings' },
@@ -100,7 +105,6 @@ export async function startApp(root: HTMLElement): Promise<void> {
   checkConnection()
 
   let context: AppContext
-  let shown: Screen | undefined
   /** Counts the changes of screen, so a slow one can tell that it was replaced. */
   let turn = 0
 

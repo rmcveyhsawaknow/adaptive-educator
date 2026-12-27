@@ -158,6 +158,11 @@ export class AssessmentSession {
     return this.#shown[this.#position]
   }
 
+  /** The item the learner is working on. Undefined before the start and after the end. */
+  get open(): Item | undefined {
+    return this.#begun && !this.#result ? this.current : undefined
+  }
+
   get answer(): Readonly<Answer> {
     return this.#answers.get(this.current.id) ?? noAnswer()
   }

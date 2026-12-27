@@ -42,6 +42,7 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
     content: [view.element],
     back,
     scene: { course, place: assessment.place },
+    step: () => session.open && `question ${session.open.id}`,
     focus: view.focus,
     destroy: view.destroy,
   }

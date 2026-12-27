@@ -245,7 +245,7 @@ Checked against the rules in [privacy.md](../privacy.md).
 | P6 No contact between users | No messages, other users or leaderboards. The classroom says its classmates are computer characters |
 | P7 No device sensors | No screen asks for one. Answers are never spoken |
 | P8 Links out are deliberate | Only the real next steps on a pathway link out, and only when pressed |
-| P9 Feedback warns first | Feedback sits in Settings under Privacy and feedback. Its warning screen belongs to the feedback issue |
+| P9 Feedback warns first | Report a problem is in the header of every screen, so the report can name the place. It opens a warning first (`src/app/feedback.ts`) |
 | P10 No persuasion tricks | No streaks, points or countdowns. Finishing the plan offers Stop here first |
 | P11 Strengths are the learner's own | Each shows its evidence. My data has Reset my strengths. On a shared device the learner list warns that anyone can open a profile |
 | P12 The privacy page stays true | No change yet, because these are drawings. The issue that builds each screen updates `privacy.html` |

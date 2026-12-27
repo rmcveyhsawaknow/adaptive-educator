@@ -43,6 +43,8 @@ export interface Screen {
   scene?: Setting
   /** The scene is only a picture here, so the keyboard skips it. */
   sceneIsDecoration?: boolean
+  /** The step or question on screen, by its id in content/. A problem report names it, so say nothing about the learner. */
+  step?(): string | undefined
   /** Replaces moving the focus to the heading after a change of screen. */
   focus?(): void
   /** Called when the learner leaves. */

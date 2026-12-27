@@ -16,7 +16,7 @@ Every feature must follow the rules below. Cite them by number in issues and pul
 | **P6** | **No contact between users.** No chat, comments, shared rooms, leaderboards or public profiles. Classmates are simulated and are described as simulated. | `npm run check:hosts` rejects peer connections, review |
 | **P7** | **No device sensors.** The app does not ask for the camera, microphone, location, contacts, Bluetooth or notifications. | Review |
 | **P8** | **Links out are deliberate and carry no learner data.** A link opens only when the learner chooses it. It may carry the course, lesson and step, and nothing about the learner. Pages send no referrer. | Host list, review |
-| **P9** | **Feedback warns first.** Feedback opens a public GitHub form. The app says it is public and asks the learner to leave out personal details, and asks children to get an adult's help. | Review |
+| **P9** | **Feedback warns first.** Feedback opens a public GitHub form. The app says it is public, shows everything the link carries, asks the learner to leave out personal details, and asks children to get an adult's help. | Review |
 | **P10** | **No persuasion tricks.** No ads, purchases, streak penalties or nudges to keep a child in the app. | Review |
 | **P11** | **Strengths are the learner's own.** Rankings and recommendations are shown only to the person using the device, are explained in plain language and can be reset. | Review |
 | **P12** | **The privacy page stays true.** A change to what is stored or linked updates `privacy.html` in the same pull request. | Review |
