@@ -45,6 +45,9 @@ const PROSE = new Set([
   'teaching',
 ])
 
+/** What is still from docs/content/templates/. A course may have a step called "replace-filter". */
+export const TEMPLATE_TEXT = /\bREPLACE\b|example\.org|"replace-(tool|object|framework)"/
+
 type Value = { key: string; text: string }
 
 function* stringsIn(value: unknown, key = ''): Generator<Value> {
@@ -93,11 +96,12 @@ export function adviseOn(id: string, content: CourseContent, library: ContentLib
   )
 
   for (const [file, part] of [['course.json', course], ...parts] as [string, unknown][]) {
-    if (/\bREPLACE\b|example\.org|"replace-/.test(JSON.stringify(part)))
-      require(file, 'Template text is left in this file')
+    if (TEMPLATE_TEXT.test(JSON.stringify(part))) require(file, 'Template text is left in this file')
     const sentences = [...stringsIn(part)].filter(isProse).flatMap(({ text }) => sentencesOf(text))
+    // Short options such as "4 inches" would make a hard question look easy.
+    const whole = sentences.filter((words) => words.length > 3)
     const grade = readingGrade(
-      sentences.map((words) => words.filter((word) => !taught.has(word.toLowerCase()))),
+      whole.map((words) => words.filter((word) => !taught.has(word.toLowerCase()))),
     )
     if (grade !== undefined && grade > band.grade + 0.5)
       suggest(
@@ -133,18 +137,30 @@ export function adviseOn(id: string, content: CourseContent, library: ContentLib
     if (!steps.some(tries)) suggest(file, 'Has nothing for the learner to try')
     else if (example >= 0 && !steps.slice(example).some(tries))
       suggest(file, 'Has nothing to try after the worked example')
-    if (!steps.some(({ sources }) => sources)) require(file, 'No step names a source')
+    if (![...stringsIn(steps)].some(({ key }) => key === 'sources' || key === 'source'))
+      suggest(file, 'No step names a source. Every step that states a fact needs one')
     if (!JSON.stringify(steps).includes('?')) suggest(file, 'Asks no question')
     for (const step of steps) if (step.type === 'check') adviseOnItem(file, step.item)
   }
 
-  function adviseOnLab(file: string, { hazards, rubric, sources, stages }: Lab) {
-    for (const { id, sources } of hazards) if (!sources) require(file, `Hazard "${id}" names no source`)
-    if (!sources && !hazards.some(({ sources }) => sources)) suggest(file, 'Names no source')
+  function adviseOnLab(file: string, { rubric, sources, ...procedure }: Lab) {
+    adviseOnProcedure(file, procedure, sources)
+    if (!sources && !procedure.hazards.some(({ sources }) => sources)) suggest(file, 'Names no source')
     if (rubric.weights.time > 0)
       require(file, 'The rubric weight for time must be 0, so hurrying never pays')
     if (isTrade && rubric.weights.safety < TRADE_SAFETY_WEIGHT)
       require(file, `The rubric weight for safety must be at least ${TRADE_SAFETY_WEIGHT} in a trade lab`)
+  }
+
+  /** A lab, or a practical task in an assessment. `cited` backs the hazards that name no source of their own. */
+  function adviseOnProcedure(
+    file: string,
+    { hazards, stages }: Pick<Lab, 'hazards' | 'stages'>,
+    cited: readonly string[] | undefined,
+  ) {
+    for (const { id, sources } of hazards)
+      if (!sources && !cited)
+        require(file, `Hazard "${id}" names no source, and neither does what it is in`)
     for (const { id, check, feedback } of stages.flatMap(({ steps }) => steps))
       if (check.type !== 'done' && !feedback)
         suggest(file, `Step "${id}" has no feedback for a wrong result`)
@@ -161,6 +177,7 @@ export function adviseOn(id: string, content: CourseContent, library: ContentLib
       if (item.options.some(({ text }) => /\b(all|none) of (the above|these)\b/i.test(text)))
         suggest(file, `Item "${item.id}" uses "all of the above" or "none of the above"`)
     }
+    if (item.type === 'task') adviseOnProcedure(file, item, item.sources)
     const praise = [...stringsIn(item)].find(({ key, text }) => key === 'feedback' && text.includes('!'))
     if (praise) suggest(file, `Item "${item.id}" has an exclamation mark in its feedback`)
   }
@@ -187,6 +204,12 @@ export function adviseOn(id: string, content: CourseContent, library: ContentLib
     if (ofSkills.size && other.length) suggest(file, `No skill of the course meets ${other.join(', ')}`)
 
     const items = [...assessments.values()].flatMap(({ items }) => items)
+    if (
+      isTrade &&
+      ['9-12', 'adult'].includes(course.gradeBand) &&
+      !items.some(({ type }) => type === 'task')
+    )
+      suggest(file, 'A trade course for grade 9 and up assesses at least one practical task')
     for (const skill of course.skills) {
       const own = items.filter(({ skills }) => skills.includes(skill)).map(({ difficulty }) => difficulty)
       if (own.length < ITEMS_PER_SKILL)

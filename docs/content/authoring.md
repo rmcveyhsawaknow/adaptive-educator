@@ -18,11 +18,11 @@ How to write lessons, labs and assessments so that many authors sound like one g
    It fills in what the skill graph knows: subject, grade band, prerequisites, standards and difficulty. There is one lesson for each skill, a lab, and three assessment items for each skill. Add `--band adult` or `--kind trade` to choose those yourself. A history course needs `--wing` with the id of a museum wing. Most trade skills meet no school standard of their own, so there you choose the code of one that the course supports, such as a measurement standard.
 3. Read the sources before writing. Note each one in `course.json`.
 4. Write the assessment first, then the lab, then the lessons that prepare for both.
-5. Replace every text that starts with `REPLACE`, the `example.org` link, the `replace-` equipment ids, the ruler picture, and every number and answer. A test fails while a `REPLACE` text, link or id is left in a course.
+5. Replace every text that starts with `REPLACE`, the `example.org` link, the `replace-tool` and `replace-object` equipment ids, the ruler picture, and every number and answer. A test fails while a `REPLACE` text, link or id is left in a course.
 6. Check your work:
    - `npm run content:check` finds mistakes in the format. Fix all of them.
-   - `npm run content:lint -- <course-id>` compares the course with this guide: reading level, sources, standards, feedback and more. Its first list must be empty before the course is published. The second list is advice, and you may have a good reason to differ. It estimates reading level from spelling, so read the text aloud too.
-   - `npm test`
+   - `npm run content:lint -- <course-id>` compares the course with this guide: reading level, sources, standards, feedback and more. Its first list must be empty before the course is published, or the checks on the pull request fail. Drafts are never held back. The second list is advice, and you may have a good reason to differ. It estimates reading level from spelling, so read the text aloud too.
+   - `npm test` passes once all template text is replaced
 7. See it: run `npm run dev` and open `http://localhost:5173/#course=<course-id>`. Drafts are listed there. The page reloads when you save a file, so keep one lesson or assessment open while you write it: `#course=<course-id>&lesson=<id>` or `&assessment=<id>`. Take the whole course yourself, in 3D and in the flat view. Labs cannot be tried until the lab framework (#40) is merged.
 8. Keep `status` at `draft` until the course has been reviewed (see [Review](#review)).
 

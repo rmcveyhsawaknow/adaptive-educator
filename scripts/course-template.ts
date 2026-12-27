@@ -2,7 +2,7 @@
 import { bandOf } from '../src/engine/skill-graph.ts'
 import { difficultyOf } from '../src/engine/scale.ts'
 import type { CourseKind } from '../src/engine/environment.ts'
-import type { Assessment, Course, GradeBand, Item, Lab, Lesson } from '../src/schema/content.ts'
+import type { Assessment, Course, GradeBand, Item, Lab, Lesson, SkillFile } from '../src/schema/content.ts'
 import type { ContentLibrary } from '../src/schema/validate.ts'
 
 export interface NewCourse {
@@ -53,12 +53,19 @@ export function newCourse(
 
   const band = gradeBand ?? bandOf(Math.max(...known.map(({ grade }) => grade)))
   const minutes = MINUTES[band]
+  // Young learners do not type answers.
+  const choice = assessment.items.find(({ type }) => type === 'choice')!
+  const items = assessment.items.map((item) =>
+    band === 'k-2' && item.type === 'numeric'
+      ? { ...choice, id: item.id, difficulty: item.difficulty }
+      : item,
+  )
   const own = <T extends Item>(item: T, index: number, id: string): T => ({
     ...item,
     id,
     skills: [skills[index]],
     // The templates have grade 3 items. This keeps how much easier or harder each one is.
-    difficulty: round(difficultyOf(known[index].grade) + item.difficulty - difficultyOf(3)),
+    difficulty: round(levelOf(known[index]) + item.difficulty - difficultyOf(3)),
   })
   const names = skills.map((skill, i) => {
     const name = skill.split('.').at(-1)!
@@ -80,15 +87,13 @@ export function newCourse(
     ...lab,
     skills: [...skills],
     minutes,
-    difficulty: difficultyOf(Math.max(...known.map(({ grade }) => grade))),
+    difficulty: Math.max(...known.map(levelOf)),
     rubric: { ...lab.rubric, targetMinutes: minutes },
   } satisfies Lab)
   files.set('assessments/unit-check.json', {
     ...assessment,
     minutes,
-    items: names.flatMap((name, i) =>
-      assessment.items.map((item) => own(item, i, item.id.replace('check', name))),
-    ),
+    items: names.flatMap((name, i) => items.map((item) => own(item, i, item.id.replace('check', name)))),
   } satisfies Assessment)
 
   const standards = known
@@ -122,4 +127,5 @@ export function newCourse(
   return new Map([...files].map(([path, file]) => [path, JSON.stringify(file)]))
 }
 
+const levelOf = ({ grade, challenge }: SkillFile['skills'][number]) => difficultyOf(grade, challenge)
 const round = (value: number) => Math.round(value * 100) / 100

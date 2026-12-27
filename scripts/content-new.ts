@@ -1,5 +1,5 @@
 // Starts a course: npm run content:new -- <course id> --skills <skill,skill> [--band 3-5] [--kind trade] [--wing <wing>]
-import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { format, resolveConfig } from 'prettier'
@@ -28,6 +28,7 @@ async function main() {
     )
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id))
     throw new Error('Use lowercase words joined by hyphens as the id')
+  if (existsSync(join('content', 'courses', id))) throw new Error(`content/courses/${id}/ is already there`)
   const content = readContentFolder('content')
   const templates = readContentFolder(TEMPLATES)
   const { library, problems } = validateContent(content)

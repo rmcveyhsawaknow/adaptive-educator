@@ -118,8 +118,8 @@ describe('advice', () => {
   it.each<[string, (text: string) => string, string]>([
     [
       'a hazard without a source',
-      (text) => text.replace(/,"sources":\["main-source"\]\}\]/, '}]'),
-      'names no source',
+      (text) => (text.includes('"hazards"') ? text.replaceAll(',"sources":["main-source"]', '') : text),
+      'Hazard "damaged-tool" names no source',
     ],
     ['a wrong option without feedback', (text) => text.replace(/,"feedback":"[^"]*"/, ''), 'no feedback'],
     [
@@ -167,6 +167,43 @@ describe('advice', () => {
     expect(messages({}, (text) => change(written(text)))).toContainEqual(expect.stringContaining(expected))
   })
 
+  it('accepts a source on the lab for its hazards, and one on a question for its lesson', () => {
+    const moved = (text: string) =>
+      text.includes('"hazards"')
+        ? text.replace(',"sources":["main-source"]', '')
+        : text
+            .replace(',"sources":["main-source"]', '')
+            .replace('"type":"choice",', '"type":"choice","sources":["main-source"],')
+    expect(messages({}, (text) => moved(written(text)))).toEqual([])
+  })
+
+  it('leaves real ids that start with "replace" alone', () => {
+    expect(messages({}, (text) => written(text).replaceAll('"check-tool"', '"replace-filter"'))).toEqual([])
+  })
+
+  it('looks into practical tasks of an assessment', () => {
+    const lab = JSON.parse(make().get('labs/first-lab.json')!)
+    const { goal, materials, stages, hazards } = lab
+    delete hazards[0].sources
+    const withTask = (text: string) => {
+      const file = JSON.parse(text)
+      if (file.items)
+        file.items[0] = {
+          ...file.items[0],
+          type: 'task',
+          goal,
+          materials,
+          stages,
+          hazards,
+          answer: undefined,
+        }
+      return written(JSON.stringify(file))
+    }
+    expect(adviceFor({}, withTask)).toMatchObject([
+      { file: 'courses/new-course/assessments/unit-check.json', required: true },
+    ])
+  })
+
   it('does not count formulas and new words as hard reading', () => {
     const hard = 'Refrigeration technicians understand environmental responsibility. '.repeat(12)
     const put = (body: string) =>
@@ -186,6 +223,16 @@ describe('reading level', () => {
       wanted: 2,
       mixed: 1,
       whole: 1,
+      useful: 2,
+      something: 2,
+      sometimes: 2,
+      statement: 2,
+      science: 2,
+      area: 3,
+      settled: 2,
+      element: 3,
+      implement: 3,
+      rely: 2,
       makes: 1,
       boxes: 2,
       electricity: 5,
@@ -198,7 +245,18 @@ describe('reading level', () => {
   it('splits text into sentences and leaves out formulas and numbers', () => {
     expect(
       sentencesOf('Cut 2.5 inches, e.g. here. Then **stop**! $a. b$ is `code. x`\n\n- One\n- Two'),
-    ).toEqual([['Cut', 'inches', 'e', 'g', 'here'], ['Then', 'stop'], ['is'], ['One'], ['Two']])
+    ).toEqual([['Cut', 'inches', 'eg', 'here'], ['Then', 'stop'], ['is'], ['One'], ['Two']])
+  })
+
+  it('does not take a unit or an abbreviation for the end of a sentence', () => {
+    for (const text of [
+      'Measure 5 ft. 3 in. and mark it.',
+      'Use No. 2 pine.',
+      'Come at 9 a.m. on Monday.',
+      'It turns at 3,450 r.p.m. in most shops.',
+    ])
+      expect(sentencesOf(text), text).toHaveLength(1)
+    expect(sentencesOf('Clamp the board in. Then it holds. Is it loose? No. Go on.')).toHaveLength(5)
   })
 
   it('tells easy text from hard text, and says nothing about a few words', () => {
