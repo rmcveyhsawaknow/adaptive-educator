@@ -24,15 +24,32 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
   const courses = [...library.courses.values()]
     .filter(({ course }) => drafts || course.status === 'published')
     .map(({ course, lessons, labs, assessments }): CourseCard => {
-      const { id, status, subject, title, summary, gradeBand, environment, skills, minutes } = course
+      const { id, status, subject, title, summary, gradeBand, environment, skills, interests, minutes } =
+        course
       const parts = { lesson: lessons, lab: labs, assessment: assessments }
       const activities = course.units.flatMap((unit) =>
         unit.activities.map((activity) => {
-          const { title, minutes } = parts[activity.type].get(activity.id)!
-          return { type: activity.type, id: activity.id, title, minutes }
+          const part = parts[activity.type].get(activity.id)!
+          const { title, minutes } = part
+          // An assessment teaches nothing of its own, so it counts for what its items ask.
+          const skills =
+            'items' in part ? [...new Set(part.items.flatMap(({ skills }) => skills))] : part.skills
+          return { type: activity.type, id: activity.id, title, minutes, skills }
         }),
       )
-      return { id, status, subject, title, summary, gradeBand, environment, skills, minutes, activities }
+      return {
+        id,
+        status,
+        subject,
+        title,
+        summary,
+        gradeBand,
+        environment,
+        skills,
+        ...(interests && { interests }),
+        minutes,
+        activities,
+      }
     })
   const wings = new Set<string>()
   for (const { id } of courses) {

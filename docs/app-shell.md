@@ -42,6 +42,7 @@ export const plan: ShowScreen = async ({ store, learner, go }) => ({
 - After a change to the profile or preferences, call `reloadLearner()`. It applies the look.
 - To switch learners, or after creating one, call `useLearner(id)`. Each tab keeps its own learner, so two children with two tabs never mix their answers.
 - `record(...)` saves learning events and lets the engine learn from them. It does nothing without a learner.
+- `saved()` waits until everything recorded so far is saved. Call it before reading the engine's records, because the learner may have finished something a moment ago.
 
 ## The scene
 
