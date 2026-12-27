@@ -8,6 +8,8 @@ export default defineConfig({
   use: {
     baseURL: BUILD_URL,
     screenshot: 'only-on-failure',
+    // browser/offline.spec.ts turns it on. Elsewhere it would download the whole app for every test.
+    serviceWorkers: 'block',
     // Software WebGL, so scenes render the same way on machines without a GPU.
     launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
   },

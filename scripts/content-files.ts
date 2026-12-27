@@ -68,7 +68,8 @@ export function isShipped(file: string, index: ContentIndex, library: ContentLib
   return top === 'subjects' || top === 'skills' || top === 'banks'
 }
 
-export function contentFiles(root = 'content'): Plugin {
+/** `drafts` puts unpublished courses into a build too, for a private look at them or a test. */
+export function contentFiles(root = 'content', drafts = !!process.env.DRAFTS): Plugin {
   const load = () => {
     const files = readContentFolder(root)
     const { library, problems } = validateContent(files)
@@ -84,7 +85,7 @@ export function contentFiles(root = 'content'): Plugin {
     name: 'content-files',
     generateBundle() {
       const { files, library } = load()
-      const index = buildIndex(library, false)
+      const index = buildIndex(library, drafts)
       this.emitFile({ type: 'asset', fileName: 'content/index.json', source: JSON.stringify(index) })
       for (const [file, text] of files) {
         if (!isShipped(file, index, library)) continue

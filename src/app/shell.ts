@@ -2,6 +2,7 @@
 // the address, and catches what goes wrong.
 import { applyLook, button, el, icon, iconButton, loading, mainNav, note, toast, type NavItem } from '../ui'
 import { Content, NotFoundError } from './content.ts'
+import { startOffline } from './offline.ts'
 import { hrefTo, parseRoute, type Route } from './router.ts'
 import { SceneHost } from './scene-host.ts'
 import type { AppContext, Screen, ShowScreen, TabId } from './screen.ts'
@@ -93,7 +94,9 @@ export async function startApp(root: HTMLElement): Promise<void> {
   let online = () => {}
   const checkConnection = () => {
     online()
-    online = navigator.onLine ? () => {} : notice('You are offline. What is already open keeps working.')
+    online = navigator.onLine
+      ? () => {}
+      : notice('You are offline. Saved courses and pages you opened before still work.')
   }
   addEventListener('online', checkConnection)
   addEventListener('offline', checkConnection)
@@ -161,6 +164,16 @@ export async function startApp(root: HTMLElement): Promise<void> {
     else draw(screen, first)
   }
 
+  void startOffline({
+    onReady(update) {
+      const close = notice(
+        'A new version of the app is ready. ',
+        button('Update now', { onPress: update }),
+        button('Later', { kind: 'quiet', onPress: () => close() }),
+      )
+    },
+    onReplaced: () => notice('The app was updated in another tab. Reload to go on.', reload()),
+  })
   const store = await openStore({
     onClosed: () => notice('The app was updated in another tab. Reload to go on.', reload()),
     onBlocked: () => notice('Close the other tabs that show this app, so it can finish its update.'),
