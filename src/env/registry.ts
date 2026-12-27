@@ -197,7 +197,8 @@ export class EnvironmentGuide {
   }
 
   /**
-   * Takes the learner to the place for an activity, and leaves the room untouched when they are already there.
+   * Takes the learner to the place for an activity. Call it once for each activity. When they are in that room
+   * already, it stays as they set it up, and only what the last activity had open or hidden is put right.
    * Resolves to false when a later call replaced this one. When only the 3D scene fails to load, the learner
    * arrives in 2D. When the room itself fails to load it rejects, the learner stays where they are, and the
    * same call can be made again. Some browsers never retry a file that failed once, so after a second failure
@@ -216,10 +217,14 @@ export class EnvironmentGuide {
       ...(room.follows ?? []).map((part) => request[part]),
     ])
     const latest = this.#visits.at(-1)
-    if (latest?.to === to) return latest.entered
+    if (latest?.to === to) {
+      if (!setting.visit) latest.place?.world.tidy()
+      return latest.entered
+    }
     const here = this.#visits.find(({ place }) => place && place === this.#view.shown)
     if (here?.place && here.to === to) {
       this.#visits = [here]
+      if (!setting.visit) here.place.world.tidy()
       return this.#view.show(here.place)
     }
     const visit: Visit = { to, place: null, entered: Promise.resolve(false) }

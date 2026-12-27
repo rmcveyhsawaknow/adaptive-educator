@@ -70,7 +70,9 @@ export function mountTour(
   world: World,
   { label, title: name, summary, stops }: Tour,
 ): () => void {
-  let at = -1
+  let open: Stop | undefined
+  /** Without what a lesson has hidden for now. */
+  const seen = () => stops.filter(({ ids }) => !world.isHidden(ids[0]))
 
   const title = el('h3', { tabindex: '-1' })
   const words = el('div')
@@ -86,42 +88,60 @@ export function mountTour(
   )
 
   const render = () => {
-    const stop = stops[at]
-    title.textContent = stop?.title ?? name
+    const tour = seen()
+    const at = open ? tour.indexOf(open) : -1
+    title.textContent = open?.title ?? name
     words.replaceChildren(
-      ...(stop ? stop.build() : [el('p', {}, summary)]).filter((part) => part instanceof Node),
+      ...(open ? open.build() : [el('p', {}, summary)]).filter((part) => part instanceof Node),
     )
-    position.textContent = stop ? `Stop ${at + 1} of ${stops.length}` : ''
+    showPosition(tour, at)
+  }
+  const showPosition = (tour: Stop[], at: number) => {
+    position.textContent = open ? `Stop ${at + 1} of ${tour.length}` : ''
     next.textContent = at < 0 ? 'Start the tour' : 'Next'
     previous.hidden = at < 0
     // They stay in reach of the keyboard at either end, so the focus is never lost.
     previous.setAttribute('aria-disabled', String(at === 0))
-    next.setAttribute('aria-disabled', String(at === stops.length - 1))
-    next.hidden = stops.length === 0
+    next.setAttribute('aria-disabled', String(at === tour.length - 1))
+    next.hidden = tour.length === 0
   }
-  const go = (to: number) => {
-    if (to < 0 || to >= stops.length || to === at) return
-    at = to
+  const go = (step: 1 | -1) => {
+    const tour = seen()
+    const to = tour[(open ? tour.indexOf(open) : -1) + step]
+    if (!to || to === open) return
+    open = to
     render()
-    world.pointAt(stops[at].ids[0])
+    world.pointAt(to.ids[0])
     title.focus()
   }
-  previous.addEventListener('click', () => go(at - 1))
-  next.addEventListener('click', () => go(at + 1))
+  previous.addEventListener('click', () => go(-1))
+  next.addEventListener('click', () => go(1))
 
   // Looking closely at something opens its label, and so does a lesson that points at it. The tour goes on there.
-  let { pointed } = world
+  let { pointed, tidied } = world
+  let count = seen().length
   const unsubscribe = world.subscribe((outcome) => {
     const isPointed = world.pointed !== pointed
     pointed = world.pointed
+    const tour = seen()
+    if (world.tidied !== tidied || (open && !tour.includes(open))) {
+      tidied = world.tidied
+      count = tour.length
+      open = undefined
+      return render()
+    }
+    if (tour.length !== count) {
+      count = tour.length
+      showPosition(tour, open ? tour.indexOf(open) : -1)
+    }
     const subject = isPointed
       ? world.focus
       : outcome?.done && ['inspect', 'travel'].includes(outcome.deed.action)
         ? outcome.deed.target
         : null
-    const index = stops.findIndex(({ ids }) => subject !== null && ids.includes(subject))
-    if (index === -1 || index === at) return
-    at = index
+    const stop = tour.find(({ ids }) => subject !== null && ids.includes(subject))
+    if (!stop || stop === open) return
+    open = stop
     render()
   })
   render()
