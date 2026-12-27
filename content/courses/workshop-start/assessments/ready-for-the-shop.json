@@ -1,0 +1,464 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "ready-for-the-shop",
+  "minutes": 15,
+  "title": "Ready for the shop",
+  "summary": "Thirteen questions about hazards, signs, simple machines and the order of steps.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "gear-wall"
+  },
+  "items": [
+    {
+      "id": "slip-hazard",
+      "type": "hotspot",
+      "skills": ["practical.safety.spot-hazards"],
+      "prompt": "Look at the shop. Where could someone **slip**?",
+      "image": {
+        "src": "media/messy-shop.svg",
+        "alt": "A shop corner with water on the floor, a red cord across the path, a knife over the edge of the bench, and boxes on the floor."
+      },
+      "regions": [
+        {
+          "id": "water",
+          "label": "The blue patch on the floor",
+          "x": 0.03,
+          "y": 0.83,
+          "width": 0.21,
+          "height": 0.15
+        },
+        {
+          "id": "cord",
+          "label": "The red line across the floor",
+          "x": 0.24,
+          "y": 0.6,
+          "width": 0.47,
+          "height": 0.39
+        },
+        {
+          "id": "knife",
+          "label": "The tool at the edge of the bench",
+          "x": 0.58,
+          "y": 0.42,
+          "width": 0.25,
+          "height": 0.11
+        },
+        {
+          "id": "box",
+          "label": "The boxes on the right",
+          "x": 0.8,
+          "y": 0.57,
+          "width": 0.17,
+          "height": 0.35
+        }
+      ],
+      "answers": ["water"],
+      "hints": [
+        {
+          "text": "What makes a floor slippery?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The blue patch is water. A wet floor is slippery.",
+      "difficulty": -1.8,
+      "sources": ["osha-3080"]
+    },
+    {
+      "id": "first-minute",
+      "type": "choice",
+      "skills": ["practical.safety.spot-hazards"],
+      "prompt": "Tariq comes into the shop. His friends are not here yet. What should he do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pick up his favorite tool",
+          "feedback": "He does not know yet if the shop is safe."
+        },
+        {
+          "id": "b",
+          "text": "Look around for hazards"
+        },
+        {
+          "id": "c",
+          "text": "Sit down on a bench",
+          "feedback": "A bench can hold sharp things. He has not looked yet."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did we do at the door?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He looks before he touches anything. That is the best time to find a hazard.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "cracked-handle",
+      "type": "choice",
+      "skills": ["practical.safety.spot-hazards"],
+      "prompt": "The handle of a hammer has a crack. Class ends in one minute. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hang it back on the wall",
+          "feedback": "The next person will not know about the crack."
+        },
+        {
+          "id": "b",
+          "text": "Put tape on the crack",
+          "feedback": "Tape hides the crack. It does not make the handle strong."
+        },
+        {
+          "id": "c",
+          "text": "Give it to the teacher and say why"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who will pick up this hammer next?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A broken tool must not be used by the next person. So give it to an adult and say what is wrong.",
+      "difficulty": -0.8,
+      "sources": ["osha-3080"]
+    },
+    {
+      "id": "yellow-triangle",
+      "type": "choice",
+      "skills": ["practical.safety.warning-labels"],
+      "prompt": "You see a yellow triangle with a picture in it. What does this kind of sign tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Watch out for something"
+        },
+        {
+          "id": "b",
+          "text": "Do something you must do",
+          "feedback": "That is a blue disk."
+        },
+        {
+          "id": "c",
+          "text": "Stop, you may not go on",
+          "feedback": "That is a red ring with a line."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Blue, red or yellow: which one warns you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A yellow triangle warns you. The picture shows what to watch out for.",
+      "difficulty": -0.5,
+      "sources": ["hse-signs"]
+    },
+    {
+      "id": "power-label",
+      "type": "choice",
+      "skills": ["practical.safety.warning-labels"],
+      "prompt": "A gray box has this label. The door of the box is open. What do you do?",
+      "image": {
+        "src": "media/label-power.svg",
+        "alt": "A label with the word DANGER on red. It says: High voltage. Keep out."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Close the door with your foot",
+          "feedback": "That still brings you close to the hazard."
+        },
+        {
+          "id": "b",
+          "text": "Look inside for the switch",
+          "feedback": "The label says to keep out."
+        },
+        {
+          "id": "c",
+          "text": "Stay away and tell an adult"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the last line tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "High voltage can give a very bad shock. The label says to keep out. So you stay away and tell an adult.",
+      "difficulty": 0,
+      "sources": ["osha-145", "il-power", "osha-3080"]
+    },
+    {
+      "id": "which-first",
+      "type": "choice",
+      "skills": ["practical.safety.warning-labels"],
+      "prompt": "Three machines have labels. The words are Caution, Danger and Warning. Which word names the **worst** hazard?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Caution",
+          "feedback": "It is the mildest of the three words."
+        },
+        {
+          "id": "b",
+          "text": "Danger"
+        },
+        {
+          "id": "c",
+          "text": "Warning",
+          "feedback": "It is strong, but one word is stronger."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which word means you could be badly hurt right away?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Danger is the strongest word. But read all three labels before you go near.",
+      "difficulty": 0.5,
+      "sources": ["osha-145"]
+    },
+    {
+      "id": "wheel-job",
+      "type": "choice",
+      "skills": ["practical.tools.simple-machines"],
+      "prompt": "A heavy box stands at the bottom of a step. You want it at the top. What helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A ramp"
+        },
+        {
+          "id": "b",
+          "text": "A taller step",
+          "feedback": "Then you must lift the box even higher."
+        },
+        {
+          "id": "c",
+          "text": "A second box",
+          "feedback": "Now there is more to lift."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "You want to go up without lifting.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A ramp is a slope. You can push the box up in place of lifting it.",
+      "difficulty": -1.1,
+      "sources": ["ets-machines"]
+    },
+    {
+      "id": "wrench-choice",
+      "type": "choice",
+      "skills": ["practical.tools.simple-machines"],
+      "prompt": "A metal nut is very tight. Which wrench turns it with a smaller push at the end of the handle?",
+      "image": {
+        "src": "media/two-wrenches.svg",
+        "alt": "Two wrenches, each on a nut. Wrench A has a long handle. Wrench B has a short handle."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Wrench B",
+          "feedback": "Your hand is close to the nut. So you must push harder."
+        },
+        {
+          "id": "b",
+          "text": "Wrench A"
+        },
+        {
+          "id": "c",
+          "text": "Both are the same",
+          "feedback": "Look at how far the hand is from the nut."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "A wrench is a lever. Where is the pivot?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The handle of wrench A is longer. Your hand is farther from the nut, so a smaller push is enough.",
+      "difficulty": -0.6,
+      "sources": ["ets-machines"]
+    },
+    {
+      "id": "trade-off",
+      "type": "choice",
+      "skills": ["practical.tools.simple-machines"],
+      "prompt": "A long bar lets Nia lift a stone with a small push. What does she give up for that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Her hand must push harder",
+          "feedback": "No, the push is smaller."
+        },
+        {
+          "id": "b",
+          "text": "The stone moves up farther than her hand",
+          "feedback": "It is the other way around."
+        },
+        {
+          "id": "c",
+          "text": "Her hand must move farther than the stone"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does a lever trade for a small push?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She trades distance for force. Her hand goes a long way. The stone goes up only a little.",
+      "difficulty": -0.1,
+      "sources": ["te-machines"]
+    },
+    {
+      "id": "kite-job",
+      "type": "order",
+      "skills": ["practical.working.sequence-steps"],
+      "prompt": "You will hang a picture. Put the steps in order.",
+      "entries": [
+        {
+          "id": "choose",
+          "text": "Choose the place on the wall"
+        },
+        {
+          "id": "mark",
+          "text": "Mark the place with a pencil"
+        },
+        {
+          "id": "hook",
+          "text": "Put in the hook at the mark"
+        },
+        {
+          "id": "hang",
+          "text": "Hang the picture on the hook"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What must be on the wall before the picture?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You need a place before you can mark it. You need the mark before the hook, and the hook before the picture.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "saw-job",
+      "type": "order",
+      "skills": ["practical.working.sequence-steps"],
+      "prompt": "Put these steps for cutting a board in order.",
+      "entries": [
+        {
+          "id": "look",
+          "text": "Look around for hazards"
+        },
+        {
+          "id": "glasses",
+          "text": "Put on safety glasses"
+        },
+        {
+          "id": "saw",
+          "text": "Saw the board"
+        },
+        {
+          "id": "sweep",
+          "text": "Sweep up the dust"
+        },
+        {
+          "id": "off",
+          "text": "Take off the glasses"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Think of the five parts of a job. When is there still dust?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Look first, then protect your eyes, then cut. Sweeping can throw up dust. So the glasses come off last.",
+      "difficulty": -0.6,
+      "sources": ["osha-3080"]
+    },
+    {
+      "id": "fix-plan",
+      "type": "choice",
+      "skills": ["practical.working.sequence-steps"],
+      "prompt": "Eli’s plan says: 1 cut the wood, 2 glue the parts, 3 paint, 4 sand the wood smooth. What should he change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Paint before he glues",
+          "feedback": "The sanding would still take the paint off."
+        },
+        {
+          "id": "b",
+          "text": "Sand before he paints"
+        },
+        {
+          "id": "c",
+          "text": "Glue before he cuts",
+          "feedback": "Then he could not cut the parts to size."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does sanding do to paint?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Sanding rubs off the top of the wood. If he paints first, he rubs off the paint.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "lamp-steps",
+      "type": "choice",
+      "skills": ["practical.working.sequence-steps"],
+      "prompt": "Read these steps. “First, switch off the lamp. Next, wait ten minutes. Then an adult takes out the old bulb.” Why does the wait come **before** the last step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The new bulb needs time to warm up",
+          "feedback": "The new bulb is not in the lamp yet."
+        },
+        {
+          "id": "b",
+          "text": "The old bulb is hot and needs time to cool"
+        },
+        {
+          "id": "c",
+          "text": "The adult needs time to find the switch",
+          "feedback": "The lamp was switched off in the first step."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is a bulb like right after the light goes off?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A bulb that was on can be hot. The wait lets it cool, so that nobody gets burned.",
+      "difficulty": -0.6
+    }
+  ]
+}

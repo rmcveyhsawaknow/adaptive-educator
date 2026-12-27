@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "cut-in-order",
+  "minutes": 14,
+  "title": "Cut a board in the right order",
+  "summary": "Plan the steps, then cut one board to 10 inches. Use a real saw only when an adult who knows it is with you.",
+  "skills": ["practical.working.sequence-steps", "practical.safety.spot-hazards"],
+  "difficulty": -0.5,
+  "place": {
+    "bay": "woodworking-bench"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "One board is cut to 10 inches (about 25 centimeters) and measured. Your eyes were safe, the saw was checked, and the vise held the board before you cut.",
+  "materials": [
+    {
+      "id": "glasses",
+      "name": "Safety glasses",
+      "equipment": "safety-glasses"
+    },
+    {
+      "id": "saw",
+      "name": "Hand saw",
+      "equipment": "hand-saw"
+    },
+    {
+      "id": "pencil",
+      "name": "Pencil",
+      "equipment": "pencil"
+    },
+    {
+      "id": "tape",
+      "name": "Tape measure",
+      "equipment": "tape-measure"
+    },
+    {
+      "id": "board",
+      "name": "Pine board",
+      "equipment": "pine-board",
+      "quantity": 3
+    },
+    {
+      "id": "bench-vise",
+      "name": "Vise",
+      "equipment": "vise"
+    },
+    {
+      "id": "big-saw",
+      "name": "Band saw",
+      "equipment": "band-saw"
+    }
+  ],
+  "stages": [
+    {
+      "id": "ready",
+      "title": "Get ready",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "glasses-on",
+          "instruction": "Put on your safety glasses.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They hang at the gear wall."
+        },
+        {
+          "id": "check-saw",
+          "instruction": "Look closely at the hand saw. Is the handle tight? Is the blade free of cracks?",
+          "action": "inspect",
+          "target": "saw",
+          "check": {
+            "type": "done"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "title": "Hold, mark, cut",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "hold-board",
+          "instruction": "Put a board in the vise. Now it cannot slide.",
+          "action": "place",
+          "target": "board",
+          "to": "bench-vise",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Keep your fingers out of the jaws. The vise is on the front of the bench.",
+          "feedback": "The board is still loose. Put it in the vise."
+        },
+        {
+          "id": "mark-line",
+          "instruction": "Draw a line on the board at 10 inches.",
+          "action": "mark",
+          "target": "board",
+          "with": "pencil",
+          "check": {
+            "type": "range",
+            "property": "mark-at",
+            "min": 9.9,
+            "max": 10.1,
+            "unit": "in"
+          },
+          "hint": "Set the place for the line to 10 inches first. Then use the pencil.",
+          "feedback": "The line is not at 10 inches. Set the place again. Then draw a new line."
+        },
+        {
+          "id": "saw-board",
+          "instruction": "Saw along the line. Keep your other hand far from the blade.",
+          "action": "use",
+          "target": "board",
+          "with": "saw",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 9.9,
+            "max": 10.1,
+            "unit": "in"
+          },
+          "hint": "You need the hand saw, not the big band saw.",
+          "feedback": "This piece is not 10 inches long. Take a new board. Check the line before you cut."
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Check your work",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "measure-board",
+          "instruction": "Measure the piece that you cut.",
+          "action": "measure",
+          "target": "board",
+          "with": "tape",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 9.9,
+            "max": 10.1,
+            "unit": "in"
+          },
+          "hint": "Hook the tape on one end. Read the number at the other end.",
+          "feedback": "It should be 10 inches. Measure the piece you just cut."
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "bare-eyes",
+      "name": "Sawing without safety glasses",
+      "severity": "danger",
+      "teaching": "Sawing throws dust and small chips. They can hurt your eyes. Put on your glasses before you saw, and keep them on until you are done.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "saw-board"
+      },
+      "sources": ["osha-3080"]
+    },
+    {
+      "id": "saw-not-checked",
+      "name": "Using a saw you did not check",
+      "severity": "caution",
+      "teaching": "A loose handle can slip off, and a cracked blade can break. Look at each tool before you use it. Give a broken one to an adult.",
+      "rule": {
+        "type": "require-before",
+        "step": "check-saw",
+        "before": "saw-board"
+      },
+      "sources": ["osha-3080"]
+    },
+    {
+      "id": "loose-board",
+      "name": "Sawing a loose board",
+      "severity": "danger",
+      "teaching": "A loose board can slide, and then the saw can slip toward your hand. Let the vise hold the board before you saw.",
+      "rule": {
+        "type": "require-before",
+        "step": "hold-board",
+        "before": "saw-board"
+      },
+      "sources": ["osha-3080"]
+    },
+    {
+      "id": "band-saw-on",
+      "name": "Switching on the band saw",
+      "severity": "danger",
+      "teaching": "This big saw can cut a finger in a moment. It is only for people who were trained to use it. Leave the switch alone. If you find it running, tell your teacher.",
+      "rule": {
+        "type": "forbid",
+        "action": "switch-on",
+        "target": "big-saw"
+      },
+      "sources": ["osha-band", "osha-3080"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.4,
+      "order": 0.3,
+      "safety": 0.3,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.7
+  },
+  "sources": ["osha-3080"]
+}
