@@ -10,11 +10,20 @@ export interface MasteryRecord {
   ability: number
   /** Standard error of the ability. Large means not sure yet. */
   uncertainty: number
+  /** Where the estimate began, from placement or the learner's grade. */
+  startAbility: number
+  startUncertainty: number
   /** Days until predicted recall falls to one half. */
   halfLife: number
   attempts: number
-  /** Milliseconds since 1970. */
+  /** The last counted answer, in milliseconds since 1970. 0 before the first. */
   lastSeen: number
+  /** Different days with a right answer, and the time of the first right answer on the last of them. */
+  successDays: number
+  lastSuccess: number
+  /** Running sums over the learner's own answers, used to rank strengths (section 5 of the model). */
+  information: number
+  weighted: number
 }
 
 export interface PlanItem {
@@ -34,8 +43,15 @@ export interface PlanRecord {
   items: PlanItem[]
 }
 
+/** Set when a profile is made, before anything has been measured. */
+export interface StartRecord {
+  /** The school year to assume, from kindergarten (0) to 12. */
+  grade: number
+}
+
 /** One of each per learner, saved under its name. */
 export interface EngineRecords {
+  start: StartRecord
   plan: PlanRecord
 }
 

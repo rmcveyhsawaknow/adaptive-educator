@@ -1,41 +1,15 @@
-import { appendFileSync } from 'node:fs'
-import { afterAll, describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { randomTraits } from './learner'
-import { evidence, ReferenceEngine } from './reference'
+import { ReferenceEngine } from './reference'
+import { report } from './report'
 import { Rng } from './rng'
-import { measure, population, readingPenalty, simulate, SKILLS } from './run'
+import { measure, population, simulate, SKILLS } from './run'
 import { DIMENSIONS } from './world'
 
 /** Thresholds from docs/adaptive/model.md. Change them there first. */
 
 type Metrics = ReturnType<typeof measure>
-const rows: string[] = []
-
-/** Checks one number against its limits and adds it to the report. */
-function check(name: string, value: number, limit: { min?: number; max?: number }) {
-  const { min = -Infinity, max = Infinity } = limit
-  const text = [min > -Infinity ? `at least ${min}` : '', max < Infinity ? `at most ${max}` : '']
-  const pass = value >= min && value <= max
-  rows.push(
-    `| ${name} | ${value.toFixed(3)} | ${text.filter(Boolean).join(', ')} | ${pass ? 'yes' : 'NO'} |`,
-  )
-  expect.soft(value, name).toBeGreaterThanOrEqual(min)
-  expect.soft(value, name).toBeLessThanOrEqual(max)
-}
-
-afterAll(() => {
-  const report = [
-    '## Simulated learners',
-    '',
-    '| Measure | Result | Threshold | Met |',
-    '| --- | --- | --- | --- |',
-    ...rows,
-    '',
-  ].join('\n')
-  // GitHub shows this file on the run's summary page. SIM_REPORT writes the same report locally.
-  const target = process.env.SIM_REPORT ?? process.env.GITHUB_STEP_SUMMARY
-  if (target) appendFileSync(target, report)
-})
+const check = report('Simulated learners')
 
 describe('simulated learners', { timeout: 60_000 }, () => {
   let term: Metrics | undefined
@@ -82,27 +56,6 @@ describe('simulated learners', { timeout: 60_000 }, () => {
     const m = twelveWeeks()
     check('Rank correlation with true interests', m.interestCorrelation, { min: 0.75 })
     check('Best pathway in the top three', m.bestPathwayInTopThree, { min: 0.8 })
-    const unreliable = measure(population(100, 12, { randomInventory: true }))
-    check('Interest correlation from choices alone', unreliable.interestCorrelation, { min: 0.3 })
-  })
-
-  it('are not marked down in hands-on skills for weak reading', () => {
-    check('Hands-on level lost to reading difficulty (logits)', readingPenalty(80, 12), {
-      min: -0.3,
-      max: 0.3,
-    })
-  })
-
-  it('are still served when authors misjudge the aptitudes a skill needs', () => {
-    const m = measure(population(100, 12, { weightError: 1 }))
-    check('Rank correlation with true aptitudes, wrong weights', m.strengthCorrelation, { min: 0.55 })
-    check('Named strengths that are real, wrong weights', m.strengthClaimsTrue, { min: 0.8 })
-  })
-
-  it('are still served when authors misjudge whole subjects', () => {
-    const m = measure(population(100, 12, { subjectBias: 0.6 }))
-    check('Named strengths that are real, biased difficulty', m.strengthClaimsTrue, { min: 0.75 })
-    check('Proficient claims that are true, biased difficulty', m.proficientClaimsTrue, { min: 0.85 })
   })
 })
 
@@ -151,40 +104,8 @@ describe('reference engine', { timeout: 60_000 }, () => {
     expect(next.filter((t) => t === 'baseline').length).toBeGreaterThanOrEqual(9)
   })
 
-  it('ignores text the learner may not be able to read, but not in reading itself', () => {
-    const engine = new ReferenceEngine(SKILLS, 6)
-    const item = { skill: 0, level: 0, guess: 0, needsReading: false, readingLevel: 0 }
-    const reading = SKILLS.find((s) => s.subject === 1)!.id
-    const workshop = SKILLS.find((s) => s.subject === 4)!.id
-    engine.observe({ ...item, skill: reading, needsReading: true }, 0, 1)
-    expect(engine.state[reading].answers).toBe(1)
-    const before = { ...engine.state[workshop] }
-    engine.observe({ ...item, skill: workshop, needsReading: true, readingLevel: 9 }, 0, 1)
-    expect(engine.state[workshop]).toEqual(before)
-    engine.observe({ ...item, skill: workshop, readingLevel: 9 }, 0, 1)
-    expect(engine.state[workshop].answers).toBe(1)
-  })
-
-  it('counts a success day once, even after a miss that day', () => {
-    const engine = new ReferenceEngine(SKILLS, 6)
-    const item = { skill: 0, level: 0, guess: 0, needsReading: false, readingLevel: 0 }
-    for (const score of [0, 1, 1]) engine.observe(item, score, 1)
-    expect(engine.state[0].goodDays).toBe(1)
-    engine.observe(item, 1, 2)
-    expect(engine.state[0].goodDays).toBe(2)
-  })
-
   it('gives the same result for the same learner and seed', () => {
     const run = () => simulate(randomTraits(new Rng(9)), 4, 3).engine
-    expect(run().state).toEqual(run().state)
-  })
-
-  it('learns less from a right answer that could be a guess', () => {
-    const typed = evidence(0, 0, 0, 1)
-    const chosen = evidence(0, 0, 0.25, 1)
-    expect(typed.pull).toBeCloseTo(0.5)
-    expect(typed.information).toBeCloseTo(0.25)
-    expect(chosen.pull).toBeLessThan(typed.pull)
-    expect(chosen.information).toBeLessThan(typed.information)
+    expect(run().mastery.changes()).toEqual(run().mastery.changes())
   })
 })

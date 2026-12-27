@@ -44,9 +44,15 @@ export const masterySchema = z.strictObject({
   skill: id,
   ability: z.number(),
   uncertainty: z.number().check(z.nonnegative()),
+  startAbility: z.number(),
+  startUncertainty: z.number().check(z.nonnegative()),
   halfLife: z.number().check(z.positive()),
   attempts: z.number().check(z.int(), z.nonnegative()),
   lastSeen: time,
+  successDays: z.number().check(z.int(), z.nonnegative()),
+  lastSuccess: time,
+  information: z.number().check(z.nonnegative()),
+  weighted: z.number(),
 }) satisfies z.ZodMiniType<MasteryRecord>
 
 const planSchema = z.strictObject({
@@ -67,6 +73,7 @@ const planSchema = z.strictObject({
 }) satisfies z.ZodMiniType<PlanRecord>
 
 export const engineRecordsSchema = z.strictObject({
+  start: z.optional(z.strictObject({ grade: z.number().check(z.int(), z.minimum(0), z.maximum(12)) })),
   plan: z.optional(planSchema),
 }) satisfies z.ZodMiniType<Partial<EngineRecords>>
 

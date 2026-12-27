@@ -196,7 +196,7 @@ export function measure(results: LearnerResult[]) {
   let shown = 0
   for (const r of results) {
     for (const s of SKILLS) {
-      const m = r.engine.mastery(s.id, r.lastDay)
+      const m = r.engine.state(s.id, r.lastDay)
       if (m !== 'proficient' && m !== 'mastered') continue
       claimed++
       if (r.learner.ability(s.id, r.lastDay) >= s.level + Math.log(0.7 / 0.3)) trueClaims++
@@ -270,8 +270,8 @@ export function readingPenalty(count: number, weeks: number, options: Conditions
   const rng = new Rng(5)
   const error = (r: LearnerResult) =>
     mean(
-      SKILLS.filter((s) => s.subject === 4 && r.engine.state[s.id].answers > 0).map(
-        (s) => r.engine.state[s.id].mean - r.learner.ability(s.id, r.engine.state[s.id].lastDay),
+      SKILLS.filter((s) => s.subject === 4 && r.engine.estimate(s.id).attempts > 0).map(
+        (s) => r.engine.estimate(s.id).ability - r.learner.ability(s.id, r.engine.lastDay(s.id)),
       ),
     )
   return mean(

@@ -1,6 +1,11 @@
+import { logistic, normalCdf } from '../../../src/engine/evidence'
+import { MASTERY, Mastery, type MasteryState } from '../../../src/engine/mastery'
+import type { MasteryRecord } from '../../../src/engine/records'
 import {
+  buildGraph,
   DIMENSIONS,
   GRADE_LEVEL,
+  nodeId,
   PATHWAYS,
   SUBJECTS,
   vector,
@@ -19,24 +24,12 @@ export const PARAMS = {
   placementItems: 15,
   placementMinItems: 8,
   placementStopSd: 0.6,
-  skillSpread: 0.5,
-  practiceVariance: 0.01,
-  expectedGain: 0.04,
-  proficient: Math.log(0.7 / 0.3),
-  mastered: Math.log(0.85 / 0.15),
-  claimConfidence: 0.8,
-  minAnswers: 4,
-  halfLifeDays: 7,
-  reviewRecall: 0.8,
-  forgetVariancePerDay: 0.003,
   aptitudeSd: 0.8,
   generalSd: 1.2,
   strengthConfidence: 0.8,
-  readingMargin: 1,
   targetSuccess: 0.78,
   stretchSuccess: 0.72,
   interestStep: 0.25,
-  success: 0.7,
   minChoices: 10,
 }
 export type Params = typeof PARAMS
@@ -46,49 +39,10 @@ export interface Options {
   plainRasch?: boolean
   /** Rank strengths by a weighted average instead of the joint estimate. */
   naiveAptitude?: boolean
-  /** Do not subtract the gain practice is expected to bring before ranking strengths. */
-  rawGrowth?: boolean
   /** Count unread text against skills that are not about reading. */
   ignoreReading?: boolean
 }
 
-export const logistic = (x: number) => 1 / (1 + Math.exp(-x))
-const normalCdf = (x: number) => {
-  const t = 1 / (1 + 0.2316419 * Math.abs(x))
-  const tail =
-    (Math.exp((-x * x) / 2) / Math.sqrt(2 * Math.PI)) *
-    t *
-    (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))))
-  return x > 0 ? 1 - tail : tail
-}
-
-/** Chance of success, the pull of one answer on the ability, and how much the answer tells us. */
-export function evidence(ability: number, level: number, guess: number, score: number) {
-  const known = logistic(ability - level)
-  const p = guess + (1 - guess) * known
-  const pull = ((score - p) * known) / p
-  const information = ((1 - p) / p) * known * known
-  return { p, pull, information }
-}
-
-export interface SkillState {
-  mean: number
-  variance: number
-  answers: number
-  halfLife: number
-  lastDay: number
-  /** Days on which the skill was practiced with success. */
-  goodDays: number
-  lastGoodDay: number
-  /** The placement seed, kept to decide what is already known. */
-  placedMean: number
-  placedVariance: number
-  /** Direct evidence only, used for strengths: summed information and information-weighted ability. */
-  information: number
-  weighted: number
-}
-
-export type MasteryState = 'not started' | 'learning' | 'proficient' | 'mastered' | 'needs review'
 export type Track = 'baseline' | 'stretch' | 'exploration'
 
 export interface Strength {
@@ -104,7 +58,8 @@ export class ReferenceEngine {
   readonly grade: number
   private options: Options
   private params: Params
-  readonly state: SkillState[]
+  readonly mastery: Mastery
+  private ids: string[]
   readonly placement: ({ mean: number; sd: number; items: number } | undefined)[] = SUBJECTS.map(
     () => undefined,
   )
@@ -112,7 +67,6 @@ export class ReferenceEngine {
   private evidenceOfInterest = { inventory: false, choices: 0 }
   private credit: Record<Track, number> = { baseline: 0, stretch: 0, exploration: 0 }
   private bySubject: Skill[][]
-  private dependents: number[][]
 
   constructor(skills: Skill[], grade: number, options: Options = {}, params: Params = PARAMS) {
     this.skills = skills
@@ -120,21 +74,13 @@ export class ReferenceEngine {
     this.options = options
     this.params = params
     this.bySubject = SUBJECTS.map((_, s) => skills.filter((k) => k.subject === s))
-    this.dependents = skills.map(() => [])
-    for (const s of skills) for (const p of s.prerequisites) this.dependents[p].push(s.id)
-    this.state = skills.map(() => ({
-      mean: GRADE_LEVEL[grade],
-      variance: params.placementPriorSd ** 2 + params.skillSpread ** 2,
-      answers: 0,
-      halfLife: params.halfLifeDays,
-      lastDay: -1,
-      goodDays: 0,
-      lastGoodDay: -1,
-      placedMean: GRADE_LEVEL[grade],
-      placedVariance: params.placementPriorSd ** 2 + params.skillSpread ** 2,
-      information: 0,
-      weighted: 0,
-    }))
+    this.ids = skills.map(nodeId)
+    this.mastery = new Mastery(buildGraph(skills), { mastery: [], records: { start: { grade } } })
+  }
+
+  /** The real mastery record of a skill. */
+  estimate(skill: number): Readonly<MasteryRecord> {
+    return this.mastery.get(this.ids[skill])
   }
 
   private guess(item: VisibleItem) {
@@ -174,111 +120,56 @@ export class ReferenceEngine {
       const before = mean
       mean = weights.reduce((sum, w, i) => sum + w * grid[i], 0)
       sd = Math.sqrt(weights.reduce((sum, w, i) => sum + w * (grid[i] - mean) ** 2, 0))
-      this.note(item, score, before)
+      this.mastery.notePlacement(this.event(item, score, 0), before)
       items++
     }
     this.placement[subject] = { mean, sd, items }
-    for (const s of this.bySubject[subject]) {
-      this.state[s.id].mean = mean
-      this.state[s.id].variance = sd ** 2 + this.params.skillSpread ** 2
-      this.state[s.id].placedMean = mean
-      this.state[s.id].placedVariance = this.state[s.id].variance
-    }
-  }
-
-  /** Records direct evidence for the strength estimate. */
-  private note(item: VisibleItem, score: number, at: number) {
-    if (!this.options.ignoreReading && this.readingBlocks(item)) return
-    const { pull, information } = evidence(at, item.level, this.guess(item), score)
-    const s = this.state[item.skill]
-    const gain = this.options.rawGrowth ? 0 : this.params.expectedGain * s.answers
-    s.information += information
-    s.weighted += information * (at - gain) + pull
-  }
-
-  /** True when a wrong answer could be about reading instead of the skill itself. */
-  private readingBlocks(item: VisibleItem): boolean {
-    if (!item.needsReading || this.skills[item.skill].weights[0] >= 0.3) return false
-    return this.readingEstimate() < item.readingLevel + this.params.readingMargin
-  }
-
-  /** Today's estimate over the reading skills that have direct evidence. */
-  private readingEstimate(): number {
-    let top = 0
-    let bottom = 0
-    for (const skill of this.bySubject[1]) {
-      const s = this.state[skill.id]
-      top += s.information * s.mean
-      bottom += s.information
-    }
-    return bottom ? top / bottom : Infinity
+    this.mastery.seed(
+      this.bySubject[subject].map((s) => this.ids[s.id]),
+      mean,
+      sd,
+    )
   }
 
   // Mastery
 
   observe(item: VisibleItem, score: number, day: number) {
-    if (!this.options.ignoreReading && this.readingBlocks(item)) return
-    const s = this.state[item.skill]
-    const success = score >= this.params.success
-    if (s.lastDay >= 0 && day > s.lastDay) {
-      const recall = this.recall(item.skill, day)
-      s.variance += this.params.forgetVariancePerDay * (day - s.lastDay)
-      s.halfLife = Math.max(3, Math.min(180, s.halfLife * (success ? 1 + 2 * (1 - recall) + 0.2 : 0.6)))
-    }
-    this.note(item, score, s.mean)
-    if (success && day > s.lastGoodDay) {
-      s.goodDays++
-      s.lastGoodDay = day
-    }
-    s.lastDay = day
-    s.answers++
-    const before = s.mean
-    s.mean += this.params.expectedGain
-    s.variance += this.params.practiceVariance
-    const { pull, information } = evidence(s.mean, item.level, this.guess(item), score)
-    s.variance = 1 / (1 / s.variance + information)
-    s.mean += s.variance * pull
-    this.propagate(item.skill, s.mean - before)
+    this.mastery.answer(this.event(item, score, day))
   }
 
-  /** Success hints at the prerequisites, failure hints at what builds on the skill. One step, and faintly. */
-  private propagate(skill: number, change: number) {
-    const related = change > 0 ? this.skills[skill].prerequisites : this.dependents[skill]
-    for (const id of related) if (this.state[id].answers === 0) this.state[id].mean += 0.3 * change
+  private event(item: VisibleItem, score: number, day: number) {
+    return {
+      verb: 'answered',
+      type: 'lesson',
+      activity: 'practice',
+      object: 'item',
+      skills: [this.ids[item.skill]] as string[],
+      difficulty: item.level,
+      guess: this.guess(item),
+      score,
+      hints: 0,
+      attempt: 1,
+      seconds: 30,
+      readAloud: !item.needsReading || !!this.options.ignoreReading,
+      modality: 'read',
+      time: timeOf(day),
+    } as const
   }
 
-  recall(skill: number, day: number): number {
-    const s = this.state[skill]
-    return s.lastDay < 0 ? 1 : 2 ** (-(day - s.lastDay) / s.halfLife)
+  lastDay(skill: number): number {
+    return Math.floor(this.estimate(skill).lastSeen / 86_400_000)
   }
 
-  /** Chance that the learner is past the given bar on this skill. */
-  private past(skill: number, bar: number, day: number): number {
-    const s = this.state[skill]
-    const away = s.lastDay < 0 ? 0 : day - s.lastDay
-    const variance = s.variance + this.params.forgetVariancePerDay * away
-    return normalCdf((s.mean - this.skills[skill].level - bar) / Math.sqrt(variance))
+  state(skill: number, day: number): MasteryState {
+    return this.mastery.state(this.ids[skill], timeOf(day))
   }
 
-  mastery(skill: number, day: number): MasteryState {
-    const s = this.state[skill]
-    const { proficient, mastered, claimConfidence, minAnswers, reviewRecall } = this.params
-    if (s.answers === 0) return 'not started'
-    if (s.answers < minAnswers || this.past(skill, proficient, day) < claimConfidence) return 'learning'
-    if (this.recall(skill, day) < reviewRecall) return 'needs review'
-    return s.goodDays >= 2 && this.past(skill, mastered, day) >= claimConfidence ? 'mastered' : 'proficient'
-  }
-
-  /** Placement can show that a much easier skill is already known, so it is not taught again. */
   alreadyKnown(skill: number): boolean {
-    const s = this.state[skill]
-    const above = s.placedMean - this.skills[skill].level - this.params.proficient
-    return s.answers === 0 && normalCdf(above / Math.sqrt(s.placedVariance)) >= 0.95
+    return this.mastery.alreadyKnown(this.ids[skill])
   }
 
   private secure(skill: number, day: number): boolean {
-    const m = this.mastery(skill, day)
-    return m === 'proficient' || m === 'mastered' || m === 'needs review' || this.alreadyKnown(skill)
+    return this.mastery.isSecure(this.ids[skill], timeOf(day))
   }
 
   // Strengths
@@ -288,12 +179,14 @@ export class ReferenceEngine {
     if (this.options.naiveAptitude) return this.naiveStrengths()
     // Unknowns: one overall level, then one value per dimension. Solves for all of them together.
     const size = n + 1
-    const { generalSd, aptitudeSd, skillSpread } = this.params
+    const { generalSd, aptitudeSd } = this.params
+    const { skillSpread } = MASTERY
     const precision = Array.from({ length: size }, (_, i) =>
       Array.from({ length: size }, (_, j) => (i === j ? 1 / (i ? aptitudeSd : generalSd) ** 2 : 0)),
     )
     const right = Array<number>(size).fill(0)
-    this.state.forEach((s, id) => {
+    this.skills.forEach(({ id }) => {
+      const s = this.estimate(id)
       if (s.information < 0.05) return
       const x = [1, ...this.skills[id].weights]
       const y = s.weighted / s.information - GRADE_LEVEL[this.grade]
@@ -323,7 +216,8 @@ export class ReferenceEngine {
     const scores = DIMENSIONS.map((_, d) => {
       let top = 0
       let bottom = 1e-9
-      this.state.forEach((s, id) => {
+      this.skills.forEach(({ id }) => {
+        const s = this.estimate(id)
         const w = this.skills[id].weights[d]
         top += w * (s.weighted - s.information * GRADE_LEVEL[this.grade])
         bottom += w * s.information
@@ -390,18 +284,21 @@ export class ReferenceEngine {
     return next
   }
 
+  private confidence(skill: number, day: number): number {
+    return this.mastery.confidence(this.ids[skill], MASTERY.proficient, timeOf(day))
+  }
+
   baselineSkill(day: number): Skill | undefined {
     const required = this.required()
-    const due = required.filter((s) => this.mastery(s.id, day) === 'needs review')
-    if (due.length) return due.reduce((a, b) => (this.recall(b.id, day) < this.recall(a.id, day) ? b : a))
+    const wanted = new Map(required.map((s) => [this.ids[s.id], s]))
+    const due = this.mastery.dueForReview(timeOf(day)).find((s) => wanted.has(s.id))
+    if (due) return wanted.get(due.id)
     const open = required.filter(
       (s) => !this.secure(s.id, day) && s.prerequisites.every((p) => this.secure(p, day)),
     )
     // Lowest grade first. Within a grade, the skill closest to done.
     return open.sort(
-      (a, b) =>
-        a.grade - b.grade ||
-        this.past(b.id, this.params.proficient, day) - this.past(a.id, this.params.proficient, day),
+      (a, b) => a.grade - b.grade || this.confidence(b.id, day) - this.confidence(a.id, day),
     )[0]
   }
 
@@ -413,18 +310,18 @@ export class ReferenceEngine {
       (s) =>
         !this.secure(s.id, day) &&
         s.grade > this.grade - (s.baseline ? 0 : 3) &&
-        s.level < this.state[s.id].mean + 0.5,
+        s.level < this.estimate(s.id).ability + 0.5,
     )
     const pool = reachable.length
       ? reachable
-      : this.skills.filter((s) => Math.abs(s.level - this.state[s.id].mean) < 1)
+      : this.skills.filter((s) => Math.abs(s.level - this.estimate(s.id).ability) < 1)
     return pool.reduce((a, b) => (value(b) > value(a) + 1e-9 ? b : a), pool[0] ?? this.skills[0])
   }
 
   /** Three subjects, led by those the app knows least about. Trades are always on offer. */
   explorationOffer(): number[] {
     const known = SUBJECTS.map((_, s) =>
-      this.bySubject[s].reduce((sum, k) => sum + this.state[k.id].information, 0),
+      this.bySubject[s].reduce((sum, k) => sum + this.estimate(k.id).information, 0),
     )
     const order = SUBJECTS.map((_, s) => s).sort((a, b) => known[a] - known[b])
     const offer = [4, ...order.filter((s) => s !== 4)]
@@ -434,7 +331,7 @@ export class ReferenceEngine {
   explorationSkill(subject: number, day: number): Skill {
     const open = this.bySubject[subject].filter((s) => !this.secure(s.id, day))
     const pool = open.length ? open : this.bySubject[subject]
-    const gap = (s: Skill) => Math.abs(this.state[s.id].mean - s.level - 1)
+    const gap = (s: Skill) => Math.abs(this.estimate(s.id).ability - s.level - 1)
     return pool.reduce((a, b) => (gap(b) < gap(a) ? b : a))
   }
 
@@ -442,7 +339,7 @@ export class ReferenceEngine {
   itemLevel(skill: number, track: Track, misses: number, guess: number): number {
     const target = track === 'stretch' ? this.params.stretchSuccess : this.params.targetSuccess
     const known = (target - guess) / (1 - guess)
-    return this.state[skill].mean - Math.log(known / (1 - known)) - (misses >= 2 ? 0.7 : 0)
+    return this.estimate(skill).ability - Math.log(known / (1 - known)) - (misses >= 2 ? 0.7 : 0)
   }
 
   // Pathways
@@ -459,6 +356,9 @@ export class ReferenceEngine {
     return rankPathways(scores, this.interest)
   }
 }
+
+/** Noon on a day of the simulation, in milliseconds. */
+const timeOf = (day: number) => (day + 0.5) * 86_400_000
 
 /** How far below the ability an item should sit to tell the most, given its guessing chance. */
 const mostInformative = (guess: number) => Math.log((1 + Math.sqrt(1 + 8 * guess)) / 2)
