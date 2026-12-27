@@ -29,21 +29,24 @@ content/
 
 The `id` in a file matches its file name, and the id in `course.json` matches the folder. Ids are lowercase words joined by hyphens. Do not change an id once a course is published, because saved progress refers to it.
 
+A subject has an `id`, `title`, `summary` and `interests`, which says what kind of interests its work appeals to. See [Interests](../adaptive/interests.md#interest-profiles).
+
 ## Course
 
-| Field                               | Meaning                                                                                                                                                                                       |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`, `subject`, `title`, `summary` | `subject` is the id of a file in `subjects/`                                                                                                                                                  |
-| `status`                            | `draft` or `published`. Learners only see published courses. Drafts are checked just as strictly                                                                                              |
-| `gradeBand`                         | `k-2`, `3-5`, `6-8`, `9-12` or `adult`                                                                                                                                                        |
-| `environment`                       | `kind` is `book`, `trade`, `science`, `history` or `geography`, and picks the environment. Optional `variant` (a theme, such as a museum wing) and `bay` (a station, such as a welding booth) |
-| `skills`                            | Skill ids the course teaches, such as `math.fractions.unit-fractions`                                                                                                                         |
-| `prerequisites`                     | Optional skill ids the learner should already have                                                                                                                                            |
-| `standards`                         | At least one `{ "framework": "ccss-math", "code": "3.NF.A.1" }`. Codes only, never the text of a standard                                                                                     |
-| `modalities`                        | Any of `read`, `watch`, `listen`, `interact`, `hands-on`                                                                                                                                      |
-| `minutes`                           | Total of all lessons, labs and assessments                                                                                                                                                    |
-| `sources`                           | At least one. See below                                                                                                                                                                       |
-| `units`                             | Each has an ordered list of `activities`, `{ "type": "lesson", "id": "one-part" }`                                                                                                            |
+| Field | Meaning |
+| --- | --- |
+| `id`, `subject`, `title`, `summary` | `subject` is the id of a file in `subjects/` |
+| `status` | `draft` or `published`. Learners only see published courses. Drafts are checked just as strictly |
+| `gradeBand` | `k-2`, `3-5`, `6-8`, `9-12` or `adult` |
+| `environment` | `kind` is `book`, `trade`, `science`, `history` or `geography`, and picks the environment. Optional `variant` (a theme, such as a museum wing) and `bay` (a station, such as a welding booth) |
+| `interests` | Optional. Only when the course appeals to other interests than its subject. See [Interests](../adaptive/interests.md#interest-profiles) |
+| `skills` | Skill ids the course teaches, such as `math.fractions.unit-fractions` |
+| `prerequisites` | Optional skill ids the learner should already have |
+| `standards` | At least one `{ "framework": "ccss-math", "code": "3.NF.A.1" }`. Codes only, never the text of a standard |
+| `modalities` | Any of `read`, `watch`, `listen`, `interact`, `hands-on` |
+| `minutes` | Total of all lessons, labs and assessments |
+| `sources` | At least one. See below |
+| `units` | Each has an ordered list of `activities`, `{ "type": "lesson", "id": "one-part" }` |
 
 A **source** has an `id`, `title`, `publisher`, `https` link in `url`, and the date it was `accessed`. `use` is `reference` when facts were checked against it, or `adapted` when its text or media is reused. Adapted material needs a `license` of `public-domain`, `cc0` or `cc-by`, plus a row in `THIRD-PARTY-NOTICES.md`. See the [licensing policy](../licensing.md).
 

@@ -168,11 +168,11 @@ These describe how the learner works. They are never mixed into a strength score
 
 | | |
 | --- | --- |
-| Inputs | Inventory answers, and free choices together with what else was on offer |
+| Inputs | Inventory answers, free choices together with what else was on offer, and time spent in a chosen course |
 | Cold start | Six zeros: Realistic, Investigative, Artistic, Social, Enterprising, Conventional |
-| Outputs | Six values, and the number of inventory answers and choices behind them |
+| Outputs | Six values, and whether there is enough evidence to use them |
 
-**Inventory.** Five statements per type, 30 in all, answered on a 5-point scale. Ages 5 to 8 get two picture statements per type. The starting value is the mean answer minus 3, times 0.85.
+**Inventory.** Rated from 1 to 5. Grade 6 and up: five statements per type, 30 in all. Grades 3 to 5: three per type. Kindergarten to grade 2: two per type, with pictures, read aloud and answered with no, maybe or yes (1, 3, 5). For a type with `n` answers, the value moves to the mean answer minus 3 by the share `n / (n + 0.9)` (*assumed*). From zero, five answers give 0.85 times that. So a later inventory mostly replaces what choices suggested, and a skipped type stays as it was.
 
 **Choices.** The chance of picking option `k` from an offer is taken as `e^(x_k · i)` divided by the sum over the offer, where `x_k` is the option's interest profile. After a choice:
 
@@ -180,7 +180,11 @@ These describe how the learner works. They are never mixed into a strength score
 i += 0.25 × (x_chosen - expected x over the offer)
 ```
 
-A choice counts only against what was really offered, so interest in a subject the learner has never seen is unknown, not low. Time spent beyond what was asked counts as a second choice of the same activity, at most once per activity.
+A choice counts only against what was really offered, so interest in a subject the learner has never seen is unknown, not low. Options without a profile are left out. A choice between options with the same profile says nothing. Plan items of the same course are one option.
+
+**Time spent.** Ten minutes in a course after choosing it count as choosing it a second time, once per choice (*assumed*). Time beyond what an activity needs is not used, because a learner who finds it hard also takes longer. A new choice ends the count for the one before it.
+
+**Enough evidence.** Interests are used once every type has an inventory answer, or after 10 choices. Skipping the inventory counts as having been offered it.
 
 **Fading.** Values shrink toward zero with a half-life of 180 days (*assumed*), and the inventory is offered again after 180 days.
 
@@ -301,12 +305,12 @@ Placement was built later, in #21, and measured on 300 learners with a fixed ban
 | Strength rank correlation with the truth | at least 0.65 | 0.72 |
 | True top strength in the top three (chance: 38%) | at least 80% | 88% |
 | Named strengths that are real (chance: 50%) | at least 85% | 93% |
-| Interest rank correlation with the truth | at least 0.75 | 0.84 |
-| The same from choices alone, with random inventory answers | at least 0.30 | 0.44 |
+| Interest rank correlation with the truth | at least 0.75 | 0.83 |
+| The same from choices alone, with random inventory answers | at least 0.30 | 0.49 |
 | Pathway ranked first from the true profile is in the top three (chance: 33%) | at least 80% | 88% |
 | Hands-on level lost to a severe reading difficulty | within 0.3 logits | 0.19 |
 | Authors misjudge aptitude weights: rank correlation | at least 0.55 | 0.69 |
-| Authors misjudge aptitude weights: named strengths that are real | at least 80% | 91% |
+| Authors misjudge aptitude weights: named strengths that are real | at least 80% | 93% |
 | Authors misjudge whole subjects: named strengths that are real | at least 75% | 84% |
 | Authors misjudge whole subjects: proficient claims that are true | at least 85% | 98% |
 
@@ -314,7 +318,7 @@ Placement was built later, in #21, and measured on 300 learners with a fixed ban
 
 In the 400-learner run, pathway recommendations appeared for 83 percent of learners by week 4 and nearly all by week 12. The pathway row shows that the engine finds the pathway its own matching rule would choose from the true profile. It does not show that the rule suits real people.
 
-Rules the simulation does not cover, which unit tests must: the 10-minute stop, breaks, resuming and retakes of placement, hint and retry scoring, part marks, behavior signals, interest fading, the scaffolds, the three-, four-miss and four-in-a-row rules, and the rule that shows every pathway family.
+Rules the simulation does not cover, which unit tests must: the 10-minute stop, breaks, resuming and retakes of placement, hint and retry scoring, part marks, behavior signals, interest fading and time spent, the scaffolds, the three-, four-miss and four-in-a-row rules, and the rule that shows every pathway family.
 
 ## 12. Risks and limits
 
