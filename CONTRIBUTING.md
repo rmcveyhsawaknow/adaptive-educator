@@ -1,0 +1,34 @@
+# Contributing
+
+Work is planned as issues first, then built. The overall plan is in [docs/plan.md](docs/plan.md).
+
+## Branches
+
+```
+ftr/<issue>-<slug>  →  develop  →  main  →  GitHub Pages
+```
+
+- `main` is what is published. It changes only through a release pull request from `develop`.
+- `develop` is the integration branch. All feature work merges here through pull requests.
+- `ftr/<issue>-<slug>` is one branch per issue, created from the latest `develop`. Example: `ftr/21-placement`.
+- A fix that must go straight to `main` uses `hotfix/<issue>-<slug>` and is merged back into `develop` right after.
+
+## Issues
+
+- Every change starts from an issue. Use the issue forms.
+- Each issue has one `domain:*` label, a `type:*` label, a `priority:*` label and a milestone, and is listed in its milestone epic.
+- Issues say what they depend on and what they unblock. Do not start one whose dependencies are still open.
+
+## Pull requests
+
+- Target `develop`, and name the issue with `Closes #<issue>`. A workflow closes the issue when the pull request merges, because GitHub only does that by itself for the default branch.
+- Run `npm run check`, `npm test` and `npm run build` before asking for review. CI runs the same.
+- One issue per pull request.
+
+## Releases
+
+See [docs/release.md](docs/release.md).
+
+## Agents
+
+Agent teams follow [docs/agents.md](docs/agents.md) and [CLAUDE.md](CLAUDE.md).

@@ -1,0 +1,29 @@
+name: Feedback, question or problem
+description: Ask about a lesson, suggest a change or report something that went wrong.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public issue. Leave out personal information, especially about children.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What would you like to share?
+      options: [A question, Feedback or an idea, A problem with the app, A correction to a lesson]
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Course, lesson or page
+  - type: textarea
+    id: message
+    attributes:
+      label: Your question or feedback
+      description: If something broke, describe what you tried, what you expected and what you saw.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Browser and device, if relevant

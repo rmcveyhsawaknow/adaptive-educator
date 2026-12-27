@@ -1,0 +1,79 @@
+name: Test and release GitHub Pages
+
+# Only main is published. Feature work reaches main through develop.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never interrupt a publication.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Test, publish and verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pages: write
+    env:
+      SITE_URL: https://rmcveyhsawaknow.github.io/adaptive-educator/
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - name: Publish the tested build to the gh-pages branch
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -s index.html
+          touch .nojekyll
+          echo "$GITHUB_SHA" > revision.txt
+          # gh-pages holds only generated files, so each release replaces it.
+          git init --quiet --initial-branch gh-pages
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          git commit --quiet -m "Publish $GITHUB_SHA"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+      - name: Request a Pages build
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A push with the workflow token does not start a branch-based Pages build.
+          if gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::GitHub Pages is not enabled. In Settings, Pages, choose Deploy from a branch, gh-pages, / (root), then run this workflow again."
+          fi
+      - name: Verify the public site serves this revision
+        if: steps.pages.outputs.enabled == 'true'
+        run: |
+          set -euo pipefail
+          for attempt in {1..40}; do
+            if [[ "$(curl --fail --silent --max-time 30 "${SITE_URL}revision.txt?attempt=${attempt}" || true)" == "$GITHUB_SHA" ]]; then
+              echo "Verified [GitHub Pages](${SITE_URL}) at ${GITHUB_SHA}." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::The public site did not serve this release within ten minutes."
+          exit 1

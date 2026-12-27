@@ -1,0 +1,20 @@
+# Release and publishing
+
+The app is a static site served by GitHub Pages at https://rmcveyhsawaknow.github.io/adaptive-educator/.
+
+## How a release happens
+
+1. Feature pull requests merge into `develop`. CI runs the type check, tests and build on each one.
+2. Open a pull request from `develop` to `main`. CI runs again.
+3. Merging into `main` starts **Test and release GitHub Pages**. It tests and builds, replaces the generated `gh-pages` branch with the build, asks GitHub for a Pages build and then checks that the public `revision.txt` matches the released commit.
+
+Pull requests and `develop` never publish.
+
+## One-time setup by the owner
+
+After the first run has created the `gh-pages` branch: Settings, Pages, Deploy from a branch, `gh-pages`, `/ (root)`. Then run the workflow again from the Actions tab. Until Pages is enabled the workflow publishes the branch and prints a warning instead of failing.
+
+## Retry or undo
+
+- To retry, run the workflow manually on `main`.
+- To undo a release, revert the change through a pull request. Do not edit `gh-pages` by hand, because the next release replaces it.
