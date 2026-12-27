@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { DEV_URL, expect, test } from './helpers'
+import { DEV_URL, disableWebGL, expect, test } from './helpers'
 
 const LESSON = `${DEV_URL}/#course=sample-fractions&lesson=one-part`
 const title = (page: Page) => page.locator('.lesson h2')
@@ -228,9 +228,11 @@ test('the page does not move under the learner on a phone', async ({ page }) => 
 
 test('a lesson finished in one tab stays finished in the other', async ({ page, context }) => {
   await withLearner(page)
+  const other = await context.newPage()
+  // Two rooms drawn in software at once take ten times as long, and this is not about 3D.
+  await Promise.all([page, other].map(disableWebGL))
   await page.goto(LESSON)
   await expect(title(page)).toHaveText('Share it fairly')
-  const other = await context.newPage()
   await other.goto(LESSON)
   await expect(title(other)).toHaveText('Share it fairly')
   for (let i = 0; i < 7; i++) await other.getByRole('button', { name: 'Next', exact: true }).click()
