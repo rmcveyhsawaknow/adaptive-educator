@@ -152,6 +152,11 @@ export class Stage {
     return QUALITY[this.#mode === 'auto' ? this.#governor.tier : this.#mode]
   }
 
+  /** False before the first environment, and after one that threw on its first frame. */
+  get occupied(): boolean {
+    return this.#live !== null
+  }
+
   get stats(): StageStats {
     const { memory, render, programs } = this.#renderer.info
     return {
@@ -219,6 +224,12 @@ export class Stage {
     this.#syncRunning()
     this.#onEvent({ type: 'entered' })
     return true
+  }
+
+  /** Gives up on a `goTo` that is still loading. It resolves to false and the current environment stays. */
+  cancelLoading(): void {
+    this.#loading?.abort()
+    this.#loading = null
   }
 
   /** Stops drawing, for example while a 2D screen covers the canvas. */
