@@ -7,6 +7,8 @@ export interface Station {
   id: string
   /** Read after "Go to the", such as "workbench". */
   name: string
+  /** What a person sees there, besides its things. */
+  about?: string
 }
 
 export interface NumberControl {
@@ -58,6 +60,8 @@ export interface Thing {
   /** Held things can be placed on, or connected to, this one. */
   holds?: { action: 'place' | 'connect'; only?: string[]; capacity?: number }
   controls?: Control[]
+  /** Another station that this one stands for, such as a marker on a map. */
+  leadsTo?: string
 }
 
 /** Something the learner did. The fields match a lab step, so the lab framework can compare them directly. */
@@ -70,12 +74,37 @@ export interface Deed {
   value?: number | boolean | string
 }
 
+/** Something an instrument showed. */
+export interface Reading {
+  /** What was measured, as a property that lab checks can use, such as "mass". */
+  property: string
+  /** The thing it belongs to. Its id, and its name at that time. */
+  of: string
+  name: string
+  value: number
+  /** The value as the instrument shows it, with its unit, such as "54.0 g". */
+  text: string
+  /** What the result depends on, such as "ramp at 10°". */
+  setup?: string
+}
+
+/** What a deed leads to in a room that simulates something. */
+export interface Consequence {
+  /** Full sentences, read after the message of the deed. */
+  message?: string
+  readings?: Reading[]
+}
+
+/** Called after each deed that was done, before anyone hears of it. It can change values with `setValue`. */
+export type Effect = (deed: Deed) => Consequence | undefined
+
 export interface Outcome {
   deed: Deed
   /** False when a guard refused, for example because safety glasses are not on. Nothing changed then. */
   done: boolean
   /** One or two plain sentences for the screen and for screen readers. */
   message: string
+  readings?: Reading[]
 }
 
 export interface Action {
@@ -108,13 +137,13 @@ export class World {
   #thingById: Map<string, Thing>
   #station: string
   #places = new Map<string, Place>()
-  /** Where the held thing came from, so it can go back. */
-  #origin: Place = HOME
   #values = new Map<string, number | boolean | string>()
   #hidden = new Set<string>()
   #focus: string | null = null
   #pointed = 0
   #guards = new Set<Guard>()
+  #effects = new Set<Effect>()
+  #readings: readonly Reading[] = []
   #listeners = new Set<(outcome: Outcome | null) => void>()
 
   /** Starts at `start` when there is such a station, and otherwise at the first one. */
@@ -240,6 +269,8 @@ export class World {
     const { held } = this
     const the = `the ${thing.name}`
 
+    const beyond = here && this.stations.find(({ id }) => id === thing.leadsTo && id !== this.#station)
+    if (beyond) add('enter', `Go to the ${beyond.name}`, { action: 'travel', target: beyond.id })
     if (at === 'hand') add('put-back', `Put ${the} back`, { action: 'place', target: subject })
     if (at === 'worn') add('take-off', `Take off ${the}`, { action: 'place', target: subject })
     if (held && held !== subject && at !== 'worn') {
@@ -385,6 +416,27 @@ export class World {
     return () => void this.#guards.delete(guard)
   }
 
+  /** Adds a simulation. Returns a function that removes it. */
+  addEffect(effect: Effect): () => void {
+    this.#effects.add(effect)
+    return () => void this.#effects.delete(effect)
+  }
+
+  /** Sets what a simulation works out, such as a temperature. The learner cannot set it directly. */
+  setValue(id: string, property: string, value: number | boolean | string): void {
+    this.#values.set(`${this.thing(id).id}.${property}`, value)
+  }
+
+  /** Everything measured since the notebook was last cleared, oldest first. */
+  get readings(): readonly Reading[] {
+    return this.#readings
+  }
+
+  clearReadings(): void {
+    this.#readings = []
+    this.#notify(null)
+  }
+
   /** Calls back with each outcome, and with null when only the focus or visibility changed. */
   subscribe(listener: (outcome: Outcome | null) => void): () => void {
     this.#listeners.add(listener)
@@ -413,7 +465,18 @@ export class World {
         swapped = ` ${returned.message}`
       }
     }
-    const outcome = { deed, done: true, message: this.#apply(deed) + swapped }
+    const messages = [this.#apply(deed) + swapped]
+    const readings: Reading[] = []
+    for (const effect of this.#effects) {
+      const consequence = effect(deed)
+      if (consequence?.message) messages.push(consequence.message)
+      readings.push(...(consequence?.readings ?? []))
+    }
+    const outcome: Outcome = { deed, done: true, message: messages.join(' ') }
+    if (readings.length) {
+      outcome.readings = readings
+      this.#readings = [...this.#readings, ...readings]
+    }
     if (this.#focus !== null && !this.actionsFor(this.#focus).length) this.#focus = null
     this.#notify(outcome)
     return outcome
@@ -424,7 +487,8 @@ export class World {
       this.#station = target
       const names = this.reachable.map(({ name }) => name)
       const here = names.length ? ` Here: ${names.join(', ')}.` : ''
-      return `You are at the ${this.stations.find(({ id }) => id === target)!.name}.${here}`
+      const { name, about } = this.stations.find(({ id }) => id === target)!
+      return `You are at the ${name}.${about ? ` ${about}` : ''}${here}`
     }
     const thing = this.thing(target)
     switch (action) {
@@ -435,8 +499,6 @@ export class World {
         return `You are wearing the ${thing.name}.`
       case 'pick-up':
       case 'disconnect':
-        // Putting a lead back must not connect it again unnoticed, so it goes home instead.
-        this.#origin = action === 'disconnect' ? HOME : this.placeOf(target)
         this.#places.set(target, { at: 'hand' })
         return `You are holding the ${thing.name}.`
 
@@ -447,7 +509,8 @@ export class World {
           const joined = action === 'connect' ? 'connected to' : 'on'
           return `The ${thing.name} is ${joined} the ${this.thing(to).name}.`
         }
-        this.#places.set(target, this.placeOf(target).at === 'hand' ? this.#returnPlace(target) : HOME)
+        // Home, and not onto what it was taken from, or that could never be freed for something else.
+        this.#places.set(target, HOME)
         return `The ${thing.name} is back in its place.`
       }
       case 'switch-on':
@@ -466,15 +529,6 @@ export class World {
       default:
         return `You used the ${this.thing(tool!).name} on the ${thing.name}.`
     }
-  }
-
-  /** The held thing goes back where it was, or home if something else has taken that spot since. */
-  #returnPlace(held: string): Place {
-    const origin = this.#origin
-    if (origin.at !== 'on') return origin
-    if (!this.#fits(held, this.thing(origin.id))) return HOME
-    const taken = this.#carried(origin.id).includes(origin.slot)
-    return taken ? { ...origin, slot: this.#freeSlot(origin.id) } : origin
   }
 
   #fits(held: string, target: Thing): boolean {

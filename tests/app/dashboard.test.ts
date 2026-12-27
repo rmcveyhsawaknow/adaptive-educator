@@ -153,6 +153,7 @@ it('names subjects as they are read inside a sentence, and marks trades', () => 
       { ...subject, title: 'English language arts' },
     ],
     courses: [{ ...card, id: 'c' }],
+    pathways: [],
   } as unknown as Parameters<typeof catalogOf>[0])
   expect(subjects.map(({ name }) => name)).toEqual(['math', 'English language arts'])
   expect(courses[0]!.trade).toBe(true)

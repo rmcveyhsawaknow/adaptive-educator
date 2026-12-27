@@ -514,3 +514,202 @@ describe('swapping', () => {
     })
   })
 })
+
+describe('safety', () => {
+  const skill = (id: string, grade: number, prerequisites: string[], weights: SkillNode['aptitudes']) => ({
+    id,
+    name: id,
+    grade,
+    prerequisites,
+    standards: [],
+    aptitudes: weights,
+    baseline: false,
+  })
+  const SAW = 'practical.tools.saw-drill'
+  const GEAR = 'practical.safety.protective-gear'
+  const SPOT = 'practical.safety.spot-hazards'
+  const shop = new SkillGraph([
+    skill(SPOT, 3, [], { procedural: 1 }),
+    skill(GEAR, 5, [SPOT], { procedural: 1 }),
+    skill('practical.tools.layout-mark', 5, [SPOT], { mechanical: 1 }),
+    skill(SAW, 5, ['practical.tools.layout-mark', GEAR], { mechanical: 1 }),
+  ])
+  const lesson = (id: string, ...skills: string[]) => ({ type: 'lesson' as const, id, skills, minutes: 10 })
+  const shopCatalog = (safety: boolean): Catalog => ({
+    subjects: [{ id: 'practical', name: 'practical skills' }],
+    courses: [
+      {
+        id: 'tools',
+        subject: 'practical',
+        trade: true,
+        // The second one is about marking out, and uses the saw as well.
+        activities: [lesson('saw', SAW), lesson('mark-and-cut', 'practical.tools.layout-mark', SAW)],
+      },
+      ...(safety
+        ? [
+            {
+              id: 'safe',
+              subject: 'practical',
+              trade: false,
+              activities: [lesson('spot', SPOT), lesson('gear', GEAR)],
+            },
+          ]
+        : []),
+    ],
+  })
+  const answers = (...skills: string[]): LearningEvent[] =>
+    skills.flatMap((id) =>
+      Array.from({ length: 6 }, () => ({
+        time: noon(0),
+        verb: 'answered' as const,
+        type: 'lesson' as const,
+        course: 'safe',
+        activity: 'x',
+        object: 'i',
+        skills: [id],
+        difficulty: 2,
+        guess: 0,
+        score: 1,
+        hints: 0,
+        attempt: 1,
+        seconds: 20,
+        readAloud: true,
+        modality: 'read' as const,
+      })),
+    )
+  /** The activities of a week, offers included, after these skills were practiced well. */
+  const week = (safety: boolean, practiced: string[], change?: (mastery: Mastery) => void) => {
+    const mastery = new Mastery(shop, start)
+    for (const event of answers(...practiced)) if (event.verb === 'answered') mastery.answer(event)
+    change?.(mastery)
+    const state = { mastery: mastery.changes(), records: start.records }
+    const plan = new Planner(shop, shopCatalog(safety)).plan(state, noon(1), { minutes: 60 })
+    return { plan, all: plan.items.flatMap((item) => [item, ...(item.offer ?? [])]) }
+  }
+  const ids = (all: { activity: string }[]) => new Set(all.map(({ activity }) => activity))
+
+  it('comes before the saw, in every track and on every day', () => {
+    expect(ids(week(true, []).all)).toEqual(new Set(['spot']))
+    expect(ids(week(true, [SPOT]).all)).toEqual(new Set(['gear']))
+    const ready = ids(week(true, [SPOT, GEAR]).all)
+    expect(ready).toContain('saw')
+  })
+
+  it('says which skill it leads to in stretch work', () => {
+    const marking = 'practical.tools.layout-mark'
+    const { plan } = week(true, [SPOT, marking, marking])
+    const stretch = plan.items.find(({ kind }) => kind === 'stretch')!
+    expect(stretch).toMatchObject({ activity: 'gear', skill: GEAR })
+    expect(stretch.reason).toContain(SAW)
+  })
+
+  it('is not taken from a placement', () => {
+    const placed = week(true, [], (mastery) => mastery.seed([SPOT, GEAR], 6, 0.2, noon(0)))
+    expect(ids(placed.all)).toEqual(new Set(['spot']))
+  })
+
+  it('is not proven by wrong answers after or before a strong placement', () => {
+    for (const first of [true, false]) {
+      const place = (mastery: Mastery) => mastery.seed([SPOT, GEAR], 6, 0.2, noon(0))
+      const { all } = week(true, [], (mastery) => {
+        if (first) place(mastery)
+        for (const event of answers(SPOT).slice(0, 4))
+          if (event.verb === 'answered') mastery.answer({ ...event, difficulty: -1, score: 0 })
+        if (!first) place(mastery)
+      })
+      expect(ids(all)).toEqual(new Set(['spot']))
+    }
+  })
+
+  it('is asked for by any skill of an activity, also in the baseline, and never blocks the rest', () => {
+    const math = (id: string, needs: string[]) => ({
+      ...skill(id, 4, needs, { quantitative: 1 }),
+      baseline: true,
+      standards: [{ framework: 'test', code: id }],
+    })
+    const mixed = new SkillGraph([
+      ...shop.skills,
+      math('math.a.one', []),
+      math('math.a.two', ['math.a.one']),
+    ])
+    const activities = [lesson('one', 'math.a.one', SAW), lesson('two', 'math.a.two')]
+    const make = (safety: boolean) => {
+      const { subjects, courses } = shopCatalog(safety)
+      const course = { id: 'math', subject: 'math', trade: false, activities }
+      const all: Catalog = {
+        subjects: [...subjects, { id: 'math', name: 'math' }],
+        courses: [...courses.filter(({ id }) => id !== 'tools'), course],
+      }
+      return new Planner(mixed, all).plan(start, noon(1), { minutes: 60 }).items
+    }
+    const lead = make(true).find(({ kind }) => kind === 'baseline')!
+    expect(lead).toMatchObject({ activity: 'spot', reason: expect.stringContaining('math.a.one') })
+    expect(make(false).filter(({ kind }) => kind === 'baseline')).toMatchObject([{ activity: 'two' }])
+  })
+
+  it('is offered again when it was finished but not shown', () => {
+    const state = {
+      mastery: [],
+      records: { ...start.records, finished: { 'safe.spot': noon(0) } },
+    }
+    const { items } = new Planner(shop, shopCatalog(true)).plan(state, noon(1), { minutes: 60 })
+    expect(ids(items)).toEqual(new Set(['spot']))
+  })
+
+  it('is checked again when an earlier plan is put back', () => {
+    const { plan } = week(true, [SPOT, GEAR])
+    expect(ids(plan.items)).toContain('saw')
+    const restored = new Planner(shop, shopCatalog(true)).restore(start, plan)
+    expect(ids(restored.items.flatMap((item) => [item, ...(item.offer ?? [])]))).not.toContain('saw')
+  })
+
+  it('keeps tools out of the plan when no lesson teaches it', () => {
+    expect(week(false, []).plan.items).toEqual([])
+  })
+
+  it('takes a saw out of a plan that was made before', () => {
+    const { plan } = week(true, [SPOT, GEAR])
+    const state = { mastery: [], records: { ...start.records, plan } }
+    const next = new Planner(shop, shopCatalog(true)).plan(state, noon(1) + 1000)
+    expect(ids(next.items)).not.toContain('saw')
+  })
+})
+
+describe('paths the learner follows', () => {
+  const welding = { id: 'welding', title: 'Welding', skills: grades.map((grade) => `metal.weld.g${grade}`) }
+  const planner = new Planner(graph, { ...catalog, pathways: [welding] })
+  const start = { grade: 5 }
+  const reasons = (records: EngineState['records']) =>
+    planner
+      .plan({ mastery: [], records: { start, ...records } }, noon(0))
+      .items.filter(({ kind }) => kind === 'stretch')
+      .map(({ reason }) => reason)
+
+  it('lead the stretch work, and the reason says so', () => {
+    const reason = 'This is part of a path you follow: Welding.'
+    expect(reasons({ pathways: { welding: { choice: 'followed' } } })).toContain(reason)
+    expect(reasons({})).not.toContain(reason)
+    expect(reasons({ pathways: { welding: { choice: 'dismissed' } } })).not.toContain(reason)
+  })
+
+  it('leave today’s plan as soon as the learner turns them down', () => {
+    const followed = { start, pathways: { welding: { choice: 'followed' as const } } }
+    const plan = planner.plan({ mastery: [], records: followed }, noon(0))
+    expect(engineRecordsSchema.parse({ plan })).toEqual({ plan })
+    const records = { start, plan, pathways: { welding: { choice: 'dismissed' as const } } }
+    const { items } = planner.plan({ mastery: [], records }, noon(0))
+    expect(plan.items.some(({ path }) => path)).toBe(true)
+    expect(items.some(({ path, reason }) => path || reason.includes('path you follow'))).toBe(false)
+  })
+
+  it('show the next activities, starting from what comes first', () => {
+    const state: EngineState = { mastery: [], records: { start: { grade: 3 } } }
+    const steps = planner.towards(state, ['metal.weld.g7', 'wood.saw.g3'], noon(0), 3)
+    expect(steps.map(({ skill, towards }) => [skill, towards])).toEqual([
+      ['metal.weld.g3', 'metal.weld.g7'],
+      ['wood.saw.g3', 'wood.saw.g3'],
+    ])
+    expect(planner.towards(state, ['metal.weld.g7', 'wood.saw.g3'], noon(0), 1)).toHaveLength(1)
+    expect(planner.towards(state, ['not.in.graph'], noon(0), 3)).toEqual([])
+  })
+})

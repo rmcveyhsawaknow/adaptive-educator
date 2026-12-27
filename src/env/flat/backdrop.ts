@@ -90,10 +90,13 @@ const PLACES: Record<EnvironmentId, { wall: number; shapes: Shape[] }> = {
   'world-location': {
     wall: COLOR.sky,
     shapes: [
-      [COLOR.lamplight, circle(320, 48, 22)],
-      [COLOR.leaf, `M0 150q70-70 150-20t120-30 130 30v110H0z`],
-      [COLOR.sandstone, `M60 160l56-86 56 86z`],
-      [COLOR.sandstone, rect(0, 158, 400, 82)],
+      [COLOR.walnut, rect(34, 24, 156, 88)],
+      [COLOR.denim, rect(41, 31, 142, 74)],
+      [COLOR.leaf, `M52 42h34l-8 20-14 6zM70 70l14 6-10 24zM104 44h62l-12 24-20 2-8 22-14-22z`],
+      [COLOR.walnut, rect(293, 124, 14, 26)],
+      [COLOR.denim, circle(300, 76, 50)],
+      [COLOR.leaf, `M272 44l34-10 22 14-12 18 8 14-22 32-12-34-20-10z`],
+      ...room(COLOR.oak, COLOR.walnut),
     ],
   },
 }

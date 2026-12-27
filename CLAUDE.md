@@ -18,6 +18,7 @@ npm run e2e      # browser tests (Playwright, browser/*.spec.ts), see docs/quali
 npm run build    # type check and production build into dist/
 npm run build:portable # build that opens from a folder, see docs/offline.md
 npm run check:assets # model sizes, scene budgets and license entries
+npm run check:reviews # which courses have passed their review, see docs/quality/content-review.md
 npm run check:hosts  # after a build: no new outbound hosts
 npm run check:size   # after a build: download budgets, see docs/quality/performance.md
 npm run format   # Prettier
