@@ -9,7 +9,7 @@ import {
 } from 'idb'
 import type { EventSummary, LearningEvent } from '../../engine/events.ts'
 import type { EngineRecords, MasteryRecord } from '../../engine/records.ts'
-import type { Preferences, Profile } from './schema.ts'
+import type { Bookmark, Preferences, Profile } from './schema.ts'
 
 type Owned<T> = T & { profile: string }
 
@@ -22,11 +22,13 @@ export interface Rows {
   /** The sequence is given on saving and keeps the order. */
   events: Owned<LearningEvent> & { sequence?: number }
   summaries: Owned<EventSummary>
+  /** One per activity. The key keeps placement, which has no course, in the same table. */
+  bookmarks: Owned<Bookmark> & { key: string }
   settings: { name: 'active-profile'; value: string }
 }
 export type Table = keyof Rows
 /** Tables with rows that belong to one learner. */
-export type OwnedTable = 'preferences' | 'mastery' | 'records' | 'events' | 'summaries'
+export type OwnedTable = 'preferences' | 'mastery' | 'records' | 'events' | 'summaries' | 'bookmarks'
 /** Tables whose rows are read one at a time by a single key. */
 export type KeyedTable = 'profiles' | 'preferences' | 'settings'
 
@@ -39,6 +41,7 @@ export interface Transaction {
   count(table: OwnedTable, profile: string): Promise<number>
   put<T extends Table>(table: T, row: Rows[T]): Promise<void>
   remove(table: 'profiles' | 'settings', key: string): Promise<void>
+  removeBookmark(profile: string, key: string): Promise<void>
   /** Removes the oldest events of one learner. */
   removeEvents(profile: string, count: number): Promise<void>
   /** Removes every row of one learner. */
@@ -71,6 +74,7 @@ interface Tables extends DBSchema {
     value: Rows['summaries']
     indexes: { profile: string }
   }
+  bookmarks: { key: [string, string]; value: Rows['bookmarks']; indexes: { profile: string } }
   settings: { key: string; value: Rows['settings'] }
 }
 
@@ -94,6 +98,11 @@ export const migrations: readonly Migration[] = [
     owned('records', { keyPath: ['profile', 'name'] })
     owned('summaries', { keyPath: ['profile', 'week', 'verb', 'course', 'skill', 'object'] })
     owned('events', { keyPath: 'sequence', autoIncrement: true })
+  },
+  (database) => {
+    database
+      .createObjectStore('bookmarks', { keyPath: ['profile', 'key'] })
+      .createIndex('profile', 'profile')
   },
 ]
 
@@ -157,6 +166,7 @@ export async function openIndexedDatabase(
           count: (table, profile) => open(table).index('profile').count(profile),
           put: async (table, row) => void (await open(table).put(row as Rows['events'])),
           remove: (table, key) => open(table).delete(key as never),
+          removeBookmark: (profile, key) => open('bookmarks').delete([profile, key] as never),
           async removeEvents(profile, count) {
             // Several times faster than a cursor, which waits for each row.
             const events = open('events')
@@ -190,6 +200,7 @@ export function openMemoryDatabase(): Database {
     records: new Map(),
     events: new Map(),
     summaries: new Map(),
+    bookmarks: new Map(),
     settings: new Map(),
   }
   let sequence = 0
@@ -201,6 +212,7 @@ export function openMemoryDatabase(): Database {
     events: (row) => String(row.sequence),
     summaries: (row) =>
       JSON.stringify([row.profile, row.week, row.verb, row.course, row.skill, row.object]),
+    bookmarks: (row) => JSON.stringify([row.profile, row.key]),
     settings: (row) => row.name,
   }
   const transaction: Transaction = {
@@ -222,6 +234,7 @@ export function openMemoryDatabase(): Database {
       for (const [key] of own.slice(0, count)) tables.events.delete(key)
     },
     remove: async (table, key) => void tables[table].delete(key),
+    removeBookmark: async (profile, key) => void tables.bookmarks.delete(JSON.stringify([profile, key])),
     async clear(table, profile) {
       for (const [key, row] of tables[table]) if (row.profile === profile) tables[table].delete(key)
     },

@@ -4,19 +4,19 @@ The shell (`src/app/shell.ts`) opens the store, follows the address, and draws t
 
 ## Addresses
 
-| Address | Screen |
-| --- | --- |
-| `#home` or nothing | Welcome, or who is learning |
-| `#onboarding`, `#onboarding=<step>` | Setup |
-| `#placement`, `#placement=<subject>` | Placement |
-| `#plan` | Today |
-| `#course` | All courses |
-| `#course=<id>` | One course |
-| `#course=<id>&lesson=<id>`, also `lab` and `assessment` | One activity |
-| `#strengths` | Strengths |
-| `#pathway`, `#pathway=<id>` | Pathways |
-| `#settings`, `#settings=<page>` | Settings |
-| `#kit` | The component gallery, outside the shell |
+| Address                                                 | Screen                                   |
+| ------------------------------------------------------- | ---------------------------------------- |
+| `#home` or nothing                                      | Welcome, or who is learning              |
+| `#onboarding`, `#onboarding=<step>`                     | Setup                                    |
+| `#placement`, `#placement=<subject>`                    | Placement                                |
+| `#plan`                                                 | Today                                    |
+| `#course`                                               | All courses                              |
+| `#course=<id>`                                          | One course                               |
+| `#course=<id>&lesson=<id>`, also `lab` and `assessment` | One activity                             |
+| `#strengths`                                            | Strengths                                |
+| `#pathway`, `#pathway=<id>`                             | Pathways                                 |
+| `#settings`, `#settings=<page>`                         | Settings                                 |
+| `#kit`                                                  | The component gallery, outside the shell |
 
 Make links with `hrefTo(route)`, and never by hand. `parseRoute` refuses anything that is not a plain id, and ignores parts it does not know.
 
@@ -37,6 +37,7 @@ export const plan: ShowScreen = async ({ store, learner, go }) => ({
 - Every screen must open without a learner, because a link can be pasted on a new device.
 - Throw a `NotFoundError` when the address names something that does not exist. Any other error shows a screen with a way to try again.
 - The shell draws `title` as the page heading and moves the focus there, so start your own headings at level 2.
+- `enter` runs once the screen is on the page. Start clocks and sound there, not while the screen is being made.
 - `destroy` runs when the learner leaves, also when the page closes. Record unfinished work there.
 - After a change to the profile or preferences, call `reloadLearner()`. It applies the look.
 - To switch learners, or after creating one, call `useLearner(id)`. Each tab keeps its own learner, so two children with two tabs never mix their answers.

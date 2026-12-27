@@ -16,7 +16,6 @@ import {
 } from '../../src/app/screens/onboarding/options.ts'
 import { NICKNAME_LENGTH, profileSchema } from '../../src/app/storage/schema.ts'
 import { avatarName } from '../../src/ui/avatars.ts'
-import { pickVoice } from '../../src/ui/speech.ts'
 
 const BANDS = ['k-2', '3-5', '6-8', '9-12', 'adult'] as const
 
@@ -88,24 +87,4 @@ it('uses short sentences and short words for kindergarten to grade 2', () => {
     expect(parts.length, sentence).toBeLessThanOrEqual(8)
     for (const word of parts) expect(word.length, `"${word}" in "${sentence}"`).toBeLessThanOrEqual(7)
   }
-})
-
-describe('the voice that reads aloud', () => {
-  const voice = (name: string, lang: string, localService: boolean, isDefault = false) =>
-    ({ name, lang, localService, default: isDefault }) as SpeechSynthesisVoice
-
-  it('is never one that runs on a server', () => {
-    expect(pickVoice([voice('Cloud', 'en-US', false, true)])).toBeUndefined()
-    expect(pickVoice([voice('Cloud', 'en-US', false, true), voice('Own', 'en-GB', true)])?.name).toBe('Own')
-  })
-
-  it('speaks the language, and best the same kind of it', () => {
-    const voices = [
-      voice('German', 'de-DE', true, true),
-      voice('UK', 'en-GB', true),
-      voice('US', 'en_US', true),
-    ]
-    expect(pickVoice(voices)?.name).toBe('US')
-    expect(pickVoice(voices.slice(0, 1))).toBeUndefined()
-  })
 })

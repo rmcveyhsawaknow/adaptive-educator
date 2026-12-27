@@ -6,11 +6,8 @@ import {
   button,
   choices,
   el,
-  localVoice,
   note,
   progress,
-  speak,
-  stopSpeaking,
   textField,
   uniqueId,
   type AvatarId,
@@ -20,6 +17,7 @@ import {
 import { NotFoundError } from '../content.ts'
 import { hrefTo, parseRoute, type Route } from '../router.ts'
 import type { AppContext, ShowScreen } from '../screen.ts'
+import { findSpeaker } from '../speech.ts'
 import { NICKNAME_LENGTH } from '../storage/schema.ts'
 import classroom from './onboarding/classroom.jpg'
 import './onboarding/onboarding.css'
@@ -85,6 +83,24 @@ function saveDraft() {
 function openStep({ grade, nickname, avatar }: Draft, steps: readonly Step[], asked: Step = 'grade'): Step {
   if (!grade || !steps.includes(asked)) return 'grade'
   return asked !== 'grade' && !(nickname && avatar) ? 'nickname' : asked
+}
+
+/** Counts the calls, so that one still reading or waiting for a voice can tell that it was replaced. */
+let turn = 0
+
+function stopSpeaking() {
+  turn++
+  globalThis.speechSynthesis?.cancel()
+}
+
+/** Reads the sentences one at a time, because some browsers cut off a long text. */
+async function speak(...sentences: string[]) {
+  const mine = ++turn
+  const speaker = await findSpeaker()
+  const read = ([sentence, ...rest]: string[]) => {
+    if (mine === turn && sentence) speaker?.speak(sentence, { onEnd: () => read(rest) })
+  }
+  read(sentences)
 }
 
 /** What a step puts on the screen. */
@@ -162,7 +178,7 @@ export const onboarding: ShowScreen = async (context, route) => {
   listen.hidden = true
   const noVoice = el('p', { hidden: true }, 'This device cannot read aloud. A grown-up can read with you.')
   let left = false
-  void localVoice().then((voice) => {
+  void findSpeaker().then((voice) => {
     if (left) return
     listen.hidden = !voice
     // Said once, on the first step that young learners have to themselves.

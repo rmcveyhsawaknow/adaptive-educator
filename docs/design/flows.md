@@ -256,7 +256,7 @@ Checked against the rules in [privacy.md](../privacy.md).
 | P11 Strengths are the learner's own | Each shows its evidence. My data has Reset my strengths. On a shared device the learner list warns that anyone can open a profile |
 | P12 The privacy page stays true | The issue that builds each screen updates `privacy.html`. Setup (#18) added what it saves and how reading aloud works |
 
-One point for the improvements team: some browsers offer speech voices that run on a server, which would send lesson text off the device. The security policy may not stop that. Use only voices the browser marks as local, or bundled audio. `speak()` in `src/ui/speech.ts` does this, so use it for all reading aloud.
+One point for the improvements team: some browsers offer speech voices that run on a server, which would send lesson text off the device. The security policy may not stop that. Use only voices the browser marks as local, or bundled audio. `findSpeaker()` in `src/app/speech.ts` does this, so use it for all reading aloud.
 
 ## Decisions
 
