@@ -1,9 +1,19 @@
 import { button, el, note, openDialog, toast } from '../../ui'
+import type { EngineRecords } from '../../engine/records.ts'
 import { resetStrengths } from '../../engine/learn.ts'
 import { saveProgressFile } from '../save-file.ts'
-import type { Route } from '../router.ts'
+import { hrefTo, type Route } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
 import { GRADE_BANDS } from './grade-bands.ts'
+
+/** What the engine keeps besides skills, in the words of the page. */
+const FINDINGS: [(keyof EngineRecords)[], string][] = [
+  [['start', 'placement'], 'Where you started, and your check results'],
+  [['behavior'], 'How you like to work'],
+  [['interests'], 'What you seem to like'],
+  [['strengthHistory', 'dismissedStrengths'], 'Your strengths over time'],
+  [['plan'], 'Your plan'],
+]
 
 /** What is stored about one learner, and what they can do with it (docs/design/flows.md, 13). */
 export const myData: ShowScreen = async ({ learner, store, go, reloadLearner }) => {
@@ -19,10 +29,11 @@ export const myData: ShowScreen = async ({ learner, store, go, reloadLearner }) 
     }
   const { profile } = learner
   const { id, nickname } = profile
-  const [events, summaries, mastery, bookmarks] = await Promise.all([
+  const [events, summaries, mastery, records, bookmarks] = await Promise.all([
     store.events(id),
     store.eventSummaries(id),
     store.mastery(id),
+    store.records(id),
     store.bookmarks(id),
   ])
   // A total counts an event once for each of its skills, so this is a close number for a long history.
@@ -37,7 +48,13 @@ export const myData: ShowScreen = async ({ learner, store, go, reloadLearner }) 
       return true
     } catch (error) {
       console.error(error)
-      say('stop', 'The file did not save. Your progress is still on this device. Try again.')
+      const here = await store.listProfiles().catch(() => [profile])
+      say(
+        'stop',
+        here.some((other) => other.id === id)
+          ? 'The file did not save. Your progress is still on this device. Try again.'
+          : `${nickname} was erased in another tab, so there is nothing to save.`,
+      )
       return false
     }
   }
@@ -69,6 +86,9 @@ export const myData: ShowScreen = async ({ learner, store, go, reloadLearner }) 
       ],
     })
 
+  let closed = false
+  /** False from the moment the address changes, which is before the next screen has loaded. */
+  const stillHere = () => !closed && location.hash === hrefTo({ name: 'settings', id: 'data' })
   const eraseNow = async () => {
     try {
       await store.deleteProfile(id)
@@ -78,15 +98,16 @@ export const myData: ShowScreen = async ({ learner, store, go, reloadLearner }) 
       return
     }
     await reloadLearner()
-    toast(`${nickname} was erased from this device.`)
-    go({ name: 'home' }, { replace: true })
+    toast(`${nickname} was erased from this app.`)
+    if (stillHere()) go({ name: 'home' }, { replace: true })
   }
   const erase = (saved = false) =>
     openDialog({
       title: `Erase ${nickname}?`,
       content: [
-        el('p', {}, `This removes all of ${nickname}’s progress from this device. It cannot be undone.`),
-        saved && note('info', 'Look in your downloads first and check that the file is there.'),
+        el('p', {}, `This removes all of ${nickname}’s progress from this app. It cannot be undone.`),
+        el('p', {}, 'Files you saved stay in your downloads until you delete them there.'),
+        saved && note('info', 'First look in your downloads and check that the new file is there.'),
       ],
       actions: [
         ...(saved
@@ -122,7 +143,10 @@ export const myData: ShowScreen = async ({ learner, store, go, reloadLearner }) 
         ),
         row('Your settings', 'Saved'),
         row('Answers and activities', count(activity, 'entry', 'entries')),
-        row('What the app thinks you know, are good at and like', count(mastery.length, 'skill', 'skills')),
+        row('What the app thinks you know and are good at', count(mastery.length, 'skill', 'skills')),
+        ...FINDINGS.filter(([names]) => names.some((name) => records[name])).map(([, label]) =>
+          row(label, 'Saved'),
+        ),
         row('Places you stopped', count(bookmarks.length, 'activity', 'activities')),
       ),
       button('Save a progress file', { onPress: () => void save() }),
@@ -141,5 +165,6 @@ export const myData: ShowScreen = async ({ learner, store, go, reloadLearner }) 
       button('Erase this learner', { onPress: () => erase() }),
     ],
     back,
+    destroy: () => (closed = true),
   }
 }

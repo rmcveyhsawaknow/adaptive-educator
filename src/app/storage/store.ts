@@ -330,22 +330,21 @@ export class LearnerStore {
 
   /**
    * Saves the learners from a file read with readProgressFile. A learner who is already on this device is
-   * kept, and the one from the file is added beside them with a number after the nickname, unless `replace`
-   * is set.
+   * kept, and the one from the file is added beside them, unless `replace` is set. A nickname that someone else
+   * has gets a number.
    */
   async importProgress(file: ProgressFile, { replace = false } = {}): Promise<Profile[]> {
     return this.#database.run(everyTable, 'readwrite', async (transaction) => {
       const imported: Profile[] = []
       for (const learner of file.learners) {
         const exists = await transaction.get('profiles', learner.profile.id)
-        const profile =
-          exists && !replace
-            ? {
-                ...learner.profile,
-                id: createId(),
-                nickname: freeNickname(learner.profile.nickname, await sortedProfiles(transaction)),
-              }
-            : learner.profile
+        const profileId = exists && !replace ? createId() : learner.profile.id
+        const others = (await sortedProfiles(transaction)).filter(({ id }) => id !== profileId)
+        const profile = {
+          ...learner.profile,
+          id: profileId,
+          nickname: freeNickname(learner.profile.nickname, others),
+        }
         if (exists && replace) for (const table of ownedTables) await transaction.clear(table, profile.id)
         await transaction.put('profiles', profile)
         await transaction.put('preferences', { ...learner.preferences, profile: profile.id })

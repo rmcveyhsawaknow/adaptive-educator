@@ -81,7 +81,7 @@ test('a learner saves a file, erases the profile and opens the file again, by ke
   const download = page.waitForEvent('download')
   await page.keyboard.press('Enter') // the first button saves a file
   const text = await readFile(await (await download).path(), 'utf8')
-  await expect(dialog.getByText('Look in your downloads first')).toBeVisible()
+  await expect(dialog.getByText('First look in your downloads')).toBeVisible()
   await page.keyboard.press('Tab')
   await expect(page.getByRole('button', { name: 'Erase Comet' })).toBeFocused()
   await page.keyboard.press('Enter')
@@ -128,6 +128,46 @@ test('a file for a learner who is already here keeps both, or replaces after ask
   await press(page, 'Replace')
   await expect(title(page)).toHaveText('Today')
   expect(await names(page)).toEqual(['Comet', 'Comet 2'])
+})
+
+test('a double press adds once, and leaving during the import changes nothing on screen', async ({
+  page,
+}) => {
+  await withComet(page)
+  await page.goto(`${DEV_URL}/#settings=data`)
+  const file = JSON.parse(await saveFile(page))
+  file.learners[0].profile.id = 'someone-else'
+  file.learners[0].profile.nickname = 'Maple'
+  await page.goto(`${DEV_URL}/#home=file`)
+  await choose(page, JSON.stringify(file))
+  await page.getByRole('button', { name: 'Add to this device' }).evaluate((add: HTMLElement) => {
+    add.click()
+    add.click()
+    location.hash = '#course'
+  })
+  await expect(page.getByText('Maple can go on learning here.')).toBeVisible()
+  await expect(title(page)).toHaveText('Courses')
+  expect(await names(page)).toEqual(['Comet', 'Maple'])
+  await page.goto(`${DEV_URL}/#settings`)
+  await expect(page.getByText('For Comet.')).toBeVisible()
+})
+
+test('a file with newer work says so, and a failed import leads back to choosing', async ({ page }) => {
+  await withComet(page)
+  await page.goto(`${DEV_URL}/#settings=data`)
+  const file = JSON.parse(await saveFile(page))
+  file.learners[0].events = [{ verb: 'started', course: 'c', type: 'lesson', activity: 'l', time: 5 }]
+  await page.goto(`${DEV_URL}/#home=file`)
+  await choose(page, JSON.stringify(file))
+  await expect(page.getByText('The file has newer work.')).toBeVisible()
+  await page.evaluate(() => {
+    IDBDatabase.prototype.transaction = () => {
+      throw new Error('The disk is full')
+    }
+  })
+  await press(page, 'Keep both')
+  await expect(page.getByText('The file could not be saved on this device.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Choose a file' })).toBeFocused()
 })
 
 test('a file that cannot be read changes nothing and says so', async ({ page }) => {

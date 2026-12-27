@@ -20,7 +20,8 @@ z.config({ jitless: true })
 
 const ID = /^[a-zA-Z0-9]+([-._][a-zA-Z0-9]+)*$/
 const id = z.string().check(z.regex(ID), z.maxLength(200))
-const time = z.number().check(z.int(), z.nonnegative())
+/** In milliseconds, up to the last one a Date can show. */
+const time = z.number().check(z.int(), z.nonnegative(), z.maximum(8.64e15))
 const band = z.enum(['k-2', '3-5', '6-8', '9-12', 'adult'] as const satisfies readonly GradeBand[])
 
 export const NICKNAME_LENGTH = 24
