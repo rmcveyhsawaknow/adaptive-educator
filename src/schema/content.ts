@@ -1,0 +1,568 @@
+// The course content schema. This file is the single source: TypeScript types are inferred from it and
+// the JSON Schema files in ./json are generated from it with `npm run content:schema`.
+// App code should use `import type` from here so the validator stays out of the bundle. For that reason no
+// field has a schema default: the types describe the JSON exactly as it is written.
+import { z } from 'zod'
+import type { CourseKind } from '../engine/environment.ts'
+
+// --- Shared values ---
+
+const id = z
+  .string()
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Use lowercase words joined by hyphens, for example "tape-measure"')
+  .max(64)
+
+const skillId = z
+  .string()
+  .regex(
+    /^[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+(-[a-z0-9]+)*)+$/,
+    'Use a dotted skill id, for example "math.fractions.equivalence"',
+  )
+  .max(120)
+
+const text = (max: number) =>
+  z
+    .string()
+    .max(max)
+    .refine((value) => value.trim() !== '', 'Must not be blank')
+
+const html = /<[a-zA-Z/!]/
+const htmlMessage = 'HTML is not allowed. For math, put it between dollar signs: "$a < b$"'
+
+/** One line of plain text. The app shows it as is, without Markdown. */
+const label = text(160)
+  .regex(/^[^\r\n]*$/, 'Must be a single line')
+  .refine((value) => !html.test(value), htmlMessage)
+
+/** Inline math between dollar signs. A dollar sign for money is written with a backslash before it. */
+const inlineMath = /(?<!\\)\$(?:\\.|[^$\\\n])+\$/g
+/** Inline links and images, reference links and their definitions, and bare addresses. */
+const link = /\]\s?[([]|^\s*\[[^\]]+\]:|:\/\/|\bwww\./im
+
+/** Markdown with inline math. HTML and links are refused so content can never inject markup or point elsewhere. */
+const markdown = text(6000)
+  .refine((value) => !html.test(value.replace(inlineMath, '')), htmlMessage)
+  .refine(
+    (value) => !link.test(value.replace(inlineMath, '')),
+    'Links and inline images are not allowed. Cite a source, or use an image field',
+  )
+
+const mediaPath = (extensions: string) =>
+  z
+    .string()
+    .regex(
+      new RegExp(`^media/[a-z0-9-]+(/[a-z0-9-]+)*\\.(${extensions})$`),
+      `Use a file in this folder's media/ directory with a lowercase name ending in ${extensions.replaceAll('|', ', ')}`,
+    )
+
+const uniqueIds = <T extends { id: string }>(list: readonly T[]) =>
+  new Set(list.map((entry) => entry.id)).size === list.length
+const uniqueValues = (list: readonly unknown[]) => new Set(list).size === list.length
+const uniqueIdsMessage = 'Two entries have the same id'
+
+const ids = z.array(id).min(1).refine(uniqueValues, 'The same id is listed twice')
+const skills = z.array(skillId).min(1).refine(uniqueValues, 'The same skill is listed twice')
+const minutes = z.number().int().min(1).max(240)
+const share = z.number().min(0).max(1)
+
+export const gradeBandSchema = z.enum(['k-2', '3-5', '6-8', '9-12', 'adult'])
+
+export const modalitySchema = z.enum(['read', 'watch', 'listen', 'interact', 'hands-on'])
+
+export const standardSchema = z.strictObject({
+  framework: id.describe('Standards framework, for example "ccss-math" or "ngss"'),
+  code: label
+    .max(60)
+    .describe('The published code only. Do not copy the text of the standard (docs/licensing.md)'),
+})
+
+const standards = z.array(standardSchema)
+
+export const sourceSchema = z.strictObject({
+  id,
+  title: label,
+  publisher: label,
+  url: z.url({ protocol: /^https$/, error: 'Use a full https:// link' }),
+  accessed: z.iso.date('Use a date such as 2026-12-27'),
+  use: z
+    .enum(['reference', 'adapted'])
+    .describe('"reference" for facts checked against it, "adapted" when its text or media is reused'),
+  license: z
+    .enum(['public-domain', 'cc0', 'cc-by'])
+    .optional()
+    .describe('Required when use is "adapted". Only these licenses are accepted'),
+})
+
+const sources = z
+  .array(
+    sourceSchema.refine((source) => source.use === 'reference' || source.license !== undefined, {
+      path: ['license'],
+      error: 'Adapted material needs its license',
+    }),
+  )
+  .refine(uniqueIds, uniqueIdsMessage)
+
+export const imageSchema = z.strictObject({
+  src: mediaPath('svg|png|jpg|webp|avif'),
+  alt: label.describe('What the image shows, for a learner who cannot see it'),
+  caption: label.optional(),
+  source: id.optional().describe('Source id, when the image is not original work'),
+})
+
+export const audioSchema = z.strictObject({
+  src: mediaPath('mp3|ogg|m4a'),
+  source: id.optional().describe('Source id, when the recording is not original work'),
+})
+
+/** Where in the environment an activity happens. The environment registry gives these ids meaning. */
+const placeSchema = z.strictObject({
+  variant: id.optional().describe('Themed variant, for example a museum wing'),
+  bay: id.optional().describe('Station inside the environment, for example "welding-booth"'),
+})
+
+/** Ids of the course or bank sources that back a statement. */
+const cites = ids.optional().describe('Ids of the sources that back this')
+
+// --- Lab procedures, shared by labs and in-scene assessment tasks ---
+
+/** What the learner does. The environments team extends this list with the interaction system. */
+export const actionSchema = z.enum([
+  'inspect',
+  'wear',
+  'pick-up',
+  'place',
+  'use',
+  'connect',
+  'disconnect',
+  'set',
+  'switch-on',
+  'switch-off',
+  'measure',
+  'mark',
+  'travel',
+])
+
+const materialSchema = z.strictObject({
+  id,
+  name: label,
+  equipment: id.describe('Equipment id from the environment registry'),
+  quantity: z.number().int().min(1).optional().describe('1 unless set'),
+})
+
+const stepCheckSchema = z.discriminatedUnion('type', [
+  z.strictObject({ type: z.literal('done') }).describe('Doing the action is enough'),
+  z
+    .strictObject({
+      type: z.literal('equals'),
+      property: id,
+      value: z.union([z.string(), z.number(), z.boolean()]),
+    })
+    .describe('A property of the target must have this value'),
+  z
+    .strictObject({
+      type: z.literal('range'),
+      property: id,
+      min: z.number(),
+      max: z.number(),
+      unit: label.optional(),
+    })
+    .refine((check) => check.min <= check.max, { path: ['max'], error: 'max is below min' })
+    .describe('A property of the target must be inside this range'),
+])
+
+const procedureStepSchema = z.strictObject({
+  id,
+  instruction: markdown,
+  action: actionSchema,
+  target: id.describe('Material id the action is done to'),
+  with: id.optional().describe('Material id of the tool used'),
+  to: id.optional().describe('Material id it is placed on or connected to'),
+  check: stepCheckSchema,
+  hint: markdown.optional(),
+  feedback: markdown.optional().describe('Shown when the check fails. Explain, do not only say wrong'),
+})
+
+const hazardSchema = z.strictObject({
+  id,
+  name: label,
+  severity: z.enum(['caution', 'danger']),
+  teaching: markdown.describe('Why it is dangerous and what to do instead'),
+  sources: cites,
+  rule: z.discriminatedUnion('type', [
+    z
+      .strictObject({ type: z.literal('require-before'), step: id, before: id })
+      .describe('One step must be done before another'),
+    z
+      .strictObject({ type: z.literal('forbid'), action: actionSchema, target: id })
+      .describe('This action on this material is never safe here'),
+    z
+      .strictObject({ type: z.literal('limit'), target: id, property: id, max: z.number() })
+      .describe('A property of a material must stay at or below a limit'),
+  ]),
+})
+
+const procedureFields = {
+  goal: markdown,
+  materials: z.array(materialSchema).min(1).refine(uniqueIds, uniqueIdsMessage),
+  stages: z
+    .array(
+      z.strictObject({
+        id,
+        title: label,
+        ordered: z.boolean().describe('Whether the steps must be done in the order listed'),
+        steps: z.array(procedureStepSchema).min(1),
+      }),
+    )
+    .min(1)
+    .refine(uniqueIds, uniqueIdsMessage)
+    .refine((stages) => uniqueIds(stages.flatMap((stage) => stage.steps)), 'Two steps have the same id'),
+  hazards: z.array(hazardSchema).refine(uniqueIds, uniqueIdsMessage),
+}
+
+// --- Assessment items ---
+
+const itemFields = {
+  id,
+  skills,
+  standards: standards.optional(),
+  sources: cites,
+  prompt: markdown,
+  narration: audioSchema.optional().describe('Recorded prompt. Without it the app reads the prompt aloud'),
+  image: imageSchema.optional(),
+  hints: z
+    .array(
+      z.strictObject({ text: markdown, cost: share.describe('Share of the points this hint takes away') }),
+    )
+    .optional()
+    .refine(
+      (hints) => (hints ?? []).reduce((sum, hint) => sum + hint.cost, 0) <= 1 + 1e-9,
+      'Hint costs add up to more than 1',
+    ),
+  explanation: markdown.describe('Shown in review. Say why the answer is right'),
+  difficulty: z
+    .number()
+    .min(-6)
+    .max(6)
+    .describe('Rasch difficulty in logits, estimated by the author. See docs/adaptive/model.md'),
+  points: z.number().int().min(1).max(20).optional().describe('1 unless set'),
+}
+
+const optionSchema = z.strictObject({
+  id,
+  text: markdown,
+  image: imageSchema.optional(),
+  feedback: markdown.optional().describe('Shown when this option is picked'),
+})
+const options = z.array(optionSchema).min(2).max(8).refine(uniqueIds, uniqueIdsMessage)
+
+const fraction = z.string().regex(/^-?\d+\/[1-9]\d*$/, 'Write a fraction as "3/4"')
+
+const regionSchema = z
+  .strictObject({
+    id,
+    label: label.describe(
+      'Names the region for keyboard and screen reader use, without giving the answer away',
+    ),
+    x: share,
+    y: share,
+    width: share,
+    height: share,
+  })
+  .refine((region) => region.width > 0 && region.height > 0, 'The region has no size')
+  .refine(
+    (region) => region.x + region.width <= 1 + 1e-9 && region.y + region.height <= 1 + 1e-9,
+    'The region runs past the edge of the image. Coordinates are shares of its width and height',
+  )
+
+const knownAnswers = (list: readonly { id: string }[], answers: readonly string[]) =>
+  answers.every((answer) => list.some((entry) => entry.id === answer))
+
+const choiceItem = z
+  .strictObject({ ...itemFields, type: z.literal('choice'), options, answer: id })
+  .refine((item) => knownAnswers(item.options, [item.answer]), {
+    path: ['answer'],
+    error: 'The answer is not one of the options',
+  })
+
+const multiItem = z
+  .strictObject({ ...itemFields, type: z.literal('multi'), options, answers: ids })
+  .refine((item) => knownAnswers(item.options, item.answers), {
+    path: ['answers'],
+    error: 'An answer is not one of the options',
+  })
+
+const numericItem = z.strictObject({
+  ...itemFields,
+  type: z.literal('numeric'),
+  answer: z.union([z.number(), fraction]).describe('A number, or an exact fraction such as "1/3"'),
+  tolerance: z
+    .number()
+    .min(0)
+    .optional()
+    .describe('Largest accepted distance from the answer. 0, an exact answer, unless set'),
+  unit: label.optional().describe('Shown beside the input'),
+})
+
+const orderItem = z.strictObject({
+  ...itemFields,
+  type: z.literal('order'),
+  entries: z
+    .array(z.strictObject({ id, text: markdown }))
+    .min(3)
+    .max(8)
+    .refine(uniqueIds, uniqueIdsMessage)
+    .describe('Listed in the right order. The app shuffles them'),
+})
+
+const matchItem = z.strictObject({
+  ...itemFields,
+  type: z.literal('match'),
+  pairs: z
+    .array(z.strictObject({ id, left: markdown, right: markdown }))
+    .min(2)
+    .max(8)
+    .refine(uniqueIds, uniqueIdsMessage)
+    .refine(
+      (pairs) =>
+        uniqueValues(pairs.map((pair) => pair.left)) && uniqueValues(pairs.map((pair) => pair.right)),
+      'Two pairs share the same text, so the match would be ambiguous',
+    ),
+})
+
+const hotspotItem = z
+  .strictObject({
+    ...itemFields,
+    type: z.literal('hotspot'),
+    image: imageSchema,
+    regions: z.array(regionSchema).min(2).max(12).refine(uniqueIds, uniqueIdsMessage),
+    answers: ids,
+  })
+  .refine((item) => knownAnswers(item.regions, item.answers), {
+    path: ['answers'],
+    error: 'An answer is not one of the regions',
+  })
+
+const taskItem = z
+  .strictObject({ ...itemFields, ...procedureFields, type: z.literal('task') })
+  .describe('A practical task done in the scene and scored from the actions')
+
+export const itemSchema = z.discriminatedUnion('type', [
+  choiceItem,
+  multiItem,
+  numericItem,
+  orderItem,
+  matchItem,
+  hotspotItem,
+  taskItem,
+])
+
+// --- Lesson steps ---
+
+const stepFields = {
+  id,
+  title: label.optional(),
+  sources: cites,
+}
+
+export const lessonStepSchema = z.discriminatedUnion('type', [
+  z.strictObject({ ...stepFields, type: z.literal('text'), body: markdown }),
+  z.strictObject({
+    ...stepFields,
+    type: z.literal('image'),
+    image: imageSchema,
+    body: markdown.optional(),
+  }),
+  z.strictObject({
+    ...stepFields,
+    type: z.literal('math'),
+    tex: text(1000).describe('KaTeX source, without dollar signs'),
+    spoken: label.describe('The formula in words, for screen readers and narration'),
+    body: markdown.optional(),
+  }),
+  z.strictObject({
+    ...stepFields,
+    type: z.literal('narrated'),
+    transcript: markdown,
+    audio: audioSchema.optional().describe('Recording. Without it the app reads the transcript aloud'),
+    image: imageSchema.optional(),
+  }),
+  z
+    .strictObject({
+      ...stepFields,
+      type: z.literal('example'),
+      problem: markdown,
+      work: z.array(markdown).min(1).describe('Steps of the solution, revealed one at a time'),
+      answer: markdown,
+    })
+    .describe('A worked example'),
+  z.strictObject({
+    ...stepFields,
+    type: z.literal('widget'),
+    widget: id.describe('Id of a built-in interactive widget'),
+    settings: z.record(id, z.union([z.string(), z.number(), z.boolean()])).optional(),
+    fallback: markdown.describe('Teaches the same idea in text when the widget cannot run'),
+  }),
+  z.strictObject({
+    ...stepFields,
+    type: z.literal('scene'),
+    cue: z.enum(['focus', 'highlight', 'show', 'hide', 'play']),
+    target: id.describe('Object id in the environment'),
+    body: markdown.describe('Describes what the scene shows, so the step works in 2D mode'),
+  }),
+  z.strictObject({ ...stepFields, type: z.literal('check'), item: itemSchema }).describe('A quick check'),
+])
+
+// --- Files ---
+
+const editorSchema = {
+  $schema: z.string().optional().describe('Path to the JSON Schema, for editor help'),
+}
+
+export const subjectSchema = z.strictObject({ ...editorSchema, id, title: label, summary: markdown })
+
+const activitySchema = z.strictObject({ type: z.enum(['lesson', 'lab', 'assessment']), id })
+
+const unitSchema = z.strictObject({
+  id,
+  title: label,
+  summary: markdown,
+  activities: z.array(activitySchema).min(1).describe('In the order the learner does them'),
+})
+
+const courseKind = z.enum([
+  'book',
+  'trade',
+  'science',
+  'history',
+  'geography',
+] as const satisfies readonly CourseKind[])
+
+export const courseSchema = z.strictObject({
+  ...editorSchema,
+  id,
+  status: z.enum(['draft', 'published']).describe('Learners only see published courses'),
+  subject: id,
+  title: label,
+  summary: markdown,
+  gradeBand: gradeBandSchema,
+  environment: placeSchema.extend({
+    kind: courseKind.describe('Chooses the environment. Book work follows the learner preference'),
+  }),
+  skills: skills.describe('Skills the course teaches'),
+  prerequisites: z.array(skillId).optional().describe('Skills the learner should already have'),
+  standards: standards.min(1),
+  modalities: z.array(modalitySchema).min(1).refine(uniqueValues, 'The same modality is listed twice'),
+  minutes: z.number().int().min(1).describe('Total of all lessons, labs and assessments'),
+  sources: sources.min(1),
+  units: z.array(unitSchema).min(1).refine(uniqueIds, uniqueIdsMessage),
+})
+
+export const lessonSchema = z.strictObject({
+  ...editorSchema,
+  id,
+  title: label,
+  summary: markdown,
+  skills,
+  standards: standards.optional(),
+  modalities: z.array(modalitySchema).min(1).refine(uniqueValues, 'The same modality is listed twice'),
+  minutes,
+  place: placeSchema.optional(),
+  steps: z.array(lessonStepSchema).min(1).refine(uniqueIds, uniqueIdsMessage),
+})
+
+export const labSchema = z.strictObject({
+  ...editorSchema,
+  id,
+  title: label,
+  summary: markdown,
+  skills,
+  standards: standards.optional(),
+  sources: cites,
+  minutes,
+  place: placeSchema.optional(),
+  ...procedureFields,
+  guidance: z
+    .array(z.enum(['guided', 'hinted', 'independent']))
+    .min(1)
+    .refine(uniqueValues, 'The same guidance level is listed twice')
+    .describe('Levels the learner can work through, easiest first'),
+  rubric: z.strictObject({
+    weights: z
+      .strictObject({ accuracy: share, order: share, safety: share, time: share })
+      .refine(
+        (weights) => Math.abs(weights.accuracy + weights.order + weights.safety + weights.time - 1) < 1e-6,
+        'The weights must add up to 1',
+      ),
+    targetMinutes: minutes.describe('Time a careful learner needs. Slower work only loses the time share'),
+    passScore: share,
+  }),
+})
+
+export const assessmentSchema = z.strictObject({
+  ...editorSchema,
+  id,
+  title: label,
+  summary: markdown,
+  minutes,
+  place: placeSchema.optional(),
+  passScore: share,
+  delivery: z.discriminatedUnion('mode', [
+    z.strictObject({ mode: z.literal('fixed') }).describe('Every item, in order'),
+    z
+      .strictObject({
+        mode: z.literal('adaptive'),
+        minItems: z.number().int().min(1),
+        maxItems: z.number().int().min(1),
+        standardError: z
+          .number()
+          .positive()
+          .describe('Stop once ability is known this precisely, in logits'),
+      })
+      .refine((delivery) => delivery.minItems <= delivery.maxItems, {
+        path: ['maxItems'],
+        error: 'maxItems is below minItems',
+      })
+      .describe('Each next item is picked by information gain'),
+  ]),
+  items: z.array(itemSchema).min(1).refine(uniqueIds, uniqueIdsMessage),
+})
+
+export const bankSchema = z
+  .strictObject({
+    ...editorSchema,
+    id,
+    title: label,
+    subject: id,
+    gradeBand: gradeBandSchema,
+    sources: sources.optional(),
+    items: z.array(itemSchema).min(1).refine(uniqueIds, uniqueIdsMessage),
+  })
+  .describe('Items used outside a course, such as the placement assessment')
+
+/** The kinds of content file, by the name used for their JSON Schema. */
+export const fileSchemas = {
+  subject: subjectSchema,
+  course: courseSchema,
+  lesson: lessonSchema,
+  lab: labSchema,
+  assessment: assessmentSchema,
+  bank: bankSchema,
+}
+
+export type GradeBand = z.infer<typeof gradeBandSchema>
+export type Modality = z.infer<typeof modalitySchema>
+export type Standard = z.infer<typeof standardSchema>
+export type Source = z.infer<typeof sourceSchema>
+export type ContentImage = z.infer<typeof imageSchema>
+export type LabAction = z.infer<typeof actionSchema>
+export type Hazard = z.infer<typeof hazardSchema>
+export type ProcedureStep = z.infer<typeof procedureStepSchema>
+export type Item = z.infer<typeof itemSchema>
+export type LessonStep = z.infer<typeof lessonStepSchema>
+export type Subject = z.infer<typeof subjectSchema>
+export type Unit = z.infer<typeof unitSchema>
+export type Course = z.infer<typeof courseSchema>
+export type Lesson = z.infer<typeof lessonSchema>
+export type Lab = z.infer<typeof labSchema>
+export type Assessment = z.infer<typeof assessmentSchema>
+export type ItemBank = z.infer<typeof bankSchema>
