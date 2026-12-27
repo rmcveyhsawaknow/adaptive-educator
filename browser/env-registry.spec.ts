@@ -191,9 +191,9 @@ test('the words of a museum stay when the view changes, and go with the museum',
   await enter('geography')
   await expect(words).toHaveCount(1)
   const same = await page.evaluate(async () => {
-    const before = document.querySelector('.museum-words')
+    const before = document.querySelector('.tour-words')
     await window.registry.view.setFlat(true)
-    return before === document.querySelector('.museum-words')
+    return before !== null && before === document.querySelector('.tour-words')
   })
   expect(same).toBe(true)
   await enter('book')

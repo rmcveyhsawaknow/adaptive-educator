@@ -7,6 +7,8 @@ export interface Station {
   id: string
   /** Read after "Go to the", such as "workbench". */
   name: string
+  /** What a person sees there, besides its things. */
+  about?: string
 }
 
 export interface NumberControl {
@@ -58,6 +60,8 @@ export interface Thing {
   /** Held things can be placed on, or connected to, this one. */
   holds?: { action: 'place' | 'connect'; only?: string[]; capacity?: number }
   controls?: Control[]
+  /** Another station that this one stands for, such as a marker on a map. */
+  leadsTo?: string
 }
 
 /** Something the learner did. The fields match a lab step, so the lab framework can compare them directly. */
@@ -265,6 +269,8 @@ export class World {
     const { held } = this
     const the = `the ${thing.name}`
 
+    const beyond = here && this.stations.find(({ id }) => id === thing.leadsTo && id !== this.#station)
+    if (beyond) add('enter', `Go to the ${beyond.name}`, { action: 'travel', target: beyond.id })
     if (at === 'hand') add('put-back', `Put ${the} back`, { action: 'place', target: subject })
     if (at === 'worn') add('take-off', `Take off ${the}`, { action: 'place', target: subject })
     if (held && held !== subject && at !== 'worn') {
@@ -481,7 +487,8 @@ export class World {
       this.#station = target
       const names = this.reachable.map(({ name }) => name)
       const here = names.length ? ` Here: ${names.join(', ')}.` : ''
-      return `You are at the ${this.stations.find(({ id }) => id === target)!.name}.${here}`
+      const { name, about } = this.stations.find(({ id }) => id === target)!
+      return `You are at the ${name}.${about ? ` ${about}` : ''}${here}`
     }
     const thing = this.thing(target)
     switch (action) {

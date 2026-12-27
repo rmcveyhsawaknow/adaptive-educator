@@ -5,6 +5,7 @@ import { interactive, type InteractiveEnvironment } from '../../src/env/interact
 import { ROOMS } from '../../src/env/registry'
 import type { GradeBand } from '../../src/schema/content'
 
+import { JOURNEY } from './journey'
 import { media, WING } from './wing'
 
 const query = new URLSearchParams(location.search)
@@ -14,6 +15,7 @@ const request = {
   bay: query.get('bay') ?? undefined,
   variant: query.get('variant') ?? undefined,
   wing: query.has('wing') ? WING : undefined,
+  journey: query.has('journey') ? JOURNEY : undefined,
   media,
   gradeBand: (query.get('band') ?? undefined) as GradeBand | undefined,
 }
