@@ -1,0 +1,178 @@
+import type { Lab, LabAction } from '../../schema/content'
+import type { Deed, Outcome, World } from '../interaction/world'
+
+export type Procedure = Pick<Lab, 'goal' | 'materials' | 'stages' | 'hazards'>
+export type Stage = Procedure['stages'][number]
+export type Step = Stage['steps'][number]
+export type Hazard = Procedure['hazards'][number]
+
+/** Deeds that leave something the way it should stay. */
+const LASTING: ReadonlySet<LabAction> = new Set(['wear', 'switch-on', 'switch-off', 'place', 'connect'])
+
+export const isSetting = ({ action, check }: Step) => action === 'set' && check.type !== 'done'
+
+/** Compares what happens in a room with the steps and hazards of a procedure. It remembers nothing. */
+export class StepChecks {
+  readonly #world: World
+  readonly #steps: readonly Step[]
+
+  constructor(world: World, steps: readonly Step[]) {
+    this.#world = world
+    this.#steps = steps
+  }
+
+  isUnsafe({ rule }: Hazard, deed: Deed, wasDone: (step: string) => boolean): boolean {
+    switch (rule.type) {
+      case 'forbid':
+        return rule.action === deed.action && rule.target === this.material(deed.target)
+      case 'limit':
+        return (
+          rule.target === this.material(deed.target) &&
+          rule.property === deed.property &&
+          typeof deed.value === 'number' &&
+          deed.value > rule.max &&
+          // Turning it down is right, even when it is still too high.
+          deed.value > Number(this.#world.value(deed.target, rule.property) ?? -Infinity)
+        )
+      case 'require-before': {
+        const [first, then] = [rule.step, rule.before].map((id) =>
+          this.#steps.find((step) => step.id === id),
+        )
+        if (!first || !then || !this.matches(then, deed)) return false
+        // The next board gets the same treatment, and what held the last one is out of the way.
+        const isNext =
+          wasDone(then.id) && this.#steps.some((step) => !wasDone(step.id) && this.matches(step, deed))
+        if (isNext && ['place', 'connect'].includes(first.action)) return false
+        // Gear that was taken off again protects nobody.
+        if (LASTING.has(first.action)) return !this.holds(first)
+        if (isSetting(first)) return !this.passes(first)
+        return !wasDone(first.id)
+      }
+    }
+  }
+
+  isBeyond({ rule }: Hazard): boolean {
+    return (
+      rule.type === 'limit' &&
+      this.units(rule.target).some((id) => {
+        const value = this.#world.value(id, rule.property)
+        return typeof value === 'number' && value > rule.max
+      })
+    )
+  }
+
+  matches(step: Step, deed: Deed): boolean {
+    const { action, target, with: tool, to, check } = step
+    return (
+      action === deed.action &&
+      target === this.material(deed.target) &&
+      (!tool || (deed.with !== undefined && tool === this.material(deed.with))) &&
+      (['place', 'connect'].includes(action)
+        ? to === (deed.to === undefined ? undefined : this.material(deed.to))
+        : true) &&
+      // A machine can have several switches or settings.
+      (!['set', 'switch-on', 'switch-off'].includes(action) ||
+        check.type === 'done' ||
+        !this.#hasControl(deed.target, check.property) ||
+        check.property === deed.property)
+    )
+  }
+
+  #hasControl(id: string, property: string): boolean {
+    return this.#world.thing(id).controls?.some((control) => control.property === property) ?? false
+  }
+
+  /** The material a thing is one of. Stations and things of the room stand for themselves. */
+  material(id: string): string {
+    return this.#world.things.find((thing) => thing.id === id)?.material ?? id
+  }
+
+  /** The things that a material was set out as. */
+  units(material: string): string[] {
+    return this.#world.things.filter(({ id }) => this.material(id) === material).map(({ id }) => id)
+  }
+
+  /** What the step leads to is the case now. */
+  holds(step: Step): boolean {
+    const world = this.#world
+    const { action, target, to } = step
+    const units = this.units(target)
+    const some = (test: (id: string) => boolean) => units.some(test)
+    const isOn = (id: string) =>
+      world
+        .thing(id)
+        .controls?.some(({ type, property }) => type === 'switch' && world.value(id, property) === true) ??
+      false
+    const state = () => {
+      switch (action) {
+        case 'wear':
+          return some((id) => world.placeOf(id).at === 'worn')
+        case 'pick-up':
+          return some((id) => world.placeOf(id).at === 'hand')
+        case 'switch-on':
+          return some(isOn)
+        case 'switch-off':
+          return units.length > 0 && !some(isOn)
+        case 'disconnect':
+          return units.length > 0 && !some((id) => world.placeOf(id).at === 'on')
+        case 'place':
+        case 'connect':
+          return to
+            ? this.placed(step) > 0
+            : units.length > 0 && units.every((id) => world.placeOf(id).at === 'home')
+        default:
+          return false
+      }
+    }
+    return state() && this.passes(step)
+  }
+
+  /** How many of the material are on what the step names, or on anything. */
+  placed({ target, to }: Step): number {
+    const world = this.#world
+    return this.units(target).filter((id) => {
+      const place = world.placeOf(id)
+      return place.at === 'on' && (!to || this.material(place.id) === to)
+    }).length
+  }
+
+  /** `readings` are what an instrument just showed. `unit` is the piece that was worked on. */
+  passes(step: Step, readings: Outcome['readings'] = [], unit?: string): boolean {
+    const { check } = step
+    if (check.type === 'done') return true
+    const reading = readings.findLast(({ property }) => property === check.property)
+    if (step.action === 'measure' && !reading) return false
+    const values = reading ? [reading.value] : this.#valuesFor(step, unit)
+    return values.some((value) =>
+      check.type === 'range'
+        ? typeof value === 'number' && value >= check.min - 1e-9 && value <= check.max + 1e-9
+        : typeof value === 'number' && typeof check.value === 'number'
+          ? Math.abs(value - check.value) < 1e-6
+          : value === check.value,
+    )
+  }
+
+  valueFor(step: Step, unit?: string) {
+    return this.#valuesFor(step, unit)[0]
+  }
+
+  /** What the check of a step looks at now: the target, or else what it is on or was done with. */
+  #valuesFor(step: Step, unit?: string): (number | boolean | string)[] {
+    const { check, target, to, with: tool } = step
+    if (check.type === 'done') return []
+    if (check.property === 'placed') return [this.placed(step)]
+    const read = (ids: string[]) => ids.flatMap((id) => this.#world.value(id, check.property) ?? [])
+    // Laying one thing on another changes the lower one, such as how much of it is covered.
+    if (step.action === 'place' && to) {
+      const below = read(this.units(to))
+      if (below.length) return below
+    }
+    const own = unit !== undefined && this.material(unit) === target ? read([unit]) : []
+    if (own.length) return own
+    for (const material of [target, to, tool]) {
+      const found = material ? read(this.units(material)) : []
+      if (found.length) return found
+    }
+    return []
+  }
+}

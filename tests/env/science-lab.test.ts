@@ -167,7 +167,9 @@ describe('experiments', () => {
       'receive:circuit-board',
     )
     run(world, 'switch.on:power-supply', 'pick-up:voltmeter', 'measure:resistor-200')
-    run(world, 'choose.layout.parallel:circuit-board', 'pick-up:ammeter', 'measure:circuit-board')
+    expect(world.perform('choose.layout.parallel:circuit-board').message).toMatch(/^Switch off the power/)
+    run(world, 'switch.on:power-supply', 'choose.layout.parallel:circuit-board', 'switch.on:power-supply')
+    run(world, 'pick-up:ammeter', 'measure:circuit-board')
     expect(texts(world)).toEqual(['4.00 V', '90.0 mA'])
     expect(world.readings[1].setup).toBe('2 parts in parallel, 6 V')
     run(world, 'pick-up:bulb')
