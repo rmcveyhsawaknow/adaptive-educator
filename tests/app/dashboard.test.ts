@@ -53,9 +53,15 @@ it('counts the basics by subject up to the grade, and says when nothing is known
   const planner = new Planner(graph, { subjects: [], courses: [] })
   const basics = basicsBySubject(planner, new Mastery(graph, state), state, NOW)
   expect(basics).toMatchObject([
-    { subject: 'math', secure: 1, needed: 2, checked: true },
+    { subject: 'math', secure: 1, needed: 2, assumed: 0, checked: true },
     { subject: 'science', needed: 1, checked: false },
   ])
+  // Well above both skills by grade alone, so one of them rests on the grade.
+  const older = { ...state, records: { start: { grade: 8 } } }
+  expect(basicsBySubject(planner, new Mastery(graph, older), older, NOW)[0]).toMatchObject({
+    secure: 2,
+    assumed: 1,
+  })
 })
 
 describe('strengths', () => {

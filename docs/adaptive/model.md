@@ -273,7 +273,7 @@ These are requirements, and each needs a test.
 1. **Nothing is locked.** Every pathway and course can be opened at any time. A recommendation changes the order, not the access.
 2. **Thin evidence is shown as uncertain.** Below the thresholds above, the app says it does not know yet.
 3. **Reading must not hide other strengths.** Placement is read aloud in every subject except reading itself. Items for spatial, mechanical and procedural skills are visual and are read aloud by default, and every other item can be. Text that could block the learner is not used as evidence for another skill. Section 11 shows that this last step alone is not enough.
-4. **Every recommendation shows its reason**, in the learner's words, with the skills behind it.
+4. **Every recommendation shows its reason**, in the learner's words, with the skills behind it. This holds for plan items, the forecast for the week, paths and strengths, on the screen and in the printed report (#29).
 5. **No comparison with other learners**, no labels for kinds of people, no fixed-ability wording.
 6. **All three families stay visible.** A learner strong in school subjects still sees trades, and the other way round.
 7. **Age, name, avatar and room choice are never inputs** to strengths, interests or pathways. Grade sets the starting level only.
