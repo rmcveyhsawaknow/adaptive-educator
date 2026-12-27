@@ -23,17 +23,9 @@ The names in the second column are in `INTEREST_LABELS`. Do not show the first c
 
 ## Connecting it
 
-Give `createLearn` a function that finds the profile of anything the app offers:
+Profiles reach the engine through the [catalog](plan.md#the-catalog).
 
-```ts
-const learn = createLearn(graph, (among, id) => {
-  if (among === 'subject') return subjects.get(id)?.interests
-  const course = among === 'course' ? courses.get(id) : undefined
-  return course && (course.interests ?? subjects.get(course.subject)?.interests)
-})
-```
-
-Then record a `chose` event whenever a learner picks freely, with every option that was on screen in `offered`. Plan items are looked up in the saved plan. Do not record a choice when only one thing could be opened, or when the app opened it.
+Record a `chose` event whenever a learner picks freely, with every option that was on screen in `offered`. Plan items are looked up in the saved plan. Do not record a choice when only one thing could be opened, or when the app opened it.
 
 ## The inventory
 

@@ -1,15 +1,24 @@
 import { randomTraits, SimulatedLearner, type LearnerTraits } from './learner'
 import { rankPathways, ReferenceEngine, type Options } from './reference'
+import type { Track } from '../../../src/engine/records'
 import { PLACEMENT_DELIVERY } from '../../../src/engine/placement'
 import { Rng } from './rng'
-import { buildSkills, DIMENSIONS, makeFormat, makeItem, SUBJECTS, type Item, type Skill } from './world'
+import {
+  buildSkills,
+  DIMENSIONS,
+  makeFormat,
+  makeItem,
+  skillOf,
+  SUBJECTS,
+  type Item,
+  type Skill,
+} from './world'
 
 export const SKILLS = buildSkills(7)
 /** Subjects tested at the start: the four baseline subjects and the narrated hands-on reasoning set. */
 const PLACED = [1, 0, 2, 3, 4]
 const BANK_ITEMS_PER_SKILL = 4
 const DAYS_PER_WEEK = 5
-const ACTIVITIES_PER_DAY = 5
 const ITEMS_PER_ACTIVITY = 5
 
 export interface LearnerResult {
@@ -106,22 +115,17 @@ export function simulate(traits: LearnerTraits, seed: number, weeks: number, opt
     let answered = 0
     for (let d = 0; d < DAYS_PER_WEEK; d++) {
       day = week * 7 + d + 1
-      for (let a = 0; a < ACTIVITIES_PER_DAY; a++) {
+      for (const planned of engine.planDay(day)) {
         const unfinished = engine.coverage(day) < 0.8
-        let track = engine.nextTrack(day)
-        let skill: Skill
-        if (track === 'baseline') {
-          const wanted = engine.baselineSkill(day)
-          if (!wanted) track = 'stretch'
-          skill = wanted ?? engine.stretchSkill(day)
-        } else if (track === 'stretch') {
-          skill = engine.stretchSkill(day)
-        } else {
-          const offered = engine.explorationOffer()
-          const chosen = learner.choose(offered)
-          engine.observeChoice(offered, chosen, day)
-          skill = engine.explorationSkill(chosen, day)
+        const track = planned.kind as Track
+        let picked: { course?: string; activity: string; subject: string } = planned
+        if (planned.offer) {
+          const subjects = planned.offer.map(({ subject }) => Number(subject.slice(1)))
+          const chosen = learner.choose(subjects)
+          engine.observeChoice(subjects, chosen, day)
+          picked = planned.offer[subjects.indexOf(chosen)]
         }
+        const skill = SKILLS[skillOf(picked.activity)]
         tracks[track]++
         if (unfinished) {
           open++
@@ -142,6 +146,7 @@ export function simulate(traits: LearnerTraits, seed: number, weeks: number, opt
           right += score
           answered++
         }
+        engine.finish(picked, day)
       }
     }
     success.push(right / answered)

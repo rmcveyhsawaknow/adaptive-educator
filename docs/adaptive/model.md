@@ -194,9 +194,9 @@ A choice counts only against what was really offered, so interest in a subject t
 
 | | |
 | --- | --- |
-| Inputs | Mastery, strengths, skill graph, and the time available, which sets how many activities fit |
+| Inputs | Mastery, strengths, interests, skill graph, the activities the content has, what was finished, and the time available: 25 minutes a day unless the learner says otherwise |
 | Cold start | The placement seed. Stretch follows the highest scores even before they are confident |
-| Update | Rebuilt after every session. The same state and seed give the same plan |
+| Update | Rebuilt after every session. The same state and time give the same plan. The date is the seed that decides between equals |
 | Outputs | Ordered activities for the day and the week, each with a track and a reason |
 
 Shares depend on how much of the required baseline is secure. Required means every baseline skill up to the learner's grade, and secure means proficient, mastered, needs review or already known.
@@ -207,13 +207,19 @@ Shares depend on how much of the required baseline is secure. Required means eve
 | 50% to 80% | 60% | 25% | 15% |
 | 80% to 100% | Falls steadily to 25% | Rises steadily to 55% | Rises steadily to 20% |
 
-For each activity, every track earns its current share as credit. The track with the most credit is served and pays 1. Credit uses today's shares, so baseline work done earlier never counts against the baseline later. The 25 percent that remains at the end is review.
+For each activity, every track earns its current share as credit. The track with the most credit is served and pays 1. Only finished work is settled, so skipped baseline work stays owed, up to 3 activities. Credit uses today's shares, so baseline work done earlier never counts against the baseline later. A track with nothing to offer gives its turn away. The 25 percent that remains at the end is review.
 
-- **Baseline:** skills due for review first, least remembered first. Then the lowest-grade open skill whose prerequisites are secure. Within a grade, the one closest to proficient.
-- **Stretch:** the open skill with the highest `Σ weight(d) × (1 + score(d))` over the top two dimensions. Baseline subjects must be above grade. Other subjects may start up to two grades below, because the learner may be new to them. Difficulty is at most 0.5 above the current estimate. If nothing fits, use any skill within 1.0 of the estimate.
-- **Exploration:** an offer of three subjects, led by those with the least evidence. A trade is always one of them. The learner picks.
+- **Baseline:** skills due for review first, least remembered first. Then the lowest-grade open skill whose prerequisites are secure. Within a grade, subjects take turns, and then the skill closest to proficient comes first. A prerequisite that no activity teaches yet does not block what follows.
+- **Stretch:** the open skill with the highest `Σ weight(d) × (1 + score(d))` over the top two dimensions, leaving out those the learner dismissed. Baseline subjects must be above grade. Other subjects may start up to two grades below, because the learner may be new to them. Difficulty is at most 0.5 above the current estimate. If nothing fits, use any skill within 1.0 of the estimate. Stretch does not wait for prerequisites to be secure, because proving that takes many answers. The difficulty limit keeps it within reach.
+- **Exploration:** an offer of three subjects, led by those with the least evidence. A trade is always one of them while there is one left to try. For each, the offer is the next new activity of the course whose difficulty is closest to 1.0 below the estimate. The one with the least evidence is suggested, or the best match once interests are known. The learner picks.
 
-If no baseline skill is open, the activity goes to stretch. A learner can swap any activity. The baseline comes back in the next plan.
+**Activities.** A skill is practiced through its next new activity in course order, or else the one finished longest ago. An activity that is mainly about another skill comes last, and only when the learner is ready for that skill too. Each skill comes up at most once a day, so practice is spread out, and each activity once per plan.
+
+**Today and the week.** On the same day, a new plan keeps what is done and every open item that still makes sense, and fills the time that is left. When all of it is done, the day is over, unless the learner asks for more. An activity may run over the time by half its length. When the next one is too long, another track takes the turn. The six days after are a forecast. It takes a skill as learned after two activities.
+
+**Checks.** A subject with a placement that was not taken gets one as the first item of a day, one subject a day and not on a day with a placement. Checks do not use credit.
+
+**Swaps.** A learner can swap any item. Its skill, or the courses of the offer, stay away for the day. The baseline comes back in the next plan.
 
 ## 8. Within a session (#26)
 
@@ -292,25 +298,25 @@ Placement was built later, in #21, and measured on 300 learners with a fixed ban
 | Placement bias | within 0.2 | -0.06 |
 | Placements within one logit | at least 80% | 87% |
 | Placements that reach the 0.6 confidence target within 15 items | at least 85% | 96% |
-| Mean success rate after week 2 | 70 to 85% | 78% |
-| Learner-weeks inside that band | at least 80% | 91% |
+| Mean success rate after week 2 | 70 to 85% | 77% |
+| Learner-weeks inside that band | at least 80% | 87% |
 | Proficient claims that are true | at least 90% | 99% |
 | Already known claims that are true | at least 95% | 99% |
-| Baseline share for any learner while under 80% secure | at least 50% | 60% |
+| Baseline share for any learner while under 80% secure | at least 50% | 58% |
 | Baseline share once 80% is secure, average | at least 35% | 48% |
 | Baseline coverage gained in 12 weeks, 10th percentile | at least 10 points | 16 |
-| Baseline truly known after 36 weeks, average | at least 80% | 89% |
-| The same as estimated by the engine | at least 80% | 88% |
-| Stretch work above grade | at least 40% | 53% |
+| Baseline truly known after 36 weeks, average | at least 80% | 90% |
+| The same as estimated by the engine | at least 80% | 89% |
+| Stretch work above grade | at least 40% | 52% |
 | Strength rank correlation with the truth | at least 0.65 | 0.72 |
-| True top strength in the top three (chance: 38%) | at least 80% | 88% |
-| Named strengths that are real (chance: 50%) | at least 85% | 93% |
-| Interest rank correlation with the truth | at least 0.75 | 0.83 |
-| The same from choices alone, with random inventory answers | at least 0.30 | 0.49 |
-| Pathway ranked first from the true profile is in the top three (chance: 33%) | at least 80% | 88% |
-| Hands-on level lost to a severe reading difficulty | within 0.3 logits | 0.19 |
-| Authors misjudge aptitude weights: rank correlation | at least 0.55 | 0.69 |
-| Authors misjudge aptitude weights: named strengths that are real | at least 80% | 93% |
+| True top strength in the top three (chance: 38%) | at least 80% | 87% |
+| Named strengths that are real (chance: 50%) | at least 85% | 94% |
+| Interest rank correlation with the truth | at least 0.75 | 0.82 |
+| The same from choices alone, with random inventory answers | at least 0.30 | 0.50 |
+| Pathway ranked first from the true profile is in the top three (chance: 33%) | at least 80% | 85% |
+| Hands-on level lost to a severe reading difficulty | within 0.3 logits | 0.16 |
+| Authors misjudge aptitude weights: rank correlation | at least 0.55 | 0.68 |
+| Authors misjudge aptitude weights: named strengths that are real | at least 80% | 89% |
 | Authors misjudge whole subjects: named strengths that are real | at least 75% | 84% |
 | Authors misjudge whole subjects: proficient claims that are true | at least 85% | 98% |
 
@@ -318,7 +324,7 @@ Placement was built later, in #21, and measured on 300 learners with a fixed ban
 
 In the 400-learner run, pathway recommendations appeared for 83 percent of learners by week 4 and nearly all by week 12. The pathway row shows that the engine finds the pathway its own matching rule would choose from the true profile. It does not show that the rule suits real people.
 
-Rules the simulation does not cover, which unit tests must: the 10-minute stop, breaks, resuming and retakes of placement, hint and retry scoring, part marks, behavior signals, interest fading and time spent, the scaffolds, the three-, four-miss and four-in-a-row rules, and the rule that shows every pathway family.
+Rules the simulation does not cover, which unit tests must: the 10-minute stop, breaks, resuming and retakes of placement, the plan's checks, swaps, forecast and gaps in content, hint and retry scoring, part marks, behavior signals, interest fading and time spent, the scaffolds, the three-, four-miss and four-in-a-row rules, and the rule that shows every pathway family.
 
 ## 12. Risks and limits
 
