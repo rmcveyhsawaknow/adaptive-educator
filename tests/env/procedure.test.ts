@@ -183,12 +183,9 @@ describe('a lab from a content file', () => {
     }
   })
 
-  /** Without sizes, what these compare can never be right. They are played here once their file has them. */
-  const NEED_SIZES = ['make-a-border', 'match-the-strips', 'sort-the-boards']
-  const isWaiting = ({ id, materials }: Lab) =>
-    NEED_SIZES.includes(id) && !materials.some(({ values }) => values)
-  // The sample lab puts several pieces in one place, and has its own test above.
-  const PLAYED = LABS.filter(({ lab }) => lab.id !== SAMPLE.id && !isWaiting(lab))
+  // The sample puts several pieces in one place, and has its own test above. tests/content/courses.test.ts plays
+  // the labs of every course.
+  const PLAYED = LABS.filter(({ file }) => file.includes('electric-circuits'))
 
   it.each(PLAYED)(
     'is finished by a learner who follows the steps: $lab.id',
