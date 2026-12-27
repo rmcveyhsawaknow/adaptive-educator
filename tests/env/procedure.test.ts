@@ -348,6 +348,33 @@ describe('steps', () => {
     expect(session.guidance).toBe('hinted')
   })
 
+  it('records which steps the learner heard', () => {
+    const look = (id: string): Step => ({
+      id,
+      instruction: `Look at the ${id}.`,
+      action: 'inspect',
+      target: id,
+      check: { type: 'done' },
+    })
+    const stage = { id: 'look', title: 'Look', ordered: true, steps: ['red', 'blue', 'green'].map(look) }
+    const heard = (guidance: Guidance, listen: (session: ProcedureSession) => void) => {
+      const world = nook({
+        materials: stage.steps.map(({ id }) => ({ id, name: id, equipment: 'counter', quantity: 1 })),
+      })
+      const { session, of } = start({ ...WELD, stages: [stage], hazards: [] }, world, { guidance })
+      for (const { target } of stage.steps) {
+        if (target === 'blue') listen(session)
+        world.perform(`inspect:${target}`)
+      }
+      return of('performed').map((event) => 'readAloud' in event && event.readAloud)
+    }
+    expect(heard('guided', () => {})).toEqual([false, false, false])
+    expect(heard('guided', (session) => session.markReadAloud(session.step))).toEqual([false, true, false])
+    // Without steps to read, the goal is all there is to hear.
+    expect(heard('independent', (session) => session.markReadAloud())).toEqual([false, true, true])
+    expect(heard('guided', (session) => session.markReadAloud())).toEqual([false, false, false])
+  })
+
   it('does not count what was true from the start as the work of the learner', () => {
     const steps: Procedure['stages'][number]['steps'] = [
       { id: 'off', instruction: 'Off.', action: 'switch-off', target: 'machine', check: { type: 'done' } },
