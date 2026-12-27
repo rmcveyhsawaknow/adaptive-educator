@@ -1,0 +1,35 @@
+# Adaptive Educator
+
+A static, browser-only adaptive learning app built with Vite, strict TypeScript and three.js, published to GitHub Pages. Plan: `docs/plan.md`. Team rules: `docs/agents.md`. Branching: `CONTRIBUTING.md`.
+
+## Commands
+
+```sh
+npm ci
+npm run dev      # local server
+npm run check    # type check
+npm test         # unit tests (Vitest, tests/**/*.test.ts)
+npm run build    # type check and production build into dist/
+npm run format   # Prettier
+```
+
+## Layout
+
+- `src/engine/` adaptive logic. Pure TypeScript. No three.js, no DOM, runs in Node for tests.
+- `src/env/` three.js environments, interaction and labs. Loaded on demand.
+- `src/app/` shell, routing, storage and players. `src/ui/` tokens and components.
+- `content/` course data validated against the schema. No code.
+- `tests/` unit tests. `browser/` browser tests.
+- `docs/` plan, decisions and guides.
+
+## Rules
+
+- Work one issue at a time on `ftr/<issue>-<slug>` from `develop`. Pull requests target `develop` with `Closes #<issue>`. Never push to `main` or `develop` directly.
+- Stay inside your team's paths (`docs/agents.md`). File an issue for another team rather than editing its code.
+- No server, no accounts, no personal data, no third-party scripts or trackers, and no new outbound network hosts. Learners include children.
+- Keep three.js out of the first load. Import it only from `src/env/` behind a dynamic import.
+- Every 3D interaction needs a keyboard path and must work in 2D mode. Respect reduced motion.
+- Use relative URLs. The build must run from any sub-path.
+- Content is original, cites its sources and names standards by code. Record every third-party asset and its license.
+- Add tests with each change. Pin dependency versions exactly.
+- Plain, concrete writing in docs and learner-facing text.
