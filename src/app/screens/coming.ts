@@ -21,14 +21,6 @@ const coming =
   })
 
 const home: Route = { name: 'home' }
-/** #18 */
-export const onboarding = coming(
-  'Set up',
-  'Soon you can pick a nickname, your interests and a place to learn.',
-  {
-    back: home,
-  },
-)
 /** #21 */
 export const placement = coming(
   'What do you know?',

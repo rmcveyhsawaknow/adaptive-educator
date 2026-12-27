@@ -6,7 +6,7 @@ const heading = (page: Page) => page.getByRole('heading', { level: 1 })
 /** Every address, with its heading. The course ones need the drafts that only the development server shows. */
 const ADDRESSES = {
   '#home': 'Learn in a way that fits you',
-  '#onboarding': 'Set up',
+  '#onboarding': 'What grade are you in?',
   '#placement': 'What do you know?',
   '#plan': 'Today',
   '#course': 'Courses',
