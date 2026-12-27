@@ -127,6 +127,8 @@ export class Stage {
   #contextLost = false
   #disposed = false
   #lastFrame: number | null = null
+  /** The size on the page that the canvas was last drawn for. */
+  #size = ''
 
   /** Throws when WebGL2 is not available. Check `supportsWebGL2` first and use the 2D mode instead. */
   constructor(canvas: HTMLCanvasElement, { quality = 'auto', onEvent = () => {} }: StageOptions = {}) {
@@ -143,6 +145,8 @@ export class Stage {
     canvas.addEventListener('webglcontextrestored', () => this.#onContextRestored(), { signal })
     document.addEventListener('visibilitychange', () => this.#syncRunning(), { signal })
     this.#resizeObserver = new ResizeObserver(() => {
+      // The first report after the canvas appears is often the size the new place was just drawn at.
+      if (this.#size === this.#canvasSize) return
       this.#resize()
       this.step(0)
     })
@@ -351,8 +355,13 @@ export class Stage {
     this.#onEvent({ type: 'quality', quality })
   }
 
+  get #canvasSize(): string {
+    return `${this.#canvas.clientWidth}x${this.#canvas.clientHeight}`
+  }
+
   /** Resizing clears the canvas, so draw a frame afterwards, even while paused. */
   #resize() {
+    this.#size = this.#canvasSize
     const { clientWidth: width, clientHeight: height } = this.#canvas
     if (!width || !height) return // hidden by a 2D screen
     const pixelRatio = Math.min(devicePixelRatio, this.quality.maxPixelRatio)
