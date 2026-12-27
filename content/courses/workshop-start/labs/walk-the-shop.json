@@ -41,6 +41,11 @@
       "id": "bench-vise",
       "name": "Vise",
       "equipment": "vise"
+    },
+    {
+      "id": "welder",
+      "name": "Welder",
+      "equipment": "welder"
     }
   ],
   "stages": [
@@ -139,6 +144,29 @@
         "target": "big-saw"
       },
       "sources": ["osha-band", "osha-3080"]
+    },
+    {
+      "id": "breaker-on",
+      "name": "Switching the breaker",
+      "severity": "danger",
+      "teaching": "This switch feeds power to the shop. Only an adult works with it. Leave it alone. If the power must go off fast, call an adult.",
+      "rule": {
+        "type": "forbid",
+        "action": "switch-on",
+        "target": "power"
+      }
+    },
+    {
+      "id": "welder-on",
+      "name": "Switching on the welder",
+      "severity": "danger",
+      "teaching": "A welder makes light and heat that can burn eyes and skin. It is only for people who were trained to use it. Leave the switch alone.",
+      "rule": {
+        "type": "forbid",
+        "action": "switch-on",
+        "target": "welder"
+      },
+      "sources": ["cfr-1910-252"]
     }
   ],
   "rubric": {

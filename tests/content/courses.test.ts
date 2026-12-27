@@ -389,6 +389,18 @@ describe('unsafe moves in the trades labs', () => {
     },
   )
 
+  it.each([
+    ['walk-the-shop', 'power', 'Switching the breaker'],
+    ['walk-the-shop', 'welder', 'Switching on the welder'],
+    ['cut-in-order', 'power', 'Switching the breaker'],
+    ['cut-in-order', 'welder', 'Switching on the welder'],
+  ])('stops a hand in %s on the switch of: %s', async (lab, target, name) => {
+    const { session, act } = await startLab('workshop-start', lab)
+    for (const gear of ['glasses', 'welding-helmet', 'welding-jacket', 'welding-gloves']) act(gear, 'wear')
+    act(target, 'switch-on')
+    expect(session.alarm?.name).toBe(name)
+  })
+
   it('does not cut when the glasses are off again', async () => {
     const { session, upTo, attempt, act } = await startLab('workshop-start', 'cut-in-order')
     upTo('saw-board')
