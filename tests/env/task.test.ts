@@ -142,6 +142,38 @@ describe('a practical task', () => {
     session.leave()
   })
 
+  it.each([
+    ['taking a part out', ['disconnect:bulb'], ['connect']],
+    ['choosing the wiring', ['choose.layout.parallel:circuit-board'], ['wiring']],
+    ['one that no step asks for', ['choose.layout.parallel:circuit-board'], [], false],
+  ])('counts a change to a live circuit: %s', (_, deeds, unsafe, asksForWiring = true) => {
+    const world = science({ bay: 'circuit-bench', materials: CIRCUIT })
+    const { session } = task(world, CIRCUIT, [
+      step('connect', 'connect', 'bulb', { to: 'circuit-board' }),
+      step('volts', 'set', 'power-supply', range('voltage', 9)),
+      ...(asksForWiring
+        ? [
+            step('wiring', 'set', 'circuit-board', {
+              check: { type: 'equals', property: 'layout', value: 'parallel' },
+            }),
+          ]
+        : []),
+    ])
+    put(world, 'bulb', 'circuit-board')
+    world.perform('switch.on:power-supply')
+    for (const deed of deeds) expect(world.perform(deed)).toMatchObject({ done: false, unsafe: true })
+    expect(session.unsafe).toEqual(unsafe)
+    expect(session.warningCosts).toBe(unsafe.length > 0)
+    expect(session.warning).toMatch(/^Switch off the power.supply first/)
+    // The same mistake costs no second step.
+    for (const deed of deeds) world.perform(deed)
+    expect(session.unsafe).toEqual(unsafe)
+    // With the power off it is allowed, and the warning goes.
+    world.perform('switch.on:power-supply')
+    expect(world.perform(deeds[0]!).done).toBe(true)
+    expect(session.warning).toBeUndefined()
+  })
+
   it('takes a step back when its work is undone or moved', () => {
     const materials = kit('counter', 'tray')
     materials.push({ id: 'tray-b', name: 'tray b', equipment: 'tray' })

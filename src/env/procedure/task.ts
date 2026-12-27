@@ -34,6 +34,7 @@ export class TaskSession {
   readonly #beyond = new Set<string>()
   #alarm: Hazard | undefined
   #warning: string | undefined
+  #warningCosts = false
   #touched = false
   readonly #detach: () => void
 
@@ -59,9 +60,14 @@ export class TaskSession {
     return this.#alarm
   }
 
-  /** What the room said when one of its own safety rules cost the learner a step. */
+  /** What the room said when the learner went against one of its own safety rules. */
   get warning(): string | undefined {
     return this.#warning
+  }
+
+  /** The warning cost the learner a step. */
+  get warningCosts(): boolean {
+    return this.#warningCosts
   }
 
   /** The learner has worked on it. Until then the task is blank. */
@@ -118,13 +124,23 @@ export class TaskSession {
     for (const id of steps.length ? steps : at ? [at.id] : []) this.#unsafe.add(id)
   }
 
+  /** The step that a deed against a safety rule of the room costs, if it belongs to one. */
+  #costOf(deed: Deed): Step | undefined {
+    const [step] = this.#matching(deed)
+    if (step || deed.action !== 'disconnect') return step
+    // Taking a part out is judged with putting it in.
+    const part = this.#checks.material(deed.target)
+    return this.#steps.find(({ action, target }) => action === 'connect' && target === part)
+  }
+
   #follow({ deed, done, message, unsafe, readings }: Outcome) {
     const matching = this.#matching(deed)
     if (!done) {
       // The room has safety rules of its own. The one who only reaches for a tool has done nothing yet.
-      const [step] = matching
-      if (unsafe && !this.#alarm && deed.action !== 'pick-up' && step) {
-        this.#unsafe.add(step.id)
+      if (unsafe && !this.#alarm && deed.action !== 'pick-up') {
+        const step = this.#costOf(deed)
+        if (step) this.#unsafe.add(step.id)
+        this.#warningCosts = step !== undefined
         this.#warning = message
         this.#touched = true
         this.#onChange()

@@ -47,7 +47,7 @@ export function createTaskView({ item, before, openRoom, onChange }: TaskViewOpt
   const say = () => {
     if (alarmed) status.textContent = ''
     else if (session?.warning)
-      status.textContent = `${session.warning} That was not safe, so this part of the task does not count any more.`
+      status.textContent = `${session.warning} That was not safe${session.warningCosts ? ', so this part of the task does not count any more' : ''}.`
     else if (session && ready)
       status.textContent =
         'Work in the room. You can correct what you did until you go on. How you did is shown at the end.'
