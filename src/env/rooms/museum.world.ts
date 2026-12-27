@@ -28,10 +28,7 @@ export const createWorld: WorldModule['createWorld'] = ({ bay, wing = EMPTY_WING
                 id: ids.timeline,
                 name: 'timeline',
                 station: room.id,
-                about: `${[...timeline]
-                  .sort((a, b) => a.year - b.year)
-                  .map(({ year, label }) => `${yearName(year)}: ${label}`)
-                  .join('. ')}.`,
+                about: `${timeline.map(({ year, label }) => `${yearName(year)}: ${label}`).join('. ')}.`,
               },
             ]
           : []),

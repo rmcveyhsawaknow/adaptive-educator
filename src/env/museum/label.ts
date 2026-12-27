@@ -53,9 +53,7 @@ export function mountWords(
       el(
         'ol',
         { class: 'museum-timeline' },
-        ...[...timeline]
-          .sort((a, b) => a.year - b.year)
-          .map(({ year, label }) => el('li', {}, el('strong', {}, yearName(year)), ` ${label}`)),
+        ...timeline.map(({ year, label }) => el('li', {}, el('strong', {}, yearName(year)), ` ${label}`)),
       ),
   ]
   const exhibitWords = ({ story, date, origin, image, sources }: Exhibit) => [

@@ -1,40 +1,8 @@
-import type { Course } from '../../schema/content'
+import type { Exhibit, Wing, WingRoom } from '../../schema/content'
 
-// A museum wing as content describes it (content/wings/<id>.json). No three.js here.
+// What the scene and the words of the museum both need to know about a wing. No three.js here.
 
-export interface Exhibit {
-  id: string
-  name: string
-  /** What a person would see. Plain text. */
-  about: string
-  /** Why it matters. Markdown. */
-  story: string
-  /** Which built-in shape shows it. The ids are in docs/environments/museum.md. */
-  form: string
-  image?: { src: string; alt: string; caption?: string; source?: string }
-  /** As text, because many dates are not exact: "about 1250 BCE". */
-  date?: string
-  origin?: string
-  sources: string[]
-}
-
-export interface WingRoom {
-  id: string
-  title: string
-  /** What the panel on the wall says. Markdown. */
-  panel?: string
-  /** Years before the common era are negative. */
-  timeline?: { year: number; label: string }[]
-  exhibits: Exhibit[]
-}
-
-export interface Wing {
-  id: string
-  title: string
-  summary: string
-  sources: Course['sources']
-  rooms: WingRoom[]
-}
+export type { Exhibit, Wing, WingRoom }
 
 /** Shown when a course has no wing of its own yet. */
 export const EMPTY_WING: Wing = {

@@ -32,9 +32,9 @@ export const WING: Wing = {
     title: `Room ${i + 1}`,
     panel: `Welcome to room ${i + 1}.`,
     timeline: [
-      { year: 1969, label: 'Third event' },
       { year: -3100, label: 'First event' },
       { year: 79, label: 'Second event' },
+      { year: 1969, label: 'Third event' },
     ],
     exhibits: forms.slice(i * 8, i * 8 + 8).map(exhibit),
   })),

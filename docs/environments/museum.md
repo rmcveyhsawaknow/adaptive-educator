@@ -10,12 +10,12 @@ A course names its wing as `variant`, and may start in one of its rooms:
 "environment": { "kind": "history", "variant": "ancient-egypt", "bay": "writing" }
 ```
 
-The wing itself is `content/wings/<id>.json`. It has 1 to 6 rooms with 1 to 8 exhibits each. No two rooms or exhibits of a wing may have the same id, because lessons point at them by id. The content schema has every field.
+The wing itself is `content/wings/<id>.json`. It has 1 to 6 rooms with 1 to 8 exhibits each. No two rooms or exhibits of a wing may have the same id, because lessons point at them by id. The [content schema](../content/schema.md#museum-wing) has every field.
 
 | Part | What the learner gets |
 | --- | --- |
 | Room `panel` | A panel on the wall, and its words beside the view |
-| Room `timeline` | A line on the wall with a mark for each year, and the list beside the view. Years BCE are negative |
+| Room `timeline` | A line on the wall with a mark for each year, and the list beside the view. The earliest year comes first, and years BCE are negative |
 | Exhibit `about` | What a person would see. It is the only description some learners get, so name colors, material and wear |
 | Exhibit `story` | Why it matters. It appears on the label with date, origin, picture and sources |
 | Exhibit `form` | The 3D shape on the plinth, from the list below |

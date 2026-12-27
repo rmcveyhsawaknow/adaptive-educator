@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { Box3, Raycaster, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import { WING } from '../../browser/fixtures/wing'
+import { wingSchema } from '../../src/schema/content'
 import { buildForm, FORM_IDS } from '../../src/env/museum/forms'
 import { yearName, type Wing } from '../../src/env/museum/wing'
 import { create, places } from '../../src/env/rooms/museum'
@@ -16,11 +17,15 @@ describe('the museum', () => {
     expect(world.things.map(({ id }) => id)).toEqual(expect.arrayContaining(exhibits))
   })
 
+  it('is tested with a wing that the content check accepts', () => {
+    expect(wingSchema.safeParse(WING).error?.issues).toBeUndefined()
+  })
+
   it('opens without a wing', () => {
     expect(createWorld({}).things).toEqual([])
   })
 
-  it('puts the timeline in order, in words', () => {
+  it('tells the timeline in words', () => {
     const world = createWorld({ wing: WING })
     expect(world.perform('inspect:room-1-timeline').message).toBe(
       '3100 BCE: First event. 79 CE: Second event. 1969: Third event.',
