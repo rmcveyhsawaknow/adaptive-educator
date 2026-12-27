@@ -501,6 +501,11 @@ test('a learner finds places by latitude and longitude, and reads about them', a
   await words.getByRole('button', { name: 'Next' }).click()
   await expect(words).toContainText('Giza, About 2500 BCE')
   expect(await page.evaluate(() => window.room.world.station)).toBe('giza-site')
+  // At a site the small map shows where that is, even when the globe was turned to another place.
+  const giza = await here.getAttribute('cx')
+  await page.evaluate(() => window.room.world.setValue('globe', 'longitude', -100))
+  await expect(here).toHaveAttribute('cx', giza!)
+  expect(Number(giza)).toBeCloseTo((180 + 31.1) * 5, -1)
 
   // Going somewhere else opens the label of that place.
   await actions.getByRole('button', { name: 'Go to the site “Kyoto”' }).click()

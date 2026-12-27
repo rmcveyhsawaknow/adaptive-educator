@@ -60,7 +60,7 @@ The file is `content/journeys/<id>.json`, and `npm run content:check` checks it.
 | `scenery` | Things without words of their own. Up to about 30                                         |
 | `points`  | Things to look at closely. Up to 8                                           |
 
-`x` is meters to the right and `z` meters away, from a point 8 meters in front of the learner. `height` is in meters too. A large thing moves back by itself until it no longer blocks the view. Nothing is drawn taller than 45 meters or farther out than `z` 80, so give the real size of a taller building in its story. A thing in the sea stands in the water, which suits a boat or an iceberg.
+`x` is meters to the right and `z` meters away, from a point 8 meters in front of the learner. `height` is in meters too. A large thing moves back by itself until it no longer blocks the view. The ground is level under each thing, and things that stand close together share one level. Nothing is drawn taller than 45 meters or farther out than `z` 80, so give the real size of a taller building in its story. A thing in the sea stands in the water, which suits a boat or an iceberg.
 
 | For            | `form`, with its usual height                                                        |
 | -------------- | ------------------------------------------------------------------------------------ |
