@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>World without 3D test page</title>
+  </head>
+  <body>
+    <script type="module">
+      import { ROOMS } from '/src/env/registry.ts'
+      const { createWorld } = await ROOMS['study-nook'].world()
+      document.body.dataset.station = createWorld({}).station
+    </script>
+  </body>
+</html>
