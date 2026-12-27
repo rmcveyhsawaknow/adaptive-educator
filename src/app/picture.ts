@@ -19,19 +19,29 @@ function openLarge(image: ContentImage, media: Media) {
   const frame = el('div', { class: 'large-picture-frame' })
   picture.replaceWith(frame)
   frame.append(picture)
-  // A long, low picture such as a ruler gets wider than a phone, and then it scrolls sideways.
+  // The style sheet needs the shape to keep a long, low picture such as a ruler tall enough to read.
   picture.addEventListener('load', () => {
-    picture.style.setProperty('--shape', `${picture.naturalWidth / picture.naturalHeight}`)
-    if (frame.scrollWidth <= frame.clientWidth) return
-    frame.tabIndex = 0
-    frame.setAttribute('role', 'group')
-    frame.setAttribute('aria-label', 'Picture, scrolls sideways')
+    const { naturalWidth, naturalHeight } = picture
+    if (naturalWidth && naturalHeight)
+      picture.style.setProperty('--shape', `${naturalWidth / naturalHeight}`)
   })
-  openDialog({
+  // When it gets wider than the screen, it scrolls sideways, also by keyboard.
+  const watcher = new ResizeObserver(() => {
+    const scrolls = frame.scrollWidth > frame.clientWidth
+    const marks = { tabindex: '0', role: 'group', 'aria-label': 'Picture, scrolls sideways' }
+    for (const [name, value] of Object.entries(marks))
+      if (scrolls) frame.setAttribute(name, value)
+      else frame.removeAttribute(name)
+  })
+  watcher.observe(frame)
+  watcher.observe(picture)
+  const dialog = openDialog({
     title: 'Large picture',
     content: [figure],
     actions: [{ label: 'Close', kind: 'main' }],
-  }).classList.add('large-picture')
+  })
+  dialog.classList.add('large-picture')
+  dialog.addEventListener('close', () => watcher.disconnect())
 }
 
 /** The button that opens a picture large. The picture gives it its description, so two on a page differ. */

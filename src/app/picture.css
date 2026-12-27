@@ -8,19 +8,24 @@
   justify-self: start;
 }
 .large-picture {
+  --shape: 1;
   width: min(100%, 80rem);
+  /* Every bit of a narrow screen counts here. */
+  padding-inline: var(--gap-small);
 }
 .large-picture figure {
   margin: 0;
+  min-width: 0;
 }
 .large-picture-frame {
   overflow-x: auto;
 }
 .large-picture img {
   display: block;
-  width: max(100%, 13rem * var(--shape, 1));
+  /* As large as fits between the heading and the button, but never lower than 15rem. On a low or a zoomed
+     screen the dialog scrolls instead. */
+  width: max(15rem * var(--shape), min(100%, (90dvh - 14rem) * var(--shape)));
   max-width: none;
-  /* Leaves room for the heading, the caption and the button. */
-  max-height: calc(90dvh - 14rem);
-  object-fit: contain;
+  height: auto;
+  margin-inline: auto;
 }

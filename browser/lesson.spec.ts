@@ -351,7 +351,7 @@ for (const flat of [false, true])
     await button.focus()
     await page.keyboard.press('Enter')
     const dialog = page.getByRole('dialog', { name: 'Large picture' })
-    await expect(dialog.getByRole('img')).toBeInViewport({ ratio: 1 })
+    await expect(dialog.getByRole('img')).toBeInViewport()
     await expect(dialog.getByRole('button', { name: 'Close' })).toBeInViewport({ ratio: 1 })
     const large = (await dialog.getByRole('img').boundingBox())!
     expect(large.width).toBeGreaterThan(small.width)
@@ -364,25 +364,43 @@ for (const flat of [false, true])
     await expect(button).toBeFocused()
   })
 
-test('a long picture is tall enough to read on any screen', async ({ page }) => {
-  await page.route('**/media/four-parts.svg', (route) =>
-    route.fulfill({
-      contentType: 'image/svg+xml',
-      body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 175"><path d="M0 0h610v175H0z"/></svg>',
-    }),
-  )
-  await page.goto(LESSON)
-  await page.getByRole('button', { name: 'Next' }).click()
-  await page.getByRole('button', { name: 'See it large' }).click()
-  const dialog = page.getByRole('dialog', { name: 'Large picture' })
-  await expect
-    .poll(async () => (await dialog.getByRole('img').boundingBox())!.height)
-    .toBeGreaterThanOrEqual(207)
-  // Only the picture scrolls sideways, and it does so by keyboard too.
-  expect(await dialog.evaluate((box) => box.scrollWidth <= box.clientWidth)).toBe(true)
-  const frame = dialog.getByRole('group', { name: 'Picture, scrolls sideways' })
-  if (page.viewportSize()!.width > 600) return expect(frame).toHaveCount(0)
-  await frame.focus()
-  await page.keyboard.press('ArrowRight')
-  await expect.poll(() => frame.evaluate((box) => box.scrollLeft)).toBeGreaterThan(0)
-})
+/** Shape of the picture, and the screen. The last two are a phone on its side and a laptop at 400% zoom. */
+for (const [width, height, screen] of [
+  [610, 175, undefined],
+  [340, 244, undefined],
+  [610, 175, { width: 800, height: 360 }],
+  [340, 244, { width: 320, height: 256 }],
+] as const)
+  test(`a ${width} by ${height} picture is large ${screen ? `at ${screen.width} by ${screen.height}` : 'on this screen'}`, async ({
+    page,
+  }) => {
+    if (screen) await page.setViewportSize(screen)
+    await page.route('**/media/four-parts.svg', (route) =>
+      route.fulfill({
+        contentType: 'image/svg+xml',
+        body: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}"><path d="M0 0h999v999H0z"/></svg>`,
+      }),
+    )
+    await page.goto(LESSON)
+    await page.getByRole('button', { name: 'Next' }).click()
+    const small = (await page.locator('.lesson img').boundingBox())!
+    await page.getByRole('button', { name: 'See it large' }).click()
+    const dialog = page.getByRole('dialog', { name: 'Large picture' })
+    const size = async () => (await dialog.getByRole('img').boundingBox())!
+    await expect.poll(async () => (await size()).height).toBeGreaterThanOrEqual(239)
+    const large = await size()
+    expect(large.width).toBeGreaterThan(small.width)
+    expect(large.width / large.height).toBeCloseTo(width / height, 1)
+    // Only the picture scrolls sideways, and it does so by keyboard too.
+    expect(await dialog.evaluate((box) => box.scrollWidth <= box.clientWidth)).toBe(true)
+    const frame = dialog.getByRole('group', { name: 'Picture, scrolls sideways' })
+    if (large.width <= (await dialog.boundingBox())!.width) return expect(frame).toHaveCount(0)
+    await frame.focus()
+    // The browser can drop a key press while the dialog is still moving in.
+    await expect
+      .poll(async () => {
+        await page.keyboard.press('ArrowRight')
+        return frame.evaluate((box) => box.scrollLeft)
+      })
+      .toBeGreaterThan(0)
+  })
