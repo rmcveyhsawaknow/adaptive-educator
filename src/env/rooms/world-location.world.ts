@@ -1,4 +1,5 @@
-import { World, type Thing } from '../interaction/world'
+import { tableRoom } from '../equipment/tabletop'
+import type { Thing } from '../interaction/world'
 import {
   angleBetween,
   coordinates,
@@ -16,10 +17,11 @@ const STEP = 10
 const NEAR = 10
 
 /** The room with the globe, and a station for each site. Everything comes from the journey's content file. */
-export const createWorld: WorldModule['createWorld'] = ({ bay, journey = EMPTY_JOURNEY }) => {
+export const createWorld: WorldModule['createWorld'] = ({ bay, journey = EMPTY_JOURNEY, materials }) => {
   const { locations } = journey
   const sites = locations.flatMap(({ site, ...location }) => (site ? [{ ...location, site }] : []))
-  const world = new World({
+  const world = tableRoom({
+    materials,
     // A course names the location. Without a site, it is found on the globe.
     start: sites.some(({ id }) => id === bay) ? siteId(bay!) : GLOBE_ROOM,
     stations: [

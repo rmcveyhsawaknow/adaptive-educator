@@ -58,12 +58,12 @@
     },
     "goal": { "$ref": "#/definitions/__schema3" },
     "materials": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema8" } },
-    "stages": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema10" } },
-    "hazards": { "type": "array", "items": { "$ref": "#/definitions/__schema20" } },
+    "stages": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema11" } },
+    "hazards": { "type": "array", "items": { "$ref": "#/definitions/__schema21" } },
     "guidance": {
       "minItems": 1,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema25" },
+      "items": { "$ref": "#/definitions/__schema26" },
       "description": "Levels the learner can work through, easiest first"
     },
     "rubric": {
@@ -72,10 +72,10 @@
         "weights": {
           "type": "object",
           "properties": {
-            "accuracy": { "$ref": "#/definitions/__schema26" },
-            "order": { "$ref": "#/definitions/__schema26" },
-            "safety": { "$ref": "#/definitions/__schema26" },
-            "time": { "$ref": "#/definitions/__schema26" }
+            "accuracy": { "$ref": "#/definitions/__schema27" },
+            "order": { "$ref": "#/definitions/__schema27" },
+            "safety": { "$ref": "#/definitions/__schema27" },
+            "time": { "$ref": "#/definitions/__schema27" }
           },
           "required": ["accuracy", "order", "safety", "time"],
           "additionalProperties": false
@@ -84,7 +84,7 @@
           "description": "Time a careful learner needs. Slower work only loses the time share",
           "allOf": [{ "$ref": "#/definitions/__schema7" }]
         },
-        "passScore": { "$ref": "#/definitions/__schema26" }
+        "passScore": { "$ref": "#/definitions/__schema27" }
       },
       "required": ["weights", "targetMinutes", "passScore"],
       "additionalProperties": false
@@ -130,13 +130,22 @@
           "description": "Equipment id from the environment registry",
           "allOf": [{ "$ref": "#/definitions/__schema1" }]
         },
-        "quantity": { "description": "1 unless set", "allOf": [{ "$ref": "#/definitions/__schema9" }] }
+        "quantity": { "description": "1 unless set", "allOf": [{ "$ref": "#/definitions/__schema9" }] },
+        "values": {
+          "description": "What each piece measures, such as its length. docs/environments/ says which values each kind has",
+          "allOf": [{ "$ref": "#/definitions/__schema10" }]
+        }
       },
       "required": ["id", "name", "equipment"],
       "additionalProperties": false
     },
     "__schema9": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
     "__schema10": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/definitions/__schema1" },
+      "additionalProperties": { "type": "number" }
+    },
+    "__schema11": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
@@ -145,17 +154,17 @@
           "type": "boolean",
           "description": "Whether the steps must be done in the order listed"
         },
-        "steps": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema11" } }
+        "steps": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema12" } }
       },
       "required": ["id", "title", "ordered", "steps"],
       "additionalProperties": false
     },
-    "__schema11": {
+    "__schema12": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
         "instruction": { "$ref": "#/definitions/__schema3" },
-        "action": { "$ref": "#/definitions/__schema12" },
+        "action": { "$ref": "#/definitions/__schema13" },
         "target": {
           "description": "Material id the action is done to",
           "allOf": [{ "$ref": "#/definitions/__schema1" }]
@@ -172,7 +181,7 @@
           "oneOf": [
             {
               "type": "object",
-              "properties": { "type": { "$ref": "#/definitions/__schema13" } },
+              "properties": { "type": { "$ref": "#/definitions/__schema14" } },
               "required": ["type"],
               "additionalProperties": false,
               "description": "Doing the action is enough"
@@ -180,9 +189,9 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema14" },
+                "type": { "$ref": "#/definitions/__schema15" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "value": { "$ref": "#/definitions/__schema15" }
+                "value": { "$ref": "#/definitions/__schema16" }
               },
               "required": ["type", "property", "value"],
               "additionalProperties": false,
@@ -191,11 +200,11 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema16" },
+                "type": { "$ref": "#/definitions/__schema17" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "min": { "$ref": "#/definitions/__schema17" },
-                "max": { "$ref": "#/definitions/__schema18" },
-                "unit": { "$ref": "#/definitions/__schema19" }
+                "min": { "$ref": "#/definitions/__schema18" },
+                "max": { "$ref": "#/definitions/__schema19" },
+                "unit": { "$ref": "#/definitions/__schema20" }
               },
               "required": ["type", "property", "min", "max"],
               "additionalProperties": false,
@@ -212,7 +221,7 @@
       "required": ["id", "instruction", "action", "target", "check"],
       "additionalProperties": false
     },
-    "__schema12": {
+    "__schema13": {
       "type": "string",
       "enum": [
         "inspect",
@@ -230,14 +239,14 @@
         "travel"
       ]
     },
-    "__schema13": { "type": "string", "const": "done" },
-    "__schema14": { "type": "string", "const": "equals" },
-    "__schema15": { "type": ["string", "number", "boolean"] },
-    "__schema16": { "type": "string", "const": "range" },
-    "__schema17": { "type": "number" },
+    "__schema14": { "type": "string", "const": "done" },
+    "__schema15": { "type": "string", "const": "equals" },
+    "__schema16": { "type": ["string", "number", "boolean"] },
+    "__schema17": { "type": "string", "const": "range" },
     "__schema18": { "type": "number" },
-    "__schema19": { "allOf": [{ "$ref": "#/definitions/__schema2" }] },
-    "__schema20": {
+    "__schema19": { "type": "number" },
+    "__schema20": { "allOf": [{ "$ref": "#/definitions/__schema2" }] },
+    "__schema21": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
@@ -253,7 +262,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema21" },
+                "type": { "$ref": "#/definitions/__schema22" },
                 "step": { "$ref": "#/definitions/__schema1" },
                 "before": { "$ref": "#/definitions/__schema1" }
               },
@@ -264,8 +273,8 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema22" },
-                "action": { "$ref": "#/definitions/__schema12" },
+                "type": { "$ref": "#/definitions/__schema23" },
+                "action": { "$ref": "#/definitions/__schema13" },
                 "target": { "$ref": "#/definitions/__schema1" }
               },
               "required": ["type", "action", "target"],
@@ -275,10 +284,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema23" },
+                "type": { "$ref": "#/definitions/__schema24" },
                 "target": { "$ref": "#/definitions/__schema1" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "max": { "$ref": "#/definitions/__schema24" }
+                "max": { "$ref": "#/definitions/__schema25" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -290,11 +299,11 @@
       "required": ["id", "name", "severity", "teaching", "rule"],
       "additionalProperties": false
     },
-    "__schema21": { "type": "string", "const": "require-before" },
-    "__schema22": { "type": "string", "const": "forbid" },
-    "__schema23": { "type": "string", "const": "limit" },
-    "__schema24": { "type": "number" },
-    "__schema25": { "type": "string", "enum": ["guided", "hinted", "independent"] },
-    "__schema26": { "type": "number", "minimum": 0, "maximum": 1 }
+    "__schema22": { "type": "string", "const": "require-before" },
+    "__schema23": { "type": "string", "const": "forbid" },
+    "__schema24": { "type": "string", "const": "limit" },
+    "__schema25": { "type": "number" },
+    "__schema26": { "type": "string", "enum": ["guided", "hinted", "independent"] },
+    "__schema27": { "type": "number", "minimum": 0, "maximum": 1 }
   }
 }

@@ -79,7 +79,10 @@ export class SceneHost {
       this.element.dataset.scene = view.state.flat ? 'flat' : 'ready'
     } catch (error) {
       console.error('The room could not be shown.', error)
-      if (turn === this.#turn) this.#hide()
+      if (turn === this.#turn) {
+        this.#hide()
+        setting.visit?.failed?.()
+      }
     } finally {
       clearTimeout(loading)
       if (turn === this.#turn) this.#status.textContent = ''

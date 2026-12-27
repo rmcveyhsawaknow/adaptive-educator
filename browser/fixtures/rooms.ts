@@ -5,6 +5,7 @@ import { Stage } from '../../src/env/core/stage'
 import { interactive } from '../../src/env/interaction/interactive'
 import { ROOMS } from '../../src/env/registry'
 import { JOURNEY } from './journey'
+import { MATERIALS } from './materials'
 import { media, WING } from './wing'
 
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -36,6 +37,8 @@ async function measure(id: EnvironmentId, variant?: string) {
   // These two are empty without content. The samples fill them to their limits.
   const request = {
     variant,
+    // A full work table, in the rooms that have one only for labs. The others show all of their own equipment.
+    ...(!['workshop', 'science-lab'].includes(id) && { materials: MATERIALS }),
     ...(id === 'museum' && { wing: WING, media }),
     ...(id === 'world-location' && { journey: JOURNEY }),
   }
