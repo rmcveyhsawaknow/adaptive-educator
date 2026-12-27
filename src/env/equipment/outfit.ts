@@ -39,7 +39,7 @@ export interface OutfitPlan {
 }
 
 /** "Pine board" reads as "pine board" in the middle of a sentence, and "MIG welder" stays as it is. */
-function midSentence(name: string): string {
+export function midSentence(name: string): string {
   return /^\p{Lu}(?!\p{Lu})/u.test(name) ? name[0].toLowerCase() + name.slice(1) : name
 }
 

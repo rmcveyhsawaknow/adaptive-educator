@@ -1,7 +1,7 @@
 import type { Lab } from '../../schema/content'
 import { World, type Reading, type Station, type Thing } from '../interaction/world'
 import { inches } from './inches'
-import { outfit, type Catalog } from './outfit'
+import { midSentence, outfit, type Catalog } from './outfit'
 
 // Things for work at a table: labs in the study nook, the classroom, the museum and at historic places.
 // No three.js here. `tabletop-models.ts` has a model for each equipment id.
@@ -94,13 +94,22 @@ export interface TableRoom {
 
 /** A room for reading and looking. When a lab brings materials, they are set out on a table of their own. */
 export function tableRoom({ stations, things, start, materials }: TableRoom): World {
-  if (!materials) return new World({ stations, things, start })
+  // A material can stand for something of the room, such as the globe. It then has the id and name that the lab gave it.
+  const open = [...(materials ?? [])]
+  const room = things.map((thing) => {
+    const at = open.findIndex(({ equipment }) => equipment !== undefined && equipment === thing.equipment)
+    if (at === -1) return thing
+    const [{ id, name, values }] = open.splice(at, 1)
+    return { ...thing, id, name: midSentence(name), material: id, values }
+  })
+  // With nothing left to set out, the lab happens in the room itself.
+  if (!open.length) return new World({ stations, things: room, start })
   const world = outfit({
     catalog: TABLETOP,
     stations: [{ id: WORK_TABLE, name: 'work table' }, ...stations],
-    room: things,
+    room,
     start: WORK_TABLE,
-    materials,
+    materials: open,
     // The things on the table need no safety gear.
     gearStation: 'work table',
     fixed: {},

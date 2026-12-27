@@ -77,6 +77,7 @@ A site is a simple picture of a place, not a reconstruction. Say in the story wh
 - A **geography** course opens at the globe. `bay` names a location, and the course then starts at its site.
 - A **history** lesson leaves the museum when its `place` names a `journey`. It then happens at the globe, or at the site that `bay` names.
 - A `scene` step with the cue `focus` and the id of a location turns the globe to it. With the id of a point, it takes the learner to that site.
+- A **lab** can ask the learner to turn the globe to a place. See [Labs](labs.md#turning-the-globe).
 
 The land, water, time of day and kinds of scenery are described in words by themselves.
 

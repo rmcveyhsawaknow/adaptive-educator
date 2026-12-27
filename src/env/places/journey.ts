@@ -1,4 +1,5 @@
 import type { Course, Exhibit } from '../../schema/content'
+import type { World } from '../interaction/world'
 
 // Places on the globe, as content describes them. No three.js here.
 
@@ -80,6 +81,9 @@ export const EMPTY_JOURNEY: Journey = {
 
 export const GLOBE_ROOM = 'globe-room'
 export const GLOBE = 'globe'
+/** The id of the globe in this world. A lab can give it another one. */
+export const globeIn = (world: World) =>
+  world.things.find(({ equipment }) => equipment === GLOBE)?.id ?? GLOBE
 export const WORLD_MAP = 'world-map'
 
 /** The station of a location's site. Lessons use the id of the location, so authors never see this one. */

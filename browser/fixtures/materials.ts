@@ -34,3 +34,6 @@ export const WOODWORK: Lab['materials'] = [
     material(id),
   ),
 ]
+
+/** A lab that only turns the globe. */
+export const GLOBE = [{ id: 'sphere', name: 'Classroom globe', equipment: 'globe', quantity: 1 }]
