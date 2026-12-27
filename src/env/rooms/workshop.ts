@@ -6,6 +6,7 @@ import { COLOR, Kit, SAFETY, SIZE, type Vec3 } from '../look'
 import type { SceneModule } from '../registry'
 import { table } from './furniture'
 import { WORKSHOP_MODELS } from './workshop-tools'
+import { viewWork } from './workshop-work'
 
 const BENCH = SIZE.benchHeight
 const { PI } = Math
@@ -286,15 +287,18 @@ const BAYS: Record<string, () => Bay> = {
 }
 
 export const create: SceneModule['create'] = (_context, _request, world) => {
+  const work = viewWork(world)
   const shop = buildShop(world, {
     bays: BAYS,
     models: WORKSHOP_MODELS,
+    shape: work.shape,
     indicators: INDICATORS,
     ends: COLOR.slate,
     floor: COLOR.concrete,
     post: COLOR.iron,
   })
-  const { scene, camera, objects, views, slots } = shop
+  const { scene, camera, objects, views } = shop
+  const slots = work.slots(objects, shop.slots)
 
   const particles = new Particles()
   const arc = new Mesh(new SphereGeometry(0.022, 12, 8), new MeshBasicMaterial({ color: COLOR.arc }))
@@ -304,6 +308,7 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
   particles.object.name = 'particles'
   scene.add(particles.object, arc)
   let arcLeft = 0
+  let plate = ''
   const point = new Vector3()
   const equipmentOf = (id: string) => world.thing(id).equipment
   const unsubscribe = world.subscribe((outcome) => {
@@ -315,6 +320,7 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
     if (equipmentOf(tool) === 'welding-gun') {
       // Steady for as long as it burns. Welding again before it ends only makes it last, so it cannot flash.
       arcLeft = WELD_SECONDS
+      plate = target
       arc.position.copy(point).add(new Vector3(0, 0.03, 0))
       particles.start(SPARKS, point.x, point.y + 0.03, point.z, WELD_SECONDS)
     } else if (equipmentOf(tool) === 'hand-saw') {
@@ -329,11 +335,16 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
       shop.update()
       arcLeft = Math.max(0, arcLeft - delta)
       arc.visible = arcLeft > 0
+      // The arc and the bead move along the joint. With less motion, the whole bead is there at once.
+      const done = reducedMotion ? 1 : 1 - arcLeft / WELD_SECONDS
+      work.update(arc.visible ? { id: plate, done } : null)
+      if (arc.visible && !reducedMotion)
+        objects[plate].localToWorld(arc.position.set((done - 0.5) * 0.4, 0.03, 0))
       particles.update(delta)
       if (reducedMotion) particles.object.visible = false
     },
     dispose: unsubscribe,
-    interaction: { world, objects, views, slots },
+    interaction: { world, objects, views, slots, closeUps: true },
   }
 }
 

@@ -449,6 +449,11 @@ export class ProcedureSession {
           this.#steps.find((step) => step.id === id),
         )
         if (!first || !then || !this.#matches(then, deed)) return false
+        // The next board gets the same treatment, and what held the last one is out of the way.
+        const isNext =
+          this.#done.has(then.id) &&
+          this.#steps.some((step) => !this.#done.has(step.id) && this.#matches(step, deed))
+        if (isNext && ['place', 'connect'].includes(first.action)) return false
         // Gear that was taken off again protects nobody.
         if (LASTING.has(first.action)) return !this.#holds(first)
         if (isSetting(first)) return !this.#passes(first)

@@ -1,4 +1,6 @@
+import { inches } from '../equipment/inches'
 import { outfit, type Catalog } from '../equipment/outfit'
+import { simulateWork } from '../equipment/shop-work'
 import type { WorldModule } from '../registry'
 
 // The safety rules follow the US workplace rules for eyes and face (29 CFR 1910.133), hands (1910.138), hearing
@@ -85,10 +87,45 @@ export const WORKSHOP_EQUIPMENT = {
     movable: true,
     runsOn: 'welder',
     needs: { gear: ['welding-helmet', 'welding-gloves', 'welding-jacket'], why: ARC },
+    // They start wrong on purpose, so a good bead is the learner's own work.
+    controls: [
+      {
+        type: 'number',
+        property: 'travel-speed',
+        name: 'travel speed',
+        min: 4,
+        max: 30,
+        step: 1,
+        value: 22,
+        unit: 'in/min',
+      },
+      {
+        type: 'number',
+        property: 'travel-angle',
+        name: 'travel angle',
+        min: 0,
+        max: 45,
+        step: 5,
+        value: 35,
+        unit: '°',
+        show: (angle) => `${angle}°`,
+      },
+      {
+        type: 'number',
+        property: 'stick-out',
+        name: 'wire stick-out',
+        min: 0.125,
+        max: 1,
+        step: 0.125,
+        value: 0.875,
+        unit: 'in',
+        show: inches,
+      },
+    ],
   },
   'steel-plate': {
     name: 'steel plates',
-    about: 'Two flat gray plates set edge to edge, ready for a butt joint.',
+    about: 'Two flat gray plates set edge to edge for a butt joint.',
     movable: true,
     accepts: [
       { with: 'wire-brush', action: 'use', label: 'Brush the {thing} clean' },
@@ -200,12 +237,34 @@ export const WORKSHOP_EQUIPMENT = {
     name: 'pine board',
     about: 'A straight softwood board. The lines along it are the grain.',
     movable: true,
+    controls: [
+      {
+        type: 'number',
+        property: 'mark-at',
+        name: 'place for the pencil line',
+        min: 0.0625,
+        max: 48,
+        step: 0.0625,
+        value: 12,
+        unit: 'in',
+        show: inches,
+      },
+    ],
     accepts: [
       { with: 'tape-measure', action: 'measure' },
       { with: 'combination-square', action: 'measure', label: 'Check the {thing} for square' },
       { with: 'pencil', action: 'mark', label: 'Mark a cut line on the {thing}' },
       { with: 'hand-saw', action: 'use', label: 'Saw the {thing} along the line' },
       { with: 'hammer', action: 'use', label: 'Drive a nail into the {thing}' },
+    ],
+  },
+  'box-base': {
+    name: 'box base',
+    about: 'A flat piece of plywood, the bottom of a small box. Four boards stand on it as the sides.',
+    holds: { action: 'place', only: ['pine-board'], capacity: 4 },
+    accepts: [
+      { with: 'combination-square', action: 'measure', label: 'Check the corners on the {thing}' },
+      { with: 'hammer', action: 'use', label: 'Nail the sides to the {thing}' },
     ],
   },
   vise: {
@@ -289,8 +348,8 @@ export const WORKSHOP_EQUIPMENT = {
   },
 } satisfies Catalog
 
-export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', materials }) =>
-  outfit({
+export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', materials }) => {
+  const world = outfit({
     catalog: WORKSHOP_EQUIPMENT,
     gearStation: 'gear wall',
     stations: [
@@ -339,3 +398,6 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
     start: bay,
     materials,
   })
+  simulateWork(world)
+  return world
+}
