@@ -165,7 +165,8 @@ export const onboarding: ShowScreen = async (context, route) => {
   void localVoice().then((voice) => {
     if (left) return
     listen.hidden = !voice
-    noVoice.hidden = !!voice || !readsAlong
+    // Said once, on the first step that young learners have to themselves.
+    noVoice.hidden = !!voice || !readsAlong || step !== 'nickname'
     // Browsers stay silent until the learner has pressed something, which a reload forgets.
     if (voice && readsAlong && navigator.userActivation?.hasBeenActive !== false) void speak(...spoken)
   })
