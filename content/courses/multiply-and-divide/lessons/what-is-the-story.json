@@ -1,0 +1,293 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-is-the-story",
+  "title": "What is the story?",
+  "summary": "Find out what a story asks, and choose what to do.",
+  "skills": ["math.operations.multiply-stories"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Read the question first",
+      "body": "Mateo reads: “There are 24 eggs in 6 boxes. Each box has the same number.” He writes 6 × 24. That would be far too many eggs! He did not wait for the question: how many eggs are in one box?"
+    },
+    {
+      "id": "ask",
+      "type": "text",
+      "title": "Three things to ask",
+      "body": "Ask three things about a story.\n\n1. Are the groups **equal**?\n\n2. What do I **know**: how many groups, how many in each, or how many in all?\n\n3. What is **missing**?"
+    },
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "Choose what to do",
+      "body": "First check that the groups are equal. Then, if the total is missing, multiply. If the number of groups or the size of a group is missing, divide.",
+      "sources": ["ccss-3-oa"]
+    },
+    {
+      "id": "letter",
+      "type": "text",
+      "title": "A letter for the missing number",
+      "body": "You can use a letter for the number you do not know. “35 beads go on 5 strings” is 35 ÷ 5 = b. The b stands for the beads on one string. Here b is 7.",
+      "sources": ["ccss-3-oa"]
+    },
+    {
+      "id": "draw",
+      "type": "image",
+      "title": "Draw it",
+      "image": {
+        "src": "media/four-groups-of-six.svg",
+        "alt": "Four boxes. Each box has 6 dots."
+      },
+      "body": "A quick drawing helps. This one shows 4 boxes with 6 eggs in each. There are 24 eggs in all. If you do not know the total, multiply. If you do not know how many boxes there are, divide."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "A story with two steps",
+      "problem": "Aiko has 35 beads. She makes 5 necklaces that are all the same. Then she finds 2 more beads and puts them on one necklace. How many beads are on that one?",
+      "work": [
+        "First: 35 beads into 5 equal groups. 35 ÷ 5 = 7.",
+        "Then: 2 more on one necklace. 7 + 2 = 9.",
+        "Check: does it make sense? 35 beads on 5 strings is less than 10 on each. So 9 can be right."
+      ],
+      "answer": "9 beads"
+    },
+    {
+      "id": "try-story",
+      "type": "check",
+      "item": {
+        "id": "tomato-rows",
+        "type": "numeric",
+        "skills": ["math.operations.multiply-stories"],
+        "prompt": "A garden has 48 tomato plants. There are 6 plants in each row. How many rows are there?",
+        "answer": 8,
+        "hints": [
+          {
+            "text": "What is missing: the total, the rows, or how many are in a row?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You know the total and the size of a row. So divide: 48 ÷ 6 = 8.",
+        "difficulty": -1.3,
+        "mistakes": [
+          {
+            "answer": 42,
+            "feedback": "You took 6 away. Ask how many groups of 6 make 48."
+          },
+          {
+            "answer": 54,
+            "feedback": "You added. The 48 plants are already all the plants."
+          },
+          {
+            "answer": 7,
+            "feedback": "6 × 7 is 42. You need one more row."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "bus-seats",
+          "type": "numeric",
+          "skills": ["math.operations.multiply-stories"],
+          "prompt": "A bus has 9 rows. 4 people can sit in each row. How many people can sit on the bus?",
+          "answer": 36,
+          "hints": [
+            {
+              "text": "Are the groups equal? Is the total missing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There are 9 groups of 4. 9 × 4 = 36.",
+          "difficulty": -1.8,
+          "mistakes": [
+            {
+              "answer": 13,
+              "feedback": "You added 9 and 4. There are 9 rows of 4 people."
+            },
+            {
+              "answer": 32,
+              "feedback": "That is 8 × 4. You need one more row."
+            }
+          ]
+        },
+        {
+          "id": "fish-tank",
+          "type": "numeric",
+          "skills": ["math.operations.multiply-stories"],
+          "prompt": "Amir buys 3 bags of fish. Each bag has 6 fish. He gives 5 fish to a friend. How many fish does he have now?",
+          "answer": 13,
+          "hints": [
+            {
+              "text": "How many fish does he have before he gives any away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First 3 × 6 = 18. Then 18 − 5 = 13.",
+          "difficulty": -0.8,
+          "mistakes": [
+            {
+              "answer": 18,
+              "feedback": "That is how many he bought. Then he gives some away."
+            },
+            {
+              "answer": 4,
+              "feedback": "You added 3 and 6. There are 3 bags with 6 in each."
+            },
+            {
+              "answer": 23,
+              "feedback": "He gives 5 away, so take them away."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "item": {
+        "id": "which-one-divides",
+        "type": "choice",
+        "skills": ["math.operations.multiply-stories"],
+        "prompt": "Which story do you solve with 32 ÷ 4?",
+        "options": [
+          {
+            "id": "a",
+            "text": "32 pupils make 4 equal teams. How many are on a team?"
+          },
+          {
+            "id": "b",
+            "text": "32 pupils sit on a bus. 4 more get on. How many are there?",
+            "feedback": "Here you add 4."
+          },
+          {
+            "id": "c",
+            "text": "4 buses carry 32 pupils each. How many pupils is that?",
+            "feedback": "Here you know the groups and their size. You multiply."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "In which story is 32 the total of equal groups?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You know the total and the number of teams. You look for the size of one team.",
+        "difficulty": -1.3
+      },
+      "others": [
+        {
+          "id": "which-one-times",
+          "type": "choice",
+          "skills": ["math.operations.multiply-stories"],
+          "prompt": "Which story do you solve with 5 × 3?",
+          "options": [
+            {
+              "id": "a",
+              "text": "5 birds sit in a tree. 3 fly away. How many stay?",
+              "feedback": "Here you take away."
+            },
+            {
+              "id": "b",
+              "text": "5 bowls hold 3 eggs each. How many eggs is that?"
+            },
+            {
+              "id": "c",
+              "text": "5 eggs are here. Then 3 more come. How many is that?",
+              "feedback": "Here you add."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which story has equal groups?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There are 5 equal groups of 3. So you multiply.",
+          "difficulty": -1.8
+        },
+        {
+          "id": "too-many-numbers",
+          "type": "choice",
+          "skills": ["math.operations.multiply-stories"],
+          "prompt": "Rosa is 9. She reads 7 pages each day for 6 days. How do you find how many pages she reads?",
+          "options": [
+            {
+              "id": "a",
+              "text": "9 × 7",
+              "feedback": "9 is her age. It does not count pages or days."
+            },
+            {
+              "id": "b",
+              "text": "9 + 7 + 6",
+              "feedback": "These numbers do not all count the same thing."
+            },
+            {
+              "id": "c",
+              "text": "6 × 7"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which numbers do you need for the question?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There are 6 days with 7 pages each. Her age does not matter here.",
+          "difficulty": -0.8
+        }
+      ]
+    },
+    {
+      "id": "look-back",
+      "type": "check",
+      "title": "From the lesson before",
+      "item": {
+        "id": "nine-times-seven",
+        "type": "numeric",
+        "skills": ["math.operations.times-tables"],
+        "prompt": "What is 9 × 7?",
+        "answer": 63,
+        "hints": [
+          {
+            "text": "Start with 10 × 7.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10 × 7 = 70. One 7 less is 63.",
+        "difficulty": -1.3,
+        "mistakes": [
+          {
+            "answer": 70,
+            "feedback": "That is 10 × 7. Take one 7 away."
+          },
+          {
+            "answer": 61,
+            "feedback": "Take 7 away from 70, not 9."
+          },
+          {
+            "answer": 56,
+            "feedback": "That is 8 × 7. You need one more 7."
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your turn to tell",
+      "body": "Make up a story for 4 × 5. Then change it, so that you need 20 ÷ 4."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next you will compare: how many times as many?"
+    }
+  ]
+}
