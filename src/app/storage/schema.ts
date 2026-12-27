@@ -199,6 +199,7 @@ const interestSchema = z.strictObject({
 export const engineRecordsSchema = z.strictObject({
   start: z.optional(
     z.strictObject({
+      /** The grade given at setup, or 8 for an adult. It is only where the work starts (P3). */
       grade: z.number().check(z.int(), z.minimum(0), z.maximum(12)),
       minutes: z.optional(minutes),
     }),
