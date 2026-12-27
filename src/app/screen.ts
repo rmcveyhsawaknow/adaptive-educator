@@ -44,8 +44,8 @@ export interface Screen {
   tab?: TabId
   /** Where the back arrow leads. */
   back?: Route
-  /** The place shown beside the text. Without one there is no 3D, and three.js is not downloaded. */
-  scene?: Setting
+  /** The place shown beside the text, which does not wait for it. Without one there is no 3D, and three.js is not downloaded. */
+  scene?: Setting | Promise<Setting>
   /** The scene is only a picture here, so the keyboard skips it. */
   sceneIsDecoration?: boolean
   /** The step or question on screen, by its id in content/. A problem report names it, so say nothing about the learner. */

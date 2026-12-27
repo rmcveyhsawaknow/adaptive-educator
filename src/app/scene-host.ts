@@ -1,9 +1,10 @@
 // Owns the one place where rooms are shown. It stays in the page while screens come and go. The code for
 // rooms is downloaded the first time a screen has a place, and three.js only when that place is shown in 3D.
 import type { PlaceView } from '../env/place-view.ts'
-import type { EnvironmentGuide, GuidePreference, RoomChoices, Setting } from '../env/registry.ts'
+import type { EnvironmentGuide, GuidePreference, RoomChoices } from '../env/registry.ts'
 import { button, el, sceneLayout } from '../ui'
 import type { Cue } from './lesson/cues.ts'
+import type { Screen } from './screen.ts'
 
 export interface SceneChoice extends GuidePreference {
   /** 2D mode, chosen by the learner. */
@@ -58,15 +59,16 @@ export class SceneHost {
   }
 
   /** Takes the learner to a place, or puts the scene away. Never throws: the text works without it. */
-  show(setting: Setting | undefined, decoration = false): Promise<void> {
+  show(setting: Screen['scene'], decoration = false): Promise<void> {
     return (this.#arrival = this.#show(setting, decoration))
   }
 
   /** Does what a step of the lesson asks for, once the learner is there. The words work without it. */
   async cue(cues: readonly Cue[]): Promise<void> {
-    if (cues.length === 0) return
     const arrival = this.#arrival
+    // Also when there is nothing to do, so that what an earlier step asked for is not done late.
     this.#cues = cues
+    if (cues.length === 0) return
     await arrival
     // Another step or another place came first.
     if (arrival !== this.#arrival || cues !== this.#cues || this.#box.hidden || !this.#engine) return
@@ -78,7 +80,7 @@ export class SceneHost {
     }
   }
 
-  async #show(setting: Setting | undefined, decoration: boolean): Promise<void> {
+  async #show(setting: Screen['scene'], decoration: boolean): Promise<void> {
     const turn = ++this.#turn
     if (!setting) return this.#hide()
     this.element.classList.remove('without-scene')
@@ -102,7 +104,9 @@ export class SceneHost {
       }
       // A drawing of a room adds nothing where there is nothing to do in it.
       if (decoration && view.state.flat) return this.#hide()
-      await guide.enter(setting)
+      const place = await setting
+      if (turn !== this.#turn) return
+      await guide.enter(place)
       if (turn !== this.#turn) return
       if (decoration && view.state.flat) return this.#hide()
       this.element.dataset.scene = view.state.flat ? 'flat' : 'ready'

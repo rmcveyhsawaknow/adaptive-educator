@@ -17,7 +17,6 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
     readBookmark(context, place, 'assessment'),
     findSpeaker(),
   ])
-  const scene = await settingOf(content, course, assessment.place)
   const save = bookmarkSaver(context, place)
   const session = new AssessmentSession({ assessment, course: courseId, state, record })
   const back = { name: 'course', course: courseId } as const
@@ -36,7 +35,7 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
     hideTitle: true,
     content: [view.element],
     back,
-    scene,
+    scene: settingOf(content, course, assessment.place),
     step: () => (session.open ? `question ${session.current.id}` : undefined),
     focus: view.focus,
     destroy: view.destroy,

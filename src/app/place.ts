@@ -2,7 +2,10 @@ import type { Setting } from '../env/registry.ts'
 import type { Course, Lesson } from '../schema/content.ts'
 import type { Content } from './content.ts'
 
-/** Where an activity of a course happens. A history course happens in its wing of the museum. */
+/**
+ * Where an activity of a course happens. A history course happens in its wing of the museum. Never fails, not even
+ * when the app is out of date, because the words of the activity work without the room.
+ */
 export async function settingOf(
   content: Content,
   course: Course,
