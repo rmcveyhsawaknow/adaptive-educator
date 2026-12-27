@@ -8,8 +8,8 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 
 | Subject | K-2 | 3-5 | 6-8 | 9-12 | All |
 | --- | --- | --- | --- | --- | --- |
-| Arts | 0 of 2 | 0 of 4 | 0 of 8 | 0 of 1 | 0 of 15 |
-| Computing | 0 of 0 | 0 of 3 | 0 of 13 | 0 of 6 | 0 of 22 |
+| Arts | 0 of 2 | 0 of 4 | 0 of 8 | 0 of 2 | 0 of 16 |
+| Computing | 0 of 0 | 0 of 3 | 0 of 15 | 0 of 6 | 0 of 24 |
 | English | 15 of 15 | 20 of 20 | 14 of 14 | 12 of 14 | 61 of 63 |
 | Geography | 4 of 4 | 7 of 7 | 7 of 7 | 4 of 5 | 22 of 23 |
 | Math | 21 of 21 | 37 of 37 | 33 of 33 | 16 of 26 | 107 of 117 |
@@ -22,13 +22,13 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Subject | Domain | Skills | Grades |
 | --- | --- | --- | --- |
 | Arts | visual | 0 of 7 | 2 to 10 |
-| Arts | music | 0 of 5 | 1 to 8 |
+| Arts | music | 0 of 6 | 1 to 10 |
 | Arts | responding | 0 of 3 | 5 to 8 |
 | Computing | algorithms | 0 of 5 | 4 to 10 |
 | Computing | programming | 0 of 6 | 6 to 10 |
-| Computing | data | 0 of 4 | 7 to 9 |
+| Computing | data | 0 of 5 | 6 to 9 |
 | Computing | systems | 0 of 4 | 4 to 9 |
-| Computing | design | 0 of 3 | 7 to 9 |
+| Computing | design | 0 of 4 | 7 to 9 |
 | English | foundations | 9 of 9 | K to 5 |
 | English | vocabulary | 7 of 7 | K to 9 |
 | English | literature | 10 of 11 | K to 11 |
@@ -77,8 +77,8 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | c3 | 67 | 247 |
 | ccss-ela | 68 | 418 |
 | ccss-math | 163 | 385 |
-| csta | 23 | 91 |
-| ncas | 10 | 60 |
+| csta | 26 | 91 |
+| ncas | 9 | 60 |
 | ngss | 98 | 208 |
 
 The code lists for English, C3, computing and the arts are not complete yet, and a skill may cover only part of a standard it cites. [Standards](standards.md) says what is missing.

@@ -97,6 +97,8 @@ describe('skill graph content', () => {
     ['math.algebra.linear-equations', 'math.algebra.simplify'],
     ['ela.informational.cite-evidence', 'ela.foundations.multisyllable'],
     ['ela.vocabulary.technical-words', 'ela.foundations.fluency-grade-5'],
+    ['computing.data.judge-ai', 'computing.data.machine-learning'],
+    ['arts.visual.body-of-work', 'arts.visual.observe-draw'],
     ['practical.tools.saw-drill', 'practical.safety.electrical-safety'],
     ['practical.tools.saw-drill', 'practical.safety.protective-gear'],
     ['practical.tools.troubleshoot', 'practical.safety.lockout'],
