@@ -1,0 +1,38 @@
+.widget {
+  display: grid;
+  gap: var(--gap);
+}
+.widget-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-small);
+}
+.widget-actions > * {
+  flex: 1 1 8em;
+}
+.widget-actions [aria-disabled='true'] {
+  opacity: 0.5;
+}
+.fraction-bar {
+  display: flex;
+  height: calc(var(--target) * 1.5);
+  border: 2px solid var(--edge);
+  border-radius: var(--radius-small);
+}
+.fraction-bar > button {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: var(--surface);
+  cursor: pointer;
+}
+.fraction-bar > button + button {
+  border-inline-start: 2px solid var(--edge);
+}
+.fraction-bar > [aria-pressed='true'] {
+  background: var(--chosen-edge);
+}
+.fraction-bar > :focus-visible {
+  z-index: 1;
+}

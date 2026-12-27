@@ -8,7 +8,12 @@ import {
 } from '../../src/app/storage/database'
 import type { LearningEvent } from '../../src/engine/events'
 import { readProgressFile } from '../../src/app/storage/progress-file'
-import { learnerSchema, preferencesSchema, profileSchema } from '../../src/app/storage/schema'
+import {
+  learnerSchema,
+  preferencesSchema,
+  profileSchema,
+  type Bookmark,
+} from '../../src/app/storage/schema'
 import { defaultPreferences, EVENTS_KEPT, LearnerStore, openStore } from '../../src/app/storage/store'
 
 const mastery = {
@@ -31,6 +36,17 @@ const plan = {
   items: [{ id: 'a', kind: 'baseline' as const, course: 'fractions', reason: 'Next in math', done: false }],
 }
 const place = { course: 'fractions', type: 'lesson', activity: 'one-part' } as const
+const bookmark: Bookmark = {
+  ...place,
+  time: 1000,
+  state: {
+    kind: 'lesson',
+    step: 'quick-check',
+    checks: {
+      'quick-check': { response: { type: 'choice', picked: 'b' }, misses: 1, hints: 0, settled: false },
+    },
+  },
+}
 const events: LearningEvent[] = [
   {
     time: 1,
@@ -57,6 +73,7 @@ async function fill(store: LearnerStore, nickname = 'Comet') {
   await store.saveEngine(id, { mastery: [mastery] })
   await store.saveEngine(id, { records: { plan } })
   await store.addEvents(id, events)
+  await store.setBookmark(id, bookmark)
   return id
 }
 
@@ -380,5 +397,6 @@ it('has no personal data fields', () => {
     'records',
     'events',
     'summaries',
+    'bookmarks',
   ])
 })

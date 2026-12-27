@@ -6,6 +6,7 @@ import type { ActivityType, EventSummary, LearningEvent, LearningVerb } from '..
 import { DIMENSIONS } from '../../engine/skill-graph.ts'
 import type { EngineRecords, MasteryRecord, PlanRecord } from '../../engine/records.ts'
 import type { GradeBand, Modality } from '../../schema/content.ts'
+import type { Response } from '../assessment/score.ts'
 
 // The security policy forbids the generated code Zod would otherwise try to use.
 z.config({ jitless: true })
@@ -200,6 +201,50 @@ export const summarySchema = z.strictObject({
   hints: count,
 }) satisfies z.ZodMiniType<EventSummary>
 
+const idList = z.array(id).check(z.maxLength(200))
+/** An answer to an item (src/app/assessment/score.ts). Typed answers stay on the device (docs/privacy.md, P4). */
+const responseSchema = z.discriminatedUnion('type', [
+  z.strictObject({ type: z.literal('choice'), picked: id }),
+  z.strictObject({ type: z.literal('multi'), picked: idList }),
+  z.strictObject({ type: z.literal('numeric'), text: z.string().check(z.maxLength(200)) }),
+  z.strictObject({ type: z.literal('order'), order: idList }),
+  z.strictObject({ type: z.literal('match'), pairs: z.record(id, id) }),
+  z.strictObject({ type: z.literal('hotspot'), picked: idList }),
+  z.strictObject({ type: z.literal('task'), passed: idList }),
+]) satisfies z.ZodMiniType<Response>
+const response = z.optional(responseSchema)
+
+/** Where the learner stopped in a lesson or assessment, so it can go on from there. */
+export const bookmarkSchema = z.strictObject({
+  ...placeFields,
+  time,
+  state: z.discriminatedUnion('kind', [
+    z.strictObject({
+      kind: z.literal('lesson'),
+      step: id,
+      checks: z.record(id, z.strictObject({ response, misses: count, hints: count, settled: z.boolean() })),
+    }),
+    z.strictObject({
+      kind: z.literal('assessment'),
+      assessment: id,
+      seed: z.number(),
+      shown: idList,
+      position: count,
+      answers: z.record(
+        id,
+        z.strictObject({
+          response,
+          notLearned: z.optional(z.boolean()),
+          hints: count,
+          seconds,
+          readAloud: z.boolean(),
+        }),
+      ),
+      done: z.boolean(),
+    }),
+  ]),
+})
+
 export const learnerSchema = z.strictObject({
   profile: profileSchema,
   preferences: preferencesSchema,
@@ -208,6 +253,7 @@ export const learnerSchema = z.strictObject({
   events: z.array(eventSchema),
   /** Totals of events that are too old to keep one by one. */
   summaries: z.array(summarySchema),
+  bookmarks: z.array(bookmarkSchema),
 })
 
 export const progressFileSchema = z.strictObject({
@@ -223,5 +269,6 @@ export const progressFileSchema = z.strictObject({
 
 export type Profile = z.infer<typeof profileSchema>
 export type Preferences = z.infer<typeof preferencesSchema>
+export type Bookmark = z.infer<typeof bookmarkSchema>
 export type Learner = z.infer<typeof learnerSchema>
 export type ProgressFile = z.infer<typeof progressFileSchema>

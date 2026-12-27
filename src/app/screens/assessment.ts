@@ -1,39 +1,37 @@
-import { AssessmentSession, type SessionState } from '../assessment/session.ts'
+import { AssessmentSession } from '../assessment/session.ts'
 import { createAssessmentView } from '../assessment/view.ts'
+import { bookmarkSaver, readBookmark } from '../bookmark.ts'
 import type { ActivityRoute } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
+import { findSpeaker } from '../speech.ts'
+import { speakable, speakableLine } from '../text/speakable.ts'
 
-function readState(key: string): SessionState | undefined {
-  try {
-    return JSON.parse(sessionStorage.getItem(key) ?? 'null') ?? undefined
-  } catch {
-    return undefined
-  }
-}
-
-function saveState(key: string, state: SessionState) {
-  try {
-    if (state.done) sessionStorage.removeItem(key)
-    else sessionStorage.setItem(key, JSON.stringify(state))
-  } catch {
-    // Without storage the assessment still works. It only starts again after a reload.
-  }
-}
-
-/** Runs an assessment of a course. A reload carries on at the same question. */
+/** Runs an assessment of a course. It carries on at the question where the learner stopped. */
 export const assessment: ShowScreen<ActivityRoute> = async (context, { course: courseId, id }) => {
-  const { content, learner, record, go } = context
-  const [course, assessment] = await Promise.all([
+  const { content, record, go } = context
+  const place = { course: courseId, type: 'assessment', activity: id } as const
+  const [course, assessment, state, speaker] = await Promise.all([
     content.course(courseId),
     content.assessment(courseId, id),
+    readBookmark(context, place, 'assessment'),
+    findSpeaker(),
   ])
-  const key = `assessment/${learner?.profile.id ?? ''}/${courseId}/${id}`
-  const session = new AssessmentSession({ assessment, course: courseId, state: readState(key), record })
+  const save = bookmarkSaver(context, place)
+  const session = new AssessmentSession({ assessment, course: courseId, state, record })
   const back = { name: 'course', course: courseId } as const
   const view = createAssessmentView({
     session,
     media: (src) => content.media(courseId, src),
-    onProgress: () => saveState(key, session.snapshot()),
+    speak:
+      speaker &&
+      ((item) => {
+        const options = 'options' in item ? item.options.map(({ text }) => speakableLine(text)) : []
+        void speaker.speak([speakable(item.prompt), ...options].join(' '))
+      }),
+    onProgress() {
+      const now = session.snapshot()
+      save(now.done ? undefined : { kind: 'assessment', ...now })
+    },
     onExit: () => go(back),
   })
   return {
@@ -43,6 +41,9 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
     back,
     scene: { course, place: assessment.place },
     focus: view.focus,
-    destroy: view.destroy,
+    destroy() {
+      speaker?.stop()
+      view.destroy()
+    },
   }
 }
