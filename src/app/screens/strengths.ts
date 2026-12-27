@@ -32,6 +32,7 @@ const PICTURES: Record<Dimension, IconName> = {
 const THINGS = 6
 const GROWN_UPS = 'grown-ups'
 const REPORT = 'report'
+const PORTFOLIO = 'portfolio'
 
 const nameOf = (dimension: Dimension) => {
   const label = STRENGTH_LABELS[dimension]
@@ -41,11 +42,12 @@ const isDimension = (id: string): id is Dimension => (DIMENSIONS as readonly str
 
 /**
  * What the learner is good at and how the app knows (docs/design/flows.md, 11). `#strengths=<strength>` explains
- * one, `#strengths=grown-ups` shows what younger learners are not shown, and `#strengths=report` can be printed.
+ * one, `#strengths=grown-ups` shows what younger learners are not shown. `#strengths=report` and
+ * `#strengths=portfolio` can be printed.
  */
 export const strengths: ShowScreen = async (context, route) => {
   const id = 'id' in route ? route.id : undefined
-  if (id && id !== GROWN_UPS && id !== REPORT && !isDimension(id)) throw new NotFoundError(id)
+  if (id && ![GROWN_UPS, REPORT, PORTFOLIO].includes(id) && !isDimension(id)) throw new NotFoundError(id)
   const { learner } = context
   if (!learner)
     return withoutLearner(
@@ -54,6 +56,7 @@ export const strengths: ShowScreen = async (context, route) => {
       'What you are good at will show here, and how we know. First tell us a little about you.',
     )
   if (id === REPORT) return (await import('./report.ts')).report(context, learner)
+  if (id === PORTFOLIO) return (await import('./portfolio.ts')).portfolio(context, learner)
   const data = await loadDashboard(context, learner)
   const { graph, state } = data
   const mastery = new Mastery(graph, state)
@@ -256,6 +259,11 @@ async function report(
       'a',
       { class: 'button plain', href: hrefTo({ name: 'strengths', id: REPORT }) },
       'Make a progress report',
+    ),
+    el(
+      'a',
+      { class: 'button plain', href: hrefTo({ name: 'strengths', id: PORTFOLIO }) },
+      'Show my work in a portfolio',
     ),
     el('small', {}, 'This is only on this device.'),
   ]

@@ -243,6 +243,13 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     checkReferences(pathway, file, 'pathways', pathway.sources, files, report)
     checkSkillIds(file, pathway)
     if (!skillsBroken) checkStages(pathway, file, skillsById, report)
+    pathway.project?.parts.forEach(({ course, lab }, i) => {
+      if (broken.has(course)) return
+      const found = library.courses.get(course)
+      const at = ['project', 'parts', i]
+      if (!found) report(file, [...at, 'course'], `There is no courses/${course}/course.json`)
+      else if (!found.labs.has(lab)) report(file, [...at, 'lab'], `Course "${course}" has no lab "${lab}"`)
+    })
     const { course, activity } = pathway.taster
     if (course === undefined || activity === undefined || broken.has(course)) continue
     const found = library.courses.get(course)

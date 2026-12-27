@@ -787,6 +787,21 @@ const tasterSchema = z
     error: 'Give the course and the activity together, or neither',
   })
 
+const projectSchema = z
+  .strictObject({
+    title: label.describe('What gets made, for example "Build a box from a plan"'),
+    summary: markdown,
+    parts: z
+      .array(z.strictObject({ course: id, lab: id }))
+      .min(2)
+      .max(8)
+      .refine((parts) => uniqueValues(parts.map(({ course, lab }) => `${course}.${lab}`)), {
+        error: 'The same lab is listed twice',
+      })
+      .describe('Labs in working order, one for each sitting'),
+  })
+  .describe('A capstone in several labs. Left out of the app until every course in it is published')
+
 const countries = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' })
 
 const nextStepSchema = z
@@ -850,6 +865,7 @@ export const pathwaySchema = z
       )
       .describe('In learning order'),
     taster: tasterSchema,
+    project: projectSchema.optional(),
     careers: z
       .array(
         z.strictObject({

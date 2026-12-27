@@ -214,6 +214,7 @@ Route: `strengths`. Ranks strengths and shows how sure the app is. The evidence 
 - From grade 6 up, strengths come in three groups: strong, not sure yet, and room to grow. Only the first is numbered. A subject shows how many of its basics are secure, up to the learner's grade.
 - `#strengths=<strength>` shows where one comes from. `#strengths=grown-ups` is the page for grown-ups, linked from the K-2 and grades 3-5 screens.
 - `#strengths=report` is a progress report to print or save as a PDF. It is made on the device, opens with what it cannot tell, and gives the reason for each strength, path and plan item. It never compares learners, and it says which basics are only assumed from the grade.
+- `#strengths=portfolio` shows work to someone else: finished projects, passed labs and checks, skills and strong points. It prints like the report, holds a nickname and no other personal data, and says that it is not a certificate.
 
 ![Strengths wireframes by age band](wireframes/11-strengths.png)
 
@@ -226,6 +227,7 @@ Route: `pathway`. Recommendations toward a trade, a technical field or advanced 
 - The first suggestions always include all three kinds, so a trade sits next to advanced study.
 - Each path shows why it fits, what is still to build, a ten minute taster and real next steps.
 - Not for me takes effect at once and can be undone.
+- A path can have a project: a bigger job in several labs, one for each sitting. Each part shows its best result, the next one is suggested and all are open.
 - Before there is enough evidence, the page leads to the interest questions and three tasters, one of each kind. The questions come one at a time and can be skipped or stopped.
 
 ![Pathway wireframes by age band](wireframes/12-pathway.png)

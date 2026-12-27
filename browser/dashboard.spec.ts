@@ -237,6 +237,7 @@ test('both screens pass the accessibility checks and fit a small phone, for ever
       '#strengths=grown-ups',
       '#strengths=quantitative',
       '#strengths=report',
+      '#strengths=portfolio',
     ]) {
       await page.goto('about:blank')
       await open(page, hash)

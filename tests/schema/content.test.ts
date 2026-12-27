@@ -557,6 +557,59 @@ describe('pathways', () => {
     expect(taster(false)).toEqual(pathway.taster)
   })
 
+  const project = (p: any) =>
+    (p.project = {
+      title: 'Lay it out',
+      summary: 'Two sittings.',
+      parts: ['fraction-strips', 'second'].map((lab) => ({ course: 'sample-fractions', lab })),
+    })
+  /** The sample course has one lab, so the second part is a copy of it. */
+  const twoLabs = (edit: Edit) => {
+    const files = withPathway(edit)
+    const course = JSON.parse(files.get(courseFile)!)
+    course.units[0].activities.push({ type: 'lab', id: 'second' })
+    course.minutes += JSON.parse(files.get(labFile)!).minutes
+    return files
+      .set(courseFile, JSON.stringify(course))
+      .set(`${root}/labs/second.json`, JSON.stringify({ ...JSON.parse(files.get(labFile)!), id: 'second' }))
+  }
+
+  it('offers a project only when learners can open every part', () => {
+    const { library, problems } = validateContent(twoLabs(project))
+    expect(problems).toEqual([])
+    const [draft, live] = [buildIndex(library, true), buildIndex(library, false)]
+    expect(draft.pathways[0].project).toEqual({
+      title: 'Lay it out',
+      parts: ['sample-fractions.fraction-strips', 'sample-fractions.second'],
+    })
+    expect(live.pathways[0]).not.toHaveProperty('project')
+    expect(shippedPathway(library.pathways.get('carpentry')!, draft).project?.parts).toHaveLength(2)
+    expect(shippedPathway(library.pathways.get('carpentry')!, live)).not.toHaveProperty('project')
+  })
+
+  it.each<[string, Edit, string]>([
+    [
+      'a project with a lab that does not exist',
+      (p) => (project(p).parts[1].lab = 'nope'),
+      'project.parts[1].lab: Course "sample-fractions" has no lab "nope"',
+    ],
+    [
+      'a project with a course that does not exist',
+      (p) => (project(p).parts[1].course = 'nope'),
+      'There is no courses/nope',
+    ],
+    [
+      'a project with the same lab twice',
+      (p) => (project(p).parts[1].lab = 'fraction-strips'),
+      'listed twice',
+    ],
+    ['a project in one part', (p) => project(p).parts.pop(), 'project.parts'],
+  ])('refuses %s', (_, edit, expected) => {
+    const found = problems(twoLabs(edit))
+    expect(found).toHaveLength(1)
+    expect(found[0]).toContain(expected)
+  })
+
   it.each<[string, Edit, string]>([
     ['an unknown skill', (p) => p.stages[0].skills.push('wood.shop.nope'), 'wood.shop.nope'],
     ['a skill in two stages', (p) => p.stages[1].skills.push('wood.shop.measure'), 'two stages'],

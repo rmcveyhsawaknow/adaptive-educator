@@ -7,6 +7,7 @@ import { Narrator } from '../../narrator.ts'
 import type { AppContext, Learner, Screen } from '../../screen.ts'
 import { findSpeaker } from '../../speech.ts'
 import type { Preferences } from '../../storage/schema.ts'
+import { activitiesOf } from './work.ts'
 import './dashboard.css'
 
 export type Activity = CourseCard['activities'][number]
@@ -27,11 +28,7 @@ export async function loadDashboard({ store, content, saved }: AppContext, { pro
     store.mastery(profile.id),
     store.records(profile.id),
   ])
-  const activities = new Map(
-    index.courses.flatMap(({ id, activities }) =>
-      activities.map((activity): [string, Activity] => [`${id}.${activity.id}`, activity]),
-    ),
-  )
+  const activities = activitiesOf(index.courses)
   return {
     ...engine,
     state: { mastery, records } satisfies EngineState,

@@ -12,9 +12,10 @@
     "interests": { "$ref": "#/definitions/__schema16" },
     "stages": { "$ref": "#/definitions/__schema23" },
     "taster": { "$ref": "#/definitions/__schema27" },
-    "careers": { "$ref": "#/definitions/__schema33" },
-    "nextSteps": { "$ref": "#/definitions/__schema35" },
-    "sources": { "$ref": "#/definitions/__schema42" }
+    "project": { "$ref": "#/definitions/__schema33" },
+    "careers": { "$ref": "#/definitions/__schema37" },
+    "nextSteps": { "$ref": "#/definitions/__schema39" },
+    "sources": { "$ref": "#/definitions/__schema46" }
   },
   "required": [
     "id",
@@ -145,8 +146,39 @@
       "required": ["type", "id"],
       "additionalProperties": false
     },
-    "__schema33": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema34" } },
+    "__schema33": {
+      "type": "object",
+      "properties": {
+        "title": { "$ref": "#/definitions/__schema34" },
+        "summary": { "$ref": "#/definitions/__schema4" },
+        "parts": { "$ref": "#/definitions/__schema35" }
+      },
+      "required": ["title", "summary", "parts"],
+      "additionalProperties": false,
+      "description": "A capstone in several labs. Left out of the app until every course in it is published"
+    },
     "__schema34": {
+      "description": "What gets made, for example \"Build a box from a plan\"",
+      "allOf": [{ "$ref": "#/definitions/__schema3" }]
+    },
+    "__schema35": {
+      "minItems": 2,
+      "maxItems": 8,
+      "type": "array",
+      "items": { "$ref": "#/definitions/__schema36" },
+      "description": "Labs in working order, one for each sitting"
+    },
+    "__schema36": {
+      "type": "object",
+      "properties": {
+        "course": { "$ref": "#/definitions/__schema2" },
+        "lab": { "$ref": "#/definitions/__schema2" }
+      },
+      "required": ["course", "lab"],
+      "additionalProperties": false
+    },
+    "__schema37": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema38" } },
+    "__schema38": {
       "type": "object",
       "properties": {
         "code": { "type": "string", "pattern": "^\\d{2}-\\d{4}\\.\\d{2}$" },
@@ -155,64 +187,64 @@
       "required": ["code", "title"],
       "additionalProperties": false
     },
-    "__schema35": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema36" } },
-    "__schema36": {
+    "__schema39": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema40" } },
+    "__schema40": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema2" },
-        "kind": { "$ref": "#/definitions/__schema37" },
+        "kind": { "$ref": "#/definitions/__schema41" },
         "title": { "$ref": "#/definitions/__schema3" },
         "body": { "$ref": "#/definitions/__schema4" },
-        "region": { "$ref": "#/definitions/__schema38" },
-        "sources": { "$ref": "#/definitions/__schema40" }
+        "region": { "$ref": "#/definitions/__schema42" },
+        "sources": { "$ref": "#/definitions/__schema44" }
       },
       "required": ["id", "kind", "title", "body"],
       "additionalProperties": false
     },
-    "__schema37": {
+    "__schema41": {
       "type": "string",
       "enum": ["school-course", "training", "apprenticeship", "certification", "license", "college", "job"]
     },
-    "__schema38": {
+    "__schema42": {
       "description": "Country it applies to. Left out when it holds anywhere",
-      "allOf": [{ "$ref": "#/definitions/__schema39" }]
+      "allOf": [{ "$ref": "#/definitions/__schema43" }]
     },
-    "__schema39": { "type": "string" },
-    "__schema40": {
+    "__schema43": { "type": "string" },
+    "__schema44": {
       "description": "Ids of the sources that back this. The app links to them. Needed for every fact",
-      "allOf": [{ "$ref": "#/definitions/__schema41" }]
+      "allOf": [{ "$ref": "#/definitions/__schema45" }]
     },
-    "__schema41": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema2" } },
-    "__schema42": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema43" } },
-    "__schema43": {
+    "__schema45": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema2" } },
+    "__schema46": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema47" } },
+    "__schema47": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema2" },
         "title": { "$ref": "#/definitions/__schema3" },
         "publisher": { "$ref": "#/definitions/__schema3" },
-        "url": { "$ref": "#/definitions/__schema44" },
-        "accessed": { "$ref": "#/definitions/__schema45" },
-        "use": { "$ref": "#/definitions/__schema46" },
-        "license": { "$ref": "#/definitions/__schema47" }
+        "url": { "$ref": "#/definitions/__schema48" },
+        "accessed": { "$ref": "#/definitions/__schema49" },
+        "use": { "$ref": "#/definitions/__schema50" },
+        "license": { "$ref": "#/definitions/__schema51" }
       },
       "required": ["id", "title", "publisher", "url", "accessed", "use"],
       "additionalProperties": false
     },
-    "__schema44": { "type": "string", "format": "uri" },
-    "__schema45": {
+    "__schema48": { "type": "string", "format": "uri" },
+    "__schema49": {
       "type": "string",
       "format": "date",
       "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
     },
-    "__schema46": {
+    "__schema50": {
       "type": "string",
       "enum": ["reference", "adapted"],
       "description": "\"reference\" for facts checked against it, \"adapted\" when its text or media is reused"
     },
-    "__schema47": {
+    "__schema51": {
       "description": "Required when use is \"adapted\". Only these licenses are accepted",
-      "allOf": [{ "$ref": "#/definitions/__schema48" }]
+      "allOf": [{ "$ref": "#/definitions/__schema52" }]
     },
-    "__schema48": { "type": "string", "enum": ["public-domain", "cc0", "cc-by"] }
+    "__schema52": { "type": "string", "enum": ["public-domain", "cc0", "cc-by"] }
   }
 }
