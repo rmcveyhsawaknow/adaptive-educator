@@ -25,6 +25,10 @@ ftr/<issue>-<slug>  →  develop  →  main  →  GitHub Pages
 - Run `npm run check`, `npm test` and `npm run build` before asking for review. CI runs the same.
 - One issue per pull request.
 
+## Licenses
+
+Code is MIT and content is CC BY 4.0. Read the [licensing policy](docs/licensing.md) before adding anything you did not write.
+
 ## Releases
 
 See [docs/release.md](docs/release.md).
