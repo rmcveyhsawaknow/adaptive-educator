@@ -368,8 +368,9 @@ export class InteractionView {
     const object = subject ? this.#setup.objects[subject] : undefined
     const meshes: Mesh[] = []
     object?.traverse((node) => {
-      if (node instanceof Mesh && !(node instanceof InstancedMesh) && !(node instanceof SkinnedMesh))
-        meshes.push(node)
+      if (!(node instanceof Mesh) || node instanceof InstancedMesh || node instanceof SkinnedMesh) return
+      // A part that changes size would stretch its outline.
+      if (!node.userData.resizes) meshes.push(node)
     })
     for (const mesh of meshes) {
       const { geometry } = mesh

@@ -113,13 +113,13 @@ describe('World', () => {
     expect(world.stationOf('pliers')).toBe('bench')
   })
 
-  it('returns a thing to the place it was taken from', () => {
+  it('puts a thing back home and not onto what it was taken from, so that is free again', () => {
     const world = bench()
     world.perform('pick-up:pliers')
     world.perform('receive:tray')
     world.perform('pick-up:pliers')
     world.perform('put-back:pliers')
-    expect(world.placeOf('pliers')).toEqual({ at: 'on', id: 'tray', slot: 0 })
+    expect(world.placeOf('pliers')).toEqual({ at: 'home' })
   })
 
   it('never connects a wire again without saying so', () => {
