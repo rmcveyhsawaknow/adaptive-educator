@@ -18,6 +18,7 @@ The shell (`src/app/shell.ts`) opens the store, follows the address, and draws t
 | `#pathway`, `#pathway=<id>`                             | Pathways                                 |
 | `#settings` | Settings |
 | `#settings=offline` | Use it offline: save courses on the device |
+| `#settings=accessibility` | What works for whom, and what does not yet |
 | `#settings=data` | My data: save, reset or erase a learner |
 | `#kit`                                                  | The component gallery, outside the shell |
 
