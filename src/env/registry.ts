@@ -8,6 +8,7 @@ import type { Course, GradeBand, Lab, Lesson } from '../schema/content'
 import type { EnvironmentContext } from './core/stage'
 import type { InteractiveEnvironment } from './interaction/interactive'
 import type { World } from './interaction/world'
+import type { Wing } from './museum/wing'
 import type { PlaceToShow, PlaceView } from './place-view'
 
 // No three.js here, not even through another file. The flat view uses the rooms' worlds without it.
@@ -22,6 +23,10 @@ export interface RoomRequest {
   gradeBand?: GradeBand
   /** What a lab works with. Rooms with equipment set these out instead of their usual tools. */
   materials?: Lab['materials']
+  /** What the museum shows. */
+  wing?: Wing
+  /** Turns the `src` of a picture in the wing into an address. */
+  media?: (src: string) => string
 }
 
 export interface Place extends RoomRequest {
@@ -47,7 +52,22 @@ export interface Room {
   world(): Promise<WorldModule>
   scene(): Promise<SceneModule>
   /** What else the room is built from, apart from the variant and bay. It is built again when one changes. */
-  follows?: ('gradeBand' | 'materials')[]
+  follows?: ('gradeBand' | 'materials' | 'wing')[]
+  /** Words that stand beside the room in 3D and in 2D. */
+  words?(): Promise<{
+    mountWords(root: HTMLElement, world: World, request: RoomRequest): () => void
+  }>
+  /** What the learner can set up to their own liking, and where: `name: [thing, property]`. */
+  choices?: Record<string, readonly [thing: string, property: string]>
+}
+
+/** How a learner set up the rooms that are theirs, by the names in `Room.choices`. */
+export type RoomChoices = Readonly<Record<string, string | boolean>>
+
+export interface GuidePreference extends LearnerSpacePreference {
+  /** Someone else's room is built anew, with their own choices. */
+  learner?: string
+  room?: RoomChoices
 }
 
 export type Rooms = Partial<Record<EnvironmentId, Room>> & Record<'study-nook', Room>
@@ -58,15 +78,23 @@ export const ROOMS: Rooms = {
     world: () => import('./rooms/classroom.world'),
     scene: () => import('./rooms/classroom'),
     follows: ['gradeBand'],
+    choices: { company: ['seating', 'company'] },
   },
   'study-nook': {
     world: () => import('./rooms/study-nook.world'),
     scene: () => import('./rooms/study-nook'),
+    choices: { theme: ['paint', 'theme'], time: ['window', 'time'], lamp: ['lamp', 'on'] },
   },
   workshop: {
     world: () => import('./rooms/workshop.world'),
     scene: () => import('./rooms/workshop'),
     follows: ['materials'],
+  },
+  museum: {
+    world: () => import('./rooms/museum.world'),
+    scene: () => import('./rooms/museum'),
+    words: () => import('./museum/label'),
+    follows: ['wing'],
   },
 }
 
@@ -77,10 +105,16 @@ export interface Setting {
   place?: Lesson['place']
   /** The materials of a lab. */
   materials?: Lab['materials']
+  /** The wing a course names as its `variant`, and where its pictures are. */
+  wing?: Wing
+  media?: (src: string) => string
 }
 
 /** Works out where an activity happens, from course data and the learner's choice of space. */
-export function placeFor({ course, place, materials }: Setting, preference: LearnerSpacePreference): Place {
+export function placeFor(
+  { course, place, materials, wing, media }: Setting,
+  preference: LearnerSpacePreference,
+): Place {
   const { kind, variant, bay } = { ...course.environment, ...place }
   return {
     environment: pickEnvironment(kind as CourseKind, preference),
@@ -88,6 +122,8 @@ export function placeFor({ course, place, materials }: Setting, preference: Lear
     bay,
     gradeBand: course.gradeBand,
     materials,
+    wing,
+    media,
   }
 }
 
@@ -111,16 +147,24 @@ interface Visit {
 /** Moves the learner between rooms as activities start, in 3D or 2D. It must be the only caller of `view.show`. */
 export class EnvironmentGuide {
   readonly #view: PlaceView
-  readonly #preference: () => LearnerSpacePreference
+  readonly #preference: () => GuidePreference
   readonly #rooms: Rooms
+  readonly #onChoice: (change: RoomChoices, learner?: string) => void
   /** The one on screen, then the one still loading. */
   #visits: Visit[] = []
 
   /** `preference` is read each time an activity starts, so a change applies from the next one. */
-  constructor(view: PlaceView, preference: () => LearnerSpacePreference, rooms: Rooms = ROOMS) {
+  constructor(
+    view: PlaceView,
+    preference: () => GuidePreference,
+    /** The learner changed something in their room. Gets only the change, and who made it. */
+    onChoice: (change: RoomChoices, learner?: string) => void = () => {},
+    rooms: Rooms = ROOMS,
+  ) {
     this.#view = view
     this.#preference = preference
     this.#rooms = rooms
+    this.#onChoice = onChoice
   }
 
   /**
@@ -131,12 +175,14 @@ export class EnvironmentGuide {
    * offer to reload the page.
    */
   enter(setting: Setting): Promise<boolean> {
-    const { environment, ...request } = placeFor(setting, this.#preference())
+    const preference = this.#preference()
+    const { environment, ...request } = placeFor(setting, preference)
     const { id, room } = roomFor(environment, this.#rooms)
     const to = JSON.stringify([
       id,
       request.variant,
       request.bay,
+      preference.learner,
       ...(room.follows ?? []).map((part) => request[part]),
     ])
     const latest = this.#visits.at(-1)
@@ -153,12 +199,14 @@ export class EnvironmentGuide {
 
   async #go(visit: Visit, environment: EnvironmentId, room: Room, request: RoomRequest): Promise<boolean> {
     try {
-      const { createWorld } = await room.world()
+      const [{ createWorld }, words] = await Promise.all([room.world(), room.words?.()])
       if (this.#visits.at(-1) !== visit) return false
       const world = createWorld(request)
+      this.#furnish(world, room)
       visit.place = {
         environment,
         world,
+        words: words && ((root) => words.mountWords(root, world, request)),
         load: async () => {
           const { create } = await room.scene()
           return (context) => create(context, request, world)
@@ -169,6 +217,21 @@ export class EnvironmentGuide {
       this.#visits = this.#visits.filter((other) => other !== visit)
       throw error
     }
+  }
+
+  /** Sets the room up the way the learner left it, and passes on what they change from now on. */
+  #furnish(world: World, { choices = {} }: Room) {
+    const { learner, room: saved = {} } = this.#preference()
+    const entries = Object.entries(choices)
+    for (const [name, [thing, property]] of entries) {
+      if (Object.hasOwn(saved, name)) world.preset(thing, property, saved[name])
+    }
+    world.subscribe((outcome) => {
+      if (!outcome?.done) return
+      const { target, property, value } = outcome.deed
+      const entry = entries.find(([, [thing, setting]]) => thing === target && setting === property)
+      if (entry) this.#onChoice({ [entry[0]]: value as string | boolean }, learner)
+    })
   }
 
   /** Downloads the code of the next activity's room ahead of time. A failure waits until `enter` needs it. */

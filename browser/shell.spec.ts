@@ -252,6 +252,29 @@ test('a hidden room is not drawn', async ({ page }) => {
   await expect.poll(draws).toBeGreaterThan(before)
 })
 
+test('what a learner changes in their room is there again next time', async ({ page }) => {
+  await addLearner(page, 'Ana')
+  await page.goto(`${DEV_URL}/${COURSE}&lab=fraction-strips`)
+  const off = page.locator('.env-actions').getByRole('button', { name: 'Switch off the desk lamp' })
+  await page.locator('.env-actions').getByRole('button', { name: 'Set the time of day to night' }).click()
+  await off.click()
+  const on = page.locator('.env-actions').getByRole('button', { name: 'Switch on the desk lamp' })
+  await expect(on).toBeVisible()
+  const saved = () =>
+    page.evaluate(async () => {
+      const path = '/src/app/storage/store.ts'
+      const { openStore } = await import(/* @vite-ignore */ path)
+      const store = await openStore()
+      const [{ id }] = await store.listProfiles()
+      const { room } = await store.preferences(id)
+      store.close()
+      return room
+    })
+  await expect.poll(saved).toEqual({ time: 'night', lamp: false })
+  await page.reload()
+  await expect(on).toBeVisible()
+})
+
 test('the scene stays while the learner moves between two places that share a room', async ({ page }) => {
   await page.goto(`${DEV_URL}/${COURSE}&lesson=one-part`)
   const layout = page.locator('.scene-layout')

@@ -1,11 +1,10 @@
 // Owns the one place where rooms are shown. It stays in the page while screens come and go. The code for
 // rooms is downloaded the first time a screen has a place, and three.js only when that place is shown in 3D.
 import type { PlaceView } from '../env/place-view.ts'
-import type { EnvironmentGuide, Setting } from '../env/registry.ts'
+import type { EnvironmentGuide, GuidePreference, RoomChoices, Setting } from '../env/registry.ts'
 import { button, el, sceneLayout } from '../ui'
 
-export interface SceneChoice {
-  space: 'shared' | 'private'
+export interface SceneChoice extends GuidePreference {
   /** 2D mode, chosen by the learner. */
   flatView: boolean
 }
@@ -15,6 +14,8 @@ export interface SceneHostOptions {
   choice: () => SceneChoice
   /** The learner pressed the switch beside the scene. */
   onFlat: (flat: boolean) => void
+  /** A learner changed something in their own room, such as its colors. */
+  onRoom: (change: RoomChoices, learner?: string) => void
 }
 
 export class SceneHost {
@@ -118,7 +119,7 @@ export class SceneHost {
         { flat: this.#flat, onChange: updateSwitch },
       )
       updateSwitch(view.state)
-      return { view, guide: new EnvironmentGuide(view, this.#options.choice) }
+      return { view, guide: new EnvironmentGuide(view, this.#options.choice, this.#options.onRoom) }
     } catch (error) {
       this.#engine = undefined // the next screen may have more luck, for example back online
       throw error

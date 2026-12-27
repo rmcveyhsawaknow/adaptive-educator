@@ -60,23 +60,34 @@ export async function startApp(root: HTMLElement): Promise<void> {
   const nav = el('div', { class: 'app-nav' })
   /** The choice of someone without a profile, which lasts until the page closes. */
   let guestFlatView = false
+  /** Keeps what a learner chose in or beside the scene. */
+  const saveChoice = (id: string, choice: (now: Preferences) => Partial<Preferences>) => {
+    // One after the other, and from what is stored now, so quick changes or a second tab lose nothing.
+    saving = saving
+      .then(async () => {
+        await store.setPreferences(id, choice(await store.preferences(id)))
+        await context.reloadLearner()
+      })
+      .catch((error: unknown) => {
+        console.error(error)
+        toast('This choice could not be saved, so it lasts until you leave.')
+      })
+  }
+  let saving = Promise.resolve()
   const scene = new SceneHost({
     choice: () => ({
       space: context.learner?.preferences.space ?? 'private',
       flatView: context.learner?.preferences.flatView ?? guestFlatView,
+      learner: context.learner?.profile.id,
+      room: context.learner?.preferences.room,
     }),
     onFlat(flatView) {
       const { learner } = context
       if (!learner) guestFlatView = flatView
-      else
-        store
-          .setPreferences(learner.profile.id, { flatView })
-          .then(context.reloadLearner)
-          .catch((error: unknown) => {
-            console.error(error)
-            toast('This choice could not be saved, so it lasts until you leave.')
-          })
+      else saveChoice(learner.profile.id, () => ({ flatView }))
     },
+    onRoom: (change, learner) =>
+      learner && saveChoice(learner, ({ room }) => ({ room: { ...room, ...change } })),
   })
   const main = el('main', { class: 'app-main' }, scene.element)
   root.className = 'app'

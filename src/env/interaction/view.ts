@@ -120,6 +120,7 @@ export class InteractionView {
   /** Which of the highlighted thing's actions `act` does. */
   #choice = 0
   #outlined: string | null = null
+  #pointed: number
   #baseFov: number
   #hoverAt: Vector2 | null = null
   #from: { eye: Vector3; yaw: number; pitch: number }
@@ -137,6 +138,7 @@ export class InteractionView {
   ) {
     this.#setup = setup
     this.#world = setup.world
+    this.#pointed = setup.world.pointed
     this.#scene = scene
     this.#camera = camera
     this.#canvas = canvas
@@ -353,6 +355,10 @@ export class InteractionView {
     if (outcome || this.#world.focus !== this.#outlined) this.#choice = 0
     this.#fillBubble()
     this.#outline(this.#world.focus)
+    if (this.#world.pointed !== this.#pointed) {
+      this.#pointed = this.#world.pointed
+      if (this.#world.focus) this.lookToward(this.#world.focus)
+    }
   }
 
   #outline(subject: string | null) {
