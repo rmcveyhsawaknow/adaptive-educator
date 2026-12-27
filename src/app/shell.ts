@@ -2,7 +2,7 @@
 // the address, and catches what goes wrong.
 import { applyLook, button, el, icon, iconButton, loading, mainNav, note, toast, type NavItem } from '../ui'
 import { Content, NotFoundError, OldVersionError } from './content.ts'
-import { startOffline } from './offline.ts'
+import { isPortable, startOffline } from './offline.ts'
 import { hrefTo, parseRoute, type Route } from './router.ts'
 import { SceneHost } from './scene-host.ts'
 import type { AppContext, Screen, ShowScreen, TabId } from './screen.ts'
@@ -97,9 +97,10 @@ export async function startApp(root: HTMLElement): Promise<void> {
   let online = () => {}
   const checkConnection = () => {
     online()
-    online = navigator.onLine
-      ? () => {}
-      : notice('You are offline. Saved courses and pages you opened before still work.')
+    online =
+      navigator.onLine || isPortable
+        ? () => {}
+        : notice('You are offline. Saved courses and pages you opened before still work.')
   }
   addEventListener('online', checkConnection)
   addEventListener('offline', checkConnection)

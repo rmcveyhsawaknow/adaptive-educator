@@ -11,6 +11,7 @@ import {
   keep,
   keepFiles,
   manifestKeyOf,
+  pendingKeyOf,
   MANIFEST,
   markOf,
   type OfflineManifest,
@@ -60,19 +61,20 @@ async function readManifest() {
 }
 
 /** Keeps the app itself, and the list of files once that is complete. */
-async function keepApp() {
+async function keepApp(isNew = false) {
   const cache = await openCache()
   const response = await fetch(scope + MANIFEST, { cache: 'no-cache' })
   const manifest = (await response.clone().json()) as OfflineManifest
   // The site is being updated right now. The browser tries again on a later visit.
   if (manifest.version !== VERSION) throw new Error('The files belong to another version.')
+  if (isNew) await cache.put(pendingKeyOf(scope), response.clone())
   await keepFiles(cache, scope, manifest, manifest.core)
   await cache.put(manifestKey, response)
   return { cache, manifest }
 }
 
 async function install() {
-  const { cache, manifest } = await keepApp()
+  const { cache, manifest } = await keepApp(true)
   // Anything else that was on the device is fetched again where it changed, so it still works offline. If the
   // connection drops, this rejects. The old version stays with its complete files, and the browser tries again.
   const kept = new Set(
@@ -109,9 +111,13 @@ async function clean() {
   )
     return
   cleaned = true
+  const pending = (await (await cache.match(pendingKeyOf(scope)))?.json()) as OfflineManifest | undefined
+  // An update that broke off goes on from the files it already has.
+  const lists = pending && pending.version !== VERSION ? [manifest, pending] : [manifest]
   const wanted = new Set([
     manifestKey,
-    ...Object.keys(manifest.files).map((file) => fileKey(scope, manifest, file)),
+    ...(lists.length > 1 ? [pendingKeyOf(scope), manifestKeyOf(scope, pending!.version)] : []),
+    ...lists.flatMap((list) => Object.keys(list.files).map((file) => fileKey(scope, list, file))),
     ...Object.keys(manifest.courses).map((course) => markOf(scope, course)),
   ])
   for (const request of await cache.keys()) if (!wanted.has(request.url)) await cache.delete(request)
@@ -149,6 +155,7 @@ async function piece(response: Response, range: string): Promise<Response> {
 
 async function answer(event: FetchEvent, file: string): Promise<Response> {
   const { request } = event
+  const url = scope + file
   const manifest = await readManifest()
   if (!manifest) {
     if (request.mode === 'navigate') event.waitUntil(repair())
@@ -158,7 +165,7 @@ async function answer(event: FetchEvent, file: string): Promise<Response> {
   if (file === MANIFEST) return (await cache.match(manifestKey)) ?? fetch(request)
   if (!Object.hasOwn(manifest.files, file)) {
     // A tab that still runs the version before this one can ask for its scripts.
-    const older = await cache.match(scope + file, { ignoreSearch: true })
+    const older = await cache.match(url, { ignoreSearch: true })
     return older ?? fetch(request)
   }
   const key = fileKey(scope, manifest, file)
@@ -166,10 +173,19 @@ async function answer(event: FetchEvent, file: string): Promise<Response> {
   const kept = await cache.match(key)
   if (request.mode === 'navigate') event.waitUntil(kept ? clean() : repair())
   if (kept) return range ? piece(kept, range) : kept
-  const response = await fetch(request)
+  let response = await fetch(request)
   if (response.status !== 200) return response
-  const bytes = await response.clone().arrayBuffer()
-  if ((await hashOf(bytes)) !== manifest.files[file][0]) {
+  const hash = manifest.files[file][0]
+  let bytes = await response.clone().arrayBuffer()
+  if ((await hashOf(bytes)) !== hash) {
+    // The browser may have handed out an old copy of its own.
+    response = await fetch(url, { cache: 'no-cache' })
+    if (response.status !== 200) return response
+    bytes = await response.clone().arrayBuffer()
+  }
+  if ((await hashOf(bytes)) !== hash) {
+    // A newer page brings its own newer scripts, and without a page nobody could update.
+    if (request.mode === 'navigate') return response
     // The site was updated. Its newer files could break this version, so the learner is asked to update.
     event.waitUntil(worker.registration.update().catch(() => {}))
     return new Response(null, { status: CHANGED_STATUS })

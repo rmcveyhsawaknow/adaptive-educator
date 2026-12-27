@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { cpSync, mkdtempSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -46,5 +46,9 @@ test('the portable edition opens from a folder, with 3D, pictures and formulas',
   await expect(page.getByRole('link', { name: 'Use it offline' })).toBeHidden()
   await page.getByRole('link', { name: 'Privacy' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your privacy')
+  await expect(page.getByText('You opened this edition from a folder')).toBeVisible()
+  await expect(page.getByText('This site is hosted on GitHub Pages')).toBeHidden()
+  for (const name of ['three.txt', 'katex.txt', 'andika.txt', 'LICENSE', 'THIRD-PARTY-NOTICES.md'])
+    expect(existsSync(join(folder, 'My drive/licenses', name)), name).toBe(true)
   expect(problems).toEqual([])
 })

@@ -23,7 +23,7 @@ test.use({ serviceWorkers: 'allow' })
 
 let folder: string
 let site: string
-let server: Server
+let server: Server | undefined
 /** Every path the server was asked for. */
 let asked: string[] = []
 
@@ -65,14 +65,14 @@ test.beforeEach(async () => {
     response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' })
     response.end(readFileSync(file))
   })
-  await new Promise<void>((resolve) => server.listen(0, resolve))
+  await new Promise<void>((resolve) => server!.listen(0, resolve))
   site = `http://localhost:${(server.address() as AddressInfo).port}/school/app/`
 })
 const unplug = async () => {
-  server.closeAllConnections()
-  await new Promise((resolve) => server.close(resolve))
+  server!.closeAllConnections()
+  await new Promise((resolve) => server!.close(resolve))
 }
-test.afterEach(async () => void (server.listening && (await unplug())))
+test.afterEach(async () => void (server?.listening && (await unplug())))
 
 const title = (page: Page) => page.getByRole('heading', { level: 1 })
 const workerReady = (page: Page) =>

@@ -27,6 +27,8 @@ let site: Map<string, Buffer>
 /** Files whose download breaks off. */
 let broken: Set<string>
 let windows: number
+/** What the browser's own cache hands out unless it is told to ask the site. */
+let stale: Map<string, string>
 const update = vi.fn(async () => {})
 
 function publish(files: Record<string, string>): OfflineManifest {
@@ -86,6 +88,7 @@ beforeEach(() => {
   cache = new FakeCache()
   broken = new Set()
   windows = 1
+  stale = new Map()
   update.mockClear()
   vi.spyOn(console, 'warn').mockImplementation(() => {})
   vi.stubGlobal('caches', {
@@ -94,9 +97,10 @@ beforeEach(() => {
       return cache
     },
   })
-  vi.stubGlobal('fetch', async (from: string | { url: string }) => {
+  vi.stubGlobal('fetch', async (from: string | { url: string }, { cache = 'default' } = {}) => {
     const file = (typeof from === 'string' ? from : from.url).slice(SCOPE.length) || 'index.html'
     if (broken.has('*') || broken.has(file)) throw new TypeError('No connection')
+    if (cache === 'default' && stale.has(file)) return new Response(stale.get(file))
     const bytes = site.get(file)
     return bytes ? new Response(new Uint8Array(bytes)) : new Response(null, { status: 404 })
   })
@@ -139,7 +143,7 @@ it('does not install when the connection drops, so a saved course stays complete
 it('updates the app on a full device', async () => {
   await withSavedCourse()
   const next = await start(publish(second()))
-  cache.space = 3 // the page, the script and the list
+  cache.space = 4 // the page, the script and the list, which is there twice while it installs
   await next.install()
   await next.activate()
   offline()
@@ -152,6 +156,37 @@ it('asks for an update instead of handing out a newer file', async () => {
   publish(second())
   expect((await old.get(LESSON)).status).toBe(CHANGED_STATUS)
   expect(update).toHaveBeenCalled()
+})
+
+it('opens the newer page when its own is gone, and never answers with nothing', async () => {
+  const old = await start(publish(files()))
+  await old.install()
+  await old.get('', { mode: 'navigate' })
+  publish(second())
+  cache.kept.clear()
+  expect(await text(old.get('', { mode: 'navigate' }))).toBe('page 2')
+})
+
+it('does not take an old copy of the browser for a newer file of the site', async () => {
+  const worker = await start(publish(files()))
+  await worker.install()
+  stale.set(LESSON, 'lesson 0')
+  expect(await text(worker.get(LESSON))).toBe('lesson 1')
+  expect(update).not.toHaveBeenCalled()
+})
+
+it('goes on with an update that broke off', async () => {
+  const old = await withSavedCourse()
+  const { version } = publish(second())
+  const next = await start({ version } as OfflineManifest)
+  broken.add(LESSON)
+  await expect(next.install()).rejects.toThrow()
+  await old.get('', { mode: 'navigate' }) // cleans up
+  expect([...cache.kept.keys()].filter((key) => key.includes('app-2.js'))).toHaveLength(1)
+  broken.clear()
+  await next.install()
+  await next.activate()
+  expect([...cache.kept.keys()].filter((key) => /app-1|pending/.test(key))).toEqual([])
 })
 
 it('keeps the scripts of the old version while another tab is open', async () => {

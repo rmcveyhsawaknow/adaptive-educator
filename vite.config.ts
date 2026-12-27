@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import type { BuildOptions, Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 import { contentFiles } from './scripts/content-files.ts'
@@ -29,6 +30,25 @@ const addContentPolicy: Plugin = {
   ],
 }
 
+/** The licenses of the packages inside the scripts ask for their text to go along. */
+const packageLicenses: Plugin = {
+  name: 'package-licenses',
+  apply: 'build',
+  generateBundle() {
+    for (const name of ['three', 'katex', 'idb', 'zod'])
+      this.emitFile({
+        type: 'asset',
+        fileName: `licenses/${name}.txt`,
+        source: readFileSync(`node_modules/${name}/LICENSE`),
+      })
+    this.emitFile({
+      type: 'asset',
+      fileName: 'licenses/adaptive-educator.txt',
+      source: readFileSync('LICENSE'),
+    })
+  },
+}
+
 /** One plain script, because a page opened from a disk may not load modules. See scripts/build-portable.ts. */
 const portableBuild = {
   chunkSizeWarningLimit: 2000,
@@ -44,7 +64,10 @@ const portableBuild = {
 export default defineConfig(({ mode }) => ({
   // Relative URLs so the build runs from any path: GitHub Pages, a sub-folder or a USB drive.
   base: './',
-  plugins: mode === 'portable' ? [addContentPolicy] : [addContentPolicy, contentFiles(), offline()],
+  plugins:
+    mode === 'portable'
+      ? [addContentPolicy, packageLicenses]
+      : [addContentPolicy, packageLicenses, contentFiles(), offline()],
   // Without this the development server finds the packages of test pages only when one opens, and then reloads
   // every open page. That breaks whichever browser test is running.
   optimizeDeps: { entries: ['*.html', 'browser/fixtures/*.html', 'docs/design/reference/*.html'] },

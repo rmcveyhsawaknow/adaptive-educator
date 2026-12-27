@@ -24,6 +24,9 @@ export const keyOf = (scope: string, file: string, version: string) => `${scope}
 
 export const manifestKeyOf = (scope: string, version: string) => keyOf(scope, MANIFEST, version)
 
+/** The list of a version that is still being downloaded, so its files are not taken for old ones. */
+export const pendingKeyOf = (scope: string) => `${scope}pending-version`
+
 /** Kept in the cache for each course the learner saved, so an update knows to fetch it again. */
 export const markOf = (scope: string, course: string) => `${scope}saved-course/${course}`
 

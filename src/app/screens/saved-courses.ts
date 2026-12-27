@@ -11,17 +11,38 @@ const size = (bytes: number) =>
 export const savedCourses: ShowScreen = async ({ content }) => {
   const back: Route = { name: 'settings' }
   const title = 'Use it offline'
-  const saved = canWorkOffline() ? await SavedCourses.open().catch(() => undefined) : undefined
+  const [portable, saved] = await Promise.all([
+    portableDownload(),
+    canWorkOffline() ? SavedCourses.open().catch(() => undefined) : undefined,
+  ])
+  const drive = portable
+    ? [
+        el('h2', {}, 'Take it on a USB drive'),
+        el(
+          'p',
+          {},
+          'This edition has every course and never needs a connection. Unpack the file and open index.html.',
+        ),
+        el(
+          'a',
+          { class: 'button plain', href: portable.href, download: '' },
+          `Download the portable edition, ${size(portable.bytes)}`,
+        ),
+      ]
+    : []
   if (!saved)
     return {
       title,
-      content: [
-        el('p', {}, 'This browser cannot save courses right now. Check your connection, then try again.'),
-        button('Try again', { onPress: () => location.reload() }),
-      ],
+      content: canWorkOffline()
+        ? [
+            el('p', {}, 'The list of courses did not open. Check your connection, then try again.'),
+            button('Try again', { onPress: () => location.reload() }),
+            ...drive,
+          ]
+        : [el('p', {}, 'This browser cannot save courses at this address.'), ...drive],
       back,
     }
-  const [{ courses }, portable] = await Promise.all([content.index(), portableDownload()])
+  const { courses } = await content.index()
   const status = el('div', { role: 'status' })
 
   const row = async ({ id, title }: (typeof courses)[number]) => {
@@ -86,21 +107,7 @@ export const savedCourses: ShowScreen = async ({ content }) => {
         ? el('p', {}, 'There are no courses yet. The first ones are being written.')
         : el('ul', { class: 'saved-courses' }, ...(await Promise.all(courses.map(row)))),
       el('small', {}, 'Removing a course only removes its files. Your answers and progress stay.'),
-      ...(portable
-        ? [
-            el('h2', {}, 'Take it on a USB drive'),
-            el(
-              'p',
-              {},
-              'This edition has every course and never needs a connection. Unpack the file and open index.html.',
-            ),
-            el(
-              'a',
-              { class: 'button plain', href: portable.href, download: '' },
-              `Download the portable edition, ${size(portable.bytes)}`,
-            ),
-          ]
-        : []),
+      ...drive,
       el('a', { class: 'button quiet', href: hrefTo({ name: 'course' }) }, 'All courses'),
     ],
     back,

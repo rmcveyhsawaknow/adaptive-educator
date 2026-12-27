@@ -18,7 +18,7 @@ These files are in the browser's cache storage. Learner data is somewhere else, 
 
 1. A new release changes `sw.js`. The browser sees that when the app opens, and downloads the changed files beside the old ones.
 2. The learner keeps using the old version until they press Update now, or close every tab. If they open a lesson that is not on the device and has changed on the site, the app asks them to update instead of mixing two versions.
-3. Saved courses were downloaded again in step 1 where they had changed. If the connection dropped then, the update does not start, and the old version stays complete. If the device is full, the update goes on, and the learner sees which course has missing files.
+3. Saved courses were downloaded again in step 1 where they had changed. If the connection dropped then, the update does not start, the old version stays complete, and the next try goes on from there. If the device is full, the update goes on, and the learner sees which course has missing files.
 4. Files of the old version are removed when no other tab is open.
 
 A file is kept only if its hash is the one in the list. When a visit falls in the middle of a release, the update does not start, and the browser tries again later.
@@ -29,12 +29,13 @@ If another app on the same address, or the browser, removes the kept files, the 
 
 ## Portable edition
 
-`npm run build:portable` makes `dist-portable/`, a folder that opens from a disk or USB drive by its `index.html`, without a server. The release puts it on the site as `adaptive-educator-portable.zip`, and Use it offline links to it when it is there.
+`npm run build:portable` makes `dist-portable/`, a folder that opens from a disk or USB drive by its `index.html`, without a server. The release puts it on the site as `adaptive-educator-portable.zip`, as long as it is under 95 MB, because GitHub refuses larger files, and Use it offline links to it when it is there.
 
 A page opened from a disk may not load script modules or read other files. So this edition has one plain script, and `files.js` holds the content, pictures and models. Sound is played from the folder. It has no service worker and no updates: a new edition replaces the folder.
 
 Progress is saved by the browser on that computer, not on the drive. A progress file carries it to another one. Browsers may show every page opened from a disk the same storage, so other pages on that computer could read it.
 
+## Trying it
 
 The development server has no service worker. Use a build. `DRAFTS=1` puts draft courses in it:
 
