@@ -22,15 +22,17 @@ On a 3 Mbps connection, the first load at its limit plus two fonts takes about 0
 
 ## Rooms
 
-`browser/room-budgets.spec.ts` opens every room in the registry at the highest quality, with the processor slowed four times, and measures the most expensive station. **A new room is covered as soon as it is in `ROOMS`.** Limits are under `scene` in `scripts/asset-budgets.json`.
+`browser/room-budgets.spec.ts` opens every room in the registry at the highest quality, and measures the most expensive station. **A new room is covered as soon as it is in `ROOMS`.** Limits are under `scene` in `scripts/asset-budgets.json`.
 
 | Budget                               | Limit   | Study nook now |
 | ------------------------------------ | ------- | -------------- |
 | Draw calls                           | 100     | 19             |
 | Triangles                            | 100,000 | 15,456         |
 | Texture memory                       | 32 MB   | 6.9 MB         |
-| Script time per frame                | 8 ms    | About 2 ms     |
+| Script time per frame                | 8 ms    | About 1 ms     |
 | Script memory after opening the room | 80 MB   | 4 MB           |
+
+Script time is the fastest of twelve rounds of five frames, counted four times to stand for a slow phone. Other work on the machine can only slow a round down, so the fastest one says most about the room. The median of single frames was used before, and measured the same workshop at anything from 2.2 to 8.6 ms on GitHub.
 
 A frame at 30 per second lasts 33 ms. Scripts get a quarter of it, and the rest is for the graphics processor, the browser and the lesson.
 

@@ -29,7 +29,15 @@ function textureMegabytes(scene: Scene): number {
   return bytes / 1024 ** 2
 }
 
-/** The most expensive station of a room, and the median time its scripts need for one frame. */
+/** Script time counts four times, because a slow phone needs about that much longer than a build machine. */
+const SLOWDOWN = 4
+/** Frames in one round. The clock of the browser is too coarse to time a single one. */
+const FRAMES = 5
+
+/**
+ * The most expensive station of a room, and the time its scripts need for one frame. That is the fastest of several
+ * rounds: other work on the machine can only make a round slower, and says nothing about the room.
+ */
 async function measure(id: EnvironmentId, variant?: string) {
   const room = ROOMS[id]!
   const [{ createWorld }, { create }] = await Promise.all([room.world(), room.scene()])
@@ -53,17 +61,17 @@ async function measure(id: EnvironmentId, variant?: string) {
   for (const station of world.stations) {
     if (station.id !== world.station) world.perform(`travel:${station.id}`)
     for (let i = 0; i < 12; i++) stage.step(100) // arrive
-    const times: number[] = []
-    for (let i = 0; i < 40; i++) {
+    let best = Infinity
+    for (let i = 0; i < 12; i++) {
       const start = performance.now()
-      stage.step(16)
-      times.push(performance.now() - start)
-      if (i % 5 === 4) await new Promise(requestAnimationFrame) // let the graphics process catch up
+      for (let frame = 0; frame < FRAMES; frame++) stage.step(16)
+      best = Math.min(best, (performance.now() - start) / FRAMES)
+      await new Promise(requestAnimationFrame) // let the graphics process catch up
     }
     const { drawCalls, triangles } = stage.stats
     cost.drawCalls = Math.max(cost.drawCalls, drawCalls)
     cost.triangles = Math.max(cost.triangles, triangles)
-    cost.scriptMs = Math.max(cost.scriptMs, times.sort((a, b) => a - b)[times.length >> 1])
+    cost.scriptMs = Math.max(cost.scriptMs, best * SLOWDOWN)
   }
   return cost
 }
