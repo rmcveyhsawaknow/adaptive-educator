@@ -40,13 +40,12 @@ const label = text(160)
 /** Inline links and images, reference links and their definitions, and bare addresses. */
 const link = /\]\s?[([]|^\s*\[[^\]]+\]:|:\/\/|\bwww\./im
 
+const linkMessage = 'Links and inline images are not allowed. Cite a source, or use an image field'
+
 /** Markdown with inline math. HTML and links are refused so content can never inject markup or point elsewhere. */
 const markdown = text(6000)
   .refine((value) => !html.test(value.replace(inlineMath, '')), htmlMessage)
-  .refine(
-    (value) => !link.test(value.replace(inlineMath, '')),
-    'Links and inline images are not allowed. Cite a source, or use an image field',
-  )
+  .refine((value) => !link.test(value.replace(inlineMath, '')), linkMessage)
 
 const mediaPath = (extensions: string) =>
   z
@@ -118,8 +117,10 @@ export const audioSchema = z.strictObject({
 
 /** Where in the environment an activity happens. The environment registry gives these ids meaning. */
 const placeSchema = z.strictObject({
-  variant: id.optional().describe('Themed variant, for example a museum wing'),
-  bay: id.optional().describe('Station inside the environment, for example "welding-booth"'),
+  variant: id.optional().describe('Themed variant. In a history course, the id of a museum wing in wings/'),
+  bay: id
+    .optional()
+    .describe('Station inside the environment, for example "welding-booth" or a room of the wing'),
 })
 
 /** Ids of the course or bank sources that back a statement. */
@@ -560,6 +561,65 @@ export const bankSchema = z
   })
   .describe('Items used outside a course, such as the placement assessment')
 
+const exhibitSchema = z.strictObject({
+  id,
+  name: label,
+  about: text(600)
+    .refine((value) => !html.test(value), htmlMessage)
+    .refine((value) => !link.test(value), linkMessage)
+    .describe(
+      'What a visitor sees, in plain text. It is also the description for a learner who cannot see it',
+    ),
+  story: markdown,
+  form: id.describe('A built-in 3D shape, for example "jar" or "tablet"'),
+  image: imageSchema.optional(),
+  date: label.optional().describe('As a museum label puts it, for example "About 1750 BCE"'),
+  origin: label.optional().describe('Where it comes from'),
+  sources: ids.describe('Ids of the sources that back this exhibit'),
+})
+
+const wingRoomSchema = z.strictObject({
+  id: id.describe('Lessons name it as "bay"'),
+  title: label,
+  panel: markdown.optional().describe('Text on the wall'),
+  timeline: z
+    .array(
+      z.strictObject({
+        year: z
+          .number()
+          .int()
+          .refine((year) => year !== 0, 'There is no year 0. Use -1 for 1 BCE')
+          .describe('Negative for BCE'),
+        label,
+      }),
+    )
+    .min(1)
+    .refine(
+      (events) => events.every(({ year }, i) => i === 0 || events[i - 1].year <= year),
+      'List the earliest year first',
+    )
+    .optional(),
+  exhibits: z.array(exhibitSchema).min(1).max(8),
+})
+
+export const wingSchema = z
+  .strictObject({
+    ...editorSchema,
+    id,
+    title: label,
+    summary: markdown,
+    sources: sources.min(1),
+    rooms: z
+      .array(wingRoomSchema)
+      .min(1)
+      .max(6)
+      .refine(
+        (rooms) => uniqueValues(rooms.flatMap((room) => [room.id, ...room.exhibits.map(({ id }) => id)])),
+        'Two rooms or exhibits have the same id',
+      ),
+  })
+  .describe('A wing of the museum, with its rooms and exhibits')
+
 const skillSchema = z.strictObject({
   id: skillId.regex(/^[^.]+\.[^.]+\.[^.]+$/, 'Use three parts: subject, domain and skill'),
   name: label.describe('What the learner can do, for example "Compare fractions"'),
@@ -601,6 +661,7 @@ export const fileSchemas = {
   lab: labSchema,
   assessment: assessmentSchema,
   bank: bankSchema,
+  wing: wingSchema,
 }
 
 export type GradeBand = z.infer<typeof gradeBandSchema>
@@ -621,3 +682,6 @@ export type Lesson = z.infer<typeof lessonSchema>
 export type Lab = z.infer<typeof labSchema>
 export type Assessment = z.infer<typeof assessmentSchema>
 export type ItemBank = z.infer<typeof bankSchema>
+export type Wing = z.infer<typeof wingSchema>
+export type WingRoom = z.infer<typeof wingRoomSchema>
+export type Exhibit = z.infer<typeof exhibitSchema>

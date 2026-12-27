@@ -1,5 +1,14 @@
 // Reads course data while the app runs. The files are made by scripts/content-files.ts.
-import type { Assessment, Course, ItemBank, Lab, Lesson, SkillFile, Subject } from '../schema/content.ts'
+import type {
+  Assessment,
+  Course,
+  ItemBank,
+  Lab,
+  Lesson,
+  SkillFile,
+  Subject,
+  Wing,
+} from '../schema/content.ts'
 import type { ContentIndex } from '../schema/content-index.ts'
 
 /** The link names something that is not in this edition of the app. */
@@ -18,6 +27,8 @@ export class Content {
   subject = (id: string) => this.#read<Subject>(`subjects/${id}.json`)
   skills = (subject: string) => this.#read<SkillFile>(`skills/${subject}.json`)
   bank = (id: string) => this.#read<ItemBank>(`banks/${id}.json`)
+  /** A wing of the museum, which a history course names as its `variant`. */
+  wing = (id: string) => this.#read<Wing>(`wings/${id}.json`)
   course = (id: string) => this.#read<Course>(`courses/${id}/course.json`)
   lesson = (course: string, id: string) => this.#read<Lesson>(`courses/${course}/lessons/${id}.json`)
   lab = (course: string, id: string) => this.#read<Lab>(`courses/${course}/labs/${id}.json`)
@@ -26,6 +37,9 @@ export class Content {
 
   /** The address of a picture or sound named in a file of the course. */
   media = (course: string, src: string) => `${this.#base}courses/${course}/${src}`
+
+  /** The address of a picture named in a wing. */
+  wingMedia = (src: string) => `${this.#base}wings/${src}`
 
   /** Each file is fetched once. One that failed is fetched again the next time. */
   #read<T>(path: string): Promise<T> {
