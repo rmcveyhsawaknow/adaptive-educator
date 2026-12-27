@@ -286,9 +286,12 @@ export class ProcedureSession {
       (deed.action === 'place' && !deed.to) ||
       matching.some(({ id }) => this.#done.has(id))
     // Going on to the next thing says that the settings before it are right.
+    const goesOn = this.#comesNext(later)
     for (let { step } = this; step && step !== later && isSetting(step); step = this.step) {
       if (!this.#checks!.passes(step)) {
         if (free) return null
+        // Something much later says nothing about the setting, so its feedback would only give it away.
+        if (!goesOn) break
         this.#miss(step)
         this.#changed()
         return speakable(this.#feedback!.text)
@@ -335,10 +338,13 @@ export class ProcedureSession {
       if (isSetting(step)) {
         // It counts once the learner checks it.
       } else if (passes(step)) this.#complete(step)
-      else if (!this.#isCloser(step, deed)) this.#miss(step)
+      else if (this.#checks!.missing(step, deed.target) || !this.#isCloser(step, deed))
+        this.#miss(step, deed.target)
     } else {
       const others = this.#steps.filter((other) => this.#checks!.matches(other, deed))
-      if (!others.some(({ id }) => this.#done.has(id))) for (const { id } of others) this.#early.add(id)
+      if (!others.some(({ id }) => this.#done.has(id)))
+        for (const other of others)
+          if (!this.#checks!.missing(other, deed.target)) this.#early.add(other.id)
       // The same thing with another tool or in another place, or another thing in its place. Doing any step again or early is no mistake.
       const almost =
         others.length === 0 &&
@@ -356,6 +362,19 @@ export class ProcedureSession {
     }
     this.#settle()
     this.#changed()
+  }
+
+  /** Only settings are left before this step can be done. */
+  #comesNext(later: Step): boolean {
+    // Work that is ticked off by itself is no work left.
+    const isDone = (step: Step) =>
+      this.#done.has(step.id) ||
+      isSetting(step) ||
+      this.#checks!.holds(step) ||
+      (step.action === 'inspect' && this.#early.has(step.id))
+    const next = this.#steps.find((step) => (step === later ? !this.#done.has(step.id) : !isDone(step)))
+    const stage = this.procedure.stages.find(({ steps }) => steps.includes(later))!
+    return next === later || (!stage.ordered && next !== undefined && stage.steps.includes(next))
   }
 
   /** Steps that can be done now. */
@@ -391,13 +410,14 @@ export class ProcedureSession {
     if (!this.step) this.#finish()
   }
 
-  #miss(step: Step) {
+  #miss(step: Step, unit?: string) {
     this.#tick()
     const misses = (this.#misses.get(step.id) ?? 0) + 1
     this.#misses.set(step.id, misses)
     this.#recordTry(step, 0, misses)
     this.#onStep = 0
     const text =
+      this.#checks!.missing(step, unit)?.feedback ??
       step.feedback ??
       (this.#guidance === 'independent'
         ? 'Not yet. Look at the result again.'

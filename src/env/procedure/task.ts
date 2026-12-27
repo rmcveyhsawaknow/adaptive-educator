@@ -25,9 +25,14 @@ export interface TaskOptions {
 export class TaskSession {
   readonly #hazards: Procedure['hazards']
   readonly #onChange: () => void
+  readonly #stages: Procedure['stages']
   readonly #steps: readonly Step[]
   readonly #checks: StepChecks
   readonly #passed = new Set<string>()
+  /** When the deed of a step was last done, right or not, and when a measurement counted. */
+  readonly #tried = new Map<string, number>()
+  readonly #credited = new Map<string, number>()
+  #deeds = 0
   readonly #unsafe: Set<string>
   /** A setting counts when the learner goes on, so that sliding through the right value does not. */
   #setting: { steps: Step[]; unit: string; property?: string } | undefined
@@ -41,6 +46,7 @@ export class TaskSession {
   constructor(world: World, { procedure, unsafe = [], onChange = () => {} }: TaskOptions) {
     this.#hazards = procedure.hazards
     this.#onChange = onChange
+    this.#stages = procedure.stages
     this.#steps = procedure.stages.flatMap(({ steps }) => steps)
     this.#checks = new StepChecks(world, this.#steps)
     this.#unsafe = new Set(unsafe)
@@ -115,6 +121,45 @@ export class TaskSession {
     return this.#steps.filter((step) => this.#checks.matches(step, deed))
   }
 
+  /**
+   * A task can ask for the same measurement again after more work, such as a test at the end. That one only counts
+   * once the learner did something else that the task asks for, or measuring twice in a row would pass both.
+   */
+  #hasItsTurn(step: Step, same: readonly Step[]): boolean {
+    const at = this.#steps.indexOf(step)
+    // Taking a lock off comes after putting it on, which starts with picking it up as well.
+    if (step.action === 'pick-up')
+      return this.#steps
+        .slice(0, at)
+        .every(
+          ({ id, action, target }) =>
+            target !== step.target ||
+            !['place', 'connect'].includes(action) ||
+            this.#tried.has(id) ||
+            this.#unsafe.has(id),
+        )
+    if (step.action !== 'measure') return true
+    const credited = same
+      .filter(({ id }) => this.#credited.has(id))
+      .sort((a, b) => this.#credited.get(a.id)! - this.#credited.get(b.id)!)
+      .at(-1)
+    if (!credited) return true
+    const stage = this.#stages.find(({ steps }) => steps.includes(step))!
+    if (!stage.ordered && stage.steps.includes(credited)) return true
+    const [from, to] = [this.#steps.indexOf(credited), at].sort((a, b) => a - b)
+    const between = this.#steps.slice(from! + 1, to).filter((other) => !same.includes(other))
+    // Two in a row can be read from the same state, such as two values of one outlet.
+    if (!between.length) return true
+    // Where the task has work in between, going back and forth between two measurements is none.
+    const isWork = ({ action }: Step) => action !== 'measure'
+    const needsWork = between.some(isWork)
+    const since = this.#credited.get(credited.id)!
+    return this.#steps.some(
+      (other) =>
+        !same.includes(other) && (!needsWork || isWork(other)) && (this.#tried.get(other.id) ?? 0) > since,
+    )
+  }
+
   #stop(hazard: Hazard, steps: string[]) {
     this.#touched = true
     this.#alarm ??= hazard
@@ -158,13 +203,18 @@ export class TaskSession {
     if (settings.length) this.#setting = { steps: settings, unit: deed.target, property: deed.property }
     if (others.length) {
       const passes = (step: Step) => this.#checks.passes(step, readings, deed.target)
-      const open = others.filter(({ id }) => !this.#passed.has(id))
+      const open = others.filter((step) => !this.#passed.has(step.id) && this.#hasItsTurn(step, others))
       const right = open.find(passes)
-      if (right) this.#passed.add(right.id)
+      if (right) {
+        this.#passed.add(right.id)
+        this.#credited.set(right.id, this.#deeds + 1)
+      }
       // Doing it once more replaces the last try. Measuring something else as well undoes nothing.
       else if (!open.length && deed.action !== 'measure' && !passes(others.at(-1)!))
         this.#passed.delete(others.at(-1)!.id)
     }
+    this.#deeds++
+    for (const { id } of matching) this.#tried.set(id, this.#deeds)
     this.#lookAgain()
     // Looking around and getting ready is not an answer yet.
     if (matching.length || (!PREPARING.has(deed.action) && !(deed.action === 'place' && !deed.to)))

@@ -64,6 +64,32 @@ In the room with the [globe](places.md), a material with `"equipment": "globe"` 
 - **Order**: placing on, connecting, using, marking and switching on are refused when their step comes later. The learner hears what is first. Looking, picking up, walking, putting on gear, measuring, setting and switching off are always free, and so is doing a finished step again.
 - **A wrong try** is one with the wrong tool, the wrong place or a value outside the check. The learner reads the `feedback` and tries again.
 
+## What must be true first
+
+A check looks at one thing. When a step only means something while another thing is in a certain state, say so in `given`. Here, 0 volts shows that the switch cuts the right wire only while the breaker is on:
+
+```json
+{
+  "id": "holder-dead",
+  "instruction": "Show that the lamp holder is dead while the light is off.",
+  "action": "measure",
+  "target": "board",
+  "with": "meter",
+  "check": { "type": "range", "property": "voltage-to-ground", "min": 0, "max": 1, "unit": "V" },
+  "given": [
+    {
+      "target": "panel",
+      "check": { "type": "equals", "property": "on", "value": true },
+      "feedback": "The breaker is off, so 0 volts says nothing about the switch. Bring the power back first."
+    }
+  ]
+}
+```
+
+In a lab, a try without it is a wrong try, and the learner reads the `feedback` of the first thing that is missing. In a practical task the step does not pass.
+
+Use a property that the thing keeps, such as `on`, and not one that only a meter shows. With a `quantity`, one piece in that state is enough, unless the step works on that piece itself. `placed` needs a step of its own.
+
 ## Hazards
 
 A dangerous action is stopped before it happens. The learner reads the `teaching` and goes on when they are ready. Write what would happen in real life and what to do instead.
