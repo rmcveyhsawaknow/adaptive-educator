@@ -105,6 +105,7 @@ The pilots are linked on purpose. Fractions feeds tape-measure reading in the wo
 | M4 Pilot content | Standards maps, skill graph, placement bank and eight pilot courses | #77 |
 | M5 Pathways and expansion | Authoring pipeline, content waves, capstones | #78 |
 | M6 Quality and release | Accessibility, performance, offline edition, review and v0.1 | #79 |
+| M7 State alignment | Every course evaluated against the standards and tests of each US state, with a report and an insights page | #344 |
 
 M1, M2, M3 and the research parts of M4 can run in parallel once M0 is merged. Each issue lists what it depends on and what it unblocks.
 
