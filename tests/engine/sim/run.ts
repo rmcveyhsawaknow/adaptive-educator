@@ -88,7 +88,7 @@ export function simulate(traits: LearnerTraits, seed: number, weeks: number, opt
     placementItems.push(placed.items)
     placementConfident.push(placed.uncertainty <= PLACEMENT_DELIVERY.standardError ? 1 : 0)
   }
-  engine.takeInventory((type) => (options.randomInventory ? 1 + rng.int(5) : learner.rate(type)), 5)
+  engine.takeInventory((type) => (options.randomInventory ? 1 + rng.int(5) : learner.rate(type)))
 
   const coverageStart = engine.coverage(0)
   const tracks = { baseline: 0, stretch: 0, exploration: 0 }
@@ -119,7 +119,7 @@ export function simulate(traits: LearnerTraits, seed: number, weeks: number, opt
         } else {
           const offered = engine.explorationOffer()
           const chosen = learner.choose(offered)
-          engine.observeChoice(offered, chosen)
+          engine.observeChoice(offered, chosen, day)
           skill = engine.explorationSkill(chosen, day)
         }
         tracks[track]++
