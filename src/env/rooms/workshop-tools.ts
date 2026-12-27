@@ -1,6 +1,6 @@
 // How each tool in the workshop looks. The words and rules for it are in workshop.world.ts.
 import { gloves, ModelSet, type Model } from '../equipment/models'
-import { COLOR } from '../look'
+import { COLOR, SAFETY } from '../look'
 import type { WORKSHOP_EQUIPMENT } from './workshop.world'
 
 type EquipmentId = keyof typeof WORKSHOP_EQUIPMENT
@@ -130,6 +130,16 @@ const MODELS: Partial<Record<EquipmentId, Model>> = {
         )
       return kit
     },
+  },
+  'breaker-lock': {
+    pose: 'flat',
+    draw: (kit) =>
+      kit
+        .box([0.07, 0.05, 0.03], SAFETY.stop, { at: [0, 0.03, 0] })
+        .ring(0.02, 0.005, COLOR.steel, { at: [0, 0.065, 0], finish: 'metal' })
+        .box([0.06, 0.08, 0.004], COLOR.paper, { at: [0, -0.045, 0.004] })
+        .box([0.044, 0.008, 0.002], COLOR.iron, { at: [0, -0.03, 0.007] })
+        .box([0.044, 0.008, 0.002], COLOR.iron, { at: [0, -0.05, 0.007] }),
   },
   'light-switch': {
     pose: 'standing',

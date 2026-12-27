@@ -643,6 +643,8 @@ export class InteractionView {
     }
     let x = width / 2
     let y = height - 16
+    /** How far the thing reaches to the left and right on the screen. */
+    let sides: [number, number] | undefined
     const object = this.#setup.objects[focus]
     if (object && shown(object)) {
       const box = boundsOf(object)
@@ -653,8 +655,20 @@ export class InteractionView {
       }
       x = ((point.x + 1) / 2) * width
       y = ((1 - point.y) / 2) * height - 12
+      const across = [box.min.x, box.max.x].flatMap((edge) =>
+        [box.min.z, box.max.z].map((depth) => {
+          const corner = new Vector3(edge, (box.min.y + box.max.y) / 2, depth).project(this.#camera)
+          return ((corner.x + 1) / 2) * width
+        }),
+      )
+      sides = [Math.min(...across) - 12, Math.max(...across) + 12]
     }
     bubble.hidden = false
+    // A long list does not fit above the thing and would cover it, so it goes to the side with more room.
+    if (sides && y < bubble.offsetHeight + 8) {
+      const [left, right] = sides
+      x = width - right >= left ? right + bubble.offsetWidth / 2 : left - bubble.offsetWidth / 2
+    }
     const left = MathUtils.clamp(x - bubble.offsetWidth / 2, 8, Math.max(8, width - bubble.offsetWidth - 8))
     const top = MathUtils.clamp(y - bubble.offsetHeight, 8, Math.max(8, height - bubble.offsetHeight - 8))
     bubble.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`

@@ -1,4 +1,4 @@
-import { Object3D } from 'three'
+import { Mesh, MeshBasicMaterial, Object3D, SphereGeometry } from 'three'
 import { boardLength, sidesOf } from '../equipment/shop-work'
 import type { World } from '../interaction/world'
 import { COLOR, Kit } from '../look'
@@ -36,6 +36,40 @@ function rustModel(): Object3D {
   return kit.build()
 }
 
+/** The bulb of the practice board. It has a color of its own, because it is dark or lit. */
+function bulbModel(): Mesh<SphereGeometry, MeshBasicMaterial> {
+  const bulb = new Mesh(new SphereGeometry(0.05, 16, 12), new MeshBasicMaterial({ color: DARK_BULB }))
+  bulb.position.set(0, 0.22, 0.1)
+  return bulb
+}
+const DARK_BULB = 0x9a917c
+
+/** Where the wires of a device end, seen on the wall: right and left, then height. */
+const SCREWS: Record<string, [number, number]> = {
+  brass: [0.052, 0.03],
+  silver: [-0.052, 0.03],
+  green: [-0.052, -0.05],
+}
+const WIRES = { 'hot-to': COLOR.rubber, 'neutral-to': COLOR.paper, 'ground-to': COLOR.copper }
+/** The colors at the upper and the lower screw of a switch. */
+const SWITCH_WIRES: Record<string, [number, number]> = {
+  hot: [COLOR.rubber, COLOR.rubber],
+  neutral: [COLOR.paper, COLOR.paper],
+  across: [COLOR.rubber, COLOR.paper],
+}
+
+/** A short piece of wire that ends at a screw. Models of devices lie on their back, so height is -z. */
+const wireModel = (color: number, [x, height]: [number, number], shift = 0) =>
+  new Kit()
+    .cylinder(
+      0.006,
+      0.08,
+      color,
+      { at: [x + Math.sign(x) * 0.03, 0.02, -height + shift], turn: [0, 0, Math.PI / 2] },
+      6,
+    )
+    .build()
+
 export interface WorkView {
   /** Call it for each new tool, before it is set out. */
   shape(id: string, object: Object3D): void
@@ -49,6 +83,9 @@ export function viewWork(world: World): WorkView {
   const boards: { id: string; wood: Object3D; line: Object3D }[] = []
   const plates: { id: string; rust: Object3D; bead: Object3D }[] = []
   const jaws: Object3D[] = []
+  const bulbs: { id: string; bulb: ReturnType<typeof bulbModel> }[] = []
+  const wires: { id: string; property: string; value: string; wire: Object3D }[] = []
+  const boxes: { id: string; places: Object3D[] }[] = []
   const bases: { id: string; places: Object3D[] }[] = []
 
   const measure = (id: string, wood: Object3D, line: Object3D) => {
@@ -76,11 +113,34 @@ export function viewWork(world: World): WorkView {
         for (const part of [rust, bead]) part.traverse((mesh) => (mesh.userData.resizes = true))
         object.add(rust, bead)
         plates.push({ id, rust, bead })
+      } else if (equipment === 'outlet') {
+        Object.entries(WIRES).forEach(([property, color], i) => {
+          for (const [value, screw] of Object.entries(SCREWS))
+            wires.push({ id, property, value, wire: wireModel(color, screw, (i - 1) * 0.013) })
+        })
+      } else if (equipment === 'light-switch') {
+        for (const [value, [upper, lower]] of Object.entries(SWITCH_WIRES)) {
+          const wire = new Object3D().add(wireModel(upper, SCREWS.brass), wireModel(lower, [0.052, -0.03]))
+          wires.push({ id, property: 'wire', value, wire })
+        }
+      }
+      for (const { wire } of wires.filter((one) => one.id === id)) {
+        wire.visible = false
+        // They come and go, so they do not count for the size of the device.
+        wire.traverse((mesh) => (mesh.userData.resizes = true))
+        object.add(wire)
       }
     },
     slots(objects, fixed) {
       const found = { ...fixed }
       jaws.push(...world.things.flatMap(({ id, equipment }) => (equipment === 'vise' && found[id]) || []))
+      for (const { id, equipment } of world.things) {
+        if (equipment !== 'practice-board' || !found[id]) continue
+        const bulb = bulbModel()
+        objects[id].add(bulb)
+        bulbs.push({ id, bulb })
+        boxes.push({ id, places: found[id] })
+      }
       for (const { id, equipment } of world.things) {
         if (equipment !== 'box-base' || !objects[id]) continue
         const places = Array.from({ length: 4 }, () => new Object3D())
@@ -97,6 +157,29 @@ export function viewWork(world: World): WorkView {
         // The jaws hold the left end, which stays there when the rest is sawn off.
         if (place.at === 'on' && world.thing(place.id).equipment === 'vise')
           for (const jaw of jaws) jaw.position.x = (boardLength(world, id) * METERS_PER_INCH) / 2 - 0.1
+      }
+      for (const { id, bulb } of bulbs)
+        bulb.material.color.set(world.value(id, 'lit') === true ? COLOR.lamplight : DARK_BULB)
+      for (const { id, property, value, wire } of wires) wire.visible = world.value(id, property) === value
+      for (const { id, places } of boxes) {
+        // Cables hang in the upper corners, and devices sit in the boxes.
+        const count = { cable: 0, device: 0 }
+        for (const [index, spot] of places.entries()) {
+          const part = world.things.find(({ id: other }) => {
+            const place = world.placeOf(other)
+            return place.at === 'on' && place.id === id && place.slot === index
+          })
+          if (!part) continue
+          const kind = part.equipment === 'electrical-cable' ? 'cable' : 'device'
+          const nth = count[kind]++
+          const x = [-0.3, 0.3, 0][nth % 3]
+          spot.position.set(
+            x,
+            kind === 'cable' ? 0.19 : nth > 1 ? -0.24 : -0.08,
+            0.04 + (nth > 2 ? 0.05 : 0),
+          )
+          spot.rotation.set(Math.PI / 2, 0, 0)
+        }
       }
       for (const { id, places } of bases) {
         // The two longest are the front and the back, and the others go between them.

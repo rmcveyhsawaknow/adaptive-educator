@@ -43,6 +43,7 @@ An `equipment` id that a room does not know appears as a small box with the name
 A dangerous action is stopped before it happens. The learner reads the `teaching` and goes on when they are ready. Write what would happen in real life and what to do instead.
 
 - `require-before` looks at the present. Gear that was put on and taken off again does not count.
+- `require-before` never stops a deed that does the `step` itself. When `step` and `before` have the same `action`, `target` and `with`, such as two measurements of one board, it therefore stops nothing. Give them different targets. It also stops an earlier step that looks the same as `before`.
 - `limit` also notices a value that rises later, such as a temperature. A machine that starts above the limit sets off nothing until it is turned up.
 - The workshop and the science lab have safety rules of their own, such as gloves for hot glass. A hazard in the lab file is told first. Add one when the lab teaches that point.
 

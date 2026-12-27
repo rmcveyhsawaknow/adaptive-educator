@@ -137,7 +137,6 @@ function electricalBench(): Bay {
   const practice = new Kit()
     .box([0.95, 0.75, 0.03], COLOR.pine)
     .cylinder(0.05, 0.05, COLOR.paper, { at: [0, 0.22, 0.04], turn: [PI / 2, 0, 0] })
-    .ball(0.05, COLOR.cream, { at: [0, 0.22, 0.1] }, 2)
   for (const x of [-0.3, 0.3]) {
     practice.box([0.12, 0.17, 0.03], COLOR.denim, { at: [x, -0.08, 0.025] })
     practice.box([0.09, 0.14, 0.01], COLOR.iron, { at: [x, -0.08, 0.037] })
@@ -149,6 +148,12 @@ function electricalBench(): Bay {
     breaker.box([0.09, 0.03, 0.02], COLOR.rubber, {
       at: [i % 2 ? 0.055 : -0.055, 0.11 - Math.floor(i / 2) * 0.08, 0.062],
     })
+  const testOutlet = new Kit()
+    .box([0.13, 0.18, 0.03], SAFETY.caution)
+    .box([0.085, 0.13, 0.01], COLOR.cream, { at: [0, 0, 0.018] })
+  for (const y of [-0.03, 0.03])
+    for (const x of [-0.01, 0.01])
+      testOutlet.box([0.005, 0.016, 0.004], COLOR.rubber, { at: [x, y, 0.024] })
   return {
     wall: COLOR.slate,
     build(kit) {
@@ -162,13 +167,12 @@ function electricalBench(): Bay {
     fixed: {
       'practice-board': placed(practice, [0.65, 1.62, WALL + 0.04]),
       breaker: placed(breaker, [1.75, 1.6, WALL + 0.07]),
+      'test-point': placed(testOutlet, [1.35, 1.45, WALL + 0.025]),
     },
     slots: {
-      'practice-board': [
-        { at: [-0.3, -0.08, 0.045], turn: [PI / 2, 0, 0] },
-        { at: [0.3, -0.08, 0.045], turn: [PI / 2, 0, 0] },
-        { at: [0, -0.2, 0.03], turn: [PI / 2, 0, 0] },
-      ],
+      // What lies in each place decides where it is. See viewWork.
+      'practice-board': Array.from({ length: 4 }, () => ({ at: [0, -0.2, 0.03] as Vec3 })),
+      breaker: [{ at: [0, 0.12, 0.08] }],
     },
     board: [-0.85, 1.65, WALL + 0.03],
     bench: { at: [-0.2, BENCH, -1.95], width: 2.3, depth: 0.7 },

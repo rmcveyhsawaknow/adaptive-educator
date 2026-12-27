@@ -1,6 +1,8 @@
 import { inches } from '../equipment/inches'
 import { outfit, type Catalog } from '../equipment/outfit'
 import { simulateWork } from '../equipment/shop-work'
+import { simulateWiring } from '../equipment/wiring'
+import type { Control } from '../interaction/world'
 import type { WorldModule } from '../registry'
 
 // The safety rules follow the US workplace rules for eyes and face (29 CFR 1910.133), hands (1910.138), hearing
@@ -8,6 +10,20 @@ import type { WorldModule } from '../registry'
 
 const EYES = 'Chips and dust can fly into your eyes.'
 const ARC = 'The arc burns bare eyes and skin within seconds.'
+
+/** The screw of an outlet that a wire goes under. Every wire starts loose, so the wiring is the learner's own work. */
+const screwFor = (property: string, name: string): Control => ({
+  type: 'choice',
+  property,
+  name,
+  options: [
+    { value: 'none', label: 'no screw' },
+    { value: 'brass', label: 'the brass screw' },
+    { value: 'silver', label: 'the silver screw' },
+    { value: 'green', label: 'the green screw' },
+  ],
+  value: 'none',
+})
 
 /** Everything the workshop has. Course authors find the ids in docs/environments/workshop.md. */
 export const WORKSHOP_EQUIPMENT = {
@@ -145,12 +161,13 @@ export const WORKSHOP_EQUIPMENT = {
     name: 'breaker',
     about:
       'A gray steel box with rows of black switches. It feeds the practice board. Off means no current can reach the wires you work on.',
+    holds: { action: 'place', only: ['breaker-lock'] },
     controls: [{ type: 'switch', property: 'on', on: false }],
   },
   'practice-board': {
     name: 'practice board',
     about: 'A piece of wall with a box for a switch, a box for an outlet and a lamp holder.',
-    holds: { action: 'connect', only: ['electrical-cable', 'light-switch', 'outlet'], capacity: 3 },
+    holds: { action: 'connect', only: ['electrical-cable', 'light-switch', 'outlet'], capacity: 4 },
     accepts: [
       { with: 'screwdriver', action: 'use', label: 'Tighten the terminals of the {thing} with the {tool}' },
       {
@@ -160,6 +177,18 @@ export const WORKSHOP_EQUIPMENT = {
       },
     ],
     isolatedBy: { source: 'breaker', why: 'Live wires can kill, even at home voltage.' },
+  },
+  'breaker-lock': {
+    name: 'safety lock',
+    about:
+      'A red clip that fits over a breaker, with a padlock and a tag for your name. While it is on, nobody can switch the power back on.',
+    movable: true,
+  },
+  'test-point': {
+    name: 'test outlet',
+    about:
+      'An outlet with a yellow frame that always has power. Measure it before and after you test a board, to see that your meter works.',
+    accepts: [{ with: 'multimeter', action: 'measure', label: 'Measure the voltage at the {thing}' }],
   },
   'electrical-cable': {
     name: 'cable',
@@ -171,12 +200,33 @@ export const WORKSHOP_EQUIPMENT = {
     name: 'light switch',
     about: 'A white switch with a small lever. It opens and closes the hot wire on its way to a lamp.',
     movable: true,
+    controls: [
+      { type: 'switch', property: 'on', on: false },
+      {
+        type: 'choice',
+        property: 'wire',
+        name: 'wires under its two screws',
+        options: [
+          { value: 'none', label: 'no wires' },
+          { value: 'hot', label: 'both ends of the black hot wire' },
+          { value: 'neutral', label: 'both ends of the white neutral wire' },
+          { value: 'across', label: 'one black wire and one white wire' },
+        ],
+        value: 'none',
+      },
+    ],
   },
   outlet: {
     name: 'outlet',
     about:
       'Two sockets in a cream cover. The hot wire goes to the brass screw, the neutral to the silver one and the ground to the green one.',
     movable: true,
+    accepts: [{ with: 'multimeter', action: 'measure', label: 'Measure the voltage at the {thing}' }],
+    controls: [
+      screwFor('hot-to', 'black hot wire'),
+      screwFor('neutral-to', 'white neutral wire'),
+      screwFor('ground-to', 'bare ground wire'),
+    ],
   },
   'wire-strippers': {
     name: 'wire strippers',
@@ -370,7 +420,7 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
         'first-aid-kit',
       ],
       'welding-booth': ['welder', 'fume-hood', 'fire-extinguisher'],
-      'electrical-bench': ['practice-board', 'breaker'],
+      'electrical-bench': ['practice-board', 'breaker', 'test-point'],
       'woodworking-bench': ['vise', 'band-saw'],
       'automotive-bay': ['car-wheel', 'car'],
     },
@@ -383,6 +433,7 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
         'light-switch',
         'outlet',
         'multimeter',
+        'breaker-lock',
       ],
       'woodworking-bench': [
         'pine-board',
@@ -399,5 +450,6 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
     materials,
   })
   simulateWork(world)
+  simulateWiring(world)
   return world
 }

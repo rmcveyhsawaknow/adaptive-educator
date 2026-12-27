@@ -39,6 +39,8 @@ export class StepChecks {
           this.#steps.find((step) => step.id === id),
         )
         if (!first || !then || !this.matches(then, deed)) return false
+        // A deed that does the first step is the right one, even when a later step asks for the same.
+        if (!wasDone(first.id) && this.matches(first, deed)) return false
         // The next board gets the same treatment, and what held the last one is out of the way.
         const isNext =
           wasDone(then.id) && this.#steps.some((step) => !wasDone(step.id) && this.matches(step, deed))
