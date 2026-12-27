@@ -74,6 +74,7 @@ export const standardSchema = z.strictObject({
   framework: id.describe('Standards framework, for example "ccss-math" or "ngss"'),
   code: label
     .max(60)
+    .regex(/^\S(.*\S)?$/, 'Remove the spaces around the code')
     .describe('The published code only. Do not copy the text of the standard (docs/licensing.md)'),
 })
 
@@ -541,7 +542,7 @@ export const bankSchema = z
   .describe('Items used outside a course, such as the placement assessment')
 
 const skillSchema = z.strictObject({
-  id: skillId,
+  id: skillId.regex(/^[^.]+\.[^.]+\.[^.]+$/, 'Use three parts: subject, domain and skill'),
   name: label.describe('What the learner can do, for example "Compare fractions"'),
   grade: z
     .number()

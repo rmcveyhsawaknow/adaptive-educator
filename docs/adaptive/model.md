@@ -23,7 +23,9 @@ An author gives each item a grade and one of three levels. On-grade difficulty (
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `L(grade)` | -4.3 | -3.1 | -2.1 | -1.3 | -0.6 | 0 | 0.5 | 0.95 | 1.35 | 1.7 | 2.0 | 2.3 | 2.6 |
 
-Zero is on-grade work in grade 5, so every item fits the -6 to 6 range of the [content schema](../content/schema.md). An easier item is 0.5 below and a harder one 0.5 above. The steps shrink because yearly growth on standardized tests falls sharply after the early grades [1]. An adult profile starts at grade 8 unless the learner picks another level.
+Zero is on-grade work in grade 5, so every item fits the -6 to 6 range of the [content schema](../content/schema.md). An easier item is 0.5 below and a harder one 0.5 above. The steps shrink because yearly growth on standardized tests falls sharply after the early grades [1]. A skill in the graph has a grade and one of the same three levels, and its difficulty is `L(grade)` plus or minus that step. "Above grade" compares the skill's grade with the learner's and ignores the step.
+
+An adult profile starts at grade 8 unless the learner picks another level.
 
 So a placement error of half a logit is less than one grade in grade 2, but more than one grade in grade 10. Screens show a grade range, never a single grade, in the upper years.
 
@@ -120,7 +122,7 @@ I += information
 Y += information × (μ - 0.04 × n) + pull
 ```
 
-`Y / I - L(grade)` is how far the learner is above grade on that skill, after removing the gain that practice alone should bring. What remains is level reached plus faster or slower growth than expected. Without this step, whatever the plan schedules most would look like a strength.
+`Y / I - L(grade)` uses the learner's own grade, not the skill's. It is how far the learner is above grade on that skill, after removing the gain that practice alone should bring. What remains is level reached plus faster or slower growth than expected. Without this step, whatever the plan schedules most would look like a strength.
 
 Then solve one small regression for the overall level `G` and the eight dimension values `A` together, each skill counting with weight `1 / (1/I + 0.5²)`. Skills with `I` under 0.05 are left out:
 

@@ -42,7 +42,7 @@ One JSON file per subject, `content/skills/<subject>.json`. The subject needs a 
 `npm run content:check` refuses:
 
 - an id used twice, or a prerequisite that does not exist
-- skills that need each other in a loop. The message names the loop
+- skills that need each other in a loop. The message names one loop at a time
 - a prerequisite from a later grade
 - a baseline skill with a prerequisite outside the baseline, because the plan could never reach it
 - a baseline skill with no standard

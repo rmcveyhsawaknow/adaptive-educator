@@ -47,7 +47,7 @@ export const subjectOf = (id: string): string => id.split('.')[0]!
 /** Subject and domain, for example "math.fractions". */
 export const domainOf = (id: string): string => id.split('.').slice(0, 2).join('.')
 
-/** Finds every reason the skills cannot form a graph the engine can plan with. */
+/** Finds the reasons the skills cannot form a graph the engine can plan with. Of several loops, names one. */
 export function checkSkills(skills: readonly SkillNode[]): SkillProblem[] {
   const problems: SkillProblem[] = []
   const byId = new Map<string, SkillNode>()
@@ -163,7 +163,9 @@ export class SkillGraph {
 
   /** What a learner is ready for: skills not yet secure whose direct prerequisites all are. */
   frontier(isSecure: (id: string) => boolean): SkillNode[] {
-    return this.skills.filter((skill) => !isSecure(skill.id) && skill.prerequisites.every(isSecure))
+    return this.skills.filter(
+      (skill) => !isSecure(skill.id) && skill.prerequisites.every((id) => isSecure(id)),
+    )
   }
 
   /** The skills that match a standard. Empty when none does. */

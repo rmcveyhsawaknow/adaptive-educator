@@ -1,12 +1,24 @@
 // The graph viewer for content authors, at /skill-graph.html under `npm run dev`. It is not part of the build.
 import { checkSkills, SkillGraph, subjectOf, type SkillNode } from '../engine/skill-graph.ts'
+import { skillsSchema } from '../schema/content.ts'
 import './skill-graph.css'
 
-const files = import.meta.glob<{ skills: SkillNode[] }>('../../content/skills/*.json', {
+const files = import.meta.glob<unknown>('../../content/skills/*.json', {
   eager: true,
   import: 'default',
 })
-const skills = Object.values(files).flatMap((file) => file.skills)
+const skills: SkillNode[] = []
+const problems: string[] = []
+for (const [path, file] of Object.entries(files)) {
+  const result = skillsSchema.safeParse(file)
+  if (result.success) skills.push(...result.data.skills)
+  else
+    for (const { path: at, message } of result.error.issues)
+      problems.push(`${path.split('/').at(-1)} ${at.join('.')}: ${message}`)
+}
+// With a file missing, its skills would all be reported as unknown.
+if (!problems.length)
+  problems.push(...checkSkills(skills).map((problem) => `${problem.skill}: ${problem.message}`))
 
 const find = <T extends Element>(selector: string) => document.querySelector<T>(selector)!
 const subjectBox = find<HTMLSelectElement>('#subject')
@@ -22,10 +34,9 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, text = '', class
   return node
 }
 
-const problems = checkSkills(skills)
 if (problems.length) {
   const list = element('ul')
-  list.append(...problems.map((problem) => element('li', `${problem.skill}: ${problem.message}`)))
+  list.append(...problems.map((problem) => element('li', problem)))
   find('#problems').append(element('p', 'Fix these problems to see the graph.'), list)
 } else {
   show(new SkillGraph(skills))

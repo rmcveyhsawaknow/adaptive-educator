@@ -21,7 +21,13 @@
     "__schema4": {
       "type": "object",
       "properties": {
-        "id": { "$ref": "#/definitions/__schema5" },
+        "id": {
+          "allOf": [
+            { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$" },
+            { "type": "string", "pattern": "^[^.]+\\.[^.]+\\.[^.]+$" },
+            { "$ref": "#/definitions/__schema5" }
+          ]
+        },
         "name": {
           "description": "What the learner can do, for example \"Compare fractions\"",
           "allOf": [{ "$ref": "#/definitions/__schema6" }]
@@ -49,9 +55,11 @@
               "code": {
                 "type": "string",
                 "maxLength": 60,
-                "pattern": "^[^\\r\\n]*$",
-                "description": "The published code only. Do not copy the text of the standard (docs/licensing.md)",
-                "allOf": [{ "$ref": "#/definitions/__schema6" }]
+                "allOf": [
+                  { "type": "string", "pattern": "^[^\\r\\n]*$" },
+                  { "type": "string", "pattern": "^\\S(.*\\S)?$" }
+                ],
+                "description": "The published code only. Do not copy the text of the standard (docs/licensing.md)"
               }
             },
             "required": ["framework", "code"],
