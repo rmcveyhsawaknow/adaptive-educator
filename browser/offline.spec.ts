@@ -127,7 +127,10 @@ test('a course that was not saved says so offline, and can be removed after savi
   await workerReady(page)
   await saveCourse(page)
   await page.getByRole('button', { name: /^Remove Sample/ }).click()
-  await expect(page.getByText(/^Not saved\. To download: /)).toBeVisible()
+  const sample = page
+    .getByRole('listitem')
+    .filter({ has: page.getByRole('button', { name: /^Save Sample/ }) })
+  await expect(sample.getByText(/^Not saved\. To download: /)).toBeVisible()
   await unplug()
   await page.getByRole('button', { name: /^Save Sample/ }).click()
   await expect(page.getByText('The course was not saved. Check your connection')).toBeVisible()
