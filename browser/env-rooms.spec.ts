@@ -399,3 +399,54 @@ test('the highlight stays around the beaker while it is filled', async ({ page }
   expect(heights.empty).toBeGreaterThan(0.1)
   expect(heights.full).toBeCloseTo(heights.empty, 3)
 })
+
+test('the globe leads to every site, and each stays within the scene budget', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await keepFrames(page)
+  await openFixture(page, 'room.html?room=world-location&journey=1')
+  await page.waitForFunction(() => window.room)
+  expect(await countColors(page.locator('#stage'))).toBeGreaterThan(20)
+  const actions = page.locator('.env-actions')
+  for (const id of ['giza', 'kyoto', 'ilulissat']) {
+    await actions.locator(`[data-action="enter:${id}"]`).press('Enter')
+    expect(await page.evaluate(() => window.room.world.station)).toBe(`${id}-site`)
+    const { drawCalls, triangles } = await page.evaluate(() => {
+      const { stage } = window.room
+      stage.pause()
+      stage.setQuality('high')
+      for (let i = 0; i < 20; i++) stage.step(100)
+      return stage.stats
+    })
+    expect(drawCalls).toBeLessThanOrEqual(budgets.scene.drawCalls)
+    expect(triangles).toBeLessThanOrEqual(budgets.scene.triangles)
+    expect(triangles).toBeGreaterThan(1000)
+    await actions.getByRole('button', { name: 'Go to the globe' }).press('Enter')
+  }
+})
+
+test('a learner finds places by latitude and longitude, and reads about them', async ({ page }) => {
+  await openFixture(page, 'room.html?room=world-location&journey=1')
+  await page.waitForFunction(() => window.room)
+  const actions = page.locator('.env-actions')
+  const words = page.getByRole('region', { name: 'Tour of the places' })
+  const here = page.locator('.map-here')
+  await expect(here).toHaveAttribute('cx', '900')
+  const longitude = actions.getByRole('slider', { name: 'Longitude' })
+  for (let i = 0; i < 3; i++) await longitude.press('ArrowRight')
+  await expect(here).toHaveAttribute('cx', '1050')
+
+  await actions.getByRole('button', { name: 'Look closely at the marker for Sydney' }).click()
+  await expect(words.getByRole('heading')).toHaveText('Sydney')
+  await expect(words).toContainText('33.9° S, 151.2° E')
+  await expect(longitude).toHaveAttribute('aria-valuetext', '151 degrees')
+
+  // The tour goes from the marker to its site.
+  await page.evaluate(() => void window.room.world.pointAt('giza'))
+  await words.getByRole('button', { name: 'Next' }).click()
+  await expect(words).toContainText('Giza, About 2500 BCE')
+  expect(await page.evaluate(() => window.room.world.station)).toBe('giza-site')
+
+  // Going somewhere else opens the label of that place.
+  await actions.getByRole('button', { name: 'Go to the site “Kyoto”' }).click()
+  await expect(words.getByRole('heading')).toHaveText('Kyoto')
+})
