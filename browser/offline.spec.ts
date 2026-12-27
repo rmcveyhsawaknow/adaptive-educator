@@ -179,7 +179,8 @@ test('an update waits for the learner, keeps their progress and brings the saved
   await expect(page.getByRole('button', { name: 'Comet' })).toBeVisible()
   await unplug()
   await page.goto(`${site}#settings=offline`)
-  await expect(page.getByText('Saved on this device.')).toBeVisible()
+  // The page is busy drawing the first room, which takes seconds on a machine without a graphics chip.
+  await expect(page.getByText('Saved on this device.')).toBeVisible({ timeout: 20_000 })
   await page.goto(`${site}#course=sample-fractions&lesson=one-part`)
   await expect(title(page)).toHaveText('One part, second edition')
   // The old files stay while the other tab may ask for them.

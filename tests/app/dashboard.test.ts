@@ -141,6 +141,16 @@ it('tells what is new today, and nothing on a new day', () => {
   expect(changesSince(undefined, now)).toEqual([])
 })
 
+it('checks reading before other subjects', () => {
+  const subject = (id: string) => ({ id, title: id, summary: '' })
+  const { subjects } = catalogOf({
+    subjects: ['art', 'ela', 'math'].map(subject),
+    courses: [],
+    pathways: [],
+  } as unknown as Parameters<typeof catalogOf>[0])
+  expect(subjects.map(({ id }) => id)).toEqual(['ela', 'art', 'math'])
+})
+
 it('names subjects as they are read inside a sentence, and marks trades', () => {
   const subject = { summary: '', id: 'x' }
   const card = { subject: 'x', environment: { kind: 'trade' }, activities: [] }
