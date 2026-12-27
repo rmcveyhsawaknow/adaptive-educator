@@ -1,0 +1,98 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "first-lab",
+  "title": "REPLACE: lab title",
+  "summary": "REPLACE: what the learner makes, measures or finds.",
+  "skills": ["math.fractions.number-line"],
+  "minutes": 10,
+  "goal": "REPLACE: the finished result, in one sentence.",
+  "difficulty": -1.3,
+  "materials": [
+    {
+      "id": "tool",
+      "name": "REPLACE: tool name",
+      "equipment": "replace-tool"
+    },
+    {
+      "id": "work",
+      "name": "REPLACE: object being worked on",
+      "equipment": "replace-object"
+    }
+  ],
+  "stages": [
+    {
+      "id": "prepare",
+      "title": "REPLACE: get ready",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "check-tool",
+          "instruction": "REPLACE: look the tool over for damage.",
+          "action": "inspect",
+          "target": "tool",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "check-work",
+          "instruction": "REPLACE: look at the object.",
+          "action": "inspect",
+          "target": "work",
+          "check": {
+            "type": "done"
+          }
+        }
+      ]
+    },
+    {
+      "id": "do",
+      "title": "REPLACE: do the work",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "measure-work",
+          "instruction": "REPLACE: one action, starting with a verb.",
+          "action": "measure",
+          "target": "work",
+          "with": "tool",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 0.7,
+            "max": 0.8,
+            "unit": "in"
+          },
+          "hint": "REPLACE: where to look.",
+          "feedback": "REPLACE: what went wrong and what to do differently."
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "damaged-tool",
+      "name": "REPLACE: hazard name",
+      "severity": "caution",
+      "teaching": "REPLACE: what can happen, and what a careful worker does instead.",
+      "rule": {
+        "type": "require-before",
+        "step": "check-tool",
+        "before": "measure-work"
+      },
+      "sources": ["main-source"]
+    }
+  ],
+  "guidance": ["guided", "hinted", "independent"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.5,
+      "order": 0.2,
+      "safety": 0.3,
+      "time": 0
+    },
+    "targetMinutes": 10,
+    "passScore": 0.7
+  },
+  "sources": ["main-source"]
+}
