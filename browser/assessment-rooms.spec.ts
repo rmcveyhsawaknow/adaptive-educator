@@ -61,58 +61,54 @@ test('a learner can go on when the room of a task does not open', async ({ page 
   await expect(page.getByRole('button', { name: 'Hand in anyway' })).toBeVisible()
 })
 
-test('the question is on the board, and nothing moves by itself', async ({ page }) => {
-  await openFixture(page, 'empty.html')
-  const seen = await page.evaluate(async () => {
-    const load = (path: string) => import(/* @vite-ignore */ path)
-    const [{ PlaceView }, { EnvironmentGuide }] = await Promise.all([
-      load('/src/env/place-view.ts'),
-      load('/src/env/registry.ts'),
-    ])
-    document.body.innerHTML =
-      '<div style="position:relative;width:800px;height:450px"><canvas style="width:100%;height:100%"></canvas><div></div></div><div></div>'
-    const [view, panel] = document.body.children
-    const [canvas, overlay] = view.children
-    const place = new PlaceView({ view, canvas, overlay, panel }, { quality: 'medium' })
-    const guide = new EnvironmentGuide(place, () => ({ space: 'shared' }))
-    const frame = () => new Promise(requestAnimationFrame)
-    const picture = async () => {
-      // Pixels can only be read in the frame that drew them.
-      await frame()
-      const copy = document.createElement('canvas')
-      copy.width = 200
-      copy.height = 112
-      const context = copy.getContext('2d')!
-      context.drawImage(canvas as HTMLCanvasElement, 0, 0, 200, 112)
-      return context.getImageData(0, 0, 200, 112).data
-    }
-    const differs = (a: Uint8ClampedArray, b: Uint8ClampedArray) =>
-      a.reduce((sum, value, i) => sum + (Math.abs(value - b[i]!) > 24 ? 1 : 0), 0)
-    const result: Record<string, number> = {}
-    const rooms = {
-      classroom: { kind: 'classroom' },
-      workshop: { kind: 'trade', bay: 'welding-booth' },
-    }
-    for (const [name, environment] of Object.entries(rooms)) {
+const ROOMS = {
+  classroom: { kind: 'classroom' },
+  workshop: { kind: 'trade', bay: 'welding-booth' },
+}
+for (const [name, environment] of Object.entries(ROOMS))
+  test(`the question is on the board, and nothing moves by itself: ${name}`, async ({ page }) => {
+    await openFixture(page, 'empty.html')
+    const seen = await page.evaluate(async (environment) => {
+      const load = (path: string) => import(/* @vite-ignore */ path)
+      const [{ PlaceView }, { EnvironmentGuide }] = await Promise.all([
+        load('/src/env/place-view.ts'),
+        load('/src/env/registry.ts'),
+      ])
+      document.body.innerHTML =
+        '<div style="position:relative;width:480px;height:270px"><canvas style="width:100%;height:100%"></canvas><div></div></div><div></div>'
+      const [view, panel] = document.body.children
+      const [canvas, overlay] = view.children
+      const place = new PlaceView({ view, canvas, overlay, panel }, { quality: 'medium' })
+      const guide = new EnvironmentGuide(place, () => ({ space: 'shared' }))
+      const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
+      const picture = async () => {
+        // Pixels can only be read in the frame that drew them.
+        await new Promise(requestAnimationFrame)
+        const copy = document.createElement('canvas')
+        copy.width = 200
+        copy.height = 112
+        const context = copy.getContext('2d')!
+        context.drawImage(canvas as HTMLCanvasElement, 0, 0, 200, 112)
+        return context.getImageData(0, 0, 200, 112).data
+      }
+      const differs = (a: Uint8ClampedArray, b: Uint8ClampedArray) =>
+        a.reduce((sum, value, i) => sum + (Math.abs(value - b[i]!) > 24 ? 1 : 0), 0)
       await guide.enter({ course: { environment }, calm: true })
-      await new Promise((done) => setTimeout(done, 600))
+      await wait(600)
       const before = await picture()
-      await new Promise((done) => setTimeout(done, 900))
+      await wait(900)
       const later = await picture()
       place.present({ title: 'Question 1 of 2', text: 'A bar is split into 6 equal parts. '.repeat(3) })
-      await new Promise((done) => setTimeout(done, 400))
+      await wait(400)
       const asked = await picture()
       place.present(null)
-      await new Promise((done) => setTimeout(done, 400))
-      result[`${name} moved`] = differs(before, later)
-      result[`${name} card`] = differs(later, asked)
-      result[`${name} cleared`] = differs(later, await picture())
-    }
-    return result
+      await wait(400)
+      return {
+        moved: differs(before, later),
+        card: differs(later, asked),
+        cleared: differs(later, await picture()),
+      }
+    }, environment)
+    expect(seen).toMatchObject({ moved: 0, cleared: 0 })
+    expect(seen.card).toBeGreaterThan(100)
   })
-  expect(seen).toMatchObject({ 'classroom moved': 0, 'workshop moved': 0 })
-  for (const room of ['classroom', 'workshop']) {
-    expect(seen[`${room} card`]).toBeGreaterThan(100)
-    expect(seen[`${room} cleared`]).toBe(0)
-  }
-})
