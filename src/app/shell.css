@@ -157,3 +157,41 @@ a.button {
     height: 60dvh;
   }
 }
+/* On paper: the words of the screen, all pages of it, in dark ink on white. */
+@media print {
+  :root {
+    color-scheme: light !important;
+  }
+  body,
+  .app,
+  .app-main,
+  .scene-layout,
+  .app .scene-panel {
+    display: block;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .app-header,
+  .app-nav,
+  .app-notices,
+  .toasts,
+  .scene-box,
+  .scene-panel > :not(.screen),
+  dialog,
+  .not-on-paper {
+    display: none !important;
+  }
+  .screen > * {
+    margin-block-end: var(--gap);
+  }
+  .screen h2,
+  .screen h3 {
+    break-after: avoid;
+  }
+  .screen li,
+  .screen .card,
+  .screen .note {
+    break-inside: avoid;
+  }
+}
