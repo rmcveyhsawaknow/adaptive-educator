@@ -65,6 +65,13 @@ const SCREENS: Record<string, [string, ((page: Page) => Promise<void>)?]> = {
   offline: ['#settings=offline'],
   accessibility: ['#settings=accessibility'],
   'a wrong address': ['#nowhere'],
+  'a large picture': [
+    LESSON,
+    async (page) => {
+      await press(page, 'Next')
+      await press(page, 'See it large')
+    },
+  ],
   lab: [STRIPS],
   'lab step with a hint': [
     STRIPS,
