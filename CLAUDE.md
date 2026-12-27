@@ -14,6 +14,7 @@ npm run content:schema  # rewrite the JSON Schema files after a schema change
 npm run e2e      # browser tests (Playwright, browser/*.spec.ts), see docs/quality/browser-tests.md
 npm run build    # type check and production build into dist/
 npm run check:assets # model sizes, scene budgets and license entries
+npm run check:reviews # which courses have passed their review, see docs/quality/content-review.md
 npm run check:hosts  # after a build: no new outbound hosts
 npm run check:size   # after a build: download budgets, see docs/quality/performance.md
 npm run format   # Prettier
