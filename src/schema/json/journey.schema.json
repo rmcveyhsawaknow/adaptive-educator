@@ -1,0 +1,201 @@
+{
+  "title": "Adaptive Educator journey",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": { "$ref": "#/definitions/__schema0" },
+    "id": { "$ref": "#/definitions/__schema2" },
+    "title": { "$ref": "#/definitions/__schema3" },
+    "summary": { "$ref": "#/definitions/__schema4" },
+    "sources": { "$ref": "#/definitions/__schema5" },
+    "locations": { "$ref": "#/definitions/__schema12" }
+  },
+  "required": ["id", "title", "summary", "sources", "locations"],
+  "additionalProperties": false,
+  "description": "Places on the globe, with the sites a learner can visit",
+  "definitions": {
+    "__schema0": {
+      "description": "Path to the JSON Schema, for editor help",
+      "allOf": [{ "$ref": "#/definitions/__schema1" }]
+    },
+    "__schema1": { "type": "string" },
+    "__schema2": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "__schema3": { "type": "string", "maxLength": 160, "pattern": "^[^\\r\\n]*$" },
+    "__schema4": { "type": "string", "maxLength": 6000 },
+    "__schema5": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema6" } },
+    "__schema6": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema2" },
+        "title": { "$ref": "#/definitions/__schema3" },
+        "publisher": { "$ref": "#/definitions/__schema3" },
+        "url": { "$ref": "#/definitions/__schema7" },
+        "accessed": { "$ref": "#/definitions/__schema8" },
+        "use": { "$ref": "#/definitions/__schema9" },
+        "license": { "$ref": "#/definitions/__schema10" }
+      },
+      "required": ["id", "title", "publisher", "url", "accessed", "use"],
+      "additionalProperties": false
+    },
+    "__schema7": { "type": "string", "format": "uri" },
+    "__schema8": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "__schema9": {
+      "type": "string",
+      "enum": ["reference", "adapted"],
+      "description": "\"reference\" for facts checked against it, \"adapted\" when its text or media is reused"
+    },
+    "__schema10": {
+      "description": "Required when use is \"adapted\". Only these licenses are accepted",
+      "allOf": [{ "$ref": "#/definitions/__schema11" }]
+    },
+    "__schema11": { "type": "string", "enum": ["public-domain", "cc0", "cc-by"] },
+    "__schema12": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema13" } },
+    "__schema13": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Lessons name it as \"bay\"",
+          "allOf": [{ "$ref": "#/definitions/__schema2" }]
+        },
+        "name": { "$ref": "#/definitions/__schema3" },
+        "about": { "$ref": "#/definitions/__schema14" },
+        "story": { "$ref": "#/definitions/__schema4" },
+        "image": { "$ref": "#/definitions/__schema15" },
+        "date": { "$ref": "#/definitions/__schema16" },
+        "sources": { "$ref": "#/definitions/__schema17" },
+        "latitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "description": "Degrees north. South is negative"
+        },
+        "longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "description": "Degrees east. West is negative"
+        },
+        "site": {
+          "description": "Set when the learner can go there",
+          "allOf": [{ "$ref": "#/definitions/__schema18" }]
+        }
+      },
+      "required": ["id", "name", "about", "story", "sources", "latitude", "longitude"],
+      "additionalProperties": false
+    },
+    "__schema14": {
+      "type": "string",
+      "maxLength": 600,
+      "description": "What a visitor sees, in plain text. It is also the description for a learner who cannot see it"
+    },
+    "__schema15": {
+      "type": "object",
+      "properties": {
+        "src": {
+          "type": "string",
+          "pattern": "^media\\/[a-z0-9-]+(\\/[a-z0-9-]+)*\\.(svg|png|jpg|webp|avif)$"
+        },
+        "alt": {
+          "description": "What the image shows, for a learner who cannot see it",
+          "allOf": [{ "$ref": "#/definitions/__schema3" }]
+        },
+        "caption": { "allOf": [{ "$ref": "#/definitions/__schema3" }] },
+        "source": {
+          "description": "Source id, when the image is not original work",
+          "allOf": [{ "$ref": "#/definitions/__schema2" }]
+        }
+      },
+      "required": ["src", "alt"],
+      "additionalProperties": false
+    },
+    "__schema16": {
+      "description": "As a museum label puts it, for example \"About 1750 BCE\"",
+      "allOf": [{ "$ref": "#/definitions/__schema3" }]
+    },
+    "__schema17": {
+      "minItems": 1,
+      "type": "array",
+      "items": { "$ref": "#/definitions/__schema2" },
+      "description": "Ids of the sources that back this exhibit"
+    },
+    "__schema18": {
+      "type": "object",
+      "properties": {
+        "land": { "type": "string", "enum": ["desert", "grass", "forest", "rock", "snow"] },
+        "water": { "type": "string", "enum": ["river", "sea"] },
+        "time": { "type": "string", "enum": ["day", "evening"] },
+        "period": {
+          "description": "When it is, for example \"About 2500 BCE\"",
+          "allOf": [{ "$ref": "#/definitions/__schema3" }]
+        },
+        "scenery": {
+          "description": "What stands around, without words of its own",
+          "allOf": [{ "$ref": "#/definitions/__schema19" }]
+        },
+        "points": {
+          "minItems": 1,
+          "maxItems": 8,
+          "type": "array",
+          "items": { "$ref": "#/definitions/__schema21" },
+          "description": "What the learner can look at closely"
+        }
+      },
+      "required": ["land", "points"],
+      "additionalProperties": false
+    },
+    "__schema19": { "maxItems": 30, "type": "array", "items": { "$ref": "#/definitions/__schema20" } },
+    "__schema20": {
+      "type": "object",
+      "properties": {
+        "form": {
+          "description": "A built-in 3D shape, for example \"palm\"",
+          "allOf": [{ "$ref": "#/definitions/__schema2" }]
+        },
+        "x": { "type": "number", "minimum": -80, "maximum": 80 },
+        "z": { "type": "number", "minimum": -8, "maximum": 80 },
+        "height": { "type": "number", "minimum": 0.1, "maximum": 45 }
+      },
+      "required": ["form", "x", "z"],
+      "additionalProperties": false
+    },
+    "__schema21": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema2" },
+        "name": { "$ref": "#/definitions/__schema3" },
+        "about": { "$ref": "#/definitions/__schema14" },
+        "story": { "$ref": "#/definitions/__schema4" },
+        "form": {
+          "description": "A built-in 3D shape, for example \"jar\" or \"tablet\"",
+          "allOf": [{ "$ref": "#/definitions/__schema2" }]
+        },
+        "image": { "$ref": "#/definitions/__schema15" },
+        "date": { "$ref": "#/definitions/__schema16" },
+        "sources": { "$ref": "#/definitions/__schema17" },
+        "x": {
+          "type": "number",
+          "minimum": -80,
+          "maximum": 80,
+          "description": "Meters to the right of the middle"
+        },
+        "z": {
+          "type": "number",
+          "minimum": -8,
+          "maximum": 80,
+          "description": "Meters away from the learner, who stands at -8"
+        },
+        "height": {
+          "description": "In meters. Each form has a usual height",
+          "allOf": [{ "$ref": "#/definitions/__schema22" }]
+        }
+      },
+      "required": ["id", "name", "about", "story", "form", "sources", "x", "z"],
+      "additionalProperties": false
+    },
+    "__schema22": { "type": "number", "minimum": 0.1, "maximum": 45 }
+  }
+}

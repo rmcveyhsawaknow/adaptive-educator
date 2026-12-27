@@ -107,3 +107,37 @@ test('the words do not wait for the room, and the room does nothing for a step t
   await expect(thing(page, 'Oil jar')).toBeVisible()
   await expect(page.getByText('The story of grain jar.')).toBeHidden()
 })
+
+test('a lesson can leave for a place on the globe', async ({ page }) => {
+  const words = { about: 'A red marker.', story: 'A river crosses the desert here.', sources: ['handbook'] }
+  const point = { ...words, id: 'pyramid', name: 'great pyramid', form: 'pyramid', x: 10, z: 60 }
+  await page.route('**/content/journeys/nile.json', (route) =>
+    route.fulfill({
+      json: {
+        ...WING,
+        id: 'nile',
+        rooms: undefined,
+        locations: [
+          {
+            ...words,
+            id: 'giza',
+            name: 'Giza',
+            latitude: 30,
+            longitude: 31,
+            site: { land: 'desert', points: [point] },
+          },
+        ],
+      },
+    }),
+  )
+  await page.route('**/content/courses/sample-fractions/lessons/one-part.json', async (route) => {
+    const response = await route.fetch()
+    const json = { ...(await response.json()), steps: [STEPS[0], scene('go', 'focus', 'pyramid')] }
+    await route.fulfill({ response, json: { ...json, place: { journey: 'nile' } } })
+  })
+  await page.goto(`${DEV_URL}/#course=sample-fractions&lesson=one-part`)
+  await expect(thing(page, 'Globe')).toBeVisible()
+  await page.locator('.lesson').getByRole('button', { name: 'Next', exact: true }).click()
+  await expect(thing(page, 'Great pyramid')).toBeVisible()
+  await expect(page.locator('.lesson h2')).toBeFocused()
+})

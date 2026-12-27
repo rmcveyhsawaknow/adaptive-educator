@@ -20,6 +20,8 @@ content/
   banks/media/
   wings/<wing>.json               a wing of the museum, shared by history courses
   wings/media/
+  journeys/<journey>.json         places on the globe, shared by courses
+  journeys/media/
   pathways/<pathway>.json         a route toward a trade, technical field or advanced study
   standards/                      reference lists of standards codes, with their own format (#44)
   courses/<course>/
@@ -41,7 +43,7 @@ A subject has an `id`, `title`, `summary` and `interests`, which says what kind 
 | `id`, `subject`, `title`, `summary` | `subject` is the id of a file in `subjects/` |
 | `status` | `draft` or `published`. Learners only see published courses. Drafts are checked just as strictly |
 | `gradeBand` | `k-2`, `3-5`, `6-8`, `9-12` or `adult` |
-| `environment` | `kind` is `book`, `trade`, `science`, `history` or `geography`, and picks the environment. Optional `variant` (a theme) and `bay` (a station, such as a welding booth). A `history` course must name its museum wing as `variant`, and a `bay` there is a room of the wing |
+| `environment` | `kind` is `book`, `trade`, `science`, `history` or `geography`, and picks the environment. Optional `variant` (a theme), `bay` (a station, such as a welding booth) and `journey` (see [Journey](#journey)). A `history` course must name its museum wing as `variant`, and a `bay` there is a room of the wing |
 | `interests` | Optional. Only when the course appeals to other interests than its subject. See [Interests](../adaptive/interests.md#interest-profiles) |
 | `skills` | Skill ids the course teaches, such as `math.fractions.unit-fractions` |
 | `prerequisites` | Optional skill ids the learner should already have |
@@ -61,7 +63,7 @@ Images and recordings that are not original name their `source`, which must be o
 
 ## Lesson
 
-A lesson has `skills`, `modalities`, `minutes`, an optional `place` (`variant` and `bay`), and `steps`. Every step has an `id` and a `type`, and may have a `title` and `sources` (ids from `course.json`).
+A lesson has `skills`, `modalities`, `minutes`, an optional `place` (`variant`, `bay` and `journey`), and `steps`. Every step has an `id` and a `type`, and may have a `title` and `sources` (ids from `course.json`).
 
 | Step type | Fields |
 | --- | --- |
@@ -133,6 +135,10 @@ A wing is the place of a history course. The museum builds its rooms from this f
 
 Rooms and exhibits share one set of ids, because lessons and labs refer to both. The check covers rooms named as `bay`, but not yet exhibits named as a `target`. A wing goes out with the app, with its pictures, when a published course names it. Images are files in `wings/media/`.
 
+## Journey
+
+A journey is a set of places on the globe. A geography course happens there, and a lesson of any other course can go there by naming it in `place`: `{ "journey": "rivers", "bay": "giza" }`. The learner starts at the globe, or at the site that `bay` names. A journey has an `id`, `title`, `summary`, `sources` as in a course, and `locations`. [The globe and places to visit](../environments/places.md) explains each field and lists the shapes. A journey goes out with the app, with its pictures, when a published course names it. Images are files in `journeys/media/`.
+
 ## Pathway
 
 A pathway leads from the baseline to a kind of work or study. The [recommender](../adaptive/model.md#9-pathways-27) ranks pathways by `aptitudes` and `interests`. Both are our own estimates, informed by the interest codes on O*NET.
@@ -156,6 +162,7 @@ A pathway leads from the baseline to a kind of work or study. The [recommender](
 - A pathway has a baseline skill in its first stage, lists no skill twice, and never lists a skill before something it needs. Its taster only uses skills of the pathway, or skills they build on.
 
 - A history course names a wing that exists, and every `bay` in it is a room of that wing.
+- A journey that is named exists, and a `bay` beside it is a location with a site. A history course names its wing, and only its lessons, labs and assessments name a journey.
 - Every course has at least one lab and one assessment.
 - Every activity in `course.json` has a file, and every file is used exactly once.
 - Every course skill is taught by a lesson or lab and covered by an assessment item. Items may also use the course prerequisites.

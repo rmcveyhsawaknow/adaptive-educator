@@ -593,6 +593,125 @@ describe('pathways', () => {
   })
 })
 
+describe('journeys', () => {
+  const journeyFile = 'journeys/nile.json'
+  const words = { about: 'A red marker.', story: 'People built here.', sources: ['atlas'] }
+  const journey = {
+    id: 'nile',
+    title: 'Along the Nile',
+    summary: 'Two places by a river.',
+    sources: [
+      {
+        id: 'atlas',
+        title: 'Atlas',
+        publisher: 'A library',
+        url: 'https://example.org/atlas',
+        accessed: '2026-12-27',
+        use: 'reference',
+      },
+    ],
+    locations: [
+      {
+        ...words,
+        id: 'giza',
+        name: 'Giza',
+        latitude: 30,
+        longitude: 31.1,
+        site: {
+          land: 'desert',
+          water: 'river',
+          scenery: [{ form: 'palm', x: -14, z: 28 }],
+          points: [{ ...words, id: 'great-pyramid', name: 'Great Pyramid', form: 'pyramid', x: 10, z: 60 }],
+        },
+      },
+      { ...words, id: 'aswan', name: 'Aswan', latitude: 24.1, longitude: 32.9 },
+    ],
+  }
+
+  /** The sample course as a geography course, or with only its lesson on a journey. */
+  function travel(
+    edit: Edit = () => {},
+    place: object = { journey: 'nile', bay: 'giza' },
+    lessonOnly = false,
+  ) {
+    const files = sample()
+    const course = JSON.parse(files.get(courseFile)!)
+    course.environment = lessonOnly ? { kind: 'book' } : { kind: 'geography', ...place }
+    files.set(courseFile, JSON.stringify(course))
+    for (const file of [lessonFile, labFile, assessmentFile]) {
+      const document = JSON.parse(files.get(file)!)
+      delete document.place
+      if (lessonOnly && file === lessonFile) document.place = place
+      files.set(file, JSON.stringify(document))
+    }
+    const document = structuredClone(journey)
+    edit(document)
+    return files.set(journeyFile, JSON.stringify(document))
+  }
+
+  it('loads a journey that a course or a lesson names, and lists it', () => {
+    for (const lessonOnly of [false, true]) {
+      const { library, problems } = validateContent(travel(undefined, undefined, lessonOnly))
+      expect(problems).toEqual([])
+      expect(buildIndex(library, true).journeys).toEqual(['nile'])
+      expect(buildIndex(library, false).journeys).toEqual([])
+    }
+  })
+
+  it('goes out with its pictures', () => {
+    const files = travel((j) => {
+      j.locations[0].site.points[0].image = { src: 'media/pyramid.webp', alt: 'A pyramid' }
+      j.locations[1].image = { src: 'media/dam.webp', alt: 'A dam' }
+    })
+    for (const name of ['pyramid', 'dam', 'other']) files.set(`journeys/media/${name}.webp`, '')
+    const { library, problems } = validateContent(files)
+    expect(problems).toEqual([])
+    const shipped = (drafts: boolean) =>
+      [...files.keys()]
+        .filter(
+          (file) => file.startsWith('journeys/') && isShipped(file, buildIndex(library, drafts), library),
+        )
+        .sort()
+    expect(shipped(true)).toEqual(['journeys/media/dam.webp', 'journeys/media/pyramid.webp', journeyFile])
+    expect(shipped(false)).toEqual([])
+  })
+
+  it.each<[string, Edit, string]>([
+    ['a point with the id of a location', (j) => (j.locations[0].site.points[0].id = 'aswan'), 'same id'],
+    ['an id that the globe uses', (j) => (j.locations[1].id = 'world-map'), 'same id'],
+    ['a location named like a site', (j) => (j.locations[1].id = 'giza-site'), 'same id'],
+    ['a latitude past the pole', (j) => (j.locations[1].latitude = 91), 'latitude'],
+    ['an unknown kind of land', (j) => (j.locations[0].site.land = 'lava'), 'land'],
+    ['a site with nothing to see', (j) => (j.locations[0].site.points = []), 'points'],
+    ['an unknown source', (j) => (j.locations[1].sources = ['book']), 'not listed in the sources'],
+  ])('refuses %s', (_, edit, expected) => {
+    const found = problems(travel(edit))
+    expect(found).toHaveLength(1)
+    expect(found[0]).toContain(expected)
+  })
+
+  it('keeps a history course in its museum, and wants a journey for a location', () => {
+    expect(problems(travel(undefined, { kind: 'history', variant: 'rivers', journey: 'nile' }))).toContain(
+      `${courseFile} environment.journey: A history course happens in its wing. Name the journey in the lessons that leave it`,
+    )
+    expect(problems(travel(undefined, { bay: 'giza' }))).toEqual([
+      `${courseFile} environment.bay: A bay in a geography course is a location, so name its journey too`,
+    ])
+  })
+
+  it('refuses a place that is not on the journey', () => {
+    expect(problems(travel(undefined, { journey: 'amazon' }))).toEqual([
+      `${courseFile} environment.journey: There is no journeys/amazon.json`,
+    ])
+    expect(problems(travel(undefined, { journey: 'nile', bay: 'cairo' }, true))).toEqual([
+      `${lessonFile} place.bay: There is no location "cairo" in journeys/nile.json`,
+    ])
+    expect(problems(travel(undefined, { journey: 'nile', bay: 'aswan' }))).toEqual([
+      `${courseFile} environment.bay: "aswan" in journeys/nile.json has no site, so nobody can go there`,
+    ])
+  })
+})
+
 describe('npm run content:check', () => {
   const run = (folder: string) =>
     spawnSync(process.execPath, ['scripts/content-check.ts', folder], {
