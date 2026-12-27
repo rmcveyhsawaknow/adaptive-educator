@@ -317,7 +317,7 @@ test('no screen scrolls sideways', async ({ page }) => {
   for (const hash of [...Object.keys(ADDRESSES), COURSE, `${COURSE}&lesson=one-part`]) {
     await page.goto('about:blank')
     await page.goto(`${DEV_URL}/${hash}`)
-    await expect(page.locator('.screen h1')).toBeAttached()
+    await expect(page.locator('.screen h1')).toHaveText(/^(?!Opening…).+/)
     const wide = await page.evaluate(() =>
       [document.documentElement, ...document.querySelectorAll('.scene-panel')].some(
         (box) => box.scrollWidth > box.clientWidth,

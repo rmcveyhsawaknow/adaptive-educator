@@ -26,7 +26,9 @@ let cache: FakeCache
 let site: Map<string, Buffer>
 /** Files whose download breaks off. */
 let broken: Set<string>
-let windows: number
+/** The open tabs. A page is opened in `new`. */
+let windows: string[]
+let held: Promise<unknown> | undefined
 /** What the browser's own cache hands out unless it is told to ask the site. */
 let stale: Map<string, string>
 const update = vi.fn(async () => {})
@@ -43,7 +45,7 @@ async function start({ version }: OfflineManifest) {
   const listeners = new Map<string, (event: object) => void>()
   vi.stubGlobal('VERSION', version)
   vi.stubGlobal('registration', { scope: SCOPE, installing: null, waiting: null, update })
-  vi.stubGlobal('clients', { claim: async () => {}, matchAll: async () => Array(windows).fill({}) })
+  vi.stubGlobal('clients', { claim: async () => {}, matchAll: async () => windows.map((id) => ({ id })) })
   vi.stubGlobal('addEventListener', (type: string, listener: () => void) => listeners.set(type, listener))
   vi.resetModules()
   await import('../src/offline/worker')
@@ -61,6 +63,7 @@ async function start({ version }: OfflineManifest) {
       const later: Promise<unknown>[] = []
       listeners.get('fetch')!({
         request,
+        resultingClientId: mode === 'navigate' ? 'new' : '',
         respondWith: (response: Promise<Response>) => (answer = response),
         waitUntil: (job: Promise<unknown>) => later.push(job),
       })
@@ -87,10 +90,23 @@ const offline = () => broken.add('*')
 beforeEach(() => {
   cache = new FakeCache()
   broken = new Set()
-  windows = 1
+  windows = ['new']
+  held = undefined
   stale = new Map()
   update.mockClear()
   vi.spyOn(console, 'warn').mockImplementation(() => {})
+  vi.stubGlobal('navigator', {
+    locks: {
+      // The callback can come second or third, as in browsers.
+      async request(_name: string, ...rest: unknown[]) {
+        const work = rest.pop() as (lock: object | null) => Promise<unknown>
+        if (held && (rest[0] as { ifAvailable?: boolean })?.ifAvailable) return work(null)
+        while (held) await held.catch(() => {})
+        const job = (held = work({}))
+        return job.finally(() => (held = undefined))
+      },
+    },
+  })
   vi.stubGlobal('caches', {
     open: async (name: string) => {
       expect(name).toBe(cacheName(SCOPE))
@@ -189,14 +205,65 @@ it('goes on with an update that broke off', async () => {
   expect([...cache.kept.keys()].filter((key) => /app-1|pending/.test(key))).toEqual([])
 })
 
+it.each(['a newer version', 'the version before it'])(
+  'keeps %s complete when its update starts during the cleanup',
+  async (content) => {
+    await withSavedCourse()
+    // Another tab keeps the files of version 1 on the device.
+    windows = ['old', 'new']
+    const current = publish(second())
+    const worker2 = await start(current)
+    await worker2.install()
+    await worker2.activate()
+    const newer = publish(content === 'a newer version' ? files({ [LESSON]: 'lesson 3' }) : files())
+    const next = await start(newer)
+    const worker = await start(current) // the browser had stopped it in between
+    windows = []
+    let update: Promise<void> | undefined
+    const { keys } = cache
+    cache.keys = async () => {
+      vi.stubGlobal('VERSION', newer.version)
+      update ??= next.install()
+      await new Promise((resolve) => setTimeout(resolve, 20))
+      return keys()
+    }
+    await worker.get('', { mode: 'navigate' }) // cleans up
+    await update
+    offline()
+    expect(await text(next.get('', { mode: 'navigate' }))).toBe('page 1')
+    expect(await text(next.get(LESSON))).toBe(content === 'a newer version' ? 'lesson 3' : 'lesson 1')
+  },
+)
+
+it('does not clean up while an update is being installed', async () => {
+  await withSavedCourse()
+  windows = ['old', 'new']
+  const current = publish(second())
+  const updated = await start(current)
+  await updated.install()
+  await updated.activate()
+  windows = ['new']
+  const kept = cache.kept.size
+  held = new Promise(() => {}) // the update has the lock
+  await updated.get('', { mode: 'navigate' })
+  expect(cache.kept.size).toBe(kept)
+  held = undefined
+  await updated.get('', { mode: 'navigate' })
+  expect(cache.kept.size).toBeLessThan(kept)
+})
+
 it('keeps the scripts of the old version while another tab is open', async () => {
   await withSavedCourse()
-  windows = 2
+  windows = ['old']
   const next = await start(publish(second()))
   await next.install()
+  windows = ['old', 'new']
   await next.activate()
+  // Another tab opens, and is not listed while it loads.
+  windows = ['old']
+  await next.get('', { mode: 'navigate' })
   expect(await text(next.get('assets/app-1.js'))).toBe('app 1')
-  windows = 1
+  windows = ['new']
   await next.get('', { mode: 'navigate' })
   expect((await next.get('assets/app-1.js')).status).toBe(404)
 })

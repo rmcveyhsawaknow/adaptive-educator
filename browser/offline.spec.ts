@@ -199,6 +199,11 @@ test('an update waits for the learner, keeps their progress and brings the saved
       return keys.filter(({ url }) => url.includes('/index.html?')).length
     })
   expect(await versions()).toBe(2)
+  // Also when the app opens again beside it.
+  await page.goto('about:blank')
+  await page.goto(site)
+  await expect(page.getByRole('button', { name: 'Comet' })).toBeVisible()
+  expect(await versions()).toBe(2)
   await other.close()
   await page.goto('about:blank')
   await page.goto(site)
