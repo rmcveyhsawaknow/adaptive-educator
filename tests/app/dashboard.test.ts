@@ -140,6 +140,7 @@ it('checks reading before other subjects', () => {
   const { subjects } = catalogOf({
     subjects: ['art', 'ela', 'math'].map(subject),
     courses: [],
+    pathways: [],
   } as unknown as Parameters<typeof catalogOf>[0])
   expect(subjects.map(({ id }) => id)).toEqual(['ela', 'art', 'math'])
 })
