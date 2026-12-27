@@ -154,6 +154,7 @@ export class World {
   readonly stations: readonly Station[]
   readonly things: readonly Thing[]
   #thingById: Map<string, Thing>
+  readonly #start: string
   #station: string
   #places = new Map<string, Place>()
   #values = new Map<string, number | boolean | string>()
@@ -161,6 +162,7 @@ export class World {
   #notes = new Map<string, string>()
   #focus: string | null = null
   #pointed = 0
+  #tidied = 0
   #guards = new Set<Guard>()
   #effects = new Set<Effect>()
   #readings: readonly Reading[] = []
@@ -171,7 +173,8 @@ export class World {
     if (!stations.length) throw new Error('A world needs at least one station')
     this.stations = stations
     this.things = things
-    this.#station = (stations.find(({ id }) => id === start) ?? stations[0]).id
+    this.#start = (stations.find(({ id }) => id === start) ?? stations[0]).id
+    this.#station = this.#start
     this.#thingById = new Map(things.map((thing) => [thing.id, thing]))
     for (const { id, values = {} } of things)
       for (const [property, value] of Object.entries(values)) this.#values.set(`${id}.${property}`, value)
@@ -221,6 +224,23 @@ export class World {
   /** Goes up when a lesson or a tour points at something, so that the 3D view turns toward it. */
   get pointed(): number {
     return this.#pointed
+  }
+
+  /** Goes up when another activity starts here. What the last one had open, such as a label, closes then. */
+  get tidied(): number {
+    return this.#tidied
+  }
+
+  /**
+   * Gets the room ready for another activity: back to the first station, nothing highlighted, and everything that a
+   * lesson had hidden is there again. What the learner set up or measured stays.
+   */
+  tidy(): void {
+    this.#hidden.clear()
+    if (this.#station !== this.#start) this.perform(`travel:${this.#start}`)
+    this.#focus = null
+    this.#tidied++
+    this.#notify(null)
   }
 
   placeOf(id: string): Place {

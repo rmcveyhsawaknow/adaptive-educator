@@ -185,9 +185,9 @@
         },
         {
           "id": "nail-end-one",
-          "instruction": "Lay side 1 on end 1 and line up the edges. Drive the nails.",
+          "instruction": "Lay side 1 on end 1 and line up the edges. Drive the nails through side 1 into end 1.",
           "action": "use",
-          "target": "side-one",
+          "target": "end-one",
           "with": "hammer-tool",
           "check": {
             "type": "done"
@@ -216,9 +216,9 @@
         },
         {
           "id": "nail-end-two",
-          "instruction": "Lay the other end of side 1 on end 2. Drive the nails.",
+          "instruction": "Lay the other end of side 1 on end 2. Drive the nails into end 2.",
           "action": "use",
-          "target": "side-one",
+          "target": "end-two",
           "with": "hammer-tool",
           "check": {
             "type": "done"
@@ -234,12 +234,24 @@
       "steps": [
         {
           "id": "free-end-two",
-          "instruction": "Take the frame out of the vise and stand it on side 1.",
+          "instruction": "Take the frame out of the vise.",
           "action": "pick-up",
           "target": "end-two",
           "check": {
             "type": "done"
           }
+        },
+        {
+          "id": "hold-frame",
+          "instruction": "Turn the frame so that side 1 is at the bottom. Set it in the vise and close the jaws on it.",
+          "action": "place",
+          "target": "side-one",
+          "to": "bench-vise",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The frame must not move while you hammer. Keep your fingers out from between the jaws as you close them.",
+          "feedback": "The frame is still loose. Let the vise hold it before you hammer."
         },
         {
           "id": "nail-side-two",
@@ -283,7 +295,7 @@
       "id": "no-glasses",
       "name": "Hammering without safety glasses",
       "severity": "danger",
-      "teaching": "A nail can jump out from under the hammer, and chips can fly from the wood. An eye can be hurt for good in a moment. Put the glasses on before you pick up the hammer, and keep them on until the work is done, the chips are swept up and nobody near you is working.",
+      "teaching": "A nail can jump out from under the hammer, and chips can fly from the wood. An eye can be hurt for good in a moment. Put the glasses on before you pick up the hammer. Keep them on until the work is done, the chips are swept up and nobody near you is working.",
       "rule": {
         "type": "require-before",
         "step": "glasses-on",
@@ -313,7 +325,31 @@
         "step": "stand-end-one",
         "before": "nail-end-one"
       },
-      "sources": ["ccohs-hammers", "osu-vise", "sh-hammer"]
+      "sources": ["4h-wood", "ccohs-hammers", "osu-vise", "sh-hammer"]
+    },
+    {
+      "id": "loose-second-end",
+      "name": "Hammering on a board that can move",
+      "severity": "caution",
+      "teaching": "If you hold the board with your hand, the hammer can hit your fingers, or the board can slip. Let the vise hold the work. Hold only the nail, only for the first light taps, and make sure nobody stands within your swing.",
+      "rule": {
+        "type": "require-before",
+        "step": "stand-end-two",
+        "before": "nail-end-two"
+      },
+      "sources": ["4h-wood", "ccohs-hammers", "osu-vise", "sh-hammer"]
+    },
+    {
+      "id": "loose-frame",
+      "name": "Hammering on a board that can move",
+      "severity": "caution",
+      "teaching": "If you hold the board with your hand, the hammer can hit your fingers, or the board can slip. Let the vise hold the work. Hold only the nail, only for the first light taps, and make sure nobody stands within your swing.",
+      "rule": {
+        "type": "require-before",
+        "step": "hold-frame",
+        "before": "nail-side-two"
+      },
+      "sources": ["4h-wood", "ccohs-hammers", "osu-vise", "sh-hammer"]
     }
   ],
   "rubric": {

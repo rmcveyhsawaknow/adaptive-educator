@@ -353,6 +353,31 @@ test('the museum tour leads through every room, and labels open for what the lea
   expect(await here()).toEqual(['room-2', 'sample-boat'])
 })
 
+test('museum labels close for the next activity, and for what a lesson hides', async ({ page }) => {
+  await openFixture(page, 'room.html?room=museum&wing=1')
+  await page.waitForFunction(() => window.room)
+  const words = page.getByRole('region', { name: 'Museum tour' })
+  const heading = words.getByRole('heading').first()
+  const point = (id: string) => page.evaluate((to) => void window.room.world.pointAt(to), id)
+  await words.getByRole('button', { name: 'Start the tour' }).click()
+  const stops = Number((await words.getByText('Stop 1 of').textContent())!.split(' ').at(-1))
+
+  await point('room-2-panel')
+  await expect(words).toContainText('Welcome to room 2.')
+  await page.evaluate(() => window.room.world.setHidden('room-2-panel', true))
+  await expect(heading).toHaveText('Sample wing')
+  await words.getByRole('button', { name: 'Start the tour' }).click()
+  await expect(words).toContainText(`Stop 1 of ${stops - 1}`)
+
+  await page.evaluate(() => window.room.world.tidy())
+  await expect(heading).toHaveText('Sample wing')
+  await point('room-2-panel')
+  await expect(words).toContainText('Welcome to room 2.')
+  await page.evaluate(() => window.room.world.tidy())
+  await expect(heading).toHaveText('Sample wing')
+  expect(await page.evaluate(() => window.room.world.station)).toBe('room-1')
+})
+
 test('an experiment in the science lab is written into the notebook', async ({ page }) => {
   await openFixture(page, 'room.html?room=science-lab&bay=demonstration-table')
   await page.waitForFunction(() => window.room)
