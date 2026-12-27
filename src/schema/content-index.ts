@@ -1,4 +1,4 @@
-import type { Course, Subject } from './content.ts'
+import type { Course, Pathway, Subject } from './content.ts'
 
 /** What the app knows about every course before it opens one. */
 export interface CourseCard extends Pick<
@@ -8,6 +8,15 @@ export interface CourseCard extends Pick<
   activities: { type: 'lesson' | 'lab' | 'assessment'; id: string; title: string; minutes: number }[]
 }
 
+/** What the app knows about every pathway before it opens one. */
+export interface PathwayCard extends Pick<
+  Pathway,
+  'id' | 'title' | 'summary' | 'family' | 'aptitudes' | 'interests'
+> {
+  /** Skills of all stages, in learning order. */
+  skills: string[]
+}
+
 export interface ContentIndex {
   subjects: Subject[]
   /** Subjects that have a file of skills. */
@@ -15,4 +24,6 @@ export interface ContentIndex {
   /** Museum wings that the courses use. */
   wings: string[]
   courses: CourseCard[]
+  /** Everything needed to rank pathways without opening their files. */
+  pathways: PathwayCard[]
 }
