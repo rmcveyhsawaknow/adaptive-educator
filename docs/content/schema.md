@@ -124,7 +124,7 @@ An option can carry `feedback`, shown when the learner picks it. A `numeric` ite
 "mistakes": [{ "answer": "2/8", "feedback": "You added the bottom numbers too. The size of the parts stays the same." }]
 ```
 
-The feedback is shown for any way to write that number, so also for 1/4 and 0.25. An entry that would count as right, or two entries with the same number, are refused.
+The feedback is shown for any way to write that number, so also for 1/4 and 0.25. It has to be that number exactly, also when the item has a `tolerance`. An entry that would count as right, or two entries with the same number, are refused.
 
 An **item bank** in `banks/` has an `id`, `title`, `subject`, `gradeBand`, `items` and optional `sources`.
 

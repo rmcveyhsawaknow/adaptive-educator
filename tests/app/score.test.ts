@@ -177,6 +177,13 @@ describe('feedback on a typed answer', () => {
   })
 })
 
+it('never calls an answer that counts as right a mistake', () => {
+  const mistakes = [{ answer: 8_000_000_005, feedback: 'Too many.' }]
+  const item = { ...numeric, answer: 8_000_000_000, mistakes }
+  const response = { type: 'numeric', text: '8,000,000,005' } as const
+  expect([scoreItem(item, response), feedbackFor(item, response)]).toEqual([1, undefined])
+})
+
 describe('shuffling', () => {
   it('repeats for the same seed and differs between items', () => {
     const list = Array.from({ length: 8 }, (_, i) => i)

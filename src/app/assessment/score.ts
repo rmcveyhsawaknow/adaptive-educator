@@ -48,7 +48,7 @@ export function feedbackFor(item: Item, response: Response | undefined): string 
     return item.options.find(({ id }) => id === response.picked)?.feedback
   if (item.type !== 'numeric' || response?.type !== 'numeric') return undefined
   const value = parseNumber(response.text)
-  return value === undefined
+  return value === undefined || isNear(value, item.answer, item.tolerance)
     ? undefined
     : item.mistakes?.find(({ answer }) => isNear(value, answer))?.feedback
 }
