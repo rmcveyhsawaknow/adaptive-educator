@@ -19,7 +19,7 @@ These files are in the browser's cache storage. Learner data is somewhere else, 
 1. A new release changes `sw.js`. The browser sees that when the app opens, and downloads the changed files beside the old ones.
 2. The learner keeps using the old version until they press Update now, or close every tab. If they open a lesson that is not on the device and has changed on the site, the app asks them to update instead of mixing two versions.
 3. Saved courses were downloaded again in step 1 where they had changed. If the connection dropped then, the update does not start, the old version stays complete, and the next try goes on from there. If the device is full, the update goes on, and the learner sees which course has missing files.
-4. Files of the old version are removed when no other tab is open.
+4. Files of the old version are removed when no other tab is open. Reloading the last tab does not remove them yet, opening the app again does.
 
 A file is kept only if its hash is the one in the list. When a visit falls in the middle of a release, the update does not start, and the browser tries again later.
 

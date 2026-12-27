@@ -1,0 +1,487 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "builders-check",
+  "minutes": 20,
+  "title": "Builder’s check",
+  "summary": "Twelve questions and one joint that you mark and nail at the bench.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "woodworking-bench"
+  },
+  "items": [
+    {
+      "id": "two-parts",
+      "type": "numeric",
+      "skills": ["practical.measuring.add-measurements"],
+      "prompt": "Two blocks lie end to end. One is $2\\frac{1}{2}$ inches long and the other is $1\\frac{1}{4}$ inches. How long are they together?",
+      "answer": "15/4",
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Change the half to fourths.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$2 + 1 = 3$ and $\\frac{2}{4}$ + $\\frac{1}{4}$ = $\\frac{3}{4}$. Together they are $3\\frac{3}{4}$ inches.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "cut-off",
+      "type": "numeric",
+      "skills": ["practical.measuring.add-measurements"],
+      "prompt": "A board is 12 inches long. You need a piece of $7\\frac{5}{8}$ inches. How much is left over? Leave out the width of the cut.",
+      "answer": "35/8",
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Trade one whole inch for eighths first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Trade 1 inch for 8 eighths: $12 = 11\\frac{8}{8}$. Then $11\\frac{8}{8}$ − $7\\frac{5}{8}$ = $4\\frac{3}{8}$ inches.",
+      "difficulty": 0
+    },
+    {
+      "id": "end-board",
+      "type": "numeric",
+      "skills": ["practical.measuring.add-measurements"],
+      "prompt": "A tray is 10 inches wide on the outside. The end boards fit between two sides that are each $\\frac{3}{4}$ inch thick. How long is each end board?",
+      "answer": "17/2",
+      "unit": "in",
+      "hints": [
+        {
+          "text": "How much of the 10 inches do the two sides take up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The two sides take up $\\frac{3}{4}$ + $\\frac{3}{4}$ = $1\\frac{1}{2}$ inches. $10 - 1\\frac{1}{2} = 8\\frac{1}{2}$ inches.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "mark-the-spot",
+      "type": "choice",
+      "skills": ["practical.tools.layout-mark"],
+      "prompt": "Why do many builders mark a length with a small V and not with one thick line?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A V is faster to draw.",
+          "feedback": "It is not faster. Think about how exact each mark is."
+        },
+        {
+          "id": "b",
+          "text": "The point of the V shows one exact spot."
+        },
+        {
+          "id": "c",
+          "text": "A V can be rubbed out more easily.",
+          "feedback": "Any pencil mark can be rubbed out. Think about how exact each mark is."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How wide is a thick line?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A thick line has a left side and a right side. The point of a V shows one spot.",
+      "difficulty": 0
+    },
+    {
+      "id": "mark-a-line",
+      "type": "order",
+      "skills": ["practical.tools.layout-mark"],
+      "prompt": "Put the steps for a square cut line in order, from first to last.",
+      "entries": [
+        {
+          "id": "hook-tape",
+          "text": "Hook the tape on the end of the board"
+        },
+        {
+          "id": "mark-length",
+          "text": "Mark the length with a V"
+        },
+        {
+          "id": "set-square",
+          "text": "Press the square against the edge, at the point of the V"
+        },
+        {
+          "id": "draw-line",
+          "text": "Draw a thin line along the blade of the square"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What do you need to know before you can set the square?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The tape finds the length, and the V marks it. The V shows where the square goes, and the square guides the line.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "three-equal-marks",
+      "type": "choice",
+      "skills": ["practical.tools.layout-mark"],
+      "prompt": "You need marks at 3, 6 and 9 inches on one board. What gives the most exact marks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hook the tape once and make all three marks"
+        },
+        {
+          "id": "b",
+          "text": "Measure 3 inches three times, each from the last mark",
+          "feedback": "Each time you may be off by a little, and the small errors add up."
+        },
+        {
+          "id": "c",
+          "text": "Mark 9 inches and guess the middle ones",
+          "feedback": "A guess is less exact than the tape."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens to a small error in each way?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If each mark is measured from the same end, a small error in one does not move the next.",
+      "difficulty": 1
+    },
+    {
+      "id": "equal-diagonals",
+      "type": "choice",
+      "skills": ["practical.measuring.square-level"],
+      "prompt": "You build a frame with two pairs of equal sides. You measure from corner to corner both ways: $14\\frac{1}{2}$ inches and $14\\frac{1}{2}$ inches. What do you know?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The corners are square."
+        },
+        {
+          "id": "b",
+          "text": "The frame is too large.",
+          "feedback": "The plan tells you the size. Equal diagonals tell you about the corners."
+        },
+        {
+          "id": "c",
+          "text": "All four sides are the same length.",
+          "feedback": "A long rectangle has equal diagonals too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens to the diagonals when you push a frame to one side?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "When opposite sides are equal and both diagonals are the same, every corner is 90 degrees.",
+      "difficulty": 0
+    },
+    {
+      "id": "light-under-square",
+      "type": "choice",
+      "skills": ["practical.measuring.square-level"],
+      "prompt": "You hold a square in a corner. One arm lies flat. Light shows under the outer end of the other arm. What does that tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The boards are too thick.",
+          "feedback": "Thickness does not open a gap under the square."
+        },
+        {
+          "id": "b",
+          "text": "The corner is exactly 90 degrees.",
+          "feedback": "Then both arms would lie flat, with no light."
+        },
+        {
+          "id": "c",
+          "text": "The corner is not 90 degrees."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What angle does the square have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A square is 90 degrees. If one arm lies flat and the other does not, the corner has a different angle.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "fix-the-frame",
+      "type": "choice",
+      "skills": ["practical.measuring.square-level"],
+      "prompt": "One diagonal of a box is 12 inches. The other is $11\\frac{3}{4}$ inches. The glue is still wet. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Push in on the short diagonal",
+          "feedback": "That makes the short one even shorter."
+        },
+        {
+          "id": "b",
+          "text": "Push the corners of the long diagonal toward each other"
+        },
+        {
+          "id": "c",
+          "text": "Cut the longer sides shorter",
+          "feedback": "The boards are the right length. Only the corners are off."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which diagonal must get shorter?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Pushing on the long diagonal makes it shorter and the other one longer. Stop when both are the same.",
+      "difficulty": 1
+    },
+    {
+      "id": "nail-length",
+      "type": "choice",
+      "skills": ["practical.tools.fasteners"],
+      "prompt": "You nail a $\\frac{3}{4}$ inch board onto the edge of another board. Which nail holds best without coming out at a side?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A nail $\\frac{3}{4}$ inch long",
+          "feedback": "It ends where the second board begins, so it holds nothing."
+        },
+        {
+          "id": "b",
+          "text": "A nail $\\frac{1}{2}$ inch long",
+          "feedback": "It does not even pass through the first board."
+        },
+        {
+          "id": "c",
+          "text": "A nail $1\\frac{1}{2}$ inches long"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How much of the nail is left after the first board?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The nail has to pass through the first board and go well into the second. $1\\frac{1}{2}$ − $\\frac{3}{4}$ leaves $\\frac{3}{4}$ inch in the second board.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "stop-the-split",
+      "type": "choice",
+      "skills": ["practical.tools.fasteners"],
+      "prompt": "Nails near the end of a board often split it. What helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Drill a small hole for each nail first"
+        },
+        {
+          "id": "b",
+          "text": "Hit the nail harder",
+          "feedback": "More force pushes the wood apart faster."
+        },
+        {
+          "id": "c",
+          "text": "Put the nail even closer to the end",
+          "feedback": "There is less wood there to hold together, so it splits more easily."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does a nail do to the wood around it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A nail pushes the wood fibers apart. A hole a little thinner than the nail gives it room.",
+      "difficulty": 0.95,
+      "sources": ["wood-handbook"]
+    },
+    {
+      "id": "longest-nail",
+      "type": "numeric",
+      "skills": ["practical.tools.fasteners"],
+      "prompt": "You nail a $\\frac{3}{4}$ inch board flat onto a $\\frac{7}{8}$ inch board. The point must stay at least $\\frac{1}{8}$ inch below the far side. What is the longest nail you can use, in inches?",
+      "answer": "3/2",
+      "unit": "in",
+      "hints": [
+        {
+          "text": "How thick are the two boards together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Together the boards are $\\frac{6}{8}$ + $\\frac{7}{8}$ = $\\frac{13}{8}$ inches thick. Take away $\\frac{1}{8}$: $\\frac{12}{8}$ = $1\\frac{1}{2}$ inches.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "nail-a-joint",
+      "type": "task",
+      "skills": [
+        "practical.tools.layout-mark",
+        "practical.tools.fasteners",
+        "practical.safety.protective-gear"
+      ],
+      "prompt": "Mark and nail one joint, from start to finish, with no hints.",
+      "explanation": "Glasses first, then a look at the hammer. The mark goes $\\frac{3}{8}$ inch from the end, because the nails must hit the middle of a $\\frac{3}{4}$ inch board. The vise holds the end board, not your hand.",
+      "difficulty": 0.95,
+      "points": 3,
+      "goal": "A side board is marked and nailed to an end board that the vise holds, with no unsafe step.",
+      "materials": [
+        {
+          "id": "tape",
+          "name": "Tape measure",
+          "equipment": "tape-measure"
+        },
+        {
+          "id": "pencil",
+          "name": "Carpenter’s pencil",
+          "equipment": "pencil"
+        },
+        {
+          "id": "test-side",
+          "name": "Side board",
+          "equipment": "pine-board"
+        },
+        {
+          "id": "test-end",
+          "name": "End board",
+          "equipment": "pine-board"
+        },
+        {
+          "id": "hammer-tool",
+          "name": "Hammer",
+          "equipment": "hammer"
+        },
+        {
+          "id": "bench-vise",
+          "name": "Vise",
+          "equipment": "vise"
+        },
+        {
+          "id": "glasses",
+          "name": "Safety glasses",
+          "equipment": "safety-glasses"
+        }
+      ],
+      "stages": [
+        {
+          "id": "ready",
+          "title": "Get ready",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "glasses-on",
+              "instruction": "Put on what you need to protect your eyes.",
+              "action": "wear",
+              "target": "glasses",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "check-hammer",
+              "instruction": "Check the hammer.",
+              "action": "inspect",
+              "target": "hammer-tool",
+              "check": {
+                "type": "done"
+              }
+            }
+          ]
+        },
+        {
+          "id": "work",
+          "title": "Make the joint",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "mark-line",
+              "instruction": "Mark the nail line at the left end of the side. The end board is $\\frac{3}{4}$ inch thick.",
+              "action": "mark",
+              "target": "test-side",
+              "with": "pencil",
+              "check": {
+                "type": "range",
+                "property": "mark-at",
+                "min": 0.32,
+                "max": 0.43,
+                "unit": "in"
+              }
+            },
+            {
+              "id": "hold-work",
+              "instruction": "Make sure the end board cannot move.",
+              "action": "place",
+              "target": "test-end",
+              "to": "bench-vise",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "drive-nails",
+              "instruction": "Lay the side on the end board and drive the nails. The holes are already drilled.",
+              "action": "use",
+              "target": "test-side",
+              "with": "hammer-tool",
+              "check": {
+                "type": "done"
+              }
+            }
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "id": "no-glasses",
+          "name": "Hammering without safety glasses",
+          "severity": "danger",
+          "teaching": "A nail can jump out from under the hammer, and chips can fly from the wood. An eye can be hurt for good in a moment. Put the glasses on before you pick up the hammer, and keep them on until the work is done, the chips are swept up and nobody near you is working.",
+          "rule": {
+            "type": "require-before",
+            "step": "glasses-on",
+            "before": "drive-nails"
+          },
+          "sources": ["osha-3080"]
+        },
+        {
+          "id": "bad-hammer",
+          "name": "Using a hammer you did not check",
+          "severity": "danger",
+          "teaching": "If the handle is loose or cracked, the head can fly off and hit someone. Look at the handle and the head each time, before the first swing. Give a damaged one to your teacher.",
+          "rule": {
+            "type": "require-before",
+            "step": "check-hammer",
+            "before": "drive-nails"
+          },
+          "sources": ["osha-3080"]
+        },
+        {
+          "id": "loose-work",
+          "name": "Hammering on a board that can move",
+          "severity": "caution",
+          "teaching": "If you hold the board with your hand, the hammer can hit your fingers, or the board can slip. Let the vise hold the work. Hold only the nail, only for the first light taps, and make sure nobody stands within your swing.",
+          "rule": {
+            "type": "require-before",
+            "step": "hold-work",
+            "before": "drive-nails"
+          },
+          "sources": ["ccohs-hammers", "osu-vise", "sh-hammer"]
+        }
+      ]
+    }
+  ]
+}

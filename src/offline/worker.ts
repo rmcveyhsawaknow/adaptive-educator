@@ -23,6 +23,8 @@ interface ExtendableEvent extends Event {
 }
 interface FetchEvent extends ExtendableEvent {
   request: Request
+  /** The window that this request opens a page in. */
+  resultingClientId?: string
   respondWith(response: Promise<Response>): void
 }
 interface WorkerScope {
@@ -34,7 +36,7 @@ interface WorkerScope {
   }
   clients: {
     claim(): Promise<void>
-    matchAll(options: { type: 'window'; includeUncontrolled: boolean }): Promise<readonly unknown[]>
+    matchAll(options: { type: 'window'; includeUncontrolled: boolean }): Promise<readonly { id: string }[]>
   }
   skipWaiting(): Promise<void>
   addEventListener(type: 'install' | 'activate', listener: (event: ExtendableEvent) => void): void
@@ -73,6 +75,9 @@ async function keepApp(isNew = false) {
   return { cache, manifest }
 }
 
+/** Held while files are added for a new version and while old ones are removed, so neither meets the other. */
+const lock = cacheName(scope)
+
 async function install() {
   const { cache, manifest } = await keepApp(true)
   // Anything else that was on the device is fetched again where it changed, so it still works offline. If the
@@ -95,8 +100,8 @@ async function install() {
 }
 
 let cleaned = false
-/** Removes the files of older versions once no other tab can still ask for them. */
-async function clean() {
+/** Removes the files of older versions once no other tab can still ask for them. `own` is the window opening now. */
+async function clean(own?: string) {
   const [cache, manifest, windows] = await Promise.all([
     openCache(),
     readManifest(),
@@ -105,7 +110,8 @@ async function clean() {
   if (
     cleaned ||
     !manifest ||
-    windows.length > 1 ||
+    // The window that opens now may be listed already, or not yet.
+    (own ? windows.some(({ id }) => id !== own) : windows.length > 1) ||
     worker.registration.installing ||
     worker.registration.waiting
   )
@@ -123,9 +129,15 @@ async function clean() {
   for (const request of await cache.keys()) if (!wanted.has(request.url)) await cache.delete(request)
 }
 
+/** Cleans up, unless a new version is being installed. The next visit tries again. */
+const tidy = (own?: string) =>
+  navigator.locks.request(lock, { ifAvailable: true }, async (held) => {
+    if (held) await clean(own)
+  })
+
 async function activate() {
   await worker.clients.claim()
-  await clean()
+  await tidy()
 }
 
 let repairing: Promise<unknown> | undefined
@@ -171,7 +183,7 @@ async function answer(event: FetchEvent, file: string): Promise<Response> {
   const key = fileKey(scope, manifest, file)
   const range = request.headers.get('range')
   const kept = await cache.match(key)
-  if (request.mode === 'navigate') event.waitUntil(kept ? clean() : repair())
+  if (request.mode === 'navigate') event.waitUntil(kept ? tidy(event.resultingClientId) : repair())
   if (kept) return range ? piece(kept, range) : kept
   let response = await fetch(request)
   if (response.status !== 200) return response
@@ -194,7 +206,7 @@ async function answer(event: FetchEvent, file: string): Promise<Response> {
   return response
 }
 
-worker.addEventListener('install', (event) => event.waitUntil(install()))
+worker.addEventListener('install', (event) => event.waitUntil(navigator.locks.request(lock, install)))
 worker.addEventListener('activate', (event) => event.waitUntil(activate()))
 worker.addEventListener('message', ({ data }) => {
   if (data === 'update') void worker.skipWaiting()
