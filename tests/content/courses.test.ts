@@ -484,4 +484,15 @@ describe('unsafe moves in the trades labs', () => {
     attempt(step)
     expect(session.alarm?.name).toBe('Measure live parts without safety glasses')
   })
+
+  it('does not take 0 volts as proof while the breaker is off', async () => {
+    const { session, upTo, attempt, act } = await startLab('wire-a-light', 'switch-a-light')
+    upTo('holder-dead')
+    act('panel', 'switch-off')
+    attempt('holder-dead')
+    expect(session.isDone('holder-dead')).toBe(false)
+    act('panel', 'switch-on')
+    attempt('holder-dead')
+    expect(session.isDone('holder-dead')).toBe(true)
+  })
 })
