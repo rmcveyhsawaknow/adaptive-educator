@@ -62,6 +62,12 @@ export async function startApp(root: HTMLElement): Promise<void> {
   let guestFlatView = false
   /** Keeps what a learner chose in or beside the scene. */
   const saveChoice = (id: string, choice: (now: Preferences) => Partial<Preferences>) => {
+    // At once, because another screen can open before the choice is saved.
+    const { learner } = context
+    if (learner?.profile.id === id) {
+      const { preferences } = learner
+      context.learner = { ...learner, preferences: { ...preferences, ...choice(preferences) } }
+    }
     // One after the other, and from what is stored now, so quick changes or a second tab lose nothing.
     saving = saving
       .then(async () => {

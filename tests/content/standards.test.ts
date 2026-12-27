@@ -27,7 +27,7 @@ const shapes: Record<string, RegExp> = {
 }
 
 /** Codes in each list as read from the source pages. Change a total only after reading the page again. */
-const totals: Record<string, number> = { 'ccss-math': 509, 'ccss-ela': 457, ngss: 208, c3: 48 }
+const totals: Record<string, number> = { 'ccss-math': 509, 'ccss-ela': 702, ngss: 208, c3: 247 }
 
 describe('standards sources', () => {
   it('has unique ids and a known reuse rule', () => {
@@ -70,7 +70,9 @@ describe.each(lists)('code list %s', (file) => {
 
   it('leaves out placeholder codes that have no standard behind them', () => {
     const codes = list.sets.flatMap((s) => s.codes)
-    expect(codes.filter((code) => /^RL\..+\.8$|^W\.[K12]\.(4|9|10)$|^W\.3\.9$/.test(code))).toEqual([])
+    expect(
+      codes.filter((code) => /^RL\..+\.8$|^W\.[K12]\.(4|9|10)$|^W\.3\.9$|^L\.[K1]\.3$/.test(code)),
+    ).toEqual([])
   })
 
   it('does not list a set as both checked and pending', () => {
