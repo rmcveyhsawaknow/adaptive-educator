@@ -35,6 +35,8 @@ npm run dev
 ```sh
 npm run check
 npm test
+npx playwright install chromium   # once
+npm run e2e
 npm run build
 npm run preview
 ```
