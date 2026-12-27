@@ -28,6 +28,8 @@ const KINDS: Record<string, 'font' | 'image' | 'audio'> = {
 }
 
 const isThree = (file: string) => /^three-/.test(basename(file))
+/** KaTeX, which draws formulas. */
+const isMath = (file: string) => /^katex-.*\.js$/.test(basename(file))
 
 /** What GitHub Pages sends for a text file, which it compresses with gzip. */
 const compressed = (build: Build, file: string) => gzipSync(build.get(file)!).length / 1024
@@ -60,6 +62,7 @@ export function measureBuild(build: Build, limits: Budgets): { lines: Line[]; pr
 
   const first = closure(build, 'index.html')
   for (const file of first) if (isThree(file)) problems.push(`three.js is part of the first load (${file})`)
+  for (const file of first) if (isMath(file)) problems.push(`KaTeX is part of the first load (${file})`)
   add('first load', sum(first), limits.firstLoad)
 
   for (const [file, bytes] of build) {
@@ -69,6 +72,7 @@ export function measureBuild(build: Build, limits: Budgets): { lines: Line[]; pr
       add(file, sum(closure(build, file)), limits.firstLoad)
     else if (['.js', '.css'].includes(extname(file)) && !first.has(file)) {
       if (isThree(file)) add(file, compressed(build, file), limits.three)
+      else if (isMath(file)) add(file, compressed(build, file), limits.math)
       // A part is what opening one route or room downloads, on top of what is already there.
       else
         add(file, sum([...closure(build, file)].filter((f) => !first.has(f) && !isThree(f))), limits.part)

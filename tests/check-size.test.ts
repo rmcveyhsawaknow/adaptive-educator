@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import { loadedWith, measureBuild, type Build } from '../scripts/check-size'
 
-const LIMITS = { firstLoad: 10, part: 5, three: 20, font: 4, image: 4, audio: 4 }
+const LIMITS = { firstLoad: 10, part: 5, three: 20, math: 8, font: 4, image: 4, audio: 4 }
 /** Random text that is about this large after compression. */
 const filler = (kilobytes: number) => `/*${randomBytes(kilobytes * 1024).toString('base64')}*/`
 const build = (files: Record<string, string>): Build =>
@@ -66,5 +66,13 @@ describe('measureBuild', () => {
       LIMITS,
     )
     expect(problems[0]).toContain('three.js is part of the first load')
+  })
+
+  it('gives KaTeX its own limit, and refuses it in the first load', () => {
+    const files = (size: number, how: string) =>
+      build({ 'index.html': page, 'assets/index-a.js': how, 'assets/katex-b.js': filler(size) })
+    expect(measureBuild(files(6, 'import("./katex-b.js")'), LIMITS).problems).toEqual([])
+    expect(measureBuild(files(12, 'import("./katex-b.js")'), LIMITS).problems).toHaveLength(1)
+    expect(measureBuild(files(1, 'import"./katex-b.js"'), LIMITS).problems[0]).toContain('KaTeX is part of')
   })
 })
