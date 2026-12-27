@@ -1,0 +1,228 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "which-is-more",
+  "title": "Which is more?",
+  "summary": "Compare two fractions with one half, or give them parts of the same size.",
+  "skills": ["math.fractions.compare"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two bottles",
+      "body": "Two bottles are the same size. One is $\\frac{2}{3}$ full. The other is $\\frac{3}{4}$ full. Which one has more water? It is hard to see, because the parts are different sizes."
+    },
+    {
+      "id": "half-line",
+      "type": "image",
+      "title": "Use one half",
+      "image": {
+        "src": "media/near-one-half.svg",
+        "alt": "A strip with 3 of 8 parts shaded ends before the dashed middle line. A strip with 4 of 6 parts shaded ends after it."
+      },
+      "body": "Look at the middle first. $\\frac{3}{8}$ is less than one half. $\\frac{4}{6}$ is more than one half. So $\\frac{4}{6}$ is greater."
+    },
+    {
+      "id": "thirds-fourths",
+      "type": "image",
+      "title": "When one half does not help",
+      "image": {
+        "src": "media/two-thirds-three-fourths.svg",
+        "alt": "Two strips of the same length. One has 2 of 3 parts shaded. The other has 3 of 4 parts shaded, and the shading ends a little further right."
+      },
+      "body": "Both of these are more than one half. Now we need parts of the same size."
+    },
+    {
+      "id": "twelfths",
+      "type": "image",
+      "title": "Make the parts match",
+      "image": {
+        "src": "media/two-thirds-three-fourths-twelfths.svg",
+        "alt": "Two strips cut into 12 equal parts. One has 8 parts shaded. The other has 9 parts shaded."
+      },
+      "body": "Twelfths fit both. 8 twelfths is less than 9 twelfths, so $\\frac{2}{3}$ is less than $\\frac{3}{4}$. A bottom number that works for both is a **common denominator**.",
+      "sources": ["openstax-4-5"]
+    },
+    {
+      "id": "sign",
+      "type": "math",
+      "tex": "\\frac{2}{3} < \\frac{3}{4}",
+      "spoken": "two thirds is less than three fourths",
+      "body": "The small end of the sign points to the smaller number."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Which is greater, $\\frac{3}{5}$ or $\\frac{7}{10}$?",
+      "work": [
+        "10 is 2 times 5, so tenths fit both.",
+        "$\\frac{3}{5}$ = $\\frac{6}{10}$",
+        "6 tenths is less than 7 tenths."
+      ],
+      "answer": "$\\frac{7}{10}$ is greater."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "compare-fifths-tenths",
+        "type": "choice",
+        "skills": ["math.fractions.compare"],
+        "prompt": "Which is greater, $\\frac{4}{5}$ or $\\frac{7}{10}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{4}{5}$"
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{7}{10}$",
+            "feedback": "7 is more than 4, but tenths are smaller parts. Change $\\frac{4}{5}$ to tenths."
+          },
+          {
+            "id": "c",
+            "text": "They are equal",
+            "feedback": "Change $\\frac{4}{5}$ to tenths. Then count both."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Change fifths to tenths.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{4}{5}$ = $\\frac{8}{10}$, and 8 tenths is more than 7 tenths.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "compare-same-top",
+          "type": "choice",
+          "skills": ["math.fractions.compare"],
+          "prompt": "Which is greater, $\\frac{3}{4}$ or $\\frac{3}{8}$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{3}{8}$",
+              "feedback": "8 is a bigger number, but it means more cuts, so each part is smaller."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{3}{4}$"
+            },
+            {
+              "id": "c",
+              "text": "They are equal",
+              "feedback": "Both have 3 parts, but the parts are different sizes."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which parts are bigger, fourths or eighths?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both have 3 parts. Fourths are bigger than eighths, so 3 fourths is more.",
+          "difficulty": -1.4
+        },
+        {
+          "id": "compare-close",
+          "type": "choice",
+          "skills": ["math.fractions.compare"],
+          "prompt": "Which is greater, $\\frac{5}{8}$ or $\\frac{7}{12}$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{7}{12}$",
+              "feedback": "7 is more than 5, but twelfths are smaller parts. Try 24 as the bottom number."
+            },
+            {
+              "id": "b",
+              "text": "They are equal",
+              "feedback": "They are close, but not equal. Try 24 as the bottom number."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{5}{8}$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "24 is a multiple of both 8 and 12.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\frac{5}{8}$ = $\\frac{15}{24}$ and $\\frac{7}{12}$ = $\\frac{14}{24}$. 15 parts is more than 14.",
+          "difficulty": 0.2
+        },
+        {
+          "id": "compare-on-line",
+          "type": "choice",
+          "skills": ["math.fractions.number-line"],
+          "prompt": "A line from 0 to 1 is cut into 6 equal steps. Which fraction is nearest to 1?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{1}{6}$",
+              "feedback": "That is one step from 0. It is far from 1."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{4}{6}$",
+              "feedback": "That is 4 steps from 0. One of the others goes further."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{5}{6}$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many steps is each one from 0?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\frac{5}{6}$ is 5 steps from 0 and only 1 step from 1.",
+          "difficulty": -1.8
+        }
+      ]
+    },
+    {
+      "id": "look-back",
+      "type": "check",
+      "item": {
+        "id": "back-to-same-amount",
+        "type": "numeric",
+        "skills": ["math.fractions.make-equivalent"],
+        "prompt": "From the last lesson. Fill in the top number. $\\frac{2}{5}$ = $\\frac{?}{20}$",
+        "answer": 8,
+        "hints": [
+          {
+            "text": "What was 5 multiplied by to make 20?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "20 is 4 times 5, so multiply the top by 4: $2 \\times 4 = 8$.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Half of a small pizza and half of a large pizza are both $\\frac{1}{2}$. Are they the same amount of food? When is it fair to compare two fractions?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab you will cover two strips with twelfths. Then you will measure which one is longer, and by how much."
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "count-the-parts",
+  "title": "Add and take away equal parts",
+  "summary": "When the parts are the same size, count them.",
+  "skills": ["math.fractions.add-like"],
+  "modalities": ["read", "watch", "interact", "listen"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Water for the soup",
+      "body": "A soup needs $\\frac{3}{8}$ of a jug of water. Later it needs $\\frac{2}{8}$ of a jug more. How much of the jug is that in all?"
+    },
+    {
+      "id": "five",
+      "type": "image",
+      "title": "Count the eighths",
+      "image": {
+        "src": "media/five-eighths.svg",
+        "alt": "A strip with 8 equal parts. 3 are orange, 2 are blue with stripes and 3 are empty."
+      },
+      "body": "The 3 orange eighths and the 2 striped eighths are 5 eighths. All the parts are the same size, so we can count them."
+    },
+    {
+      "id": "sum",
+      "type": "math",
+      "tex": "\\frac{3}{8} + \\frac{2}{8} = \\frac{5}{8}",
+      "spoken": "three eighths plus two eighths equals five eighths",
+      "body": "The size of the parts did not change, so the bottom number stays 8."
+    },
+    {
+      "id": "say-it",
+      "type": "narrated",
+      "title": "Say it out loud",
+      "transcript": "Say it with words, and it sounds like counting. Three apples plus two apples is five apples. Three eighths plus two eighths is five eighths."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A ribbon is $\\frac{9}{10}$ of a meter long. You cut off $\\frac{4}{10}$ of a meter. How long is the rest?",
+      "work": ["Both are tenths, so the parts match.", "$9 - 4 = 5$ tenths are left."],
+      "answer": "The rest is $\\frac{5}{10}$ of a meter. That is the same as $\\frac{1}{2}$ of a meter."
+    },
+    {
+      "id": "try-it",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "try-twelfths",
+        "type": "numeric",
+        "skills": ["math.fractions.add-like"],
+        "prompt": "What is $\\frac{11}{12}$ − $\\frac{6}{12}$?",
+        "answer": "5/12",
+        "hints": [
+          {
+            "text": "Count the twelfths that are left.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both are twelfths. 11 twelfths take away 6 twelfths is 5 twelfths.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "try-fifths",
+          "type": "numeric",
+          "skills": ["math.fractions.add-like"],
+          "prompt": "What is $\\frac{1}{5}$ + $\\frac{2}{5}$?",
+          "answer": "3/5",
+          "hints": [
+            {
+              "text": "The parts are the same size. Count them.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 fifth and 2 fifths make 3 fifths.",
+          "difficulty": -1.4
+        },
+        {
+          "id": "try-missing",
+          "type": "choice",
+          "skills": ["math.fractions.add-like"],
+          "prompt": "What is missing? $\\frac{2}{9}$ + ? = $\\frac{8}{9}$",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{10}{9}$",
+              "feedback": "You added. The missing part makes 2 ninths grow to 8 ninths."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{4}{9}$",
+              "feedback": "8 is 4 times 2. Here the question is what to add to 2 ninths."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{6}{9}$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many more ninths do you need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From 2 ninths to 8 ninths is 6 ninths more.",
+          "difficulty": 0.2
+        },
+        {
+          "id": "try-one-step",
+          "type": "choice",
+          "skills": ["math.fractions.number-line"],
+          "prompt": "You start at $\\frac{2}{6}$ on a number line and move $\\frac{1}{6}$ to the right. Where are you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{3}{6}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{1}{6}$",
+              "feedback": "That is one step to the left."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{3}{12}$",
+              "feedback": "You added the bottom numbers too. The steps are still sixths."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Count the steps from 0.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each step is one sixth. 2 steps and 1 more is 3 steps, $\\frac{3}{6}$.",
+          "difficulty": -1.8
+        }
+      ]
+    },
+    {
+      "id": "what-went-wrong",
+      "type": "check",
+      "item": {
+        "id": "added-both",
+        "type": "choice",
+        "skills": ["math.fractions.add-like"],
+        "prompt": "Sam says $\\frac{1}{4}$ + $\\frac{2}{4}$ = $\\frac{3}{8}$. What went wrong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sam added the bottom numbers."
+          },
+          {
+            "id": "b",
+            "text": "Sam should have made the bottom numbers 8 first.",
+            "feedback": "They already match. The parts are all fourths."
+          },
+          {
+            "id": "c",
+            "text": "Sam should have multiplied the top numbers.",
+            "feedback": "Adding counts the parts together: 1 and 2 make 3."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What size are the parts?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The parts are fourths, before and after. 1 fourth and 2 fourths make $\\frac{3}{4}$. $\\frac{3}{8}$ is even less than $\\frac{2}{4}$, so it cannot be the sum.",
+        "difficulty": -0.1
+      }
+    },
+    {
+      "id": "look-back",
+      "type": "check",
+      "item": {
+        "id": "back-to-compare",
+        "type": "choice",
+        "skills": ["math.fractions.compare"],
+        "prompt": "From the last lesson. Which is greater, $\\frac{5}{6}$ or $\\frac{7}{12}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{7}{12}$",
+            "feedback": "7 is more than 5, but twelfths are smaller parts than sixths."
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{5}{6}$"
+          },
+          {
+            "id": "c",
+            "text": "They are equal",
+            "feedback": "Change $\\frac{5}{6}$ to twelfths. Then count both."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Change sixths to twelfths.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{5}{6}$ = $\\frac{10}{12}$, and 10 twelfths is more than 7 twelfths.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "What would happen if you added $\\frac{3}{4}$ and $\\frac{3}{4}$? Would the answer fit in one strip?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next you will add parts that make more than one whole."
+    }
+  ]
+}

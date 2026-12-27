@@ -1,6 +1,5 @@
 // What the pages about paths share: the learner's decisions, cards and tasters.
-import { makePlan } from '../../../engine/learn.ts'
-import { dayOf } from '../../../engine/mastery.ts'
+import { replan } from '../../../engine/learn.ts'
 import { isFollowed } from '../../../engine/pathways.ts'
 import type { Planner } from '../../../engine/plan.ts'
 import type { PathwayNote } from '../../../engine/records.ts'
@@ -58,12 +57,11 @@ export class Notes {
       await this.#store.changeEngine(this.learner, (state) => {
         next = { ...state.records.pathways, [id]: note }
         const records = { ...state.records, pathways: next }
-        const { plan } = state.records
-        const decided = plan && plan.day === dayOf(Date.now()) && note.choice !== this.of(id).choice
+        const decided = note.choice !== this.of(id).choice
         return {
           records: {
             pathways: next,
-            ...(decided && makePlan(this.#planner, { ...state, records }, Date.now()).records),
+            ...(decided && replan(this.#planner, { ...state, records }, Date.now())),
           },
         }
       })

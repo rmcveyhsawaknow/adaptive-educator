@@ -139,7 +139,7 @@ Route: `placement`. One subject is checked now and a plan follows straight away.
 
 Route: `plan`. The home of a returning learner. It shows a small number of items, each with a reason, and one button that starts the next one.
 
-- Labels from grade 6 up: Core is the baseline, Stretch is harder work in a strength, Try is something new. Grades 3-5 see the reason without the label, and K-2 hears it from the listen button.
+- Labels from grade 6 up: Core is the baseline, Stretch is harder work in a strength, Try is something new. Grades 3-5 see the reason without the label, and K-2 sees it under the first activity and hears it from the listen button.
 - Finishing the plan is a real end. There are no streaks, points or lost progress.
 - Adults say how long they have. From grade 6 up, any item can be swapped, and the rest of the week is one tap away.
 - Until a subject has a placement assessment, Today offers to make a plan from the grade.
@@ -207,6 +207,7 @@ Route: `strengths`. Ranks strengths and shows how sure the app is. The evidence 
 - Behavior, such as persistence or pace, is described and never ranked.
 - From grade 6 up, strengths come in three groups: strong, not sure yet, and room to grow. Only the first is numbered. A subject shows how many of its basics are secure, up to the learner's grade.
 - `#strengths=<strength>` shows where one comes from. `#strengths=grown-ups` is the page for grown-ups, linked from the K-2 and grades 3-5 screens.
+- `#strengths=report` is a progress report to print or save as a PDF. It is made on the device, opens with what it cannot tell, and gives the reason for each strength, path and plan item. It never compares learners, and it says which basics are only assumed from the grade.
 
 ![Strengths wireframes by age band](wireframes/11-strengths.png)
 

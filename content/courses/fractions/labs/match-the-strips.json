@@ -1,0 +1,146 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "match-the-strips",
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "hazards": [],
+  "guidance": ["guided", "hinted", "independent"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 10,
+    "passScore": 0.7
+  },
+  "title": "Match the strips",
+  "summary": "Cover two strips with smaller parts, then find out which strip is longer.",
+  "skills": ["math.fractions.make-equivalent", "math.fractions.compare"],
+  "difficulty": -0.6,
+  "goal": "Show $\\frac{1}{2}$ and $\\frac{2}{3}$ with twelfths, and find out which one is longer.",
+  "materials": [
+    {
+      "id": "one-half",
+      "name": "One-half strip",
+      "equipment": "fraction-strip"
+    },
+    {
+      "id": "two-thirds",
+      "name": "Two-thirds strip",
+      "equipment": "fraction-strip"
+    },
+    {
+      "id": "twelfths",
+      "name": "One-twelfth strips",
+      "equipment": "fraction-strip",
+      "quantity": 18
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "Look first",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "see-half",
+          "instruction": "Look at the one-half strip.",
+          "action": "inspect",
+          "target": "one-half",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "see-thirds",
+          "instruction": "Look at the two-thirds strip.",
+          "action": "inspect",
+          "target": "two-thirds",
+          "check": {
+            "type": "done"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cover-half",
+      "title": "Cover one half",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cover-one-half",
+          "instruction": "Place one-twelfth strips on the one-half strip until it is covered.",
+          "action": "place",
+          "target": "twelfths",
+          "to": "one-half",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 6
+          },
+          "hint": "The whole is 12 twelfths. How many are in half of it?",
+          "feedback": "The twelfths must reach the end of the strip and stop there. Look for a gap or for one that sticks out."
+        }
+      ]
+    },
+    {
+      "id": "cover-thirds",
+      "title": "Cover two thirds",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cover-two-thirds",
+          "instruction": "Place one-twelfth strips on the two-thirds strip until it is covered.",
+          "action": "place",
+          "target": "twelfths",
+          "to": "two-thirds",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 8
+          },
+          "hint": "How many twelfths fit on one third? You have 2 thirds to cover.",
+          "feedback": "The twelfths must reach the end of the strip and stop there. Look for a gap or for one that sticks out."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Compare them",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "line-up",
+          "instruction": "Place the one-half strip next to the two-thirds strip. Line up the left ends.",
+          "action": "place",
+          "target": "one-half",
+          "to": "two-thirds",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Both strips start at the same line."
+        },
+        {
+          "id": "measure-gap",
+          "instruction": "Use one twelfth to measure how far one strip sticks out past the other. Count in twelfths.",
+          "action": "measure",
+          "target": "two-thirds",
+          "with": "twelfths",
+          "check": {
+            "type": "range",
+            "property": "twelfths-longer",
+            "min": 2,
+            "max": 2,
+            "unit": "twelfths"
+          },
+          "hint": "Count the twelfths on each strip. How many more does one have?",
+          "feedback": "Check that the left ends are in line. Then count only the part that sticks out."
+        }
+      ]
+    }
+  ]
+}
