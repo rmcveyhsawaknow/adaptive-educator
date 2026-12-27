@@ -1,7 +1,9 @@
 import { ProcedureSession, type Guidance } from '../../env/procedure/session.ts'
 import type { World } from '../../env/interaction/world.ts'
+import type { Setting } from '../../env/registry.ts'
 import { createLabView } from '../lab/view.ts'
 import { Narrator } from '../narrator.ts'
+import { settingOf } from '../place.ts'
 import { hrefTo, type ActivityRoute } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
 import { findSpeaker } from '../speech.ts'
@@ -58,24 +60,24 @@ export const lab: ShowScreen<ActivityRoute> = async (context, { course: courseId
     },
     onExit: () => go(back),
   })
+  const visit: Setting['visit'] = {
+    id: `${key}/${++sittings}`,
+    arrived(room) {
+      world = room
+      session?.attach(room)
+    },
+    failed: view.failed,
+  }
   return {
     title: lab.title,
     hideTitle: true,
     content: [view.element],
     back,
-    scene: {
-      course,
-      place: lab.place,
+    scene: settingOf(content, course, lab.place).then((place) => ({
+      ...place,
       materials: lab.materials,
-      visit: {
-        id: `${key}/${++sittings}`,
-        arrived(room) {
-          world = room
-          session?.attach(room)
-        },
-        failed: view.failed,
-      },
-    },
+      visit,
+    })),
     step: view.step,
     focus: view.focus,
     destroy: view.destroy,

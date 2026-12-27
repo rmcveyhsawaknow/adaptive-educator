@@ -1,6 +1,7 @@
 import { bookmarkSaver, readBookmark } from '../bookmark.ts'
 import { LessonSession } from '../lesson/session.ts'
 import { createLessonView } from '../lesson/view.ts'
+import { settingOf } from '../place.ts'
 import { Narrator } from '../narrator.ts'
 import { hrefTo, type ActivityRoute } from '../router.ts'
 import type { AppContext, ShowScreen } from '../screen.ts'
@@ -40,6 +41,7 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
       title: following.title,
       href: hrefTo({ name: following.type, course: courseId, id: following.id }),
     },
+    onCue: context.cue,
     onProgress: () => save(session.snapshot()),
     onExit: () => go(back),
   })
@@ -48,7 +50,7 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
     hideTitle: true,
     content: [view.element],
     back,
-    scene: { course, place: lesson.place },
+    scene: settingOf(content, course, lesson.place),
     step: () => (session.open ? `step ${session.step.id}` : undefined),
     focus: view.focus,
     enter: view.enter,
