@@ -5,9 +5,10 @@ import {
   type LearnerSpacePreference,
 } from '../engine/environment'
 import type { Course, Lesson } from '../schema/content'
-import type { EnvironmentContext, Stage } from './core/stage'
-import type { InteractionHost, InteractiveEnvironment } from './interaction/interactive'
+import type { EnvironmentContext } from './core/stage'
+import type { InteractiveEnvironment } from './interaction/interactive'
 import type { World } from './interaction/world'
+import type { PlaceToShow, PlaceView } from './place-view'
 
 // No three.js here, not even through another file. The flat view uses the rooms' worlds without it.
 
@@ -75,77 +76,78 @@ export function roomFor(
   return room ? { id: environment, room } : { id: 'study-nook', room: rooms['study-nook'] }
 }
 
-/** Moves the learner between rooms as activities start. It must be the only caller of `stage.goTo`. */
+/** One call of `enter` that goes to another room. */
+interface Visit {
+  to: string
+  /** Null until the room's world has loaded. */
+  place: PlaceToShow | null
+  entered: Promise<boolean>
+}
+
+/** Moves the learner between rooms as activities start, in 3D or 2D. It must be the only caller of `view.show`. */
 export class EnvironmentGuide {
-  readonly #stage: Stage
-  readonly #host: InteractionHost
+  readonly #view: PlaceView
   readonly #preference: () => LearnerSpacePreference
   readonly #rooms: Rooms
-  /** The room on screen. */
-  #here: string | null = null
-  #moving: { to: string; entered: Promise<boolean> } | null = null
+  /** The one on screen, then the one still loading. */
+  #visits: Visit[] = []
 
   /** `preference` is read each time an activity starts, so a change applies from the next one. */
-  constructor(
-    stage: Stage,
-    host: InteractionHost,
-    preference: () => LearnerSpacePreference,
-    rooms: Rooms = ROOMS,
-  ) {
-    this.#stage = stage
-    this.#host = host
+  constructor(view: PlaceView, preference: () => LearnerSpacePreference, rooms: Rooms = ROOMS) {
+    this.#view = view
     this.#preference = preference
     this.#rooms = rooms
   }
 
   /**
    * Takes the learner to the place for an activity, and leaves the room untouched when they are already there.
-   * Resolves to false when a later call replaced this one. When loading fails it rejects, the learner stays
-   * where they are, and the same call can be made again. Some browsers
-   * never retry a file that failed once, so after a second failure offer to reload the page.
+   * Resolves to false when a later call replaced this one. When only the 3D scene fails to load, the learner
+   * arrives in 2D. When the room itself fails to load it rejects, the learner stays where they are, and the
+   * same call can be made again. Some browsers never retry a file that failed once, so after a second failure
+   * offer to reload the page.
    */
   enter(setting: Setting): Promise<boolean> {
     const { environment, variant, bay } = placeFor(setting, this.#preference())
     const { id, room } = roomFor(environment, this.#rooms)
     const to = JSON.stringify([id, variant, bay])
-    if (this.#moving?.to === to) return this.#moving.entered
-    if (this.#here === to) {
-      this.#stage.cancelLoading()
-      this.#moving = null
-      return Promise.resolve(true)
+    const latest = this.#visits.at(-1)
+    if (latest?.to === to) return latest.entered
+    const here = this.#visits.find(({ place }) => place && place === this.#view.shown)
+    if (here?.place && here.to === to) {
+      this.#visits = [here]
+      return this.#view.show(here.place)
     }
+    const visit: Visit = { to, place: null, entered: Promise.resolve(false) }
+    this.#visits = here ? [here, visit] : [visit]
+    return (visit.entered = this.#go(visit, id, room, { variant, bay }))
+  }
 
-    const request = { variant, bay }
-    const entered = this.#stage
-      .goTo(async (context) => {
-        const [{ interactive }, { createWorld }, { create }] = await Promise.all([
-          import('./interaction/interactive'),
-          room.world(),
-          room.scene(),
-        ])
-        return interactive((inner) => create(inner, request, createWorld(request)), this.#host)(context)
-      })
-      .then(
-        (arrived) => {
-          if (arrived) this.#here = to
-          if (this.#moving === moving) this.#moving = null
-          return arrived
+  async #go(visit: Visit, environment: EnvironmentId, room: Room, request: RoomRequest): Promise<boolean> {
+    try {
+      const { createWorld } = await room.world()
+      if (this.#visits.at(-1) !== visit) return false
+      const world = createWorld(request)
+      visit.place = {
+        environment,
+        world,
+        load: async () => {
+          const { create } = await room.scene()
+          return (context) => create(context, request, world)
         },
-        (error: unknown) => {
-          if (!this.#stage.occupied) this.#here = null
-          if (this.#moving === moving) this.#moving = null
-          throw error
-        },
-      )
-    const moving = { to, entered }
-    this.#moving = moving
-    return entered
+      }
+      return await this.#view.show(visit.place)
+    } catch (error) {
+      this.#visits = this.#visits.filter((other) => other !== visit)
+      throw error
+    }
   }
 
   /** Downloads the code of the next activity's room ahead of time. A failure waits until `enter` needs it. */
   prepare(setting: Setting): void {
     if (!navigator.onLine) return
     const { room } = roomFor(placeFor(setting, this.#preference()).environment, this.#rooms)
-    Promise.all([room.world(), room.scene()]).catch(() => {})
+    // The scene is not needed in 2D, and it brings three.js with it.
+    const parts = this.#view.state.flat ? [room.world()] : [room.world(), room.scene()]
+    Promise.all(parts).catch(() => {})
   }
 }

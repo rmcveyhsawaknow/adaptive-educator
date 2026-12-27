@@ -1,0 +1,237 @@
+import type { EnvironmentId } from '../engine/environment'
+import type { Stage, StageEvent } from './core/stage'
+import type { QualityMode } from './core/quality'
+import { mountFlatView } from './flat/flat-view'
+import type { InteractionHost, InteractiveLoader } from './interaction/interactive'
+import type { World } from './interaction/world'
+import { supportsWebGL2 } from './support'
+
+export interface PlaceHost extends InteractionHost {
+  /** The positioned box around the canvas and overlay. The drawing of the 2D mode goes in it. */
+  view: HTMLElement
+}
+
+export interface PlaceToShow {
+  environment: EnvironmentId
+  /** Shared by the 3D view and the 2D mode, so nothing is lost when one replaces the other. */
+  world: World
+  /** Downloads the 3D scene. It is never called in 2D mode, so a device without WebGL skips the download. */
+  load: () => Promise<InteractiveLoader> | InteractiveLoader
+}
+
+/** Why the 2D mode is on. The learner chose it, or 3D is missing, stopped, or did not load for this place. */
+export type FlatReason = 'chosen' | 'unsupported' | 'stopped' | 'failed'
+
+export interface ViewState {
+  flat: FlatReason | null
+  /** False when switching to 3D would not work now. Hide the switch then. */
+  can3D: boolean
+}
+
+export interface PlaceViewOptions {
+  /** The learner's saved choice, `flatView` in their preferences. */
+  flat?: boolean
+  quality?: QualityMode
+  onChange?: (state: ViewState) => void
+  onStageEvent?: (event: StageEvent) => void
+}
+
+const NOTICES: Record<FlatReason, string> = {
+  chosen: '',
+  unsupported: 'This device cannot show 3D, so you are using the flat view. You can do everything here.',
+  stopped: 'The 3D view stopped, so we switched to the flat view. You have not lost your place.',
+  failed: 'The 3D view did not load, so we switched to the flat view. You have not lost your place.',
+}
+
+/** Browsers usually give a lost graphics context back within a second or two. */
+const RESTORE_MS = 4000
+
+/**
+ * Shows places in 3D, or in 2D when the learner prefers it or 3D is not possible. Create one and keep it.
+ * three.js is downloaded the first time a place is shown in 3D.
+ */
+export class PlaceView {
+  readonly #host: PlaceHost
+  readonly #options: PlaceViewOptions
+  readonly #notice = document.createElement('p')
+  #stage: Promise<Stage> | null = null
+  /** Where the learner is going, and how it should be shown. */
+  #place: PlaceToShow | null = null
+  #flat: FlatReason | null
+  /** What is on screen. */
+  #shown: { place: PlaceToShow; flat: FlatReason | null } | null = null
+  #removeFlat: (() => void) | null = null
+  #contextLost = false
+  #restoreTimer: ReturnType<typeof setTimeout> | undefined
+  /** Counts draws, so a slow one that was replaced does nothing when it finishes. */
+  #turn = 0
+  #drawing: Promise<void> = Promise.resolve()
+
+  constructor(host: PlaceHost, options: PlaceViewOptions = {}) {
+    this.#host = host
+    this.#options = options
+    this.#flat = supportsWebGL2() ? (options.flat ? 'chosen' : null) : 'unsupported'
+    // In the page from the start, so that screen readers read a notice when it appears.
+    this.#notice.className = 'env-notice'
+    this.#notice.setAttribute('role', 'status')
+    host.panel.before(this.#notice)
+  }
+
+  /** The place on screen, which stays the old one while the next is loading. */
+  get shown(): PlaceToShow | null {
+    return this.#shown?.place ?? null
+  }
+
+  get state(): ViewState {
+    return { flat: this.#flat, can3D: this.#flat !== 'unsupported' && !this.#contextLost }
+  }
+
+  /**
+   * Takes the learner to a place. Showing the place that is already on screen gives up on one that is still
+   * loading. Resolves to false when a later call went somewhere else.
+   */
+  async show(place: PlaceToShow): Promise<boolean> {
+    this.#place = place
+    if (this.#shown?.place === place) {
+      this.#flat = this.#shown.flat
+      this.#turn++
+      const stage = await this.#openedStage()
+      if (this.#place === place) stage?.cancelLoading()
+      return this.#place === place
+    }
+    // Each place gets a new try, unless the learner chose the 2D mode or 3D cannot work now.
+    if (this.#flat === 'failed' || (this.#flat === 'stopped' && !this.#contextLost)) this.#flat = null
+    await this.#render()
+    return this.#place === place
+  }
+
+  /** The learner's switch. Going back to 3D does nothing while `can3D` is false. */
+  async setFlat(flat: boolean): Promise<void> {
+    if (flat === (this.#flat !== null) || (!flat && !this.state.can3D)) return
+    this.#flat = flat ? 'chosen' : null
+    await this.#render()
+  }
+
+  async dispose(): Promise<void> {
+    this.#turn++
+    this.#place = null
+    this.#shown = null
+    clearTimeout(this.#restoreTimer)
+    this.#removeFlat?.()
+    this.#removeFlat = null
+    this.#notice.remove()
+    const stage = await this.#openedStage()
+    stage?.dispose()
+  }
+
+  /** Draws what was asked for last. Waits for later requests too, so callers see where the learner ended up. */
+  async #render(): Promise<void> {
+    let drawing = (this.#drawing = this.#draw(++this.#turn))
+    await drawing
+    while (drawing !== this.#drawing) await (drawing = this.#drawing)
+  }
+
+  async #draw(turn: number): Promise<void> {
+    const place = this.#place
+    if (!place) return this.#announce()
+    if (this.#flat) return this.#showFlat(place, turn)
+    try {
+      const [stage, { interactive }] = await Promise.all([
+        this.#openStage(),
+        import('./interaction/interactive'),
+      ])
+      if (turn !== this.#turn) return
+      this.#host.canvas.hidden = false // it needs a size before the scene is drawn
+      const entered = await stage.goTo(async (context) => {
+        const load = await place.load()
+        const checked: InteractiveLoader = async (inner) => {
+          const environment = await load(inner)
+          if (environment.interaction.world !== place.world) {
+            throw new Error('A scene must use the world of its place, or the 2D mode loses the work')
+          }
+          return environment
+        }
+        return interactive(checked, this.#host)(context)
+      })
+      if (!entered || turn !== this.#turn) return
+      this.#keepingFocus(() => {
+        this.#removeFlat?.()
+        this.#removeFlat = null
+      })
+      this.#shown = { place, flat: null }
+      this.#announce()
+    } catch (error) {
+      if (turn !== this.#turn) return
+      console.error('The 3D view did not load', error)
+      this.#flat = 'failed'
+      await this.#showFlat(place, turn)
+    }
+  }
+
+  async #showFlat(place: PlaceToShow, turn: number) {
+    const { view, panel, canvas } = this.#host
+    this.#keepingFocus(() => {
+      this.#removeFlat?.()
+      this.#removeFlat = mountFlatView(view, panel, place.environment, place.world)
+    })
+    canvas.hidden = true
+    this.#shown = { place, flat: this.#flat }
+    this.#announce()
+    const stage = await this.#openedStage()
+    // Frees the scene, and with it the action list that belonged to the 3D view.
+    if (turn === this.#turn) this.#keepingFocus(() => stage?.clear())
+  }
+
+  /** The stage, if one was ever needed. */
+  #openedStage(): Promise<Stage | null> {
+    return this.#stage?.catch(() => null) ?? Promise.resolve(null)
+  }
+
+  #openStage(): Promise<Stage> {
+    this.#stage ??= import('./core/stage').then(
+      ({ Stage }) =>
+        new Stage(this.#host.canvas, {
+          quality: this.#options.quality,
+          onEvent: (event) => {
+            this.#onStageEvent(event)
+            this.#options.onStageEvent?.(event)
+          },
+        }),
+    )
+    this.#stage.catch(() => (this.#stage = null)) // a failed download can be tried again
+    return this.#stage
+  }
+
+  #onStageEvent({ type }: StageEvent) {
+    if (type === 'context-lost') {
+      this.#contextLost = true
+      this.#restoreTimer = setTimeout(() => {
+        if (this.#flat) return
+        this.#flat = 'stopped'
+        void this.#render()
+      }, RESTORE_MS)
+    } else if (type === 'context-restored') {
+      this.#contextLost = false
+      clearTimeout(this.#restoreTimer)
+      // The learner may be in the middle of something, so going back to 3D is left to them.
+      this.#options.onChange?.(this.state)
+    }
+  }
+
+  #announce() {
+    this.#notice.textContent = this.#flat ? NOTICES[this.#flat] : ''
+    this.#options.onChange?.(this.state)
+  }
+
+  /** Both views offer the same actions, so the keyboard goes to the same one after a switch. */
+  #keepingFocus(change: () => void) {
+    const { panel } = this.#host
+    const active = panel.contains(document.activeElement) ? document.activeElement : null
+    const action = active?.closest<HTMLElement>('[data-action]')?.dataset.action
+    change()
+    if (!action || panel.contains(document.activeElement)) return
+    const same = panel.querySelector<HTMLElement>(`[data-action="${CSS.escape(action)}"]`)
+    const next = same?.querySelector('input') ?? same ?? panel.querySelector('button')
+    next?.focus()
+  }
+}

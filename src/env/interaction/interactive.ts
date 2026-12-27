@@ -1,5 +1,6 @@
 import type { EnvironmentContext, EnvironmentLoader, EnvironmentScene } from '../core/stage'
 import { mountActionList } from './action-list'
+import { mountDescription } from './describe'
 import { InteractionView, type InteractionSetup } from './view'
 
 /** An environment the learner can use. It only builds a scene and names what is in it. */
@@ -19,6 +20,8 @@ export interface InteractionHost {
   panel: HTMLElement
 }
 
+const DESCRIPTION_ID = 'env-scene-description'
+
 /** Adds navigation, input, labels and the action list to an environment. Pass the result to `stage.goTo`. */
 export function interactive(load: InteractiveLoader, host: InteractionHost): EnvironmentLoader {
   return async (context) => {
@@ -27,6 +30,7 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
     let entered = false
     let view: InteractionView | null = null
     let removeList = () => {}
+    let removeDescription = () => {}
 
     return {
       scene: environment.scene,
@@ -50,6 +54,12 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
           canvas,
           overlay,
         )
+        const description = mountDescription(panel, environment.interaction.world)
+        // The picture already shows it, so only screen readers get the words.
+        description.element.classList.add('is-unseen')
+        description.element.id = DESCRIPTION_ID
+        canvas.setAttribute('aria-describedby', DESCRIPTION_ID)
+        removeDescription = description.remove
         removeList = mountActionList(panel, environment.interaction.world, (subject) =>
           view?.lookToward(subject),
         )
@@ -73,9 +83,11 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
     function leave() {
       view?.dispose()
       removeList()
+      removeDescription()
       canvas.removeAttribute('tabindex')
       canvas.removeAttribute('role')
       canvas.removeAttribute('aria-label')
+      canvas.removeAttribute('aria-describedby')
       canvas.setAttribute('aria-hidden', 'true')
       canvas.style.touchAction = ''
     }
