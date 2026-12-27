@@ -1,0 +1,206 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-did-it-go",
+  "title": "Where did it go?",
+  "summary": "Find the weight that seems to be missing.",
+  "skills": ["science.matter.conserve-weight"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "1.8 grams are missing",
+      "body": "In the lab, beaker 2 and all you put in it weighed 154.2 g together. After the foam, the scale showed only 152.4 g. That is 1.8 g less. Did some matter vanish?"
+    },
+    {
+      "id": "gas",
+      "type": "text",
+      "title": "Look at the bubbles",
+      "body": "Think of the foam. Foam is full of bubbles, and bubbles are full of gas. Baking soda and vinegar make a new gas. It is **carbon dioxide**. The bubbles pop, and the gas flies off into the air. It has weight too. So the scale shows less.",
+      "sources": ["acs-gas", "nsta-closed"]
+    },
+    {
+      "id": "jars",
+      "type": "image",
+      "title": "Open or closed",
+      "image": {
+        "src": "media/open-closed.svg",
+        "alt": "Two jars with bubbles on scales. Jar A is open, bubbles rise out of it, and its scale shows 98 g. Jar B has a lid, and its scale shows 100 g."
+      },
+      "body": "Both jars weighed 100 g at the start. Jar A is open. Some gas got out, so the scale shows less. Jar B is closed. The gas is still in the jar. The scale shows the same as before.",
+      "sources": ["nsta-closed"]
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "title": "The rule",
+      "body": "So here is the rule. **Matter does not vanish.** When you weigh everything, the weight before and after is the same. This is true for melting, for mixing, and when something new is made. If the scale shows less, ask what got out.",
+      "sources": ["ngss-5ps1", "acs-mass"]
+    },
+    {
+      "id": "caution",
+      "type": "text",
+      "title": "Do not close it in",
+      "body": "**Never close this mix in a jar or a bottle.** More and more gas pushes on the walls, and they can burst. The closed jar in the picture is only a drawing. Teachers use a balloon that can stretch.",
+      "sources": ["acs-safety", "nsta-closed"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Logs for a campfire weigh 2,000 g. The ashes weigh only 40 g. Where is the rest?",
+      "work": [
+        "What is left? Ashes, 40 g.",
+        "What got out? Smoke and gases went up into the air.",
+        "How much is missing here? 2,000 − 40 = 1,960."
+      ],
+      "answer": "1,960 g of the wood went into the air as smoke and gases. It did not vanish."
+    },
+    {
+      "id": "try-gas",
+      "type": "check",
+      "item": {
+        "id": "fizzy-tablet",
+        "type": "numeric",
+        "skills": ["science.matter.conserve-weight"],
+        "prompt": "A cup of water weighs 230 g. A tablet weighs 4 g. The tablet goes in, fizzes and is gone. Now the cup weighs 232 g. How many grams of gas got out?",
+        "answer": 2,
+        "unit": "g",
+        "hints": [
+          {
+            "text": "What did the cup and the tablet weigh together?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Before, there were 230 + 4 = 234 g. After, there are 232 g. So 2 g of gas got out.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "That is the whole tablet. But the cup got heavier, so part of it is still there."
+          },
+          {
+            "answer": 234,
+            "feedback": "That is the weight of all things at the start. How much less is there now?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "box-of-gas",
+          "type": "choice",
+          "skills": ["science.matter.conserve-weight"],
+          "prompt": "A teacher mixes two things in a strong, closed box. They foam, and a gas is made. The box keeps its size. What does the scale show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Less than before",
+              "feedback": "The gas is still in the box, and it has weight."
+            },
+            {
+              "id": "b",
+              "text": "The same as before"
+            },
+            {
+              "id": "c",
+              "text": "More than before",
+              "feedback": "A gas was made, but nothing came in from outside."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Can anything get out of the box?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "No particle got in or out. So the weight is the same, even though a gas was made.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "read-two-jars",
+          "type": "choice",
+          "skills": ["science.matter.conserve-weight"],
+          "prompt": "Two jars were weighed before and after a change. Look at the graph. What can you say about jar B?",
+          "image": {
+            "src": "media/two-jars.svg",
+            "alt": "A bar graph in grams. Jar A: 80 before and 80 after. Jar B: 80 before and 60 after."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Matter vanished in jar B.",
+              "feedback": "Matter does not vanish. Where could it have gone?"
+            },
+            {
+              "id": "b",
+              "text": "Something got into jar B.",
+              "feedback": "Then the bar for “after” would be taller."
+            },
+            {
+              "id": "c",
+              "text": "Something got out of jar B."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is the bar for “after” taller or shorter?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Jar B weighs 20 g less than before. Matter does not vanish, so 20 g got out, perhaps as a gas.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "look-back",
+      "type": "check",
+      "title": "From an earlier lesson",
+      "item": {
+        "id": "squeezed-sponge",
+        "type": "choice",
+        "skills": ["science.matter.particles"],
+        "prompt": "You push a dry sponge under water. Bubbles come up. What are they?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Air that was in the holes"
+          },
+          {
+            "id": "b",
+            "text": "Water that turned into gas",
+            "feedback": "Water dries up slowly. It does not make bubbles this fast. What was in the holes before?"
+          },
+          {
+            "id": "c",
+            "text": "Bits of the sponge itself",
+            "feedback": "The sponge stays whole. What filled its holes?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is in the holes of a dry sponge?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The holes were full of air. Water takes the place of the air, and the air comes up as bubbles.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A puddle dries in the sun. Is the water gone? How would you explain it to a younger child?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "You used baking soda, and you knew what it was. What if a jar has no label?"
+    }
+  ]
+}

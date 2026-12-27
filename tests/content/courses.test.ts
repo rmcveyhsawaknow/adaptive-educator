@@ -378,6 +378,38 @@ async function startLab(courseId: string, labId: string) {
   }
 }
 
+describe('the labs of Matter in tiny pieces', () => {
+  it('warns about the goggles without telling what the mystery powder does', async () => {
+    const { session, act } = await startLab('matter-in-pieces', 'mystery-powder')
+    act('powder', 'pick-up')
+    expect(session.alarm?.name).toBe('Working without goggles')
+    expect(session.alarm?.teaching).not.toMatch(/foam|vinegar|soda/i)
+  })
+
+  it('asks for a new look once the powder is in the water', async () => {
+    const { session, attempt, act } = await startLab('matter-in-pieces', 'mystery-powder')
+    act('beaker-1', 'inspect')
+    for (const id of ['goggles-on', 'water-one', 'take-powder', 'powder-one']) attempt(id)
+    expect(session.isDone('powder-one')).toBe(true)
+    expect(session.isDone('look-one')).toBe(false)
+    attempt('look-one')
+    expect(session.isDone('look-one')).toBe(true)
+  })
+
+  it('can be saved after one pour too many', async () => {
+    const { session, upTo, attempt, act } = await startLab('matter-in-pieces', 'weigh-and-mix')
+    upTo('add-soda')
+    act('beaker-1', 'use', 'water')
+    attempt('add-soda')
+    expect(session.isDone('add-soda')).toBe(false)
+    act('sink', 'use', 'beaker-1')
+    attempt('weigh-one')
+    act('beaker-1', 'use', 'water')
+    attempt('add-soda')
+    expect(session.isDone('add-soda')).toBe(true)
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',
