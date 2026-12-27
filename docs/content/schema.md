@@ -82,7 +82,7 @@ A lesson has `skills`, `modalities`, `minutes`, an optional `place` (`variant`, 
 | --- | --- |
 | `goal` | What the learner is trying to do |
 | `difficulty` | How hard the lab is for its grade, on the same scale as items |
-| `materials` | `id`, `name`, `equipment` id, and `quantity`, which is 1 unless set |
+| `materials` | `id`, `name`, `equipment` id, and `quantity`, which is 1 unless set. Optional `values`, such as `{ "length": 2.375 }`, say how large each piece is. [Labs](../environments/labs.md) lists them |
 | `stages` | Groups of steps, done one group after another. `ordered` says whether the steps in the group must be done in order |
 | `hazards` | `name`, `severity` (`caution` or `danger`), `teaching`, and a `rule` that detects it. Trade labs need at least one. Use `[]` when there are none |
 | `guidance` | Levels offered: `guided`, `hinted`, `independent` |

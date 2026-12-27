@@ -27,7 +27,7 @@ Make links with `hrefTo(route)`, and never by hand. `parseRoute` refuses anythin
 ## Adding a screen
 
 1. Write `src/app/screens/<name>.ts` with a function that takes the app context and the route, and returns a `Screen` (`src/app/screen.ts`).
-2. Point the route at it in `src/app/screens/index.ts`, and remove the stand-in from `coming.ts`.
+2. Point the route at it in `src/app/screens/index.ts`.
 3. Add a test to `browser/`. Open the screen from its address.
 
 ```ts

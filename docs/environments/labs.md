@@ -1,0 +1,69 @@
+# Labs
+
+A lab runs from its content file in the room of its course. The [content schema](../content/schema.md#lab) has the fields. This page says what they do to the learner, and what can be put on a table. The code is in `src/env/procedure/session.ts`, and the screen is `src/app/screens/lab.ts`.
+
+## Where the materials are
+
+| Room | Materials |
+| --- | --- |
+| [Workshop](workshop.md) and [science lab](science-lab.md) | On the bench of the `bay` the lab names. A material that is a machine or safety gear of the room stands for that one, with the lab's name |
+| Study nook, classroom, [museum](museum.md) and [historic places](places.md) | On a work table that only a lab has. The learner starts there and can still walk around |
+
+With a `quantity`, each piece is a thing of its own, called for example "one-fourth strips 2". Steps name the material and accept any piece. `values` say how large each piece is, and the check compares with them.
+
+An `equipment` id that a room does not know appears as a small box with the name of the material. A material must not have the id of something that belongs to the room, such as `lamp`, `book`, `board` or `globe`, or of a station such as `desk`. A test sets out every lab to catch that.
+
+## Things for the work table
+
+| `equipment` | What it is, and what checks can use |
+| --- | --- |
+| `fraction-strip` | `values`: `share`, the part of the whole it is, such as `0.25`. It is the whole strip unless set. Other strips go on it end to end, and no more than fit. `covered` is the part that is covered, from 0 to 1. Compared with another strip it gives `twelfths-longer`, and with the whole strip also `share-of-whole` |
+| `paper-strip` | `values`: `length` in inches, 3 unless set. Measured with the ruler it gives `length` |
+| `paper-card` | `values`: `length` of its edge in inches, 5 unless set. Paper strips go along the edge, also past the end. Measured with the ruler it gives `length`, and `covered` for the strips on it, both in inches |
+| `ruler` | Marked in eighths of an inch |
+| `counter`, `tray` | Counters to sort into trays |
+| `card`, `chart` | Up to 12 cards go on a chart |
+| `pencil`, `highlighter` | Mark a card. `marked` is then true |
+
+`placed` works everywhere. It is how many pieces of the `target` are on the material in `to`.
+
+## How steps are checked
+
+- A step is done when its action was done and its check passes. A step whose result is already true when its turn comes is ticked off. When the room was like that from the start, it does not count as the learner's work.
+- **Settings** (`set` with a value or range) count when the learner presses Check or goes on to the next thing. Passing through the right value is not enough.
+- **Several goes**: a step such as covering a strip or filling a beaker can take many actions. Getting closer is progress, and only going past the check is a wrong try.
+- A check reads the `target`. For `place` with a `to`, it reads what the target was laid on first, such as how much of a card is covered.
+- **Measuring** needs a new reading. Set things up first, then measure.
+- Do not write `travel` steps. The learner can always walk around, and Show me where takes them there.
+- **Order**: placing on, connecting, using, marking and switching on are refused when their step comes later. The learner hears what is first. Looking, picking up, walking, putting on gear, measuring, setting and switching off are always free, and so is doing a finished step again.
+- **A wrong try** is one with the wrong tool, the wrong place or a value outside the check. The learner reads the `feedback` and tries again.
+
+## Hazards
+
+A dangerous action is stopped before it happens. The learner reads the `teaching` and goes on when they are ready. Write what would happen in real life and what to do instead.
+
+- `require-before` looks at the present. Gear that was put on and taken off again does not count.
+- `limit` also notices a value that rises later, such as a temperature. A machine that starts above the limit sets off nothing until it is turned up.
+- The workshop and the science lab have safety rules of their own, such as gloves for hot glass. A hazard in the lab file is told first. Add one when the lab teaches that point.
+
+## Levels of help
+
+| Level | What the learner sees |
+| --- | --- |
+| `guided` | Each step. What it needs is highlighted |
+| `hinted` | Each step. The learner can ask where things are |
+| `independent` | The goal only. The learner can bring the steps back |
+
+After a pass, the lab offers the next level.
+
+## The score
+
+| Part | From 1 down |
+| --- | --- |
+| `accuracy` | The mean of all steps. The first try counts 1, the second a half, later ones a quarter |
+| `order` | Less the share of steps that were tried too early |
+| `safety` | Less a half for each `danger` and a quarter for each `caution` or safety rule of the room |
+
+The weights of the rubric put them together. **Time is shown and recorded, but never scored**, because hurry is a danger of its own ([decision 8](../design/flows.md#8-time-in-lab-scores)). The weight for `time` is spread over the other parts.
+
+Each try is evidence for the `skills` of the lab, a finished lab ticks off its plan item, and a hazard is recorded by its id. A lab that is left starts again next time, because the room does too.

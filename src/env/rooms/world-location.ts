@@ -28,6 +28,9 @@ import {
   type Site,
 } from '../places/journey'
 import { LAND, MAP } from '../places/land'
+import { addWorkTable } from '../equipment/work-table'
+import { WORK_TABLE } from '../equipment/tabletop'
+import type { InteractionSetup } from '../interaction/view'
 import type { SceneModule } from '../registry'
 
 const { PI } = Math
@@ -203,7 +206,7 @@ function buildGlobeRoom(texture: CanvasTexture) {
   return { group, globe, ball, spin, map }
 }
 
-export const create: SceneModule['create'] = (_context, { journey = EMPTY_JOURNEY }, world) => {
+export const create: SceneModule['create'] = (_context, { bay, journey = EMPTY_JOURNEY }, world) => {
   const scene = new Scene()
   const objects: Record<string, Object3D> = {}
   const views: Record<string, { eye: Vector3; target: Vector3 }> = {}
@@ -254,12 +257,16 @@ export const create: SceneModule['create'] = (_context, { journey = EMPTY_JOURNE
   })
   const indoors = { fog: scene.fog, background: scene.background, key: key.color.clone() }
 
+  const interaction: InteractionSetup = { world, objects, views }
+  // The table for a lab stands where the course happens: at a site, or beside the globe.
+  const start = sites.has(siteId(bay ?? '')) ? siteId(bay!) : GLOBE_ROOM
+  const setTable = addWorkTable(scene, world, interaction, [-0.4, 0, start === GLOBE_ROOM ? 0.8 : 5])
   const camera = new PerspectiveCamera(46, 1, 0.1, 200)
   let station = ''
   /** The rooms trade places while the learner blinks, so nobody flies through the wall. */
   const arrive = () => {
     station = world.station
-    const here = sites.get(station)
+    const here = sites.get(station === WORK_TABLE ? start : station)
     room.visible = !here
     for (const { group } of sites.values()) group.visible = group === here?.group
     for (const lamp of lamps) lamp.visible = !here
@@ -290,6 +297,7 @@ export const create: SceneModule['create'] = (_context, { journey = EMPTY_JOURNE
     camera,
     update({ delta, reducedMotion }) {
       if (station !== world.station) arrive()
+      setTable()
       if (!room.visible) return
       const { turn, tilt } = goal()
       const k = reducedMotion ? 1 : 1 - Math.exp(-delta * 5)
@@ -298,6 +306,6 @@ export const create: SceneModule['create'] = (_context, { journey = EMPTY_JOURNE
       face(spin.rotation.y + away * k, globe.rotation.x + (tilt - globe.rotation.x) * k)
     },
     dispose: () => texture.dispose(),
-    interaction: { world, objects, views },
+    interaction,
   }
 }
