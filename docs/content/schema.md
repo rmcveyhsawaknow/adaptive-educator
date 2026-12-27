@@ -67,7 +67,7 @@ A lesson has `skills`, `modalities`, `minutes`, an optional `place` (`variant` a
 | `math` | `tex`, and `spoken`, which is the formula in words. Optional `body` |
 | `narrated` | `transcript`. Optional `audio` recording and `image` |
 | `example` | A worked example: `problem`, `work` (revealed one step at a time) and `answer` |
-| `widget` | `widget` id, `settings`, and a `fallback` that teaches the same idea in text |
+| `widget` | `widget` id, `settings`, and a `fallback` that teaches the same idea in text. Available: `fraction-bar` (`parts`, `max-parts` up to 24) |
 | `scene` | `cue` (`focus`, `highlight`, `show`, `hide`, `play`), `target` object id, and a `body` that also makes sense in 2D mode |
 | `check` | A quick check holding one `item` |
 

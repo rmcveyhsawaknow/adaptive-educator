@@ -158,11 +158,6 @@ export class AssessmentSession {
     return this.#shown[this.#position]
   }
 
-  /** The item the learner is working on. Undefined before the start and after the end. */
-  get open(): Item | undefined {
-    return this.#begun && !this.#result ? this.current : undefined
-  }
-
   get answer(): Readonly<Answer> {
     return this.#answers.get(this.current.id) ?? noAnswer()
   }
@@ -192,6 +187,11 @@ export class AssessmentSession {
 
   get result(): AssessmentResult | undefined {
     return this.#result
+  }
+
+  /** The learner is in it now. */
+  get open(): boolean {
+    return this.#begun && !this.#result
   }
 
   // --- Answering ---

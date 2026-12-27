@@ -47,7 +47,9 @@ export interface Screen {
   step?(): string | undefined
   /** Replaces moving the focus to the heading after a change of screen. */
   focus?(): void
-  /** Called when the learner leaves. */
+  /** Called once the screen is on the page, after the last one has closed. Start clocks and sound here. */
+  enter?(): void
+  /** Called when the learner leaves, also when `enter` never ran because they moved on too fast. */
   destroy?(): void
 }
 

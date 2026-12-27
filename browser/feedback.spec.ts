@@ -20,7 +20,7 @@ test('every screen can report a problem, with the place filled in', async ({ pag
     '#pathway': 'Page pathway',
     '#settings': 'Page settings',
     [COURSE]: 'Course sample-fractions',
-    [`${COURSE}&lesson=one-part`]: 'Course sample-fractions, lesson one-part',
+    [`${COURSE}&lesson=one-part`]: 'Course sample-fractions, lesson one-part, step hook',
     [`${COURSE}&lab=fraction-strips`]: 'Course sample-fractions, lab fraction-strips',
     '#nowhere': 'An address that leads nowhere',
   })) {
