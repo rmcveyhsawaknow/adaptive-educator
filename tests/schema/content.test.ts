@@ -189,6 +189,19 @@ describe('rules across files', () => {
       { [assessmentFile]: (a) => a.items[0].skills.push('math.fractions.equivalence') },
       'items[0].skills[1]',
     ],
+    [
+      'a stand-in question on something else',
+      {
+        [courseFile]: (c) => (c.prerequisites = ['math.fractions.add-like']),
+        [lessonFile]: (l) => (l.steps.at(-1).others[0].skills = ['math.fractions.add-like']),
+      },
+      'one of its direct prerequisites',
+    ],
+    [
+      'a stand-in question with an id used twice',
+      { [lessonFile]: (l) => (l.steps.at(-1).others[1].id = 'one-of-two') },
+      'Item "one-of-two" is already used',
+    ],
     ['an unknown source', { [lessonFile]: (l) => (l.steps[2].sources = ['nope']) }, 'steps[2].sources[0]'],
     [
       'an uncredited image source',

@@ -12,8 +12,20 @@ const pathways = [...library.pathways.values()]
 const TRADES = ['welding', 'electrical', 'carpentry', 'plumbing', 'hvac', 'automotive', 'machining']
 const TECHNICAL = ['it-support', 'drafting']
 
-/** Technical paths with tools, power or chemicals. */
-const HANDS_ON = ['mechatronics', 'lab-technician']
+/** Issue #57 names these. */
+const ADVANCED = [
+  'mathematics',
+  'physical-sciences',
+  'life-sciences',
+  'engineering',
+  'computing',
+  'humanities',
+  'social-sciences',
+  'arts',
+]
+
+/** Other paths with tools, power or chemicals. */
+const HANDS_ON = ['mechatronics', 'lab-technician', 'engineering']
 
 const skills = new Map([...library.skills.values()].flatMap((file) => file.skills.map((s) => [s.id, s])))
 
@@ -27,21 +39,24 @@ function requiredBy(ids: readonly string[], found = new Set<string>()): Set<stri
 }
 
 describe('pathways', () => {
-  it('are valid and cover the planned trades and technical fields', () => {
+  it('are valid and cover the planned trades, technical fields and advanced studies', () => {
     expect(problems).toEqual([])
     const ids = (family: string) => pathways.filter((p) => p.family === family).map(({ id }) => id)
     expect(ids('trade')).toEqual(expect.arrayContaining(TRADES))
     expect(ids('technical')).toEqual(expect.arrayContaining(TECHNICAL))
+    expect(ids('advanced')).toEqual(expect.arrayContaining(ADVANCED))
   })
 
   it.each(pathways.map((pathway) => [pathway.id, pathway] as const))('%s is complete', (_, pathway) => {
     // Skills that belong to the trade itself, beyond what every learner gets.
     const listed = pathway.stages.flatMap(({ skills }) => skills)
     expect(listed.some((id) => !skills.get(id)!.baseline)).toBe(true)
-    expect(pathway.sources.some(({ url }) => url.startsWith('https://www.onetonline.org/'))).toBe(true)
+    const urls = pathway.sources.map(({ url }) => url)
+    for (const { code } of pathway.careers)
+      expect(urls).toContain(`https://www.onetonline.org/link/summary/${code}`)
     // These describe the United States only.
     const american = new Set(
-      pathway.sources.filter(({ url }) => /\.gov\/|onetonline/.test(url)).map(({ id }) => id),
+      pathway.sources.filter(({ url }) => /\.gov\/|onetonline|collegeboard/.test(url)).map(({ id }) => id),
     )
     for (const { id, region, sources } of pathway.nextSteps)
       if (sources?.some((source) => american.has(source))) expect(region, id).toBe('US')

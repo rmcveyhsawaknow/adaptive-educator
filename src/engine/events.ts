@@ -13,6 +13,12 @@ export interface EventPlace {
   activity: string
 }
 
+/**
+ * How the app stepped in: another item than the author planned, a hint opened unasked, a worked example, the way
+ * back to a prerequisite, or the form that works best put first.
+ */
+export type Adaptation = 'easier' | 'harder' | 'hint' | 'example' | 'prerequisite' | 'form'
+
 /** What every answered item and lab step carries. Section 2 of docs/adaptive/model.md uses all of it. */
 interface Scored {
   /** Item or lab step id. */
@@ -50,6 +56,11 @@ export type LearningEvent = { time: number } & (
   | ({ verb: 'performed' } & EventPlace & Scored)
   /** Passed over an item or ran out of time. Never scored. */
   | ({ verb: 'skipped'; object: string; skills: string[]; seconds: number } & EventPlace)
+  /**
+   * The app changed something to suit the learner. The object is the item or lesson step that was brought in, or
+   * the prerequisite skill to go back to.
+   */
+  | ({ verb: 'adapted'; change: Adaptation; object: string; skills: string[] } & EventPlace)
   /** Set off a hazard in a lab. The object is the hazard id. */
   | ({ verb: 'endangered'; object: string } & EventPlace)
   /** Made a free choice, which shows interest against what else was on offer. */
@@ -76,7 +87,7 @@ export interface EventSummary {
   course: string
   /** Skill id, or empty. An event with several skills counts once for each. */
   skill: string
-  /** For completed: type and activity, such as "lesson.one-part". For chose: the choice. Otherwise empty. */
+  /** For completed: type and activity, such as "lesson.one-part". For chose: the choice. For adapted: the change. Otherwise empty. */
   object: string
   count: number
   /** How many of them had a score. */
@@ -98,6 +109,8 @@ function objectOf(event: LearningEvent): string {
       return `${event.type}.${event.activity}`
     case 'chose':
       return `${event.among}.${event.object}`
+    case 'adapted':
+      return event.change
     case 'endangered':
       return `${event.activity}.${event.object}`
     default:

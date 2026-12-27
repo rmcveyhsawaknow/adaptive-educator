@@ -26,16 +26,16 @@ Every run uses fixed seeds, so a result changes only when the code or the thresh
 
 ## Replacing the reference engine
 
-`reference.ts` stands in for the engine until #26 and #27 are built. Each of those issues replaces its part with a call to the module in `src/engine` and keeps the thresholds passing. When the last part is replaced, the file is deleted.
+`reference.ts` stands in for the engine until #27 is built. That issue replaces the last part with a call to the module in `src/engine` and keeps the thresholds passing. Then the file is deleted.
 
 | Part | Runs on |
 | --- | --- |
-| Skill graph, placement, mastery and review, strengths, interests, plan | `src/engine/skill-graph.ts`, `placement.ts`, `mastery.ts`, `strengths.ts`, `interests.ts`, `plan.ts` |
-| In-session adaptation, pathways | `reference.ts` |
+| Skill graph, placement, mastery and review, strengths, interests, plan, in-session adaptation | `src/engine/skill-graph.ts`, `placement.ts`, `mastery.ts`, `strengths.ts`, `interests.ts`, `plan.ts`, `coach.ts` |
+| Pathways | `reference.ts` |
 
 ## Comparing an alternative
 
-`population(count, weeks, conditions)` takes switches for the options we rejected (`plainRasch`, `naiveAptitude`, `ignoreReading`) and for a harsher world (`subjectBias`, `weightError`, `learning`, `randomInventory`). To propose a change to the specification, add a switch, run both on at least 400 learners, and put both results in the pull request.
+`population(count, weeks, conditions)` takes switches for the options we rejected (`plainRasch`, `naiveAptitude`, `ignoreReading`) and for a harsher world (`subjectBias`, `weightError`, `learning`, `randomInventory`), and for fixed items as in lessons (`itemsPerCheck`). To propose a change to the specification, add a switch, run both on at least 400 learners, and put both results in the pull request.
 
 ## What it cannot tell us
 
