@@ -1,0 +1,39 @@
+# Review of Ancient Egypt
+
+- Verdict: passed
+- Fingerprint: 53daa7fb2bfa0a14
+- Reviewed: 2026-12-27
+- Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
+- Owner sign-off: not needed. This is not a trades course
+
+## Points
+
+- [x] Every fact was found in its cited source, and every link opens. Read through a tool that sums up pages
+- [x] Every answer, wrong option, number and lab range was worked out again
+- [x] Every standard named is taught and tested, and quoted only where its license allows. D2.His.2.3-5, D2.His.10.6-8, D2.His.11.6-8 and D2.His.14.6-8
+- [x] Reading level, text length and new words fit the age band. Grade 1.6 to 2.9 by Flesch-Kincaid. The limit is 6 to 8
+- [x] People, places, jobs and examples are fair and varied, taken together. The course shows Kush as a kingdom of its own, a woman as king, and people at work. It shows no human remains
+- [x] Hazards are taught before the step where they matter, match their source, and unsafe moves are stopped. The course has no hazards
+- [x] Assessment items cover every skill at three difficulties, and none gives away another
+- [x] Wrong answers get feedback that names the mistake, and nothing blames or compares the learner
+- [x] The whole course was finished in 3D. The museum wing and the visit to Giza were looked at as well
+- [x] The whole course was finished in flat view with the keyboard only, and every picture has a useful `alt`
+- [x] Nothing is copied, and adapted media is in `THIRD-PARTY-NOTICES.md`. All pictures are our own
+
+## Found and fixed
+
+| Place | What was wrong | Level | Fixed in |
+| --- | --- | --- | --- |
+| Journey `khufus-builders`, at Giza, in 3D | The pyramid hung in the air, and the small map marked a place in the sea | Fix first | [#201](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/201) |
+| Journey `khufus-builders`, `crow-wall` | The size of the wall was not on the cited page. Now left out | Fix first | [#202](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/202) |
+
+## Not checked
+
+- Sources were read through a tool that sums up pages, because the review session could not open the sites directly.
+- No historian or Egyptologist has read the course.
+- After the last fix, the course was replayed in 3D only. The changes were one standard code and one text of the journey.
+- No child has tried the course yet. That is [#71](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/71).
+
+## Later changes
+
+None.
