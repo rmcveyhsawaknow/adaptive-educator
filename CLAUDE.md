@@ -13,6 +13,7 @@ npm run content:check   # validate content/ (docs/content/schema.md)
 npm run content:schema  # rewrite the JSON Schema files after a schema change
 npm run e2e      # browser tests (Playwright, browser/*.spec.ts), see docs/quality/browser-tests.md
 npm run build    # type check and production build into dist/
+npm run check:assets # model sizes, scene budgets and license entries
 npm run check:hosts  # after a build: no new outbound hosts
 npm run format   # Prettier
 ```
@@ -34,6 +35,7 @@ npm run format   # Prettier
 - Work one issue at a time on `ftr/<issue>-<slug>` from `develop`. Pull requests target `develop` with `Closes #<issue>`. Never push to `main` or `develop` directly.
 - Stay inside your team's paths (`docs/agents.md`). File an issue for another team rather than editing its code.
 - No server, no accounts, no personal data, no third-party scripts or trackers, and no new outbound network hosts. Learners include children. Follow and cite the rules in `docs/privacy.md`.
+- 3D scenes follow `docs/design/art-direction.md` and build from `src/env/look/`. Screens follow `docs/design/flows.md`.
 - Keep three.js out of the first load. Import it only from `src/env/` behind a dynamic import.
 - Every 3D interaction needs a keyboard path and must work in 2D mode. Respect reduced motion.
 - Use relative URLs. The build must run from any sub-path.
