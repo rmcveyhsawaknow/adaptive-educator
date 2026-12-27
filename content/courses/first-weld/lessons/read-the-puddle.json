@@ -1,0 +1,258 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-the-puddle",
+  "title": "Read the puddle",
+  "summary": "Speed, angle and distance: three things that your hands decide.",
+  "skills": ["practical.welding.bead"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-amps",
+        "type": "numeric",
+        "skills": ["practical.welding.bead"],
+        "prompt": "From the last lesson. Steel is 0.100 inch thick. Which current do you start with, in amps?",
+        "answer": 100,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "How many thousandths of an inch is it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.100 inch is 100 thousandths. At 1 amp for each thousandth, that is 100 amps.",
+        "difficulty": 2,
+        "sources": ["miller-101"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A weld that talks",
+      "body": "You cannot see through the steel. But a finished weld tells you what your hands did, second by second. Welders call it reading the bead. What would yours say?"
+    },
+    {
+      "id": "watch",
+      "type": "text",
+      "title": "Where to look",
+      "body": "Keep your helmet down. Look through the dark filter at the **puddle** just behind the arc, not at the bright arc itself. The wire should meet the front edge of the puddle. When your speed is steady, the puddle keeps the same width.",
+      "sources": ["bernard"]
+    },
+    {
+      "id": "gun",
+      "type": "image",
+      "title": "Three things",
+      "image": {
+        "src": "media/gun-angle.svg",
+        "alt": "The gun leans a little from straight up. The wire meets the puddle. An arrow shows the direction of travel, away from the finished bead."
+      },
+      "body": "Your hands decide three things.\n\n1. **Travel speed**: how fast you move along the joint.\n2. **Travel angle**: how far the gun leans from straight up, along the joint. About 10 to 15 degrees is usual. Here the gun points the way it travels. This is called **pushing**.\n3. **Stick-out**: how much wire shows between the tip and the arc. About $\\frac{3}{8}$ inch (10 mm) is usual.",
+      "sources": ["miller-tips", "bernard"]
+    },
+    {
+      "id": "beads",
+      "type": "image",
+      "title": "Read the bead",
+      "image": {
+        "src": "media/beads.svg",
+        "alt": "Three beads. A is even, with ripples close together. B is thin, with gaps between its ripples. C is very wide and piled up."
+      },
+      "body": "**A** is even. The speed was steady. **B** is thin, with stretched ripples: the gun moved too fast, and the weld may not have melted in. **C** is wide and piled up: the gun moved too slowly. A big bead is not always a strong one. It may not have melted deep enough.",
+      "sources": ["miller-tips", "bernard"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "How long is steady?",
+      "problem": "A practice plan asks for 15 inches in a minute. Your joint is 5 inches long. How long should the bead take?",
+      "work": ["$5 \\div 15 = \\frac{1}{3}$ of a minute.", "$\\frac{1}{3} \\times 60 = 20$ seconds."],
+      "answer": "About 20 seconds. Count them while you practice without an arc.",
+      "sources": ["lincoln-vrtex"]
+    },
+    {
+      "id": "try-bead",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "thin-bead",
+        "type": "choice",
+        "skills": ["practical.welding.bead"],
+        "prompt": "Your bead is thin, and its ripples are stretched far apart. What do you change next time?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Move more slowly"
+          },
+          {
+            "id": "b",
+            "text": "Move faster",
+            "feedback": "That makes the bead even thinner."
+          },
+          {
+            "id": "c",
+            "text": "Hold the gun farther away",
+            "feedback": "That takes heat away and can let air in."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Did the puddle have time to grow?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A thin bead with stretched ripples means that you moved too fast. More slowly, the puddle has time to fill the joint.",
+        "difficulty": 2,
+        "sources": ["bernard"]
+      },
+      "others": [
+        {
+          "id": "wide-bead",
+          "type": "choice",
+          "skills": ["practical.welding.bead"],
+          "prompt": "A bead is very wide and piled up. What did the welder do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Moved too fast",
+              "feedback": "A fast bead is thin."
+            },
+            {
+              "id": "b",
+              "text": "Moved too slowly"
+            },
+            {
+              "id": "c",
+              "text": "Set the current too low",
+              "feedback": "Low current makes a narrow bead that sits on top."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does the wire go when the gun hardly moves?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At a slow speed, more metal lands in each place, and it piles up. It looks strong, but it may not have melted deep enough.",
+          "difficulty": 1.3,
+          "sources": ["miller-tips"]
+        },
+        {
+          "id": "long-stick-out",
+          "type": "choice",
+          "skills": ["practical.welding.bead"],
+          "prompt": "Your speed was steady, but you pulled the gun away until 1 inch of wire stuck out. What do you expect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A deeper weld, because the wire is longer",
+              "feedback": "A longer wire takes heat away from the puddle."
+            },
+            {
+              "id": "b",
+              "text": "No change, because the speed was right",
+              "feedback": "Speed is only one of three things."
+            },
+            {
+              "id": "c",
+              "text": "A weaker weld that may have holes in it"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How far is the gas from the puddle now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Too much stick-out lowers the heat, and the gas no longer covers the puddle well.",
+          "difficulty": 2.7,
+          "sources": ["miller-tips"]
+        },
+        {
+          "id": "recall-joint",
+          "type": "choice",
+          "skills": ["practical.welding.joints"],
+          "prompt": "The next practice piece is a tee joint. Where does the weld go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "On the top edge of the standing plate",
+              "feedback": "The plates do not meet there."
+            },
+            {
+              "id": "b",
+              "text": "In the corner where the two plates meet"
+            },
+            {
+              "id": "c",
+              "text": "On the back of the flat plate",
+              "feedback": "The plates do not meet there."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where do the plates touch?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The weld joins the plates where they meet. In a tee, that is the inside corner.",
+          "difficulty": 1.7,
+          "sources": ["wa-joints"]
+        }
+      ]
+    },
+    {
+      "id": "try-time",
+      "type": "check",
+      "item": {
+        "id": "time-for-bead",
+        "type": "numeric",
+        "skills": ["practical.welding.bead"],
+        "prompt": "You move at 15 inches in a minute along a joint of 10 inches. How many seconds should the bead take?",
+        "answer": 40,
+        "unit": "s",
+        "hints": [
+          {
+            "text": "What part of a minute do 10 inches take?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$10 \\div 15 = \\frac{2}{3}$ of a minute, and $\\frac{2}{3} \\times 60 = 40$ seconds.",
+        "difficulty": 2
+      }
+    },
+    {
+      "id": "steady",
+      "type": "text",
+      "title": "Steady hands",
+      "body": "Hold the gun with both hands when you can. Rest an arm or an elbow on something firm. Before you strike the arc, move along the joint once without it, to see if you can reach the end.",
+      "sources": ["miller-tips"]
+    },
+    {
+      "id": "hot-steel",
+      "type": "text",
+      "title": "It still burns",
+      "body": "Steel stays hot long after it stops glowing. Never touch it to find out. Mark it **HOT**, so nobody else picks it up.",
+      "sources": ["cfr-1910-252", "miller-gun"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Good welders often make several test beads and change only **one** thing each time. Why only one?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab you will run three beads, and each one trains one thing. If you like this work, look at the welding path. For real practice you need a trained teacher beside you."
+    }
+  ]
+}

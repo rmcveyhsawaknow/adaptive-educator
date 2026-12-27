@@ -1,0 +1,286 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "dress-and-check",
+  "title": "Dress and check",
+  "summary": "What to wear, what to check and in which order.",
+  "skills": ["practical.welding.safety"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-fumes",
+        "type": "choice",
+        "skills": ["practical.welding.safety"],
+        "prompt": "From the last lesson. A steel plate is covered with old paint. What do you do before you weld it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Clean off the paint around the joint"
+          },
+          {
+            "id": "b",
+            "text": "Set the machine higher to burn it off",
+            "feedback": "Burning paint puts more harmful fumes into the air."
+          },
+          {
+            "id": "c",
+            "text": "Weld from the other side",
+            "feedback": "The heat still burns the paint."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What happens to paint in the heat?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Coatings can give off harmful fumes when they get hot. They come off first. Ask your teacher before you remove old paint, because it can contain lead.",
+        "difficulty": 1.7,
+        "sources": ["osha-3647", "cfr-1910-252"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One hot drop",
+      "body": "Two people walk into a welding shop. One wears a T-shirt made of polyester and sneakers. The other wears leather from neck to wrist, and boots. A drop of hot metal falls on each of them. What happens?"
+    },
+    {
+      "id": "clothes",
+      "type": "text",
+      "title": "Cover up",
+      "body": "Many synthetic fabrics **melt** and stick to the skin. Welders wear flame-resistant clothes and leather. Sleeves stay down, the collar stays closed, and pant legs go over the boots, so hot drops cannot fall in.",
+      "sources": ["tdi-welding"]
+    },
+    {
+      "id": "gear",
+      "type": "text",
+      "title": "What you wear",
+      "body": "- **Safety glasses** with side shields, also under the helmet.\n- A **welding helmet** with a dark filter.\n- A **leather jacket**, or an apron over a flame-resistant shirt with long sleeves. Close the collar.\n- Dry **welding gloves** without holes.\n- High **boots** under the pant legs.\n\nWearing the helmet is not enough. Lower it over your face **before** you pull the trigger. Lift it only when the arc has stopped.",
+      "sources": ["tdi-welding", "osu-arc"]
+    },
+    {
+      "id": "shade",
+      "type": "text",
+      "title": "How dark is dark enough?",
+      "body": "The filter in the helmet has a **shade number**. A higher number is darker. For MIG welding from 60 to 160 amps, the US rule asks for shade 10 or darker. Below 60 amps, it asks for at least 7.",
+      "sources": ["cfr-1910-133"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Check the shade",
+      "problem": "You will weld with a MIG machine at 125 amps. Your helmet has a shade 8 filter. Is that enough?",
+      "work": [
+        "125 amps is between 60 and 160.",
+        "The rule asks for shade 10 or darker.",
+        "8 is lower than 10, so this filter lets too much light through."
+      ],
+      "answer": "No. Take a helmet with shade 10 or darker.",
+      "sources": ["cfr-1910-133"]
+    },
+    {
+      "id": "try-shade",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "pick-the-shade",
+        "type": "choice",
+        "skills": ["practical.welding.safety"],
+        "prompt": "You will weld with a MIG machine at 90 amps. Which filter may you use?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Shade 5",
+            "feedback": "That is much too light for an arc."
+          },
+          {
+            "id": "b",
+            "text": "Shade 8",
+            "feedback": "For 60 amps and more, the rule asks for at least 10."
+          },
+          {
+            "id": "c",
+            "text": "Shade 11"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Is a higher number darker or lighter?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From 60 to 160 amps you need shade 10 or darker. Shade 11 is darker than 10.",
+        "difficulty": 1.7,
+        "sources": ["cfr-1910-133"]
+      },
+      "others": [
+        {
+          "id": "pick-the-shirt",
+          "type": "choice",
+          "skills": ["practical.welding.safety"],
+          "prompt": "Which shirt is the best choice under a leather apron?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A long-sleeved shirt that is made to resist flames"
+            },
+            {
+              "id": "b",
+              "text": "A thin polyester sports shirt",
+              "feedback": "Synthetic fabrics can melt onto the skin."
+            },
+            {
+              "id": "c",
+              "text": "A T-shirt, because it is cooler",
+              "feedback": "It leaves your arms open to rays and sparks."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happens to each fabric in the heat?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It covers the arms, and it does not melt or catch fire easily.",
+          "difficulty": 1,
+          "sources": ["tdi-welding"]
+        },
+        {
+          "id": "rolled-cuffs",
+          "type": "choice",
+          "skills": ["practical.welding.safety"],
+          "prompt": "Before he starts, Tomasz tucks his pants into his boots so that he does not trip. What is the problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing. He has thought of safety",
+              "feedback": "He solved one risk and made another one."
+            },
+            {
+              "id": "b",
+              "text": "Hot drops can roll down his leg into the boot"
+            },
+            {
+              "id": "c",
+              "text": "His boots will wear out",
+              "feedback": "That is not what could hurt him."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does a hot drop go when it rolls down his leg?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Pant legs go over the boots, so sparks and hot metal fall past them and not in.",
+          "difficulty": 2.4,
+          "sources": ["tdi-welding"]
+        },
+        {
+          "id": "gear-comes-off",
+          "type": "choice",
+          "skills": ["practical.safety.protective-gear"],
+          "prompt": "You have put your gear on. When is it safe to lift your helmet while others weld in the same shop?",
+          "options": [
+            {
+              "id": "a",
+              "text": "As soon as your own arc stops",
+              "feedback": "Another arc can still reach your eyes."
+            },
+            {
+              "id": "b",
+              "text": "When your arc is off and no other arc can reach you"
+            },
+            {
+              "id": "c",
+              "text": "Never, not even at home",
+              "feedback": "It comes off when there is no arc near you."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Whose arc could you see?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The rays of any arc nearby can hurt your eyes, not only your own. Behind a screen, you are out of their way.",
+          "difficulty": 0,
+          "sources": ["cfr-1910-252"]
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "type": "text",
+      "title": "The order",
+      "body": "Do things in this order.\n\n1. Look around: what could burn, and who is nearby?\n2. Look at the cables, the clamp and the gun.\n3. Clean the steel, with safety glasses on.\n4. Put on the jacket, the helmet and the gloves.\n5. Switch on the fume extractor.\n6. Only then switch on the welder.",
+      "sources": ["cfr-1910-252", "osha-3647", "tdi-welding"]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "item": {
+        "id": "booth-order",
+        "type": "order",
+        "skills": ["practical.welding.safety"],
+        "prompt": "Put these steps in the order from this lesson.",
+        "entries": [
+          {
+            "id": "look",
+            "text": "Move things that can burn out of the way"
+          },
+          {
+            "id": "brush",
+            "text": "Brush the steel clean, with safety glasses on"
+          },
+          {
+            "id": "dress",
+            "text": "Put on the jacket, the helmet and the gloves"
+          },
+          {
+            "id": "start",
+            "text": "Switch on the welder"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What should be done before the machine is on?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First the room, then the steel, then your own gear. The machine comes last, so nothing is live while you prepare.",
+        "difficulty": 1.7,
+        "sources": ["cfr-1910-252"]
+      }
+    },
+    {
+      "id": "elsewhere",
+      "type": "text",
+      "title": "Rules in other places",
+      "body": "Rules change when people learn more. In Victoria, a state of Australia, new limits for metals in the air at work start in December 2029. For manganese, a metal in welding smoke, the limit drops to one tenth of the old one or less. Look up the rules where you live. They may be stricter than the ones in this course.",
+      "sources": ["worksafe-vic"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why does the welder come last in the order, and not first, so that it can warm up?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab you will get ready to weld from start to finish. Nothing will be hot yet."
+    }
+  ]
+}
