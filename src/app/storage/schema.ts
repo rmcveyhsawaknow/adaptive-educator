@@ -64,16 +64,31 @@ export const masterySchema = z.strictObject({
   weighted: z.number(),
 }) satisfies z.ZodMiniType<MasteryRecord>
 
+const activityType = z.enum(['lesson', 'lab', 'assessment', 'placement'] satisfies ActivityType[])
+const minutes = z.number().check(z.nonnegative())
 const planSchema = z.strictObject({
   created: time,
+  day: z.number().check(z.int()),
+  minutes,
+  credit: z.strictObject({ baseline: z.number(), stretch: z.number(), exploration: z.number() }),
+  skipped: z.array(id).check(z.maxLength(500)),
   items: z
     .array(
       z.strictObject({
         id,
+        day: z.number().check(z.int()),
         kind: z.enum(['baseline', 'stretch', 'exploration', 'check']),
+        type: activityType,
         course: z.optional(id),
-        activity: z.optional(id),
-        subject: z.optional(id),
+        activity: id,
+        subject: id,
+        skill: z.optional(id),
+        offer: z.optional(
+          z
+            .array(z.strictObject({ course: id, activity: id, subject: id, type: activityType, minutes }))
+            .check(z.maxLength(20)),
+        ),
+        minutes,
         reason: z.string().check(z.maxLength(500)),
         done: z.boolean(),
       }),
@@ -147,6 +162,8 @@ const placementSchema = z.strictObject({
   ),
 }) satisfies z.ZodMiniType<PlacementRecord>
 
+/** Course and activity id joined by a dot. */
+const finishedKey = z.string().check(z.regex(ID), z.maxLength(401))
 const profileWeights = z.partialRecord(z.enum(INTERESTS), z.number().check(z.minimum(0), z.maximum(1)))
 const interestSchema = z.strictObject({
   values: z.record(z.enum(INTERESTS), z.number()),
@@ -164,13 +181,19 @@ const interestSchema = z.strictObject({
 }) satisfies z.ZodMiniType<InterestRecord>
 
 export const engineRecordsSchema = z.strictObject({
-  start: z.optional(z.strictObject({ grade: z.number().check(z.int(), z.minimum(0), z.maximum(12)) })),
+  start: z.optional(
+    z.strictObject({
+      grade: z.number().check(z.int(), z.minimum(0), z.maximum(12)),
+      minutes: z.optional(minutes),
+    }),
+  ),
   placement: z.optional(placementSchema),
   behavior: z.optional(behaviorSchema),
   interests: z.optional(interestSchema),
   strengthHistory: z.optional(strengthHistorySchema),
   dismissedStrengths: z.optional(z.array(z.enum(DIMENSIONS))),
   plan: z.optional(planSchema),
+  finished: z.optional(z.record(finishedKey, time)),
 }) satisfies z.ZodMiniType<Partial<EngineRecords>>
 
 const share = z.number().check(z.minimum(0), z.maximum(1))
@@ -179,7 +202,7 @@ const seconds = z.number().check(z.nonnegative())
 
 const placeFields = {
   course: z.optional(id),
-  type: z.enum(['lesson', 'lab', 'assessment', 'placement'] satisfies ActivityType[]),
+  type: activityType,
   activity: id,
 }
 const modality = z.enum(['read', 'watch', 'listen', 'interact', 'hands-on'] satisfies Modality[])

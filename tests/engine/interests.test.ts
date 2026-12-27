@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { engineRecordsSchema } from '../../src/app/storage/schema'
+import type { Catalog } from '../../src/engine/catalog'
 import type { LearningEvent } from '../../src/engine/events'
 import {
   answerInventory,
@@ -10,25 +11,35 @@ import {
   inventoryDue,
   rankInterests,
   type InterestProfile,
-  type ProfileOf,
 } from '../../src/engine/interests'
 import { INVENTORIES } from '../../src/engine/inventory'
 import { createLearn, resetInterests } from '../../src/engine/learn'
-import type { EngineState } from '../../src/engine/records'
+import type { EngineState, PlanItem, PlanRecord } from '../../src/engine/records'
 import { SkillGraph } from '../../src/engine/skill-graph'
 
 const DAY = 86_400_000
 const noon = (day: number) => new Date(2026, 0, 5 + day, 12).getTime()
 
-const PROFILES: Record<string, InterestProfile> = {
-  welding: { realistic: 1 },
-  biology: { investigative: 1 },
-  painting: { artistic: 1 },
-  carving: { artistic: 1 },
+const course = (id: string, interests: InterestProfile) => ({
+  id,
+  subject: 'crafts',
+  trade: false,
+  interests,
+  activities: [],
+})
+const catalog: Catalog = {
+  subjects: [
+    { id: 'crafts', name: 'crafts' },
+    { id: 'biology', name: 'biology', interests: { investigative: 1 } },
+  ],
+  courses: [
+    course('welding', { realistic: 1 }),
+    course('biology', { investigative: 1 }),
+    course('painting', { artistic: 1 }),
+    course('carving', { artistic: 1 }),
+  ],
 }
-const profileOf: ProfileOf = (among, id) =>
-  among === 'course' || among === 'subject' ? PROFILES[id] : undefined
-const learn = createLearn(new SkillGraph([]), profileOf)
+const learn = createLearn(new SkillGraph([]), catalog)
 const empty: EngineState = { mastery: [], records: {} }
 
 type Choice = Extract<LearningEvent, { verb: 'chose' }>
@@ -79,10 +90,13 @@ describe('choices', () => {
   })
 
   it('see plan items as their course or subject', () => {
-    const item = (id: string, over: object) =>
-      ({ id, kind: 'exploration', reason: '', done: false, ...over }) as const
-    const plan = {
+    const item = (id: string, over: object) => ({ id, ...over }) as PlanItem
+    const plan: PlanRecord = {
       created: 0,
+      day: 0,
+      minutes: 25,
+      credit: { baseline: 0, stretch: 0, exploration: 0 },
+      skipped: [],
       items: [item('one', { course: 'welding' }), item('two', { subject: 'biology' }), item('three', {})],
     }
     const offer = chose({ among: 'plan-item', object: 'one', offered: ['one', 'two', 'three', 'gone'] })

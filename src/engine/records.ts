@@ -1,5 +1,5 @@
 import type { Modality } from '../schema/content.ts'
-import type { LearningEvent } from './events.ts'
+import type { ActivityType, LearningEvent } from './events.ts'
 import type { InterestProfile, InterestValues } from './interests.ts'
 import type { Dimension } from './skill-graph.ts'
 
@@ -31,13 +31,33 @@ export interface MasteryRecord {
   weighted: number
 }
 
+export type Track = 'baseline' | 'stretch' | 'exploration'
+
+/** Something the learner can pick for an exploration item. */
+export interface PlanOption {
+  course: string
+  activity: string
+  subject: string
+  type: ActivityType
+  minutes: number
+}
+
 export interface PlanItem {
   id: string
+  /** Days since 1970 on this device. */
+  day: number
   /** Why the item is in the plan. "check" places a subject that has not been placed yet. */
-  kind: 'baseline' | 'stretch' | 'exploration' | 'check'
+  kind: Track | 'check'
+  type: ActivityType
+  /** Left out for a check. */
   course?: string
-  activity?: string
-  subject?: string
+  activity: string
+  subject: string
+  /** The skill it was chosen for. */
+  skill?: string
+  /** For exploration: everything on offer. The item itself is the suggestion. */
+  offer?: PlanOption[]
+  minutes: number
   /** Shown to the learner. */
   reason: string
   done: boolean
@@ -45,6 +65,14 @@ export interface PlanItem {
 
 export interface PlanRecord {
   created: number
+  /** The day it was made for. */
+  day: number
+  /** Time for that day. */
+  minutes: number
+  /** How much of its share each track is still owed, in activities. */
+  credit: Record<Track, number>
+  /** Skills, activities and subjects the learner swapped away that day. */
+  skipped: string[]
   items: PlanItem[]
 }
 
@@ -52,6 +80,8 @@ export interface PlanRecord {
 export interface StartRecord {
   /** The school year to assume, from kindergarten (0) to 12. */
   grade: number
+  /** Time to spend a day. */
+  minutes?: number
 }
 
 /** A mean in which old events count less and less. */
@@ -139,6 +169,8 @@ export interface EngineRecords {
   /** Strengths the learner said do not fit. The app does not name them or plan from them. */
   dismissedStrengths: Dimension[]
   plan: PlanRecord
+  /** When each activity was last finished, by "course.activity". */
+  finished: Record<string, number>
 }
 
 export interface EngineState {

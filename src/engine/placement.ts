@@ -271,10 +271,11 @@ export function observePlacement(
   graph: SkillGraph,
   mastery: Mastery,
   state: EngineState,
-  record: PlacementRecord = EMPTY,
+  saved: PlacementRecord | undefined,
   event: LearningEvent,
-): PlacementRecord {
-  if (!('type' in event) || event.type !== 'placement') return record
+): PlacementRecord | undefined {
+  if (!('type' in event) || event.type !== 'placement') return saved
+  const record = saved ?? EMPTY
   const { activity } = event
   const { [activity]: run, ...others } = record.running
   switch (event.verb) {

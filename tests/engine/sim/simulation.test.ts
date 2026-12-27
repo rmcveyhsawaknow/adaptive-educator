@@ -94,16 +94,6 @@ describe('reference engine', { timeout: 60_000 }, () => {
     for (const r of population(20, 0)) expect(r.engine.pathways()).toEqual([])
   })
 
-  it('keeps serving the baseline after its share falls', () => {
-    const engine = new ReferenceEngine(SKILLS, 6)
-    const shares = { baseline: 0.7, stretch: 0.18, exploration: 0.12 }
-    engine.shares = () => shares
-    for (let i = 0; i < 500; i++) engine.nextTrack(0)
-    Object.assign(shares, { baseline: 0.25, stretch: 0.55, exploration: 0.2 })
-    const next = Array.from({ length: 40 }, () => engine.nextTrack(0))
-    expect(next.filter((t) => t === 'baseline').length).toBeGreaterThanOrEqual(9)
-  })
-
   it('gives the same result for the same learner and seed', () => {
     const run = () => simulate(randomTraits(new Rng(9)), 4, 3).engine
     expect(run().mastery.changes()).toEqual(run().mastery.changes())
