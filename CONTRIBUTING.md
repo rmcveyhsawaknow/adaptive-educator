@@ -28,7 +28,7 @@ To apply or update it, the owner opens Settings, Rules, Rulesets, New ruleset, I
 ## Pull requests
 
 - Target `develop`, and name the issue with `Closes #<issue>`. A workflow closes the issue when the pull request merges, because GitHub only does that by itself for the default branch.
-- Run `npm run check`, `npm test`, `npm run build` and `npm run check:hosts` before asking for review. CI runs the same.
+- Run `npm run check`, `npm test`, `npm run build`, `npm run check:hosts` and `npm run e2e` before asking for review. CI runs the same.
 - One issue per pull request.
 
 ## Privacy
