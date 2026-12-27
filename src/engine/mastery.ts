@@ -1,7 +1,7 @@
 // What the learner knows, skill by skill, and when to review it. See docs/adaptive/model.md, section 4.
 import { normalCdf, weigh } from './evidence.ts'
 import type { LearningEvent } from './events.ts'
-import type { EngineState, Learn, MasteryRecord } from './records.ts'
+import type { EngineState, MasteryRecord } from './records.ts'
 import { GRADE_LEVEL } from './scale.ts'
 import type { SkillGraph, SkillNode } from './skill-graph.ts'
 
@@ -127,6 +127,16 @@ export class Mastery {
     if (!record) this.#records.set(skill, (record = this.#fresh(this.#graph.get(skill))))
     this.#changed.add(skill)
     return record
+  }
+
+  /** Whether the skill is in the graph. */
+  knows(skill: string): boolean {
+    return this.#graph.has(skill)
+  }
+
+  /** Every record with an estimate of its own. */
+  all(): Iterable<Readonly<MasteryRecord>> {
+    return this.#records.values()
   }
 
   /** The records that changed since this was made. */
@@ -307,14 +317,3 @@ export class Mastery {
     return lastSeen ? lastSeen - Math.log2(MASTERY.reviewRecall) * halfLife * DAY : undefined
   }
 }
-
-/** Updates mastery from new events. Placement items are left to the placement engine (#21), which seeds. */
-export const learnMastery =
-  (graph: SkillGraph): Learn =>
-  (state, events) => {
-    const mastery = new Mastery(graph, state)
-    for (const event of events)
-      if ((event.verb === 'answered' || event.verb === 'performed') && event.type !== 'placement')
-        mastery.answer(event)
-    return { mastery: mastery.changes() }
-  }

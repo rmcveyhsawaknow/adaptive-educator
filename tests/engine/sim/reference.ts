@@ -1,6 +1,8 @@
-import { logistic, normalCdf } from '../../../src/engine/evidence'
+import { logistic } from '../../../src/engine/evidence'
 import { MASTERY, Mastery, type MasteryState } from '../../../src/engine/mastery'
 import type { MasteryRecord } from '../../../src/engine/records'
+import type { SkillGraph } from '../../../src/engine/skill-graph'
+import { rankStrengths, STRENGTHS } from '../../../src/engine/strengths'
 import {
   buildGraph,
   DIMENSIONS,
@@ -24,9 +26,6 @@ export const PARAMS = {
   placementItems: 15,
   placementMinItems: 8,
   placementStopSd: 0.6,
-  aptitudeSd: 0.8,
-  generalSd: 1.2,
-  strengthConfidence: 0.8,
   targetSuccess: 0.78,
   stretchSuccess: 0.72,
   interestStep: 0.25,
@@ -59,6 +58,7 @@ export class ReferenceEngine {
   private options: Options
   private params: Params
   readonly mastery: Mastery
+  private graph: SkillGraph
   private ids: string[]
   readonly placement: ({ mean: number; sd: number; items: number } | undefined)[] = SUBJECTS.map(
     () => undefined,
@@ -75,7 +75,8 @@ export class ReferenceEngine {
     this.params = params
     this.bySubject = SUBJECTS.map((_, s) => skills.filter((k) => k.subject === s))
     this.ids = skills.map(nodeId)
-    this.mastery = new Mastery(buildGraph(skills), { mastery: [], records: { start: { grade } } })
+    this.graph = buildGraph(skills)
+    this.mastery = new Mastery(this.graph, { mastery: [], records: { start: { grade } } })
   }
 
   /** The real mastery record of a skill. */
@@ -176,41 +177,13 @@ export class ReferenceEngine {
   // Strengths
 
   strengths(): Strength[] {
-    const n = DIMENSIONS.length
     if (this.options.naiveAptitude) return this.naiveStrengths()
-    // Unknowns: one overall level, then one value per dimension. Solves for all of them together.
-    const size = n + 1
-    const { generalSd, aptitudeSd } = this.params
-    const { skillSpread } = MASTERY
-    const precision = Array.from({ length: size }, (_, i) =>
-      Array.from({ length: size }, (_, j) => (i === j ? 1 / (i ? aptitudeSd : generalSd) ** 2 : 0)),
-    )
-    const right = Array<number>(size).fill(0)
-    this.skills.forEach(({ id }) => {
-      const s = this.estimate(id)
-      if (s.information < 0.05) return
-      const x = [1, ...this.skills[id].weights]
-      const y = s.weighted / s.information - GRADE_LEVEL[this.grade]
-      const trust = 1 / (1 / s.information + skillSpread ** 2)
-      for (let i = 0; i < size; i++) {
-        right[i] += trust * x[i] * y
-        for (let j = 0; j < size; j++) precision[i][j] += trust * x[i] * x[j]
-      }
-    })
-    const cov = invert(precision)
-    const mean = cov.map((row) => row.reduce((sum, c, j) => sum + c * right[j], 0))
-    return DIMENSIONS.map((_, d) => {
-      // This dimension minus the average of all eight.
-      const contrast = Array.from({ length: size }, (_, i) => (i === 0 ? 0 : (i === d + 1 ? 1 : 0) - 1 / n))
-      let score = 0
-      let variance = 0
-      for (let i = 0; i < size; i++) {
-        score += contrast[i] * mean[i]
-        for (let j = 0; j < size; j++) variance += contrast[i] * contrast[j] * cov[i][j]
-      }
-      const sd = Math.sqrt(variance)
-      return { dimension: d, score, sd, confidence: normalCdf(score / sd) }
-    }).sort((a, b) => b.score - a.score)
+    return rankStrengths(this.graph, this.mastery.all(), this.grade).map((s) => ({
+      dimension: DIMENSIONS.indexOf(s.dimension),
+      score: s.score,
+      sd: s.uncertainty,
+      confidence: s.confidence,
+    }))
   }
 
   private naiveStrengths(): Strength[] {
@@ -348,7 +321,7 @@ export class ReferenceEngine {
   /** Best matches first, or nothing while the evidence is thin. */
   pathways(): { pathway: Pathway; match: number }[] {
     const strengths = this.strengths()
-    const confident = strengths.filter((s) => s.sd < 0.6 * this.params.aptitudeSd).length
+    const confident = strengths.filter((s) => s.sd < 0.6 * STRENGTHS.dimensionSd).length
     if (confident < 4) return []
     const { inventory, choices } = this.evidenceOfInterest
     if (!inventory && choices < this.params.minChoices) return []
@@ -386,19 +359,4 @@ export function rankPathways(aptitude: number[], interest: number[]) {
       0.5 * similarity(aptitude, vector(pathway.aptitude)) +
       0.5 * clarity * similarity(interest, pathway.interest),
   })).sort((a, b) => b.match - a.match)
-}
-
-function invert(matrix: number[][]): number[][] {
-  const n = matrix.length
-  const a = matrix.map((row, i) => [...row, ...row.map((_, j) => (i === j ? 1 : 0))])
-  for (let i = 0; i < n; i++) {
-    const pivot = a[i][i]
-    for (let j = 0; j < 2 * n; j++) a[i][j] /= pivot
-    for (let r = 0; r < n; r++) {
-      if (r === i) continue
-      const f = a[r][i]
-      for (let j = 0; j < 2 * n; j++) a[r][j] -= f * a[i][j]
-    }
-  }
-  return a.map((row) => row.slice(n))
 }
