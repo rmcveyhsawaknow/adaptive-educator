@@ -29,6 +29,11 @@ describe('placeFor', () => {
     })
   })
 
+  it('passes on the grade band, so people in the room can match it', () => {
+    const course = { environment: { kind: 'book' as const }, gradeBand: '9-12' as const }
+    expect(placeFor({ course }, { space: 'shared' })).toMatchObject({ gradeBand: '9-12' })
+  })
+
   it('sends an unknown kind to the study nook', () => {
     expect(placeFor(inside({ kind: 'space-station' }), { space: 'shared' }).environment).toBe('study-nook')
   })
