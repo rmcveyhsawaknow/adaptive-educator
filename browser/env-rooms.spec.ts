@@ -488,7 +488,7 @@ test('a learner finds places by latitude and longitude, and reads about them', a
   const here = page.locator('.map-here')
   await expect(here).toHaveAttribute('cx', '900')
   const longitude = actions.getByRole('slider', { name: 'Longitude' })
-  for (let i = 0; i < 3; i++) await longitude.press('ArrowRight')
+  for (let i = 0; i < 6; i++) await longitude.press('ArrowRight')
   await expect(here).toHaveAttribute('cx', '1050')
 
   await actions.getByRole('button', { name: 'Look closely at the marker for Sydney' }).click()
