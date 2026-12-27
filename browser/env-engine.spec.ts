@@ -171,6 +171,7 @@ test('a scene can load more after entering, and can end the stage from its own u
 
 test('switching scenes 50 times does not grow memory', async ({ page }) => {
   test.setTimeout(120_000)
+  await page.emulateMedia({ reducedMotion: 'reduce' }) // a still camera, so every frame has the same draw calls
   const visit = (times: number) =>
     page.evaluate(async (count) => {
       const { stage, loadSampleNook } = window.engine
