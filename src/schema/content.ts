@@ -29,7 +29,12 @@ const text = (max: number) =>
 const label = text(160).regex(/^[^\r\n]*$/, 'Must be a single line')
 
 /** Markdown with inline math between dollar signs. HTML is refused so content can never inject markup. */
-const markdown = text(6000).regex(/^(?![\s\S]*<[a-zA-Z/!])/, 'HTML is not allowed, use Markdown')
+const markdown = text(6000)
+  .regex(/^(?![\s\S]*<[a-zA-Z/!])/, 'HTML is not allowed, use Markdown')
+  .regex(
+    /^(?![\s\S]*(\]\(|:\/\/))/,
+    'Links and inline images are not allowed. Cite a source, or use an image field',
+  )
 
 const mediaPath = (extensions: string) =>
   z

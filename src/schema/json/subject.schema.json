@@ -9,7 +9,14 @@
     },
     "id": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
     "title": { "type": "string", "maxLength": 160, "pattern": "^[^\\r\\n]*$" },
-    "summary": { "type": "string", "maxLength": 6000, "pattern": "^(?![\\s\\S]*<[a-zA-Z/!])" }
+    "summary": {
+      "type": "string",
+      "maxLength": 6000,
+      "allOf": [
+        { "type": "string", "pattern": "^(?![\\s\\S]*<[a-zA-Z/!])" },
+        { "type": "string", "pattern": "^(?![\\s\\S]*(\\]\\(|:\\/\\/))" }
+      ]
+    }
   },
   "required": ["id", "title", "summary"],
   "additionalProperties": false,

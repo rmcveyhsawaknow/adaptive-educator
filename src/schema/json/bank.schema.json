@@ -270,7 +270,14 @@
         "additionalProperties": false
       }
     },
-    "__schema17": { "type": "string", "maxLength": 6000, "pattern": "^(?![\\s\\S]*<[a-zA-Z/!])" },
+    "__schema17": {
+      "type": "string",
+      "maxLength": 6000,
+      "allOf": [
+        { "type": "string", "pattern": "^(?![\\s\\S]*<[a-zA-Z/!])" },
+        { "type": "string", "pattern": "^(?![\\s\\S]*(\\]\\(|:\\/\\/))" }
+      ]
+    },
     "__schema18": {
       "description": "Recorded prompt. Without it the app reads the prompt aloud",
       "allOf": [{ "$ref": "#/definitions/__schema19" }]
@@ -315,8 +322,12 @@
     },
     "__schema24": { "type": "number", "minimum": 0, "maximum": 1 },
     "__schema25": {
-      "description": "Shown in review. Say why the answer is right",
-      "allOf": [{ "$ref": "#/definitions/__schema17" }]
+      "allOf": [
+        { "type": "string", "pattern": "^(?![\\s\\S]*<[a-zA-Z/!])" },
+        { "type": "string", "pattern": "^(?![\\s\\S]*(\\]\\(|:\\/\\/))" },
+        { "$ref": "#/definitions/__schema17" }
+      ],
+      "description": "Shown in review. Say why the answer is right"
     },
     "__schema26": {
       "type": "number",
@@ -515,8 +526,12 @@
         "name": { "$ref": "#/definitions/__schema3" },
         "severity": { "type": "string", "enum": ["caution", "danger"] },
         "teaching": {
-          "description": "Why it is dangerous and what to do instead",
-          "allOf": [{ "$ref": "#/definitions/__schema17" }]
+          "allOf": [
+            { "type": "string", "pattern": "^(?![\\s\\S]*<[a-zA-Z/!])" },
+            { "type": "string", "pattern": "^(?![\\s\\S]*(\\]\\(|:\\/\\/))" },
+            { "$ref": "#/definitions/__schema17" }
+          ],
+          "description": "Why it is dangerous and what to do instead"
         },
         "rule": {
           "oneOf": [

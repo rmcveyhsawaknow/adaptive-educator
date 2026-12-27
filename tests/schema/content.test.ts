@@ -82,6 +82,12 @@ describe('single file rules', () => {
     ['an insecure link', courseFile, (c) => (c.sources[0].url = 'http://example.org'), 'https://'],
     ['a blank title', lessonFile, (l) => (l.title = ' '), 'blank'],
     ['HTML in text', lessonFile, (l) => (l.steps[0].body = 'Hi <img src=x>'), 'HTML is not allowed'],
+    [
+      'a link in text',
+      lessonFile,
+      (l) => (l.steps[0].body = '[go](https://x.org)'),
+      'Links and inline images',
+    ],
     ['an unknown step type', lessonFile, (l) => (l.steps[0].type = 'video'), 'steps[0].type: Unknown'],
     ['a repeated step id', lessonFile, (l) => (l.steps[1].id = 'hook'), 'same id'],
     ['a remote image', lessonFile, (l) => (l.steps[1].image.src = 'https://x.org/a.png'), 'media/'],

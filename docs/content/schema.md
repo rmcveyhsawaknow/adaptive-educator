@@ -47,7 +47,7 @@ A **source** has an `id`, `title`, `publisher`, `https` link in `url`, and the d
 
 ## Text
 
-Longer text fields, such as `body`, `prompt` and `explanation`, take Markdown, with inline math between dollar signs: `$\\frac{1}{4}$` in JSON. HTML is refused. Titles, labels and `alt` text are one plain line. Images and audio are files in the `media/` folder. Links to files on other sites are refused.
+Longer text fields, such as `body`, `prompt` and `explanation`, take Markdown, with inline math between dollar signs: `$\\frac{1}{4}$` in JSON. HTML is refused. Titles, labels and `alt` text are one plain line. Images and audio are files in the `media/` folder. Links and inline images are refused in text. Cite a page in `sources`, where the app can list it for the learner.
 
 ## Lesson
 

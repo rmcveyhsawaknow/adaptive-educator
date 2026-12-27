@@ -12,7 +12,7 @@ Schools used to offer shop class, welding and other trades. Most no longer do. T
 - **A plan that adapts.** You always get the fundamentals. Where you are strong, you are challenged further.
 - **Learn in the right place.** Every course has lessons, a lab and an assessment inside a 3D environment that fits it: a classroom or your own study nook for book work, a workshop with real tools for trades, a science lab, a museum or the historic place itself.
 - **Find your path.** Your strengths and interests point to pathways, each with a taster to try.
-- **Private and portable.** No account and no server. Progress stays on your device.
+- **Private and portable.** No account and no server. Progress stays on your device. See the [privacy baseline](docs/privacy.md).
 
 ## Follow the work
 

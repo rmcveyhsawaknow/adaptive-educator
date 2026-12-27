@@ -78,7 +78,14 @@
     "__schema0": { "type": "string" },
     "__schema1": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
     "__schema2": { "type": "string", "maxLength": 160, "pattern": "^[^\\r\\n]*$" },
-    "__schema3": { "type": "string", "maxLength": 6000, "pattern": "^(?![\\s\\S]*<[a-zA-Z/!])" },
+    "__schema3": {
+      "type": "string",
+      "maxLength": 6000,
+      "allOf": [
+        { "type": "string", "pattern": "^(?![\\s\\S]*<[a-zA-Z/!])" },
+        { "type": "string", "pattern": "^(?![\\s\\S]*(\\]\\(|:\\/\\/))" }
+      ]
+    },
     "__schema4": {
       "type": "string",
       "maxLength": 120,
