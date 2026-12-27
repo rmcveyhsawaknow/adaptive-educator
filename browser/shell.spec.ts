@@ -103,6 +103,8 @@ test('the learner and the open question survive a reload', async ({ page }) => {
   await page.goto(`${DEV_URL}/${COURSE}&assessment=unit-check`)
   await page.getByRole('button', { name: 'Start' }).click()
   await page.getByRole('button', { name: 'Next' }).click()
+  // As a learner would. Without this, the page can be gone before the click has saved anything.
+  await expect(page.getByRole('heading', { name: 'Question 2 of 6' })).toBeVisible()
   await page.reload()
   await page.getByRole('button', { name: 'Carry on at question 2' }).click()
   await expect(page.getByRole('heading', { name: 'Question 2 of 6' })).toBeFocused()
