@@ -1,0 +1,85 @@
+// Puts the content folder into the app. A build gets published courses only. The development server also
+// shows drafts, so authors can see their work.
+import { readdirSync, readFileSync } from 'node:fs'
+import { join, relative, sep } from 'node:path'
+import type { Plugin } from 'vite'
+import type { ContentIndex, CourseCard } from '../src/schema/content-index.ts'
+import { validateContent, type ContentLibrary } from '../src/schema/validate.ts'
+
+/** Every file under the folder by its path with forward slashes. Only JSON files carry their text. */
+export function readContentFolder(root: string): Map<string, string> {
+  const files = new Map<string, string>()
+  for (const entry of readdirSync(root, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile()) continue
+    const path = join(entry.parentPath, entry.name)
+    files.set(
+      relative(root, path).split(sep).join('/'),
+      entry.name.endsWith('.json') ? readFileSync(path, 'utf8') : '',
+    )
+  }
+  return files
+}
+
+export function buildIndex(library: ContentLibrary, drafts: boolean): ContentIndex {
+  const courses = [...library.courses.values()]
+    .filter(({ course }) => drafts || course.status === 'published')
+    .map(({ course, lessons, labs, assessments }): CourseCard => {
+      const { id, status, subject, title, summary, gradeBand, environment, skills, minutes } = course
+      const parts = { lesson: lessons, lab: labs, assessment: assessments }
+      const activities = course.units.flatMap((unit) =>
+        unit.activities.map((activity) => {
+          const { title, minutes } = parts[activity.type].get(activity.id)!
+          return { type: activity.type, id: activity.id, title, minutes }
+        }),
+      )
+      return { id, status, subject, title, summary, gradeBand, environment, skills, minutes, activities }
+    })
+  return { subjects: [...library.subjects.values()], skills: [...library.skills.keys()], courses }
+}
+
+/** Whether the app needs this file at run time. */
+export function isShipped(file: string, index: ContentIndex): boolean {
+  const [top, course] = file.split('/')
+  if (top === 'courses') return index.courses.some(({ id }) => id === course)
+  return top === 'subjects' || top === 'skills' || top === 'banks'
+}
+
+export function contentFiles(root = 'content'): Plugin {
+  const load = () => {
+    const files = readContentFolder(root)
+    const { library, problems } = validateContent(files)
+    if (problems.length > 0) {
+      const [{ file, path, message }] = problems
+      throw new Error(
+        `${root}/${file} ${path}: ${message}\nRun npm run content:check to see all ${problems.length}.`,
+      )
+    }
+    return { files, library }
+  }
+  return {
+    name: 'content-files',
+    generateBundle() {
+      const { files, library } = load()
+      const index = buildIndex(library, false)
+      this.emitFile({ type: 'asset', fileName: 'content/index.json', source: JSON.stringify(index) })
+      for (const [file, text] of files) {
+        if (!isShipped(file, index)) continue
+        const source = text ? JSON.stringify(JSON.parse(text)) : readFileSync(join(root, file))
+        this.emitFile({ type: 'asset', fileName: `content/${file}`, source })
+      }
+    },
+    // The development server already serves the folder itself, so only the index is missing.
+    configureServer(server) {
+      server.middlewares.use((request, response, next) => {
+        if (request.url?.split('?')[0] !== '/content/index.json') return next()
+        try {
+          const index = JSON.stringify(buildIndex(load().library, true))
+          response.setHeader('content-type', 'application/json')
+          response.end(index)
+        } catch (error) {
+          next(error)
+        }
+      })
+    },
+  }
+}

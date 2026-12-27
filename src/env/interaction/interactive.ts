@@ -1,0 +1,98 @@
+import type { EnvironmentContext, EnvironmentLoader, EnvironmentScene } from '../core/stage'
+import { mountActionList } from './action-list'
+import { mountDescription } from './describe'
+import type { Surface } from '../surface'
+import { InteractionView, type InteractionSetup } from './view'
+
+/** An environment the learner can use. It only builds a scene and names what is in it. */
+export interface InteractiveEnvironment extends EnvironmentScene {
+  interaction: InteractionSetup
+  /** Places in the scene that can show a picture from the lesson, by name, such as "wall" and "desk". */
+  surfaces?: Record<string, Surface>
+}
+
+export type InteractiveLoader = (
+  context: EnvironmentContext,
+) => Promise<InteractiveEnvironment> | InteractiveEnvironment
+
+export interface InteractionHost {
+  canvas: HTMLCanvasElement
+  /** An empty element exactly over the canvas, for the label beside the highlighted thing. */
+  overlay: HTMLElement
+  /** Where the action list goes. Keep it visible: it is the keyboard and screen reader path. */
+  panel: HTMLElement
+}
+
+const DESCRIPTION_ID = 'env-scene-description'
+
+/** Adds navigation, input, labels and the action list to an environment. Pass the result to `stage.goTo`. */
+export function interactive(load: InteractiveLoader, host: InteractionHost): EnvironmentLoader {
+  return async (context) => {
+    const environment = await load(context)
+    const { canvas, overlay, panel } = host
+    let entered = false
+    let view: InteractionView | null = null
+    let removeList = () => {}
+    let removeDescription = () => {}
+
+    return {
+      scene: environment.scene,
+      camera: environment.camera,
+      enter() {
+        entered = true
+        overlay.classList.add('env-overlay')
+        canvas.classList.add('env-canvas')
+        canvas.tabIndex = 0
+        canvas.removeAttribute('aria-hidden')
+        canvas.setAttribute('role', 'application')
+        canvas.setAttribute(
+          'aria-label',
+          '3D view. Left and right arrows choose a thing, Enter uses it. The list of actions does the same.',
+        )
+        canvas.style.touchAction = 'none'
+        view = new InteractionView(
+          environment.interaction,
+          environment.scene,
+          environment.camera,
+          canvas,
+          overlay,
+        )
+        const description = mountDescription(panel, environment.interaction.world)
+        // The picture already shows it, so only screen readers get the words.
+        description.element.classList.add('is-unseen')
+        description.element.id = DESCRIPTION_ID
+        canvas.setAttribute('aria-describedby', DESCRIPTION_ID)
+        removeDescription = description.remove
+        removeList = mountActionList(panel, environment.interaction.world, (subject) =>
+          view?.lookToward(subject),
+        )
+        environment.enter?.()
+      },
+      update(frame) {
+        environment.update?.(frame)
+        view?.update(frame)
+      },
+      pause: () => environment.pause?.(),
+      resume: () => environment.resume?.(),
+      setQuality: (quality) => environment.setQuality?.(quality),
+      contextRestored: () => environment.contextRestored?.(),
+      dispose() {
+        // A scene that was never entered must not touch the canvas, which belongs to another one.
+        if (entered) leave()
+        environment.dispose?.()
+      },
+    }
+
+    function leave() {
+      view?.dispose()
+      removeList()
+      removeDescription()
+      canvas.removeAttribute('tabindex')
+      canvas.removeAttribute('role')
+      canvas.removeAttribute('aria-label')
+      canvas.removeAttribute('aria-describedby')
+      canvas.setAttribute('aria-hidden', 'true')
+      canvas.style.touchAction = ''
+    }
+  }
+}

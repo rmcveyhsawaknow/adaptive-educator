@@ -1,0 +1,133 @@
+// Reports the size of every shipped model and fails when one breaks its budget, when a scene's models add up
+// to too much, or when a file has no license entry. Run it with `npm run check:assets`.
+// The limits are in asset-budgets.json. The reasons are in docs/design/art-direction.md.
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+import { NodeIO, type Document } from '@gltf-transform/core'
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
+import { getSceneVertexCount, VertexCountMethod } from '@gltf-transform/functions'
+import budgets from './asset-budgets.json' with { type: 'json' }
+
+export interface Cost {
+  kilobytes: number
+  triangles: number
+  drawCalls: number
+  /** Longest side of the largest texture, in pixels. */
+  textureSize: number
+  /** Memory on the graphics card, where textures are not compressed. */
+  textureMegabytes: number
+}
+
+export interface ManifestEntry {
+  author: string
+  license: string
+  source: string
+  changes: string
+  /** The environments that load this model. Their totals are checked too. */
+  scenes: string[]
+}
+
+/** docs/licensing.md allows these. NC, ND and share-alike licenses are not allowed. */
+const LICENSES = new Set(['CC0-1.0', 'CC-BY-3.0', 'CC-BY-4.0', 'MIT', 'public-domain'])
+
+export function measure(document: Document, bytes: number): Cost {
+  const root = document.getRoot()
+  let drawCalls = 0
+  let vertices = 0
+  for (const scene of root.listScenes()) {
+    vertices += getSceneVertexCount(scene, VertexCountMethod.RENDER)
+    scene.traverse((node) => (drawCalls += node.getMesh()?.listPrimitives().length ?? 0))
+  }
+  const sizes = root.listTextures().map((texture) => texture.getSize() ?? [0, 0])
+  return {
+    kilobytes: bytes / 1024,
+    triangles: vertices / 3,
+    drawCalls,
+    textureSize: Math.max(0, ...sizes.flat()),
+    // Four bytes per pixel, plus a third for the smaller copies used at a distance.
+    textureMegabytes: sizes.reduce((sum, [w, h]) => sum + (w * h * 4 * 4) / 3, 0) / 1024 ** 2,
+  }
+}
+
+/** One message for every limit that `cost` is over. */
+export function overBudget(name: string, cost: Cost, budget: Partial<Cost>): string[] {
+  return (Object.keys(budget) as (keyof Cost)[])
+    .filter((key) => cost[key] > budget[key]!)
+    .map((key) => `${name}: ${key} is ${Math.ceil(cost[key])}, and the limit is ${budget[key]}`)
+}
+
+export function checkEntry(name: string, entry: ManifestEntry | undefined): string[] {
+  if (!entry) return [`${name}: has no entry in art/manifest.json`]
+  const problems = (['author', 'license', 'source', 'changes'] as const)
+    .filter((field) => !entry[field])
+    .map((field) => `${name}: the manifest entry has no ${field}`)
+  if (entry.license && !LICENSES.has(entry.license)) {
+    problems.push(`${name}: the license ${entry.license} is not allowed by docs/licensing.md`)
+  }
+  if (!entry.scenes?.length) problems.push(`${name}: the manifest entry names no scenes`)
+  return problems
+}
+
+export function sceneTotals(
+  costs: ReadonlyMap<string, Cost>,
+  manifest: Record<string, ManifestEntry>,
+): Map<string, Cost> {
+  const totals = new Map<string, Cost>()
+  for (const [name, cost] of costs) {
+    for (const scene of manifest[name]?.scenes ?? []) {
+      const total = totals.get(scene)
+      totals.set(scene, {
+        kilobytes: (total?.kilobytes ?? 0) + cost.kilobytes,
+        triangles: (total?.triangles ?? 0) + cost.triangles,
+        drawCalls: (total?.drawCalls ?? 0) + cost.drawCalls,
+        textureSize: Math.max(total?.textureSize ?? 0, cost.textureSize),
+        textureMegabytes: (total?.textureMegabytes ?? 0) + cost.textureMegabytes,
+      })
+    }
+  }
+  return totals
+}
+
+const names = (folder: string) =>
+  existsSync(folder)
+    ? readdirSync(folder)
+        .filter((file) => file.endsWith('.glb'))
+        .map((file) => file.slice(0, -4))
+    : []
+
+const rounded = (cost: Cost) =>
+  Object.fromEntries(Object.entries(cost).map(([key, value]) => [key, Math.round(value * 10) / 10]))
+
+if (import.meta.main) {
+  const root = join(import.meta.dirname, '..')
+  const shipped = join(root, 'public/assets/models')
+  const manifest: Record<string, ManifestEntry> = JSON.parse(
+    readFileSync(join(root, 'art/manifest.json'), 'utf8'),
+  ).models
+  const io = new NodeIO().registerExtensions(ALL_EXTENSIONS)
+  const problems: string[] = []
+  const costs = new Map<string, Cost>()
+  for (const name of names(shipped)) {
+    const file = join(shipped, `${name}.glb`)
+    const cost = measure(await io.read(file), statSync(file).size)
+    costs.set(name, cost)
+    problems.push(...checkEntry(name, manifest[name]), ...overBudget(name, cost, budgets.model))
+  }
+  const totals = sceneTotals(costs, manifest)
+  for (const [scene, cost] of totals) problems.push(...overBudget(`scene ${scene}`, cost, budgets.scene))
+
+  const sources = new Set(names(join(root, 'art/models')))
+  for (const name of sources) if (!costs.has(name)) problems.push(`${name}: not built. Run npm run assets`)
+  for (const name of costs.keys())
+    if (!sources.has(name)) problems.push(`${name}: has no source in art/models`)
+  for (const name of Object.keys(manifest))
+    if (!costs.has(name)) problems.push(`${name}: in the manifest, but not shipped`)
+
+  console.table(Object.fromEntries([...costs].map(([name, cost]) => [name, rounded(cost)])))
+  console.table(Object.fromEntries([...totals].map(([name, cost]) => [`scene ${name}`, rounded(cost)])))
+  if (problems.length > 0) {
+    console.error(`${problems.join('\n')}\n\nSee "Models" in docs/design/art-direction.md.`)
+    process.exit(1)
+  }
+  console.log('Every model is within budget and has a license entry.')
+}

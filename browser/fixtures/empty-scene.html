@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>A scene with nothing in it</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <canvas id="stage" width="320" height="240"></canvas>
+    <script type="module">
+      import { Color, PerspectiveCamera, Scene, WebGLRenderer } from 'three'
+
+      const renderer = new WebGLRenderer({ canvas: document.querySelector('#stage') })
+      const scene = new Scene()
+      scene.background = new Color(0x1d2330)
+      renderer.render(scene, new PerspectiveCamera())
+      document.body.dataset.ready = 'true'
+    </script>
+  </body>
+</html>

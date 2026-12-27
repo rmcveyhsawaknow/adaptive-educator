@@ -1,0 +1,443 @@
+// Validates a whole content folder. Works on file contents, not the disk, so it also runs in tests.
+import { z } from 'zod'
+import {
+  assessmentSchema,
+  bankSchema,
+  courseSchema,
+  labSchema,
+  lessonSchema,
+  skillsSchema,
+  subjectSchema,
+  type Assessment,
+  type Course,
+  type Hazard,
+  type Item,
+  type ItemBank,
+  type Lab,
+  type Lesson,
+  type SkillFile,
+  type Source,
+  type Subject,
+} from './content.ts'
+import { checkSkills } from '../engine/skill-graph.ts'
+
+export interface ContentProblem {
+  file: string
+  /** Where in the file, for example "steps[2].item.answer". Empty for the whole file. */
+  path: string
+  message: string
+}
+
+export interface CourseContent {
+  course: Course
+  lessons: Map<string, Lesson>
+  labs: Map<string, Lab>
+  assessments: Map<string, Assessment>
+}
+
+export interface ContentLibrary {
+  subjects: Map<string, Subject>
+  /** One file of skills per subject. Together they form the skill graph. */
+  skills: Map<string, SkillFile>
+  courses: Map<string, CourseContent>
+  banks: Map<string, ItemBank>
+}
+
+export interface ContentResult {
+  library: ContentLibrary
+  problems: ContentProblem[]
+}
+
+type Path = readonly PropertyKey[]
+type Report = (file: string, path: Path, message: string) => void
+
+const layout =
+  'Files belong in subjects/<id>.json, skills/<subject>.json, banks/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments}/<id>.json or a media/ folder beside them'
+
+const mediaFile = /^(banks|courses\/[^/]+)\/media\/.+$/
+
+/** Plainer wording for the two most common mistakes. Undefined keeps the message from Zod or the schema. */
+const describeIssue: z.core.$ZodErrorMap = (issue) => {
+  if (issue.code === 'invalid_union' && issue.discriminator) {
+    const known = Array.isArray(issue.options) ? issue.options.join(', ') : ''
+    return `Unknown or missing ${issue.discriminator}${known ? `. Use one of: ${known}` : ''}`
+  }
+  return issue.input === undefined ? 'This field is required' : undefined
+}
+
+function formatPath(path: Path): string {
+  return path.reduce<string>(
+    (out, key) =>
+      typeof key === 'number' ? `${out}[${key}]` : out ? `${out}.${String(key)}` : String(key),
+    '',
+  )
+}
+
+/**
+ * @param files Every file under the content folder, keyed by its path with forward slashes. JSON files
+ * carry their text. Other files only need to be present, so their value is ignored.
+ */
+export function validateContent(files: ReadonlyMap<string, string>): ContentResult {
+  const library: ContentLibrary = {
+    subjects: new Map(),
+    skills: new Map(),
+    courses: new Map(),
+    banks: new Map(),
+  }
+  const problems: ContentProblem[] = []
+  const report: Report = (file, path, message) => problems.push({ file, path: formatPath(path), message })
+  /** Courses with a file that did not parse. Their cross references would only repeat that problem. */
+  const broken = new Set<string>()
+  /** Set when a skills file did not parse, so a missing skill may only be hidden by that problem. */
+  let skillsBroken = false
+
+  const read = <T extends { id: string }>(
+    file: string,
+    schema: z.ZodType<T>,
+    id: string,
+  ): T | undefined => {
+    let data: unknown
+    try {
+      data = JSON.parse(files.get(file)!)
+    } catch (error) {
+      report(file, [], `Not valid JSON: ${(error as Error).message}`)
+      return undefined
+    }
+    const result = schema.safeParse(data, { error: describeIssue })
+    if (!result.success) {
+      for (const issue of result.error.issues) report(file, issue.path, issue.message)
+      return undefined
+    }
+    if (result.data.id !== id) report(file, ['id'], `The id must match the file or folder name "${id}"`)
+    return result.data
+  }
+
+  const parts = new Map<string, Omit<CourseContent, 'course'>>()
+  const partsOf = (courseId: string) => {
+    let entry = parts.get(courseId)
+    if (!entry)
+      parts.set(courseId, (entry = { lessons: new Map(), labs: new Map(), assessments: new Map() }))
+    return entry
+  }
+  const courses = new Map<string, Course>()
+
+  for (const file of [...files.keys()].sort()) {
+    // Reference lists of standards codes. They have their own format and owner (#44).
+    if (file.startsWith('standards/')) continue
+    if (mediaFile.test(file)) {
+      const courseId = /^courses\/([^/]+)\//.exec(file)?.[1]
+      if (courseId) partsOf(courseId)
+      continue
+    }
+    const top = /^(subjects|skills|banks)\/([^/]+)\.json$/.exec(file)
+    const part = /^courses\/([^/]+)\/(?:(course)|(lessons|labs|assessments)\/([^/]+))\.json$/.exec(file)
+    if (top?.[1] === 'subjects') {
+      const subject = read(file, subjectSchema, top[2])
+      if (subject) library.subjects.set(top[2], subject)
+    } else if (top?.[1] === 'skills') {
+      const skills = read(file, skillsSchema, top[2])
+      if (skills) library.skills.set(top[2], skills)
+      else skillsBroken = true
+    } else if (top) {
+      const bank = read(file, bankSchema, top[2])
+      if (bank) library.banks.set(top[2], bank)
+    } else if (part) {
+      const [, courseId, isCourse, folder, id] = part
+      const entry = partsOf(courseId)
+      let found: { id: string } | undefined
+      if (isCourse) {
+        const course = read(file, courseSchema, courseId)
+        if (course) courses.set(courseId, course)
+        found = course
+      } else if (folder === 'lessons') {
+        const lesson = read(file, lessonSchema, id)
+        if (lesson) entry.lessons.set(id, lesson)
+        found = lesson
+      } else if (folder === 'labs') {
+        const lab = read(file, labSchema, id)
+        if (lab) entry.labs.set(id, lab)
+        found = lab
+      } else {
+        const assessment = read(file, assessmentSchema, id)
+        if (assessment) entry.assessments.set(id, assessment)
+        found = assessment
+      }
+      if (!found) broken.add(courseId)
+    } else {
+      report(file, [], `Unexpected file. ${layout}`)
+    }
+  }
+
+  const checkSubject = (file: string, id: string) => {
+    if (!files.has(`subjects/${id}.json`)) report(file, ['subject'], `There is no subjects/${id}.json`)
+  }
+
+  checkSkillFiles(library.skills, skillsBroken, checkSubject, report)
+  const knownSkills = new Set([...library.skills.values()].flatMap((file) => file.skills.map((s) => s.id)))
+  const checkSkillIds = (file: string, document: unknown) => {
+    if (!skillsBroken) checkSkillsExist(document, file, knownSkills, report)
+  }
+
+  for (const [courseId, entry] of parts) {
+    const file = `courses/${courseId}/course.json`
+    if (!files.has(file)) report(file, [], 'This course folder has no course.json')
+    const course = courses.get(courseId)
+    if (!course) continue
+    checkSubject(file, course.subject)
+    if (broken.has(courseId)) continue
+    const content = { course, ...entry }
+    library.courses.set(courseId, content)
+    checkCourse(courseId, content, files, report)
+    checkSkillIds(file, course)
+    for (const folder of Object.values(folders))
+      for (const [id, document] of entry[folder])
+        checkSkillIds(`courses/${courseId}/${folder}/${id}.json`, document)
+  }
+
+  for (const [bankId, bank] of library.banks) {
+    const file = `banks/${bankId}.json`
+    checkSubject(file, bank.subject)
+    checkReferences(bank, file, 'banks', bank.sources ?? [], files, report)
+    checkSkillIds(file, bank)
+    bank.items.forEach((item, i) => checkItem(item, file, ['items', i], report))
+  }
+
+  return { library, problems }
+}
+
+function checkSkillFiles(
+  library: ReadonlyMap<string, SkillFile>,
+  incomplete: boolean,
+  checkSubject: (file: string, id: string) => void,
+  report: Report,
+) {
+  const places = new Map<string, { file: string; index: number }>()
+  for (const [subject, { skills }] of library) {
+    const file = `skills/${subject}.json`
+    checkSubject(file, subject)
+    skills.forEach(({ id }, index) => {
+      places.set(id, { file, index })
+      if (!id.startsWith(`${subject}.`))
+        report(file, ['skills', index, 'id'], `Skills in this file start with "${subject}."`)
+    })
+  }
+  // With a file missing, its skills would all be reported as unknown.
+  if (incomplete) return
+  for (const { skill, field, message } of checkSkills([...library.values()].flatMap((f) => f.skills))) {
+    const { file, index } = places.get(skill)!
+    report(file, ['skills', index, field], message)
+  }
+}
+
+/** Checks every list of skill ids anywhere in a document. */
+function checkSkillsExist(
+  document: unknown,
+  file: string,
+  known: ReadonlySet<string>,
+  report: Report,
+  path: Path = [],
+) {
+  if (Array.isArray(document))
+    return document.forEach((entry, i) => checkSkillsExist(entry, file, known, report, [...path, i]))
+  if (typeof document !== 'object' || document === null) return
+  for (const [key, value] of Object.entries(document)) {
+    const at = [...path, key]
+    // Widget settings have names of their own.
+    if (key === 'settings') continue
+    if ((key === 'skills' || key === 'prerequisites') && Array.isArray(value))
+      value.forEach((id, i) => {
+        if (!known.has(id)) report(file, [...at, i], `There is no skill "${id}" in the skills/ folder`)
+      })
+    else checkSkillsExist(value, file, known, report, at)
+  }
+}
+
+const folders = { lesson: 'lessons', lab: 'labs', assessment: 'assessments' } as const
+
+function checkCourse(
+  courseId: string,
+  content: CourseContent,
+  files: ReadonlyMap<string, string>,
+  report: Report,
+) {
+  const { course } = content
+  const root = `courses/${courseId}`
+  const courseFile = `${root}/course.json`
+
+  // Every activity exists, and every file is used once.
+  const used = new Set<string>()
+  course.units.forEach((unit, u) =>
+    unit.activities.forEach((activity, a) => {
+      const at = ['units', u, 'activities', a, 'id']
+      const name = `${folders[activity.type]}/${activity.id}.json`
+      if (used.has(name)) report(courseFile, at, `${name} is already used in this course`)
+      else if (!content[folders[activity.type]].has(activity.id))
+        report(courseFile, at, `There is no ${root}/${name}`)
+      used.add(name)
+    }),
+  )
+  for (const folder of Object.values(folders))
+    for (const id of content[folder].keys())
+      if (!used.has(`${folder}/${id}.json`))
+        report(`${root}/${folder}/${id}.json`, [], 'No unit in course.json uses this file')
+  for (const type of ['lab', 'assessment'] as const)
+    if (!course.units.some((unit) => unit.activities.some((activity) => activity.type === type)))
+      report(courseFile, ['units'], `Every course needs at least one ${type}`)
+
+  const activities = [
+    ...content.lessons.values(),
+    ...content.labs.values(),
+    ...content.assessments.values(),
+  ]
+  const total = activities.reduce((sum, activity) => sum + activity.minutes, 0)
+  if (total !== course.minutes)
+    report(courseFile, ['minutes'], `The lessons, labs and assessments add up to ${total} minutes`)
+
+  // Skills: the course list, what is taught and what is assessed have to agree.
+  const taught = new Set<string>()
+  const assessed = new Set<string>()
+  const known = new Set([...course.skills, ...(course.prerequisites ?? [])])
+  const checkSkills = (file: string, path: Path, skills: readonly string[], allowed: Set<string>) =>
+    skills.forEach((skill, i) => {
+      if (!allowed.has(skill))
+        report(file, [...path, 'skills', i], `"${skill}" is not listed in the skills of course.json`)
+    })
+  /** Item ids are unique in a course, so a saved answer can be traced to its item. */
+  const itemFiles = new Map<string, string>()
+  const courseItem = (item: Item, file: string, path: Path) => {
+    const other = itemFiles.get(item.id)
+    if (other) report(file, [...path, 'id'], `Item "${item.id}" is already used in ${other}`)
+    itemFiles.set(item.id, file)
+    checkSkills(file, path, item.skills, known)
+    checkItem(item, file, path, report)
+  }
+
+  for (const [id, lesson] of content.lessons) {
+    const file = `${root}/lessons/${id}.json`
+    checkSkills(file, [], lesson.skills, new Set(course.skills))
+    lesson.skills.forEach((skill) => taught.add(skill))
+    lesson.steps.forEach((step, s) => {
+      if (step.type === 'check') courseItem(step.item, file, ['steps', s, 'item'])
+    })
+    checkReferences(lesson, file, root, course.sources, files, report)
+  }
+  for (const [id, lab] of content.labs) {
+    const file = `${root}/labs/${id}.json`
+    checkSkills(file, [], lab.skills, new Set(course.skills))
+    lab.skills.forEach((skill) => taught.add(skill))
+    checkProcedure(lab, file, [], report)
+    checkReferences(lab, file, root, course.sources, files, report)
+    if (course.environment.kind === 'trade' && lab.hazards.length === 0)
+      report(file, ['hazards'], 'Trade labs must teach at least one hazard')
+  }
+  for (const [id, assessment] of content.assessments) {
+    const file = `${root}/assessments/${id}.json`
+    assessment.items.forEach((item, i) => {
+      courseItem(item, file, ['items', i])
+      item.skills.forEach((skill) => assessed.add(skill))
+    })
+    if (assessment.delivery.mode === 'adaptive' && assessment.delivery.maxItems > assessment.items.length)
+      report(file, ['delivery', 'maxItems'], `There are only ${assessment.items.length} items`)
+    checkReferences(assessment, file, root, course.sources, files, report)
+  }
+  course.skills.forEach((skill, i) => {
+    if (!taught.has(skill)) report(courseFile, ['skills', i], `No lesson or lab teaches "${skill}"`)
+    if (!assessed.has(skill)) report(courseFile, ['skills', i], `No assessment item covers "${skill}"`)
+  })
+}
+
+function checkItem(item: Item, file: string, path: Path, report: Report) {
+  if (item.type === 'task') checkProcedure(item, file, path, report)
+}
+
+/** Checks the ids inside a lab or an in-scene task. */
+function checkProcedure(
+  procedure: Pick<Lab, 'materials' | 'stages' | 'hazards'>,
+  file: string,
+  path: Path,
+  report: Report,
+) {
+  const materials = new Set(procedure.materials.map((material) => material.id))
+  const steps = new Set(procedure.stages.flatMap((stage) => stage.steps.map((step) => step.id)))
+  const material = (id: string | undefined, at: Path) => {
+    if (id !== undefined && !materials.has(id))
+      report(file, [...path, ...at], `"${id}" is not listed in materials`)
+  }
+  const step = (id: string, at: Path) => {
+    if (!steps.has(id)) report(file, [...path, ...at], `There is no step "${id}"`)
+  }
+  procedure.stages.forEach((stage, s) =>
+    stage.steps.forEach((entry, i) => {
+      material(entry.target, ['stages', s, 'steps', i, 'target'])
+      material(entry.with, ['stages', s, 'steps', i, 'with'])
+      material(entry.to, ['stages', s, 'steps', i, 'to'])
+    }),
+  )
+  // A learner who follows the instructions must never trigger a hazard.
+  const all = procedure.stages.flatMap((stage, s) =>
+    stage.steps.map((entry, i) => ({ ...entry, stage: s, place: i, ordered: stage.ordered })),
+  )
+  procedure.hazards.forEach(({ rule }: Hazard, h) => {
+    const at = ['hazards', h, 'rule']
+    if (rule.type === 'require-before') {
+      step(rule.step, [...at, 'step'])
+      step(rule.before, [...at, 'before'])
+      const first = all.find((entry) => entry.id === rule.step)
+      const then = all.find((entry) => entry.id === rule.before)
+      if (!first || !then) return
+      const reversed =
+        first.stage > then.stage ||
+        (first.stage === then.stage && first.ordered && first.place >= then.place)
+      if (first === then) report(file, [...path, ...at, 'before'], 'A step cannot come before itself')
+      else if (reversed)
+        report(file, [...path, ...at], `The steps put "${rule.before}" before "${rule.step}"`)
+      return
+    }
+    material(rule.target, [...at, 'target'])
+    const clash = all.find((entry) => {
+      if (entry.target !== rule.target) return false
+      if (rule.type === 'forbid') return entry.action === rule.action
+      const { check } = entry
+      if (check.type === 'done' || check.property !== rule.property) return false
+      const needed = check.type === 'range' ? check.min : check.value
+      return typeof needed === 'number' && needed > rule.max
+    })
+    if (clash) report(file, [...path, ...at], `Step "${clash.id}" asks the learner to do this`)
+  })
+}
+
+/** Checks the media files and source ids named anywhere in a document. */
+function checkReferences(
+  document: unknown,
+  file: string,
+  folder: string,
+  sources: readonly Source[],
+  files: ReadonlyMap<string, string>,
+  report: Report,
+) {
+  const find = (id: string, at: Path) => {
+    const source = sources.find((entry) => entry.id === id)
+    if (!source) report(file, at, `"${id}" is not listed in the sources`)
+    return source
+  }
+  const visit = (value: unknown, path: Path) => {
+    if (Array.isArray(value)) return value.forEach((entry, i) => visit(entry, [...path, i]))
+    if (typeof value !== 'object' || value === null) return
+    const node = value as Record<string, unknown>
+    for (const [key, entry] of Object.entries(node)) {
+      const at = [...path, key]
+      // Widget settings have names of their own.
+      if (key === 'settings') continue
+      if (key === 'sources' && Array.isArray(entry))
+        entry.forEach((id, i) => typeof id === 'string' && find(id, [...at, i]))
+      else visit(entry, at)
+    }
+    // Images and audio.
+    if (typeof node.src !== 'string') return
+    if (!files.has(`${folder}/${node.src}`))
+      report(file, [...path, 'src'], `There is no ${folder}/${node.src}`)
+    if (typeof node.source === 'string' && find(node.source, [...path, 'source'])?.use === 'reference')
+      report(file, [...path, 'source'], `Reused media needs a source marked "adapted", with its license`)
+  }
+  visit(document, [])
+}

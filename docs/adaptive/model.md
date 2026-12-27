@@ -1,0 +1,336 @@
+# Adaptive learning model
+
+This is the specification for everything in `src/engine` that estimates, ranks, plans or recommends. Issues #21 to #29 implement it. Change this file first, then the code.
+
+The choices were ranked on [issue #20](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/20) and then tested on simulated learners (#28). One fact drives most of them: there is no server, so there is no pooled learner data. A model that must be trained or calibrated on many learners cannot be used.
+
+Numbers marked *assumed* are design choices, not measurements of real learners.
+
+## 1. The common scale
+
+Every ability and every difficulty is a number on one scale, in logits. The chance of a right answer depends on ability `θ`, item difficulty `b` and the guessing chance `c`:
+
+```
+known = 1 / (1 + e^-(θ - b))
+P     = c + (1 - c) × known
+```
+
+`c` is `1 / options` for multiple choice and 0 for a typed answer or a hands-on step. It is known from the item, so nothing is calibrated. When ability equals difficulty, a learner knows the answer half the time. One logit higher, 73 percent.
+
+An author gives each item a grade and one of three levels. On-grade difficulty (*assumed*):
+
+| Grade | K | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `L(grade)` | -4.3 | -3.1 | -2.1 | -1.3 | -0.6 | 0 | 0.5 | 0.95 | 1.35 | 1.7 | 2.0 | 2.3 | 2.6 |
+
+Zero is on-grade work in grade 5, so every item fits the -6 to 6 range of the [content schema](../content/schema.md). An easier item is 0.5 below and a harder one 0.5 above. The steps shrink because yearly growth on standardized tests falls sharply after the early grades [1]. A skill in the graph has a grade and one of the same three levels, and its difficulty is `L(grade)` plus or minus that step. "Above grade" compares the skill's grade with the learner's and ignores the step.
+
+An adult profile starts at grade 8 unless the learner picks another level.
+
+So a placement error of half a logit is less than one grade in grade 2, but more than one grade in grade 10. Screens show a grade range, never a single grade, in the upper years.
+
+## 2. How one answer changes an estimate
+
+Each estimate is a mean `μ` and a variance `v`. A score `s` runs from 0 to 1, so a lab rubric can give part marks.
+
+```
+pull        = (s - P) × known / P
+information = ((1 - P) / P) × known²
+v' = 1 / (1 / v + information)
+μ' = μ + v' × pull
+```
+
+This is an Elo-style update in which the step size comes from the uncertainty: large at first, small later. A right answer that could be a guess moves the estimate less than a typed one.
+
+| Event | How it counts |
+| --- | --- |
+| First answer, no hint | Full |
+| Right after a hint | `s = 0.5`, or the score itself when that is lower. This lowers the estimate when success was expected, on purpose: the learner needed help |
+| Second try | Right counts as `s = 0.5`. Wrong is not counted again, and further tries are not scored |
+| "I have not learned this yet" | `s = 0` with `c = 0`, because it is not a guess |
+| An item with several skills | Each skill gets an equal share of the pull and the information, because we cannot tell which one decided it |
+| Lab step | One item with `c = 0`, `s` from the rubric |
+| Skipped or timed out | Not scored and not used by any model |
+| Text not read aloud, on-grade difficulty of the skill above the reading estimate minus 1.0, and the skill has a verbal weight under 0.3 | Changes nothing in the learner model. See section 10 |
+
+Where a rule needs right or wrong, a score of 0.7 or more is right.
+
+The **reading estimate** is today's mean over the skills with a verbal weight of 0.6 or more and direct evidence, weighted by their information. Until there is any, no text is held back. It moves as the learner improves.
+
+## 3. Placement (#21)
+
+| | |
+| --- | --- |
+| Inputs | Grade, item bank with difficulties, answers |
+| Cold start | Mean `L(grade)`, standard deviation 1.5. With no grade, mean -0.6 and standard deviation 2.5, which covers the whole scale |
+| Next item | Only items that give at least half the information of the best one take part. Among them: the domain asked about least, then the skill asked about least, then the most information. The best item is as hard as the estimate for typed answers, and 0.31 easier with four options |
+| Update | Exact Bayesian update on a grid from 6 below to 6 above the starting level, in steps of 0.1. Each point is multiplied by `P^s × (1 - P)^(1 - s)` |
+| Stop | After 8 items or more once the standard deviation is 0.6 or less, or at 15 items, or when 10 minutes have passed. An item that is open at 10 minutes may be finished. Also after 5 answers that the reading rule left out |
+| Outputs | Ability and standard deviation per subject and per domain, and a plain-language report with a grade range |
+
+Every baseline subject is placed, plus a short hands-on reasoning set for spatial, mechanical and procedural work. The set needs no reading. The reading test comes first, because the reading rule in section 2 depends on it. An answer that rule leaves out does not count towards the estimate either. The rule uses the reading level at the start of the placement for all of its answers. One placement measures one subject, and an item measures its first skill.
+
+**Domains.** A domain is the second part of a skill id, such as fractions in math. It is expected to sit within 0.35 of its subject (*assumed*). Its answers are compared with the subject estimate: with `G = Σ pull` and `I = Σ information` from section 2, the domain differs by `v × G`, where `v = 1 / (1 / 0.35² + I)`. Its variance is `sd² + v`. Three or four answers per domain say little, so this difference stays small. Mastery finds the real gaps.
+
+**Stopping and retaking.** A learner can stop between items and carry on, from the same start. Kindergarten to grade 2 are offered a break every 5 items. Estimates change only when a placement is complete. A retake starts from the average estimate over the subject today. Its standard deviation is that of the last placement, grown as in section 4, and kept between 1.0 and 1.5. A first placement after some lessons starts from the same average with standard deviation 1.5, unless the grade is not known.
+
+**Seeding mastery.** Every skill without answers from lessons starts with the mean of its domain, and variance `domain variance + 0.5² - 0.35²`. A skill in a domain without answers gets the subject mean and variance `sd² + 0.5²`. This seed is also kept unchanged for the *already known* rule below. The 0.5 is how far single skills are expected to sit from the subject level (*assumed*).
+
+A skill with answers of its own knows more than a placement does. Its estimate and the seed are averaged, each weighted by one over its variance. A retake can therefore not erase what lessons showed.
+
+**The report** names up to three skills that the learner is proficient in with at least 80 percent chance, hardest first. Then it names the grades whose level is within one standard deviation: those the answers are typical for. Then it lists up to three places to start: the easiest skills with less than an even chance of proficiency whose prerequisites have more. Work at the learner's own level goes right only about half the time, so these can sit a grade or two below that range. It says the result is rough when the standard deviation is above 0.6.
+
+## 4. Mastery (#22)
+
+| | |
+| --- | --- |
+| Inputs | Scored events, day, skill graph |
+| Cold start | The placement seed. Without placement, `L(grade)` of the learner with variance `1.5² + 0.5²`. Without a grade, the grade of the skill |
+| Update | Before each scored answer add 0.04 to the mean, the expected gain from practice, and 0.01 to the variance. Then apply section 2 |
+| Outputs | Mean, variance, state and recall per skill |
+
+**Spread to neighbors.** When a mean rises by `x`, prerequisites with no direct answers yet rise by `0.3x`. When it falls, skills that build on it and have no direct answers fall by the same share. When an item has several skills, all of them are updated before any change spreads. It goes one step only and never changes a variance. The rules below need direct answers or the placement seed, so spread alone cannot create a claim.
+
+**States.** `b` is the skill's own difficulty.
+
+| State | Rule |
+| --- | --- |
+| Not started | No scored answers |
+| Learning | Anything below proficient |
+| Proficient | At least 4 answers, and an 80 percent chance that `known` is 0.70 or more at difficulty `b` |
+| Mastered | The same at 0.85, and success on at least 2 different days |
+| Needs review | Meets the proficient rule today, and predicted recall is under 0.80 |
+
+A skill with no answers counts as *already known* when the placement seed gives a 95 percent chance that it is proficient. The plan then skips it, and the learner can still open it. It stays secure through its first three answers, as long as today's estimate still gives an 80 percent chance that it is proficient.
+
+**Forgetting.** Recall after `d` days is `2^(-d / h)`, the form used in half-life regression [2]. The half-life `h` starts at 7 days (*assumed*) and changes at the first scored answer of a new day:
+
+`d` counts from the last scored answer, right or wrong.
+
+- Right: `h × (1.2 + 2 × (1 - recall))`. Recalling something nearly forgotten strengthens it most.
+- Wrong: `h × 0.6`.
+- `h` stays between 3 and 180 days. The variance grows by 0.003 per day since the last answer or placement. This applies whenever a state is read, and is stored at the next answer. An old estimate becomes less certain, not lower.
+
+A proficient skill is due for review when recall drops below 0.80, which is after about a third of its half-life.
+
+## 5. Strengths (#23)
+
+Eight dimensions: verbal, quantitative, spatial, mechanical, procedural, scientific, creative, social. Each skill carries weights over them that sum to 1.
+
+| | |
+| --- | --- |
+| Inputs | Direct answers only, from placement, lessons, stretch work and labs, with skill weights. Estimates spread from neighbors are not used |
+| Cold start | Every dimension 0 with standard deviation 0.8. The overall level is 0 with standard deviation 1.2 |
+| Outputs | For each dimension: score, standard deviation, confidence and the skills behind it |
+
+**Update.** For each skill keep two running sums over its direct answers, where `n` is the number of earlier practice answers on that skill and `μ` is the estimate before the answer and before the 0.04 is added:
+
+```
+I += information
+Y += information × (μ - 0.04 × n) + pull
+```
+
+`Y / I - L(grade)` uses the learner's own grade, not the skill's. It is how far the learner is above grade on that skill, after removing the gain that practice alone should bring. What remains is level reached plus faster or slower growth than expected. Without this step, whatever the plan schedules most would look like a strength.
+
+Then solve one small regression for the overall level `G` and the eight dimension values `A` together, each skill counting with weight `1 / (1/I + 0.5²)`. Skills with `I` under 0.05 are left out:
+
+```
+Y / I - L(grade) = G + Σ weight(d) × A(d)
+```
+
+The score of a dimension is `A(d)` minus the learner's own average. Its confidence is the chance that this is above zero. Learners are compared with themselves, never with other people.
+
+**Shown to the learner:**
+
+| Confidence | Shown as |
+| --- | --- |
+| 0.80 or more | A strength |
+| 0.20 to 0.80 | Not sure yet, with an activity that would tell us more |
+| Under 0.20 | "Growing area". Shown only in the detailed view |
+
+History keeps one snapshot of all eight scores per week, for five years. A learner can dismiss a strength, which the app then neither names nor plans from. They can also reset all of them, which forgets the evidence and the behavior signals but not what they know.
+
+### Behavior signals
+
+These describe how the learner works. They are never mixed into a strength score. Each is a running average with a half-life of 30 days, and is shown only after 20 events, while at least 5 events' worth of weight has not faded.
+
+| Signal | Measure | Used for |
+| --- | --- | --- |
+| Persistence | Misses tried again plus activities finished, as a share of misses plus activities finished or left. Assessments offer no second try, so misses there do not count | How soon a scaffold is offered |
+| Pace | Typical seconds for a right answer: the mean of the logarithm, so a few slow answers change little. Over 10 minutes counts as a break | How many items fit in a session |
+| Hint use | Hints per item, and success after a hint | Scaffold choice |
+| Modality | Success minus predicted success for each form, on first tries without hints. Each form's average is drawn toward zero as if forms differ by about 0.1. A form is named only when there is a 90 percent chance that it is ahead of the next one. With two equal forms, that names one for about 1 learner in 10 | Which form is offered first |
+| Hands-on lead | Success minus predicted success in interactive and hands-on work, less the same for reading, watching and listening | Lab share in the plan, evidence text |
+
+**Modality is not a learning style.** A large review found no adequate evidence for matching teaching to a learner's supposed style [3]. So the app never says "you are a visual learner". It offers first the form that has worked better so far, always offers the others, and gives every new skill in at least two forms.
+
+## 6. Interests (#24)
+
+| | |
+| --- | --- |
+| Inputs | Inventory answers, and free choices together with what else was on offer |
+| Cold start | Six zeros: Realistic, Investigative, Artistic, Social, Enterprising, Conventional |
+| Outputs | Six values, and the number of inventory answers and choices behind them |
+
+**Inventory.** Five statements per type, 30 in all, answered on a 5-point scale. Ages 5 to 8 get two picture statements per type. The starting value is the mean answer minus 3, times 0.85.
+
+**Choices.** The chance of picking option `k` from an offer is taken as `e^(x_k · i)` divided by the sum over the offer, where `x_k` is the option's interest profile. After a choice:
+
+```
+i += 0.25 × (x_chosen - expected x over the offer)
+```
+
+A choice counts only against what was really offered, so interest in a subject the learner has never seen is unknown, not low. Time spent beyond what was asked counts as a second choice of the same activity, at most once per activity.
+
+**Fading.** Values shrink toward zero with a half-life of 180 days (*assumed*), and the inventory is offered again after 180 days.
+
+**Wording must be our own.** The RIASEC model can be used, but the O\*NET Interest Profiler's text is licensed either without changes, or under developer terms with extra duties [4]. Neither fits our [licensing policy](../licensing.md). #24 writes original statements.
+
+## 7. The plan (#25)
+
+| | |
+| --- | --- |
+| Inputs | Mastery, strengths, skill graph, and the time available, which sets how many activities fit |
+| Cold start | The placement seed. Stretch follows the highest scores even before they are confident |
+| Update | Rebuilt after every session. The same state and seed give the same plan |
+| Outputs | Ordered activities for the day and the week, each with a track and a reason |
+
+Shares depend on how much of the required baseline is secure. Required means every baseline skill up to the learner's grade, and secure means proficient, mastered, needs review or already known.
+
+| Baseline secure | Baseline | Stretch | Exploration |
+| --- | --- | --- | --- |
+| Under 50% | 70% | 18% | 12% |
+| 50% to 80% | 60% | 25% | 15% |
+| 80% to 100% | Falls steadily to 25% | Rises steadily to 55% | Rises steadily to 20% |
+
+For each activity, every track earns its current share as credit. The track with the most credit is served and pays 1. Credit uses today's shares, so baseline work done earlier never counts against the baseline later. The 25 percent that remains at the end is review.
+
+- **Baseline:** skills due for review first, least remembered first. Then the lowest-grade open skill whose prerequisites are secure. Within a grade, the one closest to proficient.
+- **Stretch:** the open skill with the highest `Σ weight(d) × (1 + score(d))` over the top two dimensions. Baseline subjects must be above grade. Other subjects may start up to two grades below, because the learner may be new to them. Difficulty is at most 0.5 above the current estimate. If nothing fits, use any skill within 1.0 of the estimate.
+- **Exploration:** an offer of three subjects, led by those with the least evidence. A trade is always one of them. The learner picks.
+
+If no baseline skill is open, the activity goes to stretch. A learner can swap any activity. The baseline comes back in the next plan.
+
+## 8. Within a session (#26)
+
+| | |
+| --- | --- |
+| Inputs | Current skill estimate, answers in this activity, behavior signals |
+| Cold start | The seeded estimate for the skill |
+| Update | After every answer |
+| Outputs | Difficulty of the next item, scaffold, form of presentation, and an event for each change |
+
+- **Target success** is 78 percent, or 72 percent for stretch work. The band is 70 to 85 percent over a week. Theory puts the best rate for learning near 85 percent, but only for two-choice tasks and certain kinds of learner model [5], and at least one adaptive practice system has aimed for 75 [6]. The target sits between them.
+- **Next item:** choose the answer format first, then solve section 1 with its `c` for the difficulty that gives the target: `known = (target - c) / (1 - c)`. Items stay within 1.5 of the skill's difficulty.
+- **Two misses in a row:** the next item is 0.7 easier and comes with a hint. **Three:** a worked example. **Four:** switch to a prerequisite. This meets the "within three attempts" rule in #26.
+- **Four right in a row without hints:** the next item is 0.5 harder.
+
+## 9. Pathways (#27)
+
+| | |
+| --- | --- |
+| Inputs | Strength scores, interests, pathway profiles |
+| Cold start | No recommendation. The pathway page shows all pathways and tasters |
+| Update | After each session |
+| Outputs | Ranked pathways, each with a match, the evidence for it, a taster and next courses |
+
+```
+clarity = size / (size + 1), where size is the length of the interest vector
+match   = 0.5 × similarity(strengths, pathway strengths) + 0.5 × clarity × similarity(interests, pathway interests)
+```
+
+Similarity is the cosine after subtracting each profile's average. Unsure strengths are already pulled toward zero, so they count less than sure ones. Clarity does the same for faint or faded interests.
+
+**Evidence needed.** At least 4 of the 8 dimensions have a standard deviation under 0.48, and the learner has finished the inventory or made 10 choices.
+
+**What is shown.** The top three, and also the best match from any family (trade, technical, advanced) missing from them.
+
+## 10. Fairness rules
+
+These are requirements, and each needs a test.
+
+1. **Nothing is locked.** Every pathway and course can be opened at any time. A recommendation changes the order, not the access.
+2. **Thin evidence is shown as uncertain.** Below the thresholds above, the app says it does not know yet.
+3. **Reading must not hide other strengths.** Placement is read aloud in every subject except reading itself. Items for spatial, mechanical and procedural skills are visual and are read aloud by default, and every other item can be. Text that could block the learner is not used as evidence for another skill. Section 11 shows that this last step alone is not enough.
+4. **Every recommendation shows its reason**, in the learner's words, with the skills behind it.
+5. **No comparison with other learners**, no labels for kinds of people, no fixed-ability wording.
+6. **All three families stay visible.** A learner strong in school subjects still sees trades, and the other way round.
+7. **Age, name, avatar and room choice are never inputs** to strengths, interests or pathways. Grade sets the starting level only.
+8. **The learner can disagree.** They can dismiss a strength or pathway, retake placement and reset interests.
+
+## 11. What the simulation showed
+
+The simulated learners follow rules of their own for learning, forgetting and slips. They share three things with the engine: the answer curve, the way aptitudes combine, and the way interests drive choices. So these results are close to a best case.
+
+The chosen model, 400 simulated learners over 12 weeks, against the simpler option for each part:
+
+| Question | Chosen | Alternative |
+| --- | --- | --- |
+| Allow for guessing? | Placement error 0.67, bias -0.08 | Plain Rasch: error 0.75, bias +0.21. It overrates learners |
+| Estimate the eight dimensions together? | Rank correlation with the truth 0.73 | Weighted average per dimension: 0.65 |
+| Remove expected practice gain? | 0.73 | Not removed: 0.70. A small gain, kept because it also stops the plan's own choices from looking like strengths |
+| Leave out text the learner may not be able to read? | A severe reading difficulty lowers hands-on estimates by 0.23 logits (200 learners, 3 in 10 practice items not read aloud) | Counting it all: 0.37 logits |
+
+These change two starting choices from the issue. Plain Rasch gains a fixed guessing chance, and the weighted strength score becomes a joint estimate. The reading rule helps but does not remove the loss, so reading hands-on items aloud by default is a requirement.
+
+Placement was built later, in #21, and measured on 300 learners with a fixed bank of 156 items per subject:
+
+| Question | Chosen | Alternatives |
+| --- | --- | --- |
+| How good must an item be to be used for balance? | Half the information of the best: error 0.66, 96% reach the confidence target | No balance between domains: 0.66 and 97%. A fifth of the best: 0.66 and 91% |
+| Estimate domains apart from the subject? | Yes. Error per domain 0.70, the same as using the subject level. With large gaps between domains (0.8 logits), 0.90 | Subject level only: 0.70, and 0.93 with large gaps. The gain is small, so nothing should be claimed about a domain from placement alone |
+
+### Thresholds enforced by #28
+
+| Measure | Threshold | Measured |
+| --- | --- | --- |
+| Placement error (root mean square) | at most 0.75 logits | 0.66 |
+| Placement bias | within 0.2 | -0.06 |
+| Placements within one logit | at least 80% | 87% |
+| Placements that reach the 0.6 confidence target within 15 items | at least 85% | 96% |
+| Mean success rate after week 2 | 70 to 85% | 78% |
+| Learner-weeks inside that band | at least 80% | 91% |
+| Proficient claims that are true | at least 90% | 99% |
+| Already known claims that are true | at least 95% | 99% |
+| Baseline share for any learner while under 80% secure | at least 50% | 60% |
+| Baseline share once 80% is secure, average | at least 35% | 48% |
+| Baseline coverage gained in 12 weeks, 10th percentile | at least 10 points | 16 |
+| Baseline truly known after 36 weeks, average | at least 80% | 89% |
+| The same as estimated by the engine | at least 80% | 88% |
+| Stretch work above grade | at least 40% | 53% |
+| Strength rank correlation with the truth | at least 0.65 | 0.72 |
+| True top strength in the top three (chance: 38%) | at least 80% | 88% |
+| Named strengths that are real (chance: 50%) | at least 85% | 93% |
+| Interest rank correlation with the truth | at least 0.75 | 0.84 |
+| The same from choices alone, with random inventory answers | at least 0.30 | 0.44 |
+| Pathway ranked first from the true profile is in the top three (chance: 33%) | at least 80% | 88% |
+| Hands-on level lost to a severe reading difficulty | within 0.3 logits | 0.19 |
+| Authors misjudge aptitude weights: rank correlation | at least 0.55 | 0.69 |
+| Authors misjudge aptitude weights: named strengths that are real | at least 80% | 91% |
+| Authors misjudge whole subjects: named strengths that are real | at least 75% | 84% |
+| Authors misjudge whole subjects: proficient claims that are true | at least 85% | 98% |
+
+200 learners over 12 weeks, 60 for the 36-week rows, and 80 to 100 for choices alone and the rows below it except pathways. Learning gains in these rows come from the simulation's assumed learning rate. They are not a forecast.
+
+In the 400-learner run, pathway recommendations appeared for 83 percent of learners by week 4 and nearly all by week 12. The pathway row shows that the engine finds the pathway its own matching rule would choose from the true profile. It does not show that the rule suits real people.
+
+Rules the simulation does not cover, which unit tests must: the 10-minute stop, breaks, resuming and retakes of placement, hint and retry scoring, part marks, behavior signals, interest fading, the scaffolds, the three-, four-miss and four-in-a-row rules, and the rule that shows every pathway family.
+
+## 12. Risks and limits
+
+- **Simulated learners are not children.** The simulation shows the logic is sound if learning works roughly as assumed. It says nothing about how much real learners will gain. Playtests must check that.
+- **Difficulty is an author's estimate.** Item errors average out. A whole subject judged too hard or too easy looks like a weakness or a strength. With a typical subject error of 0.6 logits, placement error rises from about 0.65 to 0.81, and about one named strength in six is wrong. The content review (#69) must compare difficulty across subjects, not only within them.
+- **Placement alone says little about strengths.** Right after it, the correlation with the truth is about 0.42. Creative and social strengths have almost no evidence until the learner tries such work.
+- **The model is cautious.** Nearly all proficient claims are true, but some learners practice a skill they already have. Right after placement the engine counts 39 percent of the baseline as secure when 67 percent is. A "show me I know this" check per skill keeps that short.
+- **A device may be shared.** Two people on one profile corrupt it. Profiles are separate and easy to switch.
+- **Weights are judgments.** Which skills count as "mechanical" is decided by content authors, and needs the bias review in #69.
+- **This is guidance.** It is not a diagnosis, a credential or a prediction of what someone can become.
+
+## Sources
+
+1. Scammacca, Fall and Roberts, 2015, [Benchmarks for Expected Annual Academic Growth](https://pmc.ncbi.nlm.nih.gov/articles/PMC4696502).
+2. Settles and Meeder, 2016, [A Trainable Spaced Repetition Model for Language Learning](https://preview.aclanthology.org/naacl24-info/P16-1174).
+3. Pashler and others, 2008, [Learning Styles: Concepts and Evidence](https://pubmed.ncbi.nlm.nih.gov/26162104/).
+4. [O\*NET Career Exploration Tools license](https://onetcenter.org/license_tools.html), read 2026-12-27.
+5. Wilson and others, 2019, [The Eighty Five Percent Rule for optimal learning](https://pmc.ncbi.nlm.nih.gov/articles/PMC6831579/).
+6. Pelánek, 2016, [Applications of the Elo rating system in adaptive educational systems](https://www.fi.muni.cz/~xpelanek/publications/CAE-elo.pdf). Also the source for the guessing curve and the shrinking step size.

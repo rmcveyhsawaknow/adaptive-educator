@@ -1,0 +1,616 @@
+@layer base, components;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 var(--text) / var(--leading) var(--font);
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  ol,
+  ul {
+    margin: 0;
+  }
+  h1 {
+    font-size: var(--display);
+    line-height: 1.1;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: var(--title);
+    line-height: 1.2;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  h3 {
+    font-size: var(--text-large);
+    line-height: 1.25;
+    font-weight: 700;
+  }
+  p {
+    max-width: var(--measure);
+  }
+  small {
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+  a {
+    color: var(--primary);
+    text-underline-offset: 0.18em;
+  }
+  button,
+  input {
+    font: inherit;
+    color: inherit;
+  }
+  /* A gap keeps the ring visible against any fill. */
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .only-read {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .icon {
+    flex: none;
+    width: 1.4em;
+    height: 1.4em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Buttons */
+  .button,
+  .icon-button,
+  .tool,
+  .tab-list > [role='tab'],
+  .hud-actions > summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-small);
+    min-height: var(--target);
+    min-width: var(--target);
+    padding: 0.3em 1em;
+    border: 2px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      background-color var(--quick),
+      border-color var(--quick);
+  }
+  .button:hover,
+  .icon-button:hover,
+  .tool:hover {
+    border-color: var(--primary);
+    background: var(--sunken);
+  }
+  .button.main {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+  .button.main:hover {
+    border-color: var(--primary-hover);
+    background: var(--primary-hover);
+  }
+  .button.quiet {
+    border-color: transparent;
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .button.quiet:hover {
+    background: var(--sunken);
+  }
+  .icon-button {
+    padding: 0;
+  }
+
+  /* Cards, tags and notes */
+  .card {
+    display: grid;
+    gap: var(--gap-small);
+    padding: var(--gap);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .tag {
+    --kind: var(--core);
+    display: inline-block;
+    padding: 0.1em 0.65em;
+    border: 1.5px solid var(--kind);
+    border-radius: 99px;
+    background: var(--surface);
+    color: var(--kind);
+    font-size: var(--text-small);
+    font-weight: 700;
+  }
+  .tag.stretch {
+    --kind: var(--stretch);
+  }
+  .tag.try {
+    --kind: var(--try);
+  }
+  .note {
+    --tint: var(--note);
+    --line: var(--note-edge);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--gap);
+    padding: var(--gap);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--tint);
+  }
+  .note > .icon {
+    color: var(--line);
+  }
+  .note.good {
+    --tint: var(--good);
+    --line: var(--good-edge);
+  }
+  .note.stop {
+    --tint: var(--stop);
+    --line: var(--stop-edge);
+  }
+
+  /* Progress and strengths */
+  .meter-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--gap);
+    margin-block-end: 0.4em;
+  }
+  .meter-head > :last-child {
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .track {
+    position: relative;
+    height: 0.75em;
+    border: 1px solid var(--edge);
+    border-radius: 99px;
+    background: var(--sunken);
+  }
+  .track > .fill,
+  .track > .spread {
+    position: absolute;
+    inset-block: 0;
+    border-radius: inherit;
+    background: var(--primary);
+  }
+  .track > .fill {
+    inset-inline-start: 0;
+    transition: inline-size var(--slow) var(--ease);
+  }
+  .track > .spread {
+    opacity: 0.4;
+  }
+  .track > .point,
+  .track > .baseline {
+    position: absolute;
+    inset-block: -0.3em;
+    width: 0.3em;
+    margin-inline-start: -0.15em;
+    border-radius: 99px;
+    background: var(--ink);
+  }
+  .track > .baseline {
+    background: var(--chosen-edge);
+    box-shadow: 0 0 0 2px var(--surface);
+  }
+  .strength {
+    display: grid;
+    gap: 0.45em;
+  }
+  .loading {
+    display: grid;
+    gap: var(--gap);
+  }
+  .bone {
+    height: 1.4em;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+  }
+  .bone:last-child:not(:nth-child(2)) {
+    width: 60%;
+  }
+
+  /* Text fields */
+  .field {
+    display: grid;
+    gap: var(--gap-small);
+  }
+  .field > label {
+    font-weight: 700;
+  }
+  .field > .hint {
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+  .field > input {
+    width: 100%;
+    min-height: var(--target);
+    padding: 0.3em 0.8em;
+    border: 2px solid var(--edge);
+    border-radius: var(--radius-small);
+    background: var(--surface);
+  }
+  .field > input[aria-invalid='true'] {
+    border-color: var(--note-edge);
+  }
+  .field > .problem {
+    display: flex;
+    gap: var(--gap-small);
+  }
+  .field > .problem:empty {
+    display: none;
+  }
+  .field > .problem > .icon {
+    color: var(--note-edge);
+  }
+
+  /* Choice tiles */
+  .choices {
+    display: grid;
+    /* The asked-for number of columns, or fewer when a tile would get too narrow for a word. */
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(max(4.6em, (100% - (var(--columns) - 1) * var(--gap-small)) / var(--columns)), 1fr)
+    );
+    gap: var(--gap-small);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .choices > legend:not(.only-read) {
+    margin-block-end: var(--gap-small);
+    padding: 0;
+    font-weight: 700;
+  }
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
+    min-height: var(--target);
+    padding: var(--gap-small);
+    border: 2px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--surface);
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color var(--quick);
+  }
+  .tile > input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+  .tile > .icon {
+    width: 2em;
+    height: 2em;
+  }
+  .tile:hover {
+    background: var(--sunken);
+  }
+  /* A thicker edge and a check mark, so the choice does not rely on color. */
+  .tile:has(:checked) {
+    border-color: var(--chosen-edge);
+    background: var(--chosen);
+    box-shadow: inset 0 0 0 1.5px var(--chosen-edge);
+  }
+  .tile:has(:checked)::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.5em;
+    inset-inline-end: 0.55em;
+    width: 0.4em;
+    height: 0.75em;
+    border: solid var(--chosen-edge);
+    border-width: 0 0.18em 0.18em 0;
+    rotate: 42deg;
+  }
+  .tile:has(:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .tile:has(:disabled) {
+    border-style: dashed;
+    background: none;
+    cursor: not-allowed;
+  }
+
+  /* Tabs and navigation */
+  .tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-small);
+    margin-block-end: var(--gap);
+  }
+  .tab-list > [role='tab'][aria-selected='true'],
+  .tool[aria-pressed='true'] {
+    border-color: var(--chosen-edge);
+    background: var(--chosen);
+    box-shadow: inset 0 0 0 1.5px var(--chosen-edge);
+  }
+  .main-nav {
+    display: flex;
+    border-block-start: 1px solid var(--hairline);
+    background: var(--surface);
+  }
+  .main-nav > a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15em;
+    min-width: 0;
+    min-height: calc(var(--target) + 0.5rem);
+    padding: 0.35em 0.2em;
+    border-block-start: 4px solid transparent;
+    color: var(--ink-soft);
+    font-size: min(var(--text-small), 1.15rem);
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .main-nav > a:hover {
+    color: var(--ink);
+    background: var(--sunken);
+  }
+  .main-nav > a:focus-visible {
+    outline-offset: -4px;
+  }
+  .main-nav > a[aria-current='page'] {
+    border-color: var(--chosen-edge);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* Dialogs rise from the bottom on a phone, within reach of a thumb */
+  dialog {
+    width: min(100%, 30rem);
+    max-width: none;
+    max-height: 90dvh;
+    margin: auto auto 0;
+    padding: var(--gap-large);
+    border: 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--lift);
+    overflow: auto;
+  }
+  dialog[open] {
+    display: grid;
+    gap: var(--gap);
+    animation: rise var(--slow) var(--ease);
+  }
+  dialog::backdrop {
+    background: var(--shade);
+  }
+  dialog > .actions {
+    display: grid;
+    gap: var(--gap-small);
+    margin-block-start: var(--gap-small);
+  }
+  @keyframes rise {
+    from {
+      translate: 0 1.5rem;
+      opacity: 0;
+    }
+  }
+
+  .toasts {
+    position: fixed;
+    inset-inline: var(--gap);
+    inset-block-end: calc(var(--target) + 1.5rem);
+    z-index: 10;
+    display: grid;
+    justify-items: center;
+    gap: var(--gap-small);
+    pointer-events: none;
+  }
+  .toast {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--gap-small);
+    max-width: 32rem;
+    padding: 0.25em 0.25em 0.25em 1em;
+    border: 1.5px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--lift);
+    pointer-events: auto;
+    animation: rise var(--slow) var(--ease);
+  }
+  .toast > span {
+    flex: 1 1 12rem;
+    padding-block: 0.4em;
+  }
+
+  /* Scene and panel */
+  .scene-layout {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    height: 100%;
+    min-height: 0;
+    background: var(--surface);
+  }
+  .scene-box {
+    position: relative;
+    overflow: hidden;
+    background: var(--sunken);
+  }
+  .scene-box > canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .scene-panel {
+    display: grid;
+    align-content: start;
+    gap: var(--gap);
+    padding: var(--gap);
+    overflow: auto;
+  }
+
+  /* Controls over a scene. Solid fills, because a scene can be any color. */
+  .hud {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--gap-small);
+    padding: var(--gap-small);
+    pointer-events: none;
+  }
+  .hud > * > * {
+    pointer-events: auto;
+  }
+  .hud-top,
+  .hud-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: var(--gap-small);
+    min-height: 0;
+  }
+  .hud-bottom {
+    align-items: end;
+  }
+  .hud-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-small);
+    margin-inline-start: auto;
+  }
+  .hud-status {
+    display: flex;
+    align-items: center;
+    min-height: var(--target);
+    padding: 0.2em 0.9em;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: var(--surface);
+    font-weight: 700;
+  }
+  .hud-status.stop {
+    border-color: var(--stop-edge);
+    background: var(--stop);
+    color: var(--ink);
+  }
+  .hud-tools {
+    display: flex;
+    flex: 1 1 auto;
+    gap: var(--gap-small);
+    max-width: 100%;
+  }
+  .hud-tools > .tool {
+    flex: 0 1 auto;
+    padding-inline: 0.7em;
+    font-size: min(var(--text), 1.15rem);
+  }
+  .hud-actions {
+    max-width: 100%;
+    max-height: 100%;
+    overflow: auto;
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .hud-actions > summary {
+    list-style: none;
+  }
+  .hud-actions > summary::-webkit-details-marker {
+    display: none;
+  }
+  .hud-actions > ol {
+    display: grid;
+    gap: var(--gap-small);
+    padding: var(--gap-small);
+    list-style: none;
+  }
+  .hud-actions li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gap-small);
+  }
+  .button.suggested {
+    border-color: var(--chosen-edge);
+    background: var(--chosen);
+  }
+
+  @media (min-width: 56.25rem) {
+    dialog {
+      margin: auto;
+      border-radius: var(--radius);
+    }
+    .main-nav {
+      border-block: 0 1px solid var(--hairline);
+    }
+    .main-nav > a {
+      flex: none;
+      flex-direction: row;
+      gap: 0.5em;
+      min-height: var(--target);
+      padding-inline: 1.25em;
+      border-block-start: 0;
+      border-block-end: 4px solid transparent;
+    }
+    .toasts {
+      inset-block-end: var(--gap-large);
+    }
+    .scene-layout {
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(20rem, 24rem);
+    }
+    .scene-panel {
+      padding: var(--gap-large);
+    }
+  }
+}

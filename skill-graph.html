@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skill graph · for authors</title>
+    <script type="module" src="/src/authoring/skill-graph.ts"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Skill graph</h1>
+      <p>For content authors. Pick a skill to see what it needs and what it unlocks.</p>
+      <form id="filters">
+        <label
+          >Subject
+          <select id="subject"></select
+        ></label>
+        <label><input type="checkbox" id="baseline" /> Baseline only</label>
+        <span id="count" role="status"></span>
+      </form>
+      <div id="problems" role="alert"></div>
+      <div id="layout">
+        <div id="map" tabindex="0" role="region" aria-label="Skills by grade">
+          <svg id="links" aria-hidden="true"></svg>
+          <div id="grades"></div>
+        </div>
+        <section id="detail" aria-live="polite"></section>
+      </div>
+    </main>
+  </body>
+</html>

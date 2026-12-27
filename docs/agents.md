@@ -7,7 +7,7 @@ Issues are worked by Opus 5.6 agents grouped into domain teams. Each issue carri
 | Team | Label | Owns | Does not edit |
 | --- | --- | --- | --- |
 | Platform | `domain:platform` | `src/app/` (shell, routing, storage, players), `src/schema/`, `scripts/`, `.github/`, build config | Scene code, course content |
-| Adaptive engine | `domain:adaptive` | `src/engine/`, `tests/engine/`, `docs/adaptive/` | Anything that imports three.js or the DOM |
+| Adaptive engine | `domain:adaptive` | `src/engine/`, `src/authoring/` (skill graph page), `tests/engine/`, `docs/adaptive/` | Anything that imports three.js or the DOM |
 | Environments | `domain:environments` | `src/env/`, `public/assets/`, lab and interaction runtime | Engine models, course text |
 | Design | `domain:design` | `src/ui/` (tokens and components), `docs/design/`, onboarding and dashboard screens | Engine models |
 | Content | `domain:content` | `content/`, `docs/content/` | Anything under `src/` |

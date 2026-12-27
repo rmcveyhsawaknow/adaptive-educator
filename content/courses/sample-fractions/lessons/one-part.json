@@ -1,0 +1,98 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-part",
+  "title": "One part of a whole",
+  "summary": "A fraction names equal parts of one whole.",
+  "skills": ["math.fractions.unit-fractions"],
+  "modalities": ["read", "watch", "listen", "interact"],
+  "minutes": 8,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Share it fairly",
+      "body": "Four friends share one granola bar. Everyone should get the **same amount**. How much of the bar does each friend get?"
+    },
+    {
+      "id": "bar",
+      "type": "image",
+      "image": {
+        "src": "media/four-parts.svg",
+        "alt": "A bar split into four equal parts. The first part is shaded."
+      },
+      "body": "The bar is cut into 4 equal parts. One part is shaded."
+    },
+    {
+      "id": "name-it",
+      "type": "math",
+      "tex": "\\frac{1}{4}",
+      "spoken": "one fourth",
+      "body": "The bottom number counts the equal parts in the whole. The top number counts the parts we are talking about.",
+      "sources": ["cde-3-nf-1"]
+    },
+    {
+      "id": "say-it",
+      "type": "narrated",
+      "transcript": "One of four equal parts is called one fourth. One of three equal parts is called one third."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A ribbon is cut into 6 equal pieces. What fraction of the ribbon is one piece?",
+      "work": ["Count the equal pieces in the whole ribbon: 6.", "We want 1 of those pieces."],
+      "answer": "One piece is $\\frac{1}{6}$ of the ribbon."
+    },
+    {
+      "id": "try-it",
+      "type": "widget",
+      "widget": "fraction-bar",
+      "settings": {
+        "parts": 4,
+        "max-parts": 12
+      },
+      "fallback": "Draw a bar and split it into 2 equal parts. Draw the same bar again and split it into 4. Each part gets smaller as the number of parts grows."
+    },
+    {
+      "id": "look-at-desk",
+      "type": "scene",
+      "cue": "highlight",
+      "target": "desk",
+      "body": "The fraction strips on the desk light up. You will use them in the lab."
+    },
+    {
+      "id": "quick-check",
+      "type": "check",
+      "item": {
+        "id": "one-of-eight",
+        "type": "choice",
+        "skills": ["math.fractions.unit-fractions"],
+        "prompt": "A pizza is cut into 8 equal slices. What fraction is one slice?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{1}{8}$"
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{8}{1}$",
+            "feedback": "That is 8 wholes. The number of equal parts goes on the bottom."
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{1}{7}$",
+            "feedback": "Count the slice you picked as well. There are 8 in the whole."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many equal slices make the whole pizza?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There are 8 equal slices in the whole, and one slice is 1 of them, so it is $\\frac{1}{8}$.",
+        "difficulty": -1.8
+      }
+    }
+  ]
+}

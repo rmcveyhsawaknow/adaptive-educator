@@ -1,0 +1,128 @@
+/* Uses the design tokens (src/ui/tokens.css), with plain defaults for pages that do not load them. */
+.env-actions,
+.env-notice,
+.env-description,
+.env-bubble {
+  --panel: var(--surface, #232b3b);
+  --panel-ink: var(--ink, #f4efe6);
+  --panel-line: var(--edge, #7f8aa3);
+  --panel-accent: var(--focus, #ffb454);
+  color: var(--panel-ink);
+}
+.env-actions {
+  background: var(--panel);
+  padding: 1rem;
+}
+.env-notice:empty {
+  display: none;
+}
+.env-notice,
+.env-description {
+  margin: 0;
+  padding: 1rem 1rem 0;
+  background: var(--panel);
+  line-height: 1.5;
+}
+.env-message {
+  min-height: 3em;
+  margin: 0 0 0.75rem;
+  line-height: 1.5;
+}
+.env-actions h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.env-actions ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.env-actions [data-subject] {
+  padding: 0.6rem;
+  border-inline-start: 3px solid transparent;
+}
+.env-actions .is-focused {
+  border-inline-start-color: var(--panel-accent);
+}
+.env-actions button,
+.env-bubble button {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--panel-line);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.env-bubble .is-chosen {
+  border-color: var(--panel-accent);
+}
+.env-announcer,
+.env-description.is-unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.env-actions button:hover,
+.env-bubble button:hover {
+  border-color: var(--panel-accent);
+}
+.env-actions :is(button, input):focus-visible {
+  outline: 3px solid var(--panel-accent);
+  outline-offset: 2px;
+}
+.env-actions label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  min-height: 2.75rem;
+}
+.env-actions input {
+  width: 12rem;
+  accent-color: var(--panel-accent);
+}
+.env-actions label span {
+  min-width: 4em;
+  font-variant-numeric: tabular-nums;
+}
+.env-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.env-bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: min(16rem, 80%);
+  padding: 0.6rem;
+  border-radius: 0.6rem;
+  background: var(--panel);
+  font-size: 0.9rem;
+}
+.env-bubble[hidden] {
+  display: none;
+}
+.env-bubble strong {
+  font-weight: 600;
+}
+.env-bubble button {
+  pointer-events: auto;
+}
+.env-canvas:focus-visible {
+  outline: 3px solid var(--focus, #ffb454);
+  outline-offset: -3px;
+}
