@@ -95,6 +95,16 @@ export const settings: ShowScreen = ({ learner, store, reloadLearner }) => {
         preferences.contrast,
         (contrast) => ({ contrast }),
       ),
+      pick(
+        'Read lessons aloud by themselves',
+        [
+          { value: 'auto', label: 'As set up' },
+          { value: 'on', label: 'On' },
+          { value: 'off', label: 'Off' },
+        ],
+        preferences.narration === null ? 'auto' : preferences.narration ? 'on' : 'off',
+        (value) => ({ narration: value === 'auto' ? null : value === 'on' }),
+      ),
       onOff('Less movement', preferences.reducedMotion, (reducedMotion) => ({ reducedMotion })),
       onOff('Flat view, without 3D', preferences.flatView, (flatView) => ({ flatView })),
       pick(

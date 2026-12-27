@@ -1,7 +1,6 @@
 // Screens that other issues build. Each says so plainly and leads to something that works. Replace one by
 // pointing its route in ./index.ts at the real screen.
 import { el } from '../../ui'
-import { NotFoundError } from '../content.ts'
 import { hrefTo, type ActivityRoute, type Route } from '../router.ts'
 import type { Screen, ShowScreen } from '../screen.ts'
 
@@ -58,15 +57,14 @@ export const pathway = coming('Paths', 'Soon you can compare trades, technical w
   tab: 'paths',
 })
 
-/** Lessons (#16) and labs (#40). Shows the place already, so rooms can be tried from a link. */
-export const activity: ShowScreen<ActivityRoute> = async ({ content }, { name, course: courseId, id }) => {
+/** #40. Shows the place already, so rooms can be tried from a link. */
+export const lab: ShowScreen<ActivityRoute> = async ({ content }, { course: courseId, id }) => {
   const course = await content.course(courseId)
-  if (name === 'assessment') throw new NotFoundError(name)
-  const { title, place } = await content[name](courseId, id)
+  const { title, place } = await content.lab(courseId, id)
   return {
     title,
     content: [
-      el('p', {}, `This ${name} cannot be played yet.`),
+      el('p', {}, 'This lab cannot be played yet.'),
       link('Back to the course', { name: 'course', course: courseId }),
     ],
     back: { name: 'course', course: courseId },

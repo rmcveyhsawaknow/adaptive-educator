@@ -189,6 +189,11 @@ export class AssessmentSession {
     return this.#result
   }
 
+  /** The learner is in it now. */
+  get open(): boolean {
+    return this.#begun && !this.#result
+  }
+
   // --- Answering ---
 
   respond(response: Response | undefined): void {
