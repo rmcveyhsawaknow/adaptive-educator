@@ -163,6 +163,7 @@ export class World {
   #focus: string | null = null
   #pointed = 0
   #tidied = 0
+  #isTidying = false
   #guards = new Set<Guard>()
   #effects = new Set<Effect>()
   #readings: readonly Reading[] = []
@@ -237,10 +238,17 @@ export class World {
    */
   tidy(): void {
     this.#hidden.clear()
+    this.#isTidying = true
     if (this.#station !== this.#start) this.perform(`travel:${this.#start}`)
+    this.#isTidying = false
     this.#focus = null
     this.#tidied++
     this.#notify(null)
+  }
+
+  /** What happens now is not the learner's doing. */
+  get isTidying(): boolean {
+    return this.#isTidying
   }
 
   placeOf(id: string): Place {

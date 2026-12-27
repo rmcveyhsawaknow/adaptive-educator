@@ -1,3 +1,4 @@
+import { captions } from '../captions.ts'
 import {
   applyLook,
   avatar,
@@ -91,6 +92,7 @@ let turn = 0
 function stopSpeaking() {
   turn++
   globalThis.speechSynthesis?.cancel()
+  captions.say(undefined)
 }
 
 /** Reads the sentences one at a time, because some browsers cut off a long text. */
@@ -98,7 +100,12 @@ async function speak(...sentences: string[]) {
   const mine = ++turn
   const speaker = await findSpeaker()
   const read = ([sentence, ...rest]: string[]) => {
-    if (mine === turn && sentence) speaker?.speak(sentence, { onEnd: () => read(rest) })
+    if (mine !== turn) return
+    if (!sentence) return captions.say(undefined)
+    speaker?.speak(sentence, {
+      onStart: () => mine === turn && captions.say(sentence),
+      onEnd: () => read(rest),
+    })
   }
   read(sentences)
 }

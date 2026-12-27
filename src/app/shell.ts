@@ -66,6 +66,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
   const nav = el('div', { class: 'app-nav' })
   /** The choice of someone without a profile, which lasts until the page closes. */
   let guestFlatView = false
+  let guestSound: Preferences['sound'] = 'off'
   /** Everything that is still being saved. */
   let saving: Promise<unknown> = Promise.resolve()
   /** Keeps what a learner chose in or beside the scene. */
@@ -91,6 +92,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
     choice: () => ({
       space: context.learner?.preferences.space ?? 'private',
       flatView: context.learner?.preferences.flatView ?? guestFlatView,
+      sound: context.learner?.preferences.sound ?? guestSound,
+      captions: context.learner?.preferences.captions ?? true,
       learner: context.learner?.profile.id,
       room: context.learner?.preferences.room,
     }),
@@ -98,6 +101,11 @@ export async function startApp(root: HTMLElement): Promise<void> {
       const { learner } = context
       if (!learner) guestFlatView = flatView
       else saveChoice(learner.profile.id, () => ({ flatView }))
+    },
+    onSound(sound) {
+      const { learner } = context
+      if (!learner) guestSound = sound
+      else saveChoice(learner.profile.id, () => ({ sound }))
     },
     onRoom: (change, learner) =>
       learner && saveChoice(learner, ({ room }) => ({ room: { ...room, ...change } })),

@@ -35,6 +35,25 @@ describe('the score of a bead', () => {
     expect(bead.score).toBeGreaterThanOrEqual(0)
   })
 
+  it.each([10, 12, 15, 16])(
+    'gives the full score at %i inches a minute, as in published procedures',
+    (speed) => {
+      expect(judge({ ...GOOD, speed })).toMatchObject({
+        score: 1,
+        message: expect.stringContaining('even'),
+      })
+    },
+  )
+
+  it.each([
+    [9, /more speed/],
+    [17, /less speed/],
+  ])('takes a little off at %i inches a minute', (speed, message) => {
+    const bead = judge({ ...GOOD, speed })
+    expect(bead.score).toBeLessThan(1)
+    expect(bead.message).toMatch(message)
+  })
+
   it('goes by the weakest part, and thicker steel needs more current', () => {
     expect(judge({ ...GOOD, speed: 19, clean: false }).score).toBe(0.5)
     expect(judge({ ...GOOD, thickness: 0.1875 }).message).toMatch(/too low/)
