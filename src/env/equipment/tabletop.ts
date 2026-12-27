@@ -1,5 +1,6 @@
 import type { Lab } from '../../schema/content'
 import { World, type Reading, type Station, type Thing } from '../interaction/world'
+import { inches } from './inches'
 import { outfit, type Catalog } from './outfit'
 
 // Things for work at a table: labs in the study nook, the classroom, the museum and at historic places.
@@ -25,17 +26,6 @@ export function lengthOf(world: World, id: string): number {
 }
 
 const nearly = (a: number, b: number) => Math.abs(a - b) < 0.002
-
-/** "2 3/8 in", as a ruler marked in eighths shows it. Other lengths are given in decimals. */
-export function inches(length: number): string {
-  const eighths = Math.round(length * 8)
-  if (!nearly(eighths / 8, length)) return `${Number(length.toFixed(2))} in`
-  let [top, bottom] = [eighths % 8, 8]
-  while (top && top % 2 === 0) [top, bottom] = [top / 2, bottom / 2]
-  const whole = Math.floor(eighths / 8)
-  if (!top) return `${whole} in`
-  return `${whole || ''} ${top}/${bottom} in`.trimStart()
-}
 
 export const TABLETOP = {
   'fraction-strip': {

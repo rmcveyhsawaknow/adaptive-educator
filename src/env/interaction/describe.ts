@@ -1,4 +1,4 @@
-import type { Thing, World } from './world'
+import { shown, type Thing, type World } from './world'
 
 function join(parts: string[]): string {
   return parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`
@@ -8,14 +8,14 @@ function join(parts: string[]): string {
 export function stateOf(world: World, { id, controls = [] }: Thing): string[] {
   const settings = controls.map((control) => {
     const value = world.value(id, control.property)
-    if (control.type === 'number')
-      return `${control.name} ${value}${control.unit ? ` ${control.unit}` : ''}`
+    if (control.type === 'number') return `${control.name} ${shown(control, value as number)}`
     if (control.type === 'choice') {
       return `${control.name} ${control.options.find((option) => option.value === value)!.label}`
     }
     const state = value ? 'on' : 'off'
     return control.name ? `${control.name} ${state}` : state
   })
+  if (world.noteOf(id)) settings.push(world.noteOf(id))
   const carried = world.things.filter((thing) => {
     const place = world.placeOf(thing.id)
     return place.at === 'on' && place.id === id && !world.isHidden(thing.id)

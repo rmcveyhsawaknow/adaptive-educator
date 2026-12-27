@@ -127,6 +127,8 @@ export interface ShopPlan {
   /** From left to right, by station id. Put the one that all others need in the middle. */
   bays: Record<string, () => Bay>
   models: ModelSet
+  /** Finishes a tool before it is set out, such as a board of a length of its own. */
+  shape?(id: string, object: Object3D): void
   /** The small light on a machine that is switched on, by equipment id. */
   indicators: Record<string, Vec3>
   /** The walls at both ends. */
@@ -149,7 +151,7 @@ export interface Shop {
 /** Builds the bays, sets out what the world has in them, and lights them. */
 export function buildShop(
   world: World,
-  { bays: plans, models, indicators, ends, floor, post }: ShopPlan,
+  { bays: plans, models, shape, indicators, ends, floor, post }: ShopPlan,
 ): Shop {
   const stations = Object.keys(plans)
   const bayX = (station: string) => (stations.indexOf(station) - (stations.length - 1) / 2) * BAY_WIDTH
@@ -215,6 +217,7 @@ export function buildShop(
         continue
       }
       const object = models.build(equipment)
+      shape?.(id, object)
       tools.push({ id, object, flat: models.poseOf(equipment) === 'flat' })
       objects[id] = object
     }
