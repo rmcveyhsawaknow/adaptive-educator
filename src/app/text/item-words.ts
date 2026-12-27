@@ -2,6 +2,10 @@ import type { Item } from '../../schema/content.ts'
 import { shuffle, shuffleEntries, shuffleOptions } from '../assessment/shuffle.ts'
 import { speakable, speakableLine } from './speakable.ts'
 
+/** The materials of a practical task, in words. */
+export const neededThings = ({ materials }: Extract<Item, { type: 'task' }>) =>
+  materials.map(({ name, quantity = 1 }) => (quantity > 1 ? `${name} (${quantity})` : name)).join(', ')
+
 const READING = new Set(
   ['decode-short', 'decode-long', 'multisyllable', 'fluency', 'fluency-grade-5'].map(
     (skill) => `ela.foundations.${skill}`,
@@ -36,6 +40,8 @@ export function itemWords(item: Item, seed: number): string {
         ]
       case 'hotspot':
         return item.regions.map(({ label }) => label)
+      case 'task':
+        return [item.goal, `You need: ${neededThings(item)}.`]
       default:
         return []
     }

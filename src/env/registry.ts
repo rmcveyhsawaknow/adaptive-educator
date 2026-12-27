@@ -136,6 +136,8 @@ export interface Setting {
   journey?: Journey
   media?: (src: string) => string
   visit?: VisitPlan
+  /** Nothing moves by itself, for example during an assessment. */
+  calm?: boolean
 }
 
 /** Works out where an activity happens, from course data and the learner's choice of space. */
@@ -170,6 +172,7 @@ interface Visit {
   to: string
   /** Null until the room's world has loaded. */
   place: PlaceToShow | null
+  calm?: boolean
   entered: Promise<boolean>
 }
 
@@ -216,18 +219,25 @@ export class EnvironmentGuide {
       setting.visit?.id,
       ...(room.follows ?? []).map((part) => request[part]),
     ])
-    const latest = this.#visits.at(-1)
-    if (latest?.to === to) {
-      if (!setting.visit) latest.place?.world.tidy()
-      return latest.entered
-    }
     const here = this.#visits.find(({ place }) => place && place === this.#view.shown)
     if (here?.place && here.to === to) {
+      const alone = this.#visits.at(-1) === here
       this.#visits = [here]
       if (!setting.visit) here.place.world.tidy()
-      return this.#view.show(here.place)
+      this.#view.setCalm(here.place, setting.calm)
+      // Showing it again would also give up on a switch to 3D that is still loading.
+      return alone ? here.entered : this.#view.show(here.place)
     }
-    const visit: Visit = { to, place: null, entered: Promise.resolve(false) }
+    const latest = this.#visits.at(-1)
+    if (latest?.to === to) {
+      latest.calm = setting.calm
+      if (latest.place) {
+        latest.place.calm = setting.calm
+        if (!setting.visit) latest.place.world.tidy()
+      }
+      return latest.entered
+    }
+    const visit: Visit = { to, place: null, calm: setting.calm, entered: Promise.resolve(false) }
     this.#visits = here ? [here, visit] : [visit]
     return (visit.entered = this.#go(visit, id, room, request, setting.visit))
   }
@@ -248,6 +258,7 @@ export class EnvironmentGuide {
       visit.place = {
         environment,
         world,
+        calm: visit.calm,
         words: words && ((root) => words.mountWords(root, world, request)),
         load: async () => {
           const { create } = await room.scene()

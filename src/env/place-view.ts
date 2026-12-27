@@ -5,6 +5,7 @@ import type { QualityMode } from './core/quality'
 import { mountFlatView } from './flat/flat-view'
 import type { InteractionHost, InteractiveLoader } from './interaction/interactive'
 import type { World } from './interaction/world'
+import { Board, type QuestionCard } from './question-card'
 import { supportsWebGL2 } from './support'
 
 export type SceneCue = Extract<LessonStep, { type: 'scene' }>['cue']
@@ -20,6 +21,8 @@ export interface PlaceToShow {
   world: World
   /** Downloads the 3D scene. It is never called in 2D mode, so a device without WebGL skips the download. */
   load: () => Promise<InteractiveLoader> | InteractiveLoader
+  /** Nothing moves by itself here, for example during an assessment. */
+  calm?: boolean
   /** Adds words that belong to the place, such as museum labels. They stay when the view changes. */
   words?: (root: HTMLElement) => () => void
 }
@@ -57,6 +60,7 @@ const RESTORE_MS = 4000
  */
 export class PlaceView {
   readonly #host: PlaceHost
+  readonly #board = new Board()
   readonly #options: PlaceViewOptions
   readonly #notice = document.createElement('p')
   readonly #words = document.createElement('div')
@@ -76,7 +80,7 @@ export class PlaceView {
   #drawing: Promise<void> = Promise.resolve()
 
   constructor(host: PlaceHost, options: PlaceViewOptions = {}) {
-    this.#host = host
+    this.#host = { board: this.#board, ...host }
     this.#options = options
     this.#flat = supportsWebGL2() ? (options.flat ? 'chosen' : null) : 'unsupported'
     // In the page from the start, so that screen readers read a notice when it appears.
@@ -130,6 +134,17 @@ export class PlaceView {
     }
     const near = world.stationOf(target) === null || world.stationOf(target) === world.station
     return near && world.pointAt(target)
+  }
+
+  /** Turns movement in a place down or up again, also while it is on screen. */
+  setCalm(place: PlaceToShow, calm = false): void {
+    place.calm = calm
+    if (this.shown === place) void this.#openedStage().then((stage) => stage?.setCalm(!!place.calm))
+  }
+
+  /** Shows a question on the board of the room, or takes it down. It is a picture of what the page says. */
+  present(card: QuestionCard | null): void {
+    void this.#board.show(card)
   }
 
   /** The learner's switch. Going back to 3D does nothing while `can3D` is false. */
@@ -201,6 +216,7 @@ export class PlaceView {
         return interactive(checked, this.#host)(context)
       })
       if (!entered || turn !== this.#turn) return
+      stage.setCalm(!!place.calm)
       this.#keepingFocus(() => {
         this.#removeFlat?.()
         this.#removeFlat = null
