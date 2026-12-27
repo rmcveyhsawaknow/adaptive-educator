@@ -205,6 +205,20 @@ describe.each([
     expect(await contents(store)).toEqual(before)
   })
 
+  it('changes the estimates from what they are, together with answers saved at the same moment', async () => {
+    const id = await fill(store)
+    await Promise.all([
+      store.changeEngine(id, ({ mastery }) => ({
+        mastery: mastery.map((row) => ({ ...row, weighted: 0 })),
+      })),
+      store.saveEngine(id, { mastery: [{ ...mastery, skill: 'math.shapes' }] }),
+    ])
+    expect(await store.mastery(id)).toEqual([
+      { ...mastery, weighted: 0 },
+      { ...mastery, skill: 'math.shapes' },
+    ])
+  })
+
   it('forgets the estimates and keeps the rest on a reset', async () => {
     const id = await fill(store)
     await store.resetEngine(id)
@@ -243,6 +257,8 @@ describe.each([
     await store.saveEngine(id, { mastery: [{ ...mastery, ability: 2 }] })
     const [copy] = await store.importProgress(file)
     expect(copy.id).not.toBe(id)
+    expect(copy.nickname).toBe('Comet 2')
+    expect((await store.importProgress(file))[0].nickname).toBe('Comet 3')
     expect((await store.mastery(id))[0].ability).toBe(2)
     expect((await store.mastery(copy.id))[0].ability).toBe(0.4)
     expect((await store.activeProfile())?.id).toBe(id)
