@@ -1,0 +1,339 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "museum-check",
+  "minutes": 18,
+  "title": "Museum check",
+  "summary": "Ten questions about the evidence that you have seen. You may walk back to any exhibit.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "variant": "ancient-egypt",
+    "bay": "nile"
+  },
+  "items": [
+    {
+      "id": "check-surplus",
+      "type": "choice",
+      "skills": ["social-studies.history.early-civilizations"],
+      "prompt": "Look back at the granary in the first room. Why did stored grain matter so much for the growth of towns?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It made the river flood",
+          "feedback": "The flood came from the river itself."
+        },
+        {
+          "id": "b",
+          "text": "It fed people who did other work than farming"
+        },
+        {
+          "id": "c",
+          "text": "It kept strangers from moving there",
+          "feedback": "Towns grew because more people came to live together."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who ate the stored grain?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Stored grain could feed scribes, bakers and builders. So many people who did not farm could live close together.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-chain",
+      "type": "order",
+      "skills": ["social-studies.history.early-civilizations"],
+      "prompt": "Put the steps in order, from the first cause to the last effect.",
+      "entries": [
+        {
+          "id": "flood",
+          "text": "The river leaves rich soil on the fields"
+        },
+        {
+          "id": "extra",
+          "text": "Farmers grow more than they eat"
+        },
+        {
+          "id": "jobs",
+          "text": "Some people can stop farming and learn other work"
+        },
+        {
+          "id": "city",
+          "text": "Towns with many kinds of workers grow"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What has to happen before there is extra food?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rich soil gives large harvests. Extra food frees some people for other work. Workers of many kinds then live and trade in towns.",
+      "difficulty": 0.5,
+      "sources": ["os-early"]
+    },
+    {
+      "id": "check-indus",
+      "type": "choice",
+      "skills": ["social-studies.history.early-civilizations"],
+      "prompt": "Mohenjo-Daro, a city in the Indus valley, had straight streets, a large grain store and drains under the streets. What do these remains suggest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The city had a surplus and people who planned and led the work"
+        },
+        {
+          "id": "b",
+          "text": "The people of the city were all farmers",
+          "feedback": "Drains and straight streets need builders and planners."
+        },
+        {
+          "id": "c",
+          "text": "The city copied Egypt",
+          "feedback": "Nothing in these remains points to that. Cities grew in several places."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does it take to build drains for a whole city?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A grain store points to a surplus. Drains and straight streets need planning and many hands. The same reasons for growth worked in more than one place.",
+      "difficulty": 1,
+      "sources": ["os-indus"]
+    },
+    {
+      "id": "check-kinds",
+      "type": "choice",
+      "skills": ["social-studies.history.sources-kinds"],
+      "prompt": "A class studies Egyptian farming. Which of these is a **primary** source?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A map drawn for a new school book",
+          "feedback": "It was made in our time."
+        },
+        {
+          "id": "b",
+          "text": "A talk by a historian",
+          "feedback": "The historian was not there. It is secondary."
+        },
+        {
+          "id": "c",
+          "text": "A wooden plow from an Egyptian tomb"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one is from that time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The plow was made and used in the time that the class studies.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-model-limits",
+      "type": "choice",
+      "skills": ["social-studies.history.sources-kinds"],
+      "prompt": "A tomb model shows well-fed workers in a tidy bakery. Why should you not take it as proof that all bakers were well fed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is too small to show anything",
+          "feedback": "Its size is not the problem. It shows many details well."
+        },
+        {
+          "id": "b",
+          "text": "It was made to give a rich man good things after death"
+        },
+        {
+          "id": "c",
+          "text": "Its maker lived too late to know",
+          "feedback": "It was made in that time. Its purpose is the problem."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Why was it made?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The model shows the wishes of the person who ordered it. To learn what bakers ate, look for other evidence.",
+      "difficulty": 0.95,
+      "sources": ["met-bakery"]
+    },
+    {
+      "id": "check-stronger-case",
+      "type": "multi",
+      "skills": ["social-studies.history.sources-kinds"],
+      "prompt": "A curator claims: \"The workers at Giza were given bread.\" Choose the **two** finds that support this claim.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bakeries in the workers’ town"
+        },
+        {
+          "id": "b",
+          "text": "The height of the pyramid",
+          "feedback": "It shows a great deal of work, but not what people ate."
+        },
+        {
+          "id": "c",
+          "text": "A diary that tells of pay in food"
+        },
+        {
+          "id": "d",
+          "text": "A film with a scene in a bakery",
+          "feedback": "The film was made in our time. It may be invented."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "Which finds are from the time and are about food?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bakeries and the diary are two different kinds of evidence from the time. Both point to workers who were given food.",
+      "difficulty": 1.45,
+      "sources": ["aera-town", "ht-merer"]
+    },
+    {
+      "id": "check-layers",
+      "type": "choice",
+      "skills": ["social-studies.history.sources-kinds"],
+      "prompt": "A dig finds a gold ring in layer 2 and a wooden spoon in layer 3, below it. Nobody has dug there before. What do we know?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The spoon was lost before the ring"
+        },
+        {
+          "id": "b",
+          "text": "The ring is older, because gold lasts longer",
+          "feedback": "How long a thing lasts does not tell when it was left there."
+        },
+        {
+          "id": "c",
+          "text": "Both are the same age",
+          "feedback": "They lay in different layers, so they came there at different times."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which layer was there first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Layer 3 lies below layer 2, so it was there first. What lies in it was left there earlier.",
+      "difficulty": 0.95,
+      "sources": ["os-dating"]
+    },
+    {
+      "id": "check-still",
+      "type": "choice",
+      "skills": ["social-studies.history.change-continuity"],
+      "prompt": "In the past, Egyptians sailed on the Nile. Today, people in Egypt still sail on it, and there are also ships with engines. What has stayed the same?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The ships with engines",
+          "feedback": "Those are new."
+        },
+        {
+          "id": "b",
+          "text": "Nothing",
+          "feedback": "People used boats then, and they use them now."
+        },
+        {
+          "id": "c",
+          "text": "People travel on the river"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did people do then and do now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The river was a road then, and it is one now. The engines are the change.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-sort-change",
+      "type": "match",
+      "skills": ["social-studies.history.change-continuity"],
+      "prompt": "Match each part of life to what happened to it.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Baking bread from grain",
+          "right": "It stayed much the same"
+        },
+        {
+          "id": "p2",
+          "left": "Writing with a reed brush",
+          "right": "Other tools took its place"
+        },
+        {
+          "id": "p3",
+          "left": "The yearly flood of the fields",
+          "right": "A dam ended it"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which of these do people in Egypt still do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Some things last for thousands of years. Others are replaced, or they end. History looks at all three.",
+      "difficulty": -0.6,
+      "sources": ["natgeo-nile", "met-palette", "met-bakery"]
+    },
+    {
+      "id": "check-both",
+      "type": "choice",
+      "skills": ["social-studies.history.change-continuity"],
+      "prompt": "For about 2,500 years, people in Egypt played senet. Over time it was also linked to the journey after death. Which sentence fits **best**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The game stayed exactly the same",
+          "feedback": "Its meaning grew over time."
+        },
+        {
+          "id": "b",
+          "text": "The game went on, but its meaning changed"
+        },
+        {
+          "id": "c",
+          "text": "The game was replaced by another one",
+          "feedback": "People went on playing it for a very long time."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What stayed? What was added?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The board and the playing went on. What the game meant to people changed.",
+      "difficulty": -0.1,
+      "sources": ["met-games-essay"]
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "curators-table",
+  "minutes": 18,
+  "title": "At the curator’s table",
+  "summary": "Date three finds from a practice dig and give them labels that say no more than the evidence shows.",
+  "place": {
+    "variant": "ancient-egypt",
+    "bay": "workroom"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.history.sources-kinds", "social-studies.history.change-continuity"],
+  "difficulty": 1.1,
+  "goal": "Three finds lie on the time shelf, from the oldest to the youngest. Each has one label that its evidence supports. Two labels are left over.",
+  "materials": [
+    {
+      "id": "dig-drawing",
+      "name": "Drawing of the dig: layer 1 at the top, layer 3 at the bottom",
+      "equipment": "card"
+    },
+    {
+      "id": "pot-piece",
+      "name": "Piece of a clay bread mold, from layer 3",
+      "equipment": "card"
+    },
+    {
+      "id": "old-chisel",
+      "name": "Chisel with the name of Hatshepsut, from layer 2",
+      "equipment": "card"
+    },
+    {
+      "id": "carved-stone",
+      "name": "Broken stone with Egyptian and Greek writing, from layer 1",
+      "equipment": "card"
+    },
+    {
+      "id": "oldest-place",
+      "name": "Shelf place 1, the oldest",
+      "equipment": "chart"
+    },
+    {
+      "id": "middle-place",
+      "name": "Shelf place 2",
+      "equipment": "chart"
+    },
+    {
+      "id": "youngest-place",
+      "name": "Shelf place 3, the youngest",
+      "equipment": "chart"
+    },
+    {
+      "id": "label-held",
+      "name": "Label: Hatshepsut worked with this tool.",
+      "equipment": "card"
+    },
+    {
+      "id": "label-bread",
+      "name": "Label: Someone baked bread near here.",
+      "equipment": "card"
+    },
+    {
+      "id": "label-scripts",
+      "name": "Label: Two languages were written at this time.",
+      "equipment": "card"
+    },
+    {
+      "id": "label-everyone",
+      "name": "Label: Everyone could read two languages.",
+      "equipment": "card"
+    },
+    {
+      "id": "label-name",
+      "name": "Label: Made in the time of Hatshepsut.",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "Look closely",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "study-drawing",
+          "instruction": "Look at the drawing of the dig. Which layer was there first?",
+          "action": "inspect",
+          "target": "dig-drawing",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The finds are cards on the table. So is the drawing."
+        },
+        {
+          "id": "look-pot",
+          "instruction": "Look at the piece of clay.",
+          "action": "inspect",
+          "target": "pot-piece",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "look-chisel",
+          "instruction": "Look at the chisel.",
+          "action": "inspect",
+          "target": "old-chisel",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "look-stone",
+          "instruction": "Look at the broken stone.",
+          "action": "inspect",
+          "target": "carved-stone",
+          "check": {
+            "type": "done"
+          }
+        }
+      ]
+    },
+    {
+      "id": "date",
+      "title": "Put them in order",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "place-oldest",
+          "instruction": "Put the oldest find in place 1.",
+          "action": "place",
+          "target": "pot-piece",
+          "to": "oldest-place",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Which layer was there first?",
+          "feedback": "The bottom layer is the oldest. Which find comes from there?"
+        },
+        {
+          "id": "place-middle",
+          "instruction": "Put the next find in place 2.",
+          "action": "place",
+          "target": "old-chisel",
+          "to": "middle-place",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lay in the middle layer.",
+          "feedback": "Which find comes from layer 2?"
+        },
+        {
+          "id": "place-youngest",
+          "instruction": "Put the youngest find in place 3.",
+          "action": "place",
+          "target": "carved-stone",
+          "to": "youngest-place",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lay closest to the top.",
+          "feedback": "The top layer came last. Which find comes from there?"
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "title": "Choose the labels",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "label-the-pot",
+          "instruction": "Lay a label that the evidence supports beside the oldest find.",
+          "action": "place",
+          "target": "label-bread",
+          "to": "oldest-place",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What was a bread mold used for?",
+          "feedback": "That label says something that a bread mold cannot show."
+        },
+        {
+          "id": "label-the-chisel",
+          "instruction": "Lay a label that the evidence supports beside the find in place 2.",
+          "action": "place",
+          "target": "label-name",
+          "to": "middle-place",
+          "check": {
+            "type": "done"
+          },
+          "hint": "A name tells whose time it is from. Does it tell who used the tool?",
+          "feedback": "The name dates the tool. It does not show who held it."
+        },
+        {
+          "id": "label-the-stone",
+          "instruction": "Lay a label that the evidence supports beside the youngest find.",
+          "action": "place",
+          "target": "label-scripts",
+          "to": "youngest-place",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The stone shows two languages. Does it show who could read them?",
+          "feedback": "The stone shows which languages were written. It does not show how many people could read."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 18,
+    "passScore": 0.7
+  }
+}
