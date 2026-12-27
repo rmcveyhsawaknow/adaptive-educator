@@ -28,20 +28,17 @@ async function addLearner(page: Page, nickname: string) {
   }, nickname)
 }
 
-test('every address of the build opens from a pasted link, and 3D loads only where it shows', async ({
-  browser,
-}) => {
-  for (const [hash, title] of Object.entries(ADDRESSES)) {
-    const page = await browser.newPage()
+for (const [hash, title] of Object.entries(ADDRESSES))
+  test(`${hash} opens in the build from a pasted link, and loads 3D only if it shows it`, async ({
+    page,
+  }) => {
     const three: string[] = []
     page.on('request', (request) => /three|stage/.test(request.url()) && three.push(request.url()))
     await page.goto(`/${hash}`)
-    await expect(heading(page), hash).toHaveText(title)
+    await expect(heading(page)).toHaveText(title)
     await page.waitForLoadState('networkidle')
-    expect(three.length > 0, `${hash} loads three.js`).toBe(hash === '#home')
-    await page.close()
-  }
-})
+    expect(three.length > 0).toBe(hash === '#home')
+  })
 
 test('course, lesson, lab and assessment open from a pasted link', async ({ page }) => {
   for (const [hash, title] of [
