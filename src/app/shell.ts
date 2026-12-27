@@ -185,7 +185,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
   }
   if (!store.persistent)
     notice(
-      'This browser is not letting us save. You can still learn, but progress ends when you close the page.',
+      'This browser is not letting us save. You can still learn, but progress ends when you close the page. ',
+      el('a', { href: hrefTo({ name: 'settings', id: 'data' }) }, 'Save a progress file before you do.'),
     )
 
   /** The learner of this tab, also after a reload. */

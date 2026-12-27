@@ -1,6 +1,12 @@
 // Everything the app remembers about its learners. It never leaves the device (docs/privacy.md, P2).
 import { summarize, type EventPlace, type EventSummary, type LearningEvent } from '../../engine/events.ts'
-import type { EngineChanges, EngineRecords, Learn, MasteryRecord } from '../../engine/records.ts'
+import type {
+  EngineChanges,
+  EngineRecords,
+  EngineState,
+  Learn,
+  MasteryRecord,
+} from '../../engine/records.ts'
 import {
   openIndexedDatabase,
   openMemoryDatabase,
@@ -12,6 +18,7 @@ import {
 } from './database.ts'
 import {
   bookmarkSchema,
+  NICKNAME_LENGTH,
   engineRecordsSchema,
   eventSchema,
   masterySchema,
@@ -206,6 +213,19 @@ export class LearnerStore {
     })
   }
 
+  /** Changes the estimates from what they are now, so an answer saved at the same moment is not lost. */
+  async changeEngine(profile: string, change: (state: EngineState) => EngineChanges): Promise<void> {
+    await this.#database.run(['profiles', 'mastery', 'records'], 'readwrite', async (transaction) => {
+      await requireProfile(transaction, profile)
+      const [mastery, records] = await Promise.all([
+        readMastery(transaction, profile),
+        readRecords(transaction, profile),
+      ])
+      const changes = checkChanges(change({ mastery, records }))
+      await putEngine(transaction, profile, changes.mastery, changes.records)
+    })
+  }
+
   /** Forgets every estimate, so the engine starts again. Profile, preferences and events stay. */
   async resetEngine(profile: string): Promise<void> {
     await this.#database.run(['mastery', 'records'], 'readwrite', async (transaction) => {
@@ -310,14 +330,21 @@ export class LearnerStore {
 
   /**
    * Saves the learners from a file read with readProgressFile. A learner who is already on this device is
-   * kept, and the one from the file is added beside them, unless `replace` is set.
+   * kept, and the one from the file is added beside them, unless `replace` is set. A nickname that someone else
+   * has gets a number.
    */
   async importProgress(file: ProgressFile, { replace = false } = {}): Promise<Profile[]> {
     return this.#database.run(everyTable, 'readwrite', async (transaction) => {
       const imported: Profile[] = []
       for (const learner of file.learners) {
         const exists = await transaction.get('profiles', learner.profile.id)
-        const profile = exists && !replace ? { ...learner.profile, id: createId() } : learner.profile
+        const profileId = exists && !replace ? createId() : learner.profile.id
+        const others = (await sortedProfiles(transaction)).filter(({ id }) => id !== profileId)
+        const profile = {
+          ...learner.profile,
+          id: profileId,
+          nickname: freeNickname(learner.profile.nickname, others),
+        }
         if (exists && replace) for (const table of ownedTables) await transaction.clear(table, profile.id)
         await transaction.put('profiles', profile)
         await transaction.put('preferences', { ...learner.preferences, profile: profile.id })
@@ -341,6 +368,20 @@ export class LearnerStore {
       return imported
     })
   }
+}
+
+/** Two learners in the list need names that can be told apart. */
+function freeNickname(nickname: string, profiles: readonly Profile[]): string {
+  const taken = new Set(profiles.map((profile) => profile.nickname))
+  let name = nickname
+  for (let number = 2; taken.has(name); number++) {
+    const end = ` ${number}`
+    // Whole characters, so an emoji is never cut in half.
+    let start = nickname
+    while (start.length + end.length > NICKNAME_LENGTH) start = Array.from(start).slice(0, -1).join('')
+    name = start + end
+  }
+  return name
 }
 
 function checkChanges(changes: EngineChanges) {
