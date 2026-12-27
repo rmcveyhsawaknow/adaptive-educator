@@ -224,6 +224,15 @@ describe.each([
     expect(await contents(store)).toEqual(before)
   })
 
+  it('gives a nickname that is taken a number, inside the limit and without cutting an emoji', async () => {
+    const long = `${'a'.repeat(21)}\u{1F98A}x` // 24 units, with the fox across the cut
+    await fill(store, long)
+    const { learners, ...file } = await store.exportProgress()
+    const other = { ...learners[0], profile: { ...learners[0].profile, id: 'someone-else' } }
+    const [added] = await store.importProgress({ ...file, learners: [other] })
+    expect(added).toMatchObject({ id: 'someone-else', nickname: `${'a'.repeat(21)} 2` })
+  })
+
   it('changes the estimates from what they are, together with answers saved at the same moment', async () => {
     const id = await fill(store)
     await Promise.all([

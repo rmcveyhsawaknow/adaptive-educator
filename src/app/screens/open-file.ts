@@ -1,8 +1,8 @@
 import { button, card, el, note, openDialog, toast } from '../../ui'
-import type { Route } from '../router.ts'
+import { hrefTo, type Route } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
 import { ProgressFileError, readProgressFile, type ProgressFileProblem } from '../storage/progress-file.ts'
-import type { Learner, ProgressFile } from '../storage/schema.ts'
+import type { Learner, Profile, ProgressFile } from '../storage/schema.ts'
 import { GRADE_BANDS } from './grade-bands.ts'
 
 const PROBLEMS: Record<ProgressFileProblem, string> = {
@@ -28,16 +28,35 @@ export const openFile: ShowScreen = ({ store, go, useLearner }) => {
     actions.replaceChildren(...buttons)
   }
 
+  let busy = false
+  let closed = false
+  /** False from the moment the address changes, which is before the next screen has loaded. */
+  const stillHere = () => !closed && location.hash === hrefTo({ name: 'home', id: 'file' })
+
   const add = async (file: ProgressFile, replace: boolean) => {
+    if (busy) return // a second press must not add the learner again
+    busy = true
+    let learners: Profile[]
     try {
-      const learners = await store.importProgress(file, { replace })
-      toast(`${learners.map(({ nickname }) => nickname).join(', ')} can go on learning here.`)
-      if (learners.length > 1) return go(home)
+      learners = await store.importProgress(file, { replace })
+    } catch (error) {
+      console.error(error)
+      show([note('stop', 'The file could not be saved on this device. Nothing was changed. Try again.')])
+      choose.focus()
+      return
+    } finally {
+      busy = false
+    }
+    toast(`${learners.map(({ nickname }) => nickname).join(', ')} can go on learning here.`)
+    // Someone who went on to another page stays there, as the learner they were.
+    if (!stillHere()) return
+    if (learners.length > 1) return go(home)
+    try {
       await useLearner(learners[0].id)
       go({ name: 'plan' })
     } catch (error) {
       console.error(error)
-      show([note('stop', 'The file could not be saved on this device. Nothing was changed. Try again.')])
+      go(home) // the learner is in the list there
     }
   }
 
@@ -104,7 +123,8 @@ export const openFile: ShowScreen = ({ store, go, useLearner }) => {
     try {
       const text = await chosen.text()
       input.value = '' // so the same file can be chosen again
-      await preview(readProgressFile(text))
+      const file = readProgressFile(text)
+      if (!busy) await preview(file)
     } catch (error) {
       input.value = ''
       if (!(error instanceof ProgressFileError)) console.error(error)
@@ -134,5 +154,6 @@ export const openFile: ShowScreen = ({ store, go, useLearner }) => {
       actions,
     ],
     back: home,
+    destroy: () => (closed = true),
   }
 }
