@@ -279,7 +279,13 @@ async function todayScreen(
           },
         ),
       young
-        ? el('div', { class: 'card first-item' }, icon(ICONS[next.type]), el('h2', {}, titleOf(next)))
+        ? el(
+            'div',
+            { class: 'card first-item' },
+            icon(ICONS[next.type]),
+            el('h2', {}, titleOf(next)),
+            el('p', {}, next.reason),
+          )
         : el(
             'p',
             {},
@@ -294,7 +300,7 @@ async function todayScreen(
           {},
           el('summary', {}, 'Later this week'),
           el('p', {}, 'This is a guess. It changes as you learn.'),
-          el('ul', {}, ...later.map((item) => el('li', {}, titleOf(item)))),
+          el('ul', {}, ...later.map((item) => el('li', {}, el('b', {}, titleOf(item)), ` ${item.reason}`))),
         ),
       !young && el('div', { class: 'next-step' }, start),
     ],

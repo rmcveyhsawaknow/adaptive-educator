@@ -196,7 +196,13 @@ test('both screens pass the accessibility checks and fit a small phone, for ever
     await seed(page, { ageBand, mastery: EVIDENCE.map((record) => ({ ...record, ability: -3 })) })
     await makePlan(page)
     await expect(items(page).or(page.locator('.first-item')).first()).toBeVisible()
-    for (const hash of ['#plan', '#strengths', '#strengths=grown-ups', '#strengths=quantitative']) {
+    for (const hash of [
+      '#plan',
+      '#strengths',
+      '#strengths=grown-ups',
+      '#strengths=quantitative',
+      '#strengths=report',
+    ]) {
       await page.goto('about:blank')
       await open(page, hash)
       await expect(page.locator('.screen h1')).not.toHaveText('Opening…')
@@ -211,4 +217,53 @@ test('both screens pass the accessibility checks and fit a small phone, for ever
       expect.soft(wide, `${ageBand} ${hash} scrolls sideways`).toBe(false)
     }
   }
+})
+
+test('the report prints in full, says its limits, and holds only this learner', async ({ page }) => {
+  await page.goto(`${DEV_URL}/browser/fixtures/empty.html`)
+  await page.evaluate(async () => {
+    const path = '/src/app/storage/store.ts'
+    const { openStore } = await import(/* @vite-ignore */ path)
+    const store = await openStore()
+    await store.createProfile({ nickname: 'Somebody', avatar: 'fox', ageBand: '6-8' })
+    store.close()
+  })
+  const mastery = EVIDENCE.map((record) => ({ ...record, ability: -3 }))
+  await seed(page, { mastery, records: { finished: { 'sample-fractions.one-part': Date.now() - DAY } } })
+  await makePlan(page)
+  await expect(items(page).first()).toBeVisible()
+  const { records } = await saved(page)
+  await open(page, '#strengths')
+  await page.getByRole('link', { name: 'Make a progress report' }).click()
+  await expect(heading(page)).toHaveText('Progress report')
+  const text = await page.locator('.screen').innerText()
+  expect(text).toContain('For Comet.')
+  expect(text).toContain('It is not a grade, a diagnosis or a certificate')
+  expect(text).toContain('One part of a whole')
+  expect(text).not.toContain('Somebody')
+  for (const { reason, day, done } of records.plan.items)
+    if (day === records.plan.day && !done) expect(text).toContain(reason)
+
+  await page.emulateMedia({ media: 'print', colorScheme: 'dark' })
+  await expect(page.locator('.app-header')).toBeHidden()
+  await expect(page.getByRole('button', { name: 'Print' })).toBeHidden()
+  const cut = await page
+    .locator('.scene-panel')
+    .evaluate(
+      (box) => box.scrollHeight > box.clientHeight + 1 || getComputedStyle(box).overflowY !== 'visible',
+    )
+  expect(cut).toBe(false)
+  if (process.env.SHOTS) await page.pdf({ path: `${process.env.SHOTS}/report.pdf`, format: 'Letter' })
+})
+
+test('every activity in the forecast says why it is there', async ({ page }) => {
+  await seed(page)
+  await makePlan(page)
+  await expect(items(page).first()).toBeVisible()
+  const { records } = await saved(page)
+  const later = records.plan.items.filter(({ day }: { day: number }) => day > records.plan.day)
+  expect(later.length).toBeGreaterThan(0)
+  await page.getByText('Later this week').click()
+  for (const { reason } of later)
+    await expect(page.locator('details').getByText(reason).first()).toBeVisible()
 })
