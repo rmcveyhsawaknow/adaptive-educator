@@ -194,10 +194,11 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
         return {
           words: [itemWords(item, session.seed), ...hints].join(' '),
           sound: hints.length ? undefined : sound,
+          recorded: speakable(item.prompt),
         }
       }
       listen = narrator.button(narration, heard)
-      if (narrate() && !document.hidden) narrator.play(narration(), heard)
+      if (narrate()) narrator.playByItself(narration(), heard)
     }
     if (hasReader() && aloud(item) !== 'none') session.markReadAloud()
     const { delivery } = assessment

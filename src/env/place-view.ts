@@ -6,6 +6,7 @@ import { mountFlatView } from './flat/flat-view'
 import type { InteractionHost, InteractiveLoader } from './interaction/interactive'
 import type { World } from './interaction/world'
 import { Board, type QuestionCard } from './question-card'
+import type { RoomSound } from './sound/player'
 import { supportsWebGL2 } from './support'
 
 export type SceneCue = Extract<LessonStep, { type: 'scene' }>['cue']
@@ -42,6 +43,8 @@ export interface PlaceViewOptions {
   quality?: QualityMode
   onChange?: (state: ViewState) => void
   onStageEvent?: (event: StageEvent) => void
+  /** A tool made a sound that a caption can name. */
+  onSound?: (caption: string) => void
 }
 
 const NOTICES: Record<FlatReason, string> = {
@@ -62,6 +65,10 @@ export class PlaceView {
   readonly #host: PlaceHost
   readonly #board = new Board()
   readonly #options: PlaceViewOptions
+  #sound: Promise<RoomSound> | null = null
+  /** What the sound was told last, for when its code has loaded. */
+  #soundLevel = 0
+  #ducked = false
   readonly #notice = document.createElement('p')
   readonly #words = document.createElement('div')
   #removeWords: (() => void) | null = null
@@ -139,7 +146,38 @@ export class PlaceView {
   /** Turns movement in a place down or up again, also while it is on screen. */
   setCalm(place: PlaceToShow, calm = false): void {
     place.calm = calm
-    if (this.shown === place) void this.#openedStage().then((stage) => stage?.setCalm(!!place.calm))
+    if (this.shown !== place) return
+    void this.#openedStage().then((stage) => stage?.setCalm(!!place.calm))
+    void this.#updateSound()
+  }
+
+  /** How loud the rooms are, from 0 to 1. The code for sound is downloaded the first time it is above 0. */
+  setSound(level: number): void {
+    this.#soundLevel = level
+    void this.#updateSound()
+  }
+
+  /** Turns the room down while something is read aloud. */
+  duck(ducked: boolean): void {
+    this.#ducked = ducked
+    void this.#updateSound()
+  }
+
+  async #updateSound(): Promise<void> {
+    if (!this.#sound && this.#soundLevel === 0) return
+    this.#sound ??= import('./sound/player').then(({ RoomSound }) => new RoomSound(this.#options.onSound))
+    let sound: RoomSound | undefined
+    try {
+      sound = await this.#sound
+      sound.setLevel(this.#soundLevel)
+      sound.duck(this.#ducked)
+      sound.pause(this.#paused)
+      if (this.#shown) sound.enter(this.#shown.place)
+    } catch (error) {
+      console.warn('The sound did not load. Everything it says is on the page too.', error)
+      sound?.dispose()
+      this.#sound = null
+    }
   }
 
   /** Shows a question on the board of the room, or takes it down. It is a picture of what the page says. */
@@ -170,6 +208,7 @@ export class PlaceView {
     this.#paused = paused
     // Reads the latest value when the stage is ready, so quick calls cannot finish in the wrong order.
     void this.#openedStage().then((stage) => (this.#paused ? stage?.pause() : stage?.resume()))
+    void this.#updateSound()
   }
 
   async dispose(): Promise<void> {
@@ -182,6 +221,9 @@ export class PlaceView {
     this.#notice.remove()
     this.#removeWords?.()
     this.#words.remove()
+    void this.#sound?.then((sound) => sound.dispose()).catch(() => {})
+    this.#sound = null
+    this.#soundLevel = 0
     const stage = await this.#openedStage()
     stage?.dispose()
   }
@@ -251,6 +293,7 @@ export class PlaceView {
       this.#removeWords = shown.place.words?.(this.#words) ?? null
     }
     this.#shown = shown
+    void this.#updateSound()
   }
 
   /** The stage, if one was ever needed. */

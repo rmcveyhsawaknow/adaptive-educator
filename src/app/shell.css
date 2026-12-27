@@ -83,6 +83,33 @@ a.button {
   inset-block-start: var(--gap-small);
   inset-inline-end: var(--gap-small);
 }
+.scene-sound {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--gap-small);
+  inset-inline-start: var(--gap-small);
+}
+.scene-caption {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0.35em 0.8em;
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: center;
+  pointer-events: none;
+}
+.scene-caption:empty {
+  display: none;
+}
+.scene-box > .scene-caption {
+  position: absolute;
+  z-index: 1;
+  inset: auto var(--gap) var(--gap-small);
+  width: fit-content;
+  box-shadow: var(--lift);
+}
+[inert] > .scene-sound,
 [inert] > .scene-switch {
   display: none;
 }
