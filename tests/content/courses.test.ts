@@ -3,7 +3,10 @@ import { readContentFolder } from '../../scripts/content-files'
 import { AssessmentSession } from '../../src/app/assessment/session'
 import { parseNumber, scoreItem, type Response } from '../../src/app/assessment/score'
 import { LessonSession } from '../../src/app/lesson/session'
-import type { Item } from '../../src/schema/content'
+import type { World } from '../../src/env/interaction/world'
+import { createWorld as scienceLab } from '../../src/env/rooms/science-lab.world'
+import { createWorld as workshop } from '../../src/env/rooms/workshop.world'
+import type { Item, Lab, ProcedureStep } from '../../src/schema/content'
 import { validateContent, type CourseContent } from '../../src/schema/validate'
 
 const { library } = validateContent(readContentFolder('content'))
@@ -35,6 +38,62 @@ function rightAnswer(item: Item): Response {
     case 'task':
       return { type: 'task', passed: item.stages.flatMap(({ steps }) => steps.map(({ id }) => id)) }
   }
+}
+
+/** Rooms that a lab can be played in without the lab framework. */
+const ROOMS = { science: scienceLab, trade: workshop }
+
+/** Does one step the way a learner would, by the actions on offer. Returns why it could not be done. */
+function doStep(world: World, step: ProcedureStep): string | undefined {
+  const { action, target, with: tool, to, check } = step
+  const wanted = check.type === 'equals' ? check.value : undefined
+  world.pointAt(to ?? target)
+  const carried = tool ?? (action === 'connect' || action === 'place' ? target : undefined)
+  const outcomes = []
+  if (carried !== undefined && world.held !== carried) outcomes.push(world.perform(`pick-up:${carried}`))
+  for (let tries = 0; tries < 100; tries++) {
+    if (action === 'set' && check.type === 'equals' && world.value(target, check.property) === wanted) break
+    const offered = world.actions.filter(
+      ({ deed }) =>
+        deed.action === action && deed.target === target && deed.with === tool && deed.to === to,
+    )
+    const next =
+      action !== 'set' || typeof wanted !== 'number'
+        ? offered.find(({ deed }) => action !== 'set' || deed.value === wanted)
+        : offered.find(({ id }) =>
+            id.startsWith(
+              (world.value(target, check.type === 'equals' ? check.property : '') as number) < wanted
+                ? 'raise'
+                : 'lower',
+            ),
+          )
+    if (!next) return `nobody can ${action} ${target} now`
+    outcomes.push(world.perform(next.id))
+    if (action !== 'set') break
+  }
+  const refused = outcomes.find(({ done }) => !done)
+  if (refused) return refused.message
+  if (check.type === 'done') return
+  const value = world.value(target, check.property)
+  const right =
+    check.type === 'equals'
+      ? value === check.value
+      : typeof value === 'number' && value >= check.min && value <= check.max
+  return right ? undefined : `${check.property} of ${target} is ${value}`
+}
+
+function play(
+  createWorld: typeof scienceLab,
+  bay: string | undefined,
+  lab: Pick<Lab, 'materials' | 'stages'>,
+) {
+  const world = createWorld({ bay, materials: lab.materials })
+  return lab.stages.flatMap(({ steps }) =>
+    steps.flatMap((step) => {
+      const problem = doStep(world, step)
+      return problem ? [`${step.id}: ${problem}`] : []
+    }),
+  )
 }
 
 describe.each(courses)('course %s', (id, content) => {
@@ -113,6 +172,16 @@ describe.each(courses)('course %s', (id, content) => {
       if (course.environment.kind === 'trade') expect(rubric.weights.safety).toBeGreaterThanOrEqual(0.3)
     }
   })
+
+  const room = ROOMS[course.environment.kind as keyof typeof ROOMS]
+  if (room)
+    it('has labs and tasks that can be done in the room, with the readings they expect', () => {
+      const tasks = [...assessments.values()].flatMap(({ items, place }) =>
+        items.flatMap((item) => (item.type === 'task' ? [{ ...item, place }] : [])),
+      )
+      for (const each of [...labs.values(), ...tasks])
+        expect(play(room, each.place?.bay ?? course.environment.bay, each), each.id).toEqual([])
+    })
 
   if (course.environment.kind === 'trade')
     it('says in its first lesson that it does not replace hands-on training', () => {

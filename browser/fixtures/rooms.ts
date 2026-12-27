@@ -30,13 +30,21 @@ function textureMegabytes(scene: Scene): number {
   return bytes / 1024 ** 2
 }
 
-/** The most expensive station of a room, and the median time its scripts need for one frame. */
-async function measure(id: EnvironmentId, variant?: string) {
+/** Script time counts four times, because a slow phone needs about that much longer than a build machine. */
+const SLOWDOWN = 4
+/** Frames in one round. The clock of the browser is too coarse to time a single one. */
+const FRAMES = 5
+
+/**
+ * The most expensive station of a room, and the time its scripts need for one frame. That is the fastest of several
+ * rounds: other work on the machine can only make a round slower, and says nothing about the room. `burden` adds that
+ * many milliseconds of work to each frame, to show that a slow room is noticed.
+ */
+async function measure(id: EnvironmentId, burden = 0) {
   const room = ROOMS[id]!
   const [{ createWorld }, { create }] = await Promise.all([room.world(), room.scene()])
   // These two are empty without content. The samples fill them to their limits.
   const request = {
-    variant,
     // A full work table, in the rooms that have one only for labs. The others show all of their own equipment.
     ...(!['workshop', 'science-lab'].includes(id) && { materials: MATERIALS }),
     ...(id === 'museum' && { wing: WING, media }),
@@ -52,21 +60,26 @@ async function measure(id: EnvironmentId, variant?: string) {
     }, host),
   )
   stage.pause()
+  if (burden > 0) {
+    scene.onBeforeRender = () => {
+      for (const end = performance.now() + burden; performance.now() < end;);
+    }
+  }
   const cost = { drawCalls: 0, triangles: 0, textureMegabytes: textureMegabytes(scene), scriptMs: 0 }
   for (const station of world.stations) {
     if (station.id !== world.station) world.perform(`travel:${station.id}`)
     for (let i = 0; i < 12; i++) stage.step(100) // arrive
-    const times: number[] = []
-    for (let i = 0; i < 40; i++) {
+    let best = Infinity
+    for (let i = 0; i < 12; i++) {
       const start = performance.now()
-      stage.step(16)
-      times.push(performance.now() - start)
-      if (i % 5 === 4) await new Promise(requestAnimationFrame) // let the graphics process catch up
+      for (let frame = 0; frame < FRAMES; frame++) stage.step(16)
+      best = Math.min(best, (performance.now() - start) / FRAMES)
+      await new Promise(requestAnimationFrame) // let the graphics process catch up
     }
     const { drawCalls, triangles } = stage.stats
     cost.drawCalls = Math.max(cost.drawCalls, drawCalls)
     cost.triangles = Math.max(cost.triangles, triangles)
-    cost.scriptMs = Math.max(cost.scriptMs, times.sort((a, b) => a - b)[times.length >> 1])
+    cost.scriptMs = Math.max(cost.scriptMs, best * SLOWDOWN)
   }
   return cost
 }
