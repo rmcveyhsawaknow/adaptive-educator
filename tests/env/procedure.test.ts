@@ -1,0 +1,692 @@
+import { globSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import sample from '../../content/courses/sample-fractions/labs/fraction-strips.json'
+import type { NewEvent } from '../../src/app/storage/event-log'
+import type { World } from '../../src/env/interaction/world'
+import { ProcedureSession, type Guidance, type Procedure, type Step } from '../../src/env/procedure/session'
+import { inches, TABLETOP } from '../../src/env/equipment/tabletop'
+import { isSized, TABLETOP_MODELS } from '../../src/env/equipment/tabletop-models'
+import { placeFor, roomFor, ROOMS } from '../../src/env/registry'
+import { createWorld as nook } from '../../src/env/rooms/study-nook.world'
+import { createWorld as science } from '../../src/env/rooms/science-lab.world'
+import { createWorld as workshop } from '../../src/env/rooms/workshop.world'
+import type { Lab, LabAction } from '../../src/schema/content'
+
+const SAMPLE = sample as unknown as Lab
+
+/** Two passes with a welder, with one hazard of each kind. */
+const WELD: Procedure = {
+  goal: 'Weld the plates.',
+  materials: [
+    { id: 'plates', name: 'Steel plates', equipment: 'steel-plate' },
+    { id: 'gun', name: 'Welding gun', equipment: 'welding-gun' },
+    { id: 'machine', name: 'MIG welder', equipment: 'welder' },
+    { id: 'helmet', name: 'Welding helmet', equipment: 'welding-helmet' },
+  ],
+  stages: [
+    {
+      id: 'ready',
+      title: 'Get ready',
+      ordered: false,
+      steps: [
+        {
+          id: 'helmet-on',
+          instruction: 'Put on the helmet.',
+          action: 'wear',
+          target: 'helmet',
+          check: { type: 'done' },
+        },
+        {
+          id: 'current',
+          instruction: 'Set the current to 115 A.',
+          action: 'set',
+          target: 'machine',
+          check: { type: 'range', property: 'amperage', min: 110, max: 120 },
+          feedback: 'Too little current does not melt the edges.',
+          hint: 'The plates are 3 millimeters thick.',
+        },
+      ],
+    },
+    {
+      id: 'weld',
+      title: 'Weld',
+      ordered: true,
+      steps: [
+        {
+          id: 'power',
+          instruction: 'Switch on the welder.',
+          action: 'switch-on',
+          target: 'machine',
+          check: { type: 'done' },
+        },
+        {
+          id: 'join',
+          instruction: 'Weld the joint.',
+          action: 'use',
+          target: 'plates',
+          with: 'gun',
+          check: { type: 'done' },
+        },
+      ],
+    },
+  ],
+  hazards: [
+    {
+      id: 'bare-eyes',
+      name: 'Bare eyes',
+      severity: 'danger',
+      teaching: 'The arc burns eyes within seconds.',
+      rule: { type: 'require-before', step: 'helmet-on', before: 'power' },
+    },
+    {
+      id: 'too-hot',
+      name: 'Too much current',
+      severity: 'caution',
+      teaching: 'It burns through the plate.',
+      rule: { type: 'limit', target: 'machine', property: 'amperage', max: 140 },
+    },
+    {
+      id: 'touch',
+      name: 'Hot metal',
+      severity: 'danger',
+      teaching: 'It stays hot for minutes.',
+      rule: { type: 'forbid', action: 'pick-up', target: 'plates' },
+    },
+  ],
+}
+const RUBRIC = { weights: { accuracy: 0.4, order: 0.2, safety: 0.2, time: 0.2 }, passScore: 0.7 }
+
+function start(
+  procedure: Procedure,
+  world: World,
+  { guidance = 'guided' as Guidance, now = () => 0, rubric = RUBRIC } = {},
+) {
+  const events: NewEvent[] = []
+  const session = new ProcedureSession({
+    procedure,
+    place: { course: 'c', type: 'lab', activity: 'l' },
+    skills: ['s'],
+    difficulty: 0,
+    rubric,
+    guidance,
+    now,
+    record: (...more) => void events.push(...more),
+  })
+  session.attach(world)
+  session.begin()
+  const of = (verb: NewEvent['verb']) => events.filter((event) => event.verb === verb)
+  return { session, events, of }
+}
+
+const booth = (options = {}) => {
+  const world = workshop({ bay: 'welding-booth', materials: WELD.materials })
+  world.perform('travel:gear-wall')
+  const wear = (...ids: string[]) => {
+    for (const id of ids) world.perform(`wear:${id}`)
+  }
+  return { world, wear, ...start(WELD, world, options) }
+}
+
+describe('a lab from a content file', () => {
+  const doLab = (world: World) => {
+    world.perform('inspect:whole')
+    world.perform('inspect:fourths-2')
+    for (const id of ['fourths', 'fourths-2', 'fourths-3', 'fourths-4']) {
+      world.perform(`pick-up:${id}`)
+      world.perform('receive:whole')
+    }
+    expect(world.value('whole', 'covered')).toBe(1)
+    world.perform('pick-up:fourths')
+    world.perform('put-back:fourths')
+    world.perform('pick-up:whole')
+    world.perform('measure:fourths')
+  }
+
+  it.each(['study-nook', 'classroom', 'museum', 'world-location'] as const)(
+    'runs from start to end in the %s',
+    async (room) => {
+      const { createWorld } = await ROOMS[room]!.world()
+      const world = createWorld({ materials: SAMPLE.materials, bay: 'desk' })
+      const { session, of } = start(SAMPLE, world)
+      doLab(world)
+      expect(session.result).toMatchObject({ accuracy: 1, order: 1, safety: 1, score: 1, passed: true })
+      expect(of('performed').map((event) => 'object' in event && event.object)).toEqual([
+        'inspect-whole',
+        'inspect-fourth',
+        'cover-whole',
+        'measure-one',
+      ])
+      expect(of('completed')).toEqual([expect.objectContaining({ score: 1, modality: 'hands-on' })])
+    },
+  )
+
+  /** Every lab with the rooms it can open in, for a learner who likes company and one who does not. */
+  const LABS = globSync('content/courses/*/labs/*.json').flatMap((file) => {
+    const lab: Lab = JSON.parse(readFileSync(file, 'utf8'))
+    const course = JSON.parse(readFileSync(join(dirname(file), '../course.json'), 'utf8'))
+    return (['shared', 'private'] as const).map((space) => {
+      const { environment, ...request } = placeFor(
+        { course, place: lab.place, materials: lab.materials },
+        { space },
+      )
+      return { file, lab, room: roomFor(environment), request }
+    })
+  })
+
+  it('sets out the materials of every lab in the rooms it can open in', async () => {
+    for (const { file, room, request } of LABS) {
+      const { createWorld } = await room.room.world()
+      expect(() => createWorld(request), `${file} in ${room.id}`).not.toThrow()
+    }
+  })
+
+  it('can finish every lab of the circuits course by following its steps', async () => {
+    const labs = LABS.filter(({ file }) => file.includes('electric-circuits'))
+    expect(labs.length).toBeGreaterThan(0)
+    for (const { file, lab, room, request } of labs) {
+      const world = (await room.room.world()).createWorld(request)
+      const { session } = start(lab, world)
+      for (const step of lab.stages.flatMap(({ steps }) => steps)) {
+        const { action, target, to, with: tool, check } = step
+        if (action === 'connect') world.perform(`pick-up:${target}`)
+        if (tool && world.held !== tool) {
+          if (world.held) world.perform(`put-back:${world.held}`)
+          world.perform(`pick-up:${tool}`)
+        }
+        const value = check.type === 'equals' ? check.value : undefined
+        if (action === 'set' && typeof value === 'number' && check.type === 'equals')
+          world.set(target, check.property, value)
+        else {
+          const does = world
+            .actionsFor(to ?? target)
+            .find(({ deed }) => deed.action === action && (action !== 'set' || deed.value === value))
+          expect(does, `${file}, ${step.id}`).toBeDefined()
+          world.perform(does!.id)
+        }
+      }
+      expect(session.result, file).toMatchObject({ accuracy: 1, safety: 1, passed: true })
+    }
+  })
+
+  it('gives each piece of a material an id of its own', () => {
+    const material = (id: string, quantity?: number) => ({
+      id,
+      name: 'Counters',
+      equipment: 'counter',
+      quantity,
+    })
+    const world = nook({ materials: [material('red', 3), material('red-2')] })
+    const pieces = world.things.filter(({ equipment }) => equipment === 'counter')
+    expect(pieces.map(({ id, material: of, name }) => [id, of, name])).toEqual([
+      ['red', 'red', 'counters 1'],
+      ['red-2-more', 'red', 'counters 2'],
+      ['red-3', 'red', 'counters 3'],
+      ['red-2', 'red-2', 'counters'],
+    ])
+  })
+})
+
+describe('the work table', () => {
+  it('has its equipment in the guide for authors, with a model for each', () => {
+    const guide = readFileSync('docs/environments/labs.md', 'utf8')
+    for (const id of Object.keys(TABLETOP)) {
+      expect(guide).toContain(`\`${id}\``)
+      if (!isSized(id)) expect(TABLETOP_MODELS.build(id).name).toBe(id)
+    }
+  })
+
+  const strip = (id: string, share: number, quantity = 1) => ({
+    id,
+    name: id,
+    equipment: 'fraction-strip',
+    quantity,
+    values: { share },
+  })
+  const lay = (world: World, id: string, on: string) => {
+    world.perform(`pick-up:${id}`)
+    return world.perform(`receive:${on}`).done
+  }
+
+  it('has room for strips up to the end of the one below, and compares them', () => {
+    const world = nook({
+      materials: [strip('thirds', 2 / 3), strip('half', 1 / 2), strip('sixths', 1 / 6, 5)],
+    })
+    expect([lay(world, 'half', 'thirds'), lay(world, 'sixths', 'thirds')]).toEqual([true, true])
+    expect(lay(world, 'sixths-2', 'thirds')).toBe(false)
+    expect(world.value('thirds', 'covered')).toBeCloseTo(1)
+    world.perform('pick-up:half')
+    expect(world.perform('measure:thirds')).toMatchObject({
+      message: expect.stringContaining('It is 2 twelfths of the whole longer than the half.'),
+      readings: [{ property: 'twelfths-longer', value: 2 }],
+    })
+  })
+
+  it('measures strips on a card with a ruler, in inches', () => {
+    const paper = (id: string, length: number) => ({
+      id,
+      name: id,
+      equipment: 'paper-strip',
+      values: { length },
+    })
+    const world = nook({
+      materials: [
+        { id: 'edge', name: 'Card', equipment: 'paper-card', values: { length: 5 } },
+        paper('red', 1.5),
+        paper('blue', 2.375),
+        { id: 'ruler', name: 'Ruler', equipment: 'ruler' },
+      ],
+    })
+    lay(world, 'red', 'edge')
+    lay(world, 'blue', 'edge')
+    world.perform('pick-up:ruler')
+    expect(world.perform('measure:edge').message).toContain('The strips on it cover 3 7/8 in.')
+    expect(world.perform('measure:blue').readings).toMatchObject([{ property: 'length', value: 2.375 }])
+    expect([0.5, 3, 0, 1.3].map(inches)).toEqual(['1/2 in', '3 in', '0 in', '1.3 in'])
+  })
+})
+
+describe('steps', () => {
+  it('counts a setting only when the learner checks it or goes on', () => {
+    const { world, wear, session, of } = booth()
+    wear('helmet')
+    world.perform('travel:welding-booth')
+    world.set('machine', 'amperage', 115)
+    expect(session.step?.id).toBe('current')
+    expect(session.needsCheck).toBe(true)
+    world.set('machine', 'amperage', 100)
+    session.check()
+    expect(session.feedback).toEqual({ kind: 'miss', text: 'Too little current does not melt the edges.' })
+    expect(world.perform('switch.on:machine')).toMatchObject({
+      done: false,
+      message: 'Too little current does not melt the edges.',
+    })
+    world.set('machine', 'amperage', 115)
+    expect(world.perform('switch.on:machine').done).toBe(false) // the room wants all of the gear
+    expect(session.step?.id).toBe('power')
+    expect(
+      of('performed').map((event) => 'attempt' in event && [event.object, event.score, event.attempt]),
+    ).toEqual([
+      ['helmet-on', 1, 1],
+      ['current', 0, 1],
+      ['current', 0, 2],
+      ['current', 1, 3],
+    ])
+  })
+
+  it('takes steps in any order where the stage allows it', () => {
+    const { world, session } = booth()
+    world.perform('travel:welding-booth')
+    world.set('machine', 'amperage', 115)
+    world.perform('travel:gear-wall')
+    world.perform('wear:helmet')
+    expect(session.step?.id).toBe('current')
+    session.check()
+    expect(session.stage?.id).toBe('weld')
+  })
+
+  it('refuses what comes later, says what is first, and takes it off the order', () => {
+    const world = nook({ materials: SAMPLE.materials })
+    const { session } = start(SAMPLE, world)
+    world.perform('pick-up:fourths') // harmless
+    expect(world.perform('receive:whole')).toMatchObject({
+      done: false,
+      message: 'That comes later. First: Look at the whole strip.',
+    })
+    expect(session.feedback?.kind).toBe('order')
+    world.perform('receive:whole')
+    world.perform('inspect:whole')
+    world.perform('inspect:fourths')
+    world.perform('receive:whole')
+    for (const id of ['fourths-2', 'fourths-3', 'fourths-4']) {
+      world.perform('travel:desk')
+      world.perform('travel:work-table')
+      world.perform(`pick-up:${id}`)
+      world.perform('receive:whole')
+    }
+    world.perform('pick-up:fourths')
+    world.perform('put-back:fourths')
+    world.perform('pick-up:whole')
+    world.perform('measure:fourths')
+    expect(session.result).toMatchObject({ accuracy: 1, order: 0.75 })
+  })
+
+  it('does not name the step in an independent lab until the learner asks', () => {
+    const world = nook({ materials: SAMPLE.materials })
+    const { session } = start(SAMPLE, world, { guidance: 'independent' })
+    world.perform('pick-up:fourths')
+    expect(world.perform('receive:whole').message).toBe('Something else has to be done before that.')
+    session.showSteps()
+    expect(session.guidance).toBe('hinted')
+  })
+
+  it('does not count what was true from the start as the work of the learner', () => {
+    const steps: Procedure['stages'][number]['steps'] = [
+      { id: 'off', instruction: 'Off.', action: 'switch-off', target: 'machine', check: { type: 'done' } },
+      { id: 'on', instruction: 'Look.', action: 'inspect', target: 'machine', check: { type: 'done' } },
+    ]
+    const world = workshop({ bay: 'welding-booth', materials: WELD.materials })
+    const { session, of } = start(
+      { ...WELD, stages: [{ id: 'a', title: 'A', ordered: true, steps }] },
+      world,
+    )
+    expect(session.step?.id).toBe('on')
+    expect(of('performed')).toEqual([])
+    world.perform('inspect:machine')
+    expect(session.result?.passed).toBe(true)
+  })
+
+  it('counts the wrong tool as a miss', () => {
+    const steps: Procedure['stages'][number]['steps'] = [
+      {
+        id: 'mark',
+        instruction: 'Mark it.',
+        action: 'mark',
+        target: 'note',
+        with: 'yellow',
+        check: { type: 'done' },
+      },
+    ]
+    const materials = [
+      { id: 'note', name: 'Note', equipment: 'card' },
+      { id: 'yellow', name: 'Highlighter', equipment: 'highlighter' },
+      { id: 'pen', name: 'Pencil', equipment: 'pencil' },
+    ]
+    const world = nook({ materials })
+    const procedure = {
+      ...WELD,
+      materials,
+      hazards: [],
+      stages: [{ id: 'a', title: 'A', ordered: true, steps }],
+    }
+    const { session } = start(procedure, world)
+    world.perform('pick-up:pen')
+    world.perform('mark:note')
+    expect(session.feedback).toEqual({ kind: 'miss', text: 'Not yet. Mark it.' })
+    world.perform('pick-up:yellow')
+    world.perform('mark:note')
+    expect(session.result).toMatchObject({ accuracy: 0.5, missed: [{ misses: 1 }] })
+  })
+})
+
+describe('real work, which is not always straight', () => {
+  const step = (id: string, action: LabAction, target: string, more = {}): Step => ({
+    id,
+    instruction: `Do ${id}.`,
+    action,
+    target,
+    check: { type: 'done' },
+    ...more,
+  })
+  const range = (property: string, min: number, max: number) => ({
+    check: { type: 'range', property, min, max },
+  })
+  const kit = (...equipment: string[]) => equipment.map((id) => ({ id, name: id, equipment: id }))
+  const run = (
+    bay: string,
+    materials: Lab['materials'],
+    steps: Step[],
+    { ordered = true, hazards = [] as Procedure['hazards'] } = {},
+  ) => {
+    const world = science({ bay, materials })
+    const procedure = { goal: 'G', materials, hazards, stages: [{ id: 's', title: 'S', ordered, steps }] }
+    return { world, ...start(procedure, world) }
+  }
+  const CIRCUIT = kit('power-supply', 'circuit-board', 'bulb', 'resistor-100', 'voltmeter', 'ammeter')
+
+  it('lets the learner do a finished step again, also when it comes back later', () => {
+    const { world, session } = run('circuit-bench', CIRCUIT, [
+      step('bulb-in', 'connect', 'bulb', { to: 'circuit-board' }),
+      step('on', 'switch-on', 'power-supply'),
+      step('read', 'measure', 'circuit-board', { with: 'ammeter', ...range('current', 30, 50) }),
+      step('off', 'switch-off', 'power-supply'),
+      step('add', 'connect', 'resistor-100', { to: 'circuit-board' }),
+      step('on-again', 'switch-on', 'power-supply'),
+    ])
+    world.perform('pick-up:bulb')
+    world.perform('receive:circuit-board')
+    world.perform('switch.on:power-supply')
+    world.perform('switch.on:power-supply') // off, in the middle of the work
+    expect(world.perform('switch.on:power-supply').done).toBe(true)
+    world.perform('pick-up:ammeter')
+    world.perform('measure:circuit-board')
+    expect(session.step?.id).toBe('off')
+    world.perform('measure:circuit-board') // once more, to be sure
+    world.perform('switch.on:power-supply')
+    world.perform('pick-up:resistor-100')
+    world.perform('receive:circuit-board')
+    world.perform('switch.on:power-supply')
+    expect(session.result).toMatchObject({ accuracy: 1, order: 1, safety: 1 })
+  })
+
+  it('takes measuring after a setting as going on', () => {
+    const { world, session } = run('circuit-bench', CIRCUIT, [
+      step('volts', 'set', 'power-supply', range('voltage', 9, 9)),
+      step('look', 'inspect', 'bulb'),
+    ])
+    world.set('power-supply', 'voltage', 7.5)
+    world.perform('inspect:bulb') // looking is free, so this is no mistake
+    expect(session.step?.id).toBe('volts')
+    world.set('power-supply', 'voltage', 9)
+    world.perform('inspect:bulb')
+    expect(session.result).toMatchObject({ accuracy: 1 })
+  })
+
+  it('counts getting closer as progress, and going past as a miss', () => {
+    const { world, session } = run('chemistry-bench', kit('beaker', 'water'), [
+      step('fill', 'use', 'beaker', { with: 'water', ...range('volume', 140, 160) }),
+    ])
+    world.perform('pick-up:water')
+    let tries = 0
+    while (!session.result && tries++ < 10) world.perform('use:beaker')
+    expect(tries).toBeGreaterThan(1)
+    expect(session.result).toMatchObject({ accuracy: 1, missed: [] })
+
+    const covering = nook({
+      materials: [
+        { id: 'whole', name: 'Whole', equipment: 'fraction-strip' },
+        { id: 'part', name: 'Part', equipment: 'fraction-strip', quantity: 3, values: { share: 0.25 } },
+      ],
+    })
+    const half = [step('half', 'place', 'part', { to: 'whole', ...range('covered', 0.6, 0.7) })]
+    const lab = start(
+      { ...SAMPLE, stages: [{ id: 's', title: 'S', ordered: true, steps: half }] },
+      covering,
+    )
+    for (const [i, id] of ['part', 'part-2', 'part-3'].entries()) {
+      covering.perform(`pick-up:${id}`)
+      covering.perform('receive:whole')
+      expect(lab.session.feedback?.kind).toBe(i < 2 ? undefined : 'miss')
+    }
+  })
+
+  it('ticks the step that a result belongs to, in any order', () => {
+    const at = (id: string, volts: number) =>
+      step(id, 'measure', 'circuit-board', {
+        with: 'voltmeter',
+        ...range('voltage', volts - 0.2, volts + 0.2),
+      })
+    const steps = [at('six', 6), at('nine', 9)]
+    const { world, session, of } = run('circuit-bench', CIRCUIT, steps, { ordered: false })
+    world.perform('pick-up:bulb')
+    world.perform('receive:circuit-board')
+    world.perform('switch.on:power-supply')
+    world.perform('pick-up:voltmeter')
+    world.set('power-supply', 'voltage', 9)
+    world.perform('measure:circuit-board')
+    expect(of('performed')).toEqual([expect.objectContaining({ object: 'nine', score: 1 })])
+    world.set('power-supply', 'voltage', 6)
+    world.perform('measure:circuit-board')
+    expect(session.result).toMatchObject({ accuracy: 1, missed: [] })
+  })
+
+  it('says so when the wrong thing is put in the right place', () => {
+    const strips = kit('paper-card', 'paper-strip').concat({
+      id: 'other',
+      name: 'Other',
+      equipment: 'paper-strip',
+    })
+    const world = nook({ materials: strips })
+    const steps = [step('fit', 'place', 'paper-strip', { to: 'paper-card', feedback: 'Which one fits?' })]
+    const { session } = start(
+      { ...SAMPLE, materials: strips, stages: [{ id: 's', title: 'S', ordered: true, steps }] },
+      world,
+    )
+    world.perform('pick-up:other')
+    world.perform('receive:paper-card')
+    expect(session.feedback).toEqual({ kind: 'miss', text: 'Which one fits?' })
+  })
+
+  it('does not punish turning down a machine that starts too high', () => {
+    const procedure: Procedure = {
+      ...WELD,
+      stages: [
+        {
+          id: 's',
+          title: 'S',
+          ordered: true,
+          steps: [
+            step('low', 'set', 'machine', range('amperage', 40, 60)),
+            step('look', 'inspect', 'plates'),
+          ],
+        },
+      ],
+      hazards: [
+        { ...WELD.hazards[1], rule: { type: 'limit', target: 'machine', property: 'amperage', max: 80 } },
+      ],
+    }
+    const world = workshop({ bay: 'welding-booth', materials: WELD.materials })
+    const { session, of } = start(procedure, world)
+    world.perform('inspect:machine')
+    expect(world.perform('lower.amperage:machine').done).toBe(true) // 85
+    expect(world.perform('raise.amperage:machine').unsafe).toBe(true)
+    session.goOn()
+    world.set('machine', 'amperage', 50)
+    expect(world.set('machine', 'amperage', 100).unsafe).toBe(true)
+    session.goOn()
+    world.perform('inspect:plates')
+    expect(of('endangered')).toHaveLength(2)
+    expect(session.result).toMatchObject({ accuracy: 1, safety: 0.5 })
+  })
+
+  it('looks at a setting again before what depends on it, and accepts a test that was done early', () => {
+    const before = (first: string, then: string) => [
+      { ...WELD.hazards[0], id: 'h', rule: { type: 'require-before' as const, step: first, before: then } },
+    ]
+    const setting = run(
+      'circuit-bench',
+      CIRCUIT,
+      [
+        step('volts', 'set', 'power-supply', range('voltage', 3, 6)),
+        step('on', 'switch-on', 'power-supply'),
+      ],
+      { hazards: before('volts', 'on') },
+    )
+    setting.world.set('power-supply', 'voltage', 4.5)
+    setting.session.check()
+    setting.world.set('power-supply', 'voltage', 9)
+    expect(setting.world.perform('switch.on:power-supply').unsafe).toBe(true)
+
+    const early = run(
+      'circuit-bench',
+      CIRCUIT,
+      [
+        step('first', 'inspect', 'bulb'),
+        step('test', 'inspect', 'circuit-board'),
+        step('on', 'switch-on', 'power-supply'),
+      ],
+      { hazards: before('test', 'on') },
+    )
+    early.world.perform('inspect:circuit-board')
+    expect(early.world.perform('switch.on:power-supply').message).toBe('That comes later. First: Do first.')
+    expect(early.session.alarm).toBeUndefined()
+  })
+
+  it('follows no room once the learner has left', () => {
+    const { session } = run('circuit-bench', CIRCUIT, [step('look', 'inspect', 'bulb')])
+    session.leave()
+    const world = science({ materials: CIRCUIT })
+    session.attach(world)
+    expect(session.ready).toBe(false)
+  })
+})
+
+describe('safety', () => {
+  const ready = () => {
+    const lab = booth()
+    lab.wear('helmet', 'welding-gloves', 'welding-jacket')
+    lab.world.perform('travel:welding-booth')
+    lab.world.set('machine', 'amperage', 115)
+    lab.session.check()
+    return lab
+  }
+
+  it('stops a danger before it happens, teaches, and lets the learner go on', () => {
+    const { world, session, of } = ready()
+    world.perform('take-off:helmet')
+    const refused = world.perform('switch.on:machine')
+    expect(refused).toMatchObject({
+      done: false,
+      unsafe: true,
+      message: 'Stop. Bare eyes. The arc burns eyes within seconds.',
+    })
+    expect(world.value('machine', 'on')).toBe(false)
+    expect(session.alarm?.id).toBe('bare-eyes')
+    expect(of('endangered')).toEqual([expect.objectContaining({ object: 'bare-eyes' })])
+    expect(world.perform('inspect:machine').message).toBe('Read why the work stopped first.')
+    session.goOn()
+    world.perform('travel:gear-wall')
+    world.perform('wear:helmet')
+    world.perform('travel:welding-booth')
+    expect(world.perform('switch.on:machine').done).toBe(true)
+    expect(session.step?.id).toBe('join')
+  })
+
+  it('notices a setting above its limit and an action that is never safe', () => {
+    const { world, session, of } = ready()
+    expect(world.set('machine', 'amperage', 180).done).toBe(false)
+    expect(world.value('machine', 'amperage')).toBe(115)
+    session.goOn()
+    expect(world.perform('pick-up:plates').unsafe).toBe(true)
+    session.goOn()
+    expect(of('endangered')).toHaveLength(2)
+    world.perform('switch.on:machine')
+    world.perform('pick-up:gun')
+    world.perform('use:plates')
+    // A danger and a caution leave a quarter. Time has no part in the score.
+    expect(session.result).toMatchObject({ accuracy: 1, order: 1, safety: 0.25 })
+    expect(session.result?.score).toBeCloseTo((0.4 + 0.2 + 0.25 * 0.2) / 0.8)
+    expect(session.result?.hazards.map(({ id }) => id)).toEqual(['too-hot', 'touch'])
+  })
+
+  it('also counts the rules of the room, but not what is only impossible', () => {
+    const { world, wear, session } = booth()
+    wear('helmet')
+    world.perform('travel:welding-booth')
+    expect(world.perform('pick-up:gun').unsafe).toBe(true) // no gloves
+    expect(session.feedback?.kind).toBe('stop')
+    expect(session.alarm).toBeUndefined()
+  })
+})
+
+describe('the clock', () => {
+  it('leaves out breaks and reading about safety, and records work that was left', () => {
+    let time = 0
+    const { world, session, of } = booth({ now: () => time })
+    time = 10_000
+    world.perform('travel:welding-booth')
+    world.set('machine', 'amperage', 180) // stops
+    time = 60_000
+    session.goOn()
+    time = 65_000
+    session.pause()
+    time = 90_000
+    session.resume()
+    time = 91_000
+    session.leave()
+    expect(of('left')).toEqual([expect.objectContaining({ seconds: 16 })])
+    session.leave()
+    expect(of('left')).toHaveLength(1)
+    expect(world.set('machine', 'amperage', 180).done).toBe(true) // the room is free again
+  })
+})

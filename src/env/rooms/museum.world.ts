@@ -1,12 +1,13 @@
 import type { Thing } from '../interaction/world'
-import { World } from '../interaction/world'
+import { tableRoom } from '../equipment/tabletop'
 import { EMPTY_WING, wallIds, yearName } from '../museum/wing'
 import type { WorldModule } from '../registry'
 
 /** A gallery for each room of the wing, with its exhibits. Everything comes from the wing's content file. */
-export const createWorld: WorldModule['createWorld'] = ({ bay, wing = EMPTY_WING }) =>
-  new World({
+export const createWorld: WorldModule['createWorld'] = ({ bay, wing = EMPTY_WING, materials }) =>
+  tableRoom({
     start: bay,
+    materials,
     stations: wing.rooms.map(({ id, title }) => ({ id, name: `room “${title}”` })),
     things: wing.rooms.flatMap((room): Thing[] => {
       const ids = wallIds(wing, room)

@@ -4,6 +4,7 @@ import {
   assessmentSchema,
   bankSchema,
   courseSchema,
+  journeySchema,
   labSchema,
   lessonSchema,
   pathwaySchema,
@@ -15,6 +16,7 @@ import {
   type Hazard,
   type Item,
   type ItemBank,
+  type Journey,
   type Lab,
   type Lesson,
   type Pathway,
@@ -47,6 +49,8 @@ export interface ContentLibrary {
   banks: Map<string, ItemBank>
   /** Wings of the museum, which history courses share. */
   wings: Map<string, Wing>
+  /** Places on the globe, which courses share. */
+  journeys: Map<string, Journey>
   pathways: Map<string, Pathway>
 }
 
@@ -59,9 +63,9 @@ type Path = readonly PropertyKey[]
 type Report = (file: string, path: Path, message: string) => void
 
 const layout =
-  'Files belong in subjects/<id>.json, skills/<subject>.json, banks/<id>.json, wings/<id>.json, pathways/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments}/<id>.json or a media/ folder beside them'
+  'Files belong in subjects/<id>.json, skills/<subject>.json, banks/<id>.json, wings/<id>.json, journeys/<id>.json, pathways/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments}/<id>.json or a media/ folder beside them'
 
-const mediaFile = /^(banks|wings|courses\/[^/]+)\/media\/.+$/
+const mediaFile = /^(banks|wings|journeys|courses\/[^/]+)\/media\/.+$/
 
 /** Plainer wording for the two most common mistakes. Undefined keeps the message from Zod or the schema. */
 const describeIssue: z.core.$ZodErrorMap = (issue) => {
@@ -91,6 +95,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     courses: new Map(),
     banks: new Map(),
     wings: new Map(),
+    journeys: new Map(),
     pathways: new Map(),
   }
   const problems: ContentProblem[] = []
@@ -138,7 +143,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
       if (courseId) partsOf(courseId)
       continue
     }
-    const top = /^(subjects|skills|banks|wings|pathways)\/([^/]+)\.json$/.exec(file)
+    const top = /^(subjects|skills|banks|wings|journeys|pathways)\/([^/]+)\.json$/.exec(file)
     const part = /^courses\/([^/]+)\/(?:(course)|(lessons|labs|assessments)\/([^/]+))\.json$/.exec(file)
     if (top?.[1] === 'subjects') {
       const subject = read(file, subjectSchema, top[2])
@@ -150,6 +155,9 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     } else if (top?.[1] === 'wings') {
       const wing = read(file, wingSchema, top[2])
       if (wing) library.wings.set(top[2], wing)
+    } else if (top?.[1] === 'journeys') {
+      const journey = read(file, journeySchema, top[2])
+      if (journey) library.journeys.set(top[2], journey)
     } else if (top?.[1] === 'pathways') {
       const pathway = read(file, pathwaySchema, top[2])
       if (pathway) library.pathways.set(top[2], pathway)
@@ -209,6 +217,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     library.courses.set(courseId, content)
     checkCourse(courseId, content, files, needs, report)
     checkWings(courseId, content, library.wings, files, report)
+    checkJourneys(courseId, content, library.journeys, files, report)
     checkSkillIds(file, course)
     for (const folder of Object.values(folders))
       for (const [id, document] of entry[folder])
@@ -225,6 +234,8 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
 
   for (const [id, wing] of library.wings)
     checkReferences(wing, `wings/${id}.json`, 'wings', wing.sources, files, report)
+  for (const [id, journey] of library.journeys)
+    checkReferences(journey, `journeys/${id}.json`, 'journeys', journey.sources, files, report)
 
   const skillsById = new Map([...library.skills.values()].flatMap((f) => f.skills).map((s) => [s.id, s]))
   for (const [id, pathway] of library.pathways) {
@@ -446,8 +457,9 @@ function checkWings(
 ) {
   if (course.environment.kind !== 'history') return
   const check = (file: string, path: Path, place: Lesson['place']) => {
-    const { variant, bay } = { ...course.environment, ...place }
-    if (variant === undefined) return
+    const { variant, bay, journey } = { ...course.environment, ...place }
+    // On a journey the learner is not in the museum. checkJourneys looks at the bay.
+    if (variant === undefined || journey !== undefined) return
     // A wing that did not parse has its own problems listed.
     if (!files.has(`wings/${variant}.json`)) {
       // A wing the lesson takes from its course is reported there.
@@ -469,6 +481,48 @@ function checkWings(
   const courseFile = `courses/${courseId}/course.json`
   if (course.environment.variant === undefined)
     report(courseFile, ['environment', 'variant'], 'A history course names its museum wing')
+  check(courseFile, ['environment'], course.environment)
+  for (const folder of Object.values(folders))
+    for (const [id, { place }] of parts[folder])
+      if (place) check(`courses/${courseId}/${folder}/${id}.json`, ['place'], place)
+}
+
+/** Every journey that is named exists, and the learner starts at a site in it. */
+function checkJourneys(
+  courseId: string,
+  { course, ...parts }: CourseContent,
+  journeys: ReadonlyMap<string, Journey>,
+  files: ReadonlyMap<string, string>,
+  report: Report,
+) {
+  const check = (file: string, path: Path, place: NonNullable<Lesson['place']>) => {
+    const id = place.journey ?? course.environment.journey
+    if (id === undefined) {
+      if (course.environment.kind === 'geography' && place.bay !== undefined)
+        report(file, [...path, 'bay'], 'A bay in a geography course is a location, so name its journey too')
+      return
+    }
+    const name = `journeys/${id}.json`
+    if (!files.has(name)) {
+      // One that the lesson takes from its course is reported there.
+      if (place.journey !== undefined) report(file, [...path, 'journey'], `There is no ${name}`)
+      return
+    }
+    // The bay of the course belongs to its own journey, or to the museum. A lesson elsewhere starts at the globe.
+    const { bay } = place
+    const location = journeys.get(id)?.locations.find((entry) => entry.id === bay)
+    if (bay === undefined || !journeys.has(id)) return
+    if (!location) report(file, [...path, 'bay'], `There is no location "${bay}" in ${name}`)
+    else if (!location.site)
+      report(file, [...path, 'bay'], `"${bay}" in ${name} has no site, so nobody can go there`)
+  }
+  const courseFile = `courses/${courseId}/course.json`
+  if (course.environment.kind === 'history' && course.environment.journey !== undefined)
+    report(
+      courseFile,
+      ['environment', 'journey'],
+      'A history course happens in its wing. Name the journey in the lessons that leave it',
+    )
   check(courseFile, ['environment'], course.environment)
   for (const folder of Object.values(folders))
     for (const [id, { place }] of parts[folder])

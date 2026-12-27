@@ -220,9 +220,9 @@
             "points": { "$ref": "#/definitions/__schema29" },
             "goal": { "$ref": "#/definitions/__schema19" },
             "materials": { "$ref": "#/definitions/__schema51" },
-            "stages": { "$ref": "#/definitions/__schema54" },
-            "hazards": { "$ref": "#/definitions/__schema65" },
-            "type": { "$ref": "#/definitions/__schema71" }
+            "stages": { "$ref": "#/definitions/__schema55" },
+            "hazards": { "$ref": "#/definitions/__schema66" },
+            "type": { "$ref": "#/definitions/__schema72" }
           },
           "required": [
             "id",
@@ -458,14 +458,23 @@
           "description": "Equipment id from the environment registry",
           "allOf": [{ "$ref": "#/definitions/__schema2" }]
         },
-        "quantity": { "description": "1 unless set", "allOf": [{ "$ref": "#/definitions/__schema53" }] }
+        "quantity": { "description": "1 unless set", "allOf": [{ "$ref": "#/definitions/__schema53" }] },
+        "values": {
+          "description": "What each piece measures, such as its length. docs/environments/ says which values each kind has",
+          "allOf": [{ "$ref": "#/definitions/__schema54" }]
+        }
       },
       "required": ["id", "name", "equipment"],
       "additionalProperties": false
     },
     "__schema53": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
-    "__schema54": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema55" } },
-    "__schema55": {
+    "__schema54": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/definitions/__schema2" },
+      "additionalProperties": { "type": "number" }
+    },
+    "__schema55": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema56" } },
+    "__schema56": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema2" },
@@ -474,17 +483,17 @@
           "type": "boolean",
           "description": "Whether the steps must be done in the order listed"
         },
-        "steps": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema56" } }
+        "steps": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema57" } }
       },
       "required": ["id", "title", "ordered", "steps"],
       "additionalProperties": false
     },
-    "__schema56": {
+    "__schema57": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema2" },
         "instruction": { "$ref": "#/definitions/__schema19" },
-        "action": { "$ref": "#/definitions/__schema57" },
+        "action": { "$ref": "#/definitions/__schema58" },
         "target": {
           "description": "Material id the action is done to",
           "allOf": [{ "$ref": "#/definitions/__schema2" }]
@@ -501,7 +510,7 @@
           "oneOf": [
             {
               "type": "object",
-              "properties": { "type": { "$ref": "#/definitions/__schema58" } },
+              "properties": { "type": { "$ref": "#/definitions/__schema59" } },
               "required": ["type"],
               "additionalProperties": false,
               "description": "Doing the action is enough"
@@ -509,9 +518,9 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema59" },
+                "type": { "$ref": "#/definitions/__schema60" },
                 "property": { "$ref": "#/definitions/__schema2" },
-                "value": { "$ref": "#/definitions/__schema60" }
+                "value": { "$ref": "#/definitions/__schema61" }
               },
               "required": ["type", "property", "value"],
               "additionalProperties": false,
@@ -520,11 +529,11 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema61" },
+                "type": { "$ref": "#/definitions/__schema62" },
                 "property": { "$ref": "#/definitions/__schema2" },
-                "min": { "$ref": "#/definitions/__schema62" },
-                "max": { "$ref": "#/definitions/__schema63" },
-                "unit": { "$ref": "#/definitions/__schema64" }
+                "min": { "$ref": "#/definitions/__schema63" },
+                "max": { "$ref": "#/definitions/__schema64" },
+                "unit": { "$ref": "#/definitions/__schema65" }
               },
               "required": ["type", "property", "min", "max"],
               "additionalProperties": false,
@@ -541,7 +550,7 @@
       "required": ["id", "instruction", "action", "target", "check"],
       "additionalProperties": false
     },
-    "__schema57": {
+    "__schema58": {
       "type": "string",
       "enum": [
         "inspect",
@@ -559,15 +568,15 @@
         "travel"
       ]
     },
-    "__schema58": { "type": "string", "const": "done" },
-    "__schema59": { "type": "string", "const": "equals" },
-    "__schema60": { "type": ["string", "number", "boolean"] },
-    "__schema61": { "type": "string", "const": "range" },
-    "__schema62": { "type": "number" },
+    "__schema59": { "type": "string", "const": "done" },
+    "__schema60": { "type": "string", "const": "equals" },
+    "__schema61": { "type": ["string", "number", "boolean"] },
+    "__schema62": { "type": "string", "const": "range" },
     "__schema63": { "type": "number" },
-    "__schema64": { "allOf": [{ "$ref": "#/definitions/__schema3" }] },
-    "__schema65": { "type": "array", "items": { "$ref": "#/definitions/__schema66" } },
-    "__schema66": {
+    "__schema64": { "type": "number" },
+    "__schema65": { "allOf": [{ "$ref": "#/definitions/__schema3" }] },
+    "__schema66": { "type": "array", "items": { "$ref": "#/definitions/__schema67" } },
+    "__schema67": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema2" },
@@ -583,7 +592,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema67" },
+                "type": { "$ref": "#/definitions/__schema68" },
                 "step": { "$ref": "#/definitions/__schema2" },
                 "before": { "$ref": "#/definitions/__schema2" }
               },
@@ -594,8 +603,8 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema68" },
-                "action": { "$ref": "#/definitions/__schema57" },
+                "type": { "$ref": "#/definitions/__schema69" },
+                "action": { "$ref": "#/definitions/__schema58" },
                 "target": { "$ref": "#/definitions/__schema2" }
               },
               "required": ["type", "action", "target"],
@@ -605,10 +614,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema69" },
+                "type": { "$ref": "#/definitions/__schema70" },
                 "target": { "$ref": "#/definitions/__schema2" },
                 "property": { "$ref": "#/definitions/__schema2" },
-                "max": { "$ref": "#/definitions/__schema70" }
+                "max": { "$ref": "#/definitions/__schema71" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -620,10 +629,10 @@
       "required": ["id", "name", "severity", "teaching", "rule"],
       "additionalProperties": false
     },
-    "__schema67": { "type": "string", "const": "require-before" },
-    "__schema68": { "type": "string", "const": "forbid" },
-    "__schema69": { "type": "string", "const": "limit" },
-    "__schema70": { "type": "number" },
-    "__schema71": { "type": "string", "const": "task" }
+    "__schema68": { "type": "string", "const": "require-before" },
+    "__schema69": { "type": "string", "const": "forbid" },
+    "__schema70": { "type": "string", "const": "limit" },
+    "__schema71": { "type": "number" },
+    "__schema72": { "type": "string", "const": "task" }
   }
 }

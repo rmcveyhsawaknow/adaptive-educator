@@ -1,5 +1,5 @@
 import type { Lab } from '../../schema/content'
-import { World, type Deed, type Station, type Thing } from '../interaction/world'
+import { World, type Deed, type Refusal, type Station, type Thing } from '../interaction/world'
 
 // Equipment is described as data, so a course can ask for it by id and no room needs code for a course.
 // No three.js here. The room's scene file has a model for each equipment id.
@@ -31,6 +31,10 @@ export interface OutfitPlan {
   /** The tools each station has when no lab asks for others, by station. */
   tools: Record<string, string[]>
   start?: string
+  /** What belongs to the room itself. A material must not have the id of one of these. */
+  room?: Thing[]
+  /** The station with room for a lab's materials. It is the one the learner starts at, unless set. */
+  materialsAt?: string
   materials?: Lab['materials']
 }
 
@@ -53,20 +57,37 @@ function list(names: string[]): string {
 export function outfit(plan: OutfitPlan): World {
   const { catalog, stations, fixed, tools, gearStation } = plan
   const start = (stations.find(({ id }) => id === plan.start) ?? stations[0]).id
-  const open = [...(plan.materials ?? [])]
-  const taken = new Set(open.map(({ id }) => id))
+  const materials = plan.materials ?? []
+  const taken = new Set(materials.map(({ id }) => id))
+  /** Each piece is a thing of its own. The first keeps the id of the material. */
+  const open = materials.flatMap(({ id, name, equipment, quantity = 1, values }) =>
+    Array.from({ length: quantity }, (_, i) => {
+      if (i === 0) return { id, equipment, material: id, values, name: quantity > 1 ? `${name} 1` : name }
+      let own = `${id}-${i + 1}`
+      while (taken.has(own)) own = `${own}-more`
+      taken.add(own)
+      return { id: own, equipment, material: id, values, name: `${name} ${i + 1}` }
+    }),
+  )
 
-  const items: { id: string; equipment: string; station: string; name?: string }[] = []
+  const items: {
+    id: string
+    equipment: string
+    station: string
+    name?: string
+    material?: string
+    values?: Record<string, number>
+  }[] = []
   for (const [station, kinds] of Object.entries(fixed)) {
     for (const equipment of kinds) {
       const at = open.findIndex((material) => material.equipment === equipment)
       const [material] = at === -1 ? [] : open.splice(at, 1)
       let id = material?.id ?? equipment
       while (!material && taken.has(id)) id = `room-${id}`
-      items.push({ id, equipment, station, name: material?.name })
+      items.push({ ...material, id, equipment, station })
     }
   }
-  if (plan.materials) items.push(...open.map((material) => ({ ...material, station: start })))
+  if (plan.materials) items.push(...open.map((piece) => ({ ...piece, station: plan.materialsAt ?? start })))
   else {
     for (const [station, kinds] of Object.entries(tools))
       items.push(...kinds.map((equipment) => ({ id: equipment, equipment, station })))
@@ -76,15 +97,17 @@ export function outfit(plan: OutfitPlan): World {
     name ? midSentence(name) : catalog[equipment].name
   const allOf = (equipment: string) => items.filter((item) => item.equipment === equipment)
   const things = items.map((item): Thing => {
-    const { id, equipment, station } = item
+    const { id, equipment, station, material, values } = item
     const name = nameOf(item)
     const kind = Object.hasOwn(catalog, equipment) ? catalog[equipment] : null
     if (!kind) {
-      return { id, equipment, station, name, about: `${item.name}.`, movable: true }
+      return { id, equipment, material, values, station, name, about: `${item.name}.`, movable: true }
     }
     return {
       id,
       equipment,
+      material,
+      values,
       station,
       name,
       about: kind.about,
@@ -104,7 +127,7 @@ export function outfit(plan: OutfitPlan): World {
       },
     }
   })
-  const world = new World({ stations, things, start })
+  const world = new World({ stations, things: [...(plan.room ?? []), ...things], start })
   world.addGuard(safetyRules(world, catalog, gearStation))
   return world
 }
@@ -120,7 +143,9 @@ function safetyRules(world: World, catalog: Catalog, gearStation: string) {
   const isOn = ({ id, controls = [] }: Thing) =>
     controls.some(({ type, property }) => type === 'switch' && world.value(id, property) === true)
 
-  return ({ action, target, with: tool, to }: Deed): string | null => {
+  const unsafe = (message: string): Refusal => ({ message, unsafe: true })
+
+  return ({ action, target, with: tool, to }: Deed): string | Refusal | null => {
     if (action === 'travel' || action === 'inspect') return null
     const thing = world.thing(target)
 
@@ -134,7 +159,9 @@ function safetyRules(world: World, catalog: Catalog, gearStation: string) {
         const rule = kindOf(other.id)?.[takingOff ? 'needs' : 'bars']
         if (!rule?.gear.includes(thing.equipment!)) continue
         const stop = held ? `Put the ${other.name} back` : `Switch off the ${other.name}`
-        return `${stop} before you ${takingOff ? 'take off' : 'put on'} the ${thing.name}. ${rule.why}`
+        return unsafe(
+          `${stop} before you ${takingOff ? 'take off' : 'put on'} the ${thing.name}. ${rule.why}`,
+        )
       }
       return null
     }
@@ -143,11 +170,12 @@ function safetyRules(world: World, catalog: Catalog, gearStation: string) {
       for (const id of tool ? [tool, target] : [target]) {
         const { needs, bars } = kindOf(id) ?? {}
         const extra = (bars?.gear ?? []).flatMap((gear) => worn(gear) ?? [])
-        if (extra.length) return `Take off ${list(extra.map(({ name }) => name))} first. ${bars!.why}`
+        if (extra.length)
+          return unsafe(`Take off ${list(extra.map(({ name }) => name))} first. ${bars!.why}`)
         const missing = (needs?.gear ?? []).flatMap((gear) => (worn(gear) ? [] : named(gear).slice(0, 1)))
         if (missing.length) {
           const names = list(missing.map(({ name }) => name))
-          return `Put on ${names} first. ${needs!.why} Safety gear is at the ${gearStation}.`
+          return unsafe(`Put on ${names} first. ${needs!.why} Safety gear is at the ${gearStation}.`)
         }
       }
     }
@@ -162,7 +190,7 @@ function safetyRules(world: World, catalog: Catalog, gearStation: string) {
       for (const id of [target, to, place.at === 'on' ? place.id : undefined]) {
         const rule = id === undefined ? undefined : kindOf(id)?.isolatedBy
         const live = rule && named(rule.source).find((source) => isOn(source) && !world.isHidden(source.id))
-        if (live) return `Switch off the ${live.name} first. ${rule.why}`
+        if (live) return unsafe(`Switch off the ${live.name} first. ${rule.why}`)
       }
     }
     return null

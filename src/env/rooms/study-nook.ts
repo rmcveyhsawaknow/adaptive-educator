@@ -1,6 +1,9 @@
 import { Group, Light, PerspectiveCamera, Scene, Vector3, type Object3D } from 'three'
 import { disposeTree } from '../core/resources'
+import { WORK_TABLE } from '../equipment/tabletop'
+import { addWorkTable } from '../equipment/work-table'
 import type { World } from '../interaction/world'
+import type { InteractionSetup } from '../interaction/view'
 import { COLOR, contactShadows, Kit, lightRoom, SIZE } from '../look'
 import type { SceneModule } from '../registry'
 import { Surface } from '../surface'
@@ -20,6 +23,7 @@ const SKY: Record<Time, number> = { day: COLOR.daylight, evening: 0xe9a06a, nigh
 
 const DESK = { x: -0.9, z: -2.05, width: 2.1 }
 const LAMP_X = 0
+const TABLE_AT = [-0.7, 0, 0.1] as const
 const WINDOW = { x: -1.65, y: 1.75, width: 0.95, height: 1.1 }
 
 /** Everything whose color follows the learner's choices. It is built again when they change. */
@@ -173,7 +177,8 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
   let shown = ''
   const dress = (): void => {
     const { theme, time, lampOn } = choices(world)
-    const key = `${theme} ${time} ${lampOn}`
+    const atTable = world.station === WORK_TABLE
+    const key = `${theme} ${time} ${lampOn} ${atTable}`
     if (key === shown) return
     shown = key
     for (const [holder, object] of [
@@ -192,7 +197,10 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
       shadows: true,
       lamps: [
         ...(lampOn ? [{ at: [LAMP_X, 1.25, -1.85] as const, strength: time === 'day' ? 1.5 : 5 }] : []),
-        { at: [2.1, 1.9, -0.6], strength: time === 'day' ? 1 : 4 },
+        // The second light goes where the learner is.
+        atTable
+          ? { at: [TABLE_AT[0], 2, TABLE_AT[2] + 0.3], strength: 5 }
+          : { at: [2.1, 1.9, -0.6], strength: time === 'day' ? 1 : 4 },
       ],
     })
     if (time === 'night') {
@@ -201,19 +209,24 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
   }
   dress()
 
+  const interaction: InteractionSetup = {
+    world,
+    objects: { ...small, window, lamp },
+    views: {
+      desk: { eye: new Vector3(-0.75, 1.65, 0.75), target: new Vector3(-0.75, 1.2, -2.2) },
+      chair: { eye: new Vector3(0.75, 1.55, 1.35), target: new Vector3(1.0, 0.7, -1.2) },
+    },
+  }
+  const setTable = addWorkTable(scene, world, interaction, TABLE_AT)
   return {
     scene,
     camera: new PerspectiveCamera(42, 1, 0.1, 40),
-    update: dress,
-    surfaces: { wall, desk },
-    interaction: {
-      world,
-      objects: { ...small, window, lamp },
-      views: {
-        desk: { eye: new Vector3(-0.75, 1.65, 0.75), target: new Vector3(-0.75, 1.2, -2.2) },
-        chair: { eye: new Vector3(0.75, 1.55, 1.35), target: new Vector3(1.0, 0.7, -1.2) },
-      },
+    update() {
+      dress()
+      setTable()
     },
+    surfaces: { wall, desk },
+    interaction,
   }
 }
 
