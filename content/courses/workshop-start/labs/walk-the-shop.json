@@ -1,0 +1,155 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "walk-the-shop",
+  "minutes": 10,
+  "title": "Walk the shop",
+  "summary": "Put on your glasses and find what helps in trouble. Then find two things that can pinch or cut.",
+  "skills": ["practical.safety.spot-hazards"],
+  "difficulty": -1.3,
+  "place": {
+    "bay": "gear-wall"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "You wear safety glasses. You have looked closely at three things that help: one for a small cut, one for a fire, and one that stops the power. You have also looked at one thing that can cut and one that can pinch.",
+  "materials": [
+    {
+      "id": "glasses",
+      "name": "Safety glasses",
+      "equipment": "safety-glasses"
+    },
+    {
+      "id": "kit",
+      "name": "First aid kit",
+      "equipment": "first-aid-kit"
+    },
+    {
+      "id": "red-can",
+      "name": "Fire extinguisher",
+      "equipment": "fire-extinguisher"
+    },
+    {
+      "id": "power",
+      "name": "Breaker",
+      "equipment": "breaker"
+    },
+    {
+      "id": "big-saw",
+      "name": "Band saw",
+      "equipment": "band-saw"
+    },
+    {
+      "id": "bench-vise",
+      "name": "Vise",
+      "equipment": "vise"
+    }
+  ],
+  "stages": [
+    {
+      "id": "enter",
+      "title": "Come in",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "glasses-on",
+          "instruction": "Put on what keeps your eyes safe.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the gear wall. You need the safety glasses.",
+          "feedback": "That does not cover your eyes. Look for the glasses."
+        }
+      ]
+    },
+    {
+      "id": "helpers",
+      "title": "Find what helps",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "find-kit",
+          "instruction": "Someone has a small cut. Find what helps, and look at it closely.",
+          "action": "inspect",
+          "target": "kit",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is a green box with a white cross. It is at the gear wall."
+        },
+        {
+          "id": "find-red",
+          "instruction": "There is no fire now. In a real fire, you get out and tell an adult. But know what hangs here. Find the red can that trained adults may use, and look at it closely.",
+          "action": "inspect",
+          "target": "red-can",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is red, and it hangs in the welding booth."
+        },
+        {
+          "id": "find-power",
+          "instruction": "An adult may need to stop the power fast. Find the switch that does it. Look at it closely, but do not touch it.",
+          "action": "inspect",
+          "target": "power",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is called a breaker. It is at the electrical bench. Only an adult works with it."
+        }
+      ]
+    },
+    {
+      "id": "hazards",
+      "title": "Find two hazards",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "find-cut",
+          "instruction": "Find the big machine with a moving blade. Look at it closely, but leave the switch alone.",
+          "action": "inspect",
+          "target": "big-saw",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is the band saw. It is at the woodworking bench."
+        },
+        {
+          "id": "find-pinch",
+          "instruction": "Find the thing with two jaws. It can pinch fingers. Look at it closely.",
+          "action": "inspect",
+          "target": "bench-vise",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is called a vise. It is on the front of the woodworking bench."
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "band-saw-on",
+      "name": "Switching on the band saw",
+      "severity": "danger",
+      "teaching": "This big saw can cut a finger in a moment. It is only for people who were trained to use it. Leave the switch alone. If you find it running, tell your teacher.",
+      "rule": {
+        "type": "forbid",
+        "action": "switch-on",
+        "target": "big-saw"
+      },
+      "sources": ["osha-band", "osha-3080"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.6,
+      "order": 0.1,
+      "safety": 0.3,
+      "time": 0
+    },
+    "targetMinutes": 10,
+    "passScore": 0.7
+  },
+  "sources": ["osha-3080", "osha-band", "usfa-kids"]
+}

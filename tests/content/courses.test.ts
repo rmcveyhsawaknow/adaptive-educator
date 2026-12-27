@@ -379,6 +379,41 @@ async function startLab(courseId: string, labId: string) {
 }
 
 describe('unsafe moves in the trades labs', () => {
+  it.each(['walk-the-shop', 'cut-in-order'])(
+    'stops a hand on the switch of the big saw in %s',
+    async (lab) => {
+      const { session, act } = await startLab('workshop-start', lab)
+      act('glasses', 'wear')
+      act('big-saw', 'switch-on')
+      expect(session.alarm?.name).toBe('Switching on the band saw')
+    },
+  )
+
+  it('does not cut when the glasses are off again', async () => {
+    const { session, upTo, attempt, act } = await startLab('workshop-start', 'cut-in-order')
+    upTo('saw-board')
+    act('glasses', 'place')
+    attempt('saw-board')
+    expect(session.isDone('saw-board')).toBe(false)
+    act('glasses', 'wear')
+    attempt('saw-board')
+    expect(session.isDone('saw-board')).toBe(true)
+  })
+
+  it('stops a hand saw that nobody checked', async () => {
+    const { session, attempt } = await startLab('workshop-start', 'cut-in-order')
+    attempt('glasses-on')
+    attempt('saw-board')
+    expect(session.alarm?.name).toBe('Using a saw you did not check')
+  })
+
+  it('stops the hand saw on a loose board', async () => {
+    const { session, upTo, attempt } = await startLab('workshop-start', 'cut-in-order')
+    upTo('hold-board')
+    attempt('saw-board')
+    expect(session.alarm?.name).toBe('Sawing a loose board')
+  })
+
   it.each(['side-one', 'side-two', 'end-one', 'end-two'])(
     'stops the hammer on %s while it lies loose',
     async (board) => {
