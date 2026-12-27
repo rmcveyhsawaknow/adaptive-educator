@@ -1,15 +1,26 @@
 import { parseInline, parseMarkdown, type Inline } from './markdown.ts'
 
+const HYPHEN = '\u2011'
+
 /** A formula in words. Covers school arithmetic. For anything harder, a math step carries its own words. */
 export function mathInWords(tex: string): string {
-  let text = tex.replace(/\\(?:left|right)(?![a-zA-Z])/g, '')
+  let text = tex
+    .replace(/\\(?:left|right)(?![a-zA-Z])/g, '')
+    .replaceAll('{,}', ',')
+    .replace(/\\([dt]?frac)\s*(\d)\s*(\d)/g, '\\$1{$2}{$3}')
+    .replace(/(\d)\s*(?=\\[dt]?frac)/g, '$1 and ')
+    .replace(/\^\{?\\circ\}?/g, ' degrees ')
+    // A hyphen in a word is not a minus.
+    .replace(
+      /\\(?:text|mathrm|mathbf)\{([^{}]*)\}/g,
+      (_, words: string) => ` ${words.replaceAll('-', HYPHEN)} `,
+    )
   // From the inside out, because a fraction may hold another.
   for (let before = ''; before !== text;) {
     before = text
     text = text
       .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, ' $1 over $2 ')
       .replace(/\\sqrt\{([^{}]*)\}/g, ' the square root of $1 ')
-      .replace(/\\(?:text|mathrm|mathbf)\{([^{}]*)\}/g, ' $1 ')
       .replace(/\^\{?2\}?(?!\d)/g, ' squared ')
       .replace(/\^\{([^{}]*)\}|\^(\w)/g, ' to the power of $1$2 ')
       .replace(/_\{([^{}]*)\}|_(\w)/g, ' $1$2 ')
@@ -26,13 +37,13 @@ export function mathInWords(tex: string): string {
     [/\\\$/g, ' dollars '],
     [/=/g, ' equals '],
     [/\+/g, ' plus '],
-    [/</g, ' is less than '],
-    [/>/g, ' is greater than '],
+    [/<|\\lt(?![a-z])/g, ' is less than '],
+    [/>|\\gt(?![a-z])/g, ' is greater than '],
     [/(?<=[\w)]\s*)-/g, ' minus '],
     [/\\[a-zA-Z]+|[\\{}]/g, ' '],
   ]
   for (const [pattern, word] of words) text = text.replace(pattern, word)
-  return text.replace(/\s+/g, ' ').trim()
+  return text.replaceAll(HYPHEN, '-').replace(/\s+/g, ' ').trim()
 }
 
 function plain(inlines: readonly Inline[]): string {

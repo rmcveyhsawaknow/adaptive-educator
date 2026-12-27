@@ -1,4 +1,6 @@
 import { expect, it } from 'vitest'
+import { shuffleEntries } from '../../src/app/assessment/shuffle'
+import { itemWords } from '../../src/app/text/item-words'
 import { mathInWords, speakable } from '../../src/app/text/speakable'
 
 it.each([
@@ -10,9 +12,24 @@ it.each([
   ['-5 + 2', '-5 plus 2'],
   ['a \\leq b', 'a is at most b'],
   ['\\left(a\\right)', '(a)'],
+  ['\\frac12', '1 over 2'],
+  ['1\\frac{1}{2}', '1 and 1 over 2'],
+  ['90^{\\circ}', '90 degrees'],
+  ['a \\lt b', 'a is less than b'],
+  ['1{,}000', '1,000'],
+  ['\\text{one-half}', 'one-half'],
   ['\\sqrt{9}', 'the square root of 9'],
 ])('says %s', (tex, words) => {
   expect(mathInWords(tex)).toBe(words)
+})
+
+it('reads choices in the order on screen, not the order of the answer', () => {
+  const entries = ['one', 'two', 'three', 'four'].map((text) => ({ id: text, text }))
+  const base = { id: 'sort', skills: [], prompt: 'Sort.', explanation: '', difficulty: 0 }
+  const order = { ...base, type: 'order' as const, entries }
+  const shown = shuffleEntries(entries, 1, 'sort').map(({ text }) => `${text}.`)
+  expect(itemWords(order, 1)).toBe(['Sort.', ...shown].join(' '))
+  expect(shown).not.toEqual(entries.map(({ text }) => `${text}.`))
 })
 
 it('reads Markdown without its marks', () => {

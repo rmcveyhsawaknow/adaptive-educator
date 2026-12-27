@@ -8,6 +8,8 @@ export interface Check {
   response?: Response
   misses: number
   hints: number
+  /** Time on the open try, also from an earlier sitting. */
+  seconds: number
   /** Right, or explained after the last try. It can be read again but not answered again. */
   settled: boolean
 }
@@ -30,7 +32,7 @@ export interface LessonOptions {
   now?: () => number
 }
 
-const newCheck = (): Check => ({ misses: 0, hints: 0, settled: false })
+const newCheck = (): Check => ({ misses: 0, hints: 0, seconds: 0, settled: false })
 
 export class LessonSession {
   readonly lesson: Lesson
@@ -40,22 +42,21 @@ export class LessonSession {
   readonly #checks: Map<string, Check>
   #position: number
   #sitting = 0
-  /** Time on the open step since it was opened, or since the last try. */
-  #onStep = 0
   #since: number | undefined
+  #begun = false
   #over = false
+  /** Checks that were passed over in this sitting, which is recorded once. */
+  readonly #passed = new Set<string>()
 
   constructor(options: LessonOptions) {
     const { lesson, state, now = () => performance.now() } = options
     this.lesson = lesson
     this.#options = options
     this.#now = now
+    const position = lesson.steps.findIndex(({ id }) => id === state?.step)
     // A step that is gone starts the lesson again, but answers that still fit are kept.
-    this.#position = Math.max(
-      0,
-      lesson.steps.findIndex(({ id }) => id === state?.step),
-    )
-    this.resumed = this.#position > 0
+    this.resumed = position >= 0
+    this.#position = Math.max(0, position)
     this.#checks = new Map()
     for (const step of lesson.steps) {
       const saved = state?.checks[step.id]
@@ -63,6 +64,11 @@ export class LessonSession {
       const { response, ...rest } = structuredClone(saved)
       if (!response || fits(step.item, response)) this.#checks.set(step.id, { ...rest, response })
     }
+  }
+
+  /** The learner is in it now. */
+  get open(): boolean {
+    return this.#begun && !this.#over
   }
 
   get position(): number {
@@ -84,6 +90,8 @@ export class LessonSession {
 
   /** Starts, or carries on. The clock runs from here. */
   begin(): void {
+    if (this.#begun) return
+    this.#begun = true
     if (!this.resumed) this.#record({ verb: 'started', ...this.#place })
     this.resume()
   }
@@ -94,13 +102,12 @@ export class LessonSession {
   }
 
   resume(): void {
-    if (!this.#over) this.#since ??= this.#now()
+    if (this.#begun && !this.#over) this.#since ??= this.#now()
   }
 
   goTo(position: number): void {
     if (!this.lesson.steps[position] || this.#over) return
     this.#tick()
-    this.#onStep = 0
     this.#position = position
   }
 
@@ -108,14 +115,17 @@ export class LessonSession {
   next(): void {
     const { step } = this
     this.#tick()
-    if (step.type === 'check' && !this.check.settled && this.check.misses === 0)
-      this.#record({
-        verb: 'skipped',
-        ...this.#place,
-        object: step.item.id,
-        skills: step.item.skills,
-        seconds: round(this.#onStep),
-      })
+    if (step.type === 'check' && !this.check.settled && this.check.misses === 0) {
+      if (!this.#passed.has(step.id))
+        this.#record({
+          verb: 'skipped',
+          ...this.#place,
+          object: step.item.id,
+          skills: step.item.skills,
+          seconds: round(this.check.seconds),
+        })
+      this.#passed.add(step.id)
+    }
     if (this.isLast) this.#finish()
     else this.goTo(this.#position + 1)
   }
@@ -131,24 +141,24 @@ export class LessonSession {
 
   /** Checks the answer. Undefined when there is nothing to check. */
   tryAnswer({ readAloud = false } = {}): { score: number; settled: boolean } | undefined {
-    const { response, misses, hints, settled } = this.check
+    this.#tick()
+    const { response, misses, hints, seconds, settled } = this.check
     const item = this.#item()
     if (settled || isEmpty(response)) return undefined
-    this.#tick()
-    const answer = { response, hints, seconds: this.#onStep, readAloud }
+    const answer = { response, hints, seconds, readAloud }
     this.#record(answerEvent(item, answer, this.#place, misses + 1))
-    this.#onStep = 0
     const score = scoreItem(item, response)
     const right = score >= 1 - 1e-9
     const missed = misses + (right ? 0 : 1)
-    this.#change({ misses: missed, settled: right || missed >= TRIES })
+    this.#change({ misses: missed, seconds: 0, settled: right || missed >= TRIES })
     return { score, settled: this.check.settled }
   }
 
   /** The learner leaves before the end. */
   leave(): void {
-    if (this.#over || this.#since === undefined) return
+    if (this.#over || !this.#begun) return
     this.pause()
+    this.#begun = false
     this.#record({ verb: 'left', ...this.#place, seconds: round(this.#sitting) })
     this.#sitting = 0
   }
@@ -156,6 +166,7 @@ export class LessonSession {
   /** What to save. Undefined once the lesson is done, so it starts at the beginning next time. */
   snapshot(): LessonState | undefined {
     if (this.#over) return undefined
+    this.#tick()
     return structuredClone({
       kind: 'lesson',
       step: this.step.id,
@@ -186,7 +197,8 @@ export class LessonSession {
     const now = this.#now()
     const seconds = (now - this.#since) / 1000
     this.#sitting += seconds
-    this.#onStep += seconds
+    if (this.step.type === 'check' && !this.check.settled)
+      this.#change({ seconds: this.check.seconds + seconds })
     this.#since = now
   }
 

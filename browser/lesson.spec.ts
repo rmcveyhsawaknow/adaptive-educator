@@ -28,9 +28,11 @@ const withVoices = (page: Page) =>
     })
     const synthesis = {
       getVoices: () => [voice('Server', false), voice('Device', true)],
-      cancel() {},
-      speak: (words: { text: string; voice: { name: string }; rate: number }) =>
-        said.push({ text: words.text, voice: words.voice.name, rate: words.rate }),
+      cancel: () => said.push({ text: '(stop)', voice: 'Device', rate: 1 }),
+      speak(words: { text: string; voice: { name: string }; rate: number; onstart(): void }) {
+        said.push({ text: words.text, voice: words.voice.name, rate: words.rate })
+        words.onstart()
+      },
       addEventListener() {},
     }
     Object.defineProperty(window, 'speechSynthesis', { value: synthesis })
@@ -87,6 +89,8 @@ test('the sample lesson plays from start to finish by keyboard alone', async ({ 
   await press('Next')
   await press('More parts')
   await expect(page.getByText('5 equal parts. 1 shaded: 1/5 of the bar.')).toBeVisible()
+  await press('Shade more')
+  await expect(page.getByText('5 equal parts. 2 shaded: 2/5 of the bar.')).toBeVisible()
   await press('Next')
   await expect(title(page)).toHaveText('Look around')
   await press('Next')
@@ -166,7 +170,7 @@ test('reads by itself for the youngest learners', async ({ page }) => {
   await page.goto(LESSON)
   await expect(title(page)).toHaveText('Share it fairly')
   await page.getByRole('button', { name: 'Next' }).click()
-  const texts = (await said(page)).map(({ text }) => text)
+  const texts = (await said(page)).map(({ text }) => text).filter((text) => text !== '(stop)')
   expect(texts).toHaveLength(2)
   expect(texts[1]).toContain('A bar split into four equal parts.')
 })
@@ -178,4 +182,63 @@ test('has no listen button without a voice on the device', async ({ page }) => {
   await page.goto(LESSON)
   await expect(title(page)).toHaveText('Share it fairly')
   await expect(page.getByRole('button', { name: 'Read aloud' })).toHaveCount(0)
+})
+
+test('a worked example is read only as far as it is shown', async ({ page }) => {
+  await withVoices(page)
+  await withLearner(page, 'k-2')
+  await page.goto(LESSON)
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next', exact: true }).click()
+  await expect(title(page)).toHaveText('Worked example')
+  expect((await said(page)).at(-1)!.text).toBe(
+    'A ribbon is cut into 6 equal pieces. What fraction of the ribbon is one piece?',
+  )
+  await page.getByRole('button', { name: 'Stop reading' }).click()
+  expect((await said(page)).at(-1)!.text).toBe('(stop)')
+  await page.getByRole('button', { name: 'Show the next step' }).click()
+  expect((await said(page)).at(-1)!.text).toBe('Count the equal pieces in the whole ribbon: 6.')
+})
+
+test('reading stops at the next question, and the next lesson reads by itself', async ({ page }) => {
+  await withVoices(page)
+  await withLearner(page, 'k-2')
+  await page.goto(`${DEV_URL}/#course=sample-fractions&assessment=unit-check`)
+  await page.getByRole('button', { name: 'Start' }).click()
+  await page.getByRole('button', { name: 'Read aloud' }).click()
+  expect((await said(page)).at(-1)!.text).toContain('A bar is split into 6 equal parts.')
+  await page.getByRole('button', { name: 'Next' }).click()
+  expect((await said(page)).at(-1)!.text).toBe('(stop)')
+  await page.evaluate(() => {
+    location.hash = '#course=sample-fractions&lesson=one-part'
+  })
+  await expect(title(page)).toHaveText('Share it fairly')
+  await expect.poll(async () => (await said(page)).at(-1)!.text).toContain('Four friends share')
+})
+
+test('the page does not move under the learner on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 700 })
+  await page.goto(LESSON)
+  await expect(title(page)).toHaveText('Share it fairly')
+  for (let i = 0; i < 7; i++) {
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
+    expect(await page.evaluate(() => scrollY)).toBe(0)
+  }
+  await expect(page.getByRole('progressbar')).toBeInViewport()
+})
+
+test('a lesson finished in one tab stays finished in the other', async ({ page, context }) => {
+  await withLearner(page)
+  await page.goto(LESSON)
+  await expect(title(page)).toHaveText('Share it fairly')
+  const other = await context.newPage()
+  await other.goto(LESSON)
+  await expect(title(other)).toHaveText('Share it fairly')
+  for (let i = 0; i < 7; i++) await other.getByRole('button', { name: 'Next', exact: true }).click()
+  await other.getByRole('button', { name: 'Finish' }).click()
+  await expect(title(other)).toHaveText('Lesson done')
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect(title(page)).toHaveText('Look')
+  await other.goto(`${DEV_URL}/#course`)
+  await other.goto(LESSON)
+  await expect(title(other)).toHaveText('Share it fairly')
 })

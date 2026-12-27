@@ -257,7 +257,10 @@ export const bookmarkSchema = z.strictObject({
     z.strictObject({
       kind: z.literal('lesson'),
       step: id,
-      checks: z.record(id, z.strictObject({ response, misses: count, hints: count, settled: z.boolean() })),
+      checks: z.record(
+        id,
+        z.strictObject({ response, misses: count, hints: count, seconds, settled: z.boolean() }),
+      ),
     }),
     z.strictObject({
       kind: z.literal('assessment'),

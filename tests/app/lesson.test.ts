@@ -101,11 +101,50 @@ describe('a lesson', () => {
     expect(events).toMatchObject([{ verb: 'completed', seconds: 3 }])
   })
 
+  it('keeps the time of an answer over two sittings, and records a skipped check once', () => {
+    const first = start()
+    first.session.goTo(checkAt)
+    first.wait(60)
+    first.session.pause()
+    first.session.leave()
+    expect(first.events.at(-1)).toMatchObject({ verb: 'left', seconds: 60 })
+    const { session, events, wait } = start({ state: first.session.snapshot() })
+    wait(3)
+    session.respond(pick('a'))
+    session.tryAnswer()
+    expect(events[0]).toMatchObject({ verb: 'answered', seconds: 63 })
+
+    const longer = { ...lesson, steps: [...lesson.steps, { ...lesson.steps[0], id: 'last' }] }
+    const skipped = start({ lesson: longer })
+    skipped.session.goTo(checkAt)
+    skipped.session.next()
+    skipped.session.goTo(checkAt)
+    skipped.session.next()
+    expect(skipped.events.map(({ verb }) => verb)).toEqual(['started', 'skipped'])
+  })
+
+  it('records nothing for a lesson that was never on the page, or was opened before', () => {
+    const events: NewEvent[] = []
+    const options = {
+      lesson,
+      course: 'sample-fractions',
+      record: (...added: NewEvent[]) => events.push(...added),
+    }
+    const session = new LessonSession(options)
+    session.leave()
+    expect(events).toEqual([])
+    const state = session.snapshot()
+    new LessonSession({ ...options, state }).begin()
+    expect(events).toEqual([])
+  })
+
   it('starts again when the step is gone, and drops answers that no longer fit', () => {
     const state = {
       kind: 'lesson' as const,
       step: 'gone',
-      checks: { 'quick-check': { response: pick('gone'), misses: 1, hints: 0, settled: false } },
+      checks: {
+        'quick-check': { response: pick('gone'), misses: 1, hints: 0, seconds: 0, settled: false },
+      },
     }
     const { session } = start({ state })
     expect(session.resumed).toBe(false)

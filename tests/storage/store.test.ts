@@ -43,7 +43,13 @@ const bookmark: Bookmark = {
     kind: 'lesson',
     step: 'quick-check',
     checks: {
-      'quick-check': { response: { type: 'choice', picked: 'b' }, misses: 1, hints: 0, settled: false },
+      'quick-check': {
+        response: { type: 'choice', picked: 'b' },
+        misses: 1,
+        hints: 0,
+        seconds: 4,
+        settled: false,
+      },
     },
   },
 }
@@ -103,6 +109,18 @@ describe.each([
     expect(await store.mastery(id)).toEqual([mastery])
     expect(await store.records(id)).toEqual({ plan })
     expect(await store.events(id)).toEqual(events)
+  })
+
+  it('moves a bookmark, and does not bring back one that was removed', async () => {
+    const id = await fill(store)
+    const later = { ...bookmark, time: 2000 }
+    await store.setBookmark(id, later, { onlyIfOpen: true })
+    expect(await store.bookmarks(id)).toEqual([later])
+    await store.removeBookmark(id, place)
+    await store.setBookmark(id, later, { onlyIfOpen: true })
+    expect(await store.bookmarks(id)).toEqual([])
+    await store.setBookmark(id, later)
+    expect(await store.bookmarks(id)).toEqual([later])
   })
 
   it('updates one skill without touching the others', async () => {

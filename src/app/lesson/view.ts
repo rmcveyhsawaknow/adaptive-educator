@@ -1,9 +1,10 @@
 // The screens of a lesson: its steps, quick checks with feedback, and the end (docs/design/flows.md, 8).
 import type { LessonStep } from '../../schema/content.ts'
-import { button, choices, el, iconButton, note, progress, type Child } from '../../ui'
+import { button, choices, el, note, progress, type Child } from '../../ui'
 import { createItemView, imageElement, type ItemView } from '../assessment/item-view.ts'
 import { isEmpty } from '../assessment/score.ts'
-import { SPEEDS, type Speaker } from '../speech.ts'
+import { SPEEDS, type Narration, type Narrator } from '../narrator.ts'
+import { itemWords } from '../text/item-words.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
 import { mathElement } from '../text/math.ts'
 import { speakable, speakableLine } from '../text/speakable.ts'
@@ -15,8 +16,7 @@ export interface LessonViewOptions {
   session: LessonSession
   /** Turns a media path from the content file into a URL. */
   media: (src: string) => string
-  /** Undefined when the device has no voice. The words are always on the page as well. */
-  speaker?: Speaker
+  narrator: Narrator
   /** Read each step aloud when it opens. */
   narrate?: boolean
   /** What to do after the lesson. Without it the only way on is `onExit`. */
@@ -28,13 +28,14 @@ export interface LessonViewOptions {
 
 export interface LessonView {
   element: HTMLElement
-  /** Moves the focus to the title of the step. Call it once the element is on the page. */
+  /** Starts the clock and the narration. Call it once the element is on the page. */
+  enter(): void
+  /** Moves the focus to the title of the step. */
   focus(): void
   destroy(): void
 }
 
 type Of<T extends LessonStep['type']> = Extract<LessonStep, { type: T }>
-type Narrated = Of<'narrated'>
 
 /** Used when the author gave no title. */
 const TITLES: Record<LessonStep['type'], string> = {
@@ -49,46 +50,70 @@ const TITLES: Record<LessonStep['type'], string> = {
 }
 const titleOf = (step: LessonStep) => step.title ?? TITLES[step.type]
 
-/** What the listen button reads. */
-function wordsOf(step: LessonStep): string {
-  const body = 'body' in step && step.body ? speakable(step.body) : ''
-  switch (step.type) {
-    case 'image':
-      return `${speakableLine(step.image.alt)} ${body}`
-    case 'math':
-      return `${speakableLine(step.spoken)} ${body}`
-    case 'narrated':
-      return speakable(step.transcript)
-    case 'example':
-      return [step.problem, ...step.work, step.answer].map(speakable).join(' ')
-    case 'widget':
-      return speakable(step.fallback)
-    case 'check': {
-      const { item } = step
-      const options = 'options' in item ? item.options.map(({ text }) => speakableLine(text)) : []
-      return [speakable(item.prompt), ...options].join(' ')
-    }
-    default:
-      return body
-  }
-}
+/** The options of a check keep this order while the learner tries again. */
+const SEED = 1
+
+const exampleLines = ({ problem, work, answer }: Of<'example'>) => [problem, ...work, answer].map(speakable)
 
 export function createLessonView(options: LessonViewOptions): LessonView {
-  const { session, media, speaker, narrate = false, nextUp, onProgress, onExit } = options
+  const { session, media, narrator, narrate = false, nextUp, onProgress, onExit } = options
   const { steps } = session.lesson
   const element = el('section', { class: 'lesson', 'aria-label': session.lesson.title })
   let title: HTMLElement
-  let speed = 1
   /** Frees what the open step holds: its item, its sound. */
   let cleanUp: (() => void)[] = []
   /** The prompt of the open check was read aloud. */
   let readAloud = false
+  /** Lines of the open worked example that are on the page. */
+  let revealed = 0
 
   const clear = () => {
-    speaker?.stop()
+    narrator.stop()
     for (const undo of cleanUp) undo()
     cleanUp = []
     readAloud = false
+    revealed = 0
+  }
+
+  const heard = () => {
+    readAloud = true
+  }
+
+  /** What there is to hear on a step: what the page shows now, and nothing it still hides. */
+  const narrationOf = (step: LessonStep): Narration => {
+    const body = 'body' in step && step.body ? speakable(step.body) : ''
+    switch (step.type) {
+      case 'image':
+        return { words: `${speakableLine(step.image.alt)} ${body}` }
+      case 'math':
+        return { words: `${speakableLine(step.spoken)} ${body}` }
+      case 'narrated':
+        return { words: speakable(step.transcript), sound: step.audio && media(step.audio.src) }
+      case 'example':
+        return {
+          words: exampleLines(step)
+            .slice(0, 1 + revealed)
+            .join(' '),
+        }
+      case 'widget':
+        return { words: speakable(step.fallback) }
+      case 'check': {
+        const { item } = step
+        const { hints, settled } = session.check
+        const more = (item.hints ?? []).slice(0, hints).map(({ text }) => text)
+        if (settled) more.push(item.explanation)
+        return {
+          words: [itemWords(item, SEED), ...more.map(speakable)].join(' '),
+          // A recording has only the prompt, so it is used where there is nothing to add.
+          sound: more.length === 0 && item.narration ? media(item.narration.src) : undefined,
+        }
+      }
+      default:
+        return { words: body }
+    }
+  }
+  const autoRead = () => {
+    if (narrate && !document.hidden) narrator.play(narrationOf(session.step), heard)
   }
 
   const actions = (...buttons: Child[]) => el('div', { class: 'lesson-actions' }, ...buttons)
@@ -102,10 +127,12 @@ export function createLessonView(options: LessonViewOptions): LessonView {
   const draw = () => {
     clear()
     const { step, position } = session
-    const read = () => {
-      readAloud = true
-      void speaker?.speak(wordsOf(step), speed)
-    }
+    const listen =
+      // A narrated step has its own controls.
+      step.type !== 'narrated' && narrator.can(narrationOf(step))
+        ? narrator.button(() => narrationOf(step), heard)
+        : undefined
+    if (listen) cleanUp.push(listen.release)
     title = el('h2', { tabindex: -1 }, titleOf(step))
     const next = button(session.isLast ? 'Finish' : 'Next', {
       kind: 'main',
@@ -121,19 +148,13 @@ export function createLessonView(options: LessonViewOptions): LessonView {
       progress('Lesson', (position + 1) / steps.length, {
         text: `Step ${position + 1} of ${steps.length}`,
       }),
-      el(
-        'div',
-        { class: 'lesson-title' },
-        // A narrated step has its own controls.
-        speaker && step.type !== 'narrated' && iconButton('listen', 'Read aloud', read),
-        title,
-      ),
+      el('div', { class: 'lesson-title' }, listen?.element, title),
       el('div', { class: 'lesson-step' }, ...drawStep(step)),
       actions(position > 0 && button('Back', { onPress: () => openStep(position - 1) }), next),
     )
     element.scrollIntoView({ block: 'start' }) // the last step may have been scrolled down
     title.focus()
-    if (narrate && speaker) read()
+    if (session.open) autoRead()
   }
 
   const drawStep = (step: LessonStep): Child[] => {
@@ -163,36 +184,14 @@ export function createLessonView(options: LessonViewOptions): LessonView {
     }
   }
 
-  const drawNarrated = ({ audio, image, transcript }: Narrated): Child[] => {
-    const words = el(
-      'details',
-      { class: 'lesson-transcript', open: true },
-      el('summary', {}, 'Transcript'),
-      ...markdown(transcript),
-    )
-    const sound = audio && el('audio', { src: media(audio.src), preload: 'metadata' })
-    const problem = el('p', { role: 'status' })
-    if (sound) {
-      sound.addEventListener('error', () => (problem.textContent = 'The sound did not load. Read it here.'))
-      cleanUp.push(() => sound.pause())
-    }
-    const play = () => {
-      speaker?.stop()
-      if (!sound) return void speaker?.speak(speakable(transcript), speed)
-      sound.currentTime = 0
-      sound.playbackRate = speed
-      sound.play().catch(() => (problem.textContent = 'The sound could not be played. Read it here.'))
-    }
-    const stop = () => {
-      speaker?.stop()
-      sound?.pause()
-    }
-    const controls = (sound || speaker) && [
+  const drawNarrated = (step: Of<'narrated'>): Child[] => {
+    const { image, transcript } = step
+    const controls = narrator.can(narrationOf(step)) && [
       el(
         'div',
         { class: 'lesson-actions' },
-        button('Play from the start', { icon: 'listen', onPress: play }),
-        button('Stop', { icon: 'pause', onPress: stop }),
+        button('Play from the start', { icon: 'listen', onPress: () => narrator.play(narrationOf(step)) }),
+        button('Stop', { icon: 'pause', onPress: () => narrator.stop() }),
       ),
       choices(
         'Speed',
@@ -201,19 +200,26 @@ export function createLessonView(options: LessonViewOptions): LessonView {
           label: value < 1 ? 'Slower' : value > 1 ? 'Faster' : 'Normal',
         })),
         {
-          chosen: [`${speed}`],
+          chosen: [`${narrator.speed}`],
           columns: 3,
-          onChange([value]) {
-            speed = Number(value)
-            if (sound) sound.playbackRate = speed
-          },
+          onChange: ([value]) => narrator.setSpeed(Number(value)),
         },
       ),
     ]
-    return [image && imageElement(image, media), ...(controls || []), problem, words]
+    return [
+      image && imageElement(image, media),
+      ...(controls || []),
+      el(
+        'details',
+        { class: 'lesson-transcript', open: true },
+        el('summary', {}, 'Transcript'),
+        ...markdown(transcript),
+      ),
+    ]
   }
 
-  const drawExample = ({ problem, work, answer }: Of<'example'>): Child[] => {
+  const drawExample = (step: Of<'example'>): Child[] => {
+    const { problem, work, answer } = step
     const list = el('ol', { class: 'lesson-work' })
     const lines = [
       ...work.map((text) => markdown(text)),
@@ -224,8 +230,10 @@ export function createLessonView(options: LessonViewOptions): LessonView {
         const line = el('li', { tabindex: -1 }, ...lines[list.children.length])
         list.append(line)
         show.hidden = list.children.length === lines.length
-        // The new line gets the focus, which also reads it out.
+        revealed = list.children.length
+        // The new line gets the focus, which a screen reader reads out.
         line.focus()
+        if (narrate) narrator.play({ words: exampleLines(step)[revealed] })
       },
     })
     return [...markdown(problem), list, show]
@@ -258,8 +266,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
       check.disabled = isEmpty(response)
       view = createItemView({
         item,
-        // The options keep their order while the learner tries again.
-        seed: 1,
+        seed: SEED,
         media,
         response,
         review: settled,
@@ -302,6 +309,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
     const tryIt = () => {
       const result = session.tryAnswer({ readAloud })
       if (!result) return
+      narrator.stop()
       const { response } = session.check
       const right = result.score >= 1 - 1e-9
       const picked =
@@ -324,6 +332,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
       feedback.tabIndex = -1
       showItem(feedback)
       feedback.focus()
+      if (narrate) narrator.play({ words: `${head} ${picked ? speakable(picked) : ''}` })
       onProgress?.()
     }
 
@@ -367,18 +376,24 @@ export function createLessonView(options: LessonViewOptions): LessonView {
   // Time in another tab says nothing about the learner's pace, and the voice should not go on there.
   const onVisibility = () => {
     if (!document.hidden) return session.resume()
-    speaker?.stop()
+    narrator.stop()
     session.pause()
   }
   document.addEventListener('visibilitychange', onVisibility)
-  session.begin()
   draw()
   return {
     element,
+    enter() {
+      session.begin()
+      onVisibility() // it may have opened in a tab behind this one
+      onProgress?.()
+      autoRead()
+    },
     focus: () => title.focus(),
     destroy() {
       document.removeEventListener('visibilitychange', onVisibility)
       clear()
+      if (session.open) onProgress?.() // keeps the time since the last answer
       session.leave()
     },
   }

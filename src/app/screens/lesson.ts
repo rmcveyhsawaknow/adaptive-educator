@@ -1,6 +1,7 @@
 import { bookmarkSaver, readBookmark } from '../bookmark.ts'
 import { LessonSession } from '../lesson/session.ts'
 import { createLessonView } from '../lesson/view.ts'
+import { Narrator } from '../narrator.ts'
 import { hrefTo, type ActivityRoute } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
 import { findSpeaker } from '../speech.ts'
@@ -26,7 +27,7 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
   const view = createLessonView({
     session,
     media: (src) => content.media(courseId, src),
-    speaker,
+    narrator: new Narrator(speaker),
     narrate: learner?.preferences.narration ?? band === 'k-2',
     nextUp: following && {
       title: following.title,
@@ -42,6 +43,7 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
     back,
     scene: { course, place: lesson.place },
     focus: view.focus,
+    enter: view.enter,
     destroy: view.destroy,
   }
 }

@@ -262,11 +262,18 @@ export class LearnerStore {
     )
   }
 
-  async setBookmark(profile: string, bookmark: Bookmark): Promise<void> {
+  /**
+   * Saves where the learner stopped. With `onlyIfOpen` it changes a bookmark but never makes one, so a tab that
+   * was left open cannot bring back an activity that was finished in another tab.
+   */
+  async setBookmark(profile: string, bookmark: Bookmark, { onlyIfOpen = false } = {}): Promise<void> {
     const checked = bookmarkSchema.parse(bookmark)
     await this.#database.run(['profiles', 'bookmarks'], 'readwrite', async (transaction) => {
       await requireProfile(transaction, profile)
-      await transaction.put('bookmarks', { ...checked, profile, key: bookmarkKey(checked) })
+      const key = bookmarkKey(checked)
+      if (onlyIfOpen && !(await transaction.owned('bookmarks', profile)).some((row) => row.key === key))
+        return
+      await transaction.put('bookmarks', { ...checked, profile, key })
     })
   }
 

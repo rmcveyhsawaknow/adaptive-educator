@@ -1,10 +1,10 @@
 import { AssessmentSession } from '../assessment/session.ts'
 import { createAssessmentView } from '../assessment/view.ts'
 import { bookmarkSaver, readBookmark } from '../bookmark.ts'
+import { Narrator } from '../narrator.ts'
 import type { ActivityRoute } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
 import { findSpeaker } from '../speech.ts'
-import { speakable, speakableLine } from '../text/speakable.ts'
 
 /** Runs an assessment of a course. It carries on at the question where the learner stopped. */
 export const assessment: ShowScreen<ActivityRoute> = async (context, { course: courseId, id }) => {
@@ -22,12 +22,7 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
   const view = createAssessmentView({
     session,
     media: (src) => content.media(courseId, src),
-    speak:
-      speaker &&
-      ((item) => {
-        const options = 'options' in item ? item.options.map(({ text }) => speakableLine(text)) : []
-        void speaker.speak([speakable(item.prompt), ...options].join(' '))
-      }),
+    narrator: new Narrator(speaker),
     onProgress() {
       const now = session.snapshot()
       save(now.done ? undefined : { kind: 'assessment', ...now })
@@ -41,9 +36,6 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
     back,
     scene: { course, place: assessment.place },
     focus: view.focus,
-    destroy() {
-      speaker?.stop()
-      view.destroy()
-    },
+    destroy: view.destroy,
   }
 }

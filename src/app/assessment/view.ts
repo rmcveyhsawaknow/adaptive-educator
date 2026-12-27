@@ -1,7 +1,9 @@
 // The screens of an assessment: start, questions, blanks, result and review (docs/design/flows.md, 10).
-import type { Item } from '../../schema/content.ts'
 import { button, el, type Child } from '../../ui'
+import type { Narrator } from '../narrator.ts'
+import { itemWords } from '../text/item-words.ts'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
+import { speakable } from '../text/speakable.ts'
 import { createItemView, type ItemView, type ItemViewOptions } from './item-view.ts'
 import type { AssessmentResult, AssessmentSession, ItemResult } from './session.ts'
 
@@ -12,8 +14,8 @@ export interface AssessmentViewOptions extends Pick<ItemViewOptions, 'media' | '
   onFinish?: (result: AssessmentResult) => void
   /** The learner is done with the result, or chose to stop. */
   onExit: () => void
-  /** Reads a text aloud. Left out where no voice on the device can (docs/privacy.md, P5). */
-  speak?: (item: Item) => void
+  /** Reads questions aloud. Without one, or a recording, there is no listen button. */
+  narrator?: Narrator
   /** Replaces the words of the result. Placement shows what the learner can do and how sure it is (#21). */
   renderResult?: (result: AssessmentResult) => { title: string; body: Child[] }
 }
@@ -40,11 +42,12 @@ function defaultResult(result: AssessmentResult): { title: string; body: Child[]
 }
 
 export function createAssessmentView(options: AssessmentViewOptions): AssessmentView {
-  const { session, media, renderTask, onProgress, onFinish, onExit, speak } = options
+  const { session, media, renderTask, onProgress, onFinish, onExit, narrator } = options
   const { assessment } = session
   const element = el('section', { class: 'assessment', 'aria-label': assessment.title })
   let title: HTMLElement
   let drawn: ItemView[] = []
+  let listen: ReturnType<Narrator['button']> | undefined
 
   /** Shows a screen and moves the focus to its title, so a screen reader starts there. */
   const show = (text: string, ...content: Child[]) => {
@@ -55,6 +58,9 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
     title.focus()
   }
   const clear = () => {
+    narrator?.stop()
+    listen?.release()
+    listen = undefined
     for (const view of drawn) view.destroy()
     drawn = []
   }
@@ -122,16 +128,25 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
       },
     })
     allowNext()
+    const sound = item.narration && media(item.narration.src)
+    if (narrator?.can({ sound }))
+      listen = narrator.button(
+        () => {
+          // A recording has only the prompt, so it is used where there are no hints to add.
+          const hints = (item.hints ?? []).slice(0, session.answer.hints).map(({ text }) => speakable(text))
+          return {
+            words: [itemWords(item, session.seed), ...hints].join(' '),
+            sound: hints.length ? undefined : sound,
+          }
+        },
+        () => {
+          session.markReadAloud()
+          onProgress?.()
+        },
+      )
     show(
       `Question ${position + 1}${total === undefined ? '' : ` of ${total}`}`,
-      speak &&
-        button('Read aloud', {
-          icon: 'listen',
-          onPress() {
-            session.markReadAloud()
-            speak(item)
-          },
-        }),
+      listen?.element,
       view.element,
       hints,
       actions(
@@ -241,7 +256,11 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
   }
 
   // The time a learner spends in another tab says nothing about their pace.
-  const onVisibility = () => (document.hidden ? session.pause() : session.resume())
+  const onVisibility = () => {
+    if (!document.hidden) return session.resume()
+    narrator?.stop()
+    session.pause()
+  }
   document.addEventListener('visibilitychange', onVisibility)
   start()
   return {
@@ -250,6 +269,7 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
     destroy() {
       document.removeEventListener('visibilitychange', onVisibility)
       clear()
+      if (session.open) onProgress?.() // keeps the time since the last answer
       session.leave()
     },
   }
