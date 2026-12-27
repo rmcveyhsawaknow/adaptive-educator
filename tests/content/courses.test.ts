@@ -56,7 +56,13 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
     else {
       const next = world
         .actionsFor(target)
-        .find(({ deed }) => deed.action === 'set' && deed.value === value)
+        .find(
+          ({ deed }) =>
+            deed.action === 'set' &&
+            'property' in check &&
+            deed.property === check.property &&
+            deed.value === value,
+        )
       if (next) world.perform(next.id)
     }
     if (session.step?.id === step.id) session.check()
@@ -320,36 +326,126 @@ describe('the Fractions course', () => {
   })
 })
 
-describe('building a box', () => {
-  it('stops the hammer on every board that lies loose', async () => {
-    const { course, labs } = library.courses.get('measure-and-build')!
-    const lab = labs.get('build-a-box')!
-    for (const target of ['side-one', 'side-two', 'end-one', 'end-two']) {
-      const { environment, ...request } = placeFor(
-        { course, place: lab.place, materials: lab.materials },
-        { space: 'private' },
-      )
-      const world = (await roomFor(environment).room.world()).createWorld(request)
-      const session = new ProcedureSession({
-        procedure: lab,
-        place: { course: course.id, type: 'lab', activity: lab.id },
-        skills: [],
-        difficulty: 0,
-        guidance: 'guided',
-        now: () => 0,
-      })
-      session.attach(world)
-      session.begin()
-      for (const step of lab.stages.flatMap(({ steps }) => steps))
-        if (['glasses-on', 'check-hammer'].includes(step.id)) doStep(world, session, step, [step.target])
-      expect(session.alarm, target).toBeFalsy()
-      if (world.held !== 'hammer-tool') world.perform('pick-up:hammer-tool')
+/** A lab of a course, ready to start, with a way to do its steps and to do anything else that is on offer. */
+async function startLab(courseId: string, labId: string) {
+  const { course, labs } = library.courses.get(courseId)!
+  const lab = labs.get(labId)!
+  const { environment, ...request } = placeFor(
+    { course, place: lab.place, materials: lab.materials },
+    { space: 'private' },
+  )
+  const world = (await roomFor(environment).room.world()).createWorld(request)
+  const session = new ProcedureSession({
+    procedure: lab,
+    place: { course: courseId, type: 'lab', activity: labId },
+    skills: [],
+    difficulty: 0,
+    guidance: 'guided',
+    now: () => 0,
+  })
+  session.attach(world)
+  session.begin()
+  const steps = lab.stages.flatMap(({ steps }) => steps)
+  return {
+    session,
+    /** Does every step up to this one, and not the step itself. */
+    upTo(id: string) {
+      for (const step of steps.slice(
+        0,
+        steps.findIndex((step) => step.id === id),
+      ))
+        doStep(world, session, step, [step.target])
+      expect(session.alarm, `before ${id}`).toBeFalsy()
+    },
+    attempt(id: string) {
+      const step = steps.find((step) => step.id === id)!
+      doStep(world, session, step, [step.target])
+    },
+    /** Does something that no step asks for. */
+    act(target: string, action: string, tool?: string) {
+      if (tool && world.held !== tool) {
+        if (world.held) world.perform(`put-back:${world.held}`)
+        world.perform(`pick-up:${tool}`)
+      }
       world.pointAt(target)
-      const swing = world
+      const next = world
         .actionsFor(target)
-        .find(({ deed }) => deed.action === 'use' && deed.with === 'hammer-tool')
-      world.perform(swing!.id)
-      expect(session.alarm?.name, target).toBe('Hammering on a board that can move')
-    }
+        .find(({ deed }) => deed.action === action && (!tool || deed.with === tool))
+      expect(next, `${action} ${target}`).toBeDefined()
+      world.perform(next!.id)
+    },
+  }
+}
+
+describe('unsafe moves in the trades labs', () => {
+  it.each(['side-one', 'side-two', 'end-one', 'end-two'])(
+    'stops the hammer on %s while it lies loose',
+    async (board) => {
+      const { session, attempt, act } = await startLab('measure-and-build', 'build-a-box')
+      attempt('glasses-on')
+      attempt('check-hammer')
+      expect(session.alarm).toBeFalsy()
+      act(board, 'use', 'hammer-tool')
+      expect(session.alarm?.name).toBe('Hammering on a board that can move')
+    },
+  )
+
+  it.each(['speed-bead', 'distance-bead', 'angle-bead'])(
+    'stops %s when the extractor is off again',
+    async (bead) => {
+      const { session, upTo, attempt, act } = await startLab('first-weld', 'three-beads')
+      upTo(bead)
+      act('extractor', 'switch-off')
+      attempt(bead)
+      expect(session.alarm?.name).toBe('Welding without fume extraction')
+    },
+  )
+
+  it('stops a hand that reaches for plates that were just welded', async () => {
+    const { session, upTo, act } = await startLab('first-weld', 'three-beads')
+    upTo('set-distance')
+    act('speed-plate', 'pick-up')
+    expect(session.alarm?.name).toBe('Picking up steel that can be hot')
+  })
+
+  it.each([
+    ['wire-an-outlet', 'connect-outlet'],
+    ['wire-an-outlet', 'place-hot'],
+    ['wire-an-outlet', 'place-neutral'],
+    ['wire-an-outlet', 'place-ground'],
+    ['wire-an-outlet', 'tighten'],
+    ['switch-a-light', 'connect-lamp'],
+    ['switch-a-light', 'connect-switch'],
+    ['switch-a-light', 'choose-wire'],
+    ['switch-a-light', 'tighten'],
+  ])('stops the wiring in %s at %s when the lock is off', async (lab, step) => {
+    const { session, upTo, attempt, act } = await startLab('wire-a-light', lab)
+    upTo(step)
+    act('lock', 'pick-up')
+    attempt(step)
+    expect(session.alarm?.name).toBe('Work without your lock on the breaker')
+  })
+
+  it.each([
+    ['wire-an-outlet', 'connect-outlet'],
+    ['switch-a-light', 'connect-lamp'],
+  ])('stops the wiring in %s on a board that nobody tested', async (lab, step) => {
+    const { session, upTo, attempt } = await startLab('wire-a-light', lab)
+    upTo('prove-dead')
+    attempt(step)
+    expect(session.alarm?.name).toBe('Work on a board that nobody tested')
+  })
+
+  it.each([
+    ['prove-it-dead', 'see-live'],
+    ['prove-it-dead', 'meter-still-works'],
+    ['wire-an-outlet', 'test-neutral'],
+    ['switch-a-light', 'test-live'],
+  ])('stops a live test in %s at %s without glasses', async (lab, step) => {
+    const { session, upTo, attempt, act } = await startLab('wire-a-light', lab)
+    upTo(step)
+    act('glasses', 'place')
+    attempt(step)
+    expect(session.alarm?.name).toBe('Measure live parts without safety glasses')
   })
 })

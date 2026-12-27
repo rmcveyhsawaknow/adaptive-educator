@@ -1,0 +1,230 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-the-diagram",
+  "title": "Read the diagram",
+  "summary": "Follow the current through a drawing and find the switch in the wrong place.",
+  "skills": ["practical.drawings.schematic"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ground",
+        "type": "choice",
+        "skills": ["practical.electrical.cables"],
+        "prompt": "What is the job of the ground wire?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To give current a path back when a metal case becomes live"
+          },
+          {
+            "id": "b",
+            "text": "To bring current to the lamp",
+            "feedback": "That is the hot wire."
+          },
+          {
+            "id": "c",
+            "text": "To make the lamp brighter",
+            "feedback": "It carries no current on a normal day."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "When does the ground wire carry current?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With a good path back, a large current flows at once, and the breaker trips.",
+        "difficulty": 1.4
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Noodles and lines",
+      "body": "A photo of the wires behind a wall looks like a bowl of noodles. An electrician draws the same thing with six lines. What did the drawing leave out? What did it keep?"
+    },
+    {
+      "id": "diagrams",
+      "type": "image",
+      "title": "Two diagrams",
+      "image": {
+        "src": "media/two-diagrams.svg",
+        "alt": "Two wiring diagrams, each a loop with a source, a switch and a lamp. In A the open switch is in the hot wire. In B it is in the neutral wire."
+      },
+      "body": "A **wiring diagram** shows what is connected to what. It does not show how long the wires are.\n\n- The circle with a wave is the **source**, here the breaker panel.\n\n- The gap with a lever is a **switch**. It is drawn open.\n\n- The circle with a cross is a **lamp**.\n\nPut a finger on the source. Follow the hot wire to the lamp and the neutral back. The lamp lights only when the whole loop is closed."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In both diagrams the lamp goes out when the switch opens. Why is only A right?",
+      "work": [
+        "In A, the switch cuts the hot wire. The lamp holder is no longer connected to the hot side.",
+        "In B, the switch cuts the neutral. The lamp is dark, but the hot wire still reaches the lamp holder.",
+        "Someone changes the bulb in B, touches the metal and gets a shock. The lamp was \"off\"."
+      ],
+      "answer": "The switch belongs in the **hot** wire.",
+      "sources": ["hawaii-devices"]
+    },
+    {
+      "id": "try-diagram",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "b-is-dark",
+        "type": "choice",
+        "skills": ["practical.drawings.schematic"],
+        "prompt": "In diagram B, the switch is open. Where is there still voltage to the ground?",
+        "image": {
+          "src": "media/two-diagrams.svg",
+          "alt": "Two diagrams. In B the hot wire runs from the source straight to the lamp. The open switch is in the neutral wire after the lamp."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Nowhere, because the lamp is dark",
+            "feedback": "The lamp is dark because the loop is open. The hot wire is still connected."
+          },
+          {
+            "id": "b",
+            "text": "All the way to the lamp holder"
+          },
+          {
+            "id": "c",
+            "text": "Only inside the switch",
+            "feedback": "The hot wire goes to the lamp first in B."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Follow the hot wire from the source. What stops it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In B nothing opens the hot wire. It is live up to the lamp and even through it, to the open switch.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "symbol",
+          "type": "choice",
+          "skills": ["practical.drawings.schematic"],
+          "prompt": "In a wiring diagram, what does the circle with a cross stand for?",
+          "image": {
+            "src": "media/two-diagrams.svg",
+            "alt": "Two diagrams, each with a circle with a wave, a gap with a lever and a circle with a cross."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "A switch",
+              "feedback": "A switch is a gap with a lever."
+            },
+            {
+              "id": "b",
+              "text": "A breaker panel",
+              "feedback": "The source is the circle with a wave."
+            },
+            {
+              "id": "c",
+              "text": "A lamp"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which part gives light?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The circle with a cross is a lamp.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "two-lamps",
+          "type": "choice",
+          "skills": ["practical.drawings.schematic"],
+          "prompt": "A second lamp should light together with the first, and stay on if the first bulb burns out. Where does it go in diagram A?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Beside the first lamp: from the wire after the switch to the neutral"
+            },
+            {
+              "id": "b",
+              "text": "Between the first lamp and the neutral",
+              "feedback": "Then the lamps are in series. If one burns out, both go dark."
+            },
+            {
+              "id": "c",
+              "text": "Between the source and the switch, to the neutral",
+              "feedback": "Then the switch no longer controls it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "In parallel, each lamp has its own path. Which wires do both have to reach?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Beside the first lamp, it is in parallel. Each lamp has its own path, and the switch still controls both.",
+          "difficulty": 1.9
+        }
+      ]
+    },
+    {
+      "id": "try-loop",
+      "type": "check",
+      "item": {
+        "id": "add-outlet",
+        "type": "choice",
+        "skills": ["practical.drawings.schematic"],
+        "prompt": "An outlet should always have power, even when the lamp is off. Where does its hot wire connect in diagram A?",
+        "options": [
+          {
+            "id": "a",
+            "text": "After the switch",
+            "feedback": "Then the outlet goes dead with the lamp."
+          },
+          {
+            "id": "b",
+            "text": "Before the switch"
+          },
+          {
+            "id": "c",
+            "text": "To the neutral",
+            "feedback": "Then both sides of the outlet would be neutral, and there is no voltage."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which part of the hot wire does the switch not cut?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Before the switch, the hot wire is always connected to the source.",
+        "difficulty": 1.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You find a lamp that is wired like B. It has worked for years. Would you change it? How would you explain that to the owner?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, the drawing turns into screws and copper."
+    }
+  ]
+}

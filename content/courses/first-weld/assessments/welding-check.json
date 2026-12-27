@@ -570,6 +570,18 @@
           "sources": ["osha-3647"]
         },
         {
+          "id": "no-extraction-run-bead",
+          "name": "Welding without fume extraction",
+          "severity": "danger",
+          "teaching": "Welding smoke can damage your lungs over time. The extractor has to run before the first smoke, close to the weld.",
+          "rule": {
+            "type": "require-before",
+            "step": "hood-on",
+            "before": "run-bead"
+          },
+          "sources": ["osha-3647"]
+        },
+        {
           "id": "no-fire-check",
           "name": "A spark with nothing ready for a fire",
           "severity": "caution",
@@ -580,6 +592,18 @@
             "before": "machine-on"
           },
           "sources": ["cfr-1910-252"]
+        },
+        {
+          "id": "hot-test-plates",
+          "name": "Picking up steel that can be hot",
+          "severity": "danger",
+          "teaching": "Steel stays hot long after it stops glowing. Never touch it to find out. Leave the plates where they are.",
+          "rule": {
+            "type": "forbid",
+            "action": "pick-up",
+            "target": "test-plates"
+          },
+          "sources": ["cfr-1910-252", "miller-gun"]
         }
       ]
     }
