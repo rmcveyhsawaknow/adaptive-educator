@@ -8,7 +8,12 @@ import {
 } from '../../src/app/storage/database'
 import type { LearningEvent } from '../../src/engine/events'
 import { readProgressFile } from '../../src/app/storage/progress-file'
-import { learnerSchema, preferencesSchema, profileSchema } from '../../src/app/storage/schema'
+import {
+  learnerSchema,
+  preferencesSchema,
+  profileSchema,
+  type Bookmark,
+} from '../../src/app/storage/schema'
 import { defaultPreferences, EVENTS_KEPT, LearnerStore, openStore } from '../../src/app/storage/store'
 
 const mastery = {
@@ -31,6 +36,23 @@ const plan = {
   items: [{ id: 'a', kind: 'baseline' as const, course: 'fractions', reason: 'Next in math', done: false }],
 }
 const place = { course: 'fractions', type: 'lesson', activity: 'one-part' } as const
+const bookmark: Bookmark = {
+  ...place,
+  time: 1000,
+  state: {
+    kind: 'lesson',
+    step: 'quick-check',
+    checks: {
+      'quick-check': {
+        response: { type: 'choice', picked: 'b' },
+        misses: 1,
+        hints: 0,
+        seconds: 4,
+        settled: false,
+      },
+    },
+  },
+}
 const events: LearningEvent[] = [
   {
     time: 1,
@@ -57,6 +79,7 @@ async function fill(store: LearnerStore, nickname = 'Comet') {
   await store.saveEngine(id, { mastery: [mastery] })
   await store.saveEngine(id, { records: { plan } })
   await store.addEvents(id, events)
+  await store.setBookmark(id, bookmark)
   return id
 }
 
@@ -86,6 +109,18 @@ describe.each([
     expect(await store.mastery(id)).toEqual([mastery])
     expect(await store.records(id)).toEqual({ plan })
     expect(await store.events(id)).toEqual(events)
+  })
+
+  it('moves a bookmark, and does not bring back one that was removed', async () => {
+    const id = await fill(store)
+    const later = { ...bookmark, time: 2000 }
+    await store.setBookmark(id, later, { onlyIfOpen: true })
+    expect(await store.bookmarks(id)).toEqual([later])
+    await store.removeBookmark(id, place)
+    await store.setBookmark(id, later, { onlyIfOpen: true })
+    expect(await store.bookmarks(id)).toEqual([])
+    await store.setBookmark(id, later)
+    expect(await store.bookmarks(id)).toEqual([later])
   })
 
   it('updates one skill without touching the others', async () => {
@@ -369,6 +404,9 @@ it('has no personal data fields', () => {
     'narration',
     'flatView',
     'reducedMotion',
+    'theme',
+    'contrast',
+    'room',
   ])
   expect(Object.keys(learnerSchema.shape)).toEqual([
     'profile',
@@ -377,5 +415,6 @@ it('has no personal data fields', () => {
     'records',
     'events',
     'summaries',
+    'bookmarks',
   ])
 })

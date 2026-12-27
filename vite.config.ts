@@ -1,5 +1,6 @@
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
+import { contentFiles } from './scripts/content-files.ts'
 
 // The browser refuses to contact any host but the one that served the page (docs/privacy.md, P5).
 // Blob and data URLs are local: three.js uses them to decode textures inside model files.
@@ -30,7 +31,7 @@ const addContentPolicy: Plugin = {
 export default defineConfig({
   // Relative URLs so the build runs from any path: GitHub Pages, a sub-folder or a USB drive.
   base: './',
-  plugins: [addContentPolicy],
+  plugins: [addContentPolicy, contentFiles()],
   // Without this the development server finds the packages of test pages only when one opens, and then reloads
   // every open page. That breaks whichever browser test is running.
   optimizeDeps: { entries: ['*.html', 'browser/fixtures/*.html', 'docs/design/reference/*.html'] },

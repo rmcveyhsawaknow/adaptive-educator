@@ -175,8 +175,11 @@ export function buildSkills(seed: number): Skill[] {
   return skills
 }
 
+/** Each subject has three domains, spread over all grades and challenges. */
+export const domainOf = (skill: Skill): number => (skill.id + skill.grade) % 3
+
 /** The id a simulated skill has in the real skill graph. */
-export const nodeId = (skill: Skill) => `s${skill.subject}.all.k${skill.id}`
+export const nodeId = (skill: Skill) => `s${skill.subject}.d${domainOf(skill)}.k${skill.id}`
 
 /** The real skill graph, built from the synthetic curriculum. */
 export function buildGraph(skills: Skill[]): SkillGraph {

@@ -23,7 +23,7 @@ npm run format   # Prettier
 
 - `src/engine/` adaptive logic. Pure TypeScript. No three.js, no DOM, runs in Node for tests.
 - `src/env/` three.js environments, interaction and labs. Loaded on demand.
-- `src/app/` shell, routing, storage and players. `src/ui/` tokens and components.
+- `src/app/` shell, routing, storage and players. To add a screen, see `docs/app-shell.md`. `src/ui/` tokens and components.
 - `src/schema/` content schema and validator. Import types only, so Zod stays out of the first load.
 - `src/app/storage/` learner profiles and progress on the device. Use `openStore()`, and `EventLog.record()` for anything a learner does. Once a release is out, change a table only by adding a step to `migrations`.
 - `scripts/` Node scripts behind the npm commands.

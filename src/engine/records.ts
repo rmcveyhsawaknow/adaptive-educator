@@ -1,5 +1,6 @@
 import type { Modality } from '../schema/content.ts'
 import type { LearningEvent } from './events.ts'
+import type { InterestProfile, InterestValues } from './interests.ts'
 import type { Dimension } from './skill-graph.ts'
 
 // What the engine keeps about a learner between sessions. Saved on the device by src/app/storage.
@@ -76,10 +77,64 @@ export interface BehaviorRecord {
 /** The strength scores at the end of each week, oldest first. */
 export type StrengthHistory = { week: number; scores: Record<Dimension, number> }[]
 
+/** One placement answer that counted. */
+export interface PlacementAnswer {
+  /** Item id. An item that is answered again after a crash replaces its first answer. */
+  item: string
+  /** The second part of the skill id. */
+  domain: string
+  difficulty: number
+  guess: number
+  /** As counted, after help. */
+  score: number
+}
+
+/** A placement that is not finished. */
+export interface PlacementRun {
+  subject: string
+  /** `reading` is how well the learner read at the start, when known. It decides which answers count. */
+  start: { ability: number; uncertainty: number; reading?: number }
+  answers: PlacementAnswer[]
+}
+
+export interface PlacementResult {
+  time: number
+  ability: number
+  /** Standard error of the ability. */
+  uncertainty: number
+  /** How many answers counted. */
+  items: number
+  domains: Record<string, { ability: number; uncertainty: number }>
+}
+
+export interface PlacementRecord {
+  /** By assessment id. */
+  running: Record<string, PlacementRun>
+  /** The latest result, by subject id. */
+  results: Record<string, PlacementResult>
+}
+
+/** What the learner likes. Read it with interestsAt and rankInterests in interests.ts. */
+export interface InterestRecord {
+  /** As they were at `updated`. They fade from there. */
+  values: InterestValues
+  /** Inventory ratings behind the type with the fewest. 0 until every type has one. */
+  answersPerType: number
+  /** Free choices that said something about interest. */
+  choices: number
+  /** When the inventory was last finished or skipped. */
+  inventoryAt?: number
+  updated: number
+  /** The course chosen last, until enough time was spent there to count. */
+  stay?: { course: string; offered: InterestProfile[]; seconds: number }
+}
+
 /** One of each per learner, saved under its name. */
 export interface EngineRecords {
   start: StartRecord
+  placement: PlacementRecord
   behavior: BehaviorRecord
+  interests: InterestRecord
   strengthHistory: StrengthHistory
   /** Strengths the learner said do not fit. The app does not name them or plan from them. */
   dismissedStrengths: Dimension[]

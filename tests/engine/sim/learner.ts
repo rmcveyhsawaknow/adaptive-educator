@@ -1,5 +1,5 @@
 import { Rng } from './rng'
-import { DIMENSIONS, GRADE_LEVEL, SUBJECTS, type Item, type Skill } from './world'
+import { DIMENSIONS, domainOf, GRADE_LEVEL, SUBJECTS, type Item, type Skill } from './world'
 
 /**
  * A simulated learner. The truth in here is hidden from the engine, which sees only scored answers and choices.
@@ -56,8 +56,11 @@ export class SimulatedLearner {
     this.traits = traits
     this.skills = skills
     this.rng = rng
+    // Skills of one domain go together a little. Domain and skill noise add up to a spread of 0.4.
+    const domains = SUBJECTS.map(() => [0, 1, 2].map(() => rng.normal(0, 0.28)))
     this.truth = skills.map((skill) => ({
-      ability: this.expectedAbility(skill.weights) + rng.normal(0, 0.4),
+      ability:
+        this.expectedAbility(skill.weights) + domains[skill.subject][domainOf(skill)] + rng.normal(0, 0.28),
       lastDay: -1,
       halfLife: traits.memoryDays,
     }))

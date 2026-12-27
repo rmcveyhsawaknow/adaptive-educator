@@ -1,0 +1,58 @@
+// What a screen is. docs/app-shell.md shows how to add one.
+import type { Setting } from '../env/registry.ts'
+import type { Child } from '../ui'
+import type { Content } from './content.ts'
+import type { Route } from './router.ts'
+import type { EventLog } from './storage/event-log.ts'
+import type { Preferences, Profile } from './storage/schema.ts'
+import type { LearnerStore } from './storage/store.ts'
+
+export interface Learner {
+  profile: Profile
+  preferences: Preferences
+}
+
+export interface AppContext {
+  store: LearnerStore
+  /** Records what the learner does. Does nothing until there is a learner. */
+  record: (...events: Parameters<EventLog['record']>[1][]) => void
+  content: Content
+  /** Undefined until setup is done. Every screen must still open from a pasted link. */
+  learner: Learner | undefined
+  /** Moves to another screen. With `replace`, the back button skips the one the learner leaves. */
+  go(route: Route, options?: { replace?: boolean }): void
+  /** Makes this the learner of this tab, and the one the app opens with next time. */
+  useLearner(id: string): Promise<void>
+  /** Reads the learner again after a change to the profile or the preferences, and applies the look. */
+  reloadLearner(): Promise<void>
+}
+
+export type TabId = 'today' | 'courses' | 'strengths' | 'paths'
+
+export interface Screen {
+  /** The heading, and the name of the browser tab. */
+  title: string
+  /** Leaves the heading to screen readers, for a screen that shows its own. */
+  hideTitle?: boolean
+  content: Child[]
+  /** The main tab this belongs to. Without one, the tabs are hidden so nothing distracts. */
+  tab?: TabId
+  /** Where the back arrow leads. */
+  back?: Route
+  /** The place shown beside the text. Without one there is no 3D, and three.js is not downloaded. */
+  scene?: Setting
+  /** The scene is only a picture here, so the keyboard skips it. */
+  sceneIsDecoration?: boolean
+  /** Replaces moving the focus to the heading after a change of screen. */
+  focus?(): void
+  /** Called once the screen is on the page, after the last one has closed. Start clocks and sound here. */
+  enter?(): void
+  /** Called when the learner leaves, also when `enter` never ran because they moved on too fast. */
+  destroy?(): void
+}
+
+/** One per route, in src/app/screens/. `route` is only as wide as the names the screen is listed under. */
+export type ShowScreen<R extends Route = Route> = (
+  context: AppContext,
+  route: R,
+) => Screen | Promise<Screen>

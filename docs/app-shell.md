@@ -1,0 +1,54 @@
+# App shell and screens
+
+The shell (`src/app/shell.ts`) opens the store, follows the address, and draws the header, notices, scene and tabs around one screen at a time. It was built for issue #10. What each screen shows is in [design/flows.md](design/flows.md).
+
+## Addresses
+
+| Address                                                 | Screen                                   |
+| ------------------------------------------------------- | ---------------------------------------- |
+| `#home` or nothing                                      | Welcome, or who is learning              |
+| `#onboarding`, `#onboarding=<step>`                     | Setup                                    |
+| `#placement`, `#placement=<subject>`                    | Placement                                |
+| `#plan`                                                 | Today                                    |
+| `#course`                                               | All courses                              |
+| `#course=<id>`                                          | One course                               |
+| `#course=<id>&lesson=<id>`, also `lab` and `assessment` | One activity                             |
+| `#strengths`                                            | Strengths                                |
+| `#pathway`, `#pathway=<id>`                             | Pathways                                 |
+| `#settings`, `#settings=<page>`                         | Settings                                 |
+| `#kit`                                                  | The component gallery, outside the shell |
+
+Make links with `hrefTo(route)`, and never by hand. `parseRoute` refuses anything that is not a plain id, and ignores parts it does not know.
+
+## Adding a screen
+
+1. Write `src/app/screens/<name>.ts` with a function that takes the app context and the route, and returns a `Screen` (`src/app/screen.ts`).
+2. Point the route at it in `src/app/screens/index.ts`, and remove the stand-in from `coming.ts`.
+3. Add a test to `browser/`. Open the screen from its address.
+
+```ts
+export const plan: ShowScreen = async ({ store, learner, go }) => ({
+  title: 'Today',
+  content: [button('Start', { kind: 'main', onPress: () => go({ name: 'course' }) })],
+  tab: 'today',
+})
+```
+
+- Every screen must open without a learner, because a link can be pasted on a new device.
+- Throw a `NotFoundError` when the address names something that does not exist. Any other error shows a screen with a way to try again.
+- The shell draws `title` as the page heading and moves the focus there, so start your own headings at level 2.
+- `enter` runs once the screen is on the page. Start clocks and sound there, not while the screen is being made.
+- `destroy` runs when the learner leaves, also when the page closes. Record unfinished work there.
+- After a change to the profile or preferences, call `reloadLearner()`. It applies the look.
+- To switch learners, or after creating one, call `useLearner(id)`. Each tab keeps its own learner, so two children with two tabs never mix their answers.
+- `record(...)` saves learning events and lets the engine learn from them. It does nothing without a learner.
+
+## The scene
+
+Return `scene` to show a place beside the text: the course, and the `place` of the activity when it has one. The shell keeps one canvas for the whole visit, and downloads three.js the first time a place is shown in 3D. [Flat view](quality/flat-view.md) takes over when the learner chooses it or 3D does not work. If the room itself cannot load, the text takes the whole page. Set `sceneIsDecoration` when there is nothing to do in the room.
+
+## Content
+
+`context.content` reads course data (`src/app/content.ts`). `scripts/content-files.ts` puts the files of `content/` into the build and writes an index of the courses. A build has published courses only. `npm run dev` also shows drafts.
+
+A published course brings its source links into the build. Add each new host to `links` in `scripts/outbound-hosts.json`, as [privacy.md](privacy.md) describes.

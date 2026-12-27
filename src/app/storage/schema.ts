@@ -4,8 +4,16 @@
 import * as z from 'zod/mini'
 import type { ActivityType, EventSummary, LearningEvent, LearningVerb } from '../../engine/events.ts'
 import { DIMENSIONS } from '../../engine/skill-graph.ts'
-import type { EngineRecords, MasteryRecord, PlanRecord } from '../../engine/records.ts'
+import type {
+  EngineRecords,
+  InterestRecord,
+  MasteryRecord,
+  PlacementRecord,
+  PlanRecord,
+} from '../../engine/records.ts'
+import { INTERESTS } from '../../engine/interests.ts'
 import type { GradeBand, Modality } from '../../schema/content.ts'
+import type { Response } from '../assessment/score.ts'
 
 // The security policy forbids the generated code Zod would otherwise try to use.
 z.config({ jitless: true })
@@ -39,6 +47,11 @@ export const preferencesSchema = z.strictObject({
   flatView: z.boolean(),
   /** In addition to the setting of the device. */
   reducedMotion: z.boolean(),
+  /** `auto` follows the device. */
+  theme: z.enum(['auto', 'light', 'dark']),
+  contrast: z.enum(['auto', 'normal', 'more']),
+  /** How the learner set up their own room (#35). The room decides which names mean something. */
+  room: z.record(id, z.union([id, z.boolean()])).check(z.refine((room) => Object.keys(room).length <= 20)),
 })
 
 export const masterySchema = z.strictObject({
@@ -106,9 +119,61 @@ const strengthHistorySchema = z
   )
   .check(z.maxLength(1000))
 
+const estimate = {
+  ability: z.number(),
+  uncertainty: z.number().check(z.nonnegative()),
+}
+const placementSchema = z.strictObject({
+  running: z.record(
+    id,
+    z.strictObject({
+      subject: id,
+      start: z.strictObject({ ...estimate, reading: z.optional(z.number()) }),
+      answers: z
+        .array(
+          z.strictObject({
+            item: id,
+            domain: id,
+            difficulty: z.number(),
+            guess: z.number().check(z.minimum(0), z.maximum(1)),
+            score: z.number().check(z.minimum(0), z.maximum(1)),
+          }),
+        )
+        .check(z.maxLength(200)),
+    }),
+  ),
+  results: z.record(
+    id,
+    z.strictObject({
+      time,
+      ...estimate,
+      items: z.number().check(z.int(), z.nonnegative()),
+      domains: z.record(id, z.strictObject(estimate)),
+    }),
+  ),
+}) satisfies z.ZodMiniType<PlacementRecord>
+
+const profileWeights = z.partialRecord(z.enum(INTERESTS), z.number().check(z.minimum(0), z.maximum(1)))
+const interestSchema = z.strictObject({
+  values: z.record(z.enum(INTERESTS), z.number()),
+  answersPerType: z.number().check(z.int(), z.nonnegative()),
+  choices: z.number().check(z.int(), z.nonnegative()),
+  inventoryAt: z.optional(time),
+  updated: time,
+  stay: z.optional(
+    z.strictObject({
+      course: id,
+      offered: z.array(profileWeights).check(z.maxLength(200)),
+      seconds: z.number().check(z.nonnegative()),
+    }),
+  ),
+}) satisfies z.ZodMiniType<InterestRecord>
+
 export const engineRecordsSchema = z.strictObject({
   start: z.optional(z.strictObject({ grade: z.number().check(z.int(), z.minimum(0), z.maximum(12)) })),
+  placement: z.optional(placementSchema),
   behavior: z.optional(behaviorSchema),
+  interests: z.optional(interestSchema),
   strengthHistory: z.optional(strengthHistorySchema),
   dismissedStrengths: z.optional(z.array(z.enum(DIMENSIONS))),
   plan: z.optional(planSchema),
@@ -195,6 +260,53 @@ export const summarySchema = z.strictObject({
   hints: count,
 }) satisfies z.ZodMiniType<EventSummary>
 
+const idList = z.array(id).check(z.maxLength(200))
+/** An answer to an item (src/app/assessment/score.ts). Typed answers stay on the device (docs/privacy.md, P4). */
+const responseSchema = z.discriminatedUnion('type', [
+  z.strictObject({ type: z.literal('choice'), picked: id }),
+  z.strictObject({ type: z.literal('multi'), picked: idList }),
+  z.strictObject({ type: z.literal('numeric'), text: z.string().check(z.maxLength(200)) }),
+  z.strictObject({ type: z.literal('order'), order: idList }),
+  z.strictObject({ type: z.literal('match'), pairs: z.record(id, id) }),
+  z.strictObject({ type: z.literal('hotspot'), picked: idList }),
+  z.strictObject({ type: z.literal('task'), passed: idList }),
+]) satisfies z.ZodMiniType<Response>
+const response = z.optional(responseSchema)
+
+/** Where the learner stopped in a lesson or assessment, so it can go on from there. */
+export const bookmarkSchema = z.strictObject({
+  ...placeFields,
+  time,
+  state: z.discriminatedUnion('kind', [
+    z.strictObject({
+      kind: z.literal('lesson'),
+      step: id,
+      checks: z.record(
+        id,
+        z.strictObject({ response, misses: count, hints: count, seconds, settled: z.boolean() }),
+      ),
+    }),
+    z.strictObject({
+      kind: z.literal('assessment'),
+      assessment: id,
+      seed: z.number(),
+      shown: idList,
+      position: count,
+      answers: z.record(
+        id,
+        z.strictObject({
+          response,
+          notLearned: z.optional(z.boolean()),
+          hints: count,
+          seconds,
+          readAloud: z.boolean(),
+        }),
+      ),
+      done: z.boolean(),
+    }),
+  ]),
+})
+
 export const learnerSchema = z.strictObject({
   profile: profileSchema,
   preferences: preferencesSchema,
@@ -203,6 +315,7 @@ export const learnerSchema = z.strictObject({
   events: z.array(eventSchema),
   /** Totals of events that are too old to keep one by one. */
   summaries: z.array(summarySchema),
+  bookmarks: z.array(bookmarkSchema),
 })
 
 export const progressFileSchema = z.strictObject({
@@ -218,5 +331,6 @@ export const progressFileSchema = z.strictObject({
 
 export type Profile = z.infer<typeof profileSchema>
 export type Preferences = z.infer<typeof preferencesSchema>
+export type Bookmark = z.infer<typeof bookmarkSchema>
 export type Learner = z.infer<typeof learnerSchema>
 export type ProgressFile = z.infer<typeof progressFileSchema>

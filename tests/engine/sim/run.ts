@@ -1,11 +1,13 @@
 import { randomTraits, SimulatedLearner, type LearnerTraits } from './learner'
 import { rankPathways, ReferenceEngine, type Options } from './reference'
+import { PLACEMENT_DELIVERY } from '../../../src/engine/placement'
 import { Rng } from './rng'
 import { buildSkills, DIMENSIONS, makeFormat, makeItem, SUBJECTS, type Item, type Skill } from './world'
 
 export const SKILLS = buildSkills(7)
 /** Subjects tested at the start: the four baseline subjects and the narrated hands-on reasoning set. */
 const PLACED = [1, 0, 2, 3, 4]
+const BANK_ITEMS_PER_SKILL = 4
 const DAYS_PER_WEEK = 5
 const ACTIVITIES_PER_DAY = 5
 const ITEMS_PER_ACTIVITY = 5
@@ -18,6 +20,8 @@ export interface LearnerResult {
   startAbility: number[]
   placementErrors: number[]
   placementItems: number[]
+  /** 1 where the confidence target was reached. */
+  placementConfident: number[]
   /** Share of answers that were right, week by week. */
   success: number[]
   tracks: { baseline: number; stretch: number; exploration: number }
@@ -67,18 +71,24 @@ export function simulate(traits: LearnerTraits, seed: number, weeks: number, opt
 
   const placementErrors: number[] = []
   const placementItems: number[] = []
+  const placementConfident: number[] = []
   for (const subject of PLACED) {
-    engine.place(subject, (skill: Skill, level: (guess: number) => number) => {
-      const item: Item = make(skill, level)
-      // Placement is read aloud, except where reading is what it measures.
-      item.needsReading = subject === 1
-      return { item, score: learner.answer(item, 0, false) }
-    })
-    const placed = engine.placement[subject]!
-    placementErrors.push(placed.mean - learner.subjectLevel(subject))
+    // A bank like the real one: several items per skill, at difficulties fixed by their authors.
+    const bank = SKILLS.filter((skill) => skill.subject === subject).flatMap((skill) =>
+      Array.from({ length: BANK_ITEMS_PER_SKILL }, () => {
+        const item = make(skill, () => skill.level + rng.normal(0, 0.3))
+        // Placement is read aloud, except where reading is what it measures.
+        item.needsReading = subject === 1
+        return item
+      }),
+    )
+    engine.place(subject, bank, (item) => learner.answer(item as Item, 0, false))
+    const placed = engine.placement(subject)!
+    placementErrors.push(placed.ability - learner.subjectLevel(subject))
     placementItems.push(placed.items)
+    placementConfident.push(placed.uncertainty <= PLACEMENT_DELIVERY.standardError ? 1 : 0)
   }
-  engine.takeInventory((type) => (options.randomInventory ? 1 + rng.int(5) : learner.rate(type)), 5)
+  engine.takeInventory((type) => (options.randomInventory ? 1 + rng.int(5) : learner.rate(type)))
 
   const coverageStart = engine.coverage(0)
   const tracks = { baseline: 0, stretch: 0, exploration: 0 }
@@ -109,7 +119,7 @@ export function simulate(traits: LearnerTraits, seed: number, weeks: number, opt
         } else {
           const offered = engine.explorationOffer()
           const chosen = learner.choose(offered)
-          engine.observeChoice(offered, chosen)
+          engine.observeChoice(offered, chosen, day)
           skill = engine.explorationSkill(chosen, day)
         }
         tracks[track]++
@@ -143,6 +153,7 @@ export function simulate(traits: LearnerTraits, seed: number, weeks: number, opt
     startAbility,
     placementErrors,
     placementItems,
+    placementConfident,
     success,
     tracks,
     baselineWhileOpen: open ? openBaseline / open : 1,
@@ -232,9 +243,7 @@ export function measure(results: LearnerResult[]) {
     placementBias: mean(errors),
     placementWithinOne: mean(errors.map((e) => (Math.abs(e) <= 1 ? 1 : 0))),
     placementItemsMean: mean(results.flatMap((r) => r.placementItems)),
-    placementConfident: mean(
-      results.flatMap((r) => r.engine.placement.flatMap((p) => (p ? [p.sd <= 0.6 ? 1 : 0] : []))),
-    ),
+    placementConfident: mean(results.flatMap((r) => r.placementConfident)),
     alreadyKnownTrue: mean(known),
     successMean: mean(settled),
     successInBand: mean(settled.map((s) => (s >= 0.7 && s <= 0.85 ? 1 : 0))),
