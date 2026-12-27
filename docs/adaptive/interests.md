@@ -57,4 +57,4 @@ A test checks length, balance and the time it takes, at slow reading speeds.
 | `interestsKnown(record)` | There is enough evidence to plan or suggest from |
 | `resetInterests(time)` in `learn.ts` | Changes to save when the learner resets their interests |
 
-The quick pick in onboarding is not counted yet. It is a list of ids in the profile. It can count once those options have interest profiles.
+The screen is `#pathway=what.i.like`, from grade 6. The Paths page always leads to it, and more clearly until it is done and when it is due. The learner can also forget their interests there. The quick pick in onboarding is not counted yet. It is a list of ids in the profile. It can count once those options have interest profiles.

@@ -1,5 +1,6 @@
 import type { Catalog } from '../../../src/engine/catalog'
 import { INTERESTS } from '../../../src/engine/interests'
+import type { PathwayProfile } from '../../../src/engine/pathways'
 import { difficultyOf, GRADE_LEVEL, type Challenge } from '../../../src/engine/scale'
 import { DIMENSIONS, SkillGraph, type Dimension } from '../../../src/engine/skill-graph'
 import { Rng } from './rng'
@@ -76,69 +77,60 @@ export const SUBJECTS: Subject[] = [
   },
 ]
 
-export type PathwayFamily = 'trade' | 'technical' | 'advanced'
-
-export interface Pathway {
-  name: string
-  family: PathwayFamily
-  aptitude: Partial<Record<Dimension, number>>
-  interest: number[]
-}
-
-export const PATHWAYS: Pathway[] = [
+export const PATHWAYS: PathwayProfile[] = [
   {
-    name: 'welding',
+    id: 'welding',
     family: 'trade',
-    aptitude: { mechanical: 1, procedural: 0.8, spatial: 0.6 },
-    interest: [1, 0, 0.2, 0, 0, 0.3],
+    aptitudes: { mechanical: 1, procedural: 0.8, spatial: 0.6 },
+    interests: { realistic: 1, artistic: 0.2, conventional: 0.3 },
   },
   {
-    name: 'electrical',
+    id: 'electrical',
     family: 'trade',
-    aptitude: { mechanical: 0.8, procedural: 1, scientific: 0.4 },
-    interest: [1, 0.4, 0, 0, 0, 0.5],
+    aptitudes: { mechanical: 0.8, procedural: 1, scientific: 0.4 },
+    interests: { realistic: 1, investigative: 0.4, conventional: 0.5 },
   },
   {
-    name: 'carpentry',
+    id: 'carpentry',
     family: 'trade',
-    aptitude: { spatial: 1, mechanical: 0.8, creative: 0.3 },
-    interest: [1, 0, 0.5, 0, 0, 0.2],
+    aptitudes: { spatial: 1, mechanical: 0.8, creative: 0.3 },
+    interests: { realistic: 1, artistic: 0.5, conventional: 0.2 },
   },
   {
-    name: 'computing',
+    id: 'computing',
     family: 'technical',
-    aptitude: { quantitative: 0.8, procedural: 1 },
-    interest: [0.4, 1, 0, 0, 0, 0.8],
+    aptitudes: { quantitative: 0.8, procedural: 1 },
+    interests: { realistic: 0.4, investigative: 1, conventional: 0.8 },
   },
   {
-    name: 'health technician',
+    id: 'health technician',
     family: 'technical',
-    aptitude: { scientific: 0.8, social: 0.8, procedural: 0.6 },
-    interest: [0.5, 0.5, 0, 1, 0, 0.3],
+    aptitudes: { scientific: 0.8, social: 0.8, procedural: 0.6 },
+    interests: { realistic: 0.5, investigative: 0.5, social: 1, conventional: 0.3 },
   },
   {
-    name: 'digital design',
+    id: 'digital design',
     family: 'technical',
-    aptitude: { creative: 1, spatial: 0.8 },
-    interest: [0.3, 0, 1, 0, 0.3, 0],
+    aptitudes: { creative: 1, spatial: 0.8 },
+    interests: { realistic: 0.3, artistic: 1, enterprising: 0.3 },
   },
   {
-    name: 'mathematics and physics',
+    id: 'mathematics and physics',
     family: 'advanced',
-    aptitude: { quantitative: 1, scientific: 0.7, verbal: 0.2 },
-    interest: [0, 1, 0.2, 0, 0, 0.2],
+    aptitudes: { quantitative: 1, scientific: 0.7, verbal: 0.2 },
+    interests: { investigative: 1, artistic: 0.2, conventional: 0.2 },
   },
   {
-    name: 'law and humanities',
+    id: 'law and humanities',
     family: 'advanced',
-    aptitude: { verbal: 1, social: 0.5, quantitative: 0.2 },
-    interest: [0, 0.6, 0.6, 0.5, 0.8, 0],
+    aptitudes: { verbal: 1, social: 0.5, quantitative: 0.2 },
+    interests: { investigative: 0.6, artistic: 0.6, social: 0.5, enterprising: 0.8 },
   },
   {
-    name: 'life sciences',
+    id: 'life sciences',
     family: 'advanced',
-    aptitude: { scientific: 1, verbal: 0.4, quantitative: 0.4 },
-    interest: [0.1, 1, 0, 0.6, 0, 0],
+    aptitudes: { scientific: 1, verbal: 0.4, quantitative: 0.4 },
+    interests: { realistic: 0.1, investigative: 1, social: 0.6 },
   },
 ]
 
