@@ -1,12 +1,12 @@
 // Turns new events into everything the engine keeps. The event log runs it in the same step as the save.
 import { observeBehavior } from './behavior.ts'
 import { weekOf } from './events.ts'
-import { Mastery } from './mastery.ts'
+import { dayOf, Mastery } from './mastery.ts'
 import { observePlacement } from './placement.ts'
 import { profilesOf, type Catalog } from './catalog.ts'
 import { noInterests, observeInterest } from './interests.ts'
 import { Planner, type PlanOptions } from './plan.ts'
-import type { EngineChanges, EngineState, Learn, StrengthHistory } from './records.ts'
+import type { EngineChanges, EngineRecords, EngineState, Learn, StrengthHistory } from './records.ts'
 import type { SkillGraph } from './skill-graph.ts'
 import { rankStrengths } from './strengths.ts'
 
@@ -87,12 +87,30 @@ export const resetInterests = (time: number): EngineChanges => ({
 })
 
 /**
+ * The plan again after the learner decided something about a strength or a path, so today keeps nothing that
+ * rests on what they turned down. Undefined when today has no plan yet, because the next one will know.
+ */
+export const replan = (
+  planner: Planner,
+  state: EngineState,
+  time: number,
+): Pick<EngineRecords, 'plan'> | undefined =>
+  state.records.plan?.day === dayOf(time) ? makePlan(planner, state, time).records : undefined
+
+/**
  * "Reset my strengths" (P11 in docs/privacy.md). Forgets the evidence behind strengths and behavior, and keeps
  * what the learner knows.
  */
 export function resetStrengths(state: EngineState): EngineChanges {
+  const { plan } = state.records
   return {
     mastery: state.mastery.map((record) => ({ ...record, information: 0, weighted: 0 })),
-    records: { behavior: {}, strengthHistory: [], dismissedStrengths: [] },
+    records: {
+      behavior: {},
+      strengthHistory: [],
+      dismissedStrengths: [],
+      // Its reasons may name a strength. A plan of another day is made new when Today opens.
+      ...(plan && { plan: { ...plan, day: plan.day - 1 } }),
+    },
   }
 }
