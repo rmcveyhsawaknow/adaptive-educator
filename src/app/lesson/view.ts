@@ -1,4 +1,5 @@
 // The screens of a lesson: its steps, quick checks with feedback, and the end (docs/design/flows.md, 8).
+import { cuesAt, type Cue } from './cues.ts'
 import type { LessonStep } from '../../schema/content.ts'
 import { button, choices, el, note, progress, type Child } from '../../ui'
 import { createItemView, imageElement, type ItemView } from '../assessment/item-view.ts'
@@ -25,6 +26,8 @@ export interface LessonViewOptions {
   ) => Promise<{ skill: string; title: string; href: string } | undefined>
   /** What to do after the lesson. Without it the only way on is `onExit`. */
   nextUp?: { title: string; href: string }
+  /** Points at things in the room beside the lesson. The words of each step stand on their own without it. */
+  onCue?: (cues: readonly Cue[]) => void
   /** Called after every change, so `session.snapshot()` can be saved. */
   onProgress?: () => void
   onExit: () => void
@@ -60,7 +63,17 @@ const SEED = 1
 const exampleLines = ({ problem, work, answer }: Of<'example'>) => [problem, ...work, answer].map(speakable)
 
 export function createLessonView(options: LessonViewOptions): LessonView {
-  const { session, media, narrator, narrate = false, findReview, nextUp, onProgress, onExit } = options
+  const {
+    session,
+    media,
+    narrator,
+    narrate = false,
+    findReview,
+    nextUp,
+    onCue,
+    onProgress,
+    onExit,
+  } = options
   const { steps } = session.lesson
   const element = el('section', { class: 'lesson', 'aria-label': session.lesson.title })
   let title: HTMLElement
@@ -68,6 +81,8 @@ export function createLessonView(options: LessonViewOptions): LessonView {
   let cleanUp: (() => void)[] = []
   /** The prompt of the open check was read aloud. */
   let readAloud = false
+  /** The lesson is on the page, and the room beside it. */
+  let entered = false
   /** Lines of the open worked example that are on the page. */
   let revealed = 0
 
@@ -131,6 +146,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
   const draw = () => {
     clear()
     const { step, position } = session
+    if (entered) onCue?.(cuesAt(steps, position))
     const listen =
       // A narrated step has its own controls.
       step.type !== 'narrated' && narrator.can(narrationOf(step))
@@ -416,6 +432,8 @@ export function createLessonView(options: LessonViewOptions): LessonView {
     element,
     enter() {
       session.begin()
+      entered = true
+      if (session.open) onCue?.(cuesAt(steps, session.position))
       onVisibility() // it may have opened in a tab behind this one
       onProgress?.()
       autoRead()

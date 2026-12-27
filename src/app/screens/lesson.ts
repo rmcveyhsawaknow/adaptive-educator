@@ -1,6 +1,7 @@
 import { bookmarkSaver, readBookmark } from '../bookmark.ts'
 import { LessonSession } from '../lesson/session.ts'
 import { createLessonView } from '../lesson/view.ts'
+import { settingOf } from '../place.ts'
 import { Narrator } from '../narrator.ts'
 import { hrefTo, type ActivityRoute } from '../router.ts'
 import type { AppContext, ShowScreen } from '../screen.ts'
@@ -20,6 +21,7 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
   const activities = courses.find((card) => card.id === courseId)?.activities ?? []
   const following =
     activities[activities.findIndex((activity) => activity.type === 'lesson' && activity.id === id) + 1]
+  const scene = await settingOf(content, course, lesson.place)
   const save = bookmarkSaver(context, place)
   const coach = await import('../engine.ts')
     .then(({ loadCoach }) => loadCoach(context, { course: courseId, activity: id, run: state?.run }))
@@ -40,6 +42,7 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
       title: following.title,
       href: hrefTo({ name: following.type, course: courseId, id: following.id }),
     },
+    onCue: context.cue,
     onProgress: () => save(session.snapshot()),
     onExit: () => go(back),
   })
@@ -48,7 +51,7 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
     hideTitle: true,
     content: [view.element],
     back,
-    scene: { course, place: lesson.place },
+    scene,
     step: () => (session.open ? `step ${session.step.id}` : undefined),
     focus: view.focus,
     enter: view.enter,

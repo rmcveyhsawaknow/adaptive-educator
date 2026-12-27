@@ -50,7 +50,7 @@ export const plan: ShowScreen = async ({ store, learner, go }) => ({
 
 ## The scene
 
-Return `scene` to show a place beside the text: the course, and the `place` of the activity when it has one. The shell keeps one canvas for the whole visit, and downloads three.js the first time a place is shown in 3D. [Flat view](quality/flat-view.md) takes over when the learner chooses it or 3D does not work. If the room itself cannot load, the text takes the whole page. Set `sceneIsDecoration` when there is nothing to do in the room.
+Return `scene` to show a place beside the text. Make it with `settingOf(content, course, place)`, which also loads the museum wing of a history course. `place` is that of the activity, when it has one. `cue()` points at things in the room, or hides and shows them. It waits until the learner has arrived, and the room is put back for the next activity. The shell keeps one canvas for the whole visit, and downloads three.js the first time a place is shown in 3D. [Flat view](quality/flat-view.md) takes over when the learner chooses it or 3D does not work. If the room itself cannot load, the text takes the whole page. Set `sceneIsDecoration` when there is nothing to do in the room.
 
 ## Content
 

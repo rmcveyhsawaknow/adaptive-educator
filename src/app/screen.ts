@@ -1,4 +1,5 @@
 // What a screen is. docs/app-shell.md shows how to add one.
+import type { Cue } from './lesson/cues.ts'
 import type { Setting } from '../env/registry.ts'
 import type { Child } from '../ui'
 import type { Content } from './content.ts'
@@ -18,6 +19,8 @@ export interface AppContext {
   record: (...events: Parameters<EventLog['record']>[1][]) => void
   /** Resolves once everything recorded so far is saved, or has failed. Read the engine's records after it. */
   saved(): Promise<unknown>
+  /** Points at things in the place on screen, or shows and hides them, as steps of a lesson ask. */
+  cue(cues: readonly Cue[]): void
   content: Content
   /** Undefined until setup is done. Every screen must still open from a pasted link. */
   learner: Learner | undefined
