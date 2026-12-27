@@ -1,4 +1,5 @@
 import { button, el } from '../../ui'
+import { hrefTo } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
 
 /** The first visit, or the learners on this device (docs/design/flows.md, 1). */
@@ -11,6 +12,8 @@ export const home: ShowScreen = async (context, route) => {
     'p',
     {},
     el('a', { href: './privacy.html' }, 'Privacy'),
+    ' · ',
+    el('a', { href: hrefTo({ name: 'settings', id: 'accessibility' }) }, 'Accessibility'),
     ' · ',
     el('a', { href: 'https://github.com/rmcveyhsawaknow/adaptive-educator' }, 'About this project'),
   )

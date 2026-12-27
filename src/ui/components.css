@@ -1,6 +1,13 @@
 @layer base, components;
 
 @layer base {
+  /* A long word in large type must not make a narrow page scroll sideways. */
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
   *,
   *::before,
   *::after {
@@ -651,6 +658,23 @@
     }
     .scene-panel {
       padding: var(--gap-large);
+    }
+  }
+
+  /* High contrast mode replaces every color and drops backgrounds. Where the fill is the message, it needs a color
+     of its own. */
+  @media (forced-colors: active) {
+    .track > .fill,
+    .track > .spread {
+      background: Highlight;
+    }
+    .track > span {
+      forced-color-adjust: none;
+    }
+    .track > .point,
+    .track > .baseline {
+      background: CanvasText;
+      box-shadow: 0 0 0 2px Canvas;
     }
   }
 }
