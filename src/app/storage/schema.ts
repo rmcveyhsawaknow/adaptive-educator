@@ -53,6 +53,10 @@ export const preferencesSchema = z.strictObject({
   narration: z.nullable(z.boolean()),
   /** 2D mode, chosen by the learner. */
   flatView: z.boolean(),
+  /** How loud the rooms are. */
+  sound: z._default(z.enum(['off', 'quiet', 'normal', 'loud']), 'off'),
+  /** Shows what a voice says, and names sounds. */
+  captions: z._default(z.boolean(), true),
   /** In addition to the setting of the device. */
   reducedMotion: z.boolean(),
   /** `auto` follows the device. */

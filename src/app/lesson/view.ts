@@ -126,6 +126,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
           words: [itemWords(item, SEED), ...more.map(speakable)].join(' '),
           // A recording has only the prompt, so it is used where there is nothing to add.
           sound: more.length === 0 && item.narration ? media(item.narration.src) : undefined,
+          recorded: speakable(item.prompt),
         }
       }
       default:
@@ -133,8 +134,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
     }
   }
   const autoRead = () => {
-    const narration = narrationOf(session.step)
-    if (narrate && !document.hidden && narrator.can(narration)) narrator.play(narration, heard)
+    if (narrate) narrator.playByItself(narrationOf(session.step), heard)
   }
 
   const actions = (...buttons: Child[]) => el('div', { class: 'lesson-actions' }, ...buttons)

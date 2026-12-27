@@ -3,7 +3,16 @@
 
 export interface Speaker {
   /** Stops what is being read, then reads this. */
-  speak(text: string, options?: { speed?: number; onStart?: () => void; onEnd?: () => void }): void
+  speak(
+    text: string,
+    options?: {
+      speed?: number
+      onStart?: () => void
+      /** Where in the text the voice is. Not every voice says so. */
+      onProgress?: (position: number) => void
+      onEnd?: () => void
+    },
+  ): void
   stop(): void
 }
 
@@ -31,13 +40,14 @@ export async function findSpeaker(language = 'en'): Promise<Speaker | undefined>
   const voice = localVoice(language)
   if (!voice) return undefined
   return {
-    speak(text, { speed = 1, onStart, onEnd } = {}) {
+    speak(text, { speed = 1, onStart, onProgress, onEnd } = {}) {
       speechSynthesis.cancel()
       const words = new SpeechSynthesisUtterance(text)
       words.voice = voice
       words.lang = voice.lang
       words.rate = speed
       words.onstart = () => onStart?.()
+      words.onboundary = ({ charIndex }) => onProgress?.(charIndex)
       words.onend = () => onEnd?.()
       words.onerror = () => onEnd?.()
       speechSynthesis.speak(words)

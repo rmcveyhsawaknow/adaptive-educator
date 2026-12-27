@@ -124,6 +124,20 @@ export const settings: ShowScreen = async (context, route) => {
         preferences.narration === null ? 'auto' : preferences.narration ? 'on' : 'off',
         (value) => ({ narration: value === 'auto' ? null : value === 'on' }),
       ),
+      pick(
+        'Sound in the rooms',
+        [
+          { value: 'off', label: 'Off' },
+          { value: 'quiet', label: 'Quiet' },
+          { value: 'normal', label: 'Normal' },
+          { value: 'loud', label: 'Loud' },
+        ],
+        preferences.sound,
+        (sound) => ({ sound }),
+      ),
+      onOff('Captions: show the words of a voice, and name sounds', preferences.captions, (captions) => ({
+        captions,
+      })),
       onOff('Less movement', preferences.reducedMotion, (reducedMotion) => ({ reducedMotion })),
       onOff('Flat view, without 3D', preferences.flatView, (flatView) => ({ flatView })),
       pick(
