@@ -39,6 +39,9 @@ export const defaultPreferences: Preferences = {
   narration: null,
   flatView: false,
   reducedMotion: false,
+  theme: 'auto',
+  contrast: 'auto',
+  room: {},
 }
 
 const ownedTables: readonly OwnedTable[] = ['preferences', 'mastery', 'records', 'events', 'summaries']

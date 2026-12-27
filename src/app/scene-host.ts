@@ -1,0 +1,124 @@
+// Owns the one place where rooms are shown. It stays in the page while screens come and go. The code for
+// rooms is downloaded the first time a screen has a place, and three.js only when that place is shown in 3D.
+import type { PlaceView } from '../env/place-view.ts'
+import type { EnvironmentGuide, Setting } from '../env/registry.ts'
+import { button, el, sceneLayout } from '../ui'
+
+export interface SceneChoice {
+  space: 'shared' | 'private'
+  /** 2D mode, chosen by the learner. */
+  flatView: boolean
+}
+
+export interface SceneHostOptions {
+  /** Read each time a screen opens. */
+  choice: () => SceneChoice
+  /** The learner pressed the switch beside the scene. */
+  onFlat: (flat: boolean) => void
+}
+
+export class SceneHost {
+  readonly element: HTMLElement
+  /** Where the screen goes: beside the scene, or alone when there is none. */
+  readonly panel = el('div', { class: 'screen' })
+  readonly #canvas = el('canvas', { id: 'stage', 'aria-hidden': 'true' })
+  readonly #overlay = el('div')
+  readonly #status = el('p', { class: 'scene-status', role: 'status' })
+  readonly #switch = button('')
+  /** The list of what can be done in the place, and why it is flat when the learner did not ask for that. */
+  readonly #actions = el('div')
+  /** Holds the list and the notes about it. */
+  readonly #aside = el('div', {}, this.#actions)
+  readonly #box: HTMLElement
+  readonly #options: SceneHostOptions
+  #engine: Promise<{ view: PlaceView; guide: EnvironmentGuide }> | undefined
+  /** The last choice given to the view, which also goes flat by itself. */
+  #flat = false
+  /** Counts the calls to `show`, so a slow one can tell that it was replaced. */
+  #turn = 0
+
+  constructor(options: SceneHostOptions) {
+    this.#options = options
+    this.#switch.classList.add('scene-switch')
+    this.#switch.addEventListener('click', () => void this.#toggle())
+    const layout = sceneLayout(
+      [this.#canvas, this.#overlay, this.#status, this.#switch],
+      [this.panel, this.#aside],
+    )
+    this.element = layout.element
+    this.#box = layout.scene
+    this.#hide()
+  }
+
+  /** Takes the learner to a place, or puts the scene away. Never throws: the text works without it. */
+  async show(setting: Setting | undefined, decoration = false): Promise<void> {
+    const turn = ++this.#turn
+    if (!setting) return this.#hide()
+    this.element.classList.remove('without-scene')
+    this.element.dataset.scene = 'loading'
+    this.#box.hidden = false
+    this.#box.inert = decoration
+    this.#aside.hidden = decoration
+    const loading = setTimeout(() => (this.#status.textContent = 'Getting the room ready…'), 300)
+    try {
+      const { view, guide } = await (this.#engine ??= this.#start())
+      if (turn !== this.#turn) return
+      const { flatView } = this.#options.choice()
+      if (flatView !== this.#flat) {
+        this.#flat = flatView
+        await view.setFlat(flatView)
+        if (turn !== this.#turn) return
+      }
+      // A drawing of a room adds nothing where there is nothing to do in it.
+      if (decoration && view.state.flat) return this.#hide()
+      await guide.enter(setting)
+      if (turn !== this.#turn) return
+      if (decoration && view.state.flat) return this.#hide()
+      this.element.dataset.scene = view.state.flat ? 'flat' : 'ready'
+    } catch (error) {
+      console.error('The room could not be shown.', error)
+      if (turn === this.#turn) this.#hide()
+    } finally {
+      clearTimeout(loading)
+      if (turn === this.#turn) this.#status.textContent = ''
+    }
+  }
+
+  async #toggle() {
+    const { view } = await this.#engine!
+    this.#flat = !view.state.flat
+    this.#options.onFlat(this.#flat)
+    await view.setFlat(this.#flat)
+    if (!this.#box.hidden) this.element.dataset.scene = view.state.flat ? 'flat' : 'ready'
+  }
+
+  #hide() {
+    this.element.classList.add('without-scene')
+    delete this.element.dataset.scene
+    this.#box.hidden = true
+    this.#aside.hidden = true
+  }
+
+  async #start() {
+    try {
+      const [{ PlaceView }, { EnvironmentGuide }] = await Promise.all([
+        import('../env/place-view.ts'),
+        import('../env/registry.ts'),
+      ])
+      this.#flat = this.#options.choice().flatView
+      const updateSwitch = ({ flat, can3D }: PlaceView['state']) => {
+        this.#switch.textContent = flat ? 'Show in 3D' : 'Flat view'
+        this.#switch.hidden = !can3D
+      }
+      const view = new PlaceView(
+        { view: this.#box, canvas: this.#canvas, overlay: this.#overlay, panel: this.#actions },
+        { flat: this.#flat, onChange: updateSwitch },
+      )
+      updateSwitch(view.state)
+      return { view, guide: new EnvironmentGuide(view, this.#options.choice) }
+    } catch (error) {
+      this.#engine = undefined // the next screen may have more luck, for example back online
+      throw error
+    }
+  }
+}

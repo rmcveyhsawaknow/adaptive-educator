@@ -1,0 +1,279 @@
+// The frame around every screen: header, notices, the scene and the main tabs. It opens the store, follows
+// the address, and catches what goes wrong.
+import { applyLook, button, el, icon, iconButton, loading, mainNav, note, toast, type NavItem } from '../ui'
+import { Content, NotFoundError } from './content.ts'
+import { hrefTo, parseRoute, type Route } from './router.ts'
+import { SceneHost } from './scene-host.ts'
+import type { AppContext, Screen, ShowScreen, TabId } from './screen.ts'
+import { screens } from './screens/index.ts'
+import './shell.css'
+import { EventLog } from './storage/event-log.ts'
+import type { Preferences } from './storage/schema.ts'
+import { openStore } from './storage/store.ts'
+
+const NAME = 'Adaptive Educator'
+/** A screen that opens faster than this shows no loading state, which would only flicker. */
+const PATIENCE_MS = 200
+
+const TABS: Record<TabId, NavItem> = {
+  today: { label: 'Today', href: '#plan', icon: 'sun' },
+  courses: { label: 'Courses', href: '#course', icon: 'book' },
+  strengths: { label: 'Strengths', href: '#strengths', icon: 'star' },
+  paths: { label: 'Paths', href: '#pathway', icon: 'path' },
+}
+
+/** Which tabs a learner sees, by the look they chose (docs/design/flows.md, Age bands). */
+function tabsFor(band: Preferences['look']): Partial<Record<TabId, NavItem>> {
+  if (band === 'k-2')
+    return {
+      today: TABS.today,
+      paths: { ...TABS.paths, label: 'Try' },
+      strengths: { ...TABS.strengths, label: 'Me' },
+    }
+  return band === '3-5' ? { ...TABS, paths: { ...TABS.paths, label: 'Try-outs' } } : TABS
+}
+
+const TAB_LEARNER = 'learner'
+function readTabLearner(): string | undefined {
+  try {
+    return sessionStorage.getItem(TAB_LEARNER) ?? undefined
+  } catch {
+    return undefined
+  }
+}
+
+export async function startApp(root: HTMLElement): Promise<void> {
+  const heading = el('h1', { tabindex: -1 })
+  const back = iconButton('back', 'Back')
+  const header = el(
+    'header',
+    { class: 'app-header' },
+    back,
+    el('a', { class: 'app-name', href: '#home' }, NAME),
+    el(
+      'a',
+      { class: 'icon-button', href: '#settings', 'aria-label': 'Settings', title: 'Settings' },
+      icon('gear'),
+    ),
+  )
+  const notices = el('div', { class: 'app-notices', role: 'status' })
+  const nav = el('div', { class: 'app-nav' })
+  /** The choice of someone without a profile, which lasts until the page closes. */
+  let guestFlatView = false
+  const scene = new SceneHost({
+    choice: () => ({
+      space: context.learner?.preferences.space ?? 'private',
+      flatView: context.learner?.preferences.flatView ?? guestFlatView,
+    }),
+    onFlat(flatView) {
+      const { learner } = context
+      if (!learner) guestFlatView = flatView
+      else
+        store
+          .setPreferences(learner.profile.id, { flatView })
+          .then(context.reloadLearner)
+          .catch((error: unknown) => {
+            console.error(error)
+            toast('This choice could not be saved, so it lasts until you leave.')
+          })
+    },
+  })
+  const main = el('main', { class: 'app-main' }, scene.element)
+  root.className = 'app'
+  root.replaceChildren(header, nav, notices, main)
+
+  /** Shows a notice that stays while its reason lasts. Returns a function that takes it away. */
+  const notice = (text: string, ...more: Node[]) => {
+    const element = note('info', text, ...more)
+    notices.append(element)
+    return () => element.remove()
+  }
+  const reload = () => button('Reload', { onPress: () => location.reload() })
+
+  let online = () => {}
+  const checkConnection = () => {
+    online()
+    online = navigator.onLine ? () => {} : notice('You are offline. What is already open keeps working.')
+  }
+  addEventListener('online', checkConnection)
+  addEventListener('offline', checkConnection)
+  checkConnection()
+
+  let context: AppContext
+  let shown: Screen | undefined
+  /** Counts the changes of screen, so a slow one can tell that it was replaced. */
+  let turn = 0
+
+  /** Ends the current screen, once. A mistake in one screen must not stop the learner from leaving it. */
+  const leave = () => {
+    const old = shown
+    shown = undefined
+    try {
+      old?.destroy?.()
+    } catch (error) {
+      console.error('A screen failed while closing.', error)
+    }
+  }
+
+  const draw = (screen: Screen, first: boolean) => {
+    leave()
+    shown = screen
+    heading.textContent = screen.title
+    heading.classList.toggle('only-read', !!screen.hideTitle)
+    document.title = screen.title === NAME ? NAME : `${screen.title} · ${NAME}`
+    scene.panel.replaceChildren(heading, ...screen.content.filter((child) => child instanceof Node))
+    scene.panel.parentElement!.scrollTop = 0
+    scrollTo(0, 0) // on very short screens the whole page scrolls
+    back.hidden = !screen.back
+    back.onclick = () => screen.back && context.go(screen.back)
+    const tabs = tabsFor(context.learner?.preferences.look ?? context.learner?.profile.ageBand ?? null)
+    nav.replaceChildren(...(screen.tab ? [mainNav(Object.values(tabs), tabs[screen.tab]?.href ?? '')] : []))
+    void scene.show(screen.scene, screen.sceneIsDecoration)
+    // After a change of screen, a screen reader starts at the new heading. On the first one the browser does.
+    if (first) return
+    if (screen.focus) screen.focus()
+    else heading.focus()
+  }
+
+  const open = async () => {
+    const mine = ++turn
+    const first = !shown
+    const waiting = setTimeout(() => {
+      if (mine !== turn) return
+      // The room and the tabs stay, because the next screen often has the same ones.
+      const { tab, scene, sceneIsDecoration } = shown ?? {}
+      const content = [loading('Opening…')]
+      draw({ title: 'Opening…', hideTitle: true, content, tab, scene, sceneIsDecoration }, first)
+    }, PATIENCE_MS)
+    let screen: Screen
+    try {
+      const route = parseRoute(location.hash)
+      if (!route) throw new NotFoundError(location.hash)
+      // The table gives each route a function that takes that route.
+      screen = await ((await screens[route.name]()) as ShowScreen)(context, route)
+    } catch (error) {
+      screen = failure(error)
+    }
+    clearTimeout(waiting)
+    if (mine !== turn) screen.destroy?.()
+    else draw(screen, first)
+  }
+
+  const store = await openStore({
+    onClosed: () => notice('The app was updated in another tab. Reload to go on.', reload()),
+    onBlocked: () => notice('Close the other tabs that show this app, so it can finish its update.'),
+  })
+  const content = new Content()
+  let log: Promise<EventLog> | undefined
+  /** The engine is downloaded with the first event, and not before. */
+  const openLog = async () => {
+    try {
+      const { loadEngine } = await import('./engine.ts')
+      return new EventLog(store, await loadEngine(content))
+    } catch (error) {
+      // What the learner did matters more than what the engine makes of it. The next event tries again.
+      console.error('The engine did not load, so this is saved without it.', error)
+      log = undefined
+      return new EventLog(store)
+    }
+  }
+  if (!store.persistent)
+    notice(
+      'This browser is not letting us save. You can still learn, but progress ends when you close the page.',
+    )
+
+  /** The learner of this tab, also after a reload. */
+  let learnerId = readTabLearner()
+  const rememberLearner = (id: string | undefined) => {
+    learnerId = id
+    try {
+      if (id) sessionStorage.setItem(TAB_LEARNER, id)
+    } catch {
+      // Without storage, a reload opens the learner who was used last.
+    }
+  }
+
+  context = {
+    store,
+    record: (...events) => {
+      const { learner } = context
+      if (learner)
+        (log ??= openLog())
+          .then((open) => open.record(learner.profile.id, ...events))
+          .catch((error: unknown) => {
+            console.error(error)
+            toast('Your last step could not be saved.')
+          })
+    },
+    content,
+    learner: undefined,
+    go(route, { replace = false } = {}) {
+      const href = hrefTo(route)
+      if (href === (location.hash || '#home')) return void open()
+      if (replace) location.replace(href)
+      else location.hash = href
+    },
+    async useLearner(id) {
+      await store.setActiveProfile(id)
+      rememberLearner(id)
+      await context.reloadLearner()
+    },
+    async reloadLearner() {
+      // Another tab may have switched to someone else. This tab keeps its own learner, so that one child's
+      // answers never count for another.
+      const profile = learnerId
+        ? (await store.listProfiles()).find(({ id }) => id === learnerId)
+        : undefined
+      context.learner = profile && { profile, preferences: await store.preferences(profile.id) }
+      const { theme, contrast, reducedMotion, look } = context.learner?.preferences ?? {}
+      applyLook({
+        band: look ?? profile?.ageBand ?? '6-8',
+        theme: theme ?? 'auto',
+        contrast: contrast ?? 'auto',
+        motion: reducedMotion ? 'less' : 'auto',
+      })
+    },
+  }
+  if (!learnerId) rememberLearner((await store.activeProfile())?.id)
+  await context.reloadLearner()
+  // Leaving the page is leaving the screen, so a lesson can record where the learner stopped.
+  addEventListener('pagehide', leave)
+  addEventListener('pageshow', ({ persisted }) => persisted && void open())
+  addEventListener('hashchange', () => void open())
+  await open()
+}
+
+/** The screen for something that went wrong. The address stays, so reloading tries the same thing again. */
+export function failure(error: unknown): Screen {
+  if (error instanceof NotFoundError)
+    return {
+      title: 'There is nothing at this address',
+      content: [
+        el('p', {}, 'The link may be old, or part of it may be missing. Your saved progress is safe.'),
+        el('a', { class: 'button plain', href: hrefTo({ name: 'home' }) }, 'Go to the start'),
+      ],
+    }
+  console.error(error)
+  return {
+    title: 'This page did not open',
+    content: [
+      el(
+        'p',
+        {},
+        navigator.onLine
+          ? 'Something went wrong on our side. Your saved progress is safe.'
+          : 'You are offline, and this page is not on your device yet. Your saved progress is safe.',
+      ),
+      button('Try again', { kind: 'main', onPress: () => location.reload() }),
+      // Loads the page again, because the start itself may be what failed.
+      button('Go to the start', {
+        onPress() {
+          location.hash = hrefTo({ name: 'home' })
+          location.reload()
+        },
+      }),
+    ],
+  }
+}
+
+export type { Route }
