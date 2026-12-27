@@ -13,15 +13,17 @@ Decision record for #64, 2026-12-27. The app is in US English today. This page s
 
 Ranked:
 
-1. **Chosen: our own small message files, one typed module for each language and area.** A message is a string or a function, such as `finished: (count: number) => ...`. English is the source, and the type check fails when another language lacks a message or takes other values. `Intl.PluralRules`, `Intl.NumberFormat` and `Intl.DateTimeFormat` are in every browser we support, so this needs no library. Only the chosen language is downloaded.
+1. **Chosen: our own small message files, one typed module for each language and area.** A message is a string or a function, such as `finished: (count: number) => ...`. English is the source, and the type check fails when another language lacks a message. It does not notice a translation that leaves out a value, so a test calls every message and looks for its values in the result. `Intl.PluralRules`, `Intl.NumberFormat` and `Intl.DateTimeFormat` are in every browser we support, so this needs no library. Each language is loaded on demand.
 2. FormatJS or i18next. Translators know their file formats and tools exist for them. It costs a parser in the first load, which has a budget of 100 KB, and text can then no longer be checked by types. Take this if translators without a code editor join.
 3. `Intl.MessageFormat`, built into the browser. It would be the best of both, but [the proposal](https://github.com/tc39/proposal-intl-messageformat) is at stage 1. Look again once it reaches stage 3.
 
 Rules for the move:
 
 - One sentence is one message. Never build a sentence from parts, because word order differs.
-- The engine returns what it found as data, and `src/app/` turns it into words. Reasons for a plan or path are words today and are saved with the plan, so an old plan would stay in the old language. Save the kind of reason and its ids in their place.
+- The engine returns what it found as data, and `src/app/` turns it into words. The reason of a plan item is saved as words today, so an old plan would stay in the old language. Save the kind of reason and its ids in its place. That changes the saved plan, so it needs a step in `migrations` and a way to read older progress files.
 - `<html lang>`, the voice, dates and numbers follow the chosen language. Layout uses `inline-start` and `inline-end`, so right-to-left text works.
+- Typed answers follow the language too. `parseNumber` in `src/app/assessment/score.ts` reads "1,250" as 1250 and refuses "0,75", so a learner who writes a decimal comma would be marked wrong.
+- The offline edition saves every script and every file of a saved course (`scripts/offline.ts`). It has to learn to save the chosen language only. The portable edition carries all of them.
 - Languages are listed by their own name, and the choice is saved with the learner's preferences. Nothing is sent anywhere.
 
 ## Content in other languages
@@ -29,6 +31,8 @@ Rules for the move:
 Ranked:
 
 1. **Chosen: a file with only the words, beside the original.** `content/courses/fractions/es/lessons/one-part.json` holds the text by the id of the step, item or option it belongs to, so a new step in English moves nothing. Ids, answers, difficulty and scenes stay in one place, so a fix to an answer reaches every language, and progress carries over when the learner switches. The content check can list what is missing or older than the original.
+
+   This needs ids or another fixed key for hints, `mistakes`, the lines of worked examples and the entries of a museum timeline, which have none today. Skills, subjects, pathways, banks and wings need word files too, and the index needs its titles in each language. The content check refuses such files until it knows them.
 2. A full copy of the course for each language. It is simple, but answers and scenes drift apart, and progress would not carry over.
 3. Every text field holds all languages. Each learner would download them all, and every course file would change.
 
@@ -53,8 +57,8 @@ Ranked:
 
 What this needs when the first country is added:
 
-- `grade` on a skill stays the US school year and only sets the order and difficulty. Show learners the name of the school year in their own country, from a small table by country.
-- `baseline` is the set of fundamentals we promise. Another country can have its own set, as a list of skill ids beside its code list.
+- `grade` on a skill stays the US school year. The engine uses it for the difficulty, for where a learner starts and for which fundamentals are due. Show learners the name of the school year in their own country, from a small table by country.
+- `baseline` is the set of fundamentals we promise. Another country can have its own set, as a list of skill ids beside its code list. The planner and the graph checks read `baseline` from the skill today, so the Adaptive team has to change that first.
 - The reuse terms of each framework go in the [standards map](content/standards.md) first. Many allow codes only.
 - A possible shared yardstick is UNESCO's Global Proficiency Framework for reading and mathematics, grades 1 to 9. We could not read its reuse terms yet, so nothing uses it.
 
