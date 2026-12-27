@@ -1,4 +1,3 @@
-import './style.css'
 import { pickEnvironment } from './engine/environment'
 import { supportsWebGL2 } from './env/support'
 
@@ -6,6 +5,11 @@ const status = document.querySelector<HTMLElement>('#status')!
 const canvas = document.querySelector<HTMLCanvasElement>('#stage')!
 
 async function start() {
+  if (location.hash === '#kit') {
+    canvas.hidden = true
+    const { showGallery } = await import('./ui/gallery')
+    return showGallery(document.querySelector<HTMLElement>('#app')!)
+  }
   if (!supportsWebGL2()) {
     canvas.hidden = true
     status.textContent = '3D is not available on this device, so the app is showing text only.'

@@ -31,6 +31,9 @@ export default defineConfig({
   // Relative URLs so the build runs from any path: GitHub Pages, a sub-folder or a USB drive.
   base: './',
   plugins: [addContentPolicy],
+  // Without this the development server finds the packages of test pages only when one opens, and then reloads
+  // every open page. That breaks whichever browser test is running.
+  optimizeDeps: { entries: ['*.html', 'browser/fixtures/*.html', 'docs/design/reference/*.html'] },
   test: { include: ['tests/**/*.test.ts'] },
   build: {
     chunkSizeWarningLimit: 800,
