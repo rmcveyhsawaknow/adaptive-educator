@@ -48,6 +48,7 @@ export class SceneHost {
   constructor(options: SceneHostOptions) {
     this.#options = options
     this.#switch.classList.add('scene-switch')
+    this.#switch.hidden = true // it has no name until the room is known
     this.#switch.addEventListener('click', () => void this.#toggle())
     const layout = sceneLayout(
       [this.#canvas, this.#overlay, this.#status, this.#switch],
