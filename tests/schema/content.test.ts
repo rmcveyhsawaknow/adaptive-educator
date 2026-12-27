@@ -241,6 +241,31 @@ describe('rules across files', () => {
       '"saw" is not listed in materials',
     ],
     [
+      'a state of an unknown material',
+      {
+        [labFile]: (l) => {
+          l.stages[0].steps[0].action = 'inspect'
+          l.stages[0].steps[0].given = [
+            { target: 'saw', check: { type: 'equals', property: 'on', value: true }, feedback: 'F' },
+          ]
+        },
+      },
+      'stages[0].steps[0].given[0].target',
+    ],
+    [
+      'a state for a step that puts something in place',
+      {
+        [labFile]: (l) => {
+          const [step] = l.stages[0].steps
+          step.action = 'pick-up'
+          step.given = [
+            { target: step.target, check: { type: 'equals', property: 'on', value: true }, feedback: 'F' },
+          ]
+        },
+      },
+      'Only use, mark, measure and inspect steps can have it',
+    ],
+    [
       'a lab step that is a walk to a station',
       { [labFile]: (l) => (l.stages[0].steps[0].action = 'travel') },
       'stages[0].steps[0].action',

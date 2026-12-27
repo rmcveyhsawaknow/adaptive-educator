@@ -590,6 +590,40 @@ describe('real work, which is not always straight', () => {
     expect(early.session.alarm).toBeUndefined()
   })
 
+  it('asks for the state that a step needs, and says what is missing', () => {
+    const { session, world } = run('circuit-bench', CIRCUIT, [
+      step('look', 'inspect', 'circuit-board', {
+        feedback: 'Look again.',
+        given: [
+          {
+            target: 'power-supply',
+            check: { type: 'equals', property: 'on', value: true },
+            feedback: 'The power is off, so this shows nothing.',
+          },
+        ],
+      }),
+    ])
+    world.perform('inspect:circuit-board')
+    expect(session.feedback).toEqual({ kind: 'miss', text: 'The power is off, so this shows nothing.' })
+    world.perform('switch.on:power-supply')
+    expect(session.result).toBeUndefined()
+    world.perform('inspect:circuit-board')
+    expect(session.result).toBeDefined()
+  })
+
+  it('keeps the feedback of a setting to itself when the learner jumps ahead', () => {
+    const { session, world } = run('circuit-bench', CIRCUIT, [
+      step('volts', 'set', 'power-supply', {
+        check: { type: 'equals', property: 'voltage', value: 9 },
+        feedback: 'It has to be 9 volts.',
+      }),
+      step('look', 'inspect', 'bulb'),
+      step('on', 'switch-on', 'power-supply'),
+    ])
+    expect(world.perform('switch.on:power-supply').message).toBe('That comes later. First: Do volts.')
+    expect(session.feedback?.kind).toBe('order')
+  })
+
   it('follows no room once the learner has left', () => {
     const { session } = run('circuit-bench', CIRCUIT, [step('look', 'inspect', 'bulb')])
     session.leave()

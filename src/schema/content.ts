@@ -172,26 +172,35 @@ const materialSchema = z.strictObject({
     ),
 })
 
+const equalsCheck = z
+  .strictObject({
+    type: z.literal('equals'),
+    property: id,
+    value: z.union([z.string(), z.number(), z.boolean()]),
+  })
+  .describe('A property of the target must have this value')
+const rangeCheck = z
+  .strictObject({
+    type: z.literal('range'),
+    property: id,
+    min: z.number(),
+    max: z.number(),
+    unit: label.optional(),
+  })
+  .refine((check) => check.min <= check.max, { path: ['max'], error: 'max is below min' })
+  .describe('A property of the target must be inside this range')
+
 const stepCheckSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('done') }).describe('Doing the action is enough'),
-  z
-    .strictObject({
-      type: z.literal('equals'),
-      property: id,
-      value: z.union([z.string(), z.number(), z.boolean()]),
-    })
-    .describe('A property of the target must have this value'),
-  z
-    .strictObject({
-      type: z.literal('range'),
-      property: id,
-      min: z.number(),
-      max: z.number(),
-      unit: label.optional(),
-    })
-    .refine((check) => check.min <= check.max, { path: ['max'], error: 'max is below min' })
-    .describe('A property of the target must be inside this range'),
+  equalsCheck,
+  rangeCheck,
 ])
+
+const givenSchema = z.strictObject({
+  target: id.describe('Material id'),
+  check: z.discriminatedUnion('type', [equalsCheck, rangeCheck]),
+  feedback: markdown.describe('Shown when it is not so. Say what is missing and why it matters'),
+})
 
 const procedureStepSchema = z.strictObject({
   id,
@@ -201,6 +210,13 @@ const procedureStepSchema = z.strictObject({
   with: id.optional().describe('Material id of the tool used'),
   to: id.optional().describe('Material id it is placed on or connected to'),
   check: stepCheckSchema,
+  given: z
+    .array(givenSchema)
+    .min(1)
+    .optional()
+    .describe(
+      'What must be true of other things for the step to count, such as a breaker that is on. For use, mark, measure and inspect',
+    ),
   hint: markdown.optional(),
   feedback: markdown.optional().describe('Shown when the check fails. Explain, do not only say wrong'),
 })

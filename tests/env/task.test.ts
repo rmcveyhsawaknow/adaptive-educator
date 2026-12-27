@@ -174,6 +174,90 @@ describe('a practical task', () => {
     expect(session.warning).toBeUndefined()
   })
 
+  it('gives one measurement for one step, until the work in between was tried', () => {
+    const materials = kit('power-supply', 'circuit-board', 'bulb', 'voltmeter')
+    const world = science({ bay: 'circuit-bench', materials })
+    const zero = (id: string) =>
+      step(id, 'measure', 'circuit-board', { with: 'voltmeter', ...range('voltage', 0) })
+    const { session } = task(world, materials, [
+      zero('dead'),
+      step('bulb', 'connect', 'bulb', { to: 'circuit-board' }),
+      zero('dead-again'),
+      zero('and-again'),
+    ])
+    world.perform('pick-up:voltmeter')
+    for (let i = 0; i < 3; i++) world.perform('measure:circuit-board')
+    expect(session.passed).toEqual(['dead'])
+    world.perform('put-back:voltmeter')
+    put(world, 'bulb', 'circuit-board')
+    world.perform('pick-up:voltmeter')
+    world.perform('measure:circuit-board')
+    expect(session.passed).toEqual(['dead', 'bulb', 'dead-again'])
+    world.perform('measure:circuit-board')
+    expect(session.passed).toEqual(['dead', 'bulb', 'dead-again', 'and-again'])
+  })
+
+  it('does not take going back and forth between two measurements for work', () => {
+    const materials = kit('practice-board', 'test-point', 'multimeter', 'electrical-cable')
+    const world = workshop({ bay: 'electrical-bench', materials })
+    const volts = (id: string, target: string, value: number) =>
+      step(id, 'measure', target, { with: 'multimeter', ...range('voltage', value) })
+    const { session } = task(world, materials, [
+      volts('meter', 'test-point', 120),
+      volts('dead', 'practice-board', 0),
+      volts('meter-again', 'test-point', 120),
+      step('cable', 'connect', 'electrical-cable', { to: 'practice-board' }),
+      volts('still-dead', 'practice-board', 0),
+      volts('meter-last', 'test-point', 120),
+    ])
+    world.perform('pick-up:multimeter')
+    for (let i = 0; i < 4; i++) {
+      world.perform('measure:test-point')
+      world.perform('measure:practice-board')
+    }
+    expect(session.passed).toEqual(['meter', 'dead', 'meter-again'])
+    world.perform('put-back:multimeter')
+    put(world, 'electrical-cable', 'practice-board')
+    world.perform('pick-up:multimeter')
+    world.perform('measure:practice-board')
+    world.perform('measure:test-point')
+    expect(session.passed).toHaveLength(6)
+  })
+
+  it('takes picking up a lock for removing it only after it was put on', () => {
+    const materials = kit('breaker', 'breaker-lock')
+    const world = workshop({ bay: 'electrical-bench', materials })
+    const { session } = task(world, materials, [
+      step('lock', 'place', 'breaker-lock', { to: 'breaker' }),
+      step('unlock', 'pick-up', 'breaker-lock'),
+    ])
+    put(world, 'breaker-lock', 'breaker')
+    expect(session.passed).toEqual(['lock'])
+    world.perform('pick-up:breaker-lock')
+    expect(session.passed).toEqual(['lock', 'unlock'])
+  })
+
+  it('counts a step only while what it needs is true', () => {
+    const materials = kit('power-supply', 'circuit-board', 'bulb', 'voltmeter')
+    const world = science({ bay: 'circuit-bench', materials })
+    const { session } = task(world, materials, [
+      step('look', 'inspect', 'circuit-board', {
+        given: [
+          {
+            target: 'power-supply',
+            check: { type: 'equals', property: 'on', value: true },
+            feedback: 'Leave the power on.',
+          },
+        ],
+      }),
+    ])
+    world.perform('inspect:circuit-board')
+    expect(session.passed).toEqual([])
+    world.perform('switch.on:power-supply')
+    world.perform('inspect:circuit-board')
+    expect(session.passed).toEqual(['look'])
+  })
+
   it('takes a step back when its work is undone or moved', () => {
     const materials = kit('counter', 'tray')
     materials.push({ id: 'tray-b', name: 'tray b', equipment: 'tray' })

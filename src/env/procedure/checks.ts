@@ -4,12 +4,20 @@ import type { Deed, Outcome, World } from '../interaction/world'
 export type Procedure = Pick<Lab, 'goal' | 'materials' | 'stages' | 'hazards'>
 export type Stage = Procedure['stages'][number]
 export type Step = Stage['steps'][number]
+export type Given = NonNullable<Step['given']>[number]
 export type Hazard = Procedure['hazards'][number]
 
 /** Deeds that leave something the way it should stay. */
 const LASTING: ReadonlySet<LabAction> = new Set(['wear', 'switch-on', 'switch-off', 'place', 'connect'])
 
 export const isSetting = ({ action, check }: Step) => action === 'set' && check.type !== 'done'
+
+const meets = (check: Given['check'], value: number | boolean | string | undefined): boolean =>
+  check.type === 'range'
+    ? typeof value === 'number' && value >= check.min - 1e-9 && value <= check.max + 1e-9
+    : typeof value === 'number' && typeof check.value === 'number'
+      ? Math.abs(value - check.value) < 1e-6
+      : value === check.value
 
 /** Compares what happens in a room with the steps and hazards of a procedure. It remembers nothing. */
 export class StepChecks {
@@ -141,16 +149,21 @@ export class StepChecks {
   /** `readings` are what an instrument just showed. `unit` is the piece that was worked on. */
   passes(step: Step, readings: Outcome['readings'] = [], unit?: string): boolean {
     const { check } = step
+    if (this.missing(step, unit)) return false
     if (check.type === 'done') return true
     const reading = readings.findLast(({ property }) => property === check.property)
     if (step.action === 'measure' && !reading) return false
     const values = reading ? [reading.value] : this.#valuesFor(step, unit)
-    return values.some((value) =>
-      check.type === 'range'
-        ? typeof value === 'number' && value >= check.min - 1e-9 && value <= check.max + 1e-9
-        : typeof value === 'number' && typeof check.value === 'number'
-          ? Math.abs(value - check.value) < 1e-6
-          : value === check.value,
+    return values.some((value) => meets(check, value))
+  }
+
+  /** The first thing that has to be true for the step to count, and is not. `unit` is the piece that was worked on. */
+  missing({ given = [] }: Step, unit?: string): Given | undefined {
+    const pieces = (target: string) =>
+      unit !== undefined && this.material(unit) === target ? [unit] : this.units(target)
+    return given.find(
+      ({ target, check }) =>
+        !pieces(target).some((id) => meets(check, this.#world.value(id, check.property))),
     )
   }
 

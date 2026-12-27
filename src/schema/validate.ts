@@ -590,6 +590,23 @@ function checkProcedure(
       material(entry.target, ['stages', s, 'steps', i, 'target'])
       material(entry.with, ['stages', s, 'steps', i, 'with'])
       material(entry.to, ['stages', s, 'steps', i, 'to'])
+      entry.given?.forEach(({ target }, g) =>
+        material(target, ['stages', s, 'steps', i, 'given', g, 'target']),
+      )
+      entry.given?.forEach(({ check }, g) => {
+        if (check.property === 'placed')
+          report(
+            file,
+            [...path, 'stages', s, 'steps', i, 'given', g, 'check', 'property'],
+            '"placed" needs a step of its own, because it is about two things',
+          )
+      })
+      if (entry.given && !['use', 'mark', 'measure', 'inspect'].includes(entry.action))
+        report(
+          file,
+          [...path, 'stages', s, 'steps', i, 'given'],
+          'Only use, mark, measure and inspect steps can have it. Ask for the state in a step of its own',
+        )
     }),
   )
   // A learner who follows the instructions must never trigger a hazard.

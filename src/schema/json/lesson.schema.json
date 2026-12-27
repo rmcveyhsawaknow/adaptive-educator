@@ -203,7 +203,7 @@
             "sources": { "$ref": "#/definitions/__schema10" },
             "type": { "$ref": "#/definitions/__schema16" },
             "item": { "$ref": "#/definitions/__schema17" },
-            "others": { "$ref": "#/definitions/__schema77" }
+            "others": { "$ref": "#/definitions/__schema81" }
           },
           "required": ["id", "type", "item"],
           "additionalProperties": false,
@@ -573,8 +573,8 @@
         "goal": { "$ref": "#/definitions/__schema3" },
         "materials": { "$ref": "#/definitions/__schema55" },
         "stages": { "$ref": "#/definitions/__schema59" },
-        "hazards": { "$ref": "#/definitions/__schema70" },
-        "type": { "$ref": "#/definitions/__schema76" }
+        "hazards": { "$ref": "#/definitions/__schema74" },
+        "type": { "$ref": "#/definitions/__schema80" }
       },
       "required": [
         "id",
@@ -658,31 +658,13 @@
               "additionalProperties": false,
               "description": "Doing the action is enough"
             },
-            {
-              "type": "object",
-              "properties": {
-                "type": { "$ref": "#/definitions/__schema64" },
-                "property": { "$ref": "#/definitions/__schema1" },
-                "value": { "$ref": "#/definitions/__schema65" }
-              },
-              "required": ["type", "property", "value"],
-              "additionalProperties": false,
-              "description": "A property of the target must have this value"
-            },
-            {
-              "type": "object",
-              "properties": {
-                "type": { "$ref": "#/definitions/__schema66" },
-                "property": { "$ref": "#/definitions/__schema1" },
-                "min": { "$ref": "#/definitions/__schema67" },
-                "max": { "$ref": "#/definitions/__schema68" },
-                "unit": { "$ref": "#/definitions/__schema69" }
-              },
-              "required": ["type", "property", "min", "max"],
-              "additionalProperties": false,
-              "description": "A property of the target must be inside this range"
-            }
+            { "$ref": "#/definitions/__schema64" },
+            { "$ref": "#/definitions/__schema67" }
           ]
+        },
+        "given": {
+          "description": "What must be true of other things for the step to count, such as a breaker that is on. For use, mark, measure and inspect",
+          "allOf": [{ "$ref": "#/definitions/__schema72" }]
         },
         "hint": { "allOf": [{ "$ref": "#/definitions/__schema3" }] },
         "feedback": {
@@ -711,14 +693,54 @@
       ]
     },
     "__schema63": { "type": "string", "const": "done" },
-    "__schema64": { "type": "string", "const": "equals" },
-    "__schema65": { "type": ["string", "number", "boolean"] },
-    "__schema66": { "type": "string", "const": "range" },
-    "__schema67": { "type": "number" },
-    "__schema68": { "type": "number" },
-    "__schema69": { "allOf": [{ "$ref": "#/definitions/__schema2" }] },
-    "__schema70": { "type": "array", "items": { "$ref": "#/definitions/__schema71" } },
-    "__schema71": {
+    "__schema64": {
+      "type": "object",
+      "properties": {
+        "type": { "$ref": "#/definitions/__schema65" },
+        "property": { "$ref": "#/definitions/__schema1" },
+        "value": { "$ref": "#/definitions/__schema66" }
+      },
+      "required": ["type", "property", "value"],
+      "additionalProperties": false,
+      "description": "A property of the target must have this value"
+    },
+    "__schema65": { "type": "string", "const": "equals" },
+    "__schema66": { "type": ["string", "number", "boolean"] },
+    "__schema67": {
+      "type": "object",
+      "properties": {
+        "type": { "$ref": "#/definitions/__schema68" },
+        "property": { "$ref": "#/definitions/__schema1" },
+        "min": { "$ref": "#/definitions/__schema69" },
+        "max": { "$ref": "#/definitions/__schema70" },
+        "unit": { "$ref": "#/definitions/__schema71" }
+      },
+      "required": ["type", "property", "min", "max"],
+      "additionalProperties": false,
+      "description": "A property of the target must be inside this range"
+    },
+    "__schema68": { "type": "string", "const": "range" },
+    "__schema69": { "type": "number" },
+    "__schema70": { "type": "number" },
+    "__schema71": { "allOf": [{ "$ref": "#/definitions/__schema2" }] },
+    "__schema72": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema73" } },
+    "__schema73": {
+      "type": "object",
+      "properties": {
+        "target": { "description": "Material id", "allOf": [{ "$ref": "#/definitions/__schema1" }] },
+        "check": {
+          "oneOf": [{ "$ref": "#/definitions/__schema64" }, { "$ref": "#/definitions/__schema67" }]
+        },
+        "feedback": {
+          "description": "Shown when it is not so. Say what is missing and why it matters",
+          "allOf": [{ "$ref": "#/definitions/__schema3" }]
+        }
+      },
+      "required": ["target", "check", "feedback"],
+      "additionalProperties": false
+    },
+    "__schema74": { "type": "array", "items": { "$ref": "#/definitions/__schema75" } },
+    "__schema75": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
@@ -734,7 +756,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema72" },
+                "type": { "$ref": "#/definitions/__schema76" },
                 "step": { "$ref": "#/definitions/__schema1" },
                 "before": { "$ref": "#/definitions/__schema1" }
               },
@@ -745,7 +767,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema73" },
+                "type": { "$ref": "#/definitions/__schema77" },
                 "action": { "$ref": "#/definitions/__schema62" },
                 "target": { "$ref": "#/definitions/__schema1" }
               },
@@ -756,10 +778,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema74" },
+                "type": { "$ref": "#/definitions/__schema78" },
                 "target": { "$ref": "#/definitions/__schema1" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "max": { "$ref": "#/definitions/__schema75" }
+                "max": { "$ref": "#/definitions/__schema79" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -771,21 +793,21 @@
       "required": ["id", "name", "severity", "teaching", "rule"],
       "additionalProperties": false
     },
-    "__schema72": { "type": "string", "const": "require-before" },
-    "__schema73": { "type": "string", "const": "forbid" },
-    "__schema74": { "type": "string", "const": "limit" },
-    "__schema75": { "type": "number" },
-    "__schema76": { "type": "string", "const": "task" },
-    "__schema77": {
+    "__schema76": { "type": "string", "const": "require-before" },
+    "__schema77": { "type": "string", "const": "forbid" },
+    "__schema78": { "type": "string", "const": "limit" },
+    "__schema79": { "type": "number" },
+    "__schema80": { "type": "string", "const": "task" },
+    "__schema81": {
       "description": "Items the app may use in place of `item`: on the same skills but easier or harder, or on a prerequisite. See docs/adaptive/lessons.md",
-      "allOf": [{ "$ref": "#/definitions/__schema78" }]
+      "allOf": [{ "$ref": "#/definitions/__schema82" }]
     },
-    "__schema78": {
+    "__schema82": {
       "minItems": 1,
       "maxItems": 20,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema79" }
+      "items": { "$ref": "#/definitions/__schema83" }
     },
-    "__schema79": { "allOf": [{ "$ref": "#/definitions/__schema17" }] }
+    "__schema83": { "allOf": [{ "$ref": "#/definitions/__schema17" }] }
   }
 }

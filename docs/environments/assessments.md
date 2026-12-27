@@ -20,6 +20,7 @@ A `task` item has a `goal`, `materials`, `stages` and `hazards`, as in a [lab](l
 - A setting or switch that is right from the start counts, unless another step changes it.
 - Give two pieces that go to the same place one step with a `placed` check. Two equal steps with the check `done` are both right after the first piece.
 - No order is refused. The order of the stages and steps does not count either. Where the order matters for safety, add a `require-before` hazard. A hazard is explained at once, so do not use one that tells whether a choice was right, such as the wiring of a circuit.
+- When a task asks for the same measurement twice, the second one only counts after the learner has done something else that the task asks for. Measuring twice in a row passes one step. Where a test only means something in a certain state, such as with the breaker on, ask for that with [`given`](labs.md#what-must-be-true-first).
 - A danger is stopped and explained, as in a lab. The step it belongs to earns nothing, also when the learner does the task again. A safety rule of the room does the same, and the page says so. Taking a part out of a live circuit costs the step that connects the part. An unsafe deed that belongs to no step is explained and costs nothing. Reaching for a tool without the right gear costs nothing.
 - The score is the share of steps that are right.
 
