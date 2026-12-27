@@ -10,7 +10,7 @@ Every feature must follow the rules below. Cite them by number in issues and pul
 | --- | --- | --- |
 | **P1** | **No accounts.** No sign-in, email address, password or age check that asks for a birth date. | Review |
 | **P2** | **Learner data stays on the device.** Answers, scores, timing, strengths, interests, plans and preferences are stored only in the browser. The learner can export them to a file, import them and delete them. | Security policy, review |
-| **P3** | **No personal data fields.** A profile holds a nickname, an avatar chosen from a set, an age band and learning preferences. It has no field for a real name, birth date, contact details, school, location or photo. The nickname prompt says not to use a real name. | Schema tests (#11) |
+| **P3** | **No personal data fields.** The app keeps a nickname, an avatar chosen from a set, an age band, goals, interests and learning preferences. It keeps the school grade given at setup only as the level where the work starts. There is no field for a real name, birth date, contact details, school, location or photo. The nickname prompt says not to use a real name. | Schema tests (#11) |
 | **P4** | **Free text is never sent anywhere.** Written answers, notes and reflections are stored under P2 and are never added to a link or a feedback form. | Security policy, review |
 | **P5** | **The app contacts only the site it was loaded from.** No third-party scripts, fonts, media, analytics, counters, error reporting or AI services. | Security policy, `npm run check:hosts` |
 | **P6** | **No contact between users.** No chat, comments, shared rooms, leaderboards or public profiles. Classmates are simulated and are described as simulated. | `npm run check:hosts` rejects peer connections, review |

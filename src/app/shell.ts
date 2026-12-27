@@ -65,6 +65,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
   const nav = el('div', { class: 'app-nav' })
   /** The choice of someone without a profile, which lasts until the page closes. */
   let guestFlatView = false
+  /** Everything that is still being saved. */
+  let saving: Promise<unknown> = Promise.resolve()
   /** Keeps what a learner chose in or beside the scene. */
   const saveChoice = (id: string, choice: (now: Preferences) => Partial<Preferences>) => {
     // At once, because another screen can open before the choice is saved.
@@ -84,7 +86,6 @@ export async function startApp(root: HTMLElement): Promise<void> {
         toast('This choice could not be saved, so it lasts until you leave.')
       })
   }
-  let saving = Promise.resolve()
   const scene = new SceneHost({
     choice: () => ({
       space: context.learner?.preferences.space ?? 'private',
@@ -205,8 +206,6 @@ export async function startApp(root: HTMLElement): Promise<void> {
       'This browser is not letting us save. You can still learn, but progress ends when you close the page. ',
       el('a', { href: hrefTo({ name: 'settings', id: 'data' }) }, 'Save a progress file before you do.'),
     )
-
-  let saving: Promise<unknown> = Promise.resolve()
 
   /** The learner of this tab, also after a reload. */
   let learnerId = readTabLearner()
