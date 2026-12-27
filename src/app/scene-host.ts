@@ -63,6 +63,7 @@ export class SceneHost {
     try {
       const { view, guide } = await (this.#engine ??= this.#start())
       if (turn !== this.#turn) return
+      view.resume()
       const { flatView } = this.#options.choice()
       if (flatView !== this.#flat) {
         this.#flat = flatView
@@ -97,6 +98,8 @@ export class SceneHost {
     delete this.element.dataset.scene
     this.#box.hidden = true
     this.#aside.hidden = true
+    // Nothing is drawn while no one can see it, which saves the battery.
+    this.#engine?.then(({ view }) => this.#box.hidden && view.pause()).catch(() => {})
   }
 
   async #start() {

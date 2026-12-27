@@ -230,6 +230,31 @@ test('the app explains when saved progress cannot be opened', async ({ page }) =
   await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
 })
 
+test('a hidden room is not drawn', async ({ page }) => {
+  await page.addInitScript(() => {
+    const draw = WebGL2RenderingContext.prototype.drawElements
+    const counter = { draws: 0 }
+    Object.assign(window, { counter })
+    WebGL2RenderingContext.prototype.drawElements = function (...args) {
+      counter.draws++
+      return draw.apply(this, args)
+    }
+  })
+  const draws = () =>
+    page.evaluate(() => (window as unknown as { counter: { draws: number } }).counter.draws)
+  await page.goto(`${DEV_URL}/${COURSE}&lab=fraction-strips`)
+  await expect(page.locator('.scene-layout')).toHaveAttribute('data-scene', 'ready')
+  expect(await draws()).toBeGreaterThan(0)
+  await page.goto(`${DEV_URL}/#plan`)
+  await expect(heading(page)).toHaveText('Today')
+  await page.waitForTimeout(100)
+  const before = await draws()
+  await page.waitForTimeout(300)
+  expect(await draws()).toBe(before)
+  await page.goBack()
+  await expect.poll(draws).toBeGreaterThan(before)
+})
+
 test('the scene stays while the learner moves between two places that share a room', async ({ page }) => {
   await page.goto(`${DEV_URL}/${COURSE}&lesson=one-part`)
   const layout = page.locator('.scene-layout')
