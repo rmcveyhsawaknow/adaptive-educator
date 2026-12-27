@@ -37,26 +37,30 @@
       "required": ["kind"],
       "additionalProperties": false
     },
+    "interests": {
+      "description": "Only when it differs from the subject",
+      "allOf": [{ "$ref": "#/definitions/__schema4" }]
+    },
     "skills": {
       "minItems": 1,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema4" },
+      "items": { "$ref": "#/definitions/__schema12" },
       "description": "Skills the course teaches"
     },
     "prerequisites": {
       "description": "Skills the learner should already have",
-      "allOf": [{ "$ref": "#/definitions/__schema5" }]
+      "allOf": [{ "$ref": "#/definitions/__schema13" }]
     },
-    "standards": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema6" } },
-    "modalities": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema7" } },
+    "standards": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema14" } },
+    "modalities": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema15" } },
     "minutes": {
       "type": "integer",
       "minimum": 1,
       "maximum": 9007199254740991,
       "description": "Total of all lessons, labs and assessments"
     },
-    "sources": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema8" } },
-    "units": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema14" } }
+    "sources": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema16" } },
+    "units": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema22" } }
   },
   "required": [
     "id",
@@ -80,12 +84,32 @@
     "__schema2": { "type": "string", "maxLength": 160, "pattern": "^[^\\r\\n]*$" },
     "__schema3": { "type": "string", "maxLength": 6000 },
     "__schema4": {
+      "type": "object",
+      "properties": {
+        "realistic": { "$ref": "#/definitions/__schema5" },
+        "investigative": { "$ref": "#/definitions/__schema7" },
+        "artistic": { "$ref": "#/definitions/__schema8" },
+        "social": { "$ref": "#/definitions/__schema9" },
+        "enterprising": { "$ref": "#/definitions/__schema10" },
+        "conventional": { "$ref": "#/definitions/__schema11" }
+      },
+      "additionalProperties": false,
+      "description": "How much the work appeals to each interest type. See docs/adaptive/interests.md"
+    },
+    "__schema5": { "allOf": [{ "$ref": "#/definitions/__schema6" }] },
+    "__schema6": { "type": "number", "minimum": 0, "maximum": 1 },
+    "__schema7": { "allOf": [{ "$ref": "#/definitions/__schema6" }] },
+    "__schema8": { "allOf": [{ "$ref": "#/definitions/__schema6" }] },
+    "__schema9": { "allOf": [{ "$ref": "#/definitions/__schema6" }] },
+    "__schema10": { "allOf": [{ "$ref": "#/definitions/__schema6" }] },
+    "__schema11": { "allOf": [{ "$ref": "#/definitions/__schema6" }] },
+    "__schema12": {
       "type": "string",
       "maxLength": 120,
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$"
     },
-    "__schema5": { "type": "array", "items": { "$ref": "#/definitions/__schema4" } },
-    "__schema6": {
+    "__schema13": { "type": "array", "items": { "$ref": "#/definitions/__schema12" } },
+    "__schema14": {
       "type": "object",
       "properties": {
         "framework": {
@@ -105,38 +129,38 @@
       "required": ["framework", "code"],
       "additionalProperties": false
     },
-    "__schema7": { "type": "string", "enum": ["read", "watch", "listen", "interact", "hands-on"] },
-    "__schema8": {
+    "__schema15": { "type": "string", "enum": ["read", "watch", "listen", "interact", "hands-on"] },
+    "__schema16": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
         "title": { "$ref": "#/definitions/__schema2" },
         "publisher": { "$ref": "#/definitions/__schema2" },
-        "url": { "$ref": "#/definitions/__schema9" },
-        "accessed": { "$ref": "#/definitions/__schema10" },
-        "use": { "$ref": "#/definitions/__schema11" },
-        "license": { "$ref": "#/definitions/__schema12" }
+        "url": { "$ref": "#/definitions/__schema17" },
+        "accessed": { "$ref": "#/definitions/__schema18" },
+        "use": { "$ref": "#/definitions/__schema19" },
+        "license": { "$ref": "#/definitions/__schema20" }
       },
       "required": ["id", "title", "publisher", "url", "accessed", "use"],
       "additionalProperties": false
     },
-    "__schema9": { "type": "string", "format": "uri" },
-    "__schema10": {
+    "__schema17": { "type": "string", "format": "uri" },
+    "__schema18": {
       "type": "string",
       "format": "date",
       "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
     },
-    "__schema11": {
+    "__schema19": {
       "type": "string",
       "enum": ["reference", "adapted"],
       "description": "\"reference\" for facts checked against it, \"adapted\" when its text or media is reused"
     },
-    "__schema12": {
+    "__schema20": {
       "description": "Required when use is \"adapted\". Only these licenses are accepted",
-      "allOf": [{ "$ref": "#/definitions/__schema13" }]
+      "allOf": [{ "$ref": "#/definitions/__schema21" }]
     },
-    "__schema13": { "type": "string", "enum": ["public-domain", "cc0", "cc-by"] },
-    "__schema14": {
+    "__schema21": { "type": "string", "enum": ["public-domain", "cc0", "cc-by"] },
+    "__schema22": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
@@ -145,14 +169,14 @@
         "activities": {
           "minItems": 1,
           "type": "array",
-          "items": { "$ref": "#/definitions/__schema15" },
+          "items": { "$ref": "#/definitions/__schema23" },
           "description": "In the order the learner does them"
         }
       },
       "required": ["id", "title", "summary", "activities"],
       "additionalProperties": false
     },
-    "__schema15": {
+    "__schema23": {
       "type": "object",
       "properties": {
         "type": { "type": "string", "enum": ["lesson", "lab", "assessment"] },

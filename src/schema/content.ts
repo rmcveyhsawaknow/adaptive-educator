@@ -5,6 +5,7 @@
 import { z } from 'zod'
 import type { CourseKind } from '../engine/environment.ts'
 import { inlineMath } from './text.ts'
+import { INTERESTS, type Interest } from '../engine/interests.ts'
 import { DIMENSIONS, type Dimension } from '../engine/skill-graph.ts'
 
 // --- Shared values ---
@@ -422,7 +423,22 @@ const editorSchema = {
   $schema: z.string().optional().describe('Path to the JSON Schema, for editor help'),
 }
 
-export const subjectSchema = z.strictObject({ ...editorSchema, id, title: label, summary: markdown })
+const interestsSchema = z
+  .strictObject(
+    Object.fromEntries(INTERESTS.map((name) => [name, share.optional()])) as Record<
+      Interest,
+      z.ZodOptional<typeof share>
+    >,
+  )
+  .describe('How much the work appeals to each interest type. See docs/adaptive/interests.md')
+
+export const subjectSchema = z.strictObject({
+  ...editorSchema,
+  id,
+  title: label,
+  summary: markdown,
+  interests: interestsSchema.optional(),
+})
 
 const activitySchema = z.strictObject({ type: z.enum(['lesson', 'lab', 'assessment']), id })
 
@@ -452,6 +468,7 @@ export const courseSchema = z.strictObject({
   environment: placeSchema.extend({
     kind: courseKind.describe('Chooses the environment. Book work follows the learner preference'),
   }),
+  interests: interestsSchema.optional().describe('Only when it differs from the subject'),
   skills: skills.describe('Skills the course teaches'),
   prerequisites: z.array(skillId).optional().describe('Skills the learner should already have'),
   standards: standards.min(1),

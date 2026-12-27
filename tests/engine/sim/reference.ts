@@ -1,6 +1,15 @@
 import type { LearningEvent } from '../../../src/engine/events'
 import { MASTERY, Mastery, type MasteryState } from '../../../src/engine/mastery'
 import {
+  answerInventory,
+  INTERESTS,
+  interestsAt,
+  interestsKnown,
+  observeInterest,
+  type InterestProfile,
+} from '../../../src/engine/interests'
+import { INVENTORIES } from '../../../src/engine/inventory'
+import {
   createPlacementChooser,
   observePlacement,
   PLACEMENT_DELIVERY,
@@ -8,6 +17,7 @@ import {
 } from '../../../src/engine/placement'
 import type {
   EngineState,
+  InterestRecord,
   MasteryRecord,
   PlacementRecord,
   PlacementResult,
@@ -35,8 +45,6 @@ import {
 export const PARAMS = {
   targetSuccess: 0.78,
   stretchSuccess: 0.72,
-  interestStep: 0.25,
-  minChoices: 10,
 }
 export type Params = typeof PARAMS
 
@@ -68,8 +76,7 @@ export class ReferenceEngine {
   private graph: SkillGraph
   private ids: string[]
   private placed: PlacementRecord = { running: {}, results: {} }
-  readonly interest = [0, 0, 0, 0, 0, 0]
-  private evidenceOfInterest = { inventory: false, choices: 0 }
+  private interests: InterestRecord | undefined
   private credit: Record<Track, number> = { baseline: 0, stretch: 0, exploration: 0 }
   private bySubject: Skill[][]
 
@@ -208,23 +215,27 @@ export class ReferenceEngine {
 
   // Interests
 
-  takeInventory(rate: (type: number) => number, perType: number) {
-    this.evidenceOfInterest.inventory = true
-    for (let t = 0; t < 6; t++) {
-      let sum = 0
-      for (let i = 0; i < perType; i++) sum += rate(t) - 3
-      this.interest[t] = (sum / perType) * 0.85
-    }
+  takeInventory(rate: (type: number) => number) {
+    const ratings = Object.fromEntries(
+      INVENTORY.statements.map(({ id, type }) => [id, rate(INTERESTS.indexOf(type))]),
+    )
+    this.interests = answerInventory(this.interests, INVENTORY, ratings, timeOf(0))
   }
 
-  observeChoice(offered: number[], chosen: number) {
-    this.evidenceOfInterest.choices++
-    const pull = offered.map((s) => Math.exp(dot(SUBJECTS[s].interest, this.interest)))
-    const total = pull.reduce((a, b) => a + b, 0)
-    for (let t = 0; t < 6; t++) {
-      const expected = offered.reduce((sum, s, i) => sum + (pull[i] / total) * SUBJECTS[s].interest[t], 0)
-      this.interest[t] += this.params.interestStep * (SUBJECTS[chosen].interest[t] - expected)
+  observeChoice(offered: number[], chosen: number, day: number) {
+    const event: LearningEvent = {
+      verb: 'chose',
+      among: 'subject',
+      object: `${chosen}`,
+      offered: offered.map(String),
+      time: timeOf(day),
     }
+    this.interests = observeInterest(this.interests, event, {}, (_, id) => PROFILES[Number(id)])
+  }
+
+  /** One value per type, R I A S E C. */
+  get interest(): number[] {
+    return Object.values(interestsAt(this.interests, this.interests?.updated ?? 0))
   }
 
   // Planning
@@ -325,13 +336,17 @@ export class ReferenceEngine {
     const strengths = this.strengths()
     const confident = strengths.filter((s) => s.sd < 0.6 * STRENGTHS.dimensionSd).length
     if (confident < 4) return []
-    const { inventory, choices } = this.evidenceOfInterest
-    if (!inventory && choices < this.params.minChoices) return []
+    if (!interestsKnown(this.interests)) return []
     const scores = Array<number>(DIMENSIONS.length).fill(0)
     for (const s of strengths) scores[s.dimension] = s.score
     return rankPathways(scores, this.interest)
   }
 }
+
+const INVENTORY = INVENTORIES['6-8']
+const PROFILES = SUBJECTS.map(
+  ({ interest }) => Object.fromEntries(INTERESTS.map((type, i) => [type, interest[i]])) as InterestProfile,
+)
 
 /** Noon on a day of the simulation, in milliseconds. */
 const timeOf = (day: number) => (day + 0.5) * 86_400_000
