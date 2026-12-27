@@ -5,12 +5,16 @@ import { interactive, type InteractiveEnvironment } from '../../src/env/interact
 import { ROOMS } from '../../src/env/registry'
 import type { GradeBand } from '../../src/schema/content'
 
+import { media, WING } from './wing'
+
 const query = new URLSearchParams(location.search)
-const { world: loadWorld, scene: loadScene } = ROOMS[query.get('room') as EnvironmentId]!
+const { world: loadWorld, scene: loadScene, words } = ROOMS[query.get('room') as EnvironmentId]!
 const [{ createWorld }, { create }] = await Promise.all([loadWorld(), loadScene()])
 const request = {
   bay: query.get('bay') ?? undefined,
   variant: query.get('variant') ?? undefined,
+  wing: query.has('wing') ? WING : undefined,
+  media,
   gradeBand: (query.get('band') ?? undefined) as GradeBand | undefined,
 }
 const world = createWorld(request)
@@ -26,6 +30,9 @@ await stage.goTo(
     panel: element('panel'),
   }),
 )
+
+const { mountWords } = (await words?.()) ?? {}
+mountWords?.(element('panel'), world, request)
 
 const room = { stage, world, environment }
 declare global {

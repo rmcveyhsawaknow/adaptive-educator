@@ -1,0 +1,93 @@
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  min-height: var(--target);
+}
+.greeting > .icon-button {
+  margin-inline-start: auto;
+}
+.plan-list {
+  display: grid;
+  gap: var(--gap-small);
+  padding: 0;
+  list-style: none;
+}
+.plan-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gap-small) var(--gap);
+}
+.plan-item > .icon {
+  margin-block-start: 0.1em;
+}
+.plan-item > div {
+  display: grid;
+  justify-items: start;
+  gap: 0.15em;
+}
+.plan-item a {
+  color: inherit;
+  font-weight: 700;
+}
+/* The whole card opens the activity. Its other buttons stay on top. */
+.plan-item a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+.plan-item button {
+  position: relative;
+  z-index: 1;
+}
+.plan-item .tag {
+  margin-block-end: 0.2em;
+}
+.plan-item.done {
+  border-style: dashed;
+}
+.plan-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-small);
+}
+.first-item {
+  justify-items: center;
+  text-align: center;
+}
+.first-item > .icon {
+  width: 5em;
+  height: 5em;
+}
+.strength-list {
+  display: grid;
+  gap: var(--gap-small);
+}
+a.button.quiet {
+  text-decoration: underline;
+}
+a.card {
+  color: inherit;
+  text-decoration: none;
+}
+a.card:hover {
+  border-color: var(--edge);
+  background: var(--sunken);
+}
+.done-things {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-small);
+  padding: 0;
+  list-style: none;
+}
+.done-things > li {
+  justify-items: center;
+  text-align: center;
+}
+.done-things .icon {
+  width: 2em;
+  height: 2em;
+}

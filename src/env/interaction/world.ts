@@ -113,6 +113,7 @@ export class World {
   #values = new Map<string, number | boolean | string>()
   #hidden = new Set<string>()
   #focus: string | null = null
+  #pointed = 0
   #guards = new Set<Guard>()
   #listeners = new Set<(outcome: Outcome | null) => void>()
 
@@ -164,6 +165,11 @@ export class World {
   /** The thing or station that is highlighted. */
   get focus(): string | null {
     return this.#focus
+  }
+
+  /** Goes up when a lesson or a tour points at something, so that the 3D view turns toward it. */
+  get pointed(): number {
+    return this.#pointed
   }
 
   placeOf(id: string): Place {
@@ -326,11 +332,39 @@ export class World {
     return this.#attempt({ action: 'set', target: id, property, value: this.#clamp(control, value) })
   }
 
+  /**
+   * Sets a switch or a choice the way the learner left it last time, before anyone uses the room. It is not a deed,
+   * so rules and labs do not see it. A value that is not on offer any more is ignored.
+   */
+  preset(id: string, property: string, value: string | boolean): void {
+    const control = this.#thingById.get(id)?.controls?.find((candidate) => candidate.property === property)
+    const offered =
+      control?.type === 'switch'
+        ? typeof value === 'boolean'
+        : control?.type === 'choice' && control.options.some((option) => option.value === value)
+    if (offered) this.#values.set(`${id}.${property}`, value)
+  }
+
   /** Highlights a thing or station, or nothing. It never changes what is possible. */
   setFocus(subject: string | null): void {
     if (subject === this.#focus) return
     this.#focus = subject
     this.#notify(null)
+  }
+
+  /** Takes the learner to a thing or a station and highlights the thing. Returns false when it is not to be seen. */
+  pointAt(subject: string): boolean {
+    const isStation = this.stations.some(({ id }) => id === subject)
+    if (!isStation && (!this.#thingById.has(subject) || this.#hidden.has(subject))) return false
+    const station = isStation ? subject : this.stationOf(subject)
+    if (station !== null && station !== this.#station && !this.perform(`travel:${station}`).done)
+      return false
+    if (!isStation) {
+      this.#pointed++
+      this.#focus = subject
+      this.#notify(null)
+    }
+    return true
   }
 
   /** Shows or hides a thing, for example when a lab step uses it up. A held or worn thing goes home first. */

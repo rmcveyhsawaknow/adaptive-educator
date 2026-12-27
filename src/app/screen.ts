@@ -16,6 +16,8 @@ export interface AppContext {
   store: LearnerStore
   /** Records what the learner does. Does nothing until there is a learner. */
   record: (...events: Parameters<EventLog['record']>[1][]) => void
+  /** Resolves once everything recorded so far is saved, or has failed. Read the engine's records after it. */
+  saved(): Promise<unknown>
   content: Content
   /** Undefined until setup is done. Every screen must still open from a pasted link. */
   learner: Learner | undefined
@@ -43,6 +45,8 @@ export interface Screen {
   scene?: Setting
   /** The scene is only a picture here, so the keyboard skips it. */
   sceneIsDecoration?: boolean
+  /** The step or question on screen, by its id in content/. A problem report names it, so say nothing about the learner. */
+  step?(): string | undefined
   /** Replaces moving the focus to the heading after a change of screen. */
   focus?(): void
   /** Called once the screen is on the page, after the last one has closed. Start clocks and sound here. */

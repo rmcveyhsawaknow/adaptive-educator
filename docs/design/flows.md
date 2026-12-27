@@ -141,6 +141,8 @@ Route: `plan`. The home of a returning learner. It shows a small number of items
 
 - Labels from grade 6 up: Core is the baseline, Stretch is harder work in a strength, Try is something new. Grades 3-5 see the reason without the label, and K-2 hears it from the listen button.
 - Finishing the plan is a real end. There are no streaks, points or lost progress.
+- Adults say how long they have. From grade 6 up, any item can be swapped, and the rest of the week is one tap away.
+- Until a subject has a placement assessment, Today offers to make a plan from the grade.
 - When the plan changes by itself, it says so and offers to put it back. A baseline item that is put back returns later.
 
 ![Plan wireframes by age band](wireframes/06-plan.png)
@@ -203,6 +205,8 @@ Route: `strengths`. Ranks strengths and shows how sure the app is. The evidence 
 - A wide band means unsure. A rank and its confidence are always shown together.
 - K-2 sees things they have done. Grades 3-5 see three areas they are growing in. Ranks and estimates for K-5 are in the grown-ups page.
 - Behavior, such as persistence or pace, is described and never ranked.
+- From grade 6 up, strengths come in three groups: strong, not sure yet, and room to grow. Only the first is numbered. A subject shows how many of its basics are secure, up to the learner's grade.
+- `#strengths=<strength>` shows where one comes from. `#strengths=grown-ups` is the page for grown-ups, linked from the K-2 and grades 3-5 screens.
 
 ![Strengths wireframes by age band](wireframes/11-strengths.png)
 
@@ -251,7 +255,7 @@ Checked against the rules in [privacy.md](../privacy.md).
 | P6 No contact between users | No messages, other users or leaderboards. The classroom says its classmates are computer characters |
 | P7 No device sensors | No screen asks for one. Answers are never spoken |
 | P8 Links out are deliberate | Only the real next steps on a pathway link out, and only when pressed |
-| P9 Feedback warns first | Feedback sits in Settings under Privacy and feedback. Its warning screen belongs to the feedback issue |
+| P9 Feedback warns first | Report a problem is in the header of every screen, so the report can name the place. It opens a warning first (`src/app/feedback.ts`) |
 | P10 No persuasion tricks | No streaks, points or countdowns. Finishing the plan offers Stop here first |
 | P11 Strengths are the learner's own | Each shows its evidence. My data has Reset my strengths. On a shared device the learner list warns that anyone can open a profile |
 | P12 The privacy page stays true | The issue that builds each screen updates `privacy.html`. Setup (#18) added what it saves and how reading aloud works |
@@ -323,6 +327,18 @@ This changes the first version of this page, which said the grade would not be k
 1. **Hide the listen button. For kindergarten to grade 2, say that a grown-up can read along.** No text leaves the device, and nothing on the screen fails when pressed.
 2. Use a voice that runs on a server. It sounds better, but it sends text away and breaks P5.
 3. Record every sentence. It works everywhere, but it adds a large download, and each change of wording needs a new recording. Lessons can still bring recordings.
+
+### 11. How strengths are listed
+
+1. **Three groups by how clear the evidence is, and only real strengths get a number.** A learner never reads "sixth of eight" about something the app hardly knows.
+2. All eight in one ranked list. It is complete, but the bottom half reads like a verdict.
+3. Only the strengths. It is kind, but it hides what the plan is working on.
+
+### 12. How progress against the baseline is shown
+
+1. **Skills that are secure, out of all that are needed up to the grade.** It is a count the learner can check, and full means done.
+2. An estimated score with a line for the baseline, as the wireframe shows. It needs an explanation, and the line moves with the grade.
+3. A grade level for each subject. It is familiar, but it sounds more certain than it is and invites comparison.
 
 ## Notes for other teams
 

@@ -2,6 +2,7 @@
 // the address, and catches what goes wrong.
 import { applyLook, button, el, icon, iconButton, loading, mainNav, note, toast, type NavItem } from '../ui'
 import { Content, NotFoundError, OldVersionError } from './content.ts'
+import { describePlace, openFeedback } from './feedback.ts'
 import { isPortable, startOffline } from './offline.ts'
 import { hrefTo, parseRoute, type Route } from './router.ts'
 import { SceneHost } from './scene-host.ts'
@@ -46,11 +47,15 @@ function readTabLearner(): string | undefined {
 export async function startApp(root: HTMLElement): Promise<void> {
   const heading = el('h1', { tabindex: -1 })
   const back = iconButton('back', 'Back')
+  let shown: Screen | undefined
   const header = el(
     'header',
     { class: 'app-header' },
     back,
     el('a', { class: 'app-name', href: '#home' }, NAME),
+    iconButton('help', 'Report a problem', () =>
+      openFeedback(describePlace(parseRoute(location.hash), shown?.step?.())),
+    ),
     el(
       'a',
       { class: 'icon-button', href: '#settings', 'aria-label': 'Settings', title: 'Settings' },
@@ -61,27 +66,40 @@ export async function startApp(root: HTMLElement): Promise<void> {
   const nav = el('div', { class: 'app-nav' })
   /** The choice of someone without a profile, which lasts until the page closes. */
   let guestFlatView = false
+  /** Keeps what a learner chose in or beside the scene. */
+  const saveChoice = (id: string, choice: (now: Preferences) => Partial<Preferences>) => {
+    // At once, because another screen can open before the choice is saved.
+    const { learner } = context
+    if (learner?.profile.id === id) {
+      const { preferences } = learner
+      context.learner = { ...learner, preferences: { ...preferences, ...choice(preferences) } }
+    }
+    // One after the other, and from what is stored now, so quick changes or a second tab lose nothing.
+    saving = saving
+      .then(async () => {
+        await store.setPreferences(id, choice(await store.preferences(id)))
+        await context.reloadLearner()
+      })
+      .catch((error: unknown) => {
+        console.error(error)
+        toast('This choice could not be saved, so it lasts until you leave.')
+      })
+  }
+  let saving = Promise.resolve()
   const scene = new SceneHost({
     choice: () => ({
       space: context.learner?.preferences.space ?? 'private',
       flatView: context.learner?.preferences.flatView ?? guestFlatView,
+      learner: context.learner?.profile.id,
+      room: context.learner?.preferences.room,
     }),
     onFlat(flatView) {
       const { learner } = context
-      if (!learner) {
-        guestFlatView = flatView
-        return
-      }
-      // At once, because another screen can open before the choice is saved.
-      context.learner = { ...learner, preferences: { ...learner.preferences, flatView } }
-      store
-        .setPreferences(learner.profile.id, { flatView })
-        .then(context.reloadLearner)
-        .catch((error: unknown) => {
-          console.error(error)
-          toast('This choice could not be saved, so it lasts until you leave.')
-        })
+      if (!learner) guestFlatView = flatView
+      else saveChoice(learner.profile.id, () => ({ flatView }))
     },
+    onRoom: (change, learner) =>
+      learner && saveChoice(learner, ({ room }) => ({ room: { ...room, ...change } })),
   })
   const main = el('main', { class: 'app-main' }, scene.element)
   root.className = 'app'
@@ -108,7 +126,6 @@ export async function startApp(root: HTMLElement): Promise<void> {
   checkConnection()
 
   let context: AppContext
-  let shown: Screen | undefined
   /** Counts the changes of screen, so a slow one can tell that it was replaced. */
   let turn = 0
 
@@ -205,6 +222,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
       el('a', { href: hrefTo({ name: 'settings', id: 'data' }) }, 'Save a progress file before you do.'),
     )
 
+  let saving: Promise<unknown> = Promise.resolve()
+
   /** The learner of this tab, also after a reload. */
   let learnerId = readTabLearner()
   const rememberLearner = (id: string | undefined) => {
@@ -220,14 +239,16 @@ export async function startApp(root: HTMLElement): Promise<void> {
     store,
     record: (...events) => {
       const { learner } = context
-      if (learner)
-        (log ??= openLog())
-          .then((open) => open.record(learner.profile.id, ...events))
-          .catch((error: unknown) => {
-            console.error(error)
-            toast('Your last step could not be saved.')
-          })
+      if (!learner) return
+      const save = (log ??= openLog())
+        .then((open) => open.record(learner.profile.id, ...events))
+        .catch((error: unknown) => {
+          console.error(error)
+          toast('Your last step could not be saved.')
+        })
+      saving = Promise.all([saving, save])
     },
+    saved: () => saving,
     content,
     learner: undefined,
     go(route, { replace = false } = {}) {

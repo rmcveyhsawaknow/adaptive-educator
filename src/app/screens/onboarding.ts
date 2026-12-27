@@ -203,7 +203,7 @@ export const onboarding: ShowScreen = async (context, route) => {
       problem,
       el(
         'div',
-        { class: 'setup-actions' },
+        { class: 'next-step' },
         button(position === steps.length - 1 ? 'Go' : 'Next', { kind: 'main', onPress: () => void next() }),
       ),
     ],
