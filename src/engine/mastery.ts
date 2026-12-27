@@ -43,12 +43,22 @@ type ScoredEvent = Extract<LearningEvent, { verb: 'answered' | 'performed' }>
 /** The calendar day on this device, as a count of days. */
 const dayOf = (time: number) => Math.floor((time - new Date(time).getTimezoneOffset() * 60_000) / DAY)
 
+/** The parts of an answer that decide whether and how it counts. */
+export interface ScoredTry {
+  skills: readonly string[]
+  score: number
+  hints: number
+  attempt: number
+  readAloud: boolean
+  notLearned?: boolean
+}
+
 /**
  * The score the engine counts, or undefined when the try is not evidence. Help halves it. After a miss,
  * only a right second try counts.
  */
-export function countedScore(event: ScoredEvent): number | undefined {
-  const notLearned = event.verb === 'answered' && event.notLearned
+export function countedScore(event: ScoredTry): number | undefined {
+  const { notLearned } = event
   if (event.attempt > 2) return undefined
   if (event.attempt === 2)
     return !notLearned && event.score >= MASTERY.success ? MASTERY.helpedScore : undefined
@@ -130,7 +140,7 @@ export class Mastery {
   }
 
   /** The skills an answer is evidence for: those in the graph, unless the text may have been in the way. */
-  countedSkills(event: ScoredEvent): string[] {
+  countedSkills(event: ScoredTry): string[] {
     return event.skills.filter((id) => this.#graph.has(id) && !this.#blockedByReading(id, event))
   }
 
@@ -146,16 +156,15 @@ export class Mastery {
 
   /**
    * Starts skills from a placement result. Skills with answers of their own keep their history, and take the
-   * new estimate.
+   * new estimate. `uncertainty` is that of a single skill, wider than that of the subject.
    */
   seed(skills: readonly string[], ability: number, uncertainty: number, time: number): void {
-    const wide = Math.hypot(uncertainty, MASTERY.skillSpread)
     for (const skill of skills)
       Object.assign(this.#edit(skill), {
         ability,
-        uncertainty: wide,
+        uncertainty,
         startAbility: ability,
-        startUncertainty: wide,
+        startUncertainty: uncertainty,
         updated: time,
       })
   }
@@ -233,7 +242,7 @@ export class Mastery {
   }
 
   /** True when a wrong answer could be about reading instead of the skill itself. */
-  #blockedByReading(id: string, event: ScoredEvent): boolean {
+  #blockedByReading(id: string, event: ScoredTry): boolean {
     if (event.readAloud) return false
     const skill = this.#graph.get(id)
     if ((skill.aptitudes.verbal ?? 0) >= MASTERY.readingProtected) return false

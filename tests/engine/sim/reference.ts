@@ -1,6 +1,17 @@
-import { logistic } from '../../../src/engine/evidence'
+import type { LearningEvent } from '../../../src/engine/events'
 import { MASTERY, Mastery, type MasteryState } from '../../../src/engine/mastery'
-import type { MasteryRecord } from '../../../src/engine/records'
+import {
+  createPlacementChooser,
+  observePlacement,
+  PLACEMENT_DELIVERY,
+  type PlacementItem,
+} from '../../../src/engine/placement'
+import type {
+  EngineState,
+  MasteryRecord,
+  PlacementRecord,
+  PlacementResult,
+} from '../../../src/engine/records'
 import type { SkillGraph } from '../../../src/engine/skill-graph'
 import { rankStrengths, STRENGTHS } from '../../../src/engine/strengths'
 import {
@@ -22,10 +33,6 @@ import {
  */
 
 export const PARAMS = {
-  placementPriorSd: 1.5,
-  placementItems: 15,
-  placementMinItems: 8,
-  placementStopSd: 0.6,
   targetSuccess: 0.78,
   stretchSuccess: 0.72,
   interestStep: 0.25,
@@ -60,9 +67,7 @@ export class ReferenceEngine {
   readonly mastery: Mastery
   private graph: SkillGraph
   private ids: string[]
-  readonly placement: ({ mean: number; sd: number; items: number } | undefined)[] = SUBJECTS.map(
-    () => undefined,
-  )
+  private placed: PlacementRecord = { running: {}, results: {} }
   readonly interest = [0, 0, 0, 0, 0, 0]
   private evidenceOfInterest = { inventory: false, choices: 0 }
   private credit: Record<Track, number> = { baseline: 0, stretch: 0, exploration: 0 }
@@ -90,47 +95,43 @@ export class ReferenceEngine {
 
   // Placement
 
-  /** Runs one adaptive test. `ask` presents an item for a skill at a level and returns it with the score. */
-  place(
-    subject: number,
-    ask: (skill: Skill, level: (guess: number) => number) => { item: VisibleItem; score: number },
-  ) {
-    const { placementPriorSd, placementItems, placementMinItems, placementStopSd } = this.params
-    const start = GRADE_LEVEL[this.grade]
-    const grid = Array.from({ length: 121 }, (_, i) => start - 6 + i * 0.1)
-    let weights = grid.map((x) => Math.exp(-((x - start) ** 2) / (2 * placementPriorSd ** 2)))
-    let mean = start
-    let sd = placementPriorSd
-    let items = 0
-    const used = new Set<number>()
-    while (items < placementItems && (items < placementMinItems || sd > placementStopSd)) {
-      const open = this.bySubject[subject].filter((s) => !used.has(s.id))
-      const skill = open.reduce((a, b) => (Math.abs(b.level - mean) < Math.abs(a.level - mean) ? b : a))
-      used.add(skill.id)
-      const { item, score } = ask(
-        skill,
-        (guess) => mean - mostInformative(this.options.plainRasch ? 0 : guess),
-      )
-      const c = this.guess(item)
-      weights = weights.map((w, i) => {
-        const p = c + (1 - c) * logistic(grid[i] - item.level)
-        return w * p ** score * (1 - p) ** (1 - score)
-      })
-      const total = weights.reduce((a, b) => a + b, 0)
-      weights = weights.map((w) => w / total)
-      const before = mean
-      mean = weights.reduce((sum, w, i) => sum + w * grid[i], 0)
-      sd = Math.sqrt(weights.reduce((sum, w, i) => sum + w * (grid[i] - mean) ** 2, 0))
-      this.mastery.notePlacement(this.event(item, score, 0), before)
-      items++
+  /** Runs one placement on the real module, by the rules of the assessment runtime. */
+  place(subject: number, bank: readonly VisibleItem[], ask: (item: VisibleItem) => number) {
+    const activity = `placement-${subject}`
+    const state: EngineState = { mastery: [], records: { start: { grade: this.grade } } }
+    type BankItem = PlacementItem & { source: VisibleItem }
+    const choose = createPlacementChooser<BankItem>({
+      graph: this.graph,
+      state,
+      activity,
+      guessOf: ({ source }) => this.guess(source),
+      now: () => timeOf(0),
+    })
+    const observe = (event: LearningEvent) => {
+      this.placed = observePlacement(this.graph, this.mastery, state, this.placed, event)
     }
-    this.placement[subject] = { mean, sd, items }
-    this.mastery.seed(
-      this.bySubject[subject].map((s) => this.ids[s.id]),
-      mean,
-      sd,
-      timeOf(0),
-    )
+    const place = { type: 'placement', activity, time: timeOf(0) } as const
+    let left = bank.map((source): BankItem => ({
+      source,
+      skills: [this.ids[source.skill]],
+      difficulty: source.level,
+    }))
+    const answered: Parameters<typeof choose>[1][number][] = []
+    observe({ verb: 'started', ...place })
+    const { minItems, maxItems, standardError: target } = PLACEMENT_DELIVERY
+    while (answered.length < maxItems) {
+      const { item, standardError } = choose(left, answered, 0)
+      if (!item || (answered.length >= minItems && standardError <= target)) break
+      left = left.filter((other) => other !== item)
+      const event = this.event(item.source, ask(item.source), 0)
+      answered.push({ item, score: event.score, answer: event })
+      observe({ ...event, ...place })
+    }
+    observe({ verb: 'completed', ...place, seconds: 0 })
+  }
+
+  placement(subject: number): PlacementResult | undefined {
+    return this.placed.results[`s${subject}`]
   }
 
   // Mastery
@@ -333,9 +334,6 @@ export class ReferenceEngine {
 
 /** Noon on a day of the simulation, in milliseconds. */
 const timeOf = (day: number) => (day + 0.5) * 86_400_000
-
-/** How far below the ability an item should sit to tell the most, given its guessing chance. */
-const mostInformative = (guess: number) => Math.log((1 + Math.sqrt(1 + 8 * guess)) / 2)
 
 const dot = (a: number[], b: number[]) => a.reduce((sum, v, i) => sum + v * b[i], 0)
 

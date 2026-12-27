@@ -61,18 +61,22 @@ The **reading estimate** is today's mean over the skills with a verbal weight of
 
 | | |
 | --- | --- |
-| Inputs | Grade or age band, item bank with difficulties, answers |
-| Cold start | Mean `L(grade)`, standard deviation 1.5. With no grade, ask for an age band |
-| Next item | The unused item with the most information at the current estimate. That is a difficulty equal to the estimate for typed answers, and 0.31 below it with four options. Items are rotated between the domains of a subject |
+| Inputs | Grade, item bank with difficulties, answers |
+| Cold start | Mean `L(grade)`, standard deviation 1.5. With no grade, mean -0.6 and standard deviation 2.5, which covers the whole scale |
+| Next item | Only items that give at least half the information of the best one take part. Among them: the domain asked about least, then the skill asked about least, then the most information. The best item is as hard as the estimate for typed answers, and 0.31 easier with four options |
 | Update | Exact Bayesian update on a grid from 6 below to 6 above the starting level, in steps of 0.1. Each point is multiplied by `P^s × (1 - P)^(1 - s)` |
-| Stop | After 8 items or more once the standard deviation is 0.6 or less, or at 15 items, or at 10 minutes |
-| Outputs | Ability and standard deviation per subject, and a plain-language grade range |
+| Stop | After 8 items or more once the standard deviation is 0.6 or less, or at 15 items, or when 10 minutes have passed. An item that is open at 10 minutes may be finished |
+| Outputs | Ability and standard deviation per subject and per domain, and a plain-language report with a grade range |
 
-Every baseline subject is placed, plus a short hands-on reasoning set for spatial, mechanical and procedural work. The set needs no reading. The reading test comes first, because the reading rule in section 2 depends on it.
+Every baseline subject is placed, plus a short hands-on reasoning set for spatial, mechanical and procedural work. The set needs no reading. The reading test comes first, because the reading rule in section 2 depends on it. An answer that rule leaves out does not count towards the estimate either. One placement measures one subject.
 
-A learner can stop between items and resume. Grades K to 2 are offered a break every 5 items. A retake starts from the current estimate with the standard deviation widened to at least 1.0.
+**Domains.** A domain is the second part of a skill id, such as fractions in math. It is expected to sit within 0.35 of its subject (*assumed*). Its answers are compared with the subject estimate: with `G = Σ pull` and `I = Σ information` from section 2, the domain differs by `v × G`, where `v = 1 / (1 / 0.35² + I)`. Its variance is `sd² + v`. Three or four answers per domain say little, so this difference stays small. Mastery finds the real gaps.
 
-**Seeding mastery.** Every skill in the subject starts with the placement mean, and variance `sd² + 0.5²`. This seed is also kept unchanged for the *already known* rule below. The added 0.5 is how far single skills are expected to sit from the subject level (*assumed*).
+**Stopping and retaking.** A learner can stop between items and carry on, from the same start. Kindergarten to grade 2 are offered a break every 5 items. Estimates change only when a placement is complete. A retake starts from the average estimate over the subject today. Its standard deviation is that of the last placement, grown as in section 4, and kept between 1.0 and 1.5.
+
+**Seeding mastery.** Every skill starts with the mean of its domain, and variance `domain variance + 0.5² - 0.35²`. A skill in a domain without answers gets the subject mean and variance `sd² + 0.5²`. This seed is also kept unchanged for the *already known* rule below. The 0.5 is how far single skills are expected to sit from the subject level (*assumed*).
+
+**The report** names up to three skills the learner has with at least 80 percent chance, hardest first, then the grades whose level is within one standard deviation, then up to three skills that come next. It says the result is a first guess when the standard deviation is above 0.6.
 
 ## 4. Mastery (#22)
 
@@ -267,41 +271,48 @@ The chosen model, 400 simulated learners over 12 weeks, against the simpler opti
 
 These change two starting choices from the issue. Plain Rasch gains a fixed guessing chance, and the weighted strength score becomes a joint estimate. The reading rule helps but does not remove the loss, so reading hands-on items aloud by default is a requirement.
 
+Placement was built later, in #21, and measured on 300 learners with a fixed bank of 156 items per subject:
+
+| Question | Chosen | Alternatives |
+| --- | --- | --- |
+| How good must an item be to be used for balance? | Half the information of the best: error 0.66, 96% reach the confidence target | No balance between domains: 0.66 and 97%. A fifth of the best: 0.66 and 91% |
+| Estimate domains apart from the subject? | Yes. Error per domain 0.70, the same as using the subject level. With large gaps between domains (0.8 logits), 0.90 | Subject level only: 0.70, and 0.93 with large gaps. The gain is small, so nothing should be claimed about a domain from placement alone |
+
 ### Thresholds enforced by #28
 
 | Measure | Threshold | Measured |
 | --- | --- | --- |
-| Placement error (root mean square) | at most 0.75 logits | 0.65 |
-| Placement bias | within 0.2 | -0.08 |
-| Placements within one logit | at least 80% | 88% |
-| Placements that reach the 0.6 confidence target within 15 items | at least 55% | 68% |
-| Mean success rate after week 2 | 70 to 85% | 79% |
-| Learner-weeks inside that band | at least 80% | 90% |
+| Placement error (root mean square) | at most 0.75 logits | 0.66 |
+| Placement bias | within 0.2 | -0.06 |
+| Placements within one logit | at least 80% | 87% |
+| Placements that reach the 0.6 confidence target within 15 items | at least 85% | 96% |
+| Mean success rate after week 2 | 70 to 85% | 78% |
+| Learner-weeks inside that band | at least 80% | 91% |
 | Proficient claims that are true | at least 90% | 99% |
 | Already known claims that are true | at least 95% | 99% |
-| Baseline share for any learner while under 80% secure | at least 50% | 58% |
+| Baseline share for any learner while under 80% secure | at least 50% | 60% |
 | Baseline share once 80% is secure, average | at least 35% | 48% |
 | Baseline coverage gained in 12 weeks, 10th percentile | at least 10 points | 16 |
 | Baseline truly known after 36 weeks, average | at least 80% | 89% |
 | The same as estimated by the engine | at least 80% | 88% |
-| Stretch work above grade | at least 40% | 50% |
-| Strength rank correlation with the truth | at least 0.65 | 0.76 |
-| True top strength in the top three (chance: 38%) | at least 80% | 89% |
-| Named strengths that are real (chance: 50%) | at least 85% | 94% |
-| Interest rank correlation with the truth | at least 0.75 | 0.86 |
-| The same from choices alone, with random inventory answers | at least 0.30 | 0.48 |
-| Pathway ranked first from the true profile is in the top three (chance: 33%) | at least 80% | 90% |
-| Hands-on level lost to a severe reading difficulty | within 0.3 logits | 0.20 |
-| Authors misjudge aptitude weights: rank correlation | at least 0.55 | 0.68 |
+| Stretch work above grade | at least 40% | 53% |
+| Strength rank correlation with the truth | at least 0.65 | 0.72 |
+| True top strength in the top three (chance: 38%) | at least 80% | 88% |
+| Named strengths that are real (chance: 50%) | at least 85% | 93% |
+| Interest rank correlation with the truth | at least 0.75 | 0.84 |
+| The same from choices alone, with random inventory answers | at least 0.30 | 0.44 |
+| Pathway ranked first from the true profile is in the top three (chance: 33%) | at least 80% | 88% |
+| Hands-on level lost to a severe reading difficulty | within 0.3 logits | 0.19 |
+| Authors misjudge aptitude weights: rank correlation | at least 0.55 | 0.69 |
 | Authors misjudge aptitude weights: named strengths that are real | at least 80% | 91% |
 | Authors misjudge whole subjects: named strengths that are real | at least 75% | 84% |
-| Authors misjudge whole subjects: proficient claims that are true | at least 85% | 97% |
+| Authors misjudge whole subjects: proficient claims that are true | at least 85% | 98% |
 
 200 learners over 12 weeks, 60 for the 36-week rows, and 80 to 100 for choices alone and the rows below it except pathways. Learning gains in these rows come from the simulation's assumed learning rate. They are not a forecast.
 
 In the 400-learner run, pathway recommendations appeared for 83 percent of learners by week 4 and nearly all by week 12. The pathway row shows that the engine finds the pathway its own matching rule would choose from the true profile. It does not show that the rule suits real people.
 
-Rules the prototype does not cover, which must be tested when built: hint and retry scoring, part marks, rotation between domains, the 10-minute stop, breaks, resuming and retakes, behavior signals, interest fading, the scaffolds, the three-, four-miss and four-in-a-row rules, and the rule that shows every pathway family.
+Rules the simulation does not cover, which unit tests must: the 10-minute stop, breaks, resuming and retakes of placement, hint and retry scoring, part marks, behavior signals, interest fading, the scaffolds, the three-, four-miss and four-in-a-row rules, and the rule that shows every pathway family.
 
 ## 12. Risks and limits
 
