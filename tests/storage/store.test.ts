@@ -6,9 +6,10 @@ import {
   openMemoryDatabase,
   type Migration,
 } from '../../src/app/storage/database'
+import type { LearningEvent } from '../../src/engine/events'
 import { readProgressFile } from '../../src/app/storage/progress-file'
-import { eventSchema, learnerSchema, preferencesSchema, profileSchema } from '../../src/app/storage/schema'
-import { defaultPreferences, LearnerStore, openStore } from '../../src/app/storage/store'
+import { learnerSchema, preferencesSchema, profileSchema } from '../../src/app/storage/schema'
+import { defaultPreferences, EVENTS_KEPT, LearnerStore, openStore } from '../../src/app/storage/store'
 
 const mastery = {
   skill: 'math.fractions.unit-fractions',
@@ -22,9 +23,24 @@ const plan = {
   created: 1000,
   items: [{ id: 'a', kind: 'baseline' as const, course: 'fractions', reason: 'Next in math', done: false }],
 }
-const events = [
-  { time: 1, verb: 'answered', object: 'fractions.one-part.one-of-eight', value: 1 },
-  { time: 2, verb: 'completed', object: 'fractions.one-part' },
+const place = { course: 'fractions', type: 'lesson', activity: 'one-part' } as const
+const events: LearningEvent[] = [
+  {
+    time: 1,
+    verb: 'answered',
+    ...place,
+    object: 'one-of-eight',
+    skills: ['math.fractions.unit-fractions'],
+    score: 1,
+    seconds: 12.5,
+    hints: 0,
+    attempt: 1,
+    difficulty: 2.5,
+    guess: 0.25,
+    readAloud: false,
+    modality: 'read',
+  },
+  { time: 2, verb: 'completed', ...place, seconds: 300 },
 ]
 
 /** A learner with something in every table. */
@@ -116,7 +132,10 @@ describe.each([
     const attempts = [
       () => store.updateProfile(id, { nickname: 'x'.repeat(25) }),
       () => store.addEvents(id, [events[0], { ...events[0], time: 1.5 }]),
-      () => store.addEvents(id, [{ ...events[0], object: 'My name is Bob' }]),
+      () =>
+        store.addEvents(id, [
+          { time: 1, verb: 'chose', among: 'course', object: 'My name is Bob', offered: [] },
+        ]),
       () => store.addEvents(id, [{ ...events[0], email: 'x' } as never]),
       () =>
         store.saveEngine(id, {
@@ -137,7 +156,7 @@ describe.each([
     const before = await contents(store)
     const learner = structuredClone(file.learners[0])
     // Functions cannot be stored, so the last write fails.
-    learner.events.push((() => {}) as never, { ...events[0], value: (() => {}) as never })
+    learner.events.push((() => {}) as never, { ...events[0], time: (() => {}) as never })
     await expect(
       store.importProgress({ ...file, learners: [learner] }, { replace: true }),
     ).rejects.toThrow()
@@ -147,7 +166,9 @@ describe.each([
   it('forgets the estimates and keeps the rest on a reset', async () => {
     const id = await fill(store)
     await store.resetEngine(id)
-    expect(await contents(store)).toMatchObject([{ profile: { id }, mastery: [], records: {}, events }])
+    expect(await contents(store)).toMatchObject([
+      { profile: { id }, mastery: [], records: {}, events, summaries: [] },
+    ])
   })
 
   it('does not share objects with the caller', async () => {
@@ -295,7 +316,9 @@ describe('reading a progress file', () => {
     const file = await store.exportProgress()
     file.learners[0].events = Array.from({ length: 200_000 }, (_, time) => ({ ...events[0], time }))
     const [copy] = await store.importProgress(file)
-    expect(await store.events(copy.id)).toHaveLength(200_000)
+    expect(await store.events(copy.id)).toHaveLength(EVENTS_KEPT)
+    const total = (await store.eventSummaries(copy.id)).reduce((sum, row) => sum + row.count, 0)
+    expect(total).toBe(200_000 - EVENTS_KEPT)
   })
 
   const file = async (edit: (data: any) => void = () => {}) => {
@@ -345,6 +368,6 @@ it('has no personal data fields', () => {
     'mastery',
     'records',
     'events',
+    'summaries',
   ])
-  expect(Object.keys(eventSchema.shape)).toEqual(['time', 'verb', 'object', 'value'])
 })

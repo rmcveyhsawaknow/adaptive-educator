@@ -1,3 +1,5 @@
+import type { LearningEvent } from './events.ts'
+
 // What the engine keeps about a learner between sessions. Saved on the device by src/app/storage.
 // The adaptive engine team owns these shapes. To add one, extend EngineRecords here and engineRecordsSchema in
 // src/app/storage/schema.ts. A change to a released shape also needs an upgrade step in src/app/storage/database.ts.
@@ -36,3 +38,20 @@ export interface PlanRecord {
 export interface EngineRecords {
   plan: PlanRecord
 }
+
+export interface EngineState {
+  mastery: readonly MasteryRecord[]
+  records: Partial<EngineRecords>
+}
+
+export interface EngineChanges {
+  /** These skills are saved and the others are left as they are. */
+  mastery?: readonly MasteryRecord[]
+  records?: Partial<EngineRecords>
+}
+
+/**
+ * Turns new events into changes to the estimates. It must be pure: the store runs it inside the transaction
+ * that saves the events, so no evidence is saved without being counted, also with several tabs open.
+ */
+export type Learn = (state: EngineState, events: readonly LearningEvent[]) => EngineChanges
