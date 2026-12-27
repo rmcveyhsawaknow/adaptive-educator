@@ -23,7 +23,7 @@ How to write lessons, labs and assessments so that many authors sound like one g
    - `npm run content:check` finds mistakes in the format. Fix all of them.
    - `npm run content:lint -- <course-id>` compares the course with this guide: reading level, sources, standards, feedback and more. Its first list must be empty before the course is published, or the checks on the pull request fail. Drafts are never held back. The second list is advice, and you may have a good reason to differ. It estimates reading level from spelling, so read the text aloud too.
    - `npm test` passes once all template text is replaced
-7. See it: run `npm run dev` and open `http://localhost:5173/#course=<course-id>`. Drafts are listed there. The page reloads when you save a file, so keep one lesson or assessment open while you write it: `#course=<course-id>&lesson=<id>` or `&assessment=<id>`. Take the whole course yourself, in 3D and in the flat view. Labs cannot be tried until the lab framework (#40) is merged.
+7. See it: run `npm run dev` and open `http://localhost:5173/#course=<course-id>`. Drafts are listed there. The page reloads when you save a file, so keep one activity open while you write it: `#course=<course-id>&lesson=<id>`, `&lab=<id>` or `&assessment=<id>`. When a file has a mistake, the page shows which file, where and why. Fix it and the page comes back. Take the whole course yourself, in 3D and in the flat view. In a lab, also do a step wrong on purpose and break each safety rule once, to see what the learner is told.
 8. Keep `status` at `draft` until the course has been reviewed (see [Review](#review)).
 
 ## Voice

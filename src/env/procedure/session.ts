@@ -541,8 +541,6 @@ export class ProcedureSession {
       false
     const state = () => {
       switch (action) {
-        case 'travel':
-          return world.station === target
         case 'wear':
           return some((id) => world.placeOf(id).at === 'worn')
         case 'pick-up':
