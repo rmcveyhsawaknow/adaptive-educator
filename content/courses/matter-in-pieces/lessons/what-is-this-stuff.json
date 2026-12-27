@@ -1,0 +1,236 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-is-this-stuff",
+  "title": "What is this stuff?",
+  "summary": "Use tests to find out what something is made of.",
+  "skills": ["science.matter.identify-materials"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three jars, no labels",
+      "body": "Three jars stand on a shelf. Each one holds a white powder. One is salt, one is baking soda and one is cornstarch. The labels fell off. How can you tell which is which?"
+    },
+    {
+      "id": "property",
+      "type": "text",
+      "title": "What you can test",
+      "body": "You look for **properties**. A property is something you can see or test. Color is one. Here are more:\n\n- Is it hard or soft?\n\n- Is it shiny?\n\n- Does a magnet pull it?\n\n- Does it dissolve in water?\n\n- Does heat or electricity go through it?",
+      "sources": ["ngss-5ps1", "acs-metals"]
+    },
+    {
+      "id": "powders",
+      "type": "image",
+      "title": "Two tests, three powders",
+      "image": {
+        "src": "media/powder-table.svg",
+        "alt": "Salt: gets clear in water, no foam with vinegar. Baking soda: gets clear in water, foams with vinegar. Cornstarch: stays cloudy in water, no foam."
+      },
+      "body": "All three are white, so color does not help here. Try two tests. Stir a little of each into water. Salt and baking soda dissolve, and the water gets clear. Cornstarch does not dissolve. The water stays cloudy. With vinegar, only baking soda foams. Now you can tell all three apart.",
+      "sources": ["serc-powders", "sb-starch", "weber-soda"]
+    },
+    {
+      "id": "juice",
+      "type": "text",
+      "title": "A juice that changes color",
+      "body": "Here is one more test. The juice of red cabbage is purple. Vinegar turns it red or pink. Baking soda turns it blue or green. In plain water it stays purple.",
+      "sources": ["ut-cabbage"]
+    },
+    {
+      "id": "metals",
+      "type": "image",
+      "title": "Not all metals are the same",
+      "image": {
+        "src": "media/metal-table.svg",
+        "alt": "A table. Iron: gray, a magnet pulls it. Aluminum: silver gray, a magnet does not pull it. Copper: orange brown, a magnet does not pull it."
+      },
+      "body": "Metals are often shiny. Electricity goes through them well. But a magnet pulls only some of them, such as iron. Steel is mostly iron, so a magnet pulls most kinds of steel too.",
+      "sources": ["acs-metals", "bnl-magnets"]
+    },
+    {
+      "id": "not-help",
+      "type": "text",
+      "title": "What does not help",
+      "body": "Some things do not tell you what a material is. A big spoon and a small spoon can both be steel. They have different sizes and weights. Size and weight tell how much there is. They do not tell what it is."
+    },
+    {
+      "id": "fair",
+      "type": "text",
+      "title": "Be fair",
+      "body": "Make a **fair test**. Use the same amount of each powder and the same amount of water. Change only one thing at a time. Then you know what made the difference."
+    },
+    {
+      "id": "worked-notes",
+      "type": "image",
+      "title": "Notes to read",
+      "image": {
+        "src": "media/test-notes.svg",
+        "alt": "A table with two samples. Both are white. Sample 1 weighs 30 g and gets clear in water. Sample 2 weighs 12 g and stays cloudy in water."
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Are sample 1 and sample 2 the same material?",
+      "work": [
+        "Color: both are white. That does not tell us.",
+        "Weight: 30 g and 12 g. That only tells how much there is.",
+        "In water: one gets clear and one stays cloudy. That is a real difference."
+      ],
+      "answer": "No. The same material would do the same thing in water."
+    },
+    {
+      "id": "try-spoons",
+      "type": "check",
+      "item": {
+        "id": "which-spoon",
+        "type": "choice",
+        "skills": ["science.matter.identify-materials"],
+        "prompt": "One of these spoons is made of steel, one of aluminum and one of wood. The table shows if a magnet pulls each spoon. It also shows if a lamp lights up when electricity can go through the spoon. Which one is made of aluminum?",
+        "image": {
+          "src": "media/spoon-notes.svg",
+          "alt": "A table. Spoon A: shiny, a magnet pulls it, the lamp lights. B: shiny, no magnet pull, the lamp lights. C: not shiny, no magnet pull, the lamp stays dark."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Spoon A",
+            "feedback": "A magnet pulls it. Does a magnet pull aluminum?"
+          },
+          {
+            "id": "b",
+            "text": "Spoon B"
+          },
+          {
+            "id": "c",
+            "text": "Spoon C",
+            "feedback": "It is not shiny, and the lamp stays dark. That is not a metal."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which two are metals? Which of these does a magnet pull?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Spoon B is shiny, and electricity goes through it, so it is a metal. A magnet does not pull it. So it is not the steel one.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "useful-test",
+          "type": "choice",
+          "skills": ["science.matter.identify-materials"],
+          "prompt": "You have a steel pin and a copper pin. Both are painted green. Which test tells them apart?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hold a magnet near each one."
+            },
+            {
+              "id": "b",
+              "text": "Look at the color of each one.",
+              "feedback": "Both are green. The paint hides the metal."
+            },
+            {
+              "id": "c",
+              "text": "See if each one sinks in water.",
+              "feedback": "Both sink. So this test shows no difference."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "In which test do the two pins act in different ways?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A magnet pulls most steel. It does not pull copper. The paint does not stop it.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "mixed-powder",
+          "type": "choice",
+          "skills": ["science.matter.identify-materials"],
+          "prompt": "A white powder makes water cloudy. With vinegar it foams. Look back at the three powders. What could it be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only cornstarch",
+              "feedback": "Cornstarch does not foam with vinegar."
+            },
+            {
+              "id": "b",
+              "text": "Only baking soda",
+              "feedback": "Baking soda alone gets clear in water."
+            },
+            {
+              "id": "c",
+              "text": "A mix of two of them"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which powder makes water cloudy? Which one foams?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Cloudy water points to cornstarch. Foam points to baking soda. No powder on the list does both, so it could be a mix.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "look-back",
+      "type": "check",
+      "title": "From the lesson before",
+      "item": {
+        "id": "foam-loss",
+        "type": "numeric",
+        "skills": ["science.matter.conserve-weight"],
+        "prompt": "A cup with vinegar weighs 180 g. You add 6 g of baking soda. It foams. 2 g of gas gets out. How many grams does the cup weigh now?",
+        "answer": 184,
+        "unit": "g",
+        "hints": [
+          {
+            "text": "First add the two weights. Then think of what got out.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Together that is 180 + 6 = 186 g. Then 2 g got out. 186 − 2 = 184.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 186,
+            "feedback": "That is the weight before the gas got out."
+          },
+          {
+            "answer": 188,
+            "feedback": "You added the gas. But it left the cup."
+          },
+          {
+            "answer": 178,
+            "feedback": "You left out the baking soda."
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why is it better to do two or three tests, and not only one?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next is a lab with a mystery powder. It is salt, baking soda or cornstarch. **Never taste or sniff an unknown powder.** Keep it away from your mouth, nose and eyes. Test it with your goggles on.",
+      "sources": ["acs-safety"]
+    }
+  ]
+}

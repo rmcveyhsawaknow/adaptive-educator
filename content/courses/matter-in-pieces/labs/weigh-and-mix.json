@@ -1,0 +1,243 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "weigh-and-mix",
+  "minutes": 12,
+  "title": "Weigh and mix",
+  "summary": "Add things to a beaker on a scale. Find out when the weight adds up, and when it does not.",
+  "skills": ["science.matter.conserve-weight"],
+  "difficulty": 0,
+  "place": {
+    "bay": "measuring-bench"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "goal": "Put on the goggles. Put beaker 1 on the scale. Pour in water once and add one spoon of baking soda. Then add what it takes to reach 204.2 g. Take beaker 1 off and put beaker 2 on the scale. Pour in vinegar once and add one spoon of baking soda. See what the scale shows now.",
+  "materials": [
+    {
+      "id": "goggles",
+      "name": "Safety goggles",
+      "equipment": "safety-goggles"
+    },
+    {
+      "id": "scale",
+      "name": "Scale",
+      "equipment": "balance"
+    },
+    {
+      "id": "beaker-1",
+      "name": "Beaker 1",
+      "equipment": "beaker"
+    },
+    {
+      "id": "beaker-2",
+      "name": "Beaker 2",
+      "equipment": "beaker"
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "equipment": "water"
+    },
+    {
+      "id": "vinegar",
+      "name": "Vinegar",
+      "equipment": "vinegar"
+    },
+    {
+      "id": "soda",
+      "name": "Baking soda",
+      "equipment": "baking-soda"
+    }
+  ],
+  "stages": [
+    {
+      "id": "get-ready",
+      "title": "Get ready",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "goggles-on",
+          "instruction": "Put on the safety goggles.",
+          "action": "wear",
+          "target": "goggles",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are at the safety station."
+        }
+      ]
+    },
+    {
+      "id": "water-stage",
+      "title": "Water and baking soda",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "weigh-one",
+          "instruction": "Put beaker 1 on the scale. It is empty.",
+          "action": "place",
+          "target": "beaker-1",
+          "to": "scale",
+          "check": {
+            "type": "range",
+            "property": "mass",
+            "min": 99.9,
+            "max": 100.1,
+            "unit": "g"
+          },
+          "hint": "Pick up beaker 1. Then place it on the scale.",
+          "feedback": "Beaker 1 must be empty. Empty it into the sink at the chemistry bench."
+        },
+        {
+          "id": "pour-water",
+          "instruction": "Pour water into beaker 1, one time. That is 50 g of water. Guess the new number before you look.",
+          "action": "use",
+          "target": "beaker-1",
+          "with": "water",
+          "check": {
+            "type": "range",
+            "property": "mass",
+            "min": 149.9,
+            "max": 150.1,
+            "unit": "g"
+          },
+          "hint": "The beaker weighs 100 g. What do you get with 50 g more?",
+          "feedback": "Beaker 1 needs one pour of water and no more. Empty it into the sink at the chemistry bench. Put it back on the scale and pour once."
+        },
+        {
+          "id": "add-soda",
+          "instruction": "One spoon of baking soda weighs 4.2 g. Guess the new number. Then add one spoon to beaker 1.",
+          "action": "use",
+          "target": "beaker-1",
+          "with": "soda",
+          "check": {
+            "type": "range",
+            "property": "mass",
+            "min": 154.1,
+            "max": 154.3,
+            "unit": "g"
+          },
+          "hint": "Add 4.2 to the number on the scale.",
+          "feedback": "The scale should show 154.2 g. If it shows more, too much went in. Empty beaker 1 into the sink at the chemistry bench. Then start it again: one water, one spoon."
+        },
+        {
+          "id": "reach-number",
+          "instruction": "Now make the scale show 204.2 g. Work out what is missing. Then choose what to add.",
+          "action": "use",
+          "target": "beaker-1",
+          "with": "water",
+          "check": {
+            "type": "range",
+            "property": "mass",
+            "min": 204.1,
+            "max": 204.3,
+            "unit": "g"
+          },
+          "hint": "How much more is 204.2 than 154.2? Which one adds that much at once?",
+          "feedback": "Work out 204.2 − 154.2. One pour of water is 50 g. If too much is in the beaker, empty it into the sink at the chemistry bench. Then start again: water, one spoon, and what is missing."
+        }
+      ]
+    },
+    {
+      "id": "vinegar-stage",
+      "title": "Vinegar and baking soda",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "take-off",
+          "instruction": "Take beaker 1 off the scale.",
+          "action": "pick-up",
+          "target": "beaker-1",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Pick up beaker 1."
+        },
+        {
+          "id": "weigh-two",
+          "instruction": "Put beaker 2 on the scale.",
+          "action": "place",
+          "target": "beaker-2",
+          "to": "scale",
+          "check": {
+            "type": "range",
+            "property": "mass",
+            "min": 99.9,
+            "max": 100.1,
+            "unit": "g"
+          },
+          "hint": "Put beaker 1 back first. Then pick up beaker 2.",
+          "feedback": "Beaker 2 must be empty. Empty it into the sink at the chemistry bench."
+        },
+        {
+          "id": "pour-vinegar",
+          "instruction": "Pour vinegar into beaker 2, one time. That is 50 g too.",
+          "action": "use",
+          "target": "beaker-2",
+          "with": "vinegar",
+          "check": {
+            "type": "range",
+            "property": "mass",
+            "min": 149.9,
+            "max": 150.1,
+            "unit": "g"
+          },
+          "hint": "It is the bottle with the red cap.",
+          "feedback": "Beaker 2 needs one pour of vinegar and no more. Empty it into the sink at the chemistry bench. Put it back on the scale and pour once."
+        },
+        {
+          "id": "add-soda-two",
+          "instruction": "Add one spoon of baking soda to beaker 2. It is 4.2 g again. Watch the beaker and then the scale. Does the weight add up?",
+          "action": "use",
+          "target": "beaker-2",
+          "with": "soda",
+          "check": {
+            "type": "range",
+            "property": "mass",
+            "min": 152.2,
+            "max": 152.5,
+            "unit": "g"
+          },
+          "hint": "150 + 4.2 would be 154.2. Look closely at what the scale shows.",
+          "feedback": "Beaker 2 needs one pour of vinegar and one spoon. If more went in, empty it into the sink at the chemistry bench and start it again."
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "no-goggles-add-soda",
+      "name": "Working without goggles",
+      "severity": "caution",
+      "teaching": "Drops can splash into your eyes. Put your goggles on first, and keep them on until you are done.",
+      "sources": ["acs-safety"],
+      "rule": {
+        "type": "require-before",
+        "step": "goggles-on",
+        "before": "add-soda"
+      }
+    },
+    {
+      "id": "no-goggles-pour-vinegar",
+      "name": "Working without goggles",
+      "severity": "caution",
+      "teaching": "Vinegar stings in the eyes. Put your goggles on first, and keep them on until you are done.",
+      "sources": ["acs-safety"],
+      "rule": {
+        "type": "require-before",
+        "step": "goggles-on",
+        "before": "pour-vinegar"
+      }
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.7,
+      "order": 0.1,
+      "safety": 0.2,
+      "time": 0
+    },
+    "targetMinutes": 12,
+    "passScore": 0.7
+  },
+  "sources": ["acs-mass", "acs-safety"]
+}
