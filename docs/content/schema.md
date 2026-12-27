@@ -127,7 +127,7 @@ A wing is the place of a history course. The museum builds its rooms from this f
 | room    | `id`, `title`, 1 to 8 `exhibits`. Optional `panel`, the text on the wall in Markdown, and `timeline`, a list of `{ "year": -1750, "label": "..." }` with the earliest first and years BCE as negative numbers |
 | exhibit | `id`, `name`, `about` (what a visitor sees, in plain text), `story` (Markdown), `form` (a built-in 3D shape such as `jar`), and at least one of the wing's `sources`. Optional `image`, `date` and `origin`   |
 
-Rooms and exhibits share one set of ids, because lessons and labs refer to both. A wing goes out with the app when a published course names it. Images are files in `wings/media/`.
+Rooms and exhibits share one set of ids, because lessons and labs refer to both. The check covers rooms named as `bay`, but not yet exhibits named as a `target`. A wing goes out with the app, with its pictures, when a published course names it. Images are files in `wings/media/`.
 
 ## Rules across files
 

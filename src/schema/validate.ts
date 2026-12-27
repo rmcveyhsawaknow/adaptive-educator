@@ -378,8 +378,15 @@ function checkWings(
       return
     }
     const wing = wings.get(variant)
-    if (wing && bay !== undefined && !wing.rooms.some(({ id }) => id === bay))
+    if (!wing || bay === undefined || wing.rooms.some(({ id }) => id === bay)) return
+    if (place?.bay !== undefined)
       report(file, [...path, 'bay'], `There is no room "${bay}" in wings/${variant}.json`)
+    else if (variant !== course.environment.variant)
+      report(
+        file,
+        path,
+        `Add a bay. The one in course.json, "${bay}", is not a room in wings/${variant}.json`,
+      )
   }
   const courseFile = `courses/${courseId}/course.json`
   if (course.environment.variant === undefined)

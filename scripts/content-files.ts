@@ -51,12 +51,20 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
 }
 
 /** Whether the app needs this file at run time. */
-export function isShipped(file: string, index: ContentIndex): boolean {
+export function isShipped(file: string, index: ContentIndex, library: ContentLibrary): boolean {
   const [top, course] = file.split('/')
   if (top === 'courses') return index.courses.some(({ id }) => id === course)
-  // Wings share one folder of pictures.
+  // Wings share one folder of pictures, so each picture goes with the wing that shows it.
   if (top === 'wings')
-    return course === 'media' ? index.wings.length > 0 : index.wings.includes(course.replace('.json', ''))
+    return index.wings.some(
+      (id) =>
+        file === `wings/${id}.json` ||
+        library.wings
+          .get(id)
+          ?.rooms.some(({ exhibits }) =>
+            exhibits.some(({ image }) => image && file === `wings/${image.src}`),
+          ),
+    )
   return top === 'subjects' || top === 'skills' || top === 'banks'
 }
 
@@ -79,7 +87,7 @@ export function contentFiles(root = 'content'): Plugin {
       const index = buildIndex(library, false)
       this.emitFile({ type: 'asset', fileName: 'content/index.json', source: JSON.stringify(index) })
       for (const [file, text] of files) {
-        if (!isShipped(file, index)) continue
+        if (!isShipped(file, index, library)) continue
         const source = text ? JSON.stringify(JSON.parse(text)) : readFileSync(join(root, file))
         this.emitFile({ type: 'asset', fileName: `content/${file}`, source })
       }

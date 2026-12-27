@@ -376,6 +376,7 @@ describe('museum wings', () => {
     ['an unknown source', (w) => (w.rooms[0].exhibits[0].sources = ['book']), 'not listed in the sources'],
     ['a timeline out of order', (w) => w.rooms[0].timeline.reverse(), 'earliest year first'],
     ['a year 0', (w) => (w.rooms[0].timeline[0].year = 0), 'no year 0'],
+    ['a link in a description', (w) => (w.rooms[0].exhibits[0].about = 'See https://x.org'), 'Links'],
     ['HTML in a description', (w) => (w.rooms[0].exhibits[0].about = '<b>Jar</b>'), 'HTML'],
     [
       'a missing picture',
@@ -403,16 +404,38 @@ describe('museum wings', () => {
     ])
   })
 
-  it('goes out with the app only when a course that goes out names it', () => {
-    const { library } = validateContent(museum())
-    const drafts = buildIndex(library, true)
-    expect(drafts.wings).toEqual(['rivers'])
-    expect(isShipped(wingFile, drafts)).toBe(true)
-    expect(isShipped('wings/castles.json', drafts)).toBe(false)
-    expect(isShipped('wings/media/jar.webp', drafts)).toBe(true)
-    const published = buildIndex(library, false)
-    expect(isShipped(wingFile, published)).toBe(false)
-    expect(isShipped('wings/media/jar.webp', published)).toBe(false)
+  it('asks for a room when a lesson moves to another wing', () => {
+    const files = museum()
+    const other = structuredClone(wing)
+    other.id = 'castles'
+    other.rooms[0].id = 'hall'
+    files.set('wings/castles.json', JSON.stringify(other))
+    const lesson = JSON.parse(files.get(lessonFile)!)
+    files.set(lessonFile, JSON.stringify({ ...lesson, place: { variant: 'castles' } }))
+    expect(problems(files)).toEqual([
+      `${lessonFile} place: Add a bay. The one in course.json, "farming", is not a room in wings/castles.json`,
+    ])
+    files.set(lessonFile, JSON.stringify({ ...lesson, place: { variant: 'castles', bay: 'hall' } }))
+    const { library, problems: none } = validateContent(files)
+    expect(none).toEqual([])
+    expect(buildIndex(library, true).wings).toEqual(['castles', 'rivers'])
+  })
+
+  it('goes out with the app, with its pictures, only when a published course names it', () => {
+    const files = museum((w) => (w.rooms[0].exhibits[0].image = { src: 'media/jar.webp', alt: 'A jar' }))
+    files.set('wings/castles.json', JSON.stringify({ ...wing, id: 'castles' }))
+    files.set('wings/media/jar.webp', '').set('wings/media/castle.webp', '')
+    const shipped = () => {
+      const { library, problems } = validateContent(files)
+      expect(problems).toEqual([])
+      const index = buildIndex(library, false)
+      return [...files.keys()].filter(
+        (file) => file.startsWith('wings/') && isShipped(file, index, library),
+      )
+    }
+    expect(shipped()).toEqual([])
+    files.set(courseFile, files.get(courseFile)!.replace('"status":"draft"', '"status":"published"'))
+    expect(shipped()).toEqual([wingFile, 'wings/media/jar.webp'])
   })
 })
 

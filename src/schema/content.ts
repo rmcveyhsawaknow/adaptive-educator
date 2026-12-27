@@ -39,13 +39,12 @@ const label = text(160)
 /** Inline links and images, reference links and their definitions, and bare addresses. */
 const link = /\]\s?[([]|^\s*\[[^\]]+\]:|:\/\/|\bwww\./im
 
+const linkMessage = 'Links and inline images are not allowed. Cite a source, or use an image field'
+
 /** Markdown with inline math. HTML and links are refused so content can never inject markup or point elsewhere. */
 const markdown = text(6000)
   .refine((value) => !html.test(value.replace(inlineMath, '')), htmlMessage)
-  .refine(
-    (value) => !link.test(value.replace(inlineMath, '')),
-    'Links and inline images are not allowed. Cite a source, or use an image field',
-  )
+  .refine((value) => !link.test(value.replace(inlineMath, '')), linkMessage)
 
 const mediaPath = (extensions: string) =>
   z
@@ -550,6 +549,7 @@ const exhibitSchema = z.strictObject({
   name: label,
   about: text(600)
     .refine((value) => !html.test(value), htmlMessage)
+    .refine((value) => !link.test(value), linkMessage)
     .describe(
       'What a visitor sees, in plain text. It is also the description for a learner who cannot see it',
     ),
