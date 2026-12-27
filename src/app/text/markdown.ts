@@ -1,7 +1,7 @@
 // The part of Markdown that content may use (docs/content/schema.md). The result is page elements built
 // one by one, so content can never add HTML, links or images of its own.
 import { inlineMath } from '../../schema/text.ts'
-import { h } from '../dom.ts'
+import { el } from '../../ui'
 import { mathElement } from './math.ts'
 
 export type Inline =
@@ -22,7 +22,7 @@ const token = new RegExp(
     '(?<code>`[^`]+`)',
     '\\*\\*(?!\\s)(?<strong>(?:\\\\.|[^\\\\])+?)\\*\\*',
     '\\*(?!\\s)(?<em>(?:\\\\.|[^\\\\*])+)(?<!\\s)\\*',
-    '(?<![\\w\\\\])_(?<under>(?:\\\\.|[^\\\\_])+)_(?!\\w)',
+    '(?<![\\w\\\\])_(?!\\s)(?<under>(?:\\\\.|[^\\\\_])+)(?<!\\s)_(?!\\w)',
     '(?<break> {2,}\\n)',
   ].join('|'),
   'g',
@@ -55,31 +55,38 @@ const number = /^\s*\d+[.)]\s+/
 export function parseMarkdown(source: string): Block[] {
   const blocks: Block[] = []
   for (const chunk of source.trim().split(/\n\s*\n/)) {
-    let paragraph: string[] = []
-    const flush = () => {
-      if (paragraph.length > 0)
-        blocks.push({ type: 'paragraph', children: parseInline(paragraph.join('\n')) })
-      paragraph = []
+    // Lines are gathered first, because bold text may run over the end of a line.
+    let open: { type: Block['type']; ordered?: boolean; texts: string[] } | undefined
+    const close = () => {
+      if (open?.type === 'list')
+        blocks.push({ type: 'list', ordered: !!open.ordered, items: open.texts.map(parseInline) })
+      else if (open) blocks.push({ type: open.type, children: parseInline(open.texts[0]) })
+      open = undefined
     }
     for (const line of chunk.split('\n')) {
       const marker = bullet.exec(line) ?? number.exec(line)
-      const previous = blocks.at(-1)
+      const heading = /^#{1,6}\s+/.exec(line)
+      const quote = /^>\s?/.exec(line)
       if (marker) {
         const ordered = !bullet.test(line)
-        const item = parseInline(line.slice(marker[0].length))
-        const open = paragraph.length === 0 && previous?.type === 'list' && previous.ordered === ordered
-        flush()
-        if (open) previous.items.push(item)
-        else blocks.push({ type: 'list', ordered, items: [item] })
-      } else if (/^#{1,6}\s/.test(line)) {
-        flush()
-        blocks.push({ type: 'heading', children: parseInline(line.replace(/^#+\s+/, '')) })
-      } else if (/^>\s?/.test(line)) {
-        flush()
-        blocks.push({ type: 'quote', children: parseInline(line.replace(/^>\s?/, '')) })
-      } else paragraph.push(line)
+        if (open?.type !== 'list' || open.ordered !== ordered) {
+          close()
+          open = { type: 'list', ordered, texts: [] }
+        }
+        open.texts.push(line.slice(marker[0].length))
+      } else if (heading) {
+        close()
+        open = { type: 'heading', texts: [line.slice(heading[0].length)] }
+        close()
+      } else if (quote && open?.type !== 'quote') {
+        close()
+        open = { type: 'quote', texts: [line.slice(quote[0].length)] }
+      } else if (open) {
+        // Carries on the paragraph, the quote or the last item of the list.
+        open.texts.push(`${open.texts.pop()}\n${quote ? line.slice(quote[0].length) : line.trimStart()}`)
+      } else open = { type: 'paragraph', texts: [line] }
     }
-    flush()
+    close()
   }
   return blocks
 }
@@ -90,13 +97,13 @@ function inlineNodes(inlines: readonly Inline[]): Node[] {
       case 'text':
         return document.createTextNode(inline.text)
       case 'code':
-        return h('code', {}, inline.text)
+        return el('code', {}, inline.text)
       case 'math':
         return mathElement(inline.text)
       case 'break':
-        return h('br')
+        return el('br')
       default:
-        return h(inline.type, {}, inlineNodes(inline.children))
+        return el(inline.type, {}, ...inlineNodes(inline.children))
     }
   })
 }
@@ -105,13 +112,13 @@ function inlineNodes(inlines: readonly Inline[]): Node[] {
 export function markdown(source: string): Node[] {
   return parseMarkdown(source).map((block) => {
     if (block.type === 'list')
-      return h(
+      return el(
         block.ordered ? 'ol' : 'ul',
         {},
-        block.items.map((item) => h('li', {}, inlineNodes(item))),
+        ...block.items.map((item) => el('li', {}, ...inlineNodes(item))),
       )
     const tag = { paragraph: 'p', quote: 'blockquote', heading: 'h3' } as const
-    return h(tag[block.type], {}, inlineNodes(block.children))
+    return el(tag[block.type], {}, ...inlineNodes(block.children))
   })
 }
 

@@ -1,6 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
-import { AssessmentSession, type Chooser, type SessionOptions } from '../../src/app/assessment/session'
+import {
+  AssessmentSession,
+  answerEvent,
+  type Chooser,
+  type SessionOptions,
+} from '../../src/app/assessment/session'
 import type { NewEvent } from '../../src/app/storage/event-log'
 import { eventSchema } from '../../src/app/storage/schema'
 import type { Assessment } from '../../src/schema/content'
@@ -140,6 +145,71 @@ describe('a fixed assessment', () => {
     const state = { ...start().session.snapshot(), shown: ['gone'] }
     expect(start({ state }).session.resumed).toBe(false)
   })
+
+  it('keeps the other answers when an item is gone or an answer no longer fits', () => {
+    const first = start({ tasks: true })
+    first.session.respond({ type: 'choice', picked: 'b' })
+    first.session.next()
+    first.session.respond({ type: 'multi', picked: ['a', 'c'] })
+    const state = first.session.snapshot()
+    // Tasks can no longer be done here, and the second item lost an option.
+    const items = assessment.items.map((item) =>
+      item.type === 'multi' ? { ...item, options: item.options.filter(({ id }) => id !== 'c') } : item,
+    )
+    const { session } = start({ state, assessment: { ...assessment, items } })
+    expect(session.resumed).toBe(true)
+    expect(session.total).toBe(6)
+    expect(session.position).toBe(1)
+    expect(session.blanks).toEqual([1, 2, 3, 4, 5])
+  })
+
+  it('never carries on an assessment that is over', () => {
+    const { session } = start()
+    session.handIn()
+    expect(start({ state: session.snapshot() }).session.resumed).toBe(false)
+  })
+
+  it('tells the time of each sitting once', () => {
+    const first = start()
+    first.wait(8)
+    first.session.leave()
+    const second = start({ state: first.session.snapshot() })
+    second.wait(5)
+    second.session.handIn()
+    expect(first.events.at(-1)).toMatchObject({ verb: 'left', seconds: 8 })
+    expect(second.events.at(-1)).toMatchObject({ verb: 'completed', seconds: 5 })
+  })
+
+  it('treats typed text that is not a number as blank, and keeps it', () => {
+    const { session, events } = start()
+    session.goTo(2)
+    session.respond({ type: 'numeric', text: 'a third' })
+    expect(session.unread).toEqual([2])
+    expect(session.blanks).toContain(2)
+    expect(session.answer.response).toEqual({ type: 'numeric', text: 'a third' })
+    session.handIn()
+    expect(events[3]).toMatchObject({ verb: 'skipped' })
+  })
+
+  it('refuses an assessment with nothing to do here', () => {
+    const items = assessment.items.filter((item) => item.type === 'task')
+    expect(() => start({ assessment: { ...assessment, items } })).toThrow('no items')
+  })
+
+  it('makes the event of a single answer, for quick checks', () => {
+    const answer = {
+      response: { type: 'choice', picked: 'b' },
+      hints: 0,
+      seconds: 3,
+      readAloud: false,
+    } as const
+    const place = { course: 'sample-fractions', type: 'lesson', activity: 'one-part' } as const
+    expect(answerEvent(assessment.items[0], answer, place, 2)).toMatchObject({
+      score: 1,
+      attempt: 2,
+      ...place,
+    })
+  })
 })
 
 describe('an adaptive assessment', () => {
@@ -157,15 +227,19 @@ describe('an adaptive assessment', () => {
 
   it('waits for an answer, settles it, and gives the chooser the scores', () => {
     const choose = vi.fn(inOrder(1))
-    const { session, events } = start({ assessment: adaptive, course: undefined, choose })
+    const { session, events, wait } = start({ assessment: adaptive, course: undefined, choose })
     expect(session.total).toBeUndefined()
     session.next()
     expect(session.position).toBe(0)
+    wait(6)
     session.respond({ type: 'choice', picked: 'b' })
     session.next()
     expect(session.position).toBe(1)
     expect(session.canGoBack).toBe(false)
-    expect(choose.mock.lastCall![1]).toEqual([{ item: assessment.items[0], score: 1 }])
+    expect(choose.mock.lastCall![1]).toMatchObject([
+      { item: assessment.items[0], score: 1, answer: { hints: 0, response: { picked: 'b' } } },
+    ])
+    expect(choose.mock.lastCall![2]).toBe(6)
     expect(events.at(-1)).toMatchObject({ verb: 'answered', type: 'placement', score: 1 })
     expect(events.at(-1)).not.toHaveProperty('course')
   })
@@ -177,6 +251,9 @@ describe('an adaptive assessment', () => {
       session.next()
     }
     expect(events.at(-1)!.verb).toBe('completed')
+    // The share of right answers means nothing when the items follow the ability.
+    expect(events.at(-1)).not.toHaveProperty('score')
+    expect(session.result!.passed).toBeUndefined()
     return session.result!.items.length
   }
 
@@ -194,5 +271,15 @@ describe('an adaptive assessment', () => {
       standardError: 1,
     })
     expect(run(choose)).toBe(3)
+  })
+
+  it('carries on at the open item', () => {
+    const first = start({ assessment: adaptive, choose: inOrder(1) })
+    first.session.sayNotLearned()
+    first.session.next()
+    const { session } = start({ assessment: adaptive, choose: inOrder(1), state: first.session.snapshot() })
+    expect(session.resumed).toBe(true)
+    expect(session.position).toBe(1)
+    expect(session.current).toBe(assessment.items[1])
   })
 })

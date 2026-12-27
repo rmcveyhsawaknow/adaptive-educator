@@ -1,4 +1,4 @@
-import { h } from '../dom.ts'
+import { el } from '../../ui'
 
 let loading: Promise<typeof import('katex').default> | undefined
 
@@ -20,7 +20,7 @@ export function mathElement(
   tex: string,
   { display = false, spoken }: { display?: boolean; spoken?: string } = {},
 ) {
-  const element = h('span', { class: display ? 'math math-display' : 'math' }, tex)
+  const element = el('span', { class: display ? 'math math-display' : 'math' }, tex)
   loadKatex()
     .then((katex) => {
       katex.render(tex, element, { displayMode: display, throwOnError: false, trust: false })

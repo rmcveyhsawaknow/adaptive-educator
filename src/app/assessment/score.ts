@@ -80,7 +80,10 @@ export function scoreItem(item: Item, response: Response | undefined): number {
 
 /** The chance of a right answer by guessing (docs/adaptive/model.md, section 1). */
 export function guessChance(item: Item): number {
-  return item.type === 'choice' ? 1 / item.options.length : 0
+  if (item.type === 'choice') return 1 / item.options.length
+  // With one answer, a hotspot is a choice between its regions.
+  if (item.type === 'hotspot' && item.answers.length === 1) return 1 / item.regions.length
+  return 0
 }
 
 export const pointsFor = (item: Item): number => item.points ?? 1
@@ -89,4 +92,41 @@ export const pointsFor = (item: Item): number => item.points ?? 1
 export function earnedPoints(item: Item, score: number, hints: number): number {
   const cost = (item.hints ?? []).slice(0, hints).reduce((sum, hint) => sum + hint.cost, 0)
   return pointsFor(item) * Math.max(0, score - cost)
+}
+
+/** True when there is nothing to score, also when typed text is not a number. */
+export function isEmpty(response: Response | undefined): boolean {
+  return !response || (response.type === 'numeric' && parseNumber(response.text) === undefined)
+}
+
+/** Whether a saved answer still belongs to the item, which may have changed since. */
+export function fits(item: Item, response: Response): boolean {
+  if (response.type !== item.type) return false
+  const known = (list: readonly { id: string }[], ids: readonly string[]) =>
+    ids.every((id) => list.some((entry) => entry.id === id))
+  switch (item.type) {
+    case 'choice':
+      return known(item.options, [(response as { picked: string }).picked])
+    case 'multi':
+      return known(item.options, (response as { picked: string[] }).picked)
+    case 'hotspot':
+      return known(item.regions, (response as { picked: string[] }).picked)
+    case 'numeric':
+      return true
+    case 'order': {
+      const { order } = response as { order: string[] }
+      return (
+        order.length === item.entries.length &&
+        new Set(order).size === order.length &&
+        known(item.entries, order)
+      )
+    }
+    case 'match':
+      return known(item.pairs, Object.entries((response as { pairs: Record<string, string> }).pairs).flat())
+    case 'task':
+      return known(
+        item.stages.flatMap((stage) => stage.steps),
+        (response as { passed: string[] }).passed,
+      )
+  }
 }

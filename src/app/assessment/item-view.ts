@@ -1,11 +1,30 @@
 // Draws one item and reads the learner's answer. Used by assessments, placement and quick checks.
 // Everything is a native control or a button, so touch, mouse, keyboard and screen readers all work.
 import type { ContentImage, Item } from '../../schema/content.ts'
-import { h } from '../dom.ts'
+import { button, el, uniqueId, type Child } from '../../ui'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
 import './assessment.css'
 import { parseNumber, type Response } from './score.ts'
 import { shuffle, shuffleEntries, shuffleOptions } from './shuffle.ts'
+
+type Of<T extends Item['type']> = Extract<Item, { type: T }>
+type Given<T extends Item['type']> = Extract<Response, { type: T }>
+
+export interface TaskView {
+  element: Node
+  /** Frees the scene. Called when the learner moves on. */
+  destroy(): void
+}
+
+/**
+ * Runs a practical task in the scene or in 2D. The lab framework provides it (#40). `passed` holds the steps
+ * already done, when the learner comes back to the task.
+ */
+export type RenderTask = (
+  item: Of<'task'>,
+  passed: readonly string[],
+  onChange: (passed: string[]) => void,
+) => TaskView
 
 export interface ItemViewOptions {
   item: Item
@@ -13,221 +32,200 @@ export interface ItemViewOptions {
   /** Turns a media path from the content file into a URL. */
   media: (src: string) => string
   response?: Response
-  /** Called after every change. */
+  /** Called when the learner changes the answer, and with undefined when they clear it. */
   onChange?: (response: Response | undefined) => void
   /** Shows the answer given beside the right one, with nothing left to change. */
   review?: boolean
-  /** Runs a practical task in the scene or in 2D. The lab framework provides it (#40). */
-  renderTask?: (item: Extract<Item, { type: 'task' }>, onChange: (passed: string[]) => void) => Node
+  renderTask?: RenderTask
 }
 
 export interface ItemView {
   element: HTMLElement
-  /** Undefined while the learner has given no answer. */
-  response(): Response | undefined
+  destroy(): void
 }
-
-type Of<T extends Item['type']> = Extract<Item, { type: T }>
 
 interface Context<T extends Item['type']> extends Omit<ItemViewOptions, 'item' | 'response'> {
   item: Of<T>
-  given: Extract<Response, { type: T }> | undefined
+  given: Given<T> | undefined
   change: (response: Response | undefined) => void
+  /** Id of the prompt, which names the controls. */
+  promptId: string
 }
 
-let counter = 0
-
 export function imageElement(image: ContentImage, media: (src: string) => string): HTMLElement {
-  return h(
+  return el(
     'figure',
     { class: 'content-image' },
-    h('img', { src: media(image.src), alt: image.alt }),
-    image.caption && h('figcaption', {}, image.caption),
+    el('img', { src: media(image.src), alt: image.alt }),
+    image.caption && el('figcaption', {}, image.caption),
   )
 }
 
 export function createItemView(options: ItemViewOptions): ItemView {
-  const { item } = options
-  let current = options.response
-  const context = {
-    ...options,
-    given: options.response,
-    change(response: Response | undefined) {
-      current = response
-      options.onChange?.(response)
-    },
-  }
-  // An order is an answer as soon as it is shown: the learner may agree with it.
-  if (item.type === 'order' && !current && !options.review)
-    current = {
-      type: 'order',
-      order: shuffleEntries(item.entries, options.seed, item.id).map(({ id }) => id),
-    }
-  context.given = current
-  const prompt = h('div', { class: 'item-prompt', id: `prompt-${++counter}` }, markdown(item.prompt))
-  const labelledBy = prompt.id
-  const image = item.type !== 'hotspot' && item.image && imageElement(item.image, options.media)
+  const { item, media, response } = options
+  const promptId = uniqueId('prompt')
+  const context = { ...options, given: response, change: options.onChange ?? (() => {}), promptId }
+  const body = draw(context as never)
   return {
-    element: h(
+    element: el(
       'div',
-      { class: `item item-${item.type}` },
-      prompt,
-      image,
-      draw(context as never, labelledBy),
+      { class: 'item' },
+      el('div', { class: 'item-prompt', id: promptId }, ...markdown(item.prompt)),
+      item.type !== 'hotspot' && item.image && imageElement(item.image, media),
+      'destroy' in body ? body.element : body,
     ),
-    response: () => current,
+    destroy: 'destroy' in body ? body.destroy : () => {},
   }
 }
 
-function draw(context: Context<Item['type']>, labelledBy: string): Node {
+function draw(context: Context<Item['type']>): Node | TaskView {
   switch (context.item.type) {
     case 'choice':
-      return drawOptions(context as Context<'choice'>, labelledBy)
+      return drawOptions(context as Context<'choice'>)
     case 'multi':
-      return drawOptions(context as Context<'multi'>, labelledBy)
+      return drawOptions(context as Context<'multi'>)
     case 'numeric':
-      return drawNumeric(context as Context<'numeric'>, labelledBy)
+      return drawNumeric(context as Context<'numeric'>)
     case 'order':
-      return drawOrder(context as Context<'order'>, labelledBy)
+      return drawOrder(context as Context<'order'>)
     case 'match':
-      return drawMatch(context as Context<'match'>, labelledBy)
+      return drawMatch(context as Context<'match'>)
     case 'hotspot':
-      return drawHotspot(context as Context<'hotspot'>, labelledBy)
+      return drawHotspot(context as Context<'hotspot'>)
     case 'task':
       return drawTask(context as Context<'task'>)
   }
 }
 
+const mark = (...text: Child[]) => el('span', { class: 'item-mark' }, ...text)
+
 /** Words as well as looks, so the review does not depend on color. */
 const marks = (picked: boolean, right: boolean) =>
   (picked || right) &&
-  h(
-    'span',
-    { class: 'item-mark' },
-    picked && right ? 'Your answer, and right' : right ? 'Right answer' : 'Your answer',
-  )
+  mark(picked && right ? 'Your answer, and right' : right ? 'Right answer' : 'Your answer')
 
-function drawOptions(context: Context<'choice'> | Context<'multi'>, labelledBy: string): Node {
-  const { item, seed, media, review, given, change } = context
+function drawOptions(context: Context<'choice'> | Context<'multi'>): Node {
+  const { item, seed, media, review, given, change, promptId } = context
   const many = item.type === 'multi'
   const answers = many ? item.answers : [item.answer]
   const picked = new Set(given ? [given.picked].flat() : [])
-  const name = `item-${++counter}`
-  return h(
+  const name = uniqueId('item')
+  const tiles = shuffleOptions(item.options, seed, item.id).map((option) => {
+    const input = el('input', {
+      type: many ? 'checkbox' : 'radio',
+      name,
+      value: option.id,
+      checked: picked.has(option.id),
+      disabled: review,
+    })
+    input.addEventListener('change', () => {
+      if (!many) return change({ type: 'choice', picked: option.id })
+      if (input.checked) picked.add(option.id)
+      else picked.delete(option.id)
+      change(picked.size > 0 ? { type: 'multi', picked: [...picked] } : undefined)
+    })
+    return el(
+      'label',
+      { class: 'tile' },
+      input,
+      option.image && imageElement(option.image, media),
+      el('span', {}, ...inlineMarkdown(option.text)),
+      review && marks(picked.has(option.id), answers.includes(option.id)),
+      review &&
+        picked.has(option.id) &&
+        option.feedback &&
+        el('span', {}, ...inlineMarkdown(option.feedback)),
+    )
+  })
+  const columns = item.options.some((option) => option.image) ? 2 : 1
+  return el(
     'div',
-    { class: 'item-options', role: many ? 'group' : 'radiogroup', 'aria-labelledby': labelledBy },
-    shuffleOptions(item.options, seed, item.id).map((option) => {
-      const input = h('input', {
-        type: many ? 'checkbox' : 'radio',
-        name,
-        value: option.id,
-        checked: picked.has(option.id),
-        disabled: review,
-        onchange() {
-          if (!many) return change({ type: 'choice', picked: option.id })
-          if (input.checked) picked.add(option.id)
-          else picked.delete(option.id)
-          change(picked.size > 0 ? { type: 'multi', picked: [...picked] } : undefined)
-        },
-      })
-      return h(
-        'label',
-        { class: 'item-option' },
-        input,
-        h(
-          'span',
-          { class: 'item-option-body' },
-          option.image && imageElement(option.image, media),
-          h('span', {}, inlineMarkdown(option.text)),
-          review && marks(picked.has(option.id), answers.includes(option.id)),
-          review &&
-            picked.has(option.id) &&
-            option.feedback &&
-            h('span', { class: 'item-feedback' }, inlineMarkdown(option.feedback)),
-        ),
-      )
-    }),
+    {
+      class: 'choices',
+      style: `--columns: ${columns}`,
+      role: many ? 'group' : 'radiogroup',
+      'aria-labelledby': promptId,
+    },
+    ...tiles,
   )
 }
 
-function drawNumeric({ item, given, change, review }: Context<'numeric'>, labelledBy: string): Node {
-  const help = h('p', { class: 'item-help', id: `help-${++counter}`, role: 'status' })
-  const input = h('input', {
+const NOT_A_NUMBER = 'Write a number, such as 12, 0.5 or 3/4.'
+
+function drawNumeric({ item, given, change, review, promptId }: Context<'numeric'>): Node {
+  const unit = item.unit && el('span', { id: uniqueId('unit') }, item.unit)
+  const help = el('p', { class: 'hint', id: uniqueId('help'), role: 'status' })
+  const input = el('input', {
+    // The number keypads of some phones have no minus sign and no slash, so this uses the full keyboard.
     type: 'text',
-    // The number keypad on phones has no slash, so fractions use the full keyboard.
-    inputmode: typeof item.answer === 'string' ? 'text' : 'decimal',
     autocomplete: 'off',
     value: given?.text,
     disabled: review,
-    'aria-labelledby': labelledBy,
-    'aria-describedby': help.id,
-    oninput() {
-      const known = parseNumber(input.value) !== undefined
-      help.textContent = input.value.trim() && !known ? 'Write a number, such as 12, 0.5 or 3/4.' : ''
-      change(known ? { type: 'numeric', text: input.value } : undefined)
-    },
+    'aria-labelledby': promptId,
+    'aria-describedby': unit ? `${unit.id} ${help.id}` : help.id,
   })
-  return h(
+  const check = () => {
+    const text = input.value.trim()
+    help.textContent = text && parseNumber(text) === undefined ? NOT_A_NUMBER : ''
+  }
+  input.addEventListener('input', () => {
+    check()
+    // Text that is not a number is kept, so the learner finds it when they come back. It counts as blank.
+    change(input.value.trim() ? { type: 'numeric', text: input.value } : undefined)
+  })
+  if (!review) check()
+  return el(
     'div',
-    { class: 'item-numeric' },
-    h('span', {}, input, item.unit && h('span', { class: 'item-unit' }, item.unit)),
+    { class: 'field' },
+    el('div', { class: 'item-number' }, input, unit),
     help,
-    review &&
-      h('p', { class: 'item-mark' }, `Right answer: ${item.answer}${item.unit ? ` ${item.unit}` : ''}`),
+    review && el('p', {}, mark(`Right answer: ${item.answer}${item.unit ? ` ${item.unit}` : ''}`)),
   )
 }
 
-function drawOrder({ item, given, change, review }: Context<'order'>, labelledBy: string): Node {
+function drawOrder({ item, seed, given, change, review, promptId }: Context<'order'>): Node {
   const byId = new Map(item.entries.map((entry) => [entry.id, entry]))
-  const order = [...(given?.order ?? [])]
-  const status = h('p', { class: 'visually-hidden', role: 'status' })
-  const list = h('ol', { class: 'item-order', 'aria-labelledby': labelledBy })
+  const text = (id: string) => el('span', { id: uniqueId('entry') }, ...inlineMarkdown(byId.get(id)!.text))
   if (review) {
-    const row = (ids: readonly string[]) =>
-      ids.map((id) => h('li', {}, h('span', {}, inlineMarkdown(byId.get(id)!.text))))
-    list.append(...row(item.entries.map(({ id }) => id)))
-    if (order.length === 0) return h('div', {}, h('p', { class: 'item-mark' }, 'Right order'), list)
-    const yours = h('ol', { class: 'item-order' }, row(order))
-    return h(
+    const list = (ids: readonly string[]) =>
+      el('ol', { class: 'item-order' }, ...ids.map((id) => el('li', {}, text(id))))
+    return el(
       'div',
       {},
-      h('p', { class: 'item-mark' }, 'Your order'),
-      yours,
-      h('p', { class: 'item-mark' }, 'Right order'),
-      list,
+      given && mark('Your order'),
+      given && list(given.order),
+      mark('Right order'),
+      list(item.entries.map(({ id }) => id)),
     )
+  }
+  const order = given ? [...given.order] : shuffleEntries(item.entries, seed, item.id).map(({ id }) => id)
+  const status = el('p', { class: 'hint', role: 'status' })
+  const settle = (message: string) => {
+    status.textContent = message
+    change({ type: 'order', order: [...order] })
   }
   const rows = new Map(
     order.map((id) => {
-      const text = h('span', { id: `entry-${++counter}` }, inlineMarkdown(byId.get(id)!.text))
-      const move = (by: -1 | 1, label: string) => {
-        const button = h(
-          'button',
-          {
-            type: 'button',
-            'aria-label': label,
-            'aria-describedby': text.id,
-            onclick() {
-              const from = order.indexOf(id)
-              const to = from + by
-              if (!order[to]) return
-              ;[order[from], order[to]] = [order[to], order[from]]
-              arrange()
-              button.focus()
-              status.textContent = `Moved to place ${to + 1} of ${order.length}`
-              change({ type: 'order', order: [...order] })
-            },
+      const name = text(id)
+      const move = (by: -1 | 1) => {
+        const control = button(by < 0 ? 'Up' : 'Down', {
+          onPress() {
+            const from = order.indexOf(id)
+            const to = from + by
+            if (!order[to]) return
+            ;[order[from], order[to]] = [order[to], order[from]]
+            arrange()
+            control.focus()
+            settle(`Moved to place ${to + 1} of ${order.length}.`)
           },
-          by < 0 ? 'Up' : 'Down',
-        )
-        return button
+        })
+        control.setAttribute('aria-describedby', name.id)
+        return control
       }
-      return [
-        id,
-        h('li', {}, text, h('span', { class: 'item-moves' }, move(-1, 'Move up'), move(1, 'Move down'))),
-      ]
+      return [id, el('li', {}, name, el('span', { class: 'item-moves' }, move(-1), move(1)))]
     }),
   )
+  const list = el('ol', { class: 'item-order', 'aria-labelledby': promptId })
   const arrange = () => {
     list.append(...order.map((id) => rows.get(id)!))
     order.forEach((id, i) => {
@@ -238,134 +236,127 @@ function drawOrder({ item, given, change, review }: Context<'order'>, labelledBy
     })
   }
   arrange()
-  return h('div', {}, list, status)
+  // Until the learner moves something or agrees, the list on screen is not their answer.
+  const agree = button('This order is right', {
+    kind: 'quiet',
+    onPress: () => settle('This is your answer.'),
+  })
+  return el('div', {}, list, agree, status)
 }
 
-function drawMatch({ item, seed, given, change, review }: Context<'match'>, labelledBy: string): Node {
+function drawMatch({ item, seed, given, change, review, promptId }: Context<'match'>): Node {
   const pairs: Record<string, string> = { ...given?.pairs }
-  const right = new Map(item.pairs.map((pair) => [pair.id, pair]))
+  const byId = new Map(item.pairs.map((pair) => [pair.id, pair]))
   if (review)
-    return h(
+    return el(
       'ul',
-      { class: 'item-match-review' },
-      item.pairs.map((pair) => {
-        const chosen = right.get(pairs[pair.id])
-        return h(
+      {},
+      ...item.pairs.map((pair) => {
+        const chosen = byId.get(pairs[pair.id])
+        return el(
           'li',
           {},
-          h('span', {}, inlineMarkdown(pair.left), ': ', inlineMarkdown(pair.right)),
+          el('span', {}, ...inlineMarkdown(pair.left), ': ', ...inlineMarkdown(pair.right), '. '),
           chosen === pair
-            ? h('span', { class: 'item-mark' }, 'Your answer, and right')
-            : h(
-                'span',
-                { class: 'item-mark' },
-                chosen ? ['Your answer: ', ...inlineMarkdown(chosen.right)] : 'Not matched',
-              ),
+            ? mark('Your answer, and right')
+            : chosen
+              ? mark('Your answer: ', ...inlineMarkdown(chosen.right))
+              : mark('Not matched'),
         )
       }),
     )
-  // One question for each left side, with every right side to pick from.
+  // One question for each left side. Two of them may share an answer for a while, because taking it from
+  // the other would silently undo an answer.
   const choices = shuffle(item.pairs, seed, item.id)
-  const inputs: HTMLInputElement[] = []
-  return h(
+  return el(
     'div',
-    { class: 'item-match', role: 'group', 'aria-labelledby': labelledBy },
-    item.pairs.map((pair) => {
-      const name = `match-${++counter}`
-      return h(
+    { class: 'item-match', role: 'group', 'aria-labelledby': promptId },
+    ...item.pairs.map((pair) => {
+      const name = uniqueId('match')
+      const tiles = choices.map((choice) => {
+        const input = el('input', {
+          type: 'radio',
+          name,
+          value: choice.id,
+          checked: pairs[pair.id] === choice.id,
+        })
+        input.addEventListener('change', () => {
+          pairs[pair.id] = choice.id
+          change({ type: 'match', pairs: { ...pairs } })
+        })
+        return el('label', { class: 'tile' }, input, el('span', {}, ...inlineMarkdown(choice.right)))
+      })
+      return el(
         'fieldset',
-        {},
-        h('legend', {}, inlineMarkdown(pair.left)),
-        choices.map((choice) => {
-          const input = h('input', {
-            type: 'radio',
-            name,
-            value: choice.id,
-            checked: pairs[pair.id] === choice.id,
-            onchange() {
-              // Each right side fits one left side, so taking it here frees it there.
-              for (const [left, taken] of Object.entries(pairs)) if (taken === choice.id) delete pairs[left]
-              pairs[pair.id] = choice.id
-              for (const other of inputs)
-                if (other !== input && other.value === choice.id) other.checked = false
-              change({ type: 'match', pairs: { ...pairs } })
-            },
-          })
-          inputs.push(input)
-          return h('label', { class: 'item-option' }, input, h('span', {}, inlineMarkdown(choice.right)))
-        }),
+        { class: 'choices', style: `--columns: ${Math.min(3, choices.length)}` },
+        el('legend', {}, ...inlineMarkdown(pair.left)),
+        ...tiles,
       )
     }),
   )
 }
 
-function drawHotspot({ item, media, given, change, review }: Context<'hotspot'>, labelledBy: string): Node {
+function drawHotspot({ item, media, given, change, review, promptId }: Context<'hotspot'>): Node {
   const picked = new Set(given?.picked)
   const single = item.answers.length === 1
-  const buttons = new Map<string, HTMLButtonElement[]>()
-  const pick = (id: string) => {
-    const was = picked.has(id)
-    if (single) picked.clear()
-    if (was) picked.delete(id)
-    else picked.add(id)
-    refresh()
-    change(picked.size > 0 ? { type: 'hotspot', picked: [...picked] } : undefined)
-  }
+  const controls: { id: string; element: HTMLButtonElement }[] = []
   const refresh = () => {
-    for (const [id, both] of buttons)
-      for (const button of both) button.setAttribute('aria-pressed', `${picked.has(id)}`)
+    for (const { id, element } of controls) element.setAttribute('aria-pressed', `${picked.has(id)}`)
   }
-  const button = (
-    region: (typeof item.regions)[number],
-    attributes: Record<string, string>,
-    text?: string,
-  ) => {
-    const element = h(
-      'button',
-      { type: 'button', ...attributes, disabled: review, onclick: () => pick(region.id) },
-      text,
-    )
-    buttons.set(region.id, [...(buttons.get(region.id) ?? []), element])
+  const control = (id: string, element: HTMLButtonElement) => {
+    element.disabled = !!review
+    element.addEventListener('click', () => {
+      const was = picked.has(id)
+      if (single) picked.clear()
+      if (was) picked.delete(id)
+      else picked.add(id)
+      refresh()
+      change(picked.size > 0 ? { type: 'hotspot', picked: [...picked] } : undefined)
+    })
+    controls.push({ id, element })
     return element
   }
   const percent = (share: number) => `${share * 100}%`
-  const element = h(
+  const element = el(
     'div',
-    { class: 'item-hotspot', role: 'group', 'aria-labelledby': labelledBy },
-    h(
+    { role: 'group', 'aria-labelledby': promptId },
+    el(
       'div',
-      { class: 'item-hotspot-image' },
-      h('img', { src: media(item.image.src), alt: item.image.alt }),
-      item.regions.map((region) => {
-        const { x, y, width, height } = region
-        const place = { left: percent(x), top: percent(y), width: percent(width), height: percent(height) }
-        const area = button(region, { class: 'item-region', 'aria-label': region.label })
-        Object.assign(area.style, place)
-        return area
+      { class: 'item-hotspot' },
+      el('img', { src: media(item.image.src), alt: item.image.alt }),
+      ...item.regions.map(({ id, label, x, y, width, height }) => {
+        const area = el('button', { type: 'button', class: 'item-region', 'aria-label': label })
+        Object.assign(area.style, {
+          left: percent(x),
+          top: percent(y),
+          width: percent(width),
+          height: percent(height),
+        })
+        return control(id, area)
       }),
     ),
     review
-      ? h(
+      ? el(
           'ul',
           {},
-          item.regions
+          ...item.regions
             .filter(({ id }) => picked.has(id) || item.answers.includes(id))
             .map(({ id, label }) =>
-              h('li', {}, `${label} `, marks(picked.has(id), item.answers.includes(id))),
+              el('li', {}, `${label}. `, marks(picked.has(id), item.answers.includes(id))),
             ),
         )
-      : h(
+      : el(
           'details',
-          {},
-          h('summary', {}, 'Pick from a list instead'),
-          item.regions.map((region) => button(region, { class: 'item-list-button' }, region.label)),
+          { class: 'item-list' },
+          el('summary', {}, 'Pick from a list instead'),
+          ...item.regions.map(({ id, label }) => control(id, button(label))),
         ),
   )
   refresh()
   return element
 }
 
-function drawTask({ item, change, review, renderTask }: Context<'task'>): Node {
-  if (review || !renderTask) return h('p', {}, inlineMarkdown(item.goal))
-  return renderTask(item, (passed) => change({ type: 'task', passed }))
+function drawTask({ item, given, change, review, renderTask }: Context<'task'>): Node | TaskView {
+  if (review || !renderTask) return el('p', {}, ...inlineMarkdown(item.goal))
+  return renderTask(item, given?.passed ?? [], (passed) => change({ type: 'task', passed }))
 }

@@ -11,10 +11,15 @@ const profile =
   (await store.activeProfile()) ??
   (await store.createProfile({ nickname: 'Comet', avatar: 'fox', ageBand: '3-5' }))
 const log = new EventLog(store)
+const params = new URLSearchParams(location.search)
+const only = params.get('only')
 const saved = sessionStorage.getItem('state')
 
 const session = new AssessmentSession({
-  assessment: assessment as Assessment,
+  assessment: {
+    ...(assessment as Assessment),
+    items: (assessment as Assessment).items.filter((item) => !only || item.type === only),
+  },
   course: 'sample-fractions',
   seed: 1,
   state: saved ? (JSON.parse(saved) as SessionState) : undefined,
@@ -27,4 +32,5 @@ const view = createAssessmentView({
   onExit: () => (document.body.dataset.done = 'true'),
 })
 document.querySelector('#app')!.append(view.element)
+view.focus()
 Object.assign(window, { events: () => store.events(profile.id) })

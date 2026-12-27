@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { earnedPoints, guessChance, parseNumber, scoreItem } from '../../src/app/assessment/score'
+import {
+  earnedPoints,
+  fits,
+  guessChance,
+  isEmpty,
+  parseNumber,
+  scoreItem,
+} from '../../src/app/assessment/score'
 import { shuffle, shuffleEntries, shuffleOptions } from '../../src/app/assessment/shuffle'
 import type { Item } from '../../src/schema/content'
 
@@ -113,7 +120,27 @@ describe('scoring', () => {
 
   it('gives a guessing chance only where one answer is picked', () => {
     const items = [choice, multi, numeric, order, match, hotspot, task]
-    expect(items.map(guessChance)).toEqual([0.25, 0, 0, 0, 0, 0, 0])
+    expect(items.map(guessChance)).toEqual([0.25, 0, 0, 0, 0, 1 / 3, 0])
+    expect(guessChance({ ...hotspot, answers: ['a', 'b'] })).toBe(0)
+  })
+
+  it('counts text that is not a number as empty', () => {
+    expect(isEmpty({ type: 'numeric', text: 'five' })).toBe(true)
+    expect(isEmpty({ type: 'numeric', text: '5' })).toBe(false)
+    expect(isEmpty(undefined)).toBe(true)
+  })
+
+  it('knows whether a saved answer still fits the item', () => {
+    expect(fits(choice, { type: 'choice', picked: 'b' })).toBe(true)
+    expect(fits(choice, { type: 'choice', picked: 'gone' })).toBe(false)
+    expect(fits(choice, { type: 'multi', picked: ['b'] })).toBe(false)
+    expect(fits(multi, { type: 'multi', picked: ['a', 'gone'] })).toBe(false)
+    expect(fits(order, { type: 'order', order: ['d', 'c', 'b', 'a'] })).toBe(true)
+    expect(fits(order, { type: 'order', order: ['a', 'b', 'c'] })).toBe(false)
+    expect(fits(order, { type: 'order', order: ['a', 'a', 'b', 'c'] })).toBe(false)
+    expect(fits(match, { type: 'match', pairs: { a: 'b' } })).toBe(true)
+    expect(fits(match, { type: 'match', pairs: { a: 'gone' } })).toBe(false)
+    expect(fits(task, { type: 'task', passed: ['a'] })).toBe(true)
   })
 })
 

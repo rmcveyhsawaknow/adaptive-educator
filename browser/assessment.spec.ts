@@ -40,6 +40,7 @@ test('an assessment can be done with the keyboard alone', async ({ page }) => {
   await keyboard.press('Space')
   await tabTo('button', 'Hint')
   await keyboard.press('Enter')
+  await expect(page.locator('.assessment-hints li')).toBeFocused()
   await expect(page.getByText('Fourths must all be the same size.')).toBeVisible()
   await next('Back')
   await expect(right).toBeChecked()
@@ -60,7 +61,7 @@ test('an assessment can be done with the keyboard alone', async ({ page }) => {
   const entries = page.locator('.item-order li')
   for (const [place, value] of ['\\frac{1}{8}', '\\frac{1}{4}'].entries()) {
     const entry = entries.filter({ has: page.locator('annotation', { hasText: value }) })
-    const up = entry.getByRole('button', { name: 'Move up' })
+    const up = entry.getByRole('button', { name: 'Up' })
     const index = () => entry.evaluate((element) => [...element.parentElement!.children].indexOf(element))
     await up.focus()
     while ((await index()) > place) {
@@ -108,7 +109,7 @@ test('an assessment can be done by touch, left and carried on', async ({ browser
   const tap = (name: string) => page.getByRole('button', { name, exact: true }).tap()
   await tap('Start')
   await page
-    .locator('.item-option')
+    .locator('.tile')
     .filter({ has: page.locator('input[value="a"]') })
     .tap()
   await tap('Next')
@@ -120,19 +121,22 @@ test('an assessment can be done by touch, left and carried on', async ({ browser
   await tap('I have not learned this yet')
   await tap('Next')
   await tap('Next')
-  await page.locator('.item-match .item-option').first().tap()
+  await page.locator('.item-match .tile').first().tap()
   // No sideways scrolling, and targets a finger can hit.
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
-  for (const box of await page.locator('.assessment button, .item-option').all())
+  for (const box of await page.locator('.assessment button:visible, .assessment .tile').all())
     expect((await box.boundingBox())!.height).toBeGreaterThanOrEqual(48)
   await tap('Next')
   await page.locator('.item-region').nth(1).tap()
   await tap('Finish')
 
-  await expect(heading(page)).toHaveText('1 question is blank')
+  await expect(heading(page)).toHaveText('2 questions are blank')
   await tap('Go to question 3')
   await page.getByRole('textbox').fill('1/3')
-  for (const name of ['Next', 'Next', 'Next', 'Finish']) await tap(name)
+  await tap('Next')
+  // The order was only looked at, so it was no answer yet.
+  await tap('This order is right')
+  for (const name of ['Next', 'Next', 'Finish']) await tap(name)
   await expect(heading(page)).toHaveText('Not there yet')
   await tap('Look over my answers')
   const verdicts = page.locator('.assessment-verdict')
@@ -145,4 +149,29 @@ test('an assessment can be done by touch, left and carried on', async ({ browser
   expect(recorded.filter((event) => event.verb === 'started')).toHaveLength(1)
   expect(recorded.at(-1)).toMatchObject({ verb: 'completed' })
   await context.close()
+})
+
+test('arrow keys in a match keep the answers of the other rows', async ({ page }) => {
+  await openFixture(page, 'assessment.html?only=match')
+  await page.getByRole('button', { name: 'Start' }).click()
+  const rows = page.locator('.item-match fieldset')
+  await rows.nth(0).locator('input').first().focus()
+  await page.keyboard.press('Space')
+  const kept = await rows.nth(0).locator('input:checked').inputValue()
+  // Going through every choice of the second row passes over the one picked in the first.
+  await page.keyboard.press('Tab')
+  for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowDown')
+  await expect(rows.nth(1).locator('input:checked')).toHaveCount(1)
+  await expect(rows.nth(0).locator('input:checked')).toHaveValue(kept)
+})
+
+test('text that is not a number is kept, and named before handing in', async ({ page }) => {
+  await openFixture(page, 'assessment.html?only=numeric')
+  await page.getByRole('button', { name: 'Start' }).click()
+  await page.getByRole('textbox').fill('a third')
+  await page.getByRole('button', { name: 'Finish' }).click()
+  await expect(page.getByText('The answer to question 1 is not a number we can read.')).toBeVisible()
+  await page.getByRole('button', { name: 'Go to question 1' }).click()
+  await expect(page.getByRole('textbox')).toHaveValue('a third')
+  await expect(page.getByText('Write a number')).toBeVisible()
 })

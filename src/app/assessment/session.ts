@@ -1,8 +1,9 @@
 // One run through an assessment: which item is next, what was answered, and what it adds up to.
 // No page code. The view in ./view.ts draws it.
 import type { Assessment, Item } from '../../schema/content.ts'
+import type { EventPlace } from '../../engine/events.ts'
 import type { NewEvent } from '../storage/event-log.ts'
-import { earnedPoints, guessChance, pointsFor, scoreItem, type Response } from './score.ts'
+import { earnedPoints, fits, guessChance, isEmpty, pointsFor, scoreItem, type Response } from './score.ts'
 
 export interface Answer {
   response?: Response
@@ -22,6 +23,8 @@ export interface SessionState {
   shown: string[]
   position: number
   answers: Record<string, Answer>
+  /** The assessment is over. A finished state is never carried on, so nothing is recorded twice. */
+  done: boolean
 }
 
 export interface Choice {
@@ -30,15 +33,22 @@ export interface Choice {
   /** How precisely the ability is known, in logits. */
   standardError: number
 }
-/** Picks the next item in adaptive delivery. The adaptive engine provides it (#21). */
-export type Chooser = (left: readonly Item[], answered: readonly { item: Item; score: number }[]) => Choice
-
-export interface ItemResult {
+export interface Answered {
   item: Item
-  answer: Answer
-  blank: boolean
   /** From 0 to 1, before hint cost. */
   score: number
+  answer: Readonly<Answer>
+}
+/** Picks the next item in adaptive delivery. The adaptive engine provides it (#21). */
+export type Chooser = (
+  left: readonly Item[],
+  answered: readonly Answered[],
+  /** Time spent so far, also before a break. */
+  seconds: number,
+) => Choice
+
+export interface ItemResult extends Answered {
+  blank: boolean
   earned: number
 }
 
@@ -48,7 +58,11 @@ export interface AssessmentResult {
   possible: number
   /** Share of the points, from 0 to 1. */
   score: number
-  passed: boolean
+  /**
+   * Undefined in adaptive delivery. It aims for a mix of right and wrong answers at every level, so the share
+   * says nothing about the learner. The ability estimate does.
+   */
+  passed: boolean | undefined
   /** Average score per skill, best first. */
   skills: { skill: string; score: number }[]
 }
@@ -84,6 +98,8 @@ export class AssessmentSession {
   readonly #now: () => number
   #position: number
   #begun = false
+  /** Seconds since the learner started or carried on. Events add up, so each one tells only its own part. */
+  #sitting = 0
   #result: AssessmentResult | undefined
   /** When the clock was started, or undefined while it is paused. */
   #since: number | undefined
@@ -96,25 +112,46 @@ export class AssessmentSession {
     this.items = assessment.items.filter((item) => tasks || item.type !== 'task')
     if (assessment.delivery.mode === 'adaptive' && !options.choose)
       throw new Error('Adaptive delivery needs a chooser')
+    if (this.items.length === 0) throw new Error(`${assessment.id} has no items that can be done here`)
+    this.seed = options.seed ?? crypto.getRandomValues(new Uint32Array(1))[0]
+    this.#shown = this.#adaptive ? [] : [...this.items]
+    this.#answers = new Map()
+    this.#position = 0
+    this.resumed = !!state && this.#restore(state)
+    if (state && this.resumed) this.seed = state.seed
+    else if (this.#adaptive) this.#extend()
+  }
+
+  /**
+   * Takes over a saved state. Items that are gone, or cannot be done here any more, are dropped, and so are
+   * answers that no longer fit their item. Every other answer is kept.
+   */
+  #restore(state: SessionState): boolean {
+    if (state.assessment !== this.assessment.id || state.done) return false
     const byId = new Map(this.items.map((item) => [item.id, item]))
-    // The content may have changed since the state was saved. Then it is safer to begin again.
-    const resumable =
-      state?.assessment === assessment.id &&
-      state.shown.length > 0 &&
-      state.shown.every((id) => byId.has(id))
-    if (resumable) {
-      this.seed = state.seed
-      this.#shown = state.shown.map((id) => byId.get(id)!)
-      this.#answers = new Map(Object.entries(structuredClone(state.answers)))
-      this.#position = Math.min(state.position, state.shown.length - 1)
-    } else {
-      this.seed = options.seed ?? crypto.getRandomValues(new Uint32Array(1))[0]
-      this.#shown = assessment.delivery.mode === 'fixed' ? [...this.items] : []
-      this.#answers = new Map()
-      this.#position = 0
-      if (this.#adaptive) this.#extend()
+    const shown = state.shown.flatMap((id) => byId.get(id) ?? [])
+    if (shown.length === 0) return false
+    for (const item of shown) {
+      const answer = state.answers[item.id]
+      if (!answer) continue
+      const { response, ...rest } = structuredClone(answer)
+      this.#answers.set(item.id, response && fits(item, response) ? { ...rest, response } : rest)
     }
-    this.resumed = resumable
+    if (this.#adaptive) {
+      // Only the last item may still be open. An earlier answer that was dropped cannot be asked again.
+      const settled = shown.filter((item, i) => i === shown.length - 1 || !this.#isBlank(item))
+      this.#shown.push(...settled)
+      if (!this.#isBlank(settled.at(-1)!) && state.shown.at(-1) !== settled.at(-1)!.id && !this.#extend()) {
+        this.#shown.length = 0
+        this.#answers.clear()
+        return false
+      }
+      this.#position = this.#shown.length - 1
+    } else {
+      const position = this.#shown.findIndex((item) => item.id === state.shown[state.position])
+      this.#position = position >= 0 ? position : (this.blanks[0] ?? 0)
+    }
+    return true
   }
 
   get current(): Item {
@@ -191,6 +228,11 @@ export class AssessmentSession {
     this.#position = position
   }
 
+  /** Positions where something was typed that is not a number. */
+  get unread(): number[] {
+    return this.blanks.filter((position) => this.#answers.get(this.#shown[position].id)?.response)
+  }
+
   /** Positions with no answer, so the learner can be asked once before handing in. */
   get blanks(): number[] {
     return this.#shown.flatMap((item, position) => (this.#isBlank(item) ? [position] : []))
@@ -228,7 +270,8 @@ export class AssessmentSession {
   leave(): void {
     if (!this.#begun || this.#result) return
     this.pause()
-    this.#record({ verb: 'left', ...this.#place, seconds: this.#seconds })
+    this.#record({ verb: 'left', ...this.#place, seconds: round(this.#sitting) })
+    this.#sitting = 0
   }
 
   snapshot(): SessionState {
@@ -239,6 +282,7 @@ export class AssessmentSession {
       shown: this.#shown.map((item) => item.id),
       position: this.#position,
       answers: Object.fromEntries(this.#answers),
+      done: !!this.#result,
     })
   }
 
@@ -255,7 +299,7 @@ export class AssessmentSession {
   }
 
   get #seconds(): number {
-    return round([...this.#answers.values()].reduce((sum, answer) => sum + answer.seconds, 0))
+    return [...this.#answers.values()].reduce((sum, answer) => sum + answer.seconds, 0)
   }
 
   #record(...events: NewEvent[]): void {
@@ -264,7 +308,7 @@ export class AssessmentSession {
 
   #isBlank(item: Item): boolean {
     const answer = this.#answers.get(item.id)
-    return !answer?.response && !answer?.notLearned
+    return !answer?.notLearned && isEmpty(answer?.response)
   }
 
   #change(changes: Partial<Answer>): void {
@@ -276,7 +320,9 @@ export class AssessmentSession {
   #tick(): void {
     if (this.#since === undefined || this.#result) return
     const now = this.#now()
-    this.#change({ seconds: this.answer.seconds + (now - this.#since) / 1000 })
+    const seconds = (now - this.#since) / 1000
+    this.#sitting += seconds
+    this.#change({ seconds: this.answer.seconds + seconds })
     this.#since = now
   }
 
@@ -286,11 +332,11 @@ export class AssessmentSession {
     if (delivery.mode !== 'adaptive') return false
     if (this.#shown.length >= delivery.maxItems) return false
     const left = this.items.filter((item) => !this.#shown.includes(item))
-    const answered = this.#shown.map((item) => ({
-      item,
-      score: scoreItem(item, this.#answers.get(item.id)?.response),
-    }))
-    const { item, standardError } = this.#options.choose!(left, answered)
+    const answered = this.#shown.map((item) => {
+      const answer = this.#answers.get(item.id) ?? noAnswer()
+      return { item, score: scoreItem(item, answer.response), answer }
+    })
+    const { item, standardError } = this.#options.choose!(left, answered, this.#seconds)
     if (!item || (this.#shown.length >= delivery.minItems && standardError <= delivery.standardError)) {
       if (this.#shown.length === 0) throw new Error(`${this.assessment.id} has no item to start with`)
       return false
@@ -316,38 +362,41 @@ export class AssessmentSession {
       })
       .sort((a, b) => b.score - a.score)
     // Rounding must not fail a learner who has exactly the pass score.
-    const passed = score >= this.assessment.passScore - 1e-9
+    const passed = this.#adaptive ? undefined : score >= this.assessment.passScore - 1e-9
     this.#result = { items, earned, possible, score, passed, skills }
     this.#since = undefined
-    this.#record({ verb: 'completed', ...this.#place, seconds: this.#seconds, score: Math.min(1, score) })
+    this.#record({
+      verb: 'completed',
+      ...this.#place,
+      seconds: round(this.#sitting),
+      ...(!this.#adaptive && { score: Math.min(1, score) }),
+    })
     return this.#result
   }
 
   #eventFor(item: Item): NewEvent {
-    const answer = this.#answers.get(item.id) ?? noAnswer()
-    const about = { ...this.#place, object: item.id, skills: item.skills, seconds: round(answer.seconds) }
-    // A blank says nothing about ability, so the engine is told it was passed over.
-    if (this.#isBlank(item)) return { verb: 'skipped', ...about }
-    return {
-      verb: 'answered',
-      ...about,
-      difficulty: item.difficulty,
-      guess: guessChance(item),
-      score: scoreItem(item, answer.response),
-      hints: answer.hints,
-      attempt: 1,
-      readAloud: answer.readAloud,
-      modality:
-        item.type === 'task'
-          ? 'hands-on'
-          : item.type === 'hotspot'
-            ? 'interact'
-            : answer.readAloud
-              ? 'listen'
-              : 'read',
-      ...(answer.notLearned && { notLearned: true }),
-    }
+    return answerEvent(item, this.#answers.get(item.id) ?? noAnswer(), this.#place)
   }
 }
 
 const round = (seconds: number) => Math.round(seconds * 10) / 10
+
+/** The event for one answer. Quick checks in lessons use it too, with the number of the try. */
+export function answerEvent(item: Item, answer: Answer, place: EventPlace, attempt = 1): NewEvent {
+  const about = { ...place, object: item.id, skills: item.skills, seconds: round(answer.seconds) }
+  // A blank says nothing about ability, so the engine is told it was passed over.
+  if (!answer.notLearned && isEmpty(answer.response)) return { verb: 'skipped', ...about }
+  const read = answer.readAloud ? 'listen' : 'read'
+  return {
+    verb: 'answered',
+    ...about,
+    difficulty: item.difficulty,
+    guess: guessChance(item),
+    score: scoreItem(item, answer.response),
+    hints: answer.hints,
+    attempt,
+    readAloud: answer.readAloud,
+    modality: item.type === 'task' ? 'hands-on' : item.type === 'hotspot' ? 'interact' : read,
+    ...(answer.notLearned && { notLearned: true }),
+  }
+}

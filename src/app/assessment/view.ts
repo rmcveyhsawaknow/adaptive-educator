@@ -1,70 +1,92 @@
 // The screens of an assessment: start, questions, blanks, result and review (docs/design/flows.md, 10).
 import type { Item } from '../../schema/content.ts'
-import { h } from '../dom.ts'
+import { button, el, type Child } from '../../ui'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
-import { createItemView, type ItemViewOptions } from './item-view.ts'
+import { createItemView, type ItemView, type ItemViewOptions } from './item-view.ts'
 import type { AssessmentResult, AssessmentSession, ItemResult } from './session.ts'
 
 export interface AssessmentViewOptions extends Pick<ItemViewOptions, 'media' | 'renderTask'> {
   session: AssessmentSession
-  /** Called after every change with the session, so the answers so far can be saved. */
+  /** Called after every change, also when the assessment ends, so `session.snapshot()` can be saved. */
   onProgress?: () => void
   onFinish?: (result: AssessmentResult) => void
   /** The learner is done with the result, or chose to stop. */
   onExit: () => void
   /** Reads a text aloud. Left out where no voice on the device can (docs/privacy.md, P5). */
   speak?: (item: Item) => void
+  /** Replaces the words of the result. Placement shows what the learner can do and how sure it is (#21). */
+  renderResult?: (result: AssessmentResult) => { title: string; body: Child[] }
 }
 
 export interface AssessmentView {
   element: HTMLElement
+  /** Moves the focus to the title. Call it once the element is on the page. */
+  focus(): void
   /** Call when the learner leaves the page. */
   destroy(): void
+}
+
+const points = (value: number) => `${Math.round(value * 10) / 10}`
+
+function defaultResult(result: AssessmentResult): { title: string; body: Child[] } {
+  const { passed, earned, possible } = result
+  // An adaptive check aims for a mix of right and wrong answers, so its share says nothing by itself.
+  if (passed === undefined)
+    return { title: 'All done', body: [el('p', {}, 'Your plan now fits you better.')] }
+  return {
+    title: passed ? 'You can do this' : 'Not there yet',
+    body: [el('p', {}, `${points(earned)} of ${points(possible)} points`)],
+  }
 }
 
 export function createAssessmentView(options: AssessmentViewOptions): AssessmentView {
   const { session, media, renderTask, onProgress, onFinish, onExit, speak } = options
   const { assessment } = session
-  const element = h('section', { class: 'assessment', 'aria-label': assessment.title })
+  const element = el('section', { class: 'assessment', 'aria-label': assessment.title })
+  let title: HTMLElement
+  let drawn: ItemView[] = []
 
   /** Shows a screen and moves the focus to its title, so a screen reader starts there. */
-  const show = (title: HTMLElement, ...content: (Node | string | null | undefined | false)[]) => {
-    title.tabIndex = -1
-    element.replaceChildren(title, ...content.filter((node): node is Node => node instanceof Node))
+  const show = (text: string, ...content: Child[]) => {
+    title = el('h2', { tabindex: -1 }, text)
+    element.replaceChildren()
+    element.append(title, ...content.filter((node): node is Node => node instanceof Node))
     title.focus()
   }
-  const button = (label: string, onclick: () => void, main = false) =>
-    h('button', { type: 'button', class: main ? 'button button-main' : 'button', onclick }, label)
-  const actions = (...buttons: (Node | false | undefined)[]) =>
-    h('div', { class: 'assessment-actions' }, buttons)
+  const clear = () => {
+    for (const view of drawn) view.destroy()
+    drawn = []
+  }
+  const actions = (...buttons: Child[]) => el('div', { class: 'assessment-actions' }, ...buttons)
 
   const start = () => {
-    const { resumed } = session
-    const count =
-      session.total === undefined ? 'A short check that adapts to you.' : `${session.total} questions.`
+    const { resumed, position, total } = session
+    const length = total === undefined ? 'A short check that adapts to you.' : `${total} questions.`
     show(
-      h('h2', {}, assessment.title),
-      h('div', {}, markdown(assessment.summary)),
-      h(
+      assessment.title,
+      ...markdown(assessment.summary),
+      el(
         'p',
         {},
-        resumed ? 'Your answers so far are saved.' : `${count} No timer. You can stop and carry on later.`,
+        resumed ? 'Your answers so far are saved.' : `${length} No timer. You can stop and carry on later.`,
       ),
       actions(
-        button(
-          resumed ? `Carry on at question ${session.position + 1}` : 'Start',
-          () => (session.begin(), question()),
-          true,
-        ),
-        button('Not now', onExit),
+        button('Not now', { onPress: onExit }),
+        button(resumed ? `Carry on at question ${position + 1}` : 'Start', {
+          kind: 'main',
+          onPress() {
+            session.begin()
+            question()
+          },
+        }),
       ),
     )
   }
 
   const question = () => {
+    clear()
     const { current: item, position, total } = session
-    const number = `Question ${position + 1}${total === undefined ? '' : ` of ${total}`}`
-    const next = button(session.isLast ? 'Finish' : 'Next', () => goOn(view.response()), true)
+    const next = button(session.isLast ? 'Finish' : 'Next', { kind: 'main', onPress: goOn })
     const allowNext = () => {
       next.disabled = !session.canGoOn
     }
@@ -80,112 +102,123 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
         onProgress?.()
       },
     })
-    // An order counts as answered once it is shown.
-    if (view.response() && !session.answer.response && !session.answer.notLearned)
-      session.respond(view.response())
+    drawn = [view]
 
-    const hints = h('ul', { class: 'assessment-hints', role: 'status' })
-    const drawHints = () =>
-      hints.replaceChildren(
-        ...(item.hints ?? [])
-          .slice(0, session.answer.hints)
-          .map((hint) => h('li', {}, inlineMarkdown(hint.text))),
-      )
-    const hintButton =
-      item.hints &&
-      item.hints.length > session.answer.hints &&
-      button('Hint', () => {
+    const opened = () =>
+      (item.hints ?? [])
+        .slice(0, session.answer.hints)
+        .map((hint) => el('li', { tabindex: -1 }, ...inlineMarkdown(hint.text)))
+    const hints = el('ul', { class: 'assessment-hints' }, ...opened())
+    const hintButton = button('Hint', {
+      icon: 'help',
+      onPress() {
         session.takeHint()
-        drawHints()
-        if (session.answer.hints >= item.hints!.length) {
-          next.focus()
-          hintButton && hintButton.remove()
-        }
+        hints.replaceChildren(...opened())
+        // The focus goes to the new hint, which also reads it out.
+        ;(hints.lastElementChild as HTMLElement).focus()
+        hintButton.hidden = session.answer.hints >= item.hints!.length
         onProgress?.()
-      })
-    drawHints()
+      },
+    })
     allowNext()
     show(
-      h('h2', { class: 'assessment-count' }, number),
+      `Question ${position + 1}${total === undefined ? '' : ` of ${total}`}`,
       speak &&
-        button('Read aloud', () => {
-          session.markReadAloud()
-          speak(item)
+        button('Read aloud', {
+          icon: 'listen',
+          onPress() {
+            session.markReadAloud()
+            speak(item)
+          },
         }),
       view.element,
       hints,
       actions(
-        session.canGoBack && button('Back', () => (session.goTo(position - 1), question(), onProgress?.())),
-        hintButton,
+        session.canGoBack &&
+          button('Back', {
+            onPress() {
+              session.goTo(position - 1)
+              question()
+              onProgress?.()
+            },
+          }),
+        (item.hints?.length ?? 0) > session.answer.hints && hintButton,
         next,
       ),
-      h(
-        'button',
-        {
-          type: 'button',
-          class: 'button-link',
-          onclick() {
-            session.sayNotLearned()
-            goOn(undefined)
-          },
+      button('I have not learned this yet', {
+        kind: 'quiet',
+        onPress() {
+          session.sayNotLearned()
+          goOn()
         },
-        'I have not learned this yet',
-      ),
+      }),
     )
   }
 
-  const goOn = (response: ReturnType<ReturnType<typeof createItemView>['response']>) => {
-    if (response) session.respond(response)
+  const goOn = () => {
     if (session.isLast) {
       onProgress?.()
       if (session.blanks.length > 0) blanks()
-      else finish(session.handIn())
+      else handIn()
       return
     }
     session.next()
-    onProgress?.()
     if (session.result) finish(session.result)
-    else question()
+    else {
+      question()
+      onProgress?.()
+    }
   }
 
   const blanks = () => {
+    clear()
     const [first, ...more] = session.blanks
+    const unread = session.unread.map((position) => position + 1)
     show(
-      h('h2', {}, more.length > 0 ? `${more.length + 1} questions are blank` : '1 question is blank'),
-      h('p', {}, 'A blank counts as not yet, the same as a wrong answer.'),
+      more.length > 0 ? `${more.length + 1} questions are blank` : '1 question is blank',
+      el('p', {}, 'A blank counts as not yet, the same as a wrong answer.'),
+      unread.length > 0 &&
+        el('p', {}, `The answer to question ${unread.join(' and ')} is not a number we can read.`),
       actions(
-        button(`Go to question ${first + 1}`, () => (session.goTo(first), question()), true),
-        button('Hand in anyway', () => finish(session.handIn())),
+        button('Hand in anyway', { onPress: handIn }),
+        button(`Go to question ${first + 1}`, {
+          kind: 'main',
+          onPress() {
+            session.goTo(first)
+            question()
+          },
+        }),
       ),
     )
   }
 
+  const handIn = () => finish(session.handIn())
+
   const finish = (result: AssessmentResult) => {
+    clear()
+    onProgress?.()
     onFinish?.(result)
     showResult(result)
   }
 
   const showResult = (result: AssessmentResult) => {
-    const points = (value: number) => `${Math.round(value * 10) / 10}`
+    const { title, body } = (options.renderResult ?? defaultResult)(result)
     show(
-      h('h2', {}, result.passed ? 'You can do this' : 'Not there yet'),
-      // An adaptive check picks harder items for stronger learners, so its share says nothing by itself.
-      session.total !== undefined &&
-        h('p', {}, `${points(result.earned)} of ${points(result.possible)} points`),
+      title,
+      ...body,
       actions(
-        button('Continue', onExit, true),
-        button('Look over my answers', () => review(result)),
+        button('Look over my answers', { onPress: () => review(result) }),
+        button('Continue', { kind: 'main', onPress: onExit }),
       ),
     )
   }
 
-  const review = (result: AssessmentResult) => {
+  const review = (result: AssessmentResult) =>
     show(
-      h('h2', {}, 'Your answers'),
-      h('ol', { class: 'assessment-review' }, result.items.map(reviewItem)),
-      actions(button('Back to the result', () => showResult(result), true)),
+      'Your answers',
+      el('ol', { class: 'assessment-review' }, ...result.items.map(reviewItem)),
+      actions(button('Back to the result', { kind: 'main', onPress: () => showResult(result) })),
     )
-  }
 
   const reviewItem = ({ item, answer, blank, score }: ItemResult) => {
     const verdict = answer.notLearned
@@ -197,26 +230,25 @@ export function createAssessmentView(options: AssessmentViewOptions): Assessment
           : score > 0
             ? 'Partly right'
             : 'Not yet'
-    return h(
+    return el(
       'li',
       {},
-      h('p', { class: 'assessment-verdict' }, verdict),
+      el('h3', { class: 'assessment-verdict' }, verdict),
       createItemView({ item, seed: session.seed, media, response: answer.response, review: true }).element,
-      h('div', { class: 'assessment-explanation' }, markdown(item.explanation)),
+      ...markdown(item.explanation),
     )
   }
 
   // The time a learner spends in another tab says nothing about their pace.
-  const onVisibility = () => {
-    if (document.hidden) session.pause()
-    else session.resume()
-  }
+  const onVisibility = () => (document.hidden ? session.pause() : session.resume())
   document.addEventListener('visibilitychange', onVisibility)
   start()
   return {
     element,
+    focus: () => title.focus(),
     destroy() {
       document.removeEventListener('visibilitychange', onVisibility)
+      clear()
       session.leave()
     },
   }
