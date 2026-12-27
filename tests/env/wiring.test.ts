@@ -42,9 +42,15 @@ function measure(world: World, target = 'board') {
   return { message, volts: readings.map(({ property, value }) => [property, value]) }
 }
 /** The cable from the breaker is live whenever anything on the board is. */
-const volts = (voltage: number, toGround: number, atFeed = Math.max(voltage, toGround)) => [
+const volts = (
+  voltage: number,
+  toGround: number,
+  atFeed = Math.max(voltage, toGround),
+  neutralToGround = 0,
+) => [
   ['voltage', voltage],
   ['voltage-to-ground', toGround],
+  ['voltage-neutral-to-ground', neutralToGround],
   ['voltage-at-feed', atFeed],
 ]
 
@@ -100,7 +106,7 @@ describe('a light and its switch', () => {
     const world = lightCircuit('neutral')
     flip(world)
     expect(measure(world)).toMatchObject({
-      volts: volts(0, 120),
+      volts: volts(0, 120, 120, 120),
       message: expect.stringContaining('holder is still live'),
     })
     flip(world, 'switch')
@@ -114,7 +120,7 @@ describe('a light and its switch', () => {
     flip(world, 'switch')
     flip(world)
     expect(measure(world)).toMatchObject({
-      volts: volts(0, 120),
+      volts: volts(0, 120, 120, 120),
       message: expect.stringContaining('loose'),
     })
     expect(world.value('board', 'lit')).toBe(false)
@@ -136,10 +142,10 @@ describe('a light and its switch', () => {
 describe('an outlet', () => {
   it.each([
     ['right', 'brass', 'silver', 'green', 120, 120, /right for an outlet/],
-    ['with hot and neutral swapped', 'silver', 'brass', 'green', 120, 0, /should be safe is live/],
+    ['with hot and neutral swapped', 'silver', 'brass', 'green', 120, 0, /should be safe is live/, 120],
     ['without a ground', 'brass', 'silver', 'none', 120, 0, /no ground wire/],
     ['with a neutral on the ground screw', 'brass', 'green', 'none', 0, 120, /not on the silver screw/],
-    ['with a live ground screw', 'green', 'silver', 'none', 0, 0, /green screw is live.*not dead/],
+    ['with a live ground screw', 'green', 'silver', 'none', 0, 0, /green screw is live.*not dead/, 120],
     ['without a hot wire', 'none', 'silver', 'green', 0, 0, /No black hot wire.*not dead/],
     [
       'with ground in place of neutral',
@@ -151,12 +157,12 @@ describe('an outlet', () => {
       /ground wire is on the silver/,
     ],
     ['with ground as the only way back', 'brass', 'none', 'silver', 120, 0, /ground wire is on the silver/],
-  ])('that is wired %s', (_, hot, neutral, ground, voltage, toGround, message) => {
+  ])('that is wired %s', (_, hot, neutral, ground, voltage, toGround, message, neutralToGround = 0) => {
     const world = outletCircuit(hot, neutral, ground)
     flip(world)
     for (const target of ['board', 'socket'])
       expect(measure(world, target)).toMatchObject({
-        volts: volts(voltage, toGround, 120),
+        volts: volts(voltage, toGround, 120, neutralToGround),
         message: expect.stringMatching(message),
       })
   })
@@ -216,7 +222,9 @@ describe('proving a board dead', () => {
 
   it('has a test outlet that is live whatever the breaker does', () => {
     const world = bench()
-    expect(measure(world, 'test-point').volts).toEqual(volts(120, 120).slice(0, 2))
+    expect(measure(world, 'test-point').volts).toEqual(
+      volts(120, 120).filter(([property]) => property !== 'voltage-at-feed'),
+    )
   })
 
   it('keeps the breaker off while the lock is on it', () => {

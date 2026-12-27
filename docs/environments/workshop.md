@@ -59,7 +59,7 @@ Every wire starts loose, so the wiring is the learner's own work. Wires can only
 | Wire a switch | `set` on the `light-switch` | `wire`: `none`, `hot`, `neutral`, or `across` for one black and one white wire |
 | Tighten | `use` the `screwdriver` on the `practice-board` | `tight`. Moving a wire or a part makes it loose again |
 | Lock | `place` the `breaker-lock` on the `breaker`, which must be off | `done`. The breaker stays off until the lock is picked up |
-| Test | `measure` the `practice-board`, an `outlet` or the `test-point` with the `multimeter` | `voltage` (hot to neutral), `voltage-to-ground` and, except at the `test-point`, `voltage-at-feed`. Each is 0 or 120 |
+| Test | `measure` the `practice-board`, an `outlet` or the `test-point` with the `multimeter` | `voltage` (hot to neutral), `voltage-to-ground`, `voltage-neutral-to-ground` and, except at the `test-point`, `voltage-at-feed`. Each is 0 or 120 |
 | Light the lamp | `switch-on` the `light-switch` or the `breaker` | `lit` |
 
 The board shows the voltage at the lamp when there is a cable to it. Without one, it shows the first outlet, or else the ends of the cable.
@@ -71,8 +71,9 @@ The board shows the voltage at the lamp when there is a cable to it. Without one
 | Mistake | What happens |
 | --- | --- |
 | Hot shares a screw with neutral or ground, or a switch joins hot and neutral | The breaker trips at once and says why |
-| Switch in the neutral wire | It works, but with the switch off the holder is live: 0 V to neutral, 120 V to ground |
-| Loose screws | Nothing runs, but the wires are live: 0 V to neutral, 120 V to ground |
+| Switch in the neutral wire | It works, but with the switch off the holder is live: 0 V to neutral, 120 V to ground. The neutral side is live too, through the bulb: 120 V to ground |
+| Loose screws | Nothing runs, but the wires are live: 0 V to neutral, 120 V to ground. At a lamp, the neutral shows 120 V to ground too |
+| Hot on the silver or green screw of an outlet | 120 V from neutral to ground |
 | Hot and neutral swapped on an outlet | 120 V to neutral, 0 V from the brass screw to ground. The message says which side is live |
 | Ground on the silver screw | 120 V to neutral. The message explains why the ground wire must not carry current |
 | No ground on an outlet | 120 V to neutral, 0 V to ground |
