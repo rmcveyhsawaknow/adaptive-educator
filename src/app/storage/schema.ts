@@ -49,6 +49,7 @@ export const masterySchema = z.strictObject({
   halfLife: z.number().check(z.positive()),
   attempts: z.number().check(z.int(), z.nonnegative()),
   lastSeen: time,
+  updated: time,
   successDays: z.number().check(z.int(), z.nonnegative()),
   lastSuccess: time,
   information: z.number().check(z.nonnegative()),

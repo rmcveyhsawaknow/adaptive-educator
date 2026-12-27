@@ -83,7 +83,7 @@ A learner can stop between items and resume. Grades K to 2 are offered a break e
 | Update | Before each scored answer add 0.04 to the mean, the expected gain from practice, and 0.01 to the variance. Then apply section 2 |
 | Outputs | Mean, variance, state and recall per skill |
 
-**Spread to neighbors.** When a mean rises by `x`, prerequisites with no direct answers yet rise by `0.3x`. When it falls, skills that build on it and have no direct answers fall by the same share. It goes one step only and never changes a variance. The rules below need direct answers or the placement seed, so spread alone cannot create a claim.
+**Spread to neighbors.** When a mean rises by `x`, prerequisites with no direct answers yet rise by `0.3x`. When it falls, skills that build on it and have no direct answers fall by the same share. When an item has several skills, all of them are updated before any change spreads. It goes one step only and never changes a variance. The rules below need direct answers or the placement seed, so spread alone cannot create a claim.
 
 **States.** `b` is the skill's own difficulty.
 
@@ -95,7 +95,7 @@ A learner can stop between items and resume. Grades K to 2 are offered a break e
 | Mastered | The same at 0.85, and success on at least 2 different days |
 | Needs review | Meets the proficient rule today, and predicted recall is under 0.80 |
 
-A skill with no answers counts as *already known* when the placement seed gives a 95 percent chance that it is proficient. The plan then skips it, and the learner can still open it.
+A skill with no answers counts as *already known* when the placement seed gives a 95 percent chance that it is proficient. The plan then skips it, and the learner can still open it. It stays secure through its first three answers, as long as today's estimate still gives an 80 percent chance that it is proficient.
 
 **Forgetting.** Recall after `d` days is `2^(-d / h)`, the form used in half-life regression [2]. The half-life `h` starts at 7 days (*assumed*) and changes at the first scored answer of a new day:
 
@@ -103,7 +103,7 @@ A skill with no answers counts as *already known* when the placement seed gives 
 
 - Right: `h × (1.2 + 2 × (1 - recall))`. Recalling something nearly forgotten strengthens it most.
 - Wrong: `h × 0.6`.
-- `h` stays between 3 and 180 days. The variance grows by 0.003 per day away. This applies whenever a state is read, and is stored at the next answer. An old estimate becomes less certain, not lower.
+- `h` stays between 3 and 180 days. The variance grows by 0.003 per day since the last answer or placement. This applies whenever a state is read, and is stored at the next answer. An old estimate becomes less certain, not lower.
 
 A proficient skill is due for review when recall drops below 0.80, which is after about a third of its half-life.
 

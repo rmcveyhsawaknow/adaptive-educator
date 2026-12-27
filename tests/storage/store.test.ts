@@ -20,6 +20,7 @@ const mastery = {
   lastSeen: 1000,
   startAbility: 0,
   startUncertainty: 1.6,
+  updated: 1000,
   successDays: 1,
   lastSuccess: 1000,
   information: 0.9,

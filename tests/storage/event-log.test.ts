@@ -90,6 +90,7 @@ describe('learning', () => {
     lastSeen: 0,
     startAbility: 1,
     startUncertainty: 1,
+    updated: 0,
     successDays: 0,
     lastSuccess: 0,
     information: 0,

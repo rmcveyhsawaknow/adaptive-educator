@@ -18,6 +18,8 @@ export interface MasteryRecord {
   attempts: number
   /** The last counted answer, in milliseconds since 1970. 0 before the first. */
   lastSeen: number
+  /** When the estimate last changed through placement or an answer, or 0. */
+  updated: number
   /** Different days with a right answer, and the time of the first right answer on the last of them. */
   successDays: number
   lastSuccess: number

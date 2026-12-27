@@ -27,4 +27,4 @@ Build a `Mastery` from the saved state. Every question about time takes the time
 
 ## Placement
 
-Placement (#21) calls `notePlacement` for each answer, which keeps it as evidence for strengths and reading, then `seed` with the result.
+Placement (#21) calls `notePlacement` for each answer, which keeps it as evidence for strengths and reading, then `seed` with the result and the time.

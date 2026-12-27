@@ -128,6 +128,7 @@ export class ReferenceEngine {
       this.bySubject[subject].map((s) => this.ids[s.id]),
       mean,
       sd,
+      timeOf(0),
     )
   }
 
@@ -165,7 +166,7 @@ export class ReferenceEngine {
   }
 
   alreadyKnown(skill: number): boolean {
-    return this.mastery.alreadyKnown(this.ids[skill])
+    return this.estimate(skill).attempts === 0 && this.mastery.alreadyKnown(this.ids[skill])
   }
 
   private secure(skill: number, day: number): boolean {

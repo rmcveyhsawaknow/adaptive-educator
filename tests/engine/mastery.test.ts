@@ -73,6 +73,7 @@ describe('weighing an answer', () => {
     expect(countedScore(answer({ attempt: 2, score: 0 }))).toBeUndefined()
     expect(countedScore(answer({ attempt: 3 }))).toBeUndefined()
     expect(countedScore(answer({ notLearned: true, guess: 0.25 }))).toBe(0)
+    expect(countedScore(answer({ notLearned: true, attempt: 2 }))).toBeUndefined()
   })
 })
 
@@ -112,6 +113,15 @@ describe('the estimate', () => {
     expect(both.get('m.a.first').ability).toBeLessThan(one.ability)
   })
 
+  it('does not depend on the order of skills that build on each other', () => {
+    for (const score of [0, 1]) {
+      const both = (...skills: string[]) => after({ skills, score })
+      const [one, other] = [both('m.a.first', 'm.a.second'), both('m.a.second', 'm.a.first')]
+      for (const id of ['m.a.first', 'm.a.second']) expect(one.get(id)).toEqual(other.get(id))
+      expect(one.get('m.a.first').ability).toBe(one.get('m.a.second').ability)
+    }
+  })
+
   it('ignores skills that have left the graph', () => {
     expect(after({ skills: ['m.a.gone'] }).changes()).toEqual([])
   })
@@ -149,7 +159,7 @@ describe('states', () => {
 
   it('needs four answers, however sure the estimate is', () => {
     const mastery = new Mastery(graph, start)
-    mastery.seed(['m.a.second'], 5, 0.1)
+    mastery.seed(['m.a.second'], 5, 0.1, noon(0))
     times(3).forEach(() => mastery.answer(answer()))
     expect(state(mastery)).toBe('learning')
     mastery.answer(answer())
@@ -172,10 +182,14 @@ describe('states', () => {
   it('counts a skill as already known only from placement', () => {
     const mastery = new Mastery(graph, start)
     expect(mastery.isSecure('m.a.first', noon(0))).toBe(false)
-    mastery.seed(['m.a.first'], 3, 0.5)
+    mastery.seed(['m.a.first'], 3, 0.5, noon(0))
     expect(mastery.alreadyKnown('m.a.first')).toBe(true)
     expect(mastery.isSecure('m.a.first', noon(400))).toBe(true)
-    mastery.seed(['m.a.first'], 1.5, 0.5)
+    mastery.answer(answer({ skills: ['m.a.first'] }))
+    expect(mastery.isSecure('m.a.first', noon(0))).toBe(true)
+    times(8).forEach(() => mastery.answer(answer({ skills: ['m.a.first'], score: 0 })))
+    expect(mastery.isSecure('m.a.first', noon(0))).toBe(false)
+    mastery.seed(['m.a.first'], 1.5, 0.5, noon(0))
     expect(mastery.alreadyKnown('m.a.first')).toBe(false)
   })
 })
@@ -213,6 +227,22 @@ describe('forgetting and review', () => {
     expect(halfLife({}, { time: noon(7) })).toBeCloseTo(7 * 2.2)
     expect(halfLife({}, { time: noon(7), score: 0 })).toBeCloseTo(7 * 0.6)
     expect(halfLife({}, ...[1, 2, 3, 4, 5].map((d) => ({ time: noon(d), score: 0 })))).toBe(3)
+  })
+
+  it('recovers when the clock was a year ahead', () => {
+    const days = [1, 2, 3].map((d) => ({ time: noon(d), difficulty: 3 }))
+    const mastery = after({ time: noon(365) }, ...days, ...days)
+    expect(mastery.recall('m.a.second', noon(3) + 7 * DAY)).toBeLessThan(0.9)
+    expect(mastery.get('m.a.second').successDays).toBeGreaterThanOrEqual(3)
+  })
+
+  it('starts fading again from a new placement', () => {
+    const mastery = after({})
+    mastery.seed(['m.a.second'], 1, 0.6, noon(100))
+    const fresh = new Mastery(graph, start)
+    fresh.seed(['m.a.second'], 1, 0.6, noon(100))
+    const sure = (m: Mastery) => m.confidence('m.a.second', 0, noon(100))
+    expect(sure(mastery)).toBeCloseTo(sure(fresh))
   })
 
   it('grows less certain with time away, not lower', () => {

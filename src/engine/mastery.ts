@@ -48,11 +48,17 @@ const dayOf = (time: number) => Math.floor((time - new Date(time).getTimezoneOff
  * only a right second try counts.
  */
 export function countedScore(event: ScoredEvent): number | undefined {
-  if (event.verb === 'answered' && event.notLearned) return 0
+  const notLearned = event.verb === 'answered' && event.notLearned
   if (event.attempt > 2) return undefined
-  if (event.attempt === 2) return event.score >= MASTERY.success ? MASTERY.helpedScore : undefined
+  if (event.attempt === 2)
+    return !notLearned && event.score >= MASTERY.success ? MASTERY.helpedScore : undefined
+  if (notLearned) return 0
   return event.hints > 0 ? Math.min(event.score, MASTERY.helpedScore) : event.score
 }
+
+/** Certainty fades with the days since the estimate last changed. */
+const agedVariance = ({ uncertainty, updated }: MasteryRecord, time: number) =>
+  uncertainty ** 2 + (updated ? (MASTERY.forgetVariancePerDay * Math.max(0, time - updated)) / DAY : 0)
 
 /** An estimate for a skill with no answers of its own yet. */
 function freshRecord(skill: string, ability: number, uncertainty: number): MasteryRecord {
@@ -65,6 +71,7 @@ function freshRecord(skill: string, ability: number, uncertainty: number): Maste
     halfLife: MASTERY.startHalfLife,
     attempts: 0,
     lastSeen: 0,
+    updated: 0,
     successDays: 0,
     lastSuccess: 0,
     information: 0,
@@ -131,7 +138,7 @@ export class Mastery {
    * Starts skills from a placement result. Skills with answers of their own keep their history, and take the
    * new estimate.
    */
-  seed(skills: readonly string[], ability: number, uncertainty: number): void {
+  seed(skills: readonly string[], ability: number, uncertainty: number, time: number): void {
     const wide = Math.hypot(uncertainty, MASTERY.skillSpread)
     for (const skill of skills)
       Object.assign(this.#edit(skill), {
@@ -139,6 +146,7 @@ export class Mastery {
         uncertainty: wide,
         startAbility: ability,
         startUncertainty: wide,
+        updated: time,
       })
   }
 
@@ -158,7 +166,9 @@ export class Mastery {
     const counted = this.#count(event)
     if (!counted) return
     const { skills, score, guess, share } = counted
-    for (const id of skills) this.#practice(id, event, score, guess, share)
+    const gains = skills.map((id) => this.#practice(id, event, score, guess, share))
+    // After all of them, so a skill with evidence from this answer is not moved a second time.
+    skills.forEach((id, i) => this.#spread(id, gains[i]!))
   }
 
   /** Which skills an answer counts for, and how. Undefined when it is not evidence. */
@@ -171,11 +181,11 @@ export class Mastery {
     return { skills, score, guess, share: 1 / event.skills.length }
   }
 
-  #practice(id: string, event: ScoredEvent, score: number, guess: number, share: number): void {
+  /** Updates one skill and returns how far its estimate moved. */
+  #practice(id: string, event: ScoredEvent, score: number, guess: number, share: number): number {
     const record = this.#edit(id)
     const { time, difficulty } = event
     const success = score >= MASTERY.success
-    const away = record.lastSeen ? Math.max(0, time - record.lastSeen) / DAY : 0
     if (record.lastSeen && dayOf(time) > dayOf(record.lastSeen)) {
       const factor = success ? 1.2 + 2 * (1 - this.recall(id, time)) : 0.6
       record.halfLife = Math.min(
@@ -186,22 +196,23 @@ export class Mastery {
 
     addEvidence(record, difficulty, guess, score, share, record.ability)
 
-    if (success && (!record.lastSuccess || dayOf(time) > dayOf(record.lastSuccess))) {
+    if (success && (!record.lastSuccess || dayOf(time) !== dayOf(record.lastSuccess))) {
       record.successDays++
       record.lastSuccess = time
     }
-    record.lastSeen = Math.max(time, record.lastSeen)
+    // Also when the clock was set back, or a wrong date would hold up review until it arrives.
+    record.lastSeen = time
     record.attempts++
 
     const before = record.ability
     const expected = before + MASTERY.practiceGain
-    const variance =
-      record.uncertainty ** 2 + MASTERY.forgetVariancePerDay * away + MASTERY.practiceVariance
+    const variance = agedVariance(record, time) + MASTERY.practiceVariance
+    record.updated = time
     const { pull, information } = weigh(expected, difficulty, guess, score)
     const next = 1 / (1 / variance + share * information)
     record.uncertainty = Math.sqrt(next)
     record.ability = expected + next * share * pull
-    this.#spread(id, record.ability - before)
+    return record.ability - before
   }
 
   /** Success hints at the prerequisites, failure at what builds on the skill. One step, and faintly. */
@@ -240,10 +251,9 @@ export class Mastery {
 
   /** Chance that the learner is past a bar, in logits above the skill's difficulty. */
   confidence(skill: string, bar: number, time: number): number {
-    const { ability, uncertainty, lastSeen } = this.get(skill)
-    const away = lastSeen ? Math.max(0, time - lastSeen) / DAY : 0
-    const spread = Math.sqrt(uncertainty ** 2 + MASTERY.forgetVariancePerDay * away)
-    return normalCdf((ability - this.#graph.difficulty(skill) - bar) / spread)
+    const record = this.get(skill)
+    const above = record.ability - this.#graph.difficulty(skill) - bar
+    return normalCdf(above / Math.sqrt(agedVariance(record, time)))
   }
 
   state(skill: string, time: number): MasteryState {
@@ -257,16 +267,22 @@ export class Mastery {
       : 'proficient'
   }
 
-  /** Placement showed that the learner almost surely has this skill, so it need not be taught. */
+  /** Placement showed that the learner almost surely has this skill. */
   alreadyKnown(skill: string): boolean {
-    const { attempts, startAbility, startUncertainty } = this.get(skill)
+    const { startAbility, startUncertainty } = this.get(skill)
     const above = startAbility - this.#graph.difficulty(skill) - MASTERY.proficient
-    return attempts === 0 && normalCdf(above / startUncertainty) >= MASTERY.knownConfidence
+    return normalCdf(above / startUncertainty) >= MASTERY.knownConfidence
   }
 
   /** The learner has the skill, also when it is due for review. */
   isSecure(skill: string, time: number): boolean {
-    return this.get(skill).attempts === 0 ? this.alreadyKnown(skill) : this.#isProficient(skill, time)
+    const { attempts } = this.get(skill)
+    if (attempts >= MASTERY.minAttempts) return this.#isProficient(skill, time)
+    // A few answers do not undo what placement showed, unless they cast doubt on it.
+    return (
+      this.alreadyKnown(skill) &&
+      (attempts === 0 || this.confidence(skill, MASTERY.proficient, time) >= MASTERY.claimConfidence)
+    )
   }
 
   #isProficient(skill: string, time: number): boolean {
