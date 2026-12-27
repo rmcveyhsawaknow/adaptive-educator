@@ -60,6 +60,9 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run e2e -- ${{ matrix.part.args }}
+      - name: Show the page of each failed test
+        if: failure()
+        run: find test-results -name error-context.md -exec sed -n '/^# Page snapshot/,/^# Test source/p' {} +
 
   # One check for all parts, for branch rules and for people.
   browser:
