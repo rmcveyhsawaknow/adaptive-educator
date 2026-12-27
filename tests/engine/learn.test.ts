@@ -90,8 +90,9 @@ describe('learning from events', () => {
     expect([...state.mastery].sort(byId)).toEqual([...learn(start, events).mastery!].sort(byId))
   })
 
-  it('leaves placement items to the placement engine', () => {
-    expect(learn(start, [answer({ type: 'placement' }), left]).mastery).toEqual([])
+  it('keeps placement answers as evidence, without counting them as practice', () => {
+    const [record] = learn(start, [answer({ type: 'placement' }), left]).mastery!
+    expect(record).toMatchObject({ skill: 's.quantitative.a', attempts: 0, ability: 0, information: 0.25 })
   })
 })
 

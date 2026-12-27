@@ -4,7 +4,7 @@
 import * as z from 'zod/mini'
 import type { ActivityType, EventSummary, LearningEvent, LearningVerb } from '../../engine/events.ts'
 import { DIMENSIONS } from '../../engine/skill-graph.ts'
-import type { EngineRecords, MasteryRecord, PlanRecord } from '../../engine/records.ts'
+import type { EngineRecords, MasteryRecord, PlacementRecord, PlanRecord } from '../../engine/records.ts'
 import type { GradeBand, Modality } from '../../schema/content.ts'
 import type { Response } from '../assessment/score.ts'
 
@@ -112,8 +112,43 @@ const strengthHistorySchema = z
   )
   .check(z.maxLength(1000))
 
+const estimate = {
+  ability: z.number(),
+  uncertainty: z.number().check(z.nonnegative()),
+}
+const placementSchema = z.strictObject({
+  running: z.record(
+    id,
+    z.strictObject({
+      subject: id,
+      start: z.strictObject({ ...estimate, reading: z.optional(z.number()) }),
+      answers: z
+        .array(
+          z.strictObject({
+            item: id,
+            domain: id,
+            difficulty: z.number(),
+            guess: z.number().check(z.minimum(0), z.maximum(1)),
+            score: z.number().check(z.minimum(0), z.maximum(1)),
+          }),
+        )
+        .check(z.maxLength(200)),
+    }),
+  ),
+  results: z.record(
+    id,
+    z.strictObject({
+      time,
+      ...estimate,
+      items: z.number().check(z.int(), z.nonnegative()),
+      domains: z.record(id, z.strictObject(estimate)),
+    }),
+  ),
+}) satisfies z.ZodMiniType<PlacementRecord>
+
 export const engineRecordsSchema = z.strictObject({
   start: z.optional(z.strictObject({ grade: z.number().check(z.int(), z.minimum(0), z.maximum(12)) })),
+  placement: z.optional(placementSchema),
   behavior: z.optional(behaviorSchema),
   strengthHistory: z.optional(strengthHistorySchema),
   dismissedStrengths: z.optional(z.array(z.enum(DIMENSIONS))),

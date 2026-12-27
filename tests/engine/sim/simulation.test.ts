@@ -20,7 +20,7 @@ describe('simulated learners', { timeout: 60_000 }, () => {
     check('Placement error (RMSE, logits)', m.placementRmse, { max: 0.75 })
     check('Placement bias (logits)', m.placementBias, { min: -0.2, max: 0.2 })
     check('Placements within one logit', m.placementWithinOne, { min: 0.8 })
-    check('Placements that reach the confidence target', m.placementConfident, { min: 0.55 })
+    check('Placements that reach the confidence target', m.placementConfident, { min: 0.85 })
   })
 
   it('work in the target success band', () => {

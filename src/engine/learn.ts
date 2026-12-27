@@ -2,6 +2,7 @@
 import { observeBehavior } from './behavior.ts'
 import { weekOf } from './events.ts'
 import { Mastery } from './mastery.ts'
+import { observePlacement } from './placement.ts'
 import type { EngineChanges, EngineState, Learn, StrengthHistory } from './records.ts'
 import type { SkillGraph } from './skill-graph.ts'
 import { rankStrengths } from './strengths.ts'
@@ -14,15 +15,18 @@ export const createLearn =
   (state, events) => {
     const mastery = new Mastery(graph, state)
     let behavior = state.records.behavior ?? {}
+    let placement = state.records.placement
     for (const event of events) {
       behavior = observeBehavior(behavior, event, mastery)
-      // Placement items are left to the placement engine (#21), which seeds the estimates.
+      placement = observePlacement(graph, mastery, state, placement, event)
+      // Placement answers move no estimate by themselves. Its result sets where every skill starts.
       if ((event.verb === 'answered' || event.verb === 'performed') && event.type !== 'placement')
         mastery.answer(event)
     }
     const changes: EngineChanges = { mastery: mastery.changes(), records: {} }
     if (behavior !== state.records.behavior && Object.keys(behavior).length)
       changes.records!.behavior = behavior
+    if (placement !== state.records.placement) changes.records!.placement = placement
     if (changes.mastery!.length)
       changes.records!.strengthHistory = snapshot(graph, mastery, state, weekOf(events.at(-1)!.time))
     return changes

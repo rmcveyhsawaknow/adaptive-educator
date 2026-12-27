@@ -76,9 +76,47 @@ export interface BehaviorRecord {
 /** The strength scores at the end of each week, oldest first. */
 export type StrengthHistory = { week: number; scores: Record<Dimension, number> }[]
 
+/** One placement answer that counted. */
+export interface PlacementAnswer {
+  /** Item id. An item that is answered again after a crash replaces its first answer. */
+  item: string
+  /** The second part of the skill id. */
+  domain: string
+  difficulty: number
+  guess: number
+  /** As counted, after help. */
+  score: number
+}
+
+/** A placement that is not finished. */
+export interface PlacementRun {
+  subject: string
+  /** `reading` is how well the learner read at the start, when known. It decides which answers count. */
+  start: { ability: number; uncertainty: number; reading?: number }
+  answers: PlacementAnswer[]
+}
+
+export interface PlacementResult {
+  time: number
+  ability: number
+  /** Standard error of the ability. */
+  uncertainty: number
+  /** How many answers counted. */
+  items: number
+  domains: Record<string, { ability: number; uncertainty: number }>
+}
+
+export interface PlacementRecord {
+  /** By assessment id. */
+  running: Record<string, PlacementRun>
+  /** The latest result, by subject id. */
+  results: Record<string, PlacementResult>
+}
+
 /** One of each per learner, saved under its name. */
 export interface EngineRecords {
   start: StartRecord
+  placement: PlacementRecord
   behavior: BehaviorRecord
   strengthHistory: StrengthHistory
   /** Strengths the learner said do not fit. The app does not name them or plan from them. */
