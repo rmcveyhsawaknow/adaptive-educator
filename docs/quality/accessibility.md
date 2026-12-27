@@ -8,7 +8,7 @@ State on 2026-12-27, for issue #66. The aim is WCAG 2.2 level AA. The app has a 
 
 | Check | How | Result |
 | --- | --- | --- |
-| Automated WCAG 2.2 A and AA rules | axe on every screen, lesson step and question, in light and dark, with normal and more contrast | Passes. Runs in CI |
+| Automated WCAG 2.2 A and AA rules | axe on every screen, lesson step, question and stage of a lab, in light and dark, with normal and more contrast | Passes. Runs in CI |
 | Keyboard: everything can be reached, in order, with a visible focus that nothing covers | A script pressed Tab through every screen, in 3D and flat view, and looked at each stop | Passes |
 | Zoom to 400% (320 by 256 px), with the largest look and wide text spacing | Script on every screen | Passes after a fix. Runs in CI |
 | High contrast mode of the device | Pictures of the lesson, assessment and flat view, looked at one by one | Passes after three fixes. The three run in CI |
@@ -23,7 +23,8 @@ State on 2026-12-27, for issue #66. The aim is WCAG 2.2 level AA. The app has a 
 | An answer such as ⅙ was named by its code, "\frac{1}{6}" | Screen reader users, in every math question | Fixed. School arithmetic is named in words |
 | In high contrast mode the line of a fraction, the shaded parts of a bar and all progress were invisible | People who use high contrast mode, often with low vision | Fixed |
 | At 320 px with wide text spacing, the page scrolled sideways, because the header, a long word in a heading or the list of paths was too wide | People who zoom in or change text spacing | Fixed |
-| The heading "Open book" on the lab page comes straight after the page title, so one level is skipped | Screen reader users, slightly. It is not a WCAG failure | Open. The lab page is a stand-in, and the lab player (#40) replaces it |
+| Zoomed to 400%, the lab notebook with a measurement in it was wider than the page | People who zoom in | Fixed |
+| In flat view on a phone, Show in 3D and the thing in your hand cover parts of other things | People who tap the picture. The list of actions below has everything | Open, #169 |
 | Formulas with commands outside school arithmetic, such as sums, keep the reading of the browser | Screen reader users in grades 9 to 12 | Open. A `math` step has `spoken` for this. Text and answers do not |
 
 ## What still needs a person
