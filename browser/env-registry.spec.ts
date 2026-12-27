@@ -41,17 +41,48 @@ test('prepares the next room without leaving this one', async ({ page }) => {
   expect(result).toEqual({ visits: 1, downloads: ['study-nook', 'workshop'] })
 })
 
-test('ends up in the room asked for last, even when that is the one the learner came from', async ({
-  page,
-}) => {
-  const rooms = await page.evaluate(async () => {
+test('going back before the next room has loaded leaves this one untouched', async ({ page }) => {
+  const result = await page.evaluate(async () => {
     const { guide, visits } = window.registry
     const book = { course: { environment: { kind: 'book' as const } } }
     await guide.enter(book)
     const away = guide.enter({ course: { environment: { kind: 'trade' } } })
     const back = guide.enter(book)
-    const entered = [await away, await back]
-    return { entered, last: visits.at(-1)!.room }
+    return { entered: [await away, await back], visits: visits.map(({ room }) => room) }
   })
-  expect(rooms).toEqual({ entered: [false, true], last: 'study-nook' })
+  expect(result.entered).toEqual([false, true])
+  expect(result.visits[0]).toBe('study-nook')
+  expect(result.visits.filter((room) => room === 'study-nook')).toHaveLength(1) // not built again
+})
+
+test('a room that fails to load can be tried again, and this one stays meanwhile', async ({ page }) => {
+  const result = await page.evaluate(async () => {
+    const { guide, visits, offline, stage } = window.registry
+    const [book, trade] = (['book', 'trade'] as const).map((kind) => ({
+      course: { environment: { kind } },
+    }))
+    await guide.enter(book)
+    offline.add('workshop')
+    guide.prepare(trade) // fails without an unhandled rejection, which the page guard would report
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    offline.add('workshop')
+    const error = await guide.enter(trade).catch((reason: Error) => reason.message)
+    const stayed = { occupied: stage.occupied, entered: await guide.enter(book), visits: visits.length }
+    const retried = await guide.enter(trade)
+    return { error, stayed, retried, last: visits.at(-1)!.room }
+  })
+  expect(result).toEqual({
+    error: 'offline',
+    stayed: { occupied: true, entered: true, visits: 1 },
+    retried: true,
+    last: 'workshop',
+  })
+})
+
+test('a world can be made without downloading three.js', async ({ page }) => {
+  const requests: string[] = []
+  page.on('request', (request) => requests.push(request.url()))
+  await openFixture(page, 'world-only.html')
+  await expect(page.locator('body')).toHaveAttribute('data-station', 'desk')
+  expect(requests.filter((url) => /three/.test(url))).toEqual([])
 })
