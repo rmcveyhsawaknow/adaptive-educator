@@ -176,6 +176,49 @@ const FORMS = {
       return kit
     },
   },
+  bush: {
+    height: 1,
+    draw(kit) {
+      // Thin branches with a few small leaves, as in a dry place.
+      for (let i = 0; i < 9; i++) {
+        const a = i * 2.4
+        const lean = 0.25 + (i % 3) * 0.25
+        const long = 0.95 - (i % 3) * 0.12
+        const [dx, dy, dz] = [Math.sin(lean) * Math.cos(a), Math.cos(lean), Math.sin(lean) * Math.sin(a)]
+        const turn: [number, number, number] = [Math.atan2(dz, dy), 0, -Math.asin(dx)]
+        kit.cylinder(
+          [0.008, 0.016],
+          long,
+          WOOD,
+          { at: [(dx * long) / 2, (dy * long) / 2, (dz * long) / 2], turn },
+          5,
+        )
+        for (const at of [0.7, 0.98]) {
+          const s = long * at
+          kit.ball(0.045, i % 2 ? 0x8a9a5b : 0x74854a, { at: [dx * s, dy * s, dz * s] }, 0)
+        }
+      }
+      return kit
+    },
+  },
+  grass: {
+    height: 0.6,
+    draw(kit) {
+      for (let i = 0; i < 14; i++) {
+        const a = i * 2.4
+        const [r, lean] = [0.03 + (i % 5) * 0.03, 0.1 + (i % 4) * 0.13]
+        kit.add(
+          new ConeGeometry(0.025, 0.74 + (i % 4) * 0.1, 3).translate(0, 0.37 + (i % 4) * 0.05, 0),
+          i % 3 ? 0x9aa84f : 0xc2b45e,
+          {
+            at: [r * Math.cos(a), 0, r * Math.sin(a)],
+            turn: [lean * Math.sin(a), 0, -lean * Math.cos(a)],
+          },
+        )
+      }
+      return kit
+    },
+  },
   rock: {
     height: 1.5,
     draw: (kit) =>

@@ -49,6 +49,8 @@ The file is `content/journeys/<id>.json`, and `npm run content:check` checks it.
 - **`site`** is optional. A location without one is only a marker, and its label still opens.
 - **`about`** is the only description some learners get. Say what a person would see.
 
+Pins that are close together fan out, on the globe and on both maps. Each needle still leads to the right place, so give the true position.
+
 ## A site
 
 | Field     | Values                                                                       |
@@ -66,7 +68,7 @@ The file is `content/journeys/<id>.json`, and `npm run content:check` checks it.
 | -------------- | ------------------------------------------------------------------------------------ |
 | Monuments      | `pyramid` (30), `temple` (8), `gate` (9), `obelisk` (12), `statue` (6), `column` (5) |
 | Buildings      | `wall` (3), `tower` (15), `house` (4), `mud-house` (3), `tent` (2.5)                 |
-| Plants         | `palm` (7), `tree` (7), `pine` (9), `cactus` (3)                                     |
+| Plants         | `palm` (7), `tree` (7), `pine` (9), `cactus` (3), `bush` with few leaves (1), `grass` as a tuft (0.6)                                     |
 | Land and water | `rock` (1.5), `mountain` (40), `iceberg` (6), `boat` (4)                             |
 | Anything else  | `sign` (1.5)                                                                         |
 

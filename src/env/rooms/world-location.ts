@@ -29,6 +29,8 @@ import {
   type Site,
 } from '../places/journey'
 import { LAND, MAP } from '../places/land'
+import { fanOutOnGlobe } from '../places/globe-pins'
+import { fanOut } from '../places/pins'
 import { addWorkTable } from '../equipment/work-table'
 import { WORK_TABLE } from '../equipment/tabletop'
 import type { InteractionSetup } from '../interaction/view'
@@ -37,6 +39,8 @@ import type { SceneModule } from '../registry'
 const { PI } = Math
 const WALL = -2.6
 const RADIUS = 0.62
+/** The heads of the pins on the globe, in meters. */
+const PIN = { height: 0.075, gap: 0.075 }
 const GLOBE_AT = [0.85, 1.42, -1.35] as const
 /** Where the learner stands in the room with the globe. */
 const EYE = new Vector3(-0.05, 1.65, 2.4)
@@ -210,25 +214,45 @@ export const create: SceneModule['create'] = (_context, { bay, journey = EMPTY_J
   views[GLOBE_ROOM] = { eye: EYE.clone(), target: new Vector3(-0.05, 1.35, -1.9) }
 
   const flatMarks = new Kit()
-  for (const { id, latitude, longitude, site } of journey.locations) {
+  const heads = fanOutOnGlobe(
+    journey.locations.map(({ latitude, longitude }) => onGlobe(latitude, longitude, 1)),
+    PIN.gap / (RADIUS + PIN.height),
+  )
+  const marks = journey.locations.map(({ latitude, longitude }) => ({
+    x: (longitude / 360) * FLAT_MAP.width,
+    y: (latitude / 180) * (FLAT_MAP.width / 2),
+  }))
+  const flatHeads = fanOut(marks, 0.042)
+  for (const [i, { id, latitude, longitude, site }] of journey.locations.entries()) {
     const color = site ? COLOR.coral : COLOR.brass
+    const base = onGlobe(latitude, longitude, RADIUS)
+    const head = heads[i]
+      .clone()
+      .multiplyScalar(RADIUS + PIN.height)
+      .sub(base)
+    const length = head.length()
     const pin = new Kit()
-      .ball(0.03, color, { at: [0, 0.075, 0] }, 2)
-      .cylinder(0.006, 0.07, COLOR.iron, { at: [0, 0.035, 0] }, 6)
+      .ball(0.03, color, { at: [0, length, 0] }, 2)
+      .cylinder(0.006, length, COLOR.iron, { at: [0, length / 2, 0] }, 6)
       .build()
-    pin.position.copy(onGlobe(latitude, longitude, RADIUS))
-    pin.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), pin.position.clone().normalize())
+    pin.position.copy(base)
+    pin.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), head.normalize())
     spin.add(pin)
     objects[id] = pin
-    flatMarks.ball(0.018, color, {
-      at: [(longitude / 360) * FLAT_MAP.width, (latitude / 180) * (FLAT_MAP.width / 2), 0.01],
-    })
+    const [from, to] = [marks[i], flatHeads[i]]
+    flatMarks.ball(0.018, color, { at: [to.x, to.y, 0.01] })
+    const away = Math.hypot(to.x - from.x, to.y - from.y)
+    if (away > 0.001)
+      flatMarks.box([away, 0.005, 0.004], COLOR.iron, {
+        at: [(from.x + to.x) / 2, (from.y + to.y) / 2, 0.004],
+        turn: [0, 0, Math.atan2(to.y - from.y, to.x - from.x)],
+      })
   }
   if (journey.locations.length) {
-    const marks = flatMarks.build()
-    marks.traverse((node) => (node.raycast = () => {})) // a tap there is meant for the map
-    marks.position.copy(map.position)
-    room.add(marks)
+    const pins = flatMarks.build()
+    pins.traverse((node) => (node.raycast = () => {})) // a tap there is meant for the map
+    pins.position.copy(map.position)
+    room.add(pins)
   }
 
   const sites = new Map<string, { group: Group; site: Site }>()
