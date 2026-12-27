@@ -117,7 +117,7 @@ export const myData: ShowScreen = async ({ learner, store, go, reloadLearner }) 
               {
                 label: 'Save a progress file first',
                 kind: 'main' as const,
-                onPress: async () => void ((await save()) && erase(true)),
+                onPress: async () => void ((await save()) && stillHere() && erase(true)),
               },
             ]),
         { label: 'Cancel', kind: saved ? 'main' : 'quiet' },
