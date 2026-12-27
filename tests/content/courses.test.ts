@@ -198,6 +198,19 @@ describe.each(courses)('course %s', (id, content) => {
       expect([...missing].sort()).toEqual(NOT_SIMULATED[id] ?? [])
     })
 
+  const wing = library.wings.get(course.environment.variant ?? '')
+  if (wing)
+    it('points at exhibits that its wing has, and shows every one of its rooms', () => {
+      const exhibits = wing.rooms.flatMap((room) => room.exhibits.map((exhibit) => exhibit.id))
+      for (const lesson of lessons.values())
+        for (const step of lesson.steps)
+          if (step.type === 'scene') expect(exhibits, lesson.id).toContain(step.target)
+      const activities = [...lessons.values(), ...labs.values(), ...assessments.values()]
+      expect(new Set(activities.map(({ place }) => place?.bay))).toEqual(
+        new Set(wing.rooms.map(({ id }) => id)),
+      )
+    })
+
   if (course.environment.kind === 'trade')
     it('says in its first lesson that it does not replace hands-on training', () => {
       const first = course.units[0].activities.find(({ type }) => type === 'lesson')!
