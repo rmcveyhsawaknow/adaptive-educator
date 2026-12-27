@@ -258,6 +258,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       saving = Promise.all([saving, save])
     },
     saved: () => saving,
+    cue: (cues) => void scene.cue(cues).catch(console.error),
     content,
     learner: undefined,
     go(route, { replace = false } = {}) {
