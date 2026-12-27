@@ -71,10 +71,10 @@ export function judge({ thickness, amperage, speed, angle, stickOut, clean }: We
           : 'It sank deep and almost burned through. The current is too high for steel this thick.',
     },
     {
-      tip: speed > 14 ? 'less speed' : 'more speed',
-      score: rate(speed, [4, 10, 14, 24]),
+      tip: speed > 16 ? 'less speed' : 'more speed',
+      score: rate(speed, [4, 10, 16, 24]),
       fault:
-        speed > 14
+        speed > 16
           ? 'It is thin and tall. The gun moved too fast to melt both edges.'
           : 'It is wide and heaped up. The gun moved too slowly.',
     },

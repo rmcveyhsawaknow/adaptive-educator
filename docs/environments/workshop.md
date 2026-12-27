@@ -68,7 +68,7 @@ The bench has room for about six boards of 24 inches. With several longer ones, 
 | What the learner sets | Property | Good for a full score | No points at |
 | --- | --- | --- | --- |
 | Current of the `welder` | `amperage` | Within 15% of 1 A for each 0.001 inch of steel. That is 125 A for 1/8 inch | 50% too low or too high |
-| Speed of the gun | `travel-speed` | 10 to 14 in/min | 4 and 24 |
+| Speed of the gun | `travel-speed` | 10 to 16 in/min | 4 and 24 |
 | Lean of the gun | `travel-angle` | 10° to 20° | 45° |
 | Wire past the copper tip | `stick-out` | 3/8 to 1/2 inch | 0 and 1 inch |
 | Plates brushed first | `clean` | Yes | Rusty plates get half |
@@ -79,7 +79,7 @@ The bench has room for about six boards of 24 inches. With several longer ones, 
 - The gun and the welder start with wrong settings, so that a good bead is the learner's own work.
 - A step that sets the gun needs the gun in hand or in the same bay. Check `travel-speed`, `travel-angle` or `stick-out` with `set` steps on it.
 
-This is a simple model for learning which way each setting pushes a bead. It is not a procedure for real welding. Current and the effect of speed follow [Miller, setting the correct parameters](https://www.millerwelds.com/resources/article-library/mig-welding-setting-the-correct-parameters). The lean and the wire length follow [Miller, tips for beginners](https://www.millerwelds.com/resources/article-library/mig-welding-tips-and-techniques-for-beginners), and [Lincoln Electric's GMAW guide](https://static.gasandsupply.com/docs/LIN_c4200.pdf) gives the same wire length for short-circuit welding. **The range for speed is our own choice**, because we found no published table that we could check. A person who welds should confirm it.
+This is a simple model for learning which way each setting pushes a bead. It is not a procedure for real welding. Current and the effect of speed follow [Miller, setting the correct parameters](https://www.millerwelds.com/resources/article-library/mig-welding-setting-the-correct-parameters). The lean and the wire length follow [Miller, tips for beginners](https://www.millerwelds.com/resources/article-library/mig-welding-tips-and-techniques-for-beginners), and [Lincoln Electric's GMAW guide](https://static.gasandsupply.com/docs/LIN_c4200.pdf) gives the same wire length for short-circuit welding. The range for speed follows [Lincoln Electric's VRTEX Engage procedures](https://ch-delivery.lincolnelectric.com/api/public/content/68e374fa4a174795a8880b11c6f67516?v=6c3ccb1b). Its flat and horizontal MIG passes at 18 to 20 volts, on steel from 10 gauge to 3/8 inch, run at about 10 to 16 in/min, and 15 is the most common. Passes at a higher voltage run faster, and vertical ones can run much slower. The booth does not teach those. For steel thinner than 10 gauge, using the same range is our own choice. A person who welds should still confirm the range.
 
 When the learner looks closely at something or works on it, the view steps up to it. Going on to something else, Escape, or a tap beside it steps back. In flat view and for screen readers, the state of the work is read with each thing, such as "7 in long" or "nailed together".
 
