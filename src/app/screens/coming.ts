@@ -45,6 +45,6 @@ export const lab: ShowScreen<ActivityRoute> = async ({ content }, { course: cour
       link('Back to the course', { name: 'course', course: courseId }),
     ],
     back: { name: 'course', course: courseId },
-    scene: await settingOf(content, course, place),
+    scene: settingOf(content, course, place),
   }
 }

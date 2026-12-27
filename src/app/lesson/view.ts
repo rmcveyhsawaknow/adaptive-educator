@@ -407,6 +407,7 @@ export function createLessonView(options: LessonViewOptions): LessonView {
 
   const end = () => {
     clear()
+    onCue?.([])
     title = el('h2', { tabindex: -1 }, 'Lesson done')
     element.replaceChildren(
       title,

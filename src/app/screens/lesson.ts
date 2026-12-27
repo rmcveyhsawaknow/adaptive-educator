@@ -21,7 +21,6 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
   const activities = courses.find((card) => card.id === courseId)?.activities ?? []
   const following =
     activities[activities.findIndex((activity) => activity.type === 'lesson' && activity.id === id) + 1]
-  const scene = await settingOf(content, course, lesson.place)
   const save = bookmarkSaver(context, place)
   const coach = await import('../engine.ts')
     .then(({ loadCoach }) => loadCoach(context, { course: courseId, activity: id, run: state?.run }))
@@ -51,7 +50,7 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
     hideTitle: true,
     content: [view.element],
     back,
-    scene,
+    scene: settingOf(content, course, lesson.place),
     step: () => (session.open ? `step ${session.step.id}` : undefined),
     focus: view.focus,
     enter: view.enter,
