@@ -27,17 +27,21 @@ export class Surface {
     this.show(null)
   }
 
-  /** Shows a picture, as large as fits, or an empty page. */
+  /**
+   * Shows a picture, as large as fits, or an empty page. Wait for an image to load first, with `decode()`.
+   * An SVG file needs a width and height, because some browsers give it no size otherwise.
+   */
   show(picture: HTMLImageElement | HTMLCanvasElement | ImageBitmap | null): void {
     const { width, height } = this.#canvas
+    const [w, h] =
+      picture instanceof HTMLImageElement
+        ? [picture.naturalWidth, picture.naturalHeight]
+        : [picture?.width, picture?.height]
+    if (picture && !(w && h)) throw new Error('The picture has not loaded, or has no size')
     const context = this.#canvas.getContext('2d')!
     context.fillStyle = '#fff'
     context.fillRect(0, 0, width, height)
-    if (picture) {
-      const [w, h] =
-        picture instanceof HTMLImageElement
-          ? [picture.naturalWidth, picture.naturalHeight]
-          : [picture.width, picture.height]
+    if (picture && w && h) {
       const scale = Math.min(width / w, height / h)
       context.drawImage(picture, (width - w * scale) / 2, (height - h * scale) / 2, w * scale, h * scale)
     }

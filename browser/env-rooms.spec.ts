@@ -30,7 +30,7 @@ test('the study nook follows the choices of the learner without piling up memory
   await openFixture(page, 'room.html?room=study-nook&bay=desk')
   await page.waitForFunction(() => window.room)
   const result = await page.evaluate(() => {
-    const { stage, world } = window.room
+    const { stage, world, environment } = window.room
     const canvas = document.querySelector<HTMLCanvasElement>('#stage')!
     const picture = () => {
       stage.step(16)
@@ -40,43 +40,94 @@ test('the study nook follows the choices of the learner without piling up memory
     stage.setQuality('high')
     const round = () => {
       const pictures = [picture()]
-      for (const action of ['choose.time.night:window', 'choose.time.day:window', 'switch.on:lamp']) {
+      for (const action of [
+        'choose.time.night:window',
+        'choose.time.day:window',
+        'switch.on:lamp',
+        'travel:chair',
+        'choose.theme.clay:paint',
+        'choose.theme.plum:paint',
+      ]) {
         world.perform(action)
         pictures.push(picture())
       }
-      world.perform('switch.on:lamp')
+      world.perform('choose.theme.spruce:paint')
+      world.perform('travel:desk')
       world.perform('choose.time.evening:window')
+      world.setFocus('lamp')
       picture()
+      world.perform('switch.on:lamp') // builds the lamp again while it is outlined
+      picture()
+      let outlines = 0
+      environment.interaction.objects.lamp.traverse(({ userData }) => void (userData.outline && outlines++))
+      world.setFocus(null)
       const { geometries, textures, programs } = stage.stats
-      return { different: new Set(pictures).size, memory: { geometries, textures, programs } }
+      return {
+        different: new Set(pictures).size,
+        outlined: outlines > 0,
+        memory: { geometries, textures, programs },
+      }
     }
     const first = round()
     let last = first
     for (let i = 0; i < 5; i++) last = round()
     return { first, last }
   })
-  expect(result.first.different).toBe(4)
+  expect(result.first.different).toBe(7)
+  expect(result.first.outlined).toBe(true)
   expect(result.last.memory).toEqual(result.first.memory)
 })
 
-test('a lesson can show a picture on the board', async ({ page }) => {
+for (const surface of ['wall', 'desk']) {
+  test(`a lesson can show a picture on the ${surface}`, async ({ page }) => {
+    await openFixture(page, 'room.html?room=study-nook&bay=desk')
+    await page.waitForFunction(() => window.room)
+    const changed = await page.evaluate((name) => {
+      const { stage, environment } = window.room
+      const canvas = document.querySelector<HTMLCanvasElement>('#stage')!
+      const target = environment.surfaces![name]
+      const picture = document.createElement('canvas')
+      picture.width = picture.height = 64
+      picture.getContext('2d')!.fillRect(0, 0, 64, 64)
+      stage.pause()
+      stage.step(0)
+      const before = canvas.toDataURL()
+      target.show(picture)
+      stage.step(0)
+      const during = canvas.toDataURL()
+      let refused = false
+      try {
+        target.show(new Image())
+      } catch {
+        refused = true
+      }
+      target.show(null)
+      stage.step(0)
+      return { shown: during !== before, refused, cleared: canvas.toDataURL() === before }
+    }, surface)
+    expect(changed).toEqual({ shown: true, refused: true, cleared: true })
+  })
+}
+
+test('holding a key never repeats an action, so lights cannot flicker', async ({ page }) => {
   await openFixture(page, 'room.html?room=study-nook&bay=desk')
   await page.waitForFunction(() => window.room)
-  const changed = await page.evaluate(() => {
-    const { stage, environment } = window.room
-    const canvas = document.querySelector<HTMLCanvasElement>('#stage')!
-    const picture = document.createElement('canvas')
-    picture.width = picture.height = 64
-    picture.getContext('2d')!.fillRect(0, 0, 64, 64)
-    stage.pause()
-    stage.step(0)
-    const before = canvas.toDataURL()
-    environment.surfaces!.wall.show(picture)
-    stage.step(0)
-    const during = canvas.toDataURL()
-    environment.surfaces!.wall.show(null)
-    stage.step(0)
-    return { shown: during !== before, cleared: canvas.toDataURL() === before }
+  await page.evaluate(() => {
+    const { world } = window.room
+    world.subscribe((outcome) => {
+      if (outcome) document.body.dataset.deeds = String(Number(document.body.dataset.deeds ?? 0) + 1)
+    })
+    world.setFocus('window')
   })
-  expect(changed).toEqual({ shown: true, cleared: true })
+  const deeds = page.locator('body')
+  await page.getByRole('button', { name: 'Switch off the desk lamp' }).first().focus()
+  for (let i = 0; i < 4; i++) await page.keyboard.down('Enter')
+  await page.keyboard.up('Enter')
+  await expect(deeds).toHaveAttribute('data-deeds', '1')
+  await page.locator('#stage').focus()
+  await page.evaluate(() => window.room.world.setFocus('window'))
+  for (let i = 0; i < 4; i++) await page.keyboard.down('ArrowUp')
+  await page.keyboard.up('ArrowUp')
+  await expect(deeds).toHaveAttribute('data-deeds', '2')
+  expect(await page.evaluate(() => window.room.world.value('window', 'time'))).toBe('night')
 })

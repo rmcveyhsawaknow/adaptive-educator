@@ -224,10 +224,7 @@ export class InteractionView {
       case 'raise':
       case 'lower': {
         const { focus } = world
-        const action =
-          focus === null
-            ? null
-            : world.actionsFor(focus).find(({ id }) => id.startsWith(`${command.type}.`))
+        const action = focus === null ? undefined : this.#adjustment(focus, command.type)
         if (action) world.perform(action.id)
         return
       }
@@ -283,6 +280,14 @@ export class InteractionView {
     this.#world.setFocus(subject)
     const action = this.#world.actionsFor(subject)[this.#choice]
     if (action) this.#world.perform(action.id)
+  }
+
+  /** The action that turns a thing's control up or down. For a choice, that is the next or previous option. */
+  #adjustment(subject: string, direction: 'raise' | 'lower') {
+    const actions = this.#world.actionsFor(subject)
+    const step = actions.find(({ id }) => id.startsWith(`${direction}.`))
+    const options = actions.filter(({ id }) => id.startsWith('choose.'))
+    return step ?? options.at(direction === 'raise' ? 0 : -1)
   }
 
   #announce() {

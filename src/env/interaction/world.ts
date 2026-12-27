@@ -93,6 +93,9 @@ type Place = { at: 'home' } | { at: 'hand' } | { at: 'worn' } | { at: 'on'; id: 
 
 const HOME: Place = { at: 'home' }
 
+/** The same form as ids in course content. Action ids are joined with dots and colons, so neither may appear. */
+const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/
+
 function sentence(text: string): string {
   return text[0].toUpperCase() + text.slice(1)
 }
@@ -119,6 +122,14 @@ export class World {
     this.#station = (stations.find(({ id }) => id === start) ?? stations[0]).id
     this.#thingById = new Map(things.map((thing) => [thing.id, thing]))
     const ids = [...stations, ...things].map(({ id }) => id)
+    const names = things.flatMap(({ controls = [] }) =>
+      controls.flatMap((control) => [
+        control.property,
+        ...(control.type === 'choice' ? control.options.map(({ value }) => value) : []),
+      ]),
+    )
+    const unusable = [...ids, ...names].find((id) => !ID.test(id))
+    if (unusable !== undefined) throw new Error(`Use lowercase words joined by hyphens, not "${unusable}"`)
     const repeated = ids.find((id, i) => ids.indexOf(id) !== i)
     if (repeated) throw new Error(`The id "${repeated}" is used twice`)
     for (const { id, station, controls = [] } of things) {
@@ -129,6 +140,9 @@ export class World {
         throw new Error(`"${id}" has two switches without a name`)
       }
       for (const control of controls) {
+        if (control.type === 'choice' && !control.options.some(({ value }) => value === control.value)) {
+          throw new Error(`"${control.value}" is not an option of "${id}"`)
+        }
         this.#values.set(
           `${id}.${control.property}`,
           control.type === 'switch' ? control.on : control.value,
@@ -268,8 +282,9 @@ export class World {
       return
     }
     if (control.type === 'choice') {
-      for (const option of control.options) {
-        if (option.value === value) continue
+      // Starting after the current one, so doing the first action again and again visits them all.
+      const at = control.options.findIndex((option) => option.value === value)
+      for (const option of [...control.options.slice(at + 1), ...control.options.slice(0, at)]) {
         add(`choose.${property}.${option.value}`, `Set the ${control.name} to ${option.label}`, {
           action: 'set',
           target: thing.id,

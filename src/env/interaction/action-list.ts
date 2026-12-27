@@ -159,6 +159,10 @@ export function mountActionList(
     }
   }
 
+  // A held Enter key would click again and again. Lights that flip quickly could cause a seizure.
+  section.addEventListener('keydown', (event) => {
+    if (event.repeat && event.key === 'Enter') event.preventDefault()
+  })
   section.addEventListener('focusin', (event) => {
     const element = (event.target as HTMLElement).closest<HTMLElement>('[data-action]')
     const id = element?.dataset.action

@@ -239,6 +239,8 @@ describe('World', () => {
       ],
     })
     expect(ids(world)).toEqual(['choose.time.evening:window', 'choose.time.night:window', 'inspect:window'])
+    const visited = options.map(() => world.perform(ids(world)[0]).deed.value)
+    expect(visited).toEqual(['evening', 'night', 'day'])
     const { message, deed } = world.perform('choose.time.night:window')
     expect(message).toBe('Time of day: night.')
     expect(deed).toEqual({ action: 'set', target: 'window', property: 'time', value: 'night' })
@@ -258,5 +260,6 @@ describe('World', () => {
     expect(() => new World({ stations: [station], things: [{ ...thing, id: 'a', station: 'a' }] })).toThrow(
       'twice',
     )
+    expect(() => new World({ stations: [{ ...station, id: 'a:b' }], things: [] })).toThrow('hyphens')
   })
 })
