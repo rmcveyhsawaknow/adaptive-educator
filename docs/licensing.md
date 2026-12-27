@@ -1,0 +1,27 @@
+# Licensing policy
+
+This project is for anyone who wants to learn or teach, so both the code and the content are openly licensed.
+
+| What | License |
+| --- | --- |
+| Source code | [MIT](../LICENSE) |
+| Original content: lessons, labs, assessments, maps, docs, original art and audio | [CC BY 4.0](../LICENSE-CONTENT.md) |
+
+## What may be added
+
+1. **Original work** by contributors and agents. Preferred for all lessons and items.
+2. **Public domain or CC0** material, for example US federal government works and CC0 asset libraries.
+3. **CC BY** material, with the credit recorded.
+4. **Code packages** under MIT, BSD, ISC, Apache-2.0 or a similar permissive license.
+
+Do not add material that is "all rights reserved", non-commercial (NC), no-derivatives (ND) or share-alike (SA), or whose license you cannot confirm at its source. Share-alike material would force its license onto the content built from it.
+
+Every third-party file gets a row in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) in the same pull request: file, author, license, source link and changes made.
+
+## Education standards and trade references
+
+Standards documents are owned by their publishers and have their own terms. Write original lessons, and cite a standard by its code and name only. Do not copy standard statements, frameworks, textbook passages, test questions or trade curriculum into the repository unless the standards map (issue #44) records that the publisher's terms allow it. Names such as Common Core, NGSS, NCCER, AWS and ASE are used only to describe alignment. They do not mean endorsement.
+
+## Contributions
+
+By opening a pull request you agree that your code is offered under MIT and your content under CC BY 4.0.

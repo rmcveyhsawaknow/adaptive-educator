@@ -40,3 +40,7 @@ npm run preview
 ```
 
 The build in `dist/` is a static site with relative URLs, so it can be served from any path. See [release and publishing](docs/release.md).
+
+## License
+
+Free for anyone to use, share and adapt. Code is under the [MIT License](LICENSE). Learning content is under [CC BY 4.0](LICENSE-CONTENT.md). See the [licensing policy](docs/licensing.md) and [third-party notices](THIRD-PARTY-NOTICES.md).
