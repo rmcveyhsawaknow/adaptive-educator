@@ -1,0 +1,314 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "same-place",
+  "title": "Same place, new name",
+  "summary": "Find fractions that look different and are the same amount.",
+  "skills": ["math.fractions.equivalence", "math.fractions.number-line"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who ate more?",
+      "body": "Mei eats $\\frac{1}{2}$ of a pancake. Tama has a pancake of the same size. He eats $\\frac{2}{4}$ of it. Who ate more?"
+    },
+    {
+      "id": "strips",
+      "type": "image",
+      "title": "Two names, one amount",
+      "image": {
+        "src": "media/half-two-fourths.svg",
+        "alt": "Two strips of the same length. One has 1 of 2 parts colored. The other has 2 of 4 parts colored. The colored parts end at the same place."
+      },
+      "body": "Look where the color ends. It is the same place. So $\\frac{1}{2}$ and $\\frac{2}{4}$ are the same amount. They are **equivalent**. That means they are worth the same.",
+      "sources": ["ccss-3-nf"]
+    },
+    {
+      "id": "equal",
+      "type": "math",
+      "title": "Why it works",
+      "tex": "\\frac{1}{2} = \\frac{2}{4}",
+      "spoken": "one half equals two fourths",
+      "body": "Each half was cut into 2 smaller parts. Now there are 2 times as many parts, and 2 times as many are colored. The amount did not change."
+    },
+    {
+      "id": "wall",
+      "type": "image",
+      "title": "A wall of strips",
+      "image": {
+        "src": "media/strip-wall.svg",
+        "alt": "Five strips of the same length: one whole, halves, thirds, fourths and sixths. The first part of each is colored."
+      },
+      "body": "Here is a wall of strips. Which marks line up? The end of $\\frac{1}{2}$ lines up with $\\frac{2}{4}$ and with $\\frac{3}{6}$. All three are the same amount."
+    },
+    {
+      "id": "whole",
+      "type": "text",
+      "title": "Names for whole numbers",
+      "body": "Whole numbers have fraction names too. 4 fourths fill the whole strip, so $\\frac{4}{4}$ = 1. And 3 whole strips are $\\frac{3}{1}$. That is 3 parts, and each part is one whole.",
+      "sources": ["ccss-3-nf"]
+    },
+    {
+      "id": "same-whole",
+      "type": "image",
+      "title": "The whole matters",
+      "image": {
+        "src": "media/small-and-large.svg",
+        "alt": "Two strips of different lengths. Half of each is colored. The colored part of B is longer."
+      },
+      "body": "Be careful. Both strips show $\\frac{1}{2}$. But B is a longer strip, so its half is longer. You can only compare fractions **of the same whole**.",
+      "sources": ["ccss-3-nf"]
+    },
+    {
+      "id": "compare",
+      "type": "text",
+      "title": "Which is more?",
+      "body": "Two quick rules help when the whole is the same.\n\n- **Same bottom number?** The parts are the same size. More parts is more: $\\frac{5}{8}$ > $\\frac{3}{8}$.\n\n- **Same top number?** You have the same count of parts. Bigger parts is more: $\\frac{3}{4}$ > $\\frac{3}{8}$.\n\nThe small end of the sign points at the smaller number.",
+      "sources": ["ccss-3-nf"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How many sixths are the same as $\\frac{2}{3}$?",
+      "work": [
+        "Draw a strip with 3 parts. Color 2.",
+        "Cut each third into 2 equal parts. Now there are 6 parts.",
+        "Count the colored parts. There are 4."
+      ],
+      "answer": "$\\frac{2}{3}$ = $\\frac{4}{6}$"
+    },
+    {
+      "id": "try-same",
+      "type": "check",
+      "item": {
+        "id": "half-in-sixths",
+        "type": "numeric",
+        "skills": ["math.fractions.equivalence"],
+        "prompt": "Which top number makes this true? $\\frac{1}{2} = \\frac{?}{6}$",
+        "answer": 3,
+        "hints": [
+          {
+            "text": "How many of 6 equal parts fill half of the strip?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Half of 6 parts is 3 parts. So $\\frac{1}{2}$ = $\\frac{3}{6}$.",
+        "difficulty": -1.3,
+        "mistakes": [
+          {
+            "answer": 1,
+            "feedback": "One sixth is a small part. It does not fill half of the strip."
+          },
+          {
+            "answer": 5,
+            "feedback": "You added 4 to the top and to the bottom. Think of the strip: how many sixths fill half?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "half-in-fourths",
+          "type": "numeric",
+          "skills": ["math.fractions.equivalence"],
+          "prompt": "How many fourths are the same as $\\frac{1}{2}$?",
+          "image": {
+            "src": "media/half-fourths-plain.svg",
+            "alt": "Two strips of the same length. A has 1 of 2 parts colored. B is cut into 4 parts, and its color ends at the same place."
+          },
+          "answer": 2,
+          "hints": [
+            {
+              "text": "Look at the strips. How many fourths end at the same place as the half?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two fourths fill half of the strip.",
+          "difficulty": -1.8,
+          "mistakes": [
+            {
+              "answer": 1,
+              "feedback": "One fourth ends before the half."
+            },
+            {
+              "answer": 4,
+              "feedback": "4 fourths are the whole strip."
+            }
+          ]
+        },
+        {
+          "id": "three-fourths-eighths",
+          "type": "numeric",
+          "skills": ["math.fractions.equivalence"],
+          "prompt": "Which top number makes this true? $\\frac{3}{4} = \\frac{?}{8}$",
+          "answer": 6,
+          "hints": [
+            {
+              "text": "Cut each fourth into 2 equal parts.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each fourth is 2 eighths. So 3 fourths are 6 eighths.",
+          "difficulty": -0.8,
+          "mistakes": [
+            {
+              "answer": 7,
+              "feedback": "You added 4 to the top and to the bottom. Cut each fourth into 2 parts, and count."
+            },
+            {
+              "answer": 3,
+              "feedback": "Eighths are smaller than fourths. So you need more of them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "item": {
+        "id": "sixths-or-thirds",
+        "type": "choice",
+        "skills": ["math.fractions.equivalence"],
+        "prompt": "Two ribbons are the same length. Ada uses $\\frac{2}{6}$ of hers. Noor uses $\\frac{2}{3}$ of hers. Who uses more?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ada, because 6 is more than 3",
+            "feedback": "6 parts in the whole means smaller parts."
+          },
+          {
+            "id": "b",
+            "text": "Noor, because thirds are bigger"
+          },
+          {
+            "id": "c",
+            "text": "Both use the same, 2 parts",
+            "feedback": "They have the same count of parts. But the parts are different sizes."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which parts are bigger, thirds or sixths?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both use 2 parts. A third is bigger than a sixth. So $\\frac{2}{3}$ > $\\frac{2}{6}$.",
+        "difficulty": -1.3
+      },
+      "others": [
+        {
+          "id": "same-bottom",
+          "type": "choice",
+          "skills": ["math.fractions.equivalence"],
+          "prompt": "Which is more, $\\frac{3}{8}$ or $\\frac{7}{8}$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{3}{8}$",
+              "feedback": "The parts are the same size. 3 parts are fewer than 7."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{7}{8}$"
+            },
+            {
+              "id": "c",
+              "text": "They are the same",
+              "feedback": "The parts are the same size. But one has more of them."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Are the parts the same size?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both are eighths. 7 of them are more than 3.",
+          "difficulty": -1.8
+        },
+        {
+          "id": "two-pizzas",
+          "type": "choice",
+          "skills": ["math.fractions.equivalence"],
+          "prompt": "Lea ate $\\frac{1}{2}$ of a small pie. Paul ate $\\frac{1}{2}$ of a large pie. Lea says they ate the same amount. Is she right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No, half of a large pie is more."
+            },
+            {
+              "id": "b",
+              "text": "Yes, both ate one half.",
+              "feedback": "The fractions are the same. The pies are not."
+            },
+            {
+              "id": "c",
+              "text": "No, half of a small pie is more.",
+              "feedback": "The large pie has larger halves."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Draw both pies. Color half of each.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can only compare the fractions if the wholes are the same size.",
+          "difficulty": -0.8
+        }
+      ]
+    },
+    {
+      "id": "look-back",
+      "type": "check",
+      "title": "From the lesson before",
+      "item": {
+        "id": "steps-of-sixths",
+        "type": "choice",
+        "skills": ["math.fractions.number-line"],
+        "prompt": "You start at 0 on a number line and take 6 steps of $\\frac{1}{6}$. Where are you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "At 1"
+          },
+          {
+            "id": "b",
+            "text": "At 6",
+            "feedback": "Each step is only one sixth, not one whole."
+          },
+          {
+            "id": "c",
+            "text": "At $\\frac{1}{6}$",
+            "feedback": "That is where you are after one step."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many sixths make one whole?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 steps of $\\frac{1}{6}$ make $\\frac{6}{6}$. That is the same place as 1.",
+        "difficulty": -1.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "$\\frac{2}{4}$ and $\\frac{3}{6}$ are in the same place on a number line. What other names does this place have?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next is a lab. You will build fractions from paper strips."
+    }
+  ]
+}
