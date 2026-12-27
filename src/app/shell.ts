@@ -301,7 +301,12 @@ export async function startApp(root: HTMLElement): Promise<void> {
   // Leaving the page is leaving the screen, so a lesson can record where the learner stopped.
   addEventListener('pagehide', leave)
   addEventListener('pageshow', ({ persisted }) => persisted && void open())
-  addEventListener('hashchange', () => void open())
+  addEventListener('hashchange', () => {
+    // A dialog belongs to the screen it was opened on. "action" says that nothing is left to do for it.
+    for (const dialog of document.querySelectorAll<HTMLDialogElement>('dialog[open]'))
+      dialog.close('action')
+    void open()
+  })
   await open()
 }
 

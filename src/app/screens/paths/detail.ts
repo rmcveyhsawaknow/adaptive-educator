@@ -103,6 +103,8 @@ export async function detail(
     const before: PathwayNote = { ...saved }
     const { why: _why, ...rest } = before
     if (!(await notes!.set(id, { ...rest, choice: 'dismissed' }))) return
+    // The learner may have gone back while it was saved.
+    if (!location.hash.endsWith(hrefTo(pageOf(id)))) return
     openDialog({
       title: 'OK, we will stop suggesting this',
       content: [
