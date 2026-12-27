@@ -1,0 +1,43 @@
+import { describe, expect, it } from 'vitest'
+import { parseInline, parseMarkdown } from '../../src/app/text/markdown'
+
+const text = (value: string) => ({ type: 'text', text: value })
+const em = (value: string) => ({ type: 'em', children: [text(value)] })
+
+describe('inline text', () => {
+  it.each<[string, unknown[]]>([
+    ['plain', [text('plain')]],
+    ['a **b** c', [text('a '), { type: 'strong', children: [text('b')] }, text(' c')]],
+    ['*b* and _c_', [em('b'), text(' and '), em('c')]],
+    ['snake_case_name', [text('snake_case_name')]],
+    ['a _ b _ c', [text('a _ b _ c')]],
+    ['3 * 4 * 5', [text('3 * 4 * 5')]],
+    ['`a*b*`', [{ type: 'code', text: 'a*b*' }]],
+    ['is $\\frac{1}{4}$ of', [text('is '), { type: 'math', text: '\\frac{1}{4}' }, text(' of')]],
+    ['$a*b*c$', [{ type: 'math', text: 'a*b*c' }]],
+    ['costs \\$5 or \\$6', [text('costs $5 or $6')]],
+    ['\\*not\\*', [text('*not*')]],
+    ['\\*not\\* but *this*', [text('*not* but '), em('this')]],
+    [
+      '**half $\\frac{1}{2}$**',
+      [{ type: 'strong', children: [text('half '), { type: 'math', text: '\\frac{1}{2}' }] }],
+    ],
+    ['one\ntwo', [text('one two')]],
+    ['one  \ntwo', [text('one'), { type: 'break' }, text('two')]],
+    ['<b>x</b>', [text('<b>x</b>')]],
+  ])('%s', (source, expected) => {
+    expect(parseInline(source)).toEqual(expected)
+  })
+})
+
+it('reads paragraphs, lists, headings and quotes', () => {
+  const source = '# Title\nFirst\nline\n\n- one\n  more\n- two\n\nThen:\n1. a\n2. b\n\n> said'
+  expect(parseMarkdown(source)).toEqual([
+    { type: 'heading', children: [text('Title')] },
+    { type: 'paragraph', children: [text('First line')] },
+    { type: 'list', ordered: false, items: [[text('one more')], [text('two')]] },
+    { type: 'paragraph', children: [text('Then:')] },
+    { type: 'list', ordered: true, items: [[text('a')], [text('b')]] },
+    { type: 'quote', children: [text('said')] },
+  ])
+})

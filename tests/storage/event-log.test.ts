@@ -172,30 +172,35 @@ describe('weekly totals', () => {
 describe('compaction', () => {
   const total = (rows: { count: number }[]) => rows.reduce((sum, row) => sum + row.count, 0)
 
-  it('stays within 5 MB after a year of heavy daily use and loses no counts', async () => {
-    const { store, id } = await open()
-    const perDay = 300
-    const start = new Date(2026, 0, 1, 9).getTime()
-    for (let day = 0; day < 365; day++) {
-      const events = Array.from({ length: perDay }, (_, i) => ({
-        ...answered({
-          skills: [0, 1, 2].map((n) => `subject-${i % 4}.topic-${day % 50}.skill-${(i + n) % 12}`),
-          object: `item-${i}`,
-        }),
-        time: start + day * DAY + i * 20_000,
-      }))
-      if ((await store.addEvents(id, events as LearningEvent[])) > EVENTS_CEILING)
-        await store.compactEvents(id)
-    }
-    const events = await store.events(id)
-    expect(events.length).toBeGreaterThanOrEqual(EVENTS_KEPT)
-    expect(events.length).toBeLessThanOrEqual(EVENTS_CEILING)
-    // Every answer has three skills, and counts once for each.
-    expect(total(await store.eventSummaries(id)) / 3 + events.length).toBe(365 * perDay)
-    // The newest are the ones kept.
-    expect(events.at(-1)!.time).toBe(start + 364 * DAY + (perDay - 1) * 20_000)
-    expect(JSON.stringify(await store.exportProgress()).length).toBeLessThan(5_000_000)
-  })
+  // It saves 109,500 events, which takes over 5 seconds on a busy CI machine.
+  it(
+    'stays within 5 MB after a year of heavy daily use and loses no counts',
+    { timeout: 30_000 },
+    async () => {
+      const { store, id } = await open()
+      const perDay = 300
+      const start = new Date(2026, 0, 1, 9).getTime()
+      for (let day = 0; day < 365; day++) {
+        const events = Array.from({ length: perDay }, (_, i) => ({
+          ...answered({
+            skills: [0, 1, 2].map((n) => `subject-${i % 4}.topic-${day % 50}.skill-${(i + n) % 12}`),
+            object: `item-${i}`,
+          }),
+          time: start + day * DAY + i * 20_000,
+        }))
+        if ((await store.addEvents(id, events as LearningEvent[])) > EVENTS_CEILING)
+          await store.compactEvents(id)
+      }
+      const events = await store.events(id)
+      expect(events.length).toBeGreaterThanOrEqual(EVENTS_KEPT)
+      expect(events.length).toBeLessThanOrEqual(EVENTS_CEILING)
+      // Every answer has three skills, and counts once for each.
+      expect(total(await store.eventSummaries(id)) / 3 + events.length).toBe(365 * perDay)
+      // The newest are the ones kept.
+      expect(events.at(-1)!.time).toBe(start + 364 * DAY + (perDay - 1) * 20_000)
+      expect(JSON.stringify(await store.exportProgress()).length).toBeLessThan(5_000_000)
+    },
+  )
 
   it('runs by itself after a save, in IndexedDB, and leaves other learners alone', async () => {
     const store = new LearnerStore(await openIndexedDatabase('compaction'))
