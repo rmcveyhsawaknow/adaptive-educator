@@ -222,11 +222,11 @@ test('strengths show how sure the app is and where they come from, and can be re
   await expect(numbers).toBeVisible()
 })
 
-test('both screens pass the accessibility checks and fit a small phone, for every age', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 320, height: 640 })
-  for (const ageBand of ['k-2', '3-5', '6-8', 'adult']) {
+for (const ageBand of ['k-2', '3-5', '6-8', 'adult']) {
+  test(`both screens pass the accessibility checks and fit a small phone, for ${ageBand}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 640 })
     // Not good at it yet, so there is something to plan.
     await seed(page, { ageBand, mastery: EVIDENCE.map((record) => ({ ...record, ability: -3 })) })
     await makePlan(page)
@@ -252,8 +252,8 @@ test('both screens pass the accessibility checks and fit a small phone, for ever
       const wide = await page.locator('.scene-panel').evaluate((box) => box.scrollWidth > box.clientWidth)
       expect.soft(wide, `${ageBand} ${hash} scrolls sideways`).toBe(false)
     }
-  }
-})
+  })
+}
 
 test('the report prints in full, says its limits, and holds only this learner', async ({ page }) => {
   await page.goto(`${DEV_URL}/browser/fixtures/empty.html`)
