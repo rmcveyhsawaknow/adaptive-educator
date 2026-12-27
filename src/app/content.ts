@@ -5,6 +5,7 @@ import type {
   ItemBank,
   Lab,
   Lesson,
+  Pathway,
   SkillFile,
   Subject,
   Wing,
@@ -29,6 +30,7 @@ export class Content {
   bank = (id: string) => this.#read<ItemBank>(`banks/${id}.json`)
   /** A wing of the museum, which a history course names as its `variant`. */
   wing = (id: string) => this.#read<Wing>(`wings/${id}.json`)
+  pathway = (id: string) => this.#read<Pathway>(`pathways/${id}.json`)
   course = (id: string) => this.#read<Course>(`courses/${id}/course.json`)
   lesson = (course: string, id: string) => this.#read<Lesson>(`courses/${course}/lessons/${id}.json`)
   lab = (course: string, id: string) => this.#read<Lab>(`courses/${course}/labs/${id}.json`)
