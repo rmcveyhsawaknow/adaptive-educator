@@ -36,14 +36,14 @@ const FRAMES = 5
 
 /**
  * The most expensive station of a room, and the time its scripts need for one frame. That is the fastest of several
- * rounds: other work on the machine can only make a round slower, and says nothing about the room.
+ * rounds: other work on the machine can only make a round slower, and says nothing about the room. `burden` adds that
+ * many milliseconds of work to each frame, to show that a slow room is noticed.
  */
-async function measure(id: EnvironmentId, variant?: string) {
+async function measure(id: EnvironmentId, burden = 0) {
   const room = ROOMS[id]!
   const [{ createWorld }, { create }] = await Promise.all([room.world(), room.scene()])
   // These two are empty without content. The samples fill them to their limits.
   const request = {
-    variant,
     ...(id === 'museum' && { wing: WING, media }),
     ...(id === 'world-location' && { journey: JOURNEY }),
   }
@@ -57,6 +57,11 @@ async function measure(id: EnvironmentId, variant?: string) {
     }, host),
   )
   stage.pause()
+  if (burden > 0) {
+    scene.onBeforeRender = () => {
+      for (const end = performance.now() + burden; performance.now() < end;);
+    }
+  }
   const cost = { drawCalls: 0, triangles: 0, textureMegabytes: textureMegabytes(scene), scriptMs: 0 }
   for (const station of world.stations) {
     if (station.id !== world.station) world.perform(`travel:${station.id}`)

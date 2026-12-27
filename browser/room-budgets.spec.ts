@@ -23,3 +23,11 @@ for (const id of Object.keys(ROOMS) as EnvironmentId[]) {
     expect.soft(heap, 'script memory in MB').toBeLessThanOrEqual(heapMegabytes)
   })
 }
+
+test('a room whose scripts take too long goes over the budget', async ({ page }) => {
+  test.setTimeout(60_000)
+  await openFixture(page, 'rooms.html')
+  await page.waitForFunction(() => window.rooms)
+  const { scriptMs } = await page.evaluate(() => window.rooms.measure('study-nook', 2.5))
+  expect(scriptMs).toBeGreaterThan(budgets.scene.scriptMs)
+})

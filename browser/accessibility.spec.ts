@@ -25,6 +25,8 @@ const SCREENS: Record<string, [string, ((page: Page) => Promise<void>)?]> = {
   courses: ['#course'],
   course: [COURSE],
   strengths: ['#strengths'],
+  'strengths for grown-ups': ['#strengths=grown-ups'],
+  'progress report': ['#strengths=report'],
   paths: ['#pathway'],
   settings: ['#settings'],
   'my data': ['#settings=data'],
