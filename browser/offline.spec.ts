@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { extname, join } from 'node:path'
 import type { Page } from '@playwright/test'
 import { addOffline } from '../scripts/offline'
-import { expect, test } from './helpers'
+import { disableWebGL, expect, test } from './helpers'
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html',
@@ -122,7 +122,10 @@ test('after one visit the app and a saved course work with the network off', asy
   await expect(title(page)).toHaveText('Your privacy')
 })
 
+// The first test shows that 3D works offline too. The others leave it out, because a machine without a graphics
+// chip spends most of its time drawing the room.
 test('a course that was not saved says so offline, and can be removed after saving', async ({ page }) => {
+  await disableWebGL(page)
   await page.goto(site)
   await workerReady(page)
   await saveCourse(page)
@@ -139,6 +142,7 @@ test('an update waits for the learner, keeps their progress and brings the saved
   page,
   context,
 }) => {
+  await disableWebGL(page)
   await page.goto(site)
   await workerReady(page)
   await saveCourse(page)
@@ -167,6 +171,7 @@ test('an update waits for the learner, keeps their progress and brings the saved
   await page.goto('about:blank')
   await page.goto(site)
   const other = await context.newPage()
+  await disableWebGL(other)
   await other.goto(site)
   await expect(page.getByText('A new version of the app is ready.')).toBeVisible()
   // Until then, everything on screen is the old version.
@@ -179,8 +184,7 @@ test('an update waits for the learner, keeps their progress and brings the saved
   await expect(page.getByRole('button', { name: 'Comet' })).toBeVisible()
   await unplug()
   await page.goto(`${site}#settings=offline`)
-  // The page is busy drawing the first room, which takes seconds on a machine without a graphics chip.
-  await expect(page.getByText('Saved on this device.')).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByText('Saved on this device.')).toBeVisible()
   await page.goto(`${site}#course=sample-fractions&lesson=one-part`)
   await expect(title(page)).toHaveText('One part, second edition')
   // The old files stay while the other tab may ask for them.
@@ -198,6 +202,7 @@ test('an update waits for the learner, keeps their progress and brings the saved
 })
 
 test('a release that is only half published does not become an update', async ({ page }) => {
+  await disableWebGL(page)
   await page.goto(site)
   await workerReady(page)
   await release()
