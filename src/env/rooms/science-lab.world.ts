@@ -170,7 +170,7 @@ export const LAB_EQUIPMENT = {
   'power-supply': {
     name: 'power supply',
     about:
-      'A blue box with a dial, a red and a black socket. It gives a steady, low voltage that is safe to touch.',
+      'A blue box with a dial, a red and a black socket. It gives a steady, low voltage. Switch it off before you change a circuit.',
     controls: [
       { type: 'switch', property: 'on', on: false },
       {
@@ -208,7 +208,7 @@ export const LAB_EQUIPMENT = {
     ],
     isolatedBy: {
       source: 'power-supply',
-      why: 'Build a circuit with the power off, so a wrong connection does no harm.',
+      why: 'Low voltage can still do harm: a wrong connection can get hot enough to burn you.',
     },
   },
   'resistor-100': part(
