@@ -9,12 +9,13 @@
     "dev": "vite",
     "check": "tsc --noEmit",
     "test": "vitest run",
+    "e2e": "playwright test",
     "build": "tsc --noEmit && vite build",
     "check:hosts": "node scripts/check-hosts.ts",
     "preview": "vite preview",
     "content:check": "node scripts/content-check.ts",
     "content:schema": "node scripts/content-schema.ts",
-    "format": "prettier --write src tests scripts content *.ts"
+    "format": "prettier --write src tests browser scripts content *.ts"
   },
   "repository": {
     "type": "git",
@@ -25,6 +26,7 @@
     "three": "0.187.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
     "@types/node": "26.6.12",
     "@types/three": "0.187.0",
     "prettier": "3.10.3",
