@@ -125,11 +125,9 @@ const cites = ids.optional().describe('Ids of the sources that back this')
 
 const difficulty = z
   .number()
-  .min(-3)
-  .max(10)
-  .describe(
-    'In logits, from the grade table in docs/adaptive/model.md. Kindergarten is 0 and grade 12 is 6.9',
-  )
+  .min(-6)
+  .max(6)
+  .describe('In logits, from the grade table in docs/adaptive/model.md, where grade 5 is 0')
 
 // --- Lab procedures, shared by labs and in-scene assessment tasks ---
 
