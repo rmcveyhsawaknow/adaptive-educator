@@ -11,7 +11,7 @@ import { hasPassed, percent, projectParts, resultsOf } from './dashboard/work.ts
 
 /** Said on every portfolio, so it also stands on a printed one. */
 const LIMITS =
-  'This work was done in a learning app, in rooms on a screen. It shows practice with steps, measuring and safety. It is not a certificate or a license, and nobody watched the work being done.'
+  'This work was done in a learning app, on a screen. It shows practice. It is not a certificate or a license, and nobody checked who did the work.'
 
 const date = (time: number) =>
   new Date(time).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })

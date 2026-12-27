@@ -67,5 +67,6 @@ export function projectParts(
   })
 }
 
-/** Rounded down, so nobody reads 80 percent when 80 was needed and not reached. */
-export const percent = (share: number) => `${Math.floor(share * 100 + 1e-9)}%`
+/** As the lab says it. A miss is rounded down, so nobody reads 80 percent when 80 was needed and not reached. */
+export const percent = (share: number, passed = true) =>
+  `${passed ? Math.round(share * 100) : Math.floor(share * 100 + 1e-9)}%`

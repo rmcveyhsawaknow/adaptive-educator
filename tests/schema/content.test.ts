@@ -587,6 +587,15 @@ describe('pathways', () => {
     expect(shippedPathway(library.pathways.get('carpentry')!, live)).not.toHaveProperty('project')
   })
 
+  it('refuses a lab and a lesson with the same id in a course', () => {
+    const files = twoLabs(() => {})
+    const lesson = files.get(lessonFile)!
+    files.delete(lessonFile)
+    files.set(`${root}/lessons/second.json`, JSON.stringify({ ...JSON.parse(lesson), id: 'second' }))
+    files.set(courseFile, files.get(courseFile)!.replace('one-part', 'second'))
+    expect(problems(files)).toEqual([expect.stringContaining('Another activity of this course has the id')])
+  })
+
   it.each<[string, Edit, string]>([
     [
       'a project with a lab that does not exist',

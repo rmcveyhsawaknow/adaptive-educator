@@ -51,7 +51,8 @@ describe('results', () => {
   })
 
   it('never round up to a pass', () => {
-    expect([0.699, 0.7, 0.29, 1].map(percent)).toEqual(['69%', '70%', '29%', '100%'])
+    expect([0.699, 0.29].map((share) => percent(share, false))).toEqual(['69%', '29%'])
+    expect([0.7, 0.876, 1].map((share) => percent(share))).toEqual(['70%', '88%', '100%'])
   })
 })
 

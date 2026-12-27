@@ -362,6 +362,7 @@ function checkCourse(
 
   // Every activity exists, and every file is used once.
   const used = new Set<string>()
+  const ids = new Set<string>()
   course.units.forEach((unit, u) =>
     unit.activities.forEach((activity, a) => {
       const at = ['units', u, 'activities', a, 'id']
@@ -369,7 +370,11 @@ function checkCourse(
       if (used.has(name)) report(courseFile, at, `${name} is already used in this course`)
       else if (!content[folders[activity.type]].has(activity.id))
         report(courseFile, at, `There is no ${root}/${name}`)
+      // Progress is saved by course and activity, so a lab and an assessment cannot share an id.
+      else if (ids.has(activity.id))
+        report(courseFile, at, `Another activity of this course has the id "${activity.id}"`)
       used.add(name)
+      ids.add(activity.id)
     }),
   )
   for (const folder of Object.values(folders))

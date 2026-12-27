@@ -317,7 +317,7 @@ function project(
                 {},
                 part.passed
                   ? `Done, ${percent(part.best!)}`
-                  : `${part.minutes} min.${part.best === undefined ? '' : ` Best so far: ${percent(part.best)}. You need ${percent(part.passScore)}.`}${part === next && i > 0 ? ' Next' : ''}`,
+                  : `${part.minutes} min.${part.best === undefined ? '' : ` Best so far: ${percent(part.best, false)}. You need ${percent(part.passScore)}.`}${part === next && i > 0 ? ' Next' : ''}`,
               ),
             ),
           ),
@@ -325,7 +325,11 @@ function project(
       ),
     ),
     next
-      ? el('p', {}, 'Do one part at a time. Your place is kept, so take as many days as you like.')
+      ? el(
+          'p',
+          {},
+          'Finish one part at a time, on as many days as you like. A part you leave in the middle starts again.',
+        )
       : el(
           'a',
           { class: 'button plain', href: hrefTo({ name: 'strengths', id: 'portfolio' }) },
