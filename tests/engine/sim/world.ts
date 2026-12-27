@@ -16,8 +16,8 @@ export type Dimension = (typeof DIMENSIONS)[number]
 
 export const RIASEC = ['R', 'I', 'A', 'S', 'E', 'C'] as const
 
-/** Difficulty of on-grade work in logits, kindergarten to grade 12. Yearly growth shrinks with age. */
-export const GRADE_LEVEL = [0, 1.2, 2.2, 3, 3.7, 4.3, 4.8, 5.25, 5.65, 6, 6.3, 6.6, 6.9]
+/** Difficulty of on-grade work in logits, kindergarten to grade 12. Zero is grade 5. Growth shrinks with age. */
+export const GRADE_LEVEL = [-4.3, -3.1, -2.1, -1.3, -0.6, 0, 0.5, 0.95, 1.35, 1.7, 2, 2.3, 2.6]
 
 export interface Skill {
   id: number
