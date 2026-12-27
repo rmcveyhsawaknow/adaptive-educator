@@ -253,7 +253,7 @@ A test checks this example and the templates against the schema, so they stay co
 
 ## Review
 
-Before a course is published, someone who did not write it takes it from start to end and checks:
+Before a course is published, someone who did not write it takes it from start to end, as [content-review.md](../quality/content-review.md) describes. A test fails if a published course has no passed review. When the course is ready, add the label `review:needed` to its issue. The reviewer checks:
 
 - [ ] Every fact matches its cited source, and every link opens
 - [ ] Every answer, wrong option and number has been worked out again

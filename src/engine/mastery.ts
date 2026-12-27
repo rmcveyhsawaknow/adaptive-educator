@@ -312,6 +312,20 @@ export class Mastery {
     )
   }
 
+  /**
+   * Secure, and the learner's own answers alone say so. Placement and grade set where an estimate starts, and a
+   * high start could hide wrong answers. Used for safety skills.
+   */
+  isShown(skill: string, time: number): boolean {
+    const { attempts, information, weighted } = this.get(skill)
+    return (
+      attempts >= MASTERY.minAttempts &&
+      information > 0 &&
+      weighted / information >= this.#graph.difficulty(skill) + MASTERY.proficient &&
+      this.isSecure(skill, time)
+    )
+  }
+
   #isProficient(skill: string, time: number): boolean {
     return (
       this.get(skill).attempts >= MASTERY.minAttempts &&
