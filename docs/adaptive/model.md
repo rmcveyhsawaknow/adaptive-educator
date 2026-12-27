@@ -50,7 +50,7 @@ This is an Elo-style update in which the step size comes from the uncertainty: l
 | "I have not learned this yet" | `s = 0` with `c = 0`, because it is not a guess |
 | An item with several skills | Each skill gets an equal share of the pull and the information, because we cannot tell which one decided it |
 | Lab step | One item with `c = 0`, `s` from the rubric |
-| Skipped or timed out | Not scored. Counts only as a behavior signal |
+| Skipped or timed out | Not scored and not used by any model |
 | Text not read aloud, on-grade difficulty of the skill above the reading estimate minus 1.0, and the skill has a verbal weight under 0.3 | Changes nothing in the learner model. See section 10 |
 
 Where a rule needs right or wrong, a score of 0.7 or more is right.
@@ -142,19 +142,19 @@ The score of a dimension is `A(d)` minus the learner's own average. Its confiden
 | 0.20 to 0.80 | Not sure yet, with an activity that would tell us more |
 | Under 0.20 | "Growing area". Shown only in the detailed view |
 
-History keeps one snapshot of all eight scores per week.
+History keeps one snapshot of all eight scores per week, for five years. A learner can dismiss a strength, which the app then neither names nor plans from. They can also reset all of them, which forgets the evidence and the behavior signals but not what they know.
 
 ### Behavior signals
 
-These describe how the learner works. They are never mixed into a strength score. Each is a running average with a half-life of 30 days, and is shown only after 20 events.
+These describe how the learner works. They are never mixed into a strength score. Each is a running average with a half-life of 30 days, and is shown only after 20 events, while at least 5 events' worth of weight has not faded.
 
 | Signal | Measure | Used for |
 | --- | --- | --- |
-| Persistence | Share of missed items tried again or finished | How soon a scaffold is offered |
-| Pace | Median of time taken divided by expected time, on right answers | Session length |
+| Persistence | Misses tried again plus activities finished, as a share of misses plus activities finished or left. Assessments offer no second try, so misses there do not count | How soon a scaffold is offered |
+| Pace | Typical seconds for a right answer: the mean of the logarithm, so a few slow answers change little. Over 10 minutes counts as a break | How many items fit in a session |
 | Hint use | Hints per item, and success after a hint | Scaffold choice |
-| Modality | Success minus predicted success after reading, watching or doing | Which form is offered first |
-| Hands-on lead | Success minus predicted success in labs, less the same for book work | Lab share in the plan, evidence text |
+| Modality | Success minus predicted success for each form, on first tries without hints. Each form's average is drawn toward zero as if forms differ by about 0.1. A form is named only when there is a 90 percent chance that it is ahead of the next one. With two equal forms, that names one for about 1 learner in 10 | Which form is offered first |
+| Hands-on lead | Success minus predicted success in interactive and hands-on work, less the same for reading, watching and listening | Lab share in the plan, evidence text |
 
 **Modality is not a learning style.** A large review found no adequate evidence for matching teaching to a learner's supposed style [3]. So the app never says "you are a visual learner". It offers first the form that has worked better so far, always offers the others, and gives every new skill in at least two forms.
 

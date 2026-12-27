@@ -1,7 +1,7 @@
 // What the learner knows, skill by skill, and when to review it. See docs/adaptive/model.md, section 4.
 import { normalCdf, weigh } from './evidence.ts'
 import type { LearningEvent } from './events.ts'
-import type { EngineState, Learn, MasteryRecord } from './records.ts'
+import type { EngineState, MasteryRecord } from './records.ts'
 import { GRADE_LEVEL } from './scale.ts'
 import type { SkillGraph, SkillNode } from './skill-graph.ts'
 
@@ -129,6 +129,16 @@ export class Mastery {
     return record
   }
 
+  /** The skills an answer is evidence for: those in the graph, unless the text may have been in the way. */
+  countedSkills(event: ScoredEvent): string[] {
+    return event.skills.filter((id) => this.#graph.has(id) && !this.#blockedByReading(id, event))
+  }
+
+  /** Every record with an estimate of its own. */
+  all(): Iterable<Readonly<MasteryRecord>> {
+    return this.#records.values()
+  }
+
   /** The records that changed since this was made. */
   changes(): MasteryRecord[] {
     return [...this.#changed].map((skill) => ({ ...this.#records.get(skill)! }))
@@ -177,7 +187,7 @@ export class Mastery {
     if (score === undefined) return undefined
     const guess = event.verb === 'answered' && !event.notLearned ? event.guess : 0
     // Several skills share the evidence of one item, because we cannot tell which one decided it.
-    const skills = event.skills.filter((id) => this.#graph.has(id) && !this.#blockedByReading(id, event))
+    const skills = this.countedSkills(event)
     return { skills, score, guess, share: 1 / event.skills.length }
   }
 
@@ -307,14 +317,3 @@ export class Mastery {
     return lastSeen ? lastSeen - Math.log2(MASTERY.reviewRecall) * halfLife * DAY : undefined
   }
 }
-
-/** Updates mastery from new events. Placement items are left to the placement engine (#21), which seeds. */
-export const learnMastery =
-  (graph: SkillGraph): Learn =>
-  (state, events) => {
-    const mastery = new Mastery(graph, state)
-    for (const event of events)
-      if ((event.verb === 'answered' || event.verb === 'performed') && event.type !== 'placement')
-        mastery.answer(event)
-    return { mastery: mastery.changes() }
-  }

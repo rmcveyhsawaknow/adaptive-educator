@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { LearningEvent } from '../../src/engine/events'
 import { weigh } from '../../src/engine/evidence'
-import { countedScore, learnMastery, MASTERY, Mastery } from '../../src/engine/mastery'
+import { countedScore, MASTERY, Mastery } from '../../src/engine/mastery'
 import type { EngineState } from '../../src/engine/records'
 import { SkillGraph, type SkillNode } from '../../src/engine/skill-graph'
 
@@ -283,34 +283,5 @@ describe('placement', () => {
     expect([ability, attempts]).toEqual([before, 0])
     expect(information).toBeCloseTo(direct.information)
     expect(weighted).toBeCloseTo(direct.information * 0.5 + direct.pull)
-  })
-})
-
-describe('learnMastery', () => {
-  const learn = learnMastery(graph)
-  const left: LearningEvent = { time: noon(0), verb: 'left', type: 'lesson', activity: 'a', seconds: 3 }
-
-  it('returns only what changed and leaves the saved state alone', () => {
-    const first = learn(start, [answer({ skills: ['w.a.saw'] })]).mastery!
-    const saved = structuredClone(first)
-    const next = learn({ ...start, mastery: first }, [left, answer({ skills: ['e.a.read'] })]).mastery!
-    expect(first).toEqual(saved)
-    expect(next.map((r) => r.skill)).toEqual(['e.a.read'])
-  })
-
-  it('gives the same result in one batch or many', () => {
-    const events = [answer(), answer({ score: 0, time: noon(1) }), answer({ time: noon(3) })]
-    let state = start
-    for (const event of events) {
-      const rows = new Map(state.mastery.map((r) => [r.skill, r]))
-      for (const row of learn(state, [event]).mastery!) rows.set(row.skill, row)
-      state = { ...state, mastery: [...rows.values()] }
-    }
-    const byId = (a: { skill: string }, b: { skill: string }) => a.skill.localeCompare(b.skill)
-    expect([...state.mastery].sort(byId)).toEqual([...learn(start, events).mastery!].sort(byId))
-  })
-
-  it('leaves placement items to the placement engine', () => {
-    expect(learn(start, [answer({ type: 'placement' }), left]).mastery).toEqual([])
   })
 })
