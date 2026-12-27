@@ -3,6 +3,7 @@
 // The mini build of Zod is about 7 KB and leaves out code that names other hosts (npm run check:hosts).
 import * as z from 'zod/mini'
 import type { ActivityType, EventSummary, LearningEvent, LearningVerb } from '../../engine/events.ts'
+import { DIMENSIONS } from '../../engine/skill-graph.ts'
 import type { EngineRecords, MasteryRecord, PlanRecord } from '../../engine/records.ts'
 import type { GradeBand, Modality } from '../../schema/content.ts'
 
@@ -73,8 +74,43 @@ const planSchema = z.strictObject({
     .check(z.maxLength(500)),
 }) satisfies z.ZodMiniType<PlanRecord>
 
+const runningMean = z.optional(
+  z.strictObject({
+    sum: z.number(),
+    weight: z.number().check(z.nonnegative()),
+    events: z.number().check(z.int(), z.nonnegative()),
+    updated: time,
+  }),
+)
+const behaviorSchema = z.strictObject({
+  persistence: runningMean,
+  pace: runningMean,
+  hintUse: runningMean,
+  hintSuccess: runningMean,
+  modality: z.optional(
+    z.strictObject({
+      read: runningMean,
+      watch: runningMean,
+      listen: runningMean,
+      interact: runningMean,
+      'hands-on': runningMean,
+    } satisfies Record<Modality, unknown>),
+  ),
+})
+const strengthHistorySchema = z
+  .array(
+    z.strictObject({
+      week: z.number().check(z.int(), z.nonnegative()),
+      scores: z.record(z.enum(DIMENSIONS), z.number()),
+    }),
+  )
+  .check(z.maxLength(1000))
+
 export const engineRecordsSchema = z.strictObject({
   start: z.optional(z.strictObject({ grade: z.number().check(z.int(), z.minimum(0), z.maximum(12)) })),
+  behavior: z.optional(behaviorSchema),
+  strengthHistory: z.optional(strengthHistorySchema),
+  dismissedStrengths: z.optional(z.array(z.enum(DIMENSIONS))),
   plan: z.optional(planSchema),
 }) satisfies z.ZodMiniType<Partial<EngineRecords>>
 

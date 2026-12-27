@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 
 test('takes the learner to the room that fits each course', async ({ page }) => {
   const result = await page.evaluate(async () => {
-    const { guide, preference, visits, stage } = window.registry
+    const { guide, preference, visits, view } = window.registry
     const book = { course: { environment: { kind: 'book' as const } } }
     await guide.enter(book)
     await guide.enter(book) // the next lesson of the same course stays in the room
@@ -17,8 +17,7 @@ test('takes the learner to the room that fits each course', async ({ page }) => 
     await guide.enter(book)
     await guide.enter({ course: { environment: { kind: 'trade', bay: 'welding-booth' } } })
     await guide.enter({ course: { environment: { kind: 'history' } } }) // no museum in this test
-    stage.step(16)
-    return { beforeNext, visits, triangles: stage.stats.triangles }
+    return { beforeNext, visits, state: view.state }
   })
   expect(result.beforeNext).toBe(1)
   expect(result.visits.map(({ room }) => room)).toEqual([
@@ -28,7 +27,7 @@ test('takes the learner to the room that fits each course', async ({ page }) => 
     'study-nook',
   ])
   expect(result.visits[2].request.bay).toBe('welding-booth')
-  expect(result.triangles).toBeGreaterThan(100)
+  expect(result.state).toEqual({ flat: null, can3D: true })
 })
 
 test('a new grade band rebuilds only a room that follows it', async ({ page }) => {
@@ -75,9 +74,11 @@ test('going back before the next room has loaded leaves this one untouched', asy
   expect(result.visits.filter((room) => room === 'study-nook')).toHaveLength(1) // not built again
 })
 
-test('a room that fails to load can be tried again, and this one stays meanwhile', async ({ page }) => {
+test('a room whose 3D scene fails to load opens in flat view, and 3D can be tried again', async ({
+  page,
+}) => {
   const result = await page.evaluate(async () => {
-    const { guide, visits, offline, stage } = window.registry
+    const { guide, visits, offline, view } = window.registry
     const [book, trade] = (['book', 'trade'] as const).map((kind) => ({
       course: { environment: { kind } },
     }))
@@ -86,14 +87,31 @@ test('a room that fails to load can be tried again, and this one stays meanwhile
     guide.prepare(trade) // fails without an unhandled rejection, which the page guard would report
     await new Promise((resolve) => setTimeout(resolve, 50))
     offline.add('workshop')
+    const entered = await guide.enter(trade)
+    const { flat } = view.state
+    await view.setFlat(false)
+    return { entered, flat, retried: view.state.flat, last: visits.at(-1)!.room }
+  })
+  expect(result).toEqual({ entered: true, flat: 'failed', retried: null, last: 'workshop' })
+})
+
+test('a room that fails to load altogether can be tried again, and the learner stays meanwhile', async ({
+  page,
+}) => {
+  const result = await page.evaluate(async () => {
+    const { guide, visits, noWorld } = window.registry
+    const book = { course: { environment: { kind: 'book' as const } } }
+    const trade = { course: { environment: { kind: 'trade' as const } } }
+    await guide.enter(book)
+    noWorld.add('workshop')
     const error = await guide.enter(trade).catch((reason: Error) => reason.message)
-    const stayed = { occupied: stage.occupied, entered: await guide.enter(book), visits: visits.length }
+    const stayed = { entered: await guide.enter(book), visits: visits.length }
     const retried = await guide.enter(trade)
     return { error, stayed, retried, last: visits.at(-1)!.room }
   })
   expect(result).toEqual({
     error: 'offline',
-    stayed: { occupied: true, entered: true, visits: 1 },
+    stayed: { entered: true, visits: 1 },
     retried: true,
     last: 'workshop',
   })

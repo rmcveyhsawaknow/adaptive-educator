@@ -89,11 +89,11 @@ Classmates are simulated, simple and calm: a rounded head, two dots for eyes, no
 | Texture size | 1,024 px | |
 | Texture memory | | 32 MB |
 
-The numbers live in `scripts/asset-budgets.json`. The download limit is about four seconds on a 3 Mbps connection. The drawing limits are starting values for a mid-range phone and have not been measured on one. Issue #67 should confirm or change them there.
+The numbers live in `scripts/asset-budgets.json`. The download limit is about four seconds on a 3 Mbps connection. The drawing limits are starting values for a mid-range phone and have not been measured on one. See [performance budgets](../quality/performance.md).
 
 For comparison, the reference rooms use at most 8,624 triangles and 8 draw calls, or 17,192 and 12 with shadows on.
 
-`npm run check:assets` measures every shipped model, adds up the models each scene uses, and fails in CI when a limit is broken. Rooms built from code are measured by a browser test, as `browser/reference-scenes.spec.ts` does. **Every new environment needs that test.**
+`npm run check:assets` measures every shipped model, adds up the models each scene uses, and fails in CI when a limit is broken. Rooms built from code are measured by `browser/room-budgets.spec.ts`, which covers every room in the registry.
 
 ## Models
 
@@ -116,7 +116,7 @@ The tape measure is the sample. `art/tape-measure.ts` makes a 37 KB source, and 
 - [ ] Safety equipment is present, in the right colors and place
 - [ ] Reads well at 360 px wide with the panel open
 - [ ] Nothing flashes, and nothing needs motion to be understood
-- [ ] A browser test holds it to the scene budget
+- [ ] It is in `ROOMS`, so `browser/room-budgets.spec.ts` holds it to the scene budget
 
 ## Decisions
 

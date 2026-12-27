@@ -1,0 +1,117 @@
+import type { EnvironmentId } from '../../engine/environment'
+import { COLOR, SAFETY } from '../look/palette'
+
+// Flat drawings of each kind of place, in the colors of the 3D rooms. No three.js here.
+
+type Shape = readonly [color: number, path: string]
+
+const rect = (x: number, y: number, w: number, h: number) => `M${x} ${y}h${w}v${h}h${-w}z`
+const circle = (x: number, y: number, r: number) =>
+  `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`
+
+/** A row of upright things of different heights, such as books or tools, standing on `bottom`. */
+function row(x: number, bottom: number, colors: readonly number[]): Shape[] {
+  return colors.map((color, i) => {
+    const height = 20 + ((i * 7) % 11)
+    return [color, rect(x + i * 11, bottom - height, 9, height)]
+  })
+}
+
+const books = [COLOR.coral, COLOR.teal, COLOR.brass, COLOR.denim, COLOR.plum, COLOR.cream, COLOR.leaf]
+
+/** The floor and the bench or desk that things stand on. */
+const room = (floor: number, top: number): Shape[] => [
+  [floor, rect(0, 192, 400, 48)],
+  [top, rect(20, 150, 360, 12)],
+  [top, rect(34, 162, 12, 56)],
+  [top, rect(354, 162, 12, 56)],
+]
+
+const PLACES: Record<EnvironmentId, { wall: number; shapes: Shape[] }> = {
+  'study-nook': {
+    wall: COLOR.spruce,
+    shapes: [
+      [COLOR.walnut, rect(28, 22, 100, 100)],
+      ...row(38, 66, books),
+      ...row(38, 112, [...books].reverse()),
+      [COLOR.cream, rect(238, 20, 116, 88)],
+      [COLOR.daylight, rect(245, 27, 48, 74) + rect(299, 27, 48, 74)],
+      ...room(COLOR.walnut, COLOR.oak),
+      [COLOR.brass, `M196 150v-46h4v46zM180 104l8-22h20l8 22z`],
+    ],
+  },
+  classroom: {
+    wall: COLOR.sky,
+    shapes: [
+      [COLOR.oak, rect(84, 18, 232, 98)],
+      [COLOR.spruce, rect(91, 25, 218, 84)],
+      [COLOR.paper, rect(110, 46, 90, 3) + rect(110, 62, 130, 3) + rect(110, 78, 70, 3)],
+      [COLOR.paper, circle(354, 42, 18)],
+      [COLOR.iron, `M352 30h4v13h9v3h-13z`],
+      ...room(COLOR.pine, COLOR.oak),
+    ],
+  },
+  workshop: {
+    wall: COLOR.brick,
+    shapes: [
+      [COLOR.pine, rect(70, 18, 236, 98)],
+      [COLOR.steel, `M96 32h44v14h-16v54h-12V46H96z`],
+      [COLOR.steel, `M168 34h12v44h-12zM246 32l40 12-40 12z`],
+      [COLOR.coral, rect(166, 78, 16, 26) + rect(232, 32, 14, 24)],
+      [COLOR.iron, circle(252, 86, 17)],
+      [COLOR.pine, circle(252, 86, 9)],
+      [SAFETY.stop, rect(338, 66, 20, 48)],
+      [COLOR.iron, `M342 56h16v4h-6v6h-6v-6h-4z`],
+      ...room(COLOR.concrete, COLOR.oak),
+    ],
+  },
+  'science-lab': {
+    wall: COLOR.mint,
+    shapes: [
+      [COLOR.oak, rect(40, 84, 210, 8)],
+      [COLOR.teal, `M66 40h16v16l14 28H52l14-28zM196 34h20v50h-20z`],
+      [COLOR.coral, `M130 54h22v30h-22z`],
+      [COLOR.paper, rect(290, 24, 76, 90)],
+      [SAFETY.safe, `M320 40h16v14h14v16h-14v14h-16V70h-14V54h14z`],
+      ...room(COLOR.concrete, COLOR.slate),
+    ],
+  },
+  museum: {
+    wall: COLOR.aubergine,
+    shapes: [
+      [COLOR.sandstone, rect(24, 14, 44, 10) + rect(30, 24, 32, 168)],
+      [COLOR.sandstone, rect(332, 14, 44, 10) + rect(338, 24, 32, 168)],
+      [COLOR.brass, rect(126, 22, 148, 92)],
+      [COLOR.sky, rect(134, 30, 132, 76)],
+      [COLOR.sandstone, `M134 106l44-52 30 34 18-20 40 38z`],
+      ...room(COLOR.walnut, COLOR.oak),
+    ],
+  },
+  'world-location': {
+    wall: COLOR.sky,
+    shapes: [
+      [COLOR.lamplight, circle(320, 48, 22)],
+      [COLOR.leaf, `M0 150q70-70 150-20t120-30 130 30v110H0z`],
+      [COLOR.sandstone, `M60 160l56-86 56 86z`],
+      [COLOR.sandstone, rect(0, 158, 400, 82)],
+    ],
+  },
+}
+
+const hex = (color: number) => `#${color.toString(16).padStart(6, '0')}`
+
+/** Draws a place. It is decoration: the words beside it say everything it shows. */
+export function drawBackdrop(environment: EnvironmentId): SVGSVGElement {
+  const space = 'http://www.w3.org/2000/svg'
+  const svg = document.createElementNS(space, 'svg')
+  svg.setAttribute('viewBox', '0 0 400 240')
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice')
+  const { wall, shapes } = PLACES[environment]
+  for (const [color, d] of [[wall, rect(0, 0, 400, 240)] as Shape, ...shapes]) {
+    const path = document.createElementNS(space, 'path')
+    path.setAttribute('fill', hex(color))
+    path.setAttribute('d', d)
+    svg.append(path)
+  }
+  return svg
+}

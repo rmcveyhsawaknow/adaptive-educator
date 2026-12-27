@@ -1,15 +1,27 @@
-/* Plain defaults. The design tokens (#9) can restyle these through the custom properties. */
+/* Uses the design tokens (src/ui/tokens.css), with plain defaults for pages that do not load them. */
 .env-actions,
+.env-notice,
+.env-description,
 .env-bubble {
   --panel: var(--surface, #232b3b);
   --panel-ink: var(--ink, #f4efe6);
-  --panel-line: var(--line, #56617a);
-  --panel-accent: var(--accent, #ffb454);
+  --panel-line: var(--edge, #7f8aa3);
+  --panel-accent: var(--focus, #ffb454);
   color: var(--panel-ink);
 }
 .env-actions {
   background: var(--panel);
   padding: 1rem;
+}
+.env-notice:empty {
+  display: none;
+}
+.env-notice,
+.env-description {
+  margin: 0;
+  padding: 1rem 1rem 0;
+  background: var(--panel);
+  line-height: 1.5;
 }
 .env-message {
   min-height: 3em;
@@ -51,7 +63,8 @@
 .env-bubble .is-chosen {
   border-color: var(--panel-accent);
 }
-.env-announcer {
+.env-announcer,
+.env-description.is-unseen {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -110,6 +123,6 @@
   pointer-events: auto;
 }
 .env-canvas:focus-visible {
-  outline: 3px solid var(--accent, #ffb454);
+  outline: 3px solid var(--focus, #ffb454);
   outline-offset: -3px;
 }

@@ -30,8 +30,8 @@ Every run uses fixed seeds, so a result changes only when the code or the thresh
 
 | Part | Runs on |
 | --- | --- |
-| Skill graph, mastery and review | `src/engine/skill-graph.ts`, `src/engine/mastery.ts` |
-| Placement, strengths, interests, plan, in-session adaptation, pathways | `reference.ts` |
+| Skill graph, mastery and review, strengths | `src/engine/skill-graph.ts`, `mastery.ts`, `strengths.ts` |
+| Placement, interests, plan, in-session adaptation, pathways | `reference.ts` |
 
 ## Comparing an alternative
 

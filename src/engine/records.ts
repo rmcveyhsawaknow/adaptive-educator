@@ -1,4 +1,6 @@
+import type { Modality } from '../schema/content.ts'
 import type { LearningEvent } from './events.ts'
+import type { Dimension } from './skill-graph.ts'
 
 // What the engine keeps about a learner between sessions. Saved on the device by src/app/storage.
 // The adaptive engine team owns these shapes. To add one, extend EngineRecords here and engineRecordsSchema in
@@ -51,9 +53,36 @@ export interface StartRecord {
   grade: number
 }
 
+/** A mean in which old events count less and less. */
+export interface RunningMean {
+  sum: number
+  weight: number
+  /** How many events went in, however old. */
+  events: number
+  updated: number
+}
+
+/** How the learner works. Read it with describeBehavior in behavior.ts. */
+export interface BehaviorRecord {
+  persistence?: RunningMean
+  /** Of the logarithm of the seconds. */
+  pace?: RunningMean
+  hintUse?: RunningMean
+  hintSuccess?: RunningMean
+  /** Success above what was expected, per form of presentation. */
+  modality?: Partial<Record<Modality, RunningMean>>
+}
+
+/** The strength scores at the end of each week, oldest first. */
+export type StrengthHistory = { week: number; scores: Record<Dimension, number> }[]
+
 /** One of each per learner, saved under its name. */
 export interface EngineRecords {
   start: StartRecord
+  behavior: BehaviorRecord
+  strengthHistory: StrengthHistory
+  /** Strengths the learner said do not fit. The app does not name them or plan from them. */
+  dismissedStrengths: Dimension[]
   plan: PlanRecord
 }
 
