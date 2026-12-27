@@ -4,7 +4,7 @@ import type { ContentImage, Item } from '../../schema/content.ts'
 import { button, el, uniqueId, type Child } from '../../ui'
 import { inlineMarkdown, markdown } from '../text/markdown.ts'
 import './assessment.css'
-import { parseNumber, type Response } from './score.ts'
+import { feedbackFor, parseNumber, type Response } from './score.ts'
 import { shuffle, shuffleEntries, shuffleOptions } from './shuffle.ts'
 
 type Of<T extends Item['type']> = Extract<Item, { type: T }>
@@ -174,11 +174,13 @@ function drawNumeric({ item, given, change, review, promptId }: Context<'numeric
     change(input.value.trim() ? { type: 'numeric', text: input.value } : undefined)
   })
   if (!review) check()
+  const mistake = review && feedbackFor(item, given)
   return el(
     'div',
     { class: 'field' },
     el('div', { class: 'item-number' }, input, unit),
     help,
+    mistake && el('p', {}, ...inlineMarkdown(mistake)),
     review && el('p', {}, mark(`Right answer: ${item.answer}${item.unit ? ` ${item.unit}` : ''}`)),
   )
 }

@@ -35,6 +35,24 @@ function scorePicks(answers: readonly string[], picked: readonly string[]): numb
   return Math.max(0, (right - (unique.size - right)) / answers.length)
 }
 
+/** Whether a number is the one in the content file, which can be a fraction such as "1/3". */
+function isNear(value: number, answer: number | string, tolerance = 0): boolean {
+  const wanted = typeof answer === 'number' ? answer : parseNumber(answer)!
+  // Allows for the last digit of a decimal such as 0.1 + 0.2.
+  return Math.abs(value - wanted) <= tolerance + 1e-9 * Math.max(1, Math.abs(wanted))
+}
+
+/** What the author has to say about this very answer. */
+export function feedbackFor(item: Item, response: Response | undefined): string | undefined {
+  if (item.type === 'choice' && response?.type === 'choice')
+    return item.options.find(({ id }) => id === response.picked)?.feedback
+  if (item.type !== 'numeric' || response?.type !== 'numeric') return undefined
+  const value = parseNumber(response.text)
+  return value === undefined || isNear(value, item.answer, item.tolerance)
+    ? undefined
+    : item.mistakes?.find(({ answer }) => isNear(value, answer))?.feedback
+}
+
 /** From 0 to 1, before any hint cost. */
 export function scoreItem(item: Item, response: Response | undefined): number {
   if (!response) return 0
@@ -47,11 +65,7 @@ export function scoreItem(item: Item, response: Response | undefined): number {
       return scorePicks(item.answers, (response as { picked: string[] }).picked)
     case 'numeric': {
       const value = parseNumber((response as { text: string }).text)
-      if (value === undefined) return 0
-      const answer = typeof item.answer === 'number' ? item.answer : parseNumber(item.answer)!
-      // Allows for the last digit of a decimal such as 0.1 + 0.2.
-      const rounding = 1e-9 * Math.max(1, Math.abs(answer))
-      return Math.abs(value - answer) <= (item.tolerance ?? 0) + rounding ? 1 : 0
+      return value !== undefined && isNear(value, item.answer, item.tolerance) ? 1 : 0
     }
     case 'order': {
       const place = new Map((response as { order: string[] }).order.map((id, i) => [id, i]))

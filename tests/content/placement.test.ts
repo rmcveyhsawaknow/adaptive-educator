@@ -105,7 +105,11 @@ describe('placement banks', () => {
   it('show no feedback, because a placement never says right or wrong', () => {
     const withFeedback = banks
       .flatMap(({ items }) => items)
-      .filter((item) => item.type === 'choice' && item.options.some(({ feedback }) => feedback))
+      .filter(
+        (item) =>
+          (item.type === 'choice' && item.options.some(({ feedback }) => feedback)) ||
+          (item.type === 'numeric' && item.mistakes),
+      )
     expect(withFeedback).toEqual([])
   })
 })

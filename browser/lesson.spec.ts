@@ -319,3 +319,23 @@ test('a learner who is stuck gets an easier question, a hint, an example and a w
   await expect(page.locator('.item-prompt')).toContainText('A sandwich')
   await expect(page.getByRole('link', { name: 'Go back a step: Equal parts' })).toBeVisible()
 })
+
+test('a typed answer that shows a common mistake gets the feedback for it', async ({ page }) => {
+  await page.route('**/lessons/one-part.json', async (route) => {
+    const lesson = await (await route.fetch()).json()
+    const check = lesson.steps.find((step: { type: string }) => step.type === 'check')
+    const { options: _, ...item } = check.item
+    const feedback = 'You turned it around. The number of equal parts goes on the bottom.'
+    delete check.others // questions it could show instead
+    check.item = { ...item, type: 'numeric', answer: '1/8', mistakes: [{ answer: 8, feedback }] }
+    await route.fulfill({
+      json: { ...lesson, steps: [check, ...lesson.steps.filter((s: object) => s !== check)] },
+    })
+  })
+  await page.goto(LESSON)
+  await page.getByRole('textbox').fill('8/1')
+  await page.getByRole('button', { name: 'Check' }).click()
+  await expect(page.locator('.note:focus')).toContainText(
+    'Not yet. Have another look. You turned it around.',
+  )
+})

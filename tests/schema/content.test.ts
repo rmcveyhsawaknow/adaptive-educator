@@ -111,6 +111,28 @@ describe('single file rules', () => {
       'items[0].answer',
     ],
     ['a zero denominator', assessmentFile, (a) => (a.items[2].answer = '1/0'), 'items[2].answer'],
+    [
+      'a mistake that is right in another form',
+      assessmentFile,
+      (a) => (a.items[2].mistakes = [{ answer: '2/6', feedback: 'x' }]),
+      'items[2].mistakes[0].answer: This is accepted as the right answer',
+    ],
+    [
+      'a mistake within the tolerance',
+      assessmentFile,
+      (a) => Object.assign(a.items[2], { tolerance: 0.1, mistakes: [{ answer: 0.4, feedback: 'x' }] }),
+      'accepted as the right answer',
+    ],
+    [
+      'two mistakes with the same number',
+      assessmentFile,
+      (a) =>
+        (a.items[2].mistakes = [
+          { answer: '2/8', feedback: 'x' },
+          { answer: 0.25, feedback: 'y' },
+        ]),
+      'the same number',
+    ],
     ['an ambiguous match', assessmentFile, (a) => (a.items[4].pairs[1].right = 'One half'), 'ambiguous'],
     ['a region off the image', assessmentFile, (a) => (a.items[5].regions[3].x = 0.9), 'past the edge'],
     ['rubric weights that miss 1', labFile, (l) => (l.rubric.weights.time = 0.5), 'add up to 1'],

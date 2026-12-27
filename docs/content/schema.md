@@ -114,13 +114,19 @@ Every item has an `id`, `skills`, `prompt`, `explanation` and `difficulty`. Diff
 | --- | --- |
 | `choice` | `options`, and the `answer` option id |
 | `multi` | `options`, and the `answers` option ids |
-| `numeric` | `answer` as a number or an exact fraction such as `"1/3"`. Optional `tolerance` and `unit` |
+| `numeric` | `answer` as a number or an exact fraction such as `"1/3"`. Optional `tolerance`, `unit` and `mistakes` |
 | `order` | `entries`, listed in the right order. The app shuffles them |
 | `match` | `pairs`, each with `left` and `right` |
 | `hotspot` | `image`, `regions` and the `answers` region ids. `x`, `y`, `width` and `height` are shares of the image from 0 to 1. Each region has a `label` for keyboard and screen reader use |
 | `task` | A practical task done in the scene, with `goal`, `materials`, `stages` and `hazards` as in a lab |
 
-An option can carry `feedback`, shown when the learner picks it.
+An option can carry `feedback`, shown when the learner picks it. A `numeric` item does the same with `mistakes`, a list of wrong answers with the feedback for each:
+
+```json
+"mistakes": [{ "answer": "2/8", "feedback": "You added the bottom numbers too. The size of the parts stays the same." }]
+```
+
+The feedback is shown for any way to write that number, so also for 1/4 and 0.25. It has to be that number exactly, also when the item has a `tolerance`. An entry that would count as right, or two entries with the same number, are refused.
 
 An **item bank** in `banks/` has an `id`, `title`, `subject`, `gradeBand`, `items` and optional `sources`.
 

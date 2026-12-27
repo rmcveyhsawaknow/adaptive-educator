@@ -165,6 +165,15 @@ test('arrow keys in a match keep the answers of the other rows', async ({ page }
   await expect(rows.nth(0).locator('input:checked')).toHaveValue(kept)
 })
 
+test('the review names the mistake behind a typed answer', async ({ page }) => {
+  await openFixture(page, 'assessment.html?only=numeric')
+  await page.getByRole('button', { name: 'Start' }).click()
+  await page.getByRole('textbox').fill('6/2')
+  await page.getByRole('button', { name: 'Finish' }).click()
+  await page.getByRole('button', { name: 'Look over my answers' }).click()
+  await expect(page.getByText('That is how many parts there are.')).toBeVisible()
+})
+
 test('text that is not a number is kept, and named before handing in', async ({ page }) => {
   await openFixture(page, 'assessment.html?only=numeric')
   await page.getByRole('button', { name: 'Start' }).click()

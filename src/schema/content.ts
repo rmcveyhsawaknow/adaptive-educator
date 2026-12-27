@@ -307,17 +307,51 @@ const multiItem = z
     error: 'An answer is not one of the options',
   })
 
-const numericItem = z.strictObject({
-  ...itemFields,
-  type: z.literal('numeric'),
-  answer: z.union([z.number(), fraction]).describe('A number, or an exact fraction such as "1/3"'),
-  tolerance: z
-    .number()
-    .min(0)
-    .optional()
-    .describe('Largest accepted distance from the answer. 0, an exact answer, unless set'),
-  unit: label.optional().describe('Shown beside the input'),
-})
+const numericAnswer = z
+  .union([z.number(), fraction])
+  .describe('A number, or an exact fraction such as "1/3"')
+const valueOf = (answer: number | string) => {
+  const [top, bottom = 1] = `${answer}`.split('/').map(Number)
+  return top / bottom
+}
+
+const numericItem = z
+  .strictObject({
+    ...itemFields,
+    type: z.literal('numeric'),
+    answer: numericAnswer,
+    tolerance: z
+      .number()
+      .min(0)
+      .optional()
+      .describe('Largest accepted distance from the answer. 0, an exact answer, unless set'),
+    unit: label.optional().describe('Shown beside the input'),
+    mistakes: z
+      .array(
+        z.strictObject({
+          answer: numericAnswer.describe('The wrong answer that this mistake leads to'),
+          feedback: markdown.describe('Names the mistake. Shown when the learner gives this answer'),
+        }),
+      )
+      .min(1)
+      .max(6)
+      .refine(
+        (mistakes) => uniqueValues(mistakes.map(({ answer }) => `${valueOf(answer)}`)),
+        'Two mistakes lead to the same number, so the app could not tell them apart',
+      )
+      .optional()
+      .describe('Wrong answers that show a common mistake. Any way to write the same number matches'),
+  })
+  .superRefine(({ answer, tolerance = 0, mistakes = [] }, context) => {
+    mistakes.forEach((mistake, i) => {
+      if (Math.abs(valueOf(mistake.answer) - valueOf(answer)) <= tolerance + 1e-9)
+        context.addIssue({
+          code: 'custom',
+          path: ['mistakes', i, 'answer'],
+          message: 'This is accepted as the right answer',
+        })
+    })
+  })
 
 const orderItem = z.strictObject({
   ...itemFields,
