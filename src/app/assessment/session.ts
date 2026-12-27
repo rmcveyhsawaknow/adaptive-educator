@@ -101,6 +101,8 @@ export class AssessmentSession {
   /** Seconds since the learner started or carried on. Events add up, so each one tells only its own part. */
   #sitting = 0
   #result: AssessmentResult | undefined
+  /** Items that could not be shown. */
+  readonly #broken = new Set<Item>()
   /** When the clock was started, or undefined while it is paused. */
   #since: number | undefined
 
@@ -119,7 +121,8 @@ export class AssessmentSession {
     this.#position = 0
     this.resumed = !!state && this.#restore(state)
     if (state && this.resumed) this.seed = state.seed
-    else if (this.#adaptive) this.#extend()
+    else if (this.#adaptive && !this.#extend())
+      throw new Error(`${assessment.id} has no item to start with`)
   }
 
   /**
@@ -225,6 +228,16 @@ export class AssessmentSession {
       if (this.#extend()) this.#position++
       else this.#finish()
     } else if (!this.isLast) this.#position++
+  }
+
+  /** Puts another item in place of one that could not be shown. It does not count. Only in adaptive delivery. */
+  replace(): void {
+    if (!this.#adaptive || this.#result) return
+    this.#tick()
+    const item = this.#shown.pop()!
+    this.#broken.add(item)
+    this.#answers.delete(item.id)
+    if (!this.#extend()) this.#finish()
   }
 
   goTo(position: number): void {
@@ -336,16 +349,14 @@ export class AssessmentSession {
     const { delivery } = this.assessment
     if (delivery.mode !== 'adaptive') return false
     if (this.#shown.length >= delivery.maxItems) return false
-    const left = this.items.filter((item) => !this.#shown.includes(item))
+    const left = this.items.filter((item) => !this.#shown.includes(item) && !this.#broken.has(item))
     const answered = this.#shown.map((item) => {
       const answer = this.#answers.get(item.id) ?? noAnswer()
       return { item, score: scoreItem(item, answer.response), answer }
     })
     const { item, standardError } = this.#options.choose!(left, answered, this.#seconds)
-    if (!item || (this.#shown.length >= delivery.minItems && standardError <= delivery.standardError)) {
-      if (this.#shown.length === 0) throw new Error(`${this.assessment.id} has no item to start with`)
+    if (!item || (this.#shown.length >= delivery.minItems && standardError <= delivery.standardError))
       return false
-    }
     this.#shown.push(item)
     return true
   }
@@ -359,7 +370,7 @@ export class AssessmentSession {
     })
     const earned = items.reduce((sum, entry) => sum + entry.earned, 0)
     const possible = items.reduce((sum, entry) => sum + pointsFor(entry.item), 0)
-    const score = earned / possible
+    const score = possible && earned / possible
     const skills = [...new Set(items.flatMap(({ item }) => item.skills))]
       .map((skill) => {
         const scores = items.filter(({ item }) => item.skills.includes(skill)).map((entry) => entry.score)

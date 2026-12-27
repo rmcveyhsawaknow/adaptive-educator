@@ -186,3 +186,14 @@ describe('shuffling', () => {
       expect(shuffleEntries([1, 2, 3], seed, 'a')).not.toEqual([1, 2, 3])
   })
 })
+
+it('keeps the letters of a picture in order, with what comes after them', () => {
+  const texts = (...list: string[]) => list.map((text) => ({ text }))
+  for (let seed = 0; seed < 20; seed++)
+    for (const options of [texts('A', 'B', 'C'), texts('A goes down', 'B goes down', 'It stays level')])
+      expect(shuffleOptions(options, seed, 'a')).toEqual(options)
+  const words = texts('A pear', 'Bread', 'Milk')
+  expect(Array.from({ length: 20 }, (_, seed) => shuffleOptions(words, seed, 'a')[0])).not.toEqual(
+    Array.from({ length: 20 }, () => words[0]),
+  )
+})

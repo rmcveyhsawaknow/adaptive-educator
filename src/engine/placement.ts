@@ -29,6 +29,8 @@ export const PLACEMENT = {
   /** How far one domain is expected to sit from the level of its subject. Part of MASTERY.skillSpread. */
   domainSpread: 0.35,
   maxSeconds: 600,
+  /** With fewer answers that count, there is no result. */
+  minAnswers: 4,
   /** Stop after this many answers that text may have blocked. More of them tell nothing. */
   maxBlocked: 5,
   /** Kindergarten to grade 2 are offered a break this often. */
@@ -307,7 +309,7 @@ export function observePlacement(
     }
     case 'completed': {
       if (!run) return record
-      if (!run.answers.length) return { ...record, running: others }
+      if (run.answers.length < PLACEMENT.minAnswers) return { ...record, running: others }
       const estimate = estimateAbility(run.start, run.answers)
       const result: PlacementResult = {
         ...estimate,
@@ -345,6 +347,8 @@ export interface PlacementReport {
   next: SkillNode[]
   /** "rough" when the answers did not settle on a level. */
   certainty: 'clear' | 'rough'
+  /** One sentence about the grades. */
+  level: string
   /** Whole sentences that say all of this. */
   text: string[]
 }
@@ -396,14 +400,15 @@ export function reportPlacement(
   const certainty = result.uncertainty <= PLACEMENT_DELIVERY.standardError ? 'clear' : 'rough'
   const names = (list: SkillNode[]) => list.map((skill) => skill.name).join('; ')
   const [low, high] = grades.map(gradeName)
+  const level = `In ${name}, your answers are typical for ${low === high ? low : `${low} to ${high}`}.`
   const text = [
     ...(canDo.length ? [`You can most likely do this already: ${names(canDo)}.`] : []),
-    `In ${name}, your answers are typical for ${low === high ? low : `${low} to ${high}`}.`,
+    level,
     ...(next.length ? [`Good places to start: ${names(next)}.`] : []),
     certainty === 'clear'
       ? 'We have a good idea of your level.'
       : 'This is a rough estimate. It gets better as you work.',
     'You can take this check again at any time.',
   ]
-  return { grades, canDo, next, certainty, text }
+  return { grades, canDo, next, certainty, level, text }
 }

@@ -42,3 +42,11 @@ it('ships published courses and shared files, and nothing else', () => {
   expect(isShipped('subjects/math.json', buildIndex(library, false), library)).toBe(true)
   expect(isShipped('standards/ccss-math.json', buildIndex(library, true), library)).toBe(false)
 })
+
+it('joins the placement banks of a subject from the lowest grades up', () => {
+  const { placements } = buildIndex(library, false)
+  expect(placements.map(({ subject }) => subject)).toContain('ela')
+  expect(placements.find(({ subject }) => subject === 'math')!.banks).toEqual(
+    ['k-2', '3-5', '6-8', '9-12'].map((band) => `placement-math-${band}`),
+  )
+})
