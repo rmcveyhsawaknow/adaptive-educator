@@ -28,9 +28,8 @@ async function addLearner(page: Page, nickname: string) {
   }, nickname)
 }
 
-// One test each, because a slow machine cannot open them all within the time of one test.
 for (const [hash, title] of Object.entries(ADDRESSES))
-  test(`${hash} of the build opens from a pasted link, and 3D loads only where it shows`, async ({
+  test(`${hash} opens in the build from a pasted link, and loads 3D only if it shows it`, async ({
     page,
   }) => {
     const three: string[] = []
@@ -38,7 +37,7 @@ for (const [hash, title] of Object.entries(ADDRESSES))
     await page.goto(`/${hash}`)
     await expect(heading(page)).toHaveText(title)
     await page.waitForLoadState('networkidle')
-    expect(three.length > 0, `${hash} loads three.js`).toBe(hash === '#home')
+    expect(three.length > 0).toBe(hash === '#home')
   })
 
 test('course, lesson, lab and assessment open from a pasted link', async ({ page }) => {

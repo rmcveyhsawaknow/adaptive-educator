@@ -34,13 +34,37 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
       )
       return { id, status, subject, title, summary, gradeBand, environment, skills, minutes, activities }
     })
-  return { subjects: [...library.subjects.values()], skills: [...library.skills.keys()], courses }
+  const wings = new Set<string>()
+  for (const { id } of courses) {
+    const { course, lessons, labs, assessments } = library.courses.get(id)!
+    if (course.environment.kind !== 'history') continue
+    const parts = [...lessons.values(), ...labs.values(), ...assessments.values()]
+    for (const place of [course.environment, ...parts.map((part) => part.place)])
+      if (place?.variant) wings.add(place.variant)
+  }
+  return {
+    subjects: [...library.subjects.values()],
+    skills: [...library.skills.keys()],
+    wings: [...wings].sort(),
+    courses,
+  }
 }
 
 /** Whether the app needs this file at run time. */
-export function isShipped(file: string, index: ContentIndex): boolean {
+export function isShipped(file: string, index: ContentIndex, library: ContentLibrary): boolean {
   const [top, course] = file.split('/')
   if (top === 'courses') return index.courses.some(({ id }) => id === course)
+  // Wings share one folder of pictures, so each picture goes with the wing that shows it.
+  if (top === 'wings')
+    return index.wings.some(
+      (id) =>
+        file === `wings/${id}.json` ||
+        library.wings
+          .get(id)
+          ?.rooms.some(({ exhibits }) =>
+            exhibits.some(({ image }) => image && file === `wings/${image.src}`),
+          ),
+    )
   return top === 'subjects' || top === 'skills' || top === 'banks'
 }
 
@@ -63,7 +87,7 @@ export function contentFiles(root = 'content'): Plugin {
       const index = buildIndex(library, false)
       this.emitFile({ type: 'asset', fileName: 'content/index.json', source: JSON.stringify(index) })
       for (const [file, text] of files) {
-        if (!isShipped(file, index)) continue
+        if (!isShipped(file, index, library)) continue
         const source = text ? JSON.stringify(JSON.parse(text)) : readFileSync(join(root, file))
         this.emitFile({ type: 'asset', fileName: `content/${file}`, source })
       }

@@ -1,0 +1,150 @@
+{
+  "title": "Adaptive Educator wing",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": { "$ref": "#/definitions/__schema0" },
+    "id": { "$ref": "#/definitions/__schema2" },
+    "title": { "$ref": "#/definitions/__schema3" },
+    "summary": { "$ref": "#/definitions/__schema4" },
+    "sources": { "$ref": "#/definitions/__schema5" },
+    "rooms": { "$ref": "#/definitions/__schema12" }
+  },
+  "required": ["id", "title", "summary", "sources", "rooms"],
+  "additionalProperties": false,
+  "description": "A wing of the museum, with its rooms and exhibits",
+  "definitions": {
+    "__schema0": {
+      "description": "Path to the JSON Schema, for editor help",
+      "allOf": [{ "$ref": "#/definitions/__schema1" }]
+    },
+    "__schema1": { "type": "string" },
+    "__schema2": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "__schema3": { "type": "string", "maxLength": 160, "pattern": "^[^\\r\\n]*$" },
+    "__schema4": { "type": "string", "maxLength": 6000 },
+    "__schema5": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema6" } },
+    "__schema6": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema2" },
+        "title": { "$ref": "#/definitions/__schema3" },
+        "publisher": { "$ref": "#/definitions/__schema3" },
+        "url": { "$ref": "#/definitions/__schema7" },
+        "accessed": { "$ref": "#/definitions/__schema8" },
+        "use": { "$ref": "#/definitions/__schema9" },
+        "license": { "$ref": "#/definitions/__schema10" }
+      },
+      "required": ["id", "title", "publisher", "url", "accessed", "use"],
+      "additionalProperties": false
+    },
+    "__schema7": { "type": "string", "format": "uri" },
+    "__schema8": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "__schema9": {
+      "type": "string",
+      "enum": ["reference", "adapted"],
+      "description": "\"reference\" for facts checked against it, \"adapted\" when its text or media is reused"
+    },
+    "__schema10": {
+      "description": "Required when use is \"adapted\". Only these licenses are accepted",
+      "allOf": [{ "$ref": "#/definitions/__schema11" }]
+    },
+    "__schema11": { "type": "string", "enum": ["public-domain", "cc0", "cc-by"] },
+    "__schema12": {
+      "minItems": 1,
+      "maxItems": 6,
+      "type": "array",
+      "items": { "$ref": "#/definitions/__schema13" }
+    },
+    "__schema13": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Lessons name it as \"bay\"",
+          "allOf": [{ "$ref": "#/definitions/__schema2" }]
+        },
+        "title": { "$ref": "#/definitions/__schema3" },
+        "panel": { "description": "Text on the wall", "allOf": [{ "$ref": "#/definitions/__schema4" }] },
+        "timeline": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema14" } },
+        "exhibits": {
+          "minItems": 1,
+          "maxItems": 8,
+          "type": "array",
+          "items": { "$ref": "#/definitions/__schema15" }
+        }
+      },
+      "required": ["id", "title", "exhibits"],
+      "additionalProperties": false
+    },
+    "__schema14": {
+      "type": "object",
+      "properties": {
+        "year": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991,
+          "description": "Negative for BCE"
+        },
+        "label": { "$ref": "#/definitions/__schema3" }
+      },
+      "required": ["year", "label"],
+      "additionalProperties": false
+    },
+    "__schema15": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/definitions/__schema2" },
+        "name": { "$ref": "#/definitions/__schema3" },
+        "about": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "What a visitor sees, in plain text. It is also the description for a learner who cannot see it"
+        },
+        "story": { "$ref": "#/definitions/__schema4" },
+        "form": {
+          "description": "A built-in 3D shape, for example \"jar\" or \"tablet\"",
+          "allOf": [{ "$ref": "#/definitions/__schema2" }]
+        },
+        "image": {
+          "type": "object",
+          "properties": {
+            "src": {
+              "type": "string",
+              "pattern": "^media\\/[a-z0-9-]+(\\/[a-z0-9-]+)*\\.(svg|png|jpg|webp|avif)$"
+            },
+            "alt": {
+              "description": "What the image shows, for a learner who cannot see it",
+              "allOf": [{ "$ref": "#/definitions/__schema3" }]
+            },
+            "caption": { "allOf": [{ "$ref": "#/definitions/__schema3" }] },
+            "source": {
+              "description": "Source id, when the image is not original work",
+              "allOf": [{ "$ref": "#/definitions/__schema2" }]
+            }
+          },
+          "required": ["src", "alt"],
+          "additionalProperties": false
+        },
+        "date": {
+          "description": "As a museum label puts it, for example \"About 1750 BCE\"",
+          "allOf": [{ "$ref": "#/definitions/__schema3" }]
+        },
+        "origin": {
+          "description": "Where it comes from",
+          "allOf": [{ "$ref": "#/definitions/__schema3" }]
+        },
+        "sources": {
+          "minItems": 1,
+          "type": "array",
+          "items": { "$ref": "#/definitions/__schema2" },
+          "description": "Ids of the sources that back this exhibit"
+        }
+      },
+      "required": ["id", "name", "about", "story", "form", "sources"],
+      "additionalProperties": false
+    }
+  }
+}
