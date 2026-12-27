@@ -1,0 +1,210 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-the-numbers",
+  "title": "What the numbers say",
+  "summary": "Find a pattern, spot what does not fit, and compare designs.",
+  "skills": ["science.practices.read-data"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-pan",
+        "type": "choice",
+        "skills": ["science.energy.heat-transfer"],
+        "prompt": "A pan has a metal bottom and a plastic handle. What is the best reason?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Metal and plastic look good together",
+            "feedback": "Think about what heat should do in each part."
+          },
+          {
+            "id": "b",
+            "text": "Plastic is lighter than the metal is",
+            "feedback": "That is true, but wood or metal could be light too. Think of heat."
+          },
+          {
+            "id": "c",
+            "text": "Heat should pass the bottom, not the handle"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where do you want heat to go, and where not?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Metal leads heat well, so the food gets hot. Plastic leads it badly, so your hand does not.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A page of numbers",
+      "body": "You tested five cups. Now you have a page full of numbers. The best cup is hidden in there. How do you find it?"
+    },
+    {
+      "id": "graph",
+      "type": "image",
+      "title": "Look at the shape",
+      "image": {
+        "src": "media/two-cups.svg",
+        "alt": "A graph over 20 minutes. Both cups start at 80 °C. Cup A falls to 41 °C, fast at first and then more slowly. Cup B falls to 62 °C."
+      },
+      "body": "A graph shows a pattern that a list hides. Read the axes first. Both cups start at 80 °C. Then look at the shape. Cup A falls fast at first, then more slowly. Cup B stays warmer all the time."
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "Four questions",
+      "body": "Work in this order.\n\n1. **What was changed, and what was measured?** Read the axes or the headings.\n\n2. **What is the pattern?** Say it in words: “The more ..., the more ...”.\n\n3. **What does not fit?** A point far from the others is an **outlier**. Do not just erase it. Test it again.\n\n4. **How far can you trust it?** Between your points, a guess is quite safe. Far beyond them, it is not."
+    },
+    {
+      "id": "scatter",
+      "type": "image",
+      "title": "One that does not fit",
+      "image": {
+        "src": "media/bounce.svg",
+        "alt": "A graph of drop height and bounce. Points: 50 to 30, 75 to 45, 100 to 60, 125 to 40, 150 to 90, all in cm."
+      },
+      "body": "A ball was dropped from five heights. The bounce grows with the height. One point does not fit: at 125 cm, the ball came back only 40 cm."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How high should the ball bounce from 125 cm?",
+      "work": [
+        "50 cm gave 30, and 100 cm gave 60. Twice the height, twice the bounce.",
+        "30 ÷ 50 = 0.6. The other points give 0.6 as well.",
+        "125 × 0.6 = 75."
+      ],
+      "answer": "About 75 cm. The 40 is an outlier. Maybe the ball hit an edge. Drop it again from 125 cm."
+    },
+    {
+      "id": "try-boxes",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "layers-pattern",
+        "type": "choice",
+        "skills": ["science.practices.read-data"],
+        "prompt": "A pot of rice was wrapped in more and more layers of cloth. What do the points show?",
+        "image": {
+          "src": "media/cloth-layers.svg",
+          "alt": "A graph of layers and minutes warm. 0 layers: 8. 1: 16. 2: 21. 3: 24. 4: 25. 5: 25."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Each new layer adds the same time",
+            "feedback": "Compare the first step, 8 to 16, with the last one, 25 to 25."
+          },
+          {
+            "id": "b",
+            "text": "Each new layer adds less time than before"
+          },
+          {
+            "id": "c",
+            "text": "After two layers, the time goes down again",
+            "feedback": "It still goes up: 21, 24, 25. It only grows more slowly."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How much does each layer add?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The steps are 8, 5, 3, 1 and 0 minutes. They get smaller each time.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "find-outlier",
+          "type": "choice",
+          "skills": ["science.practices.read-data"],
+          "prompt": "The brightness of a lamp was measured 5 times without changing anything: 82, 80, 81, 53, 82. What should you do with the 53?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Erase it, because it is wrong",
+              "feedback": "Maybe it is wrong. But you do not know yet, and it may teach you something."
+            },
+            {
+              "id": "b",
+              "text": "Keep it, and do nothing else",
+              "feedback": "It is far from the others. Find out why."
+            },
+            {
+              "id": "c",
+              "text": "Note it, and measure again"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What would tell you if it was a slip?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "53 is far from the rest. A new measurement shows if it was a slip. The note keeps the record honest.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "combine-boxes",
+          "type": "choice",
+          "skills": ["science.practices.read-data"],
+          "prompt": "A lunch box should stay under 12 °C for 2 hours, weigh less than 500 g and cost less than 10 dollars. Which box passes?",
+          "image": {
+            "src": "media/lunch-boxes.svg",
+            "alt": "A table. Box 1: 9 °C after 2 hours, 600 g, 4 dollars. Box 2: 14 °C, 200 g, 3 dollars. Box 3: 11 °C, 350 g, 9 dollars."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Box 1",
+              "feedback": "It is the coldest. But look at its mass."
+            },
+            {
+              "id": "b",
+              "text": "Box 2",
+              "feedback": "It is light and cheap. But look at its temperature."
+            },
+            {
+              "id": "c",
+              "text": "Box 3"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Check each box against all three limits.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Box 3 has 11 °C, 350 g and 9 dollars. Box 1 is too heavy, and box 2 gets too warm.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Someone tests a cup once and says: “This is the best cup in the world.” What would you ask?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: use the numbers to make a design better."
+    }
+  ]
+}

@@ -50,6 +50,8 @@ const NOT_SIMULATED: Record<string, string[]> = {}
 function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pieces: string[]) {
   const { action, target, with: tool, to, check } = step
   world.pointAt(to ?? target)
+  const inRange = (value: unknown) =>
+    check.type === 'range' && Number(value) >= check.min && Number(value) <= check.max
   if (action === 'set') {
     const value = check.type === 'range' ? (check.min + check.max) / 2 : 'value' in check ? check.value : ''
     if (typeof value === 'number' && 'property' in check) world.set(target, check.property, value)
@@ -95,8 +97,31 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
       world.perform(`pick-up:${last.id}`)
     }
   }
-  // Covering something can take many pieces of one material.
-  for (const piece of pieces) {
+  // How much water ends at the right temperature is found by trying, always for two minutes on the plate.
+  // One pour alone gets so hot that the beaker needs gloves.
+  if (action === 'measure' && check.type === 'range' && check.property === 'temperature')
+    for (let pours = 2; pours <= 5 && !inRange(world.value(target, 'temperature')); pours++) {
+      const find = (equipment: string) => world.things.find((thing) => thing.equipment === equipment)!.id
+      const work = (thing: string, act: string, held: string) => {
+        if (world.held !== held) {
+          if (world.held) world.perform(`put-back:${world.held}`)
+          world.perform(`pick-up:${held}`)
+        }
+        world.pointAt(thing)
+        world.perform(
+          world
+            .actionsFor(thing)
+            .find(({ deed }) => deed.action === act && [deed.with, deed.target].includes(held))!.id,
+        )
+      }
+      work(find('sink'), 'use', target)
+      work(find('hot-plate'), 'place', target)
+      for (let i = 0; i < pours; i++) work(target, 'use', find('water'))
+      for (let i = 0; i < 2; i++) work(target, 'use', find('timer'))
+    }
+  // Covering something can take many pieces of one material, and filling or heating can take many goes.
+  const goes = action === 'use' && check.type === 'range' ? Array<string>(6).fill(target) : pieces
+  for (const piece of goes) {
     if (session.isDone(step.id)) return
     const carried = tool ?? (action === 'connect' || action === 'place' ? piece : undefined)
     if (carried && world.held !== carried) {
@@ -451,6 +476,34 @@ describe('the labs of Time, mass and units', () => {
     expect(session.isDone('read-cylinder')).toBe(false)
     attempt('read-cylinder')
     expect(session.isDone('read-cylinder')).toBe(true)
+  })
+})
+
+describe('the hand bath of Energy moves', () => {
+  it('lets the learner empty the beaker and start again after too much water in try 1', async () => {
+    const { session, upTo, attempt, act } = await startLab('energy-moves', 'hand-bath')
+    upTo('pour-one')
+    for (let i = 0; i < 3; i++) act('beaker', 'use', 'water')
+    act('sink', 'use', 'beaker')
+    attempt('beaker-on')
+    attempt('pour-one')
+    attempt('heat-one')
+    attempt('read-one')
+    expect(session.isDone('read-one')).toBe(true)
+  })
+
+  it.each([
+    ['100 mL for 3 minutes', 2, 3],
+    ['200 mL', 4, 2],
+    ['250 mL for 3 minutes', 5, 3],
+  ])('does not accept %s as a design', async (_, pours, minutes) => {
+    const { session, upTo, act } = await startLab('energy-moves', 'hand-bath')
+    upTo('read-three')
+    for (let i = 0; i < pours; i++) act('beaker', 'use', 'water')
+    for (let i = 0; i < minutes; i++) act('beaker', 'use', 'timer')
+    act('beaker', 'measure', 'thermometer')
+    expect(session.isDone('read-three')).toBe(false)
+    expect(session.feedback?.text).toMatch(/Empty the beaker into the sink/)
   })
 })
 
