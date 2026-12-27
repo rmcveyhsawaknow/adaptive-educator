@@ -7,11 +7,37 @@ A lab runs from its content file in the room of its course. The [content schema]
 | Room | Materials |
 | --- | --- |
 | [Workshop](workshop.md) and [science lab](science-lab.md) | On the bench of the `bay` the lab names. A material that is a machine or safety gear of the room stands for that one, with the lab's name |
-| Study nook, classroom, [museum](museum.md) and [historic places](places.md) | On a work table that only a lab has. The learner starts there and can still walk around |
+| Study nook, classroom, [museum](museum.md) and [historic places](places.md) | On a work table that only a lab has. The learner starts there and can still walk around. A lab can also use the [globe](#turning-the-globe) |
 
 With a `quantity`, each piece is a thing of its own, called for example "one-fourth strips 2". Steps name the material and accept any piece. `values` say how large each piece is, and the check compares with them.
 
-An `equipment` id that a room does not know appears as a small box with the name of the material. A material must not have the id of something that belongs to the room, such as `lamp`, `book`, `board` or `globe`, or of a station such as `desk`. A test sets out every lab to catch that.
+An `equipment` id that a room does not know appears as a small box with the name of the material. A material must not have the id of something that belongs to the room, such as `lamp`, `book` or `board`, or `globe` unless it is one, or of a station such as `desk`. A test sets out every lab to catch that.
+
+## Turning the globe
+
+In the room with the [globe](places.md), a material with `"equipment": "globe"` stands for the globe of the room. A lab with nothing else happens in the room itself, and starts at the globe unless its `bay` names a site. Other materials are on the work table.
+
+```json
+"materials": [{ "id": "globe", "name": "Globe", "equipment": "globe" }]
+```
+
+```json
+{
+  "id": "find-latitude",
+  "instruction": "Turn the globe to 34° south.",
+  "action": "set",
+  "target": "globe",
+  "check": { "type": "range", "property": "latitude", "min": -39, "max": -29 }
+}
+```
+
+- A second step sets `longitude`, for 151° east from 146 to 156. South and west are below zero.
+- The globe turns in steps of 5 degrees, so it shows 35° S for 34° S. Say in the instruction that close is good enough, and give a range of 5 degrees to each side.
+- Avoid places near 180° longitude. The globe ends there, and −180 and 180 are the same line.
+- After each turn the learner reads where the middle of the globe is. They press Check when they think it is right.
+- The lab needs the room with the globe. A geography course opens there, and another course gets there with a `journey` in the lab's `place`. The content check refuses a globe anywhere else, and more than one.
+- A place of the journey is named when it is near the middle, and looking closely at its marker turns the globe to it. When finding a place is the task, use a journey without it.
+- The globe must not have the id of a place in the journey.
 
 ## Things for the work table
 

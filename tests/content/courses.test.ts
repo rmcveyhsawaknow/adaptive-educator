@@ -87,11 +87,12 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
 async function play(
   course: Course,
   lab: Pick<Lab, 'goal' | 'materials' | 'stages' | 'hazards'>,
-  bay: string | undefined,
+  place: Lab['place'],
   space: 'shared' | 'private',
 ) {
+  const journey = library.journeys.get(place?.journey ?? course.environment.journey ?? '')
   const { environment, ...request } = placeFor(
-    { course, place: bay ? { bay } : undefined, materials: lab.materials },
+    { course, place, journey, materials: lab.materials },
     { space },
   )
   const world = (await roomFor(environment).room.world()).createWorld(request)
@@ -219,7 +220,7 @@ describe.each(courses)('course %s', (id, content) => {
       )
       const missing = new Set<string>()
       for (const each of [...labs.values(), ...tasks]) {
-        const played = await play(course, each, each.place?.bay, space)
+        const played = await play(course, each, each.place, space)
         expect(played.problems, each.id).toEqual([])
         for (const property of played.missing) missing.add(property)
       }

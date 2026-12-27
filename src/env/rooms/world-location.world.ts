@@ -6,13 +6,14 @@ import {
   EMPTY_JOURNEY,
   GLOBE,
   GLOBE_ROOM,
+  globeIn,
   siteId,
   siteWords,
   WORLD_MAP,
 } from '../places/journey'
 import type { WorldModule } from '../registry'
 
-const STEP = 10
+const STEP = 5
 /** A marker this close to the middle of the globe is named, in degrees. */
 const NEAR = 10
 
@@ -35,6 +36,7 @@ export const createWorld: WorldModule['createWorld'] = ({ bay, journey = EMPTY_J
     things: [
       {
         id: GLOBE,
+        equipment: GLOBE,
         name: 'globe',
         station: GLOBE_ROOM,
         about:
@@ -83,15 +85,16 @@ export const createWorld: WorldModule['createWorld'] = ({ bay, journey = EMPTY_J
     ],
   })
 
+  const globe = globeIn(world)
   const middle = () => ({
-    latitude: world.value(GLOBE, 'latitude') as number,
-    longitude: world.value(GLOBE, 'longitude') as number,
+    latitude: world.value(globe, 'latitude') as number,
+    longitude: world.value(globe, 'longitude') as number,
   })
   const turnTo = (id: string | null) => {
     const location = locations.find((other) => other.id === id)
     if (!location) return
-    world.setValue(GLOBE, 'latitude', Math.round(location.latitude))
-    world.setValue(GLOBE, 'longitude', Math.round(location.longitude))
+    world.setValue(globe, 'latitude', Math.round(location.latitude))
+    world.setValue(globe, 'longitude', Math.round(location.longitude))
     return location
   }
   world.addEffect(({ action, target }) => {
@@ -99,7 +102,7 @@ export const createWorld: WorldModule['createWorld'] = ({ bay, journey = EMPTY_J
       const location = turnTo(target)
       return location && { message: `It is at ${coordinates(location.latitude, location.longitude)}.` }
     }
-    if (action !== 'set' || target !== GLOBE) return
+    if (action !== 'set' || target !== globe) return
     const at = middle()
     const [nearest] = locations
       .map((location) => ({ name: location.name, distance: angleBetween(at, location) }))

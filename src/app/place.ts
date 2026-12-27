@@ -15,8 +15,13 @@ export async function settingOf(
   // Then the bay of the course is a place somewhere else.
   if (place?.journey !== undefined) place = { ...place, bay: place.bay }
   try {
-    if (journey !== undefined)
-      return { course, place, journey: await content.journey(journey), media: content.journeyMedia }
+    if (journey !== undefined) {
+      const places = await content.journey(journey).catch((error: unknown) => {
+        console.warn('The places did not load, so the globe has none.', error)
+        return { id: journey, title: '', summary: '', sources: [], locations: [] }
+      })
+      return { course, place, journey: places, media: content.journeyMedia }
+    }
     if (kind === 'history' && variant !== undefined)
       return { course, place, wing: await content.wing(variant), media: content.wingMedia }
   } catch (error) {

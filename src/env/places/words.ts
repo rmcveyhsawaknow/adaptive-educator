@@ -2,7 +2,7 @@ import { el } from '../../ui'
 import type { World } from '../interaction/world'
 import type { RoomRequest } from '../registry'
 import { mountTour, storyWords } from '../tour'
-import { coordinates, EMPTY_JOURNEY, GLOBE, siteId } from './journey'
+import { coordinates, EMPTY_JOURNEY, globeIn, siteId } from './journey'
 import { LAND, MAP } from './land'
 import './words.css'
 
@@ -39,8 +39,9 @@ export function mountWords(
     here,
   )
   const box = el('div', { class: 'world-map' }, map)
+  const globe = globeIn(world)
   const render = () => {
-    const place = at(world.value(GLOBE, 'latitude') as number, world.value(GLOBE, 'longitude') as number)
+    const place = at(world.value(globe, 'latitude') as number, world.value(globe, 'longitude') as number)
     for (const [key, value] of Object.entries(place)) here.setAttribute(key, String(value))
   }
   render()

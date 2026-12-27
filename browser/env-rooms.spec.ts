@@ -529,3 +529,27 @@ test('a long list of choices stays beside the thing it belongs to', async ({ pag
   expect(list.height).toBeGreaterThan(view.height / 2)
   expect(list.x > middle || list.x + list.width < middle).toBe(true)
 })
+
+test('a lab turns the globe under the name that it gave it, in 3D and on the small map', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await keepFrames(page)
+  await openFixture(page, 'room.html?room=world-location&materials=globe')
+  await page.waitForFunction(() => window.room)
+  const look = () =>
+    page.evaluate(() => {
+      window.room.stage.step(1000)
+      return {
+        picture: document.querySelector<HTMLCanvasElement>('#stage')!.toDataURL(),
+        marker: document.querySelector('.world-map .map-here')!.outerHTML,
+      }
+    })
+  const before = await look()
+  const turn = page.getByRole('slider', { name: 'longitude' })
+  await turn.fill('150')
+  await expect(page.getByText('The middle of the globe is at 0°, 150° E.').first()).toBeVisible()
+  const after = await look()
+  expect(after.picture).not.toBe(before.picture)
+  expect(after.marker).not.toBe(before.marker)
+})

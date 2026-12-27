@@ -439,6 +439,7 @@ function checkCourse(
     checkSkills(file, [], lab.skills, new Set(course.skills))
     lab.skills.forEach((skill) => taught.add(skill))
     checkProcedure(lab, file, [], report)
+    checkGlobe(course, lab.place, lab.materials, file, [], report)
     checkReferences(lab, file, root, course.sources, files, report)
     if (course.environment.kind === 'trade' && lab.hazards.length === 0)
       report(file, ['hazards'], 'Trade labs must teach at least one hazard')
@@ -447,6 +448,8 @@ function checkCourse(
     const file = `${root}/assessments/${id}.json`
     assessment.items.forEach((item, i) => {
       courseItem(item, file, ['items', i])
+      if (item.type === 'task')
+        checkGlobe(course, assessment.place, item.materials, file, ['items', i], report)
       item.skills.forEach((skill) => assessed.add(skill))
     })
     if (assessment.delivery.mode === 'adaptive' && assessment.delivery.maxItems > assessment.items.length)
@@ -539,6 +542,27 @@ function checkJourneys(
   for (const folder of Object.values(folders))
     for (const [id, { place }] of parts[folder])
       if (place) check(`courses/${courseId}/${folder}/${id}.json`, ['place'], place)
+}
+
+/** The globe is in one room only, and there is one of it. */
+function checkGlobe(
+  course: Course,
+  place: Lab['place'],
+  materials: Lab['materials'],
+  file: string,
+  path: Path,
+  report: Report,
+) {
+  const globes = materials.flatMap(({ equipment, quantity = 1 }, i) =>
+    equipment === 'globe' ? [{ i, quantity }] : [],
+  )
+  if (!globes.length) return
+  const at = [...path, 'materials', globes.at(-1)!.i]
+  if (globes.length > 1 || globes.some(({ quantity }) => quantity > 1))
+    report(file, at, 'The room has only one globe')
+  const { kind, journey } = { ...course.environment, ...place }
+  if (kind !== 'geography' && journey === undefined)
+    report(file, at, 'Only a geography course and a place with a journey have the globe')
 }
 
 function checkItem(item: Item, file: string, path: Path, report: Report) {
