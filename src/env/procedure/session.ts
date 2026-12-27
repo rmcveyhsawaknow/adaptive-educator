@@ -71,6 +71,9 @@ const FREE: ReadonlySet<LabAction> = new Set([
 
 const round = (seconds: number) => Math.round(seconds * 10) / 10
 
+/** Properties that describe the result of one attempt, and not of work that grows. */
+const JUDGED = /^bead-|-score$/
+
 export class ProcedureSession {
   readonly procedure: Procedure
   readonly #options: ProcedureOptions
@@ -276,12 +279,14 @@ export class ProcedureSession {
     }
     const matching = this.#steps.filter((step) => this.#matches(step, deed))
     for (const step of matching) this.#before.set(step.id, this.#valueFor(step, deed.target))
-    // Doing something again is fine, for example switching a circuit back on.
-    if (matching.some(({ id }) => this.#done.has(id))) return null
     if (this.#openSteps().some((step) => matching.includes(step))) return null
-    const [later] = matching
+    const later = matching.find(({ id }) => !this.#done.has(id))
     if (!later) return null
-    const free = FREE.has(deed.action) || (deed.action === 'place' && !deed.to)
+    // Doing something again is fine, for example switching a circuit back on.
+    const free =
+      FREE.has(deed.action) ||
+      (deed.action === 'place' && !deed.to) ||
+      matching.some(({ id }) => this.#done.has(id))
     // Going on to the next thing says that the settings before it are right.
     for (let { step } = this; step && step !== later && isSetting(step); step = this.step) {
       if (!this.#passes(step)) {
@@ -344,7 +349,9 @@ export class ProcedureSession {
             action === deed.action &&
             (target === this.#material(deed.target)
               ? !to || deed.to
-              : to && deed.to && to === this.#material(deed.to)),
+              : to && deed.to && to === this.#material(deed.to)) &&
+            // A vise or a shelf of the room is not a wrong place, only a stop on the way.
+            (!deed.to || this.procedure.materials.some(({ id }) => id === this.#material(deed.to!))),
         )
       if (almost) this.#miss(almost)
     }
@@ -476,6 +483,8 @@ export class ProcedureSession {
     const { check } = step
     const after = this.#valueFor(step, target)
     if (step.action === 'measure' || check.type === 'done' || typeof after !== 'number') return false
+    // These judge one attempt, so a better one that is still not right needs its feedback too.
+    if (JUDGED.test(check.property)) return false
     const [min, max] =
       check.type === 'range' ? [check.min, check.max] : [Number(check.value), Number(check.value)]
     const start = this.#before.get(step.id)

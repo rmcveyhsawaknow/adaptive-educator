@@ -1,4 +1,5 @@
 import { globSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import sample from '../../content/courses/sample-fractions/labs/fraction-strips.json'
 import type { NewEvent } from '../../src/app/storage/event-log'
@@ -6,7 +7,7 @@ import type { World } from '../../src/env/interaction/world'
 import { ProcedureSession, type Guidance, type Procedure, type Step } from '../../src/env/procedure/session'
 import { inches, TABLETOP } from '../../src/env/equipment/tabletop'
 import { isSized, TABLETOP_MODELS } from '../../src/env/equipment/tabletop-models'
-import { ROOMS } from '../../src/env/registry'
+import { placeFor, roomFor, ROOMS } from '../../src/env/registry'
 import { createWorld as nook } from '../../src/env/rooms/study-nook.world'
 import { createWorld as science } from '../../src/env/rooms/science-lab.world'
 import { createWorld as workshop } from '../../src/env/rooms/workshop.world'
@@ -160,13 +161,51 @@ describe('a lab from a content file', () => {
     },
   )
 
-  it('sets out the materials of every lab in the rooms with a table', async () => {
-    for (const file of globSync('content/courses/*/labs/*.json')) {
-      const { materials } = JSON.parse(readFileSync(file, 'utf8'))
-      for (const id of ['study-nook', 'classroom', 'museum', 'world-location'] as const) {
-        const { createWorld } = await ROOMS[id]!.world()
-        expect(() => createWorld({ materials }), `${file} in ${id}`).not.toThrow()
+  /** Every lab with the rooms it can open in, for a learner who likes company and one who does not. */
+  const LABS = globSync('content/courses/*/labs/*.json').flatMap((file) => {
+    const lab: Lab = JSON.parse(readFileSync(file, 'utf8'))
+    const course = JSON.parse(readFileSync(join(dirname(file), '../course.json'), 'utf8'))
+    return (['shared', 'private'] as const).map((space) => {
+      const { environment, ...request } = placeFor(
+        { course, place: lab.place, materials: lab.materials },
+        { space },
+      )
+      return { file, lab, room: roomFor(environment), request }
+    })
+  })
+
+  it('sets out the materials of every lab in the rooms it can open in', async () => {
+    for (const { file, room, request } of LABS) {
+      const { createWorld } = await room.room.world()
+      expect(() => createWorld(request), `${file} in ${room.id}`).not.toThrow()
+    }
+  })
+
+  it('can finish every lab of the circuits course by following its steps', async () => {
+    const labs = LABS.filter(({ file }) => file.includes('electric-circuits'))
+    expect(labs.length).toBeGreaterThan(0)
+    for (const { file, lab, room, request } of labs) {
+      const world = (await room.room.world()).createWorld(request)
+      const { session } = start(lab, world)
+      for (const step of lab.stages.flatMap(({ steps }) => steps)) {
+        const { action, target, to, with: tool, check } = step
+        if (action === 'connect') world.perform(`pick-up:${target}`)
+        if (tool && world.held !== tool) {
+          if (world.held) world.perform(`put-back:${world.held}`)
+          world.perform(`pick-up:${tool}`)
+        }
+        const value = check.type === 'equals' ? check.value : undefined
+        if (action === 'set' && typeof value === 'number' && check.type === 'equals')
+          world.set(target, check.property, value)
+        else {
+          const does = world
+            .actionsFor(to ?? target)
+            .find(({ deed }) => deed.action === action && (action !== 'set' || deed.value === value))
+          expect(does, `${file}, ${step.id}`).toBeDefined()
+          world.perform(does!.id)
+        }
       }
+      expect(session.result, file).toMatchObject({ accuracy: 1, safety: 1, passed: true })
     }
   })
 
