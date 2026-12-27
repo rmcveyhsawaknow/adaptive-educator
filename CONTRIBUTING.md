@@ -13,6 +13,12 @@ ftr/<issue>-<slug>  →  develop  →  main  →  GitHub Pages
 - `ftr/<issue>-<slug>` is one branch per issue, created from the latest `develop`. Example: `ftr/21-placement`.
 - A fix that must go straight to `main` uses `hotfix/<issue>-<slug>` and is merged back into `develop` right after.
 
+## Branch protection
+
+`main` and `develop` are protected by the ruleset in [.github/rulesets/protect-main-and-develop.json](.github/rulesets/protect-main-and-develop.json): changes arrive only through a pull request with the CI check passing, and the branches cannot be force-pushed or deleted. Nobody bypasses it, because agent sessions act under the owner's login and a bypass for the owner would exempt them too.
+
+To apply or update it, the owner opens Settings, Rules, Rulesets, New ruleset, Import a ruleset and picks that file. With the GitHub CLI signed in as the owner, the same is `gh api -X POST repos/rmcveyhsawaknow/adaptive-educator/rulesets --input .github/rulesets/protect-main-and-develop.json`.
+
 ## Issues
 
 - Every change starts from an issue. Use the issue forms.
