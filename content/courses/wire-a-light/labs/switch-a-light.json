@@ -282,7 +282,18 @@
             "unit": "V"
           },
           "hint": "Dark is not the same as dead.",
-          "feedback": "There is still voltage from hot to ground. The light has to be off, and its switch has to be in the black hot wire."
+          "feedback": "There is still voltage from hot to ground. The light has to be off, and its switch has to be in the black hot wire.",
+          "given": [
+            {
+              "target": "panel",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              },
+              "feedback": "The breaker is off, so 0 volts says nothing about the switch. Switch the breaker on first."
+            }
+          ]
         },
         {
           "id": "power-off",
