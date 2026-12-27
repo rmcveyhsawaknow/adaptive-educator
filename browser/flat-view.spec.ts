@@ -131,6 +131,15 @@ test('going back to the place on screen gives up on the next one', async ({ page
   await expect(lists(page)).toHaveCount(1)
 })
 
+/**
+ * Waits for the still picture of a canvas that has just appeared. The stage draws it when the browser reports the
+ * new size, also while paused. That comes after the callbacks of a frame, so only the second frame is past it.
+ */
+const settle = (page: Page) =>
+  page.evaluate(async () => {
+    for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame)
+  })
+
 test('a paused view draws nothing until it resumes, also after a switch', async ({ page }) => {
   await open(page)
   const count = () => page.evaluate(() => window.flat.frames.count)
@@ -153,6 +162,7 @@ test('a paused view draws nothing until it resumes, also after a switch', async 
     await window.flat.view.setFlat(true)
     await window.flat.view.setFlat(false)
   })
+  await settle(page)
   expect(await drawsOn()).toBe(false)
   await page.evaluate(() => window.flat.view.resume())
   await expect.poll(drawsOn).toBe(true)
@@ -163,8 +173,9 @@ test('pausing before any scene has loaded holds for the first one', async ({ pag
   await page.evaluate(async () => {
     window.flat.view.pause()
     await window.flat.view.setFlat(false)
-    // The still picture of the new place, and one more when the canvas gets its size back a frame later.
-    for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame)
+  })
+  await settle(page)
+  await page.evaluate(async () => {
     window.flat.frames.count = 0
     for (let i = 0; i < 10; i++) await new Promise(requestAnimationFrame)
   })
