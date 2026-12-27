@@ -7,6 +7,13 @@ const ROOMS = {
   'study-nook': ['desk', 'chair'],
   classroom: ['seat', 'library'],
   workshop: ['gear-wall', 'welding-booth', 'electrical-bench', 'woodworking-bench', 'automotive-bay'],
+  'science-lab': [
+    'safety-station',
+    'chemistry-bench',
+    'measuring-bench',
+    'circuit-bench',
+    'demonstration-table',
+  ],
 }
 
 for (const [room, bays] of Object.entries(ROOMS)) {
@@ -313,4 +320,53 @@ test('the museum tour leads through every room, and labels open for what the lea
   await page.evaluate(() => void window.room.world.pointAt('sample-boat'))
   await expect(words.getByRole('heading')).toHaveText('sample boat')
   expect(await here()).toEqual(['room-2', 'sample-boat'])
+})
+
+test('an experiment in the science lab is written into the notebook', async ({ page }) => {
+  await openFixture(page, 'room.html?room=science-lab&bay=demonstration-table')
+  await page.waitForFunction(() => window.room)
+  const notebook = page.getByRole('region', { name: 'Lab notebook' })
+  const act = (name: string) =>
+    page.locator('.env-actions').getByRole('button', { name, exact: true }).click()
+  await expect(notebook).toContainText('Nothing measured yet.')
+  await act('Pick up the cart')
+  await act('Place the cart on the ramp')
+  await act('Pick up the stopwatch')
+  await act('Let the cart go on the ramp and time it')
+  await expect(notebook.getByRole('row', { name: /Time, ramp/ })).toContainText('1.08 s')
+  await act('Time ten swings of the pendulum')
+  await expect(notebook.getByRole('row')).toHaveCount(3)
+  await notebook.getByRole('button', { name: 'Clear the notebook' }).click()
+  await expect(notebook.getByRole('heading')).toBeFocused()
+  await expect(notebook).toContainText('Nothing measured yet.')
+})
+
+test('the cart rolls down the ramp when it is timed, and stays still with less motion', async ({
+  page,
+}) => {
+  await openFixture(page, 'room.html?room=science-lab&bay=demonstration-table')
+  await page.waitForFunction(() => window.room)
+  const travelled = (motion: 'normal' | 'less') =>
+    page.evaluate((setting) => {
+      document.documentElement.dataset.motion = setting
+      const { stage, world, environment } = window.room
+      const { cart } = environment.interaction.objects
+      stage.pause()
+      if (world.placeOf('cart').at === 'home') {
+        world.perform('pick-up:cart')
+        world.perform('receive:ramp')
+        world.perform('pick-up:stopwatch')
+      }
+      for (let i = 0; i < 40; i++) stage.step(100)
+      const start = cart.position.x
+      world.perform('measure:ramp')
+      let farthest = 0
+      for (let i = 0; i < 15; i++) {
+        stage.step(100)
+        farthest = Math.max(farthest, Math.abs(cart.position.x - start))
+      }
+      return farthest
+    }, motion)
+  expect(await travelled('normal')).toBeGreaterThan(0.5)
+  expect(await travelled('less')).toBeLessThan(0.01)
 })
