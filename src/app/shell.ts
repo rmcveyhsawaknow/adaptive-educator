@@ -127,6 +127,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
   checkConnection()
 
   let context: AppContext
+  /** Whether a screen was on the page before. */
+  let drawn = false
   /** Counts the changes of screen, so a slow one can tell that it was replaced. */
   let turn = 0
 
@@ -141,7 +143,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
     }
   }
 
-  const draw = (screen: Screen, first: boolean) => {
+  const draw = (screen: Screen) => {
     leave()
     shown = screen
     heading.textContent = screen.title
@@ -156,22 +158,25 @@ export async function startApp(root: HTMLElement): Promise<void> {
     nav.replaceChildren(...(screen.tab ? [mainNav(Object.values(tabs), tabs[screen.tab]?.href ?? '')] : []))
     void scene.show(screen.scene, screen.sceneIsDecoration)
     // After a change of screen, a screen reader starts at the new heading. On the first one the browser does.
-    if (!first) {
+    if (drawn) {
       if (screen.focus) screen.focus()
       else heading.focus()
     }
+    drawn = true
     screen.enter?.()
   }
 
   const open = async () => {
     const mine = ++turn
-    const first = !shown
+    // Before the next screen is made, so that it can wait with saved() for what this one records at its end.
+    const from = shown
+    leave()
     const waiting = setTimeout(() => {
       if (mine !== turn) return
       // The room and the tabs stay, because the next screen often has the same ones.
-      const { tab, scene, sceneIsDecoration } = shown ?? {}
+      const { tab, scene, sceneIsDecoration } = from ?? {}
       const content = [loading('Opening…')]
-      draw({ title: 'Opening…', hideTitle: true, content, tab, scene, sceneIsDecoration }, first)
+      draw({ title: 'Opening…', hideTitle: true, content, tab, scene, sceneIsDecoration })
     }, PATIENCE_MS)
     let screen: Screen
     try {
@@ -184,7 +189,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
     }
     clearTimeout(waiting)
     if (mine !== turn) screen.destroy?.()
-    else draw(screen, first)
+    else draw(screen)
   }
 
   let closeUpdate = () => {}
