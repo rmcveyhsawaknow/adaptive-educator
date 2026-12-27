@@ -17,6 +17,7 @@ content/
   subjects/<subject>.json
   banks/<bank>.json               items used outside a course, such as placement
   banks/media/
+  standards/                      reference lists of standards codes, with their own format (#44)
   courses/<course>/
     course.json                   details, sources, and units that list the activities in order
     lessons/<lesson>.json
@@ -47,7 +48,9 @@ A **source** has an `id`, `title`, `publisher`, `https` link in `url`, and the d
 
 ## Text
 
-Longer text fields, such as `body`, `prompt` and `explanation`, take Markdown, with inline math between dollar signs: `$\\frac{1}{4}$` in JSON. HTML is refused. Titles, labels and `alt` text are one plain line. Images and audio are files in the `media/` folder. Links and inline images are refused in text. Cite a page in `sources`, where the app can list it for the learner.
+Longer text fields, such as `body`, `prompt` and `explanation`, take Markdown, with inline math between dollar signs: `$\\frac{1}{4}$` in JSON. Write a dollar sign for money as `\\$5` in JSON. HTML is refused. Titles, labels and `alt` text are one plain line. Images and audio are files in the `media/` folder. Links and inline images are refused in text. Cite a page in `sources`, where the app can list it for the learner.
+
+Images and recordings that are not original name their `source`, which must be one marked `adapted`. Audio is written as `{ "src": "media/say-it.mp3" }`.
 
 ## Lesson
 
@@ -69,13 +72,13 @@ A lesson has `skills`, `modalities`, `minutes`, an optional `place` (`variant` a
 | Field | Meaning |
 | --- | --- |
 | `goal` | What the learner is trying to do |
-| `materials` | `id`, `name`, `equipment` id, `quantity` |
-| `stages` | Groups of steps. `ordered` says whether the steps in the group must be done in order |
+| `materials` | `id`, `name`, `equipment` id, and `quantity`, which is 1 unless set |
+| `stages` | Groups of steps, done one group after another. `ordered` says whether the steps in the group must be done in order |
 | `hazards` | `name`, `severity` (`caution` or `danger`), `teaching`, and a `rule` that detects it. Trade labs need at least one. Use `[]` when there are none |
 | `guidance` | Levels offered: `guided`, `hinted`, `independent` |
 | `rubric` | `weights` for `accuracy`, `order`, `safety` and `time` that add up to 1, `targetMinutes`, `passScore` |
 
-Each **step** has an `instruction`, an `action`, a `target` material, optionally the tool it is done `with`, and a `check`. Add a `hint` and `feedback` that explains what to do differently.
+Each **step** has an `instruction`, an `action`, a `target` material, and a `check`. Optional are the tool it is done `with` and the material it is placed on or connected `to`. Add a `hint` and `feedback` that explains what to do differently.
 
 | Check | Passes when |
 | --- | --- |
@@ -89,11 +92,13 @@ Each **step** has an `instruction`, an `action`, a `target` material, optionally
 | `{ "type": "forbid", "action": "pick-up", "target": "hot-metal" }` | An action that is never safe |
 | `{ "type": "limit", "target": "welder", "property": "amperage", "max": 140 }` | A setting above its limit |
 
+The steps must never ask for something a hazard rule forbids. Labs and hazards can list `sources`, and safety facts should.
+
 ## Assessment and items
 
 An assessment has `minutes`, `passScore` from 0 to 1, `items`, and a `delivery` of `{ "mode": "fixed" }` or `{ "mode": "adaptive", "minItems": 5, "maxItems": 12, "standardError": 0.4 }`.
 
-Every item has an `id`, `skills`, `prompt`, `explanation` and `difficulty`. Difficulty is the author's estimate on the logit scale the adaptive engine uses, where 0 is average and higher is harder. The scale is defined by the model specification (#20). Optional fields are `standards`, `narration` (audio), `image`, `points` (1 unless set) and `hints`, each with a `cost` as a share of the points.
+Every item has an `id`, `skills`, `prompt`, `explanation` and `difficulty`. Difficulty is the author's estimate on the logit scale the adaptive engine uses, where 0 is average and higher is harder. The scale is defined by the model specification (#20). Optional fields are `standards`, `sources`, `narration` (audio), `image`, `points` (1 unless set) and `hints`, each with a `cost` as a share of the points.
 
 | Item type | Fields |
 | --- | --- |
@@ -114,6 +119,7 @@ An **item bank** in `banks/` has an `id`, `title`, `subject`, `gradeBand`, `item
 - Every course has at least one lab and one assessment.
 - Every activity in `course.json` has a file, and every file is used exactly once.
 - Every course skill is taught by a lesson or lab and covered by an assessment item. Items may also use the course prerequisites.
+- Item ids are used once per course, across lesson checks and assessments, because saved answers refer to them.
 - Every source, material, step and media file that is named exists.
 
 Whether a skill id exists in the skill graph is checked once the graph lands (#14).

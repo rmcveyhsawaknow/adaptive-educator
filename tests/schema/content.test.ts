@@ -116,8 +116,24 @@ describe('single file rules', () => {
     expect(found[0]).toContain(expected)
   })
 
-  it('allows less-than signs in text', () => {
-    expect(problemsAfter({ [lessonFile]: (l) => (l.steps[0].body = '3 < 4 and $a < b$') })).toEqual([])
+  const body = (text: string) => problemsAfter({ [lessonFile]: (l) => (l.steps[0].body = text) })
+
+  it.each(['3 < 4 and $a<b$', '$f[2](x)$', 'It costs \\$5 [about]', 'Pick a note [quiet] first'])(
+    'allows %s in text',
+    (text) => expect(body(text)).toEqual([]),
+  )
+
+  it.each(['![x][y]', '[y]: //evil.example/x.png', 'www.evil.example', '\\$5 <b>x</b> \\$6', 'a <!-- b'])(
+    'refuses %s in text',
+    (text) => expect(body(text)).toHaveLength(1),
+  )
+
+  it('refuses HTML in a title', () => {
+    expect(problemsAfter({ [lessonFile]: (l) => (l.title = '<img src=x>') })).toHaveLength(1)
+  })
+
+  it('leaves widget settings alone', () => {
+    expect(problemsAfter({ [lessonFile]: (l) => (l.steps[5].settings = { src: 'desk' }) })).toEqual([])
   })
 })
 
@@ -174,7 +190,7 @@ describe('rules across files', () => {
     ],
     [
       'a missing media file',
-      { [lessonFile]: (l) => (l.steps[3].audio = 'media/say.mp3') },
+      { [lessonFile]: (l) => (l.steps[3].audio = { src: 'media/say.mp3' }) },
       `There is no ${root}/media/say.mp3`,
     ],
     [
@@ -184,8 +200,8 @@ describe('rules across files', () => {
     ],
     [
       'an unknown material in an assessment task',
-      { [assessmentFile]: (a) => (a.items[6].stages[0].steps[0].with = 'saw') },
-      'items[6].stages[0].steps[0].with',
+      { [assessmentFile]: (a) => (a.items[6].stages[0].steps[0].to = 'saw') },
+      'items[6].stages[0].steps[0].to',
     ],
     [
       'a hazard about an unknown step',
@@ -201,6 +217,32 @@ describe('rules across files', () => {
       },
       'There is no step "gloves"',
     ],
+    ...(
+      [
+        ['a forbidden action', { type: 'forbid', action: 'place', target: 'fourths' }],
+        ['a value over the limit', { type: 'limit', target: 'fourths', property: 'placed', max: 2 }],
+        ['the reverse order', { type: 'require-before', step: 'measure-one', before: 'cover-whole' }],
+        ['a later stage first', { type: 'require-before', step: 'cover-whole', before: 'inspect-whole' }],
+      ] as const
+    ).map(([name, rule]): [string, Record<string, Edit>, string] => [
+      `a lab whose steps need ${name}`,
+      {
+        [labFile]: (l) =>
+          l.hazards.push({ id: 'h', name: 'Hazard', severity: 'danger', teaching: 'Stop.', rule }),
+      },
+      'hazards[0].rule: ',
+    ]),
+    [
+      'an item id used twice in a course',
+      { [assessmentFile]: (a) => (a.items[0].id = 'one-of-eight') },
+      'items[0].id: Item "one-of-eight" is already used',
+    ],
+    [
+      'reused media credited to a source without a license',
+      { [lessonFile]: (l) => (l.steps[1].image.source = 'cde-3-nf-1') },
+      'marked "adapted"',
+    ],
+    ['an unknown source in a lab', { [labFile]: (l) => (l.sources = ['nope']) }, 'sources[0]'],
     [
       'a trade lab without hazards',
       { [courseFile]: (c) => (c.environment.kind = 'trade' satisfies CourseKind) },
@@ -243,6 +285,10 @@ describe('rules across files', () => {
     expect(found).toContain(`${root}/lessons/spare.json : No unit in course.json uses this file`)
     expect(found.some((line) => line.startsWith('notes.txt : Unexpected file.'))).toBe(true)
     expect(found).toContain('courses/empty/course.json : This course folder has no course.json')
+  })
+
+  it('leaves the standards lists to their own check', () => {
+    expect(problems(sample().set('standards/ccss-math.json', '{}'))).toEqual([])
   })
 
   it('reports only the parse error when a file is not JSON', () => {

@@ -1,6 +1,7 @@
 // The course content schema. This file is the single source: TypeScript types are inferred from it and
 // the JSON Schema files in ./json are generated from it with `npm run content:schema`.
-// App code should use `import type` from here so the validator stays out of the bundle.
+// App code should use `import type` from here so the validator stays out of the bundle. For that reason no
+// field has a schema default: the types describe the JSON exactly as it is written.
 import { z } from 'zod'
 import type { CourseKind } from '../engine/environment.ts'
 
@@ -25,14 +26,24 @@ const text = (max: number) =>
     .max(max)
     .refine((value) => value.trim() !== '', 'Must not be blank')
 
-/** One line of plain text. */
-const label = text(160).regex(/^[^\r\n]*$/, 'Must be a single line')
+const html = /<[a-zA-Z/!]/
+const htmlMessage = 'HTML is not allowed. For math, put it between dollar signs: "$a < b$"'
 
-/** Markdown with inline math between dollar signs. HTML is refused so content can never inject markup. */
+/** One line of plain text. The app shows it as is, without Markdown. */
+const label = text(160)
+  .regex(/^[^\r\n]*$/, 'Must be a single line')
+  .refine((value) => !html.test(value), htmlMessage)
+
+/** Inline math between dollar signs. A dollar sign for money is written with a backslash before it. */
+const inlineMath = /(?<!\\)\$(?:\\.|[^$\\\n])+\$/g
+/** Inline links and images, reference links and their definitions, and bare addresses. */
+const link = /\]\s?[([]|^\s*\[[^\]]+\]:|:\/\/|\bwww\./im
+
+/** Markdown with inline math. HTML and links are refused so content can never inject markup or point elsewhere. */
 const markdown = text(6000)
-  .regex(/^(?![\s\S]*<[a-zA-Z/!])/, 'HTML is not allowed, use Markdown')
-  .regex(
-    /^(?![\s\S]*(\]\(|:\/\/))/,
+  .refine((value) => !html.test(value.replace(inlineMath, '')), htmlMessage)
+  .refine(
+    (value) => !link.test(value.replace(inlineMath, '')),
     'Links and inline images are not allowed. Cite a source, or use an image field',
   )
 
@@ -98,13 +109,19 @@ export const imageSchema = z.strictObject({
   source: id.optional().describe('Source id, when the image is not original work'),
 })
 
-const audio = mediaPath('mp3|ogg|m4a')
+export const audioSchema = z.strictObject({
+  src: mediaPath('mp3|ogg|m4a'),
+  source: id.optional().describe('Source id, when the recording is not original work'),
+})
 
 /** Where in the environment an activity happens. The environment registry gives these ids meaning. */
 const placeSchema = z.strictObject({
   variant: id.optional().describe('Themed variant, for example a museum wing'),
   bay: id.optional().describe('Station inside the environment, for example "welding-booth"'),
 })
+
+/** Ids of the course or bank sources that back a statement. */
+const cites = ids.optional().describe('Ids of the sources that back this')
 
 // --- Lab procedures, shared by labs and in-scene assessment tasks ---
 
@@ -129,7 +146,7 @@ const materialSchema = z.strictObject({
   id,
   name: label,
   equipment: id.describe('Equipment id from the environment registry'),
-  quantity: z.number().int().min(1).default(1),
+  quantity: z.number().int().min(1).optional().describe('1 unless set'),
 })
 
 const stepCheckSchema = z.discriminatedUnion('type', [
@@ -159,6 +176,7 @@ const procedureStepSchema = z.strictObject({
   action: actionSchema,
   target: id.describe('Material id the action is done to'),
   with: id.optional().describe('Material id of the tool used'),
+  to: id.optional().describe('Material id it is placed on or connected to'),
   check: stepCheckSchema,
   hint: markdown.optional(),
   feedback: markdown.optional().describe('Shown when the check fails. Explain, do not only say wrong'),
@@ -169,6 +187,7 @@ const hazardSchema = z.strictObject({
   name: label,
   severity: z.enum(['caution', 'danger']),
   teaching: markdown.describe('Why it is dangerous and what to do instead'),
+  sources: cites,
   rule: z.discriminatedUnion('type', [
     z
       .strictObject({ type: z.literal('require-before'), step: id, before: id })
@@ -206,8 +225,9 @@ const itemFields = {
   id,
   skills,
   standards: standards.optional(),
+  sources: cites,
   prompt: markdown,
-  narration: audio.optional().describe('Recorded prompt. Without it the app reads the prompt aloud'),
+  narration: audioSchema.optional().describe('Recorded prompt. Without it the app reads the prompt aloud'),
   image: imageSchema.optional(),
   hints: z
     .array(
@@ -224,7 +244,7 @@ const itemFields = {
     .min(-6)
     .max(6)
     .describe('Rasch difficulty in logits, estimated by the author. See docs/adaptive/model.md'),
-  points: z.number().int().min(1).max(20).default(1),
+  points: z.number().int().min(1).max(20).optional().describe('1 unless set'),
 }
 
 const optionSchema = z.strictObject({
@@ -275,7 +295,11 @@ const numericItem = z.strictObject({
   ...itemFields,
   type: z.literal('numeric'),
   answer: z.union([z.number(), fraction]).describe('A number, or an exact fraction such as "1/3"'),
-  tolerance: z.number().min(0).default(0).describe('Largest accepted distance from the answer'),
+  tolerance: z
+    .number()
+    .min(0)
+    .optional()
+    .describe('Largest accepted distance from the answer. 0, an exact answer, unless set'),
   unit: label.optional().describe('Shown beside the input'),
 })
 
@@ -337,7 +361,7 @@ export const itemSchema = z.discriminatedUnion('type', [
 const stepFields = {
   id,
   title: label.optional(),
-  sources: ids.optional().describe('Ids of the course sources that back this step'),
+  sources: cites,
 }
 
 export const lessonStepSchema = z.discriminatedUnion('type', [
@@ -359,7 +383,7 @@ export const lessonStepSchema = z.discriminatedUnion('type', [
     ...stepFields,
     type: z.literal('narrated'),
     transcript: markdown,
-    audio: audio.optional().describe('Recording. Without it the app reads the transcript aloud'),
+    audio: audioSchema.optional().describe('Recording. Without it the app reads the transcript aloud'),
     image: imageSchema.optional(),
   }),
   z
@@ -375,7 +399,7 @@ export const lessonStepSchema = z.discriminatedUnion('type', [
     ...stepFields,
     type: z.literal('widget'),
     widget: id.describe('Id of a built-in interactive widget'),
-    settings: z.record(id, z.union([z.string(), z.number(), z.boolean()])).default({}),
+    settings: z.record(id, z.union([z.string(), z.number(), z.boolean()])).optional(),
     fallback: markdown.describe('Teaches the same idea in text when the widget cannot run'),
   }),
   z.strictObject({
@@ -453,6 +477,7 @@ export const labSchema = z.strictObject({
   summary: markdown,
   skills,
   standards: standards.optional(),
+  sources: cites,
   minutes,
   place: placeSchema.optional(),
   ...procedureFields,

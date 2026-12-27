@@ -14,6 +14,7 @@ import {
   type ItemBank,
   type Lab,
   type Lesson,
+  type Source,
   type Subject,
 } from './content.ts'
 
@@ -109,6 +110,8 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
   const courses = new Map<string, Course>()
 
   for (const file of [...files.keys()].sort()) {
+    // Reference lists of standards codes. They have their own format and owner (#44).
+    if (file.startsWith('standards/')) continue
     if (mediaFile.test(file)) {
       const courseId = /^courses\/([^/]+)\//.exec(file)?.[1]
       if (courseId) partsOf(courseId)
@@ -162,14 +165,13 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     if (broken.has(courseId)) continue
     const content = { course, ...entry }
     library.courses.set(courseId, content)
-    checkCourse(content, files, report)
+    checkCourse(courseId, content, files, report)
   }
 
   for (const [bankId, bank] of library.banks) {
     const file = `banks/${bankId}.json`
     checkSubject(file, bank.subject)
-    const sources = new Set(bank.sources?.map((source) => source.id))
-    checkMedia(bank, file, 'banks', sources, files, report)
+    checkReferences(bank, file, 'banks', bank.sources ?? [], files, report)
     bank.items.forEach((item, i) => checkItem(item, file, ['items', i], report))
   }
 
@@ -178,11 +180,15 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
 
 const folders = { lesson: 'lessons', lab: 'labs', assessment: 'assessments' } as const
 
-function checkCourse(content: CourseContent, files: ReadonlyMap<string, string>, report: Report) {
+function checkCourse(
+  courseId: string,
+  content: CourseContent,
+  files: ReadonlyMap<string, string>,
+  report: Report,
+) {
   const { course } = content
-  const root = `courses/${course.id}`
+  const root = `courses/${courseId}`
   const courseFile = `${root}/course.json`
-  const sources = new Set(course.sources.map((source) => source.id))
 
   // Every activity exists, and every file is used once.
   const used = new Set<string>()
@@ -222,7 +228,12 @@ function checkCourse(content: CourseContent, files: ReadonlyMap<string, string>,
       if (!allowed.has(skill))
         report(file, [...path, 'skills', i], `"${skill}" is not listed in the skills of course.json`)
     })
+  /** Item ids are unique in a course, so a saved answer can be traced to its item. */
+  const itemFiles = new Map<string, string>()
   const courseItem = (item: Item, file: string, path: Path) => {
+    const other = itemFiles.get(item.id)
+    if (other) report(file, [...path, 'id'], `Item "${item.id}" is already used in ${other}`)
+    itemFiles.set(item.id, file)
     checkSkills(file, path, item.skills, known)
     checkItem(item, file, path, report)
   }
@@ -232,23 +243,16 @@ function checkCourse(content: CourseContent, files: ReadonlyMap<string, string>,
     checkSkills(file, [], lesson.skills, new Set(course.skills))
     lesson.skills.forEach((skill) => taught.add(skill))
     lesson.steps.forEach((step, s) => {
-      step.sources?.forEach((source, i) => {
-        if (!sources.has(source))
-          report(
-            file,
-            ['steps', s, 'sources', i],
-            `"${source}" is not listed in the sources of course.json`,
-          )
-      })
       if (step.type === 'check') courseItem(step.item, file, ['steps', s, 'item'])
     })
-    checkMedia(lesson, file, root, sources, files, report)
+    checkReferences(lesson, file, root, course.sources, files, report)
   }
   for (const [id, lab] of content.labs) {
     const file = `${root}/labs/${id}.json`
     checkSkills(file, [], lab.skills, new Set(course.skills))
     lab.skills.forEach((skill) => taught.add(skill))
     checkProcedure(lab, file, [], report)
+    checkReferences(lab, file, root, course.sources, files, report)
     if (course.environment.kind === 'trade' && lab.hazards.length === 0)
       report(file, ['hazards'], 'Trade labs must teach at least one hazard')
   }
@@ -260,7 +264,7 @@ function checkCourse(content: CourseContent, files: ReadonlyMap<string, string>,
     })
     if (assessment.delivery.mode === 'adaptive' && assessment.delivery.maxItems > assessment.items.length)
       report(file, ['delivery', 'maxItems'], `There are only ${assessment.items.length} items`)
-    checkMedia(assessment, file, root, sources, files, report)
+    checkReferences(assessment, file, root, course.sources, files, report)
   }
   course.skills.forEach((skill, i) => {
     if (!taught.has(skill)) report(courseFile, ['skills', i], `No lesson or lab teaches "${skill}"`)
@@ -292,42 +296,74 @@ function checkProcedure(
     stage.steps.forEach((entry, i) => {
       material(entry.target, ['stages', s, 'steps', i, 'target'])
       material(entry.with, ['stages', s, 'steps', i, 'with'])
+      material(entry.to, ['stages', s, 'steps', i, 'to'])
     }),
   )
-  procedure.hazards.forEach((hazard: Hazard, h) => {
+  // A learner who follows the instructions must never trigger a hazard.
+  const all = procedure.stages.flatMap((stage, s) =>
+    stage.steps.map((entry, i) => ({ ...entry, stage: s, place: i, ordered: stage.ordered })),
+  )
+  procedure.hazards.forEach(({ rule }: Hazard, h) => {
     const at = ['hazards', h, 'rule']
-    if (hazard.rule.type === 'require-before') {
-      step(hazard.rule.step, [...at, 'step'])
-      step(hazard.rule.before, [...at, 'before'])
-      if (hazard.rule.step === hazard.rule.before)
-        report(file, [...path, ...at, 'before'], 'A step cannot come before itself')
-    } else {
-      material(hazard.rule.target, [...at, 'target'])
+    if (rule.type === 'require-before') {
+      step(rule.step, [...at, 'step'])
+      step(rule.before, [...at, 'before'])
+      const first = all.find((entry) => entry.id === rule.step)
+      const then = all.find((entry) => entry.id === rule.before)
+      if (!first || !then) return
+      const reversed =
+        first.stage > then.stage ||
+        (first.stage === then.stage && first.ordered && first.place >= then.place)
+      if (first === then) report(file, [...path, ...at, 'before'], 'A step cannot come before itself')
+      else if (reversed)
+        report(file, [...path, ...at], `The steps put "${rule.before}" before "${rule.step}"`)
+      return
     }
+    material(rule.target, [...at, 'target'])
+    const clash = all.find((entry) => {
+      if (entry.target !== rule.target) return false
+      if (rule.type === 'forbid') return entry.action === rule.action
+      const { check } = entry
+      if (check.type === 'done' || check.property !== rule.property) return false
+      const needed = check.type === 'range' ? check.min : check.value
+      return typeof needed === 'number' && needed > rule.max
+    })
+    if (clash) report(file, [...path, ...at], `Step "${clash.id}" asks the learner to do this`)
   })
 }
 
-/** Finds every media file named anywhere in a document, and the source credited for each image. */
-function checkMedia(
+/** Checks the media files and source ids named anywhere in a document. */
+function checkReferences(
   document: unknown,
   file: string,
   folder: string,
-  sources: ReadonlySet<string>,
+  sources: readonly Source[],
   files: ReadonlyMap<string, string>,
   report: Report,
 ) {
+  const find = (id: string, at: Path) => {
+    const source = sources.find((entry) => entry.id === id)
+    if (!source) report(file, at, `"${id}" is not listed in the sources`)
+    return source
+  }
   const visit = (value: unknown, path: Path) => {
     if (Array.isArray(value)) return value.forEach((entry, i) => visit(entry, [...path, i]))
     if (typeof value !== 'object' || value === null) return
     const node = value as Record<string, unknown>
     for (const [key, entry] of Object.entries(node)) {
       const at = [...path, key]
-      if ((key === 'src' || key === 'audio' || key === 'narration') && typeof entry === 'string') {
-        if (!files.has(`${folder}/${entry}`)) report(file, at, `There is no ${folder}/${entry}`)
-      } else visit(entry, at)
+      // Widget settings have names of their own.
+      if (key === 'settings') continue
+      if (key === 'sources' && Array.isArray(entry))
+        entry.forEach((id, i) => typeof id === 'string' && find(id, [...at, i]))
+      else visit(entry, at)
     }
-    if ('src' in node && typeof node.source === 'string' && !sources.has(node.source))
-      report(file, [...path, 'source'], `"${node.source}" is not listed in the sources`)
+    // Images and audio.
+    if (typeof node.src !== 'string') return
+    if (!files.has(`${folder}/${node.src}`))
+      report(file, [...path, 'src'], `There is no ${folder}/${node.src}`)
+    if (typeof node.source === 'string' && find(node.source, [...path, 'source'])?.use === 'reference')
+      report(file, [...path, 'source'], `Reused media needs a source marked "adapted", with its license`)
   }
   visit(document, [])
 }
