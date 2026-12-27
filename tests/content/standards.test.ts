@@ -24,10 +24,19 @@ const shapes: Record<string, RegExp> = {
   'ccss-ela': /^(RL|RI|RF|W|SL|L|RH|RST|WHST)\.(K|[1-8]|6-8|9-10|11-12)\.\d{1,2}(\.[a-g])?$/,
   ngss: /^(K|[1-5]|K-2|3-5|MS|HS)-(PS[1-4]|LS[1-4]|ESS[1-3]|ETS1)-\d$/,
   c3: /^D[1-4](\.(Civ|Eco|Geo|His))?\.\d{1,2}\.(K-2|3-5|6-8|9-12)$/,
+  csta: /^(MS|HS)-[A-Z]{3}-[A-Z]{2}-\d{2}$/,
+  ncas: /^VA:(Cr|Pr|Re|Cn)\d{1,2}\.\d\.([258]|I)a$/,
 }
 
 /** Codes in each list as read from the source pages. Change a total only after reading the page again. */
-const totals: Record<string, number> = { 'ccss-math': 509, 'ccss-ela': 702, ngss: 208, c3: 247 }
+const totals: Record<string, number> = {
+  'ccss-math': 509,
+  'ccss-ela': 702,
+  ngss: 208,
+  c3: 247,
+  csta: 91,
+  ncas: 60,
+}
 
 describe('standards sources', () => {
   it('has unique ids and a known reuse rule', () => {
