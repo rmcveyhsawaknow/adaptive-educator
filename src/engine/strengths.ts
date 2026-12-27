@@ -19,6 +19,18 @@ export const STRENGTHS = {
   reasons: 3,
 } as const
 
+/** What learners read, inside a sentence: "You are strong in ...". */
+export const STRENGTH_LABELS: Record<Dimension, string> = {
+  verbal: 'reading and words',
+  quantitative: 'numbers',
+  spatial: 'shapes and space',
+  mechanical: 'how things work',
+  scientific: 'science',
+  procedural: 'working step by step',
+  creative: 'making new things',
+  social: 'working with people',
+}
+
 export interface Strength {
   dimension: Dimension
   /** Logits above (or below) the learner's own average over the eight dimensions. */

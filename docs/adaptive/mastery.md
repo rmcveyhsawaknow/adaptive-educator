@@ -4,11 +4,13 @@
 
 ## Connecting it
 
-`createLearn(graph)` in `src/engine/learn.ts` is a `Learn` function. Pass it to the event log, and every counted answer updates mastery, behavior and the strength history in the same step as the save:
+`createLearn(graph, catalog)` in `src/engine/learn.ts` is a `Learn` function. Pass it to the event log, and every counted answer updates mastery, behavior and the strength history in the same step as the save:
 
 ```ts
-const log = new EventLog(store, createLearn(graph))
+const log = new EventLog(store, createLearn(graph, catalog))
 ```
+
+The [catalog](plan.md#the-catalog) lists what the app offers.
 
 Save `start: { grade }` in the learner's records when a profile is made. Until placement, estimates begin at that grade.
 

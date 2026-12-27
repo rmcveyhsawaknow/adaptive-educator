@@ -1,3 +1,5 @@
+import type { Catalog } from '../../../src/engine/catalog'
+import { INTERESTS } from '../../../src/engine/interests'
 import { difficultyOf, GRADE_LEVEL, type Challenge } from '../../../src/engine/scale'
 import { DIMENSIONS, SkillGraph, type Dimension } from '../../../src/engine/skill-graph'
 import { Rng } from './rng'
@@ -196,6 +198,35 @@ export function buildGraph(skills: Skill[]): SkillGraph {
     })),
   )
 }
+
+/** One course per subject and grade, with a five-minute activity for each skill. */
+export function buildCatalog(skills: Skill[]): Catalog {
+  return {
+    subjects: SUBJECTS.map(({ name, interest }, s) => ({
+      id: `s${s}`,
+      name,
+      interests: Object.fromEntries(INTERESTS.map((type, i) => [type, interest[i]])),
+    })),
+    courses: SUBJECTS.flatMap(({ name }, s) =>
+      GRADE_LEVEL.map((_, grade) => ({
+        id: `c${s}-${grade}`,
+        subject: `s${s}`,
+        trade: name === 'workshop',
+        activities: skills
+          .filter((skill) => skill.subject === s && skill.grade === grade)
+          .map((skill) => ({
+            type: 'lesson' as const,
+            id: `k${skill.id}`,
+            skills: [nodeId(skill)],
+            minutes: 5,
+          })),
+      })),
+    ),
+  }
+}
+
+/** The skill an activity of the catalog teaches. */
+export const skillOf = (activity: string) => Number(activity.slice(1))
 
 export interface Item {
   skill: number
