@@ -182,12 +182,18 @@ test('an update waits for the learner, keeps their progress and brings the saved
   await expect(page.getByText('Saved on this device.')).toBeVisible()
   await page.goto(`${site}#course=sample-fractions&lesson=one-part`)
   await expect(title(page)).toHaveText('One part, second edition')
-  const versions = await page.evaluate(async () => {
-    const [name] = await caches.keys()
-    const keys = await (await caches.open(name)).keys()
-    return keys.filter(({ url }) => url.includes('/index.html?')).length
-  })
-  expect(versions).toBe(1)
+  // The old files stay while the other tab may ask for them.
+  const versions = () =>
+    page.evaluate(async () => {
+      const [name] = await caches.keys()
+      const keys = await (await caches.open(name)).keys()
+      return keys.filter(({ url }) => url.includes('/index.html?')).length
+    })
+  expect(await versions()).toBe(2)
+  await other.close()
+  await page.goto('about:blank')
+  await page.goto(site)
+  await expect.poll(versions).toBe(1)
 })
 
 test('a release that is only half published does not become an update', async ({ page }) => {

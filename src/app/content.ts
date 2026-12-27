@@ -9,10 +9,13 @@ import type {
   Subject,
   Wing,
 } from '../schema/content.ts'
+import { CHANGED_STATUS } from '../offline/files.ts'
 import type { ContentIndex } from '../schema/content-index.ts'
 
 /** The link names something that is not in this edition of the app. */
 export class NotFoundError extends Error {}
+/** The site has a newer file, and this tab still runs the version before it. */
+export class OldVersionError extends Error {}
 
 export class Content {
   readonly #base: string
@@ -58,6 +61,7 @@ async function fetchJson(url: string): Promise<unknown> {
   // The development server answers an unknown path with the home page.
   const isJson = response.headers.get('content-type')?.includes('json')
   if (response.status === 404 || (response.ok && !isJson)) throw new NotFoundError(url)
+  if (response.status === CHANGED_STATUS) throw new OldVersionError(url)
   if (!response.ok) throw new Error(`${url} answered ${response.status}`)
   return response.json()
 }

@@ -5,6 +5,7 @@ import {
   filesOf,
   keepFiles,
   MANIFEST,
+  manifestKeyOf,
   markOf,
   type OfflineManifest,
 } from '../offline/files.ts'
@@ -36,20 +37,23 @@ export async function startOffline({ onReady, onReplaced }: UpdateEvents): Promi
   })
   try {
     const registration = await serviceWorker.register(`${scope()}sw.js`)
-    const offer = (worker: ServiceWorker | null) => {
-      if (!worker || !serviceWorker.controller) return
+    const offer = () => {
+      if (!registration.waiting || !serviceWorker.controller) return
       onReady(() => {
-        updating = true
-        worker.postMessage('update')
+        // Asked now, because an even newer version may have taken its place.
+        updating = !!registration.waiting
+        registration.waiting?.postMessage('update')
       })
     }
-    offer(registration.waiting)
+    const watch = () => {
+      const worker = registration.installing
+      worker?.addEventListener('statechange', () => worker.state === 'installed' && offer())
+    }
+    offer()
+    watch()
+    registration.addEventListener('updatefound', watch)
     // Browsers check for a new version by themselves, but some wait up to a day.
     if (registration.active) registration.update().catch(() => {}) // offline
-    registration.addEventListener('updatefound', () => {
-      const worker = registration.installing
-      worker?.addEventListener('statechange', () => worker.state === 'installed' && offer(worker))
-    })
   } catch (error) {
     // Blocked by the browser or the school. The app works as before, with a connection.
     console.warn('The app will not work offline.', error)
@@ -57,10 +61,12 @@ export async function startOffline({ onReady, onReplaced }: UpdateEvents): Promi
 }
 
 export interface OfflineCourse {
-  /** `part` when some files are missing, for example after an update without enough space. */
-  state: 'none' | 'part' | 'saved'
-  /** What is still to download, in bytes. */
+  /** The learner saved it. Files can still be missing, for example after an update without enough space. */
+  saved: boolean
+  /** What is still to download, in bytes, with parts of the app itself that are missing. */
   missing: number
+  /** Some of its own files are here. Opening a lesson is enough for that. */
+  some: boolean
 }
 
 /** The courses kept on this device. */
@@ -84,25 +90,26 @@ export class SavedCourses {
   }
 
   async check(course: string): Promise<OfflineCourse> {
-    const { files } = this.#manifest
-    const kept = await Promise.all(
-      filesOf(this.#manifest, course).map(async (file) => ({
-        bytes: files[file][1],
-        here: !!(await this.#cache.match(fileKey(this.#scope, this.#manifest, file))),
-      })),
-    )
-    const missing = kept.reduce((sum, { bytes, here }) => sum + (here ? 0 : bytes), 0)
-    const marked = !!(await this.#cache.match(markOf(this.#scope, course)))
-    return { state: !marked ? 'none' : missing > 0 ? 'part' : 'saved', missing }
+    const { core, files, courses } = this.#manifest
+    // One question for the whole list is much quicker than one for each file.
+    const kept = new Set((await this.#cache.keys()).map(({ url }) => url))
+    const isKept = (file: string) => kept.has(fileKey(this.#scope, this.#manifest, file))
+    const all = new Set([...core, ...filesOf(this.#manifest, course)])
+    return {
+      saved: kept.has(markOf(this.#scope, course)),
+      missing: [...all].reduce((sum, file) => sum + (isKept(file) ? 0 : files[file][1]), 0),
+      some: (courses[course] ?? []).some(isKept),
+    }
   }
 
-  /** Downloads everything the course needs. `onKept` gets the bytes of each file as it arrives. */
+  /** Downloads everything the course needs. `onKept` gets the bytes of each file that was downloaded. */
   async save(course: string, onKept?: (bytes: number) => void): Promise<void> {
     // Asks the browser not to clear this site when the device runs low on space. It may say no.
     void navigator.storage?.persist?.().catch(() => false)
-    const { core } = this.#manifest
-    const files = [...core, ...filesOf(this.#manifest, course)]
+    const files = [...this.#manifest.core, ...filesOf(this.#manifest, course)]
     await keepFiles(this.#cache, this.#scope, this.#manifest, files, onKept)
+    const list = new Response(JSON.stringify(this.#manifest))
+    await this.#cache.put(manifestKeyOf(this.#scope, this.#manifest.version), list)
     await this.#cache.put(markOf(this.#scope, course), new Response(''))
   }
 

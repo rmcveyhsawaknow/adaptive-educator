@@ -1,7 +1,7 @@
 // The frame around every screen: header, notices, the scene and the main tabs. It opens the store, follows
 // the address, and catches what goes wrong.
 import { applyLook, button, el, icon, iconButton, loading, mainNav, note, toast, type NavItem } from '../ui'
-import { Content, NotFoundError } from './content.ts'
+import { Content, NotFoundError, OldVersionError } from './content.ts'
 import { startOffline } from './offline.ts'
 import { hrefTo, parseRoute, type Route } from './router.ts'
 import { SceneHost } from './scene-host.ts'
@@ -164,12 +164,14 @@ export async function startApp(root: HTMLElement): Promise<void> {
     else draw(screen, first)
   }
 
+  let closeUpdate = () => {}
   void startOffline({
     onReady(update) {
-      const close = notice(
+      closeUpdate()
+      closeUpdate = notice(
         'A new version of the app is ready. ',
         button('Update now', { onPress: update }),
-        button('Later', { kind: 'quiet', onPress: () => close() }),
+        button('Later', { kind: 'quiet', onPress: () => closeUpdate() }),
       )
     },
     onReplaced: () => notice('The app was updated in another tab. Reload to go on.', reload()),
@@ -267,6 +269,18 @@ export function failure(error: unknown): Screen {
       content: [
         el('p', {}, 'The link may be old, or part of it may be missing. Your saved progress is safe.'),
         el('a', { class: 'button plain', href: hrefTo({ name: 'home' }) }, 'Go to the start'),
+      ],
+    }
+  if (error instanceof OldVersionError)
+    return {
+      title: 'This needs the new version of the app',
+      content: [
+        el(
+          'p',
+          {},
+          'The app was updated while it was open. Press Update now at the top of the page when it appears. Your saved progress is safe.',
+        ),
+        button('Try again', { kind: 'main', onPress: () => location.reload() }),
       ],
     }
   console.error(error)

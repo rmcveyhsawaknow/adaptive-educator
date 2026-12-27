@@ -8,7 +8,7 @@ After one visit the app opens without a connection. Courses the learner saves un
 | --- | --- |
 | The app: pages, scripts, styles, fonts, icons, the course list, subjects and skills | In the background on the first visit, about 1.5 MB before compression |
 | Models and museum wings | Once seen, and with the first saved course |
-| A course, with its pictures and sound | Once seen, file by file, or all of it when the learner saves it |
+| A course, with its pictures and sound | Once seen, file by file, or all of it when the learner saves it. Sound is kept only when the course is saved |
 
 These files are in the browser's cache storage. Learner data is somewhere else, in IndexedDB, and nothing described here reads or changes it.
 
@@ -17,12 +17,15 @@ These files are in the browser's cache storage. Learner data is somewhere else, 
 ## Updates
 
 1. A new release changes `sw.js`. The browser sees that when the app opens, and downloads the changed files beside the old ones.
-2. The learner keeps using the old version until they press Update now, or close every tab. The files of two versions never mix, because the address of each kept file has its hash.
-3. After the change, files of the old version are removed. Saved courses were downloaded again in step 1 where they had changed.
+2. The learner keeps using the old version until they press Update now, or close every tab. If they open a lesson that is not on the device and has changed on the site, the app asks them to update instead of mixing two versions.
+3. Saved courses were downloaded again in step 1 where they had changed. If the connection dropped then, the update does not start, and the old version stays complete. If the device is full, the update goes on, and the learner sees which course has missing files.
+4. Files of the old version are removed when no other tab is open.
 
 A file is kept only if its hash is the one in the list. When a visit falls in the middle of a release, the update does not start, and the browser tries again later.
 
-Other tabs are not reloaded, because someone may be in the middle of a question. They say that the app was updated.
+Other tabs are not reloaded, because someone may be in the middle of a question. They say that the app was updated. Until they are reloaded, they run the old scripts with the new course files.
+
+If another app on the same address, or the browser, removes the kept files, the next visit with a connection brings back the app itself. Saved courses then have to be saved again.
 
 ## Trying it
 

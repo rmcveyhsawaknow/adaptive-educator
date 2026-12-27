@@ -1,5 +1,5 @@
 import { button, el, note } from '../../ui'
-import { ChangedFileError } from '../../offline/files.ts'
+import { ChangedFileError, isFull } from '../../offline/files.ts'
 import { canWorkOffline, SavedCourses, type OfflineCourse } from '../offline.ts'
 import { hrefTo, type Route } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
@@ -27,35 +27,32 @@ export const savedCourses: ShowScreen = async ({ content }) => {
   const row = async ({ id, title }: (typeof courses)[number]) => {
     const words = el('p')
     const action = el('div')
-    const show = ({ state, missing }: OfflineCourse) => {
-      words.textContent =
-        state === 'saved'
-          ? 'Saved on this device.'
-          : state === 'part'
-            ? `Some of it is missing. To download: ${size(missing)}.`
-            : `Not saved. To download: ${size(missing)}.`
-      action.replaceChildren(
-        state === 'saved'
-          ? button(`Remove ${title}`, { kind: 'quiet', onPress: () => void change(() => saved.remove(id)) })
-          : button(`Save ${title}`, { onPress: () => void save(missing) }),
-      )
+    const show = ({ saved: isSaved, missing, some }: OfflineCourse) => {
+      const complete = isSaved && missing === 0
+      words.textContent = complete
+        ? 'Saved on this device.'
+        : `${isSaved ? 'Some of it is missing.' : some ? 'Only partly on this device.' : 'Not saved.'} To download: ${size(missing)}.`
+      const buttons = [
+        !complete && button(`Save ${title}`, { onPress: () => void save(missing) }),
+        (isSaved || some) &&
+          button(`Remove ${title}`, { kind: 'quiet', onPress: () => void change(() => saved.remove(id)) }),
+      ]
+      action.replaceChildren(...buttons.filter((child) => child !== false))
     }
     const refresh = async () => show(await saved.check(id))
     /** Runs one change at a time. The button comes back in its new state with the focus. */
     const change = async (work: () => Promise<void>) => {
-      const pressed = action.querySelector('button')!
-      pressed.disabled = true
+      for (const pressed of action.querySelectorAll('button')) pressed.disabled = true
       const hadFocus = action.contains(document.activeElement) || document.activeElement === document.body
       status.replaceChildren()
       try {
         await work()
       } catch (error) {
         console.error(error)
-        const full = error instanceof DOMException && error.name === 'QuotaExceededError'
-        const reason = full
+        const reason = isFull(error)
           ? 'There is not enough space on this device. Remove another course and try again.'
           : error instanceof ChangedFileError
-            ? 'The course was not saved, because there is a newer version of the app. Reload this page, then try again.'
+            ? 'The course was not saved, because there is a newer version of the app. Press Update now at the top of the page when it appears, then try again.'
             : 'The course was not saved. Check your connection and try again.'
         status.replaceChildren(note('stop', reason))
       }

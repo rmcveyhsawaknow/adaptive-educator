@@ -22,6 +22,8 @@ export const cacheName = (scope: string) => `adaptive-educator ${scope}`
 /** The hash is part of the address, so an old copy is never taken for a new one. */
 export const keyOf = (scope: string, file: string, version: string) => `${scope}${file}?v=${version}`
 
+export const manifestKeyOf = (scope: string, version: string) => keyOf(scope, MANIFEST, version)
+
 /** Kept in the cache for each course the learner saved, so an update knows to fetch it again. */
 export const markOf = (scope: string, course: string) => `${scope}saved-course/${course}`
 
@@ -42,7 +44,24 @@ export async function hashOf(bytes: ArrayBuffer): Promise<string> {
 /** The site has another version of a file than this version of the app expects. */
 export class ChangedFileError extends Error {}
 
-/** Downloads files that are not kept yet, a few at a time. Rejects at the first one that fails. */
+/** Set by the worker on its answer when the site has a newer file than this version of the app expects. */
+export const CHANGED_STATUS = 409
+
+/** Keeps a file as plain bytes. A stored redirect could not open a page, and the bytes are unpacked already. */
+export async function keep(cache: Cache, key: string, response: Response, bytes: ArrayBuffer) {
+  const headers = new Headers(response.headers)
+  headers.delete('content-encoding')
+  headers.set('content-length', String(bytes.byteLength))
+  await cache.put(key, new Response(bytes, { headers }))
+}
+
+export const isFull = (error: unknown) =>
+  error instanceof DOMException && error.name === 'QuotaExceededError'
+
+/**
+ * Downloads files that are not kept yet, a few at a time. Rejects at the first one that fails.
+ * `onKept` gets the size of each file that had to be downloaded.
+ */
 export async function keepFiles(
   cache: Cache,
   scope: string,
@@ -57,11 +76,14 @@ export async function keepFiles(
       const key = keyOf(scope, file, hash)
       if (!(await cache.match(key))) {
         const response = await fetch(scope + file, { cache: 'no-cache' })
+        // The worker of an older page answers this way instead of handing out a newer file.
+        if (response.status === CHANGED_STATUS) throw new ChangedFileError(file)
         if (!response.ok) throw new Error(`${file} answered ${response.status}`)
-        if ((await hashOf(await response.clone().arrayBuffer())) !== hash) throw new ChangedFileError(file)
-        await cache.put(key, response)
+        const bytes = await response.arrayBuffer()
+        if ((await hashOf(bytes)) !== hash) throw new ChangedFileError(file)
+        await keep(cache, key, response, bytes)
+        onKept(size)
       }
-      onKept(size)
     }
   }
   try {

@@ -1,13 +1,16 @@
 // The service worker. It answers from the files kept on the device, so the app works without a connection.
 // scripts/offline.ts bundles it into the build as sw.js. A new version is downloaded in full beside the old one
-// and waits until the learner presses Update, so the files of two versions never mix.
+// and waits until the learner presses Update now, or until every tab has closed.
 import {
   cacheName,
+  CHANGED_STATUS,
   fileKey,
   filesOf,
   hashOf,
+  isFull,
+  keep,
   keepFiles,
-  keyOf,
+  manifestKeyOf,
   MANIFEST,
   markOf,
   type OfflineManifest,
@@ -22,8 +25,16 @@ interface FetchEvent extends ExtendableEvent {
   respondWith(response: Promise<Response>): void
 }
 interface WorkerScope {
-  registration: { scope: string }
-  clients: { claim(): Promise<void> }
+  registration: {
+    scope: string
+    installing: object | null
+    waiting: object | null
+    update(): Promise<unknown>
+  }
+  clients: {
+    claim(): Promise<void>
+    matchAll(options: { type: 'window'; includeUncontrolled: boolean }): Promise<readonly unknown[]>
+  }
   skipWaiting(): Promise<void>
   addEventListener(type: 'install' | 'activate', listener: (event: ExtendableEvent) => void): void
   addEventListener(type: 'fetch', listener: (event: FetchEvent) => void): void
@@ -35,51 +46,90 @@ declare const VERSION: string
 const worker = globalThis as unknown as WorkerScope
 const { scope } = worker.registration
 const openCache = () => caches.open(cacheName(scope))
-const manifestKey = keyOf(scope, MANIFEST, VERSION)
+const manifestKey = manifestKeyOf(scope, VERSION)
 
 let loaded: Promise<OfflineManifest | undefined> | undefined
-/** Undefined when the browser has cleared the cache. Everything then comes from the network again. */
-function readManifest() {
+/** Undefined when the kept files are gone. */
+async function readManifest() {
   loaded ??= openCache()
     .then((cache) => cache.match(manifestKey))
     .then((response) => response?.json() as Promise<OfflineManifest> | undefined)
-  loaded.catch(() => (loaded = undefined))
-  return loaded
+  const manifest = await loaded.catch(() => undefined)
+  if (!manifest) loaded = undefined
+  return manifest
 }
 
-async function install() {
+/** Keeps the app itself, and the list of files once that is complete. */
+async function keepApp() {
   const cache = await openCache()
   const response = await fetch(scope + MANIFEST, { cache: 'no-cache' })
   const manifest = (await response.clone().json()) as OfflineManifest
   // The site is being updated right now. The browser tries again on a later visit.
   if (manifest.version !== VERSION) throw new Error('The files belong to another version.')
   await keepFiles(cache, scope, manifest, manifest.core)
-  // Anything else that was on the device is fetched again where it changed, so it still works offline.
+  await cache.put(manifestKey, response)
+  return { cache, manifest }
+}
+
+async function install() {
+  const { cache, manifest } = await keepApp()
+  // Anything else that was on the device is fetched again where it changed, so it still works offline. If the
+  // connection drops, this rejects. The old version stays with its complete files, and the browser tries again.
   const kept = new Set(
     (await cache.keys()).map(({ url }) => url.slice(scope.length).replace(/\?v=.*$/, '')),
   )
-  const more = Object.keys(manifest.files).filter((file) => kept.has(file))
+  const seen = Object.keys(manifest.files).filter((file) => kept.has(file))
+  const saved: string[][] = []
   for (const course of Object.keys(manifest.courses))
-    if (await cache.match(markOf(scope, course))) more.push(...filesOf(manifest, course))
-  await keepFiles(cache, scope, manifest, more).catch((error: unknown) => {
-    // The app itself is complete, so a course that failed must not hold back the update.
-    console.warn('Some saved courses are not complete.', error)
-  })
-  await cache.put(manifestKey, response)
+    if (await cache.match(markOf(scope, course))) saved.push(filesOf(manifest, course))
+  for (const files of [...saved, seen])
+    try {
+      await keepFiles(cache, scope, manifest, files)
+    } catch (error) {
+      // A full device must not hold back the app forever. The learner sees which course is not complete.
+      if (!isFull(error)) throw error
+      console.warn('There is no space for all saved courses.', error)
+    }
 }
 
-/** Removes the files of older versions. */
+let cleaned = false
+/** Removes the files of older versions once no other tab can still ask for them. */
+async function clean() {
+  const [cache, manifest, windows] = await Promise.all([
+    openCache(),
+    readManifest(),
+    worker.clients.matchAll({ type: 'window', includeUncontrolled: true }),
+  ])
+  if (
+    cleaned ||
+    !manifest ||
+    windows.length > 1 ||
+    worker.registration.installing ||
+    worker.registration.waiting
+  )
+    return
+  cleaned = true
+  const wanted = new Set([
+    manifestKey,
+    ...Object.keys(manifest.files).map((file) => fileKey(scope, manifest, file)),
+    ...Object.keys(manifest.courses).map((course) => markOf(scope, course)),
+  ])
+  for (const request of await cache.keys()) if (!wanted.has(request.url)) await cache.delete(request)
+}
+
 async function activate() {
-  const [cache, manifest] = await Promise.all([openCache(), readManifest()])
-  if (manifest) {
-    const wanted = new Set([
-      manifestKey,
-      ...Object.keys(manifest.files).map((file) => fileKey(scope, manifest, file)),
-      ...Object.keys(manifest.courses).map((course) => markOf(scope, course)),
-    ])
-    for (const request of await cache.keys()) if (!wanted.has(request.url)) await cache.delete(request)
-  }
   await worker.clients.claim()
+  await clean()
+}
+
+let repairing: Promise<unknown> | undefined
+/** Another app on the same site, or the browser, can remove the kept files. This brings the app's own back. */
+function repair() {
+  repairing ??= keepApp()
+    .catch(() => worker.registration.update()) // the site has moved on to a newer version, or is out of reach
+    .catch(() => {})
+    .finally(() => (repairing = undefined))
+  return repairing
 }
 
 /** Sound and video are asked for in pieces, and Safari plays nothing without them. */
@@ -99,26 +149,32 @@ async function piece(response: Response, range: string): Promise<Response> {
 
 async function answer(event: FetchEvent, file: string): Promise<Response> {
   const { request } = event
-  const manifest = await readManifest().catch(() => undefined)
-  if (!manifest) return fetch(request)
+  const manifest = await readManifest()
+  if (!manifest) {
+    if (request.mode === 'navigate') event.waitUntil(repair())
+    return fetch(request)
+  }
   const cache = await openCache()
   if (file === MANIFEST) return (await cache.match(manifestKey)) ?? fetch(request)
-  if (!Object.hasOwn(manifest.files, file)) return fetch(request)
+  if (!Object.hasOwn(manifest.files, file)) {
+    // A tab that still runs the version before this one can ask for its scripts.
+    const older = await cache.match(scope + file, { ignoreSearch: true })
+    return older ?? fetch(request)
+  }
   const key = fileKey(scope, manifest, file)
   const range = request.headers.get('range')
   const kept = await cache.match(key)
+  if (request.mode === 'navigate') event.waitUntil(kept ? clean() : repair())
   if (kept) return range ? piece(kept, range) : kept
   const response = await fetch(request)
-  if (response.status === 200) {
-    const copy = response.clone()
-    event.waitUntil(
-      (async () => {
-        // After an update of the site, this can be a newer file than this version of the app expects.
-        if ((await hashOf(await copy.clone().arrayBuffer())) === manifest.files[file][0])
-          await cache.put(key, copy)
-      })().catch(() => {}), // a full disk must not break the page
-    )
+  if (response.status !== 200) return response
+  const bytes = await response.clone().arrayBuffer()
+  if ((await hashOf(bytes)) !== manifest.files[file][0]) {
+    // The site was updated. Its newer files could break this version, so the learner is asked to update.
+    event.waitUntil(worker.registration.update().catch(() => {}))
+    return new Response(null, { status: CHANGED_STATUS })
   }
+  event.waitUntil(keep(cache, key, response, bytes).catch(() => {})) // a full device must not break the page
   return response
 }
 
