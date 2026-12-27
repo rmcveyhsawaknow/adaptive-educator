@@ -182,14 +182,14 @@ describe('states', () => {
   it('counts a skill as already known only from placement', () => {
     const mastery = new Mastery(graph, start)
     expect(mastery.isSecure('m.a.first', noon(0))).toBe(false)
-    mastery.seed(['m.a.first'], 3, 0.5, noon(0))
+    mastery.seed(['m.a.first'], 3, 0.7, noon(0))
     expect(mastery.alreadyKnown('m.a.first')).toBe(true)
     expect(mastery.isSecure('m.a.first', noon(400))).toBe(true)
     mastery.answer(answer({ skills: ['m.a.first'] }))
     expect(mastery.isSecure('m.a.first', noon(0))).toBe(true)
     times(8).forEach(() => mastery.answer(answer({ skills: ['m.a.first'], score: 0 })))
     expect(mastery.isSecure('m.a.first', noon(0))).toBe(false)
-    mastery.seed(['m.a.first'], 1.5, 0.5, noon(0))
+    mastery.seed(['m.a.first'], 1.5, 0.7, noon(0))
     expect(mastery.alreadyKnown('m.a.first')).toBe(false)
   })
 })
@@ -239,10 +239,20 @@ describe('forgetting and review', () => {
   it('starts fading again from a new placement', () => {
     const mastery = after({})
     mastery.seed(['m.a.second'], 1, 0.6, noon(100))
-    const fresh = new Mastery(graph, start)
-    fresh.seed(['m.a.second'], 1, 0.6, noon(100))
-    const sure = (m: Mastery) => m.confidence('m.a.second', 0, noon(100))
-    expect(sure(mastery)).toBeCloseTo(sure(fresh))
+    const { uncertainty, updated } = mastery.get('m.a.second')
+    expect(uncertainty).toBeLessThan(0.6)
+    expect(updated).toBe(noon(100))
+  })
+
+  it('keeps what practice showed when a placement says otherwise', () => {
+    const mastery = after(...strong(), ...strong({ time: noon(1) }))
+    const before = mastery.get('m.a.second').ability
+    mastery.seed(['m.a.second', 'm.a.first'], -2, 0.8, noon(1))
+    const { ability, startAbility } = mastery.get('m.a.second')
+    expect(ability).toBeLessThan(before)
+    expect(ability).toBeGreaterThan((before - 2) / 2)
+    expect(startAbility).toBe(-2)
+    expect(mastery.get('m.a.first').ability).toBe(-2)
   })
 
   it('grows less certain with time away, not lower', () => {

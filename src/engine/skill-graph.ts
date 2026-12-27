@@ -106,6 +106,12 @@ function findCycle(byId: ReadonlyMap<string, SkillNode>): string[] | undefined {
   return undefined
 }
 
+/** A skill id is `subject.domain.skill`. */
+export function partsOf(id: string): { subject: string; domain: string } {
+  const [subject = '', domain = ''] = id.split('.')
+  return { subject, domain }
+}
+
 /** Questions the engine and authors ask about the skills. Lists run in learning order. */
 export class SkillGraph {
   /** Every skill, with prerequisites always before what builds on them. */
