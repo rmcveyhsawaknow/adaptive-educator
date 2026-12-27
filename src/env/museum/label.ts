@@ -15,11 +15,14 @@ const panelWords = ({ panel = '', timeline = [] }: WingRoom) => [
     ),
 ]
 
+const panelSaid = ({ panel = '', timeline = [] }: WingRoom) =>
+  [panel, ...timeline.map(({ year, label }) => `${yearName(year)}: ${label}`)].filter(Boolean).join('\n\n')
+
 /** The labels of the museum, and a tour through the wing. */
 export function mountWords(
   root: HTMLElement,
   world: World,
-  { wing = EMPTY_WING, media }: RoomRequest,
+  { wing = EMPTY_WING, media, listen }: RoomRequest,
 ): () => void {
   const stops = wing.rooms.flatMap((room) => {
     const ids = wallIds(wing, room)
@@ -27,13 +30,22 @@ export function mountWords(
       (id) => !!id,
     ) as string[]
     return [
-      ...(wall.length ? [{ ids: wall, title: room.title, build: () => panelWords(room) }] : []),
+      ...(wall.length
+        ? [{ ids: wall, title: room.title, build: () => panelWords(room), say: panelSaid(room) }]
+        : []),
       ...room.exhibits.map((exhibit) => ({
         ids: [exhibit.id],
         title: exhibit.name,
+        say: exhibit.story,
         build: () => storyWords(exhibit, wing.sources, media),
       })),
     ]
   })
-  return mountTour(root, world, { label: 'Museum tour', title: wing.title, summary: wing.summary, stops })
+  return mountTour(root, world, {
+    label: 'Museum tour',
+    title: wing.title,
+    summary: wing.summary,
+    stops,
+    listen,
+  })
 }

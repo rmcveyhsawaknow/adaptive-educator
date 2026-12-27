@@ -42,6 +42,6 @@ Do not put human remains on show, and take care with sacred objects. When people
 - **Tour**: Previous and Next lead through every panel and exhibit, in the order of the file.
 - **Lesson**: a `scene` step with the cue `focus` and the id of an exhibit takes the learner there and turns the view toward it.
 
-All three work in flat view and with the keyboard.
+All three work in flat view and with the keyboard. When the device has a voice, Read this label aloud reads the open label: its title and story, or the panel and the timeline. It stops when another label opens, and never talks over the lesson.
 
 When another activity starts in the same room, an open label closes and the learner is back at the entrance.

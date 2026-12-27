@@ -18,7 +18,17 @@ export interface Narration {
   recorded?: string
 }
 
+export interface ListenButton {
+  element: HTMLButtonElement
+  /** Stops what this button started. Another voice goes on. */
+  stop(): void
+  /** Call it when the button leaves the page. */
+  release(): void
+}
+
 export class Narrator {
+  /** The one that was heard last. A lesson and the label of an exhibit never talk at the same time. */
+  static #latest: Narrator | undefined
   readonly #speaker: Speaker | undefined
   readonly #onChange = new Set<(playing: boolean) => void>()
   #audio: HTMLAudioElement | undefined
@@ -37,6 +47,10 @@ export class Narrator {
     return !!sound || (!!this.#speaker && words?.trim() !== '')
   }
 
+  get playing(): boolean {
+    return this.#playing
+  }
+
   get speed(): number {
     return this.#speed
   }
@@ -49,6 +63,7 @@ export class Narrator {
   /** `onHeard` runs once sound really starts, because a browser may refuse it until the learner acts. */
   play({ words, sound, recorded = words }: Narration, onHeard?: () => void): void {
     this.stop()
+    Narrator.#latest = this
     const turn = this.#turn
     const mine = (then: () => void) => () => {
       if (turn === this.#turn) then()
@@ -112,6 +127,10 @@ export class Narrator {
   }
 
   stop(): void {
+    // They share the voice of the device, so the other one falls silent too and has to show that.
+    const other = Narrator.#latest
+    Narrator.#latest = undefined
+    if (other !== this) other?.stop()
     this.#turn++
     this.#audio?.pause()
     this.#audio = undefined
@@ -120,13 +139,10 @@ export class Narrator {
   }
 
   /** A button that starts, and stops while something is playing. Call `release` when it leaves the page. */
-  button(
-    narration: () => Narration,
-    onHeard?: () => void,
-  ): { element: HTMLButtonElement; release(): void } {
-    const start = iconButton('listen', 'Read aloud')
+  button(narration: () => Narration, onHeard?: () => void, name = 'Read aloud'): ListenButton {
+    const start = iconButton('listen', name)
     const show = (playing: boolean) => {
-      const label = playing ? 'Stop reading' : 'Read aloud'
+      const label = playing ? 'Stop reading' : name
       if (start.title === label) return
       const { firstElementChild: next } = iconButton(playing ? 'pause' : 'listen', label)
       start.replaceChildren(next!)
@@ -135,7 +151,10 @@ export class Narrator {
     }
     start.addEventListener('click', () => (this.#playing ? this.stop() : this.play(narration(), onHeard)))
     this.#onChange.add(show)
-    return { element: start, release: () => this.#onChange.delete(show) }
+    const stop = () => {
+      if (this.#playing) this.stop()
+    }
+    return { element: start, stop, release: () => this.#onChange.delete(show) }
   }
 
   #set(playing: boolean) {
