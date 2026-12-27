@@ -15,13 +15,14 @@ export function courseFiles(id: string, content = join(ROOT, 'content')): Map<st
   const files = new Map(
     paths.map((path) => [relative(content, path).split(sep).join('/'), readFileSync(path)] as const),
   )
-  // A museum wing is written for its course, but lives in its own folder.
+  // A museum wing or a journey is written for its course, but lives in its own folder.
   const named = [...files.values()].flatMap((file) => [
-    ...file.toString().matchAll(/"variant": *"([^"]+)"/g),
+    ...file.toString().matchAll(/"(variant|journey)": *"([^"]+)"/g),
   ])
-  for (const [, wing] of named) {
-    const path = join(content, 'wings', `${wing}.json`)
-    if (existsSync(path)) files.set(`wings/${wing}.json`, readFileSync(path))
+  for (const [, field, name] of named) {
+    const file = `${field === 'journey' ? 'journeys' : 'wings'}/${name}.json`
+    const path = join(content, file)
+    if (existsSync(path)) files.set(file, readFileSync(path))
   }
   return files
 }
