@@ -10,6 +10,7 @@ npm run dev      # local server
 npm run check    # type check
 npm test         # unit tests (Vitest, tests/**/*.test.ts)
 npm run build    # type check and production build into dist/
+npm run check:hosts  # after a build: no new outbound hosts
 npm run format   # Prettier
 ```
 
@@ -26,7 +27,7 @@ npm run format   # Prettier
 
 - Work one issue at a time on `ftr/<issue>-<slug>` from `develop`. Pull requests target `develop` with `Closes #<issue>`. Never push to `main` or `develop` directly.
 - Stay inside your team's paths (`docs/agents.md`). File an issue for another team rather than editing its code.
-- No server, no accounts, no personal data, no third-party scripts or trackers, and no new outbound network hosts. Learners include children.
+- No server, no accounts, no personal data, no third-party scripts or trackers, and no new outbound network hosts. Learners include children. Follow and cite the rules in `docs/privacy.md`.
 - Keep three.js out of the first load. Import it only from `src/env/` behind a dynamic import.
 - Every 3D interaction needs a keyboard path and must work in 2D mode. Respect reduced motion.
 - Use relative URLs. The build must run from any sub-path.
