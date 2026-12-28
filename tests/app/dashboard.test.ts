@@ -141,15 +141,15 @@ it('tells what is new today, and nothing on a new day', () => {
   expect(changesSince(undefined, now)).toEqual([])
 })
 
-it('checks reading before other subjects', () => {
+it('checks reading first and math second', () => {
   const subject = (id: string) => ({ id, title: id, summary: '' })
   const { subjects } = catalogOf({
-    subjects: ['art', 'ela', 'math'].map(subject),
+    subjects: ['art', 'math', 'music', 'ela'].map(subject),
     placements: [],
     courses: [],
     pathways: [],
   } as unknown as Parameters<typeof catalogOf>[0])
-  expect(subjects.map(({ id }) => id)).toEqual(['ela', 'art', 'math'])
+  expect(subjects.map(({ id }) => id)).toEqual(['ela', 'math', 'art', 'music'])
 })
 
 it('names subjects as they are read inside a sentence, and marks trades', () => {

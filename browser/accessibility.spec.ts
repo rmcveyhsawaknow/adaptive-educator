@@ -151,6 +151,8 @@ for (const [name, [address, act]] of Object.entries(SCREENS))
     await expect(page.locator('h1')).not.toHaveText(/^(Opening…)?$/)
     await act?.(page)
     await expect(page.locator('.loading, [data-scene=loading]')).toHaveCount(0)
+    // The areas to press on a picture have no size until it is there.
+    await page.waitForFunction(() => [...document.images].every(({ complete }) => complete))
 
     for (const theme of ['light', 'dark'])
       for (const contrast of ['normal', 'more']) {
