@@ -20,6 +20,8 @@ export const PLAN = {
   stretchReach: 0.5,
   /** How far below grade a subject outside the baseline may start. */
   newSubjectGrades: 2,
+  /** Core work further below the learner's grade than this waits, as long as they likely have the skill. */
+  nearGrades: 2,
   offer: 3,
   /** An activity may run over the day by up to this share of its length. */
   overrun: 0.5,
@@ -300,6 +302,8 @@ class Draft {
   readonly #visits = new Map<string, number>()
   /** Skills and activities the learner swapped away today. */
   #skipped = new Set<string>()
+  /** Subjects with a placement that has no result yet. A check in the forecast has not shown anything. */
+  readonly #waiting: ReadonlySet<string>
   /** Skills of the day being filled. */
   #today = new Set<string>()
   #now: number
@@ -327,6 +331,7 @@ class Draft {
     this.#grade = state.records.start?.grade
     this.#required = planner.required(state.records)
     this.#shares = sharesFor(planner.secured(state, time, mastery))
+    this.#waiting = new Set(this.#unchecked().map(({ id }) => id))
     this.#names = new Map(catalog.subjects.map(({ id, name }) => [id, name]))
   }
 
@@ -375,12 +380,19 @@ class Draft {
   }
 
   towards(skills: readonly string[], count: number): Step[] {
+    const steps = this.#stepsTo(skills, count, false)
+    // Everything there is may be far below grade. The learner chose this path, so show that instead of nothing.
+    return steps.length ? steps : this.#stepsTo(skills, count, true)
+  }
+
+  #stepsTo(skills: readonly string[], count: number, heldToo: boolean): Step[] {
     const steps: Step[] = []
+    const skip = (id: string) => this.#isDone(id) || (!heldToo && this.#isHeld(id))
     for (const id of skills) {
       if (steps.length === count) break
-      if (!this.#graph.has(id) || this.#isDone(id)) continue
+      if (!this.#graph.has(id) || skip(id)) continue
       for (const skill of [...this.#graph.prerequisites(id, true), this.#graph.get(id)]) {
-        const way = this.#isOpen(skill) && this.#wayTo(skill)
+        const way = !skip(skill.id) && this.#isOpen(skill) && this.#wayTo(skill)
         if (!way) continue
         const { course, activity, key } = this.#activityFor(way.id)!
         steps.push({ ...optionFor(course, activity, way.id), towards: id })
@@ -455,7 +467,8 @@ class Draft {
       )
     }
     if (!isSafety(skill) && !this.#required.some(({ id }) => id === skill)) return false
-    return this.#mastery.state(skill, this.#now) === 'needs-review' || this.#isOpen(this.#graph.get(skill))
+    if (this.#mastery.state(skill, this.#now) === 'needs-review') return true
+    return !this.#isHeld(skill) && this.#isOpen(this.#graph.get(skill))
   }
 
   #fill(
@@ -569,7 +582,7 @@ class Draft {
       .dueForReview(this.#now)
       .find((skill) => required.has(skill.id) && !this.#visits.has(skill.id) && this.#available(skill))
     if (due) return { skill: due, reason: 'A quick review keeps this fresh.' }
-    // Lowest grade first. Within a grade, turns between subjects, then the skill closest to done.
+    // Lowest grade first, but what the learner likely has comes last. Within a grade, turns between subjects, then the skill closest to done.
     const subjects = new Map<string, number>()
     for (const id of this.#today) {
       const subject = subjectOf(id)
@@ -583,9 +596,15 @@ class Draft {
         near.set(skill.id, (value = this.#mastery.confidence(skill.id, MASTERY.proficient, this.#now)))
       return value
     }
+    const likely = ({ id }: SkillNode) => Number(this.#isAssumed(id))
     const skill = this.#required
-      .filter((candidate) => this.#isOpen(candidate) && this.#wayTo(candidate))
-      .sort((a, b) => a.grade - b.grade || turns(a) - turns(b) || nearness(b) - nearness(a))[0]
+      .filter(
+        (candidate) => !this.#isHeld(candidate.id) && this.#isOpen(candidate) && this.#wayTo(candidate),
+      )
+      .sort(
+        (a, b) =>
+          likely(a) - likely(b) || a.grade - b.grade || turns(a) - turns(b) || nearness(b) - nearness(a),
+      )[0]
     if (!skill) return undefined
     const way = this.#wayTo(skill)!
     return {
@@ -606,7 +625,9 @@ class Draft {
   #isOpen(skill: SkillNode): boolean {
     return (
       !this.#isDone(skill.id) &&
-      skill.prerequisites.every((id) => this.#isDone(id) || !this.#planner.teaches(id))
+      skill.prerequisites.every(
+        (id) => this.#isDone(id) || this.#isAssumed(id) || !this.#planner.teaches(id),
+      )
     )
   }
 
@@ -614,6 +635,26 @@ class Draft {
   #isDone(id: string): boolean {
     const planned = (this.#visits.get(id) ?? 0) >= PLAN.visits && !this.#today.has(id)
     return planned || this.#planner.hasSkill(id, this.#mastery, this.#now)
+  }
+
+  /**
+   * Far below grade, and likely known. It does not block what builds on it, and core work gets to it last.
+   * While the check of its subject waits, that holds until the learner's answers lower the estimate to where
+   * they more likely do not have it. Safety is never assumed.
+   */
+  #isAssumed(id: string): boolean {
+    const { baseline, grade } = this.#graph.get(id)
+    if (!baseline || isSafety(id) || this.#grade === undefined) return false
+    if (grade >= this.#grade - PLAN.nearGrades) return false
+    const confidence = this.#mastery.confidence(id, MASTERY.proficient, this.#time)
+    if (!this.#waiting.has(subjectOf(id))) return confidence >= MASTERY.claimConfidence
+    const { ability, startAbility } = this.#mastery.get(id)
+    return ability >= startAbility || confidence >= 0.5
+  }
+
+  /** Assumed, and the check that would show it still waits. Core work stays away from it. */
+  #isHeld(id: string): boolean {
+    return this.#waiting.has(subjectOf(id)) && this.#isAssumed(id)
   }
 
   /** How far the skill is above the learner, in logits. */
@@ -643,6 +684,7 @@ class Draft {
         if (this.#used.has(key) || this.#skipped.has(key)) return false
         if (safely && !this.#isSafe(offered)) return false
         if (skill === id || this.#isDone(skill)) return true
+        if (this.#isHeld(skill)) return false
         return this.#isOpen(this.#graph.get(skill)) && this.#above(skill) < PLAN.stretchReach
       })
       .sort((a, b) => finished(a) - finished(b) || side(a) - side(b))
