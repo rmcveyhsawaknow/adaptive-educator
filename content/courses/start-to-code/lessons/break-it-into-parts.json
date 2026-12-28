@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "break-it-into-parts",
+  "title": "Break it into parts",
+  "summary": "Split a program into functions that each do one job.",
+  "skills": ["computing.programming.functions"],
+  "modalities": ["read", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-return",
+        "type": "choice",
+        "skills": ["computing.programming.functions"],
+        "prompt": "`def double(n):` has the line `return n * 2`. What does `print(double(10) + 1)` show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "22",
+            "feedback": "The 1 is added after the function is done."
+          },
+          {
+            "id": "b",
+            "text": "nothing",
+            "feedback": "`print` shows the result."
+          },
+          {
+            "id": "c",
+            "text": "21"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does double(10) give back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "double(10) gives back 20, and 20 + 1 is 21.",
+        "difficulty": 1.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Too big for one head",
+      "body": "No one can write a video game in one go. But “show a number at the top of the screen” is not so hard. What if you had 200 small jobs like this one?"
+    },
+    {
+      "id": "split",
+      "type": "text",
+      "title": "One part, one job",
+      "body": "To **decompose** a problem means to split it into parts that you can solve one by one. A good part has *one* job, and a name that says what it is. If you need the word *and* to say what it does, it may be two parts."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A quiz program should ask 10 questions, count the right answers and show a medal. Split it.",
+      "work": [
+        "`ask(question, answer)`: asks one question, and gives back `True` if the answer is right.",
+        "`medal(score)`: gives back “gold”, “silver” or “none”.",
+        "The main part: set score to 0. For each question: if `ask(…)` is true, add 1. At the end: show `medal(score)`."
+      ],
+      "answer": "Two functions and a short main part. You can read the main part almost like English, and test `medal` without playing the quiz."
+    },
+    {
+      "id": "roles",
+      "type": "image",
+      "title": "Four building blocks",
+      "image": {
+        "src": "media/roles.svg",
+        "alt": "Code (in = indented). 1: def cold(t): 2 in: return t < 0. 4: days = 0. 5: for t in [3, -2, -5]: 6 in: if cold(t): 7 in in: days = days + 1. 8: print(days)."
+      },
+      "body": "Here you see all four building blocks at work. The *function* `cold` checks one temperature. The *variable* `days` counts. The *iteration* in line 5 goes to each temperature. The *selection* in line 6 picks the cold ones. This program shows 2.",
+      "sources": ["py-flow"]
+    },
+    {
+      "id": "team",
+      "type": "text",
+      "title": "Many hands",
+      "body": "Parts also help people to work together. One writes `ask`, and another writes `medal`. They only have to agree on two things: what goes in, and what comes out. They do not have to know *how* the other part works inside."
+    },
+    {
+      "id": "reuse",
+      "type": "text",
+      "title": "Parts from others",
+      "body": "You use functions from other people all the time. `print`, `input` and `int` are functions that come with Python. Someone wrote and tested them, so you do not have to.",
+      "sources": ["py-flow"]
+    },
+    {
+      "id": "try-split",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "split-bus",
+        "type": "match",
+        "skills": ["computing.programming.functions"],
+        "prompt": "A bus app has three functions. Match each one with what it gives back.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "`next_bus(stop)`",
+            "right": "the time of the next bus at a stop"
+          },
+          {
+            "id": "p2",
+            "left": "`minutes_until(time)`",
+            "right": "how many minutes are left until a time"
+          },
+          {
+            "id": "p3",
+            "left": "`fits(bags, people)`",
+            "right": "`True` or `False`"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What goes into each function? What could come out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A good name tells you what you get.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "one-job",
+          "type": "choice",
+          "skills": ["computing.programming.functions"],
+          "prompt": "Which function has *one* clear job?",
+          "options": [
+            {
+              "id": "a",
+              "text": "`count_words(text)`"
+            },
+            {
+              "id": "b",
+              "text": "`load_and_print_and_save()`",
+              "feedback": "How many times do you need the word *and*?"
+            },
+            {
+              "id": "c",
+              "text": "`do_stuff()`",
+              "feedback": "What does it do? No one can tell."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one can you explain without the word *and*?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Its name says it all: a text goes in, and a number comes out.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "team-agree",
+          "type": "choice",
+          "skills": ["computing.programming.functions"],
+          "prompt": "Ana writes `medal(score)`. Ben calls it. Ana finds a faster way to do it inside. What does Ben have to change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "He copies her new lines into his part.",
+              "feedback": "Then the same lines would be there twice."
+            },
+            {
+              "id": "b",
+              "text": "He finds a new name for the function.",
+              "feedback": "The name stays the same."
+            },
+            {
+              "id": "c",
+              "text": "nothing at all"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does Ben have to know about `medal`?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Ben only needs to know what goes in and what comes out.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "try-refactor",
+      "type": "check",
+      "title": "The same lines again",
+      "item": {
+        "id": "repeat-lines",
+        "type": "choice",
+        "skills": ["computing.programming.functions"],
+        "prompt": "A program has the same 5 lines in three places. Only the *color* is different. What is the best change?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Leave it. It works, so it is fine.",
+            "feedback": "What if there is a mistake in the 5 lines?"
+          },
+          {
+            "id": "b",
+            "text": "Write one function that takes the color."
+          },
+          {
+            "id": "c",
+            "text": "Write three functions, one for each color.",
+            "feedback": "Then the same lines are still there three times."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is the same? What is different?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The lines are written once, and what changes becomes a parameter.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "test-part",
+          "type": "choice",
+          "skills": ["computing.programming.functions"],
+          "prompt": "Why is a small function easier to *test* than a whole program?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You look at one input and one result."
+            },
+            {
+              "id": "b",
+              "text": "Small functions can’t have mistakes.",
+              "feedback": "They can. But where do you have to look?"
+            },
+            {
+              "id": "c",
+              "text": "You do not have to say what you expect.",
+              "feedback": "You need this for every test."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where could a mistake hide in 5 lines? And in 500?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There is less to look at, and nothing else is in the way.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "main-order",
+          "type": "order",
+          "skills": ["computing.programming.functions"],
+          "prompt": "Here are the calls of a main part. Each one needs what the line before gives back. Put them in order.",
+          "entries": [
+            {
+              "id": "a",
+              "text": "`text = read_file(\"log.txt\")`"
+            },
+            {
+              "id": "b",
+              "text": "`words = split(text)`"
+            },
+            {
+              "id": "c",
+              "text": "`n = count(words)`"
+            },
+            {
+              "id": "d",
+              "text": "`print(n)`"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which line needs nothing from the others?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each value is made in one line and used in the next.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Beyond code",
+      "body": "Take a big task of your own, such as a birthday party. Split it into parts. What goes into each part, and what comes out?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Hunt the bug”, something goes wrong, and you find out why."
+    }
+  ]
+}

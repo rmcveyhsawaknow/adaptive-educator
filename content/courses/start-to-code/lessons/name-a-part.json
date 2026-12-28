@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "name-a-part",
+  "title": "Name a part",
+  "summary": "Write a part of a program once and use it many times.",
+  "skills": ["computing.programming.functions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-role",
+        "type": "choice",
+        "skills": ["computing.programming.control-flow"],
+        "prompt": "`total = 0` stands before a loop. Why not inside it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A loop can’t change a variable.",
+            "feedback": "It can. What would happen in each round?"
+          },
+          {
+            "id": "b",
+            "text": "It would go back to 0 in each round."
+          },
+          {
+            "id": "c",
+            "text": "It would make the loop endless.",
+            "feedback": "The number of rounds would stay the same."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What would happen to the total in each round?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Then the total would forget all that came before.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Forty times the same",
+      "body": "A game shows the same three lines each time that someone scores. The game has 40 places where someone can score. Now you want to change one word. How many times do you have to change it?"
+    },
+    {
+      "id": "def",
+      "type": "image",
+      "title": "Once is enough",
+      "image": {
+        "src": "media/greet.svg",
+        "alt": "Code (in = indented). 1: def cheer(name): 2 in: print(\"Go,\", name). 3 in: print(\"Well done!\"). 5: cheer(\"Ada\"). 6: cheer(\"Omar\")."
+      },
+      "body": "Write the lines *once* and give them a name. In Python, this starts with `def`. It is called a **function**. (Other languages say *procedure*.) Lines 1 to 3 only say what `cheer` means. Nothing is shown yet. Lines 5 and 6 **call** it, which means use it. Then the lines are done.",
+      "sources": ["py-flow"]
+    },
+    {
+      "id": "param",
+      "type": "text",
+      "title": "The same job for anyone",
+      "body": "What is in the parentheses? It is called a **parameter**. It is a variable that gets its value from the call. In line 5, `name` is `\"Ada\"`. In line 6, it is `\"Omar\"`. So one function can do its job for anyone.",
+      "sources": ["py-flow"]
+    },
+    {
+      "id": "return",
+      "type": "image",
+      "title": "Give something back",
+      "image": {
+        "src": "media/area.svg",
+        "alt": "Code (in = indented). 1: def area(width, length): 2 in: return width * length. 4: room = area(4, 5). 5: hall = area(2, 6). 6: print(room + hall)."
+      },
+      "body": "Some functions do not show anything. They work something out and give it *back*. The word for this is `return`. In line 4, `area(4, 5)` becomes 20, and `room` keeps it. In line 5, `hall` becomes 12. So line 6 shows 32.",
+      "sources": ["py-flow"]
+    },
+    {
+      "id": "why-parts",
+      "type": "text",
+      "title": "Four reasons",
+      "body": "What do you gain?\n\n- *Clear:* `area(4, 5)` tells the reader what it is for.\n- *Short:* the same lines are not there twice.\n- *Easy to change:* you fix a mistake in one place, and it is fixed everywhere.\n- *Easy to test:* you can test each part by itself."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A cinema in Mumbai, India, sells tickets for 200 rupees and popcorn for 150 rupees. Write a function for the price, and use it for a family with 4 tickets and 2 popcorns.",
+      "work": [
+        "What goes in? The number of tickets and of popcorns: `def price(tickets, popcorn):`",
+        "What comes out? `return tickets * 200 + popcorn * 150`",
+        "The call: `price(4, 2)`. This is 800 + 300."
+      ],
+      "answer": "`price(4, 2)` gives 1100 rupees. For the next family, only the numbers in the parentheses change."
+    },
+    {
+      "id": "try-call",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "call-cheer",
+        "type": "numeric",
+        "skills": ["computing.programming.functions"],
+        "prompt": "Look at the code. Someone adds a third call: `cheer(\"Mai\")`. How many lines does the program show now?",
+        "image": {
+          "src": "media/greet.svg",
+          "alt": "Code (in = indented). 1: def cheer(name): 2 in: print(\"Go,\", name). 3 in: print(\"Well done!\"). 5: cheer(\"Ada\"). 6: cheer(\"Omar\")."
+        },
+        "answer": 6,
+        "hints": [
+          {
+            "text": "How many lines does one call show?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each call shows 2 lines, and there are 3 calls.",
+        "difficulty": 1.35,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "Each call shows more than one line."
+          },
+          {
+            "answer": 4,
+            "feedback": "That was before the third call."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "no-call",
+          "type": "choice",
+          "skills": ["computing.programming.functions"],
+          "prompt": "A program has only a `def` with three `print` lines in it, and no call. What does it show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing"
+            },
+            {
+              "id": "b",
+              "text": "three lines",
+              "feedback": "When are the lines in a function done?"
+            },
+            {
+              "id": "c",
+              "text": "the name of the function",
+              "feedback": "`def` shows nothing."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Does anyone use the function?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "`def` only says what the name means. The lines wait for a call.",
+          "difficulty": 0.9,
+          "sources": ["py-flow"]
+        },
+        {
+          "id": "nested-call",
+          "type": "numeric",
+          "skills": ["computing.programming.functions"],
+          "prompt": "`def triple(n):` has the line `return n * 3`. What is `triple(triple(2) + 1)`?",
+          "answer": 21,
+          "hints": [
+            {
+              "text": "Work out the inner call first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "triple(2) is 6. Then 6 + 1 = 7, and triple(7) is 21.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 19,
+              "feedback": "The 1 is added before the second call."
+            },
+            {
+              "answer": 18,
+              "feedback": "You left out the 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-param",
+      "type": "check",
+      "title": "What goes in?",
+      "item": {
+        "id": "which-param",
+        "type": "choice",
+        "skills": ["computing.programming.functions"],
+        "prompt": "A function should show a star line, such as `***` or `*******`. What should be its parameter?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the star",
+            "feedback": "It is always a star. What changes from one line to the next?"
+          },
+          {
+            "id": "b",
+            "text": "the name of the function",
+            "feedback": "A name is not a parameter."
+          },
+          {
+            "id": "c",
+            "text": "the number of stars"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is different in the two lines?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A parameter is for what changes from call to call.",
+        "difficulty": 1.3
+      },
+      "others": [
+        {
+          "id": "func-words",
+          "type": "match",
+          "skills": ["computing.programming.functions"],
+          "prompt": "Look at `def area(width, length):` and `area(4, 5)`. Match the words.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "`width`",
+              "right": "parameter"
+            },
+            {
+              "id": "p2",
+              "left": "`area(4, 5)`",
+              "right": "call"
+            },
+            {
+              "id": "p3",
+              "left": "`return width * length`",
+              "right": "gives a value back"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which one uses the function? Which one waits for a value?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The parameter gets its value from the call: here, width is 4.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "print-return",
+          "type": "choice",
+          "skills": ["computing.programming.functions"],
+          "prompt": "Ben’s function ends with `print(width * length)`, and not with `return`. Then he writes `cost = area(4, 5) * 10`. Why does this fail?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It shows 20, but gives nothing back."
+            },
+            {
+              "id": "b",
+              "text": "It gives back 20 as a text.",
+              "feedback": "`print` does not give anything back."
+            },
+            {
+              "id": "c",
+              "text": "It can be called only once.",
+              "feedback": "You can call a function as often as you like."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the program get back from the function?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "`print` is for people. `return` is for the rest of the program.",
+          "difficulty": 1.85,
+          "sources": ["py-flow"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Functions around you",
+      "body": "In a recipe book, “make a pizza dough (see page 12)” is a call. Where else do people write something down once and then only point to it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Break it into parts”, a big problem becomes small."
+    }
+  ]
+}

@@ -1,0 +1,753 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "start-to-code-check",
+  "minutes": 30,
+  "title": "Show what you can do",
+  "summary": "Twenty-four questions about plans, variables, loops, functions, tests and bugs.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-types",
+      "type": "match",
+      "skills": ["computing.programming.variables"],
+      "prompt": "Match each fact about a pet with the best data type.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "its name",
+          "right": "text"
+        },
+        {
+          "id": "p2",
+          "left": "its age in years",
+          "right": "number"
+        },
+        {
+          "id": "p3",
+          "left": "if it has had its shots",
+          "right": "true or false"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Can you count it? Is it a yes or a no?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A name is text, an age can be counted, and the last one is a yes or a no.",
+      "difficulty": 0.05
+    },
+    {
+      "id": "check-trace",
+      "type": "numeric",
+      "skills": ["computing.programming.variables"],
+      "prompt": "Follow the program. What does it show?",
+      "image": {
+        "src": "media/t-values.svg",
+        "alt": "Code (in = indented). 1: a = 6. 2: b = a + 2. 3: a = a * 3. 4: print(a + b)."
+      },
+      "answer": 26,
+      "hints": [
+        {
+          "text": "Write down a and b after each line.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "a is 6. b is 8. Then a becomes 18. 18 + 8 = 26.",
+      "difficulty": 0.5,
+      "mistakes": [
+        {
+          "answer": 38,
+          "feedback": "b was worked out before a changed."
+        },
+        {
+          "answer": 14,
+          "feedback": "Line 3 changes a."
+        }
+      ]
+    },
+    {
+      "id": "check-text-num",
+      "type": "choice",
+      "skills": ["computing.programming.variables"],
+      "prompt": "A program asks for two numbers with `input`, adds them, and shows `1015` for 10 and 15. What is the reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The two values are strings."
+        },
+        {
+          "id": "b",
+          "text": "The computer can’t add numbers over 9.",
+          "feedback": "It can add very large numbers."
+        },
+        {
+          "id": "c",
+          "text": "The variables have the wrong names.",
+          "feedback": "A name does not change the result."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the plus sign do with strings?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "`input` gives a string. The plus sign puts two strings together. With `int`, they become numbers.",
+      "difficulty": 1,
+      "sources": ["py-flow", "py-intro"]
+    },
+    {
+      "id": "check-update",
+      "type": "choice",
+      "skills": ["computing.programming.variables"],
+      "prompt": "Which line takes 10 percent off a price?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`price == price * 0.9`",
+          "feedback": "This is a question, not an order."
+        },
+        {
+          "id": "b",
+          "text": "`price * 0.9`",
+          "feedback": "The result is not kept anywhere."
+        },
+        {
+          "id": "c",
+          "text": "`price = price * 0.9`"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which line puts a new value into the name?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The right side is worked out with the old price, and then put into `price`.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-shape",
+      "type": "choice",
+      "skills": ["computing.algorithms.flowcharts"],
+      "prompt": "Someone answers a question in a flowchart with *no*. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go back to the start.",
+          "feedback": "Only if the arrow leads there."
+        },
+        {
+          "id": "b",
+          "text": "Follow the “no”."
+        },
+        {
+          "id": "c",
+          "text": "Stop.",
+          "feedback": "Only if the arrow leads there."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is written next to the arrows?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each answer has its own arrow.",
+      "difficulty": 0.0
+    },
+    {
+      "id": "check-proc",
+      "type": "numeric",
+      "skills": ["computing.algorithms.flowcharts"],
+      "prompt": "A main plan says: *Do “ask a question” 3 times. Then show points.* The procedure “ask a question” says: *Show a question. If the answer is right, add 1 to points.* Points starts at 0. Someone gets 2 of the 3 right. What does the plan show?",
+      "answer": 2,
+      "hints": [
+        {
+          "text": "Go through the procedure once for each question.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The procedure is done 3 times. In two of the rounds, it adds 1.",
+      "difficulty": 0.5,
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "The procedure is done in each of the 3 rounds."
+        },
+        {
+          "answer": 3,
+          "feedback": "One answer was not right. Is 1 added then?"
+        }
+      ]
+    },
+    {
+      "id": "check-pseudo",
+      "type": "order",
+      "skills": ["computing.algorithms.flowcharts"],
+      "prompt": "A program asks for 5 scores and shows how many are over 80. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Set `count` to 0."
+        },
+        {
+          "id": "b",
+          "text": "Repeat 5 times: ask for a score."
+        },
+        {
+          "id": "c",
+          "text": "If this score is over 80, add 1 to `count`."
+        },
+        {
+          "id": "d",
+          "text": "After the loop, show `count`."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What must be there before the first round?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The counter starts before the loop, and is shown after it.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-design",
+      "type": "choice",
+      "skills": ["computing.algorithms.flowcharts", "computing.programming.variables"],
+      "prompt": "You plan a quiz game. It greets the player by name, counts the points, and stops when the player gives up. Which variables does it need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`name`: text, `points`: number, `gave_up`: true or false"
+        },
+        {
+          "id": "b",
+          "text": "`name`: text, `points`: text, `gave_up`: number",
+          "feedback": "Can you add 1 to a text?"
+        },
+        {
+          "id": "c",
+          "text": "`name`: text, `points`: number, and nothing else",
+          "feedback": "How does it know when to stop?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What must it remember? Can you count it? Is it a yes or a no?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One text, one number, and one yes-or-no value.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-edge",
+      "type": "choice",
+      "skills": ["computing.algorithms.check-algorithm"],
+      "prompt": "Text messages are free up to and including 50 a month. After that, each one costs 5 cents. Which two inputs test the edge?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10 and 100",
+          "feedback": "Both are far from the edge."
+        },
+        {
+          "id": "b",
+          "text": "0 and 1",
+          "feedback": "Both are far from the edge."
+        },
+        {
+          "id": "c",
+          "text": "50 and 51"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where does the rule change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "50 should cost nothing, and 51 should cost 5 cents.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-run",
+      "type": "numeric",
+      "skills": ["computing.algorithms.check-algorithm"],
+      "prompt": "A plan says: *Start with 100. Take away 15 for each mistake. If the result is under 40, show 40.* What does it show for 5 mistakes?",
+      "answer": 40,
+      "hints": [
+        {
+          "text": "Work out the result first. Then check the last rule.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "100 − 5 × 15 = 25. This is under 40, so it shows 40.",
+      "difficulty": 0.5,
+      "mistakes": [
+        {
+          "answer": 25,
+          "feedback": "Check the last rule. Is 25 under 40?"
+        },
+        {
+          "answer": 85,
+          "feedback": "It is 15 for *each* mistake."
+        }
+      ]
+    },
+    {
+      "id": "check-leap",
+      "type": "choice",
+      "skills": ["computing.algorithms.check-algorithm"],
+      "prompt": "A plan for leap years says: *If the year can be divided by 4, it has 366 days.* Tests with 2023, 2024 and 2028 pass. But 1900 had only 365 days. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The plan is right, because three tests passed.",
+          "feedback": "What does the plan say for 1900?"
+        },
+        {
+          "id": "b",
+          "text": "The test with 1900 is not allowed, because it is too old.",
+          "feedback": "A calendar has to work for old years, too."
+        },
+        {
+          "id": "c",
+          "text": "The plan has a mistake that the three tests did not find."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the plan say for 1900? What is right?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The plan says 366 for 1900. But years that end in 00 are leap years only if they can be divided by 400. One bad result is enough to show a mistake.",
+      "difficulty": 1.45,
+      "sources": ["usno-leap"]
+    },
+    {
+      "id": "check-expect",
+      "type": "choice",
+      "skills": ["computing.algorithms.check-algorithm"],
+      "prompt": "You will test a program that sorts names. Which note is a complete test?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Input: Mia, Ben.”",
+          "feedback": "What should come out?"
+        },
+        {
+          "id": "b",
+          "text": "“It should show the names in the right order.”",
+          "feedback": "Which names go in?"
+        },
+        {
+          "id": "c",
+          "text": "“Input: Mia, Ben. Should show: Ben, Mia.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What two things must you write down before you run a test?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A test needs an input and what should come out.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-loop",
+      "type": "numeric",
+      "skills": ["computing.programming.control-flow"],
+      "prompt": "Follow the program. What does it show?",
+      "image": {
+        "src": "media/t-loop.svg",
+        "alt": "Code (in = indented). 1: s = 0. 2: for n in [2, 5, 8]: 3 in: if n > 4: 4 in in: s = s + n. 5: print(s)."
+      },
+      "answer": 13,
+      "hints": [
+        {
+          "text": "Which numbers pass the question in line 3?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 is not over 4. 5 and 8 are, and 5 + 8 = 13.",
+      "difficulty": 0.95,
+      "mistakes": [
+        {
+          "answer": 15,
+          "feedback": "Is 2 greater than 4?"
+        },
+        {
+          "answer": 2,
+          "feedback": "You counted. What is added in line 4?"
+        }
+      ]
+    },
+    {
+      "id": "check-while",
+      "type": "choice",
+      "skills": ["computing.programming.control-flow"],
+      "prompt": "Which task needs `while`, and not `for`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Show the numbers from 1 to 10.",
+          "feedback": "You know the number of rounds."
+        },
+        {
+          "id": "b",
+          "text": "Say hello to each of 25 players.",
+          "feedback": "You know the number of rounds."
+        },
+        {
+          "id": "c",
+          "text": "Ask for a number until it is even."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "In which task is the number of rounds unknown?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can’t know how many tries it takes.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-parts",
+      "type": "match",
+      "skills": ["computing.programming.control-flow", "computing.programming.functions"],
+      "prompt": "Look at the program. Match each line with its job.",
+      "image": {
+        "src": "media/t-roles.svg",
+        "alt": "Code (in = indented). 1: def is_big(n): 2 in: return n > 5. 4: many = 0. 5: for n in [4, 9, 7]: 6 in: if is_big(n): 7 in in: many = many + 1. 8: print(many)."
+      },
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "line 1",
+          "right": "starts a function that checks one number"
+        },
+        {
+          "id": "p2",
+          "left": "line 4",
+          "right": "gives a counter its first value"
+        },
+        {
+          "id": "p3",
+          "left": "line 5",
+          "right": "goes to each number in turn"
+        },
+        {
+          "id": "p4",
+          "left": "line 6",
+          "right": "picks only some of the numbers"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which line repeats? Which line chooses? Which line names a part?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A function, a variable, iteration and selection work together. The program shows how many numbers are big: 2.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-elif",
+      "type": "choice",
+      "skills": ["computing.programming.control-flow"],
+      "prompt": "`if t < 10:` shows “cold”. Then comes `if t < 20:`, which shows “mild”. Both start with `if`, and not with `elif`. What does it show for 5?",
+      "options": [
+        {
+          "id": "a",
+          "text": "only “cold”",
+          "feedback": "The second question is asked, too."
+        },
+        {
+          "id": "b",
+          "text": "“cold” and “mild”"
+        },
+        {
+          "id": "c",
+          "text": "only “mild”",
+          "feedback": "Is 5 less than 10?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is the second question asked, too?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two separate `if` lines are two separate questions, and 5 fits both. With `elif`, only “cold” would show.",
+      "difficulty": 1.45,
+      "sources": ["py-flow"]
+    },
+    {
+      "id": "check-func",
+      "type": "numeric",
+      "skills": ["computing.programming.functions"],
+      "prompt": "Follow the program. What does it show?",
+      "image": {
+        "src": "media/t-func.svg",
+        "alt": "Code (in = indented). 1: def pay(hours, rate): 2 in: return hours * rate. 4: print(pay(3, 12) + pay(2, 10))."
+      },
+      "answer": 56,
+      "hints": [
+        {
+          "text": "Work out each call by itself.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "pay(3, 12) gives back 36, and pay(2, 10) gives back 20. 36 + 20 = 56.",
+      "difficulty": 1.35,
+      "mistakes": [
+        {
+          "answer": 36,
+          "feedback": "There is a second call."
+        },
+        {
+          "answer": 110,
+          "feedback": "Each call has its own two numbers."
+        }
+      ]
+    },
+    {
+      "id": "check-why-func",
+      "type": "choice",
+      "skills": ["computing.programming.functions"],
+      "prompt": "A mistake is in a function that a program calls in 30 places. How many places do you have to fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "30",
+          "feedback": "The lines are written only once."
+        },
+        {
+          "id": "c",
+          "text": "31",
+          "feedback": "The calls are fine. Where are the lines?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where are the lines of the function written?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The lines are in one place, and all calls use them.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-params",
+      "type": "choice",
+      "skills": ["computing.programming.functions"],
+      "prompt": "A function should give back the cost of a taxi: a start price of 4 dollars and 2 dollars for each mile. The prices never change. What does it need as a parameter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the miles"
+        },
+        {
+          "id": "b",
+          "text": "the start price and the miles",
+          "feedback": "The start price never changes."
+        },
+        {
+          "id": "c",
+          "text": "nothing",
+          "feedback": "Is each ride the same?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is different from ride to ride?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the miles are different from ride to ride. Inside, it can say `return 4 + 2 * miles`.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-decompose",
+      "type": "choice",
+      "skills": ["computing.programming.functions"],
+      "prompt": "A program reads a file of temperatures, finds the warmest day, and draws a chart. Which split is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "two functions: *read and find*, and *draw*",
+          "feedback": "The first one still has two jobs."
+        },
+        {
+          "id": "b",
+          "text": "three functions: *read*, *find* and *draw*"
+        },
+        {
+          "id": "c",
+          "text": "three functions: *part 1*, *part 2* and *part 3*",
+          "feedback": "Can a reader tell what they do?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many jobs are there? What makes a good name?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each part has one job, a name that says what it is, and can be tested by itself.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "check-kind",
+      "type": "choice",
+      "skills": ["computing.programming.debug"],
+      "prompt": "A program for a race runs without an error message. But the slowest runner gets the gold medal. How do you find such a bug?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait until the computer names the line.",
+          "feedback": "It does not complain, so it will not name a line."
+        },
+        {
+          "id": "b",
+          "text": "Test it with a race you know."
+        },
+        {
+          "id": "c",
+          "text": "Start the program again.",
+          "feedback": "It will do the same thing."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you have to know to see that a result is wrong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The result is wrong, but no rule of the language is broken. Only a test with a known result shows it.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-fault",
+      "type": "choice",
+      "skills": ["computing.programming.debug"],
+      "prompt": "`for i in range(5): print(i)` should show the numbers from 1 to 5. It shows 0 to 4. Which fix is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`range(6)`",
+          "feedback": "This shows 0 to 5."
+        },
+        {
+          "id": "b",
+          "text": "`print(5)`",
+          "feedback": "This shows five times the same."
+        },
+        {
+          "id": "c",
+          "text": "`print(i + 1)`"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What must be added to each number?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "i goes from 0 to 4, so i + 1 goes from 1 to 5.",
+      "difficulty": 1.35,
+      "sources": ["py-flow"]
+    },
+    {
+      "id": "check-log",
+      "type": "choice",
+      "skills": ["computing.programming.debug"],
+      "prompt": "Which note in a log helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Fixed it. Works now.”",
+          "feedback": "What was wrong?"
+        },
+        {
+          "id": "b",
+          "text": "“Line 4 was in the loop. Moved it below.”"
+        },
+        {
+          "id": "c",
+          "text": "“Changed some lines in the loop.”",
+          "feedback": "Which lines, and why?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one would help someone who has never seen the code?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says where the bug was, what was wrong, and what changed.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-after-fix",
+      "type": "choice",
+      "skills": ["computing.programming.debug"],
+      "prompt": "You changed one line. The test with 10 failed before, and now it passes. The test with 9 passed before, and now it fails. What do you know?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The test with 9 is wrong and can go.",
+          "feedback": "It passed before. What has changed since then?"
+        },
+        {
+          "id": "b",
+          "text": "The program is right now.",
+          "feedback": "One test fails."
+        },
+        {
+          "id": "c",
+          "text": "Your fix broke something else."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What has changed since the test with 9 passed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A fix in one place can break something in another place. That is why you run all tests again.",
+      "difficulty": 1.85
+    }
+  ]
+}
