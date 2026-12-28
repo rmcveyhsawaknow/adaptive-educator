@@ -82,6 +82,10 @@ const PROGRAMS: Record<string, string> = {
   'run-spiral': 'set-number:1 repeat:4 repeat-number forward end right end add-number:1',
   'repair-spiral': 'set-number:1 repeat:4 repeat-number forward end right add-number:1 end',
   'get-gems': 'set-number:1 repeat:4 repeat-number forward if-gem pick-up end end right add-number:1 end',
+  // The tool library of Build an app: along the wall, the short way, and the task of the test.
+  'run-wall-way': 'repeat-until-goal forward if-wall left end end',
+  'run-short-way': 'repeat:2 forward end left repeat:4 forward end',
+  'task-robot': 'repeat-until-goal forward if-gem pick-up end end',
 }
 
 /** Clears a program board and lays a program such as "repeat:4 forward end". */

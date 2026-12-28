@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-list-or-a-table",
+  "title": "A list, or a table?",
+  "summary": "Three ways to keep many values together, and how to choose one.",
+  "skills": ["computing.programming.data-structures"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One of nine hundred",
+      "body": "Someone calls the lost-and-found office of a train station: “My tag says M2. Is my backpack there?” The app holds 900 things. How can it find the right one without a look at all of them?"
+    },
+    {
+      "id": "what",
+      "type": "text",
+      "title": "More than one value",
+      "body": "A single variable holds one value. For 900 values, you need a **data structure**. It keeps many values together, so that a program can store them, find them and change them. You will meet three. Each one is good at something else."
+    },
+    {
+      "id": "list",
+      "type": "image",
+      "title": "In order",
+      "image": {
+        "src": "media/queue.svg",
+        "alt": "Code. 1: queue = [\"Ada\", \"Ben\", \"Chi\"]. 2: queue.append(\"Dev\"). 3: print(queue[0]). 4: print(queue[3])."
+      },
+      "body": "A **list** keeps values in order. Each one has a position, and Python counts from 0. So `queue[0]` is Ada. `append` adds a value at the end, and Dev gets position 3. The program shows *Ada* and then *Dev*.\n\nUse a list when the order counts, or when you go through everything.",
+      "sources": ["py-data"]
+    },
+    {
+      "id": "dict",
+      "type": "image",
+      "title": "Look it up by its key",
+      "image": {
+        "src": "media/found.svg",
+        "alt": "Code. 1: found = {}. 2: found[\"K7\"] = \"umbrella\". 3: found[\"M2\"] = \"backpack\". 4: print(found[\"M2\"])."
+      },
+      "body": "A **dictionary** stores a value under a **key**. Here, the keys are the tags. `found[\"M2\"]` goes straight to the backpack. Nobody has to know its position.\n\nEach key is there only once. If you store something new under M2, it takes the place of the old value.",
+      "sources": ["py-data"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Many facts about many things",
+      "image": {
+        "src": "media/things.svg",
+        "alt": "Table with tag, what, day, gone. K7: umbrella, day 3, no. M2: backpack, day 3, yes. P9: phone, day 5, no."
+      },
+      "body": "Often one thing has many facts. A **record** keeps the facts about one thing together, and each fact has a name. Many records together make a table. In Python, this can be a list of dictionaries: each row is one record, and `row[\"day\"]` is one fact.",
+      "sources": ["py-data"]
+    },
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "The question that decides",
+      "body": "So how do you choose? Ask how the program will *look for* the data.\n\n- By place in a line, or all of them in turn: a list\n- By a name or a number that is different for each one: a dictionary\n- By many different facts: a table of records"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A clinic in Peru needs an app for two jobs. It calls the next patient in the waiting line. It also finds the phone number of a patient from the patient’s ID. Which structures fit? (This example is made up.)",
+      "work": [
+        "The waiting line: the order counts. New people join at the end. This is a *list*.",
+        "The phone numbers: you have an ID and want one value. IDs are all different. This is a *dictionary* with the ID as its key.",
+        "Would the patient’s name work as a key? Two people can have the same name, and the second would replace the first. So no."
+      ],
+      "answer": "A list for the line, and a dictionary from ID to phone number. One app can use both."
+    },
+    {
+      "id": "try-match",
+      "type": "check",
+      "title": "Which one fits?",
+      "item": {
+        "id": "three-needs",
+        "type": "match",
+        "skills": ["computing.programming.data-structures"],
+        "prompt": "Match each job with the structure that fits best.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "play the songs of an album one after the other",
+            "right": "list"
+          },
+          {
+            "id": "p2",
+            "left": "go from a country code such as BR straight to a country",
+            "right": "dictionary"
+          },
+          {
+            "id": "p3",
+            "left": "keep name, price and weight of 200 products",
+            "right": "table of records"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How does the program look for the data in each job?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first job needs an order, the second one a key, and the third one several facts about each thing.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "first-place",
+          "type": "choice",
+          "skills": ["computing.programming.data-structures"],
+          "prompt": "A list is `days = [\"Mon\", \"Tue\", \"Wed\"]`. What is `days[1]`?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mon",
+              "feedback": "Which position does the first value have?"
+            },
+            {
+              "id": "b",
+              "text": "Tue"
+            },
+            {
+              "id": "c",
+              "text": "Wed",
+              "feedback": "This is position 2."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is the position of the first value?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Python counts from 0. Mon is at 0, and Tue is at 1.",
+          "difficulty": 1.25,
+          "sources": ["py-data"]
+        },
+        {
+          "id": "same-key",
+          "type": "numeric",
+          "skills": ["computing.programming.data-structures"],
+          "prompt": "Follow the program. It ends with the number of keys. What does it show?",
+          "image": {
+            "src": "media/stock.svg",
+            "alt": "Code. 1: stock = {\"tea\": 4, \"rice\": 9}. 2: stock[\"rice\"] = 7. 3: stock[\"tea\"] = 6. 4: stock[\"salt\"] = 1. 5: print(len(stock))."
+          },
+          "answer": 3,
+          "hints": [
+            {
+              "text": "Which lines use a key that is there already?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The keys are tea, rice and salt. Lines 2 and 3 change values of keys that are there already. Only line 4 adds a key.",
+          "difficulty": 2.2,
+          "sources": ["py-data"],
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "Line 4 stores something under a new key."
+            },
+            {
+              "answer": 4,
+              "feedback": "A key is there only once. Which line really adds one?"
+            },
+            {
+              "answer": 5,
+              "feedback": "Count the keys at the end, and not the lines."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-key",
+      "type": "check",
+      "title": "What makes a good key?",
+      "item": {
+        "id": "good-key",
+        "type": "choice",
+        "skills": ["computing.programming.data-structures"],
+        "prompt": "A school stores one record for each student in a dictionary. What is the best key?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the first name",
+            "feedback": "Two students can have the same first name."
+          },
+          {
+            "id": "b",
+            "text": "the student number"
+          },
+          {
+            "id": "c",
+            "text": "the birthday",
+            "feedback": "Two students can have the same birthday."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which fact is never the same for two students?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A key must be different for each record, or one record replaces another.",
+        "difficulty": 1.7,
+        "sources": ["py-data"]
+      },
+      "others": [
+        {
+          "id": "append-where",
+          "type": "choice",
+          "skills": ["computing.programming.data-structures"],
+          "prompt": "Ola joins a waiting line that is stored as a list. Which line of code does it right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "`line.append(\"Ola\")`"
+            },
+            {
+              "id": "b",
+              "text": "`line[0] = \"Ola\"`",
+              "feedback": "This puts Ola in the place of the first person."
+            },
+            {
+              "id": "c",
+              "text": "`line = \"Ola\"`",
+              "feedback": "Then all the others are gone."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does a new person stand?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "`append` adds a value at the end and leaves the others alone.",
+          "difficulty": 1.25,
+          "sources": ["py-data"]
+        },
+        {
+          "id": "two-same",
+          "type": "choice",
+          "skills": ["computing.programming.data-structures"],
+          "prompt": "A dictionary stores the best score of each player under the *name*. Two players are called Sam. Sam 1 has 80. Then Sam 2 gets 65. What is stored now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "both scores, one after the other",
+              "feedback": "A key has only one value."
+            },
+            {
+              "id": "b",
+              "text": "80, because it is higher",
+              "feedback": "The dictionary does not compare. It stores what it is told."
+            },
+            {
+              "id": "c",
+              "text": "only 65"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens when a key is used again?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The second value takes the place of the first one. This is why a name is a poor key.",
+          "difficulty": 2.2,
+          "sources": ["py-data"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Behind the screen",
+      "body": "Think of an app that you use a lot. Which lists can you find in it? Where might it look something up by a key?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Store, find, change”. You ask questions of a whole table."
+    }
+  ]
+}
