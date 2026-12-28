@@ -1,0 +1,347 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "find-the-branch-that-can-act",
+  "minutes": 20,
+  "title": "Find the branch that can act",
+  "summary": "Send six problems to the right branch, follow a bill through every check, count votes, and match cases with amendments.",
+  "sources": ["senate-const", "bor"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.civics.branches", "social-studies.civics.founding-principles"],
+  "difficulty": 1,
+  "goal": "Do parts 1 to 4 in order. All names and cases are made up.\n\n1. Here are six problems for the US government. Which branch can act? Put each card on the chart “Congress”, “President” or “Courts”.\n2. A bill takes the longest possible path, and every branch uses its power. Lay the four word cards on the rack. The first step goes on the left, and the last one on the right. Then press Check.\n3. In the House, 390 members vote on a veto. How many votes are needed to override it? The number line goes from 0 to 400. Set it, and press Check.\n4. Four people say that their rights were not respected. Which amendment helps them? Put each card on the chart “1st: speech, meetings, petition”, “4th: no search without a good reason” or “6th: a fair trial and a lawyer”.",
+  "materials": [
+    {
+      "id": "congress",
+      "name": "Chart “Congress”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "president",
+      "name": "Chart “President”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "courts",
+      "name": "Chart “Courts”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "b-storm",
+      "name": "The coast guard should help after a storm tonight",
+      "equipment": "card"
+    },
+    {
+      "id": "b-search",
+      "name": "A man says that his home was searched against the Constitution",
+      "equipment": "card"
+    },
+    {
+      "id": "b-money",
+      "name": "No law gives money for a new bridge yet",
+      "equipment": "card"
+    },
+    {
+      "id": "b-words",
+      "name": "Two companies are in a dispute about what a law means",
+      "equipment": "card"
+    },
+    {
+      "id": "b-judge",
+      "name": "A federal judge has taken bribes and must be removed",
+      "equipment": "card"
+    },
+    {
+      "id": "b-food",
+      "name": "Inspectors should check if a food factory follows the law",
+      "equipment": "card"
+    },
+    {
+      "id": "rack",
+      "name": "Rack",
+      "equipment": "row"
+    },
+    {
+      "id": "override",
+      "name": "Card “override”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "passed",
+      "name": "Card “bill passes”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "case",
+      "name": "Card “court case”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "veto",
+      "name": "Card “veto”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 400,
+        "step": 10,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "first",
+      "name": "Chart “1st: speech, meetings, petition”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "fourth",
+      "name": "Chart “4th: no search without a good reason”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "sixth",
+      "name": "Chart “6th: a fair trial and a lawyer”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p-bag",
+      "name": "The police open Leo’s locked suitcase with no reason and no warrant",
+      "equipment": "card"
+    },
+    {
+      "id": "p-sign",
+      "name": "Kim is fined for a sign that says “The mayor is wrong”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-lawyer",
+      "name": "Mr. Cruz is accused of a crime, and no one lets him have a lawyer",
+      "equipment": "card"
+    },
+    {
+      "id": "p-meet",
+      "name": "The state bans a meeting of farmers who want to complain",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "branch-stage",
+      "title": "Who can act?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "send-money",
+          "instruction": "Put the card “No law gives money for a new bridge yet” on the chart of the branch that can act.",
+          "action": "place",
+          "target": "b-money",
+          "to": "congress",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who decides how money of the country is spent?",
+          "feedback": "Is it about making a law or spending money, about carrying out the law, or about a case?",
+          "find": true
+        },
+        {
+          "id": "send-judge",
+          "instruction": "Put the card “A federal judge has taken bribes and must be removed” on the chart of the branch that can act.",
+          "action": "place",
+          "target": "b-judge",
+          "to": "congress",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who can charge a judge, hold a trial and remove the judge?",
+          "feedback": "Is it about making a law or spending money, about carrying out the law, or about a case?",
+          "find": true
+        },
+        {
+          "id": "send-storm",
+          "instruction": "Put the card “The coast guard should help after a storm tonight” on the chart of the branch that can act.",
+          "action": "place",
+          "target": "b-storm",
+          "to": "president",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who leads the armed forces and can act at once?",
+          "feedback": "Is it about making a law or spending money, about carrying out the law, or about a case?",
+          "find": true
+        },
+        {
+          "id": "send-food",
+          "instruction": "Put the card “Inspectors should check if a food factory follows the law” on the chart of the branch that can act.",
+          "action": "place",
+          "target": "b-food",
+          "to": "president",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who carries out the laws?",
+          "feedback": "Is it about making a law or spending money, about carrying out the law, or about a case?",
+          "find": true
+        },
+        {
+          "id": "send-search",
+          "instruction": "Put the card “A man says that his home was searched against the Constitution” on the chart of the branch that can act.",
+          "action": "place",
+          "target": "b-search",
+          "to": "courts",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who decides in a case about rights?",
+          "feedback": "Is it about making a law or spending money, about carrying out the law, or about a case?",
+          "find": true
+        },
+        {
+          "id": "send-words",
+          "instruction": "Put the card “Two companies are in a dispute about what a law means” on the chart of the branch that can act.",
+          "action": "place",
+          "target": "b-words",
+          "to": "courts",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who settles what the words of a law mean?",
+          "feedback": "Is it about making a law or spending money, about carrying out the law, or about a case?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "bill-stage",
+      "title": "The long way of a bill",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "bill-way",
+          "instruction": "Lay the four cards on the rack in the right order, from the first step to the last. Then press Check.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "passed-veto-override-case"
+          },
+          "hint": "There must be a law before a court can judge it.",
+          "feedback": "What must there be before a president can say no? What can Congress do after that? And when can a court step in?"
+        },
+        {
+          "id": "votes",
+          "instruction": "How many of the 390 votes are needed to override the veto? Set the number line and press Check.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 260
+          },
+          "hint": "Find one third of 390 first.",
+          "feedback": "It takes two thirds of those who vote. Divide 390 by 3, and then double it."
+        }
+      ]
+    },
+    {
+      "id": "rights-stage",
+      "title": "Which promise?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "help-sign",
+          "instruction": "Put the card “Kim is fined for a sign that says “The mayor is wrong”” on the chart of the amendment that helps.",
+          "action": "place",
+          "target": "p-sign",
+          "to": "first",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about speaking, a search or a trial?",
+          "feedback": "Is it about speaking and meeting, about a search, or about a trial?",
+          "find": true
+        },
+        {
+          "id": "help-bag",
+          "instruction": "Put the card “The police open Leo’s locked suitcase with no reason and no warrant” on the chart of the amendment that helps.",
+          "action": "place",
+          "target": "p-bag",
+          "to": "fourth",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about speaking, a search or a trial?",
+          "feedback": "Is it about speaking and meeting, about a search, or about a trial?",
+          "find": true
+        },
+        {
+          "id": "help-lawyer",
+          "instruction": "Put the card “Mr. Cruz is accused of a crime, and no one lets him have a lawyer” on the chart of the amendment that helps.",
+          "action": "place",
+          "target": "p-lawyer",
+          "to": "sixth",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does a person need when they are accused of a crime?",
+          "feedback": "Is it about speaking and meeting, about a search, or about a trial?",
+          "find": true
+        },
+        {
+          "id": "help-meet",
+          "instruction": "Put the card “The state bans a meeting of farmers who want to complain” on the chart of the amendment that helps.",
+          "action": "place",
+          "target": "p-meet",
+          "to": "first",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which promise is about speaking and meeting?",
+          "feedback": "Is it about speaking and meeting, about a search, or about a trial?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  }
+}
