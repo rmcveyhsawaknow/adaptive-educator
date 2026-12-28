@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import model from '../../content/models/water-beaker.json'
 import {
+  BUBBLE,
   MANY,
   ROOM,
   blockAt,
@@ -58,6 +59,20 @@ describe('the beaker of water', () => {
     for (const i of [0, 1, 2]) expect(dropAt(i, at('drops')).size).toBeGreaterThan(0.8)
     expect(count('freezing', 'ice')).toBeGreaterThan(5)
     expect(count('freezing', 'liquid')).toBeGreaterThan(5)
+  })
+
+  it('keeps the vapor apart, and two molecules in each bubble', () => {
+    const all = molecules('boiling')
+    const apart = (a: { x: number; y: number }, b: { x: number; y: number }) =>
+      Math.hypot(a.x - b.x, a.y - b.y)
+    for (const one of all.filter(({ state, y }) => state === 'vapor' && y > levelAt(at('boiling')) + 9))
+      for (const other of all) if (other !== one) expect(apart(one, other)).toBeGreaterThan(14)
+    for (const i of [1, 2]) {
+      const bubble = bubbleAt(i, at('boiling'))
+      const inside = all.filter((one) => apart(one, bubble) < BUBBLE)
+      expect(inside.map(({ state }) => state)).toEqual(['vapor', 'vapor'])
+      for (const one of inside) expect(apart(one, bubble)).toBeLessThan(BUBBLE - 5)
+    }
   })
 
   it('floats the ice, with a little of it above the water', () => {

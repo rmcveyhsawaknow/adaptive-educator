@@ -8,6 +8,7 @@ import {
   CylinderGeometry,
   ExtrudeGeometry,
   LatheGeometry,
+  Matrix4,
   Quaternion,
   Shape,
   SphereGeometry,
@@ -18,7 +19,9 @@ import {
 } from 'three'
 import type { Surface } from '../../src/env/study/finish.ts'
 import {
+  BUBBLE,
   BUBBLES,
+  DROP,
   DROPS,
   MANY,
   ROOM,
@@ -201,20 +204,21 @@ export function build(tier: Tier): StudySource {
     const add = body('molecules', `molecule-${i}`, true)
     molecule((geometry, color) => add(geometry, 'ceramic', color, true), 1, 1)
   }
-  BUBBLES.forEach((_, i) =>
-    body('bubbles', `bubble-${i}`, true)(
-      ball(9.5, by(12, 24, 40), by(8, 16, 28)),
-      'oil',
-      COLORS.bubble,
-      true,
-    ),
-  )
+  // Only the back half of each bubble, so that the molecules in it can be seen. One skin faces in and one faces out.
+  BUBBLES.forEach((_, i) => {
+    const add = body('bubbles', `bubble-${i}`, true)
+    const half = (from: number) => new SphereGeometry(BUBBLE, by(8, 16, 28), by(8, 16, 28), from, PI)
+    add(half(PI), 'oil', COLORS.bubble, true)
+    const inner = half(0).scale(1, 1, -1)
+    inner.attributes.normal!.applyMatrix4(new Matrix4().makeScale(-1, -1, -1))
+    add(inner, 'oil', COLORS.bubble, true)
+  })
   DROPS.forEach((_, i) =>
     body('drops', `drop-${i}`, true)(
       lathe(
         Array.from({ length: by(9, 17, 29) }, (_, k, n = by(8, 16, 28)): [number, number] => {
           const turn = -PI / 2 + (k / n) * PI
-          return [max(0.01, 9.8 * cos(turn)), 9.8 * sin(turn) * (turn < 0 ? 1.05 : 0.8)]
+          return [max(0.01, DROP * cos(turn)), DROP * sin(turn) * (turn < 0 ? 1.05 : 0.85)]
         }),
         by(12, 24, 40),
       ),
@@ -281,18 +285,20 @@ export function build(tier: Tier): StudySource {
       [RIGHT - 4, 128, -8],
       [RIGHT - 24, 141, -8],
       [60, 138, -6],
-      [46, RIM + 5, -2],
-      [40, RIM - 6, -3],
-      [33.5, RIM - 24, -16],
-      [31, FLOOR + 44, -17],
-      [31, FLOOR + 22, -17],
+      [49, RIM + 7, -2],
+      [43.3, RIM + 1, -1],
+      [36.6, RIM - 7, -1],
+      [33, RIM - 18, -4],
+      [29, RIM - 36, -13],
+      [28, FLOOR + 44, -16],
+      [28, FLOOR + 22, -16],
     ].map(([x, y, z]) => new Vector3(x, y, z)),
     false,
     'centripetal',
   )
   probe(new TubeGeometry(path, by(26, 60, 100), 0.9, by(5, 8, 12)), 'rubber', COLORS.wire)
   probe(
-    new CylinderGeometry(1.7, 1.7, 24, by(8, 16, 24)).translate(31, FLOOR + 20, -17),
+    new CylinderGeometry(1.7, 1.7, 24, by(8, 16, 24)).translate(28, FLOOR + 20, -16),
     'machined',
     COLORS.metal,
   )
@@ -340,8 +346,7 @@ export function build(tier: Tier): StudySource {
     BUBBLES.forEach((_, i) => {
       const { x, y, size } = bubbleAt(i, phase)
       made[`bubble-${i}`] = {
-        // Behind the molecules in it, so that they can be seen
-        position: place(x, y, SHEET - 10),
+        position: place(x, y, SHEET),
         scale: size > 0.02 ? one.clone().multiplyScalar(size) : none,
       }
     })

@@ -11,8 +11,10 @@ export const MANY = 20
 /** Molecules closer than this push each other away. */
 export const NEAR = 10.3
 /** Bubbles of vapor, and drops at the lid. Each bubble brings up two molecules, and each drop takes some down. */
-export const BUBBLES = [0.49, 0.53, 0.57] as const
-export const DROPS = [-19, 1, 20] as const
+export const BUBBLES = [0.49, 0.55, 0.575] as const
+export const BUBBLE = 11
+export const DROPS = [-22, 0, 22] as const
+export const DROP = 10.6
 
 type Point = [x: number, y: number]
 /** A turn as a quaternion: x, y, z, w. */
@@ -65,23 +67,26 @@ export function bubbleAt(which: number, phase: number) {
   const start = BUBBLES[which]!
   const rise = between(phase, start + 0.02, start + 0.06)
   const size = smooth(between(phase, start, start + 0.025))
-  const x = [-15, 14, -3][which]!
+  const x = [-14, 7, -15][which]!
   return {
     x: x + 2 * sin(rise * 5),
-    y: 10 + (levelAt(phase) - 14) * smooth(rise),
+    y: BUBBLE + 1 + (levelAt(phase) - 2 * BUBBLE) * smooth(rise),
     size: phase >= start && phase < start + 0.06 ? size : 0,
     done: phase >= start + 0.06,
   }
 }
+/** The height of the underside of the lid, which is a little curved, at the sheet of molecules. */
+export const lidAt = (x: number) => ROOM.lid + 0.4 + (6 * (x * x + 49)) / 38 ** 2
 /** A drop grows under the cold lid from 0.62 on, and then falls into the water. */
 export function dropAt(which: number, phase: number) {
-  const [start, falls] = [0.62 + which * 0.02, 0.74 + which * 0.02]
+  const [start, falls] = [0.62 + which * 0.015, 0.74 + which * 0.02]
   const fall = between(phase, falls, falls + 0.022)
-  const high = ROOM.lid - 7
+  const size = phase >= start && fall < 1 ? 0.25 + 0.75 * smooth(between(phase, start, 0.715)) : 0
+  const high = lidAt(DROPS[which]!) - 0.85 * DROP * size
   return {
     x: DROPS[which]!,
     y: high - (high - levelAt(phase)) * fall * fall,
-    size: phase >= start && fall < 1 ? 0.25 + 0.75 * smooth(between(phase, start, falls - 0.03)) : 0,
+    size,
     done: fall >= 1,
   }
 }
@@ -113,11 +118,13 @@ const SITES: { at: Point; turn: Turn }[] = (() => {
     for (let column = -4; column <= 4; column++) {
       const x = (column + (abs(row) % 2) / 2) * step * sqrt(3)
       const y = row * 1.5 * step
-      // The upper one of each pair holds its two H down to the sides, and the lower one holds one H down
+      // The lower one of each pair holds its two H down to the sides. The upper one holds one H down to the lower one,
+      // and one out of the sheet, where the next sheet of a real piece of ice would be
       sites.push({ at: [x, y - step / 2], turn: around(2, PI) })
-      sites.push({ at: [x, y + step / 2], turn: multiply(around(2, -0.91), around(1, PI / 2)) })
+      sites.push({ at: [x, y + step / 2], turn: multiply(around(1, -0.97), around(2, -2.23)) })
     }
-  return sites.filter(({ at: [x, y] }) => abs(x) < 33 && abs(y) < 20.5).slice(0, MANY)
+  // Without the two upper corners
+  return sites.filter(({ at: [x, y] }) => abs(x) < 33 && abs(y) < 20.5 && (y < 15 || abs(x) < 20))
 })()
 export const PLACES = SITES.length
 
@@ -214,7 +221,7 @@ export function follow(count: number): Molecule[][] {
         one.vx = one.vy = 0
         continue
       }
-      const warm = 0.35 + max(0, heat) / 90
+      const warm = 0.8 + max(0, heat) / 160
       one.turn = multiply(around(2, one.spin * 0.0045 * warm), one.turn)
       if (one.drop >= 0) {
         const drop = dropAt(one.drop, phase)
@@ -224,10 +231,10 @@ export function follow(count: number): Molecule[][] {
           const place = mates.indexOf(one)
           const goal: Point =
             mates.length > 2
-              ? [drop.x + [-4.6, 4.6, 0][place]!, drop.y + [2.5, 2.5, -4.6][place]!]
+              ? [drop.x + [-4.4, 4.4, 0][place]!, drop.y + [1.4, 1.4, -4.8][place]!]
               : [drop.x + (place ? 4.8 : -4.8), drop.y]
           const falls = phase > 0.735 + one.drop * 0.02
-          const share = falls ? 0.35 : 0.02
+          const share = falls ? 0.35 : 0.035
           one.x += (goal[0] - one.x) * share
           one.y += (goal[1] - one.y) * share
           if (hypot(goal[0] - one.x, goal[1] - one.y) < 3) one.state = 'drop'
@@ -238,8 +245,8 @@ export function follow(count: number): Molecule[][] {
         const bubble = one.bubble < 3 ? bubbleAt(one.bubble, phase) : undefined
         if (bubble && !bubble.done) {
           const second = list.find((other) => other.bubble === one.bubble) !== one
-          one.x += (bubble.x + (second ? 5 : -5) - one.x) * 0.06
-          one.y += (bubble.y + (second ? 1.5 : -1.5) - one.y) * 0.06
+          one.x += (bubble.x + (second ? 4.9 : -4.9) - one.x) * 0.3
+          one.y += (bubble.y + (second ? 1.5 : -1.5) - one.y) * 0.3
           one.vy = 0
           continue
         }
@@ -247,9 +254,9 @@ export function follow(count: number): Molecule[][] {
           if (other !== one && other.state !== 'liquid') {
             const [dx, dy] = [one.x - other.x, one.y - other.y]
             const far = hypot(dx, dy)
-            if (far < 14 && far > 0) {
-              one.vx += (dx / far) * 0.012
-              one.vy += (dy / far) * 0.012
+            if (far < 24 && far > 0) {
+              one.vx += (dx / far) * 0.02
+              one.vy += (dy / far) * 0.02
             }
           }
         if (abs(one.x) > 29) one.vx = -abs(one.vx) * Math.sign(one.x)
@@ -279,10 +286,10 @@ export function follow(count: number): Molecule[][] {
       for (let which = 0; which < 3; which++) {
         const bubble = bubbleAt(which, phase)
         const far = hypot(one.x - bubble.x, one.y - bubble.y) || 1e-3
-        const reach = 9.5 * bubble.size + 5
+        const reach = BUBBLE * bubble.size + 5.5
         if (bubble.size && far < reach) {
-          fx += ((one.x - bubble.x) / far) * (reach - far) * 0.03
-          fy += ((one.y - bubble.y) / far) * (reach - far) * 0.03
+          fx += ((one.x - bubble.x) / far) * (reach - far) * 0.12
+          fy += ((one.y - bubble.y) / far) * (reach - far) * 0.12
         }
       }
       const top = max(level, 14) - 5
