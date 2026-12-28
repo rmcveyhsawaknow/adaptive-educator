@@ -1,0 +1,97 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "inside-a-laptop",
+  "minutes": 6,
+  "title": "Inside a laptop",
+  "summary": "Open a laptop, find the part that carries out the orders, and see what is left when the power goes off.",
+  "sources": ["oak-computer", "unm-memory"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["computing.systems.parts"],
+  "difficulty": -0.6,
+  "goal": "You have a model of a laptop. Work from 1 to 4.\n\n1. Cut the laptop open.\n2. Look closely at the part that carries out the orders.\n3. Go through the steps. Stop when the power is off.\n4. One card still has the letter A. Look closely at that card.",
+  "materials": [
+    {
+      "id": "laptop",
+      "name": "Laptop",
+      "equipment": "study-model",
+      "model": "laptop"
+    }
+  ],
+  "stages": [
+    {
+      "id": "open-stage",
+      "title": "What works inside",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Set the view to cut open.",
+          "action": "set",
+          "target": "laptop",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the laptop. Choose “cut open”.",
+          "feedback": "The laptop is still closed. Set the view to cut open."
+        },
+        {
+          "id": "find-processor",
+          "instruction": "Which part carries out the orders, one after the other? Look closely at it.",
+          "action": "inspect",
+          "target": "laptop-processor",
+          "check": {
+            "type": "done"
+          },
+          "hint": "All the pale lines on the green board lead to it.",
+          "feedback": "That is another part. Follow the lines on the green board. Where do they all meet?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "off-stage",
+      "title": "The power goes off",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "power-off",
+          "instruction": "Go through the steps. Stop when the power is off.",
+          "action": "set",
+          "target": "laptop",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "When the power is off, the screen is dark.",
+          "feedback": "The screen is still bright here. Go on."
+        },
+        {
+          "id": "find-storage",
+          "instruction": "One of the two cards still has the letter. Look closely at that card.",
+          "action": "inspect",
+          "target": "laptop-storage",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look for the pale tile with the A.",
+          "feedback": "That is another part. Which card still has an A on it?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 6,
+    "passScore": 0.7
+  }
+}

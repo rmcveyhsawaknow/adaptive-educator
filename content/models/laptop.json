@@ -1,0 +1,234 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "laptop",
+  "name": "Laptop",
+  "kind": "machine",
+  "summary": "A laptop, opened flat and standing up, with its keys below and its screen above. Cut it open to follow one letter from the key to the screen.",
+  "cut": {
+    "axis": "z",
+    "at": 0.0122,
+    "keeps": -1,
+    "removes": "the top cover and the keys, all but one"
+  },
+  "groups": [
+    {
+      "id": "outside",
+      "name": "What you see and touch"
+    },
+    {
+      "id": "inside",
+      "name": "What works inside"
+    },
+    {
+      "id": "power",
+      "name": "Power and cooling"
+    },
+    {
+      "id": "moves",
+      "name": "What moves"
+    }
+  ],
+  "parts": [
+    {
+      "id": "keys",
+      "name": "Keys",
+      "about": "Rows of dark keys. You tap them to put letters into the laptop. That is input.",
+      "layer": "shell",
+      "group": "outside",
+      "sources": ["lumen-devices"]
+    },
+    {
+      "id": "key-a",
+      "name": "The A key",
+      "about": "An orange key with an A on it. It is the only one that stays when the laptop is cut open.",
+      "layer": "outside",
+      "group": "outside"
+    },
+    {
+      "id": "screen",
+      "name": "Screen",
+      "about": "The large, bright half at the top. It shows what the processor works out. That is output.",
+      "layer": "outside",
+      "group": "outside",
+      "sources": ["lumen-devices"]
+    },
+    {
+      "id": "cover",
+      "name": "Top cover",
+      "about": "A thin sheet of metal around the keys, with a gray touch pad below them.",
+      "layer": "shell",
+      "group": "outside"
+    },
+    {
+      "id": "case",
+      "name": "Case",
+      "about": "A flat metal tray. It holds all the parts inside.",
+      "layer": "shell",
+      "group": "outside"
+    },
+    {
+      "id": "processor",
+      "name": "Processor",
+      "about": "A silver square on the green board. It carries out the orders, one after the other. Yellow shows when it works on the letter.",
+      "layer": "inside",
+      "group": "inside",
+      "sources": ["oak-computer"]
+    },
+    {
+      "id": "memory",
+      "name": "Memory",
+      "about": "A blue card with black chips, above the other one. It holds what the laptop is using right now. It needs power for that.",
+      "layer": "inside",
+      "group": "inside",
+      "sources": ["unm-memory", "oak-computer"]
+    },
+    {
+      "id": "storage",
+      "name": "Storage",
+      "about": "A purple card with black chips, below the other one. It keeps your files, even when the power is off.",
+      "layer": "inside",
+      "group": "inside",
+      "sources": ["oak-computer"]
+    },
+    {
+      "id": "board",
+      "name": "Circuit board",
+      "about": "A green plate with thin, pale lines. The lines are wires. They join the parts, and a flat cable goes up to the screen.",
+      "layer": "inside",
+      "group": "inside"
+    },
+    {
+      "id": "battery",
+      "name": "Battery",
+      "about": "Three dark packs with a yellow flash on them. They give the laptop its power when it is not plugged in.",
+      "layer": "inside",
+      "group": "power"
+    },
+    {
+      "id": "fan",
+      "name": "Fan",
+      "about": "A small wheel in a ring. It blows warm air out. A copper strip brings the heat over from the processor.",
+      "layer": "inside",
+      "group": "power"
+    },
+    {
+      "id": "signal",
+      "name": "Signals",
+      "about": "Blue dots. They show the way of the letter from part to part.",
+      "layer": "inside",
+      "group": "moves"
+    },
+    {
+      "id": "copy",
+      "name": "The kept letter",
+      "about": "A pale tile with an A. It lies on each card that holds the letter.",
+      "layer": "inside",
+      "group": "moves"
+    },
+    {
+      "id": "holder",
+      "name": "Holder",
+      "about": "A wooden foot with two posts. It holds the laptop up and is not part of it.",
+      "layer": "outside",
+      "group": "outside"
+    }
+  ],
+  "steps": [
+    {
+      "id": "tap",
+      "name": "You tap a key",
+      "body": "The A key goes down. Signals run from the key to the processor. This is input.",
+      "parts": ["key-a", "signal", "board", "processor", "keys", "screen"],
+      "at": 0.13,
+      "sources": ["lumen-devices"]
+    },
+    {
+      "id": "work",
+      "name": "The processor works",
+      "body": "The processor finds out which letter it is. It puts the letter into memory. Memory holds what the laptop is using now.",
+      "parts": ["processor", "signal", "memory", "copy", "board", "key-a", "storage", "screen"],
+      "at": 0.335,
+      "sources": ["oak-computer", "unm-memory"]
+    },
+    {
+      "id": "show",
+      "name": "The screen shows it",
+      "body": "The processor sends signals up to the screen. Now you see the A. This is output. All of it took much less than a second.",
+      "parts": ["screen", "signal", "processor", "memory", "copy", "board", "key-a", "storage"],
+      "at": 0.485,
+      "sources": ["lumen-devices"]
+    },
+    {
+      "id": "save",
+      "name": "You save it",
+      "body": "When you save your work, the processor puts a copy into storage. Now the letter is in two places.",
+      "parts": ["storage", "copy", "signal", "processor", "memory", "board", "screen", "key-a"],
+      "at": 0.665,
+      "sources": ["oak-computer"]
+    },
+    {
+      "id": "off",
+      "name": "The power goes off",
+      "body": "The screen is dark, and the fan stands still. Look at the two cards. One of them has lost the letter, and the other one still has it.",
+      "parts": ["screen", "memory", "storage", "copy", "board", "processor", "fan", "key-a"],
+      "at": 0.82,
+      "sources": ["unm-memory", "oak-computer"]
+    }
+  ],
+  "speed": {
+    "from": 0.06,
+    "to": 0.06
+  },
+  "facts": [
+    {
+      "text": "Memory is the workspace of a computer. When you close a program, it makes room for something else.",
+      "sources": ["unm-memory"]
+    }
+  ],
+  "simplifies": [
+    "Real signals are electric. You cannot see them, and they are far too fast to follow. The blue dots are slow.",
+    "The A key is orange here, so that you can find it. The memory card is blue and the storage card is purple for the same reason.",
+    "A letter is not kept as a small picture. A computer keeps it as a number.",
+    "The processor sends new pictures to the screen all the time, not only once. Memory is used at every moment, too.",
+    "In many laptops, memory and storage are not on cards. Their chips are fixed to the board.",
+    "The real parts are smaller and closer together, and there are many more wires. This laptop is our own design.",
+    "You use a laptop lying on a table, not standing up. Here it stands, so that you can see both halves.",
+    "Where the case is cut, its edge is red. In a real laptop it is gray."
+  ],
+  "sources": [
+    {
+      "id": "oak-computer",
+      "title": "Computer architecture",
+      "publisher": "Oak National Academy",
+      "url": "https://www.thenational.academy/teachers/programmes/computing-secondary-ks3/units/computer-systems-and-data-science/lessons/computer-architecture",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Storage - where the computer keeps data and files permanently, even when it's turned off."
+      ]
+    },
+    {
+      "id": "lumen-devices",
+      "title": "Computer Devices",
+      "publisher": "Lumen Learning, Ivy Tech Community College",
+      "url": "https://courses.lumenlearning.com/ivytech-informationliteracy-1/chapter/computer-devices/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "A display device is an output device that visually conveys text, graphics, and video information."
+      ]
+    },
+    {
+      "id": "unm-memory",
+      "title": "Computer Concepts and Terminology: Memory",
+      "publisher": "University of New Mexico",
+      "url": "https://www.unm.edu/~tbeach/terms/memory.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The RAM is the workspace of your computer.",
+        "RAM chips need constant power to remember what is stored in them"
+      ]
+    }
+  ]
+}
