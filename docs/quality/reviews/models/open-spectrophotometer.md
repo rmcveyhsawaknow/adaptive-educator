@@ -1,7 +1,7 @@
 # Review of the study model Spectrophotometer
 
 - Verdict: passed
-- Fingerprint: 0bd0af4e68733fa4
+- Fingerprint: 05d231cd143d2780
 - Reviewed: 2026-12-28
 - Reviewer: a second agent that did not make the model, for the course issue #594
 
@@ -59,3 +59,5 @@ All were compared as text, not with a drawing side by side.
 - These come from the reviewer's own knowledge: the lid, the feet, the use of a mirror before the sample, that a grating sends weaker fans in other directions, and that the way of the light mostly lies flat.
 
 ## Later changes
+
+- 2026-12-28: the model was renamed from `spectrophotometer` to `open-spectrophotometer`, because the research lab has equipment with the old id. Another agent compared both commits in git. Only the id, file names, imports and comments changed. Words, shapes and pictures are the same, and were not reviewed again.
