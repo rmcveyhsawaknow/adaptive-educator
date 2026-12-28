@@ -1,0 +1,289 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-bad-month",
+  "title": "A bad month",
+  "summary": "Change a plan when income falls or a surprise bill comes.",
+  "skills": ["social-studies.economics.personal-budget"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-aside",
+        "type": "numeric",
+        "skills": ["social-studies.economics.personal-budget"],
+        "prompt": "A bill of \\$420 comes every six months. (The numbers are made up.) How much should you set aside each month?",
+        "answer": 70,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "How many months are between two bills?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "420 ÷ 6 = 70.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 35,
+            "feedback": "It comes every six months, and not once a year."
+          },
+          {
+            "answer": 420,
+            "feedback": "Share it over the months."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two surprises",
+      "body": "In March, Mara’s boss cuts her hours. Only \\$1,600 arrives instead of \\$1,900. In the same week, her car needs a repair for \\$250. Her needs are still \\$1,250. What now? (The numbers are made up.)"
+    },
+    {
+      "id": "fund",
+      "type": "text",
+      "title": "Money for surprises",
+      "body": "An **emergency fund** is money that you keep for surprises: a repair, a doctor, a lost job. It should be safe and easy to reach, such as in a savings account at a bank. How much? Think of the surprises that you have had, and what they cost. Even a small fund helps. A borrowed dollar costs interest, and your own dollar does not.",
+      "sources": ["cfpb-fund"]
+    },
+    {
+      "id": "order",
+      "type": "text",
+      "title": "What comes first?",
+      "body": "In a bad month, go in this order.\n\n1. Pay the needs that keep you going: a home, food, medicine, the way to work.\n2. Pay at least the **minimum payment** on loans and cards.\n3. Pause wants, and save less for a while.\n4. Use the fund for real emergencies.\n5. Can’t pay a bill? *Call the company before the bill is due*. Say why, and ask what is possible.\n\nThis order protects your home and your income first. Afterwards, fill the fund again.",
+      "sources": ["cfpb-bills", "cfpb-fund"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Help Mara. She has \\$1,600, needs of \\$1,250 and a repair for \\$250. In a normal month, she spends \\$300 on wants, saves \\$200 and sets \\$150 aside. (The numbers are made up.)",
+      "work": [
+        "After the needs: 1,600 − 1,250 = 350.",
+        "After the repair: 350 − 250 = 100. She needs the car to get to work.",
+        "She pauses the wants and the saving. The \\$100 goes toward the insurance. She takes \\$50 from her fund to make it \\$150."
+      ],
+      "answer": "The month works without a loan. She used only \\$50 of her fund. Next month, she fills it again."
+    },
+    {
+      "id": "try-gap",
+      "type": "check",
+      "title": "Close the gap",
+      "item": {
+        "id": "how-much-fund",
+        "type": "numeric",
+        "skills": ["social-studies.economics.personal-budget"],
+        "prompt": "Tomas takes home \\$1,400 in a bad month. His needs are \\$1,150, and a dentist bill is \\$400. He pauses everything else. (The numbers are made up.) How much must he take from his fund?",
+        "answer": 150,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "How much is left after his needs? How much of the bill does this cover?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,400 − 1,150 = 250. Then 400 − 250 = 150.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 250,
+            "feedback": "This is left after his needs. It pays a part of the bill."
+          },
+          {
+            "answer": 400,
+            "feedback": "A part of the bill can come from this month’s pay."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "is-it-emergency",
+          "type": "choice",
+          "skills": ["social-studies.economics.personal-budget"],
+          "prompt": "Which one is a reason to use an emergency fund?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a sale on headphones",
+              "feedback": "It is a want, and there will be other sales."
+            },
+            {
+              "id": "b",
+              "text": "a trip that you have known about for a year",
+              "feedback": "You can set money aside for it."
+            },
+            {
+              "id": "c",
+              "text": "a broken heater in January"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one is urgent *and* a surprise?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is urgent, and nobody could plan it.",
+          "difficulty": 1.25,
+          "sources": ["cfpb-fund"]
+        },
+        {
+          "id": "months-of-fund",
+          "type": "numeric",
+          "skills": ["social-studies.economics.personal-budget"],
+          "prompt": "Lin loses her job. Her needs are \\$1,200 a month, and she gets \\$700 a month in help. Her fund has \\$2,000. (The numbers are made up.) How many months does it last?",
+          "answer": 4,
+          "unit": "months",
+          "hints": [
+            {
+              "text": "How much does she lack each month?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "She lacks 1,200 − 700 = 500 a month, and 2,000 ÷ 500 = 4.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 1.67,
+              "feedback": "She also gets help each month."
+            },
+            {
+              "answer": 1.7,
+              "feedback": "She also gets help each month."
+            },
+            {
+              "answer": 2.9,
+              "feedback": "Divide by what she *lacks*, and not by the help."
+            },
+            {
+              "answer": 2.86,
+              "feedback": "Divide by what she *lacks*, and not by the help."
+            },
+            {
+              "answer": 3,
+              "feedback": "Divide by what she *lacks*, and not by the help."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-first",
+      "type": "check",
+      "title": "First things first",
+      "item": {
+        "id": "call-first",
+        "type": "choice",
+        "skills": ["social-studies.economics.personal-budget"],
+        "prompt": "Rosa sees that she can’t pay the full electric bill on Friday. What is the best first step?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wait and see whether the company notices.",
+            "feedback": "Late fees may come, and the power may be cut."
+          },
+          {
+            "id": "b",
+            "text": "Call the company before Friday."
+          },
+          {
+            "id": "c",
+            "text": "Take a payday loan for the whole bill today.",
+            "feedback": "This is a small loan for about two weeks with a high fee. It can cost far more than a late bill."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which step can stop the problem before it grows?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Many companies talk about a plan with customers who call early.",
+        "difficulty": 1.7,
+        "sources": ["cfpb-bills"]
+      },
+      "others": [
+        {
+          "id": "what-to-pause",
+          "type": "choice",
+          "skills": ["social-studies.economics.personal-budget"],
+          "prompt": "Income falls for one month. What can wait most easily?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a streaming service"
+            },
+            {
+              "id": "b",
+              "text": "medicine for asthma",
+              "feedback": "This keeps you healthy."
+            },
+            {
+              "id": "c",
+              "text": "the rent",
+              "feedback": "You could lose your home."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one is a want?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is a want, and you can start it again later.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "uneven-income",
+          "type": "choice",
+          "skills": ["social-studies.economics.personal-budget"],
+          "prompt": "Femi drives a taxi. He earns between \\$900 and \\$2,100 a month. (The numbers are made up.) Which plan is the safest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Plan with \\$2,100 every month, because it could happen.",
+              "feedback": "In most months, this money would be missing."
+            },
+            {
+              "id": "b",
+              "text": "Make no plan, because the income changes.",
+              "feedback": "Then he needs a plan even more."
+            },
+            {
+              "id": "c",
+              "text": "Plan with a low month, and save in good ones."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which number can he count on?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then a bad month is no surprise, and the good months fill the fund.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "A plan for surprises",
+      "body": "Which surprise could cost your family the most? Is there a plan for it? Talk about it only if it feels right for you. If someone cannot pay for food or a home, a school counselor can help to find support."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “One more?” How do you decide how much is enough?"
+    }
+  ]
+}
