@@ -130,6 +130,10 @@ The two models, against the [limits for a study model](../design/art-direction.m
 
 The faces of a cut add up to one draw call for each mesh of the shell.
 
+## The words beside it
+
+Lessons and labs show a panel with the words of the file: views, steps, the picked part, facts, what the model simplifies and the sources with their quotes. See [the scene of a screen](../app-shell.md#the-scene).
+
 ## What is not shown yet
 
 - A course using it (#491, #492).

@@ -6,6 +6,7 @@ import type {
   ActivityType,
   Adaptation,
   EventSummary,
+  Exploration,
   LearningEvent,
   LearningVerb,
 } from '../../engine/events.ts'
@@ -291,6 +292,14 @@ export const eventSchema = z.discriminatedUnion('verb', [
   z.strictObject({ time, verb: z.literal('endangered'), ...placeFields, object: id }),
   z.strictObject({
     time,
+    verb: z.literal('explored'),
+    ...placeFields,
+    model: id,
+    what: z.enum(['view', 'step', 'part', 'setting'] satisfies Exploration['what'][]),
+    object: id,
+  }),
+  z.strictObject({
+    time,
     verb: z.literal('chose'),
     among: z.enum(['course', 'plan-item', 'pathway', 'subject', 'space', 'modality', 'widget']),
     object: id,
@@ -308,6 +317,7 @@ const verbs = [
   'skipped',
   'adapted',
   'endangered',
+  'explored',
   'chose',
 ] as const
 export const summarySchema = z.strictObject({

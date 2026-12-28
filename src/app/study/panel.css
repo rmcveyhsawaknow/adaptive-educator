@@ -1,0 +1,57 @@
+.study-panel,
+.study-controls,
+.study-part,
+.study-words {
+  display: grid;
+  gap: var(--gap-small);
+}
+.study-panel {
+  margin-block: var(--gap);
+}
+.study-controls {
+  gap: var(--gap);
+}
+.study-panel :is(h3, h4, p) {
+  margin: 0;
+}
+.study-title {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-small);
+}
+.study-title > h3:focus {
+  outline: none;
+}
+/* These come after `display`, which would show them again. */
+.study-panel [hidden] {
+  display: none;
+}
+.study-part {
+  padding: var(--gap-small) var(--gap);
+  border: 2px solid var(--hairline);
+  border-radius: var(--radius);
+}
+.study-panel small {
+  display: block;
+}
+.study-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-small);
+}
+.study-buttons > .button {
+  flex: 1 1 8em;
+}
+.study-panel summary {
+  min-height: var(--target);
+  align-content: center;
+  cursor: pointer;
+}
+.study-panel li + li {
+  margin-block-start: var(--gap-small);
+}
+.study-panel blockquote {
+  margin: var(--gap-small) 0 0;
+  padding-inline-start: var(--gap-small);
+  border-inline-start: 4px solid var(--hairline);
+}

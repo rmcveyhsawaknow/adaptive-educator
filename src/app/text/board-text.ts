@@ -1,9 +1,12 @@
 import { parseMarkdown, type Inline } from './markdown.ts'
-import { mathInWords } from './math-words.ts'
+import { canSay, mathInWords } from './math-words.ts'
 
 // Text as someone would write it on a board: fractions as 3/4, and one line for each part of a list.
 
-const SIGNS: Record<string, string> = { '\\times': '×', '\\div': '÷' }
+const SIGNS: Record<string, string> = { times: '×', div: '÷', pm: '±', approx: '≈', rightarrow: '→' }
+
+/** For a formula that has no good words. The full text stands beside the room. */
+const ELSEWHERE = '(see the formula beside the room)'
 
 /** Keeps to signs that a plain line of text can show, and says anything else in words. */
 function mathOnBoard(tex: string): string {
@@ -13,11 +16,13 @@ function mathOnBoard(tex: string): string {
       /\d$/.test(tex.slice(0, at)) ? ` ${above}/${below}` : `${above}/${below}`,
     )
     .replace(/\\text\{([^{}]*)\}/g, '$1')
-    .replace(/\\(times|div)(?![a-zA-Z])/g, (sign) => ` ${SIGNS[sign]!} `)
+    .replace(/\\(times|div|pm|approx|rightarrow)(?![a-zA-Z])/g, (_, sign: string) => ` ${SIGNS[sign]!} `)
+    .replace(/\\(sin|cos|tan|log|ln)(?![a-zA-Z_^])/g, ' $1')
     .replace(/\s*([=<>+])\s*/g, ' $1 ')
     .replace(/\s+/g, ' ')
     .trim()
-  return /[\\{}^_]/.test(text) ? mathInWords(tex) : text
+  if (!/[\\{}^_]/.test(text)) return text
+  return canSay(tex) ? mathInWords(tex) : ELSEWHERE
 }
 
 function plain(inlines: readonly Inline[]): string {

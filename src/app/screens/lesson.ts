@@ -55,6 +55,7 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
     scene: Promise.all([settingOf(content, course, lesson.place), studyOf(content, modelOf(lesson))]).then(
       ([place, study]) => ({ ...place, study }),
     ),
+    studies: place,
     step: () => (session.open ? `step ${session.step.id}` : undefined),
     focus: view.focus,
     enter(beside) {
