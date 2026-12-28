@@ -1,0 +1,399 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "draw-a-door-wedge",
+  "minutes": 25,
+  "title": "Draw a door wedge",
+  "summary": "Look into the glass box. Then draw three views of a door wedge, and choose the sizes that a builder needs.",
+  "sources": ["mcgill", "bc-multi", "mit"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["practical.drawings.views", "practical.drawings.sketch-object"],
+  "difficulty": 0.4,
+  "goal": "A door wedge keeps a door open. Your drawing should let someone make one. (The glass box stands on its own stand. All else is on the table.) One square is 1 cm. Do parts 1 to 5 in order.\n\n*The wedge:* it is 8 cm long and 3 cm wide. The thick end is on the left, and it is 4 cm high. The thin end is on the right, and it is 1 cm high. The top is one straight slope.\n\n1. *The glass box.* Make the wood transparent, and look closely at the hole. Then set the step in which all three views lie flat.\n2. *Front view.* Corners A and B at the bottom are right. Move C to the top of the thin end. Move D to the top of the thick end.\n3. *Top view.* Look straight down on the wedge. Move C and D up, until the view is as deep as the wedge is wide.\n4. *Right side view.* You look at the thin end, and the thick end rises behind it. Move C and D until the outline is right. (On paper, you would add a level line at 1 cm. There the thin end stops, and the slope begins.)\n5. *Sizes.* Put each size card on “The builder needs it” or “Leave it out”. Give each size only once. For the heights, choose those that a builder can measure straight up from the bottom.",
+  "materials": [
+    {
+      "id": "glass",
+      "name": "Block in a glass box",
+      "equipment": "study-model",
+      "model": "glass-box"
+    },
+    {
+      "id": "front-board",
+      "name": "Front view of the wedge",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 10,
+        "y-from": 0,
+        "y-to": 6,
+        "points": 4,
+        "join": 2,
+        "start-x1": 0,
+        "start-y1": 0,
+        "start-x2": 8,
+        "start-y2": 0,
+        "start-x3": 6,
+        "start-y3": 5,
+        "start-x4": 2,
+        "start-y4": 6
+      }
+    },
+    {
+      "id": "top-board",
+      "name": "Top view of the wedge",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 10,
+        "y-from": 0,
+        "y-to": 6,
+        "points": 4,
+        "join": 2,
+        "start-x1": 0,
+        "start-y1": 0,
+        "start-x2": 8,
+        "start-y2": 0,
+        "start-x3": 8,
+        "start-y3": 1,
+        "start-x4": 0,
+        "start-y4": 1
+      }
+    },
+    {
+      "id": "side-board",
+      "name": "Right side view of the wedge",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 10,
+        "y-from": 0,
+        "y-to": 6,
+        "points": 4,
+        "join": 2,
+        "start-x1": 0,
+        "start-y1": 0,
+        "start-x2": 3,
+        "start-y2": 0,
+        "start-x3": 3,
+        "start-y3": 1,
+        "start-x4": 0,
+        "start-y4": 1
+      }
+    },
+    {
+      "id": "need",
+      "name": "Chart “The builder needs it”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "leave",
+      "name": "Chart “Leave it out”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "s-long",
+      "name": "Card “8 cm long”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-wide",
+      "name": "Card “3 cm wide”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-thick",
+      "name": "Card “4 cm high at the thick end”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-thin",
+      "name": "Card “1 cm high at the thin end”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-again",
+      "name": "Card “3 cm wide, given once more”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-fall",
+      "name": "Card “The top falls by 3 cm”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "box-stage",
+      "title": "The glass box",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "see-through",
+          "instruction": "Set the view to transparent.",
+          "action": "set",
+          "target": "glass",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "transparent"
+          },
+          "hint": "The view is one of the settings of the glass box.",
+          "feedback": "Choose the view “transparent”."
+        },
+        {
+          "id": "find-hole",
+          "instruction": "Look closely at the hole in the block.",
+          "action": "inspect",
+          "target": "glass-hole",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It goes straight down through the low part.",
+          "feedback": "Look inside the wood, in the low part.",
+          "find": true
+        },
+        {
+          "id": "flat",
+          "instruction": "Set the step in which all three views lie flat.",
+          "action": "set",
+          "target": "glass",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "It is the last step.",
+          "feedback": "In which step does the box open?"
+        }
+      ]
+    },
+    {
+      "id": "front-stage",
+      "title": "Front view",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "c-across",
+          "instruction": "Set how far across C is, so that it is above the thin end.",
+          "action": "set",
+          "target": "front-board",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": 8
+          },
+          "hint": "The thin end is at the right end of the wedge. How long is the wedge?",
+          "feedback": "C belongs right above B."
+        },
+        {
+          "id": "c-up",
+          "instruction": "Set how high C is.",
+          "action": "set",
+          "target": "front-board",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 1
+          },
+          "hint": "C is the top of the thin end.",
+          "feedback": "How high is the thin end?"
+        },
+        {
+          "id": "d-across",
+          "instruction": "Set how far across D is, so that it is above the thick end.",
+          "action": "set",
+          "target": "front-board",
+          "check": {
+            "type": "equals",
+            "property": "x4",
+            "value": 0
+          },
+          "hint": "The thick end is at the left end of the wedge.",
+          "feedback": "D belongs right above A."
+        },
+        {
+          "id": "d-up",
+          "instruction": "Set how high D is.",
+          "action": "set",
+          "target": "front-board",
+          "check": {
+            "type": "equals",
+            "property": "y4",
+            "value": 4
+          },
+          "hint": "D is the top of the thick end.",
+          "feedback": "How high is the thick end?"
+        }
+      ]
+    },
+    {
+      "id": "top-stage",
+      "title": "Top view",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "top-c",
+          "instruction": "Set how far up C is in the top view.",
+          "action": "set",
+          "target": "top-board",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 3
+          },
+          "hint": "From above, you see the length and the width.",
+          "feedback": "The top view does not show the height. How wide is the wedge?"
+        },
+        {
+          "id": "top-d",
+          "instruction": "Set how far up D is in the top view.",
+          "action": "set",
+          "target": "top-board",
+          "check": {
+            "type": "equals",
+            "property": "y4",
+            "value": 3
+          },
+          "hint": "The outline is a rectangle. So C and D are equally far up.",
+          "feedback": "The top view does not show the height. How wide is the wedge?"
+        }
+      ]
+    },
+    {
+      "id": "side-stage",
+      "title": "Right side view",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "side-c",
+          "instruction": "Set how high C is in the right side view.",
+          "action": "set",
+          "target": "side-board",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 4
+          },
+          "hint": "Behind the thin end, you still see the thick end.",
+          "feedback": "The thin end is 1 cm high. But what rises behind it?"
+        },
+        {
+          "id": "side-d",
+          "instruction": "Set how high D is in the right side view.",
+          "action": "set",
+          "target": "side-board",
+          "check": {
+            "type": "equals",
+            "property": "y4",
+            "value": 4
+          },
+          "hint": "The outline goes up to the highest place of the wedge.",
+          "feedback": "The thin end is 1 cm high. But what rises behind it?"
+        }
+      ]
+    },
+    {
+      "id": "size-stage",
+      "title": "Sizes",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-long",
+          "instruction": "Put the size “8 cm long” on the right chart.",
+          "action": "place",
+          "target": "s-long",
+          "to": "need",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could a builder make the wedge without this card? Is it said already?",
+          "feedback": "A builder needs four sizes. The other cards can be worked out, or they say a thing twice."
+        },
+        {
+          "id": "put-wide",
+          "instruction": "Put the size “3 cm wide” on the right chart.",
+          "action": "place",
+          "target": "s-wide",
+          "to": "need",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could a builder make the wedge without this card? Is it said already?",
+          "feedback": "A builder needs four sizes. The other cards can be worked out, or they say a thing twice."
+        },
+        {
+          "id": "put-thick",
+          "instruction": "Put the size “4 cm high at the thick end” on the right chart.",
+          "action": "place",
+          "target": "s-thick",
+          "to": "need",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can a builder measure this straight up from the bottom?",
+          "feedback": "A builder needs four sizes. The other cards can be worked out, or they say a thing twice."
+        },
+        {
+          "id": "put-thin",
+          "instruction": "Put the size “1 cm high at the thin end” on the right chart.",
+          "action": "place",
+          "target": "s-thin",
+          "to": "need",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can a builder measure this straight up from the bottom?",
+          "feedback": "A builder needs four sizes. The other cards can be worked out, or they say a thing twice."
+        },
+        {
+          "id": "put-again",
+          "instruction": "Put the size “3 cm wide, given once more” on the right chart.",
+          "action": "place",
+          "target": "s-again",
+          "to": "leave",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could a builder make the wedge without this card? Is it said already?",
+          "feedback": "A builder needs four sizes. The other cards can be worked out, or they say a thing twice."
+        },
+        {
+          "id": "put-fall",
+          "instruction": "Put the size “The top falls by 3 cm” on the right chart.",
+          "action": "place",
+          "target": "s-fall",
+          "to": "leave",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can a builder measure this straight up from the bottom?",
+          "feedback": "A builder needs four sizes. The other cards can be worked out, or they say a thing twice."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 25,
+    "passScore": 0.7
+  }
+}

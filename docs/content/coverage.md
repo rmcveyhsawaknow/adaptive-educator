@@ -12,7 +12,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Computing | 0 of 0 | 0 of 3 | 0 of 15 | 0 of 6 | 0 of 24 |
 | English | 15 of 15 | 20 of 20 | 14 of 14 | 12 of 14 | 61 of 63 |
 | Geography | 4 of 4 | 7 of 7 | 7 of 7 | 4 of 5 | 22 of 23 |
-| Math | 21 of 21 | 37 of 37 | 33 of 33 | 16 of 26 | 107 of 117 |
+| Math | 21 of 21 | 37 of 37 | 34 of 34 | 16 of 26 | 108 of 118 |
 | Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 9 | 8 of 40 |
 | Science | 10 of 10 | 21 of 21 | 32 of 35 | 16 of 22 | 79 of 88 |
 | Social studies | 8 of 8 | 11 of 11 | 16 of 16 | 10 of 12 | 45 of 47 |
@@ -45,7 +45,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Math | place-value | 10 of 10 | 1 to 5 |
 | Math | fractions | 14 of 14 | 2 to 6 |
 | Math | measurement | 12 of 12 | 1 to 5 |
-| Math | geometry | 17 of 17 | K to 10 |
+| Math | geometry | 18 of 18 | K to 10 |
 | Math | ratios | 5 of 5 | 6 to 7 |
 | Math | numbers | 7 of 10 | 6 to 12 |
 | Math | algebra | 11 of 12 | 6 to 11 |
@@ -78,7 +78,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | --- | --- | --- |
 | c3 | 67 | 283 |
 | ccss-ela | 68 | 574 |
-| ccss-math | 175 | 385 |
+| ccss-math | 176 | 385 |
 | csta | 26 | 148 |
 | ncas | 15 | 73 |
 | ngss | 98 | 208 |
