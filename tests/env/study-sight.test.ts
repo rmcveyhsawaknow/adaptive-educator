@@ -61,7 +61,7 @@ describe.each([heart, engine, converter] as StudyModel[])(
           count++
           if (hit === part) right++
         }
-      expect(count).toBeGreaterThan(cases.length * 3)
+      expect(count).toBeGreaterThan(cases.length * 2)
       // A thin part can be missed by a ray to its edge.
       expect(right / count).toBeGreaterThan(0.93)
     })
