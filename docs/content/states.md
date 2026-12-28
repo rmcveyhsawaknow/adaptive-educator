@@ -102,7 +102,7 @@ One file for each state in `content/standards/coverage/`, such as `tx.json`. A s
 | `older` | `true` when the state has a newer version than this document |
 | `total` | How many different codes the document has for these grades |
 | `covered`, `part`, `missing` | Lists of the state's codes. Each code stands in one list only |
-| `courses` | Ids of the published courses behind `covered` and `part` |
+| `courses` | Ids of the published courses behind `covered` and `part`. A draft does not count, because learners cannot open it |
 | `note` | Optional, in plain words for parents. For example that one code stands for several standards |
 
 `missing` holds only codes that were compared and that no published course teaches. What is in no list is shown as not checked yet. A code that stands for several standards is `covered` only when all of them are.

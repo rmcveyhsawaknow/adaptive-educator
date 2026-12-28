@@ -294,7 +294,7 @@ describe('coverage of a state', () => {
   const courseText = (status: string) =>
     readContentFolder('content')
       .get('courses/fractions/course.json')!
-      .replace('"status": "published"', `"status": "${status}"`)
+      .replace(/"status": "\w+"/, `"status": "${status}"`)
   const problemsOf = (over: object, status = 'published', state = true) => {
     const files = readContentFolder('content')
     files.set('courses/fractions/course.json', courseText(status))

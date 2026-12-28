@@ -64,7 +64,7 @@ it('puts the facts of all states in one file, with shared standards by name', ()
 })
 
 it('counts what is covered and names what is missing and the courses', () => {
-  const { course } = [...library.courses.values()].find(({ course }) => course.status === 'published')!
+  const { course } = library.courses.get('fractions')!
   const entry = {
     grades: [4],
     document: { title: 'Math' },

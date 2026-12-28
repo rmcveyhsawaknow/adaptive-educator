@@ -79,7 +79,9 @@ const fitting = (entries: readonly CoverageCount[] | undefined, grades: GradeCho
 function coveragePart(entries: readonly CoverageCount[]): Child[] {
   if (entries.length === 0) return []
   const byId = new Map(entries.flatMap(({ courses }) => courses).map((course) => [course.id, course.title]))
-  const documents = new Map(entries.map(({ document, older }) => [document.title, { ...document, older }]))
+  const documents = new Map(entries.map(({ document }) => [document.title, document]))
+  const isOlder = (title: string) =>
+    entries.some(({ document, older }) => older && document.title === title)
   return [
     ...entries.map((entry) =>
       el(
@@ -97,9 +99,9 @@ function coveragePart(entries: readonly CoverageCount[]): Child[] {
       [...byId].map(([id, title]) => el('a', { href: hrefTo({ name: 'course', course: id }) }, title)),
     ),
     el('h4', {}, 'What we compared with'),
-    ...[...documents.values()].flatMap(({ title, link, older }) => [
+    ...[...documents.values()].flatMap(({ title, link }) => [
       link ? officialLink(link, title) : el('p', {}, title),
-      !!older &&
+      isOlder(title) &&
         el('p', {}, 'The state has a newer version of this document. We have not compared with it yet.'),
     ]),
     el('h4', {}, 'What the state says'),
