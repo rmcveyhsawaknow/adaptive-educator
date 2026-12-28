@@ -1,0 +1,334 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "sixteen-sections",
+  "title": "Sixteen sections",
+  "summary": "Read a label and find what you need in a safety data sheet.",
+  "skills": ["science.labwork.chemical-safety"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-label",
+        "type": "choice",
+        "skills": ["science.labwork.good-practice"],
+        "prompt": "A bottle says: “Ethanol, 70%, store away from heat, use before June 2027.” Which of the four things is missing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the strength",
+            "feedback": "It is there: 70%."
+          },
+          {
+            "id": "b",
+            "text": "the storage",
+            "feedback": "It is there: away from heat."
+          },
+          {
+            "id": "c",
+            "text": "none of them"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Go through the four things.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Identity, strength, storage and expiration date are all on it.",
+        "difficulty": 2.4,
+        "sources": ["glp"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Careful how?",
+      "body": "You are new in a lab in Rotterdam. A colleague hands you a bottle and says: “Careful with that.” Careful how? With fire? With your skin? With the bottle next to it?"
+    },
+    {
+      "id": "signs",
+      "type": "image",
+      "title": "Signs on the label",
+      "image": {
+        "src": "media/signs.svg",
+        "alt": "Three signs in red diamonds. A flame: catches fire. A corrosion sign, drops eating into two surfaces: burns skin. An exclamation mark: irritates."
+      },
+      "body": "The label answers first. Signs like these are used in many countries. The flame stands for things that catch fire easily. The corrosion sign stands for things that burn skin, damage eyes or eat metal. The exclamation mark stands for several milder hazards, such as irritated skin. There are nine signs in all. A skull stands for poisons that can kill or badly harm with one small dose.",
+      "sources": ["pictograms", "labels"]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Danger or warning",
+      "body": "Next to the signs stands one of two **signal words**. *Danger* is for the more severe hazards, and *Warning* for the less severe ones. A label has only one of them. If a product has a hazard of each kind, it says *Danger*. Then come sentences that say what can happen and what to do.",
+      "sources": ["labels"]
+    },
+    {
+      "id": "sections",
+      "type": "image",
+      "title": "Always the same order",
+      "image": {
+        "src": "media/sections.svg",
+        "alt": "A table of sections. 2 hazards, 4 first aid, 5 fire, 6 spills and leaks, 7 handling and storage, 8 limits and protection, 10 what it reacts with."
+      },
+      "body": "A label is short. The full story is in the **safety data sheet**, or SDS. It always has the same 16 sections in the same order, whoever made the product. So you can learn where to look *once*. The table shows the seven that you need most at the bench. Section 1 has the name of the product and a phone number for emergencies. Section 9 has numbers such as the boiling point.",
+      "sources": ["sds"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You will use Cleaner R-7 for the first time. What do you look up *before* you open the bottle?",
+      "work": [
+        "Section 2: what can it do to me?",
+        "Section 8: what do I wear, and do I need a hood?",
+        "Section 7: what must not stand next to it?",
+        "Section 4: what do I do if it gets on me? Read this now. With a burning eye, you cannot read."
+      ],
+      "answer": "2, 8, 7 and 4, and the way to the eyewash. This takes about five minutes.",
+      "sources": ["sds"]
+    },
+    {
+      "id": "try-find",
+      "type": "check",
+      "title": "Find the section",
+      "item": {
+        "id": "find-section",
+        "type": "match",
+        "skills": ["science.labwork.chemical-safety"],
+        "prompt": "Match each question to the section that answers it.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "It is on my hand. What now?",
+            "right": "Section 4, first-aid measures"
+          },
+          {
+            "id": "p2",
+            "left": "Which gloves do I need?",
+            "right": "Section 8, protection"
+          },
+          {
+            "id": "p3",
+            "left": "May it stand beside the bleach?",
+            "right": "Section 7, handling and storage"
+          },
+          {
+            "id": "p4",
+            "left": "It ran over the floor. What now?",
+            "right": "Section 6, accidental release"
+          }
+        ],
+        "hints": [
+          {
+            "text": "First aid comes early, and gloves come with the exposure limits.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "These four have the same number in every data sheet.",
+        "difficulty": 2.9,
+        "sources": ["sds"]
+      },
+      "others": [
+        {
+          "id": "find-fire",
+          "type": "choice",
+          "skills": ["science.labwork.chemical-safety"],
+          "prompt": "A small bottle of solvent is burning. Which section tells the fire crew what they can put it out with?",
+          "options": [
+            {
+              "id": "a",
+              "text": "section 5"
+            },
+            {
+              "id": "b",
+              "text": "section 9",
+              "feedback": "This one has numbers such as the boiling point."
+            },
+            {
+              "id": "c",
+              "text": "section 16",
+              "feedback": "This one has the date of the sheet."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "It comes right after first aid.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Section 5 has the fire-fighting measures, also what *not* to use.",
+          "difficulty": 2.4,
+          "sources": ["sds"]
+        },
+        {
+          "id": "find-date",
+          "type": "choice",
+          "skills": ["science.labwork.chemical-safety"],
+          "prompt": "You find two data sheets for the same product, and they name different gloves. What do you check first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "which of them is longer",
+              "feedback": "Length tells you nothing here."
+            },
+            {
+              "id": "b",
+              "text": "which gloves cost less",
+              "feedback": "Price does not make a glove safe."
+            },
+            {
+              "id": "c",
+              "text": "the date in section 16 of each"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What could have changed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Section 16 says when the sheet was made or last changed. Use the newest one, and check that it is from the maker of *your* bottle.",
+          "difficulty": 3.4,
+          "sources": ["sds"]
+        }
+      ]
+    },
+    {
+      "id": "sheet",
+      "type": "image",
+      "title": "Read a real one like this",
+      "image": {
+        "src": "media/sheet.svg",
+        "alt": "Made-up data sheet. 2: Danger, severe skin burns and eye damage. 7: keep away from bleach and other alkalis. 8: splash goggles, face shield, nitrile gloves."
+      },
+      "body": "Here is a part of a made-up sheet for an acid cleaner. Section 7 matters more than it seems. **Incompatible** things react with each other when they meet, for example if two bottles leak on one shelf. So chemicals are sorted by what they can stand next to, and *not* by the alphabet.",
+      "sources": ["sds", "school-guide"]
+    },
+    {
+      "id": "try-shelf",
+      "type": "check",
+      "title": "Put it away",
+      "item": {
+        "id": "shelf",
+        "type": "choice",
+        "skills": ["science.labwork.chemical-safety"],
+        "prompt": "You unpack Cleaner R-7. Where does it go? Use the sheet.",
+        "image": {
+          "src": "media/sheet.svg",
+          "alt": "Made-up data sheet for Cleaner R-7. 7: keep away from bleach and other alkalis."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "on the shelf with the bleach, because both are for cleaning",
+            "feedback": "Section 7 says to keep it away from bleach. The two can react and give off a harmful gas."
+          },
+          {
+            "id": "b",
+            "text": "in the cabinet for acids, away from the bleach"
+          },
+          {
+            "id": "c",
+            "text": "under R, because the shelf is sorted by the alphabet",
+            "feedback": "The alphabet can put two things together that must never meet."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does section 7 say?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is an acid cleaner. The sheet says to keep it away from bleach and other alkalis.",
+        "difficulty": 2.9,
+        "sources": ["school-guide"]
+      },
+      "others": [
+        {
+          "id": "one-word",
+          "type": "choice",
+          "skills": ["science.labwork.chemical-safety"],
+          "prompt": "A product has one severe hazard and two mild ones. Which signal word is on the label?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Warning, because most of its hazards are mild",
+              "feedback": "The worst hazard decides."
+            },
+            {
+              "id": "b",
+              "text": "Both words, one for each kind",
+              "feedback": "A label has only one signal word."
+            },
+            {
+              "id": "c",
+              "text": "Danger"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which hazard decides?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If one hazard needs “Danger”, only “Danger” is on the label.",
+          "difficulty": 2.4,
+          "sources": ["labels"]
+        },
+        {
+          "id": "small-cup",
+          "type": "choice",
+          "skills": ["science.labwork.chemical-safety"],
+          "prompt": "You pour some solvent from a bottle with a full label into an empty jar. You will use it up over the next week. What does the jar need?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a label with its name and hazards"
+            },
+            {
+              "id": "b",
+              "text": "nothing, because the big bottle has a label",
+              "feedback": "Tomorrow somebody finds the jar and not the bottle."
+            },
+            {
+              "id": "c",
+              "text": "a lid, and a note in your own notebook",
+              "feedback": "Nobody else will look into your notebook."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who will find the jar tomorrow?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only a container that you use up yourself right away may stay without a label. Even then, a label is the better habit.",
+          "difficulty": 3.4,
+          "sources": ["labels", "lab-standard"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Look at a cleaning product at home, without opening it. Which signs and which signal word does it have? What does it say about mixing? In the US, products for the home follow other label rules, so it may look different."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Goggles come last”. Protection starts long before you put anything on."
+    }
+  ]
+}

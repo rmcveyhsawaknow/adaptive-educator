@@ -1,0 +1,459 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "science-at-work-check",
+  "minutes": 26,
+  "title": "Show what you can do",
+  "summary": "Fourteen questions about records, safety and honest work.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-when",
+      "type": "choice",
+      "skills": ["science.labwork.good-practice"],
+      "prompt": "When do you write down a reading?",
+      "options": [
+        {
+          "id": "a",
+          "text": "at the end of the shift, when there is time to be neat",
+          "feedback": "By then you may have forgotten something."
+        },
+        {
+          "id": "b",
+          "text": "as soon as you see it"
+        },
+        {
+          "id": "c",
+          "text": "as soon as you know that it fits the others",
+          "feedback": "Then readings that do not fit might never be written down."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What can go wrong if you wait?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Raw data are written directly and promptly.",
+      "difficulty": 1.9,
+      "sources": ["glp"]
+    },
+    {
+      "id": "check-correct",
+      "type": "choice",
+      "skills": ["science.labwork.good-practice"],
+      "prompt": "In the lab’s computer system, Ivo types 18.2 in place of 12.8. What must a good system do when he corrects it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace 18.2, so that the file has no wrong numbers.",
+          "feedback": "Then nobody can see that something was changed."
+        },
+        {
+          "id": "b",
+          "text": "Keep 18.2, and add 12.8 with reason, name and date."
+        },
+        {
+          "id": "c",
+          "text": "Lock the file, so that the number can never be changed.",
+          "feedback": "A mistake must be corrected. How does it stay visible?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did you do on paper?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rules for paper also hold for computers: the first entry stays readable.",
+      "difficulty": 2.4,
+      "sources": ["glp"]
+    },
+    {
+      "id": "check-weight",
+      "type": "numeric",
+      "skills": ["science.labwork.good-practice"],
+      "prompt": "A check weight of 20.000 g may be off by 0.002 g. What is the smallest reading that still passes, in grams?",
+      "answer": 19.998,
+      "unit": "g",
+      "hints": [
+        {
+          "text": "Take the limit away from the known weight.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20.000 − 0.002 = 19.998.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 20.002,
+          "feedback": "This is the largest reading that passes."
+        },
+        {
+          "answer": 19.98,
+          "feedback": "Watch the place of the 2. It is thousandths."
+        }
+      ]
+    },
+    {
+      "id": "check-since",
+      "type": "choice",
+      "skills": ["science.labwork.good-practice"],
+      "prompt": "A thermometer passed its check on March 1 and on April 1, and failed on May 1. What do you do with the results from April?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep them, because the thermometer passed in April.",
+          "feedback": "It passed on April *1*. What about April 20?"
+        },
+        {
+          "id": "b",
+          "text": "Throw them away without a word.",
+          "feedback": "They may be right. And silence is never an option."
+        },
+        {
+          "id": "c",
+          "text": "Look at them again, and tell those who used them."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "When was it last known to be right?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At some time after April 1 the thermometer went out of its limit. So all results since then are in doubt.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-label",
+      "type": "choice",
+      "skills": ["science.labwork.good-practice"],
+      "prompt": "Which label on a solution is complete?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Citric acid, 5%, keep cool, use before 3/2027"
+        },
+        {
+          "id": "b",
+          "text": "Citric acid, 5%, made by Ana for the test on Monday",
+          "feedback": "How is it stored, and when does it expire?"
+        },
+        {
+          "id": "c",
+          "text": "Citric acid, strong, keep cool, use before 3/2027",
+          "feedback": "“Strong” is not a number."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Go through the four things.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has the name, the strength, the storage and the expiration date.",
+      "difficulty": 2.4,
+      "sources": ["glp"]
+    },
+    {
+      "id": "check-sections",
+      "type": "match",
+      "skills": ["science.labwork.chemical-safety"],
+      "prompt": "Match each case to the section of the data sheet.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "A drum leaks in the hall.",
+          "right": "Section 6, accidental release"
+        },
+        {
+          "id": "p2",
+          "left": "You want to know which mask to use.",
+          "right": "Section 8, protection"
+        },
+        {
+          "id": "p3",
+          "left": "The maker must say if water may be used on a fire.",
+          "right": "Section 5, fire-fighting measures"
+        },
+        {
+          "id": "p4",
+          "left": "You plan where to keep the drums.",
+          "right": "Section 7, handling and storage"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Fire comes before spills, and spills come before storage.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The numbers are the same in every data sheet.",
+      "difficulty": 2.9,
+      "sources": ["sds"]
+    },
+    {
+      "id": "check-word",
+      "type": "choice",
+      "skills": ["science.labwork.chemical-safety"],
+      "prompt": "Bottle A says “Warning”. Bottle B, with the same kind of hazard, says “Danger”. What do you know?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both are equally harmful, because the kind is the same.",
+          "feedback": "Then they would have the same word."
+        },
+        {
+          "id": "b",
+          "text": "A is more harmful than B.",
+          "feedback": "It is the other way around."
+        },
+        {
+          "id": "c",
+          "text": "B is more harmful than A."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which of the two words is stronger?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Danger” is for the more severe hazards in a kind.",
+      "difficulty": 2.4,
+      "sources": ["labels"]
+    },
+    {
+      "id": "check-level",
+      "type": "choice",
+      "skills": ["science.labwork.chemical-safety"],
+      "prompt": "A workshop sprays paint by hand, and the workers breathe the mist. There is money for *one* change. Which one protects best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "better masks, and a poster on how to wear them",
+          "feedback": "A mask and a poster are the two weakest levels."
+        },
+        {
+          "id": "b",
+          "text": "a closed box in which a machine sprays"
+        },
+        {
+          "id": "c",
+          "text": "shorter shifts for the people who spray",
+          "feedback": "It helps, but the mist is still there."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one works even if somebody forgets it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The box stands between the people and the mist. It works also when nobody thinks of it.",
+      "difficulty": 3.4,
+      "sources": ["controls"]
+    },
+    {
+      "id": "check-hood",
+      "type": "choice",
+      "skills": ["science.labwork.chemical-safety"],
+      "prompt": "Which of these hoods protects the worker best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bottles for the whole week stand along the back, and the glass is fully up.",
+          "feedback": "Bottles block the air, and the glass is not at its mark."
+        },
+        {
+          "id": "b",
+          "text": "A fan beside the hood blows cool air at the worker.",
+          "feedback": "A fan disturbs the air that goes into the hood."
+        },
+        {
+          "id": "c",
+          "text": "It is empty but for one beaker, 8 inches behind the front."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What could stop the air?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The air can flow, and the work is more than 6 inches inside.",
+      "difficulty": 2.9,
+      "sources": ["hood"]
+    },
+    {
+      "id": "check-skin",
+      "type": "choice",
+      "skills": ["science.labwork.chemical-safety"],
+      "prompt": "A strong acid runs over your sleeve and onto your arm. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take the sleeve off your arm and flush with a lot of water."
+        },
+        {
+          "id": "b",
+          "text": "Put something alkaline on it to stop the acid.",
+          "feedback": "A reaction on your skin can make more heat. Water is the right thing."
+        },
+        {
+          "id": "c",
+          "text": "Wipe it off with a dry cloth, and finish the step.",
+          "feedback": "The acid stays in the cloth and on your skin."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What gets the acid off your arm?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Get the wet clothes off, flush at once, and let somebody get help.",
+      "difficulty": 2.9,
+      "sources": ["hcl"]
+    },
+    {
+      "id": "check-misconduct",
+      "type": "choice",
+      "skills": ["science.labwork.research-ethics"],
+      "prompt": "Which case is *not* research misconduct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nia fills in two missing days with likely numbers.",
+          "feedback": "These data are made up. That is fabrication."
+        },
+        {
+          "id": "b",
+          "text": "Teo mixed up two samples, found out, and reported it."
+        },
+        {
+          "id": "c",
+          "text": "Bo turns down the light in a photo, so that a band disappears, and says nothing.",
+          "feedback": "The photo no longer shows what was there. That is falsification."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who made something up, and who made a mistake?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It was an honest error, and he put it right.",
+      "difficulty": 2.9,
+      "sources": ["misconduct"]
+    },
+    {
+      "id": "check-exclude",
+      "type": "choice",
+      "skills": ["science.labwork.research-ethics"],
+      "prompt": "Of 30 plants, 2 died after a pump failed. The pump log shows it. How do you report this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“We tested 28 plants.”",
+          "feedback": "The reader does not learn that there were 30."
+        },
+        {
+          "id": "b",
+          "text": "“We tested 30 plants”, and count the dead ones as size 0.",
+          "feedback": "They did not die of what you tested. This makes the result wrong."
+        },
+        {
+          "id": "c",
+          "text": "“We tested 30 plants. 2 were left out after a pump failure.”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the reader need to know?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There is a reason that does not come from the result, and the reader learns of it.",
+      "difficulty": 3.4,
+      "sources": ["misconduct"]
+    },
+    {
+      "id": "check-consent",
+      "type": "choice",
+      "skills": ["science.labwork.research-ethics"],
+      "prompt": "A doctor asks patients to join a study. Which sentence belongs in the talk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“If you say no, we will have to find you another doctor.”",
+          "feedback": "Then a no has a price. This is not a free choice."
+        },
+        {
+          "id": "b",
+          "text": "“You can stop at any time, and your care stays the same.”"
+        },
+        {
+          "id": "c",
+          "text": "“You need not read this. It is only for our files.”",
+          "feedback": "People must understand what they agree to."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What makes a yes free?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A yes counts only if a no costs nothing.",
+      "difficulty": 2.4,
+      "sources": ["common-rule", "belmont"]
+    },
+    {
+      "id": "check-small",
+      "type": "choice",
+      "skills": ["science.labwork.research-ethics"],
+      "prompt": "A report on a valley with 150 people says: “One man of 41, a baker, has the illness.” The name is left out. Is that enough?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because without a name nobody can know who it is.",
+          "feedback": "How many bakers of 41 live there?"
+        },
+        {
+          "id": "b",
+          "text": "Yes, if the report is read only by experts.",
+          "feedback": "The report can get to anyone, also in the valley."
+        },
+        {
+          "id": "c",
+          "text": "No, because everyone there will know him."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many people fit this description?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In a small group, a few details are as good as a name. “A few adults in the valley have the illness” would be better.",
+      "difficulty": 3.4,
+      "sources": ["common-rule"]
+    }
+  ]
+}

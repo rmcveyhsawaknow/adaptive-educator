@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "every-number-you-got",
+  "title": "Every number you got",
+  "summary": "Tell honest error from misconduct, and report the results that do not fit.",
+  "skills": ["science.labwork.research-ethics"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-levels",
+        "type": "choice",
+        "skills": ["science.labwork.chemical-safety"],
+        "prompt": "Which protection is the strongest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "gloves of the right kind, worn all the time",
+            "feedback": "What you wear is the last level."
+          },
+          {
+            "id": "b",
+            "text": "a method that does not need the poison"
+          },
+          {
+            "id": "c",
+            "text": "a hood that was checked this morning",
+            "feedback": "It is good, but one thing is better."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the five levels.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Remove the hazard, and nobody has to be protected from it.",
+        "difficulty": 2.9,
+        "sources": ["controls"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The odd one out",
+      "body": "Twelve samples. Eleven lie on a fine line, and one lies far away. Your boss wants the report by five. It would look so much better without that one."
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Three things you must not do",
+      "body": "US rules name three kinds of **research misconduct**.\n\n- **Fabrication:** to make up data or results.\n- **Falsification:** to change or leave out data, or to manipulate materials or equipment, so that the record no longer shows what was done.\n- **Plagiarism:** to use the ideas, methods, results or words of others without giving them credit.\n\nAn honest mistake is *not* misconduct, and neither is a different opinion. That is why you can report your own mistakes.",
+      "sources": ["misconduct"]
+    },
+    {
+      "id": "try-name",
+      "type": "check",
+      "title": "Give it a name",
+      "item": {
+        "id": "name-three",
+        "type": "match",
+        "skills": ["science.labwork.research-ethics"],
+        "prompt": "Match each case to its name.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Fatma writes down readings for a day when the machine was off.",
+            "right": "fabrication"
+          },
+          {
+            "id": "p2",
+            "left": "Olek leaves out the three patients who got worse, and does not say so.",
+            "right": "falsification"
+          },
+          {
+            "id": "p3",
+            "left": "Lena copies a paragraph from a report by others as her own.",
+            "right": "plagiarism"
+          },
+          {
+            "id": "p4",
+            "left": "Sam reads the wrong display, finds out, and corrects it with a note.",
+            "right": "honest error"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which of them is no misconduct at all?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Made up, changed or left out, taken from others, and a mistake that was put right.",
+        "difficulty": 2.9,
+        "sources": ["misconduct"]
+      },
+      "others": [
+        {
+          "id": "image",
+          "type": "choice",
+          "skills": ["science.labwork.research-ethics"],
+          "prompt": "A picture from a microscope shows a stain that spoils the result. The author paints it out and does not say so. What is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "falsification"
+            },
+            {
+              "id": "b",
+              "text": "good style, because pictures should be clear",
+              "feedback": "The stain was part of the data."
+            },
+            {
+              "id": "c",
+              "text": "plagiarism",
+              "feedback": "Nothing was taken from others."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Does the picture still show what was seen?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The picture no longer shows what was there.",
+          "difficulty": 2.4,
+          "sources": ["misconduct"]
+        },
+        {
+          "id": "error-late",
+          "type": "choice",
+          "skills": ["science.labwork.research-ethics"],
+          "prompt": "After a paper is out, the authors find that a formula in their table was wrong. What should they do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Say nothing, because it was not on purpose.",
+              "feedback": "Now they know. If they stay silent, others build on it."
+            },
+            {
+              "id": "b",
+              "text": "Fix it quietly in the next paper.",
+              "feedback": "Readers of the first one would never learn of it."
+            },
+            {
+              "id": "c",
+              "text": "Tell the journal and publish a correction."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who is using the wrong number right now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The error was honest. Keeping it hidden would not be.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "outlier",
+      "type": "text",
+      "title": "What to do with the odd one",
+      "body": "Back to the odd sample. First ask: do I have a *reason*? A cracked tube in the notebook is a reason. “It does not fit” is not. If there is a reason, you may leave the value out of the calculation, but you still *report* it, together with the reason. If there is no reason, it stays in. You can also show the result both ways, with it and without it. An odd value is sometimes the most interesting one."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Five tubes give 4.1, 4.3, 4.2, 9.8 and 4.2 mg. The notebook, written before anyone saw the results, says: “tube 4 cracked while heating”. Write the honest sentence.",
+      "work": [
+        "There is a reason, and it was written down *before* the result was known.",
+        "The mean of the other four is (4.1 + 4.3 + 4.2 + 4.2) ÷ 4 = 4.2 mg.",
+        "Name the value, the reason and the number of tubes left."
+      ],
+      "answer": "“Mean 4.2 mg (4 tubes). Tube 4 gave 9.8 mg and was left out, because it cracked while heating.” The numbers are made up."
+    },
+    {
+      "id": "try-report",
+      "type": "check",
+      "title": "What goes in?",
+      "item": {
+        "id": "report-odd",
+        "type": "choice",
+        "skills": ["science.labwork.research-ethics"],
+        "prompt": "You weigh nine chips. One is much heavier. You find no fault in the notebook or in the balance. What goes into the report?",
+        "options": [
+          {
+            "id": "a",
+            "text": "all nine values, with a note on the heavy one"
+          },
+          {
+            "id": "b",
+            "text": "eight values, because one of them is clearly wrong",
+            "feedback": "You found no fault. So how do you know that it is wrong?"
+          },
+          {
+            "id": "c",
+            "text": "eight values and the mean, and the ninth if someone asks",
+            "feedback": "Nobody can ask about a value that they do not know of."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Do you have a reason that you can show?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without a reason the value stays in. The note helps the reader.",
+        "difficulty": 2.9,
+        "sources": ["misconduct"]
+      },
+      "others": [
+        {
+          "id": "reason-when",
+          "type": "choice",
+          "skills": ["science.labwork.research-ethics"],
+          "prompt": "Which reason to leave out a value is the strongest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes the line fit all the other values much better.",
+              "feedback": "This reason comes from the result itself."
+            },
+            {
+              "id": "b",
+              "text": "The freezer failed that night, as its log shows."
+            },
+            {
+              "id": "c",
+              "text": "A colleague also thinks that it looks odd.",
+              "feedback": "A feeling is not a reason, even if two people share it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which reason would still be there if the value had been normal?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The log does not depend on the result. It was there before anyone looked at the value.",
+          "difficulty": 3.4
+        },
+        {
+          "id": "best-of-ten",
+          "type": "choice",
+          "skills": ["science.labwork.research-ethics"],
+          "prompt": "A student runs a test ten times, and it works once. The report shows only that one. What is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing. The test did work.",
+              "feedback": "What would a reader believe about the test?"
+            },
+            {
+              "id": "b",
+              "text": "A better picture of the one that worked.",
+              "feedback": "A better picture would make it worse."
+            },
+            {
+              "id": "c",
+              "text": "The nine runs that did not work."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What would you want to know before you use the test?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A reader would think that the test works every time.",
+          "difficulty": 2.9,
+          "sources": ["misconduct"]
+        }
+      ]
+    },
+    {
+      "id": "pressure",
+      "type": "text",
+      "title": "Where it begins",
+      "body": "Hardly anybody plans to cheat. It starts with a deadline, a boss who wants good news, or a payment that depends on the result. So say openly who pays for the work, and what you could gain from the result. That is called a **conflict of interest**. It is not a crime to have one. It is a problem to hide it."
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You see that a friend at work has made up two readings. The job is hard to get, and the readings are not important. What could you do? Who could you talk to first?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “People and their data”. Sometimes the sample is a person."
+    }
+  ]
+}
