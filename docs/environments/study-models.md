@@ -63,7 +63,7 @@ An activity gives its room a `study`: the id, the model and where its files are.
 - **Complete.** Every part is solid.
 - **Transparent.** Shell parts go to 14% and stop writing depth, so they cannot hide what is behind them.
 - **Cut open.** One clipping plane on the shell parts. Other parts stay whole, except one that has to be cut with the shell, such as oil in the case (`"cut": true` in the file).
-- A cut face is the back of the same shape drawn in one flat color. It needs no stencil buffer, which the stage's renderer does not have. From a steep angle a thick wall shows that the face is not flat, so make walls thin where the cut can be seen from the side.
+- A cut face is the back of the same shape drawn in one flat color. It needs no stencil buffer, which the stage's renderer does not have. A clear shell, such as glass or water, keeps its own color there. From a steep angle a thick wall shows that the face is not flat, so make walls thin where the cut can be seen from the side.
 - A change takes 0.8 seconds, and none with reduced motion. Then the process does not run either, and goes on to the next step every 2.5 seconds.
 - A picked part stays solid and all others go pale. During a step only the other parts that are not shell go pale, because the learner chose how the shell is shown.
 

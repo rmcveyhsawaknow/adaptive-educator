@@ -6,7 +6,7 @@ const content = readContentFolder('content')
 const { library, problems } = validateContent(content)
 const skills = [...library.skills.values()].flatMap((file) => file.skills)
 
-const BANDS = { 'K-2': [0, 2], '3-5': [3, 5], '6-8': [6, 8], '9-12': [9, 12] } as const
+const BANDS = { 'K-2': [0, 2], '3-5': [3, 5], '6-8': [6, 8], '9-12': [9, 12], '13-16': [13, 16] } as const
 const CORE = ['math', 'ela', 'science', 'social-studies', 'geography']
 
 interface CodeList {
@@ -25,6 +25,7 @@ const inBand = (grade: number, [from, to]: readonly [number, number]) => grade >
 
 /** The grades a code covers, such as 3 to 5 for `D2.Geo.1.3-5` and 9 to 12 for `HSA.CED.A.1`. */
 function gradesOf(code: string): [number, number] {
+  if (code.startsWith('EAC')) return [13, 16]
   if (code.startsWith('HS')) return [9, 12]
   if (code.startsWith('MS')) return [6, 8]
   const arts = /^[A-Z]{2}:[A-Z][a-z]\d+\.\d\.(\d|I)/.exec(code)?.[1]
@@ -66,6 +67,7 @@ describe('skill graph content', () => {
   it('has a baseline in every core subject and grade band', () => {
     for (const subject of CORE) {
       for (const [band, range] of Object.entries(BANDS)) {
+        if (range[0] > 12) continue // Nothing after grade 12 is required of every learner.
         const count = skills.filter(
           ({ id, baseline, grade }) => baseline && subjectOf(id) === subject && inBand(grade, range),
         ).length
@@ -102,6 +104,8 @@ describe('skill graph content', () => {
     ['practical.tools.saw-drill', 'practical.safety.electrical-safety'],
     ['practical.tools.saw-drill', 'practical.safety.protective-gear'],
     ['practical.tools.troubleshoot', 'practical.safety.lockout'],
+    ['engineering.capstone.control-protect', 'engineering.core.free-body'],
+    ['engineering.capstone.control-protect', 'math.numbers.vectors'],
   ])('%s builds on %s', (id, needed) => {
     expect(requiredBy(id)).toContain(needed)
   })
