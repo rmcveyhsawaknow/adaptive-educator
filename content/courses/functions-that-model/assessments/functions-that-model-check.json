@@ -1,0 +1,646 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "functions-that-model-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Twenty-one questions about units, formulas, equations, graphs, growth and fraction exponents.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-flow",
+      "type": "numeric",
+      "skills": ["math.numbers.quantities"],
+      "prompt": "A printer makes 35 pages per minute. A book has 420 pages. How many minutes does one book take?",
+      "answer": 12,
+      "unit": "minutes",
+      "hints": [
+        {
+          "text": "Which calculation leaves only minutes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Pages ÷ pages per minute = minutes. 420 ÷ 35 = 12.",
+      "difficulty": 1.25,
+      "mistakes": [
+        {
+          "answer": 14700,
+          "feedback": "Pages × pages per minute does not give minutes."
+        }
+      ]
+    },
+    {
+      "id": "check-speed",
+      "type": "numeric",
+      "skills": ["math.numbers.quantities"],
+      "prompt": "The wind blows at 72 kilometers per hour. How many meters is this per second?",
+      "answer": 20,
+      "unit": "m/s",
+      "hints": [
+        {
+          "text": "How many meters? How many seconds?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "72,000 meters ÷ 3,600 seconds = 20.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": 1200,
+          "feedback": "This is per minute."
+        },
+        {
+          "answer": 259.2,
+          "feedback": "You multiplied by 3.6. Divide."
+        }
+      ]
+    },
+    {
+      "id": "check-digits",
+      "type": "choice",
+      "skills": ["math.numbers.quantities"],
+      "prompt": "You measure a box: 1.5 m by 0.85 m by 0.4 m. The calculator says 0.51. What is the honest way to report the volume?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.510 cubic meters",
+          "feedback": "The height has only one significant figure."
+        },
+        {
+          "id": "b",
+          "text": "0.51 cubic meters",
+          "feedback": "The height has only one significant figure."
+        },
+        {
+          "id": "c",
+          "text": "about 0.5 cubic meters"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which measurement is the least exact?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The height 0.4 has one significant figure. So the result has one, too.",
+      "difficulty": 2.2,
+      "sources": ["os-accuracy"]
+    },
+    {
+      "id": "check-solve-easy",
+      "type": "choice",
+      "skills": ["math.algebra.rearrange-formulas"],
+      "prompt": "In a circuit, the voltage V is the current I times the resistance R: $V = IR$. Which formula gives R?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$R = VI$",
+          "feedback": "I is a factor. To undo it, divide."
+        },
+        {
+          "id": "b",
+          "text": "$R = \\frac{V}{I}$"
+        },
+        {
+          "id": "c",
+          "text": "$R = \\frac{I}{V}$",
+          "feedback": "Test it with V = 12, I = 3 and R = 4."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What was done to R?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Divide both sides by I.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "check-solve-mid",
+      "type": "choice",
+      "skills": ["math.algebra.rearrange-formulas"],
+      "prompt": "The formula $y = \\frac{x - 4}{3}$ gives y. Which one gives x?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$x = 3(y + 4)$",
+          "feedback": "Multiply by 3 first. Then add 4."
+        },
+        {
+          "id": "b",
+          "text": "$x = \\frac{y}{3} + 4$",
+          "feedback": "To undo “divided by 3”, multiply."
+        },
+        {
+          "id": "c",
+          "text": "$x = 3y + 4$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What was done to x last?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Multiply both sides by 3, and then add 4.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-solve-hard",
+      "type": "choice",
+      "skills": ["math.algebra.rearrange-formulas"],
+      "prompt": "Solve $S = ab + ac$ for a.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$a = \\frac{S}{b + c}$"
+        },
+        {
+          "id": "b",
+          "text": "$a = \\frac{S}{bc}$",
+          "feedback": "ab + ac is not abc."
+        },
+        {
+          "id": "c",
+          "text": "$a = \\frac{S - c}{b}$",
+          "feedback": "The c is multiplied by a. You can’t just subtract it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "The letter a appears in two places.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Factor out a: S = a(b + c). Then divide by b + c.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-least",
+      "type": "choice",
+      "skills": ["math.algebra.model-equations"],
+      "prompt": "A bridge can carry at most 12 tons. Which one says this about the mass m of a truck, in tons?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$m \\ge  12$",
+          "feedback": "This allows trucks of more than 12 tons, and it keeps out all lighter ones."
+        },
+        {
+          "id": "b",
+          "text": "$m \\le  12$"
+        },
+        {
+          "id": "c",
+          "text": "$m < 12$",
+          "feedback": "A truck of exactly 12 tons is allowed."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is 12 allowed? Is 11 allowed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“At most 12” means 12 or less.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "check-sell",
+      "type": "numeric",
+      "skills": ["math.algebra.model-equations"],
+      "prompt": "A class sells cups. It pays 48 dollars for the stand and 2 dollars for each cup. It sells each cup for 5 dollars. What is the smallest number of cups with which it does not lose money?",
+      "answer": 16,
+      "unit": "cups",
+      "hints": [
+        {
+          "text": "What does the class pay for c cups? What does it earn?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$5c \\ge  48 + 2c$, so $3c \\ge  48$ and $c \\ge  16$.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "Each cup also costs 2 dollars."
+        },
+        {
+          "answer": 24,
+          "feedback": "You left out the 5 dollars that each cup brings."
+        },
+        {
+          "answer": 7,
+          "feedback": "You added the 2 and the 5. From each cup, 3 dollars are left."
+        }
+      ]
+    },
+    {
+      "id": "check-area",
+      "type": "choice",
+      "skills": ["math.algebra.model-equations"],
+      "prompt": "A poster is x centimeters wide. It is 20 centimeters taller than wide. Its area is 2,400 square centimeters. Which equation fits, and what is x?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$x + 20 = 2400$, x = 2,380",
+          "feedback": "This adds. An area is a product."
+        },
+        {
+          "id": "b",
+          "text": "$2x + 20 = 2400$, x = 1,190",
+          "feedback": "This is width plus height, and not the area."
+        },
+        {
+          "id": "c",
+          "text": "$x(x + 20) = 2400$, x = 40"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How tall is the poster? What do you do with width and height?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Width times height: 40 × 60 = 2,400.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-two-unknowns",
+      "type": "choice",
+      "skills": ["math.algebra.model-equations", "math.numbers.quantities"],
+      "prompt": "A tank holds 600 liters. It loses 40 liters each hour. Let x be the hours and y the liters. You graph this for 0 to 10 hours. Which equation and which vertical axis fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$y = 600 - 40x$, axis from 500 to 600",
+          "feedback": "After 10 hours, 200 liters are left. This would not be on the graph."
+        },
+        {
+          "id": "b",
+          "text": "$y = 600 - 40x$, axis from 0 to 600"
+        },
+        {
+          "id": "c",
+          "text": "$y = 40 - 600x$, axis from 0 to 600",
+          "feedback": "The start and the change have changed places."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many liters are there at the start? How many after 10 hours?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It starts at 600 and loses 40 for each hour. After 10 hours, 600 − 400 = 200 liters are left. So the axis must show 200 to 600.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-river-inc",
+      "type": "choice",
+      "skills": ["math.functions.read-graphs"],
+      "prompt": "When is the river *rising*?",
+      "image": {
+        "src": "media/t-river.svg",
+        "alt": "A graph of a river over 12 days. Level at 3 meters until P, day 2. Up to Q, day 5, at 9 meters. Down to R, day 9, at 2 meters. Then level."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "from day 5 to day 9",
+          "feedback": "Here, it goes down."
+        },
+        {
+          "id": "b",
+          "text": "from day 2 to day 5"
+        },
+        {
+          "id": "c",
+          "text": "from day 0 to day 2",
+          "feedback": "Here, it stays level."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Read from left to right.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Between P and Q, the graph goes up from left to right.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "check-period",
+      "type": "numeric",
+      "skills": ["math.functions.read-graphs"],
+      "prompt": "The graph shows the height of a seat on a Ferris wheel. What is its period, in minutes?",
+      "image": {
+        "src": "media/t-wheel.svg",
+        "alt": "A wave over 12 minutes. It starts at 4 meters, is at its top of 40 meters after 3 minutes, back at 4 after 6, and again at the top after 9."
+      },
+      "answer": 6,
+      "unit": "minutes",
+      "hints": [
+        {
+          "text": "How long is it from one top to the next?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is at the top after 3 and after 9 minutes. So it repeats every 6 minutes.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "This is from the lowest point to the top. The wheel has made only half a turn."
+        },
+        {
+          "answer": 12,
+          "feedback": "The graph shows two turns."
+        },
+        {
+          "answer": 40,
+          "feedback": "This is the greatest height."
+        }
+      ]
+    },
+    {
+      "id": "check-sketch",
+      "type": "choice",
+      "skills": ["math.functions.read-graphs"],
+      "prompt": "A savings account starts at \\$500. It falls faster and faster, reaches 0 after 6 months, and stays there. Which description fits the graph?",
+      "options": [
+        {
+          "id": "a",
+          "text": "steeper and steeper down to (6, 0), then level"
+        },
+        {
+          "id": "b",
+          "text": "a straight line from 500 to (6, 0), then level",
+          "feedback": "“Faster and faster” is not a straight line."
+        },
+        {
+          "id": "c",
+          "text": "steep at first, then flatter, closer and closer to 0",
+          "feedback": "This falls more and more *slowly*, and it never reaches 0."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How does “faster and faster” look?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Faster means steeper. The x-intercept is 6.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-tables",
+      "type": "choice",
+      "skills": ["math.functions.exponential"],
+      "prompt": "Which statement is true?",
+      "image": {
+        "src": "media/t-tables.svg",
+        "alt": "A table. x: 0, 1, 2, 3. f(x): 6, 9, 12, 15. g(x): 6, 9, 13.5, 20.25."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "f is linear, and g is exponential."
+        },
+        {
+          "id": "b",
+          "text": "f is exponential, and g is linear.",
+          "feedback": "Look at the differences of f: 3, 3, 3."
+        },
+        {
+          "id": "c",
+          "text": "Both are linear.",
+          "feedback": "The differences of g are 3, 4.5 and 6.75."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Test the differences. Then test the quotients.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "f always adds 3. g always multiplies by 1.5.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "check-graph-rule",
+      "type": "choice",
+      "skills": ["math.functions.exponential"],
+      "prompt": "Which rule belongs to this graph?",
+      "image": {
+        "src": "media/t-decay.svg",
+        "alt": "A curve that falls quickly and then slowly toward 0. It goes through (0, 80), (1, 40) and (2, 20)."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "$y = 80 - 40x$",
+          "feedback": "This line would be at 0 for x = 2."
+        },
+        {
+          "id": "b",
+          "text": "$y = 0.5 \\times 80^x$",
+          "feedback": "Start and factor have changed places."
+        },
+        {
+          "id": "c",
+          "text": "$y = 80 \\times 0.5^x$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is y at x = 0? What happens in each step?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It starts at 80, and each step halves it: 80, 40, 20.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-two-points",
+      "type": "numeric",
+      "skills": ["math.functions.exponential"],
+      "prompt": "An exponential function goes through (0, 5) and (3, 135). What is f(1)?",
+      "answer": 15,
+      "hints": [
+        {
+          "text": "Find the factor for 3 steps. Then find it for one step.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In 3 steps, it multiplies by 135 ÷ 5 = 27. The cube root of 27 is 3. So f(1) = 5 × 3.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "This is the factor. What is f(1)?"
+        },
+        {
+          "answer": 48.3,
+          "feedback": "This is for a line. Here, you multiply."
+        },
+        {
+          "answer": 45,
+          "feedback": "You divided 135 by 3. This is f(2)."
+        }
+      ]
+    },
+    {
+      "id": "check-cool",
+      "type": "numeric",
+      "skills": ["math.functions.exponential"],
+      "prompt": "A room is at 20 °C. Water is at 100 °C. In every 15 minutes, the difference shrinks to one half. What is the temperature after 45 minutes, in °C?",
+      "answer": 30,
+      "unit": "°C",
+      "hints": [
+        {
+          "text": "What shrinks: the temperature, or the difference from the room?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The difference is 80, 40, 20, 10. 20 + 10 = 30.",
+      "difficulty": 2.15,
+      "mistakes": [
+        {
+          "answer": 12.5,
+          "feedback": "You halved the whole temperature. It is the difference that shrinks."
+        },
+        {
+          "answer": 10,
+          "feedback": "This is the difference from the room."
+        },
+        {
+          "answer": 40,
+          "feedback": "This is after 30 minutes."
+        }
+      ]
+    },
+    {
+      "id": "check-root-easy",
+      "type": "numeric",
+      "skills": ["math.numbers.rational-exponents"],
+      "prompt": "What is $125^{\\frac{1}{3}}$?",
+      "answer": 5,
+      "hints": [
+        {
+          "text": "Which number, used as a factor three times, gives 125?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 × 5 × 5 = 125.",
+      "difficulty": 1.25,
+      "mistakes": [
+        {
+          "answer": 41.7,
+          "feedback": "An exponent is not a factor."
+        }
+      ]
+    },
+    {
+      "id": "check-root-mid",
+      "type": "numeric",
+      "skills": ["math.numbers.rational-exponents"],
+      "prompt": "What is $100^{\\frac{3}{2}}$?",
+      "answer": 1000,
+      "hints": [
+        {
+          "text": "Which root is it? Which power?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The square root of 100 is 10, and 10 to the power 3 is 1,000.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": 150,
+          "feedback": "An exponent is not a factor."
+        },
+        {
+          "answer": 10,
+          "feedback": "This is the root. What does the 3 on top do?"
+        }
+      ]
+    },
+    {
+      "id": "check-root-hard",
+      "type": "choice",
+      "skills": ["math.numbers.rational-exponents"],
+      "prompt": "Write $\\sqrt{x} \\times \\sqrt[3]{x}$ as one power, for positive x.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$x^{\\frac{1}{6}}$",
+          "feedback": "You multiplied the exponents. When you multiply powers, add them."
+        },
+        {
+          "id": "b",
+          "text": "$x^{\\frac{5}{6}}$"
+        },
+        {
+          "id": "c",
+          "text": "$x^{\\frac{2}{5}}$",
+          "feedback": "$\\frac{1}{2}$ + $\\frac{1}{3}$ is not $\\frac{2}{5}$."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Write both as powers of x first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\frac{1}{2}$ + $\\frac{1}{3}$ = $\\frac{3}{6}$ + $\\frac{2}{6}$ = $\\frac{5}{6}$.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-limit",
+      "type": "choice",
+      "skills": ["math.functions.exponential"],
+      "prompt": "A pond has 10 water lilies, and their number doubles each month. A model says that there will be 10 million after 20 months. What is the most sensible conclusion?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The pond will have 10 million lilies.",
+          "feedback": "How large is the pond?"
+        },
+        {
+          "id": "b",
+          "text": "The lilies do not grow exponentially at first.",
+          "feedback": "At first, they do."
+        },
+        {
+          "id": "c",
+          "text": "The model will stop working before this."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the model leave out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10 × 2 to the power 20 is about 10 million. But space and light run out long before.",
+      "difficulty": 1.75
+    }
+  ]
+}
