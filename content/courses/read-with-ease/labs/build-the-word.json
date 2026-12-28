@@ -1,0 +1,255 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "build-the-word",
+  "minutes": 12,
+  "title": "Build the word",
+  "summary": "Choose word parts from cards and build four words that fit their meanings.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["ela.foundations.multisyllable", "ela.vocabulary.word-parts"],
+  "difficulty": -0.9,
+  "goal": "There are four charts. Each one shows a meaning. Build one word for each meaning, and put the cards for it on the chart. The chart “Cannot be read” needs a beginning, a word and an ending. The chart “Without fear” needs a word and an ending. The chart “Heat before you use it” needs a beginning and a word. The chart “A picture made with light” needs two old roots. Put the cards on in the order of the word. Take wrong cards off again. Three cards are left over. When you are done, read your four words aloud.",
+  "materials": [
+    {
+      "id": "chart-read",
+      "name": "Chart “Cannot be read”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "chart-fear",
+      "name": "Chart “Without fear”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "chart-heat",
+      "name": "Chart “Heat before you use it”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "chart-light",
+      "name": "Chart “A picture made with light”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "un",
+      "name": "Beginning card un-",
+      "equipment": "card"
+    },
+    {
+      "id": "re",
+      "name": "Beginning card re-",
+      "equipment": "card"
+    },
+    {
+      "id": "pre",
+      "name": "Beginning card pre-",
+      "equipment": "card"
+    },
+    {
+      "id": "read",
+      "name": "Word card read",
+      "equipment": "card"
+    },
+    {
+      "id": "fear",
+      "name": "Word card fear",
+      "equipment": "card"
+    },
+    {
+      "id": "heat",
+      "name": "Word card heat",
+      "equipment": "card"
+    },
+    {
+      "id": "able",
+      "name": "Ending card -able",
+      "equipment": "card"
+    },
+    {
+      "id": "less",
+      "name": "Ending card -less",
+      "equipment": "card"
+    },
+    {
+      "id": "ful",
+      "name": "Ending card -ful",
+      "equipment": "card"
+    },
+    {
+      "id": "bio",
+      "name": "Root card bio",
+      "equipment": "card"
+    },
+    {
+      "id": "photo",
+      "name": "Root card photo",
+      "equipment": "card"
+    },
+    {
+      "id": "graph",
+      "name": "Root card graph",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "build",
+      "title": "Four words",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "un-card",
+          "instruction": "Someone wrote a note in very bad handwriting. It cannot be read. Which beginning means not? Put it on the chart “Cannot be read”.",
+          "action": "place",
+          "target": "un",
+          "to": "chart-read",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of unhappy.",
+          "feedback": "That card is not part of the word for this chart. Read the meaning on the chart again, and say the word that you want to build. Take the card off, and try another.",
+          "find": true
+        },
+        {
+          "id": "read-card",
+          "instruction": "Now the word in the middle. Put it on the same chart.",
+          "action": "place",
+          "target": "read",
+          "to": "chart-read",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What can you not do with this note?",
+          "feedback": "That card is not part of the word for this chart. Read the meaning on the chart again, and say the word that you want to build. Take the card off, and try another.",
+          "find": true
+        },
+        {
+          "id": "able-card",
+          "instruction": "Which ending means “can be”? Put it on the same chart.",
+          "action": "place",
+          "target": "able",
+          "to": "chart-read",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of washable: it can be washed.",
+          "feedback": "That card is not part of the word for this chart. Read the meaning on the chart again, and say the word that you want to build. Take the card off, and try another.",
+          "find": true
+        },
+        {
+          "id": "fear-card",
+          "instruction": "A firefighter in a story goes in without fear. Which word card do you need? Put it on the chart “Without fear”.",
+          "action": "place",
+          "target": "fear",
+          "to": "chart-fear",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The word is in the meaning.",
+          "feedback": "That card is not part of the word for this chart. Read the meaning on the chart again, and say the word that you want to build. Take the card off, and try another.",
+          "find": true
+        },
+        {
+          "id": "less-card",
+          "instruction": "Which ending means without? Put it on the chart “Without fear”.",
+          "action": "place",
+          "target": "less",
+          "to": "chart-fear",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of a road without an end.",
+          "feedback": "That card is not part of the word for this chart. Read the meaning on the chart again, and say the word that you want to build. Take the card off, and try another.",
+          "find": true
+        },
+        {
+          "id": "pre-card",
+          "instruction": "You heat the oven before the cake goes in. Which beginning means before? Put it on the chart “Heat before you use it”.",
+          "action": "place",
+          "target": "pre",
+          "to": "chart-heat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of a preview: you see a bit of a film before it comes out.",
+          "feedback": "That card is not part of the word for this chart. Read the meaning on the chart again, and say the word that you want to build. Take the card off, and try another.",
+          "find": true
+        },
+        {
+          "id": "heat-card",
+          "instruction": "What happens to the oven? Put this word card on the same chart.",
+          "action": "place",
+          "target": "heat",
+          "to": "chart-heat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "The word is in the meaning.",
+          "feedback": "That card is not part of the word for this chart. Read the meaning on the chart again, and say the word that you want to build. Take the card off, and try another.",
+          "find": true
+        },
+        {
+          "id": "photo-card",
+          "instruction": "Which old root means light? Put it on the chart “A picture made with light”.",
+          "action": "place",
+          "target": "photo",
+          "to": "chart-light",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It is also in the name of a tool that measures light.",
+          "feedback": "That card is not part of the word for this chart. Read the meaning on the chart again, and say the word that you want to build. Take the card off, and try another.",
+          "find": true
+        },
+        {
+          "id": "graph-card",
+          "instruction": "Which old root means write? Put it on the same chart.",
+          "action": "place",
+          "target": "graph",
+          "to": "chart-light",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "You find it in the word for a name that someone wrote with their own hand.",
+          "feedback": "That card is not part of the word for this chart. Read the meaning on the chart again, and say the word that you want to build. Take the card off, and try another.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 12,
+    "passScore": 0.7
+  }
+}
