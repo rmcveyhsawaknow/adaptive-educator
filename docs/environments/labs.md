@@ -325,6 +325,57 @@ A check can read `at`, the device the message is on: `phone`, `laptop`, `home`, 
 - The total time is not told, so it can be asked for.
 - What the model leaves out: a real message is cut into packets, which can take different ways, and routers know only part of the network. A lock hides what a message says, and not who it is for.
 
+### Quantum circuits
+
+A `quantum-board` has a line for each of 1 to 5 qubits. Every qubit starts as 0. The learner puts gate tiles on the board, which work from left to right, and switches the machine on to measure many times. The simulator is exact and runs on the device. Counts are drawn by chance from a fixed `seed`, so each learner gets the same ones. Every further run draws new ones.
+
+Qubit 1 is the first digit of a result. `10` means that qubit 1 gave 1 and qubit 2 gave 0. Some software, such as Qiskit, writes the digits the other way round, so say so in a course that mentions it.
+
+| `values` of the board              |                                                                                                                                           |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `qubits`                           | From 1 to 5, and 2 unless set                                                                                                             |
+| `shots`                            | How many measurements the learner starts with: 1, 10, 100, 1000 or 4000. 1000 unless set                                                  |
+| `seed`                             | A whole number. Another one gives other counts                                                                                            |
+| `target-00`, `target-11` and so on | The state that `match` compares with, by the amount of each result. They need not add up to anything, so `1` and `1` are equal parts      |
+| `target-11-phase` and so on        | The phase of that part in degrees, 0 unless set                                                                                           |
+| `read-controls`                    | With 1 the learner can measure each qubit in the Z, X or Y direction, with the settings `read-1` to `read-5`: `z`, `x` or `y`             |
+| `flip-noise`, `phase-noise`        | The chance in percent, up to 50, that a step flips a qubit, or turns its phase by 180 degrees. It strikes each qubit that a tile works on |
+| `noise-controls`                   | With 1 the learner can change both                                                                                                        |
+| `quiet-gates`                      | With 1 only wait tiles are noisy, and gates are perfect                                                                                   |
+| `hide-chances`                     | With 1 the chances and the spheres are covered until the machine runs, so the learner can say first what will happen                      |
+
+| Tiles                                            | What the learner sets, beside `position`                                                               |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `gate-x`, `gate-z`, `gate-h`, `gate-s`, `gate-t` | `qubit`                                                                                                |
+| `gate-ry`, `gate-phase`                          | `qubit`, and `angle` from -180 to 180 degrees. `gate-phase` turns the phase of 1. It does what RZ does |
+| `gate-cnot`, `gate-cz`                           | `control` and `qubit`, the target. They start as 1 and 2                                               |
+| `gate-toffoli`                                   | `control`, `second-control` and `qubit`. They start as 1, 2 and 3                                      |
+| `gate-wait`                                      | `qubit`. It does nothing for one step, and noise can strike                                            |
+| `gate-mark`                                      | `result`, from 0 to 31, which it marks for a search by turning its phase by 180 degrees. 5 marks `101` |
+| `gate-spread`                                    | Nothing. It is the second half of a search and mirrors all amounts at their average                    |
+
+`values` of a tile with the same names say what it starts with. `angle-step` is how far one step turns, 15 degrees unless set. With `result` the learner can't change which result a mark tile marks, and with `"hidden": 1` as well, no text says which one it is.
+
+A check on the board can read these. All but the counts are there before the machine runs.
+
+| Property                               |                                                                                                                                                                                                                 |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `chance-00`, `chance-01` and so on     | The exact chance of each result, from 0 to 1                                                                                                                                                                    |
+| `count-00`, `count-01` and so on       | How often it came up, 0 before the machine runs                                                                                                                                                                 |
+| `taken`                                | How many measurements were made, 0 before the machine runs                                                                                                                                                      |
+| `match`                                | How close the state is to the target, from 0 to 1, or `none` without a target. Measuring in another direction does not change it                                                                                |
+| `gates`, `depth`                       | How many gates there are without wait tiles, and how many steps all tiles take, wait tiles too, when those on different qubits work at the same time                                                            |
+| `circuit`                              | All tiles in order, such as `"h-1-cnot-1-2"`, with the angle before the qubits, as in `"ry-60-1"` or `"ry--60-1"`. A mark tile is only `mark`                                                                   |
+| `theta-1`, `phi-1` and so on           | Where the arrow of a qubit points, in degrees. `theta` is 0 for 0 and 180 for 1. `phi` is the phase, above -180 and up to 180, and 0 when the arrow is upright. Both are `none` when the qubit has no direction |
+| `length-1` and so on                   | How long the arrow is. It is 1 for a qubit with a state of its own, and 0 for one half of a Bell pair                                                                                                           |
+| `entangled-1-2` and so on, lower first | True when these two qubits alone are entangled. In a GHZ state of three qubits no two of them are, so check `match` there                                                                                       |
+
+- For a circuit that the learner designs, use one `switch-on` step on the board and check `match`, a chance or a count. In the content tests, add a circuit under the id of the step to `CIRCUITS` in `tests/content/play.ts`.
+- Give a range for a count, wide enough for chance: with 1000 shots, a chance of one half gives 450 to 550 nearly always.
+- A gate with the same qubit twice is left out until the learner puts it right, and they hear so. The machine does not start and `match` is `none`, but the chances of the other gates can be read. So check a circuit with `switch-on` first.
+- The board has 16 places. With 5 qubits it draws 16 of the 32 results, the likeliest ones. The spheres and the text beside them show the state at the end of the circuit.
+- What the model leaves out: errors when reading a qubit, qubits that fall back to 0 by themselves, and measuring in the middle of a circuit. Gates on real machines also differ from each other in how good they are.
+
 `placed` works everywhere. It is how many pieces of the `target` are on the material in `to`.
 
 ## How steps are checked
