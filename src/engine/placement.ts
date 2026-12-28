@@ -11,7 +11,7 @@ import type {
   PlacementResult,
   PlacementRun,
 } from './records.ts'
-import { GRADE_LEVEL } from './scale.ts'
+import { GRADE_LEVEL, LAST_GRADE } from './scale.ts'
 import { partsOf, type SkillGraph, type SkillNode } from './skill-graph.ts'
 
 /** The numbers of the specification. Change docs/adaptive/model.md first. */
@@ -339,7 +339,7 @@ function seedSubject(graph: SkillGraph, mastery: Mastery, subject: string, resul
 // --- Explaining the result ---
 
 export interface PlacementReport {
-  /** Lowest and highest grade the answers are typical for, from kindergarten (0) to 12. */
+  /** Lowest and highest grade the answers are typical for, from kindergarten (0) to 16. */
   grades: [number, number]
   /** Skills the learner most likely has, hardest first. */
   canDo: SkillNode[]
@@ -354,15 +354,15 @@ export interface PlacementReport {
 }
 
 const LISTED = 3
-const gradeName = (grade: number) => (grade === 0 ? 'kindergarten' : `grade ${grade}`)
+const gradeName = (grade: number) =>
+  grade === 0 ? 'kindergarten' : grade <= LAST_GRADE ? `grade ${grade}` : 'the years after grade 12'
 
-/** The grades whose work sits within one standard deviation of the ability. */
-export function gradeRange({ ability, uncertainty }: Start): [number, number] {
-  const near = GRADE_LEVEL.flatMap((level, grade) =>
-    Math.abs(level - ability) <= uncertainty ? [grade] : [],
-  )
+/** The grades whose work sits within one standard deviation of the ability, up to the last one the subject has. */
+export function gradeRange({ ability, uncertainty }: Start, last = LAST_GRADE): [number, number] {
+  const levels = GRADE_LEVEL.slice(0, last + 1)
+  const near = levels.flatMap((level, grade) => (Math.abs(level - ability) <= uncertainty ? [grade] : []))
   if (near.length) return [near[0]!, near.at(-1)!]
-  const closest = GRADE_LEVEL.reduce(
+  const closest = levels.reduce(
     (best, level, grade) =>
       Math.abs(level - ability) < Math.abs(GRADE_LEVEL[best]! - ability) ? grade : best,
     0,
@@ -396,7 +396,7 @@ export function reportPlacement(
     .frontier((id) => has(id, 0.5))
     .sort((a, b) => graph.difficulty(a.id) - graph.difficulty(b.id))
     .slice(0, LISTED)
-  const grades = gradeRange(result)
+  const grades = gradeRange(result, Math.max(LAST_GRADE, ...skills.map(({ grade }) => grade)))
   const certainty = result.uncertainty <= PLACEMENT_DELIVERY.standardError ? 'clear' : 'rough'
   const names = (list: SkillNode[]) => list.map((skill) => skill.name).join('; ')
   const [low, high] = grades.map(gradeName)
