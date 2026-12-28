@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "coffee-price",
+  "title": "What happens to our sales if we change the price of coffee?",
+  "industry": "retail",
+  "skills": ["social-studies.economics.elasticity"],
+  "scenario": "A bakery chain sells 1,000 cups of coffee a day at \\$4. The manager wants more revenue. An old test showed an elasticity of −1.4.",
+  "input": {
+    "ask": "By how much do we change the price?",
+    "options": [
+      {
+        "label": "10% lower",
+        "result": 4104,
+        "familiar": 3600,
+        "says": "Each cup brings less, but more people buy. Revenue goes up a little."
+      },
+      {
+        "label": "no change",
+        "result": 4000,
+        "familiar": 4000,
+        "says": "With the same price, both ways give the same number."
+      },
+      {
+        "label": "10% higher",
+        "result": 3784,
+        "familiar": 4400,
+        "says": "Too many people leave. The higher price does not make up for them."
+      },
+      {
+        "label": "20% higher",
+        "result": 3456,
+        "familiar": 4800,
+        "says": "The two forecasts are now far apart. One counts people who no longer come."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Forecast of the revenue for a day",
+    "unit": "$"
+  },
+  "method": {
+    "name": "Use the elasticity",
+    "about": "Change in cups = elasticity × change in price. Then multiply cups by the new price."
+  },
+  "familiar": {
+    "name": "Assume that everyone stays",
+    "about": "Multiply today’s cups by the new price."
+  },
+  "leavesOut": [
+    "Coffee brings people in who also buy bread.",
+    "Rivals may change their prices, too.",
+    "The old test may not hold for a large change."
+  ],
+  "numbers": "made-up"
+}
