@@ -1,0 +1,145 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-cut-through-the-moon",
+  "minutes": 9,
+  "title": "A cut through the Moon",
+  "summary": "Cut the Moon open, find its layers, and put its story in order.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "sources": ["nasa-moon", "nasa-moon-in", "asu-moon"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.earth.solar-system"],
+  "difficulty": 1.1,
+  "goal": "You have a large model of the Moon. It has its own stand. The number line lies on the work table. Work from 1 to 3.\n\n1. Cut the Moon open. Look closely at its thickest layer.\n2. The core has two parts. Read about both. How many kilometers is it from the center of the Moon to the outside of the whole core? Set the number on the number line.\n3. Go through the steps. Stop when lava fills the basins. Then go on to the Moon of today, and look closely at what the lava has become.",
+  "materials": [
+    {
+      "id": "moon",
+      "name": "Moon",
+      "equipment": "study-model",
+      "model": "the-moon"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 500,
+        "step": 10,
+        "start": 0,
+        "label-every": 100
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "open-stage",
+      "title": "Cut it open",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-moon",
+          "instruction": "Set the view to cut open.",
+          "action": "set",
+          "target": "moon",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the Moon.",
+          "feedback": "The Moon is still closed. Set the view to cut open."
+        },
+        {
+          "id": "find-mantle",
+          "instruction": "Look closely at the thickest layer.",
+          "action": "inspect",
+          "target": "moon-mantle",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Which layer takes up most of the cut?",
+          "feedback": "That is another part. Look for the layer that takes up the most space.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "core-stage",
+      "title": "Measure the core",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "core-size",
+          "instruction": "How many kilometers is it from the center to the outside of the whole core? Set the number on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 330
+          },
+          "hint": "Start at the center. First comes the solid ball, and then the melted shell around it.",
+          "feedback": "Add the radius of the inner core and the thickness of the outer core."
+        }
+      ]
+    },
+    {
+      "id": "story-stage",
+      "title": "Follow the story",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "stop-lava",
+          "instruction": "Go through the steps. Stop when lava fills the basins.",
+          "action": "set",
+          "target": "moon",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "First a rock must make a basin. Lava comes after that.",
+          "feedback": "Not here. Look for the step in which lava comes up from below."
+        },
+        {
+          "id": "go-today",
+          "instruction": "Go on to the Moon of today.",
+          "action": "set",
+          "target": "moon",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "It is the last step.",
+          "feedback": "This is still the past. Go on."
+        },
+        {
+          "id": "find-plains",
+          "instruction": "Look closely at what the lava has become.",
+          "action": "inspect",
+          "target": "moon-plains",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The lava has cooled. Which color does the rock have now?",
+          "feedback": "That is another part. Look where the lava was.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 9,
+    "passScore": 0.7
+  }
+}
