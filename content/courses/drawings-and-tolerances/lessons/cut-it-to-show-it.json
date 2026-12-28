@@ -1,0 +1,294 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "cut-it-to-show-it",
+  "title": "Cut it to show it",
+  "summary": "Read and draw a section, and know which parts are never cut.",
+  "skills": ["engineering.core.views-dimensions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The outside is not enough",
+      "body": "A pump leaks. You have a drawing of its outside from three sides. It shows a housing, a lid and six bolts. The seal that leaks is inside. What does the drawing tell you about it?"
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course can do",
+      "body": "This course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs."
+    },
+    {
+      "id": "dashes",
+      "type": "text",
+      "title": "Too many dashes",
+      "body": "You could show the inside with dashed lines. With one hole, this works. With a shaft, a bushing, a seal and an oil hole, the dashes cross, and nobody can read them. So a drawing uses a **section**: you imagine a cut, take the front part away, and draw what you see behind.",
+      "sources": ["mcgill-section"]
+    },
+    {
+      "id": "cut",
+      "type": "scene",
+      "title": "A bearing, cut open",
+      "cue": "show",
+      "target": "shaft-bearing",
+      "model": "shaft-bearing",
+      "view": "cutaway",
+      "step": "slide-in",
+      "body": "Look at the shaft in its bearing. The front half of the housing is gone, and so is the front half of the bushing. But the shaft is still whole. That is no mistake. Drawings do the same.",
+      "sources": ["tud-section"]
+    },
+    {
+      "id": "section",
+      "type": "image",
+      "title": "The same as a drawing",
+      "image": {
+        "src": "media/section.svg",
+        "alt": "Section through a shaft in a bearing. The housing has lines one way, the bushing closer lines the other way. The shaft has none."
+      },
+      "body": "This is a section of such a bearing. Two rules make it easy to read.\n\n- *Cut metal gets thin slanted lines*, called **section lines**. Parts that touch get lines in another direction or with another distance, so you can tell them apart.\n- *Shafts, bolts, pins and keys stay whole* when the cut runs along them. A cut would only hide their round shape.",
+      "sources": ["tud-section", "mcgill-section"]
+    },
+    {
+      "id": "where",
+      "type": "text",
+      "title": "Where was it cut?",
+      "body": "How does the reader know where you cut? On another view, a thick dashed line shows the place. Arrows at its ends show which way you look. Letters give the section its name, such as A–A.\n\nYou have a choice.\n\n- *Full section:* the cut goes right through.\n- *Half section:* only one half of the view is cut. You see the inside on one side and the outside on the other. This suits parts that are the same on both sides of the middle.\n- *Offset section:* the cut jumps sideways, to pass through holes that do not lie in one line.",
+      "sources": ["mcgill-section"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A flat plate has two holes that hide a step inside. One lies near the front left, one near the back right. How do you show both with one view?",
+      "work": [
+        "One straight cut from left to right hits only one of the holes.",
+        "Dashed lines would show both, but the steps would cross.",
+        "An offset section runs through the first hole, jumps back, and runs through the second."
+      ],
+      "answer": "One offset section. The jump itself is not drawn as a line in the section, but the cutting line on the top view shows it.",
+      "sources": ["mcgill-section"]
+    },
+    {
+      "id": "try-lines",
+      "type": "check",
+      "title": "Read the lines",
+      "item": {
+        "id": "which-lines",
+        "type": "choice",
+        "skills": ["engineering.core.views-dimensions"],
+        "prompt": "In a section, two parts lie side by side. One has lines that slant to the right, the other to the left. What does this tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "One part is steel, and the other is bronze.",
+            "feedback": "The direction does not name a material. Look in the parts list."
+          },
+          {
+            "id": "b",
+            "text": "They are two different parts that touch."
+          },
+          {
+            "id": "c",
+            "text": "One part lies in front of the cut, and the other behind it.",
+            "feedback": "What lies behind the cut has no section lines."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What changes from one part to its neighbor?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A change of direction marks a new part. Both were cut.",
+        "difficulty": 2.9,
+        "sources": ["tud-section"]
+      },
+      "others": [
+        {
+          "id": "why-section",
+          "type": "choice",
+          "skills": ["engineering.core.views-dimensions"],
+          "prompt": "When is a section better than dashed lines?",
+          "options": [
+            {
+              "id": "a",
+              "text": "when many hidden parts would cross each other"
+            },
+            {
+              "id": "b",
+              "text": "when a block has no holes and nothing hidden inside",
+              "feedback": "Then there is nothing to show inside."
+            },
+            {
+              "id": "c",
+              "text": "when you want the reader to see only the outside",
+              "feedback": "A section takes the outside away."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What gets hard to read?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Many dashes cross and hide each other. A cut shows the inside with solid lines.",
+          "difficulty": 2.4,
+          "sources": ["mcgill-section"]
+        },
+        {
+          "id": "half",
+          "type": "choice",
+          "skills": ["engineering.core.views-dimensions"],
+          "prompt": "A round lid looks the same all around. You need one view that shows its outside *and* its inside. What do you choose?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a full section",
+              "feedback": "It shows the inside, but the outside is cut away."
+            },
+            {
+              "id": "b",
+              "text": "an offset section",
+              "feedback": "It joins places that do not lie in one line. The outside is still missing."
+            },
+            {
+              "id": "c",
+              "text": "a half section"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one cuts only a part of the view?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only one half of the view is cut. Since the lid is the same all around, each half tells the whole story.",
+          "difficulty": 3.4,
+          "sources": ["mcgill-section"]
+        }
+      ]
+    },
+    {
+      "id": "try-whole",
+      "type": "check",
+      "title": "Cut, or whole?",
+      "item": {
+        "id": "stay-whole",
+        "type": "multi",
+        "skills": ["engineering.core.views-dimensions"],
+        "prompt": "A section runs lengthwise through a motor. Which *two* parts are drawn whole, without section lines?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the shaft"
+          },
+          {
+            "id": "b",
+            "text": "the housing",
+            "feedback": "It is cut, and it gets section lines."
+          },
+          {
+            "id": "c",
+            "text": "the bolt that lies in the cut"
+          },
+          {
+            "id": "d",
+            "text": "the bushing",
+            "feedback": "It is a sleeve. The cut shows how thick it is."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Which parts would only look like plain bars if you cut them?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Shafts and bolts stay whole when the cut runs along them. A cut would hide what they are.",
+        "difficulty": 2.9,
+        "sources": ["tud-section"]
+      },
+      "others": [
+        {
+          "id": "arrows",
+          "type": "choice",
+          "skills": ["engineering.core.views-dimensions"],
+          "prompt": "A thick dashed line on the top view has two arrows and the letter A at both ends. What do the arrows show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the way you look at the cut"
+            },
+            {
+              "id": "b",
+              "text": "the way in which the saw moves",
+              "feedback": "Nobody saws the part. The cut exists only in the drawing."
+            },
+            {
+              "id": "c",
+              "text": "the side on which the part is heavier",
+              "feedback": "A cutting line says nothing about weight."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Stand on the line. Where do your eyes go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The arrows show the direction of sight. The view is then called section A–A.",
+          "difficulty": 2.4,
+          "sources": ["mcgill-section"]
+        },
+        {
+          "id": "ribs",
+          "type": "choice",
+          "skills": ["engineering.core.views-dimensions"],
+          "prompt": "A student cuts a bolt lengthwise in a section and fills it with section lines. What goes wrong for the reader?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing. More lines always show more.",
+              "feedback": "Lines that do not help make a drawing slower to read."
+            },
+            {
+              "id": "b",
+              "text": "It looks like a plain block, and nobody sees a bolt."
+            },
+            {
+              "id": "c",
+              "text": "The bolt now seems to be made of another metal than before.",
+              "feedback": "Section lines do not name the metal here."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does a reader use to recognize a bolt?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The reader knows a bolt by its head and its thread. So it is drawn whole.",
+          "difficulty": 3.4,
+          "sources": ["tud-section"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your own cut",
+      "body": "Look at a door handle, a tap or a pen. Where would you cut it to explain how it works? Try a sketch on paper."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Where do the sizes start?” Four holes, one strip, and a cover that does not fit."
+    }
+  ]
+}

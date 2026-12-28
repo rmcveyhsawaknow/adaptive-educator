@@ -1,0 +1,401 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-bearing-that-fits",
+  "minutes": 30,
+  "title": "A bearing that fits every time",
+  "summary": "Open a bearing, set its clearance, work out a fit and choose fits for six jobs. Then send the right files.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["engineering.core.fits-tolerances", "engineering.core.model-to-part"],
+  "difficulty": 2.9,
+  "sources": ["fits"],
+  "goal": "Make sure that every shaft fits every bushing. The bearing stands on its own stand. All else is on the table. Do parts 1 to 4 in order.\n\n1. *The bearing.* Cut the model open. Look closely at the part of the bushing itself that enters the hole first and starts it straight. Then stop at the step in which the oil has filled the gap and the shaft still stands. The hole of the bushing measures 25.010 mm: set the shaft so that the clearance is 40 μm.\n2. *Work out a fit.* A hole may be 40.000 to 40.039 mm wide. Its shaft may be 39.950 to 39.975 mm. Set the least and the most clearance on the two lines, in μm.\n3. *Six jobs.* Put each card on “Running fit”, “Sliding fit” or “Tight fit”.\n4. *Send it.* A workshop in another city will machine and check the housing. Version C of the drawing is the newest. Put each card on “Send” or “Leave out”.",
+  "materials": [
+    {
+      "id": "bearing",
+      "name": "Shaft in a bearing",
+      "equipment": "study-model",
+      "model": "shaft-bearing"
+    },
+    {
+      "id": "least",
+      "name": "Line for the least clearance, in μm",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "most",
+      "name": "Line for the most clearance, in μm",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "run",
+      "name": "Chart “Running fit”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "slide",
+      "name": "Chart “Sliding fit”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "tight",
+      "name": "Chart “Tight fit”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "j-pump",
+      "name": "Card “A pump shaft turns in oil”",
+      "equipment": "card"
+    },
+    {
+      "id": "j-bush",
+      "name": "Card “A bushing must stay in its housing”",
+      "equipment": "card"
+    },
+    {
+      "id": "j-guide",
+      "name": "Card “A guide pin is moved by hand and must not wobble”",
+      "equipment": "card"
+    },
+    {
+      "id": "j-fan",
+      "name": "Card “A fan shaft spins all day in oil”",
+      "equipment": "card"
+    },
+    {
+      "id": "j-pin",
+      "name": "Card “A pin must never fall out”",
+      "equipment": "card"
+    },
+    {
+      "id": "j-stage",
+      "name": "Card “A camera slides on its rail by hand, with little play”",
+      "equipment": "card"
+    },
+    {
+      "id": "send",
+      "name": "Chart “Send”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "leave",
+      "name": "Chart “Leave out”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "s-step",
+      "name": "Card “The STEP file”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-draw",
+      "name": "Card “The drawing with the fits, version C”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-stl",
+      "name": "Card “An STL file for the machining”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-old",
+      "name": "Card “The drawing, version B”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-pic",
+      "name": "Card “A picture of the screen”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "open-stage",
+      "title": "The bearing",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-it",
+          "instruction": "Go to the stand, and cut the bearing open.",
+          "action": "set",
+          "target": "bearing",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of the settings of the model.",
+          "feedback": "Choose the view “cut open”."
+        },
+        {
+          "id": "find-slope",
+          "instruction": "Look closely at the part of the bushing itself that enters the hole first and starts it straight.",
+          "action": "inspect",
+          "target": "bearing-lead-in",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is at the front edge of the bushing.",
+          "feedback": "Which part touches the hole first?",
+          "find": true
+        },
+        {
+          "id": "oil-step",
+          "instruction": "Stop at the step in which the oil has filled the gap and the shaft still stands.",
+          "action": "set",
+          "target": "bearing",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "The oil comes after the shaft, and before the turning.",
+          "feedback": "In this step there is oil, and nothing turns yet."
+        },
+        {
+          "id": "set-gap",
+          "instruction": "The hole measures 25.010 mm. Set the shaft so that the clearance is 40 μm.",
+          "action": "set",
+          "target": "bearing",
+          "check": {
+            "type": "equals",
+            "property": "clearance",
+            "value": 40
+          },
+          "hint": "A thinner shaft leaves more room. Watch the clearance.",
+          "feedback": "The hole is 10 μm larger than 25 mm. Add how much smaller than 25 mm the shaft is."
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "title": "Work out a fit",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-least",
+          "instruction": "A hole may be 40.000 to 40.039 mm wide. Its shaft may be 39.950 to 39.975 mm. Set the least clearance, in μm.",
+          "action": "set",
+          "target": "least",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 25
+          },
+          "hint": "Take the narrowest hole and the thickest shaft.",
+          "feedback": "40.000 − 39.975 mm. And 0.001 mm is 1 μm."
+        },
+        {
+          "id": "set-most",
+          "instruction": "A hole may be 40.000 to 40.039 mm wide. Its shaft may be 39.950 to 39.975 mm. Set the most clearance, in μm.",
+          "action": "set",
+          "target": "most",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 89
+          },
+          "hint": "Take the widest hole and the thinnest shaft.",
+          "feedback": "40.039 − 39.950 mm. And 0.001 mm is 1 μm."
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "title": "Six jobs",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "do-j-pump",
+          "instruction": "Put the card “A pump shaft turns in oil” on “Running fit”, “Sliding fit” or “Tight fit”.",
+          "action": "place",
+          "target": "j-pump",
+          "to": "run",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask: must it turn, move by hand, or stay for good?",
+          "feedback": "It turns, and the oil needs room."
+        },
+        {
+          "id": "do-j-bush",
+          "instruction": "Put the card “A bushing must stay in its housing” on “Running fit”, “Sliding fit” or “Tight fit”.",
+          "action": "place",
+          "target": "j-bush",
+          "to": "tight",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask: must it turn, move by hand, or stay for good?",
+          "feedback": "It must stay for good, without a screw."
+        },
+        {
+          "id": "do-j-guide",
+          "instruction": "Put the card “A guide pin is moved by hand and must not wobble” on “Running fit”, “Sliding fit” or “Tight fit”.",
+          "action": "place",
+          "target": "j-guide",
+          "to": "slide",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask: must it turn, move by hand, or stay for good?",
+          "feedback": "It moves by hand, with little play."
+        },
+        {
+          "id": "do-j-fan",
+          "instruction": "Put the card “A fan shaft spins all day in oil” on “Running fit”, “Sliding fit” or “Tight fit”.",
+          "action": "place",
+          "target": "j-fan",
+          "to": "run",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask: must it turn, move by hand, or stay for good?",
+          "feedback": "It turns, and the oil needs room."
+        },
+        {
+          "id": "do-j-pin",
+          "instruction": "Put the card “A pin must never fall out” on “Running fit”, “Sliding fit” or “Tight fit”.",
+          "action": "place",
+          "target": "j-pin",
+          "to": "tight",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask: must it turn, move by hand, or stay for good?",
+          "feedback": "It must stay for good, without a screw."
+        },
+        {
+          "id": "do-j-stage",
+          "instruction": "Put the card “A camera slides on its rail by hand, with little play” on “Running fit”, “Sliding fit” or “Tight fit”.",
+          "action": "place",
+          "target": "j-stage",
+          "to": "slide",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask: must it turn, move by hand, or stay for good?",
+          "feedback": "It moves by hand, with little play."
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "title": "Send it",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "do-s-step",
+          "instruction": "Put the card “The STEP file” on “Send” or “Leave out”. A workshop in another city will machine and check the housing. Version C of the drawing is the newest.",
+          "action": "place",
+          "target": "s-step",
+          "to": "send",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it keep round holes round? Does it hold the fits? Is it the newest?",
+          "feedback": "It keeps circles round, and other programs can read it."
+        },
+        {
+          "id": "do-s-draw",
+          "instruction": "Put the card “The drawing with the fits, version C” on “Send” or “Leave out”. A workshop in another city will machine and check the housing. Version C of the drawing is the newest.",
+          "action": "place",
+          "target": "s-draw",
+          "to": "send",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it keep round holes round? Does it hold the fits? Is it the newest?",
+          "feedback": "It is the newest version, and it holds the fits."
+        },
+        {
+          "id": "do-s-stl",
+          "instruction": "Put the card “An STL file for the machining” on “Send” or “Leave out”. A workshop in another city will machine and check the housing. Version C of the drawing is the newest.",
+          "action": "place",
+          "target": "s-stl",
+          "to": "leave",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it keep round holes round? Does it hold the fits? Is it the newest?",
+          "feedback": "It holds only flat triangles, and no fits."
+        },
+        {
+          "id": "do-s-old",
+          "instruction": "Put the card “The drawing, version B” on “Send” or “Leave out”. A workshop in another city will machine and check the housing. Version C of the drawing is the newest.",
+          "action": "place",
+          "target": "s-old",
+          "to": "leave",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it keep round holes round? Does it hold the fits? Is it the newest?",
+          "feedback": "There is a newer version. Two versions lead to mistakes."
+        },
+        {
+          "id": "do-s-pic",
+          "instruction": "Put the card “A picture of the screen” on “Send” or “Leave out”. A workshop in another city will machine and check the housing. Version C of the drawing is the newest.",
+          "action": "place",
+          "target": "s-pic",
+          "to": "leave",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it keep round holes round? Does it hold the fits? Is it the newest?",
+          "feedback": "Nobody can machine a part from a picture."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 30,
+    "passScore": 0.7
+  }
+}
