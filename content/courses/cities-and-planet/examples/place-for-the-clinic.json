@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "place-for-the-clinic",
+  "title": "Where should the clinic stand?",
+  "industry": "healthcare",
+  "skills": ["geography.maps.spatial-analysis"],
+  "scenario": "A county has three towns along one road, 30 km apart. West has 6,000 people, Middle has 2,000, and East is growing. The county builds one clinic.",
+  "input": {
+    "ask": "How many people live in East?",
+    "options": [
+      {
+        "label": "1,000 people",
+        "result": 13.33,
+        "familiar": 13.33,
+        "says": "East is still small, so the largest town is the best place."
+      },
+      {
+        "label": "5,000 people",
+        "result": 25.38,
+        "familiar": 27.69,
+        "says": "The middle now makes the way shorter for all together."
+      },
+      {
+        "label": "8,000 people",
+        "result": 26.25,
+        "familiar": 33.75,
+        "says": "The map with the number of people shows what the list of towns hid."
+      },
+      {
+        "label": "12,000 people",
+        "result": 21,
+        "familiar": 39,
+        "says": "East is now twice as large as West. The plan from years ago no longer fits."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Way to the clinic, on average",
+    "unit": "km",
+    "better": "less"
+  },
+  "method": {
+    "name": "Lay the maps together",
+    "about": "Put people, roads and distance on one map, and work out the way for each place."
+  },
+  "familiar": {
+    "name": "Largest town",
+    "about": "Build it in West, because it has always been the largest."
+  },
+  "leavesOut": [
+    "An average hides those who live farthest away.",
+    "A bus line can matter more than the distance."
+  ],
+  "numbers": "made-up"
+}
