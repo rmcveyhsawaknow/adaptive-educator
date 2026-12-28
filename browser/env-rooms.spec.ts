@@ -15,7 +15,17 @@ const ROOMS = {
     'demonstration-table',
   ],
   'field-station': ['shelter', 'meadow', 'stream-bank', 'field-edge', 'outcrop'],
-  'test-hall': ['entrance', 'materials', 'structures', 'fluids', 'wind', 'machines', 'drives', 'control'],
+  'test-hall': [
+    'entrance',
+    'materials',
+    'structures',
+    'fluids',
+    'wind',
+    'machines',
+    'drives',
+    'control',
+    'electronics',
+  ],
   'research-lab': ['entrance', 'chemistry', 'light', 'motion', 'fields', 'dna', 'microbes'],
 }
 
