@@ -96,8 +96,8 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | --- | --- | --- |
 | abet | 6 | 7 |
 | c3 | 67 | 283 |
-| ccss-ela | 68 | 574 |
-| ccss-math | 176 | 385 |
+| ccss-ela | 70 | 574 |
+| ccss-math | 179 | 385 |
 | cip | 20 | 20 |
 | climate-literacy | 3 | 8 |
 | csta | 26 | 148 |
