@@ -639,6 +639,10 @@ function checkProcedure(
         )
     }),
   )
+  procedure.materials.forEach(({ id, only }, i) => {
+    if (only && !procedure.stages.some(({ steps }) => steps.some(({ to }) => to === id)))
+      report(file, [...path, 'materials', i, 'only'], 'No step puts anything on it')
+  })
   // A learner who follows the instructions must never trigger a hazard.
   const all = procedure.stages.flatMap((stage, s) =>
     stage.steps.map((entry, i) => ({ ...entry, stage: s, place: i, ordered: stage.ordered })),

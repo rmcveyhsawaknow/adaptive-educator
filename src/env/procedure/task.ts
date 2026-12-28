@@ -48,7 +48,7 @@ export class TaskSession {
     this.#onChange = onChange
     this.#stages = procedure.stages
     this.#steps = procedure.stages.flatMap(({ steps }) => steps)
-    this.#checks = new StepChecks(world, this.#steps)
+    this.#checks = new StepChecks(world, this.#steps, procedure.materials)
     this.#unsafe = new Set(unsafe)
     for (const hazard of this.#hazards) if (this.#checks.isBeyond(hazard)) this.#beyond.add(hazard.id)
     // Nobody has to touch what is right already.
@@ -85,6 +85,11 @@ export class TaskSession {
   get passed(): string[] {
     const passed = new Set(this.#passed)
     this.#settle(passed)
+    // Each thing that lies where it does not belong costs a step there, or putting everything on it would do.
+    for (const surface of this.#checks.strays()) {
+      const cost = this.#checks.stepsOn(surface).findLast((step) => passed.has(step.id))
+      if (cost) passed.delete(cost.id)
+    }
     return this.#steps.map(({ id }) => id).filter((id) => passed.has(id) && !this.#unsafe.has(id))
   }
 

@@ -170,6 +170,10 @@ const materialSchema = z.strictObject({
     .describe(
       'What each piece measures, such as its length. docs/environments/ says which values each kind has',
     ),
+  only: z
+    .boolean()
+    .optional()
+    .describe('At the end nothing may lie on it but what the steps put there, such as a chart for sorting'),
 })
 
 const equalsCheck = z

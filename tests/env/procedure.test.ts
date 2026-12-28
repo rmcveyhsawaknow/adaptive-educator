@@ -537,6 +537,156 @@ describe('steps', () => {
     })
   })
 
+  describe('with charts on which only the right cards may lie', () => {
+    const materials: Procedure['materials'] = [
+      ...['dog', 'oak', 'spoon'].map((id) => ({ id, name: `Card ${id}`, equipment: 'card' })),
+      { id: 'animals', name: 'Animals', equipment: 'chart', only: true },
+      { id: 'plants', name: 'Plants', equipment: 'chart', only: true },
+    ]
+    const steps = [
+      ['dog', 'animals'],
+      ['oak', 'plants'],
+    ].map(([target, to]) => ({
+      id: `${target}-on`,
+      instruction: `Put the ${target} on its chart.`,
+      action: 'place' as const,
+      target: target!,
+      to,
+      check: { type: 'done' as const },
+    }))
+    const sorting = (only = true, stages = [{ id: 'a', title: 'A', ordered: false, steps }]) => {
+      const set = materials.map((one) => (one.only ? { ...one, only } : one))
+      const world = nook({ materials: set })
+      const put = (card: string, chart: string) => {
+        world.perform(`pick-up:${card}`)
+        expect(world.perform(`receive:${chart}`).done).toBe(true)
+      }
+      return { world, put, ...start({ ...WELD, materials: set, hazards: [], stages }, world) }
+    }
+
+    it('says so when a wrong card comes to a chart whose steps are done, and counts it', () => {
+      const { session, put, of } = sorting()
+      put('dog', 'animals')
+      put('spoon', 'animals')
+      expect(session.feedback).toEqual({
+        kind: 'miss',
+        text: 'The card spoon does not belong on the animals.',
+      })
+      put('oak', 'plants')
+      expect(session.result).toBeUndefined()
+      expect(session.step?.instruction).toContain('Something on the animals does not belong there.')
+      expect(session.progress).toEqual({ done: 2, of: 2 })
+      expect(of('completed')).toHaveLength(0)
+    })
+
+    it('ends once the wrong card is off, and does not point at it', () => {
+      const { world, session, put, of } = sorting()
+      put('dog', 'animals')
+      put('spoon', 'animals')
+      put('oak', 'plants')
+      session.showMe()
+      expect(world.focus).not.toBe('spoon')
+      expect(session.feedback?.kind).toBe('find')
+      world.perform('pick-up:spoon')
+      expect(session.result).toMatchObject({ accuracy: 0.75, missed: [{ step: { id: 'dog-on' } }] })
+      expect(of('completed')).toHaveLength(1)
+    })
+
+    it('opens the step again when its card was moved away', () => {
+      const { session, put, of } = sorting()
+      put('dog', 'animals')
+      put('dog', 'plants')
+      expect(session.feedback?.kind).toBe('miss')
+      put('oak', 'plants')
+      expect(session.result).toBeUndefined()
+      expect(session.step?.id).toBe('dog-on')
+      put('dog', 'animals')
+      expect(session.result).toBeDefined()
+      expect(of('performed').filter((event) => 'score' in event && event.score === 1)).toHaveLength(2)
+    })
+
+    it('never counts a try of a step that was right before as the first one', () => {
+      const { put, of } = sorting()
+      put('dog', 'animals')
+      put('spoon', 'animals')
+      expect(of('performed')).toMatchObject([
+        { object: 'dog-on', score: 1, attempt: 1 },
+        { object: 'dog-on', score: 0, attempt: 2 },
+      ])
+    })
+
+    it('lets cards go back in any order, also in a stage with one', () => {
+      const last = { ...steps[0]!, id: 'spoon-on', target: 'spoon', to: 'plants' }
+      const { session, put } = sorting(true, [
+        { id: 'a', title: 'A', ordered: true, steps: [...steps, last] },
+      ])
+      put('dog', 'animals')
+      put('oak', 'plants')
+      put('dog', 'plants')
+      put('oak', 'animals')
+      put('spoon', 'plants')
+      expect(session.step?.id).toBe('dog-on')
+      put('oak', 'plants')
+      put('dog', 'animals')
+      expect(session.result).toMatchObject({ order: 1 })
+    })
+
+    it('looks at the number of pieces again, unless a later step moves them on', () => {
+      const set: Procedure['materials'] = [
+        { id: 'dots', name: 'Counters', equipment: 'counter', quantity: 2 },
+        { id: 'tray', name: 'Tray', equipment: 'tray', only: true },
+        { id: 'plate', name: 'Plate', equipment: 'tray', only: true },
+        { id: 'card', name: 'Card', equipment: 'card' },
+      ]
+      const both = { type: 'equals' as const, property: 'placed', value: 2 }
+      const onTray = { ...steps[0]!, id: 'both', target: 'dots', to: 'tray', check: both }
+      const play = (...more: Step[]) => {
+        const world = nook({ materials: set })
+        const stages = [{ id: 'a', title: 'A', ordered: true, steps: [onTray, ...more] }]
+        const { session } = start({ ...WELD, materials: set, hazards: [], stages }, world)
+        const put = (id: string, to: string) => {
+          expect(world.perform(`pick-up:${id}`).done, id).toBe(true)
+          expect(world.perform(`receive:${to}`).done, to).toBe(true)
+        }
+        put('dots', 'tray')
+        put('dots-2', 'tray')
+        return { world, session, put }
+      }
+      const look = { ...steps[0]!, id: 'look', action: 'inspect' as const, target: 'card', to: undefined }
+      const short = play(look)
+      short.world.perform('pick-up:dots')
+      short.world.perform('put-back:dots')
+      short.world.perform('inspect:card')
+      expect(short.session.step?.id).toBe('both')
+      short.put('dots', 'tray')
+      expect(short.session.result).toBeDefined()
+
+      const moved = play({ ...onTray, id: 'on', to: 'plate' })
+      moved.put('dots', 'plate')
+      moved.put('dots-2', 'plate')
+      expect(moved.session.result?.accuracy).toBe(1)
+    })
+
+    it('leaves other labs as they are', () => {
+      const { session, put } = sorting(false)
+      put('dog', 'animals')
+      put('spoon', 'animals')
+      put('oak', 'plants')
+      expect(session.result).toBeDefined()
+    })
+
+    it('lets a later step move a card on', () => {
+      const moved = { ...steps[0]!, id: 'dog-later', to: 'plants' }
+      const { session, put } = sorting(true, [
+        { id: 'a', title: 'A', ordered: true, steps: [...steps, moved] },
+      ])
+      put('dog', 'animals')
+      put('oak', 'plants')
+      put('dog', 'plants')
+      expect(session.result?.accuracy).toBe(1)
+    })
+  })
+
   it('points at the tool and the place of a step, but not at what has to be found', () => {
     const materials = [
       { id: 'a', name: 'Card A', equipment: 'card' },

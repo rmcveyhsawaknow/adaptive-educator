@@ -129,6 +129,21 @@ A `bar-chart` has `bars` in its `values`, from 1 to 8 and 4 unless set, `most` f
 - **Marks** on cards can be taken off again. In a practical task the marks at the end are the answer, so a mark on another card costs the step.
 - **A wrong try** is one with the wrong tool, the wrong place, a mark on the wrong card or a value outside the check. The learner reads the `feedback` and tries again.
 
+## Only the right things
+
+A `place` step looks at its own card, so a wrong card on the same chart does not stop the lab. Say `"only": true` on the chart, tray or board when sorting is the task:
+
+```json
+{ "id": "animals", "name": "Animals chart", "equipment": "chart", "only": true }
+```
+
+- What belongs there is what the steps put there with `to`. With something that a later step moves on or picks up, the later step counts.
+- A wrong card on a chart whose steps are done gets feedback at once, and counts as a wrong try of the last of those steps. While steps of the chart are open, the learner reads the `feedback` of the open step, as before.
+- The lab ends only when nothing else lies there. The learner is told on which chart to look, and not which card. A right card that was moved away opens its step again.
+- In a practical task, each thing that does not belong there costs one of the steps of that chart.
+- One piece of each material is enough. When the number matters, check `placed` in the step. It is looked at again at the end, and other checks are not.
+- Leave it out where things may stay, such as spare parts on a bench.
+
 ## What must be true first
 
 A check looks at one thing. When a step only means something while another thing is in a certain state, say so in `given`. Here, 0 volts shows that the switch cuts the right wire only while the breaker is on:

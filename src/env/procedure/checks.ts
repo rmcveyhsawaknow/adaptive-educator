@@ -10,6 +10,9 @@ export type Hazard = Procedure['hazards'][number]
 /** Deeds that leave something the way it should stay. */
 const LASTING: ReadonlySet<LabAction> = new Set(['wear', 'switch-on', 'switch-off', 'place', 'connect'])
 
+/** Deeds that take something from where it lies. */
+const MOVES: ReadonlySet<LabAction> = new Set(['pick-up', 'disconnect', 'place', 'connect', 'wear'])
+
 /** A mark was taken off again. No step asks for that. */
 export const isUndone = ({ action, value }: Deed) => action === 'mark' && value === false
 
@@ -26,10 +29,13 @@ const meets = (check: Given['check'], value: number | boolean | string | undefin
 export class StepChecks {
   readonly #world: World
   readonly #steps: readonly Step[]
+  /** Materials on which nothing else may lie at the end. */
+  readonly #only: ReadonlySet<string>
 
-  constructor(world: World, steps: readonly Step[]) {
+  constructor(world: World, steps: readonly Step[], materials: Procedure['materials'] = []) {
     this.#world = world
     this.#steps = steps
+    this.#only = new Set(materials.flatMap(({ id, only }) => (only ? [id] : [])))
   }
 
   isUnsafe({ rule }: Hazard, deed: Deed, wasDone: (step: string) => boolean): boolean {
@@ -183,6 +189,61 @@ export class StepChecks {
         this.#isMarked(id, step.with) &&
         !wanted.some(({ target }) => target === this.material(id)),
     )
+  }
+
+  /** The steps that put something on this. */
+  stepsOn(surface: string): Step[] {
+    return this.#steps.filter(({ action, to }) => to === surface && ['place', 'connect'].includes(action))
+  }
+
+  /** A later step moves it on, so where it lay before says nothing about the end. */
+  #isMovedOn(step: Step): boolean {
+    return this.#steps
+      .slice(this.#steps.indexOf(step) + 1)
+      .some(({ action, target, to }) => target === step.target && MOVES.has(action) && to !== step.to)
+  }
+
+  /** What this lies on, when only the right things may lie there and this is none of them. */
+  strayOn(id: string): string | undefined {
+    const place = this.#world.placeOf(id)
+    if (place.at !== 'on' || this.#world.isHidden(id)) return undefined
+    const surface = this.material(place.id)
+    const belongs = this.stepsOn(surface).some(
+      (step) =>
+        step.target === this.material(id) && (this.units(step.target).length > 1 || !this.#isMovedOn(step)),
+    )
+    return this.#only.has(surface) && !belongs ? surface : undefined
+  }
+
+  /** What things lie on where they do not belong, once for each of them. */
+  strays(): string[] {
+    return this.#world.things.flatMap(({ id }) => this.strayOn(id) ?? [])
+  }
+
+  /** What a step put in place is there now. Other things may have changed what its check looks at. */
+  isBack(step: Step): boolean {
+    const { check } = step
+    return check.type !== 'done' && check.property === 'placed' ? this.holds(step) : this.placed(step) > 0
+  }
+
+  /** Steps that put something on such a thing, from which it was taken away again. */
+  undone(): Step[] {
+    return [...this.#only].flatMap((surface) => {
+      const units = this.units(surface)
+      const space = units.reduce((sum, id) => sum + (this.#world.thing(id).holds?.capacity ?? 1), 0)
+      const lying = this.#world.things.filter(({ id }) => {
+        const place = this.#world.placeOf(id)
+        return place.at === 'on' && units.includes(place.id)
+      }).length
+      const steps = this.stepsOn(surface)
+      return steps.filter((step, i) => {
+        // More of the same on the same thing, such as counters on a tray, is looked at once.
+        if (this.#isMovedOn(step) || steps.slice(i + 1).some(({ target }) => target === step.target))
+          return false
+        // One thing after the other can lie on a balance, and never both.
+        return !this.isBack(step) && (lying < space || this.placed(step) > 0)
+      })
+    })
   }
 
   /** How many of the material are on what the step names, or on anything. */

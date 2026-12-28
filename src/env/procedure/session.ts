@@ -80,10 +80,14 @@ export class ProcedureSession {
   readonly #now: () => number
   readonly #steps: readonly Step[]
   readonly #done = new Set<string>()
+  /** What is left when every step is done but something lies where it does not belong. */
+  #tidying: Step | undefined
   /** What the check of a step looked at before the last deed. */
   readonly #before = new Map<string, number | boolean | string | undefined>()
   /** Steps whose deed was done before their turn. */
   readonly #early = new Set<string>()
+  /** Steps that were done once, also when what they put in place was taken away again. */
+  readonly #counted = new Set<string>()
   readonly #misses = new Map<string, number>()
   readonly #hints = new Map<string, number>()
   /** Steps that were read aloud. Without step by step words, the goal is all there is to read. */
@@ -135,12 +139,14 @@ export class ProcedureSession {
   }
 
   get stage(): Stage | undefined {
-    return this.procedure.stages.find(({ steps }) => steps.some(({ id }) => !this.#done.has(id)))
+    const { stages } = this.procedure
+    const open = stages.find(({ steps }) => steps.some(({ id }) => !this.#done.has(id)))
+    return open ?? (this.#tidying && stages.at(-1))
   }
 
   /** The step to do now. In a stage without an order, the first one that is left. */
   get step(): Step | undefined {
-    return this.stage?.steps.find(({ id }) => !this.#done.has(id))
+    return this.stage?.steps.find(({ id }) => !this.#done.has(id)) ?? this.#tidying
   }
 
   /** How many steps are done, and how many there are. */
@@ -180,7 +186,7 @@ export class ProcedureSession {
     if (this.#left || this.#result) return // the room took longer than the learner
     this.#detach()
     this.#world = world
-    this.#checks = new StepChecks(world, this.#steps)
+    this.#checks = new StepChecks(world, this.#steps, this.procedure.materials)
     const removeGuard = world.addGuard(this.#guard)
     const unsubscribe = world.subscribe((outcome) => outcome && this.#follow(outcome))
     this.#detach = () => {
@@ -289,6 +295,7 @@ export class ProcedureSession {
     if (!this.open || this.#alarm || !step || !isSetting(step)) return
     if (this.#checks!.passes(step)) this.#complete(step)
     else this.#miss(step)
+    if (!this.#openSteps().length) this.#finishWhenTidy()
     this.#changed()
   }
 
@@ -296,6 +303,7 @@ export class ProcedureSession {
   goOn(): void {
     this.#alarm = undefined
     this.#feedback = undefined
+    if (this.#tidying) this.#finishWhenTidy()
     this.resume()
     this.#changed()
   }
@@ -381,7 +389,10 @@ export class ProcedureSession {
     const steps = this.#openSteps()
     const matching = steps.filter((candidate) => this.#checks!.matches(candidate, deed))
     // Two steps can ask for the same thing with different results, in any order.
-    const passes = (candidate: Step) => this.#checks!.passes(candidate, readings, deed.target)
+    const passes = (candidate: Step) =>
+      this.#counted.has(candidate.id)
+        ? this.#checks!.isBack(candidate)
+        : this.#checks!.passes(candidate, readings, deed.target)
     const step = matching.find((candidate) => !isSetting(candidate) && passes(candidate)) ?? matching[0]
     if (step) {
       if (isSetting(step)) {
@@ -413,6 +424,10 @@ export class ProcedureSession {
             steps.find((one) => one.action === 'mark' && this.#checks!.isAttempt(one, deed)))
           : undefined
       if (almost) this.#miss(almost)
+      else if (deed.to && !others.length) {
+        const surface = this.#checks!.strayOn(deed.target)
+        if (surface) this.#missPlace(deed.target, surface)
+      }
     }
     this.#settle()
     this.#changed()
@@ -434,7 +449,9 @@ export class ProcedureSession {
   /** Steps that can be done now. */
   #openSteps(): Step[] {
     const { stage, step } = this
-    if (!stage || !step) return []
+    if (!stage || !step || step === this.#tidying) return []
+    // Everything was done once, so the order no longer matters.
+    if (this.#counted.has(step.id)) return this.#steps.filter(({ id }) => !this.#done.has(id))
     return stage.ordered ? [step] : stage.steps.filter(({ id }) => !this.#done.has(id))
   }
 
@@ -446,29 +463,75 @@ export class ProcedureSession {
       const step = this.#openSteps().find(
         (candidate) =>
           !isSetting(candidate) &&
-          (this.#checks!.holds(candidate) ||
+          ((this.#counted.has(candidate.id)
+            ? this.#checks!.isBack(candidate)
+            : this.#checks!.holds(candidate)) ||
             (candidate.action === 'inspect' && this.#early.has(candidate.id))),
       )
-      if (!step) return
+      if (!step) break
       // When the room was like this from the start, it says nothing about the learner.
       this.#complete(step, this.#early.has(step.id))
+    }
+    if (!this.#openSteps().length) this.#finishWhenTidy()
+  }
+
+  /** The last look. What does not belong has to come off, and what was moved away again is open again. */
+  #finishWhenTidy() {
+    if (!this.open) return
+    const [stray] = this.#checks!.strays()
+    const undone = this.#checks!.undone()
+    this.#tidying = undefined
+    let text: string
+    if (undone.length) {
+      for (const { id } of undone) this.#done.delete(id)
+      text = `Something that belongs on the ${this.#nameOf(undone[0]!.to!)} is gone.`
+    } else if (stray) {
+      const words = `Something on the ${this.#nameOf(stray)} does not belong there. Look again, and take it off.`
+      // The words are the open step then, unless the learner works without the steps.
+      text = this.#guidance === 'independent' ? words : 'Not finished yet.'
+      this.#tidying = {
+        id: ':take-off', // no step of a lab can have this id
+        instruction: words,
+        action: 'pick-up',
+        target: stray,
+        check: { type: 'done' },
+        find: true,
+      }
+    } else return this.#finish()
+    // What was just said about one thing helps more.
+    if (this.#feedback?.kind !== 'miss') this.#feedback = { kind: 'miss', text }
+  }
+
+  #nameOf(id: string): string {
+    return this.#world!.thing(this.#checks!.units(id)[0] ?? id).name
+  }
+
+  /** A wrong card on a chart whose steps are done, for example. It counts against the last of them. */
+  #missPlace(id: string, surface: string) {
+    const step = this.#checks!.stepsOn(surface).findLast((one) => this.#done.has(one.id))
+    if (step) this.#miss(step)
+    this.#feedback = {
+      kind: 'miss',
+      text: `The ${this.#world!.thing(id).name} does not belong on the ${this.#nameOf(surface)}.`,
     }
   }
 
   #complete(step: Step, byLearner = true) {
     this.#tick()
     this.#done.add(step.id)
-    if (byLearner) this.#recordTry(step, 1, (this.#misses.get(step.id) ?? 0) + 1)
+    if (byLearner && !this.#counted.has(step.id))
+      this.#recordTry(step, 1, (this.#misses.get(step.id) ?? 0) + 1)
     this.#onStep = 0
+    this.#counted.add(step.id)
     this.#feedback = { kind: 'good', text: 'Done.' }
-    if (!this.step) this.#finish()
   }
 
   #miss(step: Step, unit?: string) {
     this.#tick()
     const misses = (this.#misses.get(step.id) ?? 0) + 1
     this.#misses.set(step.id, misses)
-    this.#recordTry(step, 0, misses)
+    // It was right once already, so this is another try.
+    this.#recordTry(step, 0, misses + (this.#counted.has(step.id) ? 1 : 0))
     this.#onStep = 0
     const text =
       this.#checks!.missing(step, unit)?.feedback ??
