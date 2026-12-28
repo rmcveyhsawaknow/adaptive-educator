@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "build-a-better-turbine",
+  "title": "Build a better turbine",
+  "summary": "Improve a device that converts energy, with criteria, limits and test data.",
+  "skills": ["science.energy.energy-conversion"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-efficiency",
+        "type": "numeric",
+        "skills": ["science.energy.energy-conversion"],
+        "prompt": "You give a crank 60 J. The lamp gets 24 J. What is the efficiency, in percent?",
+        "answer": 40,
+        "unit": "percent",
+        "hints": [
+          {
+            "text": "Useful energy out, divided by energy in.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "24 ÷ 60 = 0.4.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 250,
+            "feedback": "You divided the other way around."
+          },
+          {
+            "answer": 36,
+            "feedback": "This is the energy that goes elsewhere, in joules."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A windmill from scrap",
+      "body": "William Kamkwamba was 14 when he built a windmill in his village in Malawi. He used spare parts, scrap and a library book. It powered four lights and two radios in his family’s home. What would you need to know before you start to build?",
+      "sources": ["ted"]
+    },
+    {
+      "id": "task",
+      "type": "text",
+      "title": "Criteria and limits",
+      "body": "Your task: a small wind turbine that charges a battery at a bus stop.\n\n- A *criterion* says what the device must do: give at least 5 W in a wind of 6 m/s.\n- A *constraint* is a limit that you must keep: at most 1 meter wide, at most 80 dollars, and safe for people who walk by.\n\nYou can work out some of it on paper. The rest you must *test*."
+    },
+    {
+      "id": "blade-table",
+      "type": "image",
+      "title": "What the tests say",
+      "image": {
+        "src": "media/blade-table.svg",
+        "alt": "Table of test results. 2 blades, 10°: 3.1 W. 3 blades, 10°: 4.0 W. 3 blades, 20°: 5.2 W. 3 blades, 40°: 2.6 W. 6 blades, 20°: 4.4 W."
+      },
+      "body": "A team tested its models in front of a large fan. The wind was always 6 m/s, and the generator was always the same. (The data are made up.) “Tilt” is how far the blades are turned out of the flat position."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What do the rows with 3 blades tell you about the tilt?",
+      "work": [
+        "10°: 4.0 W. 20°: 5.2 W. 40°: 2.6 W.",
+        "From 10° to 20° it gets better. At 40° it is worse than at 10°."
+      ],
+      "answer": "Of the three, 20° is best. The very best tilt may lie somewhere near it, such as 15° or 25°. That is the next test."
+    },
+    {
+      "id": "try-blades",
+      "type": "check",
+      "title": "Read the tests",
+      "item": {
+        "id": "blade-number",
+        "type": "choice",
+        "skills": ["science.energy.energy-conversion"],
+        "prompt": "What do the data say about the *number* of blades?",
+        "image": {
+          "src": "media/blade-table.svg",
+          "alt": "Table of test results. 2 blades, 10°: 3.1 W. 3 blades, 10°: 4.0 W. 3 blades, 20°: 5.2 W. 3 blades, 40°: 2.6 W. 6 blades, 20°: 4.4 W."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "More blades always give more power.",
+            "feedback": "Compare 3 and 6 blades at 20°."
+          },
+          {
+            "id": "b",
+            "text": "Fewer blades always give more power.",
+            "feedback": "Compare 2 and 3 blades at 10°."
+          },
+          {
+            "id": "c",
+            "text": "3 blades did best in both comparisons."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Compare only rows with the same tilt.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4.0 against 3.1, and 5.2 against 4.4. The data say no more than this.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "meets-goal",
+          "type": "choice",
+          "skills": ["science.energy.energy-conversion"],
+          "prompt": "Which design meets the criterion of at least 5 W?",
+          "image": {
+            "src": "media/blade-table.svg",
+            "alt": "Table of test results. 2 blades, 10°: 3.1 W. 3 blades, 10°: 4.0 W. 3 blades, 20°: 5.2 W. 3 blades, 40°: 2.6 W. 6 blades, 20°: 4.4 W."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "3 blades at 20°"
+            },
+            {
+              "id": "b",
+              "text": "6 blades at 20°",
+              "feedback": "It gives 4.4 W."
+            },
+            {
+              "id": "c",
+              "text": "3 blades at 10°",
+              "feedback": "It gives 4.0 W."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look for a number of 5 or more.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only this one gives more than 5 W.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "missing-test",
+          "type": "choice",
+          "skills": ["science.energy.energy-conversion"],
+          "prompt": "Someone says: “2 blades at 20° would be the best of all.” What is the fair answer?",
+          "image": {
+            "src": "media/blade-table.svg",
+            "alt": "Table of test results. 2 blades, 10°: 3.1 W. 3 blades, 10°: 4.0 W. 3 blades, 20°: 5.2 W. 3 blades, 40°: 2.6 W. 6 blades, 20°: 4.4 W."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "No, because 2 blades were worse at 10°.",
+              "feedback": "At 20° it might be different."
+            },
+            {
+              "id": "b",
+              "text": "We can’t tell before it is tested."
+            },
+            {
+              "id": "c",
+              "text": "Yes, because 20° is the best tilt.",
+              "feedback": "Best for 3 blades. For 2, we do not know."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is there a row for it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The data do not cover this case. A test would settle it.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "trade",
+      "type": "text",
+      "title": "Every choice has a price",
+      "body": "Now look at the limits. Longer blades catch more wind, but they cost more, and they are a danger if one breaks off. More turns of wire give more volts. But a longer wire has more resistance, so it gets warm. Each choice has a price. Engineers call this a **trade-off**. A list with points for each criterion helps to decide, and to explain the choice to others.",
+      "sources": ["os-induction", "os-power"]
+    },
+    {
+      "id": "try-refine",
+      "type": "check",
+      "title": "Make it better",
+      "item": {
+        "id": "turbine-refine",
+        "type": "choice",
+        "skills": ["science.energy.energy-conversion"],
+        "prompt": "Your turbine gives 5.6 W, but the coils get hot, and it is loud. What is the best next step?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use thicker wire in the coils, and test again."
+          },
+          {
+            "id": "b",
+            "text": "Add more turns of the same thin wire, and hope that it gets cooler.",
+            "feedback": "More thin wire has more resistance."
+          },
+          {
+            "id": "c",
+            "text": "Leave it, because 5.6 W meets the criterion.",
+            "feedback": "Heat wastes energy, and it can start a fire."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which change lowers I² × R?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Thicker wire has less resistance, so less energy turns into heat. The new test shows whether it helped.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "limit-or-criterion",
+          "type": "choice",
+          "skills": ["science.energy.energy-conversion"],
+          "prompt": "“At most 80 dollars.” What is this in the task?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a test result",
+              "feedback": "Nobody has measured this."
+            },
+            {
+              "id": "b",
+              "text": "a constraint"
+            },
+            {
+              "id": "c",
+              "text": "a source of energy",
+              "feedback": "Money does not turn the blades."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does it say what the device must do, or where the limit is?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is a limit for the design.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "battery-time",
+          "type": "numeric",
+          "skills": ["science.energy.energy-conversion"],
+          "prompt": "The battery holds 60 watt-hours. The turbine gives 5 W. The charger has an efficiency of 80%. How many hours does it take to fill the battery?",
+          "answer": 15,
+          "unit": "hours",
+          "hints": [
+            {
+              "text": "How many watts really get into the battery?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 × 0.8 = 4 W get into the battery, and 60 ÷ 4 = 15.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "You left out the charger."
+            },
+            {
+              "answer": 9.6,
+              "feedback": "The charger makes it take longer, and not shorter."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "type": "text",
+      "title": "Your own model",
+      "body": "You can build a model: a small DC motor from a toy works as a generator when you turn its shaft. Cut blades from cardboard, and use a desk fan as the wind. An LED or a meter shows the voltage. *Stay safe:* wear safety glasses. Tie back long hair, and keep fingers, sleeves and cords away from the blades. Keep the fan in its cage, and never join your model to a wall outlet.",
+      "sources": ["teach"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab “From volts to light”. You plan a circuit, build a magnet, and open a generator."
+    }
+  ]
+}

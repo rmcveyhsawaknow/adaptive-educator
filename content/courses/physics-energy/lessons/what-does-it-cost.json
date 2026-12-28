@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-does-it-cost",
+  "title": "What does it cost?",
+  "summary": "Calculate power, energy and cost for electric devices.",
+  "skills": ["science.electricity.electric-power"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-series",
+        "type": "numeric",
+        "skills": ["science.electricity.ohms-law"],
+        "prompt": "A 6 V battery is joined in series to a 10 Ω and a 5 Ω resistor. How many amps flow?",
+        "answer": 0.4,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "Add the resistances first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10 + 5 = 15 Ω, and 6 ÷ 15 = 0.4.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 0.6,
+            "feedback": "You used only the 10 Ω."
+          },
+          {
+            "answer": 1.2,
+            "feedback": "You used only the 5 Ω."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Take a guess",
+      "body": "Which costs more in a day: a heater that runs for two hours, or a fridge that runs all day and night? Write down your guess."
+    },
+    {
+      "id": "power",
+      "type": "text",
+      "title": "Energy each second",
+      "body": "**Power** tells how much energy something uses *each second*. It is measured in watts (W). One watt is one joule each second.\n\n**power = voltage × current**, or P = V × I\n\nOn 120 V, a lamp with 0.5 A uses 60 W.",
+      "sources": ["os-power"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "What you pay for",
+      "image": {
+        "src": "media/home-table.svg",
+        "alt": "Table. Heater: 1,500 W, 2 hours a day. Fridge: 100 W on average, 24 hours. LED lamp: 10 W, 5 hours. Phone charger: 15 W, 2 hours."
+      },
+      "body": "**Energy** is power × time. On the bill, it is counted in *kilowatt-hours* (kWh). One kilowatt is 1,000 watts. If 1,000 W run for one hour, this is 1 kWh. (The numbers in the table are typical, but yours may differ.)",
+      "sources": ["eia-kwh"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How much energy do the heater and the fridge use in a day? What do they cost at 20 cents for each kWh?",
+      "work": [
+        "Heater: 1.5 kW × 2 hours = 3 kWh. 3 × 20 = 60 cents.",
+        "Fridge: 0.1 kW × 24 hours = 2.4 kWh. 2.4 × 20 = 48 cents."
+      ],
+      "answer": "The heater: 60 cents. The fridge: 48 cents. Two hours of heat beat a whole day of cooling.",
+      "sources": ["eia-kwh"]
+    },
+    {
+      "id": "try-cost",
+      "type": "check",
+      "title": "Work out the energy",
+      "item": {
+        "id": "hair-dryer",
+        "type": "numeric",
+        "skills": ["science.electricity.electric-power"],
+        "prompt": "A hair dryer has 1,800 W. You use it for half an hour. How many kilowatt-hours is this?",
+        "answer": 0.9,
+        "unit": "kWh",
+        "hints": [
+          {
+            "text": "First write the power in kilowatts.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1.8 kW × 0.5 hours = 0.9.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 900,
+            "feedback": "This is in watt-hours. Divide by 1,000."
+          },
+          {
+            "answer": 3.6,
+            "feedback": "Multiply by the time, and do not divide."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "lamp-power",
+          "type": "numeric",
+          "skills": ["science.electricity.electric-power"],
+          "prompt": "A lamp in a car runs on 12 V. A current of 2 A flows. What is its power, in watts?",
+          "answer": 24,
+          "unit": "W",
+          "hints": [
+            {
+              "text": "P = V × I.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 × 2 = 24.",
+          "difficulty": 1.25,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "Multiply, and do not divide."
+            },
+            {
+              "answer": 14,
+              "feedback": "Multiply, and do not add."
+            }
+          ]
+        },
+        {
+          "id": "charger-year",
+          "type": "numeric",
+          "skills": ["science.electricity.electric-power"],
+          "prompt": "Look at the table. How many kilowatt-hours does the LED lamp use in 30 days?",
+          "image": {
+            "src": "media/home-table.svg",
+            "alt": "Table. Heater: 1,500 W, 2 hours a day. Fridge: 100 W on average, 24 hours. LED lamp: 10 W, 5 hours. Phone charger: 15 W, 2 hours."
+          },
+          "answer": 1.5,
+          "unit": "kWh",
+          "hints": [
+            {
+              "text": "First one day, in watt-hours. Then 30 days. Then kilowatt-hours.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.01 kW × 5 hours × 30 days = 1.5.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 1500,
+              "feedback": "This is in watt-hours. Divide by 1,000."
+            },
+            {
+              "answer": 0.05,
+              "feedback": "This is one day."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-ways",
+      "type": "text",
+      "title": "From watts back to amps",
+      "body": "You can also find the current: I = P ÷ V. A 1,500 W heater on 120 V needs 1,500 ÷ 120 = 12.5 A. Homes in Germany and India have 230 V. There, the same power needs only about 6.5 A.",
+      "sources": ["trade"]
+    },
+    {
+      "id": "try-amps",
+      "type": "check",
+      "title": "Back to amps",
+      "item": {
+        "id": "kettle-amps",
+        "type": "numeric",
+        "skills": ["science.electricity.electric-power"],
+        "prompt": "In Kenya, an electric kettle has 1,920 W and runs on 240 V. How many amps flow?",
+        "answer": 8,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "I = P ÷ V.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,920 ÷ 240 = 8.",
+        "difficulty": 1.7,
+        "sources": ["trade"],
+        "mistakes": [
+          {
+            "answer": 0.125,
+            "feedback": "You divided the other way around."
+          },
+          {
+            "answer": 16,
+            "feedback": "This would be so on 120 V."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "power-or-energy",
+          "type": "choice",
+          "skills": ["science.electricity.electric-power"],
+          "prompt": "What does “60 W” on a lamp tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how much energy it uses in one day",
+              "feedback": "This depends on how long it is on."
+            },
+            {
+              "id": "b",
+              "text": "how many volts it needs",
+              "feedback": "This is written beside it, in V."
+            },
+            {
+              "id": "c",
+              "text": "how much energy it uses each second"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is there a time in the unit watt?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60 watts are 60 joules each second.",
+          "difficulty": 1.25,
+          "sources": ["os-power"]
+        },
+        {
+          "id": "pay-back",
+          "type": "choice",
+          "skills": ["science.electricity.electric-power"],
+          "prompt": "Lamp A costs 1 dollar and uses 60 W. Lamp B costs 4 dollars, uses 10 W, and is just as bright. Energy costs 20 cents for each kWh. After how many hours has B paid back the extra price?",
+          "options": [
+            {
+              "id": "a",
+              "text": "after 300 hours"
+            },
+            {
+              "id": "b",
+              "text": "after 60 hours",
+              "feedback": "B saves 50 W. How many hours make 1 kWh?"
+            },
+            {
+              "id": "c",
+              "text": "never, because B costs four times as much",
+              "feedback": "Look at what each one uses."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How much more does B cost? How many kWh must it save for that?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "B saves 0.05 kW. That is 1 kWh, or 20 cents, every 20 hours. For 3 dollars, this takes 15 × 20 = 300 hours.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your own table",
+      "body": "Choose three devices at home. Read the watts on the label, but do not open anything. Guess the hours in a day. Which one uses the most energy?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Lost on the way”. A power plant is far away. How much of its energy gets to you?"
+    }
+  ]
+}

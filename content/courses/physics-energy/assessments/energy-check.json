@@ -1,0 +1,683 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "energy-check",
+  "minutes": 46,
+  "title": "Show what you can do",
+  "summary": "Twenty questions about circuits, power, magnets and efficiency, and one task at the generator.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-resistance",
+      "type": "numeric",
+      "skills": ["science.electricity.ohms-law"],
+      "prompt": "A part gets 24 V, and 3 A flow through it. What is its resistance, in ohms?",
+      "answer": 8,
+      "unit": "ohms",
+      "hints": [
+        {
+          "text": "R = V ÷ I.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "24 ÷ 3 = 8.",
+      "difficulty": 1.25,
+      "mistakes": [
+        {
+          "answer": 72,
+          "feedback": "Divide, and do not multiply."
+        },
+        {
+          "answer": 0.125,
+          "feedback": "You divided the other way around."
+        }
+      ]
+    },
+    {
+      "id": "check-series",
+      "type": "numeric",
+      "skills": ["science.electricity.ohms-law"],
+      "prompt": "A 20 V supply is joined in series to a 15 Ω and a 25 Ω resistor. How many amps flow?",
+      "answer": 0.5,
+      "unit": "A",
+      "hints": [
+        {
+          "text": "Add the resistances first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "15 + 25 = 40 Ω, and 20 ÷ 40 = 0.5.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": 1.3,
+          "feedback": "You used only the 15 Ω."
+        },
+        {
+          "answer": 1.33,
+          "feedback": "You used only the 15 Ω."
+        },
+        {
+          "answer": 1.333,
+          "feedback": "You used only the 15 Ω."
+        },
+        {
+          "answer": 0.8,
+          "feedback": "You used only the 25 Ω."
+        }
+      ]
+    },
+    {
+      "id": "check-drop",
+      "type": "numeric",
+      "skills": ["science.electricity.ohms-law"],
+      "prompt": "A 30 V supply is joined in series to a 20 Ω and a 40 Ω resistor. What is the voltage across the 40 Ω resistor?",
+      "answer": 20,
+      "unit": "V",
+      "hints": [
+        {
+          "text": "First find the current in the loop.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "30 ÷ 60 = 0.5 A, and 0.5 × 40 = 20 V.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "The other resistor takes a part of it."
+        },
+        {
+          "answer": 10,
+          "feedback": "This is the voltage across the 20 Ω."
+        },
+        {
+          "answer": 15,
+          "feedback": "The voltage is shared equally only when the resistances are equal."
+        }
+      ]
+    },
+    {
+      "id": "check-ohmic",
+      "type": "choice",
+      "skills": ["science.electricity.ohms-law"],
+      "prompt": "A part is tested. 2 V: 0.4 A. 4 V: 0.8 A. 6 V: 1.0 A. (The data are made up.) What happens to its resistance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It stays the same all the time.",
+          "feedback": "Divide volts by amps in the last row, too."
+        },
+        {
+          "id": "b",
+          "text": "It is the same at first, and higher at 6 V."
+        },
+        {
+          "id": "c",
+          "text": "It gets lower at 6 V, because more current flows.",
+          "feedback": "6 ÷ 1.0 = 6. Compare this with 2 ÷ 0.4."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Divide the voltage by the current in each row.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 Ω, 5 Ω and 6 Ω.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-watts",
+      "type": "numeric",
+      "skills": ["science.electricity.electric-power"],
+      "prompt": "A fan runs on 120 V. A current of 0.4 A flows. What is its power, in watts?",
+      "answer": 48,
+      "unit": "W",
+      "hints": [
+        {
+          "text": "P = V × I.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "120 × 0.4 = 48.",
+      "difficulty": 1.25,
+      "mistakes": [
+        {
+          "answer": 300,
+          "feedback": "Multiply, and do not divide."
+        }
+      ]
+    },
+    {
+      "id": "check-bill",
+      "type": "numeric",
+      "skills": ["science.electricity.electric-power"],
+      "prompt": "A game console uses 150 W for 4 hours each day. How many kilowatt-hours is this in 10 days?",
+      "answer": 6,
+      "unit": "kWh",
+      "hints": [
+        {
+          "text": "Write the power in kilowatts.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.15 kW × 4 × 10 = 6.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": 6000,
+          "feedback": "This is in watt-hours. Divide by 1,000."
+        },
+        {
+          "answer": 0.6,
+          "feedback": "This is one day."
+        }
+      ]
+    },
+    {
+      "id": "check-heat",
+      "type": "numeric",
+      "skills": ["science.electricity.electric-power"],
+      "prompt": "A 1,440 W machine runs on 120 V. Its cord has 0.25 Ω. How many watts turn into heat in the cord?",
+      "answer": 36,
+      "unit": "W",
+      "hints": [
+        {
+          "text": "First the current. Then I² × R.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The current is 1,440 ÷ 120 = 12 A. And 12 × 12 × 0.25 = 36.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "Use the current twice."
+        },
+        {
+          "answer": 12,
+          "feedback": "This is the current."
+        }
+      ]
+    },
+    {
+      "id": "check-lines",
+      "type": "choice",
+      "skills": ["science.electricity.electric-power"],
+      "prompt": "Why do long power lines use a very high voltage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "High voltage makes the current run faster through the wire, so less gets lost.",
+          "feedback": "What gets smaller when the voltage is higher?"
+        },
+        {
+          "id": "b",
+          "text": "High voltage lowers the resistance of the wire.",
+          "feedback": "The wire stays the same."
+        },
+        {
+          "id": "c",
+          "text": "The same power then needs less current, so less heat is lost in the wire."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which number in I² × R gets smaller?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "P = V × I. A small current means a very small I² × R.",
+      "difficulty": 2.2,
+      "sources": ["os-generators"]
+    },
+    {
+      "id": "check-compare",
+      "type": "choice",
+      "skills": ["science.electricity.electric-power"],
+      "prompt": "Which one uses the most energy in a day?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a 2,000 W oven for 1 hour"
+        },
+        {
+          "id": "b",
+          "text": "a 300 W computer for 5 hours",
+          "feedback": "300 × 5 = 1,500 watt-hours."
+        },
+        {
+          "id": "c",
+          "text": "a 50 W lamp for 20 hours",
+          "feedback": "50 × 20 = 1,000 watt-hours."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Multiply power and time for each one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2,000 × 1 = 2,000 watt-hours. The others use 1,500 and 1,000.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-oersted",
+      "type": "choice",
+      "skills": ["science.electricity.generate-electricity"],
+      "prompt": "Which observation shows that a current makes a magnetic field?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A wire gets warm when a current flows.",
+          "feedback": "This shows heat, and no field."
+        },
+        {
+          "id": "b",
+          "text": "A compass needle turns when a wire beside it gets current."
+        },
+        {
+          "id": "c",
+          "text": "A magnet sticks to the iron case of a battery.",
+          "feedback": "No current is needed for this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What can feel a magnetic field?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A compass needle turns only when a field acts on it.",
+      "difficulty": 1.85,
+      "sources": ["os-field"]
+    },
+    {
+      "id": "check-plan",
+      "type": "choice",
+      "skills": ["science.electricity.generate-electricity"],
+      "prompt": "You want to test whether *more turns* make a coil stronger. Which plan is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "40 turns at 1 A, and 80 turns at 2 A",
+          "feedback": "Two things change."
+        },
+        {
+          "id": "b",
+          "text": "80 turns at 1 A, on two different days",
+          "feedback": "Nothing changes that you want to test."
+        },
+        {
+          "id": "c",
+          "text": "40, 80 and 120 turns, each at 1 A"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What must stay the same in a fair test?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the turns change.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-meter",
+      "type": "choice",
+      "skills": ["science.electricity.generate-electricity"],
+      "prompt": "A magnet drops through an upright coil and falls out below. What does a meter on the coil show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a short push one way, and then the other way"
+        },
+        {
+          "id": "b",
+          "text": "a steady current as long as the magnet is inside",
+          "feedback": "In the middle of the coil, the field hardly changes."
+        },
+        {
+          "id": "c",
+          "text": "nothing, because the magnet does not touch the wire",
+          "feedback": "Touching is not needed."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the field in the coil do when the magnet comes, and when it leaves?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The field in the coil first grows, and then shrinks.",
+      "difficulty": 2.3,
+      "sources": ["os-induction"]
+    },
+    {
+      "id": "check-data",
+      "type": "choice",
+      "skills": ["science.electricity.generate-electricity"],
+      "prompt": "A team pushes a magnet into a coil. Slowly: 10 mV. Quickly: 40 mV. Resting inside: 0 mV. (The data are made up.) Which claim do the data support?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A stronger magnet gives a higher voltage.",
+          "feedback": "They used the same magnet."
+        },
+        {
+          "id": "b",
+          "text": "A faster change of the field gives a higher voltage."
+        },
+        {
+          "id": "c",
+          "text": "The magnet loses its field while it rests in the coil.",
+          "feedback": "Then it could not give a voltage when it is pulled out."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What was different in the three tests?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The only thing that changes is how fast the magnet moves.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "check-ac",
+      "type": "choice",
+      "skills": ["science.electricity.generate-electricity"],
+      "prompt": "A magnet turns in front of a coil. Why does the current go back and forth?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The electrons run out of wire, and must turn around.",
+          "feedback": "The circuit is closed."
+        },
+        {
+          "id": "b",
+          "text": "The magnet turns back and forth.",
+          "feedback": "It keeps turning the same way."
+        },
+        {
+          "id": "c",
+          "text": "First one end of the magnet passes, and then the other."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which ends of the magnet pass the coil?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The field through the coil changes first in one direction, and then in the other.",
+      "difficulty": 2.8,
+      "sources": ["os-induction", "os-generators"]
+    },
+    {
+      "id": "check-efficiency",
+      "type": "numeric",
+      "skills": ["science.energy.energy-conversion"],
+      "prompt": "A solar panel gets 400 J of light. It gives 80 J of electric energy. What is its efficiency, in percent?",
+      "answer": 20,
+      "unit": "percent",
+      "hints": [
+        {
+          "text": "Useful energy out, divided by energy in.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "80 ÷ 400 = 0.2.",
+      "difficulty": 1.85,
+      "mistakes": [
+        {
+          "answer": 500,
+          "feedback": "You divided the other way around."
+        },
+        {
+          "answer": 320,
+          "feedback": "This is the energy that goes elsewhere, in joules."
+        }
+      ]
+    },
+    {
+      "id": "check-steps",
+      "type": "numeric",
+      "skills": ["science.energy.energy-conversion"],
+      "prompt": "A water wheel has an efficiency of 60%. The generator behind it has 80%. The water brings 1,000 J. How many joules of electric energy come out?",
+      "answer": 480,
+      "unit": "J",
+      "hints": [
+        {
+          "text": "Go step by step.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1,000 × 0.6 = 600, and 600 × 0.8 = 480.",
+      "difficulty": 2.3,
+      "mistakes": [
+        {
+          "answer": 600,
+          "feedback": "This is what the wheel gives. The generator comes next."
+        },
+        {
+          "answer": 700,
+          "feedback": "Do not use the mean. Follow the energy through both steps."
+        },
+        {
+          "answer": 400,
+          "feedback": "Do not add the losses. 80% *of the 600 J* get through."
+        }
+      ]
+    },
+    {
+      "id": "check-choose",
+      "type": "choice",
+      "skills": ["science.energy.energy-conversion"],
+      "prompt": "A crank radio must play for 10 minutes after 1 minute of turning. It may weigh 500 g at most. A: 12 min, 640 g. B: 11 min, 480 g. C: 7 min, 300 g. Which one meets both?",
+      "options": [
+        {
+          "id": "a",
+          "text": "B"
+        },
+        {
+          "id": "b",
+          "text": "A, because it plays the longest",
+          "feedback": "Look at its weight."
+        },
+        {
+          "id": "c",
+          "text": "C, because it is the lightest",
+          "feedback": "Look at how long it plays."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Check each radio against both numbers.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "11 minutes are enough, and 480 g are below the limit.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-improve",
+      "type": "choice",
+      "skills": ["science.energy.energy-conversion"],
+      "prompt": "A hand generator gives 3 W, and 4 W are needed. Tests: twice the turns of wire: 3.4 W, and the coil gets hot. A stronger magnet: 4.3 W, and the coil stays cool. Faster gears: 4.1 W, but hard to turn. (The data are made up.) What is the best next version?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the one with more turns, because more turns give more volts",
+          "feedback": "It gives only 3.4 W."
+        },
+        {
+          "id": "b",
+          "text": "the one with the stronger magnet, tested again with real users"
+        },
+        {
+          "id": "c",
+          "text": "all three changes at once, to be sure",
+          "feedback": "Then you do not know what helps, and it gets hot and hard to turn."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one gives at least 4 W? What does it cost in heat or effort?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It meets the criterion without a new problem. The next test shows whether people can use it.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "check-forever",
+      "type": "choice",
+      "skills": ["science.energy.energy-conversion"],
+      "prompt": "A motor turns a generator, and the generator drives the same motor. Why does this not run forever?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The generator makes current of the wrong kind for a motor.",
+          "feedback": "Even with a perfect fit, it would stop."
+        },
+        {
+          "id": "b",
+          "text": "The motor needs more volts than any generator can give.",
+          "feedback": "Volts are not the problem."
+        },
+        {
+          "id": "c",
+          "text": "In each round, some energy turns into heat."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens to 100 J after one round?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each part has an efficiency below 100%. So less and less is left.",
+      "difficulty": 2.3,
+      "sources": ["os-machines"]
+    },
+    {
+      "id": "check-arm",
+      "type": "numeric",
+      "skills": ["science.energy.energy-conversion"],
+      "prompt": "A crank charger has an efficiency of 25%. A phone needs 36,000 J. A person gives 100 W, which is 100 J each second. How many *minutes* must the person turn?",
+      "answer": 24,
+      "unit": "minutes",
+      "hints": [
+        {
+          "text": "How many joules must go *in*? Then use 100 J each second.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The person must give 36,000 ÷ 0.25 = 144,000 J. This takes 1,440 seconds, or 24 minutes.",
+      "difficulty": 2.8,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "You left out the efficiency."
+        },
+        {
+          "answer": 1440,
+          "feedback": "This is in seconds."
+        },
+        {
+          "answer": 1.5,
+          "feedback": "With losses, the person must give *more* than 36,000 J."
+        }
+      ]
+    },
+    {
+      "id": "check-generator",
+      "type": "task",
+      "skills": ["science.electricity.generate-electricity"],
+      "prompt": "Show what you know about the generator, with no hints.",
+      "explanation": "The small gear has 12 teeth, and the large one has 36. So it turns three times as fast. In step 4, the north end points to the left, and the field does not change for a moment. Two turns a second give 6 cycles a second.",
+      "difficulty": 2.3,
+      "points": 3,
+      "goal": "Make the case transparent. Look closely at the *gear* that turns three times for each turn of the crank. Set the step in which the red north end points to the *left*, and the lamp is dark. Last, set the turns of the crank so that the current goes through 6 cycles each second.",
+      "materials": [
+        {
+          "id": "test-generator",
+          "name": "Hand-crank generator",
+          "equipment": "study-model",
+          "model": "crank-generator"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the case transparent.",
+              "action": "set",
+              "target": "test-generator",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-gear",
+              "instruction": "Look closely at the gear that turns three times for each turn of the crank.",
+              "action": "inspect",
+              "target": "test-generator-small-gear",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The gear with fewer teeth turns faster."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which the north end points to the left, and the lamp is dark.",
+              "action": "set",
+              "target": "test-generator",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "Red is the north end."
+            },
+            {
+              "id": "t-speed",
+              "instruction": "Set the turns of the crank so that the current goes through 6 cycles each second.",
+              "action": "set",
+              "target": "test-generator",
+              "check": {
+                "type": "equals",
+                "property": "crank-speed",
+                "value": 2
+              },
+              "feedback": "The magnet turns three times as fast as the crank."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
