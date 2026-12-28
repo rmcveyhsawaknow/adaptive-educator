@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.matter.chemical-reactions", "science.matter.balance-reactions"],
   "difficulty": 1.3,
-  "goal": "When does a reaction stop? Put on the goggles, and rinse both beakers in the sink. Pour 100 mL of vinegar into beaker 1. Measure the pH, and put the beaker on the scale. Add 1 level spoon of baking soda, note the mass, and measure the pH. Do the same with spoon 2, and then with spoon 3. A spoon weighs 4.2 g. How many grams went away as gas each time? Then pour 50 mL of vinegar into beaker 2, and put it on the scale instead. Add 2 level spoons, one after the other. Compare how much gas got away. What ran out? To finish, look closely at beaker 2.",
+  "goal": "When does a reaction stop? Put on the goggles, and rinse both beakers in the sink. Pour 100 mL of vinegar into beaker 1. Measure the pH, and put the beaker on the scale. Add 1 level spoon of baking soda, note the mass, and measure the pH. Do the same with spoon 2, and then with spoon 3. A spoon weighs 4.2 g. How many grams went away as gas each time? Look closely at beaker 1. Then pour 50 mL of vinegar into beaker 2, and put it on the scale instead. Add 2 level spoons, one after the other. Compare how much gas got away. What ran out? To finish, look closely at beaker 2.",
   "materials": [
     {
       "id": "goggles",
@@ -303,6 +303,16 @@
               "feedback": "The beaker has to stand on the scale while you add the soda. Empty beaker 1 into the sink, and start again with 2 pours of vinegar."
             }
           ]
+        },
+        {
+          "id": "look-one",
+          "instruction": "No foam! All 4.2 g stayed. The soda found no acid to react with. In all, 2.2 + 1.5 = 3.7 g of gas got away. Look closely at beaker 1.",
+          "action": "inspect",
+          "target": "beaker-one",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look closely at beaker 1."
         }
       ]
     },
@@ -313,7 +323,7 @@
       "steps": [
         {
           "id": "pour-two",
-          "instruction": "No foam! All 4.2 g stayed. The soda found no acid to react with. In all, 2.2 + 1.5 = 3.7 g of gas got away. Now pour only 50 mL of vinegar into beaker 2.",
+          "instruction": "Now pour only 50 mL of vinegar into beaker 2.",
           "action": "use",
           "target": "beaker-two",
           "with": "vinegar",

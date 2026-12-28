@@ -1,0 +1,326 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "water-beaker",
+  "name": "Beaker of water",
+  "kind": "other",
+  "summary": "A glass beaker of water, about 10 centimeters (4 inches) tall, on a plate that heats and cools. Cut it open to see its molecules while the water melts, boils and freezes again.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the beaker, the lid, the ice and the water"
+  },
+  "groups": [
+    {
+      "id": "water",
+      "name": "Water"
+    },
+    {
+      "id": "glass",
+      "name": "Glass"
+    },
+    {
+      "id": "heat",
+      "name": "Heat and temperature"
+    },
+    {
+      "id": "one",
+      "name": "One molecule, larger"
+    }
+  ],
+  "parts": [
+    {
+      "id": "beaker",
+      "name": "Beaker",
+      "about": "A clear glass with a spout on the right. It holds the water and does not change.",
+      "layer": "shell",
+      "group": "glass"
+    },
+    {
+      "id": "lid",
+      "name": "Cold lid",
+      "about": "A round glass dish on top of the beaker. The air of the room keeps it cooler than the vapor. It does not close the beaker tightly.",
+      "layer": "shell",
+      "group": "glass"
+    },
+    {
+      "id": "ice",
+      "name": "Ice",
+      "about": "A white block. It is water as a solid. When it melts, it gets smaller and floats.",
+      "layer": "shell",
+      "group": "water",
+      "sources": ["lt-ice"]
+    },
+    {
+      "id": "liquid",
+      "name": "Liquid water",
+      "about": "Clear and light blue here. It takes the shape of the beaker, and its top is flat.",
+      "layer": "shell",
+      "group": "water"
+    },
+    {
+      "id": "molecules",
+      "name": "Water molecules",
+      "about": "Small groups of one red and two white balls. They never change. What changes is how they move and how far apart they are.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["acs-ch1", "acs-ch2"]
+    },
+    {
+      "id": "bubbles",
+      "name": "Bubbles",
+      "about": "Round, clear spaces that rise in the boiling water. There is only water vapor in them, and no air.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["ill-bubbles"]
+    },
+    {
+      "id": "drops",
+      "name": "Drops",
+      "about": "They hang under the lid, grow and then fall. They are vapor that has turned back into a liquid.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["acs-ch2"]
+    },
+    {
+      "id": "plate",
+      "name": "Plate",
+      "about": "A gray box with a round black top. It can heat the beaker, and it can cool it.",
+      "layer": "outside",
+      "group": "heat"
+    },
+    {
+      "id": "heat-arrows",
+      "name": "Heat arrows",
+      "about": "Two arrows beside the beaker. Orange and up: heat goes into the water. Blue and down: heat leaves the water.",
+      "layer": "outside",
+      "group": "heat"
+    },
+    {
+      "id": "thermometer",
+      "name": "Thermometer",
+      "about": "A board with a scale. The two long red marks stand for 0 °C and 100 °C.",
+      "layer": "outside",
+      "group": "heat"
+    },
+    {
+      "id": "red-column",
+      "name": "Red column",
+      "about": "A red line on the board. The warmer the water is, the higher it goes.",
+      "layer": "outside",
+      "group": "heat"
+    },
+    {
+      "id": "probe",
+      "name": "Probe",
+      "about": "A thin metal rod in the water, on a dark wire. It feels how warm the water is, and the wire takes this to the board.",
+      "layer": "inside",
+      "group": "heat"
+    },
+    {
+      "id": "oxygen-atom",
+      "name": "Oxygen atom",
+      "about": "The large red ball. It is the O in the formula, and it holds both white balls.",
+      "layer": "outside",
+      "group": "one",
+      "sources": ["lt-ice"]
+    },
+    {
+      "id": "hydrogen-atoms",
+      "name": "Hydrogen atoms",
+      "about": "Two smaller white balls. They are the H in the formula. They sit on the same side of the red ball, like two ears.",
+      "layer": "outside",
+      "group": "one",
+      "sources": ["lt-ice", "hyper"]
+    },
+    {
+      "id": "stand",
+      "name": "Stand",
+      "about": "A wooden foot with a thin rod. It holds up the large model of one molecule.",
+      "layer": "outside",
+      "group": "one"
+    }
+  ],
+  "steps": [
+    {
+      "id": "solid",
+      "name": "Solid",
+      "body": "The plate heats the ice. Each molecule keeps its place in a pattern of rings, and only shakes.",
+      "parts": ["molecules", "ice", "heat-arrows"],
+      "at": 0.06,
+      "closeUp": "molecules",
+      "sources": ["acs-ch1", "lt-ice"]
+    },
+    {
+      "id": "melting",
+      "name": "Melting",
+      "body": "Heat goes in, but the red column stays at 0 °C. The heat frees molecules from their places. The block gets smaller, and there is more and more liquid.",
+      "parts": ["ice", "liquid", "molecules", "heat-arrows", "red-column"],
+      "at": 0.2,
+      "sources": ["os-phase", "acs-ch2"]
+    },
+    {
+      "id": "liquid",
+      "name": "Liquid",
+      "body": "The ice is gone, and the water gets warmer. The molecules stay close to each other, but they slide past each other.",
+      "parts": ["liquid", "molecules", "red-column"],
+      "at": 0.4,
+      "sources": ["acs-ch1"]
+    },
+    {
+      "id": "boiling",
+      "name": "Boiling",
+      "body": "Bubbles of vapor rise. Above the water, the molecules are far apart and fly in all directions. The red column stays at 100 °C.",
+      "parts": ["bubbles", "molecules", "red-column"],
+      "at": 0.61,
+      "sources": ["os-phase", "acs-ch1", "ill-bubbles"]
+    },
+    {
+      "id": "drops",
+      "name": "Back to a liquid",
+      "body": "Now the plate cools. At the cold lid, molecules of the vapor slow down. They hold on to each other again and make drops.",
+      "parts": ["drops", "lid", "molecules", "heat-arrows"],
+      "at": 0.725,
+      "sources": ["acs-ch2"]
+    },
+    {
+      "id": "freezing",
+      "name": "Freezing",
+      "body": "Heat leaves the water, but the red column stays at 0 °C. More and more molecules go back to fixed places.",
+      "parts": ["ice", "molecules", "heat-arrows", "red-column"],
+      "at": 0.88,
+      "sources": ["os-phase", "acs-ch2"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "plate-power",
+      "name": "power of the plate",
+      "min": 100,
+      "max": 500,
+      "step": 100,
+      "value": 200,
+      "unit": "W"
+    }
+  ],
+  "readings": [
+    {
+      "property": "ice-melted",
+      "name": "ice that melts in one minute",
+      "setting": "plate-power",
+      "from": 18,
+      "to": 90,
+      "unit": "g"
+    }
+  ],
+  "speed": {
+    "setting": "plate-power",
+    "from": 0.035,
+    "to": 0.1
+  },
+  "facts": [
+    {
+      "text": "Ice takes about 9% more space than the water it is made from. The rings leave open spaces between the molecules. That is why ice floats.",
+      "sources": ["lt-ice"]
+    },
+    {
+      "text": "You can’t see water vapor. The white cloud over a pot is made of tiny drops of liquid water.",
+      "sources": ["iu-steam"]
+    },
+    {
+      "text": "A spoon of water holds about 600 billion trillion molecules.",
+      "sources": ["acs-ch1"]
+    },
+    {
+      "text": "Most liquids shrink when they freeze. Water is unusual, because it grows.",
+      "sources": ["acs-ch2"]
+    }
+  ],
+  "simplifies": [
+    "The molecules are drawn many millions of times too large. You could never see real ones in a beaker, and there are far more of them.",
+    "There is only one flat sheet of molecules. In real water and ice, they are above, below, in front and behind, too.",
+    "Here, 8 of 20 molecules turn into vapor. In a real beaker, it is only a tiny part, because vapor needs so much more space.",
+    "The bubbles and drops are drawn large, and each has only two or three molecules. Real ones hold far too many to count.",
+    "The molecules move much more slowly here. In real vapor, they are faster than a car.",
+    "Molecules have no color. Red for oxygen and white for hydrogen is a habit in chemistry.",
+    "The reading counts only heat that goes into melting. A real beaker also gives off heat to the room.",
+    "Real ice in a beaker melts at the edges and in cracks, and not as an even block. When it freezes, it starts where it is coldest."
+  ],
+  "sources": [
+    {
+      "id": "acs-ch1",
+      "title": "Middle School Chemistry, Chapter 1: Student Reading",
+      "publisher": "American Chemical Society",
+      "url": "https://www.acs.org/content/dam/acsorg/msc/downloads/chapter-1/ch1-student-reading.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The attractions are strong enough that the atoms can only vibrate where they are.",
+        "the attractions allow the molecules of a liquid to move past one another",
+        "In about 1 tablespoon of water, there are about 600 billion trillion water molecules."
+      ]
+    },
+    {
+      "id": "acs-ch2",
+      "title": "Middle School Chemistry, Chapter 2: Student Reading",
+      "publisher": "American Chemical Society",
+      "url": "https://www.acs.org/content/dam/acsorg/msc/downloads/chapter-2/ch2-student-reading.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "the molecules in liquid water are actually closer together than they are in ice",
+        "These molecules slow down enough that their attractions can overcome their motion and hold them together as a liquid."
+      ]
+    },
+    {
+      "id": "os-phase",
+      "title": "Chemistry 2e, section 10.3: Phase Transitions",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "While a substance is undergoing a change in state, its temperature remains constant.",
+        "The enthalpy of fusion of ice is 6.0 kJ/mol at 0 °C."
+      ]
+    },
+    {
+      "id": "lt-ice",
+      "title": "Essentials of Oceanography, section 3.2: Ice, Water and Vapor",
+      "publisher": "LibreTexts",
+      "url": "https://geo.libretexts.org/Bookshelves/Oceanography/Essentials_of_Oceanography_(Richardson)/03%3A_From_Rock_to_Salt/3.02%3A_Ice_Water_and_Vapor",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["lock the molecules in place in a regular (hexagonal) pattern"]
+    },
+    {
+      "id": "ill-bubbles",
+      "title": "Q & A: What is in the Bubbles When Water Boils?",
+      "publisher": "University of Illinois, Department of Physics",
+      "url": "https://van.physics.illinois.edu/ask/listing/29573",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Inside the bubble there are just water molecules."]
+    },
+    {
+      "id": "iu-steam",
+      "title": "Clouds in the Kitchen",
+      "publisher": "A Moment of Science, Indiana Public Media",
+      "url": "https://www.ipm.org/show/amomentofscience/2019-09-19/clouds-in-the-kitchen",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The white color comes from tiny liquid water droplets that have condensed from the steam."
+      ]
+    },
+    {
+      "id": "hyper",
+      "title": "Water Molecule",
+      "publisher": "HyperPhysics, Georgia State University",
+      "url": "https://hyperphysics.gsu.edu/hbase/Chemical/water.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["alters the bond angle to something like 105.5 to 106°"]
+    }
+  ]
+}
