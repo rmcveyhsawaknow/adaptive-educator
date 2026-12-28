@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "fractions-with-letters",
+  "title": "Fractions with letters",
+  "summary": "Simplify, multiply and divide rational expressions.",
+  "skills": ["math.algebra.rational-expressions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-solve",
+        "type": "numeric",
+        "skills": ["math.functions.logarithms"],
+        "prompt": "Solve $7 \\times 2^t = 56$.",
+        "answer": 3,
+        "hints": [
+          {
+            "text": "Divide by 7 first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Divide by 7: $2^t = 8$. So t = 3.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 8,
+            "feedback": "This is 56 ÷ 7. Which power of 2 is it?"
+          },
+          {
+            "answer": 4,
+            "feedback": "2 to the power 4 is 16."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Sharing a bus",
+      "body": "“A bus costs \\$300 for the day.” If n people share it, each one pays $\\frac{300}{n}$ dollars. If three friends come along, it is $\\frac{300}{n + 3}$. How much does each one save? To find out, you must calculate with fractions that have letters at the bottom."
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Polynomials over polynomials",
+      "body": "A **rational expression** is a fraction with polynomials at the top and at the bottom, such as $\\frac{x^2 - 9}{x + 1}$. All the rules for fractions still work. One warning comes first: the bottom must never be 0. For this one, x = −1 is not allowed. It is an **excluded value**.",
+      "sources": ["os-rational"]
+    },
+    {
+      "id": "simplify",
+      "type": "text",
+      "title": "Factor, then cancel",
+      "body": "To simplify $\\frac{6}{10}$, you write it as $\\frac{2 \\times 3}{2 \\times 5}$ and cancel the common *factor* 2. It is the same with letters. So factor first, and then cancel:\n\n$\\frac{x^2 + 5x}{x^2 - 25} = \\frac{x(x + 5)}{(x - 5)(x + 5)} = \\frac{x}{x - 5}$.\n\nThe excluded values come from the *old* bottom: x is not 5 and not −5.",
+      "sources": ["os-rational"]
+    },
+    {
+      "id": "trap",
+      "type": "text",
+      "title": "What you must not cancel",
+      "body": "The most common mistake: $\\frac{x + 6}{6}$ is **not** x. You may cancel only what is *multiplied* with everything else. In x + 6, the 6 is *added*. Test it with a number: for x = 4, $\\frac{10}{6}$ is not 4. A test with a number takes ten seconds and finds most mistakes.",
+      "sources": ["os-rational"]
+    },
+    {
+      "id": "multiply",
+      "type": "text",
+      "title": "Multiply and divide",
+      "body": "Multiply: top times top, and bottom times bottom. But factor and cancel *before* you multiply. Divide: turn the second fraction around, and then multiply.\n\n$\\frac{x}{4} \\div \\frac{x^2}{8} = \\frac{x}{4} \\times \\frac{8}{x^2} = \\frac{8x}{4x^2} = \\frac{2}{x}$.\n\nThe second fraction must not be 0, because you can’t divide by 0. So here, x is not 0.",
+      "sources": ["os-rational"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Simplify $\\frac{x^2 - 9}{x + 2} \\times \\frac{4x + 8}{x - 3}$.",
+      "work": [
+        "Factor: $x^2 - 9 = (x - 3)(x + 3)$, and $4x + 8 = 4(x + 2)$.",
+        "Cancel x − 3 and x + 2. Each one is a factor at the top and at the bottom.",
+        "What remains is 4(x + 3)."
+      ],
+      "answer": "4(x + 3), for all x except −2 and 3. Test with x = 0: $\\frac{-9}{2} \\times \\frac{8}{-3} = 12$, and 4 × 3 = 12."
+    },
+    {
+      "id": "try-simplify",
+      "type": "check",
+      "title": "Factor and cancel",
+      "item": {
+        "id": "simplify-diff",
+        "type": "choice",
+        "skills": ["math.algebra.rational-expressions"],
+        "prompt": "Simplify $\\frac{x^2 - 4}{x^2 + 2x}$.",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{-4}{2x}$",
+            "feedback": "You can’t cancel x². It is added, and not multiplied."
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{x - 2}{x}$"
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{x + 2}{x}$",
+            "feedback": "Which factor is at the top *and* at the bottom?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Factor the top and the bottom.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "(x − 2)(x + 2) over x(x + 2). Cancel x + 2.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "simplify-power",
+          "type": "choice",
+          "skills": ["math.algebra.rational-expressions"],
+          "prompt": "Simplify $\\frac{12x^3}{4x}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$3x^3$",
+              "feedback": "One x is canceled at the bottom, and one at the top."
+            },
+            {
+              "id": "b",
+              "text": "$8x^2$",
+              "feedback": "Divide 12 by 4. Do not subtract."
+            },
+            {
+              "id": "c",
+              "text": "$3x^2$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Write x³ as x × x × x.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 ÷ 4 = 3, and three factors x over one leave two.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "excluded",
+          "type": "numeric",
+          "skills": ["math.algebra.rational-expressions"],
+          "prompt": "Simplify $\\frac{x^2 - 6x + 8}{x^2 - 16}$. One of the excluded values is −4. What is the other one?",
+          "answer": 4,
+          "hints": [
+            {
+              "text": "For which x is the *old* bottom 0?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bottom is (x − 4)(x + 4). x − 4 cancels, but the old bottom is still 0 for x = 4.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "This makes the top 0. This is allowed."
+            },
+            {
+              "answer": 16,
+              "feedback": "x² is 16, and not x."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-divide",
+      "type": "check",
+      "title": "Multiply and divide",
+      "item": {
+        "id": "divide-rational",
+        "type": "choice",
+        "skills": ["math.algebra.rational-expressions"],
+        "prompt": "Calculate $\\frac{3x}{5} \\div \\frac{x^2}{10}$.",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{6}{x}$"
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{3x^3}{50}$",
+            "feedback": "You multiplied. Turn the second fraction around first."
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{x}{6}$",
+            "feedback": "Turn the *second* fraction around, and not the first one."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Turn the second fraction around, and multiply.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{3x}{5} \\times \\frac{10}{x^2} = \\frac{30x}{5x^2} = \\frac{6}{x}$.",
+        "difficulty": 2.35
+      },
+      "others": [
+        {
+          "id": "multiply-rational",
+          "type": "choice",
+          "skills": ["math.algebra.rational-expressions"],
+          "prompt": "Calculate $\\frac{2}{x} \\times \\frac{x}{7}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{2x}{7x^2}$",
+              "feedback": "At the bottom, x × 7 is 7x."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{14}{x^2}$",
+              "feedback": "You turned the second fraction around."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{2}{7}$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which factor is at the top and at the bottom?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The factor x is at the top and at the bottom. It cancels.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "divide-factor",
+          "type": "choice",
+          "skills": ["math.algebra.rational-expressions"],
+          "prompt": "Calculate $\\frac{x^2 - 1}{6} \\div \\frac{x + 1}{2}$.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{x + 1}{3}$",
+              "feedback": "x + 1 cancels. What is left?"
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{x - 1}{3}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{x - 1}{12}$",
+              "feedback": "2 over 6 is one third."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Turn around, factor and cancel.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\frac{(x - 1)(x + 1)}{6} \\times \\frac{2}{x + 1} = \\frac{x - 1}{3}$.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Almost the same",
+      "body": "Choose a number for x, and work out $\\frac{x^2 - 1}{x - 1}$ and x + 1. They are the same for almost all x. For which x are they not? What would a graph look like there?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What is left over”. Add, subtract and divide, and see what a fraction does in the long run."
+    }
+  ]
+}
