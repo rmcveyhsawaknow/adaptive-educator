@@ -73,6 +73,7 @@ it('does not send a grade 8 learner far back after a check that shows no gap', (
   )
   const core = items.filter(({ kind, skill }) => kind === 'baseline' && skill!.startsWith('math.'))
   expect(core.length).toBeGreaterThan(0)
-  // The check leaves doubt about grade 5 work, and hardly any about grade 4.
-  for (const { skill } of core) expect(graph.get(skill!).grade, skill).toBeGreaterThan(4)
+  // The check leaves doubt about grade 5 work, and hardly any about grade 4. Long division is a grade 4 skill
+  // that the skill graph marks as harder, close to grade 5, so what counts is how hard a skill is.
+  for (const { skill } of core) expect(graph.difficulty(skill!), skill).toBeGreaterThan(GRADE_LEVEL[4]!)
 })

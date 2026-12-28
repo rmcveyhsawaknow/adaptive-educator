@@ -1,0 +1,154 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "close-enough",
+  "title": "Close enough",
+  "summary": "Round numbers to the nearest ten or hundred.",
+  "skills": ["math.place-value.rounding"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "About how many?",
+      "body": "347 children go to Hill School. The cook asks: “About how many lunches do we need?” She does not need the exact number yet. What would you tell her?"
+    },
+    {
+      "id": "line",
+      "type": "image",
+      "title": "Look for the closer one",
+      "image": {
+        "src": "media/line-347.svg",
+        "alt": "A number line from 300 to 400, with 350 in the middle. A dot is at 347, just left of 350."
+      },
+      "body": "To **round** a number means to swap it for a close number that is easy to use. 347 is between 300 and 400. The middle is 350. The dot is just left of the middle. So 347 is closer to 300."
+    },
+    {
+      "id": "tens",
+      "type": "text",
+      "title": "Tens or hundreds?",
+      "body": "Now round 347 to the nearest *ten*. It is between 340 and 350, and past the middle, 345. So it is closer to 350. One number can round in two ways."
+    },
+    {
+      "id": "middle",
+      "type": "text",
+      "title": "Exactly in the middle",
+      "body": "What if a number is exactly in the middle? 25 is as far from 20 as from 30. People have agreed to go up. So 25 rounds to 30, and 450 rounds to 500."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Round 682 to the nearest hundred.",
+      "work": [
+        "682 is between 600 and 700.",
+        "The middle is 650.",
+        "682 is past the middle, so it is closer to 700."
+      ],
+      "answer": "682 rounds to 700."
+    },
+    {
+      "id": "try-round",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "round-438-ten",
+        "type": "numeric",
+        "skills": ["math.place-value.rounding"],
+        "prompt": "A farm has 438 hens. What is 438 rounded to the nearest **ten**?",
+        "answer": 440,
+        "hints": [
+          {
+            "text": "Which two tens is 438 between?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "438 is between 430 and 440. The middle is 435. 438 is past the middle.",
+        "difficulty": -1.3,
+        "mistakes": [
+          {
+            "answer": 400,
+            "feedback": "That is the nearest hundred. Which two tens is 438 between?"
+          },
+          {
+            "answer": 430,
+            "feedback": "438 is past the middle, 435. Which ten is closer?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "round-62",
+          "type": "numeric",
+          "skills": ["math.place-value.rounding"],
+          "prompt": "Look at the dot. What is 62 rounded to the nearest ten?",
+          "image": {
+            "src": "media/line-62.svg",
+            "alt": "A number line from 60 to 70 with 65 in the middle. A dot is at 62."
+          },
+          "answer": 60,
+          "hints": [
+            {
+              "text": "Is the dot left or right of the middle?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "62 is 2 away from 60 and 8 away from 70.",
+          "difficulty": -1.8,
+          "mistakes": [
+            {
+              "answer": 70,
+              "feedback": "How far is it from 62 to 70? How far is it to 60?"
+            },
+            {
+              "answer": 65,
+              "feedback": "65 is the middle. Which end is the dot closer to?"
+            }
+          ]
+        },
+        {
+          "id": "which-rounds-to-500",
+          "type": "choice",
+          "skills": ["math.place-value.rounding"],
+          "prompt": "A sign says: “About 500 seats.” The number was rounded to the nearest **hundred**. How many seats could there be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "445",
+              "feedback": "445 is between 400 and 500. Which side of the middle is it on?"
+            },
+            {
+              "id": "b",
+              "text": "463"
+            },
+            {
+              "id": "c",
+              "text": "561",
+              "feedback": "561 is between 500 and 600. Which side of the middle is it on?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is the middle between 400 and 500? And between 500 and 600?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "463 is past 450, so it is closer to 500. 445 rounds to 400, and 561 rounds to 600.",
+          "difficulty": -0.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You have $300. Three things cost $148, $96 and $87. You round to see if it is enough. Would you round up or down to be safe? Why?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you add and take away. Rounding tells you if your answer makes sense."
+    }
+  ]
+}

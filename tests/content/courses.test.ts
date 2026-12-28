@@ -123,7 +123,14 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
       for (let i = 0; i < 2; i++) work(target, 'use', find('timer'))
     }
   // Covering something can take many pieces of one material, and filling or heating can take many goes.
-  const goes = action === 'use' && check.type === 'range' ? Array<string>(6).fill(target) : pieces
+  // Pieces that lie on something already come last, so that nothing is taken from where an earlier step put it.
+  const used = (id: string) => Number(world.placeOf(id).at === 'on')
+  const goes =
+    action === 'use' && check.type === 'range'
+      ? Array<string>(6).fill(target)
+      : action === 'place' && pieces.length > 1
+        ? [...pieces].sort((a, b) => used(a) - used(b))
+        : pieces
   for (const piece of goes) {
     if (session.isDone(step.id)) return
     const carried = tool ?? (action === 'connect' || action === 'place' ? piece : undefined)
@@ -141,6 +148,11 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
     world.perform(next.id)
   }
 }
+
+const piecesOf = (materials: Lab['materials'], target: string) =>
+  Array.from({ length: materials.find(({ id }) => id === target)?.quantity ?? 1 }, (_, i) =>
+    i ? `${target}-${i + 1}` : target,
+  )
 
 /** Plays a lab or a practical task from start to end, by its steps. Returns everything that went wrong. */
 async function play(
@@ -179,9 +191,7 @@ async function play(
   session.begin()
   const asked = lab.stages.flatMap(({ steps }) => steps)
   for (const [index, step] of stages.flatMap(({ steps }) => steps).entries()) {
-    const quantity = lab.materials.find(({ id }) => id === step.target)?.quantity ?? 1
-    const pieces = Array.from({ length: quantity }, (_, i) => (i ? `${step.target}-${i + 1}` : step.target))
-    const problem = doStep(world, session, step, pieces)
+    const problem = doStep(world, session, step, piecesOf(lab.materials, step.target))
     const { check } = asked[index]!
     if ('property' in check && notYet.includes(check.property)) missing.add(check.property)
     if (session.alarm) problems.push(`${step.id}: stopped by ${session.alarm.id}`)
@@ -437,12 +447,12 @@ async function startLab(courseId: string, labId: string) {
         0,
         steps.findIndex((step) => step.id === id),
       ))
-        doStep(world, session, step, [step.target])
+        doStep(world, session, step, piecesOf(lab.materials, step.target))
       expect(session.alarm, `before ${id}`).toBeFalsy()
     },
     attempt(id: string) {
       const step = steps.find((step) => step.id === id)!
-      doStep(world, session, step, [step.target])
+      doStep(world, session, step, piecesOf(lab.materials, step.target))
     },
     /** Does something that no step asks for. */
     act(target: string, action: string, tool?: string) {
@@ -826,6 +836,20 @@ describe('the lab of Argue and research', () => {
     expect(session.feedback?.text).toMatch(/no new reason/)
     attempt('put-end')
     expect(session.isDone('put-end')).toBe(true)
+  })
+})
+
+describe('the lab of Big numbers', () => {
+  it('shares the blocks fairly, and takes only the right card for the order', async () => {
+    const { session, upTo, attempt, act } = await startLab('big-numbers', 'school-store')
+    upTo('trade')
+    act('bank', 'place', 'flat-4')
+    expect(session.isDone('trade')).toBe(true)
+    upTo('fill-slip')
+    act('slip', 'place', 'pens-82')
+    expect(session.feedback?.text).toMatch(/8 × 4/)
+    attempt('fill-slip')
+    expect(session.isDone('fill-slip')).toBe(true)
   })
 })
 
