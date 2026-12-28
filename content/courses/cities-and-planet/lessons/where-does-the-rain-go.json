@@ -1,0 +1,324 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-does-the-rain-go",
+  "title": "Where does the rain go?",
+  "summary": "Open a street, follow the rain, and see what a covered ground changes.",
+  "skills": ["geography.environment.sustainability"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-diffusion",
+        "type": "choice",
+        "skills": ["geography.movement.population"],
+        "prompt": "What does it mean that people and ideas move “in a circle”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each one can cause the other one."
+          },
+          {
+            "id": "b",
+            "text": "People always come back home.",
+            "feedback": "Many never do."
+          },
+          {
+            "id": "c",
+            "text": "Ideas spread only when people move.",
+            "feedback": "News and trade can carry them, too."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What moves what?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Ideas can move people, and people carry ideas.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "More city than people",
+      "body": "In 2025, about 45 of every 100 people lived in cities. In 1950, it was 20. And cities spread faster than their people: since 1975, the built-up land grew almost *twice* as fast as the population. What does this do to the ground below?",
+      "sources": ["un-cities"]
+    },
+    {
+      "id": "open",
+      "type": "scene",
+      "title": "Under the street",
+      "cue": "show",
+      "target": "city-street",
+      "model": "city-street",
+      "view": "cutaway",
+      "body": "Here is a city street. The front half is cut away. Find the street, the park and the river. Then look below them: pipes, soil, and sand that is full of water. This water in the ground is called **groundwater**.",
+      "sources": ["usgs-paved"]
+    },
+    {
+      "id": "run",
+      "type": "scene",
+      "title": "The fast way",
+      "cue": "show",
+      "target": "city-street",
+      "model": "city-street",
+      "view": "cutaway",
+      "step": "run",
+      "body": "It rains. The street is an **impervious surface**: water can’t pass through it. So the rain runs off to the drain. On its way, it picks up oil, dirt and trash. In this town, the pipe leads straight to the river, and nobody cleans the water. In a storm, it all comes at once.",
+      "sources": ["epa-problem", "usgs-paved"]
+    },
+    {
+      "id": "soak",
+      "type": "scene",
+      "title": "The slow way",
+      "cue": "show",
+      "target": "city-street",
+      "model": "city-street",
+      "view": "cutaway",
+      "step": "soak",
+      "body": "In the park, the rain can soak in. The low spot with the plants is a **rain garden**. It holds the water until the ground takes it in. The groundwater moves slowly, and it feeds the river, even when it does not rain.",
+      "sources": ["epa-garden", "usgs-paved"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Fast or slow?",
+      "image": {
+        "src": "media/rain-table.svg",
+        "alt": "Table: what happens to rain. Natural ground: 10% runs off, 50% soaks in. A third to half covered: 30%, 35%. Nearly all covered: 55%, 15%."
+      },
+      "body": "The table shows what this means in numbers. The rest of the rain goes back into the air, from wet ground and from plants.",
+      "sources": ["fhwa"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "On a natural field, 10% of the rain runs off. The field becomes a shopping center, and nearly all of it is covered. A storm brings 2,000 cubic meters of rain. How much more water runs to the river?",
+      "work": [
+        "Before: 10% of 2,000 = 200 cubic meters.",
+        "After: 55% of 2,000 = 1,100 cubic meters.",
+        "1,100 − 200 = 900."
+      ],
+      "answer": "900 cubic meters more, and they come fast. The river can flood places farther down, where nobody has built anything.",
+      "sources": ["fhwa"]
+    },
+    {
+      "id": "try-runoff",
+      "type": "check",
+      "title": "How much is lost?",
+      "item": {
+        "id": "less-soaks",
+        "type": "numeric",
+        "skills": ["geography.environment.sustainability"],
+        "prompt": "Look at the table. A storm brings 4,000 cubic meters of rain to a natural valley. Then the valley is nearly all covered. How much *less* water soaks in, in cubic meters?",
+        "image": {
+          "src": "media/rain-table.svg",
+          "alt": "Table: what happens to rain. Natural ground: 10% runs off, 50% soaks in. A third to half covered: 30%, 35%. Nearly all covered: 55%, 15%."
+        },
+        "answer": 1400,
+        "unit": "cubic meters",
+        "hints": [
+          {
+            "text": "Compare the last column in the first and the last row.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "50% − 15% = 35%, and 35% of 4,000 = 1,400.",
+        "difficulty": 2.0,
+        "mistakes": [
+          {
+            "answer": 1800,
+            "feedback": "This is how much *more* runs off."
+          },
+          {
+            "answer": 600,
+            "feedback": "This is what still soaks in."
+          },
+          {
+            "answer": 2000,
+            "feedback": "This is what soaked in before."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-ground",
+          "type": "choice",
+          "skills": ["geography.environment.sustainability"],
+          "prompt": "Which of these lets the most rain soak in?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a parking lot",
+              "feedback": "It is covered."
+            },
+            {
+              "id": "b",
+              "text": "a meadow"
+            },
+            {
+              "id": "c",
+              "text": "a flat roof",
+              "feedback": "It is hard."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one is not covered?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Its soil has small gaps, and its plants slow the water down.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "dry-summer",
+          "type": "choice",
+          "skills": ["geography.environment.sustainability"],
+          "prompt": "A town covers most of its ground. In the next dry summers, its small river has less water than before. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The rain garden drinks the river.",
+              "feedback": "A rain garden helps the ground to fill up."
+            },
+            {
+              "id": "b",
+              "text": "The drains pump the river empty.",
+              "feedback": "The drains bring water to it, but only when it rains."
+            },
+            {
+              "id": "c",
+              "text": "Less rain has reached the groundwater that feeds the river."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What feeds a river when it does not rain?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The storm water has long run away. Between storms, the river lives on groundwater.",
+          "difficulty": 2.45,
+          "sources": ["usgs-paved"]
+        }
+      ]
+    },
+    {
+      "id": "try-help",
+      "type": "check",
+      "title": "What helps?",
+      "item": {
+        "id": "best-fix",
+        "type": "choice",
+        "skills": ["geography.environment.sustainability"],
+        "prompt": "A school yard floods in each storm. Which change helps the river *and* the yard?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a wider pipe that takes the water to the river faster",
+            "feedback": "The yard dries, but the river gets even more water at once."
+          },
+          {
+            "id": "b",
+            "text": "a higher wall around the yard",
+            "feedback": "Then the water stays in the yard."
+          },
+          {
+            "id": "c",
+            "text": "grass and a rain garden in place of some asphalt"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where should the water go?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "More water soaks in, so less runs off.",
+        "difficulty": 2.0,
+        "sources": ["epa-garden"]
+      },
+      "others": [
+        {
+          "id": "drain-trash",
+          "type": "choice",
+          "skills": ["geography.environment.sustainability"],
+          "prompt": "In the town of the model, someone pours old paint into a street drain. Where does it go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to a treatment plant",
+              "feedback": "In this town, rain has its own pipe."
+            },
+            {
+              "id": "b",
+              "text": "to the river"
+            },
+            {
+              "id": "c",
+              "text": "into the drinking water pipe",
+              "feedback": "The pipes are not joined."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does the storm pipe end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The storm pipe leads straight to the river. Take old paint to a collection point.",
+          "difficulty": 1.55,
+          "sources": ["epa-problem"]
+        },
+        {
+          "id": "up-and-down",
+          "type": "choice",
+          "skills": ["geography.environment.sustainability"],
+          "prompt": "A town upstream covers its fields. A town downstream has not built anything, but now it floods. What does this show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Each town is to blame for its own floods.",
+              "feedback": "The second town changed nothing."
+            },
+            {
+              "id": "b",
+              "text": "Floods have nothing to do with buildings.",
+              "feedback": "More rain runs off covered ground."
+            },
+            {
+              "id": "c",
+              "text": "What one place does to its ground can reach another place."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How are the two towns joined?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Water does not stop at a border. So towns on one river have to plan together.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A city changes a place”. Water is only one part of it."
+    }
+  ]
+}
