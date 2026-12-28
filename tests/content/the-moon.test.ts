@@ -17,6 +17,7 @@ import {
   piecesAt,
   RINGS,
   rockAt,
+  SOLID,
   SOFT,
   wayUpAt,
 } from '../../art/study/moon-motion'
@@ -61,6 +62,11 @@ describe('the Moon', () => {
     expect(now.noBasin).toBe(1)
     expect(now.grown).toBeGreaterThan(0.5)
     expect(meltAt(at('crust-forms'))).toBeLessThan(1)
+  })
+
+  it('has no melted rock left from the moment on when the shapes change over', () => {
+    expect(meltAt(SOLID)).toBe(1)
+    expect(meltAt(SOLID - 0.001)).toBeLessThan(1)
   })
 
   it('has a basin after the hit, and lava only later', () => {

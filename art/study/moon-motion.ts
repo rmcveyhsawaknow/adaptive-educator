@@ -102,10 +102,12 @@ export const crustAt = (way: Point) => mix(FAR_CRUST, NEAR_CRUST, smooth((way[0]
 
 /** From here on there is a crust, thin at first. */
 export const FIRM = 0.24
+/** Here the last melted rock turns solid. */
+export const SOLID = 0.37
 /** How far in the ocean of melted rock reaches, from its deep start to nothing. */
 export const MELT = 0.72
 export const meltAt = (phase: number) =>
-  phase < YOUNG || phase > 0.38 ? 1 : smooth(between(phase, 0.15, 0.37))
+  phase < YOUNG || phase >= SOLID ? 1 : smooth(between(phase, 0.15, SOLID))
 
 /** The crust: whether it is there, how much of its thickness is there, and what has hit it so far. */
 export function crustNow(phase: number) {

@@ -40,6 +40,7 @@ import {
   RINGS,
   rockAt,
   SOFT,
+  SOLID,
   wayUpAt,
   YOUNG,
 } from './moon-motion.ts'
@@ -126,7 +127,7 @@ export function build(tier: Tier): StudySource {
     target.lerp(patch > 0 ? bright : dull, min(0.4, 0.3 * Math.abs(patch)))
     return target
   }
-  const outside = shaped(new IcosahedronGeometry(MOON, by(13, 38, 76)), (point) => at(point, ground))
+  const outside = shaped(new IcosahedronGeometry(MOON, by(12, 38, 76)), (point) => at(point, ground))
   // The light of the ground comes from its formula, as it does in the morphs, so that no trace of a crater stays behind
   const normals = outside.getAttribute('normal')
   for (let i = 0; i < normals.count; i++) {
@@ -187,6 +188,9 @@ export function build(tier: Tier): StudySource {
     const add = body(part, name, { morphs: [empty] })
     for (const basin of BASINS) add(pool(basin), surface, color, { smooth: true })
   }
+  // Few triangles are too few for the shape of a basin, so there its floor is darker, like broken rock
+  const floors = tier === 'low'
+  if (floors) pools('crust', 'floors', 'bone', COLORS.dull)
   pools('plains', 'plains', 'bone', COLORS.dark)
   pools('lava-lakes', 'lava-pools', 'spark', COLORS.lava)
 
@@ -262,7 +266,7 @@ export function build(tier: Tier): StudySource {
   // --- Crystals that float up. Each ring is one body, drawn at distance 1 ---
   for (let ring = 0; ring < RINGS; ring++) {
     const add = body('crystals', `crystals-${ring}`)
-    const count = by(12, 22, 30)
+    const count = by(11, 22, 30)
     for (let i = 0; i < count; i++) {
       const turn = ((i + ring / RINGS + 0.3 * random()) / count) * 2 * PI
       const size = 0.0044 + 0.002 * random()
@@ -340,13 +344,15 @@ export function build(tier: Tier): StudySource {
     const full = fullAt(phase)
     const dark = phase < YOUNG || phase >= DARK
     const lava = wayUpAt(phase)
+    // A thin crust and the melted rock under it would cut into each other where both are coarse
+    const grown = max(now.grown, by(0.95, 0.75, 0))
     const wide = mix(MELT, 1, melted)
     const made: Record<string, Pose> = {
-      crust: { scale: now.there ? undefined : none, morphs: [1 - now.grown, now.noBasin, now.noCraters] },
+      crust: { scale: now.there ? undefined : none, morphs: [1 - grown, now.noBasin, now.noCraters] },
       plains: { scale: dark ? undefined : none, morphs: [0] },
       'lava-pools': { scale: !dark && full > 0 ? undefined : none, morphs: [1 - full] },
       'lava-ways': { scale: lava > 0 ? undefined : none, morphs: [1 - lava] },
-      'melted-rock': { scale: melted < 1 ? undefined : none, morphs: [melted, now.there ? now.grown : 0] },
+      'melted-rock': { scale: melted < 1 ? undefined : none, morphs: [melted, now.there ? grown : 0] },
       mantle: { scale: melted < 1 ? none : undefined },
       'mantle-in': { scale: melted < 1 ? undefined : none },
       'mantle-out': { scale: melted > 0 && melted < 1 ? new Vector3(wide, wide, 1) : none },
@@ -356,6 +362,8 @@ export function build(tier: Tier): StudySource {
       },
       pieces: { position: target.clone().multiplyScalar(MOON * 0.98), scale: flown ? all(flown) : none },
     }
+    if (floors)
+      made.floors = { scale: now.noBasin === 0 && !dark && full < 1 ? undefined : none, morphs: [0.5] }
     for (let ring = 0; ring < RINGS; ring++) {
       const at = crystalsAt(ring, phase)
       made[`crystals-${ring}`] = {
@@ -365,5 +373,5 @@ export function build(tier: Tier): StudySource {
     }
     return made
   }
-  return { bodies, pose, frames: 100, jumps: [YOUNG, FIRM, HIT, DARK] }
+  return { bodies, pose, frames: 100, jumps: [YOUNG, FIRM, SOLID, HIT, DARK] }
 }
