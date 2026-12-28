@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-good-is-it",
+  "title": "How good is it?",
+  "summary": "Test a model with examples that it has never seen.",
+  "skills": ["computing.data.machine-learning"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-label",
+        "type": "choice",
+        "skills": ["computing.data.machine-learning"],
+        "prompt": "A computer learns to tell birds by their songs. What is the *label* of an example?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the song",
+            "feedback": "This is what it looks at."
+          },
+          {
+            "id": "b",
+            "text": "the name of the bird"
+          },
+          {
+            "id": "c",
+            "text": "the length of the song",
+            "feedback": "This would be a feature."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What should the computer find out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The label is the right answer.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "No mistakes at all?",
+      "body": "“My model knows all 200 examples,” says Ravi. “It makes no mistake at all!” Is this a good model?"
+    },
+    {
+      "id": "test",
+      "type": "text",
+      "title": "Like a real test",
+      "body": "We can’t know yet. Perhaps it learned the 200 examples *by heart*, as you could learn the answers of last year’s test without understanding them. So before training, people put some examples aside. This is the **test data**. The model never sees it during training. Only new examples show if it found a real pattern.",
+      "sources": ["google-split"]
+    },
+    {
+      "id": "results",
+      "type": "image",
+      "title": "Count the right ones",
+      "image": {
+        "src": "media/results.svg",
+        "alt": "A table of results. Of 50 Adélie, the model called 44 Adélie and 6 Gentoo. Of 50 Gentoo, it called 2 Adélie and 48 Gentoo."
+      },
+      "body": "Here is a made-up test with 100 new penguins. The model was right 44 + 48 = 92 times. The share of right answers is called **accuracy**. Here it is 92 of 100, or 92%."
+    },
+    {
+      "id": "overlap",
+      "type": "text",
+      "title": "No cut is perfect",
+      "body": "Could a better cut reach 100%? Not with real penguins. In a table of 344 penguins from Antarctica, the longest Adélie flipper is 210 mm long, and the shortest Gentoo flipper is 203 mm long. The groups overlap. So no cut is right for all. Most models make some mistakes, and the question is how many and which ones.",
+      "sources": ["manch-penguins"]
+    },
+    {
+      "id": "which",
+      "type": "text",
+      "title": "Which mistake is worse?",
+      "body": "Not all mistakes are equal. A smoke alarm that rings over burnt toast is annoying. One that stays silent in a fire is deadly. So look at each kind of mistake. In the table above, the model called 6 Adélies “Gentoo”, but only 2 Gentoos “Adélie”."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Model A was right on 45 of 50 test photos. Model B was right on 88 of 100. Which one has the higher accuracy?",
+      "work": [
+        "A: 45 ÷ 50 = 0.90, or 90%.",
+        "B: 88 ÷ 100 = 0.88, or 88%.",
+        "B has more right answers, but it also had more photos."
+      ],
+      "answer": "Model A, by a little. With so few photos, the difference may be chance."
+    },
+    {
+      "id": "try-accuracy",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "accuracy",
+        "type": "numeric",
+        "skills": ["computing.data.machine-learning"],
+        "prompt": "A model gets 40 test photos of leaves and names 34 of them right. What is its accuracy in percent?",
+        "answer": 85,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Which part of all photos is right?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "34 ÷ 40 = 0.85, or 85%.",
+        "difficulty": 1.35,
+        "mistakes": [
+          {
+            "answer": 34,
+            "feedback": "This is the number of right answers. What percent of 40 is it?"
+          },
+          {
+            "answer": 15,
+            "feedback": "This is the share of mistakes."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "why-aside",
+          "type": "choice",
+          "skills": ["computing.data.machine-learning"],
+          "prompt": "Why are some examples kept out of the training?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They are the hardest ones.",
+              "feedback": "They should be like all the others."
+            },
+            {
+              "id": "b",
+              "text": "The computer has no room for them.",
+              "feedback": "Room is not the problem."
+            },
+            {
+              "id": "c",
+              "text": "to test the model later"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do you need at the end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only examples that it has never seen make a fair test.",
+          "difficulty": 0.9,
+          "sources": ["google-split"]
+        },
+        {
+          "id": "always-good",
+          "type": "numeric",
+          "skills": ["computing.data.machine-learning"],
+          "prompt": "1 of 50 apples in a store is bad. A lazy model says “good” to *every* apple. What is its accuracy in percent?",
+          "answer": 98,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "For how many of 50 apples is it right?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is right for 49 of 50 apples. That is 98%. And still, it never finds a bad apple. High accuracy alone does not make a model useful.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 100,
+              "feedback": "It is wrong about the bad one."
+            },
+            {
+              "answer": 2,
+              "feedback": "This is the share of mistakes."
+            },
+            {
+              "answer": 49,
+              "feedback": "This is the number of right answers of 50. What percent is it?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-mistakes",
+      "type": "check",
+      "title": "What went wrong?",
+      "item": {
+        "id": "by-heart",
+        "type": "choice",
+        "skills": ["computing.data.machine-learning"],
+        "prompt": "A model is right on 99% of the training data and on 60% of the test data. What has most likely happened?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It learned by heart."
+          },
+          {
+            "id": "b",
+            "text": "It had too much test data.",
+            "feedback": "More test data does not make a model worse."
+          },
+          {
+            "id": "c",
+            "text": "The test data was too easy.",
+            "feedback": "Then it would be better at the test."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where is it good? Where not?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It knows its examples, but it did not find a pattern that works for new ones.",
+        "difficulty": 1.4,
+        "sources": ["google-split"]
+      },
+      "others": [
+        {
+          "id": "acc-word",
+          "type": "choice",
+          "skills": ["computing.data.machine-learning"],
+          "prompt": "What does *accuracy* tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how fast a model is",
+              "feedback": "It is not about speed."
+            },
+            {
+              "id": "b",
+              "text": "the share of right answers"
+            },
+            {
+              "id": "c",
+              "text": "how many examples there are",
+              "feedback": "You need this number, but it is not the accuracy."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do you divide by what?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Right answers divided by all answers.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "worse-mistake",
+          "type": "choice",
+          "skills": ["computing.data.machine-learning"],
+          "prompt": "A model looks at photos of a bridge and says “crack” or “no crack”. A person checks each “crack”. Which mistake is worse?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It says “crack”, and there is none.",
+              "feedback": "What does the person do then?"
+            },
+            {
+              "id": "b",
+              "text": "Both are just the same.",
+              "feedback": "What can happen after each one?"
+            },
+            {
+              "id": "c",
+              "text": "It misses a real crack."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens next in each case?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A false alarm costs some time. A missed crack can cost lives.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your choice",
+      "body": "A model decides which emails are junk. Which is worse for you: junk in your mailbox, or a real letter among the junk? Would everyone say the same?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Better examples, better model”, a third kind of penguin turns up."
+    }
+  ]
+}

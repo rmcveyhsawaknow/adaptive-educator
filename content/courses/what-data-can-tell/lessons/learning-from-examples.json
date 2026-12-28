@@ -1,0 +1,321 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "learning-from-examples",
+  "title": "Learning from examples",
+  "summary": "Find out how a computer can learn to tell things apart.",
+  "skills": ["computing.data.machine-learning"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-story",
+        "type": "choice",
+        "skills": ["computing.data.chart-data"],
+        "prompt": "An ad shows bars that start at 80. What should you do first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Trust the longest bar.",
+            "feedback": "Do the lengths fit the numbers?"
+          },
+          {
+            "id": "b",
+            "text": "Throw the numbers away.",
+            "feedback": "The numbers may be right."
+          },
+          {
+            "id": "c",
+            "text": "Read the numbers at the side."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is cut off?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The numbers can be true, while the lengths mislead.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A rule that is hard to write",
+      "body": "Your phone can find all photos with a cat. Try to write a rule for it: “A cat has two pointed ears …” But so does a fox. And what if the cat is asleep in a box? It is very hard to write down a rule that always works. So how does the phone do it?"
+    },
+    {
+      "id": "learn",
+      "type": "text",
+      "title": "Examples and answers",
+      "body": "People show the computer many *examples*, and it looks for a pattern by itself. This is called **machine learning**. Each example has two parts. The **features** are what the computer looks at, such as the length of a flipper. The **label** is the right answer, such as “Gentoo”. Often, people write the labels.",
+      "sources": ["google-ml"]
+    },
+    {
+      "id": "cut",
+      "type": "image",
+      "title": "Training is trying",
+      "image": {
+        "src": "media/cut.svg",
+        "alt": "A line from 170 to 240 mm with a cut at 203. Left of it, circles at 181, 186, 190 and 195: Adélie. Right of it, squares at 211, 217, 220 and 230: Gentoo."
+      },
+      "body": "Here are eight penguins as examples. They are the *training data*. The computer tries many places for a cut, and counts the mistakes at each one. Many cuts make no mistake here. We take the one halfway between the groups, so that both have the same room. This search is called **training**. The result is a **model**: here, the rule “longer than 203 mm is a Gentoo”.",
+      "sources": ["google-ml"]
+    },
+    {
+      "id": "predict",
+      "type": "text",
+      "title": "A new penguin",
+      "body": "Now a new penguin comes along. Its flipper is 214 mm long. The model says “Gentoo”. This is a *prediction*. The model does not know what a penguin is. It has never been cold. It compares a number with 203, and that is all."
+    },
+    {
+      "id": "clouds",
+      "type": "image",
+      "title": "Two features can show more",
+      "image": {
+        "src": "media/clouds.svg",
+        "alt": "A graph of flipper and bill. Adélie, circles: near 190 and 39 mm. Chinstrap, triangles: near 196 and 49. Gentoo, squares: near 217 and 48."
+      },
+      "body": "With two features, there is more to see. The bill is the beak. A Chinstrap has about the same flippers as an Adélie, but its bill is longer. (The dots are made up around the real means.) A model for photos works with far more numbers, but the idea is the same: find borders between groups.",
+      "sources": ["manch-penguins"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Two more penguins come in. Their flippers are 188 mm and 205 mm long. What does the model say?",
+      "work": [
+        "The cut is at 203 mm.",
+        "188 is less than 203. So the model says “Adélie”.",
+        "205 is more than 203. So the model says “Gentoo”."
+      ],
+      "answer": "“Adélie” and “Gentoo”. If the second one is in fact a large Adélie, the model is wrong, and it does not notice."
+    },
+    {
+      "id": "try-words",
+      "type": "check",
+      "title": "Learn the words",
+      "item": {
+        "id": "ml-words",
+        "type": "match",
+        "skills": ["computing.data.machine-learning"],
+        "prompt": "A computer learns to tell ripe melons from unripe ones by their sound. Match the words.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "the sound of a knock",
+            "right": "feature"
+          },
+          {
+            "id": "p2",
+            "left": "“ripe” or “unripe”",
+            "right": "label"
+          },
+          {
+            "id": "p3",
+            "left": "300 melons with sound and answer",
+            "right": "training data"
+          },
+          {
+            "id": "p4",
+            "left": "the rule that the computer found",
+            "right": "model"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the computer hear? What is the answer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Examples have features and a label. For a new melon, the model gets only the features, and it makes a prediction.",
+        "difficulty": 1.35,
+        "sources": ["google-ml"]
+      },
+      "others": [
+        {
+          "id": "who-finds",
+          "type": "choice",
+          "skills": ["computing.data.machine-learning"],
+          "prompt": "What is special about *machine learning*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The computer finds the pattern."
+            },
+            {
+              "id": "b",
+              "text": "The computer has feelings.",
+              "feedback": "It works with numbers."
+            },
+            {
+              "id": "c",
+              "text": "A person writes each rule.",
+              "feedback": "This is how other programs are made."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does the rule come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "People give examples with answers, and the computer looks for a pattern.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "second-feature",
+          "type": "choice",
+          "skills": ["computing.data.machine-learning"],
+          "prompt": "A model has to tell Adélies from Chinstraps. Their flippers are almost equally long. Look at the numbers: the mean bill is 39 mm for one and 49 mm for the other. Which feature helps most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the number of flippers",
+              "feedback": "Every penguin has two."
+            },
+            {
+              "id": "b",
+              "text": "the length of the bill"
+            },
+            {
+              "id": "c",
+              "text": "the length of the flipper",
+              "feedback": "These are almost equal."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "In which feature do the two differ most?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A useful feature is clearly different from kind to kind.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "try-predict",
+      "type": "check",
+      "title": "What does it say?",
+      "item": {
+        "id": "short-gentoo",
+        "type": "choice",
+        "skills": ["computing.data.machine-learning"],
+        "prompt": "Look at the cut. A penguin has a flipper of 200 mm. It is in fact a small Gentoo. What does the model say?",
+        "image": {
+          "src": "media/cut.svg",
+          "alt": "A line from 170 to 240 mm with a cut at 203. Left of it, circles at 181, 186, 190 and 195: Adélie. Right of it, squares at 211, 217, 220 and 230: Gentoo."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Gentoo, because it is one.",
+            "feedback": "The model can’t know this. What does it look at?"
+          },
+          {
+            "id": "b",
+            "text": "nothing, because it is not sure",
+            "feedback": "This model always gives an answer."
+          },
+          {
+            "id": "c",
+            "text": "Adélie"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "On which side of the cut is 200?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "200 is less than 203. The model follows its rule, also when the rule is wrong.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "nut-cut",
+          "type": "choice",
+          "skills": ["computing.data.machine-learning"],
+          "prompt": "Hazelnuts in a training set are 12, 14 and 15 mm long. Almonds are 22, 24 and 27 mm. Which cut makes the fewest mistakes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at 14.5 mm",
+              "feedback": "One hazelnut is longer than this."
+            },
+            {
+              "id": "b",
+              "text": "at 18 mm"
+            },
+            {
+              "id": "c",
+              "text": "at 25 mm",
+              "feedback": "Two almonds are shorter than this."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Count the mistakes for each cut.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All hazelnuts are shorter than 18 mm, and all almonds are longer.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "new-example",
+          "type": "choice",
+          "skills": ["computing.data.machine-learning"],
+          "prompt": "The training data gets one more example: a Gentoo with a flipper of 199 mm. The longest Adélie is still 195 mm. Which cut makes no mistake now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "197 mm"
+            },
+            {
+              "id": "b",
+              "text": "203 mm",
+              "feedback": "On which side is the new Gentoo?"
+            },
+            {
+              "id": "c",
+              "text": "190 mm",
+              "feedback": "On which side is the Adélie with 195 mm?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "The cut has to lie between the two groups.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "197 is between 195 and 199. New examples move the cut.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your own model",
+      "body": "Which things do you tell apart without knowing how? Voices? The steps of people on the stairs? Which features may your brain use?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “What is it looking at?”, you find out how a model decides."
+    }
+  ]
+}

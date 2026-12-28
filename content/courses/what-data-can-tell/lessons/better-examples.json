@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "better-examples",
+  "title": "Better examples, better model",
+  "summary": "Improve a model and make it fairer by choosing better examples.",
+  "skills": ["computing.data.machine-learning"],
+  "modalities": ["read", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-test",
+        "type": "choice",
+        "skills": ["computing.data.machine-learning"],
+        "prompt": "Which penguins make a fair test for a model?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ones that it has never seen"
+          },
+          {
+            "id": "b",
+            "text": "the ones from its training",
+            "feedback": "It may know them by heart."
+          },
+          {
+            "id": "c",
+            "text": "only the largest ones",
+            "feedback": "They would not show how it does with the others."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does a model do well even without a real pattern?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "New examples show if the pattern is real.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The third penguin",
+      "body": "Our model knows two kinds of penguins, Adélie and Gentoo. Now it meets a Chinstrap. What will it say? It can’t say “I don’t know”. It says “Adélie” most of the time. Why?"
+    },
+    {
+      "id": "gap",
+      "type": "text",
+      "title": "What is not in the data",
+      "body": "The model never saw a Chinstrap during training. It can only know what is in its examples. If a group is missing, or if there are only a few of it, the model is often wrong about this group. When a system is wrong more often for one group than for others, this is called **bias**.",
+      "sources": ["mit-faces"]
+    },
+    {
+      "id": "faces",
+      "type": "text",
+      "title": "Tested on whom?",
+      "body": "This happens with people, too. In 2018, Joy Buolamwini and Timnit Gebru tested three programs that guess the gender of a face. For men with light skin, the programs were wrong in less than 1 of 100 cases. For women with dark skin, two of them were wrong in more than 34 of 100. The article also tells of a system from a large company. It was said to be right more than 97 of 100 times. But in its test, more than 77 of 100 people were men, and more than 83 of 100 were white. Such a test can hide mistakes about everyone else.\n\n(The study used only two groups, women and men. A face can’t really tell you a person’s gender.)",
+      "sources": ["mit-faces"]
+    },
+    {
+      "id": "improve",
+      "type": "text",
+      "title": "Four ways to improve",
+      "body": "How can you make a model better?\n\n- **Add what is missing.** Good training data is large *and* covers all groups. More of the same does not help much.\n- **Check the labels.** A wrong answer teaches the wrong thing.\n- **Add a feature** that helps to tell the *kinds* apart, such as the bill of a penguin.\n- **Test each group on its own.** One number for all can hide a problem.",
+      "sources": ["google-ml", "google-data"]
+    },
+    {
+      "id": "should",
+      "type": "text",
+      "title": "Should it?",
+      "body": "And ask one more question: *Should* a computer decide this at all? A wrong name for a penguin does little harm. A wrong answer about a job, a loan or an arrest does. People have to decide where a model may be used, and who checks it."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How can we teach the model to know a Chinstrap?",
+      "work": [
+        "Add examples: 60 penguins with the label “Chinstrap”.",
+        "Look at the features. The mean flipper is 196 mm for a Chinstrap and 190 mm for an Adélie. That is too close.",
+        "Add the bill: 48.8 mm for a Chinstrap and 38.8 mm for an Adélie. This tells them apart much better."
+      ],
+      "answer": "New examples *and* a second feature. Then we test each of the three species on its own.",
+      "sources": ["manch-penguins"]
+    },
+    {
+      "id": "try-improve",
+      "type": "check",
+      "title": "Who is missing?",
+      "item": {
+        "id": "child-voices",
+        "type": "choice",
+        "skills": ["computing.data.machine-learning"],
+        "prompt": "A voice app was trained with 10,000 adults. It often gets children wrong. What helps most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "10,000 more adults",
+            "feedback": "It knows adults well already."
+          },
+          {
+            "id": "b",
+            "text": "many voices of children"
+          },
+          {
+            "id": "c",
+            "text": "a louder microphone",
+            "feedback": "Adults use the same one, and it works for them."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who is not in the training data?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Children are missing in the examples.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "bias-word",
+          "type": "choice",
+          "skills": ["computing.data.machine-learning"],
+          "prompt": "A program is wrong for left-handed people much more often than for others. What is this called?",
+          "options": [
+            {
+              "id": "a",
+              "text": "accuracy",
+              "feedback": "Accuracy is the share of right answers."
+            },
+            {
+              "id": "b",
+              "text": "a label",
+              "feedback": "A label is the answer of an example."
+            },
+            {
+              "id": "c",
+              "text": "bias"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is it equally good for everyone?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It works less well for one group.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "total-hides",
+          "type": "choice",
+          "skills": ["computing.data.machine-learning"],
+          "prompt": "A model is right in 90% of 1,000 cases. For the 900 people of group A, it is right in 95%. For the 100 people of group B, it is right in 45%. What does “90%” hide?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It fails most of group B."
+            },
+            {
+              "id": "b",
+              "text": "It fails most of group A.",
+              "feedback": "95% of group A is right."
+            },
+            {
+              "id": "c",
+              "text": "Group B is larger than group A.",
+              "feedback": "Look at the numbers of people."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look at group B alone. How many answers are wrong?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In group B, 55 of 100 answers are wrong. The large group covers this up. So test each group on its own.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "try-fix",
+      "type": "check",
+      "title": "Repair the examples",
+      "item": {
+        "id": "fault-fix",
+        "type": "match",
+        "skills": ["computing.data.machine-learning"],
+        "prompt": "Match each problem of the training data with what helps.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "All dogs in the photos are large.",
+            "right": "Add small dogs."
+          },
+          {
+            "id": "p2",
+            "left": "Some of the answers are wrong.",
+            "right": "Check the labels again."
+          },
+          {
+            "id": "p3",
+            "left": "There are 900 roses and only 10 tulips.",
+            "right": "Collect more tulips."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does the model not get to see?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Look at what is missing or wrong, and not only at the number of examples.",
+        "difficulty": 1.4,
+        "sources": ["google-data"]
+      },
+      "others": [
+        {
+          "id": "same-dogs",
+          "type": "choice",
+          "skills": ["computing.data.machine-learning"],
+          "prompt": "A model should know all kinds of chairs. It has 1,000 photos of kitchen chairs. What should you add?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1,000 more kitchen chairs",
+              "feedback": "It knows these very well."
+            },
+            {
+              "id": "b",
+              "text": "photos of kitchen tables",
+              "feedback": "It should learn about chairs."
+            },
+            {
+              "id": "c",
+              "text": "photos of other chairs"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What would show it something new?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "New kinds of chairs show it what chairs have in common.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "pothole-app",
+          "type": "choice",
+          "skills": ["computing.data.machine-learning"],
+          "prompt": "A city lets a model find holes in the roads. It uses photos that people send with their phones. Which streets will it miss?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the streets with the largest holes",
+              "feedback": "People will send many photos of those."
+            },
+            {
+              "id": "b",
+              "text": "streets with few photos sent"
+            },
+            {
+              "id": "c",
+              "text": "the streets near city hall",
+              "feedback": "Is there a reason why no one would send photos there?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does the data come from? Where does it not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Holes stay in streets where few people have the app or the time. So the city should look there, too.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Who might be left out?",
+      "body": "Think of an app that knows faces, voices or handwriting. For whom might it work less well? How could you find out?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in the lab “Teach a machine about penguins”, you clean, train, test and draw."
+    }
+  ]
+}
