@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "dim-at-the-start",
+  "title": "Why does the starter turn so slowly?",
+  "industry": "automotive",
+  "skills": ["engineering.electrical.dc-circuits"],
+  "scenario": "On a cold morning, a car hardly starts. A mechanic knows that the old battery has 12.6 V without a load, and an inner resistance of 0.02 Ω. The lights take a little current. The starter takes much more, and the colder the engine, the more it is.",
+  "input": {
+    "ask": "How much current does the battery give?",
+    "options": [
+      {
+        "label": "10 A",
+        "result": 12.4,
+        "familiar": 12.6,
+        "says": "Only the lights are on. Nobody would notice a thing."
+      },
+      {
+        "label": "100 A",
+        "result": 10.6,
+        "familiar": 12.6,
+        "says": "The lights get a little dim."
+      },
+      {
+        "label": "200 A",
+        "result": 8.6,
+        "familiar": 12.6,
+        "says": "The starter turns slowly, and the lights are dim."
+      },
+      {
+        "label": "300 A",
+        "result": 6.6,
+        "familiar": 12.6,
+        "says": "Almost half of the voltage is lost inside the battery. The engine does not start."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Voltage at the battery",
+    "unit": "V"
+  },
+  "method": {
+    "name": "One source, one resistor",
+    "about": "Take the open voltage, less current times inner resistance."
+  },
+  "familiar": {
+    "name": "Trust the meter",
+    "about": "Measure the battery without a load, and expect the same voltage under load."
+  },
+  "leavesOut": [
+    "The inner resistance grows in the cold and with age.",
+    "Bad contacts and thin cables lose voltage, too.",
+    "A real starter takes less current when its voltage falls."
+  ],
+  "numbers": "made-up"
+}
