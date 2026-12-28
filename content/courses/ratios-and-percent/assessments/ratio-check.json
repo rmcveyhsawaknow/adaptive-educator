@@ -1,0 +1,517 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "ratio-check",
+  "minutes": 25,
+  "title": "Show what you can do",
+  "summary": "Seventeen questions about ratios, unit rates and percent.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-order",
+      "type": "choice",
+      "skills": ["math.ratios.ratio-language"],
+      "prompt": "A team has 7 players on the field and 4 on the bench. What is the ratio of players on the bench to players on the field?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7 : 4",
+          "feedback": "Which players does the question name first?"
+        },
+        {
+          "id": "b",
+          "text": "4 : 11",
+          "feedback": "11 is the whole team."
+        },
+        {
+          "id": "c",
+          "text": "4 : 7"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Write the two words in order first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bench comes first in the question: 4 : 7.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-every",
+      "type": "choice",
+      "skills": ["math.ratios.ratio-language"],
+      "prompt": "A bracelet has 12 glass beads and 20 wooden beads. Which sentence is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "For every 3 glass beads, there are 5 wooden beads."
+        },
+        {
+          "id": "b",
+          "text": "For every 5 glass beads, there are 3 wooden beads.",
+          "feedback": "Which kind is there more of?"
+        },
+        {
+          "id": "c",
+          "text": "For every 2 glass beads, there are 10 wooden beads.",
+          "feedback": "Here, 10 was taken from both. Divide instead."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "By which number can you divide both 12 and 20?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 : 20. Divide both by 4: 3 : 5.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-scale",
+      "type": "numeric",
+      "skills": ["math.ratios.ratio-language"],
+      "prompt": "The table shows a cleaning mix of vinegar and water. Which number is missing?",
+      "image": {
+        "src": "media/clean-table.svg",
+        "alt": "A table. Vinegar: 2, 4 and 10 cups. Water: 9 cups, 18 cups and a question mark."
+      },
+      "answer": 45,
+      "unit": "cups",
+      "hints": [
+        {
+          "text": "By what do you multiply 2 to get 10?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 × 5 = 10, so 9 × 5 = 45.",
+      "difficulty": 0.4,
+      "mistakes": [
+        {
+          "answer": 17,
+          "feedback": "You added 8 to both. A ratio stays the same when you *multiply* both."
+        },
+        {
+          "answer": 90,
+          "feedback": "You multiplied 9 by 10. How many times 2 is 10?"
+        },
+        {
+          "answer": 27,
+          "feedback": "You added 9 and 18. What was the vinegar multiplied by?"
+        }
+      ]
+    },
+    {
+      "id": "check-total",
+      "type": "numeric",
+      "skills": ["math.ratios.ratio-language"],
+      "prompt": "A choir has children and adults in the ratio 5 : 3. There are 72 singers in all. How many are children?",
+      "answer": 45,
+      "unit": "children",
+      "hints": [
+        {
+          "text": "How many singers are in one group of 5 and 3?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One group has 5 + 3 = 8 singers. 72 ÷ 8 = 9 groups. 9 × 5 = 45.",
+      "difficulty": 0.7,
+      "mistakes": [
+        {
+          "answer": 27,
+          "feedback": "Those are the adults."
+        },
+        {
+          "answer": 9,
+          "feedback": "That is the number of groups."
+        }
+      ]
+    },
+    {
+      "id": "check-graph",
+      "type": "choice",
+      "skills": ["math.ratios.ratio-language"],
+      "prompt": "A tap runs at the same speed all the time. Four people read how much water is in the tank, which was empty at the start. One of them made a mistake. Which point is wrong?",
+      "image": {
+        "src": "media/check-graph.svg",
+        "alt": "A graph with minutes across and liters up. K is at 2 and 6, L at 4 and 9, M at 5 and 15, N at 7 and 21."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "K",
+          "feedback": "It is on a line with two other points and zero."
+        },
+        {
+          "id": "b",
+          "text": "L"
+        },
+        {
+          "id": "c",
+          "text": "M",
+          "feedback": "It is on a line with two other points and zero."
+        },
+        {
+          "id": "d",
+          "text": "N",
+          "feedback": "It is on a line with two other points and zero."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Lay a ruler from zero through the points. Which one is off the line?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "K, M and N fit 3 liters for every minute. At 4 minutes, there must be 12 liters, but L shows 9.",
+      "difficulty": 0.6
+    },
+    {
+      "id": "check-plot",
+      "type": "choice",
+      "skills": ["math.ratios.ratio-language"],
+      "prompt": "A pot of rice needs 2 cups of rice for every 5 cups of water. You draw a graph: rice goes across, and water goes up. Which point belongs on it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(10, 4)",
+          "feedback": "That is 10 cups of rice and 4 cups of water. What goes across?"
+        },
+        {
+          "id": "b",
+          "text": "(4, 7)",
+          "feedback": "You added 2 to both. A ratio stays the same when you multiply both."
+        },
+        {
+          "id": "c",
+          "text": "(4, 10)"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "The first number of a point goes across. What is it here: rice or water?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 × 2 = 4 and 5 × 2 = 10. So go 4 across and 10 up.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-compare",
+      "type": "choice",
+      "skills": ["math.ratios.ratio-language"],
+      "prompt": "Drink A has 2 scoops of cocoa for 5 cups of milk. Drink B has 3 scoops for 8 cups. Which one tastes more of cocoa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Drink A"
+        },
+        {
+          "id": "b",
+          "text": "Drink B",
+          "feedback": "It has more cocoa, but also more milk. Compare with the same number of scoops."
+        },
+        {
+          "id": "c",
+          "text": "Both taste the same.",
+          "feedback": "Make the scoops equal: 6 scoops each. How much milk is it then?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Make 6 scoops of cocoa in both.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A: 2 : 5 = 6 : 15. B: 3 : 8 = 6 : 16. For the same cocoa, A has less milk.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-unit",
+      "type": "numeric",
+      "skills": ["math.ratios.unit-rates"],
+      "prompt": "8 bus tickets cost \\$10. What does one ticket cost, in dollars?",
+      "answer": 1.25,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "Share the \\$10 among 8 tickets.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10 ÷ 8 = 1.25. One ticket costs \\$1.25.",
+      "difficulty": 0,
+      "mistakes": [
+        {
+          "answer": 0.8,
+          "feedback": "You divided 8 by 10. That tells how many tickets you get for \\$1."
+        },
+        {
+          "answer": 2,
+          "feedback": "You subtracted. Share the money among the tickets."
+        }
+      ]
+    },
+    {
+      "id": "check-best-buy",
+      "type": "choice",
+      "skills": ["math.ratios.unit-rates"],
+      "prompt": "Which bag of almonds has the lowest price for 100 grams?",
+      "options": [
+        {
+          "id": "a",
+          "text": "200 grams for \\$3.20",
+          "feedback": "That is \\$1.60 for 100 grams."
+        },
+        {
+          "id": "b",
+          "text": "500 grams for \\$7.00"
+        },
+        {
+          "id": "c",
+          "text": "300 grams for \\$4.50",
+          "feedback": "That is \\$1.50 for 100 grams."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many times 100 grams are in each bag?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7.00 ÷ 5 = \\$1.40 for 100 grams. The others cost \\$1.60 and \\$1.50.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-speed",
+      "type": "numeric",
+      "skills": ["math.ratios.unit-rates"],
+      "prompt": "A drone flies 48 kilometers in 40 minutes, always at the same speed. How many minutes does it need for 72 kilometers?",
+      "answer": 60,
+      "unit": "minutes",
+      "hints": [
+        {
+          "text": "How long does it need for 24 kilometers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "24 kilometers take 20 minutes. 72 is 3 × 24, so it takes 3 × 20 = 60 minutes.",
+      "difficulty": 0.6,
+      "mistakes": [
+        {
+          "answer": 64,
+          "feedback": "You added 24. How long does it take for the 24 more kilometers?"
+        },
+        {
+          "answer": 86.4,
+          "feedback": "You multiplied by the kilometers in one minute. How many minutes does one kilometer take?"
+        }
+      ]
+    },
+    {
+      "id": "check-meaning",
+      "type": "choice",
+      "skills": ["math.ratios.unit-rates"],
+      "prompt": "A machine folds 90 boxes in 15 minutes. Which pair is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 minutes per box, $\\frac{1}{6}$ box per minute",
+          "feedback": "Does one box really take 6 minutes?"
+        },
+        {
+          "id": "b",
+          "text": "15 boxes per minute, 90 minutes in all",
+          "feedback": "Those are the numbers from the text, but with the wrong units."
+        },
+        {
+          "id": "c",
+          "text": "6 boxes per minute, $\\frac{1}{6}$ minute per box"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many boxes are folded in one minute?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "90 ÷ 15 = 6 boxes in each minute. So one box takes $\\frac{1}{6}$ of a minute.",
+      "difficulty": 0.8
+    },
+    {
+      "id": "check-convert",
+      "type": "numeric",
+      "skills": ["math.ratios.unit-rates"],
+      "prompt": "A tap drips 4 milliliters each minute. How many liters is that in 5 hours? There are 1,000 milliliters in 1 liter.",
+      "answer": 1.2,
+      "unit": "liters",
+      "hints": [
+        {
+          "text": "First find the minutes in 5 hours.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 hours are 300 minutes. 300 × 4 = 1,200 milliliters, and that is 1.2 liters.",
+      "difficulty": 0.9,
+      "mistakes": [
+        {
+          "answer": 1200,
+          "feedback": "Those are milliliters. The question asks for liters."
+        },
+        {
+          "answer": 0.02,
+          "feedback": "You used 5 minutes. How many minutes are 5 hours?"
+        }
+      ]
+    },
+    {
+      "id": "check-meaning-percent",
+      "type": "choice",
+      "skills": ["math.ratios.percent"],
+      "prompt": "A cheese has 20% fat. What does that mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There are 20 grams of fat in any piece.",
+          "feedback": "A small piece has less fat than a big one."
+        },
+        {
+          "id": "b",
+          "text": "There is 1 gram of fat in 20 grams.",
+          "feedback": "That would be 5%."
+        },
+        {
+          "id": "c",
+          "text": "There are 20 grams of fat in 100 grams."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the word *percent* mean?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Percent means “for each 100”. A piece of 50 grams has 10 grams of fat.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-of",
+      "type": "numeric",
+      "skills": ["math.ratios.percent"],
+      "prompt": "A trail is 80 kilometers long. A group has finished 65% of it. How many kilometers is that?",
+      "answer": 52,
+      "unit": "kilometers",
+      "hints": [
+        {
+          "text": "Find 10% and 5% first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10% is 8, so 60% is 48. 5% is 4. Together that is 52.",
+      "difficulty": 0.4,
+      "mistakes": [
+        {
+          "answer": 28,
+          "feedback": "That is the part that is left."
+        },
+        {
+          "answer": 65,
+          "feedback": "65% means 65 for each 100. The trail has 80 kilometers."
+        }
+      ]
+    },
+    {
+      "id": "check-which-percent",
+      "type": "numeric",
+      "skills": ["math.ratios.percent"],
+      "prompt": "A library has 40 comics. 14 of them are lent out. What percent is that?",
+      "answer": 35,
+      "unit": "percent",
+      "hints": [
+        {
+          "text": "Write it as a fraction. Then make the lower number 100.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "14 of 40 is 7 of 20. Multiply both by 5: 35 of 100.",
+      "difficulty": 0.6,
+      "mistakes": [
+        {
+          "answer": 14,
+          "feedback": "14 is the number of comics. How many would it be out of 100?"
+        },
+        {
+          "answer": 65,
+          "feedback": "That is the percent that is still there."
+        }
+      ]
+    },
+    {
+      "id": "check-whole",
+      "type": "numeric",
+      "skills": ["math.ratios.percent"],
+      "prompt": "A school has planted 54 trees. That is 45% of its plan. How many trees are in the plan?",
+      "answer": 120,
+      "unit": "trees",
+      "hints": [
+        {
+          "text": "How many trees are 5%?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "45% is 54, so 5% is 6. 100% is 20 × 6 = 120.",
+      "difficulty": 0.9,
+      "mistakes": [
+        {
+          "answer": 24.3,
+          "feedback": "That is 45% of 54. But 54 is the part."
+        },
+        {
+          "answer": 99,
+          "feedback": "You added 45. But 45% is not 45 trees."
+        }
+      ]
+    },
+    {
+      "id": "check-more-than",
+      "type": "choice",
+      "skills": ["math.ratios.percent"],
+      "prompt": "In 2020, a village had 250 people. Now it has 130% of that. Which one is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "280 people",
+          "feedback": "30% of 250 is not 30."
+        },
+        {
+          "id": "b",
+          "text": "325 people"
+        },
+        {
+          "id": "c",
+          "text": "75 people",
+          "feedback": "That is only the extra 30%."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Has the village grown or not? How much is 30%?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "30% of 250 is 75. 250 + 75 = 325.",
+      "difficulty": 1
+    }
+  ]
+}
