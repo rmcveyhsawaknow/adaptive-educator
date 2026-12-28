@@ -37,7 +37,7 @@ const COLORS = {
   metal: 0xb4babf,
   piston: 0x3a3f45,
   flap: 0xd98a2b,
-  valve: 0xd6452f,
+  valve: 0x3f9b4b,
   handle: 0x2a2f36,
   hose: 0x4a4f55,
   ball: 0xe0702c,
@@ -207,7 +207,7 @@ export function build(tier: Tier): StudySource {
   const places = Array.from({ length: 2 * DOTS }, (_, i): Point => {
     const [r, turn] = [0.054 * Math.sqrt((i + 0.6) / (2 * DOTS)), i * PI * (3 - Math.sqrt(5))]
     const y = r * sin(turn)
-    return [BALL.x + r * cos(turn), BALL.y + (y > 0 ? y * 0.62 : y), 0.012 * sin(i * 2.1)]
+    return [BALL.x + r * cos(turn), BALL.y + (y > 0 ? y * 0.76 : y), 0.012 * sin(i * 2.1)]
   })
   const old = body('ball-air')
   for (let i = 0; i < DOTS; i++) old(grain().translate(...places[2 * i + 1]!), 'ceramic', COLORS.old)

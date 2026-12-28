@@ -8,7 +8,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.matter.particles"],
   "difficulty": -0.5,
-  "goal": "You have a model of a ball pump. The dots stand for particles of air. Work from 1 to 3.\n\n1. Cut the pump open. Stop when the 10 dots in the pump have only half the space.\n2. Find the small part that lets air into the ball, but does not let it back out.\n3. Stop when new air gets below the piston.",
+  "goal": "You have a model of a ball pump. The dots stand for particles of air. Work from 1 to 3.\n\n1. Cut the pump open. Stop when some of the air is still in the pump, and some is on its way to the ball.\n2. Find the small part that lets air into the ball, but does not let it back out.\n3. Stop when the pump fills up again for the next push.",
   "materials": [
     {
       "id": "pump",
@@ -20,7 +20,7 @@
   "stages": [
     {
       "id": "squeeze-stage",
-      "title": "Squeeze the air",
+      "title": "Push the air",
       "ordered": true,
       "steps": [
         {
@@ -37,17 +37,17 @@
           "feedback": "The pump is still closed. Set the view to cut open."
         },
         {
-          "id": "half-space",
-          "instruction": "Go through the steps and read them. Stop when the 10 dots in the pump have only half the space.",
+          "id": "on-the-way",
+          "instruction": "Go through the steps and read them. Stop when some of the air is still below the piston, and some is on its way to the ball.",
           "action": "set",
           "target": "pump",
           "check": {
             "type": "equals",
             "property": "step",
-            "value": 2
+            "value": 3
           },
-          "hint": "The air is still in the pump. The piston is on its way down.",
-          "feedback": "Not this step. Count the dots below the piston. How much space do they have?"
+          "hint": "Look at the hose. In which step are there dots in it?",
+          "feedback": "Not this step. Are there dots in the hose, and also below the piston?"
         }
       ]
     },
@@ -77,7 +77,7 @@
       "steps": [
         {
           "id": "new-air",
-          "instruction": "Before the next push, the pump needs new air. Stop when the new air gets below the piston.",
+          "instruction": "Stop when the pump fills up again for the next push.",
           "action": "set",
           "target": "pump",
           "check": {
@@ -85,8 +85,8 @@
             "property": "step",
             "value": 5
           },
-          "hint": "Which way does the handle have to go now?",
-          "feedback": "Not this step. In which one does the handle go up?"
+          "hint": "The pump has just been emptied. What does your hand do next?",
+          "feedback": "Not this step. Look for the one in which the flaps are open."
         }
       ]
     }

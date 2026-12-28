@@ -27,7 +27,7 @@ export const pistonAt = (phase: number) =>
 /** The valve to the hose, from 0 (shut) to 1 (open). Only air that is squeezed can open it. */
 export const valveAt = (phase: number) => smooth(phase, 0.41, 0.44) - smooth(phase, 0.655, 0.68)
 /** The flaps in the piston. They hang open only while it goes up. */
-export const flapsAt = (phase: number) => smooth(phase, 0.69, 0.71) - smooth(phase, 0.9, 0.92)
+export const flapsAt = (phase: number) => smooth(phase, 0.735, 0.76) - smooth(phase, 0.9, 0.92)
 /** How flat the ball is, from 1 to 0. At the end of the cycle it goes flat again, for a new start. */
 export const flatAt = (phase: number) => 1 - smooth(phase, 0.48, 0.66) + smooth(phase, 0.94, 0.985)
 
