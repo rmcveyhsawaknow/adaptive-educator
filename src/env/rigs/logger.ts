@@ -2,7 +2,7 @@ import type { Equipment } from '../equipment/outfit'
 import type { World } from '../interaction/world'
 import { useTools, type Model } from '../lab/model-table'
 
-// The rigs of the test hall show their own numbers. The data logger writes them into the notebook. No three.js here.
+// Rigs and instruments show their own numbers. The data logger writes them into the notebook. No three.js here.
 
 /** A number from a content file, kept to what a rig can show */
 export const within = (value: number | undefined, usual: number, min: number, max: number) =>
@@ -26,7 +26,7 @@ export const DATA_LOGGER = {
   'data-logger': {
     name: 'data logger',
     about:
-      'A small tablet with a plug. Every rig in the hall has a socket for it. It writes down what the rig shows.',
+      'A small tablet with a plug. Every rig and instrument in this room has a socket for it. It writes down what they show.',
     movable: true,
   },
 } satisfies Record<string, Equipment>
@@ -54,6 +54,31 @@ export function rounding<Name extends string>(channels: Record<Name, Channel>) {
         rounded(value, channels[property].digits),
       ]),
     ) as Record<Name, number>
+}
+
+/** For a rig that has nothing to show now */
+export const nothing = (channels: Record<string, Channel>) =>
+  Object.fromEntries(Object.keys(channels).map((property) => [property, 'none']))
+
+export const isWorn = (world: World, gear: string) =>
+  world.things.some(({ id, equipment }) => equipment === gear && world.placeOf(id).at === 'worn')
+
+/**
+ * Gear is asked for when a thing is picked up, and can come off again later. This looks at it once more before a
+ * setting of a rig goes up.
+ */
+export function guardSettings(
+  world: World,
+  kinds: Record<string, Equipment>,
+  properties: readonly string[],
+  { gear, why }: { gear: { id: string; name: string }; why: string },
+): void {
+  world.addGuard(({ action, target, property = '', value }) => {
+    if (action !== 'set' || !properties.includes(property)) return null
+    if (!Object.hasOwn(kinds, world.thing(target).equipment ?? '')) return null
+    if (Number(value) <= Number(world.value(target, property)) || isWorn(world, gear.id)) return null
+    return { message: `Put on the ${gear.name} first. ${why}`, unsafe: true }
+  })
 }
 
 export function logRigs(world: World, rigs: Record<string, Logged>): void {

@@ -1,4 +1,5 @@
-import { Group, Mesh, type Object3D } from 'three'
+import { Group } from 'three'
+import { isOn, panel, remade, show, type Panel } from '../equipment/rig-parts'
 import type { Bring, Rig } from '../equipment/site-scene'
 import { arrow, blob, line, screen, text } from '../lab/drawing'
 import { COLOR, Kit, SAFETY, type Vec3 } from '../look'
@@ -20,10 +21,6 @@ import {
 
 const { PI } = Math
 type Size = [number, number]
-interface Panel {
-  at: Vec3
-  size: Size
-}
 
 export const FRAME = { x: -2, grip: 1.25, screen: { at: [0.98, 1.72, -0.25], size: [0.8, 0.6] } as Panel }
 export const BEAM = {
@@ -64,35 +61,6 @@ export const TANK = {
   rack: 1.1,
   screen: { at: [-0.2, 1.5, -0.2], size: [1.5, 0.9] } as Panel,
 }
-
-/** A part that is built again when it changes. It says which one it is before it is built. */
-function remade(object: Object3D): (key: string, build: (kit: Kit) => void) => Group {
-  let [part, seen] = [new Group(), '']
-  return (key, build) => {
-    if (key === seen) return part
-    seen = key
-    part.removeFromParent()
-    part.traverse((old) => {
-      if (old instanceof Mesh) old.geometry.dispose()
-    })
-    const kit = new Kit()
-    build(kit)
-    part = kit.build()
-    part.traverse((mesh) => (mesh.userData.resizes = true))
-    object.add(part)
-    return part
-  }
-}
-/** Shown on a screen: a result with its unit, or a dash */
-const show = ({ read }: Rig, property: string, unit: string) => {
-  const value = read(property)
-  return value === 'none' || value === undefined ? '–' : `${value}${unit && ` ${unit}`}`
-}
-const panel = (object: Object3D, { at, size }: Panel, lines: () => string[]) => {
-  const made = screen(object, size, at, (context, scale) => readout(context, scale, size, lines()))
-  return () => made.write()
-}
-const isOn = ({ read }: Rig) => read('on') === true
 
 /** Where a tool is: on a rig of this kind, or somewhere else */
 function rigUnder({ world, id }: Rig, equipment: string) {
