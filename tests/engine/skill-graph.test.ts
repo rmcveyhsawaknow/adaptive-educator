@@ -120,8 +120,8 @@ describe('the scale', () => {
     expect(steps.every((step) => step > 0)).toBe(true)
     expect(steps.every((step, i) => i === 0 || step <= steps[i - 1]! + 1e-9)).toBe(true)
     expect(difficultyOf(0, 'easier')).toBeGreaterThan(-6)
-    expect(difficultyOf(12, 'harder')).toBeLessThan(6)
-    expect(() => difficultyOf(13)).toThrow('There is no grade 13')
+    expect(difficultyOf(16, 'harder')).toBeLessThan(6)
+    expect(() => difficultyOf(17)).toThrow('There is no grade 17')
   })
 })
 

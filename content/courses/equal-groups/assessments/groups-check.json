@@ -1,0 +1,335 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "groups-check",
+  "minutes": 9,
+  "title": "Show what you know about groups",
+  "summary": "Ten questions. You can draw dots to help you.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "a-fives-after-20",
+      "type": "choice",
+      "skills": ["math.operations.skip-count"],
+      "prompt": "Count by fives: 10, 15, 20. What comes next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "30",
+          "feedback": "That is ten more. Jump by five."
+        },
+        {
+          "id": "b",
+          "text": "25"
+        },
+        {
+          "id": "c",
+          "text": "21",
+          "feedback": "That is one more. Jump by five."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is the last digit after a 0?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "We say 10, 15, 20, 25.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-tens-after-480",
+      "type": "choice",
+      "skills": ["math.operations.skip-count"],
+      "prompt": "Count by tens: 460, 470, 480. What comes next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "490"
+        },
+        {
+          "id": "b",
+          "text": "580",
+          "feedback": "That is a hundred more. Jump by ten."
+        },
+        {
+          "id": "c",
+          "text": "481",
+          "feedback": "That is one more. Jump by ten."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which digit changes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Eight tens become nine tens: 490.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-missing-five",
+      "type": "choice",
+      "skills": ["math.operations.skip-count"],
+      "prompt": "Someone counts by fives: 890, 895, and then one is missing. Then comes 905. Which number is missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "896",
+          "feedback": "That is one more. Jump by five."
+        },
+        {
+          "id": "b",
+          "text": "995",
+          "feedback": "That is a hundred more. Jump by five."
+        },
+        {
+          "id": "c",
+          "text": "900"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Count on five from 895.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Five more than 895 is 900. Five more is 905.",
+      "difficulty": -1.6
+    },
+    {
+      "id": "a-ones-599",
+      "type": "choice",
+      "skills": ["math.operations.skip-count"],
+      "prompt": "Count on by ones: 597, 598, 599. What comes next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "609",
+          "feedback": "That is ten more. Say the very next one."
+        },
+        {
+          "id": "b",
+          "text": "600"
+        },
+        {
+          "id": "c",
+          "text": "700",
+          "feedback": "That is a hundred too far."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which hundred comes after the five hundreds?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "After 599, a new hundred starts. It is 600.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-hundreds-six",
+      "type": "choice",
+      "skills": ["math.operations.skip-count"],
+      "prompt": "One roll has 100 stickers. A shop has 6 rolls. How many stickers is that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "600"
+        },
+        {
+          "id": "b",
+          "text": "106",
+          "feedback": "That is a hundred and six more. Say a hundred for each roll."
+        },
+        {
+          "id": "c",
+          "text": "60",
+          "feedback": "That is six tens. Each roll has a hundred."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Say one hundred for each roll.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Say a hundred for each roll: 100, 200, 300, 400, 500, 600.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-even-4",
+      "type": "choice",
+      "skills": ["math.operations.equal-groups"],
+      "prompt": "Which number is even?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9",
+          "feedback": "Make pairs: 4 pairs, and one is left over."
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "feedback": "Make pairs: 1 pair, and one is left over."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Make pairs. Is one left over?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 makes two pairs. Nothing is left over.",
+      "difficulty": -2.6
+    },
+    {
+      "id": "a-double-16",
+      "type": "choice",
+      "skills": ["math.operations.equal-groups"],
+      "prompt": "The dots make 8 pairs. Which one is right?",
+      "image": {
+        "src": "media/pairs-16.svg",
+        "alt": "Dots in 8 pairs. No dot is left over."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "16 is odd, and $8 + 8 = 16$.",
+          "feedback": "Is a dot left over?"
+        },
+        {
+          "id": "b",
+          "text": "16 is even, and $8 + 2 = 16$.",
+          "feedback": "8 and 2 is 10. Each row has 8 dots."
+        },
+        {
+          "id": "c",
+          "text": "16 is even, and $8 + 8 = 16$."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is one left over? How many are in each row?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "No dot is left over, so 16 is even. Both rows have 8.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-equal-plates",
+      "type": "choice",
+      "skills": ["math.operations.equal-groups"],
+      "prompt": "Which child has equal groups?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ravi: 4, 4 and 5",
+          "feedback": "One group has more."
+        },
+        {
+          "id": "b",
+          "text": "Lea: 2, 3 and 4",
+          "feedback": "Each group has a different number."
+        },
+        {
+          "id": "c",
+          "text": "Tomo: 3, 3 and 3"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look for the same number each time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Tomo has 3 in each group.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-stars-rows",
+      "type": "choice",
+      "skills": ["math.operations.equal-groups"],
+      "prompt": "How many stars are there?",
+      "image": {
+        "src": "media/stars-5-3.svg",
+        "alt": "Stars in 5 rows. Each row has 3 stars."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "15"
+        },
+        {
+          "id": "b",
+          "text": "8",
+          "feedback": "You added 5 and 3. Add a 3 for each row."
+        },
+        {
+          "id": "c",
+          "text": "12",
+          "feedback": "You left out one row."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Count one row. Then count the rows.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are 5 rows of 3: $3 + 3 + 3 + 3 + 3 = 15$.",
+      "difficulty": -2.1
+    },
+    {
+      "id": "a-apples-sum",
+      "type": "choice",
+      "skills": ["math.operations.equal-groups"],
+      "prompt": "Which one tells how many apples there are?",
+      "image": {
+        "src": "media/apples-4-4.svg",
+        "alt": "Apples in 4 rows. Each row has 4 apples."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "$4 + 4$",
+          "feedback": "That is just two of the rows."
+        },
+        {
+          "id": "b",
+          "text": "$4 + 4 + 4 + 4$"
+        },
+        {
+          "id": "c",
+          "text": "$5 + 5 + 5 + 5$",
+          "feedback": "Count one row again."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many rows are there? How many are in one row?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are 4 rows with 4 in each. That is $4 + 4 + 4 + 4 = 16$.",
+      "difficulty": -1.6
+    }
+  ]
+}

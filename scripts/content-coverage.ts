@@ -6,7 +6,7 @@ import { validateContent } from '../src/schema/validate.ts'
 import { readContentFolder } from './content-files.ts'
 import { coverageOf, type CoveredSkill } from './coverage.ts'
 
-const BANDS: readonly GradeBandId[] = ['k-2', '3-5', '6-8', '9-12']
+const BANDS: readonly GradeBandId[] = ['k-2', '3-5', '6-8', '9-12', 'college-career']
 
 const { values } = parseArgs({
   options: { subject: { type: 'string' }, band: { type: 'string' }, pathway: { type: 'string' } },

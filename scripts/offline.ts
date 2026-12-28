@@ -19,7 +19,7 @@ export function listFiles(files: ReadonlyMap<string, Buffer>): OfflineManifest {
     if (course) (manifest.courses[course] ??= []).push(file)
     // Study models are large. Each is kept once seen, and the light copy with a saved course that shows it.
     else if (file.startsWith('content/models/')) continue
-    else if (/^(assets\/models\/|content\/((wings|journeys)\/|states\.json$))/.test(file))
+    else if (/^(assets\/models\/|content\/((wings|journeys)\/|(states|fields)\.json$))/.test(file))
       manifest.places.push(file)
     else manifest.core.push(file)
   }
