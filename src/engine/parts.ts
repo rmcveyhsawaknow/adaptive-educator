@@ -2,7 +2,7 @@
 // does not make up for another. See docs/adaptive/model.md, section 15.
 
 export const PARTS = {
-  /** With fewer points than this in a part, one slip decides about it. The content check asks for them. */
+  /** With fewer points than this a part says too little. The content check asks for them. */
   minPoints: 4,
   /** Skills named to review in each part. */
   review: 3,
@@ -39,10 +39,22 @@ export interface PartResult {
 export const covers = ({ domains }: Pick<Part, 'domains'>, skill: string): boolean =>
   domains.some((domain) => skill === domain || skill.startsWith(`${domain}.`))
 
-/** One result for each part, in their order. A task that needs two disciplines counts in both. */
+/** The only part that a task or question is about. Undefined when it needs several, or none. */
+export function partOf<P extends Pick<Part, 'domains'>>(
+  parts: readonly P[],
+  skills: readonly string[],
+): P | undefined {
+  const about = parts.filter((part) => skills.some((skill) => covers(part, skill)))
+  return about.length === 1 ? about[0] : undefined
+}
+
+/**
+ * One result for each part, in their order. A task that needs two disciplines counts for the whole only, because a
+ * miss does not say which of the two was missing.
+ */
 export function scoreParts(parts: readonly Part[], answers: readonly Scored[]): PartResult[] {
   return parts.map((part) => {
-    const mine = answers.filter(({ skills }) => skills.some((skill) => covers(part, skill)))
+    const mine = answers.filter(({ skills }) => partOf(parts, skills) === part)
     const { earned, possible } = sumOf(mine)
     const score = possible ? earned / possible : undefined
     const skills = [...new Set(mine.flatMap(({ skills }) => skills.filter((skill) => covers(part, skill))))]
@@ -74,16 +86,23 @@ const sumOf = (answers: readonly Scored[]) => ({
 
 /** The parts to strengthen before the next try, the weakest first. */
 export const toStrengthen = (results: readonly PartResult[]): PartResult[] =>
-  results.filter(({ reached }) => !reached).sort((a, b) => (a.score ?? 0) - (b.score ?? 0))
+  results
+    .filter(({ reached, score }) => !reached && score !== undefined)
+    .sort((a, b) => (a.score ?? 0) - (b.score ?? 0))
 
 /** What the result says first, in one or two sentences. */
 export function partsSummary(results: readonly PartResult[]): string {
   const weak = toStrengthen(results)
-  if (!weak.length) return `You reached the goal in all ${results.length} parts.`
+  const good = results.filter(({ reached }) => reached)
+  if (good.length === results.length) return `You reached the goal in all ${results.length} parts.`
   const names = (list: readonly PartResult[]) => {
     const titles = list.map(({ part }) => part.title)
     return titles.length < 2 ? titles.join() : `${titles.slice(0, -1).join(', ')} and ${titles.at(-1)}`
   }
-  const good = results.filter(({ reached }) => reached)
-  return `${good.length ? `You reached the goal in ${names(good)}. ` : ''}Strengthen ${names(weak)} before you try again.`
+  return [
+    good.length && `You reached the goal in ${names(good)}.`,
+    weak.length && `Strengthen ${names(weak)} before you try again.`,
+  ]
+    .filter(Boolean)
+    .join(' ')
 }

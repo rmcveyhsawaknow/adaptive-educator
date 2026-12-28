@@ -49,7 +49,14 @@ interface Scored {
 export type LearningEvent = { time: number } & (
   | ({ verb: 'started' } & EventPlace)
   /** Reached the end. The score is there when the activity has one. */
-  | ({ verb: 'completed'; seconds: number; score?: number; modality?: Modality } & EventPlace)
+  | ({
+      verb: 'completed'
+      seconds: number
+      score?: number
+      /** A discipline of the assessment stayed below its floor, so it was not passed, whatever the score. */
+      floorMissed?: true
+      modality?: Modality
+    } & EventPlace)
   /** Stopped before the end. */
   | ({ verb: 'left'; seconds: number } & EventPlace)
   | ({
@@ -103,7 +110,7 @@ export interface EventSummary {
   /** How many of them had a score. */
   scored: number
   score: number
-  /** The highest score, for completed activities that have one. */
+  /** The highest score, for completed activities that have one. Leaves out tries that missed a floor. */
   best?: number
   seconds: number
   hints: number
@@ -160,7 +167,9 @@ export function summarize(
         count: row.count + 1,
         scored: row.scored + (score === undefined ? 0 : 1),
         score: row.score + (score ?? 0),
-        ...(event.verb === 'completed' && score !== undefined && { best: Math.max(row.best ?? 0, score) }),
+        ...(event.verb === 'completed' &&
+          score !== undefined &&
+          !event.floorMissed && { best: Math.max(row.best ?? 0, score) }),
         seconds: row.seconds + ('seconds' in event ? event.seconds : 0),
         hints: row.hints + ('hints' in event ? event.hints : 0),
       })

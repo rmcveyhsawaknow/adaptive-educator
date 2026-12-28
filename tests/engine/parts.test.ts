@@ -20,9 +20,11 @@ const answer = (score: number, ...skills: string[]): Scored => ({
 })
 
 describe('a result for each discipline', () => {
-  it('counts a task in every discipline it needs, and others in none', () => {
+  it('counts a task that needs two disciplines in neither, because it does not say which was missing', () => {
     const results = scoreParts(parts, [
-      answer(1, 'fluids.pipe', 'civil.dam'),
+      answer(0, 'fluids.pipe', 'civil.dam'),
+      answer(1, 'fluids.pipe', 'systems.whole'),
+      answer(1, 'civil.dam'),
       answer(0, 'civil.ground'),
       answer(1, 'systems.whole'),
     ])
@@ -80,22 +82,35 @@ describe('simulated learners in the capstone', () => {
   const RUNS = 400
   const TASKS = 8
   const PASS = 0.7
-  /** Tasks in steps, as in a lab: each has five checks. Ability is relative to the difficulty of the test. */
-  function take(ability: (name: Name) => number, seed: number) {
+  /** With 5 steps a task is like a lab, with 1 it is right or wrong. Ability is relative to the difficulty of the test. */
+  function take(ability: (name: Name) => number, seed: number, steps: number) {
     const rng = new Rng(seed)
-    const answers = NAMES.flatMap((name) =>
+    const chanceOf = (name: Name, i: number) => logistic(ability(name) - (i - (TASKS - 1) / 2) * 0.15)
+    const does = (chance: number) => {
+      const list = Array.from({ length: steps }, () => Number(rng.next() < chance))
+      return list.reduce((a, b) => a + b) / steps
+    }
+    // One that needs two disciplines goes as well as the weaker of them.
+    const shared = NAMES.map((name, i) => {
+      const next = NAMES[(i + 1) % NAMES.length]!
+      return answer(
+        does(Math.min(chanceOf(name, 3), chanceOf(next, 3))),
+        `${name}.shared`,
+        `${next}.shared`,
+      )
+    })
+    const own = NAMES.flatMap((name) =>
       Array.from({ length: TASKS }, (_, i) => {
-        const chance = logistic(ability(name) - (i - (TASKS - 1) / 2) * 0.15)
-        const steps = Array.from({ length: 5 }, () => Number(rng.next() < chance))
-        return answer(steps.reduce((a, b) => a + b) / 5, `${name}.skill-${i % 4}`)
+        return answer(does(chanceOf(name, i)), `${name}.skill-${i % 4}`)
       }),
     )
+    const answers = [...own, ...shared]
     const results = scoreParts(parts, answers)
     const share = answers.reduce((sum, { earned }) => sum + earned, 0) / answers.length
     return { results, passed: share >= PASS && results.every(({ reached }) => reached) }
   }
-  const runs = (ability: (name: Name) => number) =>
-    Array.from({ length: RUNS }, (_, i) => take(ability, i + 1))
+  const runs = (ability: (name: Name) => number, steps = 5) =>
+    Array.from({ length: RUNS }, (_, i) => take(ability, i + 1, steps))
   const often = (list: readonly boolean[]) => list.filter(Boolean).length / list.length
 
   it.each(NAMES)('who are strong only in %s are told to strengthen each of the others', (strong) => {
@@ -110,6 +125,17 @@ describe('simulated learners in the capstone', () => {
     }
     for (const { results } of all)
       for (const { review } of toStrengthen(results)) expect(review.length).toBeGreaterThan(0)
+  })
+
+  it('are told most of the time also when tasks are only right or wrong', () => {
+    const all = runs((name) => (name === 'fluids' ? 2 : -0.5), 1)
+    for (const name of NAMES) {
+      const told = often(
+        all.map(({ results }) => toStrengthen(results).some(({ part }) => part.id === name)),
+      )
+      if (name === 'fluids') expect(told).toBeLessThanOrEqual(0.05)
+      else expect(told).toBeGreaterThanOrEqual(0.8)
+    }
   })
 
   it('who are weak in one do not pass, although their points would be enough', () => {

@@ -41,7 +41,7 @@ import {
   needRecords,
 } from './fields.ts'
 import { stateSchema, type StateFacts, type StateSubject } from './states.ts'
-import { covers, PARTS } from '../engine/parts.ts'
+import { partOf, PARTS } from '../engine/parts.ts'
 import { checkSkills } from '../engine/skill-graph.ts'
 
 export interface ContentProblem {
@@ -650,16 +650,23 @@ function checkCourse(
     })
     if (assessment.parts && assessment.delivery.mode === 'adaptive')
       report(file, ['parts'], 'Parts need fixed delivery, so that every learner is asked about each')
-    assessment.parts?.forEach((part, i) => {
-      const items = assessment.items.filter(({ skills }) => skills.some((skill) => covers(part, skill)))
-      const points = items.reduce((sum, item) => sum + (item.points ?? 1), 0)
-      if (points < PARTS.minPoints)
-        report(
-          file,
-          ['parts', i],
-          `Only ${points} points are about this. Ask for at least ${PARTS.minPoints}`,
-        )
-    })
+    const { parts = [], passScore } = assessment
+    if (assessment.delivery.mode === 'fixed')
+      parts.forEach((part, i) => {
+        const points = assessment.items
+          .filter(({ skills }) => partOf(parts, skills) === part)
+          .map((item) => item.points ?? 1)
+        const all = points.reduce((sum, value) => sum + value, 0)
+        if (all < PARTS.minPoints)
+          report(
+            file,
+            ['parts', i],
+            `Only ${all} points are about this alone. Ask for at least ${PARTS.minPoints}`,
+          )
+        else if (all - Math.max(...points) < part.floor * all - 1e-9)
+          report(file, ['parts', i], 'One miss alone would decide about this. Add items or lower the floor')
+        if (part.floor > passScore) report(file, ['parts', i, 'floor'], 'The floor is above the pass score')
+      })
     if (assessment.delivery.mode === 'adaptive' && assessment.delivery.maxItems > assessment.items.length)
       report(file, ['delivery', 'maxItems'], `There are only ${assessment.items.length} items`)
     checkReferences(assessment, file, root, course.sources, files, report)

@@ -42,9 +42,9 @@ describe('an assessment across disciplines', () => {
     ],
   }
   const finish = (options: Partial<SessionOptions>) => {
-    const { session } = start(options)
+    const { session, events } = start(options)
     session.respond({ type: 'choice', picked: 'b' })
-    return session.handIn()
+    return { ...session.handIn(), completed: events.at(-1) }
   }
 
   it('is not passed on one strength, and says what to review', () => {
@@ -55,6 +55,9 @@ describe('an assessment across disciplines', () => {
       { reached: true, review: [] },
       { reached: false, review: ['math.civil.dam'] },
     ])
+    // So the portfolio does not list it as passed.
+    expect(result.completed).toMatchObject({ verb: 'completed', score: 0.75, floorMissed: true })
+    expect(eventSchema.safeParse({ ...result.completed, time: 1 }).error).toBeUndefined()
   })
 
   it('is passed with enough points in all when there are no parts', () => {
@@ -62,6 +65,7 @@ describe('an assessment across disciplines', () => {
     const result = finish({ assessment: whole })
     expect(result.passed).toBe(true)
     expect(result.parts).toBeUndefined()
+    expect(result.completed).not.toHaveProperty('floorMissed')
   })
 })
 

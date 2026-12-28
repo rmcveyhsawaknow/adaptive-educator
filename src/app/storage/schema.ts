@@ -270,6 +270,7 @@ export const eventSchema = z.discriminatedUnion('verb', [
     ...placeFields,
     seconds,
     score: z.optional(share),
+    floorMissed: z.optional(z.literal(true)),
     modality: z.optional(modality),
   }),
   z.strictObject({ time, verb: z.literal('left'), ...placeFields, seconds }),

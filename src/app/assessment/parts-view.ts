@@ -1,10 +1,11 @@
 // The result of an assessment across several disciplines: one line for each, with what to review.
 import { partsSummary, toStrengthen, type PartResult } from '../../engine/parts.ts'
 import { el } from '../../ui'
+import { percent } from '../screens/dashboard/work.ts'
 import type { AssessmentResult } from './session.ts'
 import type { ResultScreen } from './view.ts'
 
-const percent = (share: number) => `${Math.round(share * 100)}%`
+const LITTLE_MORE = 'All parts together need a few more points.'
 
 /** @param nameOf The name of a skill, or undefined when it could not be read. */
 export function partsResult(
@@ -14,14 +15,15 @@ export function partsResult(
 ): ResultScreen {
   const summary = partsSummary(parts)
   const weak = toStrengthen(parts)
+  // Every part can be reached with the whole still short of its goal.
+  const short = !passed && parts.every(({ reached }) => reached)
   const rows = [...weak, ...parts.filter((part) => !weak.includes(part))]
   return {
     title: passed ? 'You can do this' : 'Not there yet',
-    words: summary,
+    words: short ? `${summary} ${LITTLE_MORE}` : summary,
     body: [
       el('p', {}, summary),
-      // Every part can be reached with the whole still short of its goal.
-      !passed && !weak.length && el('p', {}, 'All parts together need a few more points.'),
+      short && el('p', {}, LITTLE_MORE),
       el('ul', { class: 'assessment-parts' }, ...rows.map((row) => rowOf(row, nameOf))),
     ],
   }
@@ -32,8 +34,6 @@ function rowOf(
   nameOf: (skill: string) => string | undefined,
 ): HTMLElement {
   const names = review.flatMap((skill) => nameOf(skill) ?? [])
-  // Rounded down, so nobody reads "60%" beside a goal of 60% that was missed.
-  const share = score === undefined ? undefined : `${Math.floor(score * 100 + 1e-7)}%`
   return el(
     'li',
     {},
@@ -41,9 +41,9 @@ function rowOf(
     el(
       'p',
       {},
-      share === undefined
+      score === undefined
         ? 'We could not ask about this, so it has no result.'
-        : `${reached ? 'Goal reached' : 'To strengthen'}: ${share}. The goal is ${percent(part.floor)}.`,
+        : `${reached ? 'Goal reached' : 'To strengthen'}: ${percent(score, reached)}. The goal is ${percent(part.floor)}.`,
     ),
     names.length > 0 && el('p', {}, 'Review:'),
     names.length > 0 && el('ul', {}, ...names.map((name) => el('li', {}, name))),

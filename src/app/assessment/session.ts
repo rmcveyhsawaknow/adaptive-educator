@@ -396,6 +396,8 @@ export class AssessmentSession {
       ...this.#place,
       seconds: round(this.#sitting),
       ...(!this.#adaptive && { score: Math.min(1, score) }),
+      // The score alone would say that it was passed.
+      ...(parts?.some(({ reached }) => !reached) && { floorMissed: true as const }),
     })
     return this.#result
   }

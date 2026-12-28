@@ -459,12 +459,12 @@ own work = Σ trust × (estimate - own average) / (Σ trust + 1 / 0.8²), over t
 | Outputs | Passed or not, a result for each discipline, and what to review in it |
 
 - **Evidence.** Each answer counts as evidence for all its skills, as in every assessment (section 2). So a capstone moves the estimates in all disciplines, and through them strengths, fields and the plan.
-- **Result of a discipline.** The share of points of every task with a skill in it. A task that needs two disciplines counts in both.
-- **Passing.** The whole test must reach its pass score and every discipline its floor. A strong discipline never makes up for a weak one. With at least 4 points each, one slip does not decide.
+- **Result of a discipline.** The share of points of the tasks that need this discipline and no other. A task that needs two counts for the whole test and as evidence for its skills, but for neither discipline, because a miss does not say which of the two was missing.
+- **Passing.** The whole test must reach its pass score and every discipline its floor. A strong discipline never makes up for a weak one. A try that misses a floor is never listed as passed, whatever its score. The content check asks for at least 4 points in each discipline, and that one miss still leaves the floor within reach.
 - **What to strengthen.** The disciplines below their floor, the weakest first, each with up to three skills that went least well.
 - **Limits.** A discipline has few tasks, so its result is a rough one. The text says what to strengthen and never that a learner is unable. A learner can take the test again.
 
-A floor of 0.6 with a pass score of 0.7 is a good start (*assumed*). In the simulation, with 8 tasks for each of five disciplines, a learner who is strong in one of them is told to strengthen each of the other four at least 9 times in 10, and a learner who is strong in all passes at least 9 times in 10.
+A floor of 0.6 with a pass score of 0.7 is a good start (*assumed*). In the simulation there are five disciplines with 8 tasks each, and 5 tasks that need two. A learner who is strong in one (2 logits above the tasks) and weak in the others (0.5 below) is told to strengthen each of the four at least 9 times in 10 when tasks have five steps, and at least 8 times in 10 when a task is only right or wrong. A learner who is strong in all passes at least 9 times in 10.
 
 ## Sources
 

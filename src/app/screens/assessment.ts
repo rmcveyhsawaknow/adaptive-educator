@@ -44,17 +44,19 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
     return () => void scene?.show(room)
   }
   /** For an assessment across disciplines, with the names of the skills to review. */
+  const subjects = new Set(
+    assessment.parts?.flatMap(({ domains }) => domains.map((id) => id.split('.')[0]!)),
+  )
+  // Read now, so the result does not wait for them. Without the names it still helps.
+  const skillFiles = Promise.allSettled([...subjects].map(content.skills))
   const renderResult = async (result: AssessmentResult) => {
-    const parts = result.parts ?? []
-    const subjects = new Set(parts.flatMap(({ review }) => review.map((skill) => skill.split('.')[0]!)))
-    // Without the names, the result by discipline still helps.
-    const files = await Promise.allSettled([...subjects].map(content.skills))
+    const files = await skillFiles
     const names = new Map(
       files.flatMap((file) =>
         file.status === 'fulfilled' ? file.value.skills.map(({ id, name }) => [id, name] as const) : [],
       ),
     )
-    return partsResult(result, parts, (skill) => names.get(skill))
+    return partsResult(result, result.parts ?? [], (skill) => names.get(skill))
   }
   const view = createAssessmentView({
     session,

@@ -1,6 +1,6 @@
 # A test across disciplines, in code
 
-`src/engine/parts.ts` follows section 15 of the [model](model.md#15-a-test-across-disciplines-671). The engineering capstone uses it. Any assessment with `parts` does, so nothing in the code is about engineering.
+`src/engine/parts.ts` follows section 15 of the [model](model.md#15-a-test-across-disciplines-671). The engineering capstone (#672) will use it. Any assessment with `parts` does, so nothing in the code is about engineering.
 
 | Call | Answer |
 | --- | --- |
@@ -23,8 +23,8 @@
 }
 ```
 
-- Name in `skills` every discipline a task really needs. That decides where it counts.
-- Give each part about 8 points spread over several tasks. The content check asks for at least 4.
-- A task that belongs to all parts says little about any one of them. Add some that need only one discipline.
+- Name in `skills` every discipline a task really needs. A task that needs one counts for that part. A task that needs two counts for the whole test only.
+- Give each part about 8 points of its own, spread over several tasks. The content check asks for at least 4, and that one miss does not decide.
+- Tasks in several steps tell more than ones that are only right or wrong.
 - A skill that is in no part, such as one about the whole system, counts only for the whole.
-- Do not name a floor above the pass score.
+- A floor cannot be above the pass score.
