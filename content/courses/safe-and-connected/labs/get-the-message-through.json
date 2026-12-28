@@ -1,14 +1,14 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "get-the-message-through",
-  "minutes": 20,
+  "minutes": 23,
   "title": "Get the message through",
-  "summary": "Put packets in order, send a message through a network with broken cables, lock it, and sort out tricks and nosy questions.",
-  "sources": ["cf-packet", "ftc-phishing"],
+  "summary": "Put packets in order, send a message through a network with broken cables, lock it, and sort out tricks and nosy questions. Then look into a router.",
+  "sources": ["cf-packet", "ftc-phishing", "cf-router", "st-inside", "cisa-home", "ftc-home-wifi"],
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["computing.systems.networks", "computing.systems.stay-secure", "computing.data.personal-data"],
   "difficulty": 1,
-  "goal": "Do parts 1 to 4 in order.\n\n1. Four packets have arrived. Lay them on the rack in the right order, from the first one on the left to the last one on the right. Then press Check.\n2. The network board shows the times between the devices in milliseconds. (A *millisecond* is a thousandth of a second.) The board shows one message as one piece. A real one travels as many packets. The message goes from the phone to the library server, and it takes the quickest route. Leave the sender and the receiver as they are.\n - How many milliseconds does the whole route take? Set the number line and press Check.\n - Cut the cable from the home router to the north router. How long does the new route take? Set the number line again.\n - Cut the cable from the south router to the east router, too. How long does it take now?\n - Lock the message, so that the routers can’t read it. Then let it pass 5 cables, to the end.\n3. Sort five messages. Put each one on the chart “Trick” or “Seems fine”.\n4. A chess app finds you a partner who plays about as well as you do. It asks for four things. Put each card on the chart “The app needs it” or “Keep it”.",
+  "goal": "Do parts 1 to 5 in order. The Wi-Fi router is on its own stand, and all else is on the work table.\n\n1. Four packets have arrived. Lay them on the rack in the right order, from the first one on the left to the last one on the right. Then press Check.\n2. The network board shows the times between the devices in milliseconds. (A *millisecond* is a thousandth of a second.) The board shows one message as one piece. A real one travels as many packets. The message goes from the phone to the library server, and it takes the quickest route. Leave the sender and the receiver as they are.\n - How many milliseconds does the whole route take? Set the number line and press Check.\n - Cut the cable from the home router to the north router. How long does the new route take? Set the number line again.\n - Cut the cable from the south router to the east router, too. How long does it take now?\n - Lock the message, so that the routers can’t read it. Then let it pass 5 cables, to the end.\n3. Sort five messages. Put each one on the chart “Trick” or “Seems fine”.\n4. A chess app finds you a partner who plays about as well as you do. It asks for four things. Put each card on the chart “The app needs it” or “Keep it”.\n5. Cut the Wi-Fi router open. Look closely at the part that reads the address of each packet. Then set the step in which a neighbor’s device could receive the packets, too. This is why Wi-Fi needs a lock.",
   "materials": [
     {
       "id": "rack",
@@ -121,6 +121,12 @@
       "id": "d-level",
       "name": "How well you play",
       "equipment": "card"
+    },
+    {
+      "id": "router-model",
+      "name": "Wi-Fi router",
+      "equipment": "study-model",
+      "model": "wifi-router"
     }
   ],
   "stages": [
@@ -390,6 +396,50 @@
           "find": true
         }
       ]
+    },
+    {
+      "id": "router-stage",
+      "title": "Inside the router",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "router-open",
+          "instruction": "Cut the Wi-Fi router open.",
+          "action": "set",
+          "target": "router-model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "router-reads",
+          "instruction": "Look closely at the part that reads the address of each packet.",
+          "action": "inspect",
+          "target": "router-model-processor",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the chip under the metal fins, and not at the fins.",
+          "find": true
+        },
+        {
+          "id": "router-air",
+          "instruction": "Set the step in which a neighbor’s device could receive the packets, too.",
+          "action": "set",
+          "target": "router-model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "Go through the steps. In which one do the packets leave without a cable?",
+          "feedback": "Can someone outside the home receive them in this step? What do they travel through?"
+        }
+      ]
     }
   ],
   "hazards": [],
@@ -400,7 +450,7 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 20,
+    "targetMinutes": 23,
     "passScore": 0.7
   }
 }
