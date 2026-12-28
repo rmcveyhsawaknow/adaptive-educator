@@ -113,6 +113,66 @@ Any setting can start somewhere else with `start-` and its name, such as `start-
 
 A `bar-chart` has `bars` in its `values`, from 1 to 8 and 4 unless set, `most` for the highest number and `step`. The learner sets `bar-1`, `bar-2` and so on. It gives `total` and `mean`. The bars have numbers, so say in the instruction what each one is.
 
+### Programs
+
+A `program-board` has a grid with a robot and a row of places for blocks. The learner puts blocks on it and switches the robot on.
+
+| `values` of the board | |
+| --- | --- |
+| `columns`, `rows` | From 2 to 8, and 5 unless set. Squares have names such as C2: the third column, and the second row from the bottom |
+| `start-column`, `start-row`, `start-way` | Where the robot starts, A1 unless set. `start-way`: 0 is up, 1 right, 2 down and 3 left |
+| `goal-column`, `goal-row` | The goal. There is none unless set |
+| `wall-1-column`, `wall-1-row`, up to 20 | Squares the robot can't go to |
+| `gem-1-column`, `gem-1-row`, up to 20 | Gems to pick up |
+
+| Blocks | What the robot does |
+| --- | --- |
+| `block-forward`, `block-left`, `block-right` | Goes one square ahead, or turns on its square |
+| `block-pick-up` | Picks up the gem on its square |
+| `block-repeat` | Does the blocks up to the end as often as the learner sets with `amount`, 2 to 9 |
+| `block-repeat-until-goal` | Does them again and again. It looks for the goal before each round, and not inside one |
+| `block-if-wall`, `block-if-gem` | Does them only when it can't go ahead, or when there is a gem on its square |
+| `block-else` | Between an if block and its end: what to do when the answer is no |
+| `block-end` | Closes the last repeat or if block. Give one for each |
+| `block-set-number`, `block-add-number` | Its memory for one number. The learner sets `amount` |
+| `block-repeat-number` | Does the blocks up to the end as often as that number says |
+
+A check on the board can read these after a `switch-on` step:
+
+| Property | |
+| --- | --- |
+| `at-goal` | True when the program ended on the goal |
+| `program` | The blocks in order, without `block-`, such as `"repeat-4-forward-end"`, or `"none"`. Also before it starts |
+| `goal-blocks` | How many blocks a program that reached the goal has, else `none`. Use a range to ask for a short program |
+| `square`, `path` | Where the robot is, such as `"c2"`, and all squares in order, such as `"a1-a2-b2"` |
+| `gems`, `number` | Gems picked up, and the number in its memory |
+| `crashed` | True when it bumped into a wall or the edge |
+| `blocks` | How many blocks are on the board, also before it starts |
+
+- Give a `quantity` of each block, and a few more than are needed. The board has 16 places, and about 15 blocks fit beside it.
+- A new block goes to the end. The learner moves it with its setting `position`. Any change sends the robot back to the start.
+- To find a mistake in a program, let the learner build the one with the mistake first, in a stage of `place` steps with `"ordered": true`. Check `program` in each: `"forward"`, then `"forward-right"`, and so on. A `done` check is not enough, because it is true already when an earlier step has used the same block.
+- A program with an open part does not start, and the learner hears which block it is. That is not a try, so the step stays open. One that does not end is stopped after 5000 steps.
+- A wall on the square of the start, the goal or a gem is left out.
+- With `block-if-wall`, both the edge and a wall count.
+
+### Networks
+
+A `network-board` has a phone, a laptop, four routers and two servers. A message takes the quickest way.
+
+| The learner sets | |
+| --- | --- |
+| `from`, `to` | `phone` or `laptop`, and `library` or `shop` |
+| `lock` | The message is `open` or `locked` |
+| `hop` | How many cables the message has passed, 0 to 5. It goes back to 0 when the message has to take another way |
+| `home-north`, `home-south`, `north-south`, `north-east`, `south-east` | Each cable is `whole` or `cut` |
+
+A check can read `at`, the device the message is on: `phone`, `laptop`, `home`, `north`, `south`, `east`, `library` or `shop`. `path` is the whole way, such as `"phone-home-north-east-library"`. `cables` and `time` are how many cables that has and how many milliseconds it takes. `arrives` is true when the message has come to the receiver, and `can-read` is how many routers it has passed that could read what it says.
+
+- `values` such as `"time-home-north": 40` change the time of one of those five cables.
+- The total time is not told, so it can be asked for.
+- What the model leaves out: a real message is cut into packets, which can take different ways, and routers know only part of the network. A lock hides what a message says, and not who it is for.
+
 `placed` works everywhere. It is how many pieces of the `target` are on the material in `to`.
 
 ## How steps are checked

@@ -51,3 +51,7 @@ export function labelsOf(values?: Values): number[] {
 
 /** With more steps, the marks would run together. */
 export const MOST_MARKS = 200
+
+/** "A1, B2 and C3" */
+export const tidyList = (items: readonly string[]): string =>
+  items.length < 2 ? items.join() : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`

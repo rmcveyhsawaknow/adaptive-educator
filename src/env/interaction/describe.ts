@@ -6,7 +6,9 @@ function join(parts: string[]): string {
 
 /** What a thing is set to and what is on it, such as "on", "voltage 3 V" and "holding the screwdriver". */
 export function stateOf(world: World, { id, controls = [] }: Thing): string[] {
-  const settings = controls.map((control) => {
+  const isOn = world.placeOf(id).at === 'on'
+  const inUse = controls.filter((control) => control.type !== 'number' || !control.placed || isOn)
+  const settings = inUse.map((control) => {
     const value = world.value(id, control.property)
     if (control.type === 'number') return `${control.name} ${shown(control, value as number)}`
     if (control.type === 'choice') {
@@ -20,6 +22,9 @@ export function stateOf(world: World, { id, controls = [] }: Thing): string[] {
     const place = world.placeOf(thing.id)
     return place.at === 'on' && place.id === id && !world.isHidden(thing.id)
   })
+  // Things in a row are read in their order.
+  const position = (thing: Thing) => Number(world.value(thing.id, 'position') ?? 0)
+  carried.sort((a, b) => position(a) - position(b))
   if (carried.length) settings.push(`holding the ${join(carried.map(({ name }) => name))}`)
   return settings
 }

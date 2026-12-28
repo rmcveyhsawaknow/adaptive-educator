@@ -592,3 +592,42 @@ test('a graph with many settings shows one of them at a time below it', async ({
   expect(await read()).toEqual([1, 2, 0])
   await expect(buttons.first()).toHaveText('Raise to 3')
 })
+
+test('a robot follows a program of blocks, and a network shows the way of a message', async ({ page }) => {
+  await openFixture(page, 'room.html?room=classroom&materials=boards')
+  await page.waitForFunction(() => window.room)
+  /** Whether the canvas looks the same is all that matters. It has to be read right after drawing. */
+  const picture = (milliseconds = 16) =>
+    page.evaluate((time) => {
+      window.room.stage.step(time)
+      return document.querySelector<HTMLCanvasElement>('#stage')!.toDataURL()
+    }, milliseconds)
+  await page.evaluate(() => {
+    const { world } = window.room
+    for (const id of ['repeat', 'forward', 'end', 'right', 'forward-2']) {
+      world.perform(`pick-up:my-block-${id}`)
+      world.perform('receive:my-program-board')
+    }
+    world.setFocus('my-program-board')
+    window.room.stage.step(16)
+  })
+  await page.getByRole('button', { name: 'Switch on the robot' }).first().click()
+  await expect(page.getByText('That is the goal').first()).toBeAttached()
+  // It is on its way: a second later it is somewhere else.
+  const first = await picture()
+  for (let i = 0; i < 12; i++) await picture(100)
+  expect((await picture()) === first).toBe(false)
+  expect(
+    await page.evaluate(() => {
+      window.room.stage.step(16)
+      return window.room.stage.stats.drawCalls
+    }),
+  ).toBeLessThan(100)
+
+  await openFixture(page, 'room.html?room=study-nook&materials=network')
+  await page.waitForFunction(() => window.room)
+  await page.evaluate(() => void window.room.world.set('my-network-board', 'hop', 2))
+  const whole = await picture()
+  await page.evaluate(() => void window.room.world.perform('choose.north-east.cut:my-network-board'))
+  expect((await picture()) === whole).toBe(false)
+})

@@ -23,6 +23,8 @@ export interface NumberControl {
   unit?: string
   /** How the value reads, when it is more than the number and its unit. */
   show?: (value: number) => string
+  /** It is on offer only while the thing lies on another one, such as its place in a row there. */
+  placed?: boolean
 }
 
 /** The value with its unit, as every view shows it. */
@@ -393,6 +395,7 @@ export class World {
       }
       return
     }
+    if (control.placed && this.placeOf(thing.id).at !== 'on') return
     for (const [key, word, change] of [
       ['raise', 'Raise', control.step],
       ['lower', 'Lower', -control.step],

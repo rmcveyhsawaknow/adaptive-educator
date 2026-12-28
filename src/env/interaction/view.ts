@@ -79,6 +79,8 @@ const HELD_SIZE = 0.28
 /** Narrow screens widen the vertical field of view until the picture is this wide, in degrees. */
 const MIN_HORIZONTAL_FOV = 48
 const MAX_VERTICAL_FOV = 78
+/** A thing lower than this counts as flat. */
+const FLAT_METERS = 0.01
 const OUTLINE_METERS = 0.012
 /** Where else to look when a finger just misses, in pixels. */
 const NEAR_MISSES = [12, 24]
@@ -445,6 +447,9 @@ export class InteractionView {
         outline.scale[axis] = 1 + (2 * rim) / extent
         outline.position[axis] = center[axis] * (1 - outline.scale[axis])
       }
+      // The rim of a flat thing would sink into the table that it lies on.
+      const height = size.y * Math.abs(world.y)
+      if (height > 0 && height < FLAT_METERS) outline.position.y += (rim + height / 4) / Math.abs(world.y)
       outline.raycast = () => {}
       outline.userData.outline = true
       mesh.add(outline)
