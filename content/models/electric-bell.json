@@ -32,7 +32,7 @@
     {
       "id": "battery",
       "name": "Battery",
-      "about": "It pushes the charge around the loop. One wire leaves at the minus end. The other comes back to the plus end.",
+      "about": "A black and orange cylinder. It pushes the charge around the loop. One wire leaves at the minus end. The other comes back to the plus end.",
       "layer": "outside",
       "group": "loop",
       "sources": ["doe-electrical"]
@@ -40,9 +40,10 @@
     {
       "id": "button",
       "name": "Button",
-      "about": "A switch at the lower right. It closes the loop only while someone holds it down.",
+      "about": "A red button in a white ring. It is a switch, and it closes the loop only while someone holds it down.",
       "layer": "outside",
-      "group": "loop"
+      "group": "loop",
+      "sources": ["schneider-bells"]
     },
     {
       "id": "wire",
@@ -65,12 +66,12 @@
       "about": "A brass screw on a post. Its tip touches the spring when the bell is at rest. When they part, the loop has a gap.",
       "layer": "inside",
       "group": "loop",
-      "sources": ["wiki-bell"]
+      "sources": ["schneider-bells"]
     },
     {
       "id": "coil",
       "name": "Coils",
-      "about": "Two coils of copper wire, one above the other. The same current goes through both.",
+      "about": "Two coils of copper wire, one above the other. A short wire joins them, so the same current goes through both.",
       "layer": "inside",
       "group": "magnet",
       "cut": true,
@@ -82,7 +83,7 @@
       "about": "Two iron rods in the coils, joined by an iron bar. They make the magnet much stronger.",
       "layer": "inside",
       "group": "magnet",
-      "sources": ["wiki-bell", "doe-electrical"]
+      "sources": ["schneider-bells", "doe-electrical"]
     },
     {
       "id": "pull",
@@ -97,7 +98,7 @@
       "about": "It stands close to the ends of the iron core. It carries the hammer.",
       "layer": "inside",
       "group": "moves",
-      "sources": ["wiki-bell"]
+      "sources": ["schneider-bells", "wiki-bell"]
     },
     {
       "id": "spring",
@@ -105,7 +106,7 @@
       "about": "A thin piece of steel. It holds the iron strip and pushes it back. Its free end leans on the tip of the contact screw.",
       "layer": "inside",
       "group": "moves",
-      "sources": ["wiki-bell"]
+      "sources": ["schneider-bells"]
     },
     {
       "id": "hammer",
@@ -140,7 +141,7 @@
     {
       "id": "board",
       "name": "Board",
-      "about": "It holds all the parts in their places.",
+      "about": "An upright wooden board on a foot. It holds all the parts in their places.",
       "layer": "outside",
       "group": "around"
     }
@@ -167,7 +168,7 @@
         "sound"
       ],
       "at": 0.14,
-      "sources": ["wiki-bell", "doe-electrical"]
+      "sources": ["schneider-bells", "wiki-bell", "doe-electrical"]
     },
     {
       "id": "pull",
@@ -189,13 +190,13 @@
         "gong",
         "sound"
       ],
-      "at": 0.215,
-      "sources": ["wiki-bell"]
+      "at": 0.217,
+      "sources": ["schneider-bells", "wiki-bell"]
     },
     {
       "id": "hit",
       "name": "The hammer hits",
-      "body": "The hammer hits the gong. The spring has left the screw, and now there is a gap. No current flows, so the magnet has let go.",
+      "body": "The strip was already moving fast. So it swings on, and the hammer hits the gong. The spring has left the screw, and now there is a gap. No current flows, and the magnet has let go.",
       "parts": [
         "board",
         "battery",
@@ -213,7 +214,7 @@
         "sound"
       ],
       "at": 0.309,
-      "sources": ["wiki-bell"]
+      "sources": ["schneider-bells", "wiki-bell"]
     },
     {
       "id": "back",
@@ -235,8 +236,8 @@
         "gong",
         "sound"
       ],
-      "at": 0.4,
-      "sources": ["wiki-bell"]
+      "at": 0.375,
+      "sources": ["schneider-bells", "wiki-bell"]
     },
     {
       "id": "again",
@@ -259,7 +260,7 @@
         "sound"
       ],
       "at": 0.485,
-      "sources": ["wiki-bell"]
+      "sources": ["schneider-bells", "wiki-bell"]
     },
     {
       "id": "release",
@@ -282,7 +283,7 @@
         "sound"
       ],
       "at": 0.94,
-      "sources": ["wiki-bell"]
+      "sources": ["schneider-bells", "wiki-bell"]
     }
   ],
   "speed": {
@@ -301,6 +302,7 @@
   ],
   "simplifies": [
     "A real bell hits its gong many times in a second. Here it is slowed down, and one press gives only two hits.",
+    "The beads move the way electrons do, from minus to plus. Many books draw the current the other way.",
     "Real charges are far too small to see, and there are far more of them. They also drift much more slowly than the beads do.",
     "The beads are not drawn inside the coils, the battery and the button, but the charges go through there as well.",
     "The arrows and the sound marks are not part of a bell. This model makes no sound.",
@@ -308,9 +310,23 @@
     "The coils of a real bell have many more turns, and their wire is thinner.",
     "The gaps are drawn wider than in most real bells, so that you can see them.",
     "Many bells have their button far away, at the door. Here it is on the same board, so that you can see the whole loop.",
-    "The colors of the wires, the button and the battery are our own choice. Where the coils and the cover are cut, they are red."
+    "The colors of the wires, the button and the battery are our own choice. Where the coils and the cover are cut, they are red.",
+    "In many real bells the brass screw can be turned to set the gap. Here it is fixed."
   ],
   "sources": [
+    {
+      "id": "schneider-bells",
+      "title": "How to Install Electric Bells, Annunciators, and Alarms",
+      "publisher": "Norman H. Schneider, at Project Gutenberg",
+      "url": "https://gutenberg.org/files/57391/57391-h/57391-h.htm",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "is a brass screw with a platinum tip touching a platinum disc on a spring attached to the armature.",
+        "which then breaks contact at S.",
+        "The spring mounting of A causes it to jump back to its first position"
+      ]
+    },
     {
       "id": "wiki-bell",
       "title": "Electric bell",

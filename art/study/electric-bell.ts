@@ -112,7 +112,7 @@ export function build(tier: Tier): StudySource {
         return [p[0] + (to[0] - p[0]) * t, p[1] + (to[1] - p[1]) * t, p[2] + (to[2] - p[2]) * t]
       })
     })
-    wire(tube(smoothPath(round), 0.0012, by(14, 70, 120)), 'plastic', COLORS.wire)
+    wire(tube(smoothPath(round), 0.0012, by(12, 70, 120)), 'plastic', COLORS.wire)
   }
 
   // --- Magnet: two coils on iron cores, joined at the back ---

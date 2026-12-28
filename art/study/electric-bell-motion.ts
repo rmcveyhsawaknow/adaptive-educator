@@ -21,14 +21,20 @@ const smooth = (value: number, from: number, to: number) => {
   return t * t * (3 - 2 * t)
 }
 
+/** The share of the way, and of the time, after which the spring lets go of the screw. */
+const FAR = OPENS / HIT
+const LETS_GO = (2 * FAR) / (1 + FAR)
+
 /** 0 when the button is up and 1 when it is all the way down. */
 export const buttonAt = (phase: number) => smooth(phase, 0.05, 0.1) - smooth(phase, 0.86, 0.9)
-/** How far the strip has turned toward the magnet. It starts slowly, and it is fastest when the hammer hits. */
+/** How far the strip has turned toward the magnet. */
 export const leanAt = (phase: number) => {
   const stroke = (from: number, hits: number, back: number) => {
     if (phase <= from || phase >= back) return 0
-    if (phase <= hits) return ((phase - from) / (hits - from)) ** 2
-    return 1 - smooth(phase, hits + 0.01, back)
+    if (phase > hits) return 1 - smooth(phase, hits + 0.01, back)
+    const t = (phase - from) / (hits - from)
+    // The strip gets faster while the magnet pulls. Then it swings on at the same speed.
+    return t < LETS_GO ? FAR * (t / LETS_GO) ** 2 : FAR * (1 + (2 * (t - LETS_GO)) / LETS_GO)
   }
   return HIT * (stroke(0.15, 0.3, 0.48) + stroke(0.52, 0.65, 0.83))
 }
@@ -57,14 +63,14 @@ export const tipAt = (lean: number) => {
 /** How strong the magnet is, from 0 to 1. */
 export const pullAt = (phase: number) => {
   let sum = 0
-  for (let i = -4; i <= 4; i++) sum += flowsAt(phase + i * 0.003) ? 1 : 0
+  for (let i = -4; i <= 4; i++) sum += flowsAt(phase + i * 0.001) ? 1 : 0
   return sum / 9
 }
 /** The marks at the gong grow with a hit and fade. */
 export const soundAt = (phase: number) =>
   max(
     ...[0.3, 0.65].map(
-      (hit) => smooth(phase, hit - 0.004, hit + 0.006) * (1 - smooth(phase, hit + 0.06, hit + 0.12)),
+      (hit) => smooth(phase, hit - 0.004, hit + 0.006) * (1 - smooth(phase, hit + 0.03, hit + 0.055)),
     ),
   )
 
@@ -88,15 +94,30 @@ export const LOOP: readonly { kind: Stretch; points: readonly Spot[] }[] = [
     kind: 'coil',
     points: [
       [-0.0425, 0.0985, -0.0105],
-      [-0.006, 0.13, -0.0115],
+      [-0.008, 0.1105, 0],
     ],
   },
   {
     kind: 'wire',
     points: [
-      [-0.006, 0.13, -0.0115],
-      [0.004, 0.124, BACK],
-      [0.0062, 0.074, BACK],
+      [-0.008, 0.1105, 0],
+      [-0.008, 0.1195, 0],
+    ],
+  },
+  {
+    kind: 'coil',
+    points: [
+      [-0.008, 0.1195, 0],
+      [-0.0425, 0.13, -0.0105],
+    ],
+  },
+  {
+    kind: 'wire',
+    points: [
+      [-0.0425, 0.13, -0.0105],
+      [-0.034, 0.115, BACK],
+      [0.0062, 0.115, BACK],
+      [0.0062, 0.0705, BACK],
       [0.0165, 0.0705, BACK],
       [0.0165, 0.0705, -0.007],
     ],

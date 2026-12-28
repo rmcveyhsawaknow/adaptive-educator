@@ -36,7 +36,7 @@ describe('the electric bell', () => {
       expect(pullAt(at(id)), id).toBe(1)
     }
     expect(leanAt(at('press'))).toBe(0)
-    expect(leanAt(at('pull'))).toBeGreaterThan(0.01)
+    expect(leanAt(at('pull'))).toBeGreaterThan(0.025)
     expect(leanAt(at('again'))).toBe(0)
   })
 
@@ -53,7 +53,9 @@ describe('the electric bell', () => {
     const back = at('back')
     expect(falls(back)).toBe(true)
     expect([touchesAt(back), pullAt(back)]).toEqual([false, 0])
-    expect(tipAt(leanAt(back))[0]).toBeLessThan(LEAF.tip[0] - 0.0005)
+    expect(tipAt(leanAt(back))[0]).toBeLessThan(LEAF.tip[0] - 0.0018)
+    expect(roomAt(leanAt(back))).toBeGreaterThan(0.003)
+    expect(soundAt(back)).toBe(0)
   })
 
   it('rests with the gap in the button', () => {

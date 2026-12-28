@@ -7,11 +7,11 @@
   },
   "title": "Inside an electric bell",
   "summary": "Open an electric bell, find what its magnet pulls, and find out where the loop breaks.",
-  "sources": ["wiki-bell"],
+  "sources": ["schneider-bells", "wiki-bell"],
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.forces.electromagnets"],
   "difficulty": 0.8,
-  "goal": "You have an electric bell. Yellow beads show the charge, and green arrows show the pull of the magnet. Work from 1 to 4.\n\n1. Cut the bell open. Find the part that the magnet pulls. It is made of iron, and it carries the hammer.\n2. Go through the steps. Stop when the hammer hits the gong.\n3. No current flows at that moment. Find the brass part that the spring has just left.\n4. Now find the step in which the gap is somewhere else: nobody holds the button down.",
+  "goal": "You have an electric bell. Yellow beads show the charge, and green arrows show the pull of the magnet. Work from 1 to 4.\n\n1. Cut the bell open. Find the part that the magnet pulls. It is made of iron, and it carries the hammer.\n2. Go to the step in which someone holds the button down, but the beads stand still and the hammer is no longer at the gong.\n3. The loop has a gap now. Find the part that closes it when the free end of the spring touches it.\n4. The loop can also have a gap in another place. Go to the step in which only that gap is open.",
   "materials": [
     {
       "id": "bell",
@@ -47,7 +47,7 @@
           "check": {
             "type": "done"
           },
-          "hint": "It is flat and stands in front of the two iron rods.",
+          "hint": "It is flat, and it stands close to the ends of the two iron rods.",
           "feedback": "That is another part. Which one is made of iron and carries the hammer?",
           "find": true
         }
@@ -59,33 +59,33 @@
       "ordered": true,
       "steps": [
         {
-          "id": "go-hit",
-          "instruction": "Go through the steps. Stop when the hammer hits the gong.",
+          "id": "go-gap",
+          "instruction": "Someone holds the button down, but the beads stand still. The hammer is no longer at the gong. Go to that step.",
           "action": "set",
           "target": "bell",
           "check": {
             "type": "equals",
             "property": "step",
-            "value": 3
+            "value": 4
           },
-          "hint": "Orange lines appear beside the gong.",
-          "feedback": "Not this step. Does the ball touch the gong?"
+          "hint": "The hammer has done its work, and it is on its way back.",
+          "feedback": "Not this step. Look at the button, the beads and the ball of the hammer."
         },
         {
           "id": "find-screw",
-          "instruction": "The beads stand still. The loop has a gap. Which brass part has the spring just left? Look closely at it.",
+          "instruction": "The loop has a gap now. Which part closes it when the free end of the spring touches it? Look closely at it.",
           "action": "inspect",
           "target": "bell-screw",
           "check": {
             "type": "done"
           },
-          "hint": "Follow the spring to its free end. What did it touch before?",
+          "hint": "Follow the spring to its free end. What stands across the gap?",
           "feedback": "That is another part. The gap is at the free end of the spring.",
           "find": true
         },
         {
           "id": "go-rest",
-          "instruction": "Now find the step in which the spring touches again, but still no charge moves.",
+          "instruction": "This loop can also have a gap in another place. Go to the step in which only that gap is open.",
           "action": "set",
           "target": "bell",
           "check": {
@@ -93,7 +93,7 @@
             "property": "step",
             "value": 6
           },
-          "hint": "The bell has a second place where the loop can have a gap. Someone has to hold it closed.",
+          "hint": "Someone has to hold the other gap closed.",
           "feedback": "Not this step. Is anybody pressing the button?"
         }
       ]
