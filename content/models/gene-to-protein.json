@@ -35,7 +35,7 @@
       "about": "The thin outer skin of the cell. The protein is built inside it, in the space around the nucleus.",
       "layer": "shell",
       "group": "walls",
-      "sources": ["nhgri-plasma"]
+      "sources": ["nhgri-plasma", "ml-making"]
     },
     {
       "id": "nuclear-envelope",
@@ -67,12 +67,12 @@
       "about": "The copy of the gene. It is a single strand, and it has the base U (red) in the place of T.",
       "layer": "inside",
       "group": "recipe",
-      "sources": ["nhgri-rna", "nigms-polymerase"]
+      "sources": ["nhgri-rna", "nigms-polymerase", "nhgri-uracil"]
     },
     {
       "id": "polymerase",
       "name": "RNA polymerase",
-      "about": "An enzyme, which is a protein that does a job. It moves along the open DNA and joins the bases of the copy.",
+      "about": "A protein that works like a tiny machine. It opens the DNA, moves along it and builds the copy.",
       "layer": "inside",
       "group": "work",
       "sources": ["nigms-polymerase"]
@@ -91,7 +91,7 @@
       "about": "It carries one amino acid. The three bases at its foot fit three bases of the messenger RNA.",
       "layer": "inside",
       "group": "work",
-      "sources": ["ml-making"]
+      "sources": ["ml-making", "nhgri-ribosome"]
     },
     {
       "id": "amino-acids",
@@ -107,7 +107,7 @@
       "about": "A longer chain that was built before. It has folded into its own shape.",
       "layer": "inside",
       "group": "product",
-      "sources": ["ml-proteins"]
+      "sources": ["ml-proteins", "nhgri-ribosome"]
     }
   ],
   "steps": [
@@ -123,11 +123,11 @@
     {
       "id": "copy",
       "name": "The gene is copied",
-      "body": "The enzyme moves along the lower strand. For each base it adds the partner to the copy. Where the DNA has A, the copy gets U.",
+      "body": "The polymerase moves along the lower strand and builds the copy. Each base gets its partner. Where the DNA has A, the copy gets U.",
       "parts": ["polymerase", "dna", "messenger-rna"],
       "at": 0.29,
       "closeUp": "messenger-rna",
-      "sources": ["nigms-polymerase", "nhgri-rna"]
+      "sources": ["nigms-polymerase", "nhgri-uracil", "ml-dna"]
     },
     {
       "id": "leave",
@@ -161,7 +161,7 @@
       "body": "The last codon means stop. The ribosome lets the chain go and opens. A real chain is much longer, and it folds into a protein.",
       "parts": ["ribosome", "messenger-rna", "amino-acids", "protein"],
       "at": 0.94,
-      "sources": ["ml-making", "ml-proteins"]
+      "sources": ["ml-making", "ml-proteins", "nhgri-ribosome"]
     }
   ],
   "speed": {
@@ -182,7 +182,7 @@
     "The gene, the ribosome and the RNA are drawn far too large for the cell. At true scale you could not see them here.",
     "This gene has only 12 bases for the copy. Real genes have hundreds or thousands.",
     "The copy is trimmed and gets a cap and a tail before it leaves the nucleus. This is not shown.",
-    "The enzyme opens the DNA only near the place where it works. Here the whole gene opens at once.",
+    "The polymerase opens the DNA only near the place where it works. Here the whole gene opens at once.",
     "The copy really comes off the DNA while it is being made. Here it stays in place until it is finished.",
     "The nuclear envelope really has two membranes, one inside the other. It is drawn as one wall.",
     "The copy moves straight ahead here, with its last letters first. Do not take this from the picture. It only shows that the copy goes out through a pore.",
@@ -280,7 +280,7 @@
       "accessed": "2026-12-28",
       "use": "reference",
       "quotes": [
-        "The sequence of amino acids determines each protein's unique 3-dimensional structure and its specific function."
+        "The sequence of amino acids determines each protein’s unique 3-dimensional structure and its specific function."
       ]
     },
     {
@@ -302,6 +302,18 @@
       "accessed": "2026-12-28",
       "use": "reference",
       "quotes": ["The Standard Code (transl_table=1)"]
+    },
+    {
+      "id": "nhgri-uracil",
+      "title": "Uracil",
+      "publisher": "National Human Genome Research Institute",
+      "url": "https://www.genome.gov/genetics-glossary/Uracil",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "In RNA, uracil pairs with adenine.",
+        "In a DNA molecule, the nucleotide thymine (T) is used in place of uracil."
+      ]
     }
   ]
 }
