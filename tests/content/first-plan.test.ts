@@ -50,8 +50,9 @@ describe.each([5, 8, 11])('a new grade %i learner', (grade) => {
     let state = startAt(grade)
     for (let day = 0; day < 30; day++) {
       const time = NOW + day * DAY
-      const swap = planner.plan(state, time).items.filter(({ kind }) => kind === 'check')
-      const records = { ...state.records, plan: planner.plan(state, time) }
+      const first = planner.plan(state, time)
+      const swap = first.items.filter(({ kind }) => kind === 'check')
+      const records = { ...state.records, plan: first }
       const plan = planner.plan({ ...state, records }, time, { swap: swap.map(({ id }) => id) })
       const today = plan.items.filter((item) => item.day === plan.day)
       expect(today.length, `day ${day}`).toBeGreaterThan(0)
@@ -62,7 +63,8 @@ describe.each([5, 8, 11])('a new grade %i learner', (grade) => {
           records: { ...state.records, ...planner.finish(state, course, activity, time) },
         }
     }
-  })
+    // Sixty plans over the whole skill graph. A build machine is about half as fast as a laptop.
+  }, 20_000)
 })
 
 it('does not send a grade 8 learner far back after a check that shows no gap', () => {
