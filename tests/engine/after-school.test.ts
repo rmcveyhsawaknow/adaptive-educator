@@ -72,6 +72,23 @@ const later = (state: EngineState, days = 7) =>
 const isLater = ({ subject, course: from }: { subject?: string; course?: string }) =>
   subject === 'engineering' || from === 'fluids'
 
+const answered = (skills: string[], score: number): Extract<LearningEvent, { verb: 'answered' }> => ({
+  type: 'lesson',
+  verb: 'answered',
+  object: 'i',
+  activity: 'x',
+  time: NOW,
+  skills,
+  difficulty: 2.6,
+  guess: 0,
+  score,
+  hints: 0,
+  attempt: 1,
+  seconds: 9,
+  readAloud: true,
+  modality: 'read',
+})
+
 describe('a skill after grade 12', () => {
   it('has a band of its own and carries the scale on', () => {
     expect([12, 13, 16].map(bandOf)).toEqual(['9-12', 'college-career', 'college-career'])
@@ -88,19 +105,34 @@ describe('a skill after grade 12', () => {
     // An adult starts at grade 8, but this one was measured at the level of college work.
     const mastery = new Mastery(graph, measured(8, 3.6))
     expect(mastery.get('engineering.fluids.pumps').ability).toBeCloseTo(3.6)
-    const answer = { skills: ['science.matter.g12'], difficulty: 2.6, guess: 0, score: 0, hints: 0 }
-    const event = { ...answer, attempt: 1, seconds: 9, readAloud: true, modality: 'read' as const }
-    mastery.answer({
-      ...event,
-      type: 'lesson',
-      verb: 'answered',
-      object: 'i',
-      activity: 'x',
-      time: NOW,
-    } as Extract<LearningEvent, { verb: 'answered' }>)
+    mastery.answer(answered(['science.matter.g12'], 0))
     const { ability } = mastery.get('science.matter.g12')
     expect(ability).toBeLessThan(3.5)
     expect(mastery.get('engineering.fluids.pumps').ability).toBeCloseTo(ability)
+  })
+
+  it('keeps following what it builds on after a check of its own', () => {
+    const mastery = new Mastery(graph, measured(8, GRADE_LEVEL[8]!))
+    // An early check in engineering went badly.
+    mastery.seed(['engineering.fluids.flow', 'engineering.fluids.pumps'], 0.5, 0.7, NOW)
+    const before = mastery.get('science.matter.g12').ability
+    for (let i = 0; i < 12; i++) mastery.answer(answered(['science.matter.g12'], 1))
+    const gained = mastery.get('science.matter.g12').ability - before
+    expect(gained).toBeGreaterThan(1)
+    expect(mastery.get('engineering.fluids.flow').ability).toBeCloseTo(0.5 + gained)
+    expect(mastery.get('engineering.fluids.pumps').ability).toBeCloseTo(0.5 + gained)
+  })
+
+  it('counts an answer once when the item also asks for the skill below', () => {
+    const both = ['science.matter.g12', 'engineering.fluids.flow']
+    const after = (skills: string[]) => {
+      const mastery = new Mastery(graph, { mastery: [], records: { start: { grade: 12 } } })
+      mastery.answer(answered(skills, 1))
+      return both.map((id) => mastery.get(id).ability)
+    }
+    const [school, college] = after(both)
+    expect(college).toBeCloseTo(school!)
+    expect(after([...both].reverse())).toEqual([school, college])
   })
 })
 
@@ -122,6 +154,12 @@ describe('the plan', () => {
       expect(items[0], `grade ${grade}`).toMatchObject({ kind: 'check', subject: 'engineering' })
       expect(items.some(({ skill }) => skill === 'engineering.fluids.flow')).toBe(true)
     }
+  })
+
+  it('does not ask young learners to take the check of a subject that starts after grade 12', () => {
+    expect(planner.offersCheck(measured(2, GRADE_LEVEL[2]!), 'engineering', NOW)).toBe(false)
+    expect(planner.offersCheck(measured(2, GRADE_LEVEL[2]!), 'science', NOW)).toBe(true)
+    expect(planner.offersCheck(measured(12, 3.8), 'engineering', NOW)).toBe(true)
   })
 
   it('shows a learner who asks for it the way there', () => {
