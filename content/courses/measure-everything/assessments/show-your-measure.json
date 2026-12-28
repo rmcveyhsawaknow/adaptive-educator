@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-your-measure",
-  "minutes": 16,
+  "minutes": 18,
   "title": "Show what you can do",
-  "summary": "Fifteen questions on lengths, weights, liquids, time, units and estimates.",
+  "summary": "Fifteen questions and a task on lengths, weights, liquids, time, units and estimates.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -121,6 +121,57 @@
           "feedback": "You added 60 and 3. There are 3 groups of 60."
         }
       ]
+    },
+    {
+      "id": "check-clock",
+      "type": "task",
+      "skills": ["math.measurement.convert-units"],
+      "prompt": "Show what you know about seconds and minutes, with no hints. The clock ticks once in each second.",
+      "explanation": "A minute has 60 seconds. A quarter of 60 is 15, so the clock ticks 15 times. The red second hand is then a quarter of the way around its small ring.",
+      "difficulty": -0.7,
+      "points": 2,
+      "sources": ["wiki-anchor", "wiki-clock"],
+      "goal": "First, set the clock to the step in which it has ticked for a quarter of a minute. Then look closely at the hand that goes around once in a minute.",
+      "materials": [
+        {
+          "id": "test-clock",
+          "name": "Pendulum clock",
+          "equipment": "study-model",
+          "model": "pendulum-clock"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-quarter",
+              "instruction": "Set the step in which the clock has ticked for a quarter of a minute.",
+              "action": "set",
+              "target": "test-clock",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "Cut 60 seconds into four equal parts. Each tick is one second."
+            },
+            {
+              "id": "t-hand",
+              "instruction": "Look closely at the hand that goes around once in a minute.",
+              "action": "inspect",
+              "target": "test-clock-second-hand",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That one is slower. Which hand goes on with each tick?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "about-the-difference",
