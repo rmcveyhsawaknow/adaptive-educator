@@ -25,6 +25,16 @@ const material = (equipment: string, values?: Record<string, number>, id = equip
 const table = (...materials: ReturnType<typeof material>[]) =>
   createWorld({ bay: 'discovery-table', materials })
 
+describe('the discovery table', () => {
+  it('is a place to go only where something is on it', () => {
+    const places = (world: ReturnType<typeof createWorld>) => world.stations.map(({ id }) => id)
+    expect(places(createWorld({}))).toContain('discovery-table')
+    expect(places(table(material('pebble')))).toContain('discovery-table')
+    const elsewhere = createWorld({ bay: 'circuit-bench', materials: [material('bulb')] })
+    expect(places(elsewhere)).not.toContain('discovery-table')
+  })
+})
+
 describe('the models of nature', () => {
   it('holds as much water vapor as the tables for saturated air say', () => {
     // Grams per cubic meter, from published tables.

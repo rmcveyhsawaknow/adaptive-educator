@@ -295,6 +295,9 @@ export const LAB_EQUIPMENT = {
   ...NATURE,
 } satisfies Catalog
 
+/** Tables with nothing of their own. A lab that uses another bay has no such place, because it would be empty. */
+const TABLES = [{ id: 'discovery-table', name: 'discovery table' }]
+
 export const createWorld: WorldModule['createWorld'] = ({ bay = 'safety-station', materials }) => {
   const world = outfit({
     catalog: LAB_EQUIPMENT,
@@ -305,7 +308,7 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'safety-station'
       { id: 'measuring-bench', name: 'measuring bench' },
       { id: 'circuit-bench', name: 'circuit bench' },
       { id: 'demonstration-table', name: 'demonstration table' },
-      { id: 'discovery-table', name: 'discovery table' },
+      ...TABLES.filter(({ id }) => !materials || id === bay),
     ],
     fixed: {
       'safety-station': [
