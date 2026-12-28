@@ -46,6 +46,7 @@ describe.each([5, 8, 11])('a new grade %i learner', (grade) => {
       expect(planner.towards(startAt(grade), skills, NOW, 3), id).not.toEqual([])
   })
 
+  // Sixty plans over all courses. The time grows with each course, and the CI machines are slow.
   it('has something to do for a month without taking a check', () => {
     let state = startAt(grade)
     for (let day = 0; day < 30; day++) {
@@ -62,7 +63,7 @@ describe.each([5, 8, 11])('a new grade %i learner', (grade) => {
           records: { ...state.records, ...planner.finish(state, course, activity, time) },
         }
     }
-  })
+  }, 30_000)
 })
 
 it('does not send a grade 8 learner far back after a check that shows no gap', () => {

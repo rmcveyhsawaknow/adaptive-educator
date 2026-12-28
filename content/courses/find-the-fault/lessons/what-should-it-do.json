@@ -1,0 +1,274 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-should-it-do",
+  "title": "What should it do?",
+  "summary": "Say what a machine should do, step by step, before you look for the fault.",
+  "skills": ["practical.tools.troubleshoot"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Click",
+      "body": "It is ten at night, and it rains. Farah turns the key. *Click.* The engine does not move. A neighbor says: “It’s the battery.” Another one says: “It’s the starter. That will cost 300 dollars.” Who is right? Neither of them has tested anything."
+    },
+    {
+      "id": "simulation",
+      "type": "text",
+      "title": "Before you start",
+      "body": "In this course you find faults in cars and in buildings. This simulation teaches ideas, steps and safety. It does not replace hands-on training with a qualified teacher."
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "What should happen",
+      "image": {
+        "src": "media/chain.svg",
+        "alt": "Five boxes in a row, joined by arrows: key, coil, disk, motor, engine."
+      },
+      "body": "First ask: what *should* happen? Write it down as a chain. When you turn the key, a small current flows into a **coil**. The coil pulls a copper **disk** into place. The disk lets a very large current into the starter **motor**. And the motor turns the engine.",
+      "sources": ["mindset", "haynes", "carpros"]
+    },
+    {
+      "id": "inside",
+      "type": "scene",
+      "title": "What clicks?",
+      "cue": "show",
+      "target": "starter-motor",
+      "model": "starter-motor",
+      "view": "cutaway",
+      "step": "contact",
+      "body": "Here is the starter motor, cut open. The coil has pulled in the plunger. On its way, the plunger moves a lever, and the lever pushes a small gear into the engine. The copper disk sits on the end of the plunger. The *click* is the sound of these parts as they move.",
+      "sources": ["haynes", "carpros", "wiki-solenoid"]
+    },
+    {
+      "id": "symptom",
+      "type": "text",
+      "title": "What happens instead",
+      "body": "Then look at what *does* happen. This is the **symptom**. Say it exactly:\n\n- Not: “The car is dead.”\n- But: “It clicks once. The engine does not turn. The lights stay bright.”\n\nEach link of the chain that still works is a clue. If it clicks, then the key and the coil have done something. So look at what the motor needs next: a large current.",
+      "sources": ["hagerty"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A washing machine fills with water. Then the drum should turn, but it stands still. The pump still works at the end. Where do you look?",
+      "work": [
+        "The chain: fill, turn the drum, pump out, spin.",
+        "It fills, so there is power, and the door is shut.",
+        "It pumps out, so the program goes on.",
+        "Only turning fails."
+      ],
+      "answer": "Look at the parts that turn the drum, such as the belt and the motor. Leave the pump and the valve alone."
+    },
+    {
+      "id": "try-symptom",
+      "type": "check",
+      "title": "Read the clues",
+      "item": {
+        "id": "good-symptom",
+        "type": "choice",
+        "skills": ["practical.tools.troubleshoot"],
+        "prompt": "Which note helps most to find the fault in a bicycle lamp?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“The lamp is broken. It was cheap, so I am not surprised at all.”",
+            "feedback": "It does not say what happens."
+          },
+          {
+            "id": "b",
+            "text": "“It is bright when I ride fast, and goes out when I stop.”"
+          },
+          {
+            "id": "c",
+            "text": "“I think that the wire is loose.”",
+            "feedback": "This is a guess about the cause. First say what you see."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which note says what someone saw?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what happens, and when. That points to the part that makes the power, not to the lamp.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "first-question",
+          "type": "choice",
+          "skills": ["practical.tools.troubleshoot"],
+          "prompt": "What do you ask first when a machine does not work?",
+          "options": [
+            {
+              "id": "a",
+              "text": "What should it do?"
+            },
+            {
+              "id": "b",
+              "text": "What does a new one cost?",
+              "feedback": "You do not know yet if you need one."
+            },
+            {
+              "id": "c",
+              "text": "Who broke it?",
+              "feedback": "A name does not find the fault."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you have to know before you can say that something is wrong?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only when you know what should happen can you see what is missing.",
+          "difficulty": 1.2
+        },
+        {
+          "id": "chain-clue",
+          "type": "choice",
+          "skills": ["practical.tools.troubleshoot"],
+          "prompt": "A doorbell works like this: button, wire, power box, bell. The button is pressed, and the light on the power box comes on. The bell stays silent. Which part do you test next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the button",
+              "feedback": "The light came on, so the button did its job."
+            },
+            {
+              "id": "b",
+              "text": "the wire from the button to the power box",
+              "feedback": "The light on the box shows that this wire works."
+            },
+            {
+              "id": "c",
+              "text": "the wire from the power box to the bell"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Up to which link does the chain work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Everything up to the power box works. The fault lies behind it.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "try-click",
+      "type": "check",
+      "title": "What still works?",
+      "item": {
+        "id": "click-clue",
+        "type": "choice",
+        "skills": ["practical.tools.troubleshoot"],
+        "prompt": "You turn the key and hear one click. The engine stands still. Which part has worked?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the motor",
+            "feedback": "Then the engine would turn."
+          },
+          {
+            "id": "b",
+            "text": "no part at all",
+            "feedback": "Something made the click."
+          },
+          {
+            "id": "c",
+            "text": "the coil"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What makes the click?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The coil pulled the plunger in. So the key and the coil did something. The motor did not turn: it is bad, or it does not get enough current.",
+        "difficulty": 1.7,
+        "sources": ["haynes", "wiki-solenoid"]
+      },
+      "others": [
+        {
+          "id": "chain-order",
+          "type": "choice",
+          "skills": ["practical.tools.troubleshoot"],
+          "prompt": "What does the *disk* in the starter do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It switches on the large current."
+            },
+            {
+              "id": "b",
+              "text": "It turns the engine.",
+              "feedback": "That is the job of the motor, with its small gear."
+            },
+            {
+              "id": "c",
+              "text": "It holds the key in place.",
+              "feedback": "The disk is far away from the key."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look at the chain. What stands right behind the disk?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The disk joins two terminals. Then the large current can flow into the motor.",
+          "difficulty": 1.2,
+          "sources": ["carpros"]
+        },
+        {
+          "id": "silent",
+          "type": "choice",
+          "skills": ["practical.tools.troubleshoot"],
+          "prompt": "You turn the key. No click, no light in the car, nothing. Which is the *first* thing to check?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the gear that reaches the engine",
+              "feedback": "It moves only after the coil has worked. And why are the lights off?"
+            },
+            {
+              "id": "b",
+              "text": "the battery"
+            },
+            {
+              "id": "c",
+              "text": "the motor in the starter",
+              "feedback": "A bad motor does not turn off the lights."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do the lights and the starter have in common?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The lights and the starter both need the battery. One fault in it explains everything.",
+          "difficulty": 2.2,
+          "sources": ["hagerty"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “One thing at a time”, you learn why it is a mistake to change three things at once."
+    }
+  ]
+}

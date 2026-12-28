@@ -7,11 +7,13 @@
     "id": { "$ref": "#/definitions/__schema2" },
     "title": { "$ref": "#/definitions/__schema3" },
     "summary": { "$ref": "#/definitions/__schema5" },
-    "jobs": { "$ref": "#/definitions/__schema6" },
-    "days": { "$ref": "#/definitions/__schema8" },
-    "naics": { "$ref": "#/definitions/__schema11" }
+    "group": { "$ref": "#/definitions/__schema6" },
+    "icon": { "$ref": "#/definitions/__schema7" },
+    "jobs": { "$ref": "#/definitions/__schema8" },
+    "days": { "$ref": "#/definitions/__schema10" },
+    "naics": { "$ref": "#/definitions/__schema13" }
   },
-  "required": ["id", "title", "summary", "jobs", "days", "naics"],
+  "required": ["id", "title", "summary", "group", "icon", "jobs", "days", "naics"],
   "additionalProperties": false,
   "description": "An industry that people work in. Which fields lead to it is written in the fields",
   "definitions": {
@@ -29,8 +31,37 @@
       "pattern": "^[^\\r\\n]*$",
       "description": "Plain words, reading grade 6"
     },
-    "__schema6": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema7" } },
+    "__schema6": {
+      "type": "string",
+      "enum": ["science", "health", "build", "computing", "land", "people", "arts"],
+      "description": "science: Science. health: Health and care. build: Build and power. computing: Computers and data. land: Food, land and sea. people: People and money. arts: Arts and ideas"
+    },
     "__schema7": {
+      "type": "string",
+      "enum": [
+        "bolt",
+        "book",
+        "car",
+        "clock",
+        "file",
+        "flask",
+        "gear",
+        "globe",
+        "heart",
+        "leaf",
+        "music",
+        "number",
+        "paint",
+        "path",
+        "people",
+        "star",
+        "sun",
+        "tool"
+      ],
+      "description": "It never stands without the title, so two may share one"
+    },
+    "__schema8": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema9" } },
+    "__schema9": {
       "type": "object",
       "properties": {
         "code": {
@@ -47,20 +78,20 @@
       "required": ["code", "title", "level"],
       "additionalProperties": false
     },
-    "__schema8": {
+    "__schema10": {
       "type": "object",
-      "propertyNames": { "$ref": "#/definitions/__schema9" },
-      "additionalProperties": { "$ref": "#/definitions/__schema10" },
+      "propertyNames": { "$ref": "#/definitions/__schema11" },
+      "additionalProperties": { "$ref": "#/definitions/__schema12" },
       "description": "One typical working day for each level that has a job. For any kind of person"
     },
-    "__schema9": { "type": "string", "enum": ["technician", "professional", "researcher"] },
-    "__schema10": { "type": "string", "maxLength": 500, "pattern": "^[^\\r\\n]*$" },
-    "__schema11": {
+    "__schema11": { "type": "string", "enum": ["technician", "professional", "researcher"] },
+    "__schema12": { "type": "string", "maxLength": 500, "pattern": "^[^\\r\\n]*$" },
+    "__schema13": {
       "minItems": 1,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema12" },
+      "items": { "$ref": "#/definitions/__schema14" },
       "description": "NAICS codes. The need for people is found by them"
     },
-    "__schema12": { "type": "string", "pattern": "^(\\d{2,6}|\\d{2}-\\d{2})$" }
+    "__schema14": { "type": "string", "pattern": "^(\\d{2,6}|\\d{2}-\\d{2})$" }
   }
 }
