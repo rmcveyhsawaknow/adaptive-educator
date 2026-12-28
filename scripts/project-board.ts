@@ -132,19 +132,15 @@ async function syncBoard(token: string): Promise<string> {
       `mutation ($input: UpdateProjectV2Input!) { updateProjectV2(input: $input) { clientMutationId } }`,
       { input: { projectId, public: true, shortDescription: ABOUT, readme: README } },
     )
-  try {
-    await ask(
-      `mutation ($input: LinkProjectV2ToRepositoryInput!) {
-        linkProjectV2ToRepository(input: $input) { clientMutationId }
-      }`,
-      { input: { projectId, repositoryId: repository.id } },
-    )
-  } catch (error) {
-    // The token may change projects and not the repository. The board works without it.
+  // The token may change projects and not the repository, so linking is one click for the owner.
+  const { node: linked } = await ask<{ node: { repositories: { nodes: { id: string }[] } } }>(
+    `query ($id: ID!) { node(id: $id) { ... on ProjectV2 { repositories(first: 20) { nodes { id } } } } }`,
+    { id: projectId },
+  )
+  if (!linked.repositories.nodes.some(({ id }) => id === repository.id))
     console.log(
-      `::notice::The board is not linked to the repository (${(error as Error).message}). To link it, open https://github.com/${REPOSITORY}/projects and choose Link a project.`,
+      `::notice::The board is not linked to the repository. Open https://github.com/${REPOSITORY}/projects and choose Link a project.`,
     )
-  }
 
   const readFields = async () => {
     const { node } = await ask<{ node: { fields: { nodes: BoardField[] } } }>(

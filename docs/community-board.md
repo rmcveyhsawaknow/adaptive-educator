@@ -11,7 +11,7 @@ One backlog, sorted for different readers. `scripts/board-rules.ts` decides wher
 2. [Make a classic token](https://github.com/settings/tokens/new?scopes=project&description=Adaptive%20Educator%20community%20board) with only the `project` scope. A fine-grained token cannot change the projects of a person. The token can change all projects of the owner and nothing in any repository. Give it an end date and replace it before then.
 3. [Save it as a repository secret](https://github.com/rmcveyhsawaknow/adaptive-educator/settings/secrets/actions/new) named `BOARD_TOKEN`. Never put it in an issue, a file or a chat.
 
-The next merge into `develop` makes the board and sets it to public. Without the token the workflow does nothing. If its run says that the board is not linked to the repository, open the [Projects tab](https://github.com/rmcveyhsawaknow/adaptive-educator/projects) and link it by hand, once.
+The next merge into `develop` makes the board and sets it to public. Without the token the workflow does nothing. To show a new board in the repository, open the [Projects tab](https://github.com/rmcveyhsawaknow/adaptive-educator/projects), choose Link a project and pick it, once. The token cannot do that.
 
 ## Fields
 
