@@ -1,7 +1,7 @@
 # Review of the study model Beaker of water
 
 - Verdict: passed
-- Fingerprint: 3185a6322a84c310
+- Fingerprint: 11b6182394b20345
 - Reviewed: 2026-12-28
 - Reviewer: an independent agent that did not make the model, in https://claude.ai/code/session_012bX6k7BaKYo2AKf9g4aJ3x
 
@@ -59,4 +59,4 @@ A fingerprint in the last column names the version in which the fix was checked.
 
 ## Later changes
 
-None yet.
+**2026-12-28, sources only.** Checked by an independent agent that made neither the model nor this change. The OpenStax page was replaced by four others: NASA, "How Fast Does Water Warm as Ice Melts?" (step Melting) and "How Hot Can You Make Water?" (step Boiling); Royal Society of Chemistry, "Melting and freezing stearic acid", and University of Florida, "Microsprinkler Irrigation for Cold Protection of Florida Citrus" (step Freezing). All five new quotes are word for word. The Royal Society page shows with stearic acid that the temperature holds while a liquid freezes, at the same value as while it melts. The value of 0 °C for water comes from the NASA and Florida pages. The reading was worked out again: 80 calories per gram is 335 J per gram, which gives 17.9 g of ice a minute at 100 W and 89.6 g at 500 W, shown as 18 g and 90 g. Shapes, motion and media are the same as in 774bae8, so the pictures were not looked at again. The 6.0 kJ/mol and the OpenStax row above belong to the earlier version. Verdict: passed, on fingerprint 9d85c99a61a00909. After that, only the title of one source was corrected, as the reviewer had asked. Fingerprint now: 11b6182394b20345.
