@@ -4,6 +4,7 @@ import { wikiPages, wikiPictures } from '../scripts/build-wiki.ts'
 import { readStatus, type Issue } from '../scripts/wiki-status.ts'
 
 const REPOSITORY = 'https://github.com/rmcveyhsawaknow/adaptive-educator'
+const BOARD = 'https://github.com/users/rmcveyhsawaknow/projects/13'
 const PICTURES = 'https://raw.githubusercontent.com/wiki/rmcveyhsawaknow/adaptive-educator/'
 const issue = (number: number, title: string, more: Partial<Issue> = {}): Issue => ({
   number,
@@ -32,7 +33,7 @@ describe('the wiki', () => {
       const form = link!.match(/\/issues\/new\?template=(.+)$/)?.[1]
       if (file) expect(existsSync(file), link).toBe(true)
       else if (form) expect(existsSync(`.github/ISSUE_TEMPLATE/${form}`), link).toBe(true)
-      else if (!link!.startsWith(REPOSITORY) && !link!.startsWith(PICTURES))
+      else if (!link!.startsWith(REPOSITORY) && link !== BOARD && !link!.startsWith(PICTURES))
         expect(pages.has(`${link}.md`), link).toBe(true)
     }
   })
