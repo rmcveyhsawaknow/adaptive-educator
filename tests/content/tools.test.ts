@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { adviseOn } from '../../scripts/advice'
 import { readContentFolder } from '../../scripts/content-files'
 import { newCourse, type NewCourse } from '../../scripts/course-template'
-import { coverageOf } from '../../scripts/coverage'
+import { coverageOf, standardsCited } from '../../scripts/coverage'
 import { readingGrade, sentencesOf, syllablesIn } from '../../scripts/reading'
 import { validateContent } from '../../src/schema/validate'
 
@@ -318,4 +318,21 @@ it('covers a skill only once a course that teaches it is published', () => {
     }).find(({ id }) => id === 'math.fractions.unit-fractions')
   expect(skill('draft')).toMatchObject({ published: [], drafts: ['sample-fractions'] })
   expect(skill('published')).toMatchObject({ published: ['sample-fractions'], drafts: [] })
+})
+
+describe('the standards that skills cite', () => {
+  it('counts a standard once, whichever of its parts is cited, and only codes of its own list', () => {
+    const files = new Map([
+      [
+        'standards/ccss-ela.json',
+        JSON.stringify({ source: 'ccss-ela', sets: [{ codes: ['L.4.3', 'L.4.3.a', 'L.4.5'] }] }),
+      ],
+      ['standards/sources.json', '{}'],
+    ])
+    const cite = (...codes: string[]) => ({
+      standards: codes.map((code) => ({ framework: 'ccss-ela', code })),
+    })
+    const library = { skills: new Map([['ela', { skills: [cite('L.4.3.a', 'L.4.3.b'), cite('L.4.3')] }]]) }
+    expect(standardsCited(library as never, files)).toEqual({ 'ccss-ela': { cited: 1, listed: 2 } })
+  })
 })

@@ -1,0 +1,427 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "fields-and-magnets-check",
+  "minutes": 30,
+  "title": "Show what you can do",
+  "summary": "Twelve questions about fields, capacitors and induction, and one task at the generator.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-slope",
+      "type": "numeric",
+      "skills": ["science.physics.field-potential"],
+      "prompt": "Two flat plates are 5 cm apart, with 30 V between them. How many V/m is the field?",
+      "answer": 600,
+      "unit": "V/m",
+      "hints": [
+        {
+          "text": "Change the centimeters to meters first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "30 V ÷ 0.05 m = 600 V/m.",
+      "difficulty": 2.4,
+      "sources": ["nasa-field"],
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "This is volts per *centimeter*."
+        },
+        {
+          "answer": 150,
+          "feedback": "Divide the volts by the distance."
+        }
+      ]
+    },
+    {
+      "id": "check-negative",
+      "type": "choice",
+      "skills": ["science.physics.field-potential"],
+      "prompt": "Between two plates, a negative charge is let go. The left plate has 0 V, and the right plate has 100 V. Which way does it start to move?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to the right, toward 100 V"
+        },
+        {
+          "id": "b",
+          "text": "to the left, toward 0 V",
+          "feedback": "That is the way of a *positive* charge."
+        },
+        {
+          "id": "c",
+          "text": "It stays, because the field is even.",
+          "feedback": "An even field pushes with the same force everywhere. It does push."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which way does the field point? And what does a negative charge do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The field points from high to low voltage, so to the left. A negative charge goes against the field.",
+      "difficulty": 2.4,
+      "sources": ["mit-potential"]
+    },
+    {
+      "id": "check-distance",
+      "type": "numeric",
+      "skills": ["science.physics.field-potential"],
+      "prompt": "The field at 10 cm from a small charge is 800 N/C. How many centimeters from the charge is it 200 N/C?",
+      "answer": 20,
+      "unit": "cm",
+      "hints": [
+        {
+          "text": "The field is 4 times weaker. Which number squared is 4?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A quarter of the field means twice the distance.",
+      "difficulty": 2.9,
+      "sources": ["nasa-field"],
+      "mistakes": [
+        {
+          "answer": 40,
+          "feedback": "The distance counts squared."
+        },
+        {
+          "answer": 5,
+          "feedback": "Closer to the charge, the field is stronger."
+        }
+      ]
+    },
+    {
+      "id": "check-two-fields",
+      "type": "numeric",
+      "skills": ["science.physics.field-potential"],
+      "prompt": "A charge of +1 nC is on the left, and a charge of +2 nC is on the right. The point P is between them, 0.1 m from the first charge and 0.2 m from the second one. How many N/C is the field at P? (k = 9 × 10⁹ N·m²/C²)",
+      "answer": 450,
+      "unit": "N/C",
+      "hints": [
+        {
+          "text": "Work out each field alone. Then ask which way each arrow points.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first charge gives 9 ÷ 0.01 = 900 N/C to the right. The second one gives 18 ÷ 0.04 = 450 N/C to the left. So 450 N/C to the right remain.",
+      "difficulty": 3.4,
+      "sources": ["nasa-field"],
+      "mistakes": [
+        {
+          "answer": 1350,
+          "feedback": "The two arrows point in opposite directions."
+        },
+        {
+          "answer": 0,
+          "feedback": "The arrows are opposite. But are they equally long?"
+        },
+        {
+          "answer": 900,
+          "feedback": "This is the first charge alone. Add the arrow of the second one."
+        }
+      ]
+    },
+    {
+      "id": "check-pair-charge",
+      "type": "numeric",
+      "skills": ["science.physics.capacitor-circuits"],
+      "prompt": "Two capacitors of 50 µF each are side by side (in parallel), and joined to 20 V. How many µC do they hold together?",
+      "answer": 2000,
+      "unit": "µC",
+      "hints": [
+        {
+          "text": "First find the total capacitance.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Together they have 100 µF. Q = C × V = 100 × 20 = 2,000.",
+      "difficulty": 2.4,
+      "sources": ["nasa-capacitor", "doe-capacitor"],
+      "mistakes": [
+        {
+          "answer": 1000,
+          "feedback": "This is the charge on one of them."
+        },
+        {
+          "answer": 500,
+          "feedback": "This would be right for two in a row, in series."
+        }
+      ]
+    },
+    {
+      "id": "check-most-energy",
+      "type": "choice",
+      "skills": ["science.physics.capacitor-circuits"],
+      "prompt": "You want to store more energy in a capacitor circuit. Which change helps the most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use a capacitor with twice the capacitance.",
+          "feedback": "That doubles the energy. Is there something that does more?"
+        },
+        {
+          "id": "b",
+          "text": "Use twice the resistance on the way.",
+          "feedback": "That only makes it slower."
+        },
+        {
+          "id": "c",
+          "text": "Use twice the voltage."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one is squared in ½CV²?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The voltage counts squared, so the energy is four times as large. But the capacitor must be made for this voltage.",
+      "difficulty": 2.9,
+      "sources": ["nasa-capacitor"]
+    },
+    {
+      "id": "check-current",
+      "type": "numeric",
+      "skills": ["science.physics.capacitor-circuits"],
+      "prompt": "A 10 V supply charges a capacitor through a resistor of 2 kΩ. At this moment, the capacitor has reached 4 V. How many milliamps flow?",
+      "answer": 3,
+      "unit": "mA",
+      "hints": [
+        {
+          "text": "What voltage is left for the resistor?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10 V − 4 V = 6 V are left for the resistor. 6 V ÷ 2,000 Ω = 0.003 A.",
+      "difficulty": 2.9,
+      "sources": ["doe-capacitor"],
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "This was the current at the very start. By now, the capacitor pushes back."
+        },
+        {
+          "answer": 2,
+          "feedback": "The 4 V are on the capacitor. How many are on the resistor?"
+        }
+      ]
+    },
+    {
+      "id": "check-log",
+      "type": "numeric",
+      "skills": ["science.physics.capacitor-circuits"],
+      "prompt": "A capacitor empties through a resistor. The time constant is 10 s. After how many seconds is the voltage down from 8 V to 1 V? Round to a whole number.",
+      "answer": 21,
+      "unit": "s",
+      "hints": [
+        {
+          "text": "Solve 1 = 8 × e^(−t/10), or count the halvings.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "t = 10 s × ln 8 = 10 × 2.08 = 20.8 s, so about 21. Check: three halvings, each with 6.9 s.",
+      "difficulty": 3.4,
+      "sources": ["doe-capacitor"],
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "It halves three times, but each halving takes less than one time constant: about 0.69 of it."
+        },
+        {
+          "answer": 9,
+          "feedback": "Use the natural logarithm, ln, not log to base 10."
+        }
+      ]
+    },
+    {
+      "id": "check-faraday",
+      "type": "numeric",
+      "skills": ["science.physics.induction"],
+      "prompt": "The flux through a coil with 500 turns grows from 0.001 Wb to 0.005 Wb in 0.2 s. How many volts is the average voltage?",
+      "answer": 10,
+      "unit": "V",
+      "hints": [
+        {
+          "text": "First find the change in flux.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "500 × 0.004 ÷ 0.2 = 10.",
+      "difficulty": 2.9,
+      "sources": ["doe-induction"],
+      "mistakes": [
+        {
+          "answer": 12.5,
+          "feedback": "Take the *change* in flux, not the last value."
+        },
+        {
+          "answer": 0.02,
+          "feedback": "This is the voltage in one turn."
+        }
+      ]
+    },
+    {
+      "id": "check-tilt",
+      "type": "numeric",
+      "skills": ["science.physics.induction"],
+      "prompt": "A coil with 50 turns faces a field, and the flux through it is 0.06 Wb. In 0.1 s, it is turned by 60°. (cos 60° = 0.5) How many volts is the average voltage?",
+      "answer": 15,
+      "unit": "V",
+      "hints": [
+        {
+          "text": "What is the flux after the turn? Then find the change.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The flux falls to 0.06 × 0.5 = 0.03 Wb. So it changes by 0.03 Wb: 50 × 0.03 ÷ 0.1 = 15.",
+      "difficulty": 3.4,
+      "sources": ["mit-faraday"],
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "The flux does not fall to zero. How much is left at 60°?"
+        },
+        {
+          "answer": 20,
+          "feedback": "60° is two thirds of 90°, but the flux does not fall evenly with the angle. Use the cosine."
+        }
+      ]
+    },
+    {
+      "id": "check-lenz",
+      "type": "choice",
+      "skills": ["science.physics.induction"],
+      "prompt": "An aluminum disk spins freely. You hold a strong magnet close to its rim, without touching it. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The disk spins faster, because the current pushes it along.",
+          "feedback": "Then you would get energy for nothing."
+        },
+        {
+          "id": "b",
+          "text": "Nothing happens, because aluminum is not magnetic.",
+          "feedback": "Aluminum conducts. What does a changing flux do in it?"
+        },
+        {
+          "id": "c",
+          "text": "The disk slows down and gets a little warmer."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the current work against? And where does the energy go?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The flux changes in each part of the disk that passes the magnet. Currents flow there, and their field works against the motion. The energy of motion turns into heat.",
+      "difficulty": 3.4,
+      "sources": ["maglab-lenz", "nasa-flux"]
+    },
+    {
+      "id": "check-transformer",
+      "type": "numeric",
+      "skills": ["science.physics.induction"],
+      "prompt": "An ideal transformer has 200 turns on the first coil, and 5,000 on the second. The second coil gives 0.4 A. How many amps flow in the first coil?",
+      "answer": 10,
+      "unit": "A",
+      "hints": [
+        {
+          "text": "Volts times amps is the same on both sides.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The voltage is 25 times higher on the second side, so the current is 25 times smaller there: 0.4 × 25 = 10.",
+      "difficulty": 3.9,
+      "sources": ["doe-transformer"],
+      "mistakes": [
+        {
+          "answer": 0.016,
+          "feedback": "The side with fewer volts has *more* amps."
+        }
+      ]
+    },
+    {
+      "id": "check-generator",
+      "type": "task",
+      "skills": ["science.physics.induction"],
+      "prompt": "Show what you know about induction at the generator, with no hints.",
+      "explanation": "No flux runs through the coils when the magnet stands upright. At this moment, it changes the fastest. The second time is half a turn later. The voltage appears in the coils. 270 turns in a minute are 4.5 each second, and the magnet turns three times as fast as the crank. So the crank makes 1.5 turns per second.",
+      "difficulty": 3.4,
+      "points": 3,
+      "goal": "Cut the generator open. In two of the steps, no flux runs through the coils. Set the *second* one of them. Look closely at the part in which the voltage appears. The magnet turns three times for each turn of the crank. Set the crank so that the magnet makes 270 turns in one minute.",
+      "materials": [
+        {
+          "id": "test-generator",
+          "name": "Hand-crank generator",
+          "equipment": "study-model",
+          "model": "crank-generator"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the generator open.",
+              "action": "set",
+              "target": "test-generator",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the *second* step in which no flux runs through the coils.",
+              "action": "set",
+              "target": "test-generator",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "How does the magnet stand when no flux runs through the coils?"
+            },
+            {
+              "id": "t-coil",
+              "instruction": "Look closely at the part in which the voltage appears.",
+              "action": "inspect",
+              "target": "test-generator-coil",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is the part with many turns.",
+              "find": true
+            },
+            {
+              "id": "t-speed",
+              "instruction": "Set the crank so that the magnet makes 270 turns in one minute.",
+              "action": "set",
+              "target": "test-generator",
+              "check": {
+                "type": "equals",
+                "property": "crank-speed",
+                "value": 1.5
+              },
+              "feedback": "First find the turns of the magnet in one second. Then those of the crank."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

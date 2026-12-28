@@ -5,7 +5,7 @@
   "summary": "Weigh the evidence for a question that people have argued about for a long time.",
   "skills": ["social-studies.history.sources-kinds", "social-studies.history.early-civilizations"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 14,
+  "minutes": 15,
   "place": {
     "variant": "ancient-egypt",
     "bay": "building"
@@ -59,15 +59,8 @@
       "title": "Start with the building",
       "cue": "focus",
       "target": "great-pyramid",
-      "body": "A model of the Great Pyramid. The real one was 146 meters high and has about 2,300,000 blocks.",
+      "body": "A model of the Great Pyramid at Giza. The real one was 146 meters high and has about 2,300,000 blocks.",
       "sources": ["smart-khufu"]
-    },
-    {
-      "id": "at-giza",
-      "type": "text",
-      "title": "At Giza",
-      "body": "Now think of the real place. You stand on a high, stony desert at the edge of the Nile valley. The pyramid fills the sky. To the east you see green fields, and beyond them the river. In ancient times, boats could bring stone close to here.",
-      "sources": ["smart-khufu", "ht-merer"]
     },
     {
       "id": "see-diary",
@@ -88,17 +81,85 @@
       "sources": ["aera-town"]
     },
     {
+      "id": "inside",
+      "type": "scene",
+      "title": "Look inside",
+      "cue": "focus",
+      "target": "khufu-pyramid",
+      "model": "khufu-pyramid",
+      "view": "cutaway",
+      "body": "This is the Great Pyramid, the pyramid of King Khufu, with its east side cut away. Passages lead to three rooms. One is cut into the rock. The builders left the other two open while the stone rose around them. So they had to plan ahead. In the room of the king stands an empty stone coffin. How did crews lift the blocks? That is still an open question.",
+      "sources": ["smart-khufu", "natgeo-ramps"]
+    },
+    {
+      "id": "red-names",
+      "type": "scene",
+      "title": "A name in the dark",
+      "cue": "focus",
+      "target": "khufu-pyramid",
+      "model": "khufu-pyramid",
+      "view": "cutaway",
+      "step": "names",
+      "body": "Above the room of the king lie five low spaces. On the blocks of their walls are names of crews, painted in *red*. One of them is “Friends of Khufu”. No visitor was meant to see these names. Crews wrote them while the building went on.",
+      "sources": ["nova-builders", "smart-khufu"]
+    },
+    {
+      "id": "try-names",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-red-names",
+        "type": "choice",
+        "skills": ["social-studies.history.sources-kinds"],
+        "prompt": "Imagine a carving in which a king says: “I built this pyramid.” Red crew names are painted where nobody was meant to see them. Why are the crew names better evidence for who did the work?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Red paint lasts longer than a carving",
+            "feedback": "How long something lasts does not tell us if it is true."
+          },
+          {
+            "id": "b",
+            "text": "The crews made them during the work, and not to impress anyone"
+          },
+          {
+            "id": "c",
+            "text": "A king never tells the truth",
+            "feedback": "Kings could tell the truth. But a carving like this is made for people to see."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Ask two things about each: who made it, and why?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The names come from the crews themselves, at the time of the work. Nobody had a reason to show off in a place that no one would see.",
+        "difficulty": 1.45,
+        "sources": ["nova-builders"]
+      }
+    },
+    {
       "id": "worked",
       "type": "example",
       "title": "Weigh the evidence",
       "problem": "A film shows the builders as enslaved people. Does the evidence agree?",
       "work": [
         "**The diary and the lists found with it:** a crew was led, and workers were paid in food. They were written at the time.",
+        "**The red names:** crews painted them on blocks that no visitor would see. So they were not made to impress.",
         "**The town:** bakeries and halls show that workers were housed and fed.",
         "**The film:** it was made in our time, to tell a story."
       ],
       "answer": "Most experts think that the builders were Egyptian workers. We do not know how free they were to say no. Slavery was also part of Egyptian life. Kings brought home captives from their wars, and many were enslaved.",
-      "sources": ["ht-merer", "aera-town", "ls-builders", "os-egypt", "os-new-kingdom", "slavery-handbook"]
+      "sources": [
+        "ht-merer",
+        "aera-town",
+        "nova-builders",
+        "ls-builders",
+        "ucla-slavery",
+        "slavery-handbook"
+      ]
     },
     {
       "id": "try-evidence",
@@ -270,7 +331,7 @@
       "id": "honest",
       "type": "text",
       "title": "What is still open",
-      "body": "What do we **not** know? We have no text that explains exactly how the blocks were raised, and no big ramp has been found. And few workers left words of their own. Good historians say what is certain, what is likely and what is still open.",
+      "body": "What do we **not** know? We have no text that explains exactly how the blocks were raised, and no big ramp has been found. The workers left a few names and lists, but hardly any other words. Good historians say what is certain, what is likely and what is still open.",
       "sources": ["ls-builders", "natgeo-ramps"]
     },
     {
