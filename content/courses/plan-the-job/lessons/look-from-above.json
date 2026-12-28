@@ -5,13 +5,37 @@
   "summary": "Find rooms, walls, doors and windows on a floor plan.",
   "skills": ["practical.drawings.read-plan"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 14,
   "steps": [
     {
       "id": "hook",
       "type": "text",
       "title": "Ten houses in ten heads",
       "body": "You want to build a clubhouse with nine friends. You see it in your head. But so do the others, and each one sees another house. How do you get all ten to build the same one?"
+    },
+    {
+      "id": "cut-house",
+      "type": "scene",
+      "title": "Lift the lid",
+      "cue": "show",
+      "target": "clubhouse",
+      "model": "clubhouse",
+      "view": "complete",
+      "step": "cut-walls",
+      "body": "Here is a small clubhouse with three rooms. The roof is off. Now the upper part of the walls is lifted off, too. The cut is about 4 feet above the floor, so it goes through every door and window.",
+      "sources": ["wiki-plan"]
+    },
+    {
+      "id": "draw-house",
+      "type": "scene",
+      "title": "Draw what you see",
+      "cue": "show",
+      "target": "clubhouse",
+      "model": "clubhouse",
+      "view": "cutaway",
+      "step": "draw-walls",
+      "body": "Now look straight down and draw. Each wall that was cut becomes a thick line. Where there is a door or a window, the line has a gap.",
+      "sources": ["wiki-plan"]
     },
     {
       "id": "plan",
@@ -21,7 +45,7 @@
         "src": "media/club-plan.svg",
         "alt": "A plan. Left: meeting room. Right: kitchen with sink, storage below. Windows: top left, top center, kitchen right. Doors: outside to meeting room, then to both."
       },
-      "body": "You draw a **floor plan**. Think of a house whose roof and upper half have been cut off. You look straight down. Thick lines are walls. Where a wall has a gap, there is something to go through or to look through. Walk through this house with your finger. Start at the bottom, outside.",
+      "body": "This is the same clubhouse as a **floor plan**. The roof and the upper half are gone, and you look straight down. Walk through this house with your finger. Start at the bottom, outside.",
       "sources": ["sweethome-symbols"]
     },
     {
@@ -34,6 +58,18 @@
       },
       "body": "Small signs stand for real things. A sign like this is called a **symbol**.\n\n1. *Door:* the line is the open door, and the arc shows the way it swings.\n2. *Window:* thin lines in a wall.\n3. *Stairs:* each stripe is a step. The arrow shows the way.\n4. *Sink:* a box with a bowl in it.\n5. *Sliding door:* two panels, side by side.\n6. *Size:* a line with a number.",
       "sources": ["sweethome-symbols", "noble-symbols"]
+    },
+    {
+      "id": "signs-house",
+      "type": "scene",
+      "title": "From thing to sign",
+      "cue": "show",
+      "target": "clubhouse",
+      "model": "clubhouse",
+      "view": "transparent",
+      "step": "add-signs",
+      "body": "Compare the house with the sheet behind it. The blue line on the floor shows where a door swings, and the plan has the same arc. The sink is on the plan, because it is lower than the cut. The cupboard above it is left out.",
+      "sources": ["sweethome-symbols", "wiki-plan"]
     },
     {
       "id": "legend",
@@ -283,7 +319,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, in “Numbers on the plan”, you find out how large everything is."
+      "body": "Next, in the lab “Take off the roof”, you turn a house into a plan. Then “Numbers on the plan” shows how large everything is."
     }
   ]
 }
