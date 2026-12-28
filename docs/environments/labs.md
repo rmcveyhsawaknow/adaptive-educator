@@ -313,7 +313,7 @@ A `place` step looks at its own card, so a wrong card on the same chart does not
 - A wrong card on a chart whose steps are done gets feedback at once, and counts as a wrong try of the last of those steps. While steps of the chart are open, the learner reads the `feedback` of the open step, as before.
 - The lab ends only when nothing else lies there. The learner is told on which chart to look, and not which card. A right card that was moved away opens its step again.
 - In a practical task, each thing that does not belong there costs one of the steps of that chart.
-- One piece of each material is enough. When the number matters, check `placed` in the step. It is looked at again at the end, and other checks are not.
+- One piece of each material is enough. When the number matters, check `placed` in the step. It is looked at again at the end, and other checks are not. The learner is told whether something is gone or there is too much.
 - Leave it out where things may stay, such as spare parts on a bench.
 
 ## What must be true first

@@ -475,7 +475,12 @@ export class ProcedureSession {
       // When the room was like this from the start, it says nothing about the learner.
       this.#complete(step, this.#early.has(step.id))
     }
-    if (!this.#openSteps().length) this.#finishWhenTidy()
+    const open = this.#openSteps()
+    if (!open.length) return this.#finishWhenTidy()
+    // It stays said until it is right, and then the next one is named.
+    const again = open.find(({ id }) => this.#counted.has(id))
+    if (again && this.#feedback?.kind !== 'miss')
+      this.#feedback = { kind: 'miss', text: this.#whatIsWrong(again) }
   }
 
   /** The last look. What does not belong has to come off, and what was moved away again is open again. */
@@ -487,7 +492,7 @@ export class ProcedureSession {
     let text: string
     if (undone.length) {
       for (const { id } of undone) this.#done.delete(id)
-      text = `Something that belongs on the ${this.#nameOf(undone[0]!.to!)} is gone.`
+      text = this.#whatIsWrong(this.#steps.find((step) => undone.includes(step))!)
     } else if (stray) {
       const words = `Something on the ${this.#nameOf(stray)} does not belong there. Look again, and take it off.`
       // The words are the open step then, unless the learner works without the steps.
@@ -503,6 +508,14 @@ export class ProcedureSession {
     } else return this.#finish()
     // What was just said about one thing helps more.
     if (this.#feedback?.kind !== 'miss') this.#feedback = { kind: 'miss', text }
+  }
+
+  /** What is no longer as it was where this step put something. */
+  #whatIsWrong(step: Step): string {
+    const surface = this.#nameOf(step.to!)
+    return this.#checks!.hasTooMany(step)
+      ? `There is too much on the ${surface}. Count again.`
+      : `Something that belongs on the ${surface} is gone.`
   }
 
   #nameOf(id: string): string {
