@@ -72,7 +72,7 @@ const LIST = {
   tx: facts('tx', 'Texas'),
   ut: facts('ut', 'Utah', {
     coverage: {
-      updated: '2026-12-28',
+      compared: '2026-12-28',
       subjects: {
         math: [
           {
@@ -247,6 +247,8 @@ test('a compared state shows what is covered, what is missing and by which cours
   await expect(
     math.getByText('6 of 12 state standards covered, 1 in part, 4 not covered yet, 1 not checked yet.'),
   ).toBeVisible()
+  await expect(math.getByText('Not compared yet: grades 4 and 5.')).toBeVisible()
+  await expect(math.getByText('Compared with an older version of the state standards.')).toBeVisible()
   await math.getByRole('button').click()
   await expect(math.getByRole('heading', { name: 'Grades 6 to 8' })).toBeVisible()
   await expect(math.getByText('Not covered yet: 3.OA.1, 3.OA.2')).toBeVisible()
@@ -258,10 +260,10 @@ test('a compared state shows what is covered, what is missing and by which cours
   else {
     const row = table.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'Math' }) })
     await expect(row.getByRole('cell')).toHaveText([
-      'Not checked',
+      'No state standards',
       'Partly',
       'Not covered yet',
-      'Not checked',
+      'No state standards',
     ])
   }
 

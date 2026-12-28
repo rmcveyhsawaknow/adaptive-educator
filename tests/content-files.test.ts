@@ -78,14 +78,14 @@ it('counts what is covered and names what is missing and the courses', () => {
       'ca',
       {
         id: 'ca' as const,
-        updated: '2026-12-28',
+        compared: '2026-12-28',
         subjects: { math: [{ ...entry, courses: [course.id] }] },
       },
     ],
   ])
   const list = buildStates({ ...library, coverage })
   expect(list.ca!.coverage).toEqual({
-    updated: '2026-12-28',
+    compared: '2026-12-28',
     subjects: {
       math: [{ ...entry, covered: 2, part: 1, courses: [{ id: course.id, title: course.title }] }],
     },

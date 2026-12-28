@@ -192,15 +192,21 @@ export const sumCoverage = (entries: readonly CoverageCount[]): CoverageSum =>
     { total: 0, covered: 0, part: 0, missing: 0 },
   )
 
-/** One word for some standards. A code nobody compared never counts as missing. */
-export function coverageWord({ total, covered, part, missing }: CoverageSum): CoverageWord {
-  if (total > 0 && covered === total) return 'covered'
-  if (total > 0 && missing === total) return 'missing'
+/**
+ * One word for some standards. A code nobody compared never counts as missing. With `complete` false, some grades were
+ * not compared at all, so nothing can be called wholly covered or wholly missing.
+ */
+export function coverageWord(
+  { total, covered, part, missing }: CoverageSum,
+  complete = true,
+): CoverageWord {
+  if (complete && total > 0 && covered === total) return 'covered'
+  if (complete && total > 0 && missing === total) return 'missing'
   return covered + part > 0 ? 'part' : 'unchecked'
 }
 
 export function coverageInWords({ total, covered, part, missing }: CoverageSum): string {
-  if (total === 0) return 'We have not compared this yet.'
+  if (covered + part + missing === 0) return 'We have not compared this yet.'
   const rest = total - covered - part - missing
   const parts = [
     `${covered} of ${total} state standards covered`,
@@ -210,3 +216,20 @@ export function coverageInWords({ total, covered, part, missing }: CoverageSum):
   ].filter((text) => typeof text === 'string')
   return `${parts.join(', ')}.`
 }
+
+const EVERY_GRADE = Array.from({ length: 13 }, (_, grade) => grade)
+/** Grades the state has standards for and nobody compared. A document that does not name its grades may have them all. */
+export function gradesNotCompared(
+  documents: readonly Pick<StateDocument, 'grades'>[],
+  entries: readonly Pick<CoverageCount, 'grades'>[],
+  choice: GradeChoice,
+): number[] {
+  const asked = new Set(documents.flatMap(({ grades }) => grades ?? EVERY_GRADE))
+  const compared = new Set(entries.flatMap(({ grades }) => grades))
+  return EVERY_GRADE.filter(
+    (grade) => asked.has(grade) && !compared.has(grade) && fitsGrades([grade], choice),
+  )
+}
+/** Whether some standards are for grades on both sides of the choice. They count in full on each side. */
+export const reachesBeyond = (entries: readonly Pick<CoverageCount, 'grades'>[], choice: GradeChoice) =>
+  choice !== 'all' && entries.some(({ grades }) => grades.some((grade) => !fitsGrades([grade], choice)))

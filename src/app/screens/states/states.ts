@@ -18,12 +18,14 @@ import {
   fitsGrades,
   GRADE_BANDS,
   gradesInWords,
+  gradesNotCompared,
   groupTests,
   isOld,
   listed,
   endOfTest,
   notFoundInWords,
   notSetInWords,
+  reachesBeyond,
   sumCoverage,
   testRule,
   whoGraduates,
@@ -68,8 +70,8 @@ const WORD_ICONS: Record<CoverageWord, IconName> = {
   missing: 'minus',
   unchecked: 'help',
 }
-const wordOf = (entries: readonly CoverageCount[]) => {
-  const word = coverageWord(sumCoverage(entries))
+const wordOf = (entries: readonly CoverageCount[], complete = true) => {
+  const word = coverageWord(sumCoverage(entries), complete)
   return el('span', { class: 'state-word' }, icon(WORD_ICONS[word]), COVERAGE_WORDS[word])
 }
 const fitting = (entries: readonly CoverageCount[] | undefined, grades: GradeChoice) =>
@@ -79,7 +81,7 @@ const fitting = (entries: readonly CoverageCount[] | undefined, grades: GradeCho
 function coveragePart(entries: readonly CoverageCount[]): Child[] {
   if (entries.length === 0) return []
   const byId = new Map(entries.flatMap(({ courses }) => courses).map((course) => [course.id, course.title]))
-  const documents = new Map(entries.map(({ document }) => [document.title, document]))
+  const documents = new Map(entries.map(({ document }) => [document.title + document.link, document]))
   const isOlder = (title: string) =>
     entries.some(({ document, older }) => older && document.title === title)
   return [
@@ -107,14 +109,28 @@ function coveragePart(entries: readonly CoverageCount[]): Child[] {
   ]
 }
 
+/** A state without standards for some grades has nothing to compare there, which is not the same as not checked. */
+function tableWord(
+  entry: StateFacts['standards'][StateSubject],
+  entries: readonly CoverageCount[] | undefined,
+  band: GradeChoice,
+): Child {
+  const counts = fitting(entries, band)
+  if (entry.status === 'not-found') return wordOf([])
+  const documents =
+    entry.status === 'found' ? entry.documents.filter(({ grades }) => fitsGrades(grades, band)) : []
+  if (documents.length + counts.length === 0) return 'No state standards'
+  return wordOf(counts, gradesNotCompared(documents, counts, band).length === 0)
+}
+
 /** All subjects by grade band, for wide screens. The cards below it say the same, with more. */
-function coverageTable({ subjects }: StateCoverage, state: string): HTMLElement {
+function coverageTable({ subjects }: StateCoverage, facts: StateFacts): HTMLElement {
   const bands = Object.keys(GRADE_BANDS) as (keyof typeof GRADE_BANDS)[]
   const head = (words: string, scope: 'col' | 'row') => el('th', { scope }, words)
   return el(
     'table',
     { class: 'state-table' },
-    el('caption', { class: 'only-read' }, `How our courses fit ${state}, by subject and grades`),
+    el('caption', { class: 'only-read' }, `How our courses fit ${facts.name}, by subject and grades`),
     el('thead', {}, el('tr', {}, head('Subject', 'col'), ...bands.map((band) => head(band, 'col')))),
     el(
       'tbody',
@@ -124,7 +140,9 @@ function coverageTable({ subjects }: StateCoverage, state: string): HTMLElement 
           'tr',
           {},
           head(AREA_NAMES[subject], 'row'),
-          ...bands.map((band) => el('td', {}, wordOf(fitting(subjects[subject], band)))),
+          ...bands.map((band) =>
+            el('td', {}, tableWord(facts.standards[subject], subjects[subject], band)),
+          ),
         ),
       ),
     ),
@@ -209,10 +227,18 @@ function subjectCard(
   const documents = entry.documents.filter((document) => fitsGrades(document.grades, grades))
   if (documents.length + counts.length === 0)
     return opening(title, 'None for these grades', el('p', {}, 'We found standards for other grades only.'))
+  const left = gradesNotCompared(documents, counts, grades)
   return opening(
     title,
     coverage
-      ? [wordOf(counts), small(coverageInWords(sumCoverage(counts)))]
+      ? [
+          wordOf(counts, left.length === 0),
+          small(coverageInWords(sumCoverage(counts))),
+          counts.length > 0 && left.length > 0 && small(`Not compared yet: ${gradesInWords(left)}.`),
+          counts.some(({ older }) => older) &&
+            small('Compared with an older version of the state standards.'),
+          reachesBeyond(counts, grades) && small('Some of these standards are for other grades as well.'),
+        ]
       : documents.length === 1
         ? documents[0].title
         : `${documents.length} documents`,
@@ -312,10 +338,13 @@ const factsOf = (facts: StateFacts & { coverage?: StateCoverage }, grades: Grade
     {},
     facts.coverage ? `How our courses fit ${facts.name}` : `What ${facts.name} asks students to learn`,
   ),
-  !!facts.coverage && grades === 'all' && coverageTable(facts.coverage, facts.name),
+  !!facts.coverage && grades === 'all' && coverageTable(facts.coverage, facts),
   ...STATE_SUBJECTS.map((subject) => subjectCard(facts.name, subject, facts, grades, facts.coverage)),
   !!facts.coverage && whatWordsMean(),
-  !!facts.coverage && small(`Compared on ${dayInWords(facts.coverage.updated)}.`),
+  !!facts.coverage &&
+    small(
+      `The oldest of these comparisons is from ${dayInWords(facts.coverage.compared)}.${isOld(facts.coverage.compared) ? ' Standards or courses may have changed since.' : ''}`,
+    ),
   el('h2', {}, `What ${facts.name} tests`),
   ...testCards(facts, facts.name, grades),
   el('h2', {}, 'To graduate'),

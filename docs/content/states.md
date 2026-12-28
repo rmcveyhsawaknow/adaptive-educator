@@ -93,7 +93,7 @@ May be open: `classOf`, `unit`, `total`, `subjects`, `test`.
 
 One file for each state in `content/standards/coverage/`, such as `tx.json`. A script writes them from the course evaluations ([#350](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/350)), so do not edit them by hand. The content check tests the form. A state without a file, or a subject that is not in it, is shown as not compared.
 
-`updated` is the day the script ran. `subjects` has a list for each subject, with one entry for each grade or group of grades:
+`compared` is the day of the oldest course evaluation behind the counts. `subjects` has a list for each subject, with one entry for each grade or group of grades:
 
 | Field | Meaning |
 | --- | --- |
@@ -101,10 +101,10 @@ One file for each state in `content/standards/coverage/`, such as `tx.json`. A s
 | `document` | The `title` of the state document that was compared, and its `link` when we have one |
 | `older` | `true` when the state has a newer version than this document |
 | `total` | How many different codes the document has for these grades |
-| `covered`, `part`, `missing` | Lists of the state's codes. Each code stands in one list only |
+| `covered`, `part`, `missing` | Lists of the state's codes. Each code stands in one list only, and in one entry of the subject |
 | `courses` | Ids of the published courses behind `covered` and `part`. A draft does not count, because learners cannot open it |
 | `note` | Optional, in plain words for parents. For example that one code stands for several standards |
 
 `missing` holds only codes that were compared and that no published course teaches. What is in no list is shown as not checked yet. A code that stands for several standards is `covered` only when all of them are.
 
-The page uses one word: Covered when every code is covered, Not covered yet when every code is missing, Partly when any code is covered or partly covered, and otherwise Not checked.
+The page uses one word: Covered when every code is covered, Not covered yet when every code is missing, Partly when any code is covered or partly covered, and otherwise Not checked. When the state has standards for grades that no entry names, the page says so, and the word is never Covered or Not covered yet. An entry may span several grade groups. It then counts in each of them, and the page says that too. A subject can only be here when the state file has standards for it.

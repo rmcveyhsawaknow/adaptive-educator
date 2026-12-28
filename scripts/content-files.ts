@@ -52,8 +52,8 @@ export function buildStates(library: ContentLibrary, sources = '{"sources":[]}')
   )
 }
 
-const countCoverage = ({ courses }: ContentLibrary, { updated, subjects }: Coverage): StateCoverage => ({
-  updated,
+const countCoverage = ({ courses }: ContentLibrary, { compared, subjects }: Coverage): StateCoverage => ({
+  compared,
   subjects: Object.fromEntries(
     Object.entries(subjects).map(([subject, entries]) => [
       subject,

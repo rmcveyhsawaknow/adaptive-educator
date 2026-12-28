@@ -65,7 +65,7 @@ export type CoverageCount = Omit<CoverageEntry, 'covered' | 'part' | 'courses'> 
   courses: { id: string; title: string }[]
 }
 export interface StateCoverage {
-  updated: string
+  compared: string
   subjects: Partial<Record<StateSubject, CoverageCount[]>>
 }
 

@@ -29,7 +29,7 @@ import {
   type Wing,
 } from './content.ts'
 import { coverageSchema, type Coverage } from './coverage.ts'
-import { stateSchema, type StateFacts } from './states.ts'
+import { stateSchema, type StateFacts, type StateSubject } from './states.ts'
 import { checkSkills } from '../engine/skill-graph.ts'
 
 export interface ContentProblem {
@@ -364,13 +364,27 @@ function checkCoverage({ states, coverage, courses }: ContentLibrary, report: Re
   for (const [code, { subjects }] of coverage) {
     const file = `standards/coverage/${code}.json`
     if (!states.has(code)) report(file, ['id'], `There is no standards/states/${code}.json`)
-    for (const [subject, entries] of Object.entries(subjects))
-      entries.forEach(({ courses: named = [] }, i) =>
+    for (const [subject, entries] of Object.entries(subjects)) {
+      const facts = states.get(code)?.standards[subject as StateSubject]
+      if (facts && facts.status !== 'found')
+        report(
+          file,
+          ['subjects', subject],
+          `standards/states/${code}.json names no standards for this subject`,
+        )
+      // The page adds the entries up, so a code in two of them would count twice.
+      const seen = new Set<string>()
+      entries.forEach(({ courses: named = [], covered, part, missing }, i) => {
+        const all = [...covered, ...part, ...missing]
+        const twice = all.find((id) => seen.has(id))
+        if (twice) report(file, ['subjects', subject, i], `"${twice}" already counts for other grades`)
+        for (const id of all) seen.add(id)
         named.forEach((id, j) => {
           if (courses.get(id)?.course.status !== 'published')
             report(file, ['subjects', subject, i, 'courses', j], `There is no published course "${id}"`)
-        }),
-      )
+        })
+      })
+    }
   }
 }
 

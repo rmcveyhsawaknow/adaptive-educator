@@ -3,6 +3,8 @@ import {
   aboutDocument,
   coverageInWords,
   coverageWord,
+  gradesNotCompared,
+  reachesBeyond,
   fitsGrades,
   endOfTest,
   gradesInWords,
@@ -156,6 +158,22 @@ describe('coverage', () => {
       '3 of 10 state standards covered, 2 in part, 1 not covered yet, 4 not checked yet.',
     )
     expect(coverageInWords(sum(2, 2))).toBe('2 of 2 state standards covered.')
-    expect(coverageInWords(sum(0))).toBe('We have not compared this yet.')
+    expect(coverageInWords(sum(4))).toBe('We have not compared this yet.')
+  })
+
+  it('calls nothing wholly covered or missing while some grades were not compared', () => {
+    expect(coverageWord(sum(3, 3), false)).toBe('part')
+    expect(coverageWord(sum(3, 0, 0, 3), false)).toBe('unchecked')
+    const documents = [{ grades: [0, 1, 2, 3, 4] }]
+    expect(gradesNotCompared(documents, [{ grades: [3] }], 'all')).toEqual([0, 1, 2, 4])
+    expect(gradesNotCompared(documents, [{ grades: [3] }], '3-5')).toEqual([4])
+    expect(gradesNotCompared(documents, [{ grades: [3] }], '9-12')).toEqual([])
+    expect(gradesNotCompared([{}], [{ grades: [9, 10] }], '9-12')).toEqual([11, 12])
+  })
+
+  it('knows standards that are for other grades as well', () => {
+    expect(reachesBeyond([{ grades: [0, 1, 2, 3] }], 'K-2')).toBe(true)
+    expect(reachesBeyond([{ grades: [0, 1, 2] }], 'K-2')).toBe(false)
+    expect(reachesBeyond([{ grades: [0, 1, 2, 3] }], 'all')).toBe(false)
   })
 })

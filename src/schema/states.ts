@@ -5,7 +5,7 @@ import { DIPLOMA_AREAS, STATES, STATE_SUBJECTS, type StateCode, type StateSubjec
 
 export * from './state-names.ts'
 
-const line = (max: number) =>
+export const line = (max: number) =>
   z
     .string()
     .max(max)

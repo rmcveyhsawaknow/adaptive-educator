@@ -2,9 +2,9 @@
 // writes these files from the course evaluations. docs/content/states.md explains the fields.
 import { z } from 'zod'
 import { STATE_SUBJECTS, STATES, type StateCode } from './state-names.ts'
-import { checked, grades, listOnce, name, note, unique, url } from './states.ts'
+import { checked, grades, line, listOnce, name, note, unique, url } from './states.ts'
 
-const codes = z.array(z.string().min(1).max(80)).refine(unique, 'A code is listed twice')
+const codes = z.array(line(80)).refine(unique, 'A code is listed twice')
 
 const entrySchema = z
   .strictObject({
@@ -34,13 +34,15 @@ const entrySchema = z
       issue('total', `There are ${all.length} codes in the lists, more than the total`)
     if (covered.length + part.length > 0 && !courses)
       issue('courses', 'Name the courses that cover these codes')
+    if (covered.length + part.length === 0 && courses)
+      issue('courses', 'These courses cover nothing here, so leave them out')
   })
 
 export const coverageSchema = z
   .strictObject({
     $schema: z.string().optional(),
     id: z.enum(Object.keys(STATES) as [StateCode, ...StateCode[]]),
-    updated: checked.describe('The day the script wrote this file'),
+    compared: checked.describe('The day of the oldest course evaluation behind these counts'),
     subjects: z
       .partialRecord(
         z.enum(STATE_SUBJECTS),
@@ -51,6 +53,10 @@ export const coverageSchema = z
             (list) => unique(list.map((entry) => [...entry.grades].sort().join())),
             'The same grades are listed twice',
           ),
+      )
+      .refine(
+        (subjects) => Object.keys(subjects).length > 0,
+        'Leave the file out when nothing was compared',
       )
       .describe('A subject that is not here was not compared'),
   })

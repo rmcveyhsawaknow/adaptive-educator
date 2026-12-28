@@ -5,10 +5,10 @@
   "properties": {
     "$schema": { "$ref": "#/definitions/__schema0" },
     "id": { "$ref": "#/definitions/__schema1" },
-    "updated": { "$ref": "#/definitions/__schema2" },
+    "compared": { "$ref": "#/definitions/__schema2" },
     "subjects": { "$ref": "#/definitions/__schema3" }
   },
-  "required": ["id", "updated", "subjects"],
+  "required": ["id", "compared", "subjects"],
   "additionalProperties": false,
   "description": "What published courses cover of the standards of one state",
   "definitions": {
@@ -73,7 +73,7 @@
       "type": "string",
       "format": "date",
       "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
-      "description": "The day the script wrote this file"
+      "description": "The day of the oldest course evaluation behind these counts"
     },
     "__schema3": {
       "type": "object",
@@ -131,7 +131,7 @@
       "description": "Taught, practiced and tested by published courses",
       "allOf": [{ "$ref": "#/definitions/__schema17" }]
     },
-    "__schema16": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "__schema16": { "type": "string", "maxLength": 80, "pattern": "^[^\\r\\n]*$" },
     "__schema17": { "type": "array", "items": { "$ref": "#/definitions/__schema16" } },
     "__schema18": { "description": "Covered in part", "allOf": [{ "$ref": "#/definitions/__schema17" }] },
     "__schema19": {

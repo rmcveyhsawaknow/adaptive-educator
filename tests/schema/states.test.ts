@@ -299,7 +299,7 @@ describe('coverage of a state', () => {
     const files = readContentFolder('content')
     files.set('courses/fractions/course.json', courseText(status))
     if (!state) files.delete('standards/states/tx.json')
-    const file = { id: 'tx', updated: '2026-12-28', subjects: { math: [{ ...entry(), ...over }] } }
+    const file = { id: 'tx', compared: '2026-12-28', subjects: { math: [{ ...entry(), ...over }] } }
     files.set(COVERAGE, JSON.stringify(file))
     return validateContent(files)
       .problems.filter((problem) => problem.file === COVERAGE)
@@ -316,11 +316,25 @@ describe('coverage of a state', () => {
     ['more codes than the total', { total: 2 }, 'more than the total'],
     ['covered codes without a course', { courses: undefined }, 'Name the courses'],
     ['a course that does not exist', { courses: ['nope'] }, 'no published course "nope"'],
+    ['courses that cover nothing', { covered: [], part: [] }, 'cover nothing here'],
     ['an entry without a document', { document: undefined }, 'math[0].document'],
   ])('refuses %s', (_, over, expected) => {
     const found = problemsOf(over)
     expect(found).toHaveLength(1)
     expect(found[0]).toContain(expected)
+  })
+
+  it('refuses a code that counts in two entries, and a file with nothing in it', () => {
+    const files = readContentFolder('content')
+    files.set('courses/fractions/course.json', courseText('published'))
+    const messages = (subjects: object) => {
+      files.set(COVERAGE, JSON.stringify({ id: 'tx', compared: '2026-12-28', subjects }))
+      return validateContent(files).problems.map(({ message }) => message)
+    }
+    expect(messages({ math: [entry(), { ...entry(), grades: [4, 5], covered: ['x'], part: [] }] })).toEqual(
+      ['"c" already counts for other grades'],
+    )
+    expect(messages({})).toEqual(['Leave the file out when nothing was compared'])
   })
 
   it('refuses a draft course and a state without facts', () => {
