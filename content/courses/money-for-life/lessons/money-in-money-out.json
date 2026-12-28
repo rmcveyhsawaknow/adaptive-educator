@@ -1,0 +1,258 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "money-in-money-out",
+  "title": "Money in, money out",
+  "summary": "Read a pay stub, sort your spending, and make a plan for the month.",
+  "skills": ["social-studies.economics.personal-budget"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A surprise on payday",
+      "body": "Mara gets her first full-time job. It pays \\$2,300 a month, and she plans to spend \\$2,300. On payday, only \\$1,900 arrives. Where is the rest? (The numbers are made up.)"
+    },
+    {
+      "id": "stub",
+      "type": "text",
+      "title": "Before and after",
+      "body": "The \\$2,300 is her **gross pay**: all that she earns. Taxes, Social Security and Medicare come off first, and often insurance, too. What is left is her *net pay*, or **take-home pay**. Only this can go into a budget. In many countries it works in a similar way.",
+      "sources": ["cfpb-stub"]
+    },
+    {
+      "id": "month",
+      "type": "image",
+      "title": "A plan for the month",
+      "image": {
+        "src": "media/month.svg",
+        "alt": "Table for a normal month, in dollars. Take-home pay 1,900. Needs 1,250. Wants 300. Savings 200. Set aside for big bills 150."
+      },
+      "body": "A **budget** is a plan for your money.\n\n- *Needs*: rent, food, the bus to work, the minimum payment on a loan\n- *Wants*: things that make life nicer\n- *Savings*: money for later\n- *Set aside*: a part of the big bills that do not come every month, such as car insurance\n\n(The numbers are made up.)",
+      "sources": ["ftc-budget"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Mara’s car insurance costs \\$900, and it comes twice a year. How does it fit into a monthly budget? (The numbers are made up.)",
+      "work": [
+        "How much a year? 2 × \\$900 = \\$1,800.",
+        "How much a month? \\$1,800 ÷ 12 = \\$150.",
+        "She puts \\$150 aside each month, even when no bill comes."
+      ],
+      "answer": "When the bill arrives, the money is there. Without this step, one letter would break the month."
+    },
+    {
+      "id": "try-net",
+      "type": "check",
+      "title": "What is left?",
+      "item": {
+        "id": "left-this-month",
+        "type": "numeric",
+        "skills": ["social-studies.economics.personal-budget"],
+        "prompt": "Sam takes home \\$1,650. His needs cost \\$1,100, his wants \\$280, and he sets \\$120 aside for big bills. (The numbers are made up.) How much can he save?",
+        "answer": 150,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "Subtract all three from the take-home pay.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,650 − 1,100 − 280 − 120 = 150.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 270,
+            "feedback": "Do not forget the money that he sets aside."
+          },
+          {
+            "answer": 430,
+            "feedback": "Subtract his wants, too."
+          },
+          {
+            "answer": 550,
+            "feedback": "This is what is left after his needs only."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-pay",
+          "type": "choice",
+          "skills": ["social-studies.economics.personal-budget"],
+          "prompt": "Which number goes at the top of a budget?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the take-home pay"
+            },
+            {
+              "id": "b",
+              "text": "the gross pay from the contract",
+              "feedback": "Taxes come off before you get it."
+            },
+            {
+              "id": "c",
+              "text": "the pay that you hope for next year",
+              "feedback": "You can’t spend it now."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which money really arrives?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can plan only with money that reaches you.",
+          "difficulty": 1.25,
+          "sources": ["cfpb-stub"]
+        },
+        {
+          "id": "big-bill",
+          "type": "numeric",
+          "skills": ["social-studies.economics.personal-budget"],
+          "prompt": "A phone plan costs \\$240 a year, and a school trip costs \\$360 a year. (The numbers are made up.) How much should be set aside each month for both?",
+          "answer": 50,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Add the two, and then share them over 12 months.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "240 + 360 = 600, and 600 ÷ 12 = 50.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 600,
+              "feedback": "This is for the whole year."
+            },
+            {
+              "answer": 30,
+              "feedback": "This is only the trip."
+            },
+            {
+              "answer": 20,
+              "feedback": "This is only the phone."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-sort",
+      "type": "check",
+      "title": "Need, want or later?",
+      "item": {
+        "id": "need-want",
+        "type": "match",
+        "skills": ["social-studies.economics.personal-budget"],
+        "prompt": "Kenji lives alone and takes the train to work. Match each cost with its group.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "his train pass for work",
+            "right": "needs"
+          },
+          {
+            "id": "p2",
+            "left": "a second game console",
+            "right": "wants"
+          },
+          {
+            "id": "p3",
+            "left": "\\$40 a month for a course next year",
+            "right": "savings"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What happens if he does not pay for it this month?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without the train, he can’t get to work. The console is nice to have. The course is for later.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "same-thing",
+          "type": "choice",
+          "skills": ["social-studies.economics.personal-budget"],
+          "prompt": "For whom is internet at home most clearly a *need*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "for Eli, who watches films",
+              "feedback": "He could do without."
+            },
+            {
+              "id": "b",
+              "text": "for Noor, who works from home"
+            },
+            {
+              "id": "c",
+              "text": "for Ida, who likes to shop online",
+              "feedback": "She likes it, but nothing here says that she depends on it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who would lose their income without it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Noor can’t earn money without it. So the same thing can be a need or a want.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "first-look",
+          "type": "choice",
+          "skills": ["social-studies.economics.personal-budget"],
+          "prompt": "Your spending is always higher than your plan. What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Write down what you really spend."
+            },
+            {
+              "id": "b",
+              "text": "Take a loan each month to close the gap.",
+              "feedback": "Then the gap grows, because loans cost money."
+            },
+            {
+              "id": "c",
+              "text": "Throw the plan away, because it does not work.",
+              "feedback": "It shows you that something is off."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you need to know before you can change something?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then you see where the money goes, and you can change the spending or the plan.",
+          "difficulty": 2.2,
+          "sources": ["ftc-budget"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "One week",
+      "body": "Write down everything that you spend for one week, even small things. What surprises you?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A bad month”. The plan is good. Then the car breaks down."
+    }
+  ]
+}

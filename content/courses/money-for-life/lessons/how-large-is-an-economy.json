@@ -1,0 +1,281 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-large-is-an-economy",
+  "title": "How large is an economy?",
+  "summary": "Read GDP, correct it for prices, and see what it leaves out.",
+  "skills": ["social-studies.economics.economic-indicators"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-argue",
+        "type": "choice",
+        "skills": ["social-studies.economics.marginal-choices"],
+        "prompt": "A city has nine parks and thinks about a tenth. Which question is the right one?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Are parks good for a city or bad for it, all in all?",
+            "feedback": "This is all or nothing."
+          },
+          {
+            "id": "b",
+            "text": "How much money did the city pay for the nine parks?",
+            "feedback": "This money is spent."
+          },
+          {
+            "id": "c",
+            "text": "What would one more park add, and what would it cost?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is the next step?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The nine parks are there anyway.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The pulse of a country",
+      "body": "A doctor can’t see “health”. So they measure your pulse, your temperature and your blood pressure. A country has such numbers, too. They are called **economic indicators**."
+    },
+    {
+      "id": "gdp",
+      "type": "text",
+      "title": "Everything that is made",
+      "body": "The first one is **GDP**, gross domestic product. It is the value of all *final* goods and services that a country makes in a year. “Final” means that the bread counts, but the flour in it does not count a second time. If a country really makes much less for some time, it is in a **recession**: companies sell less, and people lose jobs.",
+      "sources": ["os-gdp"]
+    },
+    {
+      "id": "real",
+      "type": "text",
+      "title": "Take the prices out",
+      "body": "But careful. If all prices double and nothing else changes, GDP doubles, too. Nobody has more bread. So economists take the change in prices out. What is left is **real GDP**. For small numbers, there is a quick way:\n\n*real growth ≈ growth of GDP − rise in prices*\n\nIn the United States, real GDP grew by 2.4% from the end of 2023 to the end of 2024. In the next four quarters, it grew by 2.0%.",
+      "sources": ["os-gdp", "erp-2026"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The GDP of a country grows by 7%. Prices rise by 5%. The number of people grows by 2%. Are people better off on average? (The numbers are made up.)",
+      "work": ["Real growth: about 7 − 5 = 2%.", "Per person: about 2 − 2 = 0%."],
+      "answer": "No. The country makes about 2% more, but it shares it among 2% more people. So compare **GDP per person** when you ask how people live.",
+      "sources": ["os-gdp"]
+    },
+    {
+      "id": "try-real",
+      "type": "check",
+      "title": "Real or not?",
+      "item": {
+        "id": "real-growth",
+        "type": "numeric",
+        "skills": ["social-studies.economics.economic-indicators"],
+        "prompt": "GDP grows by 6.5%, and prices rise by 4%. (The numbers are made up.) About how large is real growth, in percent?",
+        "answer": 2.5,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Take the rise in prices out.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6.5 − 4 = 2.5.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 10.5,
+            "feedback": "Subtract the prices, and do not add them."
+          },
+          {
+            "answer": 6.5,
+            "feedback": "This still has the higher prices in it."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "what-counts",
+          "type": "choice",
+          "skills": ["social-studies.economics.economic-indicators"],
+          "prompt": "Which one is part of the GDP of Mexico?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a car that is built in Japan and sold in Mexico",
+              "feedback": "It was made in Japan."
+            },
+            {
+              "id": "b",
+              "text": "a haircut in Mexico City"
+            },
+            {
+              "id": "c",
+              "text": "dinner that a father cooks for his children",
+              "feedback": "Nobody pays for it, so it is not counted."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What was made inside the country *and* sold?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is a service that is made and sold inside the country.",
+          "difficulty": 1.85,
+          "sources": ["os-gdp"]
+        },
+        {
+          "id": "per-person",
+          "type": "numeric",
+          "skills": ["social-studies.economics.economic-indicators"],
+          "prompt": "A country has a real GDP of \\$600 billion and 20 million people. Next year, GDP is \\$630 billion and there are 21 million people. (The numbers are made up.) By how many dollars does GDP per person change?",
+          "answer": 0,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Work out GDP per person for both years.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "600 billion ÷ 20 million = 30,000, and 630 billion ÷ 21 million = 30,000.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 30000,
+              "feedback": "This is GDP per person in each year. How much does it *change*?"
+            },
+            {
+              "answer": 5,
+              "feedback": "This is the growth of GDP in percent."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leaves-out",
+      "type": "text",
+      "title": "What GDP can’t see",
+      "body": "GDP is a number about *making and selling*. It leaves out much:\n\n- work at home and care for others\n- clean air, free time and health\n- how the money is shared: a few can have nearly all of it",
+      "sources": ["os-gdp"]
+    },
+    {
+      "id": "try-limits",
+      "type": "check",
+      "title": "What is missing?",
+      "item": {
+        "id": "gdp-limit",
+        "type": "choice",
+        "skills": ["social-studies.economics.economic-indicators"],
+        "prompt": "A storm destroys 1,000 houses. In the next year, they are rebuilt, and GDP grows. What does this show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "GDP counts work, and not what was lost."
+          },
+          {
+            "id": "b",
+            "text": "Storms make a country richer in the end.",
+            "feedback": "People have the same houses as before, and less money."
+          },
+          {
+            "id": "c",
+            "text": "GDP must have been counted wrongly.",
+            "feedback": "It was counted by its rules."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Are the people better off than before the storm?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The new houses count. The old ones that were lost do not.",
+        "difficulty": 2.3,
+        "sources": ["os-gdp"]
+      },
+      "others": [
+        {
+          "id": "which-missing",
+          "type": "choice",
+          "skills": ["social-studies.economics.economic-indicators"],
+          "prompt": "Which one is *not* in GDP?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a train ticket",
+              "feedback": "It is sold."
+            },
+            {
+              "id": "b",
+              "text": "a new bridge over a river for the trains",
+              "feedback": "It is made and paid for."
+            },
+            {
+              "id": "c",
+              "text": "a grandmother who looks after a baby"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one is not paid?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It has great value, but nobody pays for it.",
+          "difficulty": 1.85,
+          "sources": ["os-gdp"]
+        },
+        {
+          "id": "same-gdp",
+          "type": "choice",
+          "skills": ["social-studies.economics.economic-indicators"],
+          "prompt": "Two countries have the same GDP per person. Which question tells you most about how *poor* people live there?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How is the money shared?"
+            },
+            {
+              "id": "b",
+              "text": "Which one has more people?",
+              "feedback": "GDP per person already counts this."
+            },
+            {
+              "id": "c",
+              "text": "Which one has the higher GDP?",
+              "feedback": "This depends on the number of people."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does an average hide?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An average can hide that a few have nearly all of it.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Prices and jobs”. Two more numbers that touch every family."
+    }
+  ]
+}
