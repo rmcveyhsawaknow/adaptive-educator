@@ -32,7 +32,7 @@ export const reachAt = (phase: number) =>
   (REACH.bent - REACH.far) * ease(0.48, 0.6, phase)
 /** How high the middle of the box is above the lowest disc, in meters. */
 export const heightAt = (phase: number) =>
-  0.085 - 0.023 * ease(0.06, 0.12, phase) - 0.075 * ease(0.48, 0.6, phase) + 0.098 * ease(0.8, 0.88, phase)
+  0.085 - 0.023 * ease(0.06, 0.12, phase) - 0.1 * ease(0.48, 0.6, phase) + 0.123 * ease(0.8, 0.88, phase)
 /** How much of the load the lift carries, from 0 to 1. */
 export const liftAt = (phase: number) => 1 - ease(0.125, 0.15, phase) + ease(0.75, 0.79, phase)
 /** Is the lift there? From 0 to 1. */

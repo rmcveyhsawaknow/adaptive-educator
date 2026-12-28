@@ -18,7 +18,6 @@ import {
   aidAt,
   ARM,
   BEND,
-  bentAt,
   DISC,
   heightAt,
   liftAt,
@@ -64,8 +63,8 @@ const COLORS = {
   tape: 0xe9d3a4,
   weight: 0x2f6fb5,
   weightLight: 0x8db8e2,
-  pull: 0xd6402b,
-  pullLight: 0xf2a08c,
+  pull: 0x6a2fb0,
+  pullLight: 0xd3b6f2,
   near: 0x30343c,
   even: 0xf2b632,
   odd: 0x4d5562,
@@ -76,7 +75,7 @@ const COLORS = {
 // --- The line of the spine: hollow at the lower back, round at the chest ---
 
 /** The cut runs a little beside the middle of the spine, through a back muscle. */
-const MIDDLE = -0.004
+const MIDDLE = -0.0015
 const WAVE = PI / 0.1
 const lineAt = (s: number) => (s < 0 ? 0.01 * WAVE * s : 0.01 * sin(WAVE * s))
 const slopeAt = (s: number) => 0.01 * WAVE * (s < 0 ? 1 : cos(WAVE * s))
@@ -193,7 +192,7 @@ export function build(tier: Tier): StudySource {
     for (let i = 0; i <= rows; i++) line.push(new Vector2(1, at(i)))
     for (let i = rows; i >= 0; i--) line.push(new Vector2(2, at(i)))
     line.push(line[0]!.clone())
-    const made = new LatheGeometry(line.reverse(), by(20, 56, 128), PI)
+    const made = new LatheGeometry(line, by(20, 56, 128), PI)
     const place = made.getAttribute('position')
     for (let i = 0; i < place.count; i++) {
       const [x, y, z] = [place.getX(i), place.getY(i), place.getZ(i)]
@@ -262,11 +261,13 @@ export function build(tier: Tier): StudySource {
         0.0017 + more,
       ),
     ])
-    const spine = cone(
-      spot(i, -0.0238, -0.0015, 0),
-      0.0027 + more,
-      spot(i, -0.0355 * size, -0.0055, 0),
-      0.0029 + more,
+    // The spike is an upright plate. Farther up, it points more steeply down
+    const slope = 0.001 + 0.0006 * i
+    const end = -0.0345 * size
+    const spine = melt(
+      0.002,
+      cone(spot(i, -0.0238, 0.0008, 0), 0.0022 + more, spot(i, end, 0.0008 - slope, 0), 0.0023 + more),
+      cone(spot(i, -0.0238, -0.0025, 0), 0.0022 + more, spot(i, end, -0.0035 - slope, 0), 0.0023 + more),
     )
     const whole = melt(0.0016, front, ...sides, spine)
     return i === BONES - 1 ? both(whole, top) : whole
@@ -324,7 +325,7 @@ export function build(tier: Tier): StudySource {
       hips,
       new Box3(new Vector3(-0.06, -0.07, -0.075), new Vector3(0.06, 0.03, 0.075)),
       by(0.0026, 0.0017, 0.0012),
-      by(420, 4500, 18000),
+      by(380, 4500, 18000),
     ),
     'bone',
     COLORS.hip,
@@ -380,7 +381,7 @@ export function build(tier: Tier): StudySource {
     const a = leanAt(s)
     return [lineAt(s) + cos(a) * front, s - sin(a) * front, MIDDLE + side]
   }
-  const steps = by(14, 40, 80)
+  const steps = by(11, 40, 80)
   const [lowest, highest] = [-0.03, TRUNK.to - 0.0045]
   nerves(
     limb(
@@ -412,7 +413,7 @@ export function build(tier: Tier): StudySource {
       )
 
   // --- Muscles of the back, and the rest of the trunk ---
-  const inner = trunk(FAT + by(0.0032, 0.0008, 0.0005))
+  const inner = trunk(FAT + by(0.0034, 0.002, 0.0012))
   const canal: Solid = (x, y, z) => {
     const [, front] = besides(x, y)
     return hypot(front + 0.0143, z - MIDDLE) - 0.0062
@@ -454,7 +455,7 @@ export function build(tier: Tier): StudySource {
   )
 
   // --- The load, and an arrow for its weight ---
-  const BOX = { wide: 0.074, high: 0.058, deep: 0.1 }
+  const BOX = { wide: 0.105, high: 0.058, deep: 0.1 }
   const load = body('load', 'load')
   load(new BoxGeometry(BOX.wide, BOX.high, BOX.deep), 'paint', COLORS.box)
   load(
@@ -489,7 +490,7 @@ export function build(tier: Tier): StudySource {
       i % 2 ? COLORS.pullLight : COLORS.pull,
     )
   body('pull', 'pull-tip', { unshaded: true })(
-    tip(0.0075, 0.011).translate(0, -0.0055, 0),
+    tip(0.0058, 0.011).translate(0, -0.0055, 0),
     'paint',
     COLORS.pull,
   )
@@ -553,7 +554,8 @@ export function build(tier: Tier): StudySource {
   )
 
   // --- Motion ---
-  const side = new Vector3(0, 0, 1)
+  /** Where the arrow of the muscle begins, along the spine. */
+  const START = 0.137
   const sized = (n: number) => new Vector3(1, 1, 1).multiplyScalar(max(n, 1e-3))
   const pose = (phase: number): Record<string, Pose> => {
     const weights = shapesAt(phase)
@@ -576,35 +578,34 @@ export function build(tier: Tier): StudySource {
       scale: sized(aidDown),
     }
 
-    // The muscle pulls down, along the back. The arrow begins high up
-    const mix = (row: (line: Line) => number) => {
-      const place = placeAt(phase)
-      const i = min(SHAPES.length - 2, Math.floor(place))
-      const [a, b] = [row(SOFT[i]!), row(SOFT[i + 1]!)]
-      return a + (b - a) * (place - i)
+    // The muscle pulls down, along the back. The arrow begins high up, and each piece follows the line of the muscle
+    const place = placeAt(phase)
+    const shape = min(SHAPES.length - 2, Math.floor(place))
+    const muscleAt = (s: number) => {
+      const [ax, ay] = onLine(SOFT[shape]!, s, -ARM)
+      const [bx, by] = onLine(SOFT[shape + 1]!, s, -ARM)
+      const share = place - shape
+      return new Vector3(ax + (bx - ax) * share, ay + (by - ay) * share, FRONT)
     }
-    const START = 0.118
-    const begin = new Vector3(
-      mix((line) => onLine(line, START, -ARM)[0]),
-      mix((line) => onLine(line, START, -ARM)[1]),
-      FRONT,
-    )
-    const lean = 0.9 * BEND.angle * 0.75 * bentAt(phase) - 0.04
-    const turn = new Quaternion().setFromAxisAngle(side, -lean)
-    const down = new Vector3(0, -1, 0).applyQuaternion(turn)
+    /** From a place on the muscle, down by a length: where the next piece begins. */
+    const next = (s: number, long: number) => {
+      let step = long
+      for (let i = 0; i < 4; i++) step *= long / muscleAt(s).distanceTo(muscleAt(s - step))
+      return s - step
+    }
+    const downward = new Vector3(0, -1, 0)
     const pull = pullAt(phase)
+    let from = START
     for (let i = 0; i < REACH.bent; i++) {
+      const to = next(from, UNIT)
       const share = min(1, max(0, pull - i))
-      made[`pull-${i}`] = {
-        position: begin.clone().addScaledVector(down, i * UNIT),
-        rotation: turn,
-        scale: new Vector3(share > 0.01 ? 1 : 1e-3, max(share, 1e-3), share > 0.01 ? 1 : 1e-3),
-      }
-    }
-    made['pull-tip'] = {
-      position: begin.clone().addScaledVector(down, pull * UNIT),
-      rotation: turn,
-      scale: sized(min(1, pull)),
+      const wide = share > 0.01 ? 1 : 1e-3
+      const [a, b] = [muscleAt(from), muscleAt(to)]
+      const rotation = new Quaternion().setFromUnitVectors(downward, b.clone().sub(a).normalize())
+      made[`pull-${i}`] = { position: a, rotation, scale: new Vector3(wide, max(share, 1e-3), wide) }
+      if (pull >= i && pull <= i + 1)
+        made['pull-tip'] = { position: a.clone().lerp(b, share), rotation, scale: sized(min(1, pull)) }
+      from = to
     }
 
     const zero = new Vector3(0, 0, FRONT)
