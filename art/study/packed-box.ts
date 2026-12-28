@@ -17,6 +17,9 @@ const COLORS = {
   board: 0x8a6b4a,
 }
 
+/** Darker tones of the three layers. */
+const LINES = [0xa8863a, 0x35697c, 0x4c7040]
+
 export function build(tier: Tier): StudySource {
   const { by, bodies, body, block } = workshop(tier)
   const [L, W, H] = [COUNT.length * CUBE, COUNT.width * CUBE, COUNT.height * CUBE]
@@ -60,7 +63,8 @@ export function build(tier: Tier): StudySource {
     for (let row = 0; row < COUNT.width; row++)
       for (let column = 0; column < COUNT.length; column++) {
         const id = groupOf(column, row, layer)
-        const size = CUBE - 0.0005
+        // On the low tier a wider gap takes the place of the round edges
+        const size = CUBE - by(0.0016, 0.0005, 0.0005)
         add[id]!(
           (tier === 'low'
             ? new BoxGeometry(size, size, size)
@@ -70,6 +74,16 @@ export function build(tier: Tier): StudySource {
           COLORS[id],
         )
       }
+
+  // On the low tier, thin dark lines show where one row ends and the next begins
+  if (tier === 'low')
+    for (const [layer, id] of ['first-layer', 'second-layer', 'third-layer'].entries())
+      for (let row = 1; row < COUNT.width; row++)
+        add[id]!(
+          new BoxGeometry(L, 0.0004, 0.0013).translate(0, (layer + 1) * CUBE - 0.0004, W / 2 - row * CUBE),
+          'paint',
+          LINES[layer]!,
+        )
 
   // --- Rulers along three edges, with a mark at each inch ---
   const FAR = 0.007
@@ -88,6 +102,15 @@ export function build(tier: Tier): StudySource {
     block(0.007, H, thin, 0.0003).translate(-x - WALL - 0.0045, H / 2, z + WALL + 0.001),
     'paint',
     COLORS.ruler,
+  )
+  up(
+    block(0.0125, WALL + 0.0002, flat + 0.003, 0.0004).translate(
+      -x - WALL - 0.004,
+      -WALL / 2 - 0.0001,
+      z + WALL - flat / 2,
+    ),
+    'wood',
+    COLORS.box,
   )
   for (let i = 0; i <= COUNT.length; i++)
     along(
