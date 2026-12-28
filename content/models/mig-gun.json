@@ -41,7 +41,7 @@
     {
       "id": "neck",
       "name": "Neck",
-      "about": "The bent metal tube between the handle and the front end. The liner runs through it, and gas flows around the liner.",
+      "about": "The bent metal tube between the handle and the front end. It carries the current. The liner runs through it, and gas flows around the liner.",
       "layer": "shell",
       "group": "feed",
       "sources": ["bernard-parts"]
@@ -62,7 +62,7 @@
       "layer": "inside",
       "group": "feed",
       "cut": true,
-      "sources": ["bernard-parts", "bernard-front"]
+      "sources": ["bernard-parts", "bernard-front", "patent-diffuser"]
     },
     {
       "id": "contact-tip",
@@ -108,7 +108,7 @@
     {
       "id": "arc",
       "name": "Arc",
-      "about": "The white light between the wire and the steel. Here the current passes through a gap.",
+      "about": "The bright spot between the wire and the steel, with a pale blue glow. Here the current passes through a gap.",
       "layer": "outside",
       "sources": ["wa-glossary"]
     },
@@ -126,7 +126,7 @@
       "about": "The solid line of metal that the puddle leaves behind. It has fine ripples, and it reaches down into the plates.",
       "layer": "inside",
       "group": "weld",
-      "sources": ["wa-glossary"]
+      "sources": ["wa-glossary", "nasa-ripples"]
     },
     {
       "id": "plates",
@@ -134,7 +134,7 @@
       "about": "They lie edge to edge. This is a butt joint. The arc melts their edges together with the wire.",
       "layer": "shell",
       "group": "weld",
-      "sources": ["wa-glossary"]
+      "sources": ["wa-joints"]
     },
     {
       "id": "work-clamp",
@@ -149,7 +149,7 @@
       "id": "press",
       "name": "The trigger is pressed",
       "body": "Three things start at once. The wire moves down to the steel. Gas flows out around it. The wire is ready to carry current.",
-      "parts": ["trigger", "wire", "gas"],
+      "parts": ["trigger", "wire", "gas", "contact-tip", "nozzle"],
       "at": 0.14,
       "sources": ["miller-gun"]
     },
@@ -174,11 +174,11 @@
     {
       "id": "travel",
       "name": "The gun travels",
-      "body": "The gun moves along the joint and points the way it goes. The puddle follows the arc. Behind it the metal gets solid, one ripple after the other.",
+      "body": "The gun moves along the joint and points the way it goes. The puddle follows the arc. Behind it the metal gets solid and leaves ripples.",
       "parts": ["nozzle", "arc", "puddle", "bead"],
       "at": 0.56,
       "closeUp": "puddle",
-      "sources": ["miller-tips", "wa-glossary"]
+      "sources": ["miller-tips", "wa-glossary", "nasa-ripples"]
     },
     {
       "id": "gas",
@@ -216,11 +216,12 @@
     "The bead here is only 5 cm long. The gun is shown at a slow and steady speed.",
     "Real shielding gas cannot be seen. The blue dots only show its way.",
     "The arc is drawn much darker than a real one. Smoke and sparks are not shown.",
-    "The wire melts off in drops, many in each second. This is not shown.",
     "The liner is really a tight coil of steel wire. It is drawn as a smooth tube.",
-    "The switch in the handle, its cables and the machine that sends the wire are not shown.",
     "The plates stay gray here. Real steel gets hot around the weld.",
-    "Guns differ. On some, the nozzle is screwed on, and on others it slides on."
+    "To start the arc, a real wire touches the steel for a moment. It may also keep touching the puddle. Here there is always a gap.",
+    "The metal of the wire goes over in drops, many in each second. This is not shown.",
+    "In the handle, the hose for the gas, the cable for the current and the switch are left out.",
+    "At the end, the bead goes away and everything begins again. Think of it as two new plates."
   ],
   "sources": [
     {
@@ -304,6 +305,38 @@
       "use": "reference",
       "quotes": [
         "On the work side of the arc, the current flows through base metal to the work cable and back to the welding machine."
+      ]
+    },
+    {
+      "id": "wa-joints",
+      "title": "Introduction to Welding, section 15.1: Weld Joints and Positions",
+      "publisher": "Washington State Board for Community and Technical Colleges",
+      "url": "https://openwa.pressbooks.pub/welding1/chapter/wa15-1/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "when two workpieces are butted against each other by their edges; their surfaces will typically lie in a common plane."
+      ]
+    },
+    {
+      "id": "nasa-ripples",
+      "title": "Analysis of Ripple Formation in Single Crystal Spot Welds (1998)",
+      "publisher": "NASA, by M. Rappaz and others",
+      "url": "https://ntrs.nasa.gov/citations/19990041942",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["This will finally leave ripples on the frozen surface separated by a spacing."]
+    },
+    {
+      "id": "patent-diffuser",
+      "title": "US Patent 9,481,047: Gas diffuser for GMAW manual/robotic arc welding MIG guns",
+      "publisher": "United States Patent and Trademark Office",
+      "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9481047",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The gas diffuser is threaded to the contact tip and defines gas passageways to direct the shielding gas",
+        "The apertures 54 diffuse the shielding gas and provide cooling to the integrated tip-diffuser 24."
       ]
     }
   ]

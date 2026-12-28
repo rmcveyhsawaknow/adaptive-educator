@@ -33,8 +33,8 @@ const { PI, cos, sin } = Math
 
 const COLORS = {
   steel: 0xb4bcc4,
-  bead: 0x8f98a3,
-  beadDark: 0x7d8791,
+  bead: 0xaab3bc,
+  beadDark: 0x68727d,
   copper: 0xc8743c,
   nozzle: 0xd08a4a,
   brass: 0xcfa348,
@@ -91,12 +91,12 @@ export function build(tier: Tier): StudySource {
   body('nozzle', 'nozzle')(
     turned(
       [
-        [0.0115, 0.02],
-        [0.013, 0.02],
-        [0.0168, 0.034],
+        [0.0115, 0.013],
+        [0.013, 0.013],
+        [0.0168, 0.027],
         [0.0168, 0.112],
         [0.0152, 0.112],
-        [0.0152, 0.036],
+        [0.0152, 0.029],
       ],
       sides,
     ),
@@ -106,11 +106,11 @@ export function build(tier: Tier): StudySource {
   body('contact-tip', 'contact-tip')(
     turned(
       [
-        [0.0022, 0.022],
-        [0.0036, 0.022],
-        [0.006, 0.03],
+        [0.0016, 0.015],
+        [0.0036, 0.015],
+        [0.006, 0.023],
         [0.006, 0.066],
-        [0.0022, 0.066],
+        [0.0016, 0.066],
       ],
       sides,
     ),
@@ -234,7 +234,7 @@ export function build(tier: Tier): StudySource {
     const [at, ahead] = [along(fine, share), along(fine, Math.min(1, share + 0.01))]
     const way = new Vector3(ahead[0] - at[0], ahead[1] - at[1], 0).normalize()
     marks(
-      new CylinderGeometry(0.0017, 0.0017, 0.003, by(6, 10, 16))
+      new CylinderGeometry(0.00148, 0.00148, 0.003, by(6, 10, 16))
         .applyQuaternion(new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), way))
         .translate(...(at as [number, number, number])),
       'machined',
@@ -255,13 +255,15 @@ export function build(tier: Tier): StudySource {
     ] as const
   ).forEach(([inPlane, deep], n) => {
     const out = (r: number, y: number): Place => [inPlane * r, y, deep * r]
+    /** The same, with its height over the plates, which are not level for the leaning gun. */
+    const low = (r: number, height: number) => out(r, (height + inPlane * r * sin(LEAN)) / cos(LEAN))
     const line = smooth(
       [
-        out(0.031, 0.0035),
-        out(0.019, 0.006),
-        out(0.0105, 0.014),
-        out(0.0086, 0.022),
-        out(0.0108, 0.036),
+        low(0.031, 0.004),
+        low(0.019, 0.006),
+        low(0.0112, 0.0095),
+        out(0.0086, 0.0165),
+        out(0.0108, 0.03),
         out(0.0122, 0.055),
         out(0.0118, 0.067),
         out(0.008, 0.0705),
@@ -311,8 +313,8 @@ export function build(tier: Tier): StudySource {
   )
   for (let i = 0; i < RIPPLES; i++)
     body('bead', `ripple-${i}`)(
-      ball(0.0098, 0.0056, 0.0088, -0.0012),
-      'dark-steel',
+      ball(0.0066, 0.0056, 0.0088, -0.0012),
+      'machined',
       i % 2 ? COLORS.bead : COLORS.beadDark,
       true,
     )
@@ -378,7 +380,7 @@ export function build(tier: Tier): StudySource {
     const { x } = gunAt(phase)
     made.puddle = sized([x + 0.0035, 0, 0], puddleAt(phase))
     for (let i = 0; i < RIPPLES; i++)
-      made[`ripple-${i}`] = sized([rippleX(i) + 0.006, 0, 0], rippleAt(i, phase))
+      made[`ripple-${i}`] = sized([rippleX(i) + 0.0032, 0, 0], rippleAt(i, phase))
     return made
   }
   return { bodies, pose, frames: by(100, 160, 200) }
