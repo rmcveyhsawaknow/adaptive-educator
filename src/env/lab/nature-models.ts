@@ -1,68 +1,14 @@
 import { Group, Mesh, MeshBasicMaterial, SphereGeometry, type Object3D } from 'three'
 import type { Model } from '../equipment/models'
 import type { Values } from '../equipment/outfit'
-import { hex, plate } from '../equipment/plate'
-import { COLOR, Kit, type Vec3 } from '../look'
+import { hex } from '../equipment/plate'
+import { COLOR, Kit } from '../look'
+import { blob, line, scatter, screen, standing, type Bring, type Read } from './drawing'
 import { fieldOf, LAYERS, SPECIMENS, specimenOf, type NATURE } from './nature'
 
 // How the discovery table looks. What moves or changes is added by `bring`, and follows the settings.
 
 const { PI } = Math
-type Read = (property: string) => string | number | boolean | undefined
-type Draw = (context: CanvasRenderingContext2D, scale: number) => void
-type Bring = (object: Object3D, look: { read: Read; slide: () => Values | undefined }) => () => void
-
-const standing = (draw: Model['draw']): Model => ({ pose: 'standing', draw })
-
-/** Always the same scatter, so a picture does not jump when it is drawn again. */
-function scatter(seed: number) {
-  let state = seed
-  return () => {
-    state = (state * 16807) % 2147483647
-    return state / 2147483647
-  }
-}
-
-/** A picture that faces the learner. */
-function screen(
-  object: Object3D,
-  size: [number, number],
-  at: Vec3,
-  draw: Draw,
-  round = false,
-  turn = PI / 2,
-) {
-  const picture = plate(...size, 512, draw, round)
-  picture.position.set(...at)
-  picture.rotation.x = turn
-  picture.userData.resizes = true
-  object.add(picture)
-  return picture
-}
-
-const line = (
-  context: CanvasRenderingContext2D,
-  points: number[][],
-  color: number | string,
-  width: number,
-) => {
-  context.strokeStyle = typeof color === 'number' ? hex(color) : color
-  context.lineWidth = width
-  context.lineCap = context.lineJoin = 'round'
-  context.beginPath()
-  for (const [i, [x, y]] of points.entries()) context[i ? 'lineTo' : 'moveTo'](x!, y!)
-  context.stroke()
-}
-const blob = (
-  context: CanvasRenderingContext2D,
-  [x, y, wide, high, turn = 0]: number[],
-  color: number | string,
-) => {
-  context.fillStyle = typeof color === 'number' ? hex(color) : color
-  context.beginPath()
-  context.ellipse(x!, y!, wide!, high!, turn, 0, 2 * PI)
-  context.fill()
-}
 
 // --- Microscope ---
 
@@ -587,12 +533,12 @@ export const NATURE_MODELS: Record<keyof typeof NATURE, Model> = {
 const LEAF: Record<string, number> = { green: COLOR.leaf, yellow: 0xc9c36a, brown: 0x8a6a45 }
 
 export const BRING: Partial<Record<keyof typeof NATURE, Bring>> = {
-  microscope(object, { read, slide }) {
+  microscope(object, { read, on }) {
     const view = screen(
       object,
       [VIEW, VIEW],
       [0.1, 0.19, 0],
-      (context, scale) => drawView(context, scale, read, slide()),
+      (context, scale) => drawView(context, scale, read, on()),
       true,
     )
     return view.write
@@ -606,7 +552,7 @@ export const BRING: Partial<Record<keyof typeof NATURE, Bring>> = {
     return () => {
       lamp.material.color.set(Number(read('light')) ? COLOR.lamplight : COLOR.iron)
       grown?.removeFromParent()
-      grown?.traverse((part) => part instanceof Mesh && part.geometry.dispose())
+      grown?.traverse((part) => part instanceof Mesh && (part.geometry.dispose(), part.material.dispose()))
       const color = LEAF[String(read('color'))]!
       // A plant without water droops.
       const droop = color === LEAF.brown ? 1.1 : 0.35
