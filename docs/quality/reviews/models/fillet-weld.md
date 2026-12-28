@@ -3,7 +3,7 @@
 - Verdict: passed
 - Fingerprint: 9a28167adb562ff6
 - Reviewed: 2026-12-28
-- Reviewer: a second agent that did not make the model, for the pull request #REPLACE-PR
+- Reviewer: a second agent that did not make the model, for the pull request #797
 
 ## Points
 
@@ -32,12 +32,12 @@ All four were compared as text.
 
 ## Found and fixed
 
-| Place                    | What was wrong                                                                                                     | Level         | Fixed in    |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------- | ----------- |
-| Fact about 8 millimeters | It said 57% and "a small bulge", which the source does not mention. Another source and the geometry give about 80% | Stops release | #REPLACE-PR |
-| Step `second`            | Its sources did not say that the upright moves back only partly                                                    | Fix first     | #REPLACE-PR |
-| `tacks`                  | Its source did not say where the tacks sit                                                                         | Fix first     | #REPLACE-PR |
-| Step `size`              | The melted-in zone was faded, although a lesson points to it here                                                  | Fix first     | #REPLACE-PR |
+| Place                    | What was wrong                                                                                                     | Level         | Fixed in |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------- | -------- |
+| Fact about 8 millimeters | It said 57% and "a small bulge", which the source does not mention. Another source and the geometry give about 80% | Stops release | #797     |
+| Step `second`            | Its sources did not say that the upright moves back only partly                                                    | Fix first     | #797     |
+| `tacks`                  | Its source did not say where the tacks sit                                                                         | Fix first     | #797     |
+| Step `size`              | The melted-in zone was faded, although a lesson points to it here                                                  | Fix first     | #797     |
 
 ## Not checked
 
