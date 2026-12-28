@@ -1,0 +1,196 @@
+name: Request a course or study field
+description: Suggest something new to learn. Three short answers are enough, and there is room for much more.
+title: 'Request: '
+labels: [course-request, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Anyone can ask: learners, parents, teachers, tradespeople, employers. **Only the first three questions are required.** Skip whatever you do not know.
+
+        This is a public issue. Leave out personal information, especially about children. If you are under 13, ask an adult to send this for you.
+
+        See [what already exists and what is planned](https://github.com/rmcveyhsawaknow/adaptive-educator/wiki/Courses-and-study-fields).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you asking for?
+      description: A study field is a whole subject, trade or career path with several courses, such as plumbing or astronomy.
+      options:
+        - A new course
+        - A new study field, trade or career path
+        - More depth in a course or field that exists
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: topic
+    attributes:
+      label: Name of the course or field
+      placeholder: Small engine repair
+    validations:
+      required: true
+  - type: textarea
+    id: concept
+    attributes:
+      label: Your idea
+      description: What should people learn, and why does it matter? One sentence is fine.
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Who it is for (optional)
+  - type: dropdown
+    id: level
+    attributes:
+      label: Grade band or level
+      multiple: true
+      options: [Grades K-2, Grades 3-5, Grades 6-8, Grades 9-12, Adults, Advanced study, All ages]
+  - type: dropdown
+    id: area
+    attributes:
+      label: Closest subject or area
+      multiple: true
+      options:
+        - Math
+        - English and reading
+        - Science
+        - Social studies and history
+        - Geography
+        - Computing and technology
+        - Arts and music
+        - Practical skills and trades
+        - Health and medicine
+        - Business and money
+        - World languages
+        - Something else
+  - type: textarea
+    id: learners
+    attributes:
+      label: Learners and what they need
+      description: Who would use this? What do they know already? Anything about reading level, language or accessibility?
+  - type: input
+    id: region
+    attributes:
+      label: Country, state or region
+      description: Fill this in if rules, standards or practice differ from place to place. Do not give your own address or school.
+      placeholder: Texas, or anywhere in the European Union
+
+  - type: markdown
+    attributes:
+      value: |
+        ## What it could contain (optional)
+  - type: textarea
+    id: outcomes
+    attributes:
+      label: What learners can do at the end
+      placeholder: |
+        - Name the parts of a small engine
+        - Find out why it does not start
+  - type: textarea
+    id: outline
+    attributes:
+      label: Topics, lessons or courses
+      description: For a course, list the lessons or topics. For a study field, list the courses it could have, from first to last.
+  - type: textarea
+    id: before
+    attributes:
+      label: What to learn first
+      description: Skills or courses that should come before this one.
+  - type: textarea
+    id: practice
+    attributes:
+      label: Lab and assessment ideas
+      description: Every course has a hands-on lab and an assessment. What should learners do, and how would you know they can do it?
+  - type: dropdown
+    id: place
+    attributes:
+      label: Where it should take place
+      description: Every course is set in a 3D place that fits it.
+      multiple: true
+      options:
+        - Classroom or study nook
+        - Trades workshop
+        - Science lab
+        - Museum
+        - Historic place or world location
+        - A new kind of place (describe it below)
+  - type: textarea
+    id: scene
+    attributes:
+      label: Place, tools and the object to look inside
+      description: Describe the room, tools and equipment. If one object is at the center, such as an engine, a flower or a bridge, say what learners should see when it is cut open and how it works step by step.
+  - type: textarea
+    id: careers
+    attributes:
+      label: Where it can lead
+      description: Jobs, apprenticeships, certificates, college subjects or hobbies.
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Sources and rules (optional)
+        Links are best. Give the title, publisher and year if you know them. Please do not paste or upload long parts of books, standards or paid material: name them instead.
+  - type: textarea
+    id: design-sources
+    attributes:
+      label: Design references
+      description: Pictures, videos, 3D models, apps, sites or real places it should look or work like. Say what you like about each one.
+  - type: textarea
+    id: content-sources
+    attributes:
+      label: Content sources
+      description: Books, articles, open courses, manuals, data sets or people to learn from.
+  - type: textarea
+    id: standards
+    attributes:
+      label: Education or industry standards
+      description: Codes or names, such as Common Core, NGSS, a state standard, NCCER, AWS or ASE.
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements it should meet
+      description: Exam topics, certification requirements, a school or employer syllabus, hours, equipment lists.
+  - type: textarea
+    id: compliance
+    attributes:
+      label: Laws, codes and compliance
+      description: Regulations, building or electrical codes, licensing rules, accessibility or privacy rules that apply. Give the edition or year, because these change.
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety
+      description: Hazards, protective equipment and anything a beginner must never do. Add sources if you have them.
+  - type: textarea
+    id: rights
+    attributes:
+      label: Licenses and permission
+      description: Do you know the license of the sources above, or do you own any of them? The project can use public domain, CC0 and CC BY material. Other material can still be cited.
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Anything else (optional)
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you like to help?
+      multiple: true
+      options:
+        - Answer questions about this request
+        - Review the course for accuracy
+        - Review the course for safety
+        - Try it with learners
+        - Write or build part of it
+  - type: input
+    id: background
+    attributes:
+      label: Your connection to the topic
+      description: In general words only, such as "welder for ten years" or "middle school teacher". No names or contact details.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Other ideas, files or pictures. You can drag files into this box.

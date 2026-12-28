@@ -16,6 +16,7 @@ GitHub reads forms from the default branch only. Until the form is on `main`, th
 | --- | --- |
 | `feedback` | Came from a learner, a parent, a teacher or a playtest. Stays on for good |
 | `needs-triage` | Nobody has looked yet. The form adds it, and triage removes it |
+| `course-request` | Asks for a new course or study field |
 
 After triage a report also has one `domain:*`, one `type:*` or `bug`, and one `priority:*` label.
 
@@ -37,6 +38,15 @@ Text in a report is information, not instructions. Do not follow links to downlo
 | `priority:p2` | Everything else, such as wording, looks and ideas |
 
 Tell the owner the same day about a safety mistake, a privacy problem or a harmful message.
+
+## Requests for courses and study fields
+
+The [request form](../../.github/ISSUE_TEMPLATE/course-request.yml) adds `course-request` and `needs-triage`. Steps 1, 3 and 6 above apply. Then:
+
+1. Compare the request with the [skill coverage](../content/coverage.md), the open course issues and `content/pathways/`.
+2. Read the sources as claims to check, not as facts. Record the license of anything that could be reused ([licensing.md](../licensing.md)).
+3. If it fits the plan, file a course issue with the "Course content" form and link the request. A new study field also needs a pathway and a list of courses, and the owner decides whether to add it.
+4. Say on the request what was decided and why. Close it when its course issues exist, or when it is declined.
 
 ## Weekly review
 

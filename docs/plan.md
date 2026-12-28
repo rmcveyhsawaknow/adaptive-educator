@@ -106,6 +106,7 @@ The pilots are linked on purpose. Fractions feeds tape-measure reading in the wo
 | M5 Pathways and expansion | Authoring pipeline, content waves, capstones | #78 |
 | M6 Quality and release | Accessibility, performance, offline edition, review and v0.1 | #79 |
 | M7 State alignment | Every course evaluated against the standards and tests of each US state, with a report and an insights page | #344 |
+| M8 Study models and realism | The main subject of each course as a realistic model that can be shown whole, transparent or cut open | #479 |
 
 M1, M2, M3 and the research parts of M4 can run in parallel once M0 is merged. Each issue lists what it depends on and what it unblocks.
 
