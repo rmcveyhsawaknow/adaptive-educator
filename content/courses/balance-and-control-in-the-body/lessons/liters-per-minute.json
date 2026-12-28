@@ -1,0 +1,221 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "liters-per-minute",
+  "title": "Liters per minute",
+  "summary": "Calculate how much blood the heart pumps, at rest and at full effort.",
+  "skills": ["science.biology.heart-lungs"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-target",
+        "type": "choice",
+        "skills": ["science.biology.body-balance"],
+        "prompt": "What is different about the body’s “thermostat” during a fever?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Its target is higher."
+          },
+          {
+            "id": "b",
+            "text": "It has switched itself off.",
+            "feedback": "Then you would not shiver so exactly toward one temperature."
+          },
+          {
+            "id": "c",
+            "text": "It works more slowly.",
+            "feedback": "It works as fast as ever. But what does it aim for?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Why does a person with a fever shiver?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The loop works, but the set point has moved up.",
+        "difficulty": 1.9,
+        "sources": ["fever"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Once around in a minute",
+      "body": "You have about five liters of blood. At rest, your heart pumps about five liters in *one minute*. So all of your blood goes around about once a minute. In a sprint, it can go around four times as fast. What does the heart change?",
+      "sources": ["exercise-flow"]
+    },
+    {
+      "id": "see-fill",
+      "type": "scene",
+      "title": "First it fills",
+      "cue": "show",
+      "target": "human-heart",
+      "model": "human-heart",
+      "view": "cutaway",
+      "step": "fill",
+      "body": "The heart is relaxed. Blood flows into both ventricles. They get their load for the next beat *now*. A heart that fills with more blood can also pump more out.",
+      "sources": ["heart-flow", "limits"]
+    },
+    {
+      "id": "see-out",
+      "type": "scene",
+      "title": "Then it pumps",
+      "cue": "show",
+      "target": "human-heart",
+      "model": "human-heart",
+      "view": "transparent",
+      "step": "out",
+      "body": "Both ventricles squeeze at the same time. The right one sends blood to the lungs, and the left one sends blood to the body. Both pump the *same* amount in each minute. Otherwise, blood would pile up on one side.",
+      "sources": ["heart-flow"]
+    },
+    {
+      "id": "output",
+      "type": "math",
+      "title": "Beats times amount",
+      "tex": "CO = HR \\times SV",
+      "spoken": "Cardiac output is heart rate times stroke volume.",
+      "body": "The **stroke volume** (SV) is the amount that one ventricle pumps out with one beat. The heart rate (HR) is the number of beats in one minute. Multiply them, and you get the **cardiac output** (CO), in liters per minute.",
+      "sources": ["exercise-flow"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "At rest and all out",
+      "image": {
+        "src": "media/rest-and-run.svg",
+        "alt": "Table for a person who does no sport. Heart rate: 70 at rest, 200 all out. Stroke volume: 65 mL and 100 mL. Cardiac output: about 5 and 20 liters per minute."
+      },
+      "body": "These are typical values for a man who does no sport. Most of the increase comes from the heart rate. The stroke volume grows, too, but less. Trained athletes have almost the same *highest* heart rate. What they have is a larger stroke volume: 150 to 200 mL. So their hearts can pump 30 to 40 liters in a minute.",
+      "sources": ["exercise-flow"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A trained rower has a cardiac output of 5.5 liters per minute at rest, like many people. But the stroke volume is 110 mL. What is the heart rate?",
+      "work": [
+        "Turn the formula around: HR = CO ÷ SV.",
+        "Use the same units: 5.5 L = 5,500 mL.",
+        "5,500 ÷ 110 = 50."
+      ],
+      "answer": "50 beats a minute. A larger heart needs fewer beats for the same job.",
+      "sources": ["exercise-flow"]
+    },
+    {
+      "id": "try-output",
+      "type": "check",
+      "title": "All out on the bike",
+      "item": {
+        "id": "cyclist-output",
+        "type": "numeric",
+        "skills": ["science.biology.heart-lungs"],
+        "prompt": "A cyclist rides hard. Her heart beats 180 times a minute, and each beat pumps 120 mL. How many liters is the cardiac output, in one minute?",
+        "answer": 21.6,
+        "unit": "L",
+        "hints": [
+          {
+            "text": "Multiply. Then change milliliters to liters.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "180 × 120 mL = 21,600 mL = 21.6 L.",
+        "difficulty": 2.4,
+        "sources": ["exercise-flow"],
+        "mistakes": [
+          {
+            "answer": 21600,
+            "feedback": "These are milliliters. How many liters is that?"
+          },
+          {
+            "answer": 1.5,
+            "feedback": "Multiply the beats by the amount for each beat."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "same-output",
+          "type": "choice",
+          "skills": ["science.biology.heart-lungs"],
+          "prompt": "Two people have the same cardiac output at rest. Kofi’s heart beats 80 times a minute, and Lin’s beats 55 times. What follows?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Kofi’s heart pumps more with each beat.",
+              "feedback": "He needs *more* beats for the same amount."
+            },
+            {
+              "id": "b",
+              "text": "Lin’s heart pumps more with each beat."
+            },
+            {
+              "id": "c",
+              "text": "Lin gets less oxygen.",
+              "feedback": "The same amount of blood goes around in both."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "HR × SV is the same for both.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The product is the same. So the one with fewer beats has more in each beat.",
+          "difficulty": 1.9,
+          "sources": ["exercise-flow"]
+        },
+        {
+          "id": "stroke-share",
+          "type": "numeric",
+          "skills": ["science.biology.heart-lungs"],
+          "prompt": "From rest to full effort, a heart goes from 70 to 175 beats a minute. The cardiac output goes from 5 to 15 liters. By which factor does the stroke volume grow?",
+          "answer": 1.2,
+          "hints": [
+            {
+              "text": "Find the factor for the output, and the factor for the heart rate.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The output grows 3 times. The heart rate grows 175 ÷ 70 = 2.5 times. 3 ÷ 2.5 = 1.2.",
+          "difficulty": 2.9,
+          "sources": ["exercise-flow"],
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "This is the factor for the output. The heart rate does a part of it."
+            },
+            {
+              "answer": 2.5,
+              "feedback": "This is the factor for the heart rate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "For a very short moment after each beat, the heart fills. At a very high heart rate, this moment gets shorter. What could this do to the stroke volume, and so to the cardiac output?"
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "title": "Not a check-up",
+      "body": "This course explains how healthy bodies work. It cannot tell you if *your* heart is healthy. If you have chest pain, faint, or find it hard to breathe, get medical help."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What the blood delivers”. Blood is only the truck. What is the load?"
+    }
+  ]
+}

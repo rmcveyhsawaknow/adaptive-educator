@@ -1,0 +1,199 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-the-blood-delivers",
+  "title": "What the blood delivers",
+  "summary": "Calculate how much oxygen the blood brings, and how much the body takes.",
+  "skills": ["science.biology.heart-lungs"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-output",
+        "type": "numeric",
+        "skills": ["science.biology.heart-lungs"],
+        "prompt": "A heart beats 60 times a minute and pumps 90 mL with each beat. How many liters does it pump in one minute?",
+        "answer": 5.4,
+        "unit": "L",
+        "hints": [
+          {
+            "text": "Heart rate times stroke volume.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "60 × 90 = 5,400 mL = 5.4 L.",
+        "difficulty": 2.4,
+        "sources": ["exercise-flow"],
+        "mistakes": [
+          {
+            "answer": 5400,
+            "feedback": "These are milliliters."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Thin air",
+      "body": "At the top of a high mountain, the lungs and the heart work harder than ever. Still, each step is hard. The air has the same *share* of oxygen as at the beach, about 21%. So what is missing?"
+    },
+    {
+      "id": "gas",
+      "type": "text",
+      "title": "From air to blood",
+      "body": "In the lungs, air and blood are separated only by a very thin wall. There are about 150 million tiny air sacs in the lungs, the **alveoli**. Oxygen moves from the air into the blood, and carbon dioxide moves the other way. Each gas goes from where its pressure is high to where it is low. On a mountain, the *pressure* of the oxygen is low. So less of it gets into the blood.",
+      "sources": ["lungs", "oxygen"]
+    },
+    {
+      "id": "content",
+      "type": "text",
+      "title": "200 mL in each liter",
+      "body": "Almost all of the oxygen in the blood is bound to **hemoglobin**, a protein in the red blood cells. Very little is simply dissolved. With a normal amount of hemoglobin, a liter of fully loaded blood carries about 200 mL of oxygen. The **saturation** tells which share of the places on the hemoglobin is taken. For healthy people at sea level, it is 96 to 98% in the arteries.",
+      "sources": ["oxygen"]
+    },
+    {
+      "id": "curve",
+      "type": "image",
+      "title": "Load here, unload there",
+      "image": {
+        "src": "media/s-curve.svg",
+        "alt": "S-shaped curve of saturation against oxygen pressure. Arteries: 100 mmHg, about 97%. Veins at rest: 40 mmHg, about 75%. Below that, it falls steeply."
+      },
+      "body": "The curve is shaped like an S, and this is useful. In the lungs, we are on the flat part. The pressure can drop a little, and the blood still gets nearly full. In the muscles, we are on the steep part. A small drop in pressure there sets much oxygen free. Warm, busy muscles that make much carbon dioxide get even more.",
+      "sources": ["oxygen"]
+    },
+    {
+      "id": "delivery",
+      "type": "math",
+      "title": "What is sent, and what is used",
+      "tex": "\\text{delivery} = CO \\times \\text{content}",
+      "spoken": "Oxygen delivery is cardiac output times the oxygen in each liter.",
+      "body": "At rest, that is 5 L × 200 mL/L = 1,000 mL of oxygen each minute. Does the body use it all? No. At rest, it takes about a *quarter*, and the blood comes back three quarters full. In heavy exercise, it takes about *three quarters*.",
+      "sources": ["oxygen", "limits"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How much oxygen does the body use in one minute at rest, and all out? Use 5 and 20 liters of blood in a minute, with 200 mL of oxygen in each liter.",
+      "work": [
+        "At rest: 5 × 200 = 1,000 mL are sent. A quarter is used: 250 mL.",
+        "All out: 20 × 200 = 4,000 mL are sent. Three quarters are used: 3,000 mL.",
+        "Compare: 3,000 ÷ 250 = 12."
+      ],
+      "answer": "250 mL and 3,000 mL. The heart pumps 4 times as much, and the body takes 3 times as much from each liter. Together this makes 12 times.",
+      "sources": ["exercise-flow", "limits", "oxygen"]
+    },
+    {
+      "id": "try-use",
+      "type": "check",
+      "title": "Hard work",
+      "item": {
+        "id": "fick",
+        "type": "numeric",
+        "skills": ["science.biology.heart-lungs"],
+        "prompt": "Blood leaves the heart with 200 mL of oxygen in each liter. It comes back with 80 mL. The heart pumps 15 L in a minute. How many mL of oxygen does the body use in this minute?",
+        "answer": 1800,
+        "unit": "mL",
+        "hints": [
+          {
+            "text": "How much does each liter lose on its way?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "200 − 80 = 120 mL are taken from each liter. 15 × 120 = 1,800.",
+        "difficulty": 2.9,
+        "sources": ["limits", "oxygen"],
+        "mistakes": [
+          {
+            "answer": 3000,
+            "feedback": "This is what is *sent*. A part of it comes back."
+          },
+          {
+            "answer": 1200,
+            "feedback": "This is what comes back to the heart."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "delivery-rest",
+          "type": "numeric",
+          "skills": ["science.biology.heart-lungs"],
+          "prompt": "Each liter of blood carries 180 mL of oxygen, and the heart pumps 5 L in a minute. How many mL of oxygen are sent out in one minute?",
+          "answer": 900,
+          "unit": "mL",
+          "hints": [
+            {
+              "text": "Multiply the liters by the oxygen in each liter.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 × 180 = 900.",
+          "difficulty": 2.4,
+          "sources": ["oxygen"],
+          "mistakes": [
+            {
+              "answer": 36,
+              "feedback": "Multiply. Each liter brings 180 mL."
+            }
+          ]
+        },
+        {
+          "id": "anemia",
+          "type": "choice",
+          "skills": ["science.biology.heart-lungs"],
+          "prompt": "Someone has only half the normal hemoglobin. The lungs are healthy. A clip on the finger shows a saturation of 98%. What is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The blood carries a normal amount of oxygen, as 98% is normal.",
+              "feedback": "98% of *what*? How many places are there?"
+            },
+            {
+              "id": "b",
+              "text": "The clip is broken, because the saturation must be about 49%.",
+              "feedback": "The saturation is the *share* of places that are taken. The few places there are can all be taken."
+            },
+            {
+              "id": "c",
+              "text": "Each liter carries about half as much oxygen."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Saturation is a share. A share of how much?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Nearly all places are taken, but there are only half as many. So the content is about 100 mL in a liter.",
+          "difficulty": 3.4,
+          "sources": ["oxygen"]
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "type": "text",
+      "title": "What sets the limit",
+      "body": "What sets the limit for a healthy person in hard, long exercise? For most people, it is the *heart*: how many liters it can pump. The amount of hemoglobin comes next. The lungs have more in reserve. This is why training that makes the heart pump more also makes people faster.",
+      "sources": ["limits"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "On a mountain, the heart of a visitor beats faster, even at rest. Use the formula for delivery to explain what this makes up for."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Fast wires, slow letters”. Who tells the heart what to do?"
+    }
+  ]
+}

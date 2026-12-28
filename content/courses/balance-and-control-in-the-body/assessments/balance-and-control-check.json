@@ -1,0 +1,421 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "balance-and-control-check",
+  "minutes": 28,
+  "title": "Show what you can do",
+  "summary": "Eleven questions about loops, oxygen, nerves and hormones, and one task at the heart.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-order",
+      "type": "order",
+      "skills": ["science.biology.body-balance"],
+      "prompt": "You go out into the cold without a jacket. Put the parts of the loop in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "The skin and the blood get cooler."
+        },
+        {
+          "id": "b",
+          "text": "Sensors send this news to the brain."
+        },
+        {
+          "id": "c",
+          "text": "The brain compares it with the set point."
+        },
+        {
+          "id": "d",
+          "text": "Muscles start to shiver."
+        },
+        {
+          "id": "e",
+          "text": "The temperature rises again."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Start with the change. Who measures it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Change, sensor, control center, effector, result. The answer works against the change.",
+      "difficulty": 1.9,
+      "sources": ["fever"]
+    },
+    {
+      "id": "check-type",
+      "type": "choice",
+      "skills": ["science.biology.body-balance"],
+      "prompt": "In a small cut, blood platelets stick to the wound. They let out chemicals that call more platelets, and these call even more, until a plug closes the cut. What is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "negative feedback, because it stops the bleeding",
+          "feedback": "Look at the number of platelets. Does the answer make it smaller or larger?"
+        },
+        {
+          "id": "b",
+          "text": "positive feedback, as each step calls for more"
+        },
+        {
+          "id": "c",
+          "text": "no feedback at all, because no hormone takes part in it",
+          "feedback": "A loop does not need a hormone. Does the result act on its own cause?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Does the answer work with the change or against it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More platelets lead to even more platelets. The loop ends only when the cut is closed.",
+      "difficulty": 2.4,
+      "sources": ["birth"]
+    },
+    {
+      "id": "check-marathon",
+      "type": "choice",
+      "skills": ["science.biology.body-balance"],
+      "prompt": "At the finish of a race on a hot day, a runner has a temperature of 40 °C. The skin is red and hot. A helper says: “That is a fever, the body wants to be this warm.” What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The helper is right, as any high temperature is a fever.",
+          "feedback": "In a fever, the *set point* is higher. How would the skin look while the body warms up?"
+        },
+        {
+          "id": "b",
+          "text": "The loop for temperature has switched off, so the skin gets hot.",
+          "feedback": "The hot, red skin shows that it is working hard."
+        },
+        {
+          "id": "c",
+          "text": "The set point is normal, but too much heat stays in."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is the body trying to do with the blood in the skin?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Red skin means that warm blood is sent there to cool. So the body wants to be *cooler* than it is.",
+      "difficulty": 2.9,
+      "sources": ["fever", "heat"]
+    },
+    {
+      "id": "check-stroke",
+      "type": "numeric",
+      "skills": ["science.biology.heart-lungs"],
+      "prompt": "A heart pumps 6 liters in a minute, with 75 beats. How many milliliters does it pump with each beat?",
+      "answer": 80,
+      "unit": "mL",
+      "hints": [
+        {
+          "text": "Turn CO = HR × SV around.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6,000 mL ÷ 75 = 80 mL.",
+      "difficulty": 2.4,
+      "sources": ["exercise-flow"],
+      "mistakes": [
+        {
+          "answer": 0.08,
+          "feedback": "This is in liters. How many milliliters is it?"
+        },
+        {
+          "answer": 450,
+          "feedback": "Divide the milliliters by the beats."
+        }
+      ]
+    },
+    {
+      "id": "check-oxygen-use",
+      "type": "numeric",
+      "skills": ["science.biology.heart-lungs"],
+      "prompt": "A swimmer’s heart pumps 20 L in a minute. Arteries carry 190 mL of oxygen in each liter, and veins carry 60 mL. How many mL of oxygen does the body use in one minute?",
+      "answer": 2600,
+      "unit": "mL",
+      "hints": [
+        {
+          "text": "First find what each liter loses.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "190 − 60 = 130 mL from each liter. 20 × 130 = 2,600.",
+      "difficulty": 2.9,
+      "sources": ["limits", "oxygen"],
+      "mistakes": [
+        {
+          "answer": 3800,
+          "feedback": "This is what is sent. Take away what comes back."
+        },
+        {
+          "answer": 1200,
+          "feedback": "This is what comes back."
+        }
+      ]
+    },
+    {
+      "id": "check-flat",
+      "type": "choice",
+      "skills": ["science.biology.heart-lungs"],
+      "prompt": "You travel from the beach to a town at 1,500 m. The oxygen pressure in your blood falls a little, but the saturation hardly changes. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The curve is almost flat at high pressure."
+        },
+        {
+          "id": "b",
+          "text": "The hemoglobin doubles within a day.",
+          "feedback": "That takes far longer. Think of the shape of the curve."
+        },
+        {
+          "id": "c",
+          "text": "Oxygen is mostly dissolved, and not bound.",
+          "feedback": "It is the other way round."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where on the S-curve are the arteries?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In the lungs, we are on the flat part of the S. There, a small drop in pressure changes little.",
+      "difficulty": 2.9,
+      "sources": ["oxygen"]
+    },
+    {
+      "id": "check-anemia",
+      "type": "numeric",
+      "skills": ["science.biology.heart-lungs"],
+      "prompt": "A patient has three quarters of the normal hemoglobin, and the saturation is full. With normal hemoglobin, a liter carries 200 mL of oxygen. How many liters must the heart pump each minute to deliver 900 mL of oxygen?",
+      "answer": 6,
+      "unit": "L",
+      "hints": [
+        {
+          "text": "How much oxygen is in each liter of this blood?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each liter carries ¾ × 200 = 150 mL. 900 ÷ 150 = 6.",
+      "difficulty": 3.4,
+      "sources": ["oxygen"],
+      "mistakes": [
+        {
+          "answer": 4.5,
+          "feedback": "This would be right with normal hemoglobin."
+        }
+      ]
+    },
+    {
+      "id": "check-fits",
+      "type": "choice",
+      "skills": ["science.biology.nerves-hormones"],
+      "prompt": "Which job is better done by a nerve than by a hormone?",
+      "options": [
+        {
+          "id": "a",
+          "text": "raising the pace of the body’s chemistry for weeks",
+          "feedback": "For weeks, and in all cells: which one lasts?"
+        },
+        {
+          "id": "b",
+          "text": "telling bones all over the body to grow",
+          "feedback": "Many places, and for years: which one reaches all?"
+        },
+        {
+          "id": "c",
+          "text": "closing the eyelid when a fly comes near"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which job is about “now, here”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It must happen at once, in one place, and then stop.",
+      "difficulty": 2.4,
+      "sources": ["two-systems"]
+    },
+    {
+      "id": "check-half-life",
+      "type": "numeric",
+      "skills": ["science.biology.nerves-hormones"],
+      "prompt": "After an operation, a patient makes no thyroxine any more. Its half-life is about 7 days. What percentage of the first amount is left after 14 days?",
+      "answer": 25,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "How many half-lives are 14 days?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "14 days are two half-lives: 100% → 50% → 25%.",
+      "difficulty": 2.9,
+      "sources": ["thyroxine"],
+      "mistakes": [
+        {
+          "answer": 0,
+          "feedback": "Half of the *rest* goes each time, not half of the start."
+        },
+        {
+          "answer": 50,
+          "feedback": "This is after 7 days."
+        }
+      ]
+    },
+    {
+      "id": "check-transplant",
+      "type": "choice",
+      "skills": ["science.biology.nerves-hormones"],
+      "prompt": "A person with a transplanted heart, without nerves, starts to climb stairs. The heart rate goes up, but only after a while. What brings the message?",
+      "options": [
+        {
+          "id": "a",
+          "text": "adrenaline in the blood"
+        },
+        {
+          "id": "b",
+          "text": "the vagus nerve",
+          "feedback": "Its fibers to the heart were cut. And it is the brake."
+        },
+        {
+          "id": "c",
+          "text": "feedforward from the brain along the sympathetic nerves",
+          "feedback": "These fibers were cut, too. Which way is left?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which of the two ways of sending messages is still there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without nerves, only a hormone can reach the heart. It has to be released, and to travel with the blood.",
+      "difficulty": 3.4,
+      "sources": ["transplant"]
+    },
+    {
+      "id": "check-massage",
+      "type": "choice",
+      "skills": ["science.biology.nerves-hormones"],
+      "prompt": "Pressing on the side of the neck can stretch the sensors in the artery there. The brain “thinks” that the blood pressure is high. What happens to the heart rate? (Never try this. It can make a person faint.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "It rises, because the pressure has to be used up.",
+          "feedback": "What would a faster heart do to a pressure that already seems too high?"
+        },
+        {
+          "id": "b",
+          "text": "It falls, as the loop works against high pressure."
+        },
+        {
+          "id": "c",
+          "text": "It stays the same, because the true pressure is normal.",
+          "feedback": "The brain knows only what the sensors tell it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the loop do when the pressure seems too high?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sensors report “too high”. So the brain stem puts on the brake, although the true pressure was normal.",
+      "difficulty": 2.9,
+      "sources": ["sensors"]
+    },
+    {
+      "id": "check-heart",
+      "type": "task",
+      "skills": ["science.biology.heart-lungs"],
+      "prompt": "Show what you know about the heart at the model, with no hints.",
+      "explanation": "In the step “Fill”, the valves between the atria and the ventricles are open, and the ones on the way out are shut. The left atrium gets the blood from the lungs. 5,700 mL ÷ 60 mL = 95 beats a minute.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "Make the heart transparent. Set the first step in which the ventricles relax and take in blood. Look closely at the space into which blood full of oxygen comes from the lungs. A heart pumps 5.7 L in a minute, with 60 mL in each beat. Set its heart rate.",
+      "materials": [
+        {
+          "id": "test-heart",
+          "name": "Human heart",
+          "equipment": "study-model",
+          "model": "human-heart"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the heart transparent.",
+              "action": "set",
+              "target": "test-heart",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the first step in which the ventricles relax and take in blood.",
+              "action": "set",
+              "target": "test-heart",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 1
+              },
+              "feedback": "Which valves must be open for this?"
+            },
+            {
+              "id": "t-space",
+              "instruction": "Look closely at the space into which blood full of oxygen comes from the lungs.",
+              "action": "inspect",
+              "target": "test-heart-left-atrium",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is on the left side of the heart, at the back.",
+              "find": true
+            },
+            {
+              "id": "t-rate",
+              "instruction": "Set the heart rate for 5.7 L in a minute, with 60 mL in each beat.",
+              "action": "set",
+              "target": "test-heart",
+              "check": {
+                "type": "equals",
+                "property": "heart-rate",
+                "value": 95
+              },
+              "feedback": "Heart rate is cardiac output divided by stroke volume."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

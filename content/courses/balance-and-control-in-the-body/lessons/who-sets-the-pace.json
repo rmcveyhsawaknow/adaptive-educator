@@ -1,0 +1,220 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-sets-the-pace",
+  "title": "Who sets the pace?",
+  "summary": "Predict how nerves and hormones change the heart rate when you stand up, run or rest.",
+  "skills": ["science.biology.nerves-hormones"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-gap",
+        "type": "choice",
+        "skills": ["science.biology.nerves-hormones"],
+        "prompt": "How does a message get from one nerve cell to the next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The electrical signal jumps over the gap as a spark.",
+            "feedback": "It is electrical *in* the fiber. What crosses the gap?"
+          },
+          {
+            "id": "b",
+            "text": "A chemical crosses the gap and fits into a receptor."
+          },
+          {
+            "id": "c",
+            "text": "The blood takes it from one cell to the other.",
+            "feedback": "That is the way of hormones."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the neuron let out at its end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The neurotransmitter crosses the synapse. Then it is cleared away.",
+        "difficulty": 2.4,
+        "sources": ["messages"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A heart without nerves",
+      "body": "After a **heart transplant**, the nerves to the new heart have been cut. It beats all the same. But at rest it beats *faster* than usual. When its owner climbs stairs, it speeds up only slowly. What do these two facts tell us about the nerves?",
+      "sources": ["transplant"]
+    },
+    {
+      "id": "two-nerves",
+      "type": "image",
+      "title": "Brake and gas pedal",
+      "image": {
+        "src": "media/two-nerves.svg",
+        "alt": "Two paths from the brain stem to the heart. The vagus nerve makes it slower. The sympathetic nerves make it faster."
+      },
+      "body": "The heart makes its own beat. Nerves only change its pace. The **vagus nerve** works like a brake. The **sympathetic nerves** work like a gas pedal. Both are active all the time. At rest, the brake is stronger. So a heart that has lost its nerves has lost its brake, and it beats faster.",
+      "sources": ["autonomic", "transplant"]
+    },
+    {
+      "id": "run",
+      "type": "text",
+      "title": "The start of a run",
+      "body": "You start to run. The first beats already come faster, because the brain lifts its foot off the brake. It does this at the same moment as it tells the legs to move. It does not wait for a value to go wrong. This is called **feedforward**. Then the sympathetic nerves press the gas pedal, and adrenaline from the blood helps. A transplanted heart has only the blood to tell it. That is why it is late.",
+      "sources": ["exercise-nerves", "transplant"]
+    },
+    {
+      "id": "stand",
+      "type": "text",
+      "title": "Stand up",
+      "body": "Now stand up. Gravity pulls blood into your legs, and less comes back to the heart. The blood pressure in the neck falls. **Baroreceptors**, sensors in the walls of large arteries, notice this at once. The brain stem answers with less brake and more gas. The heart beats faster, and small arteries get narrower. The pressure is back within seconds. If you ever felt dizzy when you got up fast, the loop was a little late.",
+      "sources": ["sensors", "standing"]
+    },
+    {
+      "id": "breath",
+      "type": "text",
+      "title": "What makes you breathe",
+      "body": "Breathing has a loop of its own. Sensors in the brain and near blood vessels measure carbon dioxide and oxygen. When muscles work, they make more carbon dioxide. You breathe faster and get rid of it. In healthy people at sea level, this loop mostly follows the *carbon dioxide*.",
+      "sources": ["breathing"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A drug blocks the receptors that the vagus nerve uses at the heart. What happens to a person who is resting? And what happens to the *highest* heart rate in a sprint?",
+      "work": [
+        "At rest, the brake is on. The drug takes the brake away. So the heart gets faster.",
+        "In a sprint, the brain has already let go of the brake. There is little left to block."
+      ],
+      "answer": "The heart rate at rest goes up, and the highest heart rate stays about the same.",
+      "sources": ["autonomic", "exercise-nerves"]
+    },
+    {
+      "id": "try-pressure",
+      "type": "check",
+      "title": "Pressure up",
+      "item": {
+        "id": "pressure-up",
+        "type": "choice",
+        "skills": ["science.biology.nerves-hormones"],
+        "prompt": "A drug makes the small arteries narrow. The blood pressure jumps up. What does the loop do to the heart?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It slows the heart down."
+          },
+          {
+            "id": "b",
+            "text": "It speeds the heart up.",
+            "feedback": "That would raise the pressure even more. Which way must the answer go?"
+          },
+          {
+            "id": "c",
+            "text": "It does nothing, because the drug works on arteries.",
+            "feedback": "The sensors do not know why the pressure is high. They only measure it."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which answer works against a high pressure?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The change is “too high”. More brake and less gas: the heart slows down, and this works against the change.",
+        "difficulty": 2.9,
+        "sources": ["sensors"]
+      },
+      "others": [
+        {
+          "id": "which-pedal",
+          "type": "choice",
+          "skills": ["science.biology.nerves-hormones"],
+          "prompt": "You lie down after a run, and your heart gets slower. Which nerve does more now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the sympathetic nerves",
+              "feedback": "They are the gas pedal."
+            },
+            {
+              "id": "b",
+              "text": "the vagus nerve"
+            },
+            {
+              "id": "c",
+              "text": "neither, because the heart makes its own beat",
+              "feedback": "It does, but nerves change the pace all the time."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one is the brake?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The vagus nerve is the brake. At rest, it is the stronger one.",
+          "difficulty": 2.4,
+          "sources": ["autonomic"]
+        },
+        {
+          "id": "transplant-stand",
+          "type": "choice",
+          "skills": ["science.biology.nerves-hormones"],
+          "prompt": "A person with a new heart, without nerves, stands up. The heart rate hardly changes in the first seconds. Which part of the blood pressure loop still works at once?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the brake, because the vagus nerve is not used here",
+              "feedback": "Its fibers to the heart are cut. What else can the brain stem reach?"
+            },
+            {
+              "id": "b",
+              "text": "none of it, because the heart is the only effector",
+              "feedback": "The loop has a second effector. What else can raise the pressure?"
+            },
+            {
+              "id": "c",
+              "text": "the small arteries, as their nerves are whole"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which effectors does this loop have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The sensors, the brain stem and the nerves to the arteries are still there. The arteries get narrower, and this holds up the pressure.",
+          "difficulty": 3.4,
+          "sources": ["transplant", "standing"]
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "type": "text",
+      "title": "Where this is used",
+      "body": "**Sports.** Coaches use heart rate to steer training. *What the heart rate leaves out:* stroke volume, which can differ by a factor of two.\n\n**Hospitals.** A finger clip measures saturation without a needle. *What it leaves out:* how much hemoglobin there is.\n\n**Medicines.** Some drugs fit into a receptor and block it, others switch it on. *What the lock and key picture leaves out:* the same receptor sits in several organs. So most drugs have effects that nobody wanted.",
+      "sources": ["exercise-flow", "oxygen", "autonomic"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Before the start of a race, a runner’s heart already beats fast, although the legs have not moved. Is this feedback or feedforward? Say why."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab “From rest to a run”. You follow one runner through a loop, a table, a graph and a heart."
+    }
+  ]
+}

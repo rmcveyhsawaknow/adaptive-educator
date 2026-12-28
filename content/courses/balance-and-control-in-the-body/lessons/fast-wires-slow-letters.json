@@ -1,0 +1,219 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "fast-wires-slow-letters",
+  "title": "Fast wires, slow letters",
+  "summary": "Compare how nerves and hormones carry a message, and choose which one fits.",
+  "skills": ["science.biology.nerves-hormones"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-fick",
+        "type": "choice",
+        "skills": ["science.biology.heart-lungs"],
+        "prompt": "From rest to hard exercise, the body uses about 12 times as much oxygen. The heart pumps only about 4 times as much blood. Where does the rest come from?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The lungs load 3 times as much oxygen into each liter.",
+            "feedback": "The blood is already nearly full at rest."
+          },
+          {
+            "id": "b",
+            "text": "The muscles take more from each liter."
+          },
+          {
+            "id": "c",
+            "text": "The body makes oxygen from sugar.",
+            "feedback": "The body cannot make oxygen. It uses oxygen to burn sugar."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the blood still carry when it comes back at rest?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At rest, about a quarter is taken from each liter. In hard exercise, it is about three quarters.",
+        "difficulty": 2.9,
+        "sources": ["limits"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two kinds of mail",
+      "body": "You step on something sharp. Your foot is up before you have even thought about it. But when you grow taller, the message takes *years*. Your body has two ways to send messages. Why two?"
+    },
+    {
+      "id": "nerves",
+      "type": "text",
+      "title": "The wire",
+      "body": "A nerve cell, or **neuron**, sends an electrical signal along its fiber. The signal is a wave: small gates in the wall open, charged atoms flow in, and this opens the next gates. The fastest fibers have a fatty coat, **myelin**. The signal jumps from gap to gap, at up to 120 meters per second. Fibers without this coat are about 50 times slower.",
+      "sources": ["messages", "fibers"]
+    },
+    {
+      "id": "synapse",
+      "type": "text",
+      "title": "The gap",
+      "body": "At its end, the fiber does not touch the next cell. There is a tiny gap, the **synapse**. Here the neuron lets out a chemical, a **neurotransmitter**. It crosses the gap and fits into a **receptor** on the other side, like a key into a lock. Then it is cleared away, often in less than a thousandth of a second. So the message is short, and it goes to exactly one place.",
+      "sources": ["messages", "autonomic"]
+    },
+    {
+      "id": "compare",
+      "type": "image",
+      "title": "The letter to everyone",
+      "image": {
+        "src": "media/two-ways-to-tell.svg",
+        "alt": "Nerve: by a wire, in milliseconds, to one place, stops at once. Hormone: in the blood, slower, to every cell with the right receptor, fades slowly."
+      },
+      "body": "A gland sends a **hormone** into the blood. The blood takes it to *all* cells. But only cells with the right receptor can read it. These are its **target cells**. The effect takes from minutes to weeks. So nerves are good for “now, here”, and hormones are good for “everywhere, for a while”.",
+      "sources": ["hormones", "two-systems"]
+    },
+    {
+      "id": "half-life",
+      "type": "text",
+      "title": "How long a letter lasts",
+      "body": "How long does a hormone last? We say it with its **half-life**, the time after which half of it is gone. After two half-lives, a quarter is left. After three, it is an eighth. Hormones differ widely. For thyroxine, from the thyroid gland, the half-life is about 7 days. It sets the pace of the body for weeks, so it need not be fast.",
+      "sources": ["thyroxine"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A signal runs 0.9 m from the foot to the back, at 90 m/s. In the same body, a hormone goes around with the blood in about one minute. How many times faster is the nerve?",
+      "work": [
+        "Nerve: 0.9 m ÷ 90 m/s = 0.01 s.",
+        "Hormone: about 60 s for one round.",
+        "60 ÷ 0.01 = 6,000."
+      ],
+      "answer": "About 6,000 times faster. For a sharp stone, a minute is far too long.",
+      "sources": ["fibers"]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Which way fits?",
+      "item": {
+        "id": "water-letter",
+        "type": "choice",
+        "skills": ["science.biology.nerves-hormones"],
+        "prompt": "The body wants to save water for the next few hours. For this, millions of kidney cells must all work a little differently. Which way fits best, and why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "nerves, because they are faster",
+            "feedback": "Is it a matter of milliseconds here?"
+          },
+          {
+            "id": "b",
+            "text": "nerves, because they reach each cell in the body",
+            "feedback": "Nerves reach the places to which their fibers run. What reaches *all* cells?"
+          },
+          {
+            "id": "c",
+            "text": "a hormone, because it reaches them all"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many cells must hear it, and for how long?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The message is for many cells and for hours. The kidney cells have the receptor, so they answer.",
+        "difficulty": 2.4,
+        "sources": ["two-systems", "hormones"]
+      },
+      "others": [
+        {
+          "id": "no-receptor",
+          "type": "choice",
+          "skills": ["science.biology.nerves-hormones"],
+          "prompt": "A hormone flows past a muscle cell and a liver cell. Only the liver cell answers. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the liver cell has the right receptor."
+            },
+            {
+              "id": "b",
+              "text": "The hormone does not reach the muscle cell.",
+              "feedback": "The blood takes it to both."
+            },
+            {
+              "id": "c",
+              "text": "The liver cell is larger.",
+              "feedback": "Size does not matter. How does a cell “read” a hormone?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does a cell need to read a hormone?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without the receptor, the message cannot be read.",
+          "difficulty": 1.9,
+          "sources": ["hormones"]
+        },
+        {
+          "id": "after-three",
+          "type": "numeric",
+          "skills": ["science.biology.nerves-hormones"],
+          "prompt": "The half-life of a hormone is 20 minutes. There are 80 units in the blood, and no more is released. How many units are left after one hour?",
+          "answer": 10,
+          "unit": "units",
+          "hints": [
+            {
+              "text": "How many half-lives fit into an hour?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One hour is three half-lives: 80 → 40 → 20 → 10.",
+          "difficulty": 2.9,
+          "sources": ["thyroxine"],
+          "mistakes": [
+            {
+              "answer": 0,
+              "feedback": "After each half-life, half is still there."
+            },
+            {
+              "answer": 26.7,
+              "feedback": "It is not divided by three. It is halved three times."
+            },
+            {
+              "answer": 20,
+              "feedback": "This is after two half-lives, so after 40 minutes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "both",
+      "type": "text",
+      "title": "A nerve that sends a letter",
+      "body": "The two systems also work together. In a fright, nerves run to the **adrenal glands**, on top of the kidneys. These glands then pour adrenaline into the blood. The nerve starts it at once, and the hormone keeps it going. Its effect lasts a minute or two, not milliseconds. That is why your heart still pounds when you already know that it was only the cat.",
+      "sources": ["autonomic"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Some snake poisons block the receptors on muscles. The nerves still work, and so do the muscles. Why can the victim not move?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Who sets the pace?” Both systems meet at the heart."
+    }
+  ]
+}

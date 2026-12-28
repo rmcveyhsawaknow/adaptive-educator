@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "ninety-eight-percent",
+  "title": "Is 98 percent enough?",
+  "industry": "healthcare",
+  "skills": ["science.biology.heart-lungs"],
+  "scenario": "In a teaching hospital in Ghana, students compare four patients in a case study. A clip on the finger shows the oxygen saturation. A blood test shows how much hemoglobin there is. A liter of normal blood, fully loaded, carries 200 milliliters of oxygen.",
+  "input": {
+    "ask": "Which patient do they look at?",
+    "options": [
+      {
+        "label": "normal hemoglobin, 98%",
+        "result": 196,
+        "familiar": 196,
+        "says": "This is a healthy person. The clip tells the whole story."
+      },
+      {
+        "label": "normal hemoglobin, 80%",
+        "result": 160,
+        "familiar": 160,
+        "says": "The lungs are the problem here. The clip shows this, and both ways agree."
+      },
+      {
+        "label": "three quarters of the hemoglobin, 90%",
+        "result": 135,
+        "familiar": 180,
+        "says": "Two small problems add up. The clip shows only one of them."
+      },
+      {
+        "label": "half the hemoglobin, 98%",
+        "result": 98,
+        "familiar": 196,
+        "says": "The clip says that all is well, but each liter brings only half the oxygen. This patient has severe anemia."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Oxygen in a liter of blood",
+    "unit": "mL",
+    "better": "more"
+  },
+  "method": {
+    "name": "Use the hemoglobin and the saturation",
+    "about": "Multiply 200 milliliters by the share of normal hemoglobin, and by the saturation."
+  },
+  "familiar": {
+    "name": "Use the saturation alone",
+    "about": "Read the clip, and take the hemoglobin as normal."
+  },
+  "leavesOut": [
+    "How much blood the heart pumps. A fast heart can make up for a part of it.",
+    "The small amount of oxygen that is dissolved.",
+    "What a doctor does next. This is a case for students, and not advice."
+  ],
+  "numbers": "made-up"
+}
