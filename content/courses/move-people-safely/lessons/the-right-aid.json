@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-right-aid",
+  "title": "The right aid for each person",
+  "summary": "Find out how much a person can do alone, and choose the belt, the lift and the number of helpers.",
+  "skills": ["health.moving.choose-the-aid", "health.moving.protect-your-back"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Like water",
+      "body": "Yesterday, Mr. Costa walked to the window with one helper. Today, you want to help him up in the same way. He looks at you and says: “My legs feel like water.” What now?"
+    },
+    {
+      "id": "who-decides",
+      "type": "text",
+      "title": "Read, then look",
+      "body": "A nurse or a physical therapist decides how a person is moved, and writes it into the **care plan**. You read it *before each move*. It tells you the aid, the number of helpers, and for a lift the size and kind of the **sling**, the cloth seat that hangs from it.\n\nBut the plan is from yesterday, or last week. So look and ask: can the person sit up, understand you, and push the feet against the floor? If they can do *less* than the plan says, stop and call the nurse. You may use more help than planned until the nurse has looked, but never less.",
+      "sources": ["transfer", "niosh"]
+    },
+    {
+      "id": "aids",
+      "type": "image",
+      "title": "Four kinds of help",
+      "image": {
+        "src": "media/aids.svg",
+        "alt": "Who gets what help. Stands up alone: you stay near. Shaky: belt, 1 or 2 helpers. Some weight: sit-to-stand lift. No weight: full-body lift, 2 helpers."
+      },
+      "body": "- A **gait belt** is a strong belt around the waist of the person. You hold the belt, and not the arms or the clothes.\n- A **sit-to-stand lift** pulls a person up who can bear some weight, hold on and follow what you say.\n- A **full-body lift** carries the whole person in a sling. It always takes two trained helpers.",
+      "sources": ["transfer"]
+    },
+    {
+      "id": "belt",
+      "type": "text",
+      "title": "The belt",
+      "body": "The belt goes on when the person sits upright and is not dizzy. Put it over the clothes, around the waist. It is right when you can just slide your fingers under it. Hold it from below, with your palms up.\n\nNever use it as a handle to carry somebody. And ask the nurse first if there is a wound, a tube or a recent operation on the belly, or a heart problem. Then the belt may do harm.",
+      "sources": ["transfer", "checklist"]
+    },
+    {
+      "id": "try-aid",
+      "type": "check",
+      "title": "What fits whom?",
+      "item": {
+        "id": "aid-match",
+        "type": "match",
+        "skills": ["health.moving.choose-the-aid"],
+        "prompt": "Which help fits? Match it to the person.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "a gait belt and one helper",
+            "right": "stands and walks, but is a little shaky"
+          },
+          {
+            "id": "p2",
+            "left": "a sit-to-stand lift",
+            "right": "bears some weight, holds on, but can’t get up"
+          },
+          {
+            "id": "p3",
+            "left": "a full-body lift and two helpers",
+            "right": "can’t stand at all"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How much of their weight can the person carry?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The less a person can bear, the more the machine has to do.",
+        "difficulty": 2.9,
+        "sources": ["transfer"]
+      },
+      "others": [
+        {
+          "id": "grab",
+          "type": "choice",
+          "skills": ["health.moving.choose-the-aid"],
+          "prompt": "You help Ms. Bell to stand up. She has a gait belt on. Where do you hold her?",
+          "options": [
+            {
+              "id": "a",
+              "text": "under her arms",
+              "feedback": "This can hurt her shoulders."
+            },
+            {
+              "id": "b",
+              "text": "at her wrists",
+              "feedback": "If she slips, you pull at her arm."
+            },
+            {
+              "id": "c",
+              "text": "at the belt"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is the belt for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The belt sits close to the middle of her body. Pulling at arms can injure them.",
+          "difficulty": 2.4,
+          "sources": ["transfer"]
+        },
+        {
+          "id": "one-missing",
+          "type": "choice",
+          "skills": ["health.moving.choose-the-aid"],
+          "prompt": "The care plan says: full-body lift. Your colleague is at lunch, and Mr. Reyes wants to go to bed now. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use the lift alone, and go very slowly.",
+              "feedback": "A full-body lift always takes two."
+            },
+            {
+              "id": "b",
+              "text": "Tell him when it will happen, and get a second trained helper."
+            },
+            {
+              "id": "c",
+              "text": "Use the belt, because one person can do that.",
+              "feedback": "He can’t bear his weight, so a belt does not help."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many helpers does this lift need?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Waiting is annoying, but falling out of a sling is dangerous. If he can’t wait, ask the nurse for another helper.",
+          "difficulty": 3.4,
+          "sources": ["transfer"]
+        }
+      ]
+    },
+    {
+      "id": "lift-rules",
+      "type": "text",
+      "title": "Before the lift goes up",
+      "body": "**Before you use a lift**\n\n- You have been trained on *this* lift. In the US, you must be at least 18 to run one.\n- The battery is charged, and the sling has no tears and is the right size.\n- The weight of the person is below the limit on the lift.\n- The legs of the lift are spread wide. Then it can’t tip over easily.\n- Both helpers are there: one runs the lift, and one guides the person.\n\nTell the person what happens next. Hanging in the air is scary.",
+      "sources": ["transfer", "mechanics"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The care plan for Mrs. Novak says: belt, one helper. Today she is sleepy from a new medicine, and can’t keep her feet on the floor. What do you do, step by step?",
+      "work": [
+        "The plan says: belt, one helper. This was right for yesterday.",
+        "What you see: she can’t push with her feet. So she can’t bear her weight now.",
+        "She can do less than the plan says. So you stop, let her lie safely, and call the nurse.",
+        "Say what you see: “She is sleepy, and can’t keep her feet on the floor.”"
+      ],
+      "answer": "No move until the nurse has looked. A sudden change can also be a sign of an illness.",
+      "sources": ["transfer", "prevent"]
+    },
+    {
+      "id": "try-change",
+      "type": "check",
+      "title": "Something is different today",
+      "item": {
+        "id": "better-today",
+        "type": "choice",
+        "skills": ["health.moving.choose-the-aid"],
+        "prompt": "The plan for Mr. Costa says: belt, one helper. Today he says: “My legs feel like water.” What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Let him sit or lie safely, and tell the nurse before any move."
+          },
+          {
+            "id": "b",
+            "text": "Try it quickly, and hold him a little tighter.",
+            "feedback": "If his legs give way, you can’t hold him."
+          },
+          {
+            "id": "c",
+            "text": "Get the full-body lift, and use it at once, without telling anyone.",
+            "feedback": "More help is safer. But the nurse has to know about the change."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Can he do as much as the plan says?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Something has changed, and the nurse has to look at it. It could be his blood pressure, a medicine or an illness.",
+        "difficulty": 2.9,
+        "sources": ["transfer", "prevent"]
+      },
+      "others": [
+        {
+          "id": "plan-first",
+          "type": "choice",
+          "skills": ["health.moving.choose-the-aid"],
+          "prompt": "Where do you find out how a person has to be moved?",
+          "options": [
+            {
+              "id": "a",
+              "text": "by asking the person in the next bed",
+              "feedback": "That is private, and may be wrong."
+            },
+            {
+              "id": "b",
+              "text": "in the care plan"
+            },
+            {
+              "id": "c",
+              "text": "by trying it out",
+              "feedback": "A try can end in a fall."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who decides, and where is it written?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The care plan names the aid and the number of helpers.",
+          "difficulty": 2.4,
+          "sources": ["transfer"]
+        },
+        {
+          "id": "can-do-more",
+          "type": "choice",
+          "skills": ["health.moving.choose-the-aid"],
+          "prompt": "The plan says: sit-to-stand lift. Mrs. Ito feels strong today and says: “I can do it without that machine.” What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Let her try, because it is good for her to do more.",
+              "feedback": "Doing more is good. But who checks if it is safe?"
+            },
+            {
+              "id": "b",
+              "text": "Tell her that this is not her decision.",
+              "feedback": "She may say no, and you should not shame her."
+            },
+            {
+              "id": "c",
+              "text": "Praise her, and ask the nurse to check her before you change anything."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who may change the plan?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You may never use less help than planned on your own. The nurse or the therapist can test it, and perhaps the plan changes today.",
+          "difficulty": 3.4,
+          "sources": ["transfer"]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "type": "check",
+      "item": {
+        "id": "back-pull",
+        "type": "numeric",
+        "skills": ["health.moving.protect-your-back"],
+        "prompt": "From the last lesson: a tray of 9 pounds is 5 steps in front of the disc. With how many pounds must the muscles pull for it?",
+        "answer": 45,
+        "unit": "pounds",
+        "hints": [
+          {
+            "text": "How many times the weight of the tray is it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 × 9 = 45 pounds.",
+        "difficulty": 2.9,
+        "sources": ["niosh"],
+        "mistakes": [
+          {
+            "answer": 14,
+            "feedback": "Multiply, and do not add."
+          },
+          {
+            "answer": 9,
+            "feedback": "This is only the weight of the tray."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "Now you know what fits. Next, you will go through the move from the bed to the chair, step by step."
+    }
+  ]
+}
