@@ -123,7 +123,7 @@
         },
         {
           "id": "house-place",
-          "instruction": "Move the house down to the bottom left.",
+          "instruction": "Move the house down to the last row. Keep it on the left side.",
           "action": "set",
           "target": "house",
           "check": {
@@ -160,6 +160,19 @@
           },
           "hint": "The house is in row 4. Which row is just above it?",
           "feedback": "The shop must touch the house. Which row is just above row 4?"
+        },
+        {
+          "id": "shop-look",
+          "instruction": "Look closely at your map. Is the shop right above the house?",
+          "action": "inspect",
+          "target": "town",
+          "check": {
+            "type": "equals",
+            "property": "shop-from-house",
+            "value": "north"
+          },
+          "hint": "Both are in A. The shop is in row 3. The house is in row 4.",
+          "feedback": "The shop is not right above the house. Move them both to A."
         },
         {
           "id": "put-school",
