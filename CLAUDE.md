@@ -22,6 +22,7 @@ npm run check:assets # model sizes, scene budgets and license entries
 npm run check:reviews # which courses and study models have passed their review, see docs/quality/content-review.md
 npm run check:hosts  # after a build: no new outbound hosts
 npm run check:size   # after a build: download budgets, see docs/quality/performance.md
+npm run wiki:pictures # take the pictures of the app for the wiki again (docs/wiki/)
 npm run format   # Prettier
 ```
 

@@ -1,4 +1,4 @@
-This page gives the direction and the order. The [milestones](https://github.com/rmcveyhsawaknow/adaptive-educator/milestones) show live progress, and the [issues](https://github.com/rmcveyhsawaknow/adaptive-educator/issues) are the source of truth for the work. There are no promised dates.
+This page gives the direction and the order. The [status page](Status) shows progress, and the [issues](https://github.com/rmcveyhsawaknow/adaptive-educator/issues) are the source of truth for the work. There are no promised dates.
 
 _Order last checked on December 28, 2026._
 
@@ -23,17 +23,17 @@ The **first public release, v0.1**, publishes the app to GitHub Pages ([#72](htt
 
 ## Milestones
 
-| Milestone | Outcome | State | Epic |
-| --- | --- | --- | --- |
-| M0 Foundation | Repository, tooling, checks, publishing | Waiting for the first release | [#73](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/73) |
-| M1 Core platform | App, local profile, course player | Done | [#74](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/74) |
-| M2 Adaptive engine | Placement, mastery, strengths, plan and pathways | Done, with one improvement open | [#75](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/75) |
-| M3 Virtual environments | 3D places, interaction and labs | Nearly done | [#76](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/76) |
-| M4 Pilot content | Standards, skill map and eight pilot courses | Pilots written, not yet published | [#77](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/77) |
-| M5 Pathways and expansion | Courses by grade band and trade | In progress | [#78](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/78) |
-| M6 Quality and release | Accessibility, performance, review and v0.1 | In progress | [#79](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/79) |
-| M7 State alignment | Every course compared with each US state | Preparation mostly done, evaluations wait for the courses | [#344](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/344) |
-| M8 Study models and realism | Realistic objects to see through and cut open | In progress | [#479](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/479) |
+| Milestone | Outcome | Epic |
+| --- | --- | --- |
+| M0 Foundation | Repository, tooling, checks, publishing | [#73](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/73) |
+| M1 Core platform | App, local profile, course player | [#74](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/74) |
+| M2 Adaptive engine | Placement, mastery, strengths, plan and pathways | [#75](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/75) |
+| M3 Virtual environments | 3D places, interaction and labs | [#76](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/76) |
+| M4 Pilot content | Standards, skill map and eight pilot courses | [#77](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/77) |
+| M5 Pathways and expansion | Courses by grade band and trade | [#78](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/78) |
+| M6 Quality and release | Accessibility, performance, review and v0.1 | [#79](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/79) |
+| M7 State alignment | Every course compared with each US state | [#344](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/344) |
+| M8 Study models and realism | Realistic objects to see through and cut open | [#479](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/479) |
 
 ## Not planned
 

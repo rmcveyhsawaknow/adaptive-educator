@@ -45,7 +45,7 @@ See [docs/release.md](docs/release.md).
 
 ## Wiki
 
-The wiki is written in [docs/wiki](docs/wiki). A workflow copies it to GitHub after each merge into `develop`, so change it there and not in the wiki. When the order of work changes, update `docs/wiki/Roadmap.md` in the same pull request.
+The wiki is written in [docs/wiki](docs/wiki). A workflow copies it to GitHub after each merge into `develop`, so change it there and not in the wiki. Lists, numbers and pictures of study models are filled in by `scripts/build-wiki.ts`. Pictures of the app are taken with `npm run wiki:pictures`: run it again when a screen or a room changes a lot. When the order of work changes, update `docs/wiki/Roadmap.md` in the same pull request.
 
 ## Agents
 
