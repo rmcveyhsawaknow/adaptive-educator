@@ -61,6 +61,11 @@ export const CIRCUITS: Record<string, string> = {
   // What a qubit is
   'run-quarter': 'ry:1@60',
   'run-three-quarters': 'ry:1@120',
+  // Gates and circuits
+  'run-quarter-phase': 'h:1 s:1',
+  'run-opposite': 'h:1 x:2 cnot:1,2',
+  'run-three': 'h:1 cnot:1,2 cnot:1,3',
+  'run-test-pair': 'h:1 z:1 cnot:1,2',
 }
 
 /** Clears a quantum board and lays a circuit such as "h:1 cnot:1,2 ry:1@45 mark@5 spread". */
