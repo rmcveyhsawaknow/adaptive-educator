@@ -1,0 +1,274 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-meters-in-a-dot",
+  "title": "Two meters in a dot",
+  "summary": "Describe the structure of DNA, and tell how genes and chromosomes belong together.",
+  "skills": ["science.life.dna"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Long threads in a small room",
+      "body": "In almost every cell of your body, there are threads of DNA. End to end, they are about 2 meters (6 and a half feet) long. The cell is far too small to see. How do the threads fit in? And what is written on them?",
+      "sources": ["os-dna"]
+    },
+    {
+      "id": "ladder",
+      "type": "image",
+      "title": "A twisted ladder",
+      "image": {
+        "src": "media/ladder.svg",
+        "alt": "Two DNA strands like a ladder. Upper bases: A T G C C A. Lower bases: T A C G G T. The backbones are outside, and the bases are inside."
+      },
+      "body": "**DNA** is built like a ladder that is twisted. This shape is called a double helix. The two long sides are the backbone. Each step of the ladder is made of two **bases**. There are four kinds: A, T, C and G. They always pair in the same way: A with T, and C with G.",
+      "sources": ["os-dna"]
+    },
+    {
+      "id": "who",
+      "type": "text",
+      "title": "Who found it?",
+      "body": "James Watson and Francis Crick described this shape. They could not have done it without the work of others. The X-ray pictures of Rosalind Franklin showed them that DNA is a helix.",
+      "sources": ["os-dna"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "One strand reads A A C T G. What does the other strand read?",
+      "work": [
+        "A pairs with T, so the first two are T T.",
+        "C pairs with G.",
+        "T pairs with A, and G pairs with C."
+      ],
+      "answer": "T T G A C"
+    },
+    {
+      "id": "try-pair",
+      "type": "check",
+      "title": "Fill in the other strand",
+      "item": {
+        "id": "pair-up",
+        "type": "choice",
+        "skills": ["science.life.dna"],
+        "prompt": "One strand reads G A T C C. What does the other strand read?",
+        "options": [
+          {
+            "id": "a",
+            "text": "G A T C C",
+            "feedback": "This is a copy. Which base sits across from G?"
+          },
+          {
+            "id": "b",
+            "text": "C T A G G"
+          },
+          {
+            "id": "c",
+            "text": "T C G A A",
+            "feedback": "G pairs with C, and not with T."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Go one base at a time. What pairs with G?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "G with C, A with T, T with A, and C with G.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "which-pair",
+          "type": "choice",
+          "skills": ["science.life.dna"],
+          "prompt": "Which base sits across from A?",
+          "image": {
+            "src": "media/ladder.svg",
+            "alt": "Two DNA strands. Upper bases: A T G C C A. Lower bases: T A C G G T."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "C",
+              "feedback": "C pairs with G."
+            },
+            {
+              "id": "b",
+              "text": "A",
+              "feedback": "A does not pair with itself."
+            },
+            {
+              "id": "c",
+              "text": "T"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look at the first step of the ladder.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A pairs with T.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "percent-bases",
+          "type": "numeric",
+          "skills": ["science.life.dna"],
+          "prompt": "In the DNA of a plant, 30% of the bases are A. What percent of the bases are G?",
+          "answer": 20,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How much of T must there be?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "T is also 30%, because each A has a T. That leaves 40% for C and G. They pair up, so each one is 20%.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 30,
+              "feedback": "This is T. What is left for C and G?"
+            },
+            {
+              "answer": 40,
+              "feedback": "This is C and G together."
+            },
+            {
+              "answer": 70,
+              "feedback": "This is all but A. T, C and G share it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zoom",
+      "type": "image",
+      "title": "From the cell to a letter",
+      "image": {
+        "src": "media/zoom-in.svg",
+        "alt": "Four boxes from large to small. Cell nucleus: holds all the DNA. Chromosome: one long, packed DNA. Gene: one part of it. Bases: the letters A T C G."
+      },
+      "body": "Inside the nucleus, the threads are wound around proteins, like yarn around beads. A human cell usually has 46 of them. One long, packed piece of DNA is a **chromosome**. A **gene** is a part of it that carries one set of instructions. Most genes tell the cell how to build a protein.",
+      "sources": ["os-dna"]
+    },
+    {
+      "id": "try-size-order",
+      "type": "check",
+      "title": "Large and small",
+      "item": {
+        "id": "order-size",
+        "type": "order",
+        "skills": ["science.life.dna"],
+        "prompt": "Put these in order, from the largest to the smallest.",
+        "entries": [
+          {
+            "id": "nucleus",
+            "text": "the nucleus of a cell"
+          },
+          {
+            "id": "chromosome",
+            "text": "a chromosome"
+          },
+          {
+            "id": "gene",
+            "text": "a gene"
+          },
+          {
+            "id": "base",
+            "text": "a base"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is a part of what?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The nucleus holds the chromosomes. A chromosome holds many genes, and a gene is made of many bases.",
+        "difficulty": 1.75
+      },
+      "others": [
+        {
+          "id": "what-is-gene",
+          "type": "choice",
+          "skills": ["science.life.dna"],
+          "prompt": "What is a gene?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a part of the DNA with one set of instructions"
+            },
+            {
+              "id": "b",
+              "text": "a small cell inside the nucleus with its own walls",
+              "feedback": "It is not a cell. What is it a part of?"
+            },
+            {
+              "id": "c",
+              "text": "a protein that is wound around a bead",
+              "feedback": "Proteins are built from its instructions."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is it larger or smaller than a chromosome?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A gene is a stretch of DNA.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "order-matters",
+          "type": "choice",
+          "skills": ["science.life.dna"],
+          "prompt": "Two genes have the same number of A, T, C and G. But they give different instructions. How can this be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One of the two genes must be from an animal.",
+              "feedback": "All living things use the same four letters."
+            },
+            {
+              "id": "b",
+              "text": "The bases in one gene have another color.",
+              "feedback": "Color plays no part here."
+            },
+            {
+              "id": "c",
+              "text": "The bases stand in a different order."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Compare the words “stop” and “post”.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is as with words: “stop” and “post” have the same letters.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Four letters",
+      "body": "Your computer writes everything with only two signs, 0 and 1. DNA has four. What could you do with a third pair of bases?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “From letters to proteins”. How does a word in DNA become a thing that works?"
+    }
+  ]
+}

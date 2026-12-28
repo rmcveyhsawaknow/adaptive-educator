@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "relatives-in-the-code",
+  "title": "Relatives in the code",
+  "summary": "Use DNA and proteins as evidence for common ancestry.",
+  "skills": ["science.life.evolution-evidence", "science.life.dna"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-expression",
+        "type": "choice",
+        "skills": ["science.life.dna"],
+        "prompt": "Which sentence is true for the cells of one person?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each cell has only the genes for its own job.",
+            "feedback": "What did each cell copy when it divided?"
+          },
+          {
+            "id": "b",
+            "text": "Almost all have the same DNA, but use different genes."
+          },
+          {
+            "id": "c",
+            "text": "All of them use all of their genes all of the time.",
+            "feedback": "Does an eye make stomach acid?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the library.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The book is the same, and the open pages differ.",
+        "difficulty": 1.7,
+        "sources": ["os-regulated"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The same mistakes",
+      "body": "Two students hand in the same essay. That could be chance, if it is one sentence long. But both have the same spelling mistake on page 3, and on page 7, and on page 9. What do you think now?"
+    },
+    {
+      "id": "common",
+      "type": "text",
+      "title": "Cousins, near and far",
+      "body": "**Common ancestry** means that living things come from the same ancestors, if you go back far enough. You and your cousin share grandparents. You and a chimpanzee share ancestors who lived very long ago. You and yeast do, too, but much further back."
+    },
+    {
+      "id": "code",
+      "type": "text",
+      "title": "One table for all",
+      "body": "The first line of evidence is the code itself. In yeast, in roses, in you: the codon GAA stands for the same amino acid. With very few small exceptions, all life on Earth uses the same table. As far as we know, GAA could just as well stand for another amino acid. So the best explanation is that all got the table from a common ancestor.",
+      "sources": ["os-translation"]
+    },
+    {
+      "id": "compare",
+      "type": "image",
+      "title": "Count the differences",
+      "image": {
+        "src": "media/cytochrome.svg",
+        "alt": "A table of differences from the human protein. Chimpanzee: 0. Rhesus monkey: 1. Yeast: 44."
+      },
+      "body": "Now compare one protein. *Cytochrome c* helps cells to get energy from food, so plants, animals and yeast all have it. Count the places where the amino acids differ from ours. The numbers follow a pattern: close relatives have few differences, and distant ones have many.",
+      "sources": ["bp-taxonomy"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "For a made-up protein, animal A differs from B at 3 places, and from C at 21. B differs from C at 20. Who are the closest relatives?",
+      "work": [
+        "Changes add up slowly, over many generations.",
+        "Few differences: the lines split a short time ago. Many: they split long ago.",
+        "A and B have only 3. Both are about 20 away from C."
+      ],
+      "answer": "A and B are closest. The line to C split off earlier."
+    },
+    {
+      "id": "try-dna",
+      "type": "check",
+      "title": "Who is related?",
+      "item": {
+        "id": "closest-pair",
+        "type": "choice",
+        "skills": ["science.life.evolution-evidence"],
+        "prompt": "Four strands from the same gene (made up). Fish: ATGCCGTA. Frog: ATGACGTA. Lizard: TTGACCTA. Mouse: TTGACCTT. Which one is closest to the lizard?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the mouse"
+          },
+          {
+            "id": "b",
+            "text": "the fish",
+            "feedback": "Count again. The fish differs at three places."
+          },
+          {
+            "id": "c",
+            "text": "the frog",
+            "feedback": "The frog differs at two places. Check the others, too."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Compare letter by letter.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The mouse differs at 1 place, the frog at 2, and the fish at 3.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "count-letters",
+          "type": "choice",
+          "skills": ["science.life.evolution-evidence"],
+          "prompt": "At how many places do these two strands differ? ATCGGA and ATCCGT",
+          "options": [
+            {
+              "id": "a",
+              "text": "1",
+              "feedback": "Check the last letter, too."
+            },
+            {
+              "id": "b",
+              "text": "2"
+            },
+            {
+              "id": "c",
+              "text": "4",
+              "feedback": "Four letters are the *same*."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Write one under the other.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The fourth letter (G and C) and the last one (A and T) differ.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "why-not-chance",
+          "type": "choice",
+          "skills": ["science.life.evolution-evidence"],
+          "prompt": "Whales and hippos share a rare piece of DNA at exactly the same place. Pigs and horses do not have it. (The details are made up.) What is the best explanation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Whales and hippos both live in water, so they need it.",
+              "feedback": "Would water put it at exactly the same place?"
+            },
+            {
+              "id": "b",
+              "text": "Pigs and horses have lost it because they live on farms.",
+              "feedback": "Wild pigs and horses do not have it either."
+            },
+            {
+              "id": "c",
+              "text": "An ancestor of whales and hippos had it and passed it on."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Think of the same mistake on page 7.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The same place twice by chance is very unlikely. One event in a common ancestor explains it.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "careful",
+      "type": "text",
+      "title": "What it does not say",
+      "body": "What does this evidence *not* say? It does not say that humans come from today’s monkeys. Both come from ancestors that were neither humans nor any monkey alive today. And in science, a **theory** is not a guess. It is an explanation that many tests support."
+    },
+    {
+      "id": "try-say",
+      "type": "check",
+      "title": "Say it right",
+      "item": {
+        "id": "cousin-not-parent",
+        "type": "choice",
+        "skills": ["science.life.evolution-evidence"],
+        "prompt": "Someone says: “If we come from monkeys, why are there still monkeys?” What is the best answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Today’s monkeys have not had enough time to become human yet.”",
+            "feedback": "Is becoming human the goal of evolution?"
+          },
+          {
+            "id": "b",
+            "text": "“There are only a few monkeys left in the world.”",
+            "feedback": "This does not answer the question."
+          },
+          {
+            "id": "c",
+            "text": "“We share ancestors with them, as you do with your cousins.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Do you come from your cousin?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Your cousins do not go away because you are there. Both lines go on.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "theory-word",
+          "type": "choice",
+          "skills": ["science.life.evolution-evidence"],
+          "prompt": "What does *theory* mean in “the theory of evolution”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "an explanation that has passed many tests"
+            },
+            {
+              "id": "b",
+              "text": "an idea that somebody had, without any test yet",
+              "feedback": "This is how the word is used in daily life."
+            },
+            {
+              "id": "c",
+              "text": "a law that people must obey",
+              "feedback": "Nobody has to obey it. It explains."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is it a guess, or does evidence support it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In science, the word is much stronger than in daily life.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "what-would-count",
+          "type": "choice",
+          "skills": ["science.life.evolution-evidence"],
+          "prompt": "Which finding would *not* fit with common ancestry?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A plant and a bird that both have cytochrome c.",
+              "feedback": "They share it because their ancestors had it."
+            },
+            {
+              "id": "b",
+              "text": "A mouse whose cells use a completely different codon table."
+            },
+            {
+              "id": "c",
+              "text": "Two frogs that differ at only one place in a gene.",
+              "feedback": "Close relatives have few differences."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do all known living things have in common?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A good theory can be tested: it tells you what you should *not* find. Nobody has found such a mouse.",
+          "difficulty": 2.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "What surprises you?",
+      "body": "Which would surprise you more: that you share so much with a chimpanzee, or that you share so much with yeast?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Bones, embryos and a whale with legs”. Does the evidence outside of DNA say the same thing?"
+    }
+  ]
+}

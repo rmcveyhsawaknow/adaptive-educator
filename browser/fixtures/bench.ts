@@ -58,6 +58,7 @@ export function buildBench(world: World): InteractiveEnvironment {
   return {
     scene,
     camera: new PerspectiveCamera(45, 1, 0.05, 50),
+    studyAt: [0, 0, 1],
     interaction: {
       world,
       objects: { screwdriver, glasses, tray, outlet, supply },

@@ -1,10 +1,14 @@
 import type { ModelPart, StudyModel } from '../../schema/content'
+import { midSentence } from '../equipment/names.ts'
 import type { Control, Thing } from '../interaction/world'
 
 // A study model is the thing a course teaches, standing in its room: built from named parts, shown complete,
 // transparent or cut open, and able to run through a process one step at a time. The data is a file in
 // content/models/. This file is its rules only, with no three.js and no DOM, so the 2D mode and the tests use it as it is. See
 // docs/environments/study-models.md.
+
+/** The equipment id of a model in a lab. */
+export const STUDY_MODEL = 'study-model'
 
 /** The views that every model has. A model with layers adds one for each, by the id of the layer. */
 export const VIEWS = ['complete', 'transparent', 'cutaway'] as const
@@ -45,7 +49,7 @@ export function controls(model: StudyModel): Control[] {
         value: 0,
         show: (value) => (value ? `${value}, ${model.steps![value - 1]!.name}` : 'none'),
       },
-      { type: 'switch', property: 'running', name: `${model.name} running`, on: false },
+      { type: 'switch', property: 'running', name: `motion of the ${midSentence(model.name)}`, on: false },
     )
   }
   for (const setting of model.settings ?? []) list.push({ type: 'number', ...setting })
@@ -53,19 +57,21 @@ export function controls(model: StudyModel): Control[] {
 }
 
 /** The model and its parts as things of a room, at one station. Each part can be inspected and found. */
-export function things(model: StudyModel, id: string, station: string): Thing[] {
+export function things(model: StudyModel, id: string, station: string, name = model.name): Thing[] {
   return [
     {
       id,
-      name: model.name,
+      name: midSentence(name),
+      label: name,
       station,
-      equipment: 'study-model',
-      about: `${model.summary} ${said(model, 'complete')}`,
+      equipment: STUDY_MODEL,
+      material: id,
+      about: model.summary,
       controls: controls(model),
     },
     ...model.parts.map((part): Thing => ({
       id: `${id}-${part.id}`,
-      name: part.name,
+      name: midSentence(part.name),
       station,
       equipment: 'study-model-part',
       about: part.about,
@@ -73,13 +79,17 @@ export function things(model: StudyModel, id: string, station: string): Thing[] 
   ]
 }
 
+/** The parts that are taken off in a view, by id. */
+export function hiddenIn({ layers = [] }: StudyModel, view: string): string[] {
+  return layers.slice(0, layers.findIndex(({ id }) => id === view) + 1).flatMap(({ hides }) => hides)
+}
+
 /** What a person sees in a view, for the message after a change and for screen readers. */
 export function said(model: StudyModel, view: string): string {
   const names = (parts: readonly ModelPart[]) => list(parts.map((part) => part.name.toLowerCase()))
   const of = (layer: ModelPart['layer']) => model.parts.filter((part) => part.layer === layer)
-  const layer = model.layers?.findIndex(({ id }) => id === view) ?? -1
-  if (layer >= 0) {
-    const gone = model.layers!.slice(0, layer + 1).flatMap(({ hides }) => hides)
+  const gone = hiddenIn(model, view)
+  if (gone.length) {
     const [off, left] = [true, false].map((hidden) =>
       model.parts.filter(({ id }) => gone.includes(id) === hidden),
     )

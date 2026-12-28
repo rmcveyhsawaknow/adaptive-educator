@@ -1,0 +1,856 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "dna-to-evolution-check",
+  "minutes": 42,
+  "title": "Show what you can do",
+  "summary": "Twenty-seven questions about DNA, common ancestry and biodiversity.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-strand",
+      "type": "choice",
+      "skills": ["science.life.dna"],
+      "prompt": "One DNA strand reads C C A T. What does the other strand read?",
+      "options": [
+        {
+          "id": "a",
+          "text": "C C A T",
+          "feedback": "This is a copy. Which bases pair?"
+        },
+        {
+          "id": "b",
+          "text": "G G T A"
+        },
+        {
+          "id": "c",
+          "text": "A A C G",
+          "feedback": "C pairs with G."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What pairs with C?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "C with G, C with G, A with T, T with A.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "check-percent",
+      "type": "numeric",
+      "skills": ["science.life.dna"],
+      "prompt": "In the DNA of a fish, 22% of the bases are C. What percent are A?",
+      "answer": 28,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "How much G must there be?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "G is also 22%. That leaves 56% for A and T, so 28% each.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 22,
+          "feedback": "This is G. What is left for A and T?"
+        },
+        {
+          "answer": 56,
+          "feedback": "This is A and T together."
+        },
+        {
+          "answer": 78,
+          "feedback": "G is still in this number."
+        }
+      ]
+    },
+    {
+      "id": "check-place",
+      "type": "choice",
+      "skills": ["science.life.dna"],
+      "prompt": "Where is a gene?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in the wall around the cell",
+          "feedback": "What does the nucleus hold?"
+        },
+        {
+          "id": "b",
+          "text": "in the food that a cell takes in",
+          "feedback": "The cell has its genes already."
+        },
+        {
+          "id": "c",
+          "text": "on a chromosome"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is DNA packed into?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A chromosome is one long DNA, and a gene is a part of it.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "check-mrna",
+      "type": "choice",
+      "skills": ["science.life.dna"],
+      "prompt": "A piece of DNA reads TGA. What does the mRNA read?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ACU"
+        },
+        {
+          "id": "b",
+          "text": "ACT",
+          "feedback": "RNA has no T."
+        },
+        {
+          "id": "c",
+          "text": "UGA",
+          "feedback": "Do not copy the letters. Pair them."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which letter does RNA use instead of T?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "T with A, G with C, and A with U.",
+      "difficulty": 1.7,
+      "sources": ["os-transcription"]
+    },
+    {
+      "id": "check-decode",
+      "type": "choice",
+      "skills": ["science.life.dna"],
+      "prompt": "An mRNA reads AUG AAA GUG UAA. What does the cell build?",
+      "image": {
+        "src": "media/codons.svg",
+        "alt": "A codon table. AUG: Met, start. GAA: Glu. GAG: Glu. UGG: Trp. GUG: Val. CCU: Pro. AAA: Lys. UAA: stop."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Met, Lys, Val, stop",
+          "feedback": "“Stop” is a sign. Is it a part of the chain?"
+        },
+        {
+          "id": "b",
+          "text": "Met, Lys, Val"
+        },
+        {
+          "id": "c",
+          "text": "Lys, Val, Met",
+          "feedback": "Read from left to right."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Take three letters at a time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Three amino acids, and then the sign to stop.",
+      "difficulty": 1.7,
+      "sources": ["os-translation"]
+    },
+    {
+      "id": "check-steps",
+      "type": "order",
+      "skills": ["science.life.dna"],
+      "prompt": "Put the steps from a gene to a protein in order.",
+      "entries": [
+        {
+          "id": "gene-copied",
+          "text": "mRNA is made from the gene."
+        },
+        {
+          "id": "leaves",
+          "text": "The mRNA leaves the nucleus."
+        },
+        {
+          "id": "linked-up",
+          "text": "A ribosome links amino acids."
+        },
+        {
+          "id": "folded",
+          "text": "The chain folds up."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Where is the copy made, and where is it read?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The DNA stays in the nucleus. The copy goes out, and the protein is built outside.",
+      "difficulty": 1.75,
+      "sources": ["os-transcription", "os-translation"]
+    },
+    {
+      "id": "check-effect",
+      "type": "choice",
+      "skills": ["science.life.dna"],
+      "prompt": "In a protein, the change of one amino acid closes the pocket that holds sugar. What follows most likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The gene for this protein goes away from the DNA of the cell.",
+          "feedback": "The protein does not change the DNA back."
+        },
+        {
+          "id": "b",
+          "text": "The protein can hold twice as much sugar now.",
+          "feedback": "Is the pocket open or closed?"
+        },
+        {
+          "id": "c",
+          "text": "The protein can’t do its job with sugar any longer."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the protein need the pocket for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The order of the amino acids makes the shape, and the shape makes the job.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-no-change",
+      "type": "choice",
+      "skills": ["science.life.dna"],
+      "prompt": "A change in a gene turns the mRNA codon CCU into CCA. In the full codon table, both CCU and CCA are Pro, and UAA is stop. A student says that the protein must be broken now. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, both codons stand for the same amino acid."
+        },
+        {
+          "id": "b",
+          "text": "Yes, because each change in DNA breaks a protein.",
+          "feedback": "Compare what the two codons stand for."
+        },
+        {
+          "id": "c",
+          "text": "Yes, because CCA means “stop”, so the chain ends early.",
+          "feedback": "Which codon in the question says stop?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does each codon stand for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both stand for Pro. The protein stays the same.",
+      "difficulty": 2.2,
+      "sources": ["os-translation"]
+    },
+    {
+      "id": "check-cells",
+      "type": "choice",
+      "skills": ["science.life.dna"],
+      "prompt": "A cell in a hair root makes a lot of the protein keratin. A nerve cell of the same person makes none. What is the best explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The nerve cell has lost the gene for keratin.",
+          "feedback": "Both have the same DNA."
+        },
+        {
+          "id": "b",
+          "text": "The gene is turned on in only one of the two cells."
+        },
+        {
+          "id": "c",
+          "text": "The hair cell got more chromosomes.",
+          "feedback": "Both have the same number."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Do they have different genes, or use different genes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Same DNA, but different genes are in use.",
+      "difficulty": 1.7,
+      "sources": ["os-regulated"]
+    },
+    {
+      "id": "check-ask",
+      "type": "choice",
+      "skills": ["science.life.dna"],
+      "prompt": "White tigers are rare. Two orange tigers had a white child. Which question can best show the role of DNA?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do visitors in the zoo like white tigers more than orange ones?",
+          "feedback": "This is about people, not about tigers."
+        },
+        {
+          "id": "b",
+          "text": "Why is white such a special color in nature?",
+          "feedback": "How would you test this?"
+        },
+        {
+          "id": "c",
+          "text": "Do both parents carry a changed copy of a color gene?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one can you answer by reading DNA?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It can be tested by reading the gene in both parents.",
+      "difficulty": 1.7,
+      "sources": ["ng-tiger"]
+    },
+    {
+      "id": "check-egg",
+      "type": "numeric",
+      "skills": ["science.life.dna"],
+      "prompt": "The body cells of a rice plant have 24 chromosomes. How many does an egg cell of the plant have?",
+      "answer": 12,
+      "hints": [
+        {
+          "text": "How many come from each parent?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An egg cell has half of them. The other half comes from the other parent.",
+      "difficulty": 1.7,
+      "sources": ["nhgri-chromosomes"],
+      "mistakes": [
+        {
+          "answer": 24,
+          "feedback": "Then the young plant would have twice as many."
+        },
+        {
+          "answer": 48,
+          "feedback": "Take half. Do not double it."
+        }
+      ]
+    },
+    {
+      "id": "check-litter",
+      "type": "choice",
+      "skills": ["science.life.dna"],
+      "prompt": "Two puppies have the same parents, and both parents are black. One puppy is black, and the other is brown. (This is a simple, made-up case.) Which question about genes and chromosomes would help most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Which of the two puppies has more chromosomes in its cells?",
+          "feedback": "Puppies of one litter have the same number."
+        },
+        {
+          "id": "b",
+          "text": "Did the brown puppy use a different kind of DNA with new letters?",
+          "feedback": "All living things use the same four letters."
+        },
+        {
+          "id": "c",
+          "text": "Did the brown puppy get a brown version of a gene from each parent?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What can a parent carry without showing it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each parent has two copies and hands on one. So black parents can both pass on a hidden brown version.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-shared-code",
+      "type": "choice",
+      "skills": ["science.life.evolution-evidence"],
+      "prompt": "Scientists put the gene for a human protein into bacteria. The bacteria build the right protein. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bacteria and humans use the same codon table."
+        },
+        {
+          "id": "b",
+          "text": "Bacteria are very small humans with one cell.",
+          "feedback": "They share a code, and not a body."
+        },
+        {
+          "id": "c",
+          "text": "Bacteria had this human gene all along.",
+          "feedback": "Scientists had to put it in."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What must be the same if both read the message in the same way?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both read the same codons in the same way. This fits with a common ancestor.",
+      "difficulty": 2.0,
+      "sources": ["os-translation"]
+    },
+    {
+      "id": "check-tree",
+      "type": "choice",
+      "skills": ["science.life.evolution-evidence"],
+      "prompt": "Differences in one protein (made up): seal and dog 4, seal and tuna 28, dog and tuna 29. What do they suggest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Seals and tunas are closest, because both swim.",
+          "feedback": "Look at the numbers, and not at the way of life."
+        },
+        {
+          "id": "b",
+          "text": "Seals and dogs share a more recent ancestor."
+        },
+        {
+          "id": "c",
+          "text": "All three are equally close relatives.",
+          "feedback": "Compare 4 with 28 and 29."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which pair has the fewest differences?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 is much less than 28 and 29.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-homology",
+      "type": "choice",
+      "skills": ["science.life.evolution-evidence"],
+      "prompt": "The flipper of a seal and the wing of a bird both have one upper bone and two lower bones. What is this evidence for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Seals will be able to fly one day.",
+          "feedback": "Evolution has no goal."
+        },
+        {
+          "id": "b",
+          "text": "Birds learned to fly from seals.",
+          "feedback": "Learning does not change bones."
+        },
+        {
+          "id": "c",
+          "text": "They have a common ancestor."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do the same bones under different skins tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same plan under different forms points to shared ancestors.",
+      "difficulty": 1.55,
+      "sources": ["os-evidence"]
+    },
+    {
+      "id": "check-look-alike",
+      "type": "choice",
+      "skills": ["science.life.evolution-evidence"],
+      "prompt": "Two made-up plants live in deserts on different continents. Both have thick stems and spines. But their flowers and their DNA are very different. What is the best explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dry places shaped both in the same way."
+        },
+        {
+          "id": "b",
+          "text": "They are close relatives that were moved apart by wind.",
+          "feedback": "What do the flowers and the DNA say?"
+        },
+        {
+          "id": "c",
+          "text": "One of the plants has copied the other one.",
+          "feedback": "Plants can’t copy each other."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which evidence speaks against close relatives?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same need can lead to the same form, without a recent common ancestor.",
+      "difficulty": 2.5,
+      "sources": ["os-evidence"]
+    },
+    {
+      "id": "check-embryo",
+      "type": "choice",
+      "skills": ["science.life.evolution-evidence"],
+      "prompt": "Early embryos of dolphins have small buds where hind legs would grow. The buds soon go away. What does this support?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dolphins would like to walk on land in the future.",
+          "feedback": "A wish does not build a body."
+        },
+        {
+          "id": "b",
+          "text": "Dolphins are about to grow legs again.",
+          "feedback": "The buds go away. What do they tell about the past?"
+        },
+        {
+          "id": "c",
+          "text": "Dolphins come from ancestors with four legs."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who else has buds for hind legs?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The embryo still begins with a part of the old plan.",
+      "difficulty": 2.0,
+      "sources": ["thewissen"]
+    },
+    {
+      "id": "check-predict",
+      "type": "choice",
+      "skills": ["science.life.evolution-evidence"],
+      "prompt": "Around 1870, a scientist said that birds come from dinosaurs. If so, there could be fossils of dinosaurs with feathers. In 1996, the first one was found. Why is this strong evidence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Feathers are found only in very old rocks.",
+          "feedback": "Living birds have feathers, too."
+        },
+        {
+          "id": "b",
+          "text": "The idea told them what to look for before it was found."
+        },
+        {
+          "id": "c",
+          "text": "One good fossil can prove everything about life.",
+          "feedback": "Science needs more than one find."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What came first: the idea or the fossil?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An idea that predicts a new find, and passes the test, gets stronger.",
+      "difficulty": 2.5,
+      "sources": ["sm-dinosaurs"]
+    },
+    {
+      "id": "check-argue",
+      "type": "choice",
+      "skills": ["science.life.evolution-evidence"],
+      "prompt": "You want to explain to a class why humans and chimpanzees are close relatives. Which plan is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "one example each from DNA, bones and embryos"
+        },
+        {
+          "id": "b",
+          "text": "ten examples that all come from one gene",
+          "feedback": "This is one line of evidence ten times."
+        },
+        {
+          "id": "c",
+          "text": "many photos that show how alike they look",
+          "feedback": "Looks can mislead. Which plan has different kinds of evidence?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which plan uses *different kinds* of evidence?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Different lines of evidence that agree are more convincing than many of one kind.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-levels",
+      "type": "choice",
+      "skills": ["science.life.biodiversity"],
+      "prompt": "In a lake, all trout come from one pair that was brought there. What is low?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the number of ecosystems in the state",
+          "feedback": "One lake does not decide this."
+        },
+        {
+          "id": "b",
+          "text": "the number of species in the lake",
+          "feedback": "The text tells only about the trout."
+        },
+        {
+          "id": "c",
+          "text": "the genetic variety of the trout"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How different can the genes of one family be?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All of them are close relatives, so their genes are very much alike.",
+      "difficulty": 1.55,
+      "sources": ["os-biodiversity"]
+    },
+    {
+      "id": "check-driver",
+      "type": "choice",
+      "skills": ["science.life.biodiversity"],
+      "prompt": "Rats came to an island on ships. They eat the eggs of birds that have no fear of them. Which cause is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "an invasive species"
+        },
+        {
+          "id": "b",
+          "text": "climate change",
+          "feedback": "Nothing here says that it got warmer or drier."
+        },
+        {
+          "id": "c",
+          "text": "land use",
+          "feedback": "Did people change the land?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is new on the island?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rats came from somewhere else, they spread, and they do harm.",
+      "difficulty": 2.0,
+      "sources": ["unep-drivers"]
+    },
+    {
+      "id": "check-islands",
+      "type": "choice",
+      "skills": ["science.life.biodiversity"],
+      "prompt": "A forest is cut into four small pieces. Which plan helps the animals in them most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a high wall around each of the pieces",
+          "feedback": "Then the groups are cut off even more."
+        },
+        {
+          "id": "b",
+          "text": "strips of trees that join the pieces"
+        },
+        {
+          "id": "c",
+          "text": "more food in the largest of the pieces",
+          "feedback": "Can the animals in the other pieces get there?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is the problem of small groups that are cut off?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Then the animals can move, find mates, and come back after a bad year.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "check-criteria",
+      "type": "choice",
+      "skills": ["science.life.biodiversity"],
+      "prompt": "Birds fly into the glass front of a library. Criteria: fewer birds are hurt, and light still comes in. Constraint: \\$5,000. Which plan fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a brick wall in front of the glass, for \\$4,000",
+          "feedback": "Does light still come in?"
+        },
+        {
+          "id": "b",
+          "text": "new glass that birds can see, for \\$90,000",
+          "feedback": "Look at the constraint."
+        },
+        {
+          "id": "c",
+          "text": "small dots all over the glass, for \\$3,000"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Check each plan three times: birds, light, money.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It meets both criteria and stays under the limit.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-reduce",
+      "type": "numeric",
+      "skills": ["science.life.biodiversity"],
+      "prompt": "In a made-up bay, 250 dolphins a year get caught in nets. Nets that beep cut this by 60%. How many are still caught?",
+      "answer": 100,
+      "hints": [
+        {
+          "text": "What percent is left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40% are left: 0.4 × 250 = 100.",
+      "difficulty": 2.5,
+      "mistakes": [
+        {
+          "answer": 150,
+          "feedback": "This is how many are *saved*."
+        },
+        {
+          "answer": 190,
+          "feedback": "60 is a percent, and not a number of dolphins."
+        }
+      ]
+    },
+    {
+      "id": "check-tradeoff",
+      "type": "choice",
+      "skills": ["science.life.biodiversity"],
+      "prompt": "A river gets back its natural bends. Fish return. But two farmers lose a part of their fields. What is the loss of the fields?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a trade-off"
+        },
+        {
+          "id": "b",
+          "text": "a criterion",
+          "feedback": "A criterion is something that the plan must achieve."
+        },
+        {
+          "id": "c",
+          "text": "a mistake in the count",
+          "feedback": "The loss is real."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is the word for something that you give up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is the price of the gain. A fair plan speaks about it, and perhaps pays for it.",
+      "difficulty": 2.0
+    },
+    {
+      "id": "check-refine",
+      "type": "choice",
+      "skills": ["science.life.biodiversity"],
+      "prompt": "A town builds a tunnel under a road for toads. In the first spring, 30 toads use it, and 200 still walk over the road beside it. What is the best way to refine the plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Close the tunnel, because it has failed.",
+          "feedback": "30 toads use it."
+        },
+        {
+          "id": "b",
+          "text": "Add low fences that lead the toads to the tunnel."
+        },
+        {
+          "id": "c",
+          "text": "Build a second tunnel that is just like the first one, right beside it.",
+          "feedback": "Would the toads find this one?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do the 200 toads not find?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The tunnel works for those who find it. The fence helps the others to find it. Then count again.",
+      "difficulty": 2.5
+    },
+    {
+      "id": "check-evaluate",
+      "type": "choice",
+      "skills": ["science.life.biodiversity"],
+      "prompt": "“Since we put up the owl boxes, we see more owls!” In the same three years, there were very many mice in the whole region. What would you need to know?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how many owl boxes the town has put up in all three years",
+          "feedback": "Would this rule out the mice as the reason?"
+        },
+        {
+          "id": "b",
+          "text": "how many mice one owl eats in one night, on average",
+          "feedback": "Would this show what the boxes did?"
+        },
+        {
+          "id": "c",
+          "text": "if owls also became more common where there are no boxes"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What else could have caused it? How can you check?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If they did, the mice may be the reason, and not the boxes.",
+      "difficulty": 2.5
+    }
+  ]
+}

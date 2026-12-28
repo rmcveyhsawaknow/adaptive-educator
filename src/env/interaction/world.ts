@@ -170,10 +170,10 @@ function sentence(text: string): string {
 }
 
 export class World {
-  readonly stations: readonly Station[]
-  readonly things: readonly Thing[]
-  #thingById: Map<string, Thing>
-  readonly #start: string
+  #stations: readonly Station[] = []
+  #things: readonly Thing[] = []
+  readonly #thingById = new Map<string, Thing>()
+  #start: string
   #station: string
   #places = new Map<string, Place>()
   #values = new Map<string, number | boolean | string>()
@@ -191,14 +191,26 @@ export class World {
   /** Starts at `start` when there is such a station, and otherwise at the first one. */
   constructor({ stations, things, start }: { stations: Station[]; things: Thing[]; start?: string }) {
     if (!stations.length) throw new Error('A world needs at least one station')
-    this.stations = stations
-    this.things = things
-    this.#start = (stations.find(({ id }) => id === start) ?? stations[0]).id
-    this.#station = this.#start
-    this.#thingById = new Map(things.map((thing) => [thing.id, thing]))
+    this.#start = this.#station = (stations.find(({ id }) => id === start) ?? stations[0]).id
+    this.#add(stations, things)
+  }
+
+  /**
+   * Adds a station with its things to a room that nobody has used yet, such as the stand of a study model. The learner
+   * starts there when `first` is set.
+   */
+  extend({ station, things, first }: { station: Station; things: Thing[]; first?: boolean }): void {
+    this.#add([station], things)
+    if (first) this.#start = this.#station = station.id
+  }
+
+  #add(stations: Station[], things: Thing[]) {
+    this.#stations = [...this.#stations, ...stations]
+    this.#things = [...this.#things, ...things]
+    for (const thing of things) this.#thingById.set(thing.id, thing)
     for (const { id, values = {} } of things)
       for (const [property, value] of Object.entries(values)) this.#values.set(`${id}.${property}`, value)
-    const ids = [...stations, ...things].map(({ id }) => id)
+    const ids = [...this.#stations, ...this.#things].map(({ id }) => id)
     const names = things.flatMap(({ controls = [] }) =>
       controls.flatMap((control) => [
         control.property,
@@ -210,7 +222,7 @@ export class World {
     const repeated = ids.find((id, i) => ids.indexOf(id) !== i)
     if (repeated) throw new Error(`The id "${repeated}" is used twice`)
     for (const { id, station, controls = [] } of things) {
-      if (!stations.some((known) => known.id === station)) {
+      if (!this.#stations.some((known) => known.id === station)) {
         throw new Error(`"${id}" is at the unknown station "${station}"`)
       }
       if (controls.filter((control) => control.type === 'switch' && !control.name).length > 1) {
@@ -226,6 +238,14 @@ export class World {
         )
       }
     }
+  }
+
+  get stations(): readonly Station[] {
+    return this.#stations
+  }
+
+  get things(): readonly Thing[] {
+    return this.#things
   }
 
   get station(): string {
@@ -461,15 +481,17 @@ export class World {
   }
 
   /**
-   * Sets a switch or a choice the way the learner left it last time, before anyone uses the room. It is not a deed,
-   * so rules and labs do not see it. A value that is not on offer any more is ignored.
+   * Sets a control the way the learner left it last time, before anyone uses the room, or as a step of a lesson shows
+   * it. It is not a deed, so rules and labs do not see it. A value that is not on offer any more is ignored.
    */
-  preset(id: string, property: string, value: string | boolean): void {
+  preset(id: string, property: string, value: string | boolean | number): void {
     const control = this.#thingById.get(id)?.controls?.find((candidate) => candidate.property === property)
     const offered =
       control?.type === 'switch'
         ? typeof value === 'boolean'
-        : control?.type === 'choice' && control.options.some((option) => option.value === value)
+        : control?.type === 'number'
+          ? typeof value === 'number' && value >= control.min && value <= control.max
+          : control?.type === 'choice' && control.options.some((option) => option.value === value)
     if (offered) this.#values.set(`${id}.${property}`, value)
   }
 

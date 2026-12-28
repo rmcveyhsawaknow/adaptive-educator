@@ -4,7 +4,7 @@ A study model is the thing a course teaches, standing in its 3D room: a petrol e
 
 This page describes the pattern and the proof of it. The backlog is epic #479. The owner asked for it on 2026-12-28 and chose that realistic detail applies to the study model only.
 
-**Status: on a reference page, not yet in a course.** Its data has a schema and checks (#481), and its shapes and pictures come from a pipeline (#488). Issues #482 to #490 turn it into the equipment `study-model`.
+**Status: equipment for every room, not yet in a course.** Its data has a schema and checks (#481), its shapes and pictures come from a pipeline (#488), and it stands in every room as the equipment `study-model` (#482, #483).
 
 |                                                          |                                                              |                                                                    |
 | -------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------ |
@@ -24,6 +24,8 @@ To open it, run `npm run dev` and go to `/docs/environments/reference/study-mode
 | `art/study/<id>.ts`          | The script that makes the shapes                                                                     |
 | `art/study/kit.ts`           | What the scripts share: joins pieces, bakes shading, stores the motion, writes the file              |
 | `src/env/study/model.ts`     | The rules of views, parts and steps. No three.js and no DOM, so the 2D mode and tests use it         |
+| `src/env/study/world.ts`     | What the model does in a room: messages, readings and what cannot be looked at. No three.js          |
+| `src/env/study/place.ts`     | Puts the model on its stand in a room, and loads the copy for the device                             |
 | `src/env/study/view.ts`      | Draws any model: fades the shell, moves the cut, dims parts, finds the part under the pointer        |
 | `src/env/study/finish.ts`    | Surfaces by tier: physical materials with an environment made on the device, or flat colors          |
 | `src/env/study/asset.ts`     | Loads and unpacks the shapes                                                                         |
@@ -34,28 +36,33 @@ A file in `content/models/` describes a model: its parts with a `layer` each, st
 
 ### It is ordinary equipment
 
-`things(model, id, station)` returns the model as a `Thing` with three controls, and one `Thing` for each part. Nothing in the `World`, the action list, the 2D mode or the lab checks had to change. The test `tests/env/study.test.ts` does this through the real `World`:
+`things(model, id, station)` returns the model as a `Thing` with its controls, and one `Thing` for each part. The action list, the 2D mode and the lab checks use them like any other thing. [Labs](labs.md#study-models) lists what a lab can ask for.
 
-- The action list offers "Set the view to cut open". After it, `world.value('engine', 'view')` is `cutaway`, which is what a lab check with `equals` reads.
-- Every part can be inspected, so `inspect` steps with `find` work on parts.
+`src/env/study/world.ts` holds what happens after a change: what a view shows, the text of a step, the readings that follow a setting, and the rule that a part inside a closed model cannot be looked at.
 
-| Control                  | Values                                  |
-| ------------------------ | --------------------------------------- |
-| `view`                   | `complete`, `transparent`, `cutaway`    |
-| `step`                   | 0 for none, or 1 to the number of steps |
-| `running`                | on or off                               |
-| the model's own settings | such as `throttle`                      |
+### It stands in every room
+
+An activity gives its room a `study`: the id, the model and where its files are. `openWorld` and `loadScene` in `src/env/registry.ts` open the room and then add the model, so no room has code for it.
+
+- The world gets one more station, the stand, with the model and its parts. The learner starts there, unless a lab has other materials.
+- A room says where its open floor is (`studyAt`) and what the stand looks like (`stand`: a workbench, a table or a plinth). The stand shows only while the learner is at it, in the same spot as the table of a lab.
+- `src/env/study/place.ts` draws it. The camera stands back as far as the size of the model needs, so an engine and a heart both fill about two thirds of the height.
+- The light copy loads with the room. The copy for the device's tier loads once the room can be used, and takes its place. When a copy does not load, the one before it stays. Without any, the stand is empty and the words still work.
+- The code for study models is downloaded only for an activity that shows one.
 
 ### The three views
 
 - **Complete.** Every part is solid.
 - **Transparent.** Shell parts go to 14% and stop writing depth, so they cannot hide what is behind them.
 - **Cut open.** One clipping plane on the shell parts. Other parts stay whole, except one that has to be cut with the shell, such as oil in the case (`"cut": true` in the file).
-- A cut face is the back of the same shape drawn in one flat color. It needs no stencil buffer, which the stage's renderer does not have. From a steep angle a thick wall shows that the face is not flat. #483 decides whether to ask for a stencil buffer.
-- A change takes 0.8 seconds, and none with reduced motion.
+- A cut face is the back of the same shape drawn in one flat color. It needs no stencil buffer, which the stage's renderer does not have. From a steep angle a thick wall shows that the face is not flat, so make walls thin where the cut can be seen from the side.
+- A change takes 0.8 seconds, and none with reduced motion. Then the process does not run either, and goes on to the next step every 2.5 seconds.
 - A picked part stays solid and all others go pale. During a step only the other parts that are not shell go pale, because the learner chose how the shell is shown.
 
-The renderer needs `localClippingEnabled`. `Stage` does not set it yet (#483).
+The renderer needs `localClippingEnabled`, which `Stage` sets. It costs nothing for materials without a plane.
+
+- A part that the learner points at glows a little, and so does the whole model.
+- Pale parts can still be picked. Clear shell parts cannot, so a click goes through them. It has no outline, because an outline would not follow its motion.
 
 ### From a script to files
 
@@ -85,7 +92,7 @@ The faces of a cut add up to one draw call for each mesh of the shell.
 
 ## What is not shown yet
 
-- A course using it. The place in each room is #482.
+- A course using it (#491, #492).
 - Labels with leader lines for all parts, and a close-up inset (#485).
 - Living things: skin, muscle and vessels (#487, #492).
 - A frame rate on a real phone. The pictures were drawn by a software renderer.

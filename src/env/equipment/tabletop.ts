@@ -8,7 +8,8 @@ import { MUSEUM_TABLE, simulateMuseumTable } from './museum-table'
 import { simulateTown, TOWN_TABLE } from './town'
 import { NETWORK, simulateNetwork } from './network'
 import { PROGRAM, simulateProgram } from './program'
-import { midSentence, outfit, type Catalog } from './outfit'
+import { midSentence } from './names'
+import { outfit, type Catalog } from './outfit'
 
 // Things for work at a table: labs in the study nook, the classroom, the museum and at historic places.
 // No three.js here. `tabletop-models.ts` has a model for each equipment id.

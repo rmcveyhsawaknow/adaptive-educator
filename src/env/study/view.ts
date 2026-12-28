@@ -9,6 +9,7 @@ import {
   Vector3,
   type AnimationAction,
   type Material,
+  type MeshLambertMaterial,
   type Object3D,
   type Raycaster,
 } from 'three'
@@ -27,18 +28,26 @@ interface Drawn {
   material: Material & { opacity: number }
   /** The opacity of the surface itself, such as 0.5 for oil. */
   own: number
+  /** How much of it is there before others are made pale, so that a pale part can still be picked. */
+  there: number
   /** Fills the cut face of a part that is cut. */
   cap?: Mesh
 }
 
 const AXIS = { x: new Vector3(1, 0, 0), y: new Vector3(0, 1, 0), z: new Vector3(0, 0, 1) }
+/** The color that marks the highlighted thing everywhere, and how much of it a part takes. */
+const HIGHLIGHT = 0xffd23f
+const GLOW = 0.22
 /** Below this a part does not take the pointer, throw a shadow or show its cut face. */
 const FAINT = 0.3
 
 export class StudyModelView {
   readonly object = new Group()
+  /** One for each part. They stay when the shapes change, so the room can keep pointing at them. */
+  readonly parts: Readonly<Record<string, Group>>
+  /** Around the model as it stands at rest, in its own coordinates. Empty until it has shapes. */
+  readonly bounds = new Box3()
   readonly #model: StudyModel
-  #scene: Object3D | undefined
   #mixer: AnimationMixer | undefined
   #cycle: AnimationAction | undefined
   #drawn = new Map<string, Drawn[]>()
@@ -49,6 +58,7 @@ export class StudyModelView {
   #shell: Shell
   #view = 'complete'
   #picked: string | undefined
+  #focused: string | undefined
   #step = 0
   #dirty = true
 
@@ -56,23 +66,33 @@ export class StudyModelView {
   constructor(model: StudyModel) {
     this.#model = model
     this.#shell = shellOf(model, 'complete')
+    this.parts = Object.fromEntries(
+      model.parts.map(({ id }) => {
+        const group = new Group()
+        group.name = id
+        return [id, group]
+      }),
+    )
+    this.object.add(...Object.values(this.parts))
     const { axis, keeps } = model.cut
     this.#local.normal.copy(AXIS[axis]).multiplyScalar(keeps)
   }
 
-  /** Takes the shapes of the model, in place of those it had. `scene` is changed, so give a clone of a shared one. */
+  /** Takes the shapes of the model, in place of those it had. `scene` is taken apart, so give a clone of a shared one. */
   dress(scene: Object3D, finishes: Finishes): void {
-    this.#undress()
-    this.#scene = scene
     const { kind, id, cut, parts } = this.#model
     const objects = new Map<string, Object3D>()
     scene.traverse((node) => {
       const name = (node.userData.name ?? node.name) as string
       if (!objects.has(name)) objects.set(name, node)
     })
+    for (const part of parts)
+      if (!objects.has(part.id))
+        throw new Error(`The model "${id}" has no object for its part "${part.id}"`)
+    this.bounds.setFromObject(scene)
+    this.#undress()
     for (const part of parts) {
-      const object = objects.get(part.id)
-      if (!object) throw new Error(`The model "${id}" has no object for its part "${part.id}"`)
+      const object = this.parts[part.id].add(...objects.get(part.id)!.children)
       const list: Drawn[] = []
       const made = new Map<string, Drawn['material']>()
       object.traverse((child) => {
@@ -82,7 +102,9 @@ export class StudyModelView {
         const material = (child.material = made.get(surface)!)
         child.receiveShadow = finishes.solid(surface)
         child.userData.part = part.id
-        const drawn: Drawn = { mesh: child, material, own: material.opacity }
+        // It glows instead of getting an outline, which would not follow its motion.
+        child.userData.resizes = true
+        const drawn: Drawn = { mesh: child, material, own: material.opacity, there: 1 }
         const shell = part.layer === 'shell'
         if (shell || part.cut) {
           material.clippingPlanes = [this.#plane]
@@ -101,6 +123,7 @@ export class StudyModelView {
           cap.frustumCulled = child.frustumCulled
           cap.visible = false
           cap.userData.part = part.id
+          cap.userData.resizes = true
           drawn.cap = cap
         }
         list.push(drawn)
@@ -111,14 +134,12 @@ export class StudyModelView {
     }
     const [clip] = scene.animations
     if (clip) {
-      this.#mixer = new AnimationMixer(scene)
+      this.#mixer = new AnimationMixer(this.object)
       this.#cycle = this.#mixer.clipAction(clip)
       this.#cycle.play()
     }
-    const box = new Box3().setFromObject(scene)
-    const far = cut.keeps > 0 ? box.min[cut.axis] : box.max[cut.axis]
+    const far = this.bounds[cut.keeps > 0 ? 'min' : 'max'][cut.axis]
     this.#travel = Math.abs(far - cut.at) + 0.01
-    this.object.add(scene)
     this.#dirty = true
   }
 
@@ -142,9 +163,22 @@ export class StudyModelView {
     this.#dirty = true
   }
 
-  /** The object of a part, to find its place on the screen. */
-  part(id: string): Object3D[] {
-    return (this.#drawn.get(id) ?? []).map(({ mesh }) => mesh)
+  /** Makes a part, or the whole model, glow a little, because the learner points at it. */
+  focus(part: string | 'whole' | undefined): void {
+    if (part === this.#focused) return
+    this.#glow(this.#focused, 0)
+    this.#glow(part, GLOW)
+    this.#focused = part
+  }
+
+  #glow(part: string | undefined, share: number): void {
+    const drawn = part === 'whole' ? [...this.#drawn.values()].flat() : (this.#drawn.get(part ?? '') ?? [])
+    for (const { material } of drawn) {
+      const { emissive } = material as Partial<MeshLambertMaterial>
+      if (emissive) emissive.setHex(HIGHLIGHT).multiplyScalar(share)
+      // Gas and flames have no light on them that could be added to, so they take on the color itself.
+      else (material as Material as MeshBasicMaterial).color.setHex(share ? HIGHLIGHT : 0xffffff)
+    }
   }
 
   /** Whether a point of this mesh can be seen, so the pointer can hit it. */
@@ -152,13 +186,13 @@ export class StudyModelView {
     const drawn = this.#drawn
       .get(mesh.userData.part as string)
       ?.find((entry) => entry.mesh === mesh || entry.cap === mesh)
-    if (!drawn || drawn.material.opacity < Math.min(FAINT, drawn.own)) return false
+    if (!drawn || drawn.there < Math.min(FAINT, drawn.own)) return false
     // A cut face is there only while it is drawn, and the raycaster does not look at that.
     if (mesh === drawn.cap && !drawn.cap.visible) return false
     return !(drawn.cap?.visible && this.#plane.distanceToPoint(point) < 0)
   }
 
-  /** The part under the pointer. Parts that have stepped back or been cut away at that spot are not hit. */
+  /** The part under the pointer. A clear shell, and what is cut away at that spot, are not hit. */
   hit(raycaster: Raycaster): string | undefined {
     return raycaster
       .intersectObject(this.object, true)
@@ -188,7 +222,10 @@ export class StudyModelView {
         picked: this.#picked,
         step: this.#step,
       })
-      for (const { mesh, material, own, cap } of this.#drawn.get(part.id) ?? []) {
+      const whole = look(this.#model, part, this.#shell).opacity
+      for (const drawn of this.#drawn.get(part.id) ?? []) {
+        const { mesh, material, own, cap } = drawn
+        drawn.there = own * whole
         const value = own * opacity
         const solid = value >= 0.999
         mesh.visible = value > 0
@@ -215,8 +252,8 @@ export class StudyModelView {
     for (const list of this.#drawn.values())
       for (const { cap } of list) (cap?.material as Material | undefined)?.dispose()
     this.#drawn = new Map()
-    this.#scene?.removeFromParent()
-    this.#scene = undefined
+    this.#focused = undefined
+    for (const part of Object.values(this.parts)) part.clear()
   }
 
   /** The shapes belong to the asset cache and the materials to the finishes, so neither is freed here. */

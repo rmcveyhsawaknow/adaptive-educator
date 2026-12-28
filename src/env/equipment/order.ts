@@ -5,6 +5,10 @@ import { number } from './numbers'
 
 /** The station of the table that a lab brings. */
 export const WORK_TABLE = 'work-table'
+/** The station of the study model. Its stand is where the table would be, and only one of them shows at a time. */
+export const STUDY_STAND = 'study-stand'
+/** Whether a station is in the open floor, where a lab's table or a study model stands. */
+export const isOpenFloor = (station: string) => station === WORK_TABLE || station === STUDY_STAND
 
 /** Holders that keep an order. */
 const ROWS = ['row', 'timeline']

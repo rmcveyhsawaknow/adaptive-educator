@@ -1,0 +1,323 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-letter",
+  "title": "One letter",
+  "summary": "Explain how a change of one base can change a protein, a cell and a body.",
+  "skills": ["science.life.dna"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-codon",
+        "type": "choice",
+        "skills": ["science.life.dna"],
+        "prompt": "Which part of the cell reads the mRNA and links the amino acids?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the nucleus",
+            "feedback": "There, the copy is made. Where is it read?"
+          },
+          {
+            "id": "b",
+            "text": "the ribosome"
+          },
+          {
+            "id": "c",
+            "text": "the backbone",
+            "feedback": "This is a part of the DNA."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "It is a very small machine outside of the nucleus.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The ribosome reads three letters at a time.",
+        "difficulty": 1.7,
+        "sources": ["os-translation"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One among hundreds",
+      "body": "The gene for one part of hemoglobin has hundreds of letters. In some people, *one* of them is different. Does it matter?"
+    },
+    {
+      "id": "hemoglobin",
+      "type": "text",
+      "title": "The protein that carries oxygen",
+      "body": "*Hemoglobin* is the protein in red blood cells that carries oxygen from the lungs to the body. One of its parts is built from a gene called HBB. In most people, the sixth amino acid of this part is glutamic acid (Glu). In some people, it is valine (Val). One amino acid is different, and all others are the same.",
+      "sources": ["ml-hbb"]
+    },
+    {
+      "id": "compare",
+      "type": "image",
+      "title": "From one letter to a cell",
+      "image": {
+        "src": "media/one-letter.svg",
+        "alt": "Left, usual: GAG, Glu, a round red blood cell that bends easily. Right, sickle: GUG, Val, a stiff, bent cell that gets stuck."
+      },
+      "body": "Follow the change. One base in the gene is different. So the mRNA has GUG instead of GAG. So the chain has Val instead of Glu. So the hemoglobin behaves differently. It can pull the red blood cell into the shape of a *sickle*, a curved knife for cutting grass.",
+      "sources": ["ml-hbb", "ml-sickle"]
+    },
+    {
+      "id": "disease",
+      "type": "text",
+      "title": "What it means for people",
+      "body": "Cells of this shape break down early. So the body has too few of them. They can also block small blood vessels, and this hurts very much. This is **sickle cell disease**. About 100,000 people in the United States live with it. It is nobody’s fault, and you can’t catch it from someone. There are treatments, and doctors keep working on better ones.",
+      "sources": ["ml-sickle"]
+    },
+    {
+      "id": "inherit",
+      "type": "text",
+      "title": "Two copies",
+      "body": "You have two copies of the gene, one from each parent. To have the disease, a person needs a changed gene in *both* copies. In the most common form, both copies have the sickle change. In other forms, the second copy has a different change. Someone with one changed copy usually has no signs, but can pass it on. Such a change in the DNA is called a **variant**, or a *mutation*.",
+      "sources": ["ml-sickle"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Both parents have one usual copy (A) and one changed copy (S). How likely is it that a child has the disease?",
+      "work": [
+        "The child gets one copy from each parent: AA, AS, SA or SS.",
+        "All four are equally likely.",
+        "Only SS has two changed copies."
+      ],
+      "answer": "1 in 4, or 25%, for each child.",
+      "sources": ["ml-sickle"]
+    },
+    {
+      "id": "try-sickle",
+      "type": "check",
+      "title": "Follow the change",
+      "item": {
+        "id": "why-both",
+        "type": "choice",
+        "skills": ["science.life.dna"],
+        "prompt": "Maya has one usual copy and one changed copy of HBB. What is most likely true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She has no signs, but she can pass the change on."
+          },
+          {
+            "id": "b",
+            "text": "She has the disease, because one letter is enough.",
+            "feedback": "How many changed copies does it take?"
+          },
+          {
+            "id": "c",
+            "text": "She can’t pass the change on, because she is healthy.",
+            "feedback": "What does a parent hand on to a child?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does the other copy do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With one usual copy, she still makes usual hemoglobin.",
+        "difficulty": 1.7,
+        "sources": ["ml-sickle"]
+      },
+      "others": [
+        {
+          "id": "chain-of-causes",
+          "type": "choice",
+          "skills": ["science.life.dna"],
+          "prompt": "What changes *first* in the story of sickle cells?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the shape of the red blood cell",
+              "feedback": "What made the cell bend?"
+            },
+            {
+              "id": "b",
+              "text": "an amino acid in the hemoglobin",
+              "feedback": "What decided which amino acid it is?"
+            },
+            {
+              "id": "c",
+              "text": "a base in the DNA"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Go back step by step.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The base decides the codon, the codon the amino acid, and so on.",
+          "difficulty": 1.25,
+          "sources": ["ml-hbb"]
+        },
+        {
+          "id": "silent-change",
+          "type": "choice",
+          "skills": ["science.life.dna"],
+          "prompt": "A change in a gene turns the mRNA codon GAA into GAG. What happens to the protein?",
+          "image": {
+            "src": "media/codons.svg",
+            "alt": "A codon table. AUG: Met, start. GAA: Glu. GAG: Glu. UGG: Trp. GUG: Val. CCU: Pro. AAA: Lys. UAA: stop."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "It gets longer by one amino acid.",
+              "feedback": "The number of codons stays the same."
+            },
+            {
+              "id": "b",
+              "text": "It stays the same."
+            },
+            {
+              "id": "c",
+              "text": "It stops at this place.",
+              "feedback": "Is GAG a stop codon?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look up both codons.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both codons stand for Glu. So not every change in the DNA changes the protein.",
+          "difficulty": 2.2,
+          "sources": ["os-translation"]
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "type": "text",
+      "title": "Ask a question that can be tested",
+      "body": "Scientists begin with good questions. A good question about genes is clear, and it can be tested. Compare:\n\n- “Why are genes so strange?” Nobody can test this.\n- “Which base of the gene is different in people with sickle cell disease?” You can answer this by reading the DNA of many people."
+    },
+    {
+      "id": "try-ask",
+      "type": "check",
+      "title": "Good questions",
+      "item": {
+        "id": "best-question",
+        "type": "choice",
+        "skills": ["science.life.dna"],
+        "prompt": "Some cats have six toes on a paw, and this runs in families. Which question would help most to find out how DNA is involved?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Do cats with six toes look nicer?",
+            "feedback": "How would you test “nicer”?"
+          },
+          {
+            "id": "b",
+            "text": "Which base is different in cats with six toes?"
+          },
+          {
+            "id": "c",
+            "text": "Why does nature make so many different kinds of cats?",
+            "feedback": "Can you test this?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one can you answer by comparing DNA?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You can compare the DNA of cats with six toes and with five.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "good-or-not",
+          "type": "choice",
+          "skills": ["science.life.dna"],
+          "prompt": "Which question can be tested?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Do children of tall parents grow taller on average?"
+            },
+            {
+              "id": "b",
+              "text": "Is it better for a person to be tall or to be short?",
+              "feedback": "“Better” is a matter of opinion."
+            },
+            {
+              "id": "c",
+              "text": "Why should people be tall?",
+              "feedback": "How would you measure “should”?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "For which one could you use a ruler?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can measure parents and children.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "question-chromosome",
+          "type": "choice",
+          "skills": ["science.life.dna"],
+          "prompt": "Two plants look the same. The young plants from one have red and white flowers. Those from the other have only white flowers. Which question asks about the *instructions*, and not only about looks?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Which of the two plants is taller and has larger leaves?",
+              "feedback": "This is about looks."
+            },
+            {
+              "id": "b",
+              "text": "How many of the young plants are red, and how many are white?",
+              "feedback": "You count what you see."
+            },
+            {
+              "id": "c",
+              "text": "Do the two plants carry different versions of a gene for color?"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one asks what is inside the cells?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It asks what is written in the DNA. Looks alone do not tell you.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Would you want to know?",
+      "body": "Should people be told what a test of their genes shows, even if nobody can treat it yet? What would you want?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Same book, different pages”. Your eye and your heel have the same DNA. Why do they look so different?"
+    }
+  ]
+}

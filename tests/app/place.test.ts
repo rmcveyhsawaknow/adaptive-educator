@@ -1,6 +1,6 @@
 import { expect, it, vi } from 'vitest'
 import type { Content } from '../../src/app/content'
-import { settingOf } from '../../src/app/place'
+import { modelOf, settingOf, studyOf } from '../../src/app/place'
 import { placeFor } from '../../src/env/registry'
 import type { Course, Lesson } from '../../src/schema/content'
 
@@ -49,5 +49,32 @@ it('still gives a place when its file does not load', async () => {
   // A lab in a history course that turns the globe still gets one.
   expect(await at(history, { journey: 'broken' })).toMatchObject({ room: 'world-location' })
   expect(warn).toHaveBeenCalledTimes(2)
+  warn.mockRestore()
+})
+
+it('brings the study model of a lab or a lesson, and does without one that does not load', async () => {
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+  const models = {
+    model: async (id: string) => {
+      if (id === 'broken') throw new Error('No connection')
+      return { id }
+    },
+    modelMedia: (id: string, file: string) => `models/media/${id}/${file}`,
+  } as unknown as Content
+  const lab = [
+    { id: 'ruler', name: 'Ruler', equipment: 'ruler' },
+    { id: 'pump', name: 'Pump', equipment: 'study-model', model: 'heart' },
+  ]
+  const study = await studyOf(models, lab)
+  expect(study).toMatchObject({ id: 'pump', name: 'Pump', model: { id: 'heart' } })
+  expect(study!.media('low.glbz')).toBe('models/media/heart/low.glbz')
+  const lesson = { steps: [{ type: 'text' }, { type: 'scene', model: 'heart' }] } as unknown as Lesson
+  expect(modelOf(lesson)).toBe('heart')
+  expect(await studyOf(models, modelOf(lesson))).toMatchObject({ id: 'heart', name: undefined })
+  expect(await studyOf(models, 'broken')).toBeUndefined()
+  // A lab cannot be done without its model, so it has to know.
+  const lost = [{ id: 'pump', name: 'Pump', equipment: 'study-model', model: 'broken' }]
+  await expect(studyOf(models, lost)).rejects.toThrow()
+  expect(await studyOf(models, [{ id: 'ruler', name: 'Ruler', equipment: 'ruler' }])).toBeUndefined()
   warn.mockRestore()
 })

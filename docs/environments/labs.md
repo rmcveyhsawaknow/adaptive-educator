@@ -72,6 +72,32 @@ In the room with the [globe](places.md), a material with `"equipment": "globe"` 
 - `kilometers` is its length, rounded to 10, or 0 without a start and an end. `direction` is the way it sets off, one of eight from `north` to `northwest`.
 - Check each of the settings in a `set` step with `target` the route, such as `{ "type": "equals", "property": "from", "value": "rome" }`.
 
+## Study models
+
+A [study model](study-models.md) is the thing the course teaches, such as an engine or a heart. It stands on a stand of its own in the open floor, in every room. A lab with nothing else to work with starts there. With other materials, the learner starts at those and the stand is one step away.
+
+```json
+"materials": [{ "id": "engine", "name": "Petrol engine", "equipment": "study-model", "model": "petrol-engine" }]
+```
+
+| Property of `study-model` | Values |
+| --- | --- |
+| `view` | `complete`, `transparent`, `cutaway`, and the layers of the model |
+| `step` | 0 for none, or the number of the step |
+| `running` | true or false, with `switch-on` and `switch-off` |
+| `part` | The id of the part that was looked at last, or `none` |
+| the settings and readings in the file of the model | such as `throttle` and `engine-speed` |
+
+- Its parts are `<material>-<part>`, such as `engine-piston`. A part can only be inspected.
+- A part inside a complete model cannot be looked at, and the learner reads why. Ask for a view first.
+- After a change of view the learner reads what can be seen now, and after a step they read its text. Do not repeat it in the instruction.
+- Choosing a step stops the motion, and switching the motion on leaves the step.
+
+- The readings are in the description of the model at any time.
+- A part that was looked at stays solid and the others go pale, until the learner turns to nothing, to the whole model or to another view.
+
+A lesson shows a model with a `scene` step that names it, with a `view` and a `step` if it needs them. [Content schema](../content/schema.md#study-model) has the rules.
+
 ## Things for the work table
 
 They work in every room but the workshop. The science lab has no strips and no `paper-card`, because they are measured in inches and its ruler is in centimeters. Of its own things, a tray there takes a `pebble`, a `slide` and a `material-sample`.
