@@ -5,7 +5,7 @@
   "summary": "Explain how a feedback loop keeps the temperature of the body steady.",
   "skills": ["science.life.homeostasis"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 14,
   "steps": [
     {
       "id": "hook",
@@ -33,11 +33,40 @@
       "sources": ["os-homeostasis"]
     },
     {
-      "id": "hot-cold",
-      "type": "text",
-      "title": "Two ways back",
-      "body": "*Too hot?* The blood vessels in the skin get wider, so more warm blood comes to the surface. Sweat glands make sweat. When it dries, it takes heat with it.\n\n*Too cold?* The vessels in the skin get narrow, so the heat stays inside. Your muscles shiver, and this makes heat.",
-      "sources": ["os-homeostasis"]
+      "id": "too-hot",
+      "type": "scene",
+      "title": "Too hot?",
+      "cue": "show",
+      "target": "human-skin",
+      "model": "human-skin",
+      "view": "cutaway",
+      "step": "open",
+      "body": "Here is a small block of skin, cut open and much larger than it is. The nerve endings have noticed that you are too warm. Now the small arteries get wide. So more warm blood flows through the fine vessels just below the outer layer, and more heat leaves the skin.",
+      "sources": ["os-homeostasis", "os-skin"]
+    },
+    {
+      "id": "sweat",
+      "type": "scene",
+      "title": "A cooler that needs no ice",
+      "cue": "show",
+      "target": "human-skin",
+      "model": "human-skin",
+      "view": "cutaway",
+      "step": "sweat",
+      "body": "Vessels are not enough on a hot day. Deep in the skin, sweat glands make sweat and send it up to the surface. When it dries, it takes heat with it.",
+      "sources": ["os-homeostasis", "os-skin"]
+    },
+    {
+      "id": "too-cold",
+      "type": "scene",
+      "title": "Too cold?",
+      "cue": "show",
+      "target": "human-skin",
+      "model": "human-skin",
+      "view": "cutaway",
+      "step": "narrow",
+      "body": "In a cold wind, the vessels in the skin get narrow, so the heat stays inside. Your muscles shiver, and this makes heat. Tiny muscles pull up the hairs, too. You see this as goose bumps, but in humans it hardly helps.",
+      "sources": ["os-homeostasis", "os-skin"]
     },
     {
       "id": "worked",
@@ -269,7 +298,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next: “After the meal”. You eat a big bowl of rice. What happens in your blood?"
+      "body": "Next: the lab “Inside the skin”. You find the sensor and the effectors by yourself."
     }
   ]
 }
