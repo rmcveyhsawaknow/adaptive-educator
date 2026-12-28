@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "shake-bend-and-send",
+  "minutes": 22,
+  "title": "Shake, bend and send",
+  "summary": "Make waves on a spring, bend light in glass, sort what materials do, and read a noisy signal.",
+  "place": {
+    "bay": "physics-table"
+  },
+  "sources": ["pc-energy", "os-refraction", "stanford-digital"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.waves.wave-model", "science.waves.wave-materials", "science.waves.digital-signals"],
+  "difficulty": 1,
+  "goal": "Do parts 1 to 4 in order. The number line goes from 0 to 60. Set each answer on it, press Check, and then go on.\n\n1. The motor makes waves with an amplitude of 4 cm on the long spring. Change the amplitude (the height of the shake), so that the waves carry *4 times* as much energy. Then use the *tight* spring, and change how often it shakes, until each wave is 1.6 m long.\n2. Use the light box with glass. Send the ray from the air at 60 degrees. By how many degrees does it turn? Round to the nearest whole number. Then let the ray come from *inside* the glass. Make the angle larger in steps, starting at 0. Stop at the *first* angle where no light leaves the glass.\n3. Each card tells of a wave that hits something. What happens to *most* of it? Put the card on the chart “Bounces back”, “Goes through” or “Is absorbed”.\n4. A machine receives a number as four bits: 0.7, 0.9, 0.6 and 0.2. The rule is: above 0.5 is a 1, and below it is a 0. The places are worth 8, 4, 2 and 1. Which number was sent?",
+  "materials": [
+    {
+      "id": "spring",
+      "name": "Long spring",
+      "equipment": "wave-spring",
+      "values": {
+        "amplitude": 4
+      }
+    },
+    {
+      "id": "box",
+      "name": "Light box",
+      "equipment": "light-box"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 60,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "back",
+      "name": "Chart “Bounces back”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "through",
+      "name": "Chart “Goes through”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "taken",
+      "name": "Chart “Is absorbed”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-rug",
+      "name": "a clap that hits a thick pile of blankets",
+      "equipment": "card"
+    },
+    {
+      "id": "c-window",
+      "name": "light on clear plastic wrap",
+      "equipment": "card"
+    },
+    {
+      "id": "c-cliff",
+      "name": "a shout at a bare concrete wall",
+      "equipment": "card"
+    },
+    {
+      "id": "c-cloth",
+      "name": "light on a lump of charcoal",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "spring-stage",
+      "title": "Waves on a spring",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "more-energy",
+          "instruction": "Change the height of the shake, so that the waves carry 4 times as much energy as before. It was 4 cm.",
+          "action": "set",
+          "target": "spring",
+          "check": {
+            "type": "range",
+            "property": "amplitude",
+            "min": 8,
+            "max": 8
+          },
+          "hint": "Which number times itself is 4?",
+          "feedback": "The energy grows with the square of the amplitude. Which number times itself is 4? Make the shake that many times as high as 4 cm."
+        },
+        {
+          "id": "tight-spring",
+          "instruction": "Choose the tight spring.",
+          "action": "set",
+          "target": "spring",
+          "check": {
+            "type": "equals",
+            "property": "spring",
+            "value": "tight"
+          },
+          "hint": "Use the control for the spring.",
+          "feedback": "The spring should be tight."
+        },
+        {
+          "id": "wave-16",
+          "instruction": "Change how often the spring shakes, until each wave is 1.6 m long.",
+          "action": "set",
+          "target": "spring",
+          "check": {
+            "type": "range",
+            "property": "frequency",
+            "min": 2.5,
+            "max": 2.5
+          },
+          "hint": "Faster shakes make shorter waves. Read the wavelength after each step.",
+          "feedback": "Read how far it is from one crest to the next. It should be 1.6 m. Do you need faster or slower shakes?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "light-stage",
+      "title": "Light and glass",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "glass",
+          "instruction": "Choose glass as the surface.",
+          "action": "set",
+          "target": "box",
+          "check": {
+            "type": "equals",
+            "property": "piece",
+            "value": "glass"
+          },
+          "hint": "Use the control for the surface.",
+          "feedback": "The surface should be glass."
+        },
+        {
+          "id": "ray-60",
+          "instruction": "Send the ray at 60 degrees. Read the angle inside the glass.",
+          "action": "set",
+          "target": "box",
+          "check": {
+            "type": "range",
+            "property": "angle",
+            "min": 60,
+            "max": 60
+          },
+          "hint": "Use the control for the angle.",
+          "feedback": "The angle should be 60 degrees."
+        },
+        {
+          "id": "turned",
+          "instruction": "By how many degrees does the ray turn? Round to the nearest whole number, and show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 25
+          },
+          "hint": "Compare the angle in the air with the angle in the glass.",
+          "feedback": "The ray comes in at 60 degrees. Read its angle in the glass, and find the difference. Then round."
+        },
+        {
+          "id": "inside",
+          "instruction": "Now let the ray come from inside the glass.",
+          "action": "set",
+          "target": "box",
+          "check": {
+            "type": "equals",
+            "property": "from",
+            "value": "inside"
+          },
+          "hint": "Use the control for the side the ray comes from.",
+          "feedback": "The ray should come from inside."
+        },
+        {
+          "id": "trapped",
+          "instruction": "Start at 0 degrees, and make the angle larger. Stop at the first angle where no light leaves the glass.",
+          "action": "set",
+          "target": "box",
+          "check": {
+            "type": "range",
+            "property": "angle",
+            "min": 45,
+            "max": 45
+          },
+          "hint": "Read what the ray does after each step.",
+          "feedback": "Does any light leave the glass at this angle? Was there already none at a smaller angle?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "ways-stage",
+      "title": "Three ways",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-window",
+          "instruction": "Put the card “light on clear plastic wrap” on the chart where it belongs.",
+          "action": "place",
+          "target": "c-window",
+          "to": "through",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you see what is behind it?",
+          "feedback": "Does the wave mostly bounce back, go through, or get absorbed?",
+          "find": true
+        },
+        {
+          "id": "put-cliff",
+          "instruction": "Put the card “a shout at a bare concrete wall” on the chart where it belongs.",
+          "action": "place",
+          "target": "c-cliff",
+          "to": "back",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do you hear a moment later?",
+          "feedback": "Does the wave mostly bounce back, go through, or get absorbed?",
+          "find": true
+        },
+        {
+          "id": "put-cloth",
+          "instruction": "Put the card “light on a lump of charcoal” on the chart where it belongs.",
+          "action": "place",
+          "target": "c-cloth",
+          "to": "taken",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Why does it look so dark?",
+          "feedback": "Does the wave mostly bounce back, go through, or get absorbed?",
+          "find": true
+        },
+        {
+          "id": "put-rug",
+          "instruction": "Put the card “a clap that hits a thick pile of blankets” on the chart where it belongs.",
+          "action": "place",
+          "target": "c-rug",
+          "to": "taken",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Would you hear an echo?",
+          "feedback": "Does the wave mostly bounce back, go through, or get absorbed?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "bits-stage",
+      "title": "Read the noisy signal",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "decoded",
+          "instruction": "Which number was sent? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 14
+          },
+          "hint": "First write a 1 or a 0 for each of the four parts.",
+          "feedback": "Above 0.5 is a 1, and below it is a 0. Then add up the places with a 1: 8, 4, 2 and 1."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.7
+  }
+}

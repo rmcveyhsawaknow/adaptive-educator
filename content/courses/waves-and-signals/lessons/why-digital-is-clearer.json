@@ -1,0 +1,244 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "why-digital-is-clearer",
+  "title": "Why digital is clearer",
+  "summary": "Support the claim that digital signals are more reliable.",
+  "skills": ["science.waves.digital-signals"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sample",
+        "type": "choice",
+        "skills": ["science.waves.digital-signals"],
+        "prompt": "What is a sample?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a short piece of music for a test",
+            "feedback": "In this course, it means something else."
+          },
+          {
+            "id": "b",
+            "text": "one measurement of the height of a wave"
+          },
+          {
+            "id": "c",
+            "text": "a wave with only two heights",
+            "feedback": "That is a digital signal."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you write down at each step?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Many samples in a row describe the wave with numbers.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Snow on the screen",
+      "body": "On old TVs, people often saw “snow”: gray dots all over the picture. A digital picture has no snow. It is sharp, or it breaks up into blocks, or it is gone. Why this difference?"
+    },
+    {
+      "id": "noise",
+      "type": "text",
+      "title": "Noise gets in",
+      "body": "On its way, each signal gets weaker, and small changes creep in: from storms, from engines, from the wires themselves. We call these changes **noise**. You cannot keep noise away. The question is: can you get rid of it afterward?",
+      "sources": ["stanford-digital", "caa-signals"]
+    },
+    {
+      "id": "threshold",
+      "type": "image",
+      "title": "Clean it up",
+      "image": {
+        "src": "media/noise.svg",
+        "alt": "A shaky signal in four parts, with a dashed line in the middle. It is above the line, below, above, above."
+      },
+      "body": "Look at this noisy digital signal. It is shaky, but you can still read it. All that is above the dashed line is a 1, and all below it is a 0. So it says 1011. The machine writes a *clean* 1011, and the noise is gone!",
+      "sources": ["stanford-digital"]
+    },
+    {
+      "id": "copies",
+      "type": "image",
+      "title": "A copy of a copy",
+      "image": {
+        "src": "media/copies.svg",
+        "alt": "Two columns, analog and digital. Rows: sent, copy 1, copy 2. The analog wave gets shakier with each copy. The digital signal stays the same."
+      },
+      "body": "In an analog signal, *any* height is allowed. So the machine cannot tell what is noise and what is music. If you copy a copy, the noise adds up. A digital copy is cleaned each time. As long as each bit is read correctly, the tenth copy is as good as the first.",
+      "sources": ["stanford-digital"]
+    },
+    {
+      "id": "limits",
+      "type": "text",
+      "title": "Not perfect",
+      "body": "Is digital always better? No. If the noise is *too* strong, a 1 may look like a 0. Then a part gets lost. And samples leave something out. But to send, copy and store information, digital is more reliable.",
+      "sources": ["caa-signals"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A rule says: above 0.5 is a 1, and below it is a 0. A machine receives 0.8, 0.3, 0.1 and 0.9. What was sent?",
+      "work": ["0.8 is above 0.5, so 1. 0.3 and 0.1 are below it, so 0 and 0.", "0.9 is above it, so 1."],
+      "answer": "1001"
+    },
+    {
+      "id": "try-clean",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "read-received",
+        "type": "choice",
+        "skills": ["science.waves.digital-signals"],
+        "prompt": "The rule is the same: above 0.5 is a 1. A machine receives 0.4, 0.9, 0.7 and 0.2. What was sent?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1001",
+            "feedback": "You turned it around. Above 0.5 is a 1."
+          },
+          {
+            "id": "b",
+            "text": "0110"
+          },
+          {
+            "id": "c",
+            "text": "0111",
+            "feedback": "0.2 is below 0.5."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare each number with 0.5.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.4 → 0, 0.9 → 1, 0.7 → 1, 0.2 → 0.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "what-noise",
+          "type": "choice",
+          "skills": ["science.waves.digital-signals"],
+          "prompt": "What is *noise* in a signal?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a very loud signal",
+              "feedback": "A signal can be strong without any noise."
+            },
+            {
+              "id": "b",
+              "text": "the start of each message",
+              "feedback": "It is not part of the message at all."
+            },
+            {
+              "id": "c",
+              "text": "changes that creep in on the way"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Did the sender want them?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Nobody sent them. They get in from outside.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "too-much",
+          "type": "choice",
+          "skills": ["science.waves.digital-signals"],
+          "prompt": "Noise can change each number by up to 0.6. A 1 is sent as 1.0, and a 0 as 0.0. Can the machine always read the bits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, a digital signal is always read correctly.",
+              "feedback": "Try it: what can become of 1.0?"
+            },
+            {
+              "id": "b",
+              "text": "No, a 1 could arrive as 0.4."
+            },
+            {
+              "id": "c",
+              "text": "No, digital signals do not allow any noise.",
+              "feedback": "A little noise does no harm."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is the lowest number that a 1 can become?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1.0 − 0.6 = 0.4. That is below 0.5, so it is read as a 0.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "try-argue",
+      "type": "check",
+      "title": "Support the claim",
+      "item": {
+        "id": "best-support",
+        "type": "choice",
+        "skills": ["science.waves.digital-signals"],
+        "prompt": "Someone claims: “Digital signals are better for copies.” Which one supports this best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Copy 50 of a file has the same bits as the first."
+          },
+          {
+            "id": "b",
+            "text": "Digital music is newer than records.",
+            "feedback": "New does not mean more reliable."
+          },
+          {
+            "id": "c",
+            "text": "My friend likes digital music more.",
+            "feedback": "That is a matter of taste."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one can you check? Which one is about copies?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "This can be checked, and it is about copies. It fits with how bits are cleaned.",
+        "difficulty": 1.55
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Compare sources",
+      "body": "Find two sources about digital and analog sound, such as a book and a web page. What does each one say about quality? Who wrote it, and why? Do they agree?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Shake, bend and send”. Now you go to the lab."
+    }
+  ]
+}

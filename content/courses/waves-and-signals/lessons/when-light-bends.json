@@ -1,0 +1,251 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-light-bends",
+  "title": "When light bends",
+  "summary": "Model how light changes direction, and compare it with sound.",
+  "skills": ["science.waves.wave-materials"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-color",
+        "type": "choice",
+        "skills": ["science.waves.wave-materials"],
+        "prompt": "What does a green filter do to white light?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It lets green through and absorbs the rest."
+          },
+          {
+            "id": "b",
+            "text": "It adds green to the light.",
+            "feedback": "A filter only takes light away."
+          },
+          {
+            "id": "c",
+            "text": "It reflects green and lets the rest through.",
+            "feedback": "Then the light behind it would not be green."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Does a filter add or take away?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What comes out was in the white light before.",
+        "difficulty": 0.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A broken straw",
+      "body": "Put a straw in a glass of water and look from the side. It looks broken! Take it out, and it is whole. What does the water do?"
+    },
+    {
+      "id": "bend",
+      "type": "image",
+      "title": "Bent where they meet",
+      "image": {
+        "src": "media/bend.svg",
+        "alt": "A ray of light goes from air into glass at 45° from a dashed line. In the glass, it goes on at 28°, closer to the line."
+      },
+      "body": "A **ray** is a line that shows the path of light. In one material, it is straight. But when light goes into another material at a slant, it changes direction where the two meet. This is **refraction**. We measure the angle from the line that stands straight on the surface (dashed). From air into glass or water, the ray bends *toward* this line.",
+      "sources": ["nasa-behaviors", "os-refraction"]
+    },
+    {
+      "id": "why-bend",
+      "type": "text",
+      "title": "A cart in the sand",
+      "body": "Why does it bend? Light is slower in glass and in water than in air. Think of a cart that rolls from a street onto sand at a slant. One front wheel gets there first and slows down. So the cart turns. If light hits the surface straight on, at 0°, it slows down, but it does not turn.",
+      "sources": ["os-refraction"]
+    },
+    {
+      "id": "prism",
+      "type": "text",
+      "title": "A prism spreads colors",
+      "body": "Each color bends by a slightly different angle. Violet bends more than red. That is how a prism spreads white light into a rainbow. Drops of rain can do it, too.",
+      "sources": ["nasa-visible"]
+    },
+    {
+      "id": "fiber",
+      "type": "image",
+      "title": "Trapped in glass",
+      "image": {
+        "src": "media/fiber.svg",
+        "alt": "A piece of a thin glass fiber. A ray of light travels inside it and bounces from side to side."
+      },
+      "body": "Now go the other way, from glass out into air. The ray bends *away* from the line. If the slant is large enough, no light gets out at all. All of it is reflected inside. So light can travel through a thin glass fiber for many miles. Phone calls and movies travel like this.",
+      "sources": ["os-refraction"]
+    },
+    {
+      "id": "space",
+      "type": "text",
+      "title": "Light needs no medium",
+      "body": "Water waves and sound need a medium. In space, there is almost nothing, so sound cannot travel there. But light from the Sun and the stars gets to us through empty space. So light is a different kind of wave. It needs no medium at all.",
+      "sources": ["nasa-anatomy"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A ray goes from air into water at 60° from the line. In the water it goes on at 41°. By how many degrees did it turn? Toward the line or away from it?",
+      "work": ["60 − 41 = 19.", "41° is smaller than 60°."],
+      "answer": "It turned by 19°, toward the line."
+    },
+    {
+      "id": "try-bend",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "into-glass",
+        "type": "choice",
+        "skills": ["science.waves.wave-materials"],
+        "prompt": "A ray in air hits a glass block at 50° from the dashed line. Which angle can it have inside the glass?",
+        "options": [
+          {
+            "id": "a",
+            "text": "50°, because it goes straight on",
+            "feedback": "It hits at a slant, so it bends."
+          },
+          {
+            "id": "b",
+            "text": "31°, closer to the line"
+          },
+          {
+            "id": "c",
+            "text": "70°, farther from the line",
+            "feedback": "That fits light that goes *out of* the glass."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Toward the line, or away from it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Light is slower in glass, so it bends toward the line.",
+        "difficulty": 1.05
+      },
+      "others": [
+        {
+          "id": "straight-on",
+          "type": "choice",
+          "skills": ["science.waves.wave-materials"],
+          "prompt": "Light hits a window straight on, at 0°. What does it do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It bends a lot.",
+              "feedback": "It bends only if it hits at a slant."
+            },
+            {
+              "id": "b",
+              "text": "It stops at the glass.",
+              "feedback": "Glass transmits most of the light."
+            },
+            {
+              "id": "c",
+              "text": "It goes straight on."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Do both sides of the cart reach the sand together?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both “front wheels” reach the glass at once. So it slows down, but it does not turn.",
+          "difficulty": 0.6
+        },
+        {
+          "id": "fish-spear",
+          "type": "choice",
+          "skills": ["science.waves.wave-materials"],
+          "prompt": "You look down into a pond at a slant and see a fish. Light from the fish bends when it leaves the water. Where is the fish really?",
+          "options": [
+            {
+              "id": "a",
+              "text": "deeper than it seems"
+            },
+            {
+              "id": "b",
+              "text": "exactly where you see it",
+              "feedback": "The light bent on its way to you."
+            },
+            {
+              "id": "c",
+              "text": "closer to the surface than it seems",
+              "feedback": "It is the other way around. The bent light makes the fish seem higher than it is."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "In which direction does light bend when it goes out into the air?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Your brain thinks that light always goes straight. So the fish seems to be higher up than it is.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-space",
+      "type": "check",
+      "title": "A bell on the Moon",
+      "item": {
+        "id": "moon-bell",
+        "type": "choice",
+        "skills": ["science.waves.wave-materials"],
+        "prompt": "An astronaut on the Moon hits a bell. Another one stands beside it. There is no air. What do they notice?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They hear it, but they do not see it move.",
+            "feedback": "Light does not need air."
+          },
+          {
+            "id": "b",
+            "text": "They see it move, but hear nothing."
+          },
+          {
+            "id": "c",
+            "text": "They neither see nor hear anything.",
+            "feedback": "Sunlight gets there through empty space."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which of the two waves needs a medium?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Sound needs a medium, and light does not.",
+        "difficulty": 0.8
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Draw the straw",
+      "body": "Draw a model of the straw in the water. Show two rays that go from the end of the straw to your eye, and where they bend. Where does your eye think the end is?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “From wave to numbers”. How does a song become a row of 0s and 1s?"
+    }
+  ]
+}
