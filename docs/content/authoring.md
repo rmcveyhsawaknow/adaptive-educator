@@ -46,14 +46,14 @@ Write like a patient person at the next bench who is good at this.
 
 These limits are our own targets, set below the grade so that reading does not hide what a learner can do in math or a workshop. Grade level means the Flesch-Kincaid grade of the text without formulas and required technical words.
 
-|                                    | K-2                          | 3-5                    | 6-8                      | 9-12                     | Adult                 |
-| ---------------------------------- | ---------------------------- | ---------------------- | ------------------------ | ------------------------ | --------------------- |
-| Reading grade, at most             | 1                            | 3                      | 6                        | 8                        | 8                     |
-| Words in a sentence, usually under | 8                            | 12                     | 16                       | 20                       | 20                    |
-| Text in one step                   | One sentence                 | Two or three sentences | A short paragraph        | One or two paragraphs    | One or two paragraphs |
-| New words in a lesson, at most     | 2                            | 4                      | 6                        | 8                        | 8                     |
-| Minutes in a lesson                | 5                            | 5 to 10                | 10 to 15                 | 10 to 20                 | 10 to 20              |
-| Starts from                        | Things they can see or touch | Home, play and school  | How things work, and why | Real tasks and decisions | A job to get done     |
+|                                    | K-2                          | 3-5                    | 6-8                      | 9-12                     | Adult                 | College and career                   |
+| ---------------------------------- | ---------------------------- | ---------------------- | ------------------------ | ------------------------ | --------------------- | ------------------------------------ |
+| Reading grade, at most             | 1                            | 3                      | 6                        | 8                        | 8                     | 10                                   |
+| Words in a sentence, usually under | 8                            | 12                     | 16                       | 20                       | 20                    | 20                                   |
+| Text in one step                   | One sentence                 | Two or three sentences | A short paragraph        | One or two paragraphs    | One or two paragraphs | One or two paragraphs                |
+| New words in a lesson, at most     | 2                            | 4                      | 6                        | 8                        | 8                     | 10                                   |
+| Minutes in a lesson                | 5                            | 5 to 10                | 10 to 15                 | 10 to 20                 | 10 to 20              | 10 to 25                             |
+| Starts from                        | Things they can see or touch | Home, play and school  | How things work, and why | Real tasks and decisions | A job to get done     | A task from the work or study itself |
 
 - **K-2:** everything works by listening. Use `narrated` steps, pictures, and item types without typing: `choice`, `match`, `order` and `hotspot`.
 - **Adults** may need early skills. Give them adult situations and pictures, whatever the skill's grade.
