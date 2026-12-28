@@ -272,6 +272,42 @@ describe('text the learner may not be able to read', () => {
     expect(after(...weakReader, { ...saw, readAloud: true }).get('w.a.saw').attempts).toBe(1)
   })
 
+  it('does not count for a hands-on skill either, so guesses cannot pass for skill', () => {
+    const guesses = times(40, { ...saw, score: 1, guess: 1 / 3 })
+    expect(after(...weakReader, ...guesses).get('w.a.saw').attempts).toBe(0)
+  })
+
+  // Half right on work of their grade.
+  const onGrade = Array.from({ length: 12 }, (_, i) => ({ skills: ['e.a.read'], score: i % 2 }))
+
+  it('counts for a reader on grade level, a little less than what was heard', () => {
+    expect(Math.abs(after(...onGrade).readingLevel())).toBeLessThan(0.4)
+    for (const score of [0, 1]) {
+      const [silent, heard] = [false, true].map((readAloud) =>
+        after(...onGrade, { ...saw, score, readAloud }).get('w.a.saw'),
+      )
+      expect(silent!.attempts).toBe(1)
+      expect(Math.sign(silent!.ability)).toBe(score ? 1 : -1)
+      expect(Math.abs(silent!.ability)).toBeLessThan(Math.abs(heard!.ability))
+    }
+  })
+
+  it('leads to the same estimate as what was heard, with more answers', () => {
+    // Right 6 times in 10, which is under the bar.
+    const work = (readAloud: boolean) =>
+      Array.from({ length: 100 }, (_, i) => ({ ...saw, readAloud, score: i % 5 < 3 ? 1 : 0 }))
+    const [silent, heard] = [false, true].map((readAloud) => after(...onGrade, ...work(readAloud)))
+    expect(Math.abs(silent!.get('w.a.saw').ability - heard!.get('w.a.saw').ability)).toBeLessThan(0.2)
+    expect(silent!.state('w.a.saw', noon(0))).toBe('learning')
+  })
+
+  it('corrects an estimate that is too high', () => {
+    const mastery = after(...onGrade)
+    mastery.seed(['w.a.saw'], 3, 0.6, noon(0))
+    for (let i = 0; i < 20; i++) mastery.answer(answer(saw))
+    expect(mastery.get('w.a.saw').ability).toBeLessThan(1)
+  })
+
   it('counts when the learner reads well, or reading has not been measured', () => {
     expect(after(saw).get('w.a.saw').attempts).toBe(1)
     const strongReader = strong({ skills: ['e.a.read'], difficulty: 3 })

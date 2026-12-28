@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest'
 import { report } from './report'
-import { measure, population, readingPenalty } from './run'
+import { measure, population, readingPenalty, SKILLS } from './run'
 
 // Learners and content that are harder than the engine expects. In a file of its own so it runs in parallel.
 const check = report('Simulated learners in harder conditions')
@@ -15,6 +15,24 @@ describe('simulated learners in harder conditions', { timeout: 60_000 }, () => {
     check('Hands-on level lost to reading difficulty (logits)', readingPenalty(80, 12), {
       min: -0.3,
       max: 0.3,
+    })
+  })
+
+  it('are credited for hands-on work when nothing is read aloud', () => {
+    const readers = population(80, 12, { silent: 1 }).filter(({ traits }) => !traits.readingDifficulty)
+    const skills = SKILLS.filter(({ subject }) => subject === 4)
+    const shown = readers.map(
+      ({ engine }) => skills.filter(({ id }) => engine.estimate(id).attempts >= 4).length,
+    )
+    check(
+      'Hands-on skills with evidence after 12 silent weeks',
+      shown.reduce((a, b) => a + b, 0) / shown.length,
+      { min: 10 },
+    )
+    // Too much. Only reading aloud prevents it, and this keeps it from growing unnoticed.
+    check('The same loss, nothing read aloud', readingPenalty(80, 12, { silent: 1 }), { max: 0.8 })
+    check('Proficient claims that are true, nothing read aloud', measure(readers).proficientClaimsTrue, {
+      min: 0.9,
     })
   })
 

@@ -244,14 +244,14 @@ export function makeFormat(skill: Skill, rng: Rng): number {
   return SUBJECTS[skill.subject].name !== 'workshop' && rng.chance(0.6) ? 0.25 : 0
 }
 
-export function makeItem(skill: Skill, wantedLevel: number, guess: number, rng: Rng): Item {
+export function makeItem(skill: Skill, wantedLevel: number, guess: number, rng: Rng, silent = 0.3): Item {
   const level = Math.max(skill.level - 1.5, Math.min(skill.level + 1.5, wantedLevel)) + rng.normal(0, 0.2)
   return {
     skill: skill.id,
     level,
     trueLevel: level + rng.normal(0, AUTHOR_ERROR),
     guess,
-    needsReading: rng.chance(0.3),
+    needsReading: rng.chance(silent),
     readingLevel: GRADE_LEVEL[skill.grade],
   }
 }

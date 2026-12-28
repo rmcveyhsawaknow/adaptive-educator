@@ -51,11 +51,13 @@ This is an Elo-style update in which the step size comes from the uncertainty: l
 | An item with several skills | Each skill gets an equal share of the pull and the information, because we cannot tell which one decided it |
 | Lab step | One item with `c = 0`, `s` from the rubric |
 | Skipped or timed out | Not scored and not used by any model |
-| Text not read aloud, on-grade difficulty of the skill above the reading estimate minus 1.0, and the skill has a verbal weight under 0.3 | Changes nothing in the learner model. See section 10 |
+| Text that was not read aloud, for a skill with a verbal weight under 0.3 | The pull and the information are multiplied by `R`, the chance that the learner could read it. Under 0.5 the answer changes nothing. See below and section 10 |
 
 Where a rule needs right or wrong, a score of 0.7 or more is right.
 
 The **reading estimate** is today's mean over the skills with a verbal weight of 0.6 or more and direct evidence, weighted by their information. Until there is any, no text is held back. It moves as the learner improves.
+
+**Text in the way.** `R = 1 / (1 + e^-(reading estimate - L(grade of the skill) + 1))`. It is 0.73 for a reader on grade level and 0.5 for one who reads a logit below it (*assumed*). Right and wrong answers get the same weight. If only wrong answers counted less, estimates would lean upward, and a weak reader could pass a safety skill by guessing. Placement and the behavior signals leave out answers by the same limit, and count the rest in full. What a placement keeps as evidence for strengths is weighted by `R` like any other answer.
 
 ## 3. Placement (#21)
 
@@ -272,7 +274,7 @@ These are requirements, and each needs a test.
 
 1. **Nothing is locked.** Every pathway and course can be opened at any time. A recommendation changes the order, not the access.
 2. **Thin evidence is shown as uncertain.** Below the thresholds above, the app says it does not know yet.
-3. **Reading must not hide other strengths.** Placement is read aloud in every subject except reading itself. Items for spatial, mechanical and procedural skills are visual and are read aloud by default, and every other item can be. Text that could block the learner is not used as evidence for another skill. Section 11 shows that this last step alone is not enough.
+3. **Reading must not hide other strengths.** Placement is read aloud in every subject except reading itself. Items for spatial, mechanical and procedural skills are visual and are read aloud by default, and every other item can be. Text that could block the learner counts less as evidence for another skill, or not at all. Section 11 shows that this last step alone is not enough.
 4. **Every recommendation shows its reason**, in the learner's words, with the skills behind it. This holds for plan items, the forecast for the week, paths and strengths, on the screen and in the printed report (#29).
 5. **No comparison with other learners**, no labels for kinds of people, no fixed-ability wording.
 6. **All three families stay visible.** A learner strong in school subjects still sees trades, and the other way round.
@@ -290,9 +292,25 @@ The chosen model, 400 simulated learners over 12 weeks, against the simpler opti
 | Allow for guessing? | Placement error 0.67, bias -0.08 | Plain Rasch: error 0.75, bias +0.21. It overrates learners |
 | Estimate the eight dimensions together? | Rank correlation with the truth 0.73 | Weighted average per dimension: 0.65 |
 | Remove expected practice gain? | 0.73 | Not removed: 0.70. A small gain, kept because it also stops the plan's own choices from looking like strengths |
-| Leave out text the learner may not be able to read? | A severe reading difficulty lowers hands-on estimates by 0.23 logits (200 learners, 3 in 10 practice items not read aloud) | Counting it all: 0.37 logits |
+| Hold back text the learner may not be able to read? | A severe reading difficulty lowers hands-on estimates by 0.18 logits (400 learners, 3 in 10 practice items not read aloud) | Counting it all: 0.28 logits. More rules are compared below |
 
 These change two starting choices from the issue. Plain Rasch gains a fixed guessing chance, and the weighted strength score becomes a joint estimate. The reading rule helps but does not remove the loss, so reading hands-on items aloud by default is a requirement.
+
+The first reading rule dropped every silent answer unless the reading estimate was a logit **above** the grade of the skill. Learners who read on grade level got no credit for hands-on, science and math work they had read by themselves (#370). These rules were compared over 12 weeks, the first two on 400 learners and the others on 200. The first two columns show the loss from a severe reading difficulty:
+
+| Rule | 3 in 10 silent | All silent | Hands-on skills with 4 answers or more, all silent | Strength correlation, all silent |
+| --- | --- | --- | --- | --- |
+| **Weight `R`, nothing under 0.5** | 0.18 | 0.69 | 13.3 | 0.71 |
+| Drop unless reading is a logit above grade (first rule) | 0.12 | 0.55 | 6.8 | 0.65 |
+| Drop below grade | 0.18 | 0.75 | 9.7 | 0.70 |
+| Drop when reading is a logit below grade | 0.23 | 0.81 | 12.7 | 0.72 |
+| Count everything | 0.28 | 0.85 | 15.0 | 0.75 |
+
+Rules that weigh only wrong answers less had a smaller loss when all is silent, 0.41 to 0.52 on 80 to 120 learners. They were turned down because they overrate learners: someone right 6 times in 10 was called proficient.
+
+**No fair rule keeps the loss within 0.3 when a learner with a severe reading difficulty reads everything alone.** The limit holds for the usual mix only, so reading aloud is the real protection.
+
+Answers dropped by the first rule are not counted again from the event log, because no version with that rule was released.
 
 Placement was built later, in #21, and measured on 300 learners with a fixed bank of 156 items per subject:
 
@@ -337,7 +355,10 @@ Three items get most of the gain, so authors are asked for one easier and one ha
 | Interest rank correlation with the truth | at least 0.75 | 0.82 |
 | The same from choices alone, with random inventory answers | at least 0.30 | 0.48 |
 | Pathway ranked first from the true profile is in the top three (chance: 33%) | at least 80% | 90% |
-| Hands-on level lost to a severe reading difficulty | within 0.3 logits | 0.14 |
+| Hands-on level lost to a severe reading difficulty, 3 in 10 practice items silent | within 0.3 logits | 0.18 |
+| The same with all practice silent. Not good enough, and limited only so that it cannot grow unnoticed | at most 0.8 logits | 0.69 |
+| Hands-on skills with 4 answers or more after 12 silent weeks, typical reader | at least 10 | 12.1 |
+| Proficient claims that are true, all practice silent | at least 90% | 99% |
 | Authors misjudge aptitude weights: rank correlation | at least 0.55 | 0.66 |
 | Authors misjudge aptitude weights: named strengths that are real | at least 80% | 89% |
 | Authors misjudge whole subjects: named strengths that are real | at least 75% | 85% |
