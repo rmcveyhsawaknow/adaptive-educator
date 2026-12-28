@@ -91,7 +91,7 @@
       "about": "Six tiny balls. Each one carries one allele of the plant. Here, orange means R (round) and purple means r (wrinkled).",
       "layer": "inside",
       "group": "male",
-      "sources": ["os-inherit"]
+      "sources": ["mendel"]
     },
     {
       "id": "pollen-tubes",
@@ -99,7 +99,7 @@
       "about": "Thin white tubes. They grow from the pollen grains down to the ovules.",
       "layer": "inside",
       "group": "male",
-      "sources": ["os-pollen"]
+      "sources": ["illinois"]
     },
     {
       "id": "pollen-cells",
@@ -107,7 +107,7 @@
       "about": "One small ball in each tube, in the color of its grain. It is the male cell, and it brings one allele. To the ovules, from the stalk on, they bring r, R, R, r, R, R.",
       "layer": "inside",
       "group": "male",
-      "sources": ["os-pollen", "os-inherit"]
+      "sources": ["ubc-ovule", "mendel"]
     },
     {
       "id": "stigma",
@@ -123,7 +123,7 @@
       "about": "A curved stem between the stigma and the ovary, green on the outside. The tubes grow down in it.",
       "layer": "shell",
       "group": "female",
-      "sources": ["umich", "os-pollen"]
+      "sources": ["umich", "illinois"]
     },
     {
       "id": "ovary",
@@ -131,7 +131,7 @@
       "about": "A long green case with the ovules. After the cells have met, it grows and becomes the pod.",
       "layer": "shell",
       "group": "female",
-      "sources": ["os-pollen", "umich"]
+      "sources": ["illinois", "umich"]
     },
     {
       "id": "ovules",
@@ -139,7 +139,7 @@
       "about": "Six small, pale, hollow balls in a row. Each one has an egg cell in it, and can become a seed.",
       "layer": "shell",
       "group": "female",
-      "sources": ["mendelweb", "os-pollen"]
+      "sources": ["ubc-ovule", "illinois"]
     },
     {
       "id": "egg-cells",
@@ -147,7 +147,7 @@
       "about": "One ball in each ovule. It is the female cell. It brings one allele too. From the stalk on: R, r, R, r, R, r.",
       "layer": "inside",
       "group": "female",
-      "sources": ["os-inherit"]
+      "sources": ["ubc-ovule", "mendel"]
     },
     {
       "id": "round-peas",
@@ -155,7 +155,7 @@
       "about": "Five smooth green peas. Each one got at least one R.",
       "layer": "inside",
       "group": "pod",
-      "sources": ["os-inherit"]
+      "sources": ["mendel"]
     },
     {
       "id": "wrinkled-pea",
@@ -163,7 +163,7 @@
       "about": "One pea with folds and dents. It got an r from the pollen and an r from the egg cell. The folds come when it dries.",
       "layer": "inside",
       "group": "pod",
-      "sources": ["os-inherit", "jic"]
+      "sources": ["mendel", "jic"]
     }
   ],
   "steps": [
@@ -173,7 +173,7 @@
       "body": "The flower is still shut. The keel is closed around the anthers and the stigma. So no pollen from another plant can get in.",
       "parts": ["banner", "wings", "keel", "stamens", "anthers", "stigma", "style"],
       "at": 0.05,
-      "sources": ["os-mendel", "ubc"]
+      "sources": ["mendel", "ubc"]
     },
     {
       "id": "pollen",
@@ -182,7 +182,7 @@
       "parts": ["anthers", "pollen", "stigma", "stamens", "style"],
       "at": 0.185,
       "closeUp": "stigma",
-      "sources": ["os-mendel", "os-pollen"]
+      "sources": ["mendel", "illinois"]
     },
     {
       "id": "tubes",
@@ -190,7 +190,7 @@
       "body": "Each grain grows a thin tube down through the style. A male cell moves along in it. Now the petals open too.",
       "parts": ["pollen-tubes", "pollen-cells", "style", "ovules"],
       "at": 0.33,
-      "sources": ["os-pollen", "os-mendel"]
+      "sources": ["illinois", "ubc-ovule", "mendel"]
     },
     {
       "id": "meet",
@@ -199,7 +199,7 @@
       "parts": ["pollen-cells", "egg-cells", "ovules"],
       "at": 0.5,
       "closeUp": "ovules",
-      "sources": ["os-pollen", "os-inherit"]
+      "sources": ["ubc-ovule", "mendel"]
     },
     {
       "id": "pod",
@@ -207,7 +207,7 @@
       "body": "The petals have dried up and fallen. The ovary grows and becomes a pod. The ovules grow into seeds: the peas. So far, all six look round.",
       "parts": ["ovary", "round-peas", "wrinkled-pea"],
       "at": 0.75,
-      "sources": ["os-pollen"]
+      "sources": ["illinois"]
     },
     {
       "id": "peas",
@@ -215,7 +215,7 @@
       "body": "Five peas are round, because one R is enough. The fourth pea got two r, so it is wrinkled. All six have the same parent.",
       "parts": ["round-peas", "wrinkled-pea"],
       "at": 0.93,
-      "sources": ["os-inherit", "jic"]
+      "sources": ["mendel", "jic"]
     }
   ],
   "speed": {
@@ -225,7 +225,7 @@
   "facts": [
     {
       "text": "A pea flower opens only after its pollen has landed. To cross two plants, Mendel took out the anthers of one flower early. Then he brought pollen from another plant by hand.",
-      "sources": ["os-mendel"]
+      "sources": ["mendel"]
     },
     {
       "text": "A real pea pod holds 2 to 10 seeds.",
@@ -256,36 +256,37 @@
   ],
   "sources": [
     {
-      "id": "os-mendel",
-      "title": "Biology, section 12.1: Mendel’s Experiments and the Laws of Probability",
-      "publisher": "OpenStax, Rice University",
-      "url": "https://openstax.org/books/biology/pages/12-1-mendels-experiments-and-the-laws-of-probability",
+      "id": "mendel",
+      "title": "Experiments in Plant Hybridization (1865)",
+      "publisher": "Gregor Mendel, on MendelWeb, Brown University",
+      "url": "https://cs.brown.edu/people/rblumber/MendelWeb/Mendel.html",
       "accessed": "2026-12-28",
       "use": "reference",
       "quotes": [
-        "The flower petals remain sealed tightly until after pollination, preventing pollination from other plants."
+        "the anthers burst within the bud, so that the stigma becomes covered with pollen even before the flower opens.",
+        "it remains purely a matter of chance which of the two sorts of pollen will become united with each separate egg cell."
       ]
     },
     {
-      "id": "os-pollen",
-      "title": "Biology, section 32.2: Pollination and Fertilization",
-      "publisher": "OpenStax, Rice University",
-      "url": "https://openstax.org/books/biology/pages/32-2-pollination-and-fertilization",
+      "id": "illinois",
+      "title": "The Great Plant Escape: Pollination",
+      "publisher": "University of Illinois Extension",
+      "url": "https://web.extension.illinois.edu/gpe/case4/c4facts1b.html",
       "accessed": "2026-12-28",
       "use": "reference",
       "quotes": [
-        "After pollen is deposited on the stigma, it must germinate and grow through the style to reach the ovule.",
-        "The fertilized ovule forms the seed, whereas the tissues of the ovary become the fruit, usually enveloping the seed."
+        "Pollen grains land on the stigma and a tiny tube grows from it and down the style into the ovary.",
+        "The fertilized ovule becomes the seed and the ovary becomes the fruit."
       ]
     },
     {
-      "id": "os-inherit",
-      "title": "Concepts of Biology, section 8.2: Laws of Inheritance",
-      "publisher": "OpenStax, Rice University",
-      "url": "https://openstax.org/books/concepts-biology/pages/8-2-laws-of-inheritance",
+      "id": "ubc-ovule",
+      "title": "Development of Ovule and Seed",
+      "publisher": "University of British Columbia, Biology 210",
+      "url": "https://blogs.ubc.ca/biology210/?p=814",
       "accessed": "2026-12-28",
       "use": "reference",
-      "quotes": ["each gamete can have only one allele per gene."]
+      "quotes": ["Each ovule houses an egg."]
     },
     {
       "id": "ubc",
