@@ -1,0 +1,246 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "gene-to-protein",
+  "name": "Cell that builds a protein",
+  "kind": "living",
+  "summary": "A cell with one gene drawn very large. Cut it open to see how the cell copies the gene and builds a protein from the copy.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the cell and of its nucleus"
+  },
+  "groups": [
+    {
+      "id": "walls",
+      "name": "Walls of the cell and its nucleus"
+    },
+    {
+      "id": "recipe",
+      "name": "Carries the recipe"
+    },
+    {
+      "id": "work",
+      "name": "Does the work"
+    },
+    {
+      "id": "product",
+      "name": "What gets built"
+    }
+  ],
+  "parts": [
+    {
+      "id": "cell-membrane",
+      "name": "Cell membrane",
+      "about": "The thin outer skin of the cell. The protein is built inside it, in the space around the nucleus.",
+      "layer": "shell",
+      "group": "walls",
+      "sources": ["os-cells"]
+    },
+    {
+      "id": "nuclear-envelope",
+      "name": "Nuclear envelope",
+      "about": "The wall around the nucleus. It has openings, called pores. RNA can pass through them. The DNA stays inside.",
+      "layer": "shell",
+      "group": "walls",
+      "sources": ["os-cells"]
+    },
+    {
+      "id": "dna",
+      "name": "DNA of one gene",
+      "about": "Two strands, wound around each other. The colored bars are the bases. A (green) pairs with T (red), and G (yellow) pairs with C (blue).",
+      "layer": "inside",
+      "group": "recipe",
+      "sources": ["os-dna"]
+    },
+    {
+      "id": "packed-dna",
+      "name": "Packed DNA",
+      "about": "The same thread goes on. Here it is wound around proteins, like yarn around spools. That is how a long thread fits into a small nucleus.",
+      "layer": "inside",
+      "group": "recipe",
+      "sources": ["os-dna"]
+    },
+    {
+      "id": "messenger-rna",
+      "name": "Messenger RNA",
+      "about": "The copy of the gene. It is a single strand, and it has the base U (red) in the place of T.",
+      "layer": "inside",
+      "group": "recipe",
+      "sources": ["os-transcription"]
+    },
+    {
+      "id": "polymerase",
+      "name": "RNA polymerase",
+      "about": "An enzyme, which is a protein that does a job. It moves along the open DNA and joins the bases of the copy.",
+      "layer": "inside",
+      "group": "work",
+      "sources": ["os-transcription"]
+    },
+    {
+      "id": "ribosome",
+      "name": "Ribosome",
+      "about": "The place where proteins are built. It has a small part and a large part. They close around the messenger RNA.",
+      "layer": "inside",
+      "group": "work",
+      "sources": ["os-translation", "os-cells"]
+    },
+    {
+      "id": "carrier",
+      "name": "Transfer RNA",
+      "about": "It carries one amino acid. The three bases at its foot fit three bases of the messenger RNA.",
+      "layer": "inside",
+      "group": "work",
+      "sources": ["os-translation"]
+    },
+    {
+      "id": "amino-acids",
+      "name": "Chain of amino acids",
+      "about": "Each ball is one amino acid. The chain gets longer by one ball for every three bases.",
+      "layer": "inside",
+      "group": "product",
+      "sources": ["os-translation"]
+    },
+    {
+      "id": "protein",
+      "name": "Finished protein",
+      "about": "A longer chain that was built before. It has folded into its own shape.",
+      "layer": "inside",
+      "group": "product",
+      "sources": ["os-translation"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "open",
+      "name": "The gene opens",
+      "body": "RNA polymerase comes to the gene. The two strands of the DNA move apart, so the bases of one strand can be read.",
+      "parts": ["dna", "polymerase"],
+      "at": 0.142,
+      "closeUp": "dna",
+      "sources": ["os-transcription"]
+    },
+    {
+      "id": "copy",
+      "name": "The gene is copied",
+      "body": "The enzyme moves along the lower strand. For each base it adds the partner to the copy. Where the DNA has A, the copy gets U.",
+      "parts": ["polymerase", "dna", "messenger-rna"],
+      "at": 0.29,
+      "closeUp": "messenger-rna",
+      "sources": ["os-transcription"]
+    },
+    {
+      "id": "leave",
+      "name": "The copy leaves the nucleus",
+      "body": "The DNA closes again and stays where it is. The messenger RNA goes out through a pore in the nuclear envelope.",
+      "parts": ["messenger-rna", "nuclear-envelope", "dna"],
+      "at": 0.515,
+      "sources": ["os-transcription", "os-cells"]
+    },
+    {
+      "id": "read",
+      "name": "The copy is read in threes",
+      "body": "A ribosome closes around the copy. Three bases are one codon, a word for one amino acid. A transfer RNA with the right three bases brings it.",
+      "parts": ["ribosome", "messenger-rna", "carrier", "amino-acids"],
+      "at": 0.68,
+      "closeUp": "ribosome",
+      "sources": ["os-translation"]
+    },
+    {
+      "id": "grow",
+      "name": "The chain grows",
+      "body": "The ribosome moves on by three bases. The next transfer RNA brings the next amino acid, and the chain gets longer by one.",
+      "parts": ["ribosome", "carrier", "amino-acids", "messenger-rna"],
+      "at": 0.875,
+      "closeUp": "amino-acids",
+      "sources": ["os-translation"]
+    },
+    {
+      "id": "stop",
+      "name": "The chain comes free",
+      "body": "The last codon means stop. The ribosome lets the chain go and opens. A real chain is much longer, and it folds into a protein.",
+      "parts": ["ribosome", "amino-acids", "protein"],
+      "at": 0.955,
+      "sources": ["os-translation"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "facts": [
+    {
+      "text": "Many ribosomes can read the same messenger RNA at the same time.",
+      "sources": ["os-translation"]
+    },
+    {
+      "text": "The copy here reads AUG GAA CCU UAA. That means Met, Glu, Pro and stop.",
+      "sources": ["os-translation"]
+    }
+  ],
+  "simplifies": [
+    "The gene, the ribosome and the RNA are drawn far too large for the cell. At true scale you could not see them here.",
+    "This gene has only 12 bases for the copy. Real genes have hundreds or thousands.",
+    "The copy is trimmed and gets a cap and a tail before it leaves the nucleus. This is not shown.",
+    "The enzyme opens the DNA only near the place where it works. Here the whole gene opens at once.",
+    "The next transfer RNA really comes while the last one is still in place. Helper proteins also take part and are not shown.",
+    "A cell is full of other parts and of moving molecules. They are left out so that you can see the way of the copy.",
+    "The ball shapes and the colors of the amino acids are made up. So are the colors of the bases."
+  ],
+  "sources": [
+    {
+      "id": "os-cells",
+      "title": "Concepts of Biology, section 3.3: Eukaryotic Cells",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "pores that control the passage of ions, molecules, and RNA between the nucleoplasm and the cytoplasm",
+        "Ribosomes are the cellular structures responsible for protein synthesis."
+      ]
+    },
+    {
+      "id": "os-dna",
+      "title": "Concepts of Biology, section 9.1: The Structure of DNA",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/concepts-biology/pages/9-1-the-structure-of-dna",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "to form a right-handed helix, called a double helix.",
+        "namely, A pairs with T, and G pairs with C.",
+        "DNA is wrapped around proteins known as histones to form structures called nucleosomes."
+      ]
+    },
+    {
+      "id": "os-transcription",
+      "title": "Concepts of Biology, section 9.3: Transcription",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/concepts-biology/pages/9-3-transcription",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Transcription requires the DNA double helix to partially unwind in the region of mRNA synthesis.",
+        "with the exception that RNA contains a uracil (U) in place of the thymine (T) found in DNA.",
+        "the mRNA transcript must be transported to the cytoplasm",
+        "Introns are removed and degraded while the pre-mRNA is still in the nucleus."
+      ]
+    },
+    {
+      "id": "os-translation",
+      "title": "Concepts of Biology, section 9.4: Translation",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/concepts-biology/pages/9-4-translation",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Ribosomes are made up of a large and a small subunit that come together for translation.",
+        "Translation begins when a tRNA anticodon recognizes a codon on the mRNA.",
+        "the polypeptide becomes one amino acid longer",
+        "When the ribosome encounters the stop codon, the growing polypeptide is released",
+        "Each mRNA molecule is simultaneously translated by many ribosomes, all synthesizing protein in the same direction."
+      ]
+    }
+  ]
+}

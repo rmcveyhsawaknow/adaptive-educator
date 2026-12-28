@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "inside-the-cell",
+  "minutes": 7,
+  "title": "Inside the cell",
+  "summary": "Open a cell, and follow a gene on its way to a protein.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.life.dna"],
+  "difficulty": 1.7,
+  "sources": ["os-transcription", "os-translation", "os-cells"],
+  "goal": "You have a cell with one gene drawn very large. Work from 1 to 3.\n\n1. Cut the cell open. Find the wall that lets RNA out but keeps the DNA in.\n2. Stop at the step in which the copy goes out of the nucleus. Then find the part with the letter U in the place of T.\n3. Stop at the step in which the ribosome closes around the copy and reads the first codon. Then find the part that brings an amino acid.",
+  "materials": [
+    {
+      "id": "cell",
+      "name": "Cell that builds a protein",
+      "equipment": "study-model",
+      "model": "gene-to-protein"
+    }
+  ],
+  "stages": [
+    {
+      "id": "open-stage",
+      "title": "Open the cell",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-cell",
+          "instruction": "Set the view to cut open.",
+          "action": "set",
+          "target": "cell",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the cell.",
+          "feedback": "The cell is still closed. Set the view to cut open."
+        },
+        {
+          "id": "find-wall",
+          "instruction": "Which part lets RNA out but keeps the DNA in? Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "cell-nuclear-envelope",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is round, and it has small openings.",
+          "feedback": "The whole cell is not the answer. Look for something inside it.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "copy-stage",
+      "title": "Follow the copy",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "step-leave",
+          "instruction": "Go through the steps and read them. Stop at the one in which the copy goes out of the nucleus.",
+          "action": "set",
+          "target": "cell",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "The DNA is closed again in this step.",
+          "feedback": "Is the copy on its way out in this step?"
+        },
+        {
+          "id": "find-copy",
+          "instruction": "Which part has the letter U in the place of T? Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "cell-messenger-rna",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is a single strand, not a double one.",
+          "feedback": "DNA has the letter T. Which part was made from it?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "build-stage",
+      "title": "Build the chain",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "step-read",
+          "instruction": "Stop at the step in which the ribosome closes around the copy and reads the first codon.",
+          "action": "set",
+          "target": "cell",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "There is just one amino acid in this step.",
+          "feedback": "How many amino acids do you see on the ribosome? At the first codon, there is one."
+        },
+        {
+          "id": "find-carrier",
+          "instruction": "Which part brings an amino acid? Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "cell-carrier",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It has three letters at its foot and the amino acid on top.",
+          "feedback": "Look for the part that *brings* the amino acid, not for the amino acid itself.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 7,
+    "passScore": 0.7
+  }
+}

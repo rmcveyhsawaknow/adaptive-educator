@@ -5,7 +5,7 @@
   "summary": "Follow the way from a gene to a protein, and read a codon table.",
   "skills": ["science.life.dna"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 15,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -51,17 +51,51 @@
     },
     {
       "id": "transcription",
-      "type": "text",
+      "type": "scene",
       "title": "Copy the recipe",
-      "body": "*Step 1: Copy.* The DNA stays in the nucleus. The cell copies one gene into **messenger RNA**, or mRNA. This is called *transcription*. The letters pair as before, with one difference: RNA uses U instead of T. So across from an A in the DNA stands a U in the mRNA. Then the mRNA leaves the nucleus.",
+      "cue": "show",
+      "target": "gene-to-protein",
+      "model": "gene-to-protein",
+      "view": "cutaway",
+      "step": "copy",
+      "body": "*Step 1: Copy.* Here is a cell, cut open, with one gene drawn very large. An enzyme moves along the open DNA and copies the gene into **messenger RNA**, or mRNA. This is called *transcription*. The letters pair as before, with one difference: RNA uses U instead of T. So across from an A in the DNA stands a U in the mRNA.",
       "sources": ["os-transcription"]
     },
     {
+      "id": "to-the-kitchen",
+      "type": "scene",
+      "title": "The copy goes to the kitchen",
+      "cue": "show",
+      "target": "gene-to-protein",
+      "model": "gene-to-protein",
+      "view": "cutaway",
+      "step": "leave",
+      "body": "The DNA closes again. It stays in the nucleus, like the old book in the library. The mRNA leaves through an opening in the wall of the nucleus.",
+      "sources": ["os-transcription", "os-cells"]
+    },
+    {
       "id": "translation",
-      "type": "text",
+      "type": "scene",
       "title": "Build the protein",
-      "body": "*Step 2: Build.* A small machine in the cell, the *ribosome*, reads the mRNA. It reads three letters at a time. Three letters are a **codon**. Each codon stands for one **amino acid**, or it says “stop”. The ribosome links the amino acids into a chain. The chain folds up, and it is a protein. This step is called *translation*.",
+      "cue": "show",
+      "target": "gene-to-protein",
+      "model": "gene-to-protein",
+      "view": "cutaway",
+      "step": "read",
+      "body": "*Step 2: Build.* A small machine in the cell, the *ribosome*, reads the mRNA. It reads three letters at a time. Three letters are a **codon**. Each codon stands for one **amino acid**, or it says “stop”. A *transfer RNA* with the matching letters brings the amino acid. This step is called *translation*.",
       "sources": ["os-translation", "nhgri-codon"]
+    },
+    {
+      "id": "chain",
+      "type": "scene",
+      "title": "One more for every codon",
+      "cue": "show",
+      "target": "gene-to-protein",
+      "model": "gene-to-protein",
+      "view": "cutaway",
+      "step": "grow",
+      "body": "The ribosome moves on to the next codon. It links the next amino acid to the chain. At the word “stop”, it lets the chain go. The chain folds up, and it is a protein.",
+      "sources": ["os-translation"]
     },
     {
       "id": "steps",
