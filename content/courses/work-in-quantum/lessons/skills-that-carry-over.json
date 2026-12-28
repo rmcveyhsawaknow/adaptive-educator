@@ -1,0 +1,325 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "skills-that-carry-over",
+  "title": "Skills that carry over",
+  "summary": "See how cooling, vacuum, radio signals, optics and software from other trades fit quantum work.",
+  "skills": ["science.quantum.support-skills"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-wish",
+        "type": "choice",
+        "skills": ["science.quantum.quantum-jobs"],
+        "prompt": "An ad says “Python preferred”. You do not know Python. What does this mean for you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "You cannot apply.",
+            "feedback": "“Preferred” is a wish."
+          },
+          {
+            "id": "b",
+            "text": "You can apply. Python would help."
+          },
+          {
+            "id": "c",
+            "text": "You must finish a Python course first.",
+            "feedback": "The ad asks for nothing of the kind."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is “preferred” a wall or a wish?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A wish is not a wall. You can also start to learn it now.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A leak at a seal",
+      "body": "A chip in a refrigerator should be colder than outer space. It is not getting cold. The physicists rule out the chip. Then a technician sprays a little helium along the pipes, and finds a leak at a seal. Which skills solved it?"
+    },
+    {
+      "id": "carry",
+      "type": "image",
+      "title": "From one trade to another",
+      "image": {
+        "src": "media/carry.svg",
+        "alt": "Four arrows: fridge repair to cooling a chip, phone repair to control signals, fiber or lens work to laser tables, server work to lab software."
+      },
+      "body": "Quantum machines are new. Most skills around them are not. People bring them from other work.",
+      "sources": ["boulder", "ad-google", "ad-fermi"]
+    },
+    {
+      "id": "cold",
+      "type": "text",
+      "title": "Cold and vacuum",
+      "body": "Many machines need a **vacuum**, a space with almost no air. Technicians build it with pumps, seals and gauges, and they hunt for leaks. A new training program in Colorado teaches exactly this: vacuum systems, leak detection with helium, and running a cryostat, a very cold refrigerator. Parts must also be very clean: one fingerprint gives off gas for hours in a vacuum. Someone who has serviced cooling systems already knows part of this work.",
+      "sources": ["equip", "boulder", "ad-google", "normandale"]
+    },
+    {
+      "id": "radio",
+      "type": "text",
+      "title": "Radio signals",
+      "body": "Many qubits are controlled with microwave pulses, the same kind of waves that phones use. The work is to build boards, solder plugs, and measure signals. Electronics technicians do this in many industries.",
+      "sources": ["boulder", "ad-fermi"]
+    },
+    {
+      "id": "light",
+      "type": "text",
+      "title": "Light and lenses",
+      "body": "Some qubits are atoms held by laser light, or single particles of light. Someone has to adjust the lasers and keep them working. **Photonics technicians** build, install and test such equipment. In a US survey of this job, an associate degree, which takes about two years, was the most common answer (41%). A high school diploma came next (27%).",
+      "sources": ["onet-photonics", "nist-qc"]
+    },
+    {
+      "id": "code",
+      "type": "text",
+      "title": "Software",
+      "body": "Programs run the instruments, store the data and plan the tests. Both ads for engineers in the last lesson ask for programming, and Python is named in each. You do not need to be a physicist to keep a lab network safe.",
+      "sources": ["ad-fermi", "ad-iqm", "boulder"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Tomás has serviced air conditioners for 6 years. An ad asks for: leak checks, work with gas lines, a log of each run, and dilution refrigerators. What does he bring, and what is missing?",
+      "work": [
+        "Leak checks: he does them every week.",
+        "Gas lines: he works with them every day.",
+        "A log: he writes service records.",
+        "Dilution refrigerators: they are new to him. They are much colder and need a vacuum."
+      ],
+      "answer": "He brings three of four. The missing one can be learned in a short course or at work.",
+      "sources": ["equip"]
+    },
+    {
+      "id": "try-match",
+      "type": "check",
+      "title": "Match the skill",
+      "item": {
+        "id": "carry-over",
+        "type": "match",
+        "skills": ["science.quantum.support-skills"],
+        "prompt": "Match each experience with the quantum work where it helps most.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Repairing pumps and gas lines",
+            "right": "finding a leak in a cryostat"
+          },
+          {
+            "id": "p2",
+            "left": "Building radios",
+            "right": "testing microwave pulses"
+          },
+          {
+            "id": "p3",
+            "left": "Fitting lenses in cameras",
+            "right": "lining up lasers"
+          },
+          {
+            "id": "p4",
+            "left": "Running a school’s network",
+            "right": "keeping lab computers connected"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Think of what each person touches all day.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In each pair, the hands do nearly the same thing. Only the machine is new.",
+        "difficulty": 2.9,
+        "sources": ["boulder", "ad-google", "ad-fermi"]
+      },
+      "others": [
+        {
+          "id": "carry-easy",
+          "type": "choice",
+          "skills": ["science.quantum.support-skills"],
+          "prompt": "A quantum lab must line up mirrors for a laser. Whose experience is closest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "someone who has built optical instruments"
+            },
+            {
+              "id": "b",
+              "text": "someone who has repaired pumps and gas lines",
+              "feedback": "Pumps belong to cold and vacuum."
+            },
+            {
+              "id": "c",
+              "text": "someone who has written web pages",
+              "feedback": "That helps with software."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which of the three has worked with light?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Mirrors, lenses and lasers belong to optics.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "carry-hard",
+          "type": "choice",
+          "skills": ["science.quantum.support-skills"],
+          "prompt": "A cold machine shows a slow rise in pressure whenever a pipe is moved. Which check should come first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Rewrite the program that controls the pump.",
+              "feedback": "The program does not move the pipe."
+            },
+            {
+              "id": "b",
+              "text": "Look for a leak at the seals of that pipe."
+            },
+            {
+              "id": "c",
+              "text": "Replace the qubit chip.",
+              "feedback": "The change follows the pipe, not the chip."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What changes at the moment when the fault appears?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The fault appears when the pipe moves. So start with what moves: its seals and joints.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "try-gap",
+      "type": "check",
+      "title": "What is missing?",
+      "item": {
+        "id": "gap",
+        "type": "choice",
+        "skills": ["science.quantum.support-skills"],
+        "prompt": "An electronics technician wants to work on control signals for qubits. What will this person most likely have to learn first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how to solder",
+            "feedback": "This is daily work for this person."
+          },
+          {
+            "id": "b",
+            "text": "how to read the diagram of a circuit",
+            "feedback": "This is daily work, too."
+          },
+          {
+            "id": "c",
+            "text": "how to measure microwave signals"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is different about the signals of a qubit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Soldering and diagrams carry over. Signals at microwave frequencies need new instruments and new habits.",
+        "difficulty": 2.9,
+        "sources": ["boulder", "ad-fermi"]
+      },
+      "others": [
+        {
+          "id": "gap-easy",
+          "type": "choice",
+          "skills": ["science.quantum.support-skills"],
+          "prompt": "Which skill do cooling mechanics and quantum technicians share?",
+          "options": [
+            {
+              "id": "a",
+              "text": "finding leaks"
+            },
+            {
+              "id": "b",
+              "text": "programming qubits",
+              "feedback": "Cooling mechanics do not do this."
+            },
+            {
+              "id": "c",
+              "text": "wiring a house",
+              "feedback": "This is the work of an electrician."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What goes wrong with pipes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both work with pipes, pumps and gas, and both have to find leaks.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "gap-hard",
+          "type": "choice",
+          "skills": ["science.quantum.support-skills"],
+          "prompt": "Two people apply to run a very cold refrigerator. Ada has a new physics degree and has never used a pump. Ben has 5 years in refrigeration and no degree. The ad asks for “experience in operating a refrigerator or gas system”. Who meets it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ada, because a degree always counts more than practice",
+              "feedback": "The ad does not ask for a degree."
+            },
+            {
+              "id": "b",
+              "text": "neither of them",
+              "feedback": "Ben’s five years are just this experience."
+            },
+            {
+              "id": "c",
+              "text": "Ben, because he has the experience that is asked for"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Compare each person with the words of the ad.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The ad names experience and no degree. Ada could still get there with practice.",
+          "difficulty": 3.4,
+          "sources": ["ad-google"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "From your world",
+      "body": "Choose a job that you know well. Which one part of it could be useful around a machine that must be very cold, very clean or very exact?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Small and uncertain”. You check how large this field really is."
+    }
+  ]
+}
