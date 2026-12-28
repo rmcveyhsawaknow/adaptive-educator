@@ -408,7 +408,7 @@ export function build(tier: Tier): StudySource {
   tickWheel(rod(0.0045, -0.0026, 0.0005), 'brass', COLORS.brass)
   plate(rod(0.0017, -0.0352, 0.0052, ...TICK), 'machined', COLORS.steel)
   const arm = body('tick-arm')
-  const [px, py] = [RIM * sin(0.916), RIM * cos(0.916) - 0.034]
+  const [px, py] = [RIM * sin(0.916), RIM * cos(0.916) - 0.0333]
   const anchor = new Shape()
   anchor.moveTo(-0.0042, 0.0045)
   anchor.lineTo(0.0042, 0.0045)

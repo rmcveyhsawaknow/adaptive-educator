@@ -62,6 +62,7 @@ describe('the wind-up clock', () => {
       ['three', 180, 0, 3 / 12],
       ['half-past', 210, 6 / 12, 3.5 / 12],
       ['four', 240, 0, 4 / 12],
+      ['half-four', 270, 6 / 12, 4.5 / 12],
     ] as const) {
       expect(minutesAt(at(id))).toBeCloseTo(minutes, 2)
       expect(around(minuteAt(at(id)))).toBeCloseTo(long, 3)

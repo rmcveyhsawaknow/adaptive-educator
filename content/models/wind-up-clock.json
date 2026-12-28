@@ -8,7 +8,7 @@
     "axis": "z",
     "at": 0,
     "keeps": -1,
-    "removes": "the front of the case and the middle of the face"
+    "removes": "the front"
   },
   "groups": [
     {
@@ -102,14 +102,16 @@
       "name": "Helper wheel",
       "about": "It sits between the wheels of the two hands. It makes the hour hand slow.",
       "layer": "inside",
-      "group": "show"
+      "group": "show",
+      "sources": ["horopedia-motion"]
     },
     {
       "id": "hour-wheel",
       "name": "Hour wheel",
       "about": "It turns the hour hand. It is big, so it turns slowly.",
       "layer": "inside",
-      "group": "show"
+      "group": "show",
+      "sources": ["horopedia-motion"]
     },
     {
       "id": "tick-wheel",
@@ -131,14 +133,14 @@
       "id": "pendulum",
       "name": "Pendulum",
       "about": "A rod with a weight at the end. It swings from side to side.",
-      "layer": "inside",
+      "layer": "outside",
       "group": "beat",
       "sources": ["ahs-basics"]
     },
     {
       "id": "plate",
       "name": "Plate and rods",
-      "about": "A sheet of metal. It holds the wheels in their places.",
+      "about": "A sheet of metal with thin rods. The wheels turn on the rods.",
       "layer": "inside",
       "group": "rest"
     }
@@ -155,7 +157,7 @@
     {
       "id": "tick",
       "name": "Tick, tock",
-      "body": "The pendulum swings. The arm rocks with it. With each swing, one tooth of the tick wheel goes by.",
+      "body": "The pendulum swings to one side and back. The arm rocks with it. Each time, one tooth of the tick wheel goes by.",
       "parts": ["pendulum", "tick-arm", "tick-wheel"],
       "at": 0.1302,
       "sources": ["ahs-basics"]
@@ -185,12 +187,20 @@
       "sources": ["im-half-past"]
     },
     {
+      "id": "half-four",
+      "name": "Half past four",
+      "body": "The long hand is half way around again. It points to 6. The short hand is in the middle, between 4 and 5.",
+      "parts": ["minute-hand", "hour-hand", "numbers"],
+      "at": 0.375,
+      "sources": ["im-half-past"]
+    },
+    {
       "id": "wheels",
       "name": "Fast and slow",
       "body": "The helper wheel and the hour wheel make the turn slower. So the short hand is slow.",
       "parts": ["middle-shaft", "between-wheel", "hour-wheel", "hour-hand"],
-      "at": 0.45,
-      "sources": ["ahs-basics"]
+      "at": 0.458333,
+      "sources": ["horopedia-motion"]
     }
   ],
   "speed": {
@@ -210,7 +220,9 @@
     "The wheels go smoothly here. In a real clock, they stop and go with each tick.",
     "The spring stays the same here. In a real clock, it slowly opens, and you have to wind it again.",
     "Real hands are often of one color. We made them red and blue, so that you can tell them apart.",
-    "A real clock has one more plate in front of the wheels. We left it out, so that you can see them."
+    "A real clock has one more plate in front of the wheels. We left it out, so that you can see them.",
+    "A real clock has glass in front of the hands. We left it out.",
+    "A real spring box has a lid. Here it is open, so that you can see the spring."
   ],
   "sources": [
     {
@@ -223,7 +235,7 @@
       "quotes": [
         "This energy is released into the timekeeper as the weight drops or the mainspring unwinds.",
         "An interconnected series of toothed wheels and pinions, known as a train, transmits the energy through the timekeeper.",
-        "The escapement allows one wheel tooth to pass through (or 'escape') at a time."
+        "allows one wheel tooth to pass through (or 'escape') at a time"
       ]
     },
     {
@@ -246,6 +258,15 @@
         "When the minute hand moves all the way around the circle, a whole hour has passed.",
         "When the minute hand moves halfway around the clock, the hour hand moves halfway from one hour to the next."
       ]
+    },
+    {
+      "id": "horopedia-motion",
+      "title": "Motion work",
+      "publisher": "Horopedia, Watchmaking Encyclopedia",
+      "url": "https://horopedia.org/motion-work-2/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["the hour wheel turns 12 times more slowly than the cannon pinion"]
     }
   ]
 }

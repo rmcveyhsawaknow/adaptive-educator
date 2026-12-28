@@ -119,10 +119,10 @@
       "type": "task",
       "skills": ["math.measurement.tell-time"],
       "prompt": "Now show it on the wind-up clock.",
-      "explanation": "At 3:30, it is half past three. The long hand went half way around. The minute hand goes around one time in each hour.",
+      "explanation": "At 4:30, it is half past four. The long hand went half way around. The minute hand goes around one time in each hour.",
       "difficulty": -2.1,
       "points": 2,
-      "goal": "Stop the clock at 3:30. Then look closely at the hand that goes all the way around in one hour.",
+      "goal": "Stop the clock at 4:30. Then look closely at the hand that goes all the way around in one hour.",
       "materials": [
         {
           "id": "test-clock",
@@ -139,15 +139,15 @@
           "steps": [
             {
               "id": "t-time",
-              "instruction": "Go through the steps. Stop the clock at 3:30.",
+              "instruction": "Go through the steps. Stop the clock at 4:30.",
               "action": "set",
               "target": "test-clock",
               "check": {
                 "type": "equals",
                 "property": "step",
-                "value": 4
+                "value": 6
               },
-              "feedback": "3:30 means 30 minutes after 3."
+              "feedback": "4:30 means 30 minutes after 4."
             },
             {
               "id": "t-hand",
@@ -157,7 +157,8 @@
               "check": {
                 "type": "done"
               },
-              "feedback": "That is not it. Look for the fast hand."
+              "feedback": "That is another part. Look for the fast hand.",
+              "find": true
             }
           ]
         }
@@ -234,7 +235,7 @@
       "id": "a-shop-back",
       "type": "choice",
       "skills": ["math.measurement.money"],
-      "prompt": "You have a twenty-dollar bill. You buy a cap for \\$9 and a pen for \\$2. How much money is left?",
+      "prompt": "You have a twenty-dollar bill. You buy a cap for \\$8 and a pen for \\$3. How much money is left?",
       "options": [
         {
           "id": "a",
@@ -258,7 +259,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "$9 + 2 = 11$. And 20 - $11 = 9$.",
+      "explanation": "$8 + 3 = 11$. And $20 - 11 = 9$.",
       "difficulty": -1.6
     },
     {
@@ -268,7 +269,7 @@
       "prompt": "The graph shows which juice children like best. How many children like apple best?",
       "image": {
         "src": "media/juice-bars.svg",
-        "alt": "A bar graph of juice. Mango 6, apple 3, grape 1."
+        "alt": "A bar graph of juice. Mango 6, apple 3, grapes 1."
       },
       "options": [
         {
@@ -279,7 +280,7 @@
         {
           "id": "b",
           "text": "1",
-          "feedback": "That is the bar for grape."
+          "feedback": "That is the bar for grapes."
         },
         {
           "id": "c",
@@ -300,25 +301,25 @@
       "id": "a-books-more",
       "type": "choice",
       "skills": ["math.data.picture-bar-graphs"],
-      "prompt": "The graph shows how many books a class read on three days. How many more did they read on Tuesday than on Wednesday?",
+      "prompt": "The graph shows how many books a class read on three days. How many more did they read on day 2 than on day 3?",
       "image": {
         "src": "media/books-bars.svg",
-        "alt": "A bar graph of books. Monday 5, Tuesday 8, Wednesday 4."
+        "alt": "A bar graph of books. Day 1: 6. Day 2: 8. Day 3: 3."
       },
       "options": [
         {
           "id": "a",
-          "text": "12",
+          "text": "11",
           "feedback": "You added. How many more means: take away."
         },
         {
           "id": "b",
-          "text": "4"
+          "text": "5"
         },
         {
           "id": "c",
           "text": "8",
-          "feedback": "That is all the books on Tuesday."
+          "feedback": "That is all the books on day 2."
         }
       ],
       "answer": "b",
@@ -328,7 +329,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "8 books on Tuesday and 4 on Wednesday. 8 - $4 = 4$.",
+      "explanation": "8 books on day 2 and 3 on day 3. $8 - 3 = 5$.",
       "difficulty": -2.1
     },
     {
@@ -338,16 +339,16 @@
       "prompt": "Each hat in the graph stands for one hat in the shop. How many hats are there in all?",
       "image": {
         "src": "media/hats-pictures.svg",
-        "alt": "A picture graph. Red has 4 hats, blue has 2, and green has 5."
+        "alt": "A picture graph. Red has 3 hats, blue has 6, and green has 4."
       },
       "options": [
         {
           "id": "a",
-          "text": "11"
+          "text": "13"
         },
         {
           "id": "b",
-          "text": "5",
+          "text": "6",
           "feedback": "That is just the longest row."
         },
         {
@@ -363,7 +364,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "$4 + 2 + 5 = 11$.",
+      "explanation": "$3 + 6 + 4 = 13$.",
       "difficulty": -1.6
     }
   ]

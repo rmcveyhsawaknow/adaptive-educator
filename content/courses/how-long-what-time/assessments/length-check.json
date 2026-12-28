@@ -3,41 +3,45 @@
   "id": "length-check",
   "minutes": 8,
   "title": "Show how you measure",
-  "summary": "Nine questions. You can draw to help you.",
+  "summary": "Ten questions. You can draw to help you.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
   },
   "items": [
     {
-      "id": "a-line-up",
+      "id": "a-clips-over",
       "type": "choice",
       "skills": ["math.measurement.compare-lengths"],
-      "prompt": "Two sticks start at the same line. Stick A stops first. Which is longer?",
+      "prompt": "Sami counts 4 clips under the strip. Look at the picture. What went wrong?",
+      "image": {
+        "src": "media/clips-over.svg",
+        "alt": "A strip with 4 clips under it. Some clips lie on top of others."
+      },
       "options": [
         {
           "id": "a",
-          "text": "Stick A",
-          "feedback": "It stops first. So it is short."
+          "text": "The clips are all the same",
+          "feedback": "That is good. All clips must be the same."
         },
         {
           "id": "b",
-          "text": "Stick B"
+          "text": "Some clips lie on top of others"
         },
         {
           "id": "c",
-          "text": "They are the same",
-          "feedback": "One stops first. Can they be the same?"
+          "text": "The clips start with the strip",
+          "feedback": "That is good. Both must start at the same line."
         }
       ],
       "answer": "b",
       "hints": [
         {
-          "text": "Draw two lines from the same start.",
+          "text": "Look at where one clip stops and the next one starts.",
           "cost": 0.25
         }
       ],
-      "explanation": "Stick B goes on after stick A stops. So it is longer.",
+      "explanation": "The clips must touch, and none may lie on top of the next. Then it is 3 clips.",
       "difficulty": -3.6
     },
     {
@@ -179,7 +183,7 @@
         },
         {
           "id": "c",
-          "text": "About 2 meters"
+          "text": "2 meters"
         }
       ],
       "answer": "c",
@@ -259,6 +263,37 @@
       "difficulty": -2.1
     },
     {
+      "id": "a-how-much-longer",
+      "type": "choice",
+      "skills": ["math.measurement.use-ruler"],
+      "prompt": "A blue ribbon is 12 inches long. A red ribbon is 8 inches long. How much longer is the blue one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "20 inches",
+          "feedback": "You added. How much longer means: take away."
+        },
+        {
+          "id": "b",
+          "text": "4 inches"
+        },
+        {
+          "id": "c",
+          "text": "8 inches",
+          "feedback": "That is how long the red one is."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Count on from 8 to 12.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$12 - 8 = 4$.",
+      "difficulty": -2.1
+    },
+    {
       "id": "a-ruler-from-one",
       "type": "choice",
       "skills": ["math.measurement.use-ruler"],
@@ -276,7 +311,7 @@
         {
           "id": "b",
           "text": "7 inches",
-          "feedback": "Count the jumps from the start to the end."
+          "feedback": "You added 1 and 6. Count the jumps from 1 to 6."
         },
         {
           "id": "c",
