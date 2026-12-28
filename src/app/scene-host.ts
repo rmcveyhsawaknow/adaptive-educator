@@ -5,9 +5,11 @@ import type { QuestionCard } from '../env/question-card.ts'
 import type { EnvironmentGuide, GuidePreference, RoomChoices } from '../env/registry.ts'
 import { button, el, sceneLayout } from '../ui'
 import { captions } from './captions.ts'
+import type { EventPlace, Exploration } from '../engine/events.ts'
 import type { Cue } from './lesson/cues.ts'
 import { Narrator } from './narrator.ts'
 import type { Screen } from './screen.ts'
+import type { StudyPanel } from './study/panel.ts'
 import { findSpeaker } from './speech.ts'
 import type { Preferences } from './storage/schema.ts'
 
@@ -28,6 +30,8 @@ export interface SceneHostOptions {
   onFlat: (flat: boolean) => void
   /** The learner turned the sound of the rooms on or off. */
   onSound: (sound: Preferences['sound']) => void
+  /** The learner looked at something on the study model of an activity. */
+  onExplore: (place: EventPlace, what: Exploration) => void
   /** A learner changed something in their own room, such as its colors. */
   onRoom: (change: RoomChoices, learner?: string) => void
 }
@@ -65,6 +69,8 @@ export class SceneHost {
   #cues: readonly Cue[] = []
   /** Reads the labels of exhibits and places. Only there when the device has a voice. */
   #narrator: Narrator | undefined
+  /** The words about the study model that stands here. */
+  #study: StudyPanel | undefined
   /** What a lesson has hidden in the room. */
   readonly #hidden = new Set<string>()
 
@@ -91,8 +97,8 @@ export class SceneHost {
   }
 
   /** Takes the learner to a place, or puts the scene away. Never throws: the text works without it. */
-  show(setting: Screen['scene'], decoration = false): Promise<void> {
-    return (this.#arrival = this.#show(setting, decoration))
+  show(setting: Screen['scene'], decoration = false, studies?: EventPlace): Promise<void> {
+    return (this.#arrival = this.#show(setting, decoration, studies))
   }
 
   /** Does what a step of the lesson asks for, once the learner is there. The words work without it. */
@@ -110,10 +116,13 @@ export class SceneHost {
       if (cue === 'hide') this.#hidden.add(target)
       if (cue === 'show') this.#hidden.delete(target)
     }
+    this.#study?.update()
   }
 
-  async #show(setting: Screen['scene'], decoration: boolean): Promise<void> {
+  async #show(setting: Screen['scene'], decoration: boolean, studies?: EventPlace): Promise<void> {
     const turn = ++this.#turn
+    this.#study?.destroy()
+    this.#study = undefined
     Promise.resolve(setting).catch(() => {}) // it is looked at below, after the code has loaded
     if (this.#narrator?.playing) this.#narrator.stop()
     if (!setting) return this.#hide()
@@ -149,6 +158,8 @@ export class SceneHost {
       await guide.enter(place)
       if (turn !== this.#turn) return
       if (decoration && view.state.flat) return this.#hide()
+      if (studies) await this.#explain(view, studies, turn)
+      if (turn !== this.#turn) return
       this.element.dataset.scene = view.state.flat ? 'flat' : 'ready'
     } catch (error) {
       console.error('The room could not be shown.', error)
@@ -160,6 +171,24 @@ export class SceneHost {
     } finally {
       clearTimeout(loading)
       if (turn === this.#turn) this.#status.textContent = ''
+    }
+  }
+
+  /** Puts the words about the study model above the list of actions. The room works without them. */
+  async #explain({ shown }: PlaceView, studies: EventPlace, turn: number): Promise<void> {
+    if (!shown?.study) return
+    try {
+      const { createStudyPanel } = await import('./study/panel.ts')
+      if (turn !== this.#turn) return
+      this.#study = createStudyPanel({
+        study: shown.study,
+        world: shown.world,
+        onExplore: (what) => this.#options.onExplore(studies, what),
+        listen: (words) => this.#voice(words, 'Read about this aloud'),
+      })
+      this.#aside.prepend(this.#study.element)
+    } catch (error) {
+      console.warn('The words about the study model did not load.', error)
     }
   }
 
@@ -209,10 +238,11 @@ export class SceneHost {
     if (speaker) this.#narrator ??= new Narrator(speaker)
   }
 
-  readonly #listen = async (words: () => string) => {
+  async #voice(words: () => string, name: string) {
     await this.#findVoice()
-    return this.#narrator?.button(() => ({ words: words() }), undefined, 'Read this label aloud')
+    return this.#narrator?.button(() => ({ words: words() }), undefined, name)
   }
+  readonly #listen = (words: () => string) => this.#voice(words, 'Read this label aloud')
 
   async #start() {
     try {

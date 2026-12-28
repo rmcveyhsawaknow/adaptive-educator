@@ -89,6 +89,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
       })
   }
   const scene = new SceneHost({
+    onExplore: (place, what) => context.record({ verb: 'explored', ...place, ...what }),
     choice: () => ({
       space: context.learner?.preferences.space ?? 'private',
       flatView: context.learner?.preferences.flatView ?? guestFlatView,
@@ -169,7 +170,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
     back.onclick = () => screen.back && context.go(screen.back)
     const tabs = tabsFor(context.learner?.preferences.look ?? context.learner?.profile.ageBand ?? null)
     nav.replaceChildren(...(screen.tab ? [mainNav(Object.values(tabs), tabs[screen.tab]?.href ?? '')] : []))
-    void scene.show(screen.scene, screen.sceneIsDecoration)
+    void scene.show(screen.scene, screen.sceneIsDecoration, screen.studies)
     // After a change of screen, a screen reader starts at the new heading. On the first one the browser does.
     if (drawn) {
       if (screen.focus) screen.focus()
