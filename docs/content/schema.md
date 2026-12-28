@@ -48,7 +48,7 @@ A subject has an `id`, `title`, `summary` and `interests`, which says what kind 
 | --- | --- |
 | `id`, `subject`, `title`, `summary` | `subject` is the id of a file in `subjects/` |
 | `status` | `draft` or `published`. Learners only see published courses. Drafts are checked just as strictly |
-| `gradeBand` | `k-2`, `3-5`, `6-8`, `9-12` or `adult` |
+| `gradeBand` | `k-2`, `3-5`, `6-8`, `9-12`, `college-career` (work after grade 12) or `adult` (earlier work, for adults) |
 | `environment` | `kind` is `book`, `trade`, `science`, `history` or `geography`, and picks the environment. Optional `variant` (a theme), `bay` (a station, such as a welding booth) and `journey` (see [Journey](#journey)). A `history` course must name its museum wing as `variant`, and a `bay` there is a room of the wing |
 | `interests` | Optional. Only when the course appeals to other interests than its subject. See [Interests](../adaptive/interests.md#interest-profiles) |
 | `skills` | Skill ids the course teaches, such as `math.fractions.unit-fractions` |

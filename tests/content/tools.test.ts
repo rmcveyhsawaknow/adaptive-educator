@@ -43,6 +43,7 @@ describe('a new course', () => {
     ['for K-2', { skills: ['math.counting.count-objects'] }],
     ['for a trade', { skills: ['practical.safety.protective-gear'] }],
     ['for adults', { gradeBand: 'adult' }],
+    ['for college and career', { gradeBand: 'college-career' }],
     ['with a study model', { model: 'human-heart' }],
     ['in science', { skills: [library.skills.get('science')!.skills[0]!.id] }],
   ])('%s is valid', (_, options) => {

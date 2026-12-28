@@ -18,6 +18,7 @@ const BANDS: Record<GradeBand, { grade: number; sentence: number; newWords: numb
   '6-8': { grade: 6, sentence: 16, newWords: 6, minutes: 15 },
   '9-12': { grade: 8, sentence: 20, newWords: 8, minutes: 20 },
   adult: { grade: 8, sentence: 20, newWords: 8, minutes: 20 },
+  'college-career': { grade: 10, sentence: 20, newWords: 10, minutes: 25 },
 }
 /** Bold is for new words, and for a "not" that must be seen. */
 const STRESSED = new Set(['not', 'no', 'never', 'only'])
@@ -215,7 +216,7 @@ export function adviseOn(id: string, content: CourseContent, library: ContentLib
     const items = [...assessments.values()].flatMap(({ items }) => items)
     if (
       isTrade &&
-      ['9-12', 'adult'].includes(course.gradeBand) &&
+      ['9-12', 'adult', 'college-career'].includes(course.gradeBand) &&
       !items.some(({ type }) => type === 'task')
     )
       suggest(file, 'A trade course for grade 9 and up assesses at least one practical task')
