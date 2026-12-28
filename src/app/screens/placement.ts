@@ -58,18 +58,16 @@ const toPlan = async ({ go }: AppContext, { planner, state, save }: Dashboard) =
 
 async function subjectList(context: AppContext, learner: Learner, data: Dashboard): Promise<Screen> {
   const { store } = context
-  const { state, catalog, subjects } = data
+  const { state, catalog, subjects, planner } = data
   const { placement, plan, start } = state.records
   const bookmarks = await store.bookmarks(learner.profile.id)
   const results = placement?.results ?? {}
   const checks = catalog.subjects.flatMap(({ id, placement: check }) => {
     if (!check) return []
-    return {
-      id,
-      title: subjects.get(id) ?? id,
-      done: !!results[id],
-      begun: bookmarks.some(({ type, activity }) => type === 'placement' && activity === check.id),
-    }
+    const done = !!results[id]
+    const begun = bookmarks.some(({ type, activity }) => type === 'placement' && activity === check.id)
+    if (!done && !begun && !planner.offersCheck(state, id, Date.now())) return []
+    return { id, title: subjects.get(id) ?? id, done, begun }
   })
   // One that was begun comes before one that was not, and the rest keep their order: reading first.
   const next = checks.find(({ begun }) => begun) ?? checks.find(({ done }) => !done)

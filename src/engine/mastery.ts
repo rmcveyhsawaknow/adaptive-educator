@@ -3,7 +3,7 @@ import { logistic, normalCdf, weigh } from './evidence.ts'
 import type { LearningEvent } from './events.ts'
 import type { EngineState, MasteryRecord } from './records.ts'
 import { GRADE_LEVEL } from './scale.ts'
-import type { SkillGraph, SkillNode } from './skill-graph.ts'
+import { isAfterSchool, type SkillGraph, type SkillNode } from './skill-graph.ts'
 
 /** The numbers of the specification. Change docs/adaptive/model.md first. */
 export const MASTERY = {
@@ -33,6 +33,8 @@ export const MASTERY = {
   readingProtected: 0.3,
   /** A reader this far below the grade of a skill can read its text half the time. */
   readingReach: 1,
+  /** Text never asks for a higher reading grade than this, however hard the skill is. */
+  readingGrade: 10,
   /** Below this chance of reading the text, an answer is not evidence. */
   readingLikely: 0.5,
 } as const
@@ -115,6 +117,8 @@ export class Mastery {
   readonly #records: Map<string, MasteryRecord>
   /** Starting estimates of skills with no record, made once. */
   readonly #untouched = new Map<string, MasteryRecord>()
+  /** The same for skills after grade 12, which start from what they build on. Emptied when any record changes. */
+  readonly #later = new Map<string, MasteryRecord>()
   readonly #changed = new Set<string>()
 
   constructor(graph: SkillGraph, state: EngineState) {
@@ -124,15 +128,23 @@ export class Mastery {
   }
 
   get(skill: string): Readonly<MasteryRecord> {
-    let record = this.#records.get(skill) ?? this.#untouched.get(skill)
-    if (!record) this.#untouched.set(skill, (record = this.#fresh(this.#graph.get(skill))))
+    const saved = this.#records.get(skill)
+    if (saved) return saved
+    const node = this.#graph.get(skill)
+    const starts = isAfterSchool(node) ? this.#later : this.#untouched
+    let record = starts.get(skill)
+    if (!record) starts.set(skill, (record = this.#fresh(node)))
     return record
   }
 
   #fresh(skill: SkillNode): MasteryRecord {
     const { startUncertainty, skillSpread } = MASTERY
     // Without a grade, assume work at the skill's own level. The uncertainty is wide either way.
-    const ability = GRADE_LEVEL[this.#startGrade ?? skill.grade]!
+    const { prerequisites, grade } = skill
+    const ability =
+      isAfterSchool(skill) && prerequisites.length
+        ? prerequisites.reduce((sum, id) => sum + this.get(id).ability, 0) / prerequisites.length
+        : GRADE_LEVEL[this.#startGrade ?? grade]!
     return freshRecord(skill.id, ability, Math.hypot(startUncertainty, skillSpread))
   }
 
@@ -140,6 +152,7 @@ export class Mastery {
     let record = this.#records.get(skill)
     if (!record) this.#records.set(skill, (record = this.#fresh(this.#graph.get(skill))))
     this.#changed.add(skill)
+    this.#later.clear()
     return record
   }
 
@@ -197,6 +210,8 @@ export class Mastery {
     const counted = this.#count(event)
     if (!counted) return
     const { skills, score, guess } = counted
+    // Records first, because some start from others in the same answer.
+    for (const { id } of skills) this.#edit(id)
     const gains = skills.map(({ id, share }) => this.#practice(id, event, score, guess, share))
     // After all of them, so a skill with evidence from this answer is not moved a second time.
     skills.forEach(({ id }, i) => this.#spread(id, gains[i]!))
@@ -254,8 +269,23 @@ export class Mastery {
   /** Success hints at the prerequisites, failure at what builds on the skill. One step, and faintly. */
   #spread(id: string, change: number): void {
     const related = change > 0 ? this.#graph.prerequisites(id) : this.#graph.unlocks(id)
-    for (const { id: other } of related)
+    for (const { id: other } of related) {
+      // Skills after grade 12 follow what they build on, see below.
+      if (change < 0 && isAfterSchool(this.#graph.get(other))) continue
       if (this.get(other).attempts === 0) this.#edit(other).ability += MASTERY.spread * change
+    }
+    this.#follow(id, change)
+  }
+
+  /** Skills after grade 12 without answers move with the average of what they build on, all the way up. */
+  #follow(id: string, change: number): void {
+    for (const next of this.#graph.unlocks(id)) {
+      if (!isAfterSchool(next) || this.get(next.id).attempts > 0) continue
+      const share = change / next.prerequisites.length
+      // Without a record it has moved already.
+      if (this.#records.has(next.id)) this.#edit(next.id).ability += share
+      this.#follow(next.id, share)
+    }
   }
 
   /**
@@ -265,7 +295,9 @@ export class Mastery {
   #readingChance(id: string, { readAloud }: ScoredTry, readingLevel: number): number {
     const { aptitudes, grade } = this.#graph.get(id)
     if (readAloud || (aptitudes.verbal ?? 0) >= MASTERY.readingProtected) return 1
-    return logistic(readingLevel - GRADE_LEVEL[grade]! + MASTERY.readingReach)
+    return logistic(
+      readingLevel - GRADE_LEVEL[Math.min(grade, MASTERY.readingGrade)]! + MASTERY.readingReach,
+    )
   }
 
   /** Today's estimate over the reading skills with answers. Unlimited until there are any. */

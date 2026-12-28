@@ -23,6 +23,7 @@ const AGES: Record<GradeBand, Age> = {
   '6-8': { height: 1.45, desk: 0.72, seat: 0.43, young: false },
   '9-12': { height: 1.62, desk: SIZE.deskHeight, seat: SIZE.seatHeight, young: false },
   adult: { height: SIZE.adult, desk: SIZE.deskHeight, seat: SIZE.seatHeight, young: false },
+  'college-career': { height: SIZE.adult, desk: SIZE.deskHeight, seat: SIZE.seatHeight, young: false },
 }
 
 /** Chair positions. The learner has the one at the back, so classmates are seen from behind. */

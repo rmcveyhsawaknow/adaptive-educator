@@ -65,7 +65,7 @@ export const skills = z.array(skillId).min(1).refine(uniqueValues, 'The same ski
 const minutes = z.number().int().min(1).max(240)
 const share = z.number().min(0).max(1)
 
-export const gradeBandSchema = z.enum(['k-2', '3-5', '6-8', '9-12', 'adult'])
+export const gradeBandSchema = z.enum(['k-2', '3-5', '6-8', '9-12', 'adult', 'college-career'])
 
 export const modalitySchema = z.enum(['read', 'watch', 'listen', 'interact', 'hands-on'])
 
@@ -1135,8 +1135,10 @@ const skillSchema = z.strictObject({
     .number()
     .int()
     .min(0)
-    .max(12)
-    .describe('The school year it is usually learned, from kindergarten (0) to 12'),
+    .max(16)
+    .describe(
+      'The school year it is usually learned, from kindergarten (0) to 12. 13 to 16 are the years after school, in college or in training for a career',
+    ),
   challenge: z
     .enum(['easier', 'on-grade', 'harder'])
     .optional()
@@ -1167,6 +1169,8 @@ export const fileSchemas = {
 }
 
 export type GradeBand = z.infer<typeof gradeBandSchema>
+/** The bands a learner can be in. Work after grade 12 is reached by what a learner can do, not by a setting. */
+export type LearnerBand = Exclude<GradeBand, 'college-career'>
 export type Modality = z.infer<typeof modalitySchema>
 export type Standard = z.infer<typeof standardSchema>
 export type Source = z.infer<typeof sourceSchema>
