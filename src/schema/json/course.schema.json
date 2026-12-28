@@ -12,15 +12,16 @@
     "gradeBand": { "$ref": "#/definitions/__schema6" },
     "environment": { "$ref": "#/definitions/__schema7" },
     "interests": { "$ref": "#/definitions/__schema8" },
-    "skills": { "$ref": "#/definitions/__schema17" },
-    "prerequisites": { "$ref": "#/definitions/__schema19" },
-    "standards": { "$ref": "#/definitions/__schema21" },
-    "modalities": { "$ref": "#/definitions/__schema23" },
-    "minutes": { "$ref": "#/definitions/__schema25" },
-    "sources": { "$ref": "#/definitions/__schema26" },
-    "units": { "$ref": "#/definitions/__schema33" },
-    "model": { "$ref": "#/definitions/__schema36" },
-    "modelReason": { "$ref": "#/definitions/__schema37" }
+    "people": { "$ref": "#/definitions/__schema17" },
+    "skills": { "$ref": "#/definitions/__schema20" },
+    "prerequisites": { "$ref": "#/definitions/__schema22" },
+    "standards": { "$ref": "#/definitions/__schema24" },
+    "modalities": { "$ref": "#/definitions/__schema26" },
+    "minutes": { "$ref": "#/definitions/__schema28" },
+    "sources": { "$ref": "#/definitions/__schema29" },
+    "units": { "$ref": "#/definitions/__schema36" },
+    "model": { "$ref": "#/definitions/__schema39" },
+    "modelReason": { "$ref": "#/definitions/__schema40" }
   },
   "required": [
     "id",
@@ -102,23 +103,50 @@
     "__schema15": { "allOf": [{ "$ref": "#/definitions/__schema11" }] },
     "__schema16": { "allOf": [{ "$ref": "#/definitions/__schema11" }] },
     "__schema17": {
-      "minItems": 1,
-      "type": "array",
-      "items": { "$ref": "#/definitions/__schema18" },
-      "description": "Skills the course teaches"
+      "description": "People who use this at work, shown on the page of the course",
+      "allOf": [{ "$ref": "#/definitions/__schema18" }]
     },
     "__schema18": {
+      "minItems": 1,
+      "maxItems": 3,
+      "type": "array",
+      "items": { "$ref": "#/definitions/__schema19" }
+    },
+    "__schema19": {
+      "type": "object",
+      "properties": {
+        "industry": {
+          "description": "Id of a file in industries/",
+          "allOf": [{ "$ref": "#/definitions/__schema2" }]
+        },
+        "who": { "type": "string", "maxLength": 40, "description": "For example \"A baker\"" },
+        "does": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "One short sentence, for example \"Counts eggs in tens to fill the boxes.\""
+        }
+      },
+      "required": ["industry", "who", "does"],
+      "additionalProperties": false
+    },
+    "__schema20": {
+      "minItems": 1,
+      "type": "array",
+      "items": { "$ref": "#/definitions/__schema21" },
+      "description": "Skills the course teaches"
+    },
+    "__schema21": {
       "type": "string",
       "maxLength": 120,
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$"
     },
-    "__schema19": {
-      "description": "Skills the learner should already have",
-      "allOf": [{ "$ref": "#/definitions/__schema20" }]
-    },
-    "__schema20": { "type": "array", "items": { "$ref": "#/definitions/__schema18" } },
-    "__schema21": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema22" } },
     "__schema22": {
+      "description": "Skills the learner should already have",
+      "allOf": [{ "$ref": "#/definitions/__schema23" }]
+    },
+    "__schema23": { "type": "array", "items": { "$ref": "#/definitions/__schema21" } },
+    "__schema24": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema25" } },
+    "__schema25": {
       "type": "object",
       "properties": {
         "framework": {
@@ -138,47 +166,47 @@
       "required": ["framework", "code"],
       "additionalProperties": false
     },
-    "__schema23": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema24" } },
-    "__schema24": { "type": "string", "enum": ["read", "watch", "listen", "interact", "hands-on"] },
-    "__schema25": {
+    "__schema26": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema27" } },
+    "__schema27": { "type": "string", "enum": ["read", "watch", "listen", "interact", "hands-on"] },
+    "__schema28": {
       "type": "integer",
       "minimum": 1,
       "maximum": 9007199254740991,
       "description": "Total of all lessons, labs and assessments"
     },
-    "__schema26": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema27" } },
-    "__schema27": {
+    "__schema29": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema30" } },
+    "__schema30": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema2" },
         "title": { "$ref": "#/definitions/__schema4" },
         "publisher": { "$ref": "#/definitions/__schema4" },
-        "url": { "$ref": "#/definitions/__schema28" },
-        "accessed": { "$ref": "#/definitions/__schema29" },
-        "use": { "$ref": "#/definitions/__schema30" },
-        "license": { "$ref": "#/definitions/__schema31" }
+        "url": { "$ref": "#/definitions/__schema31" },
+        "accessed": { "$ref": "#/definitions/__schema32" },
+        "use": { "$ref": "#/definitions/__schema33" },
+        "license": { "$ref": "#/definitions/__schema34" }
       },
       "required": ["id", "title", "publisher", "url", "accessed", "use"],
       "additionalProperties": false
     },
-    "__schema28": { "type": "string", "format": "uri" },
-    "__schema29": {
+    "__schema31": { "type": "string", "format": "uri" },
+    "__schema32": {
       "type": "string",
       "format": "date",
       "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
     },
-    "__schema30": {
+    "__schema33": {
       "type": "string",
       "enum": ["reference", "adapted"],
       "description": "\"reference\" for facts checked against it, \"adapted\" when its text or media is reused"
     },
-    "__schema31": {
-      "description": "Required when use is \"adapted\". Only these licenses are accepted",
-      "allOf": [{ "$ref": "#/definitions/__schema32" }]
-    },
-    "__schema32": { "type": "string", "enum": ["public-domain", "cc0", "cc-by"] },
-    "__schema33": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema34" } },
     "__schema34": {
+      "description": "Required when use is \"adapted\". Only these licenses are accepted",
+      "allOf": [{ "$ref": "#/definitions/__schema35" }]
+    },
+    "__schema35": { "type": "string", "enum": ["public-domain", "cc0", "cc-by"] },
+    "__schema36": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema37" } },
+    "__schema37": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema2" },
@@ -187,14 +215,14 @@
         "activities": {
           "minItems": 1,
           "type": "array",
-          "items": { "$ref": "#/definitions/__schema35" },
+          "items": { "$ref": "#/definitions/__schema38" },
           "description": "In the order the learner does them"
         }
       },
       "required": ["id", "title", "summary", "activities"],
       "additionalProperties": false
     },
-    "__schema35": {
+    "__schema38": {
       "type": "object",
       "properties": {
         "type": { "type": "string", "enum": ["lesson", "lab", "assessment"] },
@@ -203,11 +231,11 @@
       "required": ["type", "id"],
       "additionalProperties": false
     },
-    "__schema36": {
+    "__schema39": {
       "description": "The study model of the main subject, a file in models/. \"none\" when no model would help",
       "allOf": [{ "$ref": "#/definitions/__schema2" }]
     },
-    "__schema37": {
+    "__schema40": {
       "description": "Why the course has no study model. Only with \"none\"",
       "allOf": [{ "$ref": "#/definitions/__schema5" }]
     }

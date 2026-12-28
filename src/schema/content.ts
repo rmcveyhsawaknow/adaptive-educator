@@ -566,6 +566,13 @@ const courseKind = z.enum([
   'geography',
 ] as const satisfies readonly CourseKind[])
 
+/** Who uses what a course teaches. For learners who are too young for an industry example. */
+const personSchema = z.strictObject({
+  industry: id.describe('Id of a file in industries/'),
+  who: text(40).describe('For example "A baker"'),
+  does: text(140).describe('One short sentence, for example "Counts eggs in tens to fill the boxes."'),
+})
+
 export const courseSchema = z
   .strictObject({
     ...editorSchema,
@@ -579,6 +586,13 @@ export const courseSchema = z
       kind: courseKind.describe('Chooses the environment. Book work follows the learner preference'),
     }),
     interests: interestsSchema.optional().describe('Only when it differs from the subject'),
+    people: z
+      .array(personSchema)
+      .min(1)
+      .max(3)
+      .refine((people) => uniqueValues(people.map(({ who }) => who)), 'The same person is listed twice')
+      .optional()
+      .describe('People who use this at work, shown on the page of the course'),
     skills: skills.describe('Skills the course teaches'),
     prerequisites: z.array(skillId).optional().describe('Skills the learner should already have'),
     standards: standards.min(1),
