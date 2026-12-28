@@ -1,0 +1,199 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "gloved-hand",
+  "name": "Hand in a dirty glove",
+  "kind": "living",
+  "summary": "A hand in a thin glove, about life size, with germs that are drawn much too large. Watch how the glove comes off inside out, and where the germs go.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the half of the hand and the glove that is toward you"
+  },
+  "groups": [
+    {
+      "id": "body",
+      "name": "The hand"
+    },
+    {
+      "id": "glove",
+      "name": "The glove"
+    },
+    {
+      "id": "germs",
+      "name": "Germs"
+    },
+    {
+      "id": "clean",
+      "name": "What kills germs"
+    }
+  ],
+  "parts": [
+    {
+      "id": "skin",
+      "name": "Skin",
+      "about": "The outside of the hand. Whole skin keeps germs out. But germs can stay on it, and travel to whatever you touch.",
+      "layer": "shell",
+      "group": "body",
+      "sources": ["chain"]
+    },
+    {
+      "id": "bones",
+      "name": "Bones",
+      "about": "Pale. Three in each finger, two in the thumb, and more in the palm and the wrist.",
+      "layer": "inside",
+      "cut": true,
+      "group": "body"
+    },
+    {
+      "id": "nails",
+      "name": "Nails",
+      "about": "On the back of the fingertips. Dirt and germs can hide below them, so they have to be short.",
+      "layer": "outside",
+      "group": "body",
+      "sources": ["hands"]
+    },
+    {
+      "id": "glove-outside",
+      "name": "Outside of the glove",
+      "about": "Blue. This is the side that touches the patient and the work. After the work, it counts as dirty.",
+      "layer": "shell",
+      "group": "glove",
+      "sources": ["ppe"]
+    },
+    {
+      "id": "glove-inside",
+      "name": "Inside of the glove",
+      "about": "Nearly white. This is the side that touches your skin. When the glove is turned over, this side comes to the outside.",
+      "layer": "shell",
+      "group": "glove",
+      "sources": ["ppe"]
+    },
+    {
+      "id": "germs",
+      "name": "Germs on the glove",
+      "about": "Green balls with knobs. They sit on the outside of the glove.",
+      "layer": "inside",
+      "group": "germs"
+    },
+    {
+      "id": "skin-germs",
+      "name": "Germs on the skin",
+      "about": "The same green balls, but on the hand itself, although it wore a glove.",
+      "layer": "inside",
+      "group": "germs",
+      "sources": ["hands"]
+    },
+    {
+      "id": "hand-rub",
+      "name": "Hand rub",
+      "about": "A clear, shiny film on the skin. It is a gel or liquid with alcohol.",
+      "layer": "shell",
+      "group": "clean",
+      "sources": ["hands"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "dirty",
+      "name": "Germs on the outside",
+      "body": "You have worked with the glove. Now germs sit on the outside. The skin below is still clean. If you touch a door now, germs go to the door.",
+      "parts": ["germs", "glove-outside", "glove-inside", "skin", "bones"],
+      "at": 0.2,
+      "sources": ["ppe"]
+    },
+    {
+      "id": "turn",
+      "name": "The glove turns over",
+      "body": "Fingers of the other hand hold the glove and pull it off toward the fingertips. It turns inside out. The dirty side folds inward, and its germs go with it. The pale side comes to the outside.",
+      "parts": ["germs", "glove-outside", "glove-inside", "skin", "bones"],
+      "at": 0.4,
+      "sources": ["ppe", "remove"]
+    },
+    {
+      "id": "off",
+      "name": "The germs are shut in",
+      "body": "The glove is off. The clean side is now outside, and the dirty side is inside, like in a bag. But look at the skin: a few germs got there, too.",
+      "parts": ["germs", "glove-outside", "glove-inside", "skin-germs", "skin", "bones"],
+      "at": 0.585,
+      "sources": ["ppe", "hands"]
+    },
+    {
+      "id": "rub",
+      "name": "Hand rub on all of the skin",
+      "body": "A film of hand rub covers the whole hand, with the fingertips, the thumb and between the fingers. Rub until it is dry, for about 20 seconds.",
+      "parts": ["hand-rub", "skin-germs", "skin", "bones"],
+      "at": 0.742,
+      "sources": ["hands"]
+    },
+    {
+      "id": "clean",
+      "name": "A clean hand",
+      "body": "The hand is dry, and the germs are gone. Now you may touch the next thing, or put on a new glove.",
+      "parts": ["skin", "bones", "nails"],
+      "at": 0.848,
+      "sources": ["hands"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "facts": [
+    {
+      "text": "A glove does not take the place of cleaning your hands. Clean them before you put gloves on, and again right after you take them off.",
+      "sources": ["hands"]
+    },
+    {
+      "text": "Hand rub does not work against everything. Hands that look dirty need soap and water. So do hands after care for a person with C. diff, a germ that causes bad diarrhea.",
+      "sources": ["hands"]
+    }
+  ],
+  "simplifies": [
+    "Real germs are far too small to see. Drawn at this scale, they would be thousands of times smaller, and there would be many more of them.",
+    "The glove is drawn many times thicker than it is, and in two layers. A real one is a single thin sheet. The two colors only show which side is which. Where it is cut, the inner layer is red like the hand.",
+    "The other hand, which pulls the glove off, is not drawn. A real glove gets wrinkled and ends as a small ball.",
+    "Germs do not jump onto the skin. They get there through tiny holes in the glove, or when a finger touches the outside while pulling it off.",
+    "Hand rub kills most germs, but never every single one.",
+    "At the end, a new clean glove rolls onto the hand, so that the film can start again. Really, you pull a glove on over the fingers.",
+    "The joints, muscles, vessels and nerves of the hand are left out. The hand is stretched flat, and its bones have simple shapes."
+  ],
+  "sources": [
+    {
+      "id": "hands",
+      "title": "Clinical Safety: Hand Hygiene for Healthcare Workers",
+      "publisher": "US Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/clean-hands/hcp/clinical-safety/index.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Gloves are not a substitute for hand hygiene."]
+    },
+    {
+      "id": "ppe",
+      "title": "Sequence for Putting On and Removing Personal Protective Equipment",
+      "publisher": "US Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/healthcare-associated-infections/media/pdfs/ppe-sequence-p.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Outside of gloves are contaminated!"]
+    },
+    {
+      "id": "remove",
+      "title": "Glove Removal Job Aid",
+      "publisher": "US Centers for Disease Control and Prevention",
+      "url": "https://reach.cdc.gov/sites/default/files/job-aids-resources/Glove_removal_job_aid_508.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Push the glove inside out and down onto your fingers and over balled left glove."]
+    },
+    {
+      "id": "chain",
+      "title": "Nursing Assistant, 4.2 Chain of Infection",
+      "publisher": "WisTech Open (CC BY 4.0)",
+      "url": "https://wtcs.pressbooks.pub/nurseassist/chapter/4-2-chain-of-infection/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["The host in which infectious agents live, grow, and multiply"]
+    }
+  ]
+}
