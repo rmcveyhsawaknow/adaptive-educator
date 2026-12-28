@@ -708,6 +708,29 @@ describe('the lab of Write to tell and to explain', () => {
   })
 })
 
+describe('the lab of Weigh the claims', () => {
+  it('takes the evidence in any order, and the judgment only at the end', async () => {
+    const { session, act, attempt } = await startLab('weigh-the-claims', 'weigh-the-path')
+    for (const [chart, card] of [
+      ['chart-for', 'length'],
+      ['chart-for', 'post'],
+      ['chart-against', 'survey'],
+    ]) {
+      act(chart!, 'place', card)
+      expect(session.feedback?.kind, card).toBe('miss')
+    }
+    for (const id of ['put-post', 'put-closed', 'put-survey', 'put-length', 'put-bus', 'put-count']) {
+      expect(session.isDone('put-judgment')).toBe(false)
+      attempt(id)
+      expect(session.isDone(id), id).toBe(true)
+    }
+    act('chart-judge', 'place', 'too-much')
+    expect(session.feedback?.text).toMatch(/both sides/)
+    attempt('put-judgment')
+    expect(session.isDone('put-judgment')).toBe(true)
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',

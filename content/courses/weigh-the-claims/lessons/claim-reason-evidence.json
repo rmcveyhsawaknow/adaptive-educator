@@ -1,0 +1,177 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "claim-reason-evidence",
+  "title": "Claim, reason, evidence",
+  "summary": "Take an argument apart, and test what holds it up.",
+  "skills": ["ela.informational.evaluate-claims"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A bike path",
+      "body": "The town of Brookfield turned an old rail line into a bike path. A flyer says: “The path has made our town center livelier! Everyone can see it.” Would you believe that? What would you want to know? (The town and the numbers in this course are made up.)"
+    },
+    {
+      "id": "tower",
+      "type": "image",
+      "title": "What a claim stands on",
+      "image": {
+        "src": "media/claim-tower.svg",
+        "alt": "Three levels. On top, a claim: The path made the center livelier. Below, a reason: More people come. At the bottom, evidence: a count before, a count after."
+      },
+      "body": "A **claim** is what someone wants you to accept. A **reason** says why it should be true. **Evidence** is what you can check: numbers, records, observations. “Everyone can see it” is none of these."
+    },
+    {
+      "id": "questions",
+      "type": "image",
+      "title": "Four questions",
+      "image": {
+        "src": "media/four-questions.svg",
+        "alt": "Four questions for evidence. 1: Does it fit the claim? 2: Is it enough? 3: Is something left out? 4: Could it have another cause?"
+      },
+      "body": "Good evidence can still fail to support a claim. Ask these four questions each time."
+    },
+    {
+      "id": "tests",
+      "type": "text",
+      "title": "How evidence can fail",
+      "body": "Here is how evidence can fail:\n\n- *It does not fit.* “The path has 12 benches.” That is true, but it says nothing about the center.\n\n- *It is not enough.* “I met three new people there.” Three people are a small sample.\n\n- *Something is left out.* Was the count made on the day of a street fair?\n\n- *Another cause is possible.* A new movie theater opened in the same month."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The flyer adds: “In May, before the path, 400 people came to the center on a Saturday. A year later, it was 620.” How good is this evidence?",
+      "work": [
+        "Does it fit? Yes. It counts people in the center.",
+        "Is it enough? The flyer does not say how many Saturdays were counted. Several days would be better than one.",
+        "Is something left out? We do not know the weather, or if there was an event.",
+        "Another cause? The new movie theater may have brought some of them."
+      ],
+      "answer": "It gives the claim some support, but not enough to be sure."
+    },
+    {
+      "id": "try-fit",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "swim-lessons",
+        "type": "choice",
+        "skills": ["ela.informational.evaluate-claims"],
+        "prompt": "Claim: “Free swimming lessons have made our lake safer.” Which evidence supports it best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Last summer 240 children took the lessons, which is 90 more than in the year before that.",
+            "feedback": "People like the lessons. Does that show that the lake is safer?"
+          },
+          {
+            "id": "b",
+            "text": "The lake is 12 meters deep in the middle, and on most days the water is clear to the bottom.",
+            "feedback": "That is about the lake. Did the lessons change something?"
+          },
+          {
+            "id": "c",
+            "text": "Helpers pulled out 9 swimmers in the last 5 years, and 31 in the 5 years before."
+          },
+          {
+            "id": "d",
+            "text": "A swimmer says: “I feel much safer now.”",
+            "feedback": "That is one person’s feeling. What was counted?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one measures how safe the lake is?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It measures what the claim is about, over the same number of years before and after. You should still ask if just as many people swim there now.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "which-question",
+          "type": "choice",
+          "skills": ["ela.informational.evaluate-claims"],
+          "prompt": "“Our new sign works! Last week nobody parked on the sidewalk.” Later you learn that the street was closed that week. Which question had been missed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Could it have another cause?"
+            },
+            {
+              "id": "b",
+              "text": "Does it fit the claim?",
+              "feedback": "It is about parking, so it does fit. But why did nobody park there?"
+            },
+            {
+              "id": "c",
+              "text": "Who paid for the sign, and how much?",
+              "feedback": "That can matter. But why was the sidewalk free that week?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Why did nobody park there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Nobody parked there because the street was closed, not because of the sign.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "sample-bus",
+          "type": "choice",
+          "skills": ["ela.informational.evaluate-claims"],
+          "prompt": "A student asks 40 people at the bus station: “Do you like the bus?” 36 say yes. The student claims: “90% of the town likes the bus.” What is the **main** problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "40 people are always too few to learn anything about a whole town.",
+              "feedback": "40 people picked by chance would tell you a little. How were these picked?"
+            },
+            {
+              "id": "b",
+              "text": "36 out of 40 is not 90%.",
+              "feedback": "Work it out: 36 ÷ 40 = 0.9."
+            },
+            {
+              "id": "c",
+              "text": "People do not know what they like.",
+              "feedback": "You can ask about that. Whom did the student ask?"
+            },
+            {
+              "id": "d",
+              "text": "People at a bus station are not like the whole town."
+            }
+          ],
+          "answer": "d",
+          "hints": [
+            {
+              "text": "Who is hardly ever at a bus station?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "People who do not use the bus are hardly ever at the station. The sample leaves out a part of the town, so the number does not fit the claim.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Someone gives a bad reason for a claim. Does that show that the claim is false?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you read two texts about the same path. They do not agree."
+    }
+  ]
+}
