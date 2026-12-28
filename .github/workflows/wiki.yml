@@ -1,9 +1,14 @@
 name: Publish the wiki
 
-# Copies docs/wiki/ to the GitHub wiki after every merge, because the list of courses changes with content/.
+# Makes the wiki from docs/wiki/, content/, the reviews and the issues: after every merge into develop, and once a day
+# for what changes without a merge, such as labels and closed issues. GitHub starts scheduled and manual runs only
+# when this file is on the default branch, main, so those begin with the first release.
 on:
   push:
     branches: [develop]
+  schedule:
+    - cron: '17 10 * * *'
+  workflow_dispatch:
 
 concurrency:
   group: wiki
@@ -11,6 +16,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: read
 
 jobs:
   publish:
@@ -19,6 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # A scheduled run starts on main. The wiki describes develop.
+          ref: develop
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:

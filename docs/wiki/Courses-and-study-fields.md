@@ -8,10 +8,10 @@ These are the pathways the app can recommend.
 
 ## Courses written so far
 
-A draft is written but not yet released to learners. Each course needs an independent review before it is published, and trades courses also need the owner's safety sign-off.
+A draft is written but not yet released to learners. Each course needs an independent review before it is published, and trades courses also need the owner's safety sign-off. Lists were made on <!-- today --> (UTC).
 
 <!-- courses -->
 
-## Courses still planned
+## Planned, not written yet
 
-See the [open course issues](https://github.com/rmcveyhsawaknow/adaptive-educator/issues?q=is%3Aissue+is%3Aopen+%22Course%3A%22+in%3Atitle). An issue stays open until its course is published, so the list includes courses that are already in draft.
+<!-- planned -->
