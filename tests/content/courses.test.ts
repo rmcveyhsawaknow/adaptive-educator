@@ -481,6 +481,21 @@ describe('the labs of Time, mass and units', () => {
   })
 })
 
+describe('the ramp of Forces at work', () => {
+  it('does not take run 3 or the design with the weight off the cart', async () => {
+    const { session, upTo, attempt, act } = await startLab('forces-at-work', 'more-pull-more-mass')
+    upTo('time-loaded')
+    act('weight', 'pick-up')
+    act('ramp', 'measure', 'stopwatch')
+    expect(session.isDone('time-loaded')).toBe(false)
+    expect(session.feedback?.text).toMatch(/weight is not on the cart/)
+    act('weight', 'pick-up')
+    act('cart', 'place')
+    for (const id of ['time-loaded', 'slow-angle', 'time-slow']) attempt(id)
+    expect(session.isDone('time-slow')).toBe(true)
+  })
+})
+
 describe('the hand bath of Energy moves', () => {
   it('lets the learner empty the beaker and start again after too much water in try 1', async () => {
     const { session, upTo, attempt, act } = await startLab('energy-moves', 'hand-bath')

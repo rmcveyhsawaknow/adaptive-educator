@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.forces.force-mass-motion"],
   "difficulty": 1,
-  "goal": "Time the cart on the ramp in three runs, so that you can compare them fairly. Run 1: empty cart, 15 degrees. The pull along the ramp is 1.3 N. Run 2: empty cart, 30 degrees. The pull is 2.5 N, and the mass is the same. Run 3: put the weight on the cart. That doubles the mass, and also the pull at each angle. Set the ramp so that the pull is 2.5 N again, and time it. At the end, find an angle at which the loaded cart takes between 1.0 and 1.2 seconds.",
+  "goal": "Time the cart on the ramp in three runs, so that you can compare them fairly. The cart has a mass of 0.5 kg, and so has the weight. Run 1: empty cart, 15 degrees. The pull along the ramp is 1.3 N. Run 2: empty cart, 30 degrees. The pull is 2.5 N, and the mass is the same. Run 3: put the weight on the cart. That doubles the mass, and also the pull at each angle. Set the ramp so that the pull is 2.5 N again, and time it. At the end, find an angle at which the loaded cart takes between 1.0 and 1.2 seconds.",
   "materials": [
     {
       "id": "ramp",
@@ -19,12 +19,12 @@
     },
     {
       "id": "cart",
-      "name": "Cart, 0.5 kg",
+      "name": "Cart",
       "equipment": "cart"
     },
     {
       "id": "weight",
-      "name": "Weight, 0.5 kg",
+      "name": "Weight",
       "equipment": "weight"
     },
     {
@@ -41,7 +41,7 @@
       "steps": [
         {
           "id": "cart-on",
-          "instruction": "Put the empty cart on the ramp.",
+          "instruction": "The cart has a mass of 0.5 kg. Put it on the ramp, without the weight.",
           "action": "place",
           "target": "cart",
           "to": "ramp",
@@ -132,7 +132,7 @@
       "steps": [
         {
           "id": "load",
-          "instruction": "Now double the mass. Put the weight on the cart.",
+          "instruction": "Now double the mass. The weight has 0.5 kg too. Put it on the cart, and the mass is 1 kg.",
           "action": "place",
           "target": "weight",
           "to": "cart",
@@ -174,7 +174,19 @@
             "unit": "s"
           },
           "hint": "Use the stopwatch on the ramp. Then compare with run 2.",
-          "feedback": "Leave the weight on the cart, set the ramp to 15 degrees, and time the run again."
+          "feedback": "Leave the weight on the cart, set the ramp to 15 degrees, and time the run again.",
+          "given": [
+            {
+              "target": "ramp",
+              "check": {
+                "type": "range",
+                "property": "load",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "The weight is not on the cart. From run 3 on, the cart needs it. Put it back on first."
+            }
+          ]
         }
       ]
     },
@@ -185,7 +197,7 @@
       "steps": [
         {
           "id": "slow-angle",
-          "instruction": "Compare runs 2 and 3: the same pull, twice the mass, more time. Run 3 took as long as run 1, because pull and mass both doubled. Now your design. The loaded cart should take between 1.0 and 1.2 seconds. Look at your runs, guess an angle, and time it. Change it until it fits.",
+          "instruction": "Now your design. The loaded cart should take between 1.0 and 1.2 seconds. Look at your runs, guess an angle, and time it. Change it until it fits.",
           "action": "set",
           "target": "ramp",
           "check": {
@@ -212,7 +224,19 @@
             "unit": "s"
           },
           "hint": "Use the stopwatch on the ramp.",
-          "feedback": "The time should be between 1.0 and 1.2 seconds. Change the angle and try again."
+          "feedback": "The time should be between 1.0 and 1.2 seconds. Change the angle and try again.",
+          "given": [
+            {
+              "target": "ramp",
+              "check": {
+                "type": "range",
+                "property": "load",
+                "min": 1,
+                "max": 1
+              },
+              "feedback": "The weight is not on the cart. From run 3 on, the cart needs it. Put it back on first."
+            }
+          ]
         }
       ]
     }
