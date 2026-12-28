@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "art-music-check",
-  "minutes": 20,
+  "minutes": 22,
   "title": "Show what you can do",
-  "summary": "Eighteen questions about drawing, pictures, rhythm and tunes.",
+  "summary": "Eighteen questions and a task about drawing, pictures, rhythm and tunes.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -380,6 +380,67 @@
       ],
       "explanation": "The steps are all alike. The claps have a pattern of long and short.",
       "difficulty": -2.6
+    },
+    {
+      "id": "check-metronome",
+      "type": "task",
+      "skills": ["arts.music.steady-beat"],
+      "prompt": "Show what you know about the beat and its tempo, with no hints.",
+      "explanation": "In a slow tempo, more time goes by from one click to the next. So the dots are farther apart. Both beats are steady, because in each row all the gaps are the same.",
+      "difficulty": -2.6,
+      "points": 3,
+      "sources": ["wiki-metronome"],
+      "goal": "The dots show the clicks of a metronome. A long gap between two dots means a long time. First, set the last step, so that both rows are full. Then look closely at the row with the slower tempo. Last, look closely at the part that you push up to make the beat slow.",
+      "materials": [
+        {
+          "id": "test-metronome",
+          "name": "Metronome",
+          "equipment": "study-model",
+          "model": "metronome"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-last",
+              "instruction": "Set the last step, so that both rows of dots are full.",
+              "action": "set",
+              "target": "test-metronome",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "Is there a dot in each place of both rows?"
+            },
+            {
+              "id": "t-row",
+              "instruction": "Look closely at the row of dots with the slower tempo.",
+              "action": "inspect",
+              "target": "test-metronome-slow-dots",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "In a slow tempo, does more time go by between two clicks, or less?"
+            },
+            {
+              "id": "t-weight",
+              "instruction": "Look closely at the part that you push up to make the beat slow.",
+              "action": "inspect",
+              "target": "test-metronome-weight",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That is another part. What can go up and down on the arm?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-read",

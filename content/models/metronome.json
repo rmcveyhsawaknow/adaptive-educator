@@ -1,0 +1,266 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "metronome",
+  "name": "Metronome",
+  "kind": "machine",
+  "summary": "A small model of a metronome, a machine that clicks a steady beat for musicians. Cut it open to see what keeps the arm going.",
+  "cut": {
+    "axis": "z",
+    "at": 0.0125,
+    "keeps": -1,
+    "removes": "the front of the lower part of the case"
+  },
+  "groups": [
+    {
+      "id": "beat",
+      "name": "What sets the beat"
+    },
+    {
+      "id": "inside",
+      "name": "What keeps it going"
+    },
+    {
+      "id": "clicks",
+      "name": "The clicks"
+    },
+    {
+      "id": "around",
+      "name": "Around it"
+    }
+  ],
+  "parts": [
+    {
+      "id": "arm",
+      "name": "Arm",
+      "about": "A thin metal rod. It swings from side to side.",
+      "layer": "outside",
+      "group": "beat",
+      "sources": ["wiki-metronome"]
+    },
+    {
+      "id": "weight",
+      "name": "Weight on the arm",
+      "about": "A red weight that you can push up or down. High up makes the beat slow. Low down makes it fast.",
+      "layer": "outside",
+      "group": "beat",
+      "sources": ["wiki-metronome"]
+    },
+    {
+      "id": "scale",
+      "name": "Plate with marks",
+      "about": "A pale plate behind the arm. On a real metronome, numbers there say how many clicks come in a minute.",
+      "layer": "outside",
+      "group": "beat",
+      "sources": ["wiki-metronome"]
+    },
+    {
+      "id": "low-weight",
+      "name": "Lower weight",
+      "about": "A round, gray weight at the lower end of the arm. It stays in its place.",
+      "layer": "inside",
+      "group": "beat",
+      "sources": ["wiki-metronome"]
+    },
+    {
+      "id": "stop",
+      "name": "Catch",
+      "about": "A blue piece with two arms. It swings with the arm. First one side stops the orange wheel, and then the other one.",
+      "layer": "inside",
+      "group": "inside",
+      "sources": ["wiki-metronome"]
+    },
+    {
+      "id": "escape-wheel",
+      "name": "Orange wheel",
+      "about": "A wheel with 14 teeth. It goes on by half a tooth with each click.",
+      "layer": "inside",
+      "group": "inside",
+      "sources": ["wiki-metronome"]
+    },
+    {
+      "id": "spring",
+      "name": "Spring",
+      "about": "A long steel band, wound up tight in a brass drum. It pushes the wheels, and the wheels keep the arm going.",
+      "layer": "inside",
+      "group": "inside",
+      "sources": ["wiki-metronome"]
+    },
+    {
+      "id": "key",
+      "name": "Key",
+      "about": "A metal key at the front. You turn it to wind up the spring.",
+      "layer": "outside",
+      "group": "inside"
+    },
+    {
+      "id": "case",
+      "name": "Case",
+      "about": "A tall box of dark wood that gets narrower toward the top.",
+      "layer": "shell",
+      "group": "around",
+      "sources": ["wiki-metronome"]
+    },
+    {
+      "id": "base",
+      "name": "Board",
+      "about": "A wooden board below. In front, it has places for the dots.",
+      "layer": "outside",
+      "group": "around"
+    },
+    {
+      "id": "slow-dots",
+      "name": "Dots of the slow beat",
+      "about": "The back row of dots. A blue dot comes with each slow click.",
+      "layer": "outside",
+      "group": "clicks"
+    },
+    {
+      "id": "fast-dots",
+      "name": "Dots of the fast beat",
+      "about": "The front row of dots. An orange dot comes with each fast click.",
+      "layer": "outside",
+      "group": "clicks"
+    }
+  ],
+  "steps": [
+    {
+      "id": "swing",
+      "name": "The arm swings",
+      "body": "The weight is high up on the arm. The arm goes from one side to the other, and that takes one second. Going back takes just as long.",
+      "parts": [
+        "arm",
+        "weight",
+        "scale",
+        "low-weight",
+        "stop",
+        "escape-wheel",
+        "spring",
+        "key",
+        "base",
+        "slow-dots",
+        "fast-dots"
+      ],
+      "at": 0.1,
+      "sources": ["wiki-metronome"]
+    },
+    {
+      "id": "click",
+      "name": "Click",
+      "body": "The blue catch lets go of a tooth, and the orange wheel turns a little. Then the catch stops the next tooth. You hear a click, and a new dot shows it.",
+      "parts": [
+        "arm",
+        "weight",
+        "scale",
+        "low-weight",
+        "stop",
+        "escape-wheel",
+        "spring",
+        "key",
+        "base",
+        "slow-dots",
+        "fast-dots"
+      ],
+      "at": 0.1625,
+      "sources": ["wiki-metronome"]
+    },
+    {
+      "id": "slow",
+      "name": "A slow beat",
+      "body": "Four seconds have gone by. Look at the back row. The dots are all the same distance apart, so the beat is steady.",
+      "parts": [
+        "arm",
+        "weight",
+        "scale",
+        "low-weight",
+        "stop",
+        "escape-wheel",
+        "spring",
+        "key",
+        "base",
+        "slow-dots",
+        "fast-dots"
+      ],
+      "at": 0.4,
+      "sources": ["wiki-metronome"]
+    },
+    {
+      "id": "push",
+      "name": "The weight moves",
+      "body": "Someone holds the arm and pushes the red weight down. What will that do to the beat?",
+      "parts": [
+        "arm",
+        "weight",
+        "scale",
+        "low-weight",
+        "stop",
+        "escape-wheel",
+        "spring",
+        "key",
+        "base",
+        "slow-dots",
+        "fast-dots"
+      ],
+      "at": 0.495,
+      "sources": ["wiki-metronome"]
+    },
+    {
+      "id": "fast",
+      "name": "A fast beat",
+      "body": "Four more seconds have gone by. Look at the front row. The dots are closer together now, and all the same distance apart. The beat is fast, and it is still steady.",
+      "parts": [
+        "arm",
+        "weight",
+        "scale",
+        "low-weight",
+        "stop",
+        "escape-wheel",
+        "spring",
+        "key",
+        "base",
+        "slow-dots",
+        "fast-dots"
+      ],
+      "at": 0.9,
+      "sources": ["wiki-metronome"]
+    }
+  ],
+  "speed": {
+    "from": 0.1,
+    "to": 0.1
+  },
+  "facts": [
+    {
+      "text": "Most metronomes with an arm can click between 40 and 208 times in a minute.",
+      "sources": ["wiki-metronome"]
+    },
+    {
+      "text": "A metronome with an arm needs no battery. It runs on a spring that you wind up.",
+      "sources": ["wiki-metronome"]
+    }
+  ],
+  "simplifies": [
+    "This is a small model with fewer and larger wheels than a real metronome has.",
+    "The dots are not part of a real metronome. They show the clicks, so that you can see the beat without hearing it. A longer way between two dots means more time.",
+    "A real metronome has numbers on the plate. Here there are only marks.",
+    "In many metronomes, the key is at the side. Here it is at the front, so that you can see it.",
+    "The front of the spring drum is open here, so that the steel band shows. In a real one, the band is thin and has more turns.",
+    "The spring gets a little looser with time. That is too slow to see here.",
+    "The weight is red, one wheel is orange and the catch is blue, so that you can find them. In a real metronome, they have the color of metal.",
+    "Where the case is cut, it is red here. A real case is wood inside, too."
+  ],
+  "sources": [
+    {
+      "id": "wiki-metronome",
+      "title": "Metronome",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Metronome",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Maelzel's mechanical metronome uses an adjustable weight on an inverted pendulum rod to control tempo.",
+        "a mechanism inside the metronome produces a clicking sound with each oscillation.",
+        "runs from a spring-wound clockwork escapement"
+      ]
+    }
+  ]
+}
