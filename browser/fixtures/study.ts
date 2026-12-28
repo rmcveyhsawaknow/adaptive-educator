@@ -1,4 +1,4 @@
-// Test page that puts a study model in any room, the way a lesson does. ?room= &model= &quality= &flat &calm
+// Test page that puts a study model in any room, the way a lesson does. ?room= &model= &quality= &flat
 import type { EnvironmentId } from '../../src/engine/environment'
 import type { QualityMode } from '../../src/env/core/quality'
 import { PlaceView } from '../../src/env/place-view'
@@ -34,7 +34,6 @@ const guide = new EnvironmentGuide(
 )
 await guide.enter({
   course: { environment: { kind: KIND[room] } },
-  calm: query.has('calm'),
   ...(room === 'museum' && { wing: WING, media }),
   ...(room === 'world-location' && { journey: JOURNEY }),
   study: { id: 'thing', model, media: (file) => `/content/models/media/${id}/${file}` },

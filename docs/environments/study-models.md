@@ -33,7 +33,7 @@ To open it, run `npm run dev` and go to `/docs/environments/reference/study-mode
 | `src/env/study/labels.ts`    | Where the labels go, so that they do not cover the model and their lines do not cross                |
 | `src/env/study/sight.ts`     | Finds a place on each part that the learner can see, for its label                                   |
 | `src/env/study/bars.ts`      | The buttons for turning, steps and views in the picture                                              |
-| `src/env/study/panel.ts`     | The explanations below the picture, for 3D and 2D                                                    |
+| `src/app/study/panel.ts`     | The explanations beside a lesson or lab, for 3D and 2D                                               |
 | `src/env/study/still.ts`     | The picture of the 2D mode                                                                           |
 | `art/study/solid.ts`         | Round shapes for living things: solids that melt together, are hollowed out and become triangles     |
 | `src/env/study/asset.ts`     | Loads and unpacks the shapes                                                                         |
@@ -87,7 +87,7 @@ The learner stays where they are and the model turns on its stand. A drag, the a
 
 ### The panel
 
-Below the picture are the text of the step with buttons for the step before and after, the picked part, the legend, the facts, `simplifies` as "How the model differs from the real thing", and the sources with their quotes. It reads its text aloud with the reader of the app. An assessment hides the panel, because it would give answers away.
+Beside a lesson or lab are the views, the text of the step, the picked part, the legend, the facts, `simplifies` as "How it differs from the real thing", and the sources with their quotes. It can read its text aloud. An assessment has no panel, because it would give answers away. See [the scene of a screen](../app-shell.md#the-scene).
 
 ### In 2D mode
 
@@ -131,8 +131,6 @@ The two models, against the [limits for a study model](../design/art-direction.m
 The faces of a cut add up to one draw call for each mesh of the shell.
 
 ## The words beside it
-
-Lessons and labs show a panel with the words of the file: views, steps, the picked part, facts, what the model simplifies and the sources with their quotes. See [the scene of a screen](../app-shell.md#the-scene).
 
 ## What is not shown yet
 

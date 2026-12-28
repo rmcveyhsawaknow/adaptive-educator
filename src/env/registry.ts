@@ -279,8 +279,7 @@ export class EnvironmentGuide {
       request.bay,
       preference.learner,
       setting.visit?.id,
-      // An assessment has no panel for the model, so there the room is another one.
-      request.study && [request.study.id, request.study.model.id, setting.calm],
+      request.study && [request.study.id, request.study.model.id],
       ...(room.follows ?? []).map((part) => request[part]),
     ])
     const here = this.#visits.find(({ place }) => place && place === this.#view.shown)
@@ -306,21 +305,6 @@ export class EnvironmentGuide {
     return (visit.entered = this.#go(visit, id, room, request, setting.visit))
   }
 
-  /** The words of the room, and of the study model in it. */
-  async #wordsFor(room: Room, request: RoomRequest, visit: Visit) {
-    const { study } = request
-    // Its facts would answer the questions of an assessment, which is where nothing moves by itself.
-    const [own, panel] = await Promise.all([
-      room.words?.(),
-      study && !visit.calm ? import('./study/panel') : undefined,
-    ])
-    const listen = this.#listen
-    return [
-      panel && ((root: HTMLElement, world: World) => panel.mountPanel(root, world, study!, listen)),
-      own && ((root: HTMLElement, world: World) => own.mountWords(root, world, { ...request, listen })),
-    ].filter((mount) => mount !== undefined)
-  }
-
   async #go(
     visit: Visit,
     environment: EnvironmentId,
@@ -329,10 +313,7 @@ export class EnvironmentGuide {
     plan?: VisitPlan,
   ): Promise<boolean> {
     try {
-      const [world, words] = await Promise.all([
-        openWorld(room, request),
-        this.#wordsFor(room, request, visit),
-      ])
+      const [world, words] = await Promise.all([openWorld(room, request), room.words?.()])
       if (this.#visits.at(-1) !== visit) return false
       this.#furnish(world, room)
       plan?.arrived(world)
@@ -340,10 +321,7 @@ export class EnvironmentGuide {
         environment,
         world,
         calm: visit.calm,
-        words: (root) => {
-          const removers = words.map((mount) => mount(root, world))
-          return () => removers.forEach((remove) => remove())
-        },
+        words: words && ((root) => words.mountWords(root, world, { ...request, listen: this.#listen })),
         study: request.study,
         // Downloaded before the old room makes way.
         load: () => loadScene(room, request, world),
