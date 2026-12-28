@@ -420,6 +420,29 @@ Rules the simulation does not cover, which unit tests must: the 10-minute stop, 
 
 Need never changes a plan by itself, and it is never a reason against a field.
 
+## 14. Fields and industries that fit (#573)
+
+| | |
+| --- | --- |
+| Inputs | Strengths, interests, the learner's own work, what fields and industries consist of, need, and what the learner decided about each |
+| Cold start | The same evidence as for pathways (section 9). Before that only the learner's own choices are named |
+| Update | After each session |
+| Outputs | For each field and industry: whether to mark it "Fits you", the reason in words, and progress in its skills |
+
+```
+match = pathway match (section 9) + 0.25 × own work
+own work = Σ trust × (estimate - own average) / (Σ trust + 1 / 0.8²), over the skills of the field, from -1 to 1
+```
+
+- **What matters in a field.** The average of its pathways' aptitudes and interests, because their authors chose those weights. A field without a pathway takes the average of what its courses teach and of whom they appeal to. An industry is made of the fields that lead to it.
+- **Own work.** How well the learner does in the field's own skills, against their own average and not against other learners. It counts little (*assumed*), because strengths already contain the same answers. Pace is inside the strength scores (section 5) and does not count again.
+- **Which ones fit.** A match of 0.2 or more (*assumed*) and at least one strength or interest to name. Three are named, and the best fit of each family (trade, technical, advanced) that is missing. A field gets its families from its pathways and trade courses, or else from the level of its jobs. A family without a good fit stays out, and every field stays on the page.
+- **Industries.** An industry fits when a field that leads to it does. Its match is the average of the best two that fit, and its reason names them.
+- **The learner's choice** comes first, whatever the match. A field that was turned down is not named, and an industry does not fit because of it.
+- **Need** decides only between fields that fit equally well: those within 0.05 (*assumed*) of the best one not yet placed. Those that grow faster than all jobs go first. Low need moves nothing, and neither does a missing figure. A field that moved up because of it says so in a sentence of its own, apart from the reason. Fit and need are never added up to one number.
+- **No bad news.** The match is never shown. There is no word for a poor fit, only a mark on good ones.
+- **Age.** Suggestions are for the learner from grade 6. Below that they belong on the page for grown-ups.
+
 ## Sources
 
 1. Scammacca, Fall and Roberts, 2015, [Benchmarks for Expected Annual Academic Growth](https://pmc.ncbi.nlm.nih.gov/articles/PMC4696502).
