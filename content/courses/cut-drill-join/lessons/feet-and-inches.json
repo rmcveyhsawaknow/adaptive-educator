@@ -1,0 +1,276 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "feet-and-inches",
+  "title": "Feet and inches",
+  "summary": "Change feet to inches and read long lengths on a tape.",
+  "skills": ["practical.measuring.long-lengths"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "real",
+      "type": "text",
+      "title": "Before you start",
+      "body": "This simulation teaches ideas, steps and safety. It does not replace hands-on training with a qualified teacher. Use real saws and drills only when a trained adult is with you."
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A number that is not on the tape",
+      "body": "The plan says: “Cut the board to 1 ft 8 in.” Kofi pulls out the tape. It shows 18, 19, 20, 21. Where is “1 ft 8 in” on it?"
+    },
+    {
+      "id": "body",
+      "type": "text",
+      "title": "Two units in one length",
+      "body": "US plans often give long lengths in **feet** and **inches**.\n\n- 1 foot is 12 inches. The short sign is *ft*, and inches are *in*.\n- 1 **yard** is 3 feet, or 36 inches.\n\nSo 1 ft 8 in is 12 + 8 = 20 inches. Kofi finds it at the 20.",
+      "sources": ["nist-units"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "From feet to inches",
+      "image": {
+        "src": "media/feet-table.svg",
+        "alt": "A table with two columns, feet and inches. 1 foot is 12 inches, 2 feet are 24, 3 feet are 36. For 4 feet, there is a question mark."
+      },
+      "body": "Each foot adds 12 inches. So multiply the feet by 12. Which number belongs in the last row? It is 4 × 12 = 48."
+    },
+    {
+      "id": "tape",
+      "type": "image",
+      "title": "Foot marks on the tape",
+      "image": {
+        "src": "media/tape-two.svg",
+        "alt": "A tape from 21 to 28 inches. At 24, there is a mark with the words 2 F."
+      },
+      "body": "Many tapes help you. They mark each full foot, here with *2 F* at 24 inches. From there, count on: 2 ft 3 in is at 24 + 3 = 27."
+    },
+    {
+      "id": "metric",
+      "type": "text",
+      "title": "The same board elsewhere",
+      "body": "Most of the world measures in meters and centimeters. There, 1 meter is 100 centimeters, and 1 kilometer is 1,000 meters. One foot is exactly 30.48 centimeters. A shop in Ghana or Brazil would write 51 cm for Kofi’s board.",
+      "sources": ["nist-units"]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Not only lengths",
+      "body": "It works the same way for weight, liquids and time.\n\n- 1 pound is 16 ounces. 1 kilogram is 1,000 grams.\n- 1 liter is 1,000 milliliters.\n- 1 hour is 60 minutes, and 1 minute is 60 seconds.\n\nTo go from a *large* unit to a *small* one, multiply. You need more of the small ones.",
+      "sources": ["nist-units"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A shelf is 3 ft 4 in long. Where is this on a tape that shows only inches?",
+      "work": ["Feet to inches: 3 × 12 = 36.", "Add the other inches: 36 + 4 = 40."],
+      "answer": "At 40 inches."
+    },
+    {
+      "id": "try-convert",
+      "type": "check",
+      "title": "From feet to inches",
+      "item": {
+        "id": "two-seven",
+        "type": "numeric",
+        "skills": ["practical.measuring.long-lengths"],
+        "prompt": "A plan says 2 ft 7 in. How many inches is that?",
+        "answer": 31,
+        "unit": "inches",
+        "hints": [
+          {
+            "text": "How many inches are in the 2 feet?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 × 12 = 24, and 24 + 7 = 31.",
+        "difficulty": -0.6,
+        "sources": ["nist-units"],
+        "mistakes": [
+          {
+            "answer": 27,
+            "feedback": "This is 20 + 7. One foot has 12 inches, not 10."
+          },
+          {
+            "answer": 9,
+            "feedback": "You added feet and inches. Change the feet to inches first."
+          },
+          {
+            "answer": 24,
+            "feedback": "This is only the 2 feet. Add the 7 inches."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "three-feet",
+          "type": "numeric",
+          "skills": ["practical.measuring.long-lengths"],
+          "prompt": "How many inches are in 3 feet?",
+          "answer": 36,
+          "unit": "inches",
+          "hints": [
+            {
+              "text": "How many inches are in one foot?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 × 12 = 36.",
+          "difficulty": -1.05,
+          "sources": ["nist-units"],
+          "mistakes": [
+            {
+              "answer": 30,
+              "feedback": "One foot has 12 inches, not 10."
+            },
+            {
+              "answer": 15,
+              "feedback": "Multiply by 12. Do not add it."
+            }
+          ]
+        },
+        {
+          "id": "left-over",
+          "type": "numeric",
+          "skills": ["practical.measuring.long-lengths"],
+          "prompt": "A board is 8 ft long. You cut off two pieces of 2 ft 9 in each. How many inches are left? Leave out the width of the cuts.",
+          "answer": 30,
+          "unit": "inches",
+          "hints": [
+            {
+              "text": "Change all lengths to inches first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8 ft are 96 inches. Each piece is 33 inches, so two are 66. And 96 − 66 = 30.",
+          "difficulty": -0.1,
+          "sources": ["nist-units"],
+          "mistakes": [
+            {
+              "answer": 63,
+              "feedback": "You took away only one piece."
+            },
+            {
+              "answer": 66,
+              "feedback": "This is how long both pieces are. What is left of the board?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-size",
+      "type": "check",
+      "title": "How long is that?",
+      "item": {
+        "id": "about-size",
+        "type": "match",
+        "skills": ["practical.measuring.long-lengths"],
+        "prompt": "Which length fits which thing?",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "the length of a small paper clip",
+            "right": "about 1 inch"
+          },
+          {
+            "id": "p2",
+            "left": "the long side of a sheet of paper",
+            "right": "about 1 foot"
+          },
+          {
+            "id": "p3",
+            "left": "the height of a kitchen counter",
+            "right": "about 1 yard"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Put them in order from short to long.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A quick look tells you if a number can be right.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "best-unit",
+          "type": "choice",
+          "skills": ["practical.measuring.long-lengths"],
+          "prompt": "You want to say how long a school bus is. Which unit fits best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "inches",
+              "feedback": "You would need hundreds of them."
+            },
+            {
+              "id": "b",
+              "text": "feet"
+            },
+            {
+              "id": "c",
+              "text": "miles",
+              "feedback": "A bus is much shorter than a mile."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which unit gives a number that is not too large and not too small?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A bus is some tens of feet long. That is easy to say and to picture.",
+          "difficulty": -1.05
+        },
+        {
+          "id": "longest-board",
+          "type": "choice",
+          "skills": ["practical.measuring.long-lengths"],
+          "prompt": "Which board is the longest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "40 inches",
+              "feedback": "This is 3 ft 4 in."
+            },
+            {
+              "id": "b",
+              "text": "3 feet",
+              "feedback": "This is 36 inches."
+            },
+            {
+              "id": "c",
+              "text": "1 yard 6 in"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Change all three to inches.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 yard 6 inches is 36 + 6 = 42 inches.",
+          "difficulty": -0.1,
+          "sources": ["nist-units"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Guess, then measure",
+      "body": "Guess how wide your bed is in feet and inches. Then measure it. How close were you?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “From plan to pieces”. You read a plan before you touch a tool."
+    }
+  ]
+}

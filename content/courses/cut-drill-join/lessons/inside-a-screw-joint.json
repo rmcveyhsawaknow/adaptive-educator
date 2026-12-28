@@ -1,0 +1,341 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "inside-a-screw-joint",
+  "title": "Inside a screw joint",
+  "summary": "See which holes a screw needs, and why it can pull two boards together.",
+  "skills": ["practical.tools.saw-drill"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-start",
+        "type": "choice",
+        "skills": ["practical.tools.saw-drill"],
+        "prompt": "You start a new cut. The first strokes are light and slow. Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The wood must get warm first, or it will crack.",
+            "feedback": "Wood does not have to be warm."
+          },
+          {
+            "id": "b",
+            "text": "They make a small slot that guides the saw."
+          },
+          {
+            "id": "c",
+            "text": "They make the blade sharp.",
+            "feedback": "Sawing makes a blade duller, not sharper."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What holds the blade in its place later?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Once the slot is there, the blade can’t jump to the side.",
+        "difficulty": 0.95,
+        "sources": ["disston"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The gap that will not close",
+      "body": "Ana screws one board onto another. A thin gap stays between them. She turns and turns, but the gap does not close. The screw is long enough. So what is wrong?"
+    },
+    {
+      "id": "pilot",
+      "type": "scene",
+      "title": "A narrow hole",
+      "cue": "show",
+      "target": "screw-joint",
+      "model": "screw-joint",
+      "view": "cutaway",
+      "step": "drill-pilot",
+      "body": "First comes the **pilot hole**. It is narrow, and it goes through the upper board into the lower one. It makes room for the core of the screw. Without it, the screw pushes the wood apart, and the board can split.",
+      "sources": ["fine"]
+    },
+    {
+      "id": "clearance",
+      "type": "scene",
+      "title": "A wide hole",
+      "cue": "show",
+      "target": "screw-joint",
+      "model": "screw-joint",
+      "view": "cutaway",
+      "step": "drill-clearance",
+      "body": "Next comes the **clearance hole**. It is slightly wider than the thread, but only in the *upper* board. The screw can slide through it without gripping. This is the hole that Ana forgot.",
+      "sources": ["fine"]
+    },
+    {
+      "id": "sink",
+      "type": "scene",
+      "title": "A seat for the head",
+      "cue": "show",
+      "target": "screw-joint",
+      "model": "screw-joint",
+      "view": "cutaway",
+      "step": "cut-countersink",
+      "body": "A third bit cuts the **countersink**. Now the flat head has a place, and nothing sticks out.",
+      "sources": ["fine"]
+    },
+    {
+      "id": "bite",
+      "type": "scene",
+      "title": "The thread bites",
+      "cue": "show",
+      "target": "screw-joint",
+      "model": "screw-joint",
+      "view": "transparent",
+      "step": "thread-bites",
+      "body": "Now the screw goes in. Its thread cuts into the *lower* board and pulls the screw down. In the upper board, it grips nothing.",
+      "sources": ["fine"]
+    },
+    {
+      "id": "tight",
+      "type": "scene",
+      "title": "Pulled together",
+      "cue": "show",
+      "target": "screw-joint",
+      "model": "screw-joint",
+      "view": "cutaway",
+      "step": "pull-tight",
+      "body": "The head pushes down on the upper board. The thread pulls the lower board up. So the gap closes. Now stop. If you go on turning, the thread tears the wood, and then it holds nothing.",
+      "sources": ["fine"]
+    },
+    {
+      "id": "size",
+      "type": "text",
+      "title": "How wide?",
+      "body": "How wide is the pilot hole? The **core** is the solid middle of the screw, without its thread. The Wood Handbook works with these sizes:\n\n- soft wood, such as pine: about 70 percent of the core\n- hard wood, such as oak: about 90 percent\n\nOther guides differ a little. So test your holes on scrap wood first.",
+      "sources": ["wood-handbook"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The core of a screw is 3 mm wide. Which bit fits for pine: 2 mm, 3 mm or 4 mm?",
+      "work": ["Pine is a soft wood, so take 70 percent.", "0.7 × 3 = 2.1 mm."],
+      "answer": "The 2 mm bit. With 3 mm, the thread has less wood to grip. With 4 mm, it hardly grips at all."
+    },
+    {
+      "id": "try-gap",
+      "type": "check",
+      "title": "Which hole is missing?",
+      "item": {
+        "id": "which-hole",
+        "type": "choice",
+        "skills": ["practical.tools.saw-drill"],
+        "prompt": "You drive a screw through a shelf side into a shelf. Both boards have only a narrow pilot hole. The gap does not close. Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The thread grips both boards, and keeps them apart."
+          },
+          {
+            "id": "b",
+            "text": "The pilot hole makes the screw too loose to pull at all.",
+            "feedback": "The screw grips well, but in too many places."
+          },
+          {
+            "id": "c",
+            "text": "The head is too small.",
+            "feedback": "The head would hold the upper board, if that board could move."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does the thread do in the upper board?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The upper board can’t slide along the screw. A clearance hole lets it move.",
+        "difficulty": 0.95,
+        "sources": ["fine"]
+      },
+      "others": [
+        {
+          "id": "why-pilot",
+          "type": "choice",
+          "skills": ["practical.tools.saw-drill"],
+          "prompt": "What does a pilot hole do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes the screw shorter.",
+              "feedback": "A hole does not change the screw."
+            },
+            {
+              "id": "b",
+              "text": "It makes room for the core, so the wood does not split."
+            },
+            {
+              "id": "c",
+              "text": "It hides the head of the screw, so nothing can catch on it.",
+              "feedback": "The countersink does that."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which part of the screw needs room in the narrow hole?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The thread still bites into the wall of the hole. But the core does not push the wood apart.",
+          "difficulty": 0.49,
+          "sources": ["fine"]
+        },
+        {
+          "id": "oak",
+          "type": "choice",
+          "skills": ["practical.tools.saw-drill"],
+          "prompt": "Your pilot hole for pine was right. Now you use the same screws in oak, a hard wood. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Take a narrower bit.",
+              "feedback": "Hard wood gives way less. It needs more room, not less."
+            },
+            {
+              "id": "b",
+              "text": "Take the same bit, because the screw is the same, too.",
+              "feedback": "In hard wood, the hole should be closer to the width of the core."
+            },
+            {
+              "id": "c",
+              "text": "Take a slightly wider bit, and test it on scrap oak."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which wood gives way more easily when a screw pushes in?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The Wood Handbook works with about 90 percent of the core in hard wood, not 70. A test shows if it fits.",
+          "difficulty": 1.4,
+          "sources": ["wood-handbook"]
+        }
+      ]
+    },
+    {
+      "id": "try-match",
+      "type": "check",
+      "title": "What is it for?",
+      "item": {
+        "id": "hole-jobs",
+        "type": "match",
+        "skills": ["practical.tools.saw-drill"],
+        "prompt": "Match each hole with its job.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "pilot hole",
+            "right": "makes room for the core"
+          },
+          {
+            "id": "p2",
+            "left": "clearance hole",
+            "right": "lets the upper board slide on the screw"
+          },
+          {
+            "id": "p3",
+            "left": "countersink",
+            "right": "makes a seat for the head"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which part of the screw sits in each hole at the end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Three holes, three jobs. Many bits can drill two of them at once.",
+        "difficulty": 0.95,
+        "sources": ["fine"]
+      },
+      "others": [
+        {
+          "id": "how-far",
+          "type": "choice",
+          "skills": ["practical.tools.saw-drill"],
+          "prompt": "How far down does the clearance hole go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "through both boards",
+              "feedback": "Then the thread has nothing to grip."
+            },
+            {
+              "id": "b",
+              "text": "only as deep as the head",
+              "feedback": "That is the countersink."
+            },
+            {
+              "id": "c",
+              "text": "through the upper board only"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "In which board must the thread *not* grip?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The thread must slide in the upper board and grip in the lower one.",
+          "difficulty": 0.49,
+          "sources": ["fine"]
+        },
+        {
+          "id": "oak-core",
+          "type": "numeric",
+          "skills": ["practical.tools.saw-drill"],
+          "prompt": "The core of a screw is 4 mm wide. The Wood Handbook works with a pilot hole of about 90 percent of that in hard wood. How wide is it, in mm?",
+          "answer": 3.6,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "What is 10 percent of 4? Take that away.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.9 × 4 = 3.6 mm.",
+          "difficulty": 1.4,
+          "sources": ["wood-handbook"],
+          "mistakes": [
+            {
+              "answer": 2.8,
+              "feedback": "This is 70 percent, for soft wood."
+            },
+            {
+              "answer": 4,
+              "feedback": "This is the whole core. Take 90 percent."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Find a screw",
+      "body": "Look for screws on a chair, a door or a toy. Do the heads sit flat? Which board does the thread grip?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Drill with care”. You learn to work safely with a drill."
+    }
+  ]
+}
