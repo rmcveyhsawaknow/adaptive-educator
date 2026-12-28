@@ -1,0 +1,383 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "three-paths",
+  "minutes": 26,
+  "title": "Compare three paths",
+  "summary": "Work with real job data, sort what each path asks for, and find a path for three people.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "health.careers.compare-training",
+    "health.careers.licenses",
+    "health.careers.shifts-and-self-care"
+  ],
+  "difficulty": 2.9,
+  "sources": ["ooh-aide", "ooh-lpn", "ooh-rn", "niosh-sleep", "niosh-driving"],
+  "goal": "The job data are real (United States, 2025). The three people and the costs in part 2 are made up. Do parts 1 to 5 in order.\n\n1. *Openings.* Care aides: 4,677,100 jobs, 760,500 openings a year. Practical nurses: 666,900 jobs, 51,800 openings. Registered nurses: 3,465,400 jobs, 180,800 openings. Set bars 1, 2 and 3 to the openings for each 100 jobs, rounded to whole numbers.\n2. *Pays off after.* A practical nurse (median pay \\$64,400) wants to become a registered nurse (\\$97,550). The program costs \\$30,000, and she earns \\$36,300 less in all while she studies. Set the line to the years until the training has paid for itself.\n3. *What each path asks for.* Put each card with a fact on the chart of its path.\n4. *Who fits where?* Put each person on the chart of the path that fits now.\n5. *After a night shift.* Put the two steps that protect you on the chart “After my night shift”.",
+  "materials": [
+    {
+      "id": "bars",
+      "name": "Openings for each 100 jobs",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 20,
+        "step": 1
+      }
+    },
+    {
+      "id": "years",
+      "name": "Line “Pays off after … years”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "p-aide",
+      "name": "Chart “Care aide”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p-lpn",
+      "name": "Chart “Practical nurse”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p-rn",
+      "name": "Chart “Registered nurse”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "after",
+      "name": "Chart “After my night shift”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "t-job",
+      "name": "Card “Often learned on the job”",
+      "equipment": "card"
+    },
+    {
+      "id": "t-year",
+      "name": "Card “Program of about 1 year, exam, license”",
+      "equipment": "card"
+    },
+    {
+      "id": "t-deg",
+      "name": "Card “Degree or diploma of 2 to 4 years, exam, license”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-home",
+      "name": "Card “Works mostly in people’s homes”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-under",
+      "name": "Card “Usually works under a registered nurse or doctor”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-hosp",
+      "name": "Card “Most work in hospitals”",
+      "equipment": "card"
+    },
+    {
+      "id": "x-ama",
+      "name": "Card “Amara: needs pay by summer, likes to visit people”",
+      "equipment": "card"
+    },
+    {
+      "id": "x-luis",
+      "name": "Card “Luis: can study for a year, then has to earn”",
+      "equipment": "card"
+    },
+    {
+      "id": "x-mei",
+      "name": "Card “Mei: has four years, wants to lead a ward”",
+      "equipment": "card"
+    },
+    {
+      "id": "n-ride",
+      "name": "Card “Get a ride home”",
+      "equipment": "card"
+    },
+    {
+      "id": "n-sleep",
+      "name": "Card “Sleep as soon as I am home”",
+      "equipment": "card"
+    },
+    {
+      "id": "n-window",
+      "name": "Card “Drive with the window open”",
+      "equipment": "card"
+    },
+    {
+      "id": "n-up",
+      "name": "Card “Stay up until the evening”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "demand",
+      "title": "Openings",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "bar-aide",
+          "instruction": "Set bar 1 to the openings for each 100 jobs of care aides.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 16
+          },
+          "hint": "Divide the openings by the jobs, and multiply by 100.",
+          "feedback": "760,500 ÷ 4,677,100 × 100. Round to a whole number."
+        },
+        {
+          "id": "bar-lpn",
+          "instruction": "Set bar 2 to the openings for each 100 jobs of practical nurses.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 8
+          },
+          "hint": "Divide the openings by the jobs, and multiply by 100.",
+          "feedback": "51,800 ÷ 666,900 × 100. Round to a whole number."
+        },
+        {
+          "id": "bar-rn",
+          "instruction": "Set bar 3 to the openings for each 100 jobs of registered nurses.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 5
+          },
+          "hint": "Divide the openings by the jobs, and multiply by 100.",
+          "feedback": "180,800 ÷ 3,465,400 × 100. Round to a whole number."
+        }
+      ]
+    },
+    {
+      "id": "payoff",
+      "title": "Pays off after",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-years",
+          "instruction": "Set the line to the years until the training has paid for itself.",
+          "action": "set",
+          "target": "years",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 2
+          },
+          "hint": "First add up the full cost. Then find the extra pay for each year.",
+          "feedback": "The full cost is \\$30,000 plus \\$36,300. The extra pay is \\$97,550 minus \\$64,400 a year."
+        }
+      ]
+    },
+    {
+      "id": "facts",
+      "title": "What each path asks for",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-t-job",
+          "instruction": "“Often learned on the job”: which path is this? Put the card on its chart.",
+          "action": "place",
+          "target": "t-job",
+          "to": "p-aide",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of how long the training takes and who gives permission.",
+          "feedback": "Look at the training and the place of work again. Which of the three jobs is it?"
+        },
+        {
+          "id": "put-t-year",
+          "instruction": "“Program of about 1 year, exam, license”: which path is this? Put the card on its chart.",
+          "action": "place",
+          "target": "t-year",
+          "to": "p-lpn",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of how long the training takes and who gives permission.",
+          "feedback": "Look at the training and the place of work again. Which of the three jobs is it?"
+        },
+        {
+          "id": "put-t-deg",
+          "instruction": "“Degree or diploma of 2 to 4 years, exam, license”: which path is this? Put the card on its chart.",
+          "action": "place",
+          "target": "t-deg",
+          "to": "p-rn",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of how long the training takes and who gives permission.",
+          "feedback": "Look at the training and the place of work again. Which of the three jobs is it?"
+        },
+        {
+          "id": "put-w-home",
+          "instruction": "“Works mostly in people’s homes”: which path is this? Put the card on its chart.",
+          "action": "place",
+          "target": "w-home",
+          "to": "p-aide",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of how long the training takes and who gives permission.",
+          "feedback": "Look at the training and the place of work again. Which of the three jobs is it?"
+        },
+        {
+          "id": "put-w-under",
+          "instruction": "“Usually works under a registered nurse or doctor”: which path is this? Put the card on its chart.",
+          "action": "place",
+          "target": "w-under",
+          "to": "p-lpn",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of how long the training takes and who gives permission.",
+          "feedback": "Look at the training and the place of work again. Which of the three jobs is it?"
+        },
+        {
+          "id": "put-w-hosp",
+          "instruction": "“Most work in hospitals”: which path is this? Put the card on its chart.",
+          "action": "place",
+          "target": "w-hosp",
+          "to": "p-rn",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of how long the training takes and who gives permission.",
+          "feedback": "Look at the training and the place of work again. Which of the three jobs is it?"
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "title": "Who fits where?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-x-ama",
+          "instruction": "“Amara: needs pay by summer, likes to visit people”: which path fits now? Put the card on its chart.",
+          "action": "place",
+          "target": "x-ama",
+          "to": "p-aide",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the time that this person has with the training.",
+          "feedback": "Does the training on this chart fit the time and the wish of this person?"
+        },
+        {
+          "id": "put-x-luis",
+          "instruction": "“Luis: can study for a year, then has to earn”: which path fits now? Put the card on its chart.",
+          "action": "place",
+          "target": "x-luis",
+          "to": "p-lpn",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the time that this person has with the training.",
+          "feedback": "Does the training on this chart fit the time and the wish of this person?"
+        },
+        {
+          "id": "put-x-mei",
+          "instruction": "“Mei: has four years, wants to lead a ward”: which path fits now? Put the card on its chart.",
+          "action": "place",
+          "target": "x-mei",
+          "to": "p-rn",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the time that this person has with the training.",
+          "feedback": "Does the training on this chart fit the time and the wish of this person?"
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "title": "After a night shift",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-ride",
+          "instruction": "You are very sleepy. Put the safe way home on the chart.",
+          "action": "place",
+          "target": "n-ride",
+          "to": "after",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which way needs no waking driver of you?",
+          "feedback": "An open window does not keep you awake, and staying up makes you more tired."
+        },
+        {
+          "id": "put-sleep",
+          "instruction": "Put the best plan for the day on the chart.",
+          "action": "place",
+          "target": "n-sleep",
+          "to": "after",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How long have you been awake already?",
+          "feedback": "An open window does not keep you awake, and staying up makes you more tired."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 26,
+    "passScore": 0.7
+  }
+}

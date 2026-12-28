@@ -1,0 +1,285 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-training-costs-and-brings",
+  "title": "What training costs, and what it brings",
+  "summary": "Work out when a longer training pays for itself, and what the sum leaves out.",
+  "skills": ["health.careers.compare-training"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The price on the brochure",
+      "body": "Luis works as a nursing assistant. A program for practical nurses takes about a year. “It costs \\$15,000,” says the school. Is that what it costs?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The program costs \\$15,000 (made up). For one year Luis does not work and gives up the median pay of an assistant, \\$42,260. Practical nurses have a median of \\$64,400. After how many years has the training paid for itself?",
+      "work": [
+        "Full cost: 15,000 + 42,260 = \\$57,260. The pay he gives up is the larger part.",
+        "Extra pay each year: 64,400 − 42,260 = \\$22,140.",
+        "57,260 ÷ 22,140 = 2.6."
+      ],
+      "answer": "After about 2.6 years of work as a practical nurse.",
+      "sources": ["ooh-assistant", "ooh-lpn"]
+    },
+    {
+      "id": "lost",
+      "type": "text",
+      "title": "The cost nobody prints",
+      "body": "The pay you give up while you study is called **lost earnings**. A brochure never shows it. It also shows a way to save: study part-time, or find an employer who pays for the course. Some do. Ask, and read what you would have to promise in return."
+    },
+    {
+      "id": "try-payback",
+      "type": "check",
+      "title": "When does it pay off?",
+      "item": {
+        "id": "payback",
+        "type": "numeric",
+        "skills": ["health.careers.compare-training"],
+        "prompt": "(Made-up numbers.) A program costs \\$8,000, and you give up \\$24,000 of pay. Afterward, you earn \\$10,000 more a year. After how many years has it paid for itself?",
+        "answer": 3.2,
+        "unit": "years",
+        "hints": [
+          {
+            "text": "What is the full cost?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8,000 + 24,000 = 32,000, and 32,000 ÷ 10,000 = 3.2.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 0.8,
+            "feedback": "You left out the pay that you give up."
+          },
+          {
+            "answer": 2.4,
+            "feedback": "You left out the price of the program."
+          },
+          {
+            "answer": 1.6,
+            "feedback": "Add the two costs, and do not subtract."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "payback-easy",
+          "type": "numeric",
+          "skills": ["health.careers.compare-training"],
+          "prompt": "(Made-up numbers.) An evening course costs \\$6,000, and you keep your job. Afterward, you earn \\$4,000 more a year. After how many years has it paid for itself?",
+          "answer": 1.5,
+          "unit": "years",
+          "hints": [
+            {
+              "text": "How many times does 4,000 fit into 6,000?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6,000 ÷ 4,000 = 1.5. You give up no pay here.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 0.67,
+              "feedback": "Turn the division around."
+            },
+            {
+              "answer": 0.667,
+              "feedback": "Turn the division around."
+            },
+            {
+              "answer": 2000,
+              "feedback": "Divide, and do not subtract."
+            }
+          ]
+        },
+        {
+          "id": "payback-hard",
+          "type": "numeric",
+          "skills": ["health.careers.compare-training"],
+          "prompt": "(Made-up numbers.) A program costs \\$12,000. For 2 years you work half-time and earn \\$18,000 less each year. Then you earn \\$16,000 more a year. After how many years of work has it paid for itself?",
+          "answer": 3,
+          "unit": "years",
+          "hints": [
+            {
+              "text": "For how many years do you earn less?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12,000 + 2 × 18,000 = 48,000, and 48,000 ÷ 16,000 = 3.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 1.875,
+              "feedback": "You earn less for two years, not for one."
+            },
+            {
+              "answer": 1.88,
+              "feedback": "You earn less for two years, not for one."
+            },
+            {
+              "answer": 1.9,
+              "feedback": "You earn less for two years, not for one."
+            },
+            {
+              "answer": 0.75,
+              "feedback": "You left out the pay that you give up."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ladder",
+      "type": "text",
+      "title": "A ladder or one long jump",
+      "body": "You do not have to jump to the top at once. Many people climb: aide or assistant first, then practical nurse, then registered nurse. Each step brings pay and shows you if you like the work. The longer way has a price, too, because you start studying several times. A direct way to registered nurse saves that, but you have to pay for more years before the first full paycheck."
+    },
+    {
+      "id": "try-ladder",
+      "type": "check",
+      "title": "Which plan?",
+      "item": {
+        "id": "first-step",
+        "type": "choice",
+        "skills": ["health.careers.compare-training"],
+        "prompt": "Amara needs an income by summer, and she would like to become a registered nurse later. Which plan fits both?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Start as an aide or an assistant, and study step by step."
+          },
+          {
+            "id": "b",
+            "text": "Start a four-year degree and leave the income for later.",
+            "feedback": "She needs the money by summer."
+          },
+          {
+            "id": "c",
+            "text": "Take a job outside care for now, because degrees take too long.",
+            "feedback": "A first job in care would serve both of her goals."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which plan gives money soon and keeps the goal?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She earns soon, and she learns if the work suits her. The degree stays open.",
+        "difficulty": 2.9,
+        "sources": ["ooh-aide", "ooh-assistant"]
+      },
+      "others": [
+        {
+          "id": "leaves-out",
+          "type": "choice",
+          "skills": ["health.careers.compare-training"],
+          "prompt": "What does the sum “cost divided by extra pay” leave out?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how much the program costs",
+              "feedback": "This is a part of the sum."
+            },
+            {
+              "id": "b",
+              "text": "whether you like the work"
+            },
+            {
+              "id": "c",
+              "text": "how much more you will earn",
+              "feedback": "This is a part of the sum."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What can you not write as a dollar amount?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A sum can only hold numbers. You have to judge the rest yourself.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "employer-pays",
+          "type": "choice",
+          "skills": ["health.careers.compare-training"],
+          "prompt": "An employer pays for your program if you stay for three years. Leave earlier, and you pay it back. What do you check first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "if the school has a nice building",
+              "feedback": "That changes nothing about the deal."
+            },
+            {
+              "id": "b",
+              "text": "nothing, because the employer pays for the whole program",
+              "feedback": "There is a condition. What does it cost if life changes?"
+            },
+            {
+              "id": "c",
+              "text": "what you would owe after one or two years"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens if you have to move after a year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Such an offer can be good. The price is that you are tied, so know it before you sign.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "type": "check",
+      "item": {
+        "id": "back-openings",
+        "type": "choice",
+        "skills": ["health.careers.compare-training"],
+        "prompt": "From the last lesson: a job has little growth but many openings. Where do they come from?",
+        "options": [
+          {
+            "id": "a",
+            "text": "from a mistake in the data",
+            "feedback": "The two numbers count different things."
+          },
+          {
+            "id": "b",
+            "text": "from people who leave and have to be replaced"
+          },
+          {
+            "id": "c",
+            "text": "from new hospitals that are built every year in the country",
+            "feedback": "That would show up as growth."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who has to be replaced?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Openings count growth *and* replacement.",
+        "difficulty": 2.4,
+        "sources": ["ooh-assistant"]
+      }
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "Money and time are two parts of the choice. For most jobs in care, there is a third: you need permission."
+    }
+  ]
+}

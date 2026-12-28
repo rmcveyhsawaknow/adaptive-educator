@@ -1,0 +1,308 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "nights-strain-and-you",
+  "title": "Nights, strain and you",
+  "summary": "Plan for shifts, protect your sleep, and notice when the strain gets too much.",
+  "skills": ["health.careers.shifts-and-self-care"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "3 in the morning",
+      "body": "People are ill at 3 in the morning, too. In hospitals, most nurses work in shifts, also at night, on weekends and on holidays. Some love it: quiet corridors, more pay, free mornings. For others, it is the reason to leave. Which one you will be depends partly on how you plan it.",
+      "sources": ["ooh-rn"]
+    },
+    {
+      "id": "risk",
+      "type": "image",
+      "title": "Why nights need a plan",
+      "image": {
+        "src": "media/risk.svg",
+        "alt": "Bars of accidents and errors, with the day shift set to 100. Evening shift 115. Night shift 128."
+      },
+      "body": "Set the accidents and errors on day shifts to 100. Then there are about 115 on evening shifts and 128 on night shifts. Long shifts add to it: with 12 hours, the risk is 28 percent higher than with 8. This says nothing about how careful the people are. Bodies are made to sleep at night.",
+      "sources": ["niosh-risk"]
+    },
+    {
+      "id": "sleep",
+      "type": "text",
+      "title": "Sleep is part of the job",
+      "body": "What the US National Institute for Occupational Safety and Health (NIOSH) tells nurses about night shifts:\n\n- Go to bed as soon as you are home, and sleep as long as you can.\n- Don’t stay awake all day after your last night.\n- Do **not** drive when you are sleepy. An open window or loud music do not help. Take a nap before you leave, or have someone drive you.\n\nMost adults need 7 to 8 hours of sleep, also by day. So your family and friends have to know your plan.",
+      "sources": ["niosh-sleep", "niosh-driving"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Kofi works from 19:00 to 7:00 and needs 40 minutes to get home. He wants 7.5 hours of sleep and needs 1.5 hours to get ready and back to work. Does it fit between two shifts?",
+      "work": [
+        "Home at 7:40. In bed at 8:15, after a shower and a small meal.",
+        "Asleep until 15:45.",
+        "He has to start getting ready at 17:30.",
+        "That leaves 1 hour and 45 minutes for everything else."
+      ],
+      "answer": "It fits, but there is little left for life. Three such nights in a row are a lot.",
+      "sources": ["niosh-sleep"]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Find the time to sleep",
+      "item": {
+        "id": "sleep-window",
+        "type": "numeric",
+        "skills": ["health.careers.shifts-and-self-care"],
+        "prompt": "You finish at 7:30, and it takes you 60 minutes until you are in bed. Your next shift starts at 19:30. You need 2 hours to get ready and travel. How many hours could you sleep at most?",
+        "answer": 9,
+        "unit": "hours",
+        "hints": [
+          {
+            "text": "When are you in bed, and when do you have to get up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In bed at 8:30. Up at 17:30. That is 9 hours.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "This is the whole time between the shifts."
+          },
+          {
+            "answer": 10,
+            "feedback": "You left out the hour until you are in bed."
+          },
+          {
+            "answer": 11,
+            "feedback": "You left out the 2 hours to get ready."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "drive-home",
+          "type": "choice",
+          "skills": ["health.careers.shifts-and-self-care"],
+          "prompt": "After a night shift, your eyes keep closing. Your car is outside. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Drive with the window open, because the air is cold.",
+              "feedback": "Cold air does not keep a tired brain awake."
+            },
+            {
+              "id": "b",
+              "text": "Drive fast, to be home sooner.",
+              "feedback": "Being tired makes you react slowly, and speed makes it worse."
+            },
+            {
+              "id": "c",
+              "text": "Take a nap first, or get a ride."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What helps against tiredness?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Driving while sleepy is dangerous, even for the last few miles.",
+          "difficulty": 2.4,
+          "sources": ["niosh-driving"]
+        },
+        {
+          "id": "last-night",
+          "type": "choice",
+          "skills": ["health.careers.shifts-and-self-care"],
+          "prompt": "Your last of four nights ends at 7:00. You have the next two days off. Which plan fits the advice of NIOSH best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stay up all day, and go to bed at your usual time, 22:00.",
+              "feedback": "You would be awake for more than 24 hours."
+            },
+            {
+              "id": "b",
+              "text": "Sleep in the morning, and go to bed late that night."
+            },
+            {
+              "id": "c",
+              "text": "Keep working nights at home, so nothing changes.",
+              "feedback": "You would miss your days off with others."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How long would you be awake in each plan?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Some sleep right after the shift protects you, and a late bedtime moves you back step by step.",
+          "difficulty": 3.4,
+          "sources": ["niosh-sleep"]
+        }
+      ]
+    },
+    {
+      "id": "strain",
+      "type": "text",
+      "title": "What strains, and what helps",
+      "body": "Lifting, hurry, grief and harsh words: care work strains body and mind. In a US survey in 2022, 46 percent of health workers said that they felt burned out often or very often. **Burnout** means being worn out by work for a long time.\n\nThe same survey shows what goes along with less of it: a helpful supervisor, enough time to do the work, and trust in the people who lead. So it is not only up to you. When you look for a job, look for these things.",
+      "sources": ["cdc-burnout", "niosh-stress"]
+    },
+    {
+      "id": "try-ask",
+      "type": "check",
+      "title": "One question",
+      "item": {
+        "id": "ask-interview",
+        "type": "choice",
+        "skills": ["health.careers.shifts-and-self-care"],
+        "prompt": "You may ask one question in a job interview. Which one tells you most about the risk of burning out there?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“How many patients does each person care for on a night shift?”"
+          },
+          {
+            "id": "b",
+            "text": "“Is there a parking lot for staff?”",
+            "feedback": "Useful, but it says little about strain."
+          },
+          {
+            "id": "c",
+            "text": "“Do the people who work here like it, and do they get along well?”",
+            "feedback": "Everyone will say yes. Ask for something that can be counted."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which of the three can’t be answered with a nice phrase?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It shows if there is enough time for the work, and it can be answered with a number.",
+        "difficulty": 2.9,
+        "sources": ["cdc-burnout"]
+      },
+      "others": [
+        {
+          "id": "whose-job",
+          "type": "choice",
+          "skills": ["health.careers.shifts-and-self-care"],
+          "prompt": "A ward has too few people for months. The boss offers a course on relaxing. What does research say about that?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Such a course solves the problem, because stress begins in the mind.",
+              "feedback": "It helps people cope, but the cause stays."
+            },
+            {
+              "id": "b",
+              "text": "Such courses are useless.",
+              "feedback": "They can help people to cope with stress."
+            },
+            {
+              "id": "c",
+              "text": "It can help, but changing the workload helps more."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is the cause here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Changes at the workplace work best. Many experts advise doing both.",
+          "difficulty": 2.4,
+          "sources": ["niosh-stress"]
+        },
+        {
+          "id": "friend-changed",
+          "type": "choice",
+          "skills": ["health.careers.shifts-and-self-care"],
+          "prompt": "A colleague used to laugh a lot. For weeks she has been silent, sleeps badly and makes small mistakes. What helps her most right now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tell everybody to be nice to her.",
+              "feedback": "She has not asked you to talk about her."
+            },
+            {
+              "id": "b",
+              "text": "Talk to her alone, and ask how she is."
+            },
+            {
+              "id": "c",
+              "text": "Wait, because everybody has bad weeks.",
+              "feedback": "It has lasted for weeks, and her patients depend on her, too."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would you want if it were you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You name what you have noticed, and you listen. Then you can look for help together, such as a supervisor, a counselor or a doctor.",
+          "difficulty": 3.4,
+          "sources": ["niosh-stress"]
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "type": "text",
+      "title": "Help is for helpers, too",
+      "body": "If work or life gets too heavy, talk to someone you trust, to a doctor or to the help service of your workplace. Asking early is a strength in this job."
+    },
+    {
+      "id": "back",
+      "type": "check",
+      "item": {
+        "id": "back-license",
+        "type": "choice",
+        "skills": ["health.careers.licenses"],
+        "prompt": "From the last lesson: which paper allows a person to work as a nurse?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the license"
+          },
+          {
+            "id": "b",
+            "text": "the degree",
+            "feedback": "It shows what they studied."
+          },
+          {
+            "id": "c",
+            "text": "the certificate",
+            "feedback": "It proves a course or a test."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one does the state give?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A license is permission by law.",
+        "difficulty": 2.4,
+        "sources": ["ooh-rn"]
+      }
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, you will compare three paths with real numbers and find one for each of three people."
+    }
+  ]
+}
