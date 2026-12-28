@@ -1,0 +1,296 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-strong-is-strong-enough",
+  "title": "How strong is strong enough?",
+  "summary": "Find a safety factor, and choose one that fits what could go wrong.",
+  "skills": ["engineering.core.estimates"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-units",
+        "type": "numeric",
+        "skills": ["engineering.core.estimates"],
+        "prompt": "A crane lifts at 18 m each minute. What is its speed in meters per second?",
+        "answer": 0.3,
+        "unit": "m/s",
+        "hints": [
+          {
+            "text": "How many seconds are in a minute?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$18 \\div 60 = 0.3$ m/s.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 1080,
+            "feedback": "You multiplied by 60. In one second, it moves less than in a minute."
+          },
+          {
+            "answer": 0.005,
+            "feedback": "You divided by 3,600. The speed is given for a minute, not an hour."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Nine out of ten",
+      "body": "A rope breaks at 10 kN. A load pulls with 9 kN. Would you stand under it?"
+    },
+    {
+      "id": "factor",
+      "type": "image",
+      "title": "A planned reserve",
+      "image": {
+        "src": "media/reserve.svg",
+        "alt": "A bar from 0 to 20 kN. The first quarter, up to 5 kN, is marked “load”. The rest, up to 20 kN, is marked “reserve”."
+      },
+      "body": "Nobody knows a load exactly. Ropes age, people overload things, and steel is not the same everywhere. So engineers plan a reserve. The **safety factor** is the strength divided by the largest load that you plan for.\n\nThis hook breaks at 20 kN and carries at most 5 kN. Its safety factor is $20 \\div 5 = 4$."
+    },
+    {
+      "id": "formula",
+      "type": "math",
+      "title": "One number for the reserve",
+      "tex": "n = \\frac{\\text{strength}}{\\text{largest planned load}}",
+      "spoken": "n equals strength divided by largest planned load",
+      "body": "The factor has no unit, because kN divided by kN cancel. A factor of 1 means no reserve at all. Below 1, the part is expected to fail."
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "Who decides?",
+      "body": "Rules often name the factor. In the US, a scaffold at a building site must carry its own weight and at least *4 times* the largest load that it is meant for. The ropes that hold a hanging scaffold need *6 times*. The structure of a large passenger airplane needs *1.5 times* the largest load that is expected in service.",
+      "sources": ["osha-scaffold", "faa-factor", "faa-loads"]
+    },
+    {
+      "id": "why-differ",
+      "type": "text",
+      "title": "Why not always 10?",
+      "body": "Why so little for an airplane? Every extra kilogram has to fly, every day, for years. So it pays to study the loads and to test the parts until little is left to guess. A scaffold is put up again and again, in new places, by different crews. Its loads are harder to know, so its reserve is larger.\n\nA high factor is not always better. It costs money, weight and material. A factor is a trade-off too."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A swing for a park must carry two adults, 100 kg each. The town asks for a safety factor of 5. What strength does the chain need? (The numbers are made up.)",
+      "work": [
+        "The load is a force: 200 kg × 9.8 m/s² = 1,960 N, or about 2 kN.",
+        "With the factor: 5 × 2 kN = 10 kN.",
+        "But a swing moves. At the lowest point, the chain pulls harder than when the swing hangs still. So the planned load must include the movement, or the factor is smaller than it looks."
+      ],
+      "answer": "At least 10 kN for a swing that hangs still, and more when you count the movement."
+    },
+    {
+      "id": "try-factor",
+      "type": "check",
+      "title": "Find the factor",
+      "item": {
+        "id": "hook-factor",
+        "type": "numeric",
+        "skills": ["engineering.core.estimates"],
+        "prompt": "A shelf bracket breaks at 2,400 N. The largest planned load is 60 kg. Take 10 N for each kilogram. What is the safety factor?",
+        "answer": 4,
+        "hints": [
+          {
+            "text": "First turn the kilograms into newtons.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The load is 60 × 10 N = 600 N. $2400 \\div 600 = 4$.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 40,
+            "feedback": "You divided newtons by kilograms. Find the force first."
+          },
+          {
+            "answer": 0.25,
+            "feedback": "You divided the load by the strength."
+          },
+          {
+            "answer": 2400,
+            "feedback": "This is the strength."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "factor-one",
+          "type": "choice",
+          "skills": ["engineering.core.estimates"],
+          "prompt": "A part has a safety factor of 1. What does that mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is perfectly safe, because the number 1 stands for one hundred percent.",
+              "feedback": "There is no reserve for anything unexpected."
+            },
+            {
+              "id": "b",
+              "text": "It fails as soon as the load is a little larger than planned."
+            },
+            {
+              "id": "c",
+              "text": "It carries only 1 kg.",
+              "feedback": "The factor compares two forces. It is not a load."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is the strength if the load is 5 kN?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Strength and planned load are equal. Nothing is left for age, mistakes or gusts of wind.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "needed-strength",
+          "type": "numeric",
+          "skills": ["engineering.core.estimates"],
+          "prompt": "A hanging scaffold rope carries at most 3.5 kN. The US rule for these ropes asks for 6 times the load. What strength does the rope need?",
+          "answer": 21,
+          "unit": "kN",
+          "hints": [
+            {
+              "text": "Which way do you go: from load to strength, or back?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$6 \\times 3.5 = 21$ kN.",
+          "difficulty": 3.4,
+          "sources": ["osha-scaffold"],
+          "mistakes": [
+            {
+              "answer": 0.58,
+              "feedback": "You divided. The strength must be larger than the load."
+            },
+            {
+              "answer": 14,
+              "feedback": "You used 4, which is the factor for the scaffold itself."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Choose the reserve",
+      "item": {
+        "id": "which-larger",
+        "type": "choice",
+        "skills": ["engineering.core.estimates"],
+        "prompt": "Which of these needs the *largest* safety factor, if all else is equal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a shelf for empty boxes in a room that people seldom enter",
+            "feedback": "If it fails, little happens."
+          },
+          {
+            "id": "b",
+            "text": "a part that is tested every day under its real load",
+            "feedback": "Its strength and load are well known."
+          },
+          {
+            "id": "c",
+            "text": "a rope that people hang on, used outdoors by many crews"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What happens if it fails? How well do you know the load?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People depend on it, its age and use are uncertain, and nobody knows every load.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "raise-or-know",
+          "type": "choice",
+          "skills": ["engineering.core.estimates"],
+          "prompt": "An airplane part needs less weight. What is the right way to accept a *smaller* reserve?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Know the loads and the material better, by tests and by inspections."
+            },
+            {
+              "id": "b",
+              "text": "Hope that the largest load never comes, because it is so rare in real life.",
+              "feedback": "The largest load is the one that you must plan for."
+            },
+            {
+              "id": "c",
+              "text": "Leave the reserve out of the report, and print only the weight that was saved.",
+              "feedback": "Then the people who fly do not know about the risk."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the reserve there for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A reserve covers what you do not know. If you know more, you can defend a smaller one. Rules still set the lowest value.",
+          "difficulty": 3.4
+        },
+        {
+          "id": "kilogram-newton",
+          "type": "choice",
+          "skills": ["engineering.core.estimates"],
+          "prompt": "A box has a mass of 50 kg. With 9.8 N for each kilogram, about how hard does it push on the floor?",
+          "options": [
+            {
+              "id": "a",
+              "text": "about 5 N",
+              "feedback": "You divided by 9.8."
+            },
+            {
+              "id": "b",
+              "text": "about 50 N",
+              "feedback": "Kilograms are not newtons."
+            },
+            {
+              "id": "c",
+              "text": "about 490 N"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Multiply the mass by 9.8.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "50 × 9.8 N = 490 N.",
+          "difficulty": 2.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Read the label",
+      "body": "Look at a label that says “maximum load” on a ladder, a shelf or an elevator. Is this the load that breaks it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Who carries the risk?” A building near Dhaka, and a warning that was not heard."
+    }
+  ]
+}
