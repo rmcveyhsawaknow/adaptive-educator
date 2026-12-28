@@ -731,6 +731,29 @@ describe('the lab of Weigh the claims', () => {
   })
 })
 
+describe('the lab of How stories are made', () => {
+  it('takes the scenes in any order, and tells the learner about a card left on a wrong place', async () => {
+    const { session, act, attempt } = await startLab('how-stories-are-made', 'move-the-scenes')
+    act('chart-one', 'place', 'past')
+    expect(session.feedback).toMatchObject({ kind: 'miss' })
+    for (const id of ['put-after', 'put-past', 'put-river', 'put-door', 'put-cross']) {
+      attempt(id)
+      expect(session.isDone(id), id).toBe(true)
+    }
+    act('chart-first', 'place', 'brave')
+    expect(session.feedback?.text).toMatch(/what the reader knows earlier/)
+    attempt('put-change')
+    act('chart-bell', 'place', 'time')
+    expect(session.feedback?.text).toMatch(/Read the words aloud/)
+    attempt('put-words')
+    // Two wrong cards still lie on charts.
+    expect(session.result).toBeUndefined()
+    act('brave', 'pick-up')
+    act('time', 'pick-up')
+    expect(session.result).toBeDefined()
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',
