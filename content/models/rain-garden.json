@@ -1,0 +1,332 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "rain-garden",
+  "name": "Rain garden",
+  "kind": "other",
+  "summary": "A garden in a shallow hollow next to a house. After a storm, it holds the water from the roof and lets it sink into the ground.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half"
+  },
+  "groups": [
+    {
+      "id": "top",
+      "name": "Above the ground"
+    },
+    {
+      "id": "soil",
+      "name": "In the ground"
+    },
+    {
+      "id": "water",
+      "name": "Water"
+    }
+  ],
+  "parts": [
+    {
+      "id": "house",
+      "name": "House",
+      "about": "Rain cannot sink into a roof, so all of it runs off.",
+      "layer": "outside",
+      "group": "top"
+    },
+    {
+      "id": "pipe",
+      "name": "Pipe from the roof",
+      "about": "It leads the water from the roof to the garden.",
+      "layer": "outside",
+      "group": "top",
+      "sources": ["epa-garden"]
+    },
+    {
+      "id": "stones",
+      "name": "Stones",
+      "about": "They slow the water down, so that it does not wash the soil away. A few lie where too much water flows out.",
+      "layer": "outside",
+      "group": "top",
+      "sources": ["osu-garden", "wsu-garden"],
+      "cut": true
+    },
+    {
+      "id": "plants",
+      "name": "Plants",
+      "about": "Grasses and flowers that can stand in water for a short time. They must also live through dry weeks.",
+      "layer": "outside",
+      "group": "top",
+      "sources": ["epa-steps"],
+      "cut": true
+    },
+    {
+      "id": "mulch",
+      "name": "Mulch",
+      "about": "Chips of wood on top of the soil, about 2 or 3 inches (5 to 8 cm) thick. They keep the soil damp. Dirt from the water stays on top of them.",
+      "layer": "shell",
+      "group": "soil",
+      "sources": ["wsu-garden", "epa-tool"]
+    },
+    {
+      "id": "garden-soil",
+      "name": "Garden soil",
+      "about": "Loose soil, mixed so that water sinks in fast.",
+      "layer": "shell",
+      "group": "soil",
+      "sources": ["wsu-garden"]
+    },
+    {
+      "id": "roots",
+      "name": "Roots",
+      "about": "They make the plants hold on. They also leave small gaps in the soil that let water in.",
+      "layer": "inside",
+      "group": "soil",
+      "sources": ["wsu-garden"],
+      "cut": true
+    },
+    {
+      "id": "ground",
+      "name": "Ground",
+      "about": "The soil that was here before. It is packed more tightly than the garden soil.",
+      "layer": "shell",
+      "group": "soil"
+    },
+    {
+      "id": "groundwater",
+      "name": "Groundwater",
+      "about": "Water that fills all the gaps between the grains of sand, deep below.",
+      "layer": "shell",
+      "group": "soil",
+      "sources": ["vt-garden"]
+    },
+    {
+      "id": "rain",
+      "name": "Rain",
+      "about": "It falls on the roof, on the grass and on the garden.",
+      "layer": "outside",
+      "group": "water"
+    },
+    {
+      "id": "runoff",
+      "name": "Runoff",
+      "about": "Water that runs off the roof. It takes dirt along.",
+      "layer": "outside",
+      "group": "water",
+      "sources": ["epa-garden"]
+    },
+    {
+      "id": "pool",
+      "name": "Pool",
+      "about": "Water that stands in the hollow for a short time. It is not a pond.",
+      "layer": "shell",
+      "group": "water",
+      "sources": ["wsu-garden"]
+    },
+    {
+      "id": "dirt",
+      "name": "Dirt",
+      "about": "Bits of soil and other dirt that the water has washed off.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["osu-garden"]
+    },
+    {
+      "id": "soil-water",
+      "name": "Water in the soil",
+      "about": "It sinks through the gaps between the grains. Roots take up some of it.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["vt-garden"]
+    },
+    {
+      "id": "vapor",
+      "name": "Water vapor",
+      "about": "Water that the plants give off as a gas. You cannot see real water vapor.",
+      "layer": "outside",
+      "group": "water",
+      "sources": ["vt-garden"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "storm",
+      "name": "The storm begins",
+      "body": "Rain falls. On the roof, it cannot sink in. So it runs through the pipe and over the stones into the garden.",
+      "parts": ["rain", "runoff", "pipe", "house", "stones", "mulch", "garden-soil", "ground", "plants"],
+      "at": 0.14,
+      "sources": ["epa-garden", "osu-garden"]
+    },
+    {
+      "id": "full",
+      "name": "The hollow fills up",
+      "body": "More water comes in than can sink away. So a pool forms in the hollow. It is only 6 to 12 inches (15 to 30 cm) deep. The water brings dirt along.",
+      "parts": [
+        "pool",
+        "rain",
+        "runoff",
+        "dirt",
+        "stones",
+        "mulch",
+        "garden-soil",
+        "ground",
+        "plants",
+        "house",
+        "pipe"
+      ],
+      "at": 0.335,
+      "sources": ["wsu-garden", "osu-garden"]
+    },
+    {
+      "id": "sink",
+      "name": "The water sinks in",
+      "body": "The rain is over. The water sinks through the mulch and the loose soil. The dirt cannot follow, so it stays on top.",
+      "parts": [
+        "pool",
+        "soil-water",
+        "dirt",
+        "mulch",
+        "garden-soil",
+        "roots",
+        "ground",
+        "plants",
+        "house",
+        "pipe",
+        "stones"
+      ],
+      "at": 0.56,
+      "sources": ["osu-garden", "epa-tool"]
+    },
+    {
+      "id": "deep",
+      "name": "Two ways to go",
+      "body": "Some water sinks deeper, until it reaches the groundwater. Roots take up some of it on the way.",
+      "parts": [
+        "soil-water",
+        "roots",
+        "plants",
+        "garden-soil",
+        "ground",
+        "groundwater",
+        "mulch",
+        "dirt",
+        "house",
+        "pipe",
+        "stones"
+      ],
+      "at": 0.7,
+      "sources": ["vt-garden"]
+    },
+    {
+      "id": "dry",
+      "name": "A day or two later",
+      "body": "The pool is gone. The plants give off water into the air. The hollow is ready for the next storm.",
+      "parts": [
+        "plants",
+        "vapor",
+        "mulch",
+        "dirt",
+        "roots",
+        "garden-soil",
+        "ground",
+        "house",
+        "pipe",
+        "stones"
+      ],
+      "at": 0.9,
+      "sources": ["wsu-garden", "vt-garden"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "facts": [
+    {
+      "text": "The pool should be gone after one or two days. Mosquitoes need at least four days to grow up in water.",
+      "sources": ["wsu-garden"]
+    },
+    {
+      "text": "A rain garden should be at least 10 feet (3 m) away from a house. If not, water could get into the basement.",
+      "sources": ["wsu-garden", "vt-garden"]
+    },
+    {
+      "text": "Never add sand to soil with a lot of clay. It can make things worse.",
+      "sources": ["wsu-garden"]
+    }
+  ],
+  "simplifies": [
+    "The house is drawn much too small, and too close to the garden.",
+    "Groundwater often lies much deeper than here.",
+    "The layers are drawn as hollow boxes. Real ones are full of soil. So you can see the roots.",
+    "Water in the soil is drawn as blue drops. Real water is spread out as a thin film and in small gaps.",
+    "A real pool needs hours to sink in. Here it takes seconds.",
+    "Some dirt does get into the soil. Living things in the soil can break down a part of it.",
+    "At the end, the dirt disappears, and the storm starts again. In real life, somebody has to take it away.",
+    "Real water vapor cannot be seen."
+  ],
+  "sources": [
+    {
+      "id": "epa-garden",
+      "title": "Soak Up the Rain: Rain Gardens",
+      "publisher": "U.S. Environmental Protection Agency",
+      "url": "https://www.epa.gov/soakuptherain/soak-rain-rain-gardens",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "A rain garden is a depressed area in the landscape that collects rain water from a roof, driveway or street"
+      ]
+    },
+    {
+      "id": "epa-steps",
+      "title": "Using Rain Gardens to Reduce Runoff: Slow it down, spread it out, soak it in!",
+      "publisher": "U.S. Environmental Protection Agency",
+      "url": "https://www.epa.gov/system/files/documents/2021-10/raingardens_dec10_2slides.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Plants that tolerate some ponding and drought"]
+    },
+    {
+      "id": "epa-tool",
+      "title": "Semi-Arid Green Infrastructure Toolbox: Rain gardens",
+      "publisher": "U.S. Environmental Protection Agency",
+      "url": "https://www.epa.gov/system/files/documents/2022-04/green-infrastructure-toolbox_raingardens.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Fail to remove collected sediment which collects on top of mulch layer"]
+    },
+    {
+      "id": "wsu-garden",
+      "title": "Rain Garden Handbook for Western Washington Homeowners",
+      "publisher": "Washington State University Extension",
+      "url": "https://www.des.sc.gov/sites/des/files/docs/HomeAndEnvironment/Docs/Raingarden_handbook.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "build soil structure creating channels and pores to soak up and filter water.",
+        "present for only 1-2 days."
+      ]
+    },
+    {
+      "id": "osu-garden",
+      "title": "Rain Gardens: Low-impact development fact sheet",
+      "publisher": "Oregon State University Extension Service",
+      "url": "https://extension.oregonstate.edu/catalog/pub/em9207",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Infiltration rain gardens allow runoff to pass through the top mulch and the middle soil layers of the rain garden.",
+        "Many facilities in Oregon today have riprap placed at the entrance to dissipate energy;"
+      ]
+    },
+    {
+      "id": "vt-garden",
+      "title": "Stormwater Management for Homeowners Fact Sheet 5: Rain Gardens",
+      "publisher": "Virginia Cooperative Extension",
+      "url": "https://pubs.ext.vt.edu/SPES/SPES-13/SPES-13.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "infiltrate into the soil, evaporate back into the atmosphere, or the plants can absorb and use it."
+      ]
+    }
+  ]
+}
