@@ -53,6 +53,23 @@ describe('the electrochemical cell', () => {
     )
   })
 
+  it('keeps the ions of the bridge in its tube while it moves', () => {
+    const { pose } = build('low')
+    for (const phase of moments) {
+      const poses = pose!(phase)
+      const lift = poses['bridge-tube']!.position!.y
+      for (const name of ['negative-ions-0', 'negative-ions-1', 'positive-ions-0', 'positive-ions-1']) {
+        const way = ionAt(phase, Number(name.at(-1)))
+        const { x, y } = poses[name]!.position!
+        if (way > 0.75) continue
+        // Either in a leg or in the arch around the point between the shoulders
+        const high = y - lift
+        if (high < 0.1) expect(Math.abs(x), `${name} ${phase}`).toBeCloseTo(0.04, 2)
+        else expect((x / 0.04) ** 2 + ((high - 0.1) / 0.028) ** 2, `${name} ${phase}`).toBeCloseTo(1, 1)
+      }
+    }
+  })
+
   it('makes the zinc thinner and the copper thicker', () => {
     for (const phase of moments.slice(1)) {
       expect(zincAt(phase)).toBeLessThanOrEqual(zincAt(phase - 0.01))

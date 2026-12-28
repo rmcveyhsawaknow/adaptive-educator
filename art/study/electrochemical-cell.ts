@@ -223,8 +223,10 @@ export function build(tier: Tier): StudySource {
     const thin = STRIP - (WIDE / 2) * narrow(phase)
     ions(zincIons, (way, i) => new Vector3(-thin + way * 0.014, height(i), 0))
     ions(copperIons, (way, i) => new Vector3(STRIP - WIDE / 2 - (1 - way) * 0.014, height(i), 0))
-    ions(minus, (way) => inBridge(way, -1))
-    ions(plus, (way) => inBridge(way, 1))
+    // An ion rides with the bridge as long as it is in the tube
+    const riding = (way: number) => lift.clone().multiplyScalar(Math.min(1, (1 - way) / 0.25))
+    ions(minus, (way) => inBridge(way, -1).add(riding(way)))
+    ions(plus, (way) => inBridge(way, 1).add(riding(way)))
     return poses
   }
   return { bodies, pose, frames: by(120, 160, 260) }
