@@ -1,0 +1,254 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-much-and-how-fast",
+  "title": "How much, and how fast",
+  "summary": "Tell energy from power, and work out one from the other.",
+  "skills": ["science.energy-systems.power-and-units"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The kettle or the router?",
+      "body": "A kettle draws 1,500 watts, and you use it for 5 minutes a day. A router draws only 10 watts, but it is never switched off. Which of the two uses more electricity in a month? What would you guess?"
+    },
+    {
+      "id": "define",
+      "type": "text",
+      "title": "An amount and a rate",
+      "body": "**Energy** is an amount. Its unit is the *joule* (J). **Power** is a rate: it tells how fast energy is used or delivered. Its unit is the *watt* (W): one watt is one joule each second.\n\n*power = energy ÷ time*, so *energy = power × time*\n\nThink of a bathtub. Energy is the water in the tub. Power is how fast the water runs in."
+    },
+    {
+      "id": "blocks",
+      "type": "image",
+      "title": "Power times time",
+      "image": {
+        "src": "media/same-energy.svg",
+        "alt": "Two blocks on a chart. One is 3 kilowatts high and 2 hours wide. The other is 1 kilowatt high and 6 hours wide. Each is marked 6 kWh."
+      },
+      "body": "Electric companies count in **kilowatt-hours** (kWh). One kWh is what a power of 1 kilowatt delivers in one hour. The two blocks have the same area: 3 kW for 2 hours, or 1 kW for 6 hours. It is the same energy, delivered at different rates.\n\nAn hour has 3,600 seconds. So 1 kWh = 1,000 W × 3,600 s = 3,600,000 J, or 3.6 megajoules (MJ).",
+      "sources": ["eia-measure"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Back to the hook. How much does each use in 30 days?",
+      "work": [
+        "Kettle: 5 minutes a day are 150 minutes in 30 days, or 2.5 hours.",
+        "1.5 kW × 2.5 h = 3.75 kWh.",
+        "Router: 24 × 30 = 720 hours. 0.01 kW × 720 h = 7.2 kWh."
+      ],
+      "answer": "The router uses nearly twice as much. A small power over a long time can beat a large power over a short one."
+    },
+    {
+      "id": "try-energy",
+      "type": "check",
+      "title": "Work it out",
+      "item": {
+        "id": "pump-energy",
+        "type": "numeric",
+        "skills": ["science.energy-systems.power-and-units"],
+        "prompt": "A pump draws 750 watts and runs for 8 hours. How many kilowatt-hours does it use?",
+        "answer": 6,
+        "unit": "kWh",
+        "hints": [
+          {
+            "text": "First turn watts into kilowatts.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.75 kW × 8 h = 6 kWh.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 6000,
+            "feedback": "This is in watt-hours. Divide by 1,000."
+          },
+          {
+            "answer": 93.75,
+            "feedback": "Multiply power by time. Do not divide."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "lamp-energy",
+          "type": "numeric",
+          "skills": ["science.energy-systems.power-and-units"],
+          "prompt": "A lamp draws 10 watts for 30 hours. How many kilowatt-hours is this?",
+          "answer": 0.3,
+          "unit": "kWh",
+          "hints": [
+            {
+              "text": "Multiply first. Then divide by 1,000.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10 W × 30 h = 300 Wh = 0.3 kWh.",
+          "difficulty": 2.4,
+          "sources": ["eia-measure"],
+          "mistakes": [
+            {
+              "answer": 300,
+              "feedback": "This is in watt-hours."
+            },
+            {
+              "answer": 3,
+              "feedback": "300 watt-hours are less than one kilowatt-hour."
+            }
+          ]
+        },
+        {
+          "id": "battery-hours",
+          "type": "numeric",
+          "skills": ["science.energy-systems.power-and-units"],
+          "prompt": "A home battery holds 54 megajoules. The house draws 2.5 kilowatts all the time. For how many hours does the battery last?",
+          "answer": 6,
+          "unit": "hours",
+          "hints": [
+            {
+              "text": "First turn megajoules into kilowatt-hours: 1 kWh = 3.6 MJ.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "54 ÷ 3.6 = 15 kWh, and 15 ÷ 2.5 = 6 hours.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 21.6,
+              "feedback": "54 is in megajoules. Turn it into kilowatt-hours first."
+            },
+            {
+              "answer": 77.76,
+              "feedback": "Divide by 3.6 to get kilowatt-hours. Do not multiply."
+            },
+            {
+              "answer": 77.8,
+              "feedback": "Divide by 3.6 to get kilowatt-hours. Do not multiply."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trap",
+      "type": "text",
+      "title": "The words matter",
+      "body": "Watch out for one trap. “Kilowatts per hour” is nearly always wrong. A kilowatt already means “energy per time”. If you say how much energy was used, use kilowatt-*hours*."
+    },
+    {
+      "id": "try-words",
+      "type": "check",
+      "title": "Find the mistake",
+      "item": {
+        "id": "news-error",
+        "type": "choice",
+        "skills": ["science.energy-systems.power-and-units"],
+        "prompt": "A news report says: “The new solar park makes 50 megawatts in a year.” What is wrong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A solar park can never have a power as large as 50 megawatts.",
+            "feedback": "Many solar parks are larger than that."
+          },
+          {
+            "id": "b",
+            "text": "A megawatt is a rate, so “in a year” makes no sense."
+          },
+          {
+            "id": "c",
+            "text": "The report should say 50 megawatts per hour.",
+            "feedback": "A megawatt already means energy per time."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is a megawatt an amount or a rate?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The writer may mean a power of 50 MW, or an energy in megawatt-hours.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "bill-unit",
+          "type": "choice",
+          "skills": ["science.energy-systems.power-and-units"],
+          "prompt": "Your electric bill charges you for one of these. Which?",
+          "options": [
+            {
+              "id": "a",
+              "text": "kilowatt-hours"
+            },
+            {
+              "id": "b",
+              "text": "kilowatts",
+              "feedback": "This tells how fast you use energy, and not how much."
+            },
+            {
+              "id": "c",
+              "text": "hours",
+              "feedback": "An hour with a lamp costs less than an hour with an oven."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Do you pay for an amount or for a rate?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You pay for the amount of energy.",
+          "difficulty": 2.4,
+          "sources": ["eia-measure"]
+        },
+        {
+          "id": "two-stations",
+          "type": "choice",
+          "skills": ["science.energy-systems.power-and-units"],
+          "prompt": "Station A has a power of 500 MW and runs 2,000 hours a year. Station B has 200 MW and runs 7,000 hours. Which delivers more energy in a year?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A, because its power is more than twice as large",
+              "feedback": "It also runs far fewer hours."
+            },
+            {
+              "id": "b",
+              "text": "both the same, because power and time balance out",
+              "feedback": "Multiply for each station."
+            },
+            {
+              "id": "c",
+              "text": "B delivers more"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Multiply power by time for each one.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A: 500 × 2,000 = 1,000,000 MWh. B: 200 × 7,000 = 1,400,000 MWh.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Same amount, other rate",
+      "body": "A phone charger and a race car can both use 1 kWh. What is different about the way they do it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “One energy, many units”. Gas is sold in therms, gasoline in gallons, and electricity in kilowatt-hours. How can you compare them?"
+    }
+  ]
+}

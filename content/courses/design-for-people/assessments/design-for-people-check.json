@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "design-for-people-check",
-  "minutes": 25,
+  "minutes": 27,
   "title": "Show what you can do",
-  "summary": "Seventeen questions about needs, models and who gets in.",
+  "summary": "Seventeen questions about needs, models and who gets in, and one hands-on task with a ticket machine.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -549,6 +549,69 @@
       ],
       "explanation": "The same drone helps one place a lot and the other one little. In the city, the people under the route should be asked first.",
       "difficulty": 1.85
+    },
+    {
+      "id": "check-machine",
+      "type": "task",
+      "skills": ["computing.design.user-needs"],
+      "prompt": "Find where a design fails a user, with no hints.",
+      "explanation": "Nia chose with the raised keys, so step 1 went well. Step 2 needs a coin, but the voice did not say so. A voice that says “Please put in a coin” helps. So does a sign with raised dots beside the slot.",
+      "difficulty": 1.4,
+      "points": 3,
+      "goal": "A team tests a ticket machine with Nia, who can’t see. She has a coin in her hand. With the headphones and the raised keys, she chooses a ticket. Then the voice is silent, and she waits. No ticket comes. Make the outer parts transparent. Set the first step that can’t happen until Nia does something more. Then look closely at the part that her fingers must find next.",
+      "materials": [
+        {
+          "id": "test-machine",
+          "name": "Ticket machine",
+          "equipment": "study-model",
+          "model": "ticket-machine"
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-machine-stage",
+          "title": "Where does it fail?",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the outer parts transparent.",
+              "action": "set",
+              "target": "test-machine",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the first step that can’t happen until Nia does something more.",
+              "action": "set",
+              "target": "test-machine",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "She has chosen. What does the machine need from her now?"
+            },
+            {
+              "id": "t-slot",
+              "instruction": "Look closely at the part that her fingers must find next.",
+              "action": "inspect",
+              "target": "test-machine-coin-slot",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "What is in her hand, and where does it go?",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
     }
   ]
 }

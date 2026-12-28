@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "hall-lights",
+  "title": "What will the lights in the sports hall cost?",
+  "industry": "real-estate",
+  "skills": ["science.energy-systems.power-and-units"],
+  "scenario": "A city rents out a sports hall. The lamps take 20 kilowatts, and a kilowatt-hour costs \\$0.15. The manager has to plan the bill for a month of 30 days.",
+  "input": {
+    "ask": "How many hours a day are the lights on?",
+    "options": [
+      {
+        "label": "2 hours",
+        "result": 180,
+        "familiar": 2160,
+        "says": "With little use, a plan by power alone is far too high."
+      },
+      {
+        "label": "8 hours",
+        "result": 720,
+        "familiar": 2160,
+        "says": "A normal day. Hours count as much as kilowatts."
+      },
+      {
+        "label": "16 hours",
+        "result": 1440,
+        "familiar": 2160,
+        "says": "A long day with evening games. The plan gets closer."
+      },
+      {
+        "label": "24 hours",
+        "result": 2160,
+        "familiar": 2160,
+        "says": "Only if the lights never go off do both ways agree."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Cost in a month",
+    "unit": "$"
+  },
+  "method": {
+    "name": "Work out the energy",
+    "about": "Power × hours × days gives kilowatt-hours. Then multiply by the price."
+  },
+  "familiar": {
+    "name": "Go by the power of the lamps",
+    "about": "Plan as if 20 kilowatts were used all the time."
+  },
+  "leavesOut": [
+    "Some bills also charge for the highest power in the month.",
+    "Better lamps would need less power.",
+    "Heating and showers are not in it."
+  ],
+  "numbers": "made-up"
+}

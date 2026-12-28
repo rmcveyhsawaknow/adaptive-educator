@@ -1,0 +1,317 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-build-test",
+  "title": "Read it, build it, test it",
+  "summary": "Read a circuit, count its cost, and test if it does what it should.",
+  "skills": ["science.quantum.build-circuits", "science.quantum.two-qubit-gates"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cnot",
+        "type": "choice",
+        "skills": ["science.quantum.two-qubit-gates"],
+        "prompt": "When does a CNOT swap its target?",
+        "options": [
+          {
+            "id": "a",
+            "text": "always",
+            "feedback": "Then it would be an X gate."
+          },
+          {
+            "id": "b",
+            "text": "when the control is 1"
+          },
+          {
+            "id": "c",
+            "text": "when the target is 1",
+            "feedback": "The target does not decide."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the black dot stand for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The control decides.",
+        "difficulty": 2.4,
+        "sources": ["ibm-multi"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A score for qubits",
+      "body": "A music score shows many instruments at once. A conductor reads it from left to right, and looks at all lines at the same time. A circuit works the same way."
+    },
+    {
+      "id": "read",
+      "type": "image",
+      "title": "Column by column",
+      "image": {
+        "src": "media/read-me.svg",
+        "alt": "Three qubits. X on 1 and H on 2. Then a CNOT from 1 to 3. Then a CNOT from 2 to 3."
+      },
+      "body": "Read it column by column. First, X makes qubit 1 a 1, and H puts qubit 2 into an even mix. Then qubit 1 swaps qubit 3. At the end, qubit 2 swaps qubit 3, but only in the part of the mix in which qubit 2 is 1. The results are 101 and 110, each with 50%.",
+      "sources": ["ibm-circuits", "azure-circuits"]
+    },
+    {
+      "id": "cost",
+      "type": "text",
+      "title": "Gates and depth",
+      "body": "A circuit has two costs. The **number of gates** matters, because each gate can go wrong. The **depth** is the number of steps when gates on different qubits run at the same time. It matters, because the qubits lose their state while time passes. In the picture above, there are 4 gates, and the depth is 3.",
+      "sources": ["ibm-running", "nist-qc"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How many gates does this circuit have, and what is its depth? H on 1, X on 2, H on 3, CNOT from 1 to 2, CNOT from 3 to 4.",
+      "work": [
+        "5 gates: H, X, H and two CNOT.",
+        "Step 1: H on 1, X on 2 and H on 3 run at the same time.",
+        "Step 2: the two CNOT use different qubits, so they run at the same time, too."
+      ],
+      "answer": "5 gates, depth 2.",
+      "sources": ["ibm-running"]
+    },
+    {
+      "id": "layers",
+      "type": "image",
+      "title": "The same, as a picture",
+      "image": {
+        "src": "media/two-layers.svg",
+        "alt": "Four qubits. First column: H on 1, X on 2, H on 3. Second column: a CNOT from 1 to 2, and a CNOT from 3 to 4."
+      },
+      "body": "This is the circuit from the example. Two gates can share a column only if they use different qubits."
+    },
+    {
+      "id": "test",
+      "type": "text",
+      "title": "Test your circuit",
+      "body": "How do you know that a circuit does the right thing? Try it with known starts, such as 00, 01, 10 and 11, and compare with a table. This is a good start, but it is not enough: a wrong *phase* does not show up. So also try a start in an even mix, and measure in the X direction."
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Read a circuit",
+      "item": {
+        "id": "read-circuit",
+        "type": "choice",
+        "skills": ["science.quantum.build-circuits"],
+        "prompt": "Both qubits start in 0. What does this circuit give?",
+        "image": {
+          "src": "media/mystery.svg",
+          "alt": "Two qubits. First an X gate on qubit 1. Then a CNOT with the dot on qubit 1 and the plus on qubit 2."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "11 for certain"
+          },
+          {
+            "id": "b",
+            "text": "10 for certain",
+            "feedback": "The control is 1, so qubit 2 is swapped."
+          },
+          {
+            "id": "c",
+            "text": "00 or 11, equally likely",
+            "feedback": "This would need an H in place of the X."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is the state of the control when the CNOT comes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "X makes qubit 1 a 1. The CNOT then swaps qubit 2 to 1.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "read-count",
+          "type": "numeric",
+          "skills": ["science.quantum.build-circuits"],
+          "prompt": "How many gates does this circuit have?",
+          "image": {
+            "src": "media/three-cnots.svg",
+            "alt": "Two qubits with three CNOT gates. The dot is on qubit 1, then on qubit 2, then on qubit 1. The plus is always on the other one."
+          },
+          "answer": 3,
+          "unit": "gates",
+          "hints": [
+            {
+              "text": "A dot and its plus belong to one gate.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There are three CNOT gates, each with a dot and a plus.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "A dot and a plus together are one gate."
+            },
+            {
+              "answer": 2,
+              "feedback": "There are two qubits, but more gates."
+            }
+          ]
+        },
+        {
+          "id": "read-swap",
+          "type": "choice",
+          "skills": ["science.quantum.build-circuits"],
+          "prompt": "The start is 10. What is the result?",
+          "image": {
+            "src": "media/three-cnots.svg",
+            "alt": "Two qubits with three CNOT gates. The dot is on qubit 1, then on qubit 2, then on qubit 1. The plus is always on the other one."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "10",
+              "feedback": "Follow each CNOT: 10, 11, 01, 01."
+            },
+            {
+              "id": "b",
+              "text": "11",
+              "feedback": "This is the state after the first gate only."
+            },
+            {
+              "id": "c",
+              "text": "01"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Write down both digits after each gate.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10 becomes 11, then 01, and the last gate does nothing, because its control is 0. The three gates have swapped the two qubits.",
+          "difficulty": 3.4,
+          "sources": ["ibm-multi"]
+        }
+      ]
+    },
+    {
+      "id": "try-depth",
+      "type": "check",
+      "title": "Cost and test",
+      "item": {
+        "id": "depth-count",
+        "type": "numeric",
+        "skills": ["science.quantum.build-circuits"],
+        "prompt": "A circuit has H on 1, CNOT from 1 to 2, CNOT from 2 to 3, X on 4 and T on 4. What is its depth?",
+        "answer": 3,
+        "unit": "steps",
+        "hints": [
+          {
+            "text": "Which gates share a qubit, so that one has to wait?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "H and the two CNOT have to wait for each other. X and T on qubit 4 run beside them.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "This is the number of gates."
+          },
+          {
+            "answer": 2,
+            "feedback": "The second CNOT has to wait for the first, because both use qubit 2."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "depth-easy",
+          "type": "choice",
+          "skills": ["science.quantum.build-circuits"],
+          "prompt": "Which two gates can run at the same time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "H on qubit 1 and X on qubit 1",
+              "feedback": "Both need the same qubit."
+            },
+            {
+              "id": "b",
+              "text": "H on qubit 1 and X on qubit 2"
+            },
+            {
+              "id": "c",
+              "text": "H on qubit 1 and a CNOT from 1 to 2",
+              "feedback": "Both need qubit 1."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which pair has no qubit in common?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They use different qubits.",
+          "difficulty": 2.4,
+          "sources": ["ibm-running"]
+        },
+        {
+          "id": "depth-hard",
+          "type": "choice",
+          "skills": ["science.quantum.build-circuits"],
+          "prompt": "Your circuit passes the test with 00, 01, 10 and 11. A colleague says that it may still be wrong. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Because the gates may have run in another order.",
+              "feedback": "The order is fixed by the circuit."
+            },
+            {
+              "id": "b",
+              "text": "Because each start needs many more shots.",
+              "feedback": "More shots make the counts more exact. They still do not show a phase."
+            },
+            {
+              "id": "c",
+              "text": "Because a wrong phase does not show with these starts."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do these four starts have in common? Which gate leaves them as they are?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A stray Z gate changes nothing that you would see here. With an even mix at the start and a measurement in X, it shows.",
+          "difficulty": 3.4,
+          "sources": ["info"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Trust, but test",
+      "body": "You find a circuit with 1,000 gates online. Before you trust it, which three small tests would you do?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now the lab: you predict what gates do, and reach three states on the quantum board."
+    }
+  ]
+}

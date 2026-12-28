@@ -1,7 +1,7 @@
 # Review of Maps and biomes
 
 - Verdict: passed
-- Fingerprint: bfe73987323fef46
+- Fingerprint: b2b4195c4183418a
 - Reviewed: 2026-12-27
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -37,4 +37,4 @@
 
 ## Later changes
 
-None.
+- 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.

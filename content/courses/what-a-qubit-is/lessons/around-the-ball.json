@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "around-the-ball",
+  "title": "Around the ball",
+  "summary": "Find out what the phase is, and why it matters although a measurement does not show it.",
+  "skills": ["science.quantum.state-sphere", "science.quantum.qubit-states"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-equator",
+        "type": "choice",
+        "skills": ["science.quantum.state-sphere"],
+        "prompt": "An arrow points to the equator. What is the chance of 0?",
+        "options": [
+          {
+            "id": "a",
+            "text": "50%"
+          },
+          {
+            "id": "b",
+            "text": "0%",
+            "feedback": "This is at the bottom."
+          },
+          {
+            "id": "c",
+            "text": "100%",
+            "feedback": "This is at the top."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How far is it to both ends?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The equator is just as far from the top as from the bottom.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Same results, same state?",
+      "body": "Two qubits both give 0 half of the time and 1 half of the time. Are they in the same state? You can measure each kind a million times, and still not see a difference. But there may be one."
+    },
+    {
+      "id": "scene-around",
+      "type": "scene",
+      "title": "Halfway around",
+      "cue": "focus",
+      "target": "equator",
+      "model": "qubit-sphere",
+      "view": "transparent",
+      "step": "around",
+      "body": "The arrow has gone halfway around the ball. Look at the columns: nothing changed. But the arrow points to another place, so it is another state. The angle around the ball is called the **phase**. The green mark is where it starts, at 0 degrees.",
+      "sources": ["bloch", "info"]
+    },
+    {
+      "id": "above",
+      "type": "image",
+      "title": "Two numbers for each state",
+      "image": {
+        "src": "media/from-above.svg",
+        "alt": "Two balls seen from above, with angles around the edge: 0 on the right, 90 at the top, 180 left, 270 below. One arrow points to 0, the other to 90."
+      },
+      "body": "Seen from above, the phase is an angle on a circle, as on a protractor that goes all the way around. So a state has two numbers:\n\n- how far it *leans* from the top, from 0 to 180 degrees. This sets the chances.\n- its *phase* around the ball, from 0 to 360 degrees. The measurement does not show it.",
+      "sources": ["bloch", "info"]
+    },
+    {
+      "id": "use",
+      "type": "text",
+      "title": "From phase to chance",
+      "body": "Then who needs the phase? The *next gate* does. A gate can turn the whole ball, so that a difference in phase becomes a difference in lean. For example, one well-known gate takes the arrow with phase 0 to the top, and the arrow with phase 180 to the bottom. Now one measurement tells them apart. Quantum programs depend on this.",
+      "sources": ["info"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "State A leans 90 degrees, with a phase of 0. State B leans 90 degrees, with a phase of 180. A gate turns A to the top and B to the bottom. What does a measurement give before the gate, and after it?",
+      "work": [
+        "Before the gate, both are on the equator. Each gives 0 or 1 with 50%.",
+        "After the gate, A is at the top. It always gives 0.",
+        "After the gate, B is at the bottom. It always gives 1."
+      ],
+      "answer": "Before, you can’t tell them apart. After, you can, for certain."
+    },
+    {
+      "id": "try-same",
+      "type": "check",
+      "title": "Lean or phase?",
+      "item": {
+        "id": "same-chance",
+        "type": "choice",
+        "skills": ["science.quantum.state-sphere"],
+        "prompt": "Which two states have the same chance of 1, but are **not** the same state?",
+        "options": [
+          {
+            "id": "a",
+            "text": "lean 60, phase 0; and lean 120, phase 0",
+            "feedback": "They lean differently, so the chances differ."
+          },
+          {
+            "id": "b",
+            "text": "lean 90, phase 45; and lean 90, phase 45",
+            "feedback": "These are the same state."
+          },
+          {
+            "id": "c",
+            "text": "lean 60, phase 0; and lean 60, phase 90"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which number sets the chance?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The same lean gives the same chances. The phase is different, so they are two states.",
+        "difficulty": 2.9,
+        "sources": ["info"]
+      },
+      "others": [
+        {
+          "id": "phase-easy",
+          "type": "choice",
+          "skills": ["science.quantum.state-sphere"],
+          "prompt": "What does the phase of a state tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how likely the result 1 is in the next measurement",
+              "feedback": "This is the lean."
+            },
+            {
+              "id": "b",
+              "text": "how far around the ball the arrow points"
+            },
+            {
+              "id": "c",
+              "text": "how long the qubit has existed",
+              "feedback": "It is an angle, not a time."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which of the two numbers do you see from above?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is the angle around the ball, seen from above.",
+          "difficulty": 2.4,
+          "sources": ["bloch", "info"]
+        },
+        {
+          "id": "phase-poles",
+          "type": "choice",
+          "skills": ["science.quantum.state-sphere"],
+          "prompt": "The arrow points straight up. A gate now changes the phase by 90 degrees. What happens to the state?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing, because the arrow at the top does not move."
+            },
+            {
+              "id": "b",
+              "text": "It moves to the equator.",
+              "feedback": "A change of phase turns around the axis. It changes no lean."
+            },
+            {
+              "id": "c",
+              "text": "The chance of 1 rises from 0% to 25%, a quarter of the way.",
+              "feedback": "The lean is still 0 degrees."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does “east” mean when you stand at the North Pole?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At the North Pole of the Earth, you can turn around on the spot and stay at the pole. It is the same here.",
+          "difficulty": 3.4,
+          "sources": ["bloch"]
+        }
+      ]
+    },
+    {
+      "id": "try-opposite",
+      "type": "check",
+      "title": "Can you tell them apart?",
+      "item": {
+        "id": "opposite",
+        "type": "choice",
+        "skills": ["science.quantum.state-sphere"],
+        "prompt": "Two states can be told apart *for certain* only when they are at opposite ends of the ball. Which pair can?",
+        "options": [
+          {
+            "id": "a",
+            "text": "lean 0, and lean 90 with phase 0",
+            "feedback": "They are only a quarter circle apart."
+          },
+          {
+            "id": "b",
+            "text": "lean 90 with phase 0, and lean 90 with phase 180"
+          },
+          {
+            "id": "c",
+            "text": "lean 60 with phase 0, and lean 120 with phase 0 too",
+            "feedback": "They are 60 degrees apart."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which two points lie on a straight line through the middle?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They are 180 degrees apart. A gate can turn one to the top, and then the other one is at the bottom.",
+        "difficulty": 2.9,
+        "sources": ["bloch", "info"]
+      },
+      "others": [
+        {
+          "id": "opposite-easy",
+          "type": "choice",
+          "skills": ["science.quantum.state-sphere"],
+          "prompt": "Which state is opposite to 0?",
+          "options": [
+            {
+              "id": "a",
+              "text": "any state on the equator",
+              "feedback": "These are a quarter circle away."
+            },
+            {
+              "id": "b",
+              "text": "0 itself",
+              "feedback": "Opposite means on the other end."
+            },
+            {
+              "id": "c",
+              "text": "1"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Go through the middle of the ball to the other end.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0 is at the top, and 1 at the bottom.",
+          "difficulty": 2.4,
+          "sources": ["bloch"]
+        },
+        {
+          "id": "opposite-hard",
+          "type": "choice",
+          "skills": ["science.quantum.qubit-states"],
+          "prompt": "Someone gives you *one* qubit. It is either 0, or an even mix with phase 0. You measure it and get 0. What do you know?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It was 0.",
+              "feedback": "The even mix gives 0 half of the time, too."
+            },
+            {
+              "id": "b",
+              "text": "It could have been either one."
+            },
+            {
+              "id": "c",
+              "text": "It was the even mix, and not the 0.",
+              "feedback": "0 always gives 0."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which of the two could have given this result?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the result 1 would have settled it: the state 0 never gives 1.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Phase in music",
+      "body": "Two singers sing the same note. If their waves are in step, it gets louder. If they are opposite, it gets quieter. The step of the wave is also called phase. How is this like the qubit?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What makes a real qubit?” From the map, you go to the things in a lab."
+    }
+  ]
+}

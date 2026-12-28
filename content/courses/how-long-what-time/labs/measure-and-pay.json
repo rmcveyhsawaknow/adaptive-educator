@@ -1,0 +1,256 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "measure-and-pay",
+  "minutes": 9,
+  "title": "Measure, set the time, and pay",
+  "summary": "Use a ruler, a clock and coins.",
+  "skills": ["math.measurement.use-ruler", "math.measurement.tell-time", "math.measurement.money"],
+  "goal": "Both strips are measured, and the number line shows how much longer one is. The clock shows 25 minutes after 8. The mat has 41 cents on it.",
+  "difficulty": -2.1,
+  "materials": [
+    {
+      "id": "short-strip",
+      "name": "Short strip",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 4
+      }
+    },
+    {
+      "id": "long-strip",
+      "name": "Long strip",
+      "equipment": "paper-strip",
+      "values": {
+        "length": 9
+      }
+    },
+    {
+      "id": "ruler",
+      "name": "Ruler",
+      "equipment": "ruler"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 1
+      }
+    },
+    {
+      "id": "clock",
+      "name": "Clock",
+      "equipment": "clock"
+    },
+    {
+      "id": "quarter",
+      "name": "Quarter",
+      "equipment": "coin",
+      "quantity": 2,
+      "values": {
+        "cents": 25
+      }
+    },
+    {
+      "id": "dime",
+      "name": "Dime",
+      "equipment": "coin",
+      "quantity": 3,
+      "values": {
+        "cents": 10
+      }
+    },
+    {
+      "id": "nickel",
+      "name": "Nickel",
+      "equipment": "coin",
+      "quantity": 2,
+      "values": {
+        "cents": 5
+      }
+    },
+    {
+      "id": "penny",
+      "name": "Penny",
+      "equipment": "coin",
+      "quantity": 4,
+      "values": {
+        "cents": 1
+      }
+    },
+    {
+      "id": "mat",
+      "name": "Mat",
+      "equipment": "mat"
+    }
+  ],
+  "stages": [
+    {
+      "id": "measure",
+      "title": "Measure",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "measure-short",
+          "instruction": "Guess how long the short strip is. Then measure it with the ruler.",
+          "action": "measure",
+          "target": "short-strip",
+          "with": "ruler",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 3.94,
+            "max": 4.06,
+            "unit": "in"
+          },
+          "hint": "Pick up the ruler. Then use it on the short strip.",
+          "feedback": "Use the ruler on the short strip."
+        },
+        {
+          "id": "measure-long",
+          "instruction": "Now measure the long strip.",
+          "action": "measure",
+          "target": "long-strip",
+          "with": "ruler",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 8.94,
+            "max": 9.06,
+            "unit": "in"
+          },
+          "hint": "Pick up the ruler. Then use it on the long strip.",
+          "feedback": "Use the ruler on the long strip."
+        },
+        {
+          "id": "how-much-longer",
+          "instruction": "How many inches longer is the long strip? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 5
+          },
+          "hint": "Start with the length of the long strip. Take away the short one.",
+          "feedback": "Look at your two numbers. How far is it from the small one to the big one?"
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "title": "Set the clock",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-minutes",
+          "instruction": "The film starts 25 minutes after 8. Set the minutes first.",
+          "action": "set",
+          "target": "clock",
+          "check": {
+            "type": "equals",
+            "property": "minute",
+            "value": 25
+          },
+          "hint": "Count by fives from the top.",
+          "feedback": "Count by fives: 5, 10, 15, 20, 25."
+        },
+        {
+          "id": "set-hour",
+          "instruction": "Now set the hour.",
+          "action": "set",
+          "target": "clock",
+          "check": {
+            "type": "equals",
+            "property": "hour",
+            "value": 8
+          },
+          "hint": "The short hand tells the hour.",
+          "feedback": "The film starts after 8. The hour is 8."
+        }
+      ]
+    },
+    {
+      "id": "pay",
+      "title": "Pay 41 cents",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "pay-quarter",
+          "instruction": "An apple costs 41¢. Start with one quarter on the mat.",
+          "action": "place",
+          "target": "quarter",
+          "to": "mat",
+          "check": {
+            "type": "range",
+            "property": "cents",
+            "min": 25,
+            "max": 25
+          },
+          "hint": "It is the biggest coin.",
+          "feedback": "Put just one quarter on the mat."
+        },
+        {
+          "id": "pay-dime",
+          "instruction": "Now put on one dime. How much is on the mat now?",
+          "action": "place",
+          "target": "dime",
+          "to": "mat",
+          "check": {
+            "type": "range",
+            "property": "cents",
+            "min": 35,
+            "max": 35
+          },
+          "hint": "25, and 10 more.",
+          "feedback": "You need a quarter and a dime now. Take off what is too much."
+        },
+        {
+          "id": "pay-nickel",
+          "instruction": "Which coin makes 40¢? Put it on.",
+          "action": "place",
+          "target": "nickel",
+          "to": "mat",
+          "check": {
+            "type": "range",
+            "property": "cents",
+            "min": 40,
+            "max": 40
+          },
+          "hint": "You need 5 more cents.",
+          "feedback": "35, and 5 more. Take off what is too much."
+        },
+        {
+          "id": "pay-penny",
+          "instruction": "Which coin makes 41¢? Put it on.",
+          "action": "place",
+          "target": "penny",
+          "to": "mat",
+          "check": {
+            "type": "range",
+            "property": "cents",
+            "min": 41,
+            "max": 41
+          },
+          "hint": "You need just 1 more cent.",
+          "feedback": "40, and 1 more. Take off what is too much."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-2md"]
+}

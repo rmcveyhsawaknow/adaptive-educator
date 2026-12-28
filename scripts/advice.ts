@@ -44,6 +44,7 @@ const PROSE = new Set([
   'instruction',
   'hint',
   'teaching',
+  'does',
 ])
 
 /** What is still from docs/content/templates/. A course may have a step called "replace-filter". */

@@ -1,7 +1,7 @@
 import type { Equipment, Values } from '../equipment/outfit'
 import type { World } from '../interaction/world'
 import { choice, number, runModels } from '../lab/model-table'
-import { asText, logRigs, rounding, TO_LOG, within } from './logger'
+import { asText, guardSettings, logRigs, rounding, TO_LOG, within } from './logger'
 
 // Samples that are pulled until they break, beams that are loaded in the middle, and columns that buckle.
 // No three.js here. The numbers are typical ones for each material, and not from one real sample.
@@ -255,14 +255,9 @@ export const MATERIALS = {
 
 export function simulateMaterials(world: World): void {
   // Goggles can come off once a sample is in place, so each rig looks again before it pushes harder.
-  world.addGuard(({ action, target, property, value }) => {
-    if (action !== 'set' || (property !== 'stretch' && property !== 'load')) return null
-    if (!Object.hasOwn(MATERIALS, world.thing(target).equipment ?? '')) return null
-    if (Number(value) <= Number(world.value(target, property))) return null
-    const isSafe = world.things.some(
-      ({ id, equipment }) => equipment === 'safety-goggles' && world.placeOf(id).at === 'worn',
-    )
-    return isSafe ? null : { message: `Put on the safety goggles first. ${GOGGLES.why}`, unsafe: true }
+  guardSettings(world, MATERIALS, ['stretch', 'load'], {
+    gear: { id: 'safety-goggles', name: 'safety goggles' },
+    why: GOGGLES.why,
   })
   const wants = (what: string) => (rig: { id: string; on(): unknown }) =>
     rig.on() ? undefined : `Put a ${what} in the ${world.thing(rig.id).name} first.`

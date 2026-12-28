@@ -41,6 +41,7 @@ import {
   needRecords,
 } from './fields.ts'
 import { stateSchema, type StateFacts, type StateSubject } from './states.ts'
+import { partOf, PARTS } from '../engine/parts.ts'
 import { checkSkills } from '../engine/skill-graph.ts'
 
 export interface ContentProblem {
@@ -375,7 +376,15 @@ function checkFields(library: ContentLibrary, files: ReadonlyMap<string, string>
     if (from.length < 2 && allRead)
       report(`industries/${id}.json`, [], 'At least two fields have to name it in their industries')
   }
-  for (const [id, { examples }] of library.courses)
+  for (const [id, { course, examples }] of library.courses) {
+    course.people?.forEach(({ industry }, i) => {
+      if (!files.has(`industries/${industry}.json`))
+        report(
+          `courses/${id}/course.json`,
+          ['people', i, 'industry'],
+          `There is no industries/${industry}.json`,
+        )
+    })
     for (const [name, { industry }] of examples)
       if (!files.has(`industries/${industry}.json`))
         report(
@@ -383,6 +392,7 @@ function checkFields(library: ContentLibrary, files: ReadonlyMap<string, string>
           ['industry'],
           `There is no industries/${industry}.json`,
         )
+  }
   /** A number is found by its id, so one id stands for one number in all files. */
   const seen = new Map<string, string>()
   for (const [id, need] of library.need) {
@@ -647,6 +657,25 @@ function checkCourse(
       }
       item.skills.forEach((skill) => assessed.add(skill))
     })
+    if (assessment.parts && assessment.delivery.mode === 'adaptive')
+      report(file, ['parts'], 'Parts need fixed delivery, so that every learner is asked about each')
+    const { parts = [], passScore } = assessment
+    if (assessment.delivery.mode === 'fixed')
+      parts.forEach((part, i) => {
+        const points = assessment.items
+          .filter(({ skills }) => partOf(parts, skills) === part)
+          .map((item) => item.points ?? 1)
+        const all = points.reduce((sum, value) => sum + value, 0)
+        if (all < PARTS.minPoints)
+          report(
+            file,
+            ['parts', i],
+            `Only ${all} points are about this alone. Ask for at least ${PARTS.minPoints}`,
+          )
+        else if (all - Math.max(...points) < part.floor * all - 1e-9)
+          report(file, ['parts', i], 'One miss alone would decide about this. Add items or lower the floor')
+        if (part.floor > passScore) report(file, ['parts', i, 'floor'], 'The floor is above the pass score')
+      })
     if (assessment.delivery.mode === 'adaptive' && assessment.delivery.maxItems > assessment.items.length)
       report(file, ['delivery', 'maxItems'], `There are only ${assessment.items.length} items`)
     checkReferences(assessment, file, root, course.sources, files, report)

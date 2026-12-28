@@ -570,6 +570,15 @@ const courseKind = z.enum([
   'geography',
 ] as const satisfies readonly CourseKind[])
 
+/** Who uses what a course teaches. For learners who are too young for an industry example. */
+const personSchema = z.strictObject({
+  industry: id.describe('Id of a file in industries/'),
+  who: text(40).describe('For example "A baker"'),
+  does: text(140)
+    .regex(/[.!?]$/, 'End with a full stop, because it is read aloud')
+    .describe('One short sentence, for example "Counts eggs in tens to fill the boxes."'),
+})
+
 export const courseSchema = z
   .strictObject({
     ...editorSchema,
@@ -583,6 +592,13 @@ export const courseSchema = z
       kind: courseKind.describe('Chooses the environment. Book work follows the learner preference'),
     }),
     interests: interestsSchema.optional().describe('Only when it differs from the subject'),
+    people: z
+      .array(personSchema)
+      .min(1)
+      .max(3)
+      .refine((people) => uniqueValues(people.map(({ who }) => who)), 'The same person is listed twice')
+      .optional()
+      .describe('People who use this at work, shown on the page of the course'),
     skills: skills.describe('Skills the course teaches'),
     prerequisites: z.array(skillId).optional().describe('Skills the learner should already have'),
     standards: standards.min(1),
@@ -668,6 +684,29 @@ export const assessmentSchema = z.strictObject({
       })
       .describe('Each next item is picked by information gain'),
   ]),
+  parts: z
+    .array(
+      z.strictObject({
+        id,
+        title: label,
+        domains: z
+          .array(
+            z
+              .string()
+              .regex(
+                /^[a-z0-9-]+\.[a-z0-9-]+$/,
+                'Use a subject and a domain, such as "engineering.fluids"',
+              ),
+          )
+          .min(1)
+          .refine(uniqueValues, 'The same domain is listed twice'),
+        floor: share.describe('The least share of its points, from 0 to 1'),
+      }),
+    )
+    .min(2)
+    .refine(uniqueIds, uniqueIdsMessage)
+    .optional()
+    .describe('Disciplines with a result of their own. To pass, the learner reaches the floor of each'),
   items: z.array(itemSchema).min(1).refine(uniqueIds, uniqueIdsMessage),
 })
 

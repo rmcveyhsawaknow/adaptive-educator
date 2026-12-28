@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "see-and-compose-check",
-  "minutes": 30,
+  "minutes": 32,
   "title": "Show what you can do",
-  "summary": "Twenty-five questions about color, depth, messages, better versions, belonging and judging.",
+  "summary": "Twenty-five questions about color, depth, messages, better versions, belonging and judging, and one hands-on task with a painting.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -807,6 +807,69 @@
       ],
       "explanation": "It takes the other view seriously, names a criterion, and points to what can be seen.",
       "difficulty": 1.85
+    },
+    {
+      "id": "check-layers",
+      "type": "task",
+      "skills": ["arts.visual.revise-artwork"],
+      "prompt": "Plan a late change for a painter, with no hints.",
+      "explanation": "The criterion is not met, because the tree draws the eye first. The painting is in step 4: the colors are on, and the varnish is not. So the painter covers the tree with new top paint, and asks again.",
+      "difficulty": 1.4,
+      "points": 3,
+      "goal": "A painter has set a criterion: “People should notice the house first.” Five friends look at the picture. All five notice the *tree* first. All colors are already on the cloth, but there is no varnish yet. Set the view to *transparent*. Set the step that the painting is in. Then look closely at the layer in which the painter should cover the tree.",
+      "materials": [
+        {
+          "id": "test-painting",
+          "name": "Oil painting",
+          "equipment": "study-model",
+          "model": "framed-painting"
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-layers-stage",
+          "title": "A late change",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-see",
+              "instruction": "Make the outer parts transparent.",
+              "action": "set",
+              "target": "test-painting",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-stage",
+              "instruction": "Set the step that the painting is in. All colors are on, and there is no varnish yet.",
+              "action": "set",
+              "target": "test-painting",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "Which step comes just before the varnish?"
+            },
+            {
+              "id": "t-cover",
+              "instruction": "Look closely at the layer in which the painter should cover the tree.",
+              "action": "inspect",
+              "target": "test-painting-paint",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "New paint goes on top of the old. Which layer with colors lies on top?",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
     }
   ]
 }
