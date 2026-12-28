@@ -1,23 +1,32 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "a-small-exhibition",
-  "minutes": 20,
+  "minutes": 23,
   "title": "A small exhibition",
-  "summary": "Hang six pictures in balance, sort near and far, choose the parts of a poster, and find real reasons.",
+  "summary": "Hang six pictures in balance, sort near and far, choose the parts of a poster, find real reasons, and look under the paint.",
   "place": {
     "variant": "art-gallery",
     "bay": "message"
   },
-  "sources": ["getty-principles", "libre-air", "planetary-poster", "met-wave"],
+  "sources": [
+    "getty-principles",
+    "libre-air",
+    "planetary-poster",
+    "met-wave",
+    "nga-terms",
+    "ng-under",
+    "mci"
+  ],
   "guidance": ["guided", "hinted", "independent"],
   "skills": [
     "arts.visual.color-composition",
     "arts.visual.perspective",
     "arts.visual.visual-message",
-    "arts.responding.judge-art"
+    "arts.responding.judge-art",
+    "arts.visual.revise-artwork"
   ],
   "difficulty": 1.2,
-  "goal": "You prepare a small exhibition at school. Do parts 1 to 5 in order.\n\n1. Hang all six pictures on the gallery wall. The wall has 4 columns. Columns 1 and 2 are the left half. Columns 3 and 4 are the right half. Level 1 is the upper row, and level 2 is the lower row. If a place is taken, the two pictures swap. Each picture has a strength from 1 to 5. It says how much the picture draws the eye. The strengths are 5, 4, 3, 3, 2 and 1. Both halves must draw the eye equally. There is more than one way. Then press Check.\n2. A student wants to paint a deep landscape and has five notes. Put each one on “Looks near” or “Looks far”.\n3. A club cleans up a river. Its poster should bring people there. They walk by and have three seconds. Put each part on “On the poster” or “Leave out”.\n4. Put three lines of the poster on the rack. The largest letters go on the left, and the smallest on the right.\n5. Visitors wrote about the Great Wave. Put each sentence on “A reason from the picture” or “Not about the picture”.",
+  "goal": "You prepare a small exhibition at school. Do parts 1 to 6 in order.\n\n1. Hang all six pictures on the gallery wall. The wall has 4 columns. Columns 1 and 2 are the left half. Columns 3 and 4 are the right half. Level 1 is the upper row, and level 2 is the lower row. If a place is taken, the two pictures swap. Each picture has a strength from 1 to 5. It says how much the picture draws the eye. The strengths are 5, 4, 3, 3, 2 and 1. Both halves must draw the eye equally. There is more than one way. Then press Check.\n2. A student wants to paint a deep landscape and has five notes. Put each one on “Looks near” or “Looks far”.\n3. A club cleans up a river. Its poster should bring people there. They walk by and have three seconds. Put each part on “On the poster” or “Leave out”.\n4. Put three lines of the poster on the rack. The largest letters go on the left, and the smallest on the right.\n5. Visitors wrote about the Great Wave. Put each sentence on “A reason from the picture” or “Not about the picture”.\n6. The oil painting hangs on its own stand. Cut it open. Look closely at the layer that sets light and dark, before any details. The painter now thinks that the tree stands in the wrong place. Set the step in which the tree is already drawn, but a new place for it costs the least work.",
   "materials": [
     {
       "id": "wall",
@@ -203,6 +212,12 @@
       "id": "j-small",
       "name": "“The boats are low and long, so the people seem helpless.”",
       "equipment": "card"
+    },
+    {
+      "id": "canvas-model",
+      "name": "Oil painting",
+      "equipment": "study-model",
+      "model": "framed-painting"
     }
   ],
   "stages": [
@@ -462,6 +477,50 @@
           "feedback": "Look for something that every visitor can see in the picture."
         }
       ]
+    },
+    {
+      "id": "layers-stage",
+      "title": "Under the paint",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "paint-open",
+          "instruction": "Cut the oil painting open.",
+          "action": "set",
+          "target": "canvas-model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "paint-first",
+          "instruction": "Look closely at the layer that sets light and dark, before any details.",
+          "action": "inspect",
+          "target": "canvas-model-first-paint",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lies on the sketch and under the top paint.",
+          "find": true
+        },
+        {
+          "id": "paint-step",
+          "instruction": "The tree is already drawn. Set the step in which a new place for it costs the least work.",
+          "action": "set",
+          "target": "canvas-model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "Which step shows where things will be, before any color is on the cloth?",
+          "feedback": "In this step, are there already lines? And is there no color yet?"
+        }
+      ]
     }
   ],
   "hazards": [],
@@ -472,7 +531,7 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 20,
+    "targetMinutes": 23,
     "passScore": 0.7
   }
 }

@@ -375,7 +375,15 @@ function checkFields(library: ContentLibrary, files: ReadonlyMap<string, string>
     if (from.length < 2 && allRead)
       report(`industries/${id}.json`, [], 'At least two fields have to name it in their industries')
   }
-  for (const [id, { examples }] of library.courses)
+  for (const [id, { course, examples }] of library.courses) {
+    course.people?.forEach(({ industry }, i) => {
+      if (!files.has(`industries/${industry}.json`))
+        report(
+          `courses/${id}/course.json`,
+          ['people', i, 'industry'],
+          `There is no industries/${industry}.json`,
+        )
+    })
     for (const [name, { industry }] of examples)
       if (!files.has(`industries/${industry}.json`))
         report(
@@ -383,6 +391,7 @@ function checkFields(library: ContentLibrary, files: ReadonlyMap<string, string>
           ['industry'],
           `There is no industries/${industry}.json`,
         )
+  }
   /** A number is found by its id, so one id stands for one number in all files. */
   const seen = new Map<string, string>()
   for (const [id, need] of library.need) {

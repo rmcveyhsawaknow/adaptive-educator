@@ -1,0 +1,288 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "fast-or-patient",
+  "title": "Fast or patient",
+  "summary": "Compare hardware by two numbers: how long a qubit holds its state, and how long a step takes.",
+  "skills": ["science.quantum.hardware-kinds"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-alike",
+        "type": "choice",
+        "skills": ["science.quantum.hardware-kinds"],
+        "prompt": "Which qubits are all exactly alike?",
+        "options": [
+          {
+            "id": "a",
+            "text": "superconducting circuits on one chip",
+            "feedback": "Each circuit comes out a little different."
+          },
+          {
+            "id": "b",
+            "text": "ions of the same kind"
+          },
+          {
+            "id": "c",
+            "text": "none of them",
+            "feedback": "Atoms of one kind are all alike."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which are made by nature?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All atoms of one kind, with the same mass, are the same everywhere.",
+        "difficulty": 2.7,
+        "sources": ["ions"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two cooks",
+      "body": "One cook is quick but forgets the recipe after a minute. Another one is slow and remembers it for hours. Who can cook the longer meal?"
+    },
+    {
+      "id": "two",
+      "type": "text",
+      "title": "Two clocks",
+      "body": "A qubit loses its state after a while. How long it holds is its **coherence time**. A step on qubits is a **gate**, and it takes time, too. For a calculation, both count.\n\n- Gates between two superconducting qubits take some tens of nanoseconds, billionths of a second.\n- Gates between two ions typically take 10 to 100 microseconds, millionths of a second. That is about a thousand times slower.\n- But some ions hold their state for minutes.",
+      "sources": ["ions"]
+    },
+    {
+      "id": "ratio",
+      "type": "text",
+      "title": "How many steps fit?",
+      "body": "So ask: *how many steps fit in before the state is lost?*\n\n**steps = coherence time ÷ time for one gate**\n\nBoth times must have the same unit. A review of 2019 gave about 1,000 steps for superconducting circuits, and about a million for ions. These numbers move from year to year.",
+      "sources": ["ions"]
+    },
+    {
+      "id": "clocks",
+      "type": "image",
+      "title": "Two machines",
+      "image": {
+        "src": "media/two-clocks.svg",
+        "alt": "A table. Machine A holds its state for 100 microseconds, and one step takes 0.05. Machine B holds it for 2,000,000 microseconds, and one step takes 50."
+      },
+      "body": "Here are two made-up machines. The sign μs stands for microseconds. Which one do you think fits in more steps?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How many steps fit in on machine A, and how many on machine B?",
+      "work": ["A: 100 ÷ 0.05 = 2,000 steps.", "B: 2,000,000 ÷ 50 = 40,000 steps."],
+      "answer": "A fits in 2,000 steps, and B 40,000. The slow machine wins this contest."
+    },
+    {
+      "id": "butfast",
+      "type": "text",
+      "title": "Speed counts, too",
+      "body": "But speed counts as well. Quantum programs are run again and again, often thousands of times, because each run gives only one result. Machine A does a million steps in a twentieth of a second. Machine B needs 50 seconds. And this is only an upper limit: gates also make errors of their own."
+    },
+    {
+      "id": "try-ratio",
+      "type": "check",
+      "title": "Count the steps",
+      "item": {
+        "id": "steps-fit",
+        "type": "numeric",
+        "skills": ["science.quantum.hardware-kinds"],
+        "prompt": "A qubit holds its state for 200 microseconds. One gate takes 0.1 microseconds. How many gates fit in at most?",
+        "answer": 2000,
+        "unit": "gates",
+        "hints": [
+          {
+            "text": "Divide the long time by the short time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "200 ÷ 0.1 = 2,000.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "You multiplied. How many times does 0.1 fit into 200?"
+          },
+          {
+            "answer": 200,
+            "feedback": "This is the time. How many gates fit into each microsecond?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "steps-easy",
+          "type": "numeric",
+          "skills": ["science.quantum.hardware-kinds"],
+          "prompt": "A qubit holds its state for 60 microseconds. One gate takes 2 microseconds. How many gates fit in at most?",
+          "answer": 30,
+          "unit": "gates",
+          "hints": [
+            {
+              "text": "How many times does 2 fit into 60?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60 ÷ 2 = 30.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 120,
+              "feedback": "You multiplied. Divide the times."
+            },
+            {
+              "answer": 58,
+              "feedback": "You subtracted. Divide the times."
+            }
+          ]
+        },
+        {
+          "id": "steps-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.hardware-kinds"],
+          "prompt": "An ion holds its state for 0.5 seconds. One gate takes 25 microseconds. How many gates fit in at most? One second has 1,000,000 microseconds.",
+          "answer": 20000,
+          "unit": "gates",
+          "hints": [
+            {
+              "text": "First bring both times to microseconds.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.5 seconds are 500,000 microseconds. And 500,000 ÷ 25 = 20,000.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 40000,
+              "feedback": "You used a whole second. It is half a second."
+            },
+            {
+              "answer": 0.02,
+              "feedback": "The two times have different units."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-pick",
+      "type": "check",
+      "title": "Pick a machine",
+      "item": {
+        "id": "pick-machine",
+        "type": "choice",
+        "skills": ["science.quantum.hardware-kinds"],
+        "prompt": "A program needs 5,000 steps in a row. Machine C fits in 2,000 steps and is fast. Machine D fits in 30,000 and is slow. Which can run it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "C, because it takes the steps much faster",
+            "feedback": "Its state is lost after 2,000 steps."
+          },
+          {
+            "id": "b",
+            "text": "neither of them",
+            "feedback": "5,000 is less than 30,000."
+          },
+          {
+            "id": "c",
+            "text": "only D, because the state must last to the end"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Compare 5,000 with both limits.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Speed does not help when the state is lost on the way.",
+        "difficulty": 3.2
+      },
+      "others": [
+        {
+          "id": "pick-easy",
+          "type": "choice",
+          "skills": ["science.quantum.hardware-kinds"],
+          "prompt": "What does a long coherence time mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The qubit keeps its state for long."
+            },
+            {
+              "id": "b",
+              "text": "Each step takes long.",
+              "feedback": "That is the time of a gate."
+            },
+            {
+              "id": "c",
+              "text": "The machine takes a long time to cool down.",
+              "feedback": "That has nothing to do with the qubit’s state."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which clock tells how long the memory lasts?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A long coherence time is good. A long gate time is not.",
+          "difficulty": 2.7
+        },
+        {
+          "id": "pick-hard",
+          "type": "choice",
+          "skills": ["science.quantum.hardware-kinds"],
+          "prompt": "Two machines both fit in 10,000 steps. A task needs 1,000 steps and must be run 100,000 times. What decides now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nothing, both are equal",
+              "feedback": "They can still differ a lot in speed."
+            },
+            {
+              "id": "b",
+              "text": "the time of one gate, because there are so many runs"
+            },
+            {
+              "id": "c",
+              "text": "the coherence time, because it must be as long as possible",
+              "feedback": "Both can hold their state for all 1,000 steps."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Both pass the first test. What is left to compare?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both can do the task. With the gates of machines A and B from before, that is 5 seconds or more than an hour.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Ask back",
+      "body": "“Our machine is the fastest.” “Our qubits live the longest.” Which question would you ask each company?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Colder than space”. You open the machine that cools a chip."
+    }
+  ]
+}
