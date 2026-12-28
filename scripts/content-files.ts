@@ -4,7 +4,8 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative, resolve, sep } from 'node:path'
 import type { Plugin } from 'vite'
 import { gradeBandSchema, type Pathway } from '../src/schema/content.ts'
-import type { ContentIndex, CourseCard, StateList } from '../src/schema/content-index.ts'
+import type { ContentIndex, CourseCard, StateCoverage, StateList } from '../src/schema/content-index.ts'
+import type { Coverage } from '../src/schema/coverage.ts'
 import type { StateFacts } from '../src/schema/states.ts'
 import { validateContent, type ContentLibrary } from '../src/schema/validate.ts'
 
@@ -37,18 +38,34 @@ export function buildStates(library: ContentLibrary, sources = '{"sources":[]}')
   const { sources: list } = JSON.parse(sources) as { sources: { id: string; title: string }[] }
   const titles = new Map(list.map(({ id, title }) => [id, title]))
   return Object.fromEntries(
-    [...library.states].map(([code, { $schema: _, ...facts }]) => [
-      code,
-      JSON.parse(JSON.stringify(facts), (key, value: unknown) =>
+    [...library.states].map(([code, { $schema: _, ...facts }]) => {
+      const coverage = library.coverage.get(code)
+      const shown = JSON.parse(JSON.stringify(facts), (key, value: unknown) =>
         key === 'moreSources'
           ? undefined
           : key === 'basedOn'
             ? (value as string[]).map((id) => titles.get(id) ?? id)
             : value,
-      ) as StateFacts,
-    ]),
+      ) as StateFacts
+      return [code, { ...shown, ...(coverage && { coverage: countCoverage(library, coverage) }) }]
+    }),
   )
 }
+
+const countCoverage = ({ courses }: ContentLibrary, { compared, subjects }: Coverage): StateCoverage => ({
+  compared,
+  subjects: Object.fromEntries(
+    Object.entries(subjects).map(([subject, entries]) => [
+      subject,
+      entries.map(({ covered, part, courses: ids = [], ...entry }) => ({
+        ...entry,
+        covered: covered.length,
+        part: part.length,
+        courses: ids.map((id) => ({ id, title: courses.get(id)!.course.title })),
+      })),
+    ]),
+  ),
+})
 
 export function buildIndex(library: ContentLibrary, drafts: boolean): ContentIndex {
   const courses = [...library.courses.values()]

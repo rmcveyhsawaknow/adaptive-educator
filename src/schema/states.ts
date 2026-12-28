@@ -5,17 +5,17 @@ import { DIPLOMA_AREAS, STATES, STATE_SUBJECTS, type StateCode, type StateSubjec
 
 export * from './state-names.ts'
 
-const line = (max: number) =>
+export const line = (max: number) =>
   z
     .string()
     .max(max)
     .regex(/^[^\r\n]*$/, 'Must be a single line')
     .refine((value) => value.trim() !== '', 'Must not be blank')
     .refine((value) => !/<[a-zA-Z/!]/.test(value), 'HTML is not allowed')
-const name = line(200)
-const note = line(400).describe('In our own words. Never the text of a standard')
+export const name = line(200)
+export const note = line(400).describe('In our own words. Never the text of a standard')
 
-const url = z
+export const url = z
   .string('Add a full https address')
   .max(500)
   .refine((value) => {
@@ -24,15 +24,15 @@ const url = z
   }, 'Use a full https address')
   .meta({ format: 'uri', pattern: '^https://' })
 const DAY = 86_400_000
-const checked = z.iso
+export const checked = z.iso
   .date('Use a real date such as "2026-12-27"')
   .refine((day) => day >= '2026-01-01', 'This project did not exist yet on this date')
   // One day more, because it can already be tomorrow where the page was read.
   .refine((day) => Date.parse(day) <= Date.now() + DAY, 'This date is still to come')
   .describe('The day the source was read')
 const year = z.number().int().min(1980).max(2050)
-const unique = (list: readonly unknown[]) => new Set(list).size === list.length
-const listOnce = <T extends z.ZodType>(item: T) =>
+export const unique = (list: readonly unknown[]) => new Set(list).size === list.length
+export const listOnce = <T extends z.ZodType>(item: T) =>
   z.array(item).min(1).refine(unique, 'The same value is listed twice')
 
 /** Every fact says where it was read and when. */
@@ -87,7 +87,7 @@ const none = z
   .strictObject({ status: z.literal('none'), ...read, note: note.optional() })
   .describe('The state says it has none')
 
-const grades = listOnce(z.number().int().min(0).max(12))
+export const grades = listOnce(z.number().int().min(0).max(12))
 
 const documentSchema = fact(
   {

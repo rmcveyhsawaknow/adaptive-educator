@@ -1,0 +1,321 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "after-the-meal",
+  "title": "After the meal",
+  "summary": "Read a graph of blood sugar, and explain what insulin and glucagon do.",
+  "skills": ["science.life.homeostasis"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-loop",
+        "type": "choice",
+        "skills": ["science.life.homeostasis"],
+        "prompt": "What does the control center do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It makes the heat that the body needs.",
+            "feedback": "That is the work of an effector."
+          },
+          {
+            "id": "b",
+            "text": "It feels the cold on the skin.",
+            "feedback": "That is the work of a sensor."
+          },
+          {
+            "id": "c",
+            "text": "It compares the value with the set point."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of the switch in the heating system.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Then it gives orders to the effectors.",
+        "difficulty": 1.7,
+        "sources": ["os-homeostasis"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Sugar around the clock",
+      "body": "You eat only a few times a day. But your brain needs sugar every second, even at night. How do you get through eight hours of sleep?"
+    },
+    {
+      "id": "graph",
+      "type": "image",
+      "title": "A hill that comes down again",
+      "image": {
+        "src": "media/sugar.svg",
+        "alt": "A graph. Sugar in the blood is at 85 before a meal, rises to 132 an hour after it, and is back at 84 three and a half hours after the meal."
+      },
+      "body": "Bread, rice and fruit all bring *glucose*, a sugar, into the blood. The graph shows a made-up healthy person. After the meal, the sugar goes up. Then something brings it down again, to about the value from before. The unit mg/dL tells how many milligrams of sugar are in a tenth of a liter of blood. Before a meal, 70 to 100 is usual.",
+      "sources": ["os-pancreas"]
+    },
+    {
+      "id": "insulin",
+      "type": "text",
+      "title": "Two signals, two directions",
+      "body": "The sensor and control center is the *pancreas*, an organ behind the stomach. It sends out two **hormones**. Hormones are signals that travel in the blood.\n\n- **Insulin** says: “There is a lot of sugar. Take it in!” Body cells take up sugar, and the liver stores some. So the sugar in the blood goes *down*.\n- **Glucagon** says: “There is too little. Let some out!” The liver frees stored sugar. So the sugar in the blood goes *up*.",
+      "sources": ["os-pancreas"]
+    },
+    {
+      "id": "negative",
+      "type": "text",
+      "title": "Against the change",
+      "body": "Look at what both loops do. A change happens, and the response turns it *around*. Too much leads to less, and too little leads to more. This is called **negative feedback**. The word “negative” does not mean “bad” here. It means “against the change”.",
+      "sources": ["os-homeostasis"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "It is 3 a.m., and you last ate at 7 p.m. Your blood sugar begins to fall below the usual range. What happens next?",
+      "work": [
+        "The pancreas senses that the sugar is low.",
+        "It sends out more glucagon, and less insulin.",
+        "The liver frees stored sugar.",
+        "The sugar goes back up. Then less glucagon is sent out."
+      ],
+      "answer": "The liver feeds the blood while you sleep. This is negative feedback, because the fall is turned around.",
+      "sources": ["os-pancreas"]
+    },
+    {
+      "id": "try-hormone",
+      "type": "check",
+      "title": "Which signal?",
+      "item": {
+        "id": "after-breakfast",
+        "type": "choice",
+        "skills": ["science.life.homeostasis"],
+        "prompt": "Your blood sugar has gone up to 130 after breakfast. What does the pancreas do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It sends out more insulin, so cells take up sugar."
+          },
+          {
+            "id": "b",
+            "text": "It sends out more glucagon, so the liver frees sugar.",
+            "feedback": "Then there would be even more sugar."
+          },
+          {
+            "id": "c",
+            "text": "It waits until the muscles have used up the sugar.",
+            "feedback": "It does not wait. Which signal lowers the sugar?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Should the sugar go up or down now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Insulin brings the sugar down again.",
+        "difficulty": 1.7,
+        "sources": ["os-pancreas"]
+      },
+      "others": [
+        {
+          "id": "liver-store",
+          "type": "choice",
+          "skills": ["science.life.homeostasis"],
+          "prompt": "Where does much of the sugar in your blood come from at night?",
+          "options": [
+            {
+              "id": "a",
+              "text": "from the air that you breathe",
+              "feedback": "Is there sugar in the air?"
+            },
+            {
+              "id": "b",
+              "text": "from the stores in your liver"
+            },
+            {
+              "id": "c",
+              "text": "from the bones in your back",
+              "feedback": "Which organ stores sugar after a meal?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which organ stored sugar after the meal?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Glucagon tells the liver to let it out.",
+          "difficulty": 1.25,
+          "sources": ["os-pancreas"]
+        },
+        {
+          "id": "read-the-graph",
+          "type": "choice",
+          "skills": ["science.life.homeostasis"],
+          "prompt": "Look at the graph. When does insulin probably do the most work?",
+          "image": {
+            "src": "media/sugar.svg",
+            "alt": "A graph. Blood sugar is 85 until 0.5 hours, 132 at 1.5 hours, 98 at 2.5 hours, and 84 at 4 and 5 hours."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "in the first half hour, before the meal",
+              "feedback": "The sugar is steady there."
+            },
+            {
+              "id": "b",
+              "text": "from hour 4 to hour 5",
+              "feedback": "The sugar is steady there."
+            },
+            {
+              "id": "c",
+              "text": "from hour 1.5 to hour 2.5"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where does the line go down fastest?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There the sugar falls fastest. Cells are taking it up.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "diabetes",
+      "type": "text",
+      "title": "When the loop is broken",
+      "body": "In **diabetes**, this loop does not work as it should, and too much sugar stays in the blood. In *type 1*, the body’s own defense has destroyed the cells that make insulin. People need to take in insulin every day. *Type 2* is far more common. Here, the cells do not respond well to insulin, and later the pancreas may make too little. More than 37 million people in the United States had diabetes in 2019. With good care, they can work, play sports and have families like anyone else.",
+      "sources": ["niddk"]
+    },
+    {
+      "id": "try-broken",
+      "type": "check",
+      "title": "Find the broken part",
+      "item": {
+        "id": "type-one",
+        "type": "choice",
+        "skills": ["science.life.homeostasis"],
+        "prompt": "In type 1 diabetes, which part of the loop is missing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the sugar that comes from the food that people eat",
+            "feedback": "Food still brings sugar."
+          },
+          {
+            "id": "b",
+            "text": "the signal that tells cells to take up sugar"
+          },
+          {
+            "id": "c",
+            "text": "the blood that carries the sugar",
+            "feedback": "The blood still flows."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does insulin say to the cells?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Most or all of the cells that make insulin are destroyed. So little or no signal is sent.",
+        "difficulty": 1.75,
+        "sources": ["niddk"]
+      },
+      "others": [
+        {
+          "id": "type-two",
+          "type": "choice",
+          "skills": ["science.life.homeostasis"],
+          "prompt": "In type 2 diabetes, the pancreas may send insulin. Why does the sugar still stay high?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The insulin turns into sugar on its way to the cells.",
+              "feedback": "Insulin is a signal, and not a sugar."
+            },
+            {
+              "id": "b",
+              "text": "There are no cells left in the body.",
+              "feedback": "The cells are there. How do they act?"
+            },
+            {
+              "id": "c",
+              "text": "The cells do not respond well to the signal."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is the signal sent? Do the cells respond?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The signal comes, but the cells hardly respond.",
+          "difficulty": 1.3,
+          "sources": ["niddk"]
+        },
+        {
+          "id": "low-sugar",
+          "type": "choice",
+          "skills": ["science.life.homeostasis"],
+          "prompt": "Ana has type 1 diabetes. She took her insulin, but then she did not eat, and she ran for an hour. Now she is shaky. What has most likely happened?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Her blood sugar has fallen too low."
+            },
+            {
+              "id": "b",
+              "text": "Her blood sugar has gone up too high.",
+              "feedback": "What do insulin and muscle work both do to the sugar?"
+            },
+            {
+              "id": "c",
+              "text": "Her set point has moved to a new value.",
+              "feedback": "The set point is the same. What happened to the sugar?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Did sugar come in? Did sugar go out?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Insulin and exercise both take sugar out of the blood, and no food brought new sugar in. This can become dangerous fast. A person who is awake needs fast sugar, such as juice, right away. Tell an adult.",
+          "difficulty": 2.2,
+          "sources": ["niddk-low"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "A loop made by people",
+      "body": "Some people with diabetes wear three linked devices. One measures sugar. A small program works out how much insulin is needed. A pump gives it. Which part of the loop is each one?",
+      "sources": ["niddk-artificial"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When more leads to more”. Not every loop turns a change around."
+    }
+  ]
+}

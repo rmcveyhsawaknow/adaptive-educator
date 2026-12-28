@@ -16,15 +16,19 @@ function* linksIn(value: unknown, path = ''): Generator<{ path: string; url: str
 }
 
 /** Links to a host that is not in outbound-hosts.json. The page about the states shows these links. */
-export function linkProblems(states: States, allowed: Readonly<Record<string, string>>): ContentProblem[] {
-  return [...states].flatMap(([code, facts]) => {
+export function linkProblems(
+  files: ReadonlyMap<string, object>,
+  allowed: Readonly<Record<string, string>>,
+  folder: 'states' | 'coverage' = 'states',
+): ContentProblem[] {
+  return [...files].flatMap(([code, facts]) => {
     const seen = new Set<string>()
     return [...linksIn(facts)].flatMap(({ path, url }) => {
       const { hostname } = new URL(url)
       if (Object.hasOwn(allowed, hostname) || seen.has(hostname)) return []
       seen.add(hostname)
       const message = `Add ${hostname} to "links" in scripts/outbound-hosts.json`
-      return [{ file: `standards/states/${code}.json`, path, message }]
+      return [{ file: `standards/${folder}/${code}.json`, path, message }]
     })
   })
 }

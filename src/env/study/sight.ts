@@ -1,4 +1,4 @@
-import { Triangle, Vector3, type Mesh } from 'three'
+import { Box3, Triangle, Vector3, type Mesh } from 'three'
 
 // Finds a place on each part that the learner can see, for the labels. Testing with rays would take a detailed model
 // seconds, because each ray looks at every triangle. So each part has points spread over its surface, and the picture is
@@ -11,6 +11,9 @@ const LEAST = 60
 const SQUARES = 44
 /** How many of the eight squares around a place have to show the part too, or it could be a gap between points. */
 const AROUND = 2
+/** With less than this share of a part in sight, it has to show in one piece, or it only shines through such gaps. */
+const LITTLE = 0.15
+const ONE_PIECE = 5
 /** How much better another place has to be before a label moves to it. */
 const LOYALTY = 2
 /** How long one frame may look, in ms, and how many points it takes between two looks at the clock. */
@@ -44,23 +47,27 @@ function spread(parts: ReadonlyMap<string, readonly Mesh[]>): Point[] {
   const triangle = new Triangle()
   const all = [...parts].map(([part, meshes]) => {
     let area = 0
+    const box = new Box3()
     const triangles = meshes.flatMap((mesh) => {
       const { index, attributes } = mesh.geometry
       const count = (index?.count ?? attributes.position.count) / 3
       return Array.from({ length: count }, (_, i) => {
         const corners = [0, 1, 2].map((n) => index?.getX(i * 3 + n) ?? i * 3 + n) as Point['corners']
         triangle.setFromAttributeAndIndices(attributes.position, ...corners)
-        for (const at of [triangle.a, triangle.b, triangle.c]) at.applyMatrix4(mesh.matrixWorld)
+        for (const at of [triangle.a, triangle.b, triangle.c])
+          box.expandByPoint(at.applyMatrix4(mesh.matrixWorld))
         area += triangle.getArea()
         return { mesh, corners, upTo: area }
       })
     })
-    return { part, triangles, area }
+    // A part with many folds, such as a honeycomb, shows no more of itself than a box around it.
+    const { x, y, z } = box.getSize(corner)
+    return { part, triangles, area, seen: Math.min(area, 2 * (x * y + y * z + z * x)) }
   })
-  const whole = all.reduce((sum, { area }) => sum + area, 0)
-  return all.flatMap(({ part, triangles, area }) => {
+  const whole = all.reduce((sum, { seen }) => sum + seen, 0)
+  return all.flatMap(({ part, triangles, area, seen }) => {
     if (!area) return []
-    const count = Math.max(LEAST, Math.round((area / whole) * POINTS))
+    const count = Math.max(LEAST, Math.round((seen / whole) * POINTS))
     let at = 0
     return Array.from({ length: count }, (_, i): Point => {
       while (triangles[at].upTo < ((i + 0.5) / count) * area && at < triangles.length - 1) at++
@@ -80,6 +87,8 @@ export class Sight {
   readonly #radius: number
   readonly #nearest = new Float32Array(SQUARES * SQUARES)
   readonly #owner = new Int32Array(SQUARES * SQUARES)
+  /** The squares in which each part would be seen if nothing stood in front of it. */
+  readonly #covered = new Map<string, Set<number>>()
   #found = new Map<string, Point>()
   readonly #eye = new Vector3()
   #pose = ''
@@ -113,6 +122,7 @@ export class Sight {
       this.#eye.copy(eye)
       this.#nearest.fill(Infinity)
       this.#owner.fill(-1)
+      this.#covered.clear()
     }
     const end = performance.now() + budget
     ahead.copy(this.#middle).sub(this.#eye)
@@ -130,6 +140,8 @@ export class Sight {
         )
         if (Math.min(x, y) < 0 || Math.max(x, y) >= SQUARES) continue
         const square = y * SQUARES + x
+        if (!this.#covered.has(point.part)) this.#covered.set(point.part, new Set())
+        this.#covered.get(point.part)!.add(square)
         if (depth >= this.#nearest[square]) continue
         this.#nearest[square] = depth
         this.#owner[square] = this.#next
@@ -162,6 +174,7 @@ export class Sight {
         squares.reduce((sum, square) => sum + of(square), 0) / squares.length
       const [mx, my] = [mean((square) => square % SQUARES), mean((square) => Math.floor(square / SQUARES))]
       const own = new Set(squares)
+      const least = squares.length < LITTLE * this.#covered.get(part)!.size ? ONE_PIECE : AROUND
       let best = -Infinity
       for (const square of squares) {
         const [x, y] = [square % SQUARES, Math.floor(square / SQUARES)]
@@ -170,7 +183,7 @@ export class Sight {
           for (let dx = -1; dx <= 1; dx++)
             if ((dx || dy) && x + dx >= 0 && x + dx < SQUARES && own.has((y + dy) * SQUARES + x + dx))
               around++
-        if (around < AROUND) continue
+        if (around < least) continue
         const point = this.#points[owners[square]]
         const score = around - Math.hypot(x - mx, y - my) * 0.4 + (before.has(point) ? LOYALTY : 0)
         if (score <= best) continue
