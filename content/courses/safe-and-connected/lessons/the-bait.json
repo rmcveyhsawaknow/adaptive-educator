@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-bait",
+  "title": "The bait",
+  "summary": "Spot a message that wants to trick you.",
+  "skills": ["computing.systems.stay-secure"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-reuse",
+        "type": "choice",
+        "skills": ["computing.systems.stay-secure"],
+        "prompt": "Why should you not use one password for all accounts?",
+        "options": [
+          {
+            "id": "a",
+            "text": "One leak would open all of them."
+          },
+          {
+            "id": "b",
+            "text": "It would be too long.",
+            "feedback": "It can have any length."
+          },
+          {
+            "id": "c",
+            "text": "The websites would not allow it.",
+            "feedback": "They do not know about each other."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What happens if one website loses its list?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Thieves try stolen passwords on other websites.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Why break in?",
+      "body": "The best lock does not help if you open the door yourself. Why should a thief spend weeks on your password, if a nice message can make you hand it over?"
+    },
+    {
+      "id": "bait",
+      "type": "image",
+      "title": "Something smells fishy",
+      "image": {
+        "src": "media/bait.svg",
+        "alt": "Email from Game Team, help@gamez-help.example. Your acount will be deleted in 1 HOUR! Send your password now to keep your coins: gamez-login.example/save."
+      },
+      "body": "A message that pretends to be from someone you trust, in order to get your data, is called **phishing**. It sounds like *fishing*, and it works like it: there is a bait and a hook. Look at this one. How many things seem odd to you?",
+      "sources": ["ftc-phishing"]
+    },
+    {
+      "id": "signs",
+      "type": "text",
+      "title": "Five signs",
+      "body": "Here are common signs.\n\n- *Hurry or fear:* “in 1 hour”, “your account will be deleted”.\n- *A gift* that is too good to be true.\n- *It asks for money* or gift cards, or it says to tell no one.\n- *It asks for secrets*, such as a password or a code.\n- *The address is odd:* `gamez-help.example` is not the real website of the game.\n\nMistakes such as *acount* used to be a good sign. Today, AI can write fake messages with no mistakes at all.",
+      "sources": ["ftc-phishing", "cisa-phishing"]
+    },
+    {
+      "id": "do",
+      "type": "text",
+      "title": "Stop, check, report",
+      "body": "What should you do?\n\n1. **Stop.** Do not click and do not answer.\n2. **Check another way.** Open the app or type the address that you know. Is there a problem at all?\n3. **Report it and delete it.** Tell an adult.\n\nWhat if you have already clicked? This happens to smart people, too. It is not a reason to be ashamed. Tell an adult *quickly*, and change the password.",
+      "sources": ["ftc-phishing"]
+    },
+    {
+      "id": "secret",
+      "type": "text",
+      "title": "No secrets from your adults",
+      "body": "If anyone online asks you to keep a secret from the adults you trust, tell one of them right away. You have not done anything wrong."
+    },
+    {
+      "id": "pretend",
+      "type": "text",
+      "title": "Not only email",
+      "body": "Tricks like this also come by text, by phone or in a game chat. Someone can even copy the photo of a friend, or the voice of a person that you know. A question that only the real person can answer helps. So does a call to the number that you already have.",
+      "sources": ["ftc-family"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Omar gets a text from “Grandma”: “I have a new number. I need \\$200 today. Please do not tell Mom.” What should he think?",
+      "work": [
+        "Hurry: *today*. Money. And a secret: *do not tell*. These are three signs.",
+        "He does not answer the new number.",
+        "He calls Grandma on the number that he has had for years."
+      ],
+      "answer": "Grandma picks up and knows nothing about it. Omar tells his mom, and they report the text. (The story is made up, but such messages are common.)",
+      "sources": ["ftc-family"]
+    },
+    {
+      "id": "try-spot",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-fishy",
+        "type": "choice",
+        "skills": ["computing.systems.stay-secure"],
+        "prompt": "Three messages arrive. Which one is most likely phishing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Your library: “Your book is due on Friday.”",
+            "feedback": "It asks for nothing."
+          },
+          {
+            "id": "b",
+            "text": "Your coach: “Practice starts at 5 today, not at 4.”",
+            "feedback": "It asks for no secret. If you are not sure, you can call."
+          },
+          {
+            "id": "c",
+            "text": "A “store”: “You won! Log in within 5 minutes.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look for hurry, gifts and secrets.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A great gift, a rush and a link where you should log in: three signs at once.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "phish-word",
+          "type": "choice",
+          "skills": ["computing.systems.stay-secure"],
+          "prompt": "What is *phishing*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "trying all passwords one by one",
+              "feedback": "This is brute force."
+            },
+            {
+              "id": "b",
+              "text": "a trick message that wants your data"
+            },
+            {
+              "id": "c",
+              "text": "a program that keeps passwords",
+              "feedback": "This is a password manager."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the thief do: guess, or ask?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It pretends to come from someone you trust.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "no-mistake",
+          "type": "choice",
+          "skills": ["computing.systems.stay-secure"],
+          "prompt": "A message from “your bank” has a perfect logo and no spelling mistakes. It asks you to confirm your password with a link. What do you think?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A real bank would not ask for this."
+            },
+            {
+              "id": "b",
+              "text": "It is real, because there are no mistakes.",
+              "feedback": "Anyone can copy a logo and write well."
+            },
+            {
+              "id": "c",
+              "text": "It is real, because you have an account there.",
+              "feedback": "Thieves write to many people. Some have an account."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does it want from you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It asks for a secret by a link. This is what matters, not how it looks.",
+          "difficulty": 1.45,
+          "sources": ["cisa-phishing"]
+        }
+      ]
+    },
+    {
+      "id": "try-react",
+      "type": "check",
+      "title": "What now?",
+      "item": {
+        "id": "what-now",
+        "type": "order",
+        "skills": ["computing.systems.stay-secure"],
+        "prompt": "Kim has typed her password into a fake website. Now she notices it. Put the steps in a good order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "She closes the fake website."
+          },
+          {
+            "id": "b",
+            "text": "She opens the real one by typing the address herself."
+          },
+          {
+            "id": "c",
+            "text": "She changes her password there."
+          },
+          {
+            "id": "d",
+            "text": "She and an adult check if anything in her account was changed."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What stops the thief? What can wait a minute?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First get away, then lock the door. After this, look around inside. If an adult is near, she can tell them at any step. If she used this password anywhere else, she changes it there, too.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "check-other",
+          "type": "choice",
+          "skills": ["computing.systems.stay-secure"],
+          "prompt": "Your “phone company” texts that you must pay a bill at once. What is the safest way to check?",
+          "options": [
+            {
+              "id": "a",
+              "text": "answer the text and ask",
+              "feedback": "You would be talking to the sender of the text."
+            },
+            {
+              "id": "b",
+              "text": "click the link and look at the website",
+              "feedback": "It may be a copy that looks real."
+            },
+            {
+              "id": "c",
+              "text": "use the number on an old bill"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which way does *not* come from the message?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Use a way that you already know, and not one from the message.",
+          "difficulty": 0.5,
+          "sources": ["ftc-phishing"]
+        },
+        {
+          "id": "friend-link",
+          "type": "choice",
+          "skills": ["computing.systems.stay-secure"],
+          "prompt": "Your friend Sam sends: “lol is this you in this video??” with a link. Sam never writes like this. What may have happened?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sam has found a video of you.",
+              "feedback": "Then why does it not sound like Sam?"
+            },
+            {
+              "id": "b",
+              "text": "Someone is using Sam’s account."
+            },
+            {
+              "id": "c",
+              "text": "The link is safe, because Sam is a friend.",
+              "feedback": "Is it really Sam who writes?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who might be writing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Thieves use stolen accounts to reach friends. Ask Sam in another way, such as a call.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Know your weak spot",
+      "body": "Which bait would work best on *you*: a gift, a scare, or a friend who needs help? If you know your weak spot, you can watch for it. What will you do when such a message comes?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Attack and defense”, you meet a few more tricks, and what stops them."
+    }
+  ]
+}
