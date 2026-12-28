@@ -16,6 +16,8 @@ import { buildShop, placed, WALL, type Bay } from '../equipment/shop'
 import { COLOR, Kit, SAFETY, SIZE, type Vec3 } from '../look'
 import type { SceneModule } from '../registry'
 import { table } from './furniture'
+import { BRING_FORCES } from '../lab/forces-models'
+import { lyingOn } from '../lab/model-table'
 import { BRING } from '../lab/nature-models'
 import { BEAKER, LAB_MODELS } from './science-lab-tools'
 
@@ -285,6 +287,33 @@ function discoveryTable(): Bay {
   }
 }
 
+/** Where something lies on a model. */
+const SEATS: Record<string, Vec3> = { microscope: [-0.13, 0.107, 0.02], 'sample-tester': [0, 0.055, 0.03] }
+
+function physicsTable(): Bay {
+  return {
+    wall: COLOR.mint,
+    build(kit) {
+      table(kit, [0, 0, -1.8], [3.4, BENCH, 1.1], COLOR.oak, COLOR.iron)
+      // A poster of white light that a prism spreads into colors
+      kit.box([1.7, 0.8, 0.03], COLOR.iron, { at: [0, 1.95, WALL + 0.02] })
+      kit.box([0.7, 0.02, 0.02], COLOR.paper, { at: [-0.45, 1.93, WALL + 0.045], turn: [0, 0, 0.2] })
+      kit.cylinder(0.16, 0.02, COLOR.daylight, { at: [0, 1.97, WALL + 0.045], turn: [PI / 2, 0, 0] }, 3)
+      const colors = [0xd8493f, 0xe58a3a, 0xe8c547, 0x5d8a4a, 0x4b6a94, 0x6c4a86]
+      for (const [i, color] of colors.entries())
+        kit.box([0.72, 0.026, 0.02], color, {
+          at: [0.45, 2.02 - i * 0.05, WALL + 0.045],
+          turn: [0, 0, 0.08 - i * 0.055],
+        })
+    },
+    fixed: {},
+    bench: { at: [0, BENCH, -1.8], width: 2.15, depth: 0.95 },
+    shadows: [{ at: [0, 0, -1.8], size: [3.6, 1.3] }],
+    lamp: [0, 2.2, -1.1],
+    view: { eye: [0, 1.72, 0.12], target: [0, 1.02, -1.8] },
+  }
+}
+
 const BAYS: Record<string, () => Bay> = {
   'chemistry-bench': chemistryBench,
   'measuring-bench': measuringBench,
@@ -292,6 +321,7 @@ const BAYS: Record<string, () => Bay> = {
   'circuit-bench': circuitBench,
   'demonstration-table': demonstrationTable,
   'discovery-table': discoveryTable,
+  'physics-table': physicsTable,
 }
 
 const INDICATORS: Record<string, Vec3> = {
@@ -454,27 +484,25 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
     })
   }
 
-  for (const [equipment, bring] of Object.entries(BRING)) {
+  for (const [equipment, bring] of Object.entries({ ...BRING, ...BRING_FORCES })) {
     for (const { id, object } of all(equipment)) {
       const read = (property: string) => world.value(id, property)
-      const slide = () => {
-        const on = world.things.find((thing) => {
-          const place = world.placeOf(thing.id)
-          return place.at === 'on' && place.id === id
-        })
-        return on && (on.values ?? {})
+      const on = () => {
+        const thing = lyingOn(world, id)
+        return thing && (thing.values ?? {})
       }
-      if (equipment === 'microscope') {
+      const place = SEATS[equipment]
+      if (place) {
         const seat = new Object3D()
-        seat.position.set(-0.13, 0.107, 0.02)
+        seat.position.set(...place)
         object.add(seat)
         slots[id] = [seat]
       }
-      const draw = bring(object, { read, slide })
-      const { controls = [] } = world.thing(id)
+      const { controls = [], values } = world.thing(id)
+      const draw = bring(object, { read, on, values })
       let seen = ''
       follow.push(() => {
-        const now = [...controls.map(({ property }) => read(property)), JSON.stringify(slide())].join()
+        const now = [...controls.map(({ property }) => read(property)), JSON.stringify(on())].join()
         if (now === seen) return
         seen = now
         draw()
@@ -495,6 +523,6 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
       foam.update(delta)
       if (reducedMotion) foam.object.visible = false
     },
-    interaction: { world, objects, views, slots, closeUps: ['discovery-table'] },
+    interaction: { world, objects, views, slots, closeUps: ['discovery-table', 'physics-table'] },
   }
 }

@@ -1,22 +1,10 @@
 import type { Catalog, Values } from '../equipment/outfit'
-import type { Control, NumberControl, Thing, World } from '../interaction/world'
+import type { World } from '../interaction/world'
+import { choice, number, runModels } from './model-table'
 
 // Living things, weather, rocks and space at the discovery table. Each one is a small model: a few settings, and
 // results that follow from them. docs/environments/science-lab.md says what each model leaves out.
 // No three.js here. `nature-models.ts` draws them.
-
-const number = (
-  property: string,
-  name: string,
-  range: Omit<NumberControl, 'type' | 'property' | 'name'>,
-): Control => ({ type: 'number', property, name, ...range })
-const choice = (property: string, name: string, options: string[]): Control => ({
-  type: 'choice',
-  property,
-  name,
-  options: options.map((option) => ({ value: option.replaceAll(' ', '-'), label: option })),
-  value: options[0]!.replaceAll(' ', '-'),
-})
 
 const between = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 const tidy = (value: number, digits = 1) => Number(value.toFixed(digits))
@@ -305,21 +293,11 @@ export const NATURE = {
 } satisfies Catalog
 
 /** Keeps the results in line with the settings, and says what a person would see. */
-export function simulateNature(world: World): void {
-  const things = world.things.filter(({ equipment = '' }) => Object.hasOwn(NATURE, equipment))
-  if (!things.length) return
-  const update = ({ id, equipment }: Thing) => {
-    const read = (property: string) => Number(world.value(id, property))
-    const show = (values: Record<string, number | string | boolean>) => {
-      for (const [property, value] of Object.entries(values)) world.setValue(id, property, value)
-    }
-    const say = (note: string) => world.setNote(id, note)
+export const simulateNature = (world: World): void =>
+  runModels(world, NATURE, ({ id, equipment, read, show, say, on }) => {
     switch (equipment) {
       case 'microscope': {
-        const slide = world.things.find((thing) => {
-          const place = world.placeOf(thing.id)
-          return place.at === 'on' && place.id === id
-        })
+        const slide = on()
         const power = read('magnification')
         const [at, off] = SHARP[power]!
         const far = Math.abs(read('focus') - at)
@@ -427,21 +405,4 @@ export function simulateNature(world: World): void {
         )
       }
     }
-  }
-  for (const thing of things) update(thing)
-  world.subscribe((outcome) => {
-    // A lesson can set things out without a deed.
-    if (!outcome) for (const thing of things) update(thing)
   })
-  world.addEffect(({ action, target, to }) => {
-    if (action === 'travel') return
-    for (const thing of things) update(thing)
-    // A slide on the microscope changes what the screen shows.
-    const changed = action === 'place' && to !== undefined ? to : action === 'set' ? target : undefined
-    if (changed === undefined || world.stations.some(({ id }) => id === changed)) return
-    const { equipment = '' } = world.thing(changed)
-    if (!Object.hasOwn(NATURE, equipment)) return
-    const note = world.noteOf(changed)
-    return note ? { message: `${note[0]!.toUpperCase()}${note.slice(1)}.` } : undefined
-  })
-}

@@ -1,5 +1,6 @@
 import { outfit, type Catalog } from '../equipment/outfit'
 import { simulate } from '../lab/experiments'
+import { FORCES, simulateForces } from '../lab/forces'
 import { NATURE, simulateNature } from '../lab/nature'
 import type { WorldModule } from '../registry'
 
@@ -293,10 +294,16 @@ export const LAB_EQUIPMENT = {
 
   // Living things, weather, rocks and space
   ...NATURE,
+
+  // Magnets, light, waves, motion and heat
+  ...FORCES,
 } satisfies Catalog
 
 /** Tables with nothing of their own. A lab that uses another bay has no such place, because it would be empty. */
-const TABLES = [{ id: 'discovery-table', name: 'discovery table' }]
+const TABLES = [
+  { id: 'discovery-table', name: 'discovery table' },
+  { id: 'physics-table', name: 'physics table' },
+]
 
 export const createWorld: WorldModule['createWorld'] = ({ bay = 'safety-station', materials }) => {
   const world = outfit({
@@ -339,11 +346,25 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'safety-station'
       'circuit-bench': ['resistor-100', 'resistor-200', 'bulb', 'voltmeter', 'ammeter'],
       'demonstration-table': ['cart', 'weight', 'stopwatch'],
       'discovery-table': Object.keys(NATURE),
+      // The high boards stand at the back, so they hide nothing. A lab can also ask for the collision track.
+      'physics-table': [
+        'light-box',
+        'lens-bench',
+        'wave-spring',
+        'push-box',
+        'coil',
+        'string-box',
+        'insulated-cup',
+        'sample-tester',
+        'magnet-pair',
+        'material-sample',
+      ],
     },
     start: bay,
     materials,
   })
   simulate(world)
   simulateNature(world)
+  simulateForces(world)
   return world
 }

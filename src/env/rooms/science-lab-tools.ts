@@ -1,5 +1,6 @@
 // How each thing in the science lab looks. The words and rules for it are in science-lab.world.ts.
 import { gloves, ModelSet, type Model } from '../equipment/models'
+import { FORCE_MODELS } from '../lab/forces-models'
 import { NATURE_MODELS } from '../lab/nature-models'
 import { COLOR, type Kit } from '../look'
 import type { LAB_EQUIPMENT } from './science-lab.world'
@@ -195,4 +196,4 @@ const MODELS: Partial<Record<keyof typeof LAB_EQUIPMENT, Model>> = {
 /** The inside of the beaker, which the liquid fills. */
 export const BEAKER = { radius: 0.055, height: 0.14 }
 
-export const LAB_MODELS = new ModelSet({ ...MODELS, ...NATURE_MODELS })
+export const LAB_MODELS = new ModelSet({ ...MODELS, ...NATURE_MODELS, ...FORCE_MODELS })

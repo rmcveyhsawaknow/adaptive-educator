@@ -274,7 +274,10 @@ describe('the equipment list', () => {
       ]
       expect(known, id).toEqual(expect.arrayContaining(named))
     }
-    expect(world.things.map(({ equipment }) => equipment).sort()).toEqual(known.sort())
+    // The collision track would hide the boards behind it, so it only comes with a lab.
+    expect([...world.things.map(({ equipment }) => equipment), 'collision-track'].sort()).toEqual(
+      known.sort(),
+    )
   })
 
   it('is in the guide for course authors', () => {

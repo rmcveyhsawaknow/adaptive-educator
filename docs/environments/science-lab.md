@@ -16,6 +16,7 @@ Where science courses happen. It has a safety station in the middle and benches 
 | `circuit-bench` | `power-supply`, `circuit-board` | `resistor-100`, `resistor-200`, `bulb`, `voltmeter`, `ammeter` |
 | `demonstration-table` | `ramp`, `pendulum` | `cart`, `weight`, `stopwatch` |
 | `discovery-table` | | Everything under [living things, weather, rocks and space](#living-things-weather-rocks-and-space) |
+| `physics-table` | | Everything under [magnets, light, waves, motion and heat](#magnets-light-waves-motion-and-heat) |
 
 A lab's `materials` work as in [the workshop](workshop.md#asking-for-a-bay-and-tools). They are set out in the bay the lab names. Bring at most one of each thing that is always there. A second one works, but it looks like a cardboard box.
 
@@ -71,6 +72,29 @@ These are models with a few settings. The result follows at once, and the learne
 - `day` and `moon-day` are set one by one. When 30 days pass, the Moon does not go around by itself.
 - `plant` with `days` at 0 always looks the same. Set light and water first, and then let the days pass.
 
+## Magnets, light, waves, motion and heat
+
+These work like the models above, on the `physics-table`. All but the `collision-track` stand there outside a lab too.
+
+| `equipment` | Settings | Results |
+| --- | --- | --- |
+| `magnet-pair` | `gap` from 1 to 10 cm, and `facing`: the `south` or `north` end that faces the left magnet's north end | `force` in N, and `pulls`, true or false |
+| `material-sample` | `values`: `material`, 1 for iron, 2 aluminum, 3 copper, 4 wood, 5 plastic, 6 glass and 7 rubber. Name each sample | `conducts` and `magnetic`, true or false |
+| `sample-tester` | Holds one `material-sample` | `lit` when the sample conducts, and `clings` when the magnet goes to it |
+| `coil` | `turns` from 40 to 200, `current` from 0 to 3 A, and `core`: `air` or `iron` | `strength` in mT, and `clips`, how many paper clips it holds |
+| `light-box` | `piece`: `mirror`, `glass` or `water`. `angle` of the ray, 0 to 80 degrees. `from`: `air` or `inside`, which changes nothing for the mirror | `out-angle` in degrees, and `path`: `reflected` or `refracted` |
+| `lens-bench` | `distance` from the candle to the lens, 5 to 60 cm. `values`: `focal`, the focal length in cm, 10 unless set. Below zero is a lens that spreads light | `image`: `real`, `virtual` or `none`. `image-distance` in cm and `size`, 1 for as large as the candle. Both are `none` without a picture |
+| `wave-spring` | `frequency` from 1 to 4 a second, `amplitude` in cm, and `spring`: `loose` or `tight` | `speed` in m/s and `wavelength` in m |
+| `string-box` | `length` from 20 to 60 cm, and `pull` from 1 to 9 | `pitch` in shakes a second |
+| `collision-track` | `mass-1` and `mass-2` from 0.5 to 2 kg, `speed-1` and `speed-2` from 0 to 2 m/s, and `way-2`: the blue cart goes `left` or `right`. The red one goes to the right. `bumpers`: `springs` or `clay` | `after-1` and `after-2` in m/s, below zero to the left. `meet`, `momentum` in kg m/s, `energy-before` and `energy-after` in J |
+| `insulated-cup` | `wrap`: `none`, `foam` or `foam-and-a-lid`, and `minutes` from 0 to 60 | `temperature` in °C, from 80 at the start |
+| `push-box` | `from-left` and `from-right`, 0 to 10 N, and `ground`: `ice` or `rough-wood` | `net` force in N, `acceleration` in m/s² and `moves`: `left`, `right` or `no`. To the right is above zero |
+
+- The learner is not told the momentum, the energy, the net force or the strength of the coil. They work these out, or answer a question about them after the lab.
+- The lens bench has two dots, one focal length away on each side of the lens. The words do not give the focal length, so give it in the instruction when the learner needs it. Use a `focal` of 5, 10, 15 or 20, or one below zero. With others the picture is often too large for the bench. A picture more than 60 cm behind the lens is past the end of the rail, and the learner hears that nothing is sharp.
+- A learner who works out the strength of the coil needs its length, 10 cm, and that iron makes it 20 times as strong. For the net force on rough wood they need the 3 N that it holds back. Give these in the instruction.
+- Carts do not meet when both stand still, or when the blue one goes to the right as fast as the red one or faster.
+
 ## The models, and what they leave out
 
 | Experiment | Model | Left out |
@@ -87,6 +111,12 @@ These are models with a few settings. The result follows at once, and the learne
 | Body | At rest 70 beats and 14 breaths a minute, and more with effort in even steps, up to 38 °C | Age, fitness and health. Real people differ, so say that in the lesson |
 | Food web | Less food means fewer animals, and fewer hunters mean more. A change goes on through the web until it settles | Time, seasons, and everything else the animals eat |
 | Rock layers | A made-up cliff with the oldest rock at the bottom | Folds and faults. Millions of years are missing between some layers, as in real cliffs, where rock wore away before the next layer came |
+| Magnets and coils | The force falls with the square of the gap and 1 cm more. The coil is 10 cm long, and an iron core makes it 20 times as strong | The exact shape of the magnets, and iron that takes no more |
+| Light | Snell's law with 1.5 for glass and 1.33 for water, and the thin lens formula | The part of the light that bounces off glass and water, colors, and the thickness of the lens |
+| Waves and sound | Waves run at 2 m/s on the loose spring and 4 m/s on the tight one. The string shakes at the root of its pull, divided by its length | Waves that come back from the end, waves that die out, and overtones |
+| Collisions | Momentum stays the same. Springs also keep the energy, and clay makes the carts stick together | Friction, and bumpers in between |
+| Heat | The cup loses 5 % of the difference to the room each minute, 2 % in foam, and 0.8 % with a lid | Steam, and the heat that the cup takes |
+| Pushes | A box of 2 kg. Rough wood holds back up to 3 N | A grip that is stronger before the box moves than after |
 | Motion | A track of 1 m without friction, and a pendulum with small swings. Gravity is 9.80665 m/s² | Friction, air, and the turning of the wheels |
 
 A measurement made twice gives the same result. Real ones differ a little, so say that in the lesson.
