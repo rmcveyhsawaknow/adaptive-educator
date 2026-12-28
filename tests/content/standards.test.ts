@@ -47,7 +47,7 @@ const totals: Record<string, number> = {
   abet: 7,
   ncas: 73,
   cip: 20,
-  onet: 21,
+  onet: 29,
   'earth-science-literacy': 9,
   'climate-literacy': 8,
   'energy-literacy': 7,
