@@ -1266,3 +1266,23 @@ describe('the lab of Light and waves', () => {
     expect(session.result).toBeTruthy()
   })
 })
+
+describe('the market day of Money, choices and trade', () => {
+  it.each([
+    ['pay-tens', 'five', 'money-mat'],
+    ['choose-project', 'statue', 'taxes'],
+    ['choose-loan', 'loan-hill', 'best-loan'],
+  ])('sees a wrong thing at %s, and does not end while it lies there', async (step, wrong, place) => {
+    const { session, upTo, attempt, act } = await startLab('money-and-trade', 'market-day')
+    upTo(step)
+    act(place, 'place', wrong)
+    expect(session.feedback?.kind).toBe('miss')
+    expect(session.isDone(step)).toBe(false)
+    const all = ['pay-tens', 'pay-ones', 'choose-project', 'choose-loan']
+    for (const id of all.slice(all.indexOf(step))) attempt(id)
+    expect(session.isDone('choose-loan')).toBe(true)
+    expect(session.result).toBeFalsy()
+    act(wrong, 'pick-up')
+    expect(session.result).toBeTruthy()
+  })
+})

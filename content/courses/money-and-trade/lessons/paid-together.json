@@ -1,0 +1,245 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "paid-together",
+  "title": "Paid together",
+  "summary": "Follow the money that pays for roads, schools and fire trucks.",
+  "skills": ["social-studies.economics.public-services"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-import",
+        "type": "choice",
+        "skills": ["social-studies.economics.specialize-trade"],
+        "prompt": "Finland buys oranges from Spain. What are the oranges for Finland?",
+        "options": [
+          {
+            "id": "a",
+            "text": "an export",
+            "feedback": "They come into Finland."
+          },
+          {
+            "id": "b",
+            "text": "a benefit that costs nothing",
+            "feedback": "Finland pays for them."
+          },
+          {
+            "id": "c",
+            "text": "an import"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Do the oranges come in, or do they go out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An import comes *in* from another country.",
+        "difficulty": -0.4
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who paid?",
+      "body": "You walk to school on a sidewalk. You drink from a water fountain. A fire truck drives by. You did not pay for any of these today. So who did?"
+    },
+    {
+      "id": "path",
+      "type": "image",
+      "title": "Where the money goes",
+      "image": {
+        "src": "media/tax-path.svg",
+        "alt": "Three boxes with arrows: people pay taxes, the town collects them, and they pay for a road, a school and a library."
+      },
+      "body": "People pay **taxes** to their government. That is money that they have to pay. The government uses it for things that many people share. These are called **public services**.",
+      "sources": ["irs-taxes"]
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Three kinds of taxes",
+      "body": "There is more than one kind. A sales tax is added to the price in a shop. A property tax is paid by people who own houses or land. In the United States, it helps to pay for public schools. An income tax is a part of what people earn.",
+      "sources": ["cfpb-taxes", "nces"]
+    },
+    {
+      "id": "fees",
+      "type": "text",
+      "title": "Fees and loans",
+      "body": "Governments have other ways, too. For some services, the people who use them pay a **fee**. Water is often paid for this way: who uses more pays more. And a government can borrow money for something big, such as a new bridge. It pays the money back later, with taxes or fees.",
+      "sources": ["local-gov"]
+    },
+    {
+      "id": "chart",
+      "type": "image",
+      "title": "A town must choose, too",
+      "image": {
+        "src": "media/town-money.svg",
+        "alt": "Bars. A made-up town spends 100 dollars for each person: schools 50, roads 20, fire trucks 20, parks 10."
+      },
+      "body": "There is never enough for everything. So a town must choose, just as you do. This made-up town had \\$100 for each person."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The town in the picture wants to spend \\$15 more on parks. The people do not want to pay more. What must happen?",
+      "work": [
+        "The town has \\$100 for each person, and all of it is used.",
+        "For \\$15 more in one place, it must take \\$15 from another place.",
+        "That is the opportunity cost of the park."
+      ],
+      "answer": "The town must spend \\$15 less on schools, roads or fire trucks. Or it must find another way to pay."
+    },
+    {
+      "id": "try-shared",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-together",
+        "type": "choice",
+        "skills": ["social-studies.economics.public-services"],
+        "prompt": "A village has one bridge. Everyone uses it, and it needs repair. Which way to pay fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Everyone pays a small part through taxes."
+          },
+          {
+            "id": "b",
+            "text": "The person who crosses it first pays all.",
+            "feedback": "Is that fair for something that all use?"
+          },
+          {
+            "id": "c",
+            "text": "Nobody pays, and the bridge repairs itself.",
+            "feedback": "Workers and wood cost money."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who gets the benefit of the bridge?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bridge helps all, so all share the cost. Another way is a small fee for each crossing.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "pool-fee",
+          "type": "choice",
+          "skills": ["social-studies.economics.public-services"],
+          "prompt": "You pay \\$2 to swim in the city pool. What is the \\$2?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a property tax",
+              "feedback": "That is for people who own a house or land."
+            },
+            {
+              "id": "b",
+              "text": "a fee"
+            },
+            {
+              "id": "c",
+              "text": "an import",
+              "feedback": "An import is bought from another country."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who pays the \\$2: everyone in the city, or only those who swim?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the people who swim pay it. So it is a fee.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "town-share",
+          "type": "numeric",
+          "skills": ["social-studies.economics.public-services"],
+          "prompt": "Look at the bars. The town moves \\$5 for each person from roads to parks. How many dollars for each person do parks get now?",
+          "image": {
+            "src": "media/town-money.svg",
+            "alt": "Bars. A made-up town spends 100 dollars for each person: schools 50, roads 20, fire trucks 20, parks 10."
+          },
+          "answer": 15,
+          "hints": [
+            {
+              "text": "How much do parks get at first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Parks had \\$10. 10 + 5 = 15. Roads get \\$15 now, too.",
+          "difficulty": 0.4,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "That is only the money that was moved."
+            },
+            {
+              "answer": 25,
+              "feedback": "That is what roads would have with \\$5 *more*."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-no-tax",
+      "type": "check",
+      "title": "A town without taxes",
+      "item": {
+        "id": "no-taxes",
+        "type": "choice",
+        "skills": ["social-studies.economics.public-services"],
+        "prompt": "“Taxes are bad. Let us stop them all!” says a man at a meeting. What would happen to the town?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing would change.",
+            "feedback": "Who would pay the teachers and firefighters?"
+          },
+          {
+            "id": "b",
+            "text": "Shops would close at once.",
+            "feedback": "People could still buy things."
+          },
+          {
+            "id": "c",
+            "text": "It would have too little money for its services."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What did the taxes pay for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Taxes pay for most shared services. Fees alone would hardly be enough. People can argue about *how much* tax is right, and what to spend it on.",
+        "difficulty": 0.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Walk around your street, or look out of a window. What do you see that people paid for together?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find out what it costs to use money that is not yours."
+    }
+  ]
+}

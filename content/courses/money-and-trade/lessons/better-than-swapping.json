@@ -1,0 +1,259 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "better-than-swapping",
+  "title": "Better than swapping",
+  "summary": "Find out what money can do that a swap cannot.",
+  "skills": ["social-studies.economics.money"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-oc",
+        "type": "choice",
+        "skills": ["social-studies.economics.cost-benefit"],
+        "prompt": "Sam has one hour. He can swim, bike or bake. He likes swimming best, and then baking. He swims. What does he give up?",
+        "options": [
+          {
+            "id": "a",
+            "text": "an hour of baking"
+          },
+          {
+            "id": "b",
+            "text": "an hour of biking",
+            "feedback": "He likes that less than baking."
+          },
+          {
+            "id": "c",
+            "text": "nothing at all",
+            "feedback": "He had other things he could do."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one would he do if the pool were closed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Baking is the next best thing for him.",
+        "difficulty": -0.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Lunch time",
+      "body": "You have two apples and want a sandwich. Your friend has a sandwich, but wants grapes. Someone else has grapes, but wants a cookie. Who will get lunch today?"
+    },
+    {
+      "id": "swap",
+      "type": "image",
+      "title": "A hard puzzle",
+      "image": {
+        "src": "media/swap-puzzle.svg",
+        "alt": "Three people. Ama has milk and wants a pot. Ben has rope and wants milk. Chen has a pot and wants rope."
+      },
+      "body": "Trading things without money is called **barter**. Look at the three. Ama and Chen cannot swap: Chen does not want milk. For a swap, both must want what the other one has. That is often hard."
+    },
+    {
+      "id": "three-jobs",
+      "type": "text",
+      "title": "Three jobs of money",
+      "body": "**Money** makes it easier. It has three jobs. You can *pay* with it, because everyone takes it. You can *save* it for later. And you can *compare* things: a price tells how much each thing is worth.",
+      "sources": ["stl-money"]
+    },
+    {
+      "id": "beans",
+      "type": "image",
+      "title": "Beans as money",
+      "image": {
+        "src": "media/bean-prices.svg",
+        "alt": "A table of prices. A tomato costs 1 cacao bean, a rabbit 30, and a turkey 200."
+      },
+      "body": "Money does not have to be coins. In the markets of the Aztecs, in what is now Mexico, people paid with cacao beans. Chocolate is made from them. Here are some prices from an old list.",
+      "sources": ["whe-cacao"]
+    },
+    {
+      "id": "good-money",
+      "type": "text",
+      "title": "What makes good money?",
+      "body": "Good money lasts a long time. It is easy to carry and easy to split into small amounts. And there is not too much of it. Think of sand: on a beach, anyone could pick up as much as they like.",
+      "sources": ["stl-money"]
+    },
+    {
+      "id": "phone",
+      "type": "text",
+      "title": "Money by phone",
+      "body": "Today, money can even be a message. In Kenya, a service called M-Pesa started in 2007. People can send money from phone to phone. Someone works in the city. They can send money to family in a far village.",
+      "sources": ["mpesa"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How does money solve the puzzle of Ama, Ben and Chen?",
+      "work": [
+        "Ben has \\$5. He buys the milk from Ama. Now Ama has \\$5.",
+        "Ama buys the pot from Chen for \\$5.",
+        "Chen buys the rope from Ben for \\$5."
+      ],
+      "answer": "Each one gets what they want. Nobody had to find a perfect swap."
+    },
+    {
+      "id": "try-jobs",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "money-jobs",
+        "type": "match",
+        "skills": ["social-studies.economics.money"],
+        "prompt": "Which job does money do here? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Yusuf puts \\$3 in a jar each week for a trip.",
+            "right": "saving"
+          },
+          {
+            "id": "p2",
+            "left": "Emma gives \\$4 for a bus ticket.",
+            "right": "paying"
+          },
+          {
+            "id": "p3",
+            "left": "Noah sees that a hat costs twice as much as a scarf.",
+            "right": "comparing"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Ask each time: is it for later, for now, or to see which is worth more?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The jar keeps money for later. The ticket is paid. The two prices can be compared.",
+        "difficulty": -0.5
+      },
+      "others": [
+        {
+          "id": "beans-count",
+          "type": "choice",
+          "skills": ["social-studies.economics.money"],
+          "prompt": "Look at the bean prices. A trader has 30 cacao beans. What can the trader buy?",
+          "image": {
+            "src": "media/bean-prices.svg",
+            "alt": "A table of prices. A tomato costs 1 cacao bean, a rabbit 30, and a turkey 200."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "a turkey",
+              "feedback": "It costs 200 beans."
+            },
+            {
+              "id": "b",
+              "text": "a rabbit"
+            },
+            {
+              "id": "c",
+              "text": "a rabbit and a tomato",
+              "feedback": "Together, they cost 31 beans."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which things cost 30 beans or less?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A rabbit costs 30 beans, so all the beans are gone.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "rare-stones",
+          "type": "choice",
+          "skills": ["social-studies.economics.money"],
+          "prompt": "A town has 500 people. They want to use a rare stone as money. But there are only 6 of these stones. What is the biggest problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stones do not last.",
+              "feedback": "Stones last a very long time."
+            },
+            {
+              "id": "b",
+              "text": "Nobody knows who found them.",
+              "feedback": "Money does not need that."
+            },
+            {
+              "id": "c",
+              "text": "There are too few for everyone to pay with."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many people can hold a stone at the same time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There must not be too much money, but also not too little. Most people would never have a stone.",
+          "difficulty": 0.1
+        }
+      ]
+    },
+    {
+      "id": "try-cow",
+      "type": "check",
+      "title": "Paying with a cow",
+      "item": {
+        "id": "cow-money",
+        "type": "choice",
+        "skills": ["social-studies.economics.money"],
+        "prompt": "A cow is worth a lot. Why is it still hard to pay with cows?",
+        "options": [
+          {
+            "id": "a",
+            "text": "You cannot split a cow for small things."
+          },
+          {
+            "id": "b",
+            "text": "Nobody wants a cow.",
+            "feedback": "Many people do. What if you want something small?"
+          },
+          {
+            "id": "c",
+            "text": "Cows were never traded for other things.",
+            "feedback": "People do trade cows. But are they easy to pay with?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of something cheap that you want to buy.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Good money can be split into small amounts. A cow is also hard to take to a shop, and it needs food.",
+        "difficulty": -0.2,
+        "sources": ["stl-money"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Look at a coin or a bill from any country. How does it do the three jobs?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you meet people who saw the same beans in two very different ways."
+    }
+  ]
+}

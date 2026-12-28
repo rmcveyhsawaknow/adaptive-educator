@@ -1,0 +1,264 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "market-day",
+  "minutes": 15,
+  "title": "Market day in two towns",
+  "summary": "Decide what each town makes, pay for a trade, and choose a project and a loan.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "social-studies.economics.specialize-trade",
+    "social-studies.economics.money",
+    "social-studies.economics.public-services",
+    "social-studies.economics.cost-benefit",
+    "social-studies.economics.interest"
+  ],
+  "difficulty": 0,
+  "goal": "You run market day in two made-up towns. The workers have new tools, so read the new numbers on the cards.\n\n1. Compare the two towns. Put the card with what each town is *better* at on its chart.\n2. Fishport buys 7 baskets for \\$3 each. Put the exact money on the money mat, with as few bills as you can.\n3. Together, the towns have \\$20 from taxes. Put the project that helps the most people on the chart “Taxes pay for this”. It must cost \\$20 or less.\n4. Hilltown borrows \\$40 for a new basket workshop. Put the loan with the least interest on the chart “Best loan”.",
+  "materials": [
+    {
+      "id": "fishport",
+      "name": "Chart “Fishport makes”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "hilltown",
+      "name": "Chart “Hilltown makes”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "fish-nets",
+      "name": "Fishport: one worker makes 8 nets a day",
+      "equipment": "card"
+    },
+    {
+      "id": "fish-baskets",
+      "name": "Fishport: one worker makes 3 baskets a day",
+      "equipment": "card"
+    },
+    {
+      "id": "hill-nets",
+      "name": "Hilltown: one worker makes 2 nets a day",
+      "equipment": "card"
+    },
+    {
+      "id": "hill-baskets",
+      "name": "Hilltown: one worker makes 7 baskets a day",
+      "equipment": "card"
+    },
+    {
+      "id": "money-mat",
+      "name": "Money mat",
+      "equipment": "mat",
+      "only": true
+    },
+    {
+      "id": "ten",
+      "name": "Ten-dollar bill",
+      "equipment": "bill",
+      "values": {
+        "cents": 1000
+      },
+      "quantity": 3
+    },
+    {
+      "id": "five",
+      "name": "Five-dollar bill",
+      "equipment": "bill",
+      "values": {
+        "cents": 500
+      },
+      "quantity": 3
+    },
+    {
+      "id": "one",
+      "name": "One-dollar bill",
+      "equipment": "bill",
+      "values": {
+        "cents": 100
+      },
+      "quantity": 4
+    },
+    {
+      "id": "taxes",
+      "name": "Chart “Taxes pay for this”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "road",
+      "name": "Repair the road between the towns · $18",
+      "equipment": "card"
+    },
+    {
+      "id": "statue",
+      "name": "A statue of the mayor · $15",
+      "equipment": "card"
+    },
+    {
+      "id": "harbor",
+      "name": "A new harbor for all ships · $90",
+      "equipment": "card"
+    },
+    {
+      "id": "shop-roof",
+      "name": "A new roof for one shop · $12",
+      "equipment": "card"
+    },
+    {
+      "id": "best-loan",
+      "name": "Chart “Best loan”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "loan-sun",
+      "name": "Sun Bank: borrow $40, pay back $48",
+      "equipment": "card"
+    },
+    {
+      "id": "loan-river",
+      "name": "River Bank: borrow $40, pay $9 a month for 5 months",
+      "equipment": "card"
+    },
+    {
+      "id": "loan-hill",
+      "name": "Hill Bank: borrow $40, pay $23 two times",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "who-makes-what",
+      "title": "Who makes what?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "fish-choice",
+          "instruction": "What is Fishport better at? Put that card on its chart.",
+          "action": "place",
+          "target": "fish-nets",
+          "to": "fishport",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look at nets first. Which town makes more in a day? Then look at baskets.",
+          "feedback": "Compare the two towns. Who makes more nets? Who makes more baskets?",
+          "find": true
+        },
+        {
+          "id": "hill-choice",
+          "instruction": "What is Hilltown better at? Put that card on its chart.",
+          "action": "place",
+          "target": "hill-baskets",
+          "to": "hilltown",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look at nets first. Which town makes more in a day? Then look at baskets.",
+          "feedback": "Compare the two towns. Who makes more nets? Who makes more baskets?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "pay",
+      "title": "Pay for the baskets",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "pay-tens",
+          "instruction": "Fishport buys 7 baskets for \\$3 each. How much is that? Put the ten-dollar bills on the money mat.",
+          "action": "place",
+          "target": "ten",
+          "to": "money-mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 2
+          },
+          "hint": "7 × 3 = 21. How many tens fit into 21?",
+          "feedback": "Does the mat show exactly what Fishport must pay? Could one bigger bill take the place of smaller ones?"
+        },
+        {
+          "id": "pay-ones",
+          "instruction": "Now put the rest on the mat.",
+          "action": "place",
+          "target": "one",
+          "to": "money-mat",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How much is missing after the tens?",
+          "feedback": "Does the mat show exactly what Fishport must pay? Could one bigger bill take the place of smaller ones?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "taxes",
+      "title": "Use the taxes",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "choose-project",
+          "instruction": "Together, the towns have \\$20 from taxes. Which project helps the most people and costs \\$20 or less? Put it on the chart “Taxes pay for this”.",
+          "action": "place",
+          "target": "road",
+          "to": "taxes",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Cross out what costs too much. Then ask: who uses it?",
+          "feedback": "Does it cost \\$20 or less? And who would use it?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "loan",
+      "title": "Find the best loan",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "choose-loan",
+          "instruction": "Hilltown borrows \\$40 for a new basket workshop. Which loan has the least interest? Put it on the chart “Best loan”.",
+          "action": "place",
+          "target": "loan-river",
+          "to": "best-loan",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How much does Hilltown pay back in all for each loan?",
+          "feedback": "Work out what Hilltown pays back in all. How much more than \\$40 is that?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 15,
+    "passScore": 0.7
+  }
+}
