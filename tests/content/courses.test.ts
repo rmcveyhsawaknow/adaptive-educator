@@ -853,6 +853,26 @@ describe('the lab of Big numbers', () => {
   })
 })
 
+describe('the lab of Factors, patterns and order', () => {
+  it('refuses a number that is no factor, and wants the towers in order', async () => {
+    const { session, upTo, attempt, act } = await startLab('patterns-and-order', 'tiles-and-towers')
+    for (const id of ['b-rows', 'b-columns']) {
+      attempt(id)
+      session.check()
+    }
+    expect(session.feedback?.kind).not.toBe('miss')
+    expect([session.isDone('a-columns'), session.isDone('b-columns')]).toEqual([false, true])
+    upTo('factor-1')
+    act('factors', 'place', 'n8')
+    expect(session.feedback?.kind).toBe('miss')
+    for (const id of ['factor-4', 'factor-12', 'factor-3', 'factor-1', 'factor-6', 'factor-2']) attempt(id)
+    expect(session.isDone('factor-2')).toBe(true)
+    expect(session.isDone('tower-1')).toBe(false)
+    for (const id of ['tower-1', 'tower-2', 'tower-3', 'tower-4']) attempt(id)
+    expect(session.isDone('tower-4')).toBe(true)
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',
