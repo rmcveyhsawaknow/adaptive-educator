@@ -1,0 +1,433 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "fields-and-magnets-check",
+  "minutes": 30,
+  "title": "Show what you can do",
+  "summary": "Twelve questions about fields, capacitors and induction, and one task at the generator.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-force",
+      "type": "numeric",
+      "skills": ["science.physics.field-potential"],
+      "prompt": "A field of 300 N/C pushes on a charge of 2 µC. How many micronewtons is the force?",
+      "answer": 600,
+      "unit": "µN",
+      "hints": [
+        {
+          "text": "Force is charge times field.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 × 300 = 600. Micro stays micro.",
+      "difficulty": 2.4,
+      "sources": ["nasa-field"],
+      "mistakes": [
+        {
+          "answer": 150,
+          "feedback": "Multiply. Each coulomb gets 300 newtons."
+        }
+      ]
+    },
+    {
+      "id": "check-negative",
+      "type": "choice",
+      "skills": ["science.physics.field-potential"],
+      "prompt": "Between two plates, a negative charge is let go. The left plate has 0 V, and the right plate has 100 V. Which way does it start to move?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to the right, toward 100 V"
+        },
+        {
+          "id": "b",
+          "text": "to the left, toward 0 V",
+          "feedback": "That is the way of a *positive* charge."
+        },
+        {
+          "id": "c",
+          "text": "It stays, because the field is even.",
+          "feedback": "An even field pushes with the same force everywhere. It does push."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which way does the field point? And what does a negative charge do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The field points from high to low voltage, so to the left. A negative charge goes against the field.",
+      "difficulty": 2.4,
+      "sources": ["mit-potential"]
+    },
+    {
+      "id": "check-distance",
+      "type": "numeric",
+      "skills": ["science.physics.field-potential"],
+      "prompt": "The field at 10 cm from a small charge is 800 N/C. How many centimeters from the charge is it 200 N/C?",
+      "answer": 20,
+      "unit": "cm",
+      "hints": [
+        {
+          "text": "The field is 4 times weaker. Which number squared is 4?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A quarter of the field means twice the distance.",
+      "difficulty": 2.9,
+      "sources": ["nasa-field"],
+      "mistakes": [
+        {
+          "answer": 40,
+          "feedback": "The distance counts squared."
+        },
+        {
+          "answer": 5,
+          "feedback": "Closer to the charge, the field is stronger."
+        }
+      ]
+    },
+    {
+      "id": "check-equal-pair",
+      "type": "choice",
+      "skills": ["science.physics.field-potential"],
+      "prompt": "Two equal *positive* charges are a short way apart. Far away, we call the voltage 0. What is true halfway between them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Field and voltage are both zero.",
+          "feedback": "The fields are arrows, and they cancel. But are voltages arrows?"
+        },
+        {
+          "id": "b",
+          "text": "The field is zero, but the voltage is not."
+        },
+        {
+          "id": "c",
+          "text": "The voltage is zero, but the field is not.",
+          "feedback": "That is true for one positive and one negative charge."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Add the fields as arrows, and the voltages as numbers.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The two arrows cancel. The two voltages are positive numbers, and they add up.",
+      "difficulty": 3.4,
+      "sources": ["mit-potential", "nasa-field"]
+    },
+    {
+      "id": "check-charge",
+      "type": "numeric",
+      "skills": ["science.physics.capacitor-circuits"],
+      "prompt": "A capacitor of 50 µF is joined to 20 V. How many µC does it hold?",
+      "answer": 1000,
+      "unit": "µC",
+      "hints": [
+        {
+          "text": "How much charge fits for each volt?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Q = C × V = 50 × 20 = 1,000.",
+      "difficulty": 2.4,
+      "sources": ["nasa-capacitor"],
+      "mistakes": [
+        {
+          "answer": 2.5,
+          "feedback": "Multiply. Each volt brings 50 µC."
+        },
+        {
+          "answer": 10000,
+          "feedback": "This is the energy in µJ. The charge is C × V."
+        }
+      ]
+    },
+    {
+      "id": "check-most-energy",
+      "type": "choice",
+      "skills": ["science.physics.capacitor-circuits"],
+      "prompt": "You want to store more energy in a capacitor circuit. Which change helps the most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use a capacitor with twice the capacitance.",
+          "feedback": "That doubles the energy. Is there something that does more?"
+        },
+        {
+          "id": "b",
+          "text": "Use twice the resistance on the way.",
+          "feedback": "That only makes it slower."
+        },
+        {
+          "id": "c",
+          "text": "Use twice the voltage."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one is squared in ½CV²?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The voltage counts squared, so the energy is four times as large. But the capacitor must be made for this voltage.",
+      "difficulty": 2.9,
+      "sources": ["nasa-capacitor"]
+    },
+    {
+      "id": "check-late",
+      "type": "choice",
+      "skills": ["science.physics.capacitor-circuits"],
+      "prompt": "A capacitor charges through a resistor from a 10 V supply. When is the current largest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "at the very start"
+        },
+        {
+          "id": "b",
+          "text": "when the capacitor is half full",
+          "feedback": "By then, the capacitor already pushes back with 5 V."
+        },
+        {
+          "id": "c",
+          "text": "at the end, when the voltage is highest",
+          "feedback": "By then, the capacitor pushes back with 10 V. What is left to drive a current?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What drives the current through the resistor?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At the start, the capacitor is empty. So the whole 10 V drive the current through the resistor.",
+      "difficulty": 2.9,
+      "sources": ["doe-capacitor"]
+    },
+    {
+      "id": "check-log",
+      "type": "numeric",
+      "skills": ["science.physics.capacitor-circuits"],
+      "prompt": "A capacitor empties through a resistor. The time constant is 10 s. After how many seconds is the voltage down from 8 V to 1 V? Round to a whole number.",
+      "answer": 21,
+      "unit": "s",
+      "hints": [
+        {
+          "text": "Solve 1 = 8 × e^(−t/10), or count the halvings.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "t = 10 s × ln 8 = 10 × 2.08 = 20.8 s, so about 21. Check: three halvings, each with 6.9 s.",
+      "difficulty": 3.4,
+      "sources": ["doe-capacitor"],
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "It halves three times, but each halving takes less than one time constant: about 0.69 of it."
+        },
+        {
+          "answer": 9,
+          "feedback": "Use the natural logarithm, ln, not log to base 10."
+        }
+      ]
+    },
+    {
+      "id": "check-faraday",
+      "type": "numeric",
+      "skills": ["science.physics.induction"],
+      "prompt": "The flux through a coil with 500 turns grows from 0.001 Wb to 0.005 Wb in 0.2 s. How many volts is the average voltage?",
+      "answer": 10,
+      "unit": "V",
+      "hints": [
+        {
+          "text": "First find the change in flux.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "500 × 0.004 ÷ 0.2 = 10.",
+      "difficulty": 2.9,
+      "sources": ["doe-induction"],
+      "mistakes": [
+        {
+          "answer": 12.5,
+          "feedback": "Take the *change* in flux, not the last value."
+        },
+        {
+          "answer": 0.02,
+          "feedback": "This is the voltage in one turn."
+        }
+      ]
+    },
+    {
+      "id": "check-tilt",
+      "type": "choice",
+      "skills": ["science.physics.induction"],
+      "prompt": "A coil turns evenly in an even field. At one moment, its flux is zero. What is its voltage at this moment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "also zero",
+          "feedback": "Voltage comes from the *change* in flux, not from the flux."
+        },
+        {
+          "id": "b",
+          "text": "as large as it gets"
+        },
+        {
+          "id": "c",
+          "text": "half of its highest value",
+          "feedback": "How fast does the flux change when it passes through zero?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the generator when the magnet stands upright.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The flux passes from one direction to the other. At this moment, it changes the fastest.",
+      "difficulty": 3.4,
+      "sources": ["mit-faraday"]
+    },
+    {
+      "id": "check-lenz",
+      "type": "choice",
+      "skills": ["science.physics.induction"],
+      "prompt": "A generator runs evenly with no lamp joined. Then you switch on a lamp. Your arm keeps the speed the same. What do you notice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The crank gets easier, because the current helps to turn it.",
+          "feedback": "Then you would get energy for nothing."
+        },
+        {
+          "id": "b",
+          "text": "Nothing changes, because the magnet and the speed are the same.",
+          "feedback": "The voltage is the same. But now a current flows. What does its field do?"
+        },
+        {
+          "id": "c",
+          "text": "The crank gets harder to turn."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where does the energy of the lamp come from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Now a current flows in the coils. Its field works against the turning of the magnet. The lamp gets its energy from your arm.",
+      "difficulty": 3.4,
+      "sources": ["maglab-lenz"]
+    },
+    {
+      "id": "check-transformer",
+      "type": "numeric",
+      "skills": ["science.physics.induction"],
+      "prompt": "An ideal transformer has 200 turns on the first coil, and 5,000 on the second. The second coil gives 0.4 A. How many amps flow in the first coil?",
+      "answer": 10,
+      "unit": "A",
+      "hints": [
+        {
+          "text": "Volts times amps is the same on both sides.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The voltage is 25 times higher on the second side, so the current is 25 times smaller there: 0.4 × 25 = 10.",
+      "difficulty": 3.9,
+      "sources": ["nasa-flux"],
+      "mistakes": [
+        {
+          "answer": 0.016,
+          "feedback": "The side with fewer volts has *more* amps."
+        }
+      ]
+    },
+    {
+      "id": "check-generator",
+      "type": "task",
+      "skills": ["science.physics.induction"],
+      "prompt": "Show what you know about induction at the generator, with no hints.",
+      "explanation": "The voltage is highest when the magnet stands upright, because the flux changes the fastest there. The second time, it pushes the other way. The voltage appears in the coils. Three times the speed gives three times the voltage.",
+      "difficulty": 3.4,
+      "points": 3,
+      "goal": "Cut the generator open. In one step, the voltage is highest for the *second* time, and the electrons move back. Set this step. Look closely at the part in which the voltage appears. With 0.5 turns of the crank per second, the highest voltage is 1 V. Set the crank to the speed that gives three times as much.",
+      "materials": [
+        {
+          "id": "test-generator",
+          "name": "Hand-crank generator",
+          "equipment": "study-model",
+          "model": "crank-generator"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the generator open.",
+              "action": "set",
+              "target": "test-generator",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which the voltage is highest for the *second* time.",
+              "action": "set",
+              "target": "test-generator",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "The magnet stands upright again."
+            },
+            {
+              "id": "t-coil",
+              "instruction": "Look closely at the part in which the voltage appears.",
+              "action": "inspect",
+              "target": "test-generator-coil",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is made of many turns of copper wire."
+            },
+            {
+              "id": "t-speed",
+              "instruction": "Set the crank to the speed that gives three times 1 V.",
+              "action": "set",
+              "target": "test-generator",
+              "check": {
+                "type": "equals",
+                "property": "crank-speed",
+                "value": 1.5
+              },
+              "feedback": "The voltage grows with the speed."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

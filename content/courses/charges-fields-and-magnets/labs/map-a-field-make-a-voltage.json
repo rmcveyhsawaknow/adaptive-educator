@@ -1,0 +1,410 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "map-a-field-make-a-voltage",
+  "minutes": 30,
+  "title": "Map a field, make a voltage",
+  "summary": "Map the field between two plates, time a capacitor, and predict the voltage of a generator.",
+  "place": {
+    "bay": "physics-table"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.physics.field-potential",
+    "science.physics.capacitor-circuits",
+    "science.physics.induction"
+  ],
+  "difficulty": 2.9,
+  "goal": "Do parts 1 to 4 in order. The graphs, lines, charts and cards are on the work table. The generator is on its own stand. All measurements are made up.\n\n1. *Map a field.* Two plates are 8 cm apart. A team measured the voltage at five places between them. The graph “Voltage between the plates” shows it: centimeters go across, and volts go up. Fit the line to the five dots. Then work out how strong the field is, in V/m, and set the line “Field”.\n2. *Work or no work?* Each card tells how a charge moves between the plates. Put it on “Work” or “No work”. This means the work in total, from start to end.\n3. *Time a capacitor.* A capacitor empties through a resistor of 10 kΩ. The graph “Voltage of the capacitor” shows seconds across, and volts up. Fit the curve to the dots. Then find the time constant, and set the line “Time constant”. Last, work out the capacitance in µF, and set the line “Capacitance”.\n4. *Make a voltage.* Go to the stand, and cut the generator open. Set the *second* step in which the most flux runs through the coils, and the lamp is dark. Look closely at the arrow that shows the field in the iron. Now predict: with 0.5 turns of the crank per second, the highest voltage is 1 V. What will it be with 2 turns per second? Set the line “Prediction”. Then test it. The magnet turns three times for each turn of the crank, so set the crank to the speed that gives 6 cycles per second.",
+  "materials": [
+    {
+      "id": "generator",
+      "name": "Hand-crank generator",
+      "equipment": "study-model",
+      "model": "crank-generator"
+    },
+    {
+      "id": "plates",
+      "name": "Voltage between the plates",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 8,
+        "y-from": 0,
+        "y-to": 12,
+        "lines": 1,
+        "slope-step": 0.5,
+        "dot-1-x": 0,
+        "dot-1-y": 12,
+        "dot-2-x": 2,
+        "dot-2-y": 9,
+        "dot-3-x": 4,
+        "dot-3-y": 6,
+        "dot-4-x": 6,
+        "dot-4-y": 3,
+        "dot-5-x": 8,
+        "dot-5-y": 0
+      }
+    },
+    {
+      "id": "field-line",
+      "name": "Line “Field”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 200,
+        "step": 10,
+        "start": 0,
+        "label-every": 50
+      }
+    },
+    {
+      "id": "work",
+      "name": "Chart “Work”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "no-work",
+      "name": "Chart “No work”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "card-down",
+      "name": "Card “Straight from the 9 V line to the 3 V line”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-along",
+      "name": "Card “Along the 6 V line, from top to bottom”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-loop",
+      "name": "Card “From the 3 V line to the 9 V line, and back to the start”",
+      "equipment": "card"
+    },
+    {
+      "id": "card-slant",
+      "name": "Card “On a slant from the 6 V line to the 12 V plate”",
+      "equipment": "card"
+    },
+    {
+      "id": "decay",
+      "name": "Voltage of the capacitor",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 4,
+        "y-from": 0,
+        "y-to": 8,
+        "curve": 2,
+        "factor-step": 0.1,
+        "start-first": 4,
+        "start-factor": 1,
+        "dot-1-x": 0,
+        "dot-1-y": 8,
+        "dot-2-x": 1,
+        "dot-2-y": 4,
+        "dot-3-x": 2,
+        "dot-3-y": 2,
+        "dot-4-x": 3,
+        "dot-4-y": 1
+      }
+    },
+    {
+      "id": "tau-line",
+      "name": "Line “Time constant”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 3,
+        "step": 0.1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "capacitance-line",
+      "name": "Line “Capacitance”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 300,
+        "step": 10,
+        "start": 0,
+        "label-every": 50
+      }
+    },
+    {
+      "id": "prediction-line",
+      "name": "Line “Prediction”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 8,
+        "step": 0.5,
+        "start": 0,
+        "label-every": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "map-stage",
+      "title": "Map a field",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "fit-start",
+          "instruction": "Set the start of the line, so that it goes through the dot at 0 cm.",
+          "action": "set",
+          "target": "plates",
+          "check": {
+            "type": "equals",
+            "property": "start",
+            "value": 12
+          },
+          "hint": "How many volts has the plate at 0 cm?",
+          "feedback": "Read the height of the first dot."
+        },
+        {
+          "id": "fit-slope",
+          "instruction": "Set the slope of the line, so that it goes through all five dots.",
+          "action": "set",
+          "target": "plates",
+          "check": {
+            "type": "equals",
+            "property": "slope",
+            "value": -1.5
+          },
+          "hint": "The voltage falls by 3 V in 2 cm. How much is that per centimeter?",
+          "feedback": "The line goes down, so the slope is negative."
+        },
+        {
+          "id": "set-field",
+          "instruction": "How strong is the field? Set the line “Field” to the V/m.",
+          "action": "set",
+          "target": "field-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 149,
+            "max": 151
+          },
+          "hint": "The slope is in volts per *centimeter*. How many centimeters make a meter?",
+          "feedback": "Divide 12 V by the distance in meters."
+        }
+      ]
+    },
+    {
+      "id": "work-stage",
+      "title": "Work or no work?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-card-down",
+          "instruction": "Put the card “Straight from the 9 V line to the 3 V line” on “Work” or “No work”.",
+          "action": "place",
+          "target": "card-down",
+          "to": "work",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the volts at the start and at the end. The path does not matter.",
+          "feedback": "The voltage is not the same at the two ends."
+        },
+        {
+          "id": "put-card-along",
+          "instruction": "Put the card “Along the 6 V line, from top to bottom” on “Work” or “No work”.",
+          "action": "place",
+          "target": "card-along",
+          "to": "no-work",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the volts at the start and at the end. The path does not matter.",
+          "feedback": "What is the voltage at the start, and at the end?"
+        },
+        {
+          "id": "put-card-loop",
+          "instruction": "Put the card “From the 3 V line to the 9 V line, and back to the start” on “Work” or “No work”.",
+          "action": "place",
+          "target": "card-loop",
+          "to": "no-work",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the volts at the start and at the end. The path does not matter.",
+          "feedback": "What goes in on the way up comes back on the way down."
+        },
+        {
+          "id": "put-card-slant",
+          "instruction": "Put the card “On a slant from the 6 V line to the 12 V plate” on “Work” or “No work”.",
+          "action": "place",
+          "target": "card-slant",
+          "to": "work",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the volts at the start and at the end. The path does not matter.",
+          "feedback": "A slanted path counts just like a straight one."
+        }
+      ]
+    },
+    {
+      "id": "decay-stage",
+      "title": "Time a capacitor",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "fit-first",
+          "instruction": "Set the first value of the curve, the height at 0 s.",
+          "action": "set",
+          "target": "decay",
+          "check": {
+            "type": "equals",
+            "property": "first",
+            "value": 8
+          },
+          "hint": "How high is the dot at 0?",
+          "feedback": "Read the height of the first dot."
+        },
+        {
+          "id": "fit-factor",
+          "instruction": "Set the factor, so that the curve goes through all dots.",
+          "action": "set",
+          "target": "decay",
+          "check": {
+            "type": "range",
+            "property": "factor",
+            "min": 0.49,
+            "max": 0.51
+          },
+          "hint": "Divide each dot by the one before it.",
+          "feedback": "What part of the voltage is left after each second?"
+        },
+        {
+          "id": "set-tau",
+          "instruction": "When is 37% of the 8 V left? Set the line “Time constant” to this time in seconds.",
+          "action": "set",
+          "target": "tau-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 1.35,
+            "max": 1.55
+          },
+          "hint": "You look for about 3 V. Or solve 0.5 = e^(−1/τ): τ = 1 ÷ ln 2.",
+          "feedback": "After 1 s 4 V are left, and after 2 s only 2 V. So it is between 1 and 2 seconds."
+        },
+        {
+          "id": "set-capacitance",
+          "instruction": "The resistor has 10 kΩ. Set the line “Capacitance” to the µF.",
+          "action": "set",
+          "target": "capacitance-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 135,
+            "max": 155
+          },
+          "hint": "The time constant is R × C. So C is the time constant divided by R.",
+          "feedback": "Divide your time by 10,000 Ω. Then change farads to microfarads."
+        }
+      ]
+    },
+    {
+      "id": "generator-stage",
+      "title": "Make a voltage",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Go to the stand, and cut the generator open.",
+          "action": "set",
+          "target": "generator",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "dark-step",
+          "instruction": "Set the *second* step in which the most flux runs through the coils, and the lamp is dark.",
+          "action": "set",
+          "target": "generator",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "The flux is largest twice in each turn of the magnet, once in each direction.",
+          "feedback": "In the first one, north is on the right. Where is it half a turn later?"
+        },
+        {
+          "id": "find-arrow",
+          "instruction": "Look closely at the arrow that shows the field in the iron.",
+          "action": "inspect",
+          "target": "generator-field-arrow",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is green.",
+          "feedback": "It is near the iron core.",
+          "find": true
+        },
+        {
+          "id": "predict",
+          "instruction": "Predict the highest voltage with 2 turns of the crank per second. Set the line “Prediction”.",
+          "action": "set",
+          "target": "prediction-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 3.9,
+            "max": 4.1
+          },
+          "hint": "0.5 turns per second give 1 V. How many times faster is the change now?",
+          "feedback": "The flux changes four times as fast. What does Faraday’s law say?"
+        },
+        {
+          "id": "test-it",
+          "instruction": "Test it. Set the crank to the speed that gives 6 cycles per second. Does the voltage match?",
+          "action": "set",
+          "target": "generator",
+          "check": {
+            "type": "equals",
+            "property": "crank-speed",
+            "value": 2
+          },
+          "hint": "The magnet turns three times for each turn of the crank.",
+          "feedback": "The generator shows its cycles per second for each speed."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 30,
+    "passScore": 0.7
+  },
+  "sources": ["nasa-field", "mit-potential", "doe-capacitor", "doe-induction"]
+}

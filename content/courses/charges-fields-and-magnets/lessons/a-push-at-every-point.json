@@ -1,0 +1,171 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-push-at-every-point",
+  "title": "A push at every point",
+  "summary": "Work out the electric field, and the force that it puts on a charge.",
+  "skills": ["science.physics.field-potential"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A field on a clear day",
+      "body": "On a calm, clear day, there is an electric field in the air around you: about 100 volts per meter near the ground. You do not notice it. In a thundercloud, the field grows until the air can no longer hold it back, and lightning strikes. What is this “field”?",
+      "sources": ["noaa-air"]
+    },
+    {
+      "id": "field",
+      "type": "text",
+      "title": "Two steps in place of one",
+      "body": "A charge pushes or pulls other charges, even across empty space. We split this into two steps. First, the charge fills the space around it with an **electric field**. Then the field pushes any other charge that comes along. So we can say how strong the field is at a point, even when nothing is there to feel it.",
+      "sources": ["nasa-field", "doe-induction"]
+    },
+    {
+      "id": "force",
+      "type": "math",
+      "title": "Force per charge",
+      "tex": "E = \\frac{F}{q}",
+      "spoken": "The field E is the force F divided by the charge q.",
+      "body": "The **field strength** E tells how many newtons push on each coulomb of charge. So its unit is N/C. A charge q feels the force $F = q \\times E$. The field has a direction, too. It points the way that a *positive* charge is pushed. A negative charge is pushed the opposite way.",
+      "sources": ["nasa-field"]
+    },
+    {
+      "id": "point",
+      "type": "image",
+      "title": "Around one charge",
+      "image": {
+        "src": "media/point-field.svg",
+        "alt": "A positive charge with arrows that point away from it on all sides. Near the charge, the arrows are long. Farther out, they are short."
+      },
+      "body": "Around a small charge Q, the field spreads out in all directions. At the distance r it is $E = \\frac{kQ}{r^2}$, with k = 9.0 × 10⁹ N·m²/C². Go twice as far away, and the field is a quarter as strong. Around a *negative* charge, the arrows point inward.",
+      "sources": ["nasa-field"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A small ball carries +2.0 nC. (1 nC is 10⁻⁹ C.) A grain of dust with −3.0 nC floats 0.30 m to the right of it. What force acts on the dust?",
+      "work": [
+        "Field at the dust: 9.0 × 10⁹ × 2.0 × 10⁻⁹ ÷ 0.30² = 18 ÷ 0.09 = 200 N/C. It points to the right, away from the ball.",
+        "Size of the force: 3.0 × 10⁻⁹ C × 200 N/C = 6.0 × 10⁻⁷ N.",
+        "The dust is negative. So the force is opposite to the field."
+      ],
+      "answer": "6.0 × 10⁻⁷ N to the left, toward the ball. Opposite charges attract.",
+      "sources": ["nasa-field"]
+    },
+    {
+      "id": "try-distance",
+      "type": "check",
+      "title": "Go farther away",
+      "item": {
+        "id": "field-farther",
+        "type": "numeric",
+        "skills": ["science.physics.field-potential"],
+        "prompt": "At 0.20 m from a small charge, the field is 900 N/C. How many N/C is it at 0.60 m from the charge?",
+        "answer": 100,
+        "unit": "N/C",
+        "hints": [
+          {
+            "text": "How many times farther is it? Then square this number.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Three times as far means 3² = 9 times weaker: 900 ÷ 9 = 100.",
+        "difficulty": 2.9,
+        "sources": ["nasa-field"],
+        "mistakes": [
+          {
+            "answer": 300,
+            "feedback": "You divided by 3. The distance counts squared."
+          },
+          {
+            "answer": 8100,
+            "feedback": "The field gets weaker as you move away."
+          },
+          {
+            "answer": 2700,
+            "feedback": "The field gets weaker as you move away, and the distance counts squared."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "electron-way",
+          "type": "choice",
+          "skills": ["science.physics.field-potential"],
+          "prompt": "An electric field points straight up. An electron, which is negative, is let go in it. Which way is it pushed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "up, along the field",
+              "feedback": "That is where a *positive* charge would go."
+            },
+            {
+              "id": "b",
+              "text": "down"
+            },
+            {
+              "id": "c",
+              "text": "not at all, because it is so light",
+              "feedback": "The force depends on charge and field, not on mass."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the direction of the field tell you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The field shows the push on a positive charge. A negative charge is pushed the opposite way.",
+          "difficulty": 2.4,
+          "sources": ["nasa-field"]
+        },
+        {
+          "id": "between-equal",
+          "type": "choice",
+          "skills": ["science.physics.field-potential"],
+          "prompt": "Two equal positive charges are 1 m apart. What is the field exactly halfway between them?",
+          "options": [
+            {
+              "id": "a",
+              "text": "twice the field of one charge",
+              "feedback": "Add them as arrows. Which way does each arrow point?"
+            },
+            {
+              "id": "b",
+              "text": "half the field of one charge",
+              "feedback": "Each one gives its full field at this point. Which way does each arrow point?"
+            },
+            {
+              "id": "c",
+              "text": "zero"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Draw one arrow for each charge.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each charge pushes away from itself, with the same strength. The two arrows are opposite, so they cancel.",
+          "difficulty": 3.4,
+          "sources": ["nasa-field"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A field map has no charge in it that feels a force. Say in your own words why the map is still useful."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A map of volts”. There is a second way to describe the same field, and it needs no arrows."
+    }
+  ]
+}
