@@ -96,7 +96,7 @@ function layProgram(world: World, board: string, program: string) {
   }
 }
 
-/** Clears a row and lays what the check asks for: letters that spell a word, materials in order, or so many pieces. */
+/** Clears a row or a timeline and lays what the check asks for: letters that spell a word, materials in order, or so many pieces. */
 function layRow(world: World, row: string, check: ProcedureStep['check']) {
   const take = (id: string) => {
     if (world.held && world.held !== id) world.perform(`put-back:${world.held}`)
@@ -112,7 +112,9 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
   }
   if (!('property' in check) || !('value' in check)) return
   const { property, value } = check
-  const fits = world.things.filter(({ equipment = '' }) => ['letter-tile', 'word-card'].includes(equipment))
+  const fits = world.things.filter(({ equipment = '' }) =>
+    /^(letter-tile|word-card|event-card|museum-.+)$/.test(equipment),
+  )
   const wanted =
     property === 'pieces'
       ? Array<string>(Number(value)).fill('')
@@ -160,7 +162,7 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
     check.type === 'range' && Number(value) >= check.min && Number(value) <= check.max
   if (PROGRAMS[step.id] && world.thing(target).equipment === 'program-board')
     layProgram(world, target, PROGRAMS[step.id]!)
-  if (action === 'set' && world.thing(target).equipment === 'row') {
+  if (action === 'set' && ['row', 'timeline'].includes(world.thing(target).equipment ?? '')) {
     layRow(world, target, check)
     if (session.step?.id === step.id) session.check()
     return

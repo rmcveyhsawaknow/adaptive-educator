@@ -1,0 +1,799 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "when-worlds-meet-check",
+  "minutes": 30,
+  "title": "Show what you can do",
+  "summary": "Twenty-five questions about links, perspectives, causes and resistance.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "variant": "when-worlds-meet",
+    "bay": "freedom"
+  },
+  "items": [
+    {
+      "id": "check-century",
+      "type": "numeric",
+      "skills": ["social-studies.history.connect-events"],
+      "prompt": "The people of a town finish a bridge in 1702. Which century is that? Write the number.",
+      "answer": 18,
+      "hints": [
+        {
+          "text": "The 17th century ends with the year 1700.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The years 1701 to 1800 are the 18th century.",
+      "difficulty": 0,
+      "mistakes": [
+        {
+          "answer": 17,
+          "feedback": "The 17th century ends with 1700. The bridge is younger."
+        },
+        {
+          "answer": 1700,
+          "feedback": "“The 1700s” is another name for it. What number is that century?"
+        }
+      ]
+    },
+    {
+      "id": "check-contemporary",
+      "type": "choice",
+      "skills": ["social-studies.history.connect-events"],
+      "prompt": "Queen Nzinga of Angola was born in 1582 and died in 1663. Which event happened in her lifetime?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Columbus sails west in 1492.",
+          "feedback": "That was 90 years before she was born."
+        },
+        {
+          "id": "b",
+          "text": "Jamestown is founded in 1607."
+        },
+        {
+          "id": "c",
+          "text": "Haiti becomes free in 1804.",
+          "feedback": "That was long after her death."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which year lies between her birth and her death?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1607 lies between 1582 and 1663. She was about 25 years old.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-connected",
+      "type": "choice",
+      "skills": ["social-studies.history.connect-events"],
+      "prompt": "Which pair of events is *connected*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A temple is built in India, and a king is born in Norway.",
+          "feedback": "What traveled between them?"
+        },
+        {
+          "id": "b",
+          "text": "It snows in China, and a ship is built in Peru.",
+          "feedback": "What traveled between them?"
+        },
+        {
+          "id": "c",
+          "text": "Coffee comes to Europe, and coffee houses open there."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "In which pair could the second event not happen without the first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Coffee traveled, and the houses opened because of it.",
+      "difficulty": 0.6
+    },
+    {
+      "id": "check-wider",
+      "type": "choice",
+      "skills": ["social-studies.history.connect-events"],
+      "prompt": "In the 1860s, a war in the United States stopped the ships with cotton. In Egypt and India, farmers planted much more cotton. What explains this best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Factories still needed cotton."
+        },
+        {
+          "id": "b",
+          "text": "Egypt and India took part in the war.",
+          "feedback": "They did not fight in it. What was missing on the market?"
+        },
+        {
+          "id": "c",
+          "text": "It was luck, because the places are far apart.",
+          "feedback": "Far places can be linked by trade. What did the ships carry?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who had bought the cotton from the United States?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Trade linked the places. When cotton from one place was missing, farmers in other places could sell more.",
+      "difficulty": 1,
+      "sources": ["smith-cotton"]
+    },
+    {
+      "id": "check-claim-link",
+      "type": "choice",
+      "skills": ["social-studies.history.connect-events"],
+      "prompt": "A website says: “In one year, a new king was crowned in Kongo and a mill was built in Holland. So the king paid for the mill.” What is the mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kings never paid for mills.",
+          "feedback": "Some did. But what does the website use as proof?"
+        },
+        {
+          "id": "b",
+          "text": "The same time does not prove a link."
+        },
+        {
+          "id": "c",
+          "text": "A mill can’t be built in one year.",
+          "feedback": "Even if this were so, would it be the main mistake?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the website use as its only proof?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "To show a link, you need evidence that one had an effect on the other. The website is made up, like its story.",
+      "difficulty": 1.05
+    },
+    {
+      "id": "check-perspective",
+      "type": "choice",
+      "skills": ["social-studies.history.perspectives"],
+      "prompt": "A railroad is built through a valley. A shop owner writes: “A great day!” A farmer who lost her field writes: “A black day.” Why do they differ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One of them must be lying.",
+          "feedback": "Both can be honest."
+        },
+        {
+          "id": "b",
+          "text": "They write about two railroads.",
+          "feedback": "It is the same one."
+        },
+        {
+          "id": "c",
+          "text": "It changed their lives differently."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did each one win or lose?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The shop owner hopes for customers. The farmer lost her land.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-factors",
+      "type": "choice",
+      "skills": ["social-studies.history.perspectives"],
+      "prompt": "In 1890, a government officer writes a report on a school for Native children. He is paid by the government that runs the school. What should you ask *first*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Could he lose his job over this?"
+        },
+        {
+          "id": "b",
+          "text": "Is the report long enough to be true?",
+          "feedback": "A long report can still leave things out."
+        },
+        {
+          "id": "c",
+          "text": "Does the report have an official stamp?",
+          "feedback": "A stamp shows who sent it. It does not show that it is fair."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who pays him? What might happen if he complains?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Many Native children were taken from their families and punished for speaking their languages. The officer might not write this. So look for the words of the children and parents, too.",
+      "difficulty": 0.95,
+      "sources": ["nmai-schools"]
+    },
+    {
+      "id": "check-agree",
+      "type": "choice",
+      "skills": ["social-studies.history.perspectives"],
+      "prompt": "Account A: “The strangers came at dawn. They traded peacefully.” Account B: “We came at dawn. They stole our boat.” What do the accounts agree on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that there was trade",
+          "feedback": "Only A says so."
+        },
+        {
+          "id": "b",
+          "text": "that the strangers came at dawn"
+        },
+        {
+          "id": "c",
+          "text": "that a boat was stolen",
+          "feedback": "Only B says so."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Check each point in both accounts.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both name the same time. The rest is told by one side only.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-shapes",
+      "type": "match",
+      "skills": ["social-studies.history.perspectives"],
+      "prompt": "Three people write about the same new tax in 1770. Match each person with what probably shapes the view.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "the king who needs money for his army",
+          "right": "his duty and his plans"
+        },
+        {
+          "id": "p2",
+          "left": "a poor baker who can’t pay",
+          "right": "his daily life"
+        },
+        {
+          "id": "p3",
+          "left": "a preacher who thinks that kings are chosen by God",
+          "right": "his faith"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What matters most to each one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A role, daily life and beliefs all shape how people see one event.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-era",
+      "type": "choice",
+      "skills": ["social-studies.history.perspectives"],
+      "prompt": "In early 1492, maps made in Europe did not show America. A student says: “The mapmakers did a bad job.” What is a better explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They hid it on purpose from everyone.",
+          "feedback": "Did they know of it?"
+        },
+        {
+          "id": "b",
+          "text": "Maps were not used at that time.",
+          "feedback": "Sailors and rulers used maps."
+        },
+        {
+          "id": "c",
+          "text": "They could draw only what they knew."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did people in Europe know of America before 1492?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "To understand people of the past, ask what they could know at that time.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-missing",
+      "type": "choice",
+      "skills": ["social-studies.history.perspectives"],
+      "prompt": "A museum shows a war with ten letters. All ten are by generals. Which source would add *most*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a girl’s diary from an attacked town"
+        },
+        {
+          "id": "b",
+          "text": "one more letter by another general",
+          "feedback": "That is the same kind of view again."
+        },
+        {
+          "id": "c",
+          "text": "a new frame for the oldest letter",
+          "feedback": "That adds no view at all."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Whose view is missing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It adds the view of someone who did not lead the war, but lived through it.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-loaded",
+      "type": "choice",
+      "skills": ["social-studies.history.perspectives"],
+      "prompt": "An old report says: “Our heroes tamed the wild coast. The natives gave no trouble.” Which words show most clearly which side the writer is on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "old report",
+          "feedback": "That tells its age. Which words show a feeling?"
+        },
+        {
+          "id": "b",
+          "text": "our heroes"
+        },
+        {
+          "id": "c",
+          "text": "the coast",
+          "feedback": "That only names a place."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which words praise someone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Our heroes” praises one side. A neutral writer might say “the soldiers”. Ask also what the report leaves out: what do the people on the coast say?",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-trigger",
+      "type": "choice",
+      "skills": ["social-studies.history.causes-effects"],
+      "prompt": "For years, a bridge is not repaired. One night, a heavy truck drives onto it, and it breaks. What is the truck?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the long-term cause",
+          "feedback": "What went on for years?"
+        },
+        {
+          "id": "b",
+          "text": "the trigger"
+        },
+        {
+          "id": "c",
+          "text": "an effect of the break",
+          "feedback": "It came before the break."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Did it build up slowly, or happen at one moment?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bad state of the bridge built up over years. The truck set off the break at one moment.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-boxes",
+      "type": "choice",
+      "skills": ["social-studies.history.causes-effects"],
+      "prompt": "The picture shows the causes and effects of an event in a made-up country. Which event belongs in the middle?",
+      "image": {
+        "src": "media/test-boxes.svg",
+        "alt": "Causes: no rain, high taxes, cruel king. In the middle: a question mark. Effects: new ruler, lower taxes, more rights."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A long rain ends the dry years.",
+          "feedback": "Would rain bring a new ruler and more rights?"
+        },
+        {
+          "id": "b",
+          "text": "The people drive out the king."
+        },
+        {
+          "id": "c",
+          "text": "The king raises the taxes again.",
+          "feedback": "Would the people get more rights from this?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which event could come from all the causes and lead to all the effects?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All three causes made people angry, and all three effects fit with the end of the king’s rule.",
+      "difficulty": 1.1
+    },
+    {
+      "id": "check-multiple",
+      "type": "choice",
+      "skills": ["social-studies.history.causes-effects"],
+      "prompt": "In 1845, a disease killed the potato plants in Ireland. Many poor families ate little else. The rich went on selling grain to other countries. About a million people died. Which sentence gives the *best* explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A plant disease killed a million people.",
+          "feedback": "The disease killed plants. Why did people have no other food?"
+        },
+        {
+          "id": "b",
+          "text": "There was no food left anywhere in Ireland.",
+          "feedback": "What did the rich go on selling?"
+        },
+        {
+          "id": "c",
+          "text": "Disease, poverty and food exports."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Count the causes that the text names.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If food had been shared, far fewer people would have died. So one cause is not enough.",
+      "difficulty": 1.3,
+      "sources": ["hist-famine"]
+    },
+    {
+      "id": "check-unintended",
+      "type": "choice",
+      "skills": ["social-studies.history.causes-effects"],
+      "prompt": "In 1859, a farmer in Australia set free some rabbits because he liked to hunt. Today, rabbits eat the plants of whole regions. What is the damage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "an unintended effect"
+        },
+        {
+          "id": "b",
+          "text": "an intended effect",
+          "feedback": "Did he want this to happen?"
+        },
+        {
+          "id": "c",
+          "text": "a cause of his hunting",
+          "feedback": "It came after it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What did the farmer want?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He wanted to hunt. The damage was not a part of his plan.",
+      "difficulty": 1.1,
+      "sources": ["nma-rabbits"]
+    },
+    {
+      "id": "check-chain",
+      "type": "order",
+      "skills": ["social-studies.history.causes-effects"],
+      "prompt": "Put the chain in order, from the first cause to the last effect.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Horses come to America with the Spanish."
+        },
+        {
+          "id": "b",
+          "text": "Native peoples get horses from Spanish settlements by trade."
+        },
+        {
+          "id": "c",
+          "text": "They follow the buffalo herds on horseback."
+        },
+        {
+          "id": "d",
+          "text": "Meat and skins are easier to get than on foot."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What had to happen before people could ride?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each step made the next one possible.",
+      "difficulty": 1.85,
+      "sources": ["bri-exchange", "nsf-horses"]
+    },
+    {
+      "id": "check-effects-differ",
+      "type": "choice",
+      "skills": ["social-studies.history.causes-effects"],
+      "prompt": "A new law in 1850 closes a mine because it is dangerous. Miners live longer. But the town loses its work, and many families go hungry. Which sentence sums up the effects *best*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It was a good law, because it saved lives.",
+          "feedback": "What about the hungry families?"
+        },
+        {
+          "id": "b",
+          "text": "It was a bad law, because people lost work.",
+          "feedback": "What about the miners who live longer?"
+        },
+        {
+          "id": "c",
+          "text": "It saved lives, but cost people work."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Does the sentence name both effects?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A good summary names the main effects, also when they go in different directions.",
+      "difficulty": 1.6
+    },
+    {
+      "id": "check-colony",
+      "type": "choice",
+      "skills": ["social-studies.history.conquest-slavery"],
+      "prompt": "Which one is an example of *colonization*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Two countries sell each other cloth and wheat.",
+          "feedback": "That is trade between free countries."
+        },
+        {
+          "id": "b",
+          "text": "A country rules an island and settles it."
+        },
+        {
+          "id": "c",
+          "text": "A family moves to another city to find work.",
+          "feedback": "That is migration."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "In which one does a country rule over the land of other people?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One country rules the land of others and settles its own people there.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-demand",
+      "type": "choice",
+      "skills": ["social-studies.history.conquest-slavery"],
+      "prompt": "In the 1700s, more and more people in Europe put sugar in their tea. How is this linked to the slave trade?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Planters then wanted more workers."
+        },
+        {
+          "id": "b",
+          "text": "Tea was grown by enslaved people in Europe.",
+          "feedback": "Tea came from Asia. What about the sugar?"
+        },
+        {
+          "id": "c",
+          "text": "Sugar was cheaper, so fewer ships sailed to Africa.",
+          "feedback": "More sugar was made, not less. Who made it?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who worked in the sugar fields?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The demand in the shops was one of the causes of the crime.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-resist",
+      "type": "match",
+      "skills": ["social-studies.history.conquest-slavery"],
+      "prompt": "Match each group with what it did.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "the people of Palmares",
+          "right": "built free towns in the hills"
+        },
+        {
+          "id": "p2",
+          "left": "the Pueblo people in 1680",
+          "right": "drove out the Spanish for 12 years"
+        },
+        {
+          "id": "p3",
+          "left": "the people of Saint-Domingue",
+          "right": "founded a new country"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Think of where each group lived and what it wanted.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All three resisted, each in their own way.",
+      "difficulty": 1.3
+    },
+    {
+      "id": "check-quiet",
+      "type": "choice",
+      "skills": ["social-studies.history.conquest-slavery"],
+      "prompt": "Enslaved people in Brazil prayed to African gods, but called them by the names of Christian saints. Why might they have done this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They could not tell the saints apart.",
+          "feedback": "They chose the names with care. What was banned?"
+        },
+        {
+          "id": "b",
+          "text": "Their owners had asked them to do so.",
+          "feedback": "The owners wanted them to give up their gods."
+        },
+        {
+          "id": "c",
+          "text": "To keep their faith in secret"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would happen if the owners heard the African names?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It was quiet resistance. Such religions are still alive in Brazil today.",
+      "difficulty": 1.4,
+      "sources": ["coll-candomble"]
+    },
+    {
+      "id": "check-debt",
+      "type": "choice",
+      "skills": ["social-studies.history.conquest-slavery"],
+      "prompt": "In 1825, France sent warships and made Haiti pay a huge sum for the “lost property” of the slaveholders. What was unfair about this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They had to pay to be free."
+        },
+        {
+          "id": "b",
+          "text": "Haiti had to pay in French money.",
+          "feedback": "The kind of money is not the main point."
+        },
+        {
+          "id": "c",
+          "text": "The ships came without a letter.",
+          "feedback": "What did the “lost property” mean?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who had been the “property”? Who got the money?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With “property”, France also meant the people themselves. The debt kept Haiti poor for a long time.",
+      "difficulty": 1.5,
+      "sources": ["strayer-haiti"]
+    },
+    {
+      "id": "check-legacy",
+      "type": "choice",
+      "skills": ["social-studies.history.conquest-slavery"],
+      "prompt": "A country ended slavery in 1888, but gave the freed people no land, no money and no schools. Which effect is most likely 50 years later?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All differences between families are gone.",
+          "feedback": "How would people without land or school catch up so fast?"
+        },
+        {
+          "id": "b",
+          "text": "Many of their families are still poor."
+        },
+        {
+          "id": "c",
+          "text": "Slavery is legal again.",
+          "feedback": "Nothing in the text points to this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a family need to build a good life?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Freedom in law is not the same as a fair chance. This is why effects can last for generations.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "check-causes-slavery",
+      "type": "choice",
+      "skills": ["social-studies.history.conquest-slavery"],
+      "prompt": "“The slave trade happened because people in the past did not know better.” Which fact speaks *against* this claim best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "King Afonso asked to stop it in 1526."
+        },
+        {
+          "id": "b",
+          "text": "The ships needed several weeks to cross the ocean.",
+          "feedback": "That does not show what people thought."
+        },
+        {
+          "id": "c",
+          "text": "Sugar was more expensive in 1526 than it is today.",
+          "feedback": "That does not show what people thought."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which fact shows that someone at that time saw the wrong?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People at that time could see the harm. Afonso wrote about it to the king of Portugal. But the trade went on, because it made money.",
+      "difficulty": 1.95,
+      "sources": ["yawp-afonso"]
+    }
+  ]
+}
