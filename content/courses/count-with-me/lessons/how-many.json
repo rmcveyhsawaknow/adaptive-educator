@@ -1,0 +1,222 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-many",
+  "title": "How many are there?",
+  "summary": "Count things, one by one.",
+  "skills": ["math.counting.count-objects"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-tens-80",
+        "type": "choice",
+        "skills": ["math.counting.count-to-100"],
+        "prompt": "Count by tens: 60, 70, 80. What comes next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "81",
+            "feedback": "That is one more. Jump by ten."
+          },
+          {
+            "id": "b",
+            "text": "90"
+          },
+          {
+            "id": "c",
+            "text": "100",
+            "feedback": "You left one out."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Eight, eighty. Nine … ?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "We say 60, 70, 80, 90.",
+        "difficulty": -4.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Enough cups?",
+      "transcript": "Some friends come to your home. Everyone wants a cup. Are there enough? You have to count."
+    },
+    {
+      "id": "touch",
+      "type": "image",
+      "title": "Touch and count",
+      "image": {
+        "src": "media/touch-cups.svg",
+        "alt": "Five cups in a row. Under them are the numbers one, two, three, four, five."
+      },
+      "body": "Touch each cup. Say one number for each. The last number tells how many. Five cups!",
+      "sources": ["math-young", "ccss-kcc"]
+    },
+    {
+      "id": "same",
+      "type": "image",
+      "title": "In a row or in a ring",
+      "image": {
+        "src": "media/same-six.svg",
+        "alt": "Two boxes. In one, six apples are in a row. In the other, six apples are in a ring."
+      },
+      "body": "Move the apples around. Did you add one? Did you take one away? No. So there are still six.",
+      "sources": ["ccss-kcc"]
+    },
+    {
+      "id": "trick",
+      "type": "text",
+      "title": "A good trick",
+      "body": "Things in a ring can trick you. Where did you start? Keep a finger on the first one.",
+      "sources": ["ccss-kcc"]
+    },
+    {
+      "id": "fingers",
+      "type": "text",
+      "title": "Fingers count too",
+      "body": "Do you start with your thumb? Most people in one German study did. Any finger works.",
+      "sources": ["finger-counting"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Kofi counts his keys: 1, 2, 3, 3, 4. Is that right?",
+      "work": ["He said 3 two times.", "Each key gets its own number. Count again: 1, 2, 3, 4, 5."],
+      "answer": "Kofi has 5 keys."
+    },
+    {
+      "id": "try-count",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "count-ring",
+        "type": "choice",
+        "skills": ["math.counting.count-objects"],
+        "prompt": "Count the leaves in the ring. How many are there?",
+        "image": {
+          "src": "media/ring-leaves.svg",
+          "alt": "Leaves in a ring: 1, 1, 1, 1, 1, 1, 1, 1."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "7",
+            "feedback": "You left one out. Where did you start?"
+          },
+          {
+            "id": "b",
+            "text": "8"
+          },
+          {
+            "id": "c",
+            "text": "9",
+            "feedback": "You counted one leaf two times."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Keep a finger on the first leaf.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Start at one leaf and go around. Stop before you get back to it. There are 8.",
+        "difficulty": -4.3
+      },
+      "others": [
+        {
+          "id": "count-row-shells",
+          "type": "choice",
+          "skills": ["math.counting.count-objects"],
+          "prompt": "Count the shells in the row. How many are there?",
+          "image": {
+            "src": "media/row-shells.svg",
+            "alt": "Shells in a row: 1, 1, 1, 1, 1, 1, 1, 1, 1."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "8",
+              "feedback": "You left one out. Touch each one."
+            },
+            {
+              "id": "b",
+              "text": "10",
+              "feedback": "You counted one shell two times."
+            },
+            {
+              "id": "c",
+              "text": "9"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Start at one end.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Touch each shell and say a number. The last one is 9.",
+          "difficulty": -4.8
+        },
+        {
+          "id": "count-again-moved",
+          "type": "choice",
+          "skills": ["math.counting.count-objects"],
+          "prompt": "Mai counts 12 beads in a row. She puts them in a ring. She adds none. How many beads are in the ring?",
+          "options": [
+            {
+              "id": "a",
+              "text": "12"
+            },
+            {
+              "id": "b",
+              "text": "13",
+              "feedback": "She did not add a bead."
+            },
+            {
+              "id": "c",
+              "text": "She cannot know",
+              "feedback": "No bead came or went. Does the shape change how many?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Did any bead come or go?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "She only moved the beads. There are still 12.",
+          "difficulty": -3.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You count from left to right. Then you count from right to left. Do you get the same number? Why?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Count the spoons in your kitchen. Then mix them up and count again."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you write the numbers."
+    }
+  ]
+}
