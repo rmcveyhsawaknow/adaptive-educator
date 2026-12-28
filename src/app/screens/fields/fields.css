@@ -1,0 +1,57 @@
+.field-groups {
+  display: grid;
+  gap: var(--gap);
+}
+.field-groups > ul,
+.field-links,
+.job-levels {
+  display: grid;
+  gap: var(--gap-small);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.field-groups > ul {
+  /* Three on a phone, and fewer when large text would break a word. */
+  grid-template-columns: repeat(auto-fill, minmax(max(6.5em, 24%), 1fr));
+}
+.field-groups a {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  height: 100%;
+  min-height: var(--target);
+  text-align: center;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+.field-groups .track {
+  width: 100%;
+}
+.field-groups.as-list > ul {
+  grid-template-columns: minmax(0, 1fr);
+}
+.field-groups.as-list a {
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-items: start;
+  text-align: start;
+}
+.as-list .field-name {
+  font-weight: 700;
+}
+.as-list .field-words {
+  grid-column: 2;
+  color: var(--ink-soft);
+}
+.field-links {
+  display: flex;
+  flex-wrap: wrap;
+}
+.job-levels {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+.job-levels h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-small);
+}

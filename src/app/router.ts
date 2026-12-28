@@ -10,12 +10,21 @@ export type Route =
   | ActivityRoute
   | ExampleRoute
   | {
-      name: 'home' | 'onboarding' | 'placement' | 'plan' | 'strengths' | 'pathway' | 'settings'
-      /** A step of setup, a subject to check, a pathway, or a page of the settings. */
+      name: 'home' | 'onboarding' | 'placement' | 'plan' | 'strengths' | 'pathway' | 'fields' | 'settings'
+      /** A step of setup, a subject to check, a pathway, a field or industry, or a page of the settings. */
       id?: string
     }
 
-const NAMES = ['home', 'onboarding', 'placement', 'plan', 'strengths', 'pathway', 'settings'] as const
+const NAMES = [
+  'home',
+  'onboarding',
+  'placement',
+  'plan',
+  'strengths',
+  'pathway',
+  'fields',
+  'settings',
+] as const
 const IN_COURSE = ['lesson', 'lab', 'assessment', 'example'] as const
 const ID = /^[a-zA-Z0-9]+([-._][a-zA-Z0-9]+)*$/
 
