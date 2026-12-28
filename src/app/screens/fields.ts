@@ -1,8 +1,14 @@
+import { NeedModel } from '../../engine/need.ts'
 import { el, note, toast } from '../../ui'
 import { NotFoundError } from '../content.ts'
 import type { Route } from '../router.ts'
 import type { Learner, ShowScreen } from '../screen.ts'
+import type { Preferences } from '../storage/schema.ts'
 import { bandOf, loadDashboard } from './dashboard/load.ts'
+import { isYoung as isYoungBand } from './onboarding/options.ts'
+import { ageOf } from './fields/age.ts'
+import type { NeedOptions } from './fields/need.ts'
+import type { Place } from './fields/need-words.ts'
 import { detail } from './fields/detail.ts'
 import './fields/fields.css'
 import {
@@ -10,13 +16,13 @@ import {
   findEntry,
   progressFor,
   readAddress,
-  type Kind,
+  type Entry,
   type ProgressOf,
 } from './fields/load.ts'
-import { createMap, type Layout, type View } from './fields/map.ts'
+import { createMap, type Shown } from './fields/map.ts'
 
 /** What was last on screen, so that going back from a field shows the same map. Never in the address. */
-let shown: { kind: Kind; view: View; layout: Layout }
+let shown: Shown
 /** Whose view that is. The next learner starts afresh. */
 let shownTo: string | undefined | null = null
 
@@ -33,7 +39,13 @@ export const fields: ShowScreen = async (context, route) => {
   if (open && !opened) throw new NotFoundError(open)
   if (shownTo !== learner?.profile.id) {
     shownTo = learner?.profile.id
-    shown = { kind: 'fields', view: 'progress', layout: learner?.preferences.fieldsAs ?? 'map' }
+    shown = {
+      kind: 'fields',
+      view: 'progress',
+      layout: learner?.preferences.fieldsAs ?? 'map',
+      place: 'us',
+      when: 'ten-years',
+    }
   }
 
   const young = isYoung(learner) && !grownUps
@@ -47,9 +59,47 @@ export const fields: ShowScreen = async (context, route) => {
       failed = true
     }
 
+  const today = new Date()
+  // A child who picks the look of older learners still gets no numbers about jobs.
+  const child = !!learner && isYoungBand(learner.profile.ageBand) && !grownUps
+  const model = young || child ? undefined : new NeedModel(list, today.getFullYear())
+  const needOf = ({ kind, place: { id } }: Entry, place: Place) =>
+    kind === 'fields' ? model?.field(id, place) : model?.industry(id, place)
+  const saveSetting = async (changes: Partial<Preferences>) => {
+    if (!learner) return
+    try {
+      await store.setPreferences(learner.profile.id, changes)
+      await context.reloadLearner()
+    } catch (error) {
+      console.error(error)
+      toast('This could not be saved. Try again.')
+    }
+  }
+
   if (opened) {
     shown.kind = opened.kind
-    return detail(opened, { made: progress?.(opened), band: learner && bandOf(learner), grownUps })
+    const grade = learner && (await store.records(learner.profile.id)).start?.grade
+    const need: NeedOptions = {
+      kind: opened.kind,
+      needOf: (place) => needOf(opened, place),
+      sources: list.sources,
+      shown,
+      age: () => ageOf(context.learner, grade, today),
+      ...(learner?.profile.ageBand === 'adult' && {
+        adult: {
+          group: () => context.learner?.preferences.ageGroup ?? null,
+          save: (ageGroup) => saveSetting({ ageGroup }),
+        },
+      }),
+      year: today.getFullYear(),
+      about: grownUps ? 'them' : 'you',
+    }
+    return detail(opened, {
+      made: progress?.(opened),
+      band: learner && bandOf(learner),
+      grownUps,
+      need: model && need,
+    })
   }
   const back: Route = grownUps ? { name: 'strengths', id: 'grown-ups' } : { name: 'pathway' }
   if (!entries.fields.length)
@@ -69,16 +119,8 @@ export const fields: ShowScreen = async (context, route) => {
         grownUps,
         ...(progress && { progress }),
         shown,
-        onLayout: (fieldsAs) => {
-          if (!learner) return
-          store
-            .setPreferences(learner.profile.id, { fieldsAs })
-            .then(() => context.reloadLearner())
-            .catch((error: unknown) => {
-              console.error(error)
-              toast('This could not be saved. It lasts until you close the app.')
-            })
-        },
+        ...(model && { needOf }),
+        onLayout: (fieldsAs) => void saveSetting({ fieldsAs }),
       }),
     ],
     tab: 'paths',
