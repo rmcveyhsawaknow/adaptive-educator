@@ -1,0 +1,424 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "share-and-multiply",
+  "minutes": 20,
+  "title": "Show what you can do",
+  "summary": "Fifteen questions on multiplying, sharing and dividing fractions, and on line plots.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-drums",
+      "type": "numeric",
+      "skills": ["math.fractions.multiply-whole"],
+      "prompt": "A drum beat takes $\\frac{1}{6}$ of a second. How long do 5 beats take, in seconds? Type a fraction.",
+      "answer": "5/6",
+      "hints": [
+        {
+          "text": "Count the sixths.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 pieces of one sixth are $\\frac{5}{6}$.",
+      "difficulty": -1.1,
+      "mistakes": [
+        {
+          "answer": "5/30",
+          "feedback": "That is only as much as one beat. The pieces are still sixths, and there are 5 beats."
+        },
+        {
+          "answer": "6/6",
+          "feedback": "You added 5 and 1. How many sixths are there?"
+        }
+      ]
+    },
+    {
+      "id": "check-paper",
+      "type": "numeric",
+      "skills": ["math.fractions.multiply-whole"],
+      "prompt": "One poster takes $\\frac{3}{10}$ of a roll of paper. How many rolls do 6 posters take? Type a fraction, or a mixed number with a space after the whole number.",
+      "answer": "18/10",
+      "hints": [
+        {
+          "text": "How many tenths does one poster take?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 × 3 tenths = 18 tenths. That is $1\\frac{8}{10}$ rolls.",
+      "difficulty": -0.6,
+      "mistakes": [
+        {
+          "answer": "18/60",
+          "feedback": "That is only as much as one poster takes. The pieces are still tenths, and there are 6 posters."
+        },
+        {
+          "answer": "9/10",
+          "feedback": "You added 6 and 3. Each of the 6 posters takes 3 tenths."
+        }
+      ]
+    },
+    {
+      "id": "check-same-as",
+      "type": "choice",
+      "skills": ["math.fractions.multiply-whole"],
+      "prompt": "Which one is the same as 4 × $\\frac{3}{5}$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12 × $\\frac{1}{5}$"
+        },
+        {
+          "id": "b",
+          "text": "4 × 3 × 5",
+          "feedback": "Each piece is a fifth, not 5."
+        },
+        {
+          "id": "c",
+          "text": "3 × $\\frac{4}{20}$",
+          "feedback": "The pieces are still fifths. The bottom number does not change."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many fifths is it in all?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 times 3 fifths is 12 fifths. That is 12 pieces of one fifth.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-plot-count",
+      "type": "numeric",
+      "skills": ["math.data.line-plots"],
+      "prompt": "Look at the line plot. How many shells are there in all?",
+      "image": {
+        "src": "media/shells.svg",
+        "alt": "A line plot of shell length in inches. 1: none. 1 and 1 fourth: 2 marks. 1 and 1 half: 1 mark. 1 and 3 fourths: 3 marks. 2: 2 marks."
+      },
+      "answer": 8,
+      "hints": [
+        {
+          "text": "What does one X stand for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2 + 1 + 3 + 2 = 8. Each X is one shell.",
+      "difficulty": -1.1,
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "You counted the places on the line. Count the X marks."
+        },
+        {
+          "answer": 3,
+          "feedback": "That is only the tallest stack."
+        }
+      ]
+    },
+    {
+      "id": "check-make-plot",
+      "type": "numeric",
+      "skills": ["math.data.line-plots"],
+      "prompt": "You make a line plot of these 7 leaves, in inches: $3\\frac{1}{2}$, 3, $3\\frac{1}{4}$, $3\\frac{1}{2}$, 4, $3\\frac{1}{2}$, $3\\frac{1}{4}$. How many X marks go over $3\\frac{1}{4}$?",
+      "answer": 2,
+      "hints": [
+        {
+          "text": "Go through the list, one leaf at a time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two leaves in the list are $3\\frac{1}{4}$ inches long. Each one gets an X.",
+      "difficulty": -0.6,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "That is the stack over $3\\frac{1}{2}$. Read the fractions again."
+        },
+        {
+          "answer": 7,
+          "feedback": "That is how many X marks there are in all."
+        }
+      ]
+    },
+    {
+      "id": "check-plot-difference",
+      "type": "numeric",
+      "skills": ["math.data.line-plots"],
+      "prompt": "How much longer is the longest shell than the shortest shell, in inches? Type a fraction.",
+      "image": {
+        "src": "media/shells.svg",
+        "alt": "A line plot of shell length in inches. 1: none. 1 and 1 fourth: 2 marks. 1 and 1 half: 1 mark. 1 and 3 fourths: 3 marks. 2: 2 marks."
+      },
+      "answer": "3/4",
+      "hints": [
+        {
+          "text": "Find the first and the last place that has an X.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The longest shells are 2 inches and the shortest are $1\\frac{1}{4}$. 2 − $1\\frac{1}{4}$ = $\\frac{3}{4}$.",
+      "difficulty": -0.1,
+      "mistakes": [
+        {
+          "answer": "1/1",
+          "feedback": "The line starts at 1, but no shell is 1 inch long."
+        },
+        {
+          "answer": "2/1",
+          "feedback": "That is the longest shell. Take away the shortest one."
+        }
+      ]
+    },
+    {
+      "id": "check-share-cheese",
+      "type": "numeric",
+      "skills": ["math.fractions.as-division"],
+      "prompt": "8 people share 7 small cheeses equally. How much does each one get, in cheeses? Type a fraction.",
+      "answer": "7/8",
+      "hints": [
+        {
+          "text": "What is shared? How many get a share?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each cheese gives $\\frac{1}{8}$ to each person, and there are 7 cheeses. So 7 ÷ 8 = $\\frac{7}{8}$.",
+      "difficulty": -0.5,
+      "mistakes": [
+        {
+          "answer": "8/7",
+          "feedback": "You turned it around. Is there more than one cheese for each person?"
+        },
+        {
+          "answer": "1/8",
+          "feedback": "That is the share from one cheese. There are 7."
+        }
+      ]
+    },
+    {
+      "id": "check-share-between",
+      "type": "choice",
+      "skills": ["math.fractions.as-division"],
+      "prompt": "A bag of 50 pounds of flour is shared by 9 families. How much does each family get?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Between 5 and 6 pounds"
+        },
+        {
+          "id": "b",
+          "text": "Between 4 and 5 pounds",
+          "feedback": "9 families with 5 pounds each take 45 pounds. Is there more than that?"
+        },
+        {
+          "id": "c",
+          "text": "Between 6 and 7 pounds",
+          "feedback": "9 families with 6 pounds each would need 54 pounds."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is 9 × 5? What is 9 × 6?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "50 ÷ 9 = $\\frac{50}{9}$ = $5\\frac{5}{9}$. It is more than 5, because 9 × 5 = 45, and less than 6, because 9 × 6 = 54.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-two-tables",
+      "type": "choice",
+      "skills": ["math.fractions.as-division"],
+      "prompt": "At table 1, 3 people share 2 melons. At table 2, 6 people share 5 melons. Who gets more melon?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Someone at table 1",
+          "feedback": "They get $\\frac{2}{3}$, which is $\\frac{4}{6}$. What does each one at table 2 get?"
+        },
+        {
+          "id": "b",
+          "text": "Both get the same",
+          "feedback": "Write both as sixths, and compare."
+        },
+        {
+          "id": "c",
+          "text": "Someone at table 2"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Write each share as a fraction. Then give them the same bottom number.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Table 1: 2 ÷ 3 = $\\frac{2}{3}$ = $\\frac{4}{6}$. Table 2: 5 ÷ 6 = $\\frac{5}{6}$. That is more.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-wall",
+      "type": "numeric",
+      "skills": ["math.fractions.multiply"],
+      "prompt": "$\\frac{1}{3}$ of a wall is painted. $\\frac{2}{5}$ of the painted part has a second coat. What fraction of the whole wall has a second coat? Type a fraction.",
+      "image": {
+        "src": "media/wall.svg",
+        "alt": "A wall cut into 3 columns and 5 rows. 1 column is colored. 2 of its 5 pieces have a dot."
+      },
+      "answer": "2/15",
+      "hints": [
+        {
+          "text": "How many equal pieces does the whole wall have? How many have a dot?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\frac{2}{5}$ × $\\frac{1}{3}$ = $\\frac{2}{15}$. The wall has 5 × 3 = 15 pieces, and 2 of them have a dot.",
+      "difficulty": -0.5,
+      "mistakes": [
+        {
+          "answer": "2/5",
+          "feedback": "That is the part of the painted third. What part of the whole wall is it?"
+        },
+        {
+          "answer": "3/8",
+          "feedback": "You added the tops and the bottoms. “Of” means times here."
+        }
+      ]
+    },
+    {
+      "id": "check-area",
+      "type": "numeric",
+      "skills": ["math.fractions.multiply"],
+      "prompt": "A tile is $\\frac{3}{4}$ foot long and $\\frac{3}{5}$ foot wide. What is its area, in square feet? Type a fraction.",
+      "answer": "9/20",
+      "hints": [
+        {
+          "text": "Area is length times width.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 × 3 = 9 and 4 × 5 = 20. So the area is $\\frac{9}{20}$ of a square foot.",
+      "difficulty": 0,
+      "mistakes": [
+        {
+          "answer": "6/9",
+          "feedback": "You added the tops and the bottoms. Multiply for area."
+        },
+        {
+          "answer": "27/20",
+          "feedback": "You made the bottoms the same and added. Multiply for area."
+        }
+      ]
+    },
+    {
+      "id": "check-mixed",
+      "type": "numeric",
+      "skills": ["math.fractions.multiply"],
+      "prompt": "A full can holds $1\\frac{1}{2}$ gallons of paint. The can is $\\frac{3}{4}$ full. How many gallons are in it? Type a fraction, or a mixed number with a space after the whole number.",
+      "answer": "9/8",
+      "hints": [
+        {
+          "text": "Change $1\\frac{1}{2}$ into halves first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$1\\frac{1}{2}$ = $\\frac{3}{2}$. $\\frac{3}{4}$ × $\\frac{3}{2}$ = $\\frac{9}{8}$. That is $1\\frac{1}{8}$ gallons.",
+      "difficulty": 0.5,
+      "mistakes": [
+        {
+          "answer": "11/8",
+          "feedback": "You took $\\frac{3}{4}$ of the half only, and left the whole gallon as it was."
+        },
+        {
+          "answer": "3/2",
+          "feedback": "That is a full can. Take $\\frac{3}{4}$ of it."
+        }
+      ]
+    },
+    {
+      "id": "check-rice-pots",
+      "type": "numeric",
+      "skills": ["math.fractions.divide-unit"],
+      "prompt": "A cook has 6 pounds of rice. Each pot takes $\\frac{1}{3}$ of a pound. How many pots can the cook fill?",
+      "answer": 18,
+      "hints": [
+        {
+          "text": "How many pots does one pound fill?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each pound fills 3 pots. 6 pounds fill 6 × 3 = 18.",
+      "difficulty": -0.5,
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "You divided 6 by 3. Each pound fills 3 pots, so there are more than 6."
+        },
+        {
+          "answer": 9,
+          "feedback": "You added 6 and 3. Each of the 6 pounds fills 3 pots."
+        }
+      ]
+    },
+    {
+      "id": "check-split-quarter",
+      "type": "numeric",
+      "skills": ["math.fractions.divide-unit"],
+      "prompt": "A fourth of a wall is left. 2 painters share the work equally. What fraction of the whole wall does each one paint? Type a fraction.",
+      "answer": "1/8",
+      "hints": [
+        {
+          "text": "Is each share larger or smaller than a fourth?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Split each fourth of the wall into 2 parts, and the wall has 8. So $\\frac{1}{4}$ ÷ 2 = $\\frac{1}{8}$.",
+      "difficulty": 0,
+      "mistakes": [
+        {
+          "answer": "1/2",
+          "feedback": "That is each one’s share of the part that is left. What part of the whole wall is it?"
+        },
+        {
+          "answer": "1/6",
+          "feedback": "You added 4 and 2. Each of the 4 fourths splits into 2 parts."
+        }
+      ]
+    },
+    {
+      "id": "check-story",
+      "type": "choice",
+      "skills": ["math.fractions.divide-unit"],
+      "prompt": "Which question fits $5 \\div \\frac{1}{4}$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 friends share a fourth of a cake. How much does each one get?",
+          "feedback": "That is $\\frac{1}{4}$ ÷ 5. What comes first in the division?"
+        },
+        {
+          "id": "b",
+          "text": "Each of 5 friends eats a fourth of a cake. How much is that in all?",
+          "feedback": "That is 5 × $\\frac{1}{4}$."
+        },
+        {
+          "id": "c",
+          "text": "You have 5 cakes. How many pieces of one fourth can you cut?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you have at the start: 5 wholes, or a fourth?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It asks how many fourths fit into 5. The answer is 5 × 4 = 20.",
+      "difficulty": 0.5
+    }
+  ]
+}
