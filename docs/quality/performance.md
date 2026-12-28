@@ -32,7 +32,7 @@ On a 3 Mbps connection, the first load at its limit plus two fonts takes about 0
 | Script time per frame                | 8 ms    | About 1 ms     |
 | Script memory after opening the room | 80 MB   | 4 MB           |
 
-Script time is the fastest of twelve rounds of five frames, counted four times to stand for a slow phone. Other work on the machine can only slow a round down, so the fastest one says most about the room. One test adds work to a room to show that a slow one still fails. The median of single frames was used before, and measured the same workshop at anything from 2.2 to 8.6 ms on GitHub.
+Script time is the fastest of 24 rounds of five frames, counted four times to stand for a slow phone. Other work on the machine can only slow a round down, so the fastest one says most about the room. In these rounds the scripts make every draw call, but with no triangles in it: build machines have no graphics card and draw on the processor, and the same model measured 2.6 and 8.7 ms while the scripts waited for the drawing. How much there is to draw has limits of its own, the draw calls and triangles above. One test adds work to a room to show that a slow one still fails. The median of single frames was used before, and measured the same workshop at anything from 2.2 to 8.6 ms on GitHub.
 
 A frame at 30 per second lasts 33 ms. Scripts get a quarter of it, and the rest is for the graphics processor, the browser and the lesson.
 
