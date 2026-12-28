@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "ties-in-the-car",
+  "title": "How many agreements does a car need?",
+  "industry": "automotive",
+  "skills": ["engineering.computer.software-design"],
+  "scenario": "A car has many small computers: for the brakes, the doors, the lights and more. They have to tell each other things. A team decides who may talk to whom.",
+  "input": {
+    "ask": "How many computers does the car have?",
+    "options": [
+      {
+        "label": "4 computers",
+        "result": 4,
+        "familiar": 6,
+        "says": "For a small number, the difference is small."
+      },
+      {
+        "label": "6 computers",
+        "result": 6,
+        "familiar": 15,
+        "says": "With one common format, each new computer adds one agreement."
+      },
+      {
+        "label": "12 computers",
+        "result": 12,
+        "familiar": 66,
+        "says": "If all talk to all, each new computer needs an agreement with every other one."
+      },
+      {
+        "label": "30 computers",
+        "result": 30,
+        "familiar": 435,
+        "says": "Nobody can keep so many agreements in order. One change could touch 29 others."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Agreements to write and test",
+    "better": "less"
+  },
+  "method": {
+    "name": "One common contract",
+    "about": "All computers use one shared format for messages. Each one is tested against it once."
+  },
+  "familiar": {
+    "name": "Everyone with everyone",
+    "about": "Each pair of computers has an agreement of its own."
+  },
+  "leavesOut": [
+    "Not every pair in a real car has something to say.",
+    "A shared line can break or be too busy, so brakes need a way of their own to stay safe.",
+    "The common format itself must be designed with care."
+  ],
+  "numbers": "made-up"
+}

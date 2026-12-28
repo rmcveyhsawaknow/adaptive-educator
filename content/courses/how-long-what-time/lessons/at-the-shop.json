@@ -1,0 +1,210 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "at-the-shop",
+  "title": "At the shop",
+  "summary": "Pay with bills, and find out what is left.",
+  "skills": ["math.measurement.money"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-coins",
+        "type": "choice",
+        "skills": ["math.measurement.money"],
+        "prompt": "How much money is this?",
+        "image": {
+          "src": "media/pay-36.svg",
+          "alt": "Three dimes, one nickel, and one penny."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "36¢"
+          },
+          {
+            "id": "b",
+            "text": "46¢",
+            "feedback": "Count the dimes again."
+          },
+          {
+            "id": "c",
+            "text": "31¢",
+            "feedback": "There is a nickel, too."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Start with the dimes.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10, 20, 30, 35, 36.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Do you have enough?",
+      "transcript": "You go to the shop with a ten-dollar bill. You want a ball. Do you have enough? What do you get back?"
+    },
+    {
+      "id": "dollar",
+      "type": "image",
+      "title": "One dollar",
+      "image": {
+        "src": "media/four-quarters.svg",
+        "alt": "Four quarters in a row."
+      },
+      "body": "25, 50, 75, 100. Four quarters make 100 cents. That is one **dollar**. We write \\$1."
+    },
+    {
+      "id": "bills",
+      "type": "image",
+      "title": "Count the bills",
+      "image": {
+        "src": "media/bills.svg",
+        "alt": "Four bills: one of 20 dollars, one of 5 dollars, and two of 1 dollar."
+      },
+      "body": "Bills are for dollars. Start with the one that is worth the most: 20, 25, 26, 27. That is \\$27.",
+      "sources": ["ccss-2md"]
+    },
+    {
+      "id": "sign",
+      "type": "text",
+      "title": "Two signs",
+      "body": "The sign for dollars comes first: \\$27. The sign for cents comes last: 27¢. Do not mix them up!",
+      "sources": ["ccss-2md"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You have \\$10. A ball costs \\$6. How much money is left?",
+      "work": ["Take away what you pay: $10 - 6 = 4$."],
+      "answer": "You have \\$4 left."
+    },
+    {
+      "id": "try-shop",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "shop-two-things",
+        "type": "choice",
+        "skills": ["math.measurement.money"],
+        "prompt": "A book costs \\$8. A game costs \\$14. How much do you pay for both?",
+        "options": [
+          {
+            "id": "a",
+            "text": "\\$12",
+            "feedback": "8 and 14: did you make a new ten?"
+          },
+          {
+            "id": "b",
+            "text": "\\$22"
+          },
+          {
+            "id": "c",
+            "text": "\\$6",
+            "feedback": "You took away. You want both things, so add."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "You want both. So add.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$8 + 14 = 22$.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "shop-enough",
+          "type": "choice",
+          "skills": ["math.measurement.money"],
+          "prompt": "A kite costs \\$9. You have a five-dollar bill and three one-dollar bills. Do you have enough?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, \\$1 is left",
+              "feedback": "Count your money: 5, 6, 7, 8."
+            },
+            {
+              "id": "b",
+              "text": "Yes, it is just right",
+              "feedback": "Count your money: 5, 6, 7, 8."
+            },
+            {
+              "id": "c",
+              "text": "No, you need \\$1 more"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Count your money first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5, 6, 7, 8. You have \\$8. So you need \\$1 more.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "shop-left",
+          "type": "choice",
+          "skills": ["math.measurement.money"],
+          "prompt": "You have \\$30. You buy two hats. Each hat costs \\$12. How much money is left?",
+          "options": [
+            {
+              "id": "a",
+              "text": "\\$6"
+            },
+            {
+              "id": "b",
+              "text": "\\$18",
+              "feedback": "That is after one hat. You buy two."
+            },
+            {
+              "id": "c",
+              "text": "\\$24",
+              "feedback": "That is what you pay. What is left?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "First find out what both hats cost.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$12 + 12 = 24$. And $30 - 24 = 6$.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Many countries have other money. Japan has the yen. India has the rupee. What is the money called where you live? Do you know one more kind?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look at two prices in a shop or an ad. Which thing costs more? How much more?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you make a graph."
+    }
+  ]
+}

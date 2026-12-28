@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "stuck-wheel-nut",
+  "title": "Which wrench gets the wheel off?",
+  "industry": "automotive",
+  "skills": ["engineering.core.moments-supports"],
+  "scenario": "A nut on a truck wheel needs 180 N·m to come loose. A mechanic has wrenches of different lengths. Pushing too hard hurts the back, and the hand can slip.",
+  "input": {
+    "ask": "How long is the wrench?",
+    "options": [
+      {
+        "label": "20 cm",
+        "result": 900,
+        "familiar": 900,
+        "says": "That is more than most people weigh. Nobody can push like this safely."
+      },
+      {
+        "label": "30 cm",
+        "result": 600,
+        "familiar": 900,
+        "says": "Better, but still as hard as lifting a grown person."
+      },
+      {
+        "label": "60 cm",
+        "result": 300,
+        "familiar": 900,
+        "says": "Three times the length, a third of the push."
+      },
+      {
+        "label": "90 cm",
+        "result": 200,
+        "familiar": 900,
+        "says": "Now it is easy. But a long wrench also makes it easy to break a small bolt."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Push that is needed",
+    "unit": "N",
+    "better": "less"
+  },
+  "method": {
+    "name": "Think in moments",
+    "about": "Divide the moment by the length. Then choose the wrench."
+  },
+  "familiar": {
+    "name": "Push harder",
+    "about": "Take the short wrench that lies on the bench, and push harder."
+  },
+  "leavesOut": [
+    "You must push at a right angle to the handle.",
+    "Rust can make a nut far tighter than the book says.",
+    "To tighten a nut, mechanics use a wrench that measures the moment."
+  ],
+  "numbers": "made-up"
+}

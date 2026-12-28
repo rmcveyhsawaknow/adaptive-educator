@@ -1,0 +1,284 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-rules-to-parts",
+  "title": "From rules to parts",
+  "summary": "Split a program so that each part has one job and few ties.",
+  "skills": ["engineering.computer.software-design"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The roof in the snow",
+      "body": "A greenhouse opens its roof when it gets too warm. The program worked for a year. Then the owner bought a new thermometer, and the roof opened in the snow. Only the thermometer had changed. Why did the roof care?\n\n(This example is made up.)"
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course can do",
+      "body": "This course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs."
+    },
+    {
+      "id": "requirements",
+      "type": "text",
+      "title": "Who is responsible?",
+      "body": "Software engineering starts where all engineering starts: with requirements that can be tested. “The roof shall open when the air is at 28 °C or more” is one of them. Now go through your requirements and ask of each one: *which part of the program is responsible for it?* If nobody can say, nobody will notice when it breaks."
+    },
+    {
+      "id": "parts",
+      "type": "image",
+      "title": "Read, decide, move",
+      "image": {
+        "src": "media/three-parts.svg",
+        "alt": "Three boxes in a row, joined by two arrows: Read sensors, Decide open?, Move the gate."
+      },
+      "body": "Look at a program that opens a gate in a canal. It has three parts. One *reads* the sensors. One *decides*. One *moves* the gate.\n\nThe middle part gets numbers and gives back “open” or “shut”. It knows no cable and no motor. So you can test it at your desk, with numbers that you make up, before any gate exists."
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Two words for a good split",
+      "body": "Two words help you judge a split.\n\n- **Cohesion**: how closely do the things inside *one* part belong together? You want a lot of it.\n- **Coupling**: how much do *different* parts depend on each other? You want little of it.\n\nNASA’s handbook for software asks for exactly this: little coupling between the parts, and much cohesion within each one.",
+      "sources": ["nasa-design"]
+    },
+    {
+      "id": "ties",
+      "type": "image",
+      "title": "Count the ties",
+      "image": {
+        "src": "media/links.svg",
+        "alt": "Two designs with parts A, B, C and D. In design 1, each part is joined to all the others, by 6 lines. In design 2, the lines are A to B, B to D, D to C."
+      },
+      "body": "Each line is a tie: one part uses something of the other. In design 1, a change in A can reach B, C and D at once. In design 2, only B touches A. With *n* parts that all know each other, there are $\\frac{n(n-1)}{2}$ ties. With 4 parts, this makes 6. With 10 parts, it makes 45."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Back to the greenhouse. The part that decides said: “Open when the sensor sends more than 512.” The new sensor sends other numbers. How would you split it? (This example is made up.)",
+      "work": [
+        "What changes together? The type of sensor and the way its numbers become degrees.",
+        "So the part that reads should turn the number into °C, and hand on only °C.",
+        "The part that decides then says: “Open at 28 °C or more.” It never sees a sensor number."
+      ],
+      "answer": "With a new sensor, only the part that reads has to change. The rule about 28 °C stays untouched."
+    },
+    {
+      "id": "try-split",
+      "type": "check",
+      "title": "One new rule",
+      "item": {
+        "id": "where-change",
+        "type": "choice",
+        "skills": ["engineering.computer.software-design"],
+        "prompt": "A parking garage has a program with three parts. *Read* counts cars at the entrance. *Decide* says “full” or “free”. *Show* writes it on a sign. Now the city wants “full” to appear when 5 spaces are left. Which part should change?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Read, because it is the part that counts the cars at the entrance.",
+            "feedback": "The count stays right. What does “full” mean now?"
+          },
+          {
+            "id": "b",
+            "text": "Decide, because the rule for “full” is its one job."
+          },
+          {
+            "id": "c",
+            "text": "Show, because the word “full” stands on the sign.",
+            "feedback": "The sign shows what it is told. The word has not changed."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is the count wrong, the rule, or the sign?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The rule has changed, and not the counting or the sign. With a good split, one new rule touches one part.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "which-cohesion",
+          "type": "choice",
+          "skills": ["engineering.computer.software-design"],
+          "prompt": "Which part has the most *cohesion*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one that turns sensor numbers into degrees"
+            },
+            {
+              "id": "b",
+              "text": "one that reads a sensor, sends mail and draws the sign",
+              "feedback": "These are three jobs that have little to do with each other."
+            },
+            {
+              "id": "c",
+              "text": "one that holds everything that was written on Mondays",
+              "feedback": "The day has nothing to do with the job."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one can you describe with a single job?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All that it does belongs to one job. You can say what it does in one short sentence.",
+          "difficulty": 2.4,
+          "sources": ["nasa-design"]
+        },
+        {
+          "id": "count-ties",
+          "type": "numeric",
+          "skills": ["engineering.computer.software-design"],
+          "prompt": "A program has 8 parts, and each one uses all the others. How many ties between two parts are there?",
+          "answer": 28,
+          "hints": [
+            {
+              "text": "Each of the 8 parts is tied to 7 others. But then you have counted each tie twice.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\frac{8 \\times 7}{2} = 28$.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 56,
+              "feedback": "You counted each tie from both ends."
+            },
+            {
+              "answer": 64,
+              "feedback": "A part has no tie to itself. And each tie joins two parts."
+            },
+            {
+              "answer": 8,
+              "feedback": "This is the number of parts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-ties",
+      "type": "check",
+      "title": "Follow the lines",
+      "item": {
+        "id": "which-design",
+        "type": "choice",
+        "skills": ["engineering.computer.software-design"],
+        "prompt": "Look at the two designs. Part D is replaced. In which design can this *directly* affect the fewest parts?",
+        "image": {
+          "src": "media/links.svg",
+          "alt": "Two designs with parts A, B, C and D. In design 1, each part is joined to all the others, by 6 lines. In design 2, the lines are A to B, B to D, D to C."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "design 1, because D has a tie to every part there",
+            "feedback": "This is why more parts are affected."
+          },
+          {
+            "id": "b",
+            "text": "design 2, where only B and C touch D"
+          },
+          {
+            "id": "c",
+            "text": "no difference, because both designs have four parts",
+            "feedback": "The number of parts is the same. The number of ties is not."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Count the lines that end at D.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In design 1, D is tied to A, B and C. In design 2, it is tied to B and C only.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "coupling-word",
+          "type": "choice",
+          "skills": ["engineering.computer.software-design"],
+          "prompt": "A change in the sign forces you to change the counter as well. What do the two parts have too much of?",
+          "options": [
+            {
+              "id": "a",
+              "text": "cohesion",
+              "feedback": "This is about the things inside one part."
+            },
+            {
+              "id": "b",
+              "text": "coupling"
+            },
+            {
+              "id": "c",
+              "text": "testing",
+              "feedback": "More tests would show the problem, but not cause it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which word is about ties *between* parts?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Coupling is how much parts depend on each other. A tight tie carries a change from one to the next.",
+          "difficulty": 2.4,
+          "sources": ["nasa-design"]
+        },
+        {
+          "id": "fake-split",
+          "type": "choice",
+          "skills": ["engineering.computer.software-design"],
+          "prompt": "A team cuts a long file into 12 files. To change one price, they must still open 9 of them. What have they gained?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Good design, because each of the files is short now.",
+              "feedback": "Short files are nice. But why do 9 of them know the price?"
+            },
+            {
+              "id": "b",
+              "text": "Less coupling, because there are now many more files than before.",
+              "feedback": "The files still depend on one shared fact."
+            },
+            {
+              "id": "c",
+              "text": "Little, because the price is still spread over many parts."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many parts must know about the price?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A split helps only if things that change together stand together. The price should live in one place.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Ties around you",
+      "body": "Think of a kitchen, a workshop or a school. Where does a small change force many people to change something? What ties them together?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “An agreement with numbers”. A rocket was lost 37 seconds after its engine started, because one number was too large.",
+      "sources": ["ariane"]
+    }
+  ]
+}

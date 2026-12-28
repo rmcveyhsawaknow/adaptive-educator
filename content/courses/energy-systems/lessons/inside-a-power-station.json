@@ -1,0 +1,345 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "inside-a-power-station",
+  "title": "Inside a power station",
+  "summary": "Follow the energy through a power station, from the fuel to the line.",
+  "skills": ["science.energy-systems.sources-to-uses"],
+  "modalities": ["read", "watch"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-carrier",
+        "type": "choice",
+        "skills": ["science.energy-systems.sources-to-uses"],
+        "prompt": "A power station burns gas and delivers electricity. Which is the primary source?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the gas"
+          },
+          {
+            "id": "b",
+            "text": "the electricity",
+            "feedback": "It is made in the station. So it is a carrier."
+          },
+          {
+            "id": "c",
+            "text": "the steam in the station",
+            "feedback": "It was made there with heat from the fuel."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one is found in nature?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Gas is found in nature. Electricity is a carrier.",
+        "difficulty": 2.9,
+        "sources": ["eia-sources"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "From a rock to a violin",
+      "body": "Coal is a black rock. What comes out of a socket is invisible and can run a violin recording. In between stands a building full of pipes. What happens in there?"
+    },
+    {
+      "id": "burn",
+      "type": "scene",
+      "title": "Fuel becomes heat",
+      "cue": "show",
+      "target": "fire",
+      "model": "power-station",
+      "view": "cutaway",
+      "step": "burn",
+      "body": "Look into the boiler. Coal is ground to powder and burns. The energy stored in the coal becomes *heat*. The hot exhaust gas leaves by the chimney, and some heat is lost with it.",
+      "sources": ["usgs-coal"]
+    },
+    {
+      "id": "boil",
+      "type": "scene",
+      "title": "Heat becomes steam",
+      "cue": "show",
+      "target": "tubes",
+      "model": "power-station",
+      "view": "cutaway",
+      "step": "boil",
+      "body": "Water runs through tubes in the walls of the boiler. It takes up the heat and boils. Steam gathers at the top, in the drum.",
+      "sources": ["usgs-coal", "doe-boiler"]
+    },
+    {
+      "id": "push",
+      "type": "scene",
+      "title": "Heat becomes motion",
+      "cue": "show",
+      "target": "blades",
+      "model": "power-station",
+      "view": "cutaway",
+      "step": "push",
+      "body": "The steam is hot and under high pressure. It rushes through the pipe and pushes the blades of the **turbine**. The shaft turns. Heat has become *motion*.",
+      "sources": ["eia-how", "tva-coal"]
+    },
+    {
+      "id": "generate",
+      "type": "scene",
+      "title": "Motion becomes electricity",
+      "cue": "show",
+      "target": "magnet",
+      "model": "power-station",
+      "view": "cutaway",
+      "step": "generate",
+      "body": "The same shaft turns a magnet in the **generator**. Around it stand copper coils. As the magnet turns, it drives a current in the coils. Motion has become *electricity*.",
+      "sources": ["eia-how"]
+    },
+    {
+      "id": "cool",
+      "type": "scene",
+      "title": "Heat for the river",
+      "cue": "show",
+      "target": "cooling-tubes",
+      "model": "power-station",
+      "view": "cutaway",
+      "step": "cool",
+      "body": "Now look below the turbine. In the **condenser**, the used steam touches tubes with cold river water. It turns back into water, and a pump sends it to the boiler again. Here, a large part of the heat goes into the river. It is still energy, but it is only lukewarm water now. Nobody can run a turbine with it.",
+      "sources": ["tva-coal"]
+    },
+    {
+      "id": "numbers",
+      "type": "example",
+      "problem": "Our model station turns one third of the heat into electricity. Say the fuel gives 600 megajoules of heat each second. How large is the electric power of the station, and how much is lost?",
+      "work": [
+        "Electricity: 600 ÷ 3 = 200 megajoules each second.",
+        "A watt is one joule each second. So this is a power of 200 megawatts.",
+        "Lost as heat: 600 − 200 = 400 megajoules each second."
+      ],
+      "answer": "The station delivers 200 MW. Twice as much, 400 MW of heat, goes into the river and the air."
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Follow the energy",
+      "item": {
+        "id": "order-forms",
+        "type": "order",
+        "skills": ["science.energy-systems.sources-to-uses"],
+        "prompt": "Put the forms of energy in the order in which they appear in the station.",
+        "entries": [
+          {
+            "id": "stored",
+            "text": "energy stored in the fuel"
+          },
+          {
+            "id": "heat",
+            "text": "heat in the steam"
+          },
+          {
+            "id": "motion",
+            "text": "motion of the shaft"
+          },
+          {
+            "id": "electricity",
+            "text": "electricity in the coils"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Begin with what is delivered to the station.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The fuel burns, steam pushes the blades, and the shaft turns the magnet.",
+        "difficulty": 2.9,
+        "sources": ["usgs-coal", "eia-how"]
+      },
+      "others": [
+        {
+          "id": "part-generator",
+          "type": "choice",
+          "skills": ["science.energy-systems.sources-to-uses"],
+          "prompt": "In which part does motion become electricity?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in the boiler",
+              "feedback": "Here, fuel becomes heat."
+            },
+            {
+              "id": "b",
+              "text": "in the generator"
+            },
+            {
+              "id": "c",
+              "text": "in the condenser",
+              "feedback": "Here, steam becomes water."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does something turn next to copper?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A magnet turns inside coils there.",
+          "difficulty": 2.4,
+          "sources": ["eia-how"]
+        },
+        {
+          "id": "other-heat",
+          "type": "choice",
+          "skills": ["science.energy-systems.sources-to-uses"],
+          "prompt": "A nuclear power station also has a turbine, a generator and a condenser. Which step of the coal station does it replace?",
+          "options": [
+            {
+              "id": "a",
+              "text": "making electricity from motion",
+              "feedback": "It has a generator, too."
+            },
+            {
+              "id": "b",
+              "text": "cooling the used steam",
+              "feedback": "It has a condenser, too."
+            },
+            {
+              "id": "c",
+              "text": "making heat by a fire"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which part is missing in the list?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Splitting uranium gives the heat. From the steam on, both work alike.",
+          "difficulty": 3.4,
+          "sources": ["eia-how"]
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Short cuts",
+      "body": "Not every station makes steam. In a wind turbine, moving air turns the blades. So nothing has to be heated. In a solar cell, light drives a current directly, and nothing turns at all. The fewer steps there are, the fewer places there are to lose energy. But even a single step can lose a lot.",
+      "sources": ["eia-how"]
+    },
+    {
+      "id": "try-wind",
+      "type": "check",
+      "title": "Why is it missing?",
+      "item": {
+        "id": "no-condenser",
+        "type": "choice",
+        "skills": ["science.energy-systems.sources-to-uses"],
+        "prompt": "Why does a wind turbine have no condenser?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is too high above the ground to use river water.",
+            "feedback": "Water can be pumped. Is there anything to cool down?"
+          },
+          {
+            "id": "b",
+            "text": "It makes no steam that would have to be cooled."
+          },
+          {
+            "id": "c",
+            "text": "It loses no energy, so nothing has to be led away.",
+            "feedback": "It has losses, too. But they are not heat in steam."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does a condenser do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It starts with motion, so heat and steam are not needed.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "station-loss",
+          "type": "numeric",
+          "skills": ["science.energy-systems.sources-to-uses"],
+          "prompt": "Each second, a station takes in 1,000 MJ of heat and delivers 350 MJ of electricity. How many MJ are lost each second?",
+          "answer": 650,
+          "unit": "MJ",
+          "hints": [
+            {
+              "text": "What goes in must come out in some form.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1,000 − 350 = 650. Energy does not disappear, so the rest left as heat.",
+          "difficulty": 2.4,
+          "sources": ["eia-laws"],
+          "mistakes": [
+            {
+              "answer": 350,
+              "feedback": "This is the electricity."
+            },
+            {
+              "answer": 1350,
+              "feedback": "Subtract, and do not add."
+            }
+          ]
+        },
+        {
+          "id": "warm-river",
+          "type": "choice",
+          "skills": ["science.energy-systems.sources-to-uses"],
+          "prompt": "On hot days, some stations on rivers had to cut their power. What is the most likely reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The river must not get too warm."
+            },
+            {
+              "id": "b",
+              "text": "Coal burns less well in summer.",
+              "feedback": "The fire is far hotter than any summer day."
+            },
+            {
+              "id": "c",
+              "text": "Steam can’t get hot enough in summer.",
+              "feedback": "The boiler makes the heat, and not the weather."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the station give to the river?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The station puts a large part of its heat into the river. That can harm fish when the river is warm already.",
+          "difficulty": 3.4,
+          "sources": ["nrel-river"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "A gift nobody takes",
+      "body": "The lukewarm water holds more energy than all the electricity that leaves the station. What could a town do with it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Losses multiply”. The line and the lamp lose energy, too. What is left at the end?"
+    }
+  ]
+}
