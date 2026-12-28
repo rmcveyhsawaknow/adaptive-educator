@@ -441,6 +441,7 @@ async function startLab(courseId: string, labId: string) {
   const steps = lab.stages.flatMap(({ steps }) => steps)
   return {
     session,
+    world,
     /** Does every step up to this one, and not the step itself. */
     upTo(id: string) {
       for (const step of steps.slice(
@@ -935,6 +936,35 @@ describe('the lab of Angles, shapes and grids', () => {
     expect(session.result).toBeFalsy()
     attempt('d-across')
     session.check()
+    expect(session.result).toBeTruthy()
+  })
+})
+
+describe('the lab of How living things work', () => {
+  it('wants the leaf under the microscope, and the one animal that feeds the frogs', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('living-things-work', 'leaf-and-meadow')
+    const choose = (property: string, value: string) => {
+      world.pointAt('meadow')
+      const next = world
+        .actionsFor('meadow')
+        .find(({ deed }) => deed.property === property && deed.value === value)
+      world.perform(next!.id)
+    }
+    act('scope', 'place', 'onion-slide')
+    expect(session.isDone('put-slide')).toBe(false)
+    act('onion-slide', 'pick-up')
+    upTo('hungry-frogs')
+    choose('mice', 'gone')
+    session.check()
+    expect(session.isDone('hungry-frogs')).toBe(false)
+    choose('mice', 'there')
+    attempt('hungry-frogs')
+    session.check()
+    expect(world.value('meadow', 'frogs-level')).toBe(0)
+    upTo('no-hunter')
+    attempt('no-hunter')
+    session.check()
+    expect(world.value('meadow', 'frogs-level')).toBeGreaterThan(50)
     expect(session.result).toBeTruthy()
   })
 })
