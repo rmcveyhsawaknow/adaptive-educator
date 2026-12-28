@@ -1,0 +1,381 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-robot-for-the-tool-library",
+  "minutes": 28,
+  "title": "A robot for the tool library",
+  "summary": "Plan a first version and choose the data structures. Then compare two programs for a robot that brings tools to the desk.",
+  "sources": ["py-data", "os-search"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "computing.programming.build-app",
+    "computing.programming.data-structures",
+    "computing.algorithms.compare-algorithms"
+  ],
+  "difficulty": 2.0,
+  "goal": "A tool library lends drills, saws and ladders to its neighbors. Your team builds the app. Do parts 1 to 4 in order.\n\n1. *Plan.* You have 10 hours for version 1. People must be able to use the library with it. Put each idea on the chart “Version 1” or “Later”.\n2. *Data.* Put each kind of data on the chart of the structure that fits best.\n3. *Program.* A robot starts on A1 and looks to the right. It should bring a tool to the desk on C5. Build two programs and compare them.\n - Program A follows the wall: *repeat until goal, forward, if wall, turn left, end, end*.\n - Program B takes a short way: along the wall to C1, and then straight up to the desk. You write it.\n - After each run, count how many squares the robot moved. Set this number on the number line, and press Check.\n4. *Decide.* From next week on, the desk stands on a different square along the wall each day. Nobody wants to change the program every morning. Put the card of the program that you choose on the chart “Our choice”.",
+  "materials": [
+    {
+      "id": "v1",
+      "name": "Chart “Version 1”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "later",
+      "name": "Chart “Later”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "s-free",
+      "name": "Card “List of all tools, free or lent, 4 hours”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-photos",
+      "name": "Card “Photos of all tools, 6 hours”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-borrow",
+      "name": "Card “Borrow a tool, 3 hours”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-badges",
+      "name": "Card “Badges for good borrowers, 4 hours”",
+      "equipment": "card"
+    },
+    {
+      "id": "s-return",
+      "name": "Card “Give a tool back, 2 hours”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-list",
+      "name": "Chart “List”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-dict",
+      "name": "Chart “Dictionary”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-table",
+      "name": "Chart “Table of records”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "d-tools",
+      "name": "Card “Name, age and price of every tool”",
+      "equipment": "card"
+    },
+    {
+      "id": "d-wait",
+      "name": "Card “People who wait for the drill, first come, first served”",
+      "equipment": "card"
+    },
+    {
+      "id": "d-shelf",
+      "name": "Card “From a tool number straight to its shelf”",
+      "equipment": "card"
+    },
+    {
+      "id": "robot-board",
+      "name": "Robot board",
+      "equipment": "program-board",
+      "values": {
+        "columns": 5,
+        "rows": 5,
+        "start-way": 1,
+        "goal-column": 3,
+        "goal-row": 5
+      }
+    },
+    {
+      "id": "until",
+      "name": "Repeat until goal block",
+      "equipment": "block-repeat-until-goal"
+    },
+    {
+      "id": "repeat",
+      "name": "Repeat block",
+      "equipment": "block-repeat",
+      "quantity": 2
+    },
+    {
+      "id": "forward",
+      "name": "Forward block",
+      "equipment": "block-forward",
+      "quantity": 6
+    },
+    {
+      "id": "if-wall",
+      "name": "If wall block",
+      "equipment": "block-if-wall"
+    },
+    {
+      "id": "left",
+      "name": "Turn left block",
+      "equipment": "block-left",
+      "quantity": 2
+    },
+    {
+      "id": "end",
+      "name": "End block",
+      "equipment": "block-end",
+      "quantity": 2
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 16,
+        "step": 1,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "choice",
+      "name": "Chart “Our choice”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "p-b",
+      "name": "Card “Program B”",
+      "equipment": "card"
+    },
+    {
+      "id": "p-a",
+      "name": "Card “Program A”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "plan-stage",
+      "title": "Plan version 1",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "plan-free",
+          "instruction": "Put the card “List of all tools, free or lent, 4 hours” on “Version 1” or “Later”.",
+          "action": "place",
+          "target": "s-free",
+          "to": "v1",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could people find, borrow and return a tool without it? Do the hours still fit?",
+          "feedback": "Ask if people can find, borrow and return a tool without this. Version 1 has 10 hours."
+        },
+        {
+          "id": "plan-photos",
+          "instruction": "Put the card “Photos of all tools, 6 hours” on “Version 1” or “Later”.",
+          "action": "place",
+          "target": "s-photos",
+          "to": "later",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could people find, borrow and return a tool without it? Do the hours still fit?",
+          "feedback": "Ask if people can find, borrow and return a tool without this. Version 1 has 10 hours."
+        },
+        {
+          "id": "plan-borrow",
+          "instruction": "Put the card “Borrow a tool, 3 hours” on “Version 1” or “Later”.",
+          "action": "place",
+          "target": "s-borrow",
+          "to": "v1",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could people find, borrow and return a tool without it? Do the hours still fit?",
+          "feedback": "Ask if people can find, borrow and return a tool without this. Version 1 has 10 hours."
+        },
+        {
+          "id": "plan-badges",
+          "instruction": "Put the card “Badges for good borrowers, 4 hours” on “Version 1” or “Later”.",
+          "action": "place",
+          "target": "s-badges",
+          "to": "later",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could people find, borrow and return a tool without it? Do the hours still fit?",
+          "feedback": "Ask if people can find, borrow and return a tool without this. Version 1 has 10 hours."
+        },
+        {
+          "id": "plan-return",
+          "instruction": "Put the card “Give a tool back, 2 hours” on “Version 1” or “Later”.",
+          "action": "place",
+          "target": "s-return",
+          "to": "v1",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could people find, borrow and return a tool without it? Do the hours still fit?",
+          "feedback": "Ask if people can find, borrow and return a tool without this. Version 1 has 10 hours."
+        }
+      ]
+    },
+    {
+      "id": "data-stage",
+      "title": "Choose the structures",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "data-wait",
+          "instruction": "Put the card “People who wait for the drill, first come, first served” on the chart of the structure that fits best.",
+          "action": "place",
+          "target": "d-wait",
+          "to": "c-list",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How does the program look for this data: by order, by a key, or by many facts?",
+          "feedback": "A list keeps an order. A dictionary goes from a key to a value. A table holds many facts about each thing."
+        },
+        {
+          "id": "data-shelf",
+          "instruction": "Put the card “From a tool number straight to its shelf” on the chart of the structure that fits best.",
+          "action": "place",
+          "target": "d-shelf",
+          "to": "c-dict",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How does the program look for this data: by order, by a key, or by many facts?",
+          "feedback": "A list keeps an order. A dictionary goes from a key to a value. A table holds many facts about each thing."
+        },
+        {
+          "id": "data-tools",
+          "instruction": "Put the card “Name, age and price of every tool” on the chart of the structure that fits best.",
+          "action": "place",
+          "target": "d-tools",
+          "to": "c-table",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How does the program look for this data: by order, by a key, or by many facts?",
+          "feedback": "A list keeps an order. A dictionary goes from a key to a value. A table holds many facts about each thing."
+        }
+      ]
+    },
+    {
+      "id": "program-stage",
+      "title": "Build and measure",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "run-wall-way",
+          "instruction": "Build program A: repeat until goal, forward, if wall, turn left, end, end. Then switch the robot on.",
+          "action": "switch-on",
+          "target": "robot-board",
+          "check": {
+            "type": "equals",
+            "property": "program",
+            "value": "repeat-until-goal-forward-if-wall-left-end-end"
+          },
+          "hint": "A new block goes to the end. There are 6 blocks.",
+          "feedback": "Lay exactly this program first: repeat until goal, forward, if wall, turn left, end, end."
+        },
+        {
+          "id": "count-wall-way",
+          "instruction": "How many squares did the robot move with program A? Set the number line, and press Check.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 10
+          },
+          "hint": "From A1 to E1, then to E5, then to the desk on C5.",
+          "feedback": "Count each move from one square to the next. Do not count the square on which it starts, and do not count turns."
+        },
+        {
+          "id": "run-short-way",
+          "instruction": "Now write program B: along the wall to C1, and then straight up to C5. Switch the robot on.",
+          "action": "switch-on",
+          "target": "robot-board",
+          "check": {
+            "type": "equals",
+            "property": "path",
+            "value": "a1-b1-c1-c2-c3-c4-c5"
+          },
+          "hint": "First 2 squares to the right, then a turn, then 4 squares up. Take the old blocks away first.",
+          "feedback": "The robot should go A1, B1, C1, and then up to C5. Where did it leave this way?"
+        },
+        {
+          "id": "count-short-way",
+          "instruction": "How many squares did the robot move with program B? Set the number line, and press Check.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 6
+          },
+          "hint": "First to C1, then up to C5.",
+          "feedback": "Count each move from one square to the next, without the turn."
+        }
+      ]
+    },
+    {
+      "id": "decide-stage",
+      "title": "Decide",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "choose-program",
+          "instruction": "From next week on, the desk stands on a different square along the wall each day. Put the card of the program that still works every day on “Our choice”.",
+          "action": "place",
+          "target": "p-a",
+          "to": "choice",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Go through both programs for a desk on E3, and then for one on A4.",
+          "feedback": "Program B always walks to C5. Does this help when the desk stands somewhere else?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 28,
+    "passScore": 0.7
+  }
+}
