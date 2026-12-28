@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "fuel-in-pounds",
+  "title": "How much fuel is really in the plane?",
+  "industry": "aerospace",
+  "skills": ["engineering.core.estimates"],
+  "scenario": "A plane needs its fuel in kilograms. The truck at this airport counts in pounds. One pound is about 0.45 kilograms. The pilot tells the driver only a number.",
+  "input": {
+    "ask": "How much fuel does the flight need?",
+    "options": [
+      {
+        "label": "2,000 kg",
+        "result": 2000,
+        "familiar": 900,
+        "says": "The number was right and the unit was wrong. Less than half of the fuel is in the tank."
+      },
+      {
+        "label": "6,000 kg",
+        "result": 6000,
+        "familiar": 2700,
+        "says": "The driver read the number as pounds. Nobody noticed, because nobody said a unit."
+      },
+      {
+        "label": "10,000 kg",
+        "result": 10000,
+        "familiar": 4500,
+        "says": "The larger the flight, the more fuel is missing: more than 5 tons here."
+      },
+      {
+        "label": "20,000 kg",
+        "result": 20000,
+        "familiar": 9000,
+        "says": "The share stays the same. A rough estimate before the start would show that something is wrong."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Fuel in the tank",
+    "unit": "kg",
+    "better": "more"
+  },
+  "method": {
+    "name": "Units in every line",
+    "about": "Say the number with its unit, and convert it: divide the kilograms by 0.45 to get pounds."
+  },
+  "familiar": {
+    "name": "Say only the number",
+    "about": "Pass on the number and trust that everyone means the same unit."
+  },
+  "leavesOut": [
+    "Crews also check the fuel with gauges in the plane.",
+    "More fuel is not always better, because each kilogram has to be carried.",
+    "Real flights plan a reserve on top."
+  ],
+  "numbers": "made-up"
+}
