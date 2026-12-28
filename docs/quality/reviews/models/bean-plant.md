@@ -3,7 +3,7 @@
 - Verdict: passed
 - Fingerprint: 5993ea3dfc6e473c
 - Reviewed: 2026-12-28
-- Reviewer: a second agent that did not make the model, for the pull request PRNUM
+- Reviewer: a second agent that did not make the model, for the pull request 537
 
 ## Points
 
@@ -34,13 +34,13 @@ All four are written descriptions.
 
 | Place                     | What was wrong                                                                                                                         | Level     | Fixed in |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------- | -------- |
-| Step Into the leaves      | The text said that the water spreads out through the veins, but 4 of 10 drops were still in the stalks and none was out in a side vein | Fix first | #PRNUM   |
-| Water tubes               | The tubes of the root, the stem and the lower stalks did not join                                                                      | Fix first | #PRNUM   |
-| Upper leaf                | Its three parts grew straight from the stem on three stalks, so it looked like three leaves                                            | Fix first | #PRNUM   |
-| Flower and pod            | They grew from the bare stem, and not where a leaf joins it                                                                            | Can wait  | #PRNUM   |
-| Pod                       | It is shorter than a real one, and nothing said so                                                                                     | Can wait  | #PRNUM   |
-| Step Up the stem          | "The plant has no pump, like a heart" could be read as if a heart has none                                                             | Can wait  | #PRNUM   |
-| What the model simplifies | It did not say that the leaf holes are shown only near the edge                                                                        | Can wait  | #PRNUM   |
+| Step Into the leaves      | The text said that the water spreads out through the veins, but 4 of 10 drops were still in the stalks and none was out in a side vein | Fix first | #537     |
+| Water tubes               | The tubes of the root, the stem and the lower stalks did not join                                                                      | Fix first | #537     |
+| Upper leaf                | Its three parts grew straight from the stem on three stalks, so it looked like three leaves                                            | Fix first | #537     |
+| Flower and pod            | They grew from the bare stem, and not where a leaf joins it                                                                            | Can wait  | #537     |
+| Pod                       | It is shorter than a real one, and nothing said so                                                                                     | Can wait  | #537     |
+| Step Up the stem          | "The plant has no pump, like a heart" could be read as if a heart has none                                                             | Can wait  | #537     |
+| What the model simplifies | It did not say that the leaf holes are shown only near the edge                                                                        | Can wait  | #537     |
 
 ## Not checked
 

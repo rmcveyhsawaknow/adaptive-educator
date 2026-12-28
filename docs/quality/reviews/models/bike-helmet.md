@@ -3,7 +3,7 @@
 - Verdict: passed
 - Fingerprint: 034102bfa2272d5c
 - Reviewed: 2026-12-28
-- Reviewer: a second agent that did not make the model, for the pull request PRNUM
+- Reviewer: a second agent that did not make the model, for the pull request 537
 
 ## Points
 
@@ -33,12 +33,12 @@ All three were compared as text.
 
 | Place                                 | What was wrong                                                                                                          | Level     | Fixed in |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | --------- | -------- |
-| Pads, cut open                        | They were not cut, so one hung in the air where the front half was taken away                                           | Fix first | #PRNUM   |
-| Step Stop                             | The text said that all momentum is gone, but a piece of the blue arrow was still there                                  | Fix first | #PRNUM   |
-| Force arrow                           | It was called the push of the anvil through the foam. The force on the head comes from the foam                         | Fix first | #PRNUM   |
-| Step Stop, after the first correction | The red arrow is gone when the head stops, though the foam still pushes, and nothing said so. It is now in `simplifies` | Fix first | #PRNUM   |
-| What the model simplifies             | It did not say that a real test head is shaped more like a head                                                         | Can wait  | #PRNUM   |
-| What the model simplifies             | "In most real crashes, the head also turns" had no source. It now says that the head can also turn                      | Can wait  | #PRNUM   |
+| Pads, cut open                        | They were not cut, so one hung in the air where the front half was taken away                                           | Fix first | #537     |
+| Step Stop                             | The text said that all momentum is gone, but a piece of the blue arrow was still there                                  | Fix first | #537     |
+| Force arrow                           | It was called the push of the anvil through the foam. The force on the head comes from the foam                         | Fix first | #537     |
+| Step Stop, after the first correction | The red arrow is gone when the head stops, though the foam still pushes, and nothing said so. It is now in `simplifies` | Fix first | #537     |
+| What the model simplifies             | It did not say that a real test head is shaped more like a head                                                         | Can wait  | #537     |
+| What the model simplifies             | "In most real crashes, the head also turns" had no source. It now says that the head can also turn                      | Can wait  | #537     |
 
 ## Not checked
 
