@@ -1,0 +1,303 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "an-honest-width",
+  "title": "An honest width",
+  "summary": "Work out a confidence interval for a mean, and say what it does and does not promise.",
+  "skills": ["math.data.test-interval"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-se",
+        "type": "numeric",
+        "skills": ["math.data.test-interval"],
+        "prompt": "Nine samples have a standard deviation of 3. What is the standard error?",
+        "answer": 1,
+        "hints": [
+          {
+            "text": "Divide by the root of n.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The root of 9 is 3, and 3 ÷ 3 = 1.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 0.333,
+            "feedback": "You divided by 9. Take the root first."
+          },
+          {
+            "answer": 3,
+            "feedback": "This is the standard deviation. Divide it by the root of n."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One number is not enough",
+      "body": "“The river holds 24 µg of lead in a liter.” Who says so? Nine samples do. With nine other samples it might have been 23 or 26. How do you say the number *and* the doubt?"
+    },
+    {
+      "id": "build",
+      "type": "text",
+      "title": "Mean, plus and minus a margin",
+      "body": "You add and take away a margin. The margin is the standard error times a number t. For 95% and many units, t is close to 2. For few units it is larger, because s itself is only a guess. You find t in a table or in software. The row is n − 1, called the **degrees of freedom**. For 9 samples, the row is 8, and t is 2.31. The result is a **confidence interval**.",
+      "sources": ["nist-limits"]
+    },
+    {
+      "id": "formula",
+      "type": "math",
+      "title": "The formula",
+      "tex": "\\bar{x}\\pm t\\cdot\\frac{s}{\\sqrt{n}}",
+      "spoken": "the mean, plus and minus t times s divided by the square root of n",
+      "body": "The interval gets narrow with many units and wide with much spread."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Nine water samples have a mean of 24.0 µg/L and a standard deviation of 3.0. For 8 degrees of freedom t is 2.31. Find the 95% confidence interval.",
+      "work": [
+        "Standard error: 3.0 ÷ 3 = 1.0.",
+        "Margin: 2.31 × 1.0 = 2.31, or about 2.3.",
+        "24.0 − 2.3 = 21.7, and 24.0 + 2.3 = 26.3."
+      ],
+      "answer": "The interval runs from 21.7 to 26.3 µg/L. The numbers are made up.",
+      "sources": ["nist-limits"]
+    },
+    {
+      "id": "try-interval",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "margin-sixteen",
+        "type": "numeric",
+        "skills": ["math.data.test-interval"],
+        "prompt": "Sixteen batteries last 50 hours on average, with a standard deviation of 8 hours. For 15 degrees of freedom t is 2.13. What is the *upper* end of the 95% interval, in hours? Give two decimals.",
+        "answer": 54.26,
+        "unit": "hours",
+        "hints": [
+          {
+            "text": "Find the standard error first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 ÷ 4 = 2. Then 2.13 × 2 = 4.26, and 50 + 4.26 = 54.26.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 67.04,
+            "feedback": "You used the standard deviation. Divide it by the root of 16 first."
+          },
+          {
+            "answer": 45.74,
+            "feedback": "This is the lower end."
+          },
+          {
+            "answer": 4.26,
+            "feedback": "This is the margin. Add it to the mean."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "margin-only",
+          "type": "numeric",
+          "skills": ["math.data.test-interval"],
+          "prompt": "A mean has a standard error of 0.5. The value of t is 2.1. How large is the margin?",
+          "answer": 1.05,
+          "hints": [
+            {
+              "text": "Multiply the two.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2.1 × 0.5 = 1.05.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 4.2,
+              "feedback": "Multiply by 0.5. Do not divide."
+            },
+            {
+              "answer": 2.6,
+              "feedback": "Multiply the two. Do not add them."
+            }
+          ]
+        },
+        {
+          "id": "which-narrow",
+          "type": "choice",
+          "skills": ["math.data.test-interval"],
+          "prompt": "Two labs measure the same steel. Both find a standard deviation of 4. Lab A has 10 pieces, and lab B has 40. How do the widths of their intervals compare?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The one from B is about a quarter as wide.",
+              "feedback": "Four times as many units. What does the root do?"
+            },
+            {
+              "id": "b",
+              "text": "They are the same, because the steel is the same.",
+              "feedback": "The steel is the same, but B knows its mean better."
+            },
+            {
+              "id": "c",
+              "text": "The one from B is a little less than half as wide."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens to the standard error with 4 times as many units?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The standard error is halved, because the root of 4 is 2. The value of t is also a little smaller for more units.",
+          "difficulty": 3.4,
+          "sources": ["nist-limits"]
+        }
+      ]
+    },
+    {
+      "id": "twenty",
+      "type": "image",
+      "title": "What 95% means",
+      "image": {
+        "src": "media/twenty.svg",
+        "alt": "Twenty intervals from twenty samples, drawn as bars around a dashed line for the true mean. Nineteen cross the line. One, in red, misses it."
+      },
+      "body": "What does “95%” promise? Picture 20 teams who sample the same river. Each works out its own interval. In the long run, about 95 of 100 such intervals hold the true mean, and about 5 miss it. In this picture one of 20 misses. *Your* interval either holds the true mean or it does not, and you cannot see which. The 95% is about the method, not about your one interval.",
+      "sources": ["nist-limits"]
+    },
+    {
+      "id": "vaccine",
+      "type": "image",
+      "title": "Why the width matters",
+      "image": {
+        "src": "media/vaccine.svg",
+        "alt": "Three intervals. All: 95.0%, from 90.0 to 97.9. Age 65 and up: 94.7%, from 66.7 to 99.9. Age 75 and up: 100%, from −13.1 to 100."
+      },
+      "body": "These are real numbers from a large trial of a Covid-19 vaccine in 2020. In the vaccine group 8 people became ill, and in the placebo group 162. Overall, the vaccine prevented 95% of the cases, and the interval is narrow. Now look at people of 75 and up: 100%! But there were only 5 cases, all with placebo. The interval runs from below 0 to 100. For this age group, the trial alone could say very little.",
+      "sources": ["vaccine-table"]
+    },
+    {
+      "id": "try-meaning",
+      "type": "check",
+      "title": "What does it say?",
+      "item": {
+        "id": "meaning-interval",
+        "type": "choice",
+        "skills": ["math.data.test-interval"],
+        "prompt": "A report says: “The mean is 12.4 g, 95% confidence interval 11.8 to 13.0 g.” What does this tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "95% of all the pieces weigh between 11.8 and 13.0 g.",
+            "feedback": "The interval is about the *mean*, and not about single pieces."
+          },
+          {
+            "id": "b",
+            "text": "The method catches the true mean in about 95 of 100 studies."
+          },
+          {
+            "id": "c",
+            "text": "The next study will find a mean between 11.8 and 13.0 g for sure.",
+            "feedback": "A new sample gives a new mean, and nothing here is sure."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is it about single pieces, or about the mean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The interval shows how well the mean is known. Single pieces can vary much more.",
+        "difficulty": 2.9,
+        "sources": ["nist-limits"]
+      },
+      "others": [
+        {
+          "id": "hundred-percent",
+          "type": "choice",
+          "skills": ["math.data.test-interval"],
+          "prompt": "A trial finds that a drug worked in all 4 of 4 patients. Why does the interval still reach far below 100%?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Four patients are too few to rule out a much lower rate."
+            },
+            {
+              "id": "b",
+              "text": "Somebody must have made a mistake in the count.",
+              "feedback": "The count can be right. How many patients were there?"
+            },
+            {
+              "id": "c",
+              "text": "An interval always has to have the same length on both sides.",
+              "feedback": "A rate cannot be above 100%. Think about the number of patients."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How sure can four patients make you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With few units, many different true rates could give the same data.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "overlap-limit",
+          "type": "choice",
+          "skills": ["math.data.test-interval"],
+          "prompt": "A rule allows at most 15 µg/L. Your interval is 13.1 to 15.8 µg/L, with a mean of 14.4. What is the most honest report?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The water meets the rule, because 14.4 is below 15.",
+              "feedback": "The mean is below 15, but how sure is it?"
+            },
+            {
+              "id": "b",
+              "text": "The water breaks the rule, because 15.8 is above 15.",
+              "feedback": "The upper end is only one possible value."
+            },
+            {
+              "id": "c",
+              "text": "The data do not settle it. More samples are needed."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which true means fit the data?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Values on both sides of 15 fit the data. More samples would narrow the interval.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A weather app says 21 °C for tomorrow. Which interval would you like to see beside it? Would you want it narrower, even if it is then wrong more often?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What a p-value is not”. It is one of the most quoted and most misread numbers in science."
+    }
+  ]
+}

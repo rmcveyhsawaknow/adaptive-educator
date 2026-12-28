@@ -1,0 +1,297 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-many-is-enough",
+  "title": "How many is enough?",
+  "summary": "Use the standard error to choose the size of a study, and fix the plan before the data come in.",
+  "skills": ["math.data.design-experiment", "math.data.test-interval"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-block",
+        "type": "choice",
+        "skills": ["math.data.design-experiment"],
+        "prompt": "What is a block?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a group of units that all get the very same treatment",
+            "feedback": "In a block, every treatment appears."
+          },
+          {
+            "id": "b",
+            "text": "a group of units that are alike in a nuisance factor"
+          },
+          {
+            "id": "c",
+            "text": "a group of units that had to be left out",
+            "feedback": "Nobody is left out. What do the units in a block share?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the strips on the bench.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Inside a block the nuisance factor is about the same, so the comparison is fair.",
+        "difficulty": 2.9,
+        "sources": ["nist-block"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One apple or all of them?",
+      "body": "You weigh one apple to find the mean weight of a whole orchard. That is not enough. You weigh all 40,000. That is too much. Where is the right place in between?"
+    },
+    {
+      "id": "curve",
+      "type": "image",
+      "title": "A mean has an error, too",
+      "image": {
+        "src": "media/se-curve.svg",
+        "alt": "A curve of the standard error for s = 6. It is 3 for 4 units, 2 for 9 units and 1 for 36 units. It falls fast at first and then slowly."
+      },
+      "body": "A mean of n units also varies: take new units, and you get a new mean. The **standard error** says how much a mean varies from sample to sample. You find it from the standard deviation s and the number of units: divide s by the square root of n. In the picture s is 6. Going from 4 to 9 units takes 1 off the error. The next 27 units together take off only 1 more.",
+      "sources": ["nist-limits"]
+    },
+    {
+      "id": "formula",
+      "type": "math",
+      "title": "Four times the work",
+      "tex": "\\text{SE}=\\frac{s}{\\sqrt{n}}",
+      "spoken": "the standard error equals s divided by the square root of n",
+      "body": "Because of the root, half the error costs four times as many units."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A pilot test of 10 bottles gives a standard deviation of 4 mL. The factory wants a standard error of 0.5 mL. How many bottles does it need?",
+      "work": [
+        "Write the goal: 4 divided by the root of n is 0.5.",
+        "So the root of n is 4 ÷ 0.5 = 8.",
+        "Square it: n = 64."
+      ],
+      "answer": "64 bottles. The pilot gave s. Without a first guess for s, no plan can say how many are enough."
+    },
+    {
+      "id": "try-size",
+      "type": "check",
+      "title": "Find the size",
+      "item": {
+        "id": "size-water",
+        "type": "numeric",
+        "skills": ["math.data.test-interval"],
+        "prompt": "A lab in Peru finds a standard deviation of 12 µg/L in river samples. It wants a standard error of 2 µg/L. How many samples does it need?",
+        "answer": 36,
+        "hints": [
+          {
+            "text": "What must the root of n be?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 ÷ 2 = 6, and 6 squared is 36.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "This is the root of n. Square it."
+          },
+          {
+            "answer": 24,
+            "feedback": "Divide 12 by 2, and then square the result."
+          },
+          {
+            "answer": 144,
+            "feedback": "You squared 12, but did not use the 2."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "se-simple",
+          "type": "numeric",
+          "skills": ["math.data.test-interval"],
+          "prompt": "The standard deviation is 10, and n is 25. What is the standard error?",
+          "answer": 2,
+          "hints": [
+            {
+              "text": "Take the root of n first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The root of 25 is 5, and 10 ÷ 5 = 2.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 0.4,
+              "feedback": "You divided by 25. Take the root of n first."
+            },
+            {
+              "answer": 50,
+              "feedback": "Divide by the root. Do not multiply."
+            }
+          ]
+        },
+        {
+          "id": "se-third",
+          "type": "numeric",
+          "skills": ["math.data.test-interval"],
+          "prompt": "A study with 20 units has a standard error of 6. With the same standard deviation, how many units bring it down to 2?",
+          "answer": 180,
+          "hints": [
+            {
+              "text": "By what factor should the error shrink? What does that do to n?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One third of the error needs 3 squared, which is 9 times as many units: 9 × 20 = 180.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "This is 3 times as many units. The error falls only with the root."
+            },
+            {
+              "answer": 9,
+              "feedback": "This is the factor. How many units is that?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "type": "text",
+      "title": "Too small, too large",
+      "body": "A study that is too small may miss a real effect. The chance that a study finds an effect of a given size, if it is there, is its **power**. In trials of new medicines, a power of 80 to 90 percent is usual. A study that is too large wastes time and money. It can also put more people or animals at risk than it needs to.",
+      "sources": ["fda-e9"]
+    },
+    {
+      "id": "fixed",
+      "type": "text",
+      "title": "Write the plan first",
+      "body": "Size is not all that must be fixed before the start. Write down *one* main response, the comparison and the way you will analyze it. Then stay with them. If you look at ten responses and report only the best one, chance will find you a “result” sooner or later. In medicine, only analyses that were in the plan count as confirmation. All others can give you ideas for the next study.",
+      "sources": ["fda-e9"]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "What may they say?",
+      "item": {
+        "id": "after-the-fact",
+        "type": "choice",
+        "skills": ["math.data.design-experiment"],
+        "prompt": "A trial of a sleep drink planned to compare hours of sleep. It found no difference. Then the team looked at nine other things, and people felt slightly better at noon. What may they say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The drink works, because one result was positive.",
+            "feedback": "Ten looks give chance ten tries."
+          },
+          {
+            "id": "b",
+            "text": "The drink helps at noon, and the plan can be corrected now.",
+            "feedback": "A plan that is changed after the data are in is no plan."
+          },
+          {
+            "id": "c",
+            "text": "Feeling better at noon is an idea to test in a new study."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "When was the question about noon asked?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It was not planned, and it is one of ten looks. A new study with this as its main response can test it.",
+        "difficulty": 2.9,
+        "sources": ["fda-e9"]
+      },
+      "others": [
+        {
+          "id": "why-pilot",
+          "type": "choice",
+          "skills": ["math.data.design-experiment"],
+          "prompt": "Why do people run a small pilot test first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It gives a first value for the spread, which the plan needs."
+            },
+            {
+              "id": "b",
+              "text": "It gives the final result, if it looks good.",
+              "feedback": "A pilot is too small for that."
+            },
+            {
+              "id": "c",
+              "text": "It makes the main study cheaper, because fewer steps are needed.",
+              "feedback": "What number in the formula do you not know before you start?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look at the formula for the standard error.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You need s to work out n.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "peek",
+          "type": "choice",
+          "skills": ["math.data.design-experiment"],
+          "prompt": "A team looks at its data after every five patients. It plans to stop as soon as the result looks good. Why is this a problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Five patients are too few to work out a mean.",
+              "feedback": "They could work it out. What does looking many times do?"
+            },
+            {
+              "id": "b",
+              "text": "Each look is another chance to be fooled by luck."
+            },
+            {
+              "id": "c",
+              "text": "Patients do not like it when a study stops early.",
+              "feedback": "This may be true, but the result has another problem."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens if you may stop at the best moment?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Random results go up and down. If you may stop at any high point, you will often stop at a lucky one. Studies that need to look early plan it and correct for it.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A shop tests a new button on its website. It has 2 million visitors a day. Is a tiny standard error always good news for the shop? What else should it ask?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “An honest width”. You turn the standard error into a statement that others can use."
+    }
+  ]
+}

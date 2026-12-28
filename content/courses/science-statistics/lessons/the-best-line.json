@@ -1,0 +1,310 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-best-line",
+  "title": "The best line",
+  "summary": "Fit a line by least squares, read its slope, and look at what is left over.",
+  "skills": ["math.data.regression"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 21,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-p",
+        "type": "choice",
+        "skills": ["math.data.test-interval"],
+        "prompt": "A tiny p-value goes with a very large study. What should you look at next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a second p-value, worked out from the same data",
+            "feedback": "It would tell you the same thing again."
+          },
+          {
+            "id": "b",
+            "text": "the size of the effect, and its interval"
+          },
+          {
+            "id": "c",
+            "text": "the name of the journal",
+            "feedback": "This does not tell you if the effect matters."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does a p-value not tell you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In a very large study, even an effect that nobody notices gets a tiny p-value.",
+        "difficulty": 2.9,
+        "sources": ["asa-principles"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Which line?",
+      "body": "Four drops of dye, four color readings: 2, 5, 6 and 9. The dots nearly make a line, but no line goes through all of them. Which line is the best one? And best at what?"
+    },
+    {
+      "id": "residual",
+      "type": "image",
+      "title": "Least squares",
+      "image": {
+        "src": "media/residuals.svg",
+        "alt": "Four dots at doses 0 to 3 mL with readings 2, 5, 6 and 9, and a rising line. Short red bars join each dot to the line."
+      },
+      "body": "Draw a line, and measure how far each dot is above or below it. These distances are the **residuals**: the measured value minus the value on the line. The best line has the smallest sum of *squared* residuals. This is the method of **least squares**, and software does it in no time. For our dots it gives: reading = 2.2 + 2.2 × dose.",
+      "sources": ["nist-squares"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Check the line: reading = 2.2 + 2.2 × dose. Find the residuals of the four dots.",
+      "work": [
+        "Dose 0: the line gives 2.2. Measured 2, so the residual is −0.2.",
+        "Dose 1: the line gives 4.4. Measured 5, so it is +0.6.",
+        "Dose 2: the line gives 6.6. Measured 6, so it is −0.6.",
+        "Dose 3: the line gives 8.8. Measured 9, so it is +0.2."
+      ],
+      "answer": "They add up to 0. The squares add up to 0.04 + 0.36 + 0.36 + 0.04 = 0.80. Any other line gives a larger sum."
+    },
+    {
+      "id": "slope",
+      "type": "text",
+      "title": "What the numbers say",
+      "body": "The **slope** is the number that you came for. Here the reading goes up by 2.2 *for each mL*. A slope always has units: units of y for each unit of x. The start value, 2.2, is the reading with no dye at all. Sometimes the start value has no meaning, for example the weight of a person who is 0 cm tall."
+    },
+    {
+      "id": "try-residual",
+      "type": "check",
+      "title": "Find what is left over",
+      "item": {
+        "id": "residual-spring",
+        "type": "numeric",
+        "skills": ["math.data.regression"],
+        "prompt": "A line for a spring says: length in cm = 12 + 0.8 × weight in newtons. At 10 newtons you measured 23 cm. What is the residual, in cm?",
+        "answer": 3,
+        "unit": "cm",
+        "hints": [
+          {
+            "text": "What does the line say at 10 newtons?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The line gives 12 + 8 = 20. Measured minus line: 23 − 20 = 3.",
+        "difficulty": 3.4,
+        "mistakes": [
+          {
+            "answer": -3,
+            "feedback": "Take measured minus line, not the other way around."
+          },
+          {
+            "answer": 20,
+            "feedback": "This is the value on the line. Compare it with 23."
+          },
+          {
+            "answer": 15,
+            "feedback": "You left out the 0.8 × 10 or the 12. Work out the line first."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "predict-spring",
+          "type": "numeric",
+          "skills": ["math.data.regression"],
+          "prompt": "A line says: height in cm = 5 + 1.5 × days. What height does it give for day 6?",
+          "answer": 14,
+          "unit": "cm",
+          "hints": [
+            {
+              "text": "Put 6 in for the days.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 + 1.5 × 6 = 5 + 9 = 14.",
+          "difficulty": 2.9,
+          "mistakes": [
+            {
+              "answer": 39,
+              "feedback": "Multiply first. Then add 5."
+            },
+            {
+              "answer": 9,
+              "feedback": "Do not forget to add 5."
+            }
+          ]
+        },
+        {
+          "id": "slope-units",
+          "type": "choice",
+          "skills": ["math.data.regression"],
+          "prompt": "A line for ice on a lake in Finland has the slope 0.9. Thickness is in cm, and time is in days. Another team works in mm and weeks. What is their slope?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0.9, because the ice is the same",
+              "feedback": "The units have changed. Go step by step."
+            },
+            {
+              "id": "b",
+              "text": "1.3, from 0.9 × 10 ÷ 7",
+              "feedback": "A week has more days, so more ice grows in it."
+            },
+            {
+              "id": "c",
+              "text": "63, from 0.9 × 10 × 7"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Change cm to mm first. Then change days to weeks.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.9 cm a day is 9 mm a day. In 7 days, that is 63 mm.",
+          "difficulty": 3.9
+        }
+      ]
+    },
+    {
+      "id": "smile",
+      "type": "image",
+      "title": "Look at the leftovers",
+      "image": {
+        "src": "media/smile.svg",
+        "alt": "Residuals over time from 1 to 9 minutes. They start at about +3, fall to −2 in the middle and rise back to +3, like a smile."
+      },
+      "body": "Now plot the residuals by themselves. If the line fits, they scatter around 0 with no pattern. Here they make a smile: the line is too low at both ends and too high in the middle. The data have a curve that the line cannot follow. A funnel shape is another warning: the scatter grows from left to right.",
+      "sources": ["nist-residuals"]
+    },
+    {
+      "id": "r-squared",
+      "type": "text",
+      "title": "R² is not enough",
+      "body": "Reports often give **R²**. It says what share of the variation in y the line accounts for, from 0 to 1. For our dye it is 0.97. But a high R² does not guarantee that the line fits. Data with a clear curve can still reach 0.95. So look at the residuals as well.",
+      "sources": ["nist-fit"]
+    },
+    {
+      "id": "try-pattern",
+      "type": "check",
+      "title": "Read the leftovers",
+      "item": {
+        "id": "funnel",
+        "type": "choice",
+        "skills": ["math.data.regression"],
+        "prompt": "The residuals of a line are small at low doses. They get larger and larger at high doses, above and below 0 alike. What does this tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The slope is too low, so the whole line should be a little steeper.",
+            "feedback": "Then the dots at high doses would all be above the line."
+          },
+          {
+            "id": "b",
+            "text": "The line predicts less exactly at high doses than at low ones."
+          },
+          {
+            "id": "c",
+            "text": "Nothing, because they are above and below 0 alike.",
+            "feedback": "The mean is fine. Look at how the spread changes."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What changes from left to right?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "This is the funnel shape. One single value for the error would be too large at low doses and too small at high ones.",
+        "difficulty": 3.4,
+        "sources": ["nist-residuals"]
+      },
+      "others": [
+        {
+          "id": "good-scatter",
+          "type": "choice",
+          "skills": ["math.data.regression"],
+          "prompt": "Which picture of residuals is good news?",
+          "options": [
+            {
+              "id": "a",
+              "text": "dots scattered around 0 without a pattern"
+            },
+            {
+              "id": "b",
+              "text": "dots that rise in a straight line from left to right",
+              "feedback": "Then the slope of the line is wrong."
+            },
+            {
+              "id": "c",
+              "text": "dots that make a smile",
+              "feedback": "Then a curve is missing."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What should be left over if the line fits?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If only chance is left over, the line has caught what it could.",
+          "difficulty": 2.9,
+          "sources": ["nist-residuals"]
+        },
+        {
+          "id": "one-dot",
+          "type": "choice",
+          "skills": ["math.data.regression"],
+          "prompt": "Nine dots lie close to a line. A tenth lies far to the right and far below. With it, the slope falls from 2.0 to 0.7. What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave the dot out, because it spoils the line.",
+              "feedback": "You need a reason that does not come from the line."
+            },
+            {
+              "id": "b",
+              "text": "Keep the slope of 0.7, because all data must count the same.",
+              "feedback": "One dot now decides the slope. Is that dot right?"
+            },
+            {
+              "id": "c",
+              "text": "Check how this dot was measured, and report both results."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What could have happened with this one dot?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Least squares reacts strongly to a dot far away. It may be a mistake, or the most interesting dot of all.",
+          "difficulty": 3.9,
+          "sources": ["nist-squares"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You fit a line to the height of a child from age 2 to age 10. What does it say for age 40? Why is that a problem of the *question*, and not of the line?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Read the numbers in a paper”. You put intervals, p-values and slopes together."
+    }
+  ]
+}

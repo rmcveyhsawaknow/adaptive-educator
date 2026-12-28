@@ -1,0 +1,347 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "light-and-seedlings",
+  "minutes": 26,
+  "title": "Light and seedlings",
+  "summary": "Plan a study, find an interval, place a line and judge what the data show.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.data.design-experiment", "math.data.test-interval", "math.data.regression"],
+  "difficulty": 3.1,
+  "goal": "How does the length of light change the growth of lettuce seedlings? You work at the desk with made-up data. Do parts 1 to 4 in order.\n\n1. Fifteen trays stand in a growth room. Each tray holds 12 seedlings and has a lamp of its own. A computer draws how many hours each lamp shines. Put three of the four cards on the charts “Factor”, “Response” and “Experimental unit”. One card is left over.\n2. A first trial had nine trays, all with 6 hours of light. The mean height was 13.0 cm, with a standard deviation of 3.9 cm. For 8 degrees of freedom t is 2.31. Show the lower end of the 95% confidence interval on the number line, to the nearest half centimeter. Then show the upper end.\n3. The graph shows the main study: hours of light across, and height in cm up. Software gives the least-squares slope: 1.5 cm for each hour. The line goes through the mean point, 6 hours and 13 cm. Set the slope, and then the height at 0. Then show on the number line what the line predicts for 7 hours.\n4. Put four cards with claims on “The data support this” or “This goes too far”.",
+  "materials": [
+    {
+      "id": "graph",
+      "name": "Graph of the main study",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 12,
+        "x-step": 1,
+        "y-from": 0,
+        "y-to": 24,
+        "y-step": 1,
+        "lines": 1,
+        "slope-step": 0.5,
+        "dot-1-x": 2,
+        "dot-1-y": 10,
+        "dot-2-x": 2,
+        "dot-2-y": 5,
+        "dot-3-x": 2,
+        "dot-3-y": 9,
+        "dot-4-x": 4,
+        "dot-4-y": 10,
+        "dot-5-x": 4,
+        "dot-5-y": 8,
+        "dot-6-x": 4,
+        "dot-6-y": 7,
+        "dot-7-x": 6,
+        "dot-7-y": 14,
+        "dot-8-x": 6,
+        "dot-8-y": 15,
+        "dot-9-x": 6,
+        "dot-9-y": 12,
+        "dot-10-x": 8,
+        "dot-10-y": 14,
+        "dot-11-x": 8,
+        "dot-11-y": 15,
+        "dot-12-x": 8,
+        "dot-12-y": 18,
+        "dot-13-x": 10,
+        "dot-13-y": 22,
+        "dot-14-x": 10,
+        "dot-14-y": 17,
+        "dot-15-x": 10,
+        "dot-15-y": 19
+      }
+    },
+    {
+      "id": "line",
+      "name": "Number line in cm",
+      "equipment": "number-line",
+      "values": {
+        "from": 5,
+        "to": 20,
+        "step": 0.5,
+        "start": 5,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "factor",
+      "name": "Chart “Factor”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "response",
+      "name": "Chart “Response”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "unit",
+      "name": "Chart “Experimental unit”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "support",
+      "name": "Chart “The data support this”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "too-far",
+      "name": "Chart “This goes too far”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "hours",
+      "name": "Card “Hours of light a day”",
+      "equipment": "card"
+    },
+    {
+      "id": "height",
+      "name": "Card “Mean height in a tray after 14 days”",
+      "equipment": "card"
+    },
+    {
+      "id": "tray",
+      "name": "Card “A tray”",
+      "equipment": "card"
+    },
+    {
+      "id": "seedling",
+      "name": "Card “A seedling”",
+      "equipment": "card"
+    },
+    {
+      "id": "rises",
+      "name": "Card “In this room, more hours gave taller lettuce”",
+      "equipment": "card"
+    },
+    {
+      "id": "per-hour",
+      "name": "Card “From 2 to 10 hours, one more hour went with about 1.5 cm”",
+      "equipment": "card"
+    },
+    {
+      "id": "all-day",
+      "name": "Card “With 24 hours of light, lettuce will reach 40 cm”",
+      "equipment": "card"
+    },
+    {
+      "id": "all-plants",
+      "name": "Card “More light makes every kind of plant taller”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "plan-stage",
+      "title": "The plan",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-hours",
+          "instruction": "Put the card “Hours of light a day” on the chart where it belongs.",
+          "action": "place",
+          "target": "hours",
+          "to": "factor",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which chart does it belong to: what you set, what you measure, or what gets a treatment by itself?",
+          "feedback": "What does the computer draw for each lamp?"
+        },
+        {
+          "id": "put-height",
+          "instruction": "Put the card “Mean height in a tray after 14 days” on the chart where it belongs.",
+          "action": "place",
+          "target": "height",
+          "to": "response",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which chart does it belong to: what you set, what you measure, or what gets a treatment by itself?",
+          "feedback": "Is it something that you set, or something that you find out?"
+        },
+        {
+          "id": "put-tray",
+          "instruction": "Put the card “A tray” on the chart where it belongs.",
+          "action": "place",
+          "target": "tray",
+          "to": "unit",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which chart does it belong to: what you set, what you measure, or what gets a treatment by itself?",
+          "feedback": "What gets its own hours of light, independently of the others?"
+        }
+      ]
+    },
+    {
+      "id": "interval-stage",
+      "title": "The interval",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "low-end",
+          "instruction": "Nine trays with 6 hours of light have a mean of 13.0 cm and a standard deviation of 3.9 cm. The value of t is 2.31. Show the lower end of the 95% interval on the number line, to the nearest half centimeter.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 10
+          },
+          "hint": "Divide 3.9 by the root of 9. Multiply by 2.31.",
+          "feedback": "The standard error is 3.9 ÷ 3. The margin is 2.31 times that. Take it away from the mean."
+        },
+        {
+          "id": "high-end",
+          "instruction": "Show the upper end of the same interval on the number line, to the nearest half centimeter.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 16
+          },
+          "hint": "The margin is the same on both sides of the mean.",
+          "feedback": "Add the margin to 13.0."
+        }
+      ]
+    },
+    {
+      "id": "line-stage",
+      "title": "The line",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-slope",
+          "instruction": "Set the slope of the line on the graph to the least-squares slope: 1.5 cm for each hour.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "slope",
+            "value": 1.5
+          },
+          "hint": "The slope says how much the line rises for one hour.",
+          "feedback": "The software gave 1.5 cm for each hour."
+        },
+        {
+          "id": "set-start",
+          "instruction": "Now set the height at 0 so that the line goes through the mean point: 6 hours and 13 cm.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "start",
+            "value": 4
+          },
+          "hint": "How much does the line rise from 0 to 6 hours?",
+          "feedback": "In 6 hours the line rises by 6 × 1.5. Take this away from 13."
+        },
+        {
+          "id": "predict",
+          "instruction": "What height does this line predict for 7 hours of light? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 14.5
+          },
+          "hint": "Start at the height at 0, and add 7 steps of 1.5.",
+          "feedback": "Height = 4 + 1.5 × hours. Put in 7."
+        }
+      ]
+    },
+    {
+      "id": "claim-stage",
+      "title": "What do the data show?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-rises",
+          "instruction": "Put the card “In this room, more hours gave taller lettuce” on “The data support this” or “This goes too far”.",
+          "action": "place",
+          "target": "rises",
+          "to": "support",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look at the range of hours, the kind of plant and the plan.",
+          "feedback": "Hours were drawn by lot, and the claim stays in this room. Does it say more than the data?"
+        },
+        {
+          "id": "put-per-hour",
+          "instruction": "Put the card “From 2 to 10 hours, one more hour went with about 1.5 cm” on “The data support this” or “This goes too far”.",
+          "action": "place",
+          "target": "per-hour",
+          "to": "support",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look at the range of hours, the kind of plant and the plan.",
+          "feedback": "Compare it with the slope and with the hours that were tested."
+        },
+        {
+          "id": "put-all-day",
+          "instruction": "Put the card “With 24 hours of light, lettuce will reach 40 cm” on “The data support this” or “This goes too far”.",
+          "action": "place",
+          "target": "all-day",
+          "to": "too-far",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look at the range of hours, the kind of plant and the plan.",
+          "feedback": "The line does give 40 for 24 hours. Which hours were tested?"
+        },
+        {
+          "id": "put-all-plants",
+          "instruction": "Put the card “More light makes every kind of plant taller” on “The data support this” or “This goes too far”.",
+          "action": "place",
+          "target": "all-plants",
+          "to": "too-far",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look at the range of hours, the kind of plant and the plan.",
+          "feedback": "Which plants were in the study?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 26,
+    "passScore": 0.7
+  }
+}

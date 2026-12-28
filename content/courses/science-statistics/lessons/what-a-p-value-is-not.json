@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-a-p-value-is-not",
+  "title": "What a p-value is not",
+  "summary": "Read a p-value correctly, and keep it apart from the size of an effect.",
+  "skills": ["math.data.test-interval"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ninety-five",
+        "type": "choice",
+        "skills": ["math.data.test-interval"],
+        "prompt": "About how many of 200 correct 95% intervals miss the true mean, in the long run?",
+        "options": [
+          {
+            "id": "a",
+            "text": "about 10"
+          },
+          {
+            "id": "b",
+            "text": "none, if the work was careful",
+            "feedback": "Some samples are odd by chance."
+          },
+          {
+            "id": "c",
+            "text": "about 95",
+            "feedback": "This is the share that holds the true mean, in percent."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What share misses?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5% of 200 is 10.",
+        "difficulty": 2.9,
+        "sources": ["nist-limits"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Luck or fertilizer?",
+      "body": "Twelve plants got a new fertilizer, and twelve did not. The new group grew 2.5 cm taller on average. But plants always differ a little. Could two groups with *no* real difference look like this by luck?"
+    },
+    {
+      "id": "shuffle",
+      "type": "image",
+      "title": "Shuffle the labels",
+      "image": {
+        "src": "media/shuffles.svg",
+        "alt": "A hill of 1,000 differences around 0, from about −3 to +3 cm. A dashed line marks the measured 2.5 cm. Only 9 of the 1,000 lie at or beyond it."
+      },
+      "body": "You can try it. Write all 24 heights on cards, shuffle them, and deal two new groups. Now the label “new fertilizer” means nothing. Note the difference, and shuffle again. The picture shows 1,000 made-up shuffles on a computer. Most differences lie close to 0. Only 9 of 1,000 are 2.5 cm or more."
+    },
+    {
+      "id": "define",
+      "type": "text",
+      "title": "One question, one answer",
+      "body": "This share, 9 of 1,000 or 0.009, is a **p-value** for “taller”. It answers one question: *If there were no real effect, how often would the data look at least this extreme?* A small p-value says that the data fit badly with “no effect”. If shortness counts as well, you add the other end of the hill. That is a two-sided test, and it is the usual choice.",
+      "sources": ["asa-principles"]
+    },
+    {
+      "id": "not",
+      "type": "text",
+      "title": "Three things it is not",
+      "body": "The American Statistical Association wrote down what it does *not* say:\n\n- It is **not** the chance that “no effect” is true.\n- It is **not** the size of an effect, and not its importance.\n- It is **not** a switch. A decision should not rest only on whether p is below a line such as 0.05.\n\nA p-value of 0.009 does not mean “99.1% sure that the fertilizer works”. The shuffles assumed that it does *not* work. So they cannot tell you how likely that is.",
+      "sources": ["asa-principles"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A phone company tests a new battery on 200,000 phones. It lasts 40 seconds longer in a day, with p = 0.0001. A headline says: “Huge step for batteries!” What do you think?",
+      "work": [
+        "The p-value is tiny, so the data fit badly with “no difference”.",
+        "With 200,000 phones, even a tiny difference gives a tiny p-value.",
+        "The size is 40 seconds a day. Does anyone notice that?"
+      ],
+      "answer": "The effect is probably real, and it hardly matters. Always ask for the size and its interval. The numbers are made up.",
+      "sources": ["asa-principles"]
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Which sentence is right?",
+      "item": {
+        "id": "read-p",
+        "type": "choice",
+        "skills": ["math.data.test-interval"],
+        "prompt": "A study compares two diets and reports p = 0.04. Which sentence is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "There is a 4% chance that the diets do not differ, and a 96% chance that one of them is better.",
+            "feedback": "The p-value *assumes* that they do not differ."
+          },
+          {
+            "id": "b",
+            "text": "One diet works 4% better than the other one.",
+            "feedback": "It says nothing about the size."
+          },
+          {
+            "id": "c",
+            "text": "If the diets did not differ, data at least this extreme would come up in about 4% of studies."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does a p-value assume?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is the chance of the data, given “no effect”. It is not the chance of “no effect”, given the data.",
+        "difficulty": 2.9,
+        "sources": ["asa-principles"]
+      },
+      "others": [
+        {
+          "id": "small-means",
+          "type": "choice",
+          "skills": ["math.data.test-interval"],
+          "prompt": "Which p-value fits worst with “there is no effect”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0.002"
+            },
+            {
+              "id": "b",
+              "text": "0.200",
+              "feedback": "This would happen in about one of five studies without an effect."
+            },
+            {
+              "id": "c",
+              "text": "0.900",
+              "feedback": "Data like these are very common without an effect."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Small p-values mean rare data.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Data that extreme would come up in only 2 of 1,000 studies without an effect.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "no-effect-found",
+          "type": "choice",
+          "skills": ["math.data.test-interval"],
+          "prompt": "A small study of 10 people finds p = 0.3. The team writes: “This proves that the drug has no effect.” What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing. A large p-value proves that there is no effect.",
+              "feedback": "The data fit “no effect”. Do they fit other things, too?"
+            },
+            {
+              "id": "b",
+              "text": "A small study can easily miss a real effect."
+            },
+            {
+              "id": "c",
+              "text": "The p-value should have been below 0.3 for this.",
+              "feedback": "Look at the size of the study."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How much can 10 people tell?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The data fit with no effect, and also with a useful one. A wide interval would show that. Finding nothing is not the same as showing that there is nothing.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "many",
+      "type": "text",
+      "title": "Twenty tries for luck",
+      "body": "Now test 20 things that do nothing, each with the line at 0.05. For each test, luck gets below the line 1 time in 20. So you expect about one “discovery” among them. The chance of at least one is about 64%. That is why the number of tests must be in the report, and not only the one that “worked”.",
+      "sources": ["fda-e9"]
+    },
+    {
+      "id": "try-many",
+      "type": "check",
+      "title": "Count the lucky ones",
+      "item": {
+        "id": "expect-false",
+        "type": "numeric",
+        "skills": ["math.data.test-interval"],
+        "prompt": "A team tests 60 plant extracts that all do nothing. Its line is 0.05. How many “discoveries” does it expect by luck alone?",
+        "answer": 3,
+        "hints": [
+          {
+            "text": "Take 5% of the number of tests.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5% of 60 is 3.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 0.05,
+            "feedback": "This is the chance for one test. There are 60."
+          },
+          {
+            "answer": 12,
+            "feedback": "Take 60 × 0.05."
+          },
+          {
+            "answer": 57,
+            "feedback": "These are the ones above the line."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "expect-hundred",
+          "type": "numeric",
+          "skills": ["math.data.test-interval"],
+          "prompt": "The line is 0.01, and 200 tests are run on things that do nothing. How many get below the line by luck, on average?",
+          "answer": 2,
+          "hints": [
+            {
+              "text": "What is 1% of 200?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1% of 200 is 2.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "This is 10%."
+            },
+            {
+              "answer": 1,
+              "feedback": "This is 1% of 100."
+            }
+          ]
+        },
+        {
+          "id": "best-of-twenty",
+          "type": "choice",
+          "skills": ["math.data.test-interval"],
+          "prompt": "A paper reports one gene with p = 0.03. The small print says that 40 genes were tested. What do you do with it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "See it as a hint, because about two of 40 would get there by luck."
+            },
+            {
+              "id": "b",
+              "text": "Trust it, because 0.03 is below 0.05, and the other 39 genes do not matter.",
+              "feedback": "How many genes got a chance to be below the line?"
+            },
+            {
+              "id": "c",
+              "text": "Reject it, because a gene cannot be tested more than once.",
+              "feedback": "It was tested once. How many others were?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many hits would luck give?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5% of 40 is 2. One hit in 40 is what luck alone could give.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You read: “Coffee drinkers live longer, p = 0.01.” Write down three questions that this p-value does not answer."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The best line”. Now the factor is not just A or B, but a number."
+    }
+  ]
+}
