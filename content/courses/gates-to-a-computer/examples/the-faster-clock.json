@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-faster-clock",
+  "title": "Which processor gets the job done first?",
+  "industry": "it-software",
+  "skills": ["engineering.computer.processor"],
+  "scenario": "A cloud company must choose a processor for one kind of job. Each job has 12 billion orders. The ads show only the speed of the clock. The engineers also measure how many beats each order needs.",
+  "input": {
+    "ask": "Which processor do you take?",
+    "options": [
+      {
+        "label": "2 billion beats/s, 1 beat an order",
+        "result": 6,
+        "familiar": 6,
+        "says": "The slowest clock, but no beat is lost. It is done first."
+      },
+      {
+        "label": "3 billion beats/s, 2 beats an order",
+        "result": 8,
+        "familiar": 4,
+        "says": "A faster clock, and yet more time."
+      },
+      {
+        "label": "4 billion beats/s, 4 beats an order",
+        "result": 12,
+        "familiar": 3,
+        "says": "The fastest clock is the last to finish."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Time for one job",
+    "unit": "s"
+  },
+  "method": {
+    "name": "Count beats for each order",
+    "about": "Multiply orders by beats, and divide by the speed of the clock."
+  },
+  "familiar": {
+    "name": "Look at the clock",
+    "about": "Divide the orders by the speed of the clock."
+  },
+  "leavesOut": [
+    "How many beats an order needs depends on the program.",
+    "A processor often waits for its memory.",
+    "Modern processors have several cores that share the work."
+  ],
+  "numbers": "made-up"
+}

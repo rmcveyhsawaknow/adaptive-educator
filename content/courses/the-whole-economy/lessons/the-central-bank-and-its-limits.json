@@ -1,0 +1,399 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-central-bank-and-its-limits",
+  "title": "The central bank and its limits",
+  "summary": "Follow an interest rate through the economy, and find out where it stops working.",
+  "skills": ["social-studies.economics.fiscal-monetary"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-multi",
+        "type": "numeric",
+        "skills": ["social-studies.economics.fiscal-monetary"],
+        "prompt": "A government spends \\$80 billion. The multiplier is 0.7. How many billion dollars does output rise by?",
+        "answer": 56,
+        "unit": "billion dollars",
+        "hints": [
+          {
+            "text": "How much does one dollar bring?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "80 × 0.7 = 56. Output rises by less than was spent.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 136,
+            "feedback": "Output rises by 0.7 for each dollar, and not by 1.7."
+          },
+          {
+            "answer": 114.3,
+            "feedback": "Multiply, and do not divide."
+          },
+          {
+            "answer": 114.29,
+            "feedback": "Multiply, and do not divide."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "From one room to Ohio",
+      "body": "A small group of people meets in Washington eight times a year. At some of these meetings, they change one interest rate, often by a quarter of a percentage point. Months later, a family in Ohio decides to buy a house after all. How does the one lead to the other?",
+      "sources": ["fed-diff"]
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "The chain",
+      "image": {
+        "src": "media/chain.svg",
+        "alt": "Four boxes in a chain. The bank lowers its rate. Loans get cheaper. People and firms spend more. There are more jobs, and prices may rise."
+      },
+      "body": "**Monetary policy** is the work of the central bank. In the US, this is the *Federal Reserve*, or Fed. Its main tool is a rate for very short loans between banks. Other rates follow it. Lower rates make loans cheaper, so people and firms borrow and spend more. Higher rates do the opposite and cool the economy down.\n\nCongress gave the Fed two goals: as many jobs as possible, and stable prices. For prices, the Fed aims at 2% inflation a year.",
+      "sources": ["fed-how", "fed-goals", "fed-role"]
+    },
+    {
+      "id": "real-rate",
+      "type": "text",
+      "title": "Is 5% a high rate?",
+      "body": "What counts for a loan is the **real interest rate**: roughly, the interest rate minus inflation. If you borrow at 5% and prices rise by 2%, the loan really costs you 3%. If prices rise by 6%, it costs you less than nothing: you pay back dollars that buy less. So a rate of 5% can be high or low.",
+      "sources": ["crs-inflation"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The bank’s rate is 4%, and inflation is 3%. Then inflation climbs to 6%, and the bank raises its rate to 6%. Is it now braking harder than before? (The numbers are made up.)",
+      "work": ["Before: 4 − 3 = 1%.", "After: 6 − 6 = 0%."],
+      "answer": "No. The rate went up by 2 points, but inflation went up by 3. Loans are really *cheaper* than before. To brake, the rate must rise by more than inflation does."
+    },
+    {
+      "id": "try-real",
+      "type": "check",
+      "title": "Take inflation out",
+      "item": {
+        "id": "real-rate",
+        "type": "numeric",
+        "skills": ["social-studies.economics.fiscal-monetary"],
+        "prompt": "Inflation is 5%. A central bank wants a real rate of 2%. Which rate, in percent, should it set?",
+        "answer": 7,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "The real rate is the rate minus inflation.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7 − 5 = 2.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "Then the real rate would be −2%."
+          },
+          {
+            "answer": 2,
+            "feedback": "Then the real rate would be −3%."
+          },
+          {
+            "answer": 10,
+            "feedback": "Do not multiply. Add inflation to the real rate."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "real-simple",
+          "type": "numeric",
+          "skills": ["social-studies.economics.fiscal-monetary"],
+          "prompt": "A loan costs 6.5% a year, and prices rise by 4% a year. What is the real interest rate, in percent?",
+          "answer": 2.5,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "What does inflation do to the money that you pay back?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6.5 − 4 = 2.5.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 10.5,
+              "feedback": "Subtract inflation. Do not add it."
+            },
+            {
+              "answer": 1.6,
+              "feedback": "Subtract, and do not divide."
+            },
+            {
+              "answer": -2.5,
+              "feedback": "Subtract inflation from the rate, and not the other way around."
+            }
+          ]
+        },
+        {
+          "id": "real-negative",
+          "type": "numeric",
+          "skills": ["social-studies.economics.fiscal-monetary"],
+          "prompt": "The rate is at 0.5% and can’t go lower. Inflation falls from 2% to −1%, so prices are falling. By how many points does the *real* rate rise?",
+          "answer": 3,
+          "unit": "points",
+          "hints": [
+            {
+              "text": "Work out the real rate before and after.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Before: 0.5 − 2 = −1.5. After: 0.5 − (−1) = 1.5. That is 3 points more.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 1.5,
+              "feedback": "This is the new real rate. By how much did it rise?"
+            },
+            {
+              "answer": 0,
+              "feedback": "The rate stays the same. The real rate does not."
+            },
+            {
+              "answer": 1,
+              "feedback": "Inflation fell by 3 points, from 2 to −1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "type": "text",
+      "title": "Four limits",
+      "body": "The central bank is strong, but it has limits:\n\n1. **Time.** It takes from about three quarters of a year to two years until a change is felt. For inflation, it can take longer. So the bank must aim at where the economy *will* be.\n2. **The floor.** A rate can’t go far below zero. When the US rate was close to zero after 2008, the Fed bought trillions of dollars of long-term bonds.\n3. **Supply.** It can’t make oil or chips. When a supply shock brings high prices *and* lost jobs, every step helps one goal and hurts the other.\n4. **The long run.** How much a country can make depends on its people, tools and ideas. In the long run, monetary policy mostly moves prices.",
+      "sources": ["sf-lags", "crs-inflation", "fed-goals", "fed-role"]
+    },
+    {
+      "id": "try-limit",
+      "type": "check",
+      "title": "Where is the limit?",
+      "item": {
+        "id": "dilemma",
+        "type": "choice",
+        "skills": ["social-studies.economics.fiscal-monetary"],
+        "prompt": "Oil gets scarce. Inflation is 8%, and unemployment climbs from 4% to 7%. Why is this so hard for a central bank?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is not allowed to act while prices are rising.",
+            "feedback": "Stable prices are one of its goals."
+          },
+          {
+            "id": "b",
+            "text": "It can’t change its rate more than once a year.",
+            "feedback": "It meets several times a year."
+          },
+          {
+            "id": "c",
+            "text": "Each step helps one goal and hurts the other."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What would each step do to the other goal?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One tool can’t serve two goals that pull in opposite directions.",
+        "difficulty": 2.9,
+        "sources": ["crs-inflation"]
+      },
+      "others": [
+        {
+          "id": "floor-case",
+          "type": "choice",
+          "skills": ["social-studies.economics.fiscal-monetary"],
+          "prompt": "A deep slump comes, and the bank’s rate is already close to 0%. What can it still do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "buy long-term bonds"
+            },
+            {
+              "id": "b",
+              "text": "lower its rate by another five points",
+              "feedback": "Rates can’t go far below zero."
+            },
+            {
+              "id": "c",
+              "text": "lower the income tax",
+              "feedback": "Only Congress can do this."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which tool does not need a lower rate?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This is what the Fed did after 2008.",
+          "difficulty": 2.4,
+          "sources": ["fed-goals"]
+        },
+        {
+          "id": "too-long",
+          "type": "choice",
+          "skills": ["social-studies.economics.fiscal-monetary"],
+          "prompt": "A central bank raises its rate. After two months, inflation has hardly moved. A member wants to double the rise at once. What is the best objection?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Two months show that rates have no effect on prices.",
+              "feedback": "It is too early to say this."
+            },
+            {
+              "id": "b",
+              "text": "Most of the first step is still on its way."
+            },
+            {
+              "id": "c",
+              "text": "Inflation goes away by itself if the bank waits.",
+              "feedback": "This is a hope, and not a reason."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How long does a step take to work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If the bank brakes again and again before it feels the first step, it may brake far too hard.",
+          "difficulty": 3.4,
+          "sources": ["sf-lags"]
+        }
+      ]
+    },
+    {
+      "id": "try-who",
+      "type": "check",
+      "title": "Which tool?",
+      "item": {
+        "id": "who-does-it",
+        "type": "match",
+        "skills": ["social-studies.economics.fiscal-monetary"],
+        "prompt": "Match each case with a step that would move demand the right way.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Demand falls, and the bank’s rate is at 5%.",
+            "right": "The central bank cuts its rate."
+          },
+          {
+            "id": "p2",
+            "left": "Demand collapses, and the bank’s rate is at 0%.",
+            "right": "The government spends more or cuts taxes for a while."
+          },
+          {
+            "id": "p3",
+            "left": "Demand is far above what can be made.",
+            "right": "The central bank raises its rate."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is there room to cut? Is demand too low or too high?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With room to cut, the bank can act soon. At the floor, the budget has more to offer. In a boom, higher rates cool demand.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "who-decides",
+          "type": "choice",
+          "skills": ["social-studies.economics.fiscal-monetary"],
+          "prompt": "Who decides on taxes in the United States?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the Federal Reserve",
+              "feedback": "It decides on its interest rate, and has no part in the budget."
+            },
+            {
+              "id": "b",
+              "text": "Congress and the President"
+            },
+            {
+              "id": "c",
+              "text": "the Treasury, all by itself",
+              "feedback": "It carries out what the law says."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which of these makes laws?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The Fed takes the budget into account, but it plays no part in making it.",
+          "difficulty": 2.4,
+          "sources": ["fed-diff"]
+        },
+        {
+          "id": "pull-apart",
+          "type": "choice",
+          "skills": ["social-studies.economics.fiscal-monetary"],
+          "prompt": "A government cuts taxes in a boom while the central bank fights inflation. What will the bank probably do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "raise its rate further than it had planned"
+            },
+            {
+              "id": "b",
+              "text": "lower its rate, to help the government",
+              "feedback": "This would push demand up even more."
+            },
+            {
+              "id": "c",
+              "text": "nothing, because taxes are not its business",
+              "feedback": "It has no say in taxes, but it looks at what they do to prices."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the tax cut do to demand?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The tax cut adds demand, so the bank has to take more away.",
+          "difficulty": 3.4,
+          "sources": ["fed-diff"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Who should hold the lever?",
+      "body": "Many countries let the central bank decide without asking the government. What could go wrong if a government could set the rate a month before an election? And what could go wrong if nobody can vote the bankers out?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next is the lab. You date a real recession from real numbers, and you sort who did what against it."
+    }
+  ]
+}

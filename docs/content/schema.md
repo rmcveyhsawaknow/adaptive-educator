@@ -110,7 +110,7 @@ Each **step** has an `instruction`, an `action`, a `target` material, and a `che
 | `{ "type": "forbid", "action": "pick-up", "target": "hot-metal" }` | An action that is never safe |
 | `{ "type": "limit", "target": "welder", "property": "amperage", "max": 140 }` | A setting above its limit |
 
-The steps must never ask for something a hazard rule forbids. Labs and hazards can list `sources`, and safety facts should.
+The start screen lists the materials under "You need". A material that a `forbid` rule names and no step uses, such as a machine for trained people, is not in that list. A lab names it under "Leave alone", and a test task does not name it. The steps must never ask for something a hazard rule forbids. Labs and hazards can list `sources`, and safety facts should.
 
 ## Assessment and items
 

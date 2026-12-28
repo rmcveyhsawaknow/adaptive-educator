@@ -1,10 +1,36 @@
-import type { Item } from '../../schema/content.ts'
+import type { Item, Lab } from '../../schema/content.ts'
 import { shuffle, shuffleEntries, shuffleOptions } from '../assessment/shuffle.ts'
 import { speakable, speakableLine } from './speakable.ts'
 
-/** The materials of a practical task, in words. */
-export const neededThings = ({ materials }: Extract<Item, { type: 'task' }>) =>
+type Procedure = Pick<Lab, 'materials' | 'stages' | 'hazards'>
+
+const inWords = (materials: Lab['materials']) =>
   materials.map(({ name, quantity = 1 }) => (quantity > 1 ? `${name} (${quantity})` : name)).join(', ')
+
+/** The materials that no step uses and that are never safe to touch, such as a machine for trained people. */
+function untouchable({ materials, stages, hazards }: Procedure) {
+  const used = new Set(
+    stages
+      .flatMap(({ steps }) => steps)
+      .flatMap((step) => [
+        step.target,
+        step.with,
+        step.to,
+        ...(step.given ?? []).map(({ target }) => target),
+      ]),
+  )
+  const forbidden = new Set(hazards.map(({ rule }) => rule.type === 'forbid' && rule.target))
+  return materials.filter(({ id }) => forbidden.has(id) && !used.has(id))
+}
+
+/** What a lab or a practical task needs, in words. */
+export function neededThings(procedure: Procedure) {
+  const not = untouchable(procedure)
+  return inWords(procedure.materials.filter((material) => !not.includes(material)))
+}
+
+/** What to keep your hands off in a lab, in words. A test does not say it, because it asks who knows. */
+export const thingsToLeave = (procedure: Procedure) => inWords(untouchable(procedure))
 
 const READING = new Set(
   ['decode-short', 'decode-long', 'multisyllable', 'fluency', 'fluency-grade-5'].map(

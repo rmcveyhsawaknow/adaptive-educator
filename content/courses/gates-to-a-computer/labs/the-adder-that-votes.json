@@ -1,0 +1,507 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-adder-that-votes",
+  "minutes": 40,
+  "title": "The adder that votes",
+  "summary": "Open a processor, build a piece of its adder, and make it remember a trip.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "engineering.computer.logic-numbers",
+    "engineering.computer.memory-state",
+    "engineering.computer.processor"
+  ],
+  "difficulty": 2.9,
+  "sources": ["gates", "adder", "vote", "seq"],
+  "goal": "The model of the processor is on its own stand. The logic board is in the electronics bay, with three switches A, B and C and two lamps X and Y. A chip gets its number from its place. The first chip that you connect is chip 1. Do parts 1 to 4 in order.\n\n1. *The processor.* Cut the model open. Look closely at the chip that holds the order while it is carried out. Stop at the step in which the result is stored. Set the clock so that the board carries out 8 orders a second.\n2. *A full adder.* Build it from five chips. Connect one chip, join both of its inputs, and only then take the next one. The first one named goes to the first input. *Chip 1*, an XOR: switch A and switch B. *Chip 2*, an AND: switch A and switch B. *Chip 3*, an XOR: chip 1 and switch C. *Chip 4*, an AND: chip 1 and switch C. *Chip 5*, an OR: chip 2 and chip 4.\n3. *Check it.* Lamp X shows chip 3, and lamp Y shows chip 5. Look closely at the board twice, once for each lamp. The truth table of X must be 01101001, and that of Y must be 00010111. So Y is also the vote of two of three.\n4. *Make it remember.* Connect an OR as chip 6: chip 5 and its own output, chip 6. Lamp X now shows chip 6. Turn on A and B, as if two sensors said “too fast”. Turn both off again. Look closely at the board: the trip is still there.",
+  "materials": [
+    {
+      "id": "hall-processor",
+      "name": "Processor board model",
+      "equipment": "study-model",
+      "model": "processor-board"
+    },
+    {
+      "id": "board",
+      "name": "Logic board",
+      "equipment": "logic-board",
+      "values": {
+        "inputs": 3
+      }
+    },
+    {
+      "id": "xor-one",
+      "name": "First XOR chip",
+      "equipment": "chip-xor"
+    },
+    {
+      "id": "and-one",
+      "name": "First AND chip",
+      "equipment": "chip-and"
+    },
+    {
+      "id": "xor-two",
+      "name": "Second XOR chip",
+      "equipment": "chip-xor"
+    },
+    {
+      "id": "and-two",
+      "name": "Second AND chip",
+      "equipment": "chip-and"
+    },
+    {
+      "id": "or-one",
+      "name": "First OR chip",
+      "equipment": "chip-or"
+    },
+    {
+      "id": "or-two",
+      "name": "Second OR chip",
+      "equipment": "chip-or"
+    }
+  ],
+  "stages": [
+    {
+      "id": "open",
+      "title": "The processor",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Go to the stand, and cut the processor open.",
+          "action": "set",
+          "target": "hall-processor",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of the settings of the model.",
+          "feedback": "Choose the view “cutaway”."
+        },
+        {
+          "id": "find-order",
+          "instruction": "Look closely at the chip that holds the order while it is carried out.",
+          "action": "inspect",
+          "target": "hall-processor-instruction-register",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The order comes to it from the program memory. It has eight lamps.",
+          "feedback": "An order has eight bits. Which chip has eight lamps?",
+          "find": true
+        },
+        {
+          "id": "stop-store",
+          "instruction": "Stop at the step in which the result is stored.",
+          "action": "set",
+          "target": "hall-processor",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "It comes after the adding.",
+          "feedback": "Watch for the dots that run back to the registers."
+        },
+        {
+          "id": "clock-eight",
+          "instruction": "Set the clock so that the board carries out 8 orders a second.",
+          "action": "set",
+          "target": "hall-processor",
+          "check": {
+            "type": "equals",
+            "property": "clock",
+            "value": 48
+          },
+          "hint": "Each order needs 6 ticks.",
+          "feedback": "The reading below the slider shows the orders in a second."
+        }
+      ]
+    },
+    {
+      "id": "add-two",
+      "title": "Add A and B",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "xor-one-in",
+          "instruction": "Connect the first XOR chip to the board. It becomes chip 1.",
+          "action": "connect",
+          "target": "xor-one",
+          "to": "board",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It gives the sum of A and B.",
+          "feedback": "Chip 1 is an XOR."
+        },
+        {
+          "id": "xor-one-a",
+          "instruction": "Join the first input of chip 1 to switch A.",
+          "action": "set",
+          "target": "xor-one",
+          "check": {
+            "type": "equals",
+            "property": "in-1",
+            "value": 1
+          },
+          "feedback": "The first input must lead to switch A."
+        },
+        {
+          "id": "xor-one-b",
+          "instruction": "Join its second input to switch B.",
+          "action": "set",
+          "target": "xor-one",
+          "check": {
+            "type": "equals",
+            "property": "in-2",
+            "value": 2
+          },
+          "feedback": "The second input must lead to switch B."
+        },
+        {
+          "id": "and-one-in",
+          "instruction": "Connect the first AND chip to the board. It becomes chip 2.",
+          "action": "connect",
+          "target": "and-one",
+          "to": "board",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It gives the carry of A and B.",
+          "feedback": "Chip 2 is an AND."
+        },
+        {
+          "id": "and-one-a",
+          "instruction": "Join the first input of chip 2 to switch A.",
+          "action": "set",
+          "target": "and-one",
+          "check": {
+            "type": "equals",
+            "property": "in-1",
+            "value": 1
+          },
+          "feedback": "The first input must lead to switch A."
+        },
+        {
+          "id": "and-one-b",
+          "instruction": "Join its second input to switch B.",
+          "action": "set",
+          "target": "and-one",
+          "check": {
+            "type": "equals",
+            "property": "in-2",
+            "value": 2
+          },
+          "feedback": "The second input must lead to switch B."
+        }
+      ]
+    },
+    {
+      "id": "add-three",
+      "title": "Add C",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "xor-two-in",
+          "instruction": "Connect the second XOR chip to the board. It becomes chip 3.",
+          "action": "connect",
+          "target": "xor-two",
+          "to": "board",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It adds C to the sum so far.",
+          "feedback": "Chip 3 is an XOR."
+        },
+        {
+          "id": "xor-two-a",
+          "instruction": "Join the first input of chip 3 to chip 1.",
+          "action": "set",
+          "target": "xor-two",
+          "check": {
+            "type": "equals",
+            "property": "in-1",
+            "value": 5
+          },
+          "feedback": "The first input must lead to chip 1."
+        },
+        {
+          "id": "xor-two-b",
+          "instruction": "Join its second input to switch C.",
+          "action": "set",
+          "target": "xor-two",
+          "check": {
+            "type": "equals",
+            "property": "in-2",
+            "value": 3
+          },
+          "feedback": "The second input must lead to switch C."
+        },
+        {
+          "id": "and-two-in",
+          "instruction": "Connect the second AND chip to the board. It becomes chip 4.",
+          "action": "connect",
+          "target": "and-two",
+          "to": "board",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It gives the second carry.",
+          "feedback": "Chip 4 is an AND."
+        },
+        {
+          "id": "and-two-a",
+          "instruction": "Join the first input of chip 4 to chip 1.",
+          "action": "set",
+          "target": "and-two",
+          "check": {
+            "type": "equals",
+            "property": "in-1",
+            "value": 5
+          },
+          "feedback": "The first input must lead to chip 1."
+        },
+        {
+          "id": "and-two-b",
+          "instruction": "Join its second input to switch C.",
+          "action": "set",
+          "target": "and-two",
+          "check": {
+            "type": "equals",
+            "property": "in-2",
+            "value": 3
+          },
+          "feedback": "The second input must lead to switch C."
+        },
+        {
+          "id": "or-one-in",
+          "instruction": "Connect the first OR chip to the board. It becomes chip 5.",
+          "action": "connect",
+          "target": "or-one",
+          "to": "board",
+          "check": {
+            "type": "done"
+          },
+          "hint": "One carry of the two is enough.",
+          "feedback": "Chip 5 is an OR."
+        },
+        {
+          "id": "or-one-a",
+          "instruction": "Join the first input of chip 5 to chip 2.",
+          "action": "set",
+          "target": "or-one",
+          "check": {
+            "type": "equals",
+            "property": "in-1",
+            "value": 6
+          },
+          "feedback": "The first input must lead to chip 2."
+        },
+        {
+          "id": "or-one-b",
+          "instruction": "Join its second input to chip 4.",
+          "action": "set",
+          "target": "or-one",
+          "check": {
+            "type": "equals",
+            "property": "in-2",
+            "value": 8
+          },
+          "feedback": "The second input must lead to chip 4."
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Check it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lamp-x",
+          "instruction": "Join lamp X of the board to chip 3.",
+          "action": "set",
+          "target": "board",
+          "check": {
+            "type": "equals",
+            "property": "x",
+            "value": 3
+          },
+          "hint": "Chip 3 gives the sum.",
+          "feedback": "Look at the settings of the board."
+        },
+        {
+          "id": "lamp-y",
+          "instruction": "Join lamp Y of the board to chip 5.",
+          "action": "set",
+          "target": "board",
+          "check": {
+            "type": "equals",
+            "property": "y",
+            "value": 5
+          },
+          "hint": "Chip 5 gives the carry.",
+          "feedback": "Look at the settings of the board."
+        },
+        {
+          "id": "read-sum",
+          "instruction": "Look closely at the board. The truth table of lamp X must be 01101001.",
+          "action": "inspect",
+          "target": "board",
+          "check": {
+            "type": "equals",
+            "property": "x-table",
+            "value": "01101001"
+          },
+          "hint": "X is lit when one or three switches are on.",
+          "feedback": "Go through the inputs of chips 1 and 3."
+        },
+        {
+          "id": "read-vote",
+          "instruction": "Look closely at the board again. The truth table of lamp Y must be 00010111. When is Y lit?",
+          "action": "inspect",
+          "target": "board",
+          "check": {
+            "type": "equals",
+            "property": "y-table",
+            "value": "00010111"
+          },
+          "hint": "Y is lit when two or three switches are on. That is the vote of your trip.",
+          "feedback": "Go through the inputs of chips 2, 4 and 5."
+        }
+      ]
+    },
+    {
+      "id": "remember",
+      "title": "Make it remember",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "or-two-in",
+          "instruction": "Connect the second OR chip to the board. It becomes chip 6.",
+          "action": "connect",
+          "target": "or-two",
+          "to": "board",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Its output leads back to its own input.",
+          "feedback": "Chip 6 is an OR."
+        },
+        {
+          "id": "or-two-a",
+          "instruction": "Join the first input of chip 6 to chip 5.",
+          "action": "set",
+          "target": "or-two",
+          "check": {
+            "type": "equals",
+            "property": "in-1",
+            "value": 9
+          },
+          "feedback": "The first input must lead to chip 5."
+        },
+        {
+          "id": "or-two-b",
+          "instruction": "Join its second input to chip 6.",
+          "action": "set",
+          "target": "or-two",
+          "check": {
+            "type": "equals",
+            "property": "in-2",
+            "value": 10
+          },
+          "feedback": "The second input must lead to chip 6."
+        },
+        {
+          "id": "lamp-trip",
+          "instruction": "Join lamp X to chip 6. It now shows the trip.",
+          "action": "set",
+          "target": "board",
+          "check": {
+            "type": "equals",
+            "property": "x",
+            "value": 6
+          },
+          "hint": "Chip 6 remembers.",
+          "feedback": "Look at the settings of the board."
+        },
+        {
+          "id": "a-on",
+          "instruction": "Turn switch A on. One sensor says “too fast”.",
+          "action": "set",
+          "target": "board",
+          "check": {
+            "type": "equals",
+            "property": "switch-a",
+            "value": 1
+          },
+          "hint": "Watch lamp X. One is not enough.",
+          "feedback": "Look at the settings of the board."
+        },
+        {
+          "id": "b-on",
+          "instruction": "Now turn switch B on, too.",
+          "action": "set",
+          "target": "board",
+          "check": {
+            "type": "equals",
+            "property": "switch-b",
+            "value": 1
+          },
+          "hint": "Two of three.",
+          "feedback": "Look at the settings of the board."
+        },
+        {
+          "id": "a-off",
+          "instruction": "The machine gets slower. Turn switch A off.",
+          "action": "set",
+          "target": "board",
+          "check": {
+            "type": "equals",
+            "property": "switch-a",
+            "value": 0
+          },
+          "hint": "Lamp Y goes dark now.",
+          "feedback": "Look at the settings of the board."
+        },
+        {
+          "id": "b-off",
+          "instruction": "Turn switch B off, too.",
+          "action": "set",
+          "target": "board",
+          "check": {
+            "type": "equals",
+            "property": "switch-b",
+            "value": 0
+          },
+          "hint": "No sensor says “too fast” any more.",
+          "feedback": "Look at the settings of the board."
+        },
+        {
+          "id": "still-lit",
+          "instruction": "All three switches are off. Look closely at the board: is the trip still there?",
+          "action": "inspect",
+          "target": "board",
+          "check": {
+            "type": "equals",
+            "property": "x-lit",
+            "value": true
+          },
+          "hint": "Lamp X must still be lit.",
+          "feedback": "Check chip 6: chip 5 at the first input, chip 6 at the second."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 40,
+    "passScore": 0.7
+  }
+}
