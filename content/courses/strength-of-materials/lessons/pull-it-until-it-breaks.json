@@ -52,7 +52,7 @@
       "target": "tensile-tester",
       "model": "tensile-tester",
       "view": "cutaway",
-      "body": "It pulls a sample until it breaks. Here you see a **tensile test machine**, cut open. A motor turns two long screws. The nuts on them lift the crosshead, and it pulls the sample. The load cell measures the force. A small gauge, the extensometer, measures how far two rings on the sample move apart.",
+      "body": "It pulls a sample until it breaks. Here you see a **tensile test machine**, cut open. A motor turns two long screws. The nuts on them lift the crosshead, and it pulls the sample. In each grip, two wedges press on the end of the sample. The harder the pull, the tighter they hold. The load cell measures the force. A small gauge, the extensometer, measures how far two rings on the sample move apart.",
       "sources": ["manual"]
     },
     {
@@ -64,7 +64,7 @@
         "alt": "Curve of a steel. Stress climbs steeply to 250 MPa at A, stays level, then rises to 400 MPa at B, at 20% strain. It falls to 320 MPa at C, at 28%, and ends."
       },
       "body": "The computer divides the force by the *first* cross section, and the stretch by the *first* length. So it draws a curve that belongs to the material, and not to the size of the sample.\n\n- Up to A, the steel springs back. The line is steep, because steel is stiff.\n- At A it **yields**. From now on, it stays longer. A is the **yield strength**.\n- B is the highest stress, the **tensile strength**.\n- At C it breaks.",
-      "sources": ["curve"]
+      "sources": ["curve", "props"]
     },
     {
       "id": "necking",
@@ -86,8 +86,8 @@
         "src": "media/elastic.svg",
         "alt": "Start of two curves. Steel P climbs straight to 250 MPa at 0.125%, then stays level. Iron Q bends over and ends at 214 MPa at 0.5%."
       },
-      "body": "Here are only the first 0.5% of strain. Steel P yields and gives you a warning: it bends and stretches a lot before it breaks. Such materials are **ductile**. Gray cast iron Q breaks almost without a warning, like chalk. Such materials are **brittle**.\n\nMany metals have no clear corner at A. Then engineers draw a line beside the straight part, 0.2% to the right. Where it meets the curve, they read the yield strength.",
-      "sources": ["uml"]
+      "body": "Here are only the first 0.5% of strain. Steel P yields and gives you a warning: it bends and stretches a lot before it breaks. Such materials are **ductile**. Gray cast iron Q breaks almost without a warning, like chalk. Such materials are **brittle**. (The numbers for Q are made up, but typical for cast iron.)\n\nMany metals have no clear corner at A. Then engineers draw a line beside the straight part, 0.2% to the right. Where it meets the curve, they read the yield strength.",
+      "sources": ["uml", "props"]
     },
     {
       "id": "worked",
@@ -183,7 +183,7 @@
           "unit": "%",
           "hints": [
             {
-              "text": "How much strain belongs to 250 MPa in the springy part?",
+              "text": "How much strain belongs to 250 MPa in the springy part? Give three decimals, or round to 1.88.",
               "cost": 0.25
             }
           ],
@@ -202,7 +202,8 @@
               "answer": 0,
               "feedback": "It has yielded, so it does not get back to its first length."
             }
-          ]
+          ],
+          "tolerance": 0.01
         }
       ]
     },

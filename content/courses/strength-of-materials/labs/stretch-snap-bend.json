@@ -12,7 +12,7 @@
   ],
   "difficulty": 2.9,
   "sources": ["curve", "mst"],
-  "goal": "Find out what steel can take. The model of a test machine is on its own stand. The real load frame and the beam rig are in the bay. Do parts 1 to 5 in order.\n\n1. *The machine.* Make the model transparent. Look closely at the part that measures the pull. Set the pull on the sample so that the stress is 160 MPa.\n2. *On paper.* The sample is a round steel bar, 10 mm thick, so its cross section is 78.5 mm². Steel has E = 200,000 MPa. Set on the lines the stress at a strain of 0.1%, in MPa, and the pull that this takes, in kN, to the nearest whole number.\n3. *Pull.* Put on the goggles, and place the steel sample in the load frame. Stretch it to 0.1%, and read the frame with the data logger. Go on to the strain with the highest stress, 20%, and read again. Then stretch it until it breaks.\n4. *Bend.* Put the beam on the beam rig. Set the span to 2 m and the load to 12 kN. Lay the beam flat, 50 mm high and 100 mm wide, and read. Then stand it up, 100 mm high and 50 mm wide, and read.\n5. *Keep a distance.* The beam still stands up, on a span of 2 m. Its steel yields at 250 MPa. Set the largest load that leaves a factor of safety of 2.5, and read once more.",
+  "goal": "Find out what steel can take. The model of a test machine is on its own stand. The real load frame and the beam rig are in the bay. Do parts 1 to 5 in order.\n\n1. *The machine.* Make the model transparent. Look closely at the closed can that all of the pull goes through, not at the post inside it. Set the pull on the sample so that the stress is 160 MPa.\n2. *On paper.* The sample is a round steel bar, 10 mm thick, so its cross section is 78.5 mm². Steel has E = 200,000 MPa. Set on the lines the stress at a strain of 0.1%, in MPa, and the pull that this takes, in kN, to the nearest whole number.\n3. *Pull.* Put on the goggles, and place the steel sample in the load frame. Stretch it to 0.1%, and read the frame with the data logger. Go on to the strain with the highest stress, 20%, and read again. Then stretch it until it breaks.\n4. *Bend.* Put the beam on the beam rig. Set the span to 2 m and the load to 12 kN. Lay the beam flat, 100 mm wide and 50 mm high, and read. Then stand it up, 100 mm high and 50 mm wide, and read.\n5. *Keep a distance.* The beam still stands up, on a span of 2 m. Its steel yields at 250 MPa. Set the largest whole load that leaves a factor of safety of at least 2.5, and read once more.",
   "materials": [
     {
       "id": "hall-tester",
@@ -102,13 +102,13 @@
         },
         {
           "id": "find-cell",
-          "instruction": "Look closely at the part that measures the pull.",
+          "instruction": "Look closely at the closed can that all of the pull goes through, not at the post inside it. It measures the pull.",
           "action": "inspect",
           "target": "hall-tester-load-cell",
           "check": {
             "type": "done"
           },
-          "hint": "All of the pull goes through it, between the beam that moves and the upper grip.",
+          "hint": "It hangs under the beam that moves.",
           "feedback": "Which part sits between the crosshead and the upper grip?",
           "find": true
         },
@@ -320,22 +320,8 @@
       "ordered": true,
       "steps": [
         {
-          "id": "flat-h",
-          "instruction": "Lay the beam flat: set its height to 50 mm.",
-          "action": "set",
-          "target": "beam",
-          "check": {
-            "type": "range",
-            "property": "depth",
-            "min": 50,
-            "max": 50,
-            "unit": "mm"
-          },
-          "feedback": "Flat, the beam is 50 mm high."
-        },
-        {
           "id": "flat-w",
-          "instruction": "Set its width to 100 mm.",
+          "instruction": "Lay the beam flat. First set its width to 100 mm.",
           "action": "set",
           "target": "beam",
           "check": {
@@ -346,6 +332,20 @@
             "unit": "mm"
           },
           "feedback": "Flat, the beam is 100 mm wide."
+        },
+        {
+          "id": "flat-h",
+          "instruction": "Now set its height to 50 mm.",
+          "action": "set",
+          "target": "beam",
+          "check": {
+            "type": "range",
+            "property": "depth",
+            "min": 50,
+            "max": 50,
+            "unit": "mm"
+          },
+          "feedback": "Flat, the beam is 50 mm high."
         },
         {
           "id": "read-flat",

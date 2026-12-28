@@ -117,7 +117,7 @@
     {
       "id": "wedges",
       "name": "Wedges",
-      "about": "Two in each grip. The harder the sample pulls, the farther they slide into the narrow end, and the tighter they hold.",
+      "about": "Two in each grip. The harder the sample pulls, the harder the narrow hollow presses them together, and the tighter they hold.",
       "layer": "inside",
       "group": "holding",
       "sources": ["wedge"],
@@ -154,7 +154,7 @@
       "id": "spring",
       "name": "Pull a little",
       "body": "The motor turns the screws, and the crosshead goes up. The sample stretches by about an eighth of a millimeter. You can’t see it, but the extensometer can. Let go now, and the sample springs back.",
-      "parts": ["screws", "crosshead", "extensometer", "sample"],
+      "parts": ["screws", "crosshead", "extensometer", "sample", "wedges"],
       "at": 0.255,
       "sources": ["manual", "washington"]
     },
@@ -162,25 +162,25 @@
       "id": "yield",
       "name": "It gives way",
       "body": "At 250 MPa the steel yields. It gets longer, although the pull does not grow. From now on, it stays longer when you let go.",
-      "parts": ["sample", "extensometer"],
+      "parts": ["sample", "extensometer", "wedges"],
       "at": 0.41,
       "closeUp": "sample",
-      "sources": ["washington"]
+      "sources": ["washington", "davis"]
     },
     {
       "id": "harden",
       "name": "It gets stronger",
       "body": "The steel hardens while it stretches. The whole thin part gets longer and thinner. At 400 MPa it reaches its highest stress.",
-      "parts": ["sample", "crosshead"],
+      "parts": ["sample", "crosshead", "wedges"],
       "at": 0.61,
       "closeUp": "sample",
-      "sources": ["washington"]
+      "sources": ["washington", "davis"]
     },
     {
       "id": "neck",
       "name": "A neck forms",
       "body": "Now one place gets thinner faster than the rest. This is the neck. The machine needs less and less force. The extensometer came off before, so that the break can’t hurt it.",
-      "parts": ["sample"],
+      "parts": ["sample", "wedges"],
       "at": 0.84,
       "closeUp": "sample",
       "sources": ["washington", "uml"]
@@ -188,8 +188,8 @@
     {
       "id": "break",
       "name": "It breaks",
-      "body": "The sample breaks in the neck. One end is like a cup, and the other fits into it. The two pieces are now longer together than the bar was.",
-      "parts": ["sample", "grips"],
+      "body": "The sample breaks in the neck. One end is like a small cup, and the other fits into it. Look at the lower piece from above to see it. The two pieces are now longer together than the bar was.",
+      "parts": ["sample", "wedges"],
       "at": 0.95,
       "closeUp": "sample",
       "sources": ["princeton"]
@@ -251,8 +251,8 @@
     "The slider shows only the first part of the test, in which the steel springs back. It does not move the picture.",
     "A real test like this takes minutes. Here it takes seconds.",
     "The stresses are typical for a common building steel. Each real steel has its own.",
-    "The upper wedges and grip stay in place in their block. In a real grip, the wedges slide a little.",
-    "The belt does not move in the picture, only its wheels do. Its teeth are not drawn.",
+    "In a real grip, the wedges or the block around them move a little. Here they stand still.",
+    "The belt does not move in the picture, only its wheels do. Its teeth are not drawn. Real machines can have several belts, and the motor can sit behind the base.",
     "Real machines have bearings at both ends of the screws, guides for the crosshead, cables, a control panel and a clear shield. They are left out.",
     "The foils are drawn larger than they are, and the wires on them are left out.",
     "The colors only tell the parts apart."
@@ -301,6 +301,15 @@
       "quotes": [
         "usually less than the maximum tensile strength because necking reduces the cross-sectional area"
       ]
+    },
+    {
+      "id": "davis",
+      "title": "Average mechanical properties of typical engineering materials",
+      "publisher": "University of California, Davis",
+      "url": "https://sokocalo.engr.ucdavis.edu/~jeremic/Classes/ENG104/MofM_material_properties.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Structural Steel A36"]
     },
     {
       "id": "princeton",

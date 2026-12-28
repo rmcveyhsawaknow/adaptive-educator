@@ -352,7 +352,7 @@ export function build(tier: Tier): StudySource {
 
   // --- Extensometer: two arms that hold on to the sample at the marks ---
   const arm = (add: ReturnType<typeof body>, y: number) => {
-    add(box(35, y - 3, y + 3, 0, 50, 8), 'machined', COLORS.steel)
+    add(box(42, y - 3, y + 3, 0, 64, 8), 'machined', COLORS.steel)
     add(ring(THIN + 0.3, THIN + 3.4, y - 3, y + 3), 'machined', COLORS.steel)
   }
   const fixedArm = body('extensometer', 'gauge-body', { unshaded: true })
@@ -360,7 +360,8 @@ export function build(tier: Tier): StudySource {
   fixedArm(box(70, 302, 372, 0, 20, 26), 'plastic', COLORS.gauge)
   const upperArm = body('extensometer', 'gauge-arm', { unshaded: true })
   arm(upperArm, Y.high[0])
-  upperArm(box(70, 374, 413, 0, 8, 10), 'machined', COLORS.steel)
+  // The rod slides out of the body, so it reaches down into it
+  upperArm(box(70, 335, 406.8, 0, 8, 10), 'machined', COLORS.steel)
 
   for (const { pieces } of bodies)
     for (const piece of pieces) {
