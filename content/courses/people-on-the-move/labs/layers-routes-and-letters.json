@@ -1,0 +1,481 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "layers-routes-and-letters",
+  "minutes": 22,
+  "title": "Layers, routes and letters",
+  "summary": "Read two layers at once, compare two ways for a ship, follow a family, and sort what changes.",
+  "sources": ["wef-suez", "archives-gm", "nasa-vegas"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "geography.maps.digital-maps",
+    "geography.regions.global-links",
+    "geography.movement.migration",
+    "geography.movement.urban-growth"
+  ],
+  "difficulty": 1.1,
+  "goal": "Do parts 1 to 4 in order. The globe stands away from the work table, so go back and forth. The number line goes from 0 to 20. Set each answer on it, press Check, and then go on.\n\n1. Four pins are on the way of the ships: Rotterdam, Suez Canal, Singapore and Cape Town. Set the globe to show climates, and look closely at each pin. Then set it to show large cities, and look at them again. Each card tells two things about one place. Put it on the chart of that place.\n2. A ship sails from Singapore to Rotterdam. Lay the red thread through the Suez Canal, and read how long it is. Write the number down. Then lay it past Cape Town instead. How many *thousand* kilometers longer is this way? Round to the nearest whole number. (The thread takes the shortest way, even over land, so real trips are longer.)\n3. Read this letter from 1941. The family is made up, but many families made this trip. “Dear Ruth, we left Jackson, Mississippi, by train. The new city is about 1,090 kilometers away in a straight line. James has work in a factory already. Come soon!” Where did they go? Lay the black thread, and measure.\n4. Many people move from a village to a city in another country. What happens in the place they leave, and what in the place they go to? Put each card on the chart where it belongs.",
+  "materials": [
+    {
+      "id": "globe",
+      "name": "Globe",
+      "equipment": "globe",
+      "values": {
+        "layers": 1
+      }
+    },
+    {
+      "id": "p-rotterdam",
+      "name": "Rotterdam",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 51.9,
+        "longitude": 4.5
+      }
+    },
+    {
+      "id": "p-suez",
+      "name": "Suez Canal",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 30,
+        "longitude": 32.5
+      }
+    },
+    {
+      "id": "p-singapore",
+      "name": "Singapore",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 1.3,
+        "longitude": 103.8
+      }
+    },
+    {
+      "id": "p-cape",
+      "name": "Cape Town",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": -33.9,
+        "longitude": 18.4
+      }
+    },
+    {
+      "id": "p-jackson",
+      "name": "Jackson, Mississippi",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 32.3,
+        "longitude": -90.2
+      }
+    },
+    {
+      "id": "p-chicago",
+      "name": "Chicago",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 41.9,
+        "longitude": -87.6
+      }
+    },
+    {
+      "id": "p-la",
+      "name": "Los Angeles",
+      "equipment": "map-pin",
+      "values": {
+        "latitude": 34.1,
+        "longitude": -118.2
+      }
+    },
+    {
+      "id": "ship",
+      "name": "Red thread",
+      "equipment": "route"
+    },
+    {
+      "id": "train",
+      "name": "Black thread",
+      "equipment": "route"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 20,
+        "step": 1,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "ch-rotterdam",
+      "name": "Chart “Rotterdam”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "ch-suez",
+      "name": "Chart “Suez Canal”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "ch-singapore",
+      "name": "Chart “Singapore”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "ch-cape",
+      "name": "Chart “Cape Town”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-many",
+      "name": "mild, more than 20 large cities",
+      "equipment": "card"
+    },
+    {
+      "id": "c-dry",
+      "name": "dry, more than 10 large cities",
+      "equipment": "card"
+    },
+    {
+      "id": "c-trop",
+      "name": "tropical, fewer than 10 large cities",
+      "equipment": "card"
+    },
+    {
+      "id": "c-few",
+      "name": "mild, fewer than 5 large cities",
+      "equipment": "card"
+    },
+    {
+      "id": "leave",
+      "name": "Chart “The place they leave”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "arrive",
+      "name": "Chart “The place they go to”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "f-bus",
+      "name": "The buses get too full",
+      "equipment": "card"
+    },
+    {
+      "id": "f-class",
+      "name": "A school has half as many children",
+      "equipment": "card"
+    },
+    {
+      "id": "f-money",
+      "name": "Families get money from far away",
+      "equipment": "card"
+    },
+    {
+      "id": "f-food",
+      "name": "A new shop sells food from another country",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "climate-stage",
+      "title": "Show the climates",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "climate-layer",
+          "instruction": "Set the globe to show climates. Then look closely at the pins Rotterdam, Suez Canal, Singapore and Cape Town.",
+          "action": "set",
+          "target": "globe",
+          "check": {
+            "type": "equals",
+            "property": "layer",
+            "value": "climate"
+          },
+          "hint": "The globe has a setting for what it shows.",
+          "feedback": "The globe should show climates."
+        }
+      ]
+    },
+    {
+      "id": "cities-stage",
+      "title": "Show the large cities",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "city-layer",
+          "instruction": "Write down the climate of each pin. Then set the globe to show large cities, and look closely at the pins again.",
+          "action": "set",
+          "target": "globe",
+          "check": {
+            "type": "equals",
+            "property": "layer",
+            "value": "population"
+          },
+          "hint": "The globe has a setting for what it shows.",
+          "feedback": "The globe should show large cities."
+        }
+      ]
+    },
+    {
+      "id": "cards-stage",
+      "title": "Two layers, one place",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-many",
+          "instruction": "Put the card “mild, more than 20 large cities” on the chart of its place.",
+          "action": "place",
+          "target": "c-many",
+          "to": "ch-rotterdam",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Two of the pins have a mild climate. Which one has many large cities around it?",
+          "feedback": "Check both things on the card. Only one of the four pins fits both.",
+          "find": true
+        },
+        {
+          "id": "put-dry",
+          "instruction": "Put the card “dry, more than 10 large cities” on the chart of its place.",
+          "action": "place",
+          "target": "c-dry",
+          "to": "ch-suez",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which of the four pins lies in a dry climate?",
+          "feedback": "Check both things on the card. Only one of the four pins fits both.",
+          "find": true
+        },
+        {
+          "id": "put-trop",
+          "instruction": "Put the card “tropical, fewer than 10 large cities” on the chart of its place.",
+          "action": "place",
+          "target": "c-trop",
+          "to": "ch-singapore",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which of the four pins is close to the equator?",
+          "feedback": "Check both things on the card. Only one of the four pins fits both.",
+          "find": true
+        },
+        {
+          "id": "put-few",
+          "instruction": "Put the card “mild, fewer than 5 large cities” on the chart of its place.",
+          "action": "place",
+          "target": "c-few",
+          "to": "ch-cape",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Two of the pins have a mild climate. Which one has few large cities around it?",
+          "feedback": "Check both things on the card. Only one of the four pins fits both.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "ship-stage",
+      "title": "Two ways for a ship",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "ship-from",
+          "instruction": "Start the red thread in Singapore.",
+          "action": "set",
+          "target": "ship",
+          "check": {
+            "type": "equals",
+            "property": "from",
+            "value": "p-singapore"
+          },
+          "hint": "Choose the red thread, and set its start.",
+          "feedback": "The ship starts in Singapore."
+        },
+        {
+          "id": "ship-to",
+          "instruction": "End it in Rotterdam.",
+          "action": "set",
+          "target": "ship",
+          "check": {
+            "type": "equals",
+            "property": "to",
+            "value": "p-rotterdam"
+          },
+          "hint": "Set the end of the red thread.",
+          "feedback": "The ship goes to Rotterdam."
+        },
+        {
+          "id": "ship-suez",
+          "instruction": "Now lead it through the Suez Canal. Read how long it is, and write the number down.",
+          "action": "set",
+          "target": "ship",
+          "check": {
+            "type": "equals",
+            "property": "via",
+            "value": "p-suez"
+          },
+          "hint": "Set the stop on the way.",
+          "feedback": "The stop on the way should be the Suez Canal."
+        },
+        {
+          "id": "ship-cape",
+          "instruction": "Lead it past Cape Town instead. Read how long it is now.",
+          "action": "set",
+          "target": "ship",
+          "check": {
+            "type": "equals",
+            "property": "via",
+            "value": "p-cape"
+          },
+          "hint": "Change the stop on the way.",
+          "feedback": "The stop on the way should be Cape Town."
+        },
+        {
+          "id": "longer",
+          "instruction": "How many thousand kilometers longer is the way past Cape Town? Round to the nearest whole number, and show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 8
+          },
+          "hint": "Subtract the shorter way from the longer way. Then round to thousands.",
+          "feedback": "Read both lengths again, and subtract. How many thousands is that, rounded?"
+        }
+      ]
+    },
+    {
+      "id": "letter-stage",
+      "title": "Where did they go?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "family-from",
+          "instruction": "Start the black thread where the family started.",
+          "action": "set",
+          "target": "train",
+          "check": {
+            "type": "equals",
+            "property": "from",
+            "value": "p-jackson"
+          },
+          "hint": "Read the first line of the letter.",
+          "feedback": "The letter names the town that they left."
+        },
+        {
+          "id": "family-to",
+          "instruction": "Try each city as the end of the thread. Stop at the one that fits the letter.",
+          "action": "set",
+          "target": "train",
+          "check": {
+            "type": "equals",
+            "property": "to",
+            "value": "p-chicago"
+          },
+          "hint": "The thread should be about 1,090 kilometers long.",
+          "feedback": "How long is the thread now? The letter says about 1,090 kilometers.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "change-stage",
+      "title": "Leave and arrive",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-bus",
+          "instruction": "Put the card “The buses get too full” on the chart where it belongs.",
+          "action": "place",
+          "target": "f-bus",
+          "to": "arrive",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does this place gain or lose people?",
+          "feedback": "Think of who goes, who stays, and where the card happens.",
+          "find": true
+        },
+        {
+          "id": "put-class",
+          "instruction": "Put the card “A school has half as many children” on the chart where it belongs.",
+          "action": "place",
+          "target": "f-class",
+          "to": "leave",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does this place gain or lose people?",
+          "feedback": "Think of who goes, who stays, and where the card happens.",
+          "find": true
+        },
+        {
+          "id": "put-money",
+          "instruction": "Put the card “Families get money from far away” on the chart where it belongs.",
+          "action": "place",
+          "target": "f-money",
+          "to": "leave",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who sends the money? Where is the family that gets it?",
+          "feedback": "Think of who goes, who stays, and where the card happens.",
+          "find": true
+        },
+        {
+          "id": "put-food",
+          "instruction": "Put the card “A new shop sells food from another country” on the chart where it belongs.",
+          "action": "place",
+          "target": "f-food",
+          "to": "arrive",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who opens such a shop, and where?",
+          "feedback": "Think of who goes, who stays, and where the card happens.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.7
+  }
+}

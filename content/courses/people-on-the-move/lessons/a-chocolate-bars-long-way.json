@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-chocolate-bars-long-way",
+  "title": "A chocolate bar’s long way",
+  "summary": "Find out why goods come from certain places, and who depends on whom.",
+  "skills": ["geography.regions.global-links"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-effects",
+        "type": "choice",
+        "skills": ["geography.movement.migration"],
+        "prompt": "Many nurses move from a poor country to a rich one. Which sentence tells about *both* places?",
+        "options": [
+          {
+            "id": "a",
+            "text": "One hospital gains nurses, and the other one lacks them."
+          },
+          {
+            "id": "b",
+            "text": "The nurses earn more money than they did before.",
+            "feedback": "That tells about the nurses. What about the places?"
+          },
+          {
+            "id": "c",
+            "text": "The rich country has more hospitals than before.",
+            "feedback": "That is one place only."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which sentence names a change in each place?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A move changes the place people leave and the place they go to.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Chocolate in the store",
+      "body": "Mia buys a chocolate bar in a small store in Canada. No cocoa farm is anywhere near. Yet the bar costs less than a movie ticket. How did it get there?"
+    },
+    {
+      "id": "belt",
+      "type": "image",
+      "title": "What the tree needs",
+      "image": {
+        "src": "media/cocoa.svg",
+        "alt": "A map of the world. A band goes around the equator from 20 degrees north to 20 degrees south. Dots mark West Africa, Ecuador and Indonesia."
+      },
+      "body": "Chocolate is made from the seeds of the cocoa tree. The tree needs warmth all year, a lot of rain and damp air. So it grows only within about 20 degrees of the equator. The dots mark three areas where a lot of cocoa is grown.",
+      "sources": ["noaa-cocoa", "unctad-cocoa"]
+    },
+    {
+      "id": "west-africa",
+      "type": "text",
+      "title": "Grown here, eaten there",
+      "body": "Four countries in West and Central Africa grow about two thirds of the world’s cocoa: Côte d’Ivoire, Ghana, Nigeria and Cameroon. Most chocolate is eaten far away, in richer countries where the tree can’t grow. So ships carry the beans across the ocean. When people buy and sell across borders, it is called **trade**.",
+      "sources": ["unctad-cocoa"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Why does Finland buy cocoa beans, and not grow them?",
+      "work": [
+        "Find Finland: it is at about 60° north, far outside the band.",
+        "Compare the climate: its winters are long and cold. The tree needs warmth all year.",
+        "So Finland must buy the beans from a place in the band."
+      ],
+      "answer": "Its climate does not fit the tree. It trades for the beans instead."
+    },
+    {
+      "id": "try-band",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "banana",
+        "type": "choice",
+        "skills": ["geography.regions.global-links"],
+        "prompt": "Bananas need warmth all year and a lot of water, much like cocoa. Which place can most likely sell a lot of bananas to others?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a dry plain at 50° north",
+            "feedback": "It is cold there in winter, and dry."
+          },
+          {
+            "id": "b",
+            "text": "a rainy coast at 5° north"
+          },
+          {
+            "id": "c",
+            "text": "a mountain top at 5° north, with snow",
+            "feedback": "It is near the equator. But is it warm up there?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Check two things: warmth and water.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is warm all year near the equator, and the coast gets a lot of rain.",
+        "difficulty": 0.9
+      },
+      "others": [
+        {
+          "id": "why-trade",
+          "type": "choice",
+          "skills": ["geography.regions.global-links"],
+          "prompt": "Why do countries trade?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Each one has things that others need."
+            },
+            {
+              "id": "b",
+              "text": "Every country has just the same goods.",
+              "feedback": "Then there would be no reason to trade."
+            },
+            {
+              "id": "c",
+              "text": "Ships must sail somewhere.",
+              "feedback": "They sail because people want the goods."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Could one country make everything it uses?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Climate, soil and skills differ from place to place.",
+          "difficulty": 0.4
+        },
+        {
+          "id": "not-only-climate",
+          "type": "choice",
+          "skills": ["geography.regions.global-links"],
+          "prompt": "A cold country grows no cocoa, but it sells its chocolate all over the world. What does this show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cocoa trees can grow in the snow, too.",
+              "feedback": "They need warmth all year."
+            },
+            {
+              "id": "b",
+              "text": "Chocolate has nothing to do with places.",
+              "feedback": "The beans still come from the band around the equator."
+            },
+            {
+              "id": "c",
+              "text": "Skills shape trade as well as climate."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the country add to the beans?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It buys the beans, makes something new from them, and sells that.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "depend",
+      "type": "text",
+      "title": "Who needs whom?",
+      "body": "When two places need each other, they are **interdependent**. The factory needs the beans. The farmer needs the money. If one side has a problem, the other side feels it. This can be good for both. But it can also be unfair: in Ghana and Côte d’Ivoire, about three of four cocoa farmers don’t earn enough for a decent life.",
+      "sources": ["wur-cocoa"]
+    },
+    {
+      "id": "risk",
+      "type": "text",
+      "title": "All beans in one basket",
+      "body": "When many families in one place live from one crop, a bad year hits them all. In Côte d’Ivoire and Ghana, many farmers grow cocoa. It is getting warmer there. Scientists expect that by 2050, much of today’s cocoa land will fit the tree less well.",
+      "sources": ["noaa-cocoa"]
+    },
+    {
+      "id": "try-shock",
+      "type": "check",
+      "title": "Far away and close by",
+      "item": {
+        "id": "drought-shock",
+        "type": "choice",
+        "skills": ["geography.regions.global-links"],
+        "prompt": "A drought ruins half of the cocoa harvest in West Africa. What will most likely happen in shops far away?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing changes, since the drought is far away.",
+            "feedback": "Where do the beans for the bars come from?"
+          },
+          {
+            "id": "b",
+            "text": "Chocolate gets more expensive."
+          },
+          {
+            "id": "c",
+            "text": "Chocolate gets cheaper, since fewer people pick beans.",
+            "feedback": "There are fewer beans for just as many buyers."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "There are fewer beans, and just as many people who want chocolate.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Fewer beans for the same number of buyers push the price up.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "bean-path",
+          "type": "order",
+          "skills": ["geography.regions.global-links"],
+          "prompt": "Put the trip of the beans in order.",
+          "entries": [
+            {
+              "id": "a",
+              "text": "A farmer in Ghana picks the fruit."
+            },
+            {
+              "id": "b",
+              "text": "The beans are dried in the sun."
+            },
+            {
+              "id": "c",
+              "text": "A ship carries the beans to the Netherlands."
+            },
+            {
+              "id": "d",
+              "text": "A factory makes chocolate."
+            },
+            {
+              "id": "e",
+              "text": "A shop sells the bar."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What must happen before a ship can carry the beans?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Many people in several countries work on one bar.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "one-product",
+          "type": "choice",
+          "skills": ["geography.regions.global-links"],
+          "prompt": "Island A sells only sugar. Island B sells sugar, fish and shoes. The price of sugar falls by half. Which island has the bigger problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Island A, since all its income falls."
+            },
+            {
+              "id": "b",
+              "text": "Island B, since it has more things to sell.",
+              "feedback": "Only one of its three goods is hit."
+            },
+            {
+              "id": "c",
+              "text": "Both have the same problem, since both sell sugar.",
+              "feedback": "What else does each one sell?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What else can each island sell?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Selling many kinds of goods lowers the risk.",
+          "difficulty": 1.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look at three labels at home. Where was each thing made or grown? Why there?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “One canal, many countries”, you follow the ships."
+    }
+  ]
+}
