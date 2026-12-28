@@ -1,0 +1,343 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "read-speed-from-a-curve",
+  "minutes": 22,
+  "title": "Read speed from a curve",
+  "summary": "Let a line touch a curve, and read speed, turning points and limits.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.functions.derivatives", "math.functions.limits"],
+  "difficulty": 2.6,
+  "goal": "You test a model rocket and look at the water in a harbor. Do parts 1 to 4 in order. The curves on the graphs are finished: only move the line that touches them.\n\n1. The graph “Rocket” shows its height in meters over 6 seconds. From 1 second on, the average speeds are: 3 meters per second up to second 2, 3.5 up to 1.5, 3.9 up to 1.1, and 3.99 up to 1.01. Show the speed at exactly 1 second on the number line.\n2. Move the touching line on “Rocket” to the moment when the velocity is 0. Then move it to the moment when the velocity is −4.\n3. The graph “Harbor” shows the depth in feet over 12 hours. Move the touching line to the time when the water falls fastest. Then move it to low tide, when the slope is 0.\n4. Four cards say what a function does near x = 2. Put each one on “There is a limit” or “There is no limit”. Three more cards show a story. Put each one on “f′ is positive”, “f′ is 0” or “f′ is negative”.",
+  "materials": [
+    {
+      "id": "rocket",
+      "name": "Rocket",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 6,
+        "y-from": 0,
+        "y-to": 10,
+        "curve": 1,
+        "tangent": 1,
+        "start-vertex-x": 3,
+        "start-vertex-y": 9,
+        "start-stretch": -1
+      }
+    },
+    {
+      "id": "harbor",
+      "name": "Harbor",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 12,
+        "y-from": 0,
+        "y-to": 10,
+        "curve": 3,
+        "tangent": 1,
+        "start-middle": 5,
+        "start-height": 3,
+        "start-period": 12
+      }
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 0.5,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "has",
+      "name": "Chart “There is a limit”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "none",
+      "name": "Chart “There is no limit”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "up",
+      "name": "Chart “f′ is positive”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "level",
+      "name": "Chart “f′ is 0”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "down",
+      "name": "Chart “f′ is negative”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "gap-value",
+      "name": "Card “Both sides come close to 5, but f(2) = 1”",
+      "equipment": "card"
+    },
+    {
+      "id": "open-circle",
+      "name": "Card “There is an open circle at (2, 3), and no jump”",
+      "equipment": "card"
+    },
+    {
+      "id": "two-sides",
+      "name": "Card “From the left 4, from the right 6”",
+      "equipment": "card"
+    },
+    {
+      "id": "without-end",
+      "name": "Card “Near 2, the values grow without end”",
+      "equipment": "card"
+    },
+    {
+      "id": "tank",
+      "name": "Card “A tank fills up”",
+      "equipment": "card"
+    },
+    {
+      "id": "soup",
+      "name": "Card “A bowl of soup cools down”",
+      "equipment": "card"
+    },
+    {
+      "id": "swing-top",
+      "name": "Card “A swing is at its highest point”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "limit-stage",
+      "title": "The speed at one moment",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "speed-at-one",
+          "instruction": "From 1 second on, the average speeds are 3, 3.5, 3.9 and 3.99 meters per second. The time gets shorter each time. Show the speed at exactly 1 second on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 4
+          },
+          "hint": "Which number do the averages come close to?",
+          "feedback": "The averages still grow a little each time. Where do they go?"
+        }
+      ]
+    },
+    {
+      "id": "rocket-stage",
+      "title": "The rocket",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "rocket-top",
+          "instruction": "On the graph “Rocket”, set how far across the touching line is, so that the velocity is 0.",
+          "action": "set",
+          "target": "rocket",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 3
+          },
+          "hint": "What does a line with the slope 0 look like?",
+          "feedback": "The touching line must be level. Where does the rocket stop for a moment?"
+        },
+        {
+          "id": "rocket-down",
+          "instruction": "Now set how far across it is, so that the velocity is −4.",
+          "action": "set",
+          "target": "rocket",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 5
+          },
+          "hint": "Does the rocket go up or down? At 1 second, the velocity is 4.",
+          "feedback": "The line must fall by 4 for each second. The curve is symmetric."
+        }
+      ]
+    },
+    {
+      "id": "harbor-stage",
+      "title": "The harbor",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "harbor-fall",
+          "instruction": "On the graph “Harbor”, set how far across the touching line is, so that the water falls fastest.",
+          "action": "set",
+          "target": "harbor",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 6
+          },
+          "hint": "Where does the curve go down most steeply?",
+          "feedback": "Move the line along the falling part. Where is it steepest?"
+        },
+        {
+          "id": "harbor-low",
+          "instruction": "Now set how far across it is at low tide, when the slope is 0.",
+          "action": "set",
+          "target": "harbor",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 9
+          },
+          "hint": "There are two level places. Which one is low?",
+          "feedback": "The line is level at the top and at the bottom. Take the bottom."
+        }
+      ]
+    },
+    {
+      "id": "card-stage",
+      "title": "A limit or not",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-gap-value",
+          "instruction": "Near x = 2: put the card “Both sides come close to 5, but f(2) = 1” on “There is a limit” or “There is no limit”.",
+          "action": "place",
+          "target": "gap-value",
+          "to": "has",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do both sides come close to the same number?",
+          "feedback": "Look only at what happens near 2, from the left and from the right.",
+          "find": true
+        },
+        {
+          "id": "put-open-circle",
+          "instruction": "Near x = 2: put the card “There is an open circle at (2, 3), and no jump” on “There is a limit” or “There is no limit”.",
+          "action": "place",
+          "target": "open-circle",
+          "to": "has",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do both sides come close to the same number?",
+          "feedback": "Look only at what happens near 2, from the left and from the right.",
+          "find": true
+        },
+        {
+          "id": "put-two-sides",
+          "instruction": "Near x = 2: put the card “From the left 4, from the right 6” on “There is a limit” or “There is no limit”.",
+          "action": "place",
+          "target": "two-sides",
+          "to": "none",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do both sides come close to the same number?",
+          "feedback": "Look only at what happens near 2, from the left and from the right.",
+          "find": true
+        },
+        {
+          "id": "put-without-end",
+          "instruction": "Near x = 2: put the card “Near 2, the values grow without end” on “There is a limit” or “There is no limit”.",
+          "action": "place",
+          "target": "without-end",
+          "to": "none",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do both sides come close to the same number?",
+          "feedback": "Look only at what happens near 2, from the left and from the right.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "story-stage",
+      "title": "The sign of f′",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-tank",
+          "instruction": "f is the level, the temperature or the height. Put the card “A tank fills up” on the chart that fits.",
+          "action": "place",
+          "target": "tank",
+          "to": "up",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do the values rise, fall, or stand still for a moment?",
+          "feedback": "Think of the slope of the graph at this moment.",
+          "find": true
+        },
+        {
+          "id": "put-soup",
+          "instruction": "f is the level, the temperature or the height. Put the card “A bowl of soup cools down” on the chart that fits.",
+          "action": "place",
+          "target": "soup",
+          "to": "down",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do the values rise, fall, or stand still for a moment?",
+          "feedback": "Think of the slope of the graph at this moment.",
+          "find": true
+        },
+        {
+          "id": "put-swing-top",
+          "instruction": "f is the level, the temperature or the height. Put the card “A swing is at its highest point” on the chart that fits.",
+          "action": "place",
+          "target": "swing-top",
+          "to": "level",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do the values rise, fall, or stand still for a moment?",
+          "feedback": "Think of the slope of the graph at this moment.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.7
+  }
+}

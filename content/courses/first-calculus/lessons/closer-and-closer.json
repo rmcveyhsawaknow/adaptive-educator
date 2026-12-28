@@ -1,0 +1,248 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "closer-and-closer",
+  "title": "Closer and closer",
+  "summary": "Meet the idea of a limit, with sums and tables.",
+  "skills": ["math.functions.limits"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Can you leave the room?",
+      "body": "You want to leave the room. First you walk half of the way to the door. Then half of what is left. Then half again. Do you ever get there? Around 450 BC, Zeno of Elea used endless halves like these. He argued that nothing can move at all. But you *do* leave rooms.",
+      "sources": ["mt-calculus"]
+    },
+    {
+      "id": "halves",
+      "type": "image",
+      "title": "The bar that fills up",
+      "image": {
+        "src": "media/halves.svg",
+        "alt": "A bar that is filled from the left: one half, a quarter, an eighth, and smaller and smaller parts. A small piece on the right is still white."
+      },
+      "body": "Add the parts: $\\frac{1}{2} + \\frac{1}{4} = \\frac{3}{4}$. Then $\\frac{7}{8}$, then $\\frac{15}{16}$. The sum never goes past 1. And it comes as close to 1 as you like: name any tiny gap, and after enough steps you are closer than that. We say that the **limit** is 1."
+    },
+    {
+      "id": "function",
+      "type": "text",
+      "title": "Near 3, but not at 3",
+      "body": "For functions, it is the same idea. Take $f(x) = \\frac{x^2 - 9}{x - 3}$. At x = 3, you get $\\frac{0}{0}$. This is not a number! But what happens *near* 3?\n\n- f(2.9) = 5.9 and f(2.99) = 5.99.\n- f(3.1) = 6.1 and f(3.01) = 6.01.\n\nFrom both sides, the values come closer and closer to 6. We write $\\lim_{x \\to 3} f(x) = 6$. Say: “the limit of f(x), as x goes to 3, is 6.”",
+      "sources": ["os-limits"]
+    },
+    {
+      "id": "meaning",
+      "type": "text",
+      "title": "What a limit asks",
+      "body": "A limit does not ask what happens *at* the point. It asks what the values come close to when x comes close to the point. A table is a good way to find it. Take numbers from both sides, and get closer each time. It is a very good guess, and not a proof.",
+      "sources": ["os-limits"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Estimate the limit of $g(x) = \\frac{\\sqrt{x} - 2}{x - 4}$, as x goes to 4.",
+      "work": [
+        "At x = 4, it is $\\frac{0}{0}$. So use a table.",
+        "From below: g(3.9) ≈ 0.2516 and g(3.99) ≈ 0.2502.",
+        "From above: g(4.1) ≈ 0.2485 and g(4.01) ≈ 0.2498.",
+        "Both sides come close to the same number."
+      ],
+      "answer": "The limit seems to be 0.25."
+    },
+    {
+      "id": "try-table",
+      "type": "check",
+      "title": "Read a table",
+      "item": {
+        "id": "table-limit",
+        "type": "numeric",
+        "skills": ["math.functions.limits"],
+        "prompt": "x comes close to 5. The values are h(4.9) = 7.8, h(4.99) = 7.98, h(5.01) = 8.02 and h(5.1) = 8.2. What limit do they suggest?",
+        "answer": 8,
+        "hints": [
+          {
+            "text": "Which number lies between 7.98 and 8.02, and fits the pattern?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From below 7.8, 7.98, and from above 8.2, 8.02. Both come close to 8.",
+        "difficulty": 2.6,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "This is what x comes close to."
+          },
+          {
+            "answer": 7.98,
+            "feedback": "Go on: what would h(4.999) be?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "sum-limit",
+          "type": "numeric",
+          "skills": ["math.functions.limits"],
+          "prompt": "You add 9 tenths, then 9 hundredths, then 9 thousandths, and so on: 0.9, 0.99, 0.999 … What is the limit?",
+          "answer": 1,
+          "hints": [
+            {
+              "text": "How large is the gap to the next whole number?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The gap to 1 is 0.1, then 0.01, then 0.001. It gets as small as you like.",
+          "difficulty": 2.15,
+          "mistakes": [
+            {
+              "answer": 0.999,
+              "feedback": "The next sum is already larger."
+            },
+            {
+              "answer": 0.9,
+              "feedback": "This is only the first sum."
+            }
+          ]
+        },
+        {
+          "id": "own-table",
+          "type": "numeric",
+          "skills": ["math.functions.limits"],
+          "prompt": "Make your own table for $\\frac{x^2 + x - 6}{x - 2}$ near x = 2. What is the limit?",
+          "answer": 5,
+          "hints": [
+            {
+              "text": "Put in 2.01 and 1.99.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For x = 2.01, it is 5.01, and for x = 1.99, it is 4.99.",
+          "difficulty": 3.1,
+          "mistakes": [
+            {
+              "answer": 0,
+              "feedback": "At 2, it is 0 over 0. This is not 0."
+            },
+            {
+              "answer": 2,
+              "feedback": "This is what x comes close to."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-meaning",
+      "type": "check",
+      "title": "What does it mean?",
+      "item": {
+        "id": "what-limit-says",
+        "type": "choice",
+        "skills": ["math.functions.limits"],
+        "prompt": "The limit of f(x), as x goes to 1, is 4. What do you know?",
+        "options": [
+          {
+            "id": "a",
+            "text": "At the point 1 itself, f(1) is 4.",
+            "feedback": "f(1) can be another number, or there may be none."
+          },
+          {
+            "id": "b",
+            "text": "Close to 1, f(x) is close to 4."
+          },
+          {
+            "id": "c",
+            "text": "f(4) = 1",
+            "feedback": "You mixed up x and the value."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Does a limit ask what happens at the point?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A limit speaks about the values *near* the point.",
+        "difficulty": 2.6
+      },
+      "others": [
+        {
+          "id": "read-notation",
+          "type": "choice",
+          "skills": ["math.functions.limits"],
+          "prompt": "What does $\\lim_{x \\to 7} f(x) = 2$ say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "f(x) comes close to 7 when x comes close to 2.",
+              "feedback": "You mixed up the two numbers."
+            },
+            {
+              "id": "b",
+              "text": "f(x) is 2 for each x.",
+              "feedback": "It speaks only about x near 7."
+            },
+            {
+              "id": "c",
+              "text": "f(x) comes close to 2 when x comes close to 7."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is written under “lim”?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Under “lim”, you see where x goes. After the equal sign, you see where the values go.",
+          "difficulty": 2.15
+        },
+        {
+          "id": "one-side-only",
+          "type": "choice",
+          "skills": ["math.functions.limits"],
+          "prompt": "A table gives f(0.9) = 2.7, f(0.99) = 2.97 and f(0.999) = 2.997. Can you be sure that the limit at 1 is 3?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No, one side is missing."
+            },
+            {
+              "id": "b",
+              "text": "Yes, the pattern is clear.",
+              "feedback": "You only see x below 1."
+            },
+            {
+              "id": "c",
+              "text": "No, a limit is never 3.",
+              "feedback": "It can be any number."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "From which side does x come here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For x above 1, the values could come close to another number.",
+          "difficulty": 3.1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "A ball that never stops?",
+      "body": "A bouncing ball always comes back to half of its last height. Does it bounce forever? And does it take forever? What do you think?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Holes and jumps”. When is there no limit at all?"
+    }
+  ]
+}

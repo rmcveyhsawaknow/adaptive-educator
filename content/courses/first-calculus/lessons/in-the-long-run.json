@@ -1,0 +1,281 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "in-the-long-run",
+  "title": "In the long run",
+  "summary": "Find out where a function goes far away, and where it grows without end.",
+  "skills": ["math.functions.limits"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sides",
+        "type": "choice",
+        "skills": ["math.functions.limits"],
+        "prompt": "When does a limit at a point exist?",
+        "options": [
+          {
+            "id": "a",
+            "text": "when there is a value at the point",
+            "feedback": "A hole can have a limit, too."
+          },
+          {
+            "id": "b",
+            "text": "when both sides come close to one number"
+          },
+          {
+            "id": "c",
+            "text": "when the graph has a jump there",
+            "feedback": "Then the two sides are different."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the parking lot, and of the hole in the line.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The left and the right limit must exist and be equal.",
+        "difficulty": 2.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "A cup of cocoa",
+      "image": {
+        "src": "media/long-run.svg",
+        "alt": "A falling curve that starts at 90 °C and gets flatter. It comes closer and closer to a dashed line at 20 °C."
+      },
+      "body": "A cup of cocoa cools down from 90 °C (194 °F). How warm is it after 10 minutes, after an hour, after a day? It does not go to 0. It goes to the temperature of the room, 20 °C (68 °F). This is a limit, too: $\\lim_{t \\to \\infty} T(t) = 20$. The sign ∞ stands for “without end”. It is not a number."
+    },
+    {
+      "id": "fractions",
+      "type": "text",
+      "title": "What grows fastest?",
+      "body": "For a rational expression, look at the terms that grow fastest. Take $\\frac{6x + 5}{2x + 1}$. For x = 1,000, it is $\\frac{6005}{2001}$, or about 3.001. The 5 and the 1 hardly matter any more. What counts is $\\frac{6x}{2x} = 3$. The limit is 3.\n\nTo be exact, divide everything by x: $\\frac{6 + \\frac{5}{x}}{2 + \\frac{1}{x}}$. Both small fractions go to 0."
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Who wins the race?",
+      "body": "Three things can happen.\n\n- The bottom grows faster, as in $\\frac{x}{x^2 + 1}$. The limit is 0.\n- Both grow equally fast. The limit is the ratio of the numbers in front.\n- The top grows faster, as in $\\frac{x^2}{x + 1}$. The values go up or down without end. There is no limit.\n\nOther functions can do something else: a wave goes up and down forever. It has no limit either."
+    },
+    {
+      "id": "no-end",
+      "type": "image",
+      "title": "Up and up",
+      "image": {
+        "src": "media/no-end.svg",
+        "alt": "A curve with two parts, left and right of 0. Close to 0, both parts shoot up beyond the top of the graph. Far away, both come close to 0."
+      },
+      "body": "Growing without end can also happen near a *point*. This is $\\frac{1}{x^2}$. For x = 0.1, it is 100. For x = 0.01, it is 10,000. There is no number that the values come close to. So there is no limit at 0. People write $\\lim_{x \\to 0} \\frac{1}{x^2} = \\infty$ to say *why* there is none.",
+      "sources": ["os-limits"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The numbers are made up. A tank holds 10 liters of pure water. Salt water flows in, 2 liters each minute, with 30 grams of salt per liter. After t minutes, there are $\\frac{60t}{2t + 10}$ grams of salt in each liter. Where does it go in the long run?",
+      "work": [
+        "After 5 minutes, it is 300 ÷ 20 = 15.",
+        "After 995 minutes, it is 59,700 ÷ 2,000 = 29.85.",
+        "The terms that grow fastest are 60t and 2t. 60 ÷ 2 = 30."
+      ],
+      "answer": "The limit is 30 grams per liter. In the long run, the tank is almost like the water that flows in."
+    },
+    {
+      "id": "try-far",
+      "type": "check",
+      "title": "Far away",
+      "item": {
+        "id": "ratio-limit",
+        "type": "numeric",
+        "skills": ["math.functions.limits"],
+        "prompt": "What is the limit of $\\frac{8x - 3}{4x + 7}$, as x grows without end?",
+        "answer": 2,
+        "hints": [
+          {
+            "text": "Which terms count when x is a million?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The fastest terms are 8x and 4x. 8 ÷ 4 = 2.",
+        "difficulty": 2.6,
+        "mistakes": [
+          {
+            "answer": -0.43,
+            "feedback": "You used −3 and 7. They hardly matter for large x."
+          },
+          {
+            "answer": 0,
+            "feedback": "The top grows as fast as the bottom."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "bottom-wins",
+          "type": "numeric",
+          "skills": ["math.functions.limits"],
+          "prompt": "What is the limit of $\\frac{50}{x}$, as x grows without end?",
+          "answer": 0,
+          "hints": [
+            {
+              "text": "Try x = 1,000 and x = 1,000,000.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "50 shared by more and more is less and less.",
+          "difficulty": 2.15,
+          "mistakes": [
+            {
+              "answer": 50,
+              "feedback": "The 50 is shared by x."
+            }
+          ]
+        },
+        {
+          "id": "decay-limit",
+          "type": "numeric",
+          "skills": ["math.functions.limits"],
+          "prompt": "A model for a fish population is $P(t) = \\frac{600t + 90}{0.5t + 3}$. Which number does it come close to in the long run?",
+          "answer": 1200,
+          "hints": [
+            {
+              "text": "Which terms grow fastest?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "600 ÷ 0.5 = 1,200.",
+          "difficulty": 3.1,
+          "mistakes": [
+            {
+              "answer": 30,
+              "feedback": "This is the value at t = 0: 90 ÷ 3."
+            },
+            {
+              "answer": 300,
+              "feedback": "Divide 600 by 0.5. Do not multiply."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "What happens?",
+      "item": {
+        "id": "kinds-of-limit",
+        "type": "match",
+        "skills": ["math.functions.limits"],
+        "prompt": "x grows without end. Match each expression with what happens.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "$\\frac{3}{x + 1}$",
+            "right": "It goes to 0."
+          },
+          {
+            "id": "p2",
+            "left": "$\\frac{3x}{x + 1}$",
+            "right": "It goes to 3."
+          },
+          {
+            "id": "p3",
+            "left": "$\\frac{3x^2}{x + 1}$",
+            "right": "It grows without end."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one grows faster: the top or the bottom?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Compare the highest powers at the top and at the bottom.",
+        "difficulty": 2.65
+      },
+      "others": [
+        {
+          "id": "near-point",
+          "type": "choice",
+          "skills": ["math.functions.limits"],
+          "prompt": "What happens to $\\frac{1}{(x - 5)^2}$ when x comes close to 5?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It grows without end."
+            },
+            {
+              "id": "b",
+              "text": "It gets close to 0.",
+              "feedback": "The bottom goes to 0, and not the whole fraction."
+            },
+            {
+              "id": "c",
+              "text": "It goes to 5.",
+              "feedback": "Try x = 5.1."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Try x = 5.1 and x = 5.01.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For x = 5.1, it is 100. For x = 5.01, it is 10,000.",
+          "difficulty": 2.15
+        },
+        {
+          "id": "sine-limit",
+          "type": "choice",
+          "skills": ["math.functions.limits"],
+          "prompt": "The graph of sin(x°) is a wave between −1 and 1. What is its limit, as x grows without end?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0, the middle",
+              "feedback": "It keeps going up and down. It does not stay near 0."
+            },
+            {
+              "id": "b",
+              "text": "1, the top",
+              "feedback": "It keeps coming down again."
+            },
+            {
+              "id": "c",
+              "text": "There is none."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Does the wave ever settle down?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It goes up and down forever and does not settle.",
+          "difficulty": 3.1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "The last record",
+      "body": "A world record in running gets better and better. Can it go on without end? Which limit would you guess for the 100 meters, and how could you argue for it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “How fast right now?” A speedometer needs a limit."
+    }
+  ]
+}
