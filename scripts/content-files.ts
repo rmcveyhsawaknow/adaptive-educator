@@ -134,6 +134,7 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
         ...(interests && { interests }),
         minutes,
         activities,
+        ...(course.people && { people: course.people }),
         ...(examples.size > 0 && {
           examples: [...examples.values()].map(({ id, title, industry }) => ({ id, title, industry })),
         }),

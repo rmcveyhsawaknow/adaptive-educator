@@ -1,37 +1,11 @@
 import type { Page } from '@playwright/test'
 import { validateContent } from '../src/schema/validate'
 import { EXAMPLE, serveExample } from './fixtures/example'
+import { addVoice, said } from './fixtures/voice'
 import { DEV_URL, expect, test } from './helpers'
 
 const COURSE = `${DEV_URL}/#course=sample-fractions`
 const ADDRESS = `${COURSE}&example=${EXAMPLE.id}`
-
-/** A device with one voice of its own. */
-const addVoice = (page: Page) =>
-  page.addInitScript(() => {
-    const said: string[] = []
-    Object.assign(window, { said })
-    Object.defineProperty(window, 'speechSynthesis', {
-      value: {
-        getVoices: () => [{ name: 'Device', localService: true, lang: 'en-US', default: true }],
-        cancel() {},
-        speak(words: { text: string; onstart(): void }) {
-          said.push(words.text)
-          words.onstart()
-        },
-        addEventListener() {},
-      },
-    })
-    Object.assign(window, {
-      SpeechSynthesisUtterance: class {
-        text: string
-        constructor(text: string) {
-          this.text = text
-        }
-      },
-    })
-  })
-const said = (page: Page) => page.evaluate(() => (window as unknown as { said: string[] }).said)
 
 /** Makes a learner, because without one nothing is recorded. */
 async function createLearner(page: Page) {

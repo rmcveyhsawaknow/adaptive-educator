@@ -1,0 +1,467 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "qubit-check",
+  "minutes": 26,
+  "title": "Show what you can do",
+  "summary": "Twelve questions about qubits, the sphere and real hardware, and one task at the qubit sphere.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-result",
+      "type": "choice",
+      "skills": ["science.quantum.qubit-states"],
+      "prompt": "A gate leans the arrow of a qubit a little closer to 1. Then you measure. What has changed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The display can now show a value between 0 and 1.",
+          "feedback": "The display never shows such a value."
+        },
+        {
+          "id": "b",
+          "text": "The display shows 1 for certain.",
+          "feedback": "Only an arrow at the bottom does that."
+        },
+        {
+          "id": "c",
+          "text": "The display shows 1 with a greater chance."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the lean of the arrow decide?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The lean sets the chances. The result is still 0 or 1.",
+      "difficulty": 2.4,
+      "sources": ["nist-qc", "student"]
+    },
+    {
+      "id": "check-again",
+      "type": "choice",
+      "skills": ["science.quantum.qubit-states"],
+      "prompt": "You measure a qubit in some unknown state and get 0. Then a gate leans its arrow by 90 degrees, and you measure once more. What do you get?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0 or 1, both with the same chance"
+        },
+        {
+          "id": "b",
+          "text": "0, because it gave 0 before",
+          "feedback": "The gate has turned the arrow since then."
+        },
+        {
+          "id": "c",
+          "text": "that depends on the unknown state from the start",
+          "feedback": "The first measurement wiped out that state."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where is the arrow after the first result? Where does the gate take it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "After the first result, the arrow is at the top. The gate takes it to the equator, whatever was there before.",
+      "difficulty": 2.9,
+      "sources": ["qubit-page", "student"]
+    },
+    {
+      "id": "check-bit",
+      "type": "choice",
+      "skills": ["science.quantum.qubit-states"],
+      "prompt": "Which sentence is true for a qubit, but **not** for a bit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It can be turned from 0 to 1.",
+          "feedback": "This is true for both."
+        },
+        {
+          "id": "b",
+          "text": "Reading it can change its state."
+        },
+        {
+          "id": "c",
+          "text": "It can be set to 0 before the start.",
+          "feedback": "This is true for both."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to the mix?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can read a bit as often as you like. A qubit in a mix is changed by the first measurement.",
+      "difficulty": 2.9,
+      "sources": ["qubit-page"]
+    },
+    {
+      "id": "check-claim",
+      "type": "choice",
+      "skills": ["science.quantum.qubit-states"],
+      "prompt": "Box P gives out qubits that are already 0 or already 1, half of each. Box Q gives out qubits in an even mix with phase 0. How can you find out which box you have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Measure many qubits, and count how often 1 comes up.",
+          "feedback": "Both boxes give about half."
+        },
+        {
+          "id": "b",
+          "text": "You can’t, because both boxes are the same.",
+          "feedback": "They are not the same. A gate brings out the difference."
+        },
+        {
+          "id": "c",
+          "text": "First use the gate that turns the even mix to 0. Then measure."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What could make the difference show up in the lean?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "After the gate, box Q gives 0 every time. The qubits of box P go to the equator, so they still give 0 and 1.",
+      "difficulty": 3.4,
+      "sources": ["info"]
+    },
+    {
+      "id": "check-lean",
+      "type": "numeric",
+      "skills": ["science.quantum.state-sphere"],
+      "prompt": "An arrow points straight up. You measure 50 qubits that were prepared like this. How many give 1?",
+      "answer": 0,
+      "unit": "qubits",
+      "hints": [
+        {
+          "text": "What is at the top of the ball?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The top is the state 0, so none of them gives 1.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 25,
+          "feedback": "This would be the equator."
+        },
+        {
+          "answer": 50,
+          "feedback": "This is how many give 0."
+        }
+      ]
+    },
+    {
+      "id": "check-count",
+      "type": "numeric",
+      "skills": ["science.quantum.state-sphere"],
+      "prompt": "You have 800 qubits that lean 60 degrees, and 200 others that lean 120 degrees. You measure all of them once. About how many give 1?",
+      "answer": 350,
+      "unit": "qubits",
+      "hints": [
+        {
+          "text": "Work out each group by itself.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "25% of 800 is 200, and 75% of 200 is 150. Together, this is 350.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 400,
+          "feedback": "The chance does not grow in a straight line. At 60 degrees it is 25%."
+        },
+        {
+          "answer": 500,
+          "feedback": "This would be right if all of them were on the equator."
+        },
+        {
+          "answer": 200,
+          "feedback": "This is only the first group."
+        },
+        {
+          "answer": 150,
+          "feedback": "This is only the second group."
+        }
+      ]
+    },
+    {
+      "id": "check-phase",
+      "type": "choice",
+      "skills": ["science.quantum.state-sphere"],
+      "prompt": "A gate changes only the phase of a state on the equator. Right after it, you measure. What is different from before?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The chance of 1 is larger than before.",
+          "feedback": "The lean is the same."
+        },
+        {
+          "id": "b",
+          "text": "The result is now certain.",
+          "feedback": "It is still on the equator."
+        },
+        {
+          "id": "c",
+          "text": "The chances are the same as before."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Did the lean change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The phase does not show in this measurement. It would show after another gate.",
+      "difficulty": 2.9,
+      "sources": ["bloch"]
+    },
+    {
+      "id": "check-order",
+      "type": "choice",
+      "skills": ["science.quantum.state-sphere"],
+      "prompt": "Which list goes from the smallest to the largest chance of 1?",
+      "options": [
+        {
+          "id": "a",
+          "text": "lean 100 with phase 0, lean 90 with phase 50, lean 40 with phase 90",
+          "feedback": "This is the other way around."
+        },
+        {
+          "id": "b",
+          "text": "lean 30 with phase 200, lean 80 with phase 10, lean 95 with phase 0"
+        },
+        {
+          "id": "c",
+          "text": "lean 95 with phase 0, lean 80 with phase 10, lean 30 with phase 200",
+          "feedback": "You sorted by phase. The lean sets the chance."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which of the two numbers do you need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The larger the lean, the greater the chance of 1. The phase plays no part.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-need",
+      "type": "choice",
+      "skills": ["science.quantum.real-qubits"],
+      "prompt": "What is decoherence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the loss of a mix because something disturbs the qubit"
+        },
+        {
+          "id": "b",
+          "text": "the cooling of a chip to a temperature near absolute zero",
+          "feedback": "Cooling helps against it."
+        },
+        {
+          "id": "c",
+          "text": "the link between two qubits",
+          "feedback": "That is another idea."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens to a fragile state when the world touches it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Changes of temperature and stray fields can cause it.",
+      "difficulty": 2.4,
+      "sources": ["nist-qc", "divincenzo"]
+    },
+    {
+      "id": "check-magnet",
+      "type": "choice",
+      "skills": ["science.quantum.real-qubits"],
+      "prompt": "A bar magnet has a north and a south end, and it keeps them for years. Why is it no qubit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has only one state.",
+          "feedback": "You can turn it around, so there are two."
+        },
+        {
+          "id": "b",
+          "text": "It is too weak to be read.",
+          "feedback": "A compass can read it."
+        },
+        {
+          "id": "c",
+          "text": "It cannot be held in a mix of two directions."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which of the needs is about the mix?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Countless atoms and a warm kitchen touch it all the time. No mix can last there.",
+      "difficulty": 2.9,
+      "sources": ["divincenzo", "nist-qc"]
+    },
+    {
+      "id": "check-gates",
+      "type": "numeric",
+      "skills": ["science.quantum.real-qubits"],
+      "prompt": "A mix lasts for 0.8 seconds. A gate takes 0.0004 seconds. How many gates fit in at most?",
+      "answer": 2000,
+      "unit": "gates",
+      "hints": [
+        {
+          "text": "How many times does the short time fit into the long one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.8 ÷ 0.0004 = 2,000.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 200,
+          "feedback": "Check: 200 × 0.0004 is only 0.08."
+        },
+        {
+          "answer": 20000,
+          "feedback": "Check: 20,000 × 0.0004 is 8."
+        }
+      ]
+    },
+    {
+      "id": "check-two-labs",
+      "type": "choice",
+      "skills": ["science.quantum.real-qubits"],
+      "prompt": "A lab shields its qubit so well that it lasts 10 times longer. But now the readout is wrong in half of all cases. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is no use yet: a readout that is right half of the time is a coin toss."
+        },
+        {
+          "id": "b",
+          "text": "It is better, because the state lasts longer.",
+          "feedback": "What good is a state that you can’t read?"
+        },
+        {
+          "id": "c",
+          "text": "It makes no difference, because results of a measurement are chance anyway.",
+          "feedback": "The chances must come from the state, and not from the detector."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How often would you be right if you only guessed?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All needs must be met together. With two results, 50% right tells you nothing.",
+      "difficulty": 3.4,
+      "sources": ["divincenzo"]
+    },
+    {
+      "id": "check-sphere",
+      "type": "task",
+      "skills": ["science.quantum.state-sphere"],
+      "prompt": "Show what you know about the qubit sphere, with no hints.",
+      "explanation": "The arrow shows the state. In step 5 it points straight down, and a measurement always gives 1. In the last step, the qubit is measured, and the mix is gone.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "Cut the qubit sphere open. Look closely at the one part that a gate would turn. Set the step for a qubit that would give 200 ones in 200 tries. Last, set the step in which chance decides where the arrow goes.",
+      "materials": [
+        {
+          "id": "test-ball",
+          "name": "Qubit sphere",
+          "equipment": "study-model",
+          "model": "qubit-sphere"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-open",
+              "instruction": "Cut the qubit sphere open.",
+              "action": "set",
+              "target": "test-ball",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-state",
+              "instruction": "Look closely at the one part that a gate would turn.",
+              "action": "inspect",
+              "target": "test-ball-arrow",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The ball and its ring stay where they are. What moves?"
+            }
+          ]
+        },
+        {
+          "id": "step-stage",
+          "title": "Set the steps",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-sure",
+              "instruction": "Set the step for a qubit that would give 200 ones in 200 tries.",
+              "action": "set",
+              "target": "test-ball",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "Where must the arrow point for this?"
+            },
+            {
+              "id": "t-lost",
+              "instruction": "Now set the step in which chance decides where the arrow goes.",
+              "action": "set",
+              "target": "test-ball",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 6
+              },
+              "feedback": "Gates turn the arrow as planned. What makes it jump?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
