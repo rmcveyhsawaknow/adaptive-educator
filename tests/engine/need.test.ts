@@ -14,6 +14,8 @@ const field = (id: string, ...jobs: Job[]) => ({
   id,
   title: id,
   summary: `About ${id}.`,
+  group: 'science' as const,
+  icon: 'flask' as const,
   jobs,
   days: {},
   industries: ['power'],
