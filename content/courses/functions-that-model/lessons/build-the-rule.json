@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "build-the-rule",
+  "title": "Build the rule",
+  "summary": "Write a linear or exponential function from a story, a table, a graph or two points.",
+  "skills": ["math.functions.exponential"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-power",
+        "type": "numeric",
+        "skills": ["math.numbers.rational-exponents"],
+        "prompt": "What is $81^{\\frac{3}{4}}$?",
+        "answer": 27,
+        "hints": [
+          {
+            "text": "Root below, power on top.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The fourth root of 81 is 3, and 3 to the power 3 is 27.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 60.75,
+            "feedback": "An exponent is not a factor."
+          },
+          {
+            "answer": 3,
+            "feedback": "This is the fourth root. What does the 3 on top do?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Half, and half again",
+      "body": "Hospitals use technetium-99m, a radioactive material, for some medical tests. Every 6 hours, half of it is gone. How much is left after 24 hours? And how much after 10?",
+      "sources": ["epa-tc"]
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "title": "Start and factor",
+      "body": "An exponential function has the form\n\n$f(x) = a \\times b^x$.\n\nHere, a is the **starting value**: what you have at x = 0, because $b^0 = 1$. And b is the growth factor for one step. For a line, $f(x) = a + mx$: start with a, and *add* m again and again. Now you start with a, and *multiply* by b again and again.",
+      "sources": ["os-exponential"]
+    },
+    {
+      "id": "two-points",
+      "type": "example",
+      "problem": "An exponential function goes through (0, 6) and (3, 48). What is its rule?",
+      "work": [
+        "The start is a = 6.",
+        "In 3 steps, it multiplies by 48 ÷ 6 = 8.",
+        "So $b^3 = 8$. One step is the cube root: b = 2.",
+        "Check: 6 × 2 × 2 × 2 = 48."
+      ],
+      "answer": "$f(x) = 6 \\times 2^x$"
+    },
+    {
+      "id": "from-graph",
+      "type": "image",
+      "title": "From a graph",
+      "image": {
+        "src": "media/race.svg",
+        "alt": "A graph over 5 years. Line A rises steadily from 100 to 350 dollars. Curve B starts at 100 too, meets A again at year 1, and climbs to about 760."
+      },
+      "body": "You can also read the rule from a graph. Look at curve B. At year 0, it is at 100. This is the start, a. At year 1, it is at 150. So the factor is 150 ÷ 100 = 1.5, and the rule is $f(x) = 100 \\times 1.5^x$. Line A also starts at 100. It adds 50 each year, so its rule is $f(x) = 100 + 50x$."
+    },
+    {
+      "id": "no-start",
+      "type": "text",
+      "title": "Go back to the start",
+      "body": "What if you do not have the start? Take (2, 20) and (4, 45). In 2 steps, it multiplies by 45 ÷ 20 = 2.25. So one step is $\\sqrt{2.25} = 1.5$. Now go back from (2, 20): divide by 1.5 twice. 20 ÷ 2.25 ≈ 8.89. This is the start."
+    },
+    {
+      "id": "half-life",
+      "type": "text",
+      "title": "Half-life",
+      "body": "The time in which half of it is gone is the **half-life**. For technetium-99m, this is 6 hours. After t hours, $\\frac{t}{6}$ half-lives have passed. So from 100 units, $100 \\times 0.5^{\\frac{t}{6}}$ are left. After 24 hours, this is $100 \\times 0.5^4 = 6.25$. After 10 hours, a calculator gives about 31.5.",
+      "sources": ["epa-tc"]
+    },
+    {
+      "id": "try-rule",
+      "type": "check",
+      "title": "Which rule?",
+      "item": {
+        "id": "rule-story",
+        "type": "choice",
+        "skills": ["math.functions.exponential"],
+        "prompt": "A town in India has 40,000 people and grows by 2 percent each year. Which function gives the number after t years?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$40000 + 1.02t$",
+            "feedback": "This adds about one person each year."
+          },
+          {
+            "id": "b",
+            "text": "$40000 \\times 0.02^t$",
+            "feedback": "After one year, only 800 people would be left."
+          },
+          {
+            "id": "c",
+            "text": "$40000 \\times 1.02^t$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is the start? By what do you multiply each year?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It starts with 40,000 and multiplies by 1.02 each year.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "rule-table",
+          "type": "choice",
+          "skills": ["math.functions.exponential"],
+          "prompt": "An arithmetic sequence starts 7, 11, 15, 19. So f(0) = 7, f(1) = 11, f(2) = 15 and f(3) = 19. Which rule fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$f(x) = 7 + 4x$"
+            },
+            {
+              "id": "b",
+              "text": "$f(x) = 7 \\times 4^x$",
+              "feedback": "f(1) would be 28."
+            },
+            {
+              "id": "c",
+              "text": "$f(x) = 4 + 7x$",
+              "feedback": "f(0) would be 4."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Are the differences or the quotients equal?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The differences are all 4. So it is linear, and it starts with 7.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "factor-roots",
+          "type": "numeric",
+          "skills": ["math.functions.exponential"],
+          "prompt": "An exponential function has f(0) = 10 and f(4) = 160. What is the growth factor for one step?",
+          "answer": 2,
+          "hints": [
+            {
+              "text": "By what does it multiply in 4 steps? Then find one step.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In 4 steps, it multiplies by 16. The fourth root of 16 is 2.",
+          "difficulty": 2.15,
+          "mistakes": [
+            {
+              "answer": 16,
+              "feedback": "This is the factor for 4 steps."
+            },
+            {
+              "answer": 4,
+              "feedback": "You divided 16 by 4. Four equal factors must *multiply* to 16."
+            },
+            {
+              "answer": 37.5,
+              "feedback": "This is the slope of a line. Here, you multiply."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-graph",
+      "type": "check",
+      "title": "Half-lives and starts",
+      "item": {
+        "id": "half-life-use",
+        "type": "numeric",
+        "skills": ["math.functions.exponential"],
+        "prompt": "A medicine has a half-life of 4 hours. A person takes 200 milligrams. How many milligrams are left after 12 hours?",
+        "answer": 25,
+        "unit": "mg",
+        "hints": [
+          {
+            "text": "How many half-lives are in 12 hours?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 hours are 3 half-lives: 200, 100, 50, 25.",
+        "difficulty": 1.75,
+        "mistakes": [
+          {
+            "answer": 0,
+            "feedback": "After each half-life, half of the *rest* is left."
+          },
+          {
+            "answer": 66.7,
+            "feedback": "Do not divide by 3. Halve it 3 times."
+          },
+          {
+            "answer": 50,
+            "feedback": "This is after 8 hours."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "start-value",
+          "type": "numeric",
+          "skills": ["math.functions.exponential"],
+          "prompt": "A function is $f(x) = 25 \\times 1.1^x$. What is f(0)?",
+          "answer": 25,
+          "hints": [
+            {
+              "text": "What is 1.1 to the power 0?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Any positive number to the power 0 is 1. So f(0) = 25 × 1.",
+          "difficulty": 1.3,
+          "mistakes": [
+            {
+              "answer": 27.5,
+              "feedback": "This is f(1)."
+            },
+            {
+              "answer": 0,
+              "feedback": "The power is 1, and not 0."
+            }
+          ]
+        },
+        {
+          "id": "no-start-item",
+          "type": "numeric",
+          "skills": ["math.functions.exponential"],
+          "prompt": "An exponential function goes through (1, 12) and (3, 27). What is its starting value f(0)?",
+          "answer": 8,
+          "tolerance": 0.01,
+          "hints": [
+            {
+              "text": "Find the factor for one step. Then go back from x = 1 to x = 0.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In 2 steps, it multiplies by 27 ÷ 12 = 2.25. So one step is × 1.5. Going back one step from 12: 12 ÷ 1.5 = 8.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 4.5,
+              "feedback": "This is for a line. Here, you divide by the factor."
+            },
+            {
+              "answer": 5.33,
+              "feedback": "You went back two steps. From 1 to 0 is one step."
+            },
+            {
+              "answer": 1.5,
+              "feedback": "This is the factor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Are two points enough?",
+      "body": "You know two points of a function, and nothing more. Can you tell whether it is linear or exponential? What else would you ask?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When the model bends”. A real cup of coffee does not read our formulas."
+    }
+  ]
+}
