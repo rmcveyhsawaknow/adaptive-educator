@@ -1,4 +1,4 @@
-import { Mesh, WebGLRenderer, type PerspectiveCamera, type Scene } from 'three'
+import { Mesh, WebGLRenderer, type Color, type PerspectiveCamera, type Scene } from 'three'
 import { AssetCache, type AssetScope } from './assets'
 import { prefersLessMotion } from '../../ui/look'
 import {
@@ -40,16 +40,33 @@ export interface EnvironmentScene {
   /** The scene is on screen for the first time. */
   enter?(): void
   update?(frame: FrameInfo): void
+  /** A second, smaller picture of the same scene on top of the first, for this frame. */
+  inset?(): Inset | undefined
   /** Drawing starts: right after `enter`, and again after every pause. Start sound and timers here. */
   resume?(): void
   /** Drawing stops: the tab is hidden, the app paused, the graphics context is lost, or the learner is leaving. */
   pause?(): void
   /** The tier changed while the scene is live. Pixel ratio and shadows are already handled. */
   setQuality?(quality: QualitySettings): void
+  /**
+   * Frames take too long. Makes what the scene can spare lighter, such as the detail of a study model, before the whole
+   * picture gets worse. Returns false when there is nothing left.
+   */
+  lighten?(): boolean
   /** Textures drawn on the GPU, such as render targets, are empty after a lost context. Draw them again here. */
   contextRestored?(): void
   /** Free what is not in the scene graph: listeners, audio, render targets. */
   dispose?(): void
+}
+
+/** A picture in a corner, such as a close-up. */
+export interface Inset {
+  camera: PerspectiveCamera
+  /** Where it goes on the canvas, in CSS pixels from its top left corner. */
+  box: { left: number; top: number; width: number; height: number }
+  background: Color
+  /** Gets a copy of the picture, so that it need not be drawn again while nothing changes. */
+  copy?: HTMLCanvasElement
 }
 
 export type EnvironmentLoader = (
@@ -141,6 +158,8 @@ export class Stage {
     this.#renderer = new WebGLRenderer({ canvas, antialias: true })
     // Study models are cut open with a plane of their own.
     this.#renderer.localClippingEnabled = true
+    // A frame can have two pictures, and both count.
+    this.#renderer.info.autoReset = false
     this.#governor = new FrameGovernor(pickTier(readCapability(this.#renderer)))
     this.#applyQuality()
 
@@ -287,7 +306,50 @@ export class Stage {
     live.elapsed += delta
     live.environment.update?.({ delta, elapsed: live.elapsed, reducedMotion: this.#reducedMotion })
     if (this.#live !== live) return // the update left this place, so it must not be drawn again
-    this.#renderer.render(live.environment.scene, live.environment.camera)
+    const { scene, camera } = live.environment
+    this.#renderer.info.reset()
+    this.#renderer.render(scene, camera)
+    const inset = live.environment.inset?.()
+    if (inset) this.#drawInset(scene, inset)
+  }
+
+  #drawInset(scene: Scene, { camera, box: { left, top, width, height }, background, copy }: Inset) {
+    const renderer = this.#renderer
+    const { clientWidth, clientHeight } = this.#canvas
+    const behind = scene.background
+    camera.aspect = width / height
+    camera.updateProjectionMatrix()
+    scene.background = background
+    // Nothing has moved since the first picture, so its shadows are still right.
+    renderer.shadowMap.autoUpdate = false
+    renderer.setScissorTest(true)
+    renderer.setViewport(left, clientHeight - top - height, width, height)
+    renderer.setScissor(left, clientHeight - top - height, width, height)
+    try {
+      renderer.render(scene, camera)
+    } finally {
+      renderer.setScissorTest(false)
+      renderer.setViewport(0, 0, clientWidth, clientHeight)
+      renderer.shadowMap.autoUpdate = true
+      scene.background = behind
+    }
+    if (!copy) return
+    const ratio = renderer.getPixelRatio()
+    copy.width = width * ratio
+    copy.height = height * ratio
+    copy
+      .getContext('2d')
+      ?.drawImage(
+        this.#canvas,
+        left * ratio,
+        top * ratio,
+        copy.width,
+        copy.height,
+        0,
+        0,
+        copy.width,
+        copy.height,
+      )
   }
 
   dispose(): void {
@@ -304,7 +366,12 @@ export class Stage {
     const ms = this.#lastFrame === null ? 0 : now - this.#lastFrame
     this.#lastFrame = now
     this.step(ms)
-    if (this.#mode === 'auto' && ms > 0 && ms < SUSPENDED_MS && this.#governor.sample(ms))
+    if (
+      this.#mode === 'auto' &&
+      ms > 0 &&
+      ms < SUSPENDED_MS &&
+      this.#governor.sample(ms, () => this.#live?.environment.lighten?.() ?? false)
+    )
       this.#applyQuality()
   }
 

@@ -14,6 +14,8 @@ export interface InteractiveEnvironment extends EnvironmentScene {
   studyAt: Vec3
   /** What the stand looks like. A workbench unless set. */
   stand?: 'table' | 'plinth'
+  /** Adds what belongs over the picture, such as the labels of a study model. Returns a function that removes it. */
+  cover?(overlay: HTMLElement): () => void
   /** Places in the scene that can show a picture from the lesson, by name, such as "wall" and "desk". */
   surfaces?: Record<string, Surface>
 }
@@ -45,6 +47,7 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
     let removeDescription = () => {}
     let clipboard: Clipboard | undefined
     let leaveBoard = () => {}
+    let uncover = () => {}
 
     return {
       scene: environment.scene,
@@ -58,7 +61,7 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
         canvas.setAttribute('role', 'application')
         canvas.setAttribute(
           'aria-label',
-          '3D view. Left and right arrows choose a thing, Enter uses it. The list of actions does the same.',
+          `3D view. Left and right arrows choose a thing, Enter uses it. The list of actions does the same.${environment.interaction.orbit ? ' At the study model, Shift with an arrow turns it, and plus and minus go closer and back.' : ''}`,
         )
         canvas.style.touchAction = 'none'
         view = new InteractionView(
@@ -85,6 +88,7 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
             clipboard ??= new Clipboard(environment.scene)
             clipboard.show(boardOnly ? null : card)
           }) ?? leaveBoard
+        uncover = environment.cover?.(overlay) ?? uncover
         environment.enter?.()
       },
       update(frame) {
@@ -92,9 +96,11 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
         view?.update(frame)
         clipboard?.update(environment.camera)
       },
+      inset: () => environment.inset?.(),
       pause: () => environment.pause?.(),
       resume: () => environment.resume?.(),
       setQuality: (quality) => environment.setQuality?.(quality),
+      lighten: () => environment.lighten?.() ?? false,
       contextRestored: () => environment.contextRestored?.(),
       dispose() {
         // A scene that was never entered must not touch the canvas, which belongs to another one.
@@ -105,6 +111,7 @@ export function interactive(load: InteractiveLoader, host: InteractionHost): Env
 
     function leave() {
       view?.dispose()
+      uncover()
       leaveBoard()
       removeList()
       removeDescription()

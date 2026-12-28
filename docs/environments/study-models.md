@@ -4,7 +4,7 @@ A study model is the thing a course teaches, standing in its 3D room: a petrol e
 
 This page describes the pattern and the proof of it. The backlog is epic #479. The owner asked for it on 2026-12-28 and chose that realistic detail applies to the study model only.
 
-**Status: equipment for every room, not yet in a course.** Its data has a schema and checks (#481), its shapes and pictures come from a pipeline (#488), and it stands in every room as the equipment `study-model` (#482, #483).
+**Status: equipment for every room, not yet in a course.** Its data has a schema and checks (#481), its shapes and pictures come from a pipeline (#488), and it stands in every room as the equipment `study-model` (#482, #483), with labels, close-ups, turning, a panel of explanations and pictures for the 2D mode (#484 to #490).
 
 |                                                          |                                                              |                                                                    |
 | -------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------ |
@@ -28,6 +28,14 @@ To open it, run `npm run dev` and go to `/docs/environments/reference/study-mode
 | `src/env/study/place.ts`     | Puts the model on its stand in a room, and loads the copy for the device                             |
 | `src/env/study/view.ts`      | Draws any model: fades the shell, moves the cut, dims parts, finds the part under the pointer        |
 | `src/env/study/finish.ts`    | Surfaces by tier: physical materials with an environment made on the device, or flat colors          |
+| `src/env/study/orbit.ts`     | Turning and zooming: how far each goes and what its buttons do. No three.js                          |
+| `src/env/study/cover.ts`     | What lies over the picture: labels, the close-up and the two bars                                    |
+| `src/env/study/labels.ts`    | Where the labels go, so that they do not cover the model and their lines do not cross                |
+| `src/env/study/sight.ts`     | Finds a place on each part that the learner can see, for its label                                   |
+| `src/env/study/bars.ts`      | The buttons for turning, steps and views in the picture                                              |
+| `src/app/study/panel.ts`     | The explanations beside a lesson or lab, for 3D and 2D                                               |
+| `src/env/study/still.ts`     | The picture of the 2D mode                                                                           |
+| `art/study/solid.ts`         | Round shapes for living things: solids that melt together, are hollowed out and become triangles     |
 | `src/env/study/asset.ts`     | Loads and unpacks the shapes                                                                         |
 
 ### A model is data
@@ -47,7 +55,7 @@ An activity gives its room a `study`: the id, the model and where its files are.
 - The world gets one more station, the stand, with the model and its parts. The learner starts there, unless a lab has other materials.
 - A room says where its open floor is (`studyAt`) and what the stand looks like (`stand`: a workbench, a table or a plinth). The stand shows only while the learner is at it, in the same spot as the table of a lab.
 - `src/env/study/place.ts` draws it. The camera stands back as far as the size of the model needs, so an engine and a heart both fill about two thirds of the height.
-- The light copy loads with the room. The copy for the device's tier loads once the room can be used, and takes its place. When a copy does not load, the one before it stays. Without any, the stand is empty and the words still work.
+- The light copy loads with the room. The copy for the device's tier loads once the room can be used, and takes its place. When a copy does not load, the one before it stays. Without any there is no stand, and the words still work.
 - The code for study models is downloaded only for an activity that shows one.
 
 ### The three views
@@ -62,7 +70,28 @@ An activity gives its room a `study`: the id, the model and where its files are.
 The renderer needs `localClippingEnabled`, which `Stage` sets. It costs nothing for materials without a plane.
 
 - A part that the learner points at glows a little, and so does the whole model.
-- Pale parts can still be picked. Clear shell parts cannot, so a click goes through them. It has no outline, because an outline would not follow its motion.
+- The model has no outline like other things, because an outline would not follow its motion.
+- Pale parts can still be picked. Clear shell parts cannot, so a click goes through them.
+
+### Turning and coming closer
+
+The learner stays where they are and the model turns on its stand. A drag, the arrow keys and two buttons in the picture turn it. The wheel, a pinch, the plus and minus keys and two more buttons zoom, and one button brings the first view back. At the limit of the zoom the wheel scrolls the page again. When a part is picked and the view is close, the camera aims at the part. Turning is not an action of the lab, so it changes no score, and no lab step can ask for it.
+
+### Labels and close-ups
+
+- Labels stand in a column on each side, in the order of the places that they point at, so lines do not cross. A dot has the color of the part's group, and the panel has the legend.
+- Only parts that can be seen get a label. `sight.ts` spreads about 6,000 points over the parts and divides the picture into a grid. The nearest point in a square tells which part is seen there. The search takes at most 2 ms of a frame, and a place moves with its part when the part changes shape.
+- At a step only the parts of the step have labels. In a narrow picture only the part or the step in question has them.
+- A label is a button for the pointer. For the keyboard and a screen reader the same choice is in the action list, so labels are hidden from them.
+- A step with `closeUp` shows that part larger in a corner. It is the same model drawn a second time, never a second download.
+
+### The panel
+
+Beside a lesson or lab are the views, the text of the step, the picked part, the legend, the facts, `simplifies` as "How it differs from the real thing", and the sources with their quotes. It can read its text aloud. An assessment has no panel, because it would give answers away. See [the scene of a screen](../app-shell.md#the-scene).
+
+### In 2D mode
+
+The learner sees the picture of the view and step, drawn from the medium copy. The actions, the panel and the lab checks are the same as in 3D. While the process runs, the picture goes on by one step every 2.5 seconds.
 
 ### From a script to files
 
@@ -78,36 +107,44 @@ The renderer needs `localClippingEnabled`, which `Stage` sets. It costs nothing 
 
 ### Detail by tier
 
-`Finishes` makes each surface from a short recipe: cast metal, machined steel, brass, ceramic, paint, oil, gas. With a renderer it uses physical materials, a fine grain worked out by the graphics card and an environment light made on the device. Without one it uses the flat materials of the rooms. The environment is set on the model's materials only, so the room looks as before.
+`Finishes` makes each surface from a short recipe, such as cast metal, brass, oil, muscle, vessel, bone or leaf. With a renderer it uses physical materials, a fine grain worked out by the graphics card and an environment light made on the device. Without one it uses the flat materials of the rooms. The environment is set on the model's materials only, so the room looks as before.
 
-The petrol engine, against the [limits for a study model](../design/art-direction.md#limits):
+|          | Low            | Medium                                        | High                                                        |
+| -------- | -------------- | --------------------------------------------- | ----------------------------------------------------------- |
+| Shapes   | The light copy | The medium copy                               | The full copy                                               |
+| Surfaces | Flat colors    | Physical materials with grain and reflections | The same, with clear coats and a soft edge on living tissue |
 
-|        | Download | Triangles | Draw calls | Limits                   |
-| ------ | -------- | --------- | ---------- | ------------------------ |
-| Low    | 105 KB   | 9,796     | 31         | 150 KB, 10,000 and 40    |
-| Medium | 599 KB   | 57,528    | 36         | 1,500 KB, 60,000 and 60  |
-| High   | 1,619 KB | 158,436   | 36         | 6,000 KB, 250,000 and 60 |
+Metal mirrors the environment fully. Other surfaces take only a third of it, or the lamps of the room and the environment together would bleach them.
+
+![Both models on the low, medium and high tier, and the heart in a phone](reference/study-model/images/tiers.jpg)
+
+When frames take too long, the model takes the shapes and surfaces of the next tier down first. Only if that is not enough does the whole room go down a tier.
+
+The two models, against the [limits for a study model](../design/art-direction.md#limits):
+
+|        | Petrol engine                | Human heart                  | Limits                               |
+| ------ | ---------------------------- | ---------------------------- | ------------------------------------ |
+| Low    | 105 KB, 9,796 triangles, 31  | 148 KB, 9,635 triangles, 21  | 150 KB, 10,000 triangles, 40 calls   |
+| Medium | 599 KB, 57,528 triangles, 36 | 825 KB, 59,513 triangles, 21 | 1,500 KB, 60,000 triangles, 60 calls |
+| High   | 1,619 KB, 158,436, 36        | 2,853 KB, 213,118, 21        | 6,000 KB, 250,000 triangles, 60      |
 
 The faces of a cut add up to one draw call for each mesh of the shell.
 
 ## The words beside it
 
-Lessons and labs show a panel with the words of the file: views, steps, the picked part, facts, what the model simplifies and the sources with their quotes. See [the scene of a screen](../app-shell.md#the-scene).
-
 ## What is not shown yet
 
 - A course using it (#491, #492).
-- Labels with leader lines for all parts, and a close-up inset (#485).
-- Living things: skin, muscle and vessels (#487, #492).
 - A frame rate on a real phone. The pictures were drawn by a software renderer.
-- A review of the engine's accuracy by a mechanic or a teacher (#495).
+- A review of the accuracy of the engine by a mechanic, and of the heart by a nurse, a doctor or a teacher (#495).
 
 ## Adding a model
 
 1. Write `content/models/<id>.json` and run `npm run content:check`.
 2. Write `art/study/<id>.ts` with `build(tier)`. It returns `bodies`, each with its `part`, a `name` and `pieces` of geometry with a surface and a color. Lengths are in meters, and the app stands the model on its lowest point.
 3. When it moves, add `pose(phase)` with the place of each body, and `frames`, the number of moments that are stored. A body that changes shape, such as a chain or a heart, has `morphs`.
-4. Make shell parts closed solids, so their cut faces are filled. Two solids that touch need a small gap, or their cut faces flicker.
-5. Run `npm run assets <id>`, look at every picture, and open the reference page with `?model=<id>`.
-6. Add `study/<id>` to `art/manifest.json`, and run `npm run check:assets`.
-7. Add tests for how it moves. A wrong valve timing looks convincing.
+4. For something alive, describe solids with `solid.ts` instead of joining meshes. Make the hollow spaces first, and the flesh as what is left around them. `tint` in a piece gives a color for each point.
+5. Choose the cut so that it opens what the steps talk about. A test checks that the part of each close-up can be seen in the cut open model. Make shell parts closed solids, so their cut faces are filled. Two solids that touch need a small gap, or their cut faces flicker.
+6. Run `npm run assets <id>`, look at every picture, and open the reference page with `?model=<id>`.
+7. Add `study/<id>` to `art/manifest.json`, and run `npm run check:assets`.
+8. Add tests for how it moves. A wrong valve timing looks convincing.

@@ -14,8 +14,12 @@ export interface Piece {
   geometry: BufferGeometry
   surface: Surface
   color: number
+  /** The color at a point, for a surface that is not the same everywhere, such as muscle under some fat. */
+  tint?(point: Vector3, target: Color): Color
   /** Edges sharper than this many degrees stay sharp. */
   crease?: number
+  /** Keeps the normals that the geometry has, for a shape that is round everywhere. */
+  smooth?: boolean
 }
 
 export interface Body {
@@ -59,14 +63,20 @@ interface Joined {
 
 function join(body: Body): Joined[] {
   const surfaces = new Map<Surface, BufferGeometry[]>()
-  for (const { geometry, surface, color, crease = 35 } of body.pieces) {
-    const creased = toCreasedNormals(geometry, (crease * Math.PI) / 180)
+  const point = new Vector3()
+  const shade = new Color()
+  for (const { geometry, surface, color, tint, crease = 35, smooth } of body.pieces) {
+    const creased = smooth ? geometry.toNonIndexed() : toCreasedNormals(geometry, (crease * Math.PI) / 180)
     for (const name of Object.keys(creased.attributes))
       if (name !== 'position' && name !== 'normal') creased.deleteAttribute(name)
     const { count } = creased.attributes.position
-    const { r, g, b } = new Color(color)
+    const base = new Color(color)
     const colors = new Float32Array(count * 3)
-    for (let i = 0; i < count; i++) colors.set([r, g, b], i * 3)
+    for (let i = 0; i < count; i++) {
+      shade.copy(base)
+      tint?.(point.fromBufferAttribute(creased.attributes.position, i), shade)
+      colors.set([shade.r, shade.g, shade.b], i * 3)
+    }
     creased.setAttribute('color', new BufferAttribute(colors, 3))
     surfaces.set(surface, [...(surfaces.get(surface) ?? []), creased])
   }

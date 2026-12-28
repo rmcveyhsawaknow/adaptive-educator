@@ -48,7 +48,8 @@ jobs:
           - { name: part 1 of 3, args: --grep-invert room-budgets --shard=1/3 }
           - { name: part 2 of 3, args: --grep-invert room-budgets --shard=2/3 }
           - { name: part 3 of 3, args: --grep-invert room-budgets --shard=3/3 }
-          - { name: room budgets, args: room-budgets --workers=1 }
+          - { name: room budgets on a desktop, args: room-budgets --workers=1 --project=desktop }
+          - { name: room budgets on a phone, args: room-budgets --workers=1 --project=phone }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

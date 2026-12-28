@@ -50,6 +50,20 @@ export interface InteractionSetup {
   covers?: readonly string[]
   /** Whether this point of an object can be seen. Without it, everything that is drawn can. */
   shows?(object: Object3D, point: Vector3): boolean
+  /** Something in the room that the learner can turn and come closer to, in place of turning the head. */
+  orbit?: Orbit
+}
+
+export interface Orbit {
+  /** Whether the learner is in front of it now. */
+  readonly active: boolean
+  /** Turns it by these angles, in radians. */
+  turn(yaw: number, pitch: number): void
+  /** Whether the learner can come this much closer, or go this much further away. */
+  canZoom(by: number): boolean
+  zoom(by: number): void
+  /** Its parts are used with one tap and have labels of their own, so they get no bubble. */
+  owns(subject: string): boolean
 }
 
 interface Pose {
@@ -215,6 +229,7 @@ export class InteractionView {
         command: (command) => this.command(command),
         hover: (x, y) => (this.#hoverAt = new Vector2(x, y)),
         tap: (x, y, precise) => this.#tap(x, y, precise),
+        zooms: (by) => this.#orbit?.canZoom(by) ?? false,
       },
       signal,
     )
@@ -222,10 +237,19 @@ export class InteractionView {
     this.#fillBubble()
   }
 
+  get #orbit(): Orbit | undefined {
+    const { orbit } = this.#setup
+    return orbit?.active ? orbit : undefined
+  }
+
   command(command: Command): void {
     const world = this.#world
     switch (command.type) {
+      case 'zoom':
+        this.#orbit?.zoom(command.by)
+        return
       case 'look':
+        if (this.#orbit) return this.#orbit.turn(command.yaw, command.pitch)
         this.#lookGoal.yaw = MathUtils.clamp(this.#lookGoal.yaw + command.yaw, -LOOK_YAW, LOOK_YAW)
         this.#lookGoal.pitch = MathUtils.clamp(
           this.#lookGoal.pitch + command.pitch,
@@ -311,7 +335,8 @@ export class InteractionView {
     const subject = this.#pick(x, y, !precise)
     // A finger covers what it touches, so the first tap highlights and shows the choices. A mouse has already
     // shown them by hovering.
-    if (subject && (precise || subject === this.#world.focus)) this.#act(subject)
+    if (subject && (precise || subject === this.#world.focus || this.#orbit?.owns(subject)))
+      this.#act(subject)
     else {
       if (!subject) this.#stepBack()
       this.#world.setFocus(subject)
@@ -405,7 +430,7 @@ export class InteractionView {
       const near = Array.isArray(closeUps) ? closeUps.includes(this.#world.station) : closeUps
       if (near && !STILL.has(action)) {
         if (!WORK.has(action)) this.#stepBack()
-        else if (this.#near?.id !== target) {
+        else if (this.#near?.id !== target && !this.#setup.orbit?.owns(target)) {
           const pose = this.#closePose(target)
           if (pose) {
             this.#near = { id: target, pose }
@@ -483,7 +508,11 @@ export class InteractionView {
   #fillBubble() {
     const { focus } = this.#world
     const actions = focus ? this.#world.actionsFor(focus) : []
-    if (!focus || !actions.length) {
+    // The model has its buttons in the picture. With the keyboard the bubble is what shows which action comes next.
+    const hasButtons =
+      this.#setup.orbit?.owns(focus ?? '') &&
+      !(actions.length > 1 && this.#canvas.matches(':focus-visible'))
+    if (!focus || !actions.length || hasButtons) {
       this.#bubble.replaceChildren()
       return
     }
@@ -589,7 +618,7 @@ export class InteractionView {
   lookToward(subject: string): void {
     const object = this.#setup.objects[subject]
     if (!object || !this.#subjects.has(object) || this.#world.stationOf(subject) === null) return // in the hand, so always in view
-    if (this.#near?.id === subject) return
+    if (this.#near?.id === subject || this.#orbit?.owns(subject)) return
     this.#stepBack()
     const { eye, yaw, pitch } = this.#stationPose()
     const direction = boundsOf(object).getCenter(new Vector3()).sub(eye)

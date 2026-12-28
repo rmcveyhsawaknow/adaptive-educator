@@ -95,9 +95,151 @@ test('the detailed copy stands in the same place when the light one is missing',
   }).toPass()
 })
 
+test('the model turns and comes closer with buttons, keys, the wheel and a drag', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, 'room=workshop')
+  const labels = page.locator('.study-labels button:not([hidden])')
+  const stage = page.locator('#stage')
+  // Something at the back is seen only after the model was turned round. On a phone only the part in question has a label.
+  await page.evaluate(() => window.study.world.setFocus('thing-chain'))
+  const chain = labels.filter({ hasText: 'Timing chain' })
+  await expect(chain).toHaveCount(0)
+  await page.getByRole('button', { name: 'Turn the model to the left' }).focus()
+  for (let i = 0; i < 6; i++) await page.keyboard.press('Enter')
+  await expect(chain).toBeVisible()
+  await page.getByRole('button', { name: 'Turn the model back to the front' }).click()
+  await expect(chain).toHaveCount(0)
+  const { width, height } = (await stage.boundingBox())!
+  await stage.focus()
+  for (let i = 0; i < 26; i++) await page.keyboard.press('Shift+ArrowRight')
+  await expect(chain).toBeVisible()
+  await page.getByRole('button', { name: 'Turn the model back to the front' }).click()
+  await expect(chain).toHaveCount(0)
+  // Two long drags turn it so far that its back is in full view.
+  for (let i = 0; i < 2; i++) {
+    await page.mouse.move(width * 0.1, height / 2)
+    await page.mouse.down()
+    await page.mouse.move(width * 0.1 + 300, height / 2, { steps: 5 })
+    await page.mouse.up()
+  }
+  await expect(chain).toBeVisible()
+  await page.getByRole('button', { name: 'Turn the model back to the front' }).click()
+
+  // Only from near by does the wheel move the learner back. From the first place it scrolls the page.
+  const expectNear = (isNear: boolean) =>
+    expect
+      .poll(() =>
+        stage.evaluate((element) => {
+          const wheel = new WheelEvent('wheel', { deltaY: 0.01, bubbles: true, cancelable: true })
+          return !element.dispatchEvent(wheel)
+        }),
+      )
+      .toBe(isNear)
+  await expectNear(false)
+  await page.getByRole('button', { name: 'Come closer to the model' }).click()
+  await expectNear(true)
+  await page.getByRole('button', { name: 'Go back from the model' }).click()
+  await expectNear(false)
+  await stage.focus()
+  await page.keyboard.press('+')
+  await expectNear(true)
+  await page.keyboard.press('-')
+  await expectNear(false)
+  await page.mouse.move(width / 2, height / 2)
+  await page.mouse.wheel(0, -500)
+  await expectNear(true)
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+})
+
+test('the labels are there when a view has opened slowly and nothing moves any more', async ({ page }) => {
+  await open(page, 'room=workshop')
+  await page.evaluate(() => {
+    window.study.world.setFocus('thing-piston')
+    window.study.world.perform('choose.view.cutaway:thing')
+  })
+  await expect(
+    page.locator('.study-labels button:not([hidden])').filter({ hasText: 'Piston' }).first(),
+  ).toBeVisible()
+})
+
+test('a label picks its part, and a step has a close-up', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, 'room=workshop')
+  const { width } = page.viewportSize()!
+  await page.locator('.study-views').getByText('Cut open').click()
+  if (width > 700) {
+    await page.locator('.study-labels').getByText('Piston', { exact: true }).click()
+    expect(await page.evaluate(() => window.study.world.value('thing', 'part'))).toBe('piston')
+  }
+  await page.locator('.study-steps').getByText('›').click()
+  await expect(page.locator('.study-steps')).toContainText('1. Suck')
+  await expect(page.locator('.study-close-up')).toContainText('Inlet valve')
+  if (width > 700) await expect(page.locator('.study-labels button:not([hidden])')).toHaveCount(4)
+  // While nothing changes, a copy stands in for the close-up. It has more than one color, so it is no empty square.
+  const copy = page.locator('.study-close-up canvas:not([hidden])')
+  await expect(copy).toBeVisible()
+  const colors = await copy.evaluate((canvas: HTMLCanvasElement) => {
+    const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height)
+    return new Set(new Uint32Array(data.buffer)).size
+  })
+  expect(colors).toBeGreaterThan(50)
+  await page.locator('.study-steps').getByText('Run').click()
+  await expect(page.locator('.study-steps')).toContainText('Moving')
+  await expect(page.locator('.study-close-up')).toBeHidden()
+})
+
+test('the 2D mode has a picture for the view and the step', async ({ page }) => {
+  await open(page, 'room=museum&flat')
+  const picture = page.locator('.flat-study img')
+  await expect(picture).toHaveAttribute('src', /complete-0\.webp$/)
+  await page.getByRole('button', { name: 'Set the view to cut open' }).click()
+  await page.evaluate(() => window.study.world.set('thing', 'step', 1))
+  await expect(picture).toHaveAttribute('src', /cutaway-1\.webp$/)
+  await expect(picture).toBeVisible()
+  await page
+    .getByRole('button', { name: /^Go to the/ })
+    .first()
+    .click()
+  await expect(picture).toBeHidden()
+})
+
 test('the views and steps work in the 2D mode', async ({ page }) => {
   await open(page, 'room=museum&flat')
   await page.getByRole('button', { name: 'Set the view to transparent' }).click()
   await expect(page.getByText(/are clear like glass/).first()).toBeVisible()
   expect(await page.evaluate(() => window.study.world.value('thing', 'view'))).toBe('transparent')
+})
+
+test('the model is there again after the graphics card was lost', async ({ page }) => {
+  await open(page, 'room=workshop&quality=medium')
+  const errors: string[] = []
+  page.on('pageerror', ({ message }) => errors.push(message))
+  await page.evaluate(async () => {
+    const gl = document.querySelector<HTMLCanvasElement>('#stage')!.getContext('webgl2')!
+    const extension = gl.getExtension('WEBGL_lose_context')!
+    extension.loseContext()
+    await new Promise((done) => setTimeout(done, 300))
+    extension.restoreContext()
+  })
+  await page.evaluate(() => window.study.world.setFocus('thing-barrel'))
+  await expect(
+    page.locator('.study-labels button:not([hidden])', { hasText: 'Cylinder' }).first(),
+  ).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('the keyboard shows what it will do with the model, and a click on a label leaves it the picture', async ({
+  page,
+}) => {
+  await open(page, 'room=workshop')
+  const stage = page.locator('#stage')
+  await page.evaluate(() => window.study.world.setFocus('thing-barrel'))
+  await stage.click({ position: { x: 5, y: 60 } })
+  await page.evaluate(() => window.study.world.setFocus('thing-barrel'))
+  await page.locator('.study-labels button:not([hidden])', { hasText: 'Cylinder' }).first().click()
+  await expect(stage).toBeFocused()
+  await page.keyboard.press('Shift')
+  await page.evaluate(() => window.study.world.setFocus(null))
+  await page.evaluate(() => window.study.world.setFocus('thing'))
+  await expect(page.locator('.env-bubble')).toContainText('Petrol engine')
 })

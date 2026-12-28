@@ -18,6 +18,7 @@ import {
 import { Finishes } from '../../src/env/study/finish'
 import { StudyModelView } from '../../src/env/study/view'
 import { bump, CRANK, pose, ROD, VALVE_LIFT } from '../../art/study/petrol-engine-motion'
+import { beat } from '../../art/study/human-heart-motion'
 import heart from '../../content/models/human-heart.json'
 import petrolEngine from '../../content/models/petrol-engine.json'
 import type { StudyModel } from '../../src/schema/content'
@@ -168,6 +169,73 @@ describe('the petrol engine', () => {
     expect(at(2, false)).toBe(0.46)
     expect(at(0, false)).toBe(0.9)
     expect(at(0, true)).toBeCloseTo(0.15)
+  })
+})
+
+describe('the beat of the human heart', () => {
+  const { steps } = heart as StudyModel
+  const at = (id: string) => beat(steps!.find((step) => step.id === id)!.at)
+
+  it('never has the way in and the way out open at once', () => {
+    for (let i = 0; i <= 400; i++) {
+      const { inlets, outlets } = beat(i / 400)
+      expect(Math.min(inlets, outlets), `at ${i / 400}`).toBeLessThan(0.02)
+    }
+  })
+
+  it('squeezes the atria first, then the ventricles', () => {
+    const peak = (which: 'atria' | 'ventricles') => {
+      const values = Array.from({ length: 400 }, (_, i) => beat(i / 400)[which])
+      return values.indexOf(Math.max(...values)) / 400
+    }
+    expect(peak('atria')).toBeLessThan(peak('ventricles'))
+  })
+
+  it('does at each step what the text of the step says', () => {
+    expect(at('fill')).toEqual({ atria: 0, ventricles: 0, inlets: 1, outlets: 0 })
+    expect(at('top-up')).toMatchObject({ inlets: 1, outlets: 0 })
+    expect(at('top-up').atria).toBeGreaterThan(0.9)
+    expect(at('lub').inlets).toBe(0)
+    expect(at('lub').ventricles).toBeGreaterThan(0)
+    expect(at('out')).toMatchObject({ inlets: 0, outlets: 1 })
+    expect(at('out').ventricles).toBeGreaterThan(0.9)
+    expect(at('dub')).toMatchObject({ inlets: 0, outlets: 0 })
+  })
+
+  it('ends as it began, so the beat has no jump', () => {
+    const [start, end] = [beat(0), beat(0.99999)]
+    for (const key of ['atria', 'ventricles', 'inlets', 'outlets'] as const)
+      expect(end[key]).toBeCloseTo(start[key], 3)
+  })
+})
+
+describe('the drawn human heart', async () => {
+  const file = gunzipSync(readFileSync('content/models/media/human-heart/low.glbz'))
+  const { scene, animations } = await new GLTFLoader().parseAsync(new Uint8Array(file).buffer, '')
+  scene.animations = animations
+  const drawn = new StudyModelView(heart as StudyModel)
+  drawn.dress(scene, new Finishes('low'))
+  const box = (id: string, phase: number) => {
+    drawn.update(1, true, phase)
+    drawn.object.updateMatrixWorld(true)
+    return new Box3().setFromObject(drawn.object.getObjectByName(id)!, true)
+  }
+  const width = (id: string, phase: number) => box(id, phase).getSize(new Vector3()).x
+
+  it('has its left side on the right of the picture, and the atria above the ventricles', () => {
+    const middle = (id: string) => box(id, 0).getCenter(new Vector3())
+    expect(middle('left-ventricle').x).toBeGreaterThan(middle('right-ventricle').x)
+    expect(middle('left-atrium').x).toBeGreaterThan(middle('right-atrium').x)
+    expect(middle('left-atrium').y).toBeGreaterThan(middle('left-ventricle').y)
+    // The left atrium lies at the back.
+    expect(middle('left-atrium').z).toBeLessThan(middle('right-atrium').z)
+  })
+
+  it('gets smaller where it squeezes', () => {
+    // The tip of the heart comes up toward the valves.
+    expect(box('left-ventricle', 0.82).min.y - box('left-ventricle', 0.3).min.y).toBeGreaterThan(0.003)
+    expect(width('left-ventricle', 0.82)).toBeLessThan(width('left-ventricle', 0.3))
+    expect(width('right-atrium', 0.565)).toBeLessThan(width('right-atrium', 0.3) * 0.95)
   })
 })
 

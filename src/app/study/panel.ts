@@ -2,6 +2,7 @@
 // and its sources with their quotes. Everything here acts through the world, like the 3D view and the list of actions.
 import type { Exploration } from '../../engine/events.ts'
 import type { World } from '../../env/interaction/world.ts'
+import { groupColor } from '../../env/study/labels.ts'
 import { viewsOf } from '../../env/study/model.ts'
 import type { StudyRequest } from '../../env/study/world.ts'
 import { button, choices, el, type Child } from '../../ui'
@@ -110,6 +111,14 @@ export function createStudyPanel({ study, world, onExplore, listen }: StudyPanel
     items.length > 0 &&
     el('details', {}, el('summary', {}, title), el('ul', {}, ...items.map((item) => el('li', {}, ...item))))
 
+  /** The colors of the dots beside the names of the parts in the picture. */
+  const legend = groups.map(({ id, name }): Child[] => {
+    const dot = el('span', { class: 'study-dot', 'aria-hidden': 'true' })
+    dot.style.background = groupColor(model, id)!
+    const members = model.parts.filter(({ group }) => group === id).map(({ name }) => name)
+    return [dot, el('strong', {}, `${name}: `), members.join(', ')]
+  })
+
   const title = el('h3', { tabindex: -1 }, `About the ${name}`)
   const head = el('div', { class: 'study-title' }, title)
   const element = el(
@@ -119,6 +128,7 @@ export function createStudyPanel({ study, world, onExplore, listen }: StudyPanel
     el('p', {}, model.summary),
     travel,
     controls,
+    more('What the parts do together', ...legend),
     more('Good to know', ...facts.map(({ text, sources }) => [text, ' ', cited(sources)])),
     more('How it differs from the real thing', ...model.simplifies.map((text) => [text])),
     more(

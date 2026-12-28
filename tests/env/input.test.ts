@@ -9,6 +9,7 @@ describe('keyCommand', () => {
   it('maps arrows, and looks around with shift', () => {
     expect(keyCommand({ key: 'ArrowRight', shiftKey: false })).toEqual({ type: 'next' })
     expect(keyCommand({ key: 'ArrowRight', shiftKey: true })?.type).toBe('look')
+    expect(keyCommand({ key: '+', shiftKey: true })).toMatchObject({ type: 'zoom' })
     expect(keyCommand({ key: 'Tab', shiftKey: false })).toBeNull()
   })
 })

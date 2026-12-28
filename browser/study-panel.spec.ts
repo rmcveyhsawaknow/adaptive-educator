@@ -115,6 +115,8 @@ test('sources open with their quotes, and the panel fits a small phone', async (
   await expect(panel.getByText(/The force on the piston is transmitted/)).toBeVisible()
   await panel.getByText('How it differs from the real thing').click()
   await panel.getByText('Good to know').click()
+  await panel.getByText('What the parts do together').click()
+  await expect(panel.getByText(/Inlet valve, Exhaust valve, Cams/)).toBeVisible()
   await expect(panel.getByText(/Only one stroke in four pushes/)).toBeVisible()
   const wide = await page.evaluate(() =>
     [...document.querySelectorAll('.scene-panel, .study-panel, .study-panel *')]

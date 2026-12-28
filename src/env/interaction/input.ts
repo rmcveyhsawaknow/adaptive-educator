@@ -16,6 +16,8 @@ export type Command =
   | { type: 'cancel' }
   /** Turn the head, in radians. */
   | { type: 'look'; yaw: number; pitch: number }
+  /** Come closer, above 1, or go back, below 1. Only for what can be turned and looked at from near by. */
+  | { type: 'zoom'; by: number }
 
 export interface PointerHandlers {
   command(command: Command): void
@@ -23,11 +25,15 @@ export interface PointerHandlers {
   hover(x: number, y: number): void
   /** A tap or click. `precise` is false for a finger. */
   tap(x: number, y: number, precise: boolean): void
+  /** Whether coming closer means anything now. If not, the wheel scrolls the page. */
+  zooms?(by: number): boolean
 }
 
 const DRAG_START_PX = 8
 const RADIANS_PER_PX = 0.004
 const KEY_LOOK = 0.12
+const KEY_ZOOM = 1.25
+const WHEEL_ZOOM = 0.0015
 
 export function keyCommand({ key, shiftKey }: { key: string; shiftKey: boolean }): Command | null {
   switch (key) {
@@ -45,6 +51,11 @@ export function keyCommand({ key, shiftKey }: { key: string; shiftKey: boolean }
     case 'c':
     case 'C':
       return { type: 'choose' }
+    case '+':
+    case '=':
+      return { type: 'zoom', by: KEY_ZOOM }
+    case '-':
+      return { type: 'zoom', by: 1 / KEY_ZOOM }
     case 'Escape':
       return { type: 'cancel' }
     default:
@@ -56,6 +67,8 @@ export function keyCommand({ key, shiftKey }: { key: string; shiftKey: boolean }
 export function listen(canvas: HTMLCanvasElement, handlers: PointerHandlers, signal: AbortSignal): void {
   let press: { id: number; x: number; y: number; dragging: boolean } | null = null
   let tapped: string | null = null
+  /** The second finger of a pinch. */
+  let pinch: { id: number; x: number; y: number } | null = null
 
   canvas.addEventListener(
     'keydown',
@@ -66,7 +79,7 @@ export function listen(canvas: HTMLCanvasElement, handlers: PointerHandlers, sig
       if (!command) return
       if (command.type !== 'cancel') event.preventDefault()
       // Holding a key moves around, but never repeats an action. Lights that flip quickly could cause a seizure.
-      if (event.repeat && !['next', 'previous', 'look'].includes(command.type)) return
+      if (event.repeat && !['next', 'previous', 'look', 'zoom'].includes(command.type)) return
       handlers.command(command)
     },
     { signal },
@@ -74,7 +87,12 @@ export function listen(canvas: HTMLCanvasElement, handlers: PointerHandlers, sig
   canvas.addEventListener(
     'pointerdown',
     (event) => {
-      if (press || event.button !== 0) return // a second finger does nothing
+      if (press && !pinch && event.pointerType === 'touch' && handlers.zooms?.(1)) {
+        pinch = { id: event.pointerId, x: event.offsetX, y: event.offsetY }
+        press.dragging = true // it is no tap any more
+        canvas.setPointerCapture(event.pointerId)
+      }
+      if (press || event.button !== 0) return
       press = { id: event.pointerId, x: event.offsetX, y: event.offsetY, dragging: false }
       canvas.setPointerCapture(event.pointerId)
     },
@@ -85,6 +103,15 @@ export function listen(canvas: HTMLCanvasElement, handlers: PointerHandlers, sig
     ({ pointerId, pointerType, offsetX: x, offsetY: y }) => {
       if (!press) {
         if (pointerType === 'mouse') handlers.hover(x, y)
+        return
+      }
+      if (pinch) {
+        const finger = pointerId === pinch.id ? pinch : pointerId === press.id ? press : null
+        if (!finger) return
+        const before = Math.hypot(press.x - pinch.x, press.y - pinch.y)
+        Object.assign(finger, { x, y })
+        const now = Math.hypot(press.x - pinch.x, press.y - pinch.y)
+        if (before > 0 && now > 0) handlers.command({ type: 'zoom', by: now / before })
         return
       }
       if (pointerId !== press.id) return
@@ -99,6 +126,12 @@ export function listen(canvas: HTMLCanvasElement, handlers: PointerHandlers, sig
   canvas.addEventListener(
     'pointerup',
     ({ pointerId, pointerType }) => {
+      if (pinch && press && (pointerId === pinch.id || pointerId === press.id)) {
+        // The finger that stays goes on turning.
+        if (pointerId === press.id) press = { ...pinch, dragging: true }
+        pinch = null
+        return
+      }
       if (pointerId !== press?.id) return
       tapped = press.dragging ? null : pointerType
       press = null
@@ -115,7 +148,18 @@ export function listen(canvas: HTMLCanvasElement, handlers: PointerHandlers, sig
     },
     { signal },
   )
-  canvas.addEventListener('pointercancel', () => (press = null), { signal })
+  canvas.addEventListener('pointercancel', () => (press = pinch = null), { signal })
+  canvas.addEventListener(
+    'wheel',
+    (event) => {
+      // A wheel that counts lines moves about 16 pixels for each.
+      const by = Math.exp(-event.deltaY * (event.deltaMode === 1 ? 16 : 1) * WHEEL_ZOOM)
+      if (!handlers.zooms?.(by)) return
+      event.preventDefault()
+      handlers.command({ type: 'zoom', by })
+    },
+    { signal, passive: false },
+  )
 }
 
 /** Buttons of the standard gamepad layout. */

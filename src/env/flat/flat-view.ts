@@ -2,6 +2,8 @@ import type { EnvironmentId } from '../../engine/environment'
 import { mountActionList } from '../interaction/action-list'
 import { mountDescription, stateOf } from '../interaction/describe'
 import type { World } from '../interaction/world'
+import { mountStill } from '../study/still'
+import type { StudyRequest } from '../study/world'
 import { drawBackdrop } from './backdrop'
 import './flat.css'
 
@@ -23,10 +25,12 @@ export function mountFlatView(
   panel: HTMLElement,
   environment: EnvironmentId,
   world: World,
+  study?: StudyRequest,
 ): () => void {
   const things = part('flat-things')
   const self = part('flat-self')
-  const cards = part('flat-cards', things, self)
+  const model = study && mountStill(world, study)
+  const cards = part('flat-cards', ...(model ? [model.element] : []), things, self)
   cards.tabIndex = -1 // some browsers would stop at it with the Tab key, because it scrolls
   const picture = part('flat-view', drawBackdrop(environment), cards)
   // The description and the action list say and do the same for the keyboard and for screen readers.
@@ -95,6 +99,7 @@ export function mountFlatView(
 
   return () => {
     unsubscribe()
+    model?.remove()
     removeList()
     description.remove()
     picture.remove()

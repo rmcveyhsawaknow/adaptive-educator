@@ -56,3 +56,16 @@ describe('FrameGovernor', () => {
     expect(run(governor, 16.7, 60)).toBe('medium')
   })
 })
+
+it('makes the study model lighter before the whole picture gets worse', () => {
+  const governor = new FrameGovernor('high')
+  let spare = 2
+  const lighten = () => spare-- > 0
+  const run = (seconds: number) => {
+    for (let t = 0; t < seconds * 1000; t += 50) governor.sample(50, lighten)
+  }
+  run(4)
+  expect([spare, governor.tier]).toEqual([0, 'high'])
+  run(2.1)
+  expect(governor.tier).toBe('medium')
+})
