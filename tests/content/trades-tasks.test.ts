@@ -31,14 +31,9 @@ describe('the practical tasks of the trades courses', () => {
     expect(scoreItem(item, { type: 'task', passed })).toBe(1)
   })
 
-  // The first two passed their review before this rule. Their points change with the next edit of the course.
-  const EARLIER = ['measure-to-a-thousandth', 'find-the-fault']
-  it.each(tests.filter(({ id }) => !EARLIER.includes(id)))(
-    'cannot be passed without the main task: $id',
-    ({ test }) => {
-      const sum = (items: readonly Item[]) => items.reduce((all, { points = 1 }) => all + points, 0)
-      const main = Math.max(...test.items.map(({ type, points = 1 }) => (type === 'task' ? points : 0)))
-      expect((sum(test.items) - main) / sum(test.items)).toBeLessThan(test.passScore)
-    },
-  )
+  it.each(tests)('cannot be passed without the main task: $id', ({ test }) => {
+    const sum = (items: readonly Item[]) => items.reduce((all, { points = 1 }) => all + points, 0)
+    const main = Math.max(...test.items.map(({ type, points = 1 }) => (type === 'task' ? points : 0)))
+    expect((sum(test.items) - main) / sum(test.items)).toBeLessThan(test.passScore)
+  })
 })
