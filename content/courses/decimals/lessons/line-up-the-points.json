@@ -1,0 +1,192 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "line-up-the-points",
+  "title": "Line up the points",
+  "summary": "Add decimals, and take them away.",
+  "skills": ["math.place-value.decimals-operate"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-compare",
+        "type": "choice",
+        "skills": ["math.place-value.decimals-read"],
+        "prompt": "Which number is between 0.3 and 0.4?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.43",
+            "feedback": "Look at the tenths: 0.4 and 3 hundredths more."
+          },
+          {
+            "id": "b",
+            "text": "0.039",
+            "feedback": "Look at the tenths: 0."
+          },
+          {
+            "id": "c",
+            "text": "0.35"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Write both numbers with hundredths.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.3 = 0.30 and 0.4 = 0.40. 35 hundredths are between 30 and 40 hundredths.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Juice and a sandwich",
+      "body": "A juice costs $3.60, and a sandwich costs $2.75. Someone writes 3.6 + 2.75. Then they add 6 and 75 and get 81. So is it $5.81?"
+    },
+    {
+      "id": "line-up",
+      "type": "image",
+      "title": "Points in one line",
+      "image": {
+        "src": "media/chart-line-up.svg",
+        "alt": "A chart with two rows. 3 point 6 0, and below it 2 point 7 5. The points are in one column."
+      },
+      "body": "No. The 6 stands for 6 tenths, and that is 60 hundredths. Write the numbers so that the points line up. Then tenths are under tenths, and hundredths are under hundredths."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is 3.60 + 2.75?",
+      "work": [
+        "Hundredths: 0 + 5 = 5.",
+        "Tenths: 6 + 7 = 13 tenths. That is 1 whole and 3 tenths.",
+        "Ones: 3 + 2 + 1 = 6.",
+        "Check by rounding: 4 + 3 = 7. That is close."
+      ],
+      "answer": "3.60 + 2.75 = 6.35. So it costs $6.35."
+    },
+    {
+      "id": "minus",
+      "type": "example",
+      "title": "Take away",
+      "problem": "What is 6.2 − 2.75?",
+      "work": [
+        "Fill the empty place with a zero: 6.20 − 2.75.",
+        "Hundredths: 0 − 5 does not work. Trade 1 tenth for 10 hundredths. 10 − 5 = 5.",
+        "Tenths: 1 is left. 1 − 7 does not work. Trade 1 whole for 10 tenths. 11 − 7 = 4.",
+        "Ones: 5 are left. 5 − 2 = 3."
+      ],
+      "answer": "6.2 − 2.75 = 3.45."
+    },
+    {
+      "id": "count-up",
+      "type": "text",
+      "title": "Or count up",
+      "body": "You can also count up. For 5 − 1.38, go from 1.38 to 1.40. That is 0.02. From 1.40 to 5 is 3.60. So it is 3.62."
+    },
+    {
+      "id": "try-add",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "rope-two-parts",
+        "type": "numeric",
+        "skills": ["math.place-value.decimals-operate"],
+        "prompt": "A rope is 4.7 meters long. Another one is 1.85 meters long. How long are both together, in meters?",
+        "answer": 6.55,
+        "hints": [
+          {
+            "text": "Write 4.7 with hundredths. Then line up the points.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4.70 + 1.85: 0 + 5 = 5 hundredths. 7 + 8 = 15 tenths. That is 1 whole and 5 tenths. 4 + 1 + 1 = 6.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 5.92,
+            "feedback": "It looks as if you added 7 and 85. But 7 tenths are 70 hundredths."
+          },
+          {
+            "answer": 2.32,
+            "feedback": "The points were not lined up. Write 4.7 as 4.70."
+          },
+          {
+            "answer": 5.55,
+            "feedback": "7 tenths + 8 tenths are 15 tenths. That makes a new whole."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "eight-and-four-tenths",
+          "type": "numeric",
+          "skills": ["math.place-value.decimals-operate"],
+          "prompt": "What is 0.8 + 0.4?",
+          "answer": 1.2,
+          "hints": [
+            {
+              "text": "How many tenths is that? Ten tenths make a whole.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8 tenths + 4 tenths = 12 tenths. That is 1 whole and 2 tenths.",
+          "difficulty": -0.5,
+          "mistakes": [
+            {
+              "answer": 0.12,
+              "feedback": "8 + 4 = 12, but these are 12 *tenths*. Ten tenths make a whole."
+            }
+          ]
+        },
+        {
+          "id": "from-ten",
+          "type": "numeric",
+          "skills": ["math.place-value.decimals-operate"],
+          "prompt": "A jug holds 10 liters. Someone pours out 3.28 liters. How many liters are left?",
+          "answer": 6.72,
+          "hints": [
+            {
+              "text": "Write 10 as 10.00, or count up from 3.28.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10.00 − 3.28. From 3.28 to 3.30 is 0.02. From 3.30 to 10 is 6.70. Together: 6.72.",
+          "difficulty": 0.5,
+          "mistakes": [
+            {
+              "answer": 7.28,
+              "feedback": "10 − 3 = 7. The 0.28 must come off too, not go on top."
+            },
+            {
+              "answer": 7.72,
+              "feedback": "Count up: from 3.28 to 4 is 0.72. Then from 4 to 10."
+            },
+            {
+              "answer": 13.28,
+              "feedback": "You added. How much is *left*?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why do you line up the points, and not the last digits?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you multiply with decimals."
+    }
+  ]
+}
