@@ -1,0 +1,749 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "gears-and-machines-check",
+  "minutes": 42,
+  "title": "Show what you can do",
+  "summary": "Seventeen questions about gears, rods, ratios, electricity and teamwork, and two tasks with your hands.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "automotive-bay"
+  },
+  "items": [
+    {
+      "id": "t-direction",
+      "type": "choice",
+      "skills": ["practical.tools.gears-mechanisms"],
+      "prompt": "The left gear turns to the right, like the hand of a clock. How does the right gear turn, and is it faster or slower?",
+      "image": {
+        "src": "media/gear-ask.svg",
+        "alt": "A gear with 30 teeth at the left turns right. It touches a gear with 10 teeth at the right, which has a question mark."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "to the right, and slower",
+          "feedback": "Two gears that touch do not turn the same way."
+        },
+        {
+          "id": "b",
+          "text": "to the left, and faster"
+        },
+        {
+          "id": "c",
+          "text": "to the left, and slower",
+          "feedback": "It has fewer teeth. So must it turn more or fewer times?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare the numbers of teeth.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Gears that touch turn in opposite directions. The right one has a third of the teeth, so it turns 3 times as often.",
+      "difficulty": 0.49
+    },
+    {
+      "id": "t-turns",
+      "type": "numeric",
+      "skills": ["practical.tools.gears-mechanisms"],
+      "prompt": "A driver with 14 teeth turns a gear with 56 teeth. How many turns of the driver make 2 turns of the other gear?",
+      "answer": 8,
+      "unit": "turns",
+      "hints": [
+        {
+          "text": "How many turns of the driver make *one* turn of the other gear?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "56 to 14 is 4 to 1. So 2 turns need 2 × 4 = 8.",
+      "difficulty": 0.95,
+      "mistakes": [
+        {
+          "answer": 4,
+          "feedback": "This is one turn of the large gear. You need two."
+        },
+        {
+          "answer": 0.5,
+          "feedback": "This is how many times the large gear turns for 2 turns of the driver."
+        }
+      ]
+    },
+    {
+      "id": "t-row",
+      "type": "choice",
+      "skills": ["practical.tools.gears-mechanisms"],
+      "prompt": "Four gears stand in a row. The first one turns to the right. How does the last one turn?",
+      "image": {
+        "src": "media/four-gears.svg",
+        "alt": "Four gears in a row, with 12, 16, 12 and 20 teeth. The first one turns right. The last one has a question mark."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "to the left"
+        },
+        {
+          "id": "b",
+          "text": "to the right",
+          "feedback": "Go from gear to gear, and count the changes."
+        },
+        {
+          "id": "c",
+          "text": "It can’t turn at all.",
+          "feedback": "A row of gears moves freely. Each one only pushes the next."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Write the direction under each gear, one after the other.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Right, left, right, left. Each pair turns the direction around once.",
+      "difficulty": 1.4,
+      "sources": ["direction"]
+    },
+    {
+      "id": "t-hill",
+      "type": "choice",
+      "skills": ["practical.tools.gears-mechanisms"],
+      "prompt": "A cargo bike has to climb a hill with a full load. The wheel at the pedals is the driver. Which pair of toothed wheels makes it easiest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "pedals 42 teeth, back wheel 14",
+          "feedback": "This is fast: one turn of the pedals makes 3 turns of the wheel. It needs a lot of force."
+        },
+        {
+          "id": "b",
+          "text": "pedals 36 teeth, back wheel 18",
+          "feedback": "One turn of the pedals makes 2 turns of the wheel. Another pair is slower and stronger."
+        },
+        {
+          "id": "c",
+          "text": "pedals 28 teeth, back wheel 32"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "For each pair, does the back wheel turn more or less than once for each turn of the pedals?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Here, the back wheel turns less than once for each turn of the pedals. That is slow and strong.",
+      "difficulty": 0.95,
+      "sources": ["bike"]
+    },
+    {
+      "id": "t-rod",
+      "type": "choice",
+      "skills": ["practical.tools.gears-mechanisms"],
+      "prompt": "The upper rod moves to the right. What does the lower rod do?",
+      "image": {
+        "src": "media/rod-ask.svg",
+        "alt": "An upright lever turns around a fixed point in its middle. The rod at its top moves right. The rod at its bottom has a question mark."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It moves to the right.",
+          "feedback": "The fixed point is between the two rods."
+        },
+        {
+          "id": "b",
+          "text": "It moves down.",
+          "feedback": "For that, the lever would need a corner."
+        },
+        {
+          "id": "c",
+          "text": "It moves to the left."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which spot does not move? What happens on its other side?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The lever turns around the fixed point in its middle. So the two ends go in opposite directions.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "t-ratchet",
+      "type": "choice",
+      "skills": ["practical.tools.gears-mechanisms"],
+      "prompt": "A strap that holds a load on a truck clicks while you tighten it, and it does not slip back. What is inside?",
+      "options": [
+        {
+          "id": "a",
+          "text": "an idler between two gears",
+          "feedback": "It turns a direction around. It does not hold."
+        },
+        {
+          "id": "b",
+          "text": "a ratchet wheel and a pawl"
+        },
+        {
+          "id": "c",
+          "text": "a bell crank",
+          "feedback": "It carries a push around a corner."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which machine part clicked in this course?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The click is the pawl that drops behind the next tooth. It lets the wheel turn one way only.",
+      "difficulty": 0.49,
+      "sources": ["ratchet"]
+    },
+    {
+      "id": "t-ratio-words",
+      "type": "choice",
+      "skills": ["math.ratios.ratio-language"],
+      "prompt": "A box holds 3 long bolts for every 5 short bolts. What is the ratio of short bolts to long bolts?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3:5",
+          "feedback": "That is long to short."
+        },
+        {
+          "id": "b",
+          "text": "5:3"
+        },
+        {
+          "id": "c",
+          "text": "8:3",
+          "feedback": "You added the two numbers."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one is named first in the question?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Short bolts are named first, so the 5 comes first.",
+      "difficulty": 0.04
+    },
+    {
+      "id": "t-ratio-find",
+      "type": "numeric",
+      "skills": ["math.ratios.ratio-language"],
+      "prompt": "To mix a cleaner, you take 2 cups of vinegar for every 7 cups of water. You use 6 cups of vinegar. How many cups of water do you need?",
+      "answer": 21,
+      "unit": "cups",
+      "hints": [
+        {
+          "text": "How many times does 2 fit into 6?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 is 3 times 2. So take 3 × 7 = 21 cups of water.",
+      "difficulty": 0.5,
+      "mistakes": [
+        {
+          "answer": 11,
+          "feedback": "You added 4 to both. That changes the mix."
+        },
+        {
+          "answer": 42,
+          "feedback": "You multiplied 6 by 7. But 7 cups go with every *two* cups."
+        }
+      ]
+    },
+    {
+      "id": "t-ratio-gears",
+      "type": "choice",
+      "skills": ["math.ratios.ratio-language"],
+      "prompt": "A gear with 18 teeth drives a gear with 45. Which sentence describes the *teeth*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "For every 1 tooth of the driver, there are 27 teeth on the other gear.",
+          "feedback": "You took 18 from 45. A ratio compares by dividing."
+        },
+        {
+          "id": "b",
+          "text": "For every 5 teeth of the driver, there are 2 on the other gear.",
+          "feedback": "The driver has fewer teeth, not more."
+        },
+        {
+          "id": "c",
+          "text": "For every 2 teeth of the driver, there are 5 on the other gear."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which number goes into 18 and into 45?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "18 to 45 is 2 to 5, because both can be divided by 9.",
+      "difficulty": 1
+    },
+    {
+      "id": "t-ratio-whole",
+      "type": "choice",
+      "skills": ["math.ratios.ratio-language"],
+      "prompt": "A crew in Lima has 6 welders and 9 painters, and nobody else. What is the ratio of welders to *all* people in the crew?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 to 9, or 2 to 3",
+          "feedback": "That is welders to painters."
+        },
+        {
+          "id": "b",
+          "text": "6 to 15, or 2 to 5"
+        },
+        {
+          "id": "c",
+          "text": "9 to 15, or 3 to 5",
+          "feedback": "That is painters to all."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many people are in the crew in all?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All together, there are 6 + 9 = 15 people. 6 to 15 is 2 to 5.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "t-cord",
+      "type": "choice",
+      "skills": ["practical.safety.electrical-safety"],
+      "prompt": "You want to unplug a drill. How do you do it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pull at the cord from where you stand.",
+          "feedback": "This can break the wires inside."
+        },
+        {
+          "id": "b",
+          "text": "Hold the plug, and pull it straight out."
+        },
+        {
+          "id": "c",
+          "text": "Cut the cord with pliers.",
+          "feedback": "Then the current can flow through the pliers and you."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which part is made to be held?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Pull at the plug. The cord is not made to be pulled.",
+      "difficulty": 0.04,
+      "sources": ["cords"]
+    },
+    {
+      "id": "t-line",
+      "type": "choice",
+      "skills": ["practical.safety.electrical-safety"],
+      "prompt": "After a storm, a wire hangs down onto the sidewalk. It does not spark. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move it away with a long stick, so that nobody trips over it on the sidewalk.",
+          "feedback": "A stick can be wet, and you would be far too close."
+        },
+        {
+          "id": "b",
+          "text": "Step over it. Without sparks, it has no power.",
+          "feedback": "You can’t see if it has power."
+        },
+        {
+          "id": "c",
+          "text": "Stay far away, warn others, and have someone call for help."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Can you see electricity in a wire?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A wire on the ground can still have power, also without sparks. Stay at least 35 feet away, and call 911 or the emergency number of your country. The power company makes it safe.",
+      "difficulty": 0.5,
+      "sources": ["downed"]
+    },
+    {
+      "id": "t-water",
+      "type": "choice",
+      "skills": ["practical.safety.electrical-safety"],
+      "prompt": "A basement is flooded, and a pump stands in the water. It is plugged in and does not run. Who should pull the plug?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nobody. Stay out of the water, and get an adult who calls an electrician."
+        },
+        {
+          "id": "b",
+          "text": "you, if you wear dry rubber boots and touch nothing but the plug",
+          "feedback": "Water can get into boots, and your hands touch the plug."
+        },
+        {
+          "id": "c",
+          "text": "you, if you are quick",
+          "feedback": "A shock is faster than you are."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the water connect you to?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Water and electricity together can kill. The power must be switched off from a dry place.",
+      "difficulty": 0.5,
+      "sources": ["cdc-shock"]
+    },
+    {
+      "id": "t-battery",
+      "type": "choice",
+      "skills": ["practical.safety.electrical-safety"],
+      "prompt": "Why do mechanics take off their rings before they work on a car battery?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A ring could scratch the battery.",
+          "feedback": "Think of the metal, not of scratches."
+        },
+        {
+          "id": "b",
+          "text": "A ring that joins a post and other metal gets very hot."
+        },
+        {
+          "id": "c",
+          "text": "12 volts always flow through a ring, even when it touches nothing else at all.",
+          "feedback": "Voltage alone does not flow. The ring must close a path."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What kind of way for current is a ring?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Metal is an easy way for current. A hot ring can’t be taken off quickly.",
+      "difficulty": 1,
+      "sources": ["kbb"]
+    },
+    {
+      "id": "t-list",
+      "type": "choice",
+      "skills": ["practical.working.teamwork"],
+      "prompt": "Which line belongs on a good job list?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Clean up: everyone, sometime.”",
+          "feedback": "Each one will wait for the others."
+        },
+        {
+          "id": "b",
+          "text": "“Clean the bench: Yusuf, by 3 o’clock.”"
+        },
+        {
+          "id": "c",
+          "text": "“Bench!!!”",
+          "feedback": "What about the bench? And who?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for a job, a name and a time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It names the job, one person and a time.",
+      "difficulty": 0.04
+    },
+    {
+      "id": "t-repeat",
+      "type": "choice",
+      "skills": ["practical.working.teamwork"],
+      "prompt": "You ask Kim to loosen bolt 4. Kim says: “Loosening bolt 5.” What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait and see.",
+          "feedback": "Then the wrong bolt comes loose."
+        },
+        {
+          "id": "b",
+          "text": "Loosen bolt 4 yourself, and say nothing about it to Kim.",
+          "feedback": "Kim still works on bolt 5."
+        },
+        {
+          "id": "c",
+          "text": "Say “Stop, bolt 4,” and wait until Kim repeats it."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did you want, and what did you hear?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The repeated words show the mistake before anything happens.",
+      "difficulty": 0.5,
+      "sources": ["check-back"]
+    },
+    {
+      "id": "t-anyone",
+      "type": "choice",
+      "skills": ["practical.working.teamwork"],
+      "prompt": "You are new in a team that moves a heavy machine. One person gives the signals. You see that a strap is tearing. You are not sure that it is bad. What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Call “Stop!” Then show the strap."
+        },
+        {
+          "id": "b",
+          "text": "Ask a friend later what they think.",
+          "feedback": "The strap can tear at any moment."
+        },
+        {
+          "id": "c",
+          "text": "Say nothing. The others have more experience.",
+          "feedback": "Maybe nobody else can see the strap from where they stand."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does it cost if you are wrong, and what if you are right?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A stop that was not needed costs a minute. A stop that nobody called can cost a life.",
+      "difficulty": 1,
+      "sources": ["osha-signals"]
+    },
+    {
+      "id": "t-winch",
+      "type": "task",
+      "skills": ["practical.tools.gears-mechanisms"],
+      "prompt": "Show that you know how a hand winch works, with no hints.",
+      "explanation": "In step 2, the small gear drives the large one. Their teeth push each other, so they turn in opposite directions. The ratchet wheel has teeth, too, but it does not drive another gear.",
+      "difficulty": 0.95,
+      "points": 3,
+      "goal": "Set the winch to *transparent*. Set the step in which one gear drives the other. Then look closely at *both* wheels whose teeth push each other.",
+      "materials": [
+        {
+          "id": "test-winch",
+          "name": "Hand winch",
+          "equipment": "study-model",
+          "model": "hand-winch"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-winch-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-clear",
+              "instruction": "Set the view to transparent.",
+              "action": "set",
+              "target": "test-winch",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-mesh",
+              "instruction": "Set the step in which one gear drives the other.",
+              "action": "set",
+              "target": "test-winch",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "In which step are the gears shown on their own?"
+            }
+          ]
+        },
+        {
+          "id": "t-parts-stage",
+          "title": "Find the gears",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-small",
+              "instruction": "Find the gear that drives.",
+              "action": "inspect",
+              "target": "test-winch-small-gear",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It sits on the shaft of the crank.",
+              "find": true
+            },
+            {
+              "id": "t-large",
+              "instruction": "Find the gear that is driven.",
+              "action": "inspect",
+              "target": "test-winch-large-gear",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It has three times as many teeth as the first gear.",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "t-gears",
+      "type": "task",
+      "skills": ["practical.tools.gears-mechanisms", "math.ratios.ratio-language"],
+      "prompt": "Choose gears for a new job, and prove that they work. There are no hints.",
+      "explanation": "3 to 1 with a left gear of 20 teeth needs 60 teeth at the right. A gear between them makes both turn the same way. 9 turns of the crank then make 3.",
+      "difficulty": 0.95,
+      "points": 4,
+      "goal": "A gate should turn the *same* way as its crank. For every 3 turns of the crank, the right gear turns *once*. The left gear has 20 teeth. Set the gears. Look closely before you turn: is anything between the teeth? Then turn the crank 9 times, and look closely at the result.",
+      "materials": [
+        {
+          "id": "gate-gears",
+          "name": "Gear set",
+          "equipment": "gear-set"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-gear-stage",
+          "title": "Build it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-left",
+              "instruction": "Set the left gear.",
+              "action": "set",
+              "target": "gate-gears",
+              "check": {
+                "type": "equals",
+                "property": "driver",
+                "value": 20
+              },
+              "feedback": "The goal names the teeth of the left gear."
+            },
+            {
+              "id": "t-right",
+              "instruction": "Set the right gear.",
+              "action": "set",
+              "target": "gate-gears",
+              "check": {
+                "type": "equals",
+                "property": "driven",
+                "value": 60
+              },
+              "feedback": "For every 3 turns of the left gear, the right one should turn once."
+            },
+            {
+              "id": "t-between",
+              "instruction": "Make the direction right.",
+              "action": "set",
+              "target": "gate-gears",
+              "check": {
+                "type": "equals",
+                "property": "between",
+                "value": "one"
+              },
+              "feedback": "Two gears that touch turn in opposite directions."
+            }
+          ]
+        },
+        {
+          "id": "t-proof-stage",
+          "title": "Prove it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-look",
+              "instruction": "Look closely at the gears before you turn them.",
+              "action": "inspect",
+              "target": "gate-gears",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Look before you turn."
+            },
+            {
+              "id": "t-crank",
+              "instruction": "Turn the crank as many times as the goal says.",
+              "action": "set",
+              "target": "gate-gears",
+              "check": {
+                "type": "equals",
+                "property": "turns",
+                "value": 9
+              },
+              "feedback": "The goal names the turns of the crank."
+            },
+            {
+              "id": "t-result",
+              "instruction": "Look closely at the result.",
+              "action": "inspect",
+              "target": "gate-gears",
+              "check": {
+                "type": "done"
+              }
+            }
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "id": "t-not-clear",
+          "name": "Turning gears before you look",
+          "severity": "caution",
+          "teaching": "Gears pull in whatever lies between their teeth. Look first. Then turn, with your other hand far away.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-look",
+            "before": "t-crank"
+          },
+          "sources": ["osha-guard"]
+        }
+      ]
+    }
+  ]
+}

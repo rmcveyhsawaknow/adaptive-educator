@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "strong-or-fast",
+  "title": "Strong or fast",
+  "summary": "Choose gears that are strong or gears that are fast, and see why you can’t have both.",
+  "skills": ["practical.tools.gears-mechanisms", "math.ratios.ratio-language"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-opposite",
+        "type": "choice",
+        "skills": ["practical.tools.gears-mechanisms"],
+        "prompt": "A gear with 10 teeth drives a gear with 30. Which one turns faster?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the one with 10 teeth"
+          },
+          {
+            "id": "b",
+            "text": "the one with 30 teeth",
+            "feedback": "It needs more teeth for each turn."
+          },
+          {
+            "id": "c",
+            "text": "Both turn at the same speed.",
+            "feedback": "They pass the same number of teeth. But they do not have the same number."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one gets around with fewer teeth?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The small one makes 3 turns while the large one makes 1.",
+        "difficulty": 0.49
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Up the hill",
+      "body": "You ride a bike up a steep hill. You shift, and the pedals get easy. But now your feet spin, and the bike crawls. Did you win or lose?"
+    },
+    {
+      "id": "body",
+      "type": "text",
+      "title": "A trade",
+      "body": "A small driver and a large driven gear turn slowly, but they are *strong*. A large driver and a small driven gear are *fast*, but weak.\n\nThe turning force has a name: **torque**. More speed always costs torque, and more torque always costs speed. No gear gives you both.",
+      "sources": ["wpi"]
+    },
+    {
+      "id": "bike",
+      "type": "text",
+      "title": "On a bike",
+      "body": "Your bike shows it. A chain joins the two toothed wheels, so here both turn the *same* way.\n\n- For a steep hill, you choose a gear with *more* turns of the pedals for each turn of the wheel.\n- On a flat road, one turn of the pedals makes the wheel turn several times.",
+      "sources": ["bike", "direction"]
+    },
+    {
+      "id": "between",
+      "type": "image",
+      "title": "One in the middle",
+      "image": {
+        "src": "media/idler.svg",
+        "alt": "Three gears in a row, with 12, 8 and 24 teeth. The first turns right, the second left, and the third right."
+      },
+      "body": "Do you want both gears to turn the same way? Put one more gear between them, an **idler**. It turns the direction around once more. But it does not change the speed: here, it is still 24 to 12, or 2 to 1. Each gear just passes on the teeth.",
+      "sources": ["direction"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A hoist has a driver with 9 teeth and a driven gear with 45. Between them is an idler with 15 teeth. How many turns of the crank make one turn of the driven gear? Does it turn the same way as the crank?",
+      "work": [
+        "The idler does not count for the speed. Compare the first and the last gear: 45 to 9 is 5 to 1.",
+        "Direction: the idler turns the other way, and the last gear turns back again."
+      ],
+      "answer": "It needs 5 turns, and both turn the same way."
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Choose the gears",
+      "item": {
+        "id": "choose-hoist",
+        "type": "choice",
+        "skills": ["practical.tools.gears-mechanisms"],
+        "prompt": "You want to lift a heavy engine by hand. Which gears make it easiest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "driver 40 teeth, driven 10",
+            "feedback": "This is fast, but it takes far more force."
+          },
+          {
+            "id": "b",
+            "text": "driver 20 teeth, driven 20",
+            "feedback": "This gives you no help at all."
+          },
+          {
+            "id": "c",
+            "text": "driver 10 teeth, driven 40"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which pair turns the hoist most slowly?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A small driver and a large driven gear are slow and strong.",
+        "difficulty": 0.95,
+        "sources": ["wpi"]
+      },
+      "others": [
+        {
+          "id": "fast-pair",
+          "type": "choice",
+          "skills": ["practical.tools.gears-mechanisms"],
+          "prompt": "A hand mixer should spin fast while you turn the handle slowly. What does it need?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a large driver and a small driven gear"
+            },
+            {
+              "id": "b",
+              "text": "a small driver and a large driven gear",
+              "feedback": "This makes it slow and strong."
+            },
+            {
+              "id": "c",
+              "text": "two gears of the same size",
+              "feedback": "Then it turns only as fast as your hand."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which gear makes several turns while the other one makes one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One turn of the large gear pushes many teeth. So the small one spins several times.",
+          "difficulty": 0.49
+        },
+        {
+          "id": "idler-turns",
+          "type": "numeric",
+          "skills": ["practical.tools.gears-mechanisms"],
+          "prompt": "A driver with 12 teeth turns an idler with 30. The idler turns a gear with 36 teeth. You turn the driver 9 times. How many times does the last gear turn?",
+          "answer": 3,
+          "unit": "turns",
+          "hints": [
+            {
+              "text": "How many teeth does the driver push in all? Each gear passes on the same number.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The idler does not change the speed. 36 to 12 is 3 to 1, and 9 ÷ 3 = 3.",
+          "difficulty": 1.4,
+          "mistakes": [
+            {
+              "answer": 27,
+              "feedback": "The larger gear turns less often than the driver."
+            },
+            {
+              "answer": 3.6,
+              "feedback": "This is how many times the idler turns. Go on to the last gear."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-count",
+      "type": "check",
+      "title": "Turn for turn",
+      "item": {
+        "id": "ratio-pedal",
+        "type": "numeric",
+        "skills": ["math.ratios.ratio-language"],
+        "prompt": "For every 2 turns of the pedals, a wheel turns 5 times. You pedal 8 turns. How many times does the wheel turn?",
+        "answer": 20,
+        "unit": "turns",
+        "hints": [
+          {
+            "text": "How many groups of 2 turns are in 8?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 is 4 times 2. So the wheel turns 4 × 5 = 20 times.",
+        "difficulty": 0.5,
+        "mistakes": [
+          {
+            "answer": 11,
+            "feedback": "You added 3. Think in groups of 2 turns."
+          },
+          {
+            "answer": 40,
+            "feedback": "You multiplied 8 by 5. But 5 turns come from every *two* turns of the pedals."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "ratio-double",
+          "type": "numeric",
+          "skills": ["math.ratios.ratio-language"],
+          "prompt": "For every 1 turn of a crank, a fan turns 4 times. You turn the crank 3 times. How many times does the fan turn?",
+          "answer": 12,
+          "unit": "turns",
+          "hints": [
+            {
+              "text": "What happens for each of the 3 turns?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 × 4 = 12.",
+          "difficulty": 0.04,
+          "mistakes": [
+            {
+              "answer": 7,
+              "feedback": "You added. Each turn of the crank makes 4 turns."
+            }
+          ]
+        },
+        {
+          "id": "ratio-same",
+          "type": "choice",
+          "skills": ["math.ratios.ratio-language"],
+          "prompt": "Which pair of gears has the same ratio of driver to driven as 12 to 30?",
+          "options": [
+            {
+              "id": "a",
+              "text": "18 to 36",
+              "feedback": "This is 1 to 2."
+            },
+            {
+              "id": "b",
+              "text": "16 to 40"
+            },
+            {
+              "id": "c",
+              "text": "22 to 40",
+              "feedback": "You added 10 to both. That changes the ratio."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Make the numbers of each ratio as small as you can.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 to 30 is 2 to 5, and 16 to 40 is 2 to 5, too.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Look at a bike",
+      "body": "If you have a bike with gears, look at the back wheel. Which toothed wheel do you need for a hill, a large one or a small one? (It is a large one. The back wheel is driven, so a large one makes it slow and strong.) Look only while the bike stands still."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Rods that move”. Machines can do a lot without any teeth."
+    }
+  ]
+}
