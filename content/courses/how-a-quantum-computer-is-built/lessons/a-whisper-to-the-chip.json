@@ -1,0 +1,325 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-whisper-to-the-chip",
+  "title": "A whisper to the chip",
+  "summary": "Follow a control pulse down to the qubit and its answer back up.",
+  "skills": ["science.quantum.cold-vacuum-control"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-shield",
+        "type": "choice",
+        "skills": ["science.quantum.cold-vacuum-control"],
+        "prompt": "Which part keeps heat out that is carried by moving gas?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the shiny shields",
+            "feedback": "They stop heat that shines."
+          },
+          {
+            "id": "b",
+            "text": "the vacuum"
+          },
+          {
+            "id": "c",
+            "text": "the thin rods",
+            "feedback": "They hold the plates."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What was pumped out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "No gas means no moving gas.",
+        "difficulty": 2.7,
+        "sources": ["bluefors"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Shout or whisper?",
+      "body": "You want to wake one person in a quiet room without waking the others. Would you shout, or whisper? The electronics of a quantum computer have the same problem."
+    },
+    {
+      "id": "pulse",
+      "type": "text",
+      "title": "A burst of microwaves",
+      "body": "A superconducting qubit is controlled with a **pulse**: a short burst of microwaves. Its frequency is often around 5 gigahertz, not far from the ones that Wi-Fi uses. The length and strength of the pulse decide how far the state turns. That is a gate.",
+      "sources": ["krinner"]
+    },
+    {
+      "id": "noise",
+      "type": "text",
+      "title": "The wire brings noise",
+      "body": "But a wire from a warm room carries more than the pulse. Everything warm sends out random waves, called *thermal noise*. This noise would run down the wire and shake the qubit. You can’t filter it out completely, because some of it has the same frequency as the pulse.",
+      "sources": ["krinner"]
+    },
+    {
+      "id": "damping",
+      "type": "image",
+      "title": "Make it weaker, three times",
+      "image": {
+        "src": "media/damping.svg",
+        "alt": "Strength of a signal at four places. Room: 1,000,000. At 4 kelvin: 10,000. At 0.1 kelvin: 100. At 0.01 kelvin: 1. Each arrow says divided by 100."
+      },
+      "body": "The trick is to shout at the top and make everything weaker on the way. An **attenuator** lets only a small part of the power through. Engineers often use three of them, and each one passes 1 part in 100.",
+      "sources": ["krinner"]
+    },
+    {
+      "id": "why-steps",
+      "type": "text",
+      "title": "Why it works",
+      "body": "The pulse gets weaker, too. That is no problem: you start with a strong one. The noise from the room starts out weak, so after three attenuators almost none of it is left. Each attenuator also makes a little noise of its own, but it is cold there, so this noise is small. That is why they sit on cold plates.",
+      "sources": ["krinner"]
+    },
+    {
+      "id": "scene-send",
+      "type": "scene",
+      "title": "Down the wire",
+      "cue": "focus",
+      "target": "attenuators",
+      "model": "quantum-refrigerator",
+      "view": "cutaway",
+      "step": "send",
+      "body": "The red ball gets smaller at three plates. At the end, only a whisper arrives at the chip. The heat that the attenuators take out of the pulse goes into the plates. The lowest plate can carry away only some millionths of a watt, so little may be left for it.",
+      "sources": ["krinner"]
+    },
+    {
+      "id": "scene-answer",
+      "type": "scene",
+      "title": "Up the wire",
+      "cue": "focus",
+      "target": "amplifier",
+      "model": "quantum-refrigerator",
+      "view": "cutaway",
+      "step": "answer",
+      "body": "To read a qubit, another pulse is sent to the chip. What comes back is extremely faint. An **amplifier** on the 4 kelvin plate makes it stronger. It gives off too much heat for the lowest plate, so it sits higher up. A computer in the room then works out if the answer was 0 or 1.",
+      "sources": ["krinner"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A pulse starts with a power of 5,000,000 units. It passes three attenuators, and each one lets 1 part in 100 through. What arrives?",
+      "work": [
+        "After the first: 5,000,000 ÷ 100 = 50,000.",
+        "After the second: 50,000 ÷ 100 = 500.",
+        "After the third: 500 ÷ 100 = 5."
+      ],
+      "answer": "5 units arrive, a millionth of the start."
+    },
+    {
+      "id": "try-damp",
+      "type": "check",
+      "title": "How weak does it get?",
+      "item": {
+        "id": "two-dampers",
+        "type": "numeric",
+        "skills": ["science.quantum.cold-vacuum-control"],
+        "prompt": "A pulse of 800,000 units passes *two* attenuators. Each one lets 1 part in 100 through. How many units are left?",
+        "answer": 80,
+        "unit": "units",
+        "hints": [
+          {
+            "text": "Divide once for each attenuator.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "800,000 ÷ 100 = 8,000, and 8,000 ÷ 100 = 80.",
+        "difficulty": 3.2,
+        "mistakes": [
+          {
+            "answer": 8000,
+            "feedback": "This is after the first one."
+          },
+          {
+            "answer": 4000,
+            "feedback": "You divided by 200. Divide by 100, and then again by 100."
+          },
+          {
+            "answer": 0.8,
+            "feedback": "This is after three."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "one-damper",
+          "type": "numeric",
+          "skills": ["science.quantum.cold-vacuum-control"],
+          "prompt": "A pulse of 30,000 units passes one attenuator that lets 1 part in 100 through. How many units are left?",
+          "answer": 300,
+          "unit": "units",
+          "hints": [
+            {
+              "text": "Divide by 100.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "30,000 ÷ 100 = 300.",
+          "difficulty": 2.7,
+          "mistakes": [
+            {
+              "answer": 29900,
+              "feedback": "You subtracted 100. One part in 100 gets through."
+            },
+            {
+              "answer": 3000,
+              "feedback": "You divided by 10."
+            }
+          ]
+        },
+        {
+          "id": "start-strong",
+          "type": "numeric",
+          "skills": ["science.quantum.cold-vacuum-control"],
+          "prompt": "3 units have to arrive after three attenuators. Each one lets 1 part in 100 through. How many units must you send?",
+          "answer": 3000000,
+          "unit": "units",
+          "hints": [
+            {
+              "text": "Go the way backward. What do you do at each attenuator?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Go back up: 3 × 100 = 300, then 30,000, then 3,000,000.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 900,
+              "feedback": "You multiplied by 300. Multiply by 100 three times."
+            },
+            {
+              "answer": 30000,
+              "feedback": "This is only two attenuators."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-place",
+      "type": "check",
+      "title": "Where does it go?",
+      "item": {
+        "id": "wrong-place",
+        "type": "choice",
+        "skills": ["science.quantum.cold-vacuum-control"],
+        "prompt": "Someone puts all three attenuators at the top, in the warm room. The pulse arrives with the right strength. What goes wrong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Warm attenuators make noise of their own, and it runs down to the chip."
+          },
+          {
+            "id": "b",
+            "text": "The pulse becomes too weak, so the qubit does not notice it at all.",
+            "feedback": "The strength is the same in total."
+          },
+          {
+            "id": "c",
+            "text": "Nothing goes wrong.",
+            "feedback": "Think of what every warm part sends out."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does each warm part add to the wire?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Everything warm sends out random waves. Cold attenuators send out far less.",
+        "difficulty": 3.2,
+        "sources": ["krinner"]
+      },
+      "others": [
+        {
+          "id": "place-easy",
+          "type": "choice",
+          "skills": ["science.quantum.cold-vacuum-control"],
+          "prompt": "What does the amplifier do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It cools the answer.",
+              "feedback": "It works on the signal. It does not cool."
+            },
+            {
+              "id": "b",
+              "text": "It makes the pulse weaker on its way down to the chip.",
+              "feedback": "That is the job of the attenuators."
+            },
+            {
+              "id": "c",
+              "text": "It makes the faint answer from the chip stronger."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is it on the wire that goes down, or on the one that comes up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The answer is too faint for the electronics in the room.",
+          "difficulty": 2.7,
+          "sources": ["krinner"]
+        },
+        {
+          "id": "place-hard",
+          "type": "choice",
+          "skills": ["science.quantum.cold-vacuum-control"],
+          "prompt": "The lowest plate can carry away about 13 millionths of a watt. Suppose an amplifier gives off 5 thousandths of a watt. Why is it on a higher plate?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Because the faint signal has to travel farther to get up there.",
+              "feedback": "The distance is not the point. Compare the two amounts of heat."
+            },
+            {
+              "id": "b",
+              "text": "Because its heat is far more than the lowest plate can take away."
+            },
+            {
+              "id": "c",
+              "text": "Because amplifiers only work when they are warm.",
+              "feedback": "4 kelvin is not warm."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many millionths are one thousandth?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 thousandths are 5,000 millionths, hundreds of times more than 13. The lowest plate would warm up.",
+          "difficulty": 3.7,
+          "sources": ["krinner"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "From your world",
+      "body": "Where else do people send a strong signal and make it weaker on purpose, or catch a weak one and make it stronger? Think of dimmers, hearing aids and radios."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What stops us at a thousand?” You find out why more qubits are not enough."
+    }
+  ]
+}

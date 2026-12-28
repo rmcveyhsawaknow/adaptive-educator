@@ -1,0 +1,303 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "quantum-refrigerator",
+  "name": "Quantum computer refrigerator",
+  "kind": "machine",
+  "summary": "A dilution refrigerator, in small. The real one hangs from a frame and can be taller than a person. It keeps a chip with superconducting qubits colder than outer space.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the can and the shields"
+  },
+  "groups": [
+    {
+      "id": "keeps",
+      "name": "Keeps heat out"
+    },
+    {
+      "id": "cools",
+      "name": "Cools"
+    },
+    {
+      "id": "signals",
+      "name": "Carries signals"
+    },
+    {
+      "id": "moves",
+      "name": "Moves"
+    }
+  ],
+  "parts": [
+    {
+      "id": "can",
+      "name": "Vacuum can",
+      "about": "A closed metal can around everything. Nearly all the air is pumped out of it, so no air can carry heat to the cold parts.",
+      "layer": "shell",
+      "group": "keeps",
+      "sources": ["bluefors"]
+    },
+    {
+      "id": "shields",
+      "name": "Heat shields",
+      "about": "Three thin metal cans, one inside the other. Each hangs from a cold plate and stops heat that shines in from warmer parts.",
+      "layer": "shell",
+      "group": "keeps",
+      "sources": ["bluefors", "krinner"]
+    },
+    {
+      "id": "top-plate",
+      "name": "Top plate",
+      "about": "The lid of the can, at room temperature. Everything hangs from it, and all wires and pipes come in through it.",
+      "layer": "outside",
+      "group": "keeps",
+      "sources": ["bluefors"]
+    },
+    {
+      "id": "pulse-tube",
+      "name": "Pulse tube cooler",
+      "about": "It cools with helium gas that is squeezed and let go again. It has two cold ends: one at about 50 kelvin, one at about 4 kelvin.",
+      "layer": "inside",
+      "group": "cools",
+      "sources": ["fermilab", "bluefors"]
+    },
+    {
+      "id": "plate-50",
+      "name": "50 kelvin plate",
+      "about": "The first cold plate. At 50 kelvin (−223 °C, −370 °F), air would be solid.",
+      "layer": "inside",
+      "group": "cools",
+      "sources": ["fermilab"]
+    },
+    {
+      "id": "plate-4",
+      "name": "4 kelvin plate",
+      "about": "The second cold plate, at 4 kelvin (−269 °C, −452 °F). The pulse tube can’t make any plate colder than this.",
+      "layer": "inside",
+      "group": "cools",
+      "sources": ["fermilab", "bluefors"]
+    },
+    {
+      "id": "still",
+      "name": "Still",
+      "about": "A pot on the third plate, at about 1 kelvin. Helium-3 turns to gas here and is pumped away through the wide pipe.",
+      "layer": "inside",
+      "group": "cools",
+      "sources": ["fermilab", "bluefors"]
+    },
+    {
+      "id": "cold-plate",
+      "name": "Cold plate and heat exchangers",
+      "about": "The fourth plate, at about 0.1 kelvin, with copper blocks above and below it. In the blocks, cold helium on its way up cools the helium on its way down.",
+      "layer": "inside",
+      "group": "cools",
+      "sources": ["fermilab"]
+    },
+    {
+      "id": "mixing-chamber",
+      "name": "Mixing chamber",
+      "about": "A pot on the lowest and coldest plate, at about 0.01 kelvin. Two liquids meet in it. The light one is nearly pure helium-3. It floats on the dark one, which is mostly ordinary helium with a little helium-3 in it.",
+      "layer": "inside",
+      "group": "cools",
+      "sources": ["fermilab", "bluefors"]
+    },
+    {
+      "id": "helium",
+      "name": "Helium-3",
+      "about": "Blue balls. Helium-3 is a rare, light kind of helium. It goes down one pipe and up another, again and again.",
+      "layer": "inside",
+      "group": "moves",
+      "sources": ["bluefors", "fermilab"]
+    },
+    {
+      "id": "wires",
+      "name": "Signal wires",
+      "about": "Thin metal cables from the top plate to the chip. They carry microwave pulses down to the qubits, and the answers back up.",
+      "layer": "inside",
+      "group": "signals",
+      "sources": ["krinner"]
+    },
+    {
+      "id": "attenuators",
+      "name": "Attenuators",
+      "about": "Small metal cylinders on the wires that go down. Each one makes the pulse weaker, and the noise from the warm end with it.",
+      "layer": "inside",
+      "group": "signals",
+      "sources": ["krinner"]
+    },
+    {
+      "id": "chip",
+      "name": "Qubit chip",
+      "about": "A dark square in a copper holder, under the coldest plate. The five small crosses on it are the qubits.",
+      "layer": "inside",
+      "group": "signals",
+      "sources": ["nist"]
+    },
+    {
+      "id": "amplifier",
+      "name": "Amplifier",
+      "about": "A small gold box on the 4 kelvin plate. It makes the weak answer from the chip stronger.",
+      "layer": "inside",
+      "group": "signals",
+      "sources": ["krinner"]
+    },
+    {
+      "id": "pulse",
+      "name": "Pulse",
+      "about": "A red ball for a microwave pulse. Its size shows how strong the pulse is.",
+      "layer": "inside",
+      "group": "moves",
+      "sources": ["krinner"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "precool",
+      "name": "The first two plates",
+      "body": "The pulse tube cools the first plate to about 50 kelvin and the second to about 4 kelvin. That is cold, but not nearly cold enough for the chip.",
+      "parts": ["pulse-tube", "plate-50", "plate-4"],
+      "at": 0.02,
+      "sources": ["fermilab"]
+    },
+    {
+      "id": "down",
+      "name": "Helium-3 goes down",
+      "body": "Helium-3 flows down the thin pipe on the left. Each plate and each copper block takes some of its heat, and it becomes a liquid.",
+      "parts": ["helium", "still", "cold-plate", "plate-50", "plate-4"],
+      "at": 0.14,
+      "sources": ["fermilab"]
+    },
+    {
+      "id": "mix",
+      "name": "Mixing takes heat",
+      "body": "In the mixing chamber, helium-3 moves from the light liquid into the dark one. This takes up heat, as sweat does when it dries. So the lowest plate gets cold.",
+      "parts": ["mixing-chamber", "helium"],
+      "at": 0.26,
+      "closeUp": "mixing-chamber",
+      "sources": ["fermilab", "bluefors"]
+    },
+    {
+      "id": "up",
+      "name": "Helium-3 comes back",
+      "body": "It rises on the right to the still, turns to gas, and is pumped out through the wide pipe. Outside, it is cleaned and sent down again.",
+      "parts": ["still", "helium"],
+      "at": 0.38,
+      "sources": ["fermilab"]
+    },
+    {
+      "id": "send",
+      "name": "A pulse goes down",
+      "body": "Now a signal. A microwave pulse runs down a wire. At each of three plates on its way, an attenuator makes it weaker, so the noise from the warm room does not reach the chip.",
+      "parts": ["wires", "attenuators", "pulse"],
+      "at": 0.6,
+      "sources": ["krinner"]
+    },
+    {
+      "id": "act",
+      "name": "The pulse meets a qubit",
+      "body": "The weak pulse arrives at the chip. It turns the state of a qubit, or asks for its value.",
+      "parts": ["chip", "pulse"],
+      "at": 0.76,
+      "closeUp": "chip",
+      "sources": ["krinner", "nist"]
+    },
+    {
+      "id": "answer",
+      "name": "The answer goes up",
+      "body": "A faint signal leaves the chip on another wire, on the left. On the 4 kelvin plate, the amplifier makes it stronger, so the computer outside can read it.",
+      "parts": ["amplifier", "wires", "pulse"],
+      "at": 0.95,
+      "closeUp": "amplifier",
+      "sources": ["krinner"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "facts": [
+    {
+      "text": "Empty space, far from all stars, is at about 2.7 kelvin. The chip is kept more than 100 times colder.",
+      "sources": ["nasa", "fermilab"]
+    },
+    {
+      "text": "Heat can shake a qubit out of its state. That is one main reason for all this cold.",
+      "sources": ["fermilab"]
+    },
+    {
+      "text": "A plan for 50 qubits needed 124 signal wires. That is one of the limits when machines grow.",
+      "sources": ["krinner"]
+    }
+  ],
+  "simplifies": [
+    "The real machine is many times larger. Gaps, wires and the chip are not in scale with each other, and the qubits are far too large.",
+    "Only a few wires are drawn, and they run straight. Real wires have bends, so that they can shrink in the cold.",
+    "The front of the mixing chamber is open here, so that you see both liquids. The real one is closed, and the liquids look alike. The colors only tell them apart.",
+    "The balls of helium-3 and the pulse are drawn outside the pipes and wires. Real helium atoms cannot be seen, and a real pulse takes only billionths of a second to get down.",
+    "The heat exchangers are drawn as four plain blocks. Real ones also have coiled pipes, and silver powder inside.",
+    "A magnetic shield around the chip, filters, and parts that keep noise out of the wire for the answer are left out.",
+    "The thin pipe down passes through the pot of the still in a tube of its own, so the two streams do not mix there. The pipe up really starts low down, in the dark liquid.",
+    "One red ball shows every signal. In a real machine, the pulse that turns a qubit and the pulse that reads it are different ones.",
+    "Some machines have one more shield, on the lowest plate. The still also has a small heater, which is not shown.",
+    "The pumps, the frame and the electronics stand outside and are not shown."
+  ],
+  "sources": [
+    {
+      "id": "fermilab",
+      "title": "Cryogenics (lecture, US Quantum Information Science Summer School)",
+      "publisher": "Fermi National Accelerator Laboratory",
+      "url": "https://indico.fnal.gov/event/60408/sessions/22939/attachments/170007/228411/USQIS_SummerSchool_Cryogenics_Hollister.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "very important in many quantum systems where external energy inputs can upset the quantum states",
+        "50 K (First stage pulse tube)",
+        "4 K (Second stage pulse tube)",
+        "0.01 K (Mixing chamber)",
+        "3He is pumped away from the still."
+      ]
+    },
+    {
+      "id": "bluefors",
+      "title": "Components of the Dilution Refrigerator Measurement System",
+      "publisher": "Bluefors",
+      "url": "https://bluefors.com/stories/components-of-the-dilution-refrigerator-measurement-system/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "there is a vacuum can covering the system",
+        "each of the different temperature stages are covered by a radiation shield"
+      ]
+    },
+    {
+      "id": "krinner",
+      "title": "Engineering cryogenic setups for 100-qubit scale superconducting circuit systems",
+      "publisher": "EPJ Quantum Technology",
+      "url": "https://doi.org/10.1140/epjqt/s40507-019-0072-0",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Each temperature stage i except for the cold plate is fitted with a dedicated heat shield",
+        "Engineered dissipation is necessary to thermalize the incoming radiation fields"
+      ]
+    },
+    {
+      "id": "nist",
+      "title": "Quantum Computing Explained",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://www.nist.gov/quantum-information-science/quantum-computing-explained",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Tiny integrated circuits on a chip are cooled to near absolute zero temperature."]
+    },
+    {
+      "id": "nasa",
+      "title": "COBE: Science",
+      "publisher": "National Aeronautics and Space Administration",
+      "url": "https://science.nasa.gov/mission/cobe/science",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["with a temperature of 2.725 K"]
+    }
+  ]
+}
