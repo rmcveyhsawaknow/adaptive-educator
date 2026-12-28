@@ -172,34 +172,34 @@
       "sources": ["nasa-unit"]
     },
     {
-      "id": "check-edge",
+      "id": "check-review",
       "type": "choice",
       "skills": ["engineering.computer.testing-review"],
-      "prompt": "“From 18 °C on, the fan runs.” The sensor shows whole degrees. You can afford only two tests. Which two place the limit exactly?",
+      "prompt": "A change adds a speed limit of 80 to the program of a delivery robot. All tests pass. What can a reviewer find that these tests did not?",
       "options": [
         {
           "id": "a",
-          "text": "10 and 30 °C",
-          "feedback": "Between these two, the limit could be anywhere."
+          "text": "that the new program runs without stopping",
+          "feedback": "The tests have shown this already."
         },
         {
           "id": "b",
-          "text": "18 and 19 °C",
-          "feedback": "Both should run. A fan that starts at 12 °C would pass."
+          "text": "that 80 is a larger number than 70",
+          "feedback": "This is true, and it helps nobody."
         },
         {
           "id": "c",
-          "text": "17 and 18 °C"
+          "text": "that nobody wrote if it is km/h or mph"
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "On which two neighbors should the answers differ?",
+          "text": "What should a reviewer look for?",
           "cost": 0.25
         }
       ],
-      "explanation": "At 17, it must stand still. At 18, it must run. No other limit in whole degrees passes both.",
+      "explanation": "Tests check only what somebody thought of. A reader can ask what is *missing*, such as a unit.",
       "difficulty": 2.9
     },
     {
@@ -237,7 +237,7 @@
       "id": "check-table",
       "type": "choice",
       "skills": ["engineering.computer.testing-review"],
-      "prompt": "The requirement for a shop’s awning says: “It goes in when it is windy. It goes out in rain, so that people stay dry.” A tester filled in this table. What should the tester do *before* the program is written?",
+      "prompt": "The requirement for a shop’s awning says: “It is normally out, for shade. It goes in when it is windy. It goes out in rain, so that people stay dry.” A tester filled in this table. What should the tester do *before* the program is written?",
       "image": {
         "src": "media/t-table.svg",
         "alt": "Table. Rain no, windy no: awning out. No, yes: in. Yes, no: out. Yes, yes: in."

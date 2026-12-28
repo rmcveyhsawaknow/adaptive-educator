@@ -71,7 +71,7 @@
       "id": "habits",
       "type": "text",
       "title": "Small damage",
-      "body": "Three more habits keep the damage small.\n\n- **Fewest rights.** Each person and each part may do only what the job needs. A screen that *shows* the pressure can’t *change* it.\n- **Safe from the start.** A new device comes with the safe settings switched on, and without a password that everyone knows.\n- **Know your parts.** Most programs use code from others. Keep a list, and update it when a hole is found.",
+      "body": "Three more habits keep the damage small.\n\n- **Fewest rights.** Each person and each part may do only what the job needs. A screen that *shows* the pressure can’t *change* it.\n- **Safe from the start.** A new device comes with the safe settings switched on. Nobody has to find them first.\n- **Know your parts.** Most programs use code from others. Keep a list, and update it when a hole is found.",
       "sources": ["nist-ssdf"]
     },
     {
@@ -194,19 +194,19 @@
       "title": "The trip of the power station",
       "image": {
         "src": "media/trip-rule.svg",
-        "alt": "Three boxes lead to “or”: grid lost, overspeed, and 2 of 3 pressure sensors high. “Or” leads to “close gates”."
+        "alt": "Three boxes lead to “or”: grid lost, red button, and 2 of 3 speed sensors too fast. “Or” leads to “close gates”."
       },
-      "body": "Now a real-sized job. All engineering courses in this app work on one machine: a **pumped-storage power station**. At night it pumps water up to a lake, and in the evening the water makes electricity. The station is made up.\n\n“From gates to a computer” hands you the **trip rule**: close the gates if the grid is lost, *or* the machine turns too fast, *or* at least two of three pressure sensors are high. Three questions, joined by “or”. One “yes” is enough."
+      "body": "Now a real-sized job. All engineering courses in this app work on one machine: a **pumped-storage power station**. At night it pumps water up to a lake, and in the evening the water makes electricity. The station is made up.\n\n“From gates to a computer” hands you the **trip rule**: close the gates if the grid is lost, *or* someone presses the red button, *or* at least two of three speed sensors say “too fast”. Three questions, joined by “or”. One “yes” is enough."
     },
     {
       "id": "station-tests",
       "type": "example",
-      "problem": "One pressure sensor may be broken. Which tests show that the trip still works? Take the grid as present and the speed as normal, so that only the pressure decides.",
+      "problem": "One speed sensor may be broken. Which tests show that the trip still works? The grid is there, and nobody presses the button. So only the speed decides.",
       "work": [
-        "Sensor A is stuck at “low”, and the pressure is high. B and C say “high”. The gates must *close*.",
-        "Sensor A is stuck at “high”, and all is well. B and C say “low”. The gates must *stay open*.",
+        "Sensor A is stuck at “normal”, and the machine turns too fast. B and C say “too fast”. The gates must *close*.",
+        "Sensor A is stuck at “too fast”, and all is well. B and C say “normal”. The gates must *stay open*.",
         "The same can happen to B, and to C. So there are 3 × 2 = 6 tests.",
-        "Two more tests show that the other two reasons work alone: the grid is lost, and the machine turns too fast. In both, all three sensors are low."
+        "Two more tests show that the other two reasons work alone: the grid is lost, and someone presses the button. In both, all three sensors say “normal”."
       ],
       "answer": "Eight tests. Each one has an expected answer that comes from the rule, and not from the program."
     },
@@ -218,11 +218,11 @@
         "id": "station-expect",
         "type": "choice",
         "skills": ["engineering.computer.reliability-security", "engineering.computer.testing-review"],
-        "prompt": "The grid is there, and the speed is normal. Pressure sensor C is stuck at “high”. A and B say “low”. What must the trip do, and what else?",
+        "prompt": "The grid is there, and nobody presses the button. Speed sensor C is stuck at “too fast”. A and B say “normal”. What must the trip do, and what else?",
         "options": [
           {
             "id": "a",
-            "text": "Close the gates, because one of the pressure sensors is high.",
+            "text": "Close the gates, because one of the speed sensors says so.",
             "feedback": "One of three is not enough. A false trip takes the power from 25,000 homes."
           },
           {
@@ -250,7 +250,7 @@
           "id": "station-grid",
           "type": "choice",
           "skills": ["engineering.computer.reliability-security", "engineering.computer.testing-review"],
-          "prompt": "The grid is lost. The speed is still normal, and all three pressure sensors are low. What must the trip do?",
+          "prompt": "The grid is lost. Nobody presses the button, and all three speed sensors still say “normal”. What must the trip do?",
           "options": [
             {
               "id": "a",
@@ -258,7 +258,7 @@
             },
             {
               "id": "b",
-              "text": "Wait until the pressure is high too.",
+              "text": "Wait until the machine turns too fast.",
               "feedback": "The three reasons are joined by “or”."
             },
             {
@@ -281,7 +281,7 @@
           "id": "station-rows",
           "type": "numeric",
           "skills": ["engineering.computer.reliability-security", "engineering.computer.testing-review"],
-          "prompt": "The trip rule has five yes-or-no inputs: grid lost, too fast, and three pressure sensors. How many rows would a *full* decision table have?",
+          "prompt": "The trip rule has five yes-or-no inputs: grid lost, red button, and three speed sensors. How many rows would a *full* decision table have?",
           "answer": 32,
           "unit": "rows",
           "hints": [
