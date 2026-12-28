@@ -80,7 +80,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | ccss-ela | 68 | 574 |
 | ccss-math | 163 | 385 |
 | csta | 26 | 148 |
-| ncas | 9 | 60 |
+| ncas | 13 | 73 |
 | ngss | 98 | 208 |
 
 The code lists for computing and the arts are not complete yet, and a skill may cover only part of a standard it cites. [Standards](standards.md) says what is missing.

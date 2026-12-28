@@ -1,0 +1,352 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-tune-for-two",
+  "minutes": 20,
+  "title": "A tune for two",
+  "summary": "Put the parts of a piece in order, write a bass line, plan loud and soft, and plan the practice.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["arts.music.arrange", "arts.music.rehearse"],
+  "difficulty": 1.35,
+  "sources": ["ies-spacing", "ut-practice", "umbc-practice"],
+  "goal": "You arrange a tune for a flute and a cello. Do parts 1 to 4 in order.\n\n1. Put the parts of the piece on the form rack, from the first on the left to the last on the right. It opens with the cello alone. Then the flute plays the tune, part A, two times. Next comes something new, part B. Then the tune comes back once. Two slow, last notes close the piece. There are three cards with an A.\n2. Write the bass line for the cello, with one letter for each measure. Here is the first note of the flute in each of the six measures: C, E, D, G, D, C. The rule: if the flute starts on C, E or G, the cello plays C. If the flute starts on D, the cello plays G. Lay six letters on the bass rack.\n3. Plan how loud each part is on the chart. Here, a bar is a column of the chart, and not a measure. The bars are:\n\n   - bar 1: intro\n   - bar 2: first A\n   - bar 3: second A\n   - bar 4: part B\n   - bar 5: last A\n   - bar 6: coda\n\n   1 is very soft, and 6 is very loud. The intro is 1, the first A is 2, B is 6, and the last A is 3. The second A lies just in the middle between the first A and B. The coda is as soft as the intro.\n4. Plan the practice. The piece goes at 92 beats per minute, and the flute player starts at half speed. Then put each card on “Helps a lot” or “Helps little”.",
+  "materials": [
+    {
+      "id": "form",
+      "name": "Form rack",
+      "equipment": "row"
+    },
+    {
+      "id": "b",
+      "name": "“B”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "coda",
+      "name": "“Coda”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "a",
+      "name": "“A”",
+      "equipment": "word-card",
+      "quantity": 3
+    },
+    {
+      "id": "intro",
+      "name": "“Intro”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "bass",
+      "name": "Bass rack",
+      "equipment": "row"
+    },
+    {
+      "id": "note-g",
+      "name": "Letter G",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 7,
+        "capital": 1
+      },
+      "quantity": 4
+    },
+    {
+      "id": "note-c",
+      "name": "Letter C",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 3,
+        "capital": 1
+      },
+      "quantity": 5
+    },
+    {
+      "id": "loud",
+      "name": "Chart of loud and soft",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 6,
+        "most": 6,
+        "step": 1
+      }
+    },
+    {
+      "id": "metro",
+      "name": "Metronome, in beats per minute",
+      "equipment": "number-line",
+      "values": {
+        "from": 40,
+        "to": 100,
+        "step": 2,
+        "start": 40,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "helps",
+      "name": "Chart “Helps a lot”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "little",
+      "name": "Chart “Helps little”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-whole",
+      "name": "Card “The whole piece, five times without thinking”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-spot",
+      "name": "Card “Only the two hard measures, slowly”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-record",
+      "name": "Card “Make a recording, and listen for the beat”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-fast",
+      "name": "Card “Start at full speed, and hope”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-days",
+      "name": "Card “Ten minutes on three days, not 30 at once”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "form-stage",
+      "title": "The form",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "order-form",
+          "instruction": "Lay the parts of the piece on the form rack, from first to last. Then press Check.",
+          "action": "set",
+          "target": "form",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "intro-a-a-b-a-coda"
+          },
+          "hint": "The rack needs six cards. All three cards with an A are needed.",
+          "feedback": "Read part 1 again: the cello alone, the tune twice, something new, the tune once, and the end."
+        }
+      ]
+    },
+    {
+      "id": "bass-stage",
+      "title": "The bass line",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "spell-bass",
+          "instruction": "Lay the six bass notes on the bass rack: one letter for each measure. Then press Check.",
+          "action": "set",
+          "target": "bass",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "ccgcgc"
+          },
+          "hint": "Go measure by measure. The flute starts on C: the cello plays C. The next one is E.",
+          "feedback": "Look for the measures in which the flute starts on D. Only there, the cello plays G."
+        }
+      ]
+    },
+    {
+      "id": "loud-stage",
+      "title": "Loud and soft",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "loud-1",
+          "instruction": "Bar 1 is the intro. The cello is alone and very soft. Set the bar and press Check.",
+          "action": "set",
+          "target": "loud",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 1
+          },
+          "hint": "Very soft is the lowest number above 0.",
+          "feedback": "Very soft is 1."
+        },
+        {
+          "id": "loud-2",
+          "instruction": "Bar 2 is the first A. Set it to 2.",
+          "action": "set",
+          "target": "loud",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 2
+          },
+          "hint": "It is a little louder than the intro.",
+          "feedback": "The first A is 2."
+        },
+        {
+          "id": "loud-3",
+          "instruction": "Bar 3 is the second A. There should be a crescendo from the first A to part B, in equal steps. Part B will be 6. How loud is the second A?",
+          "action": "set",
+          "target": "loud",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 4
+          },
+          "hint": "It is just between the first A and part B.",
+          "feedback": "The first A is 2, and B is 6. Which number is in the middle?"
+        },
+        {
+          "id": "loud-4",
+          "instruction": "Bar 4 is part B, the highest point of the piece. Set it to very loud.",
+          "action": "set",
+          "target": "loud",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 6
+          },
+          "hint": "What is the highest number?",
+          "feedback": "Very loud is 6."
+        },
+        {
+          "id": "loud-5",
+          "instruction": "Bar 5 is the last A. The tension goes down. Set it to 3.",
+          "action": "set",
+          "target": "loud",
+          "check": {
+            "type": "equals",
+            "property": "bar-5",
+            "value": 3
+          },
+          "hint": "It is half as loud as B on this chart.",
+          "feedback": "The last A is 3."
+        },
+        {
+          "id": "loud-6",
+          "instruction": "Bar 6 is the coda. It should be just as soft as the intro.",
+          "action": "set",
+          "target": "loud",
+          "check": {
+            "type": "equals",
+            "property": "bar-6",
+            "value": 1
+          },
+          "hint": "Look at bar 1.",
+          "feedback": "The coda is as soft as the intro."
+        }
+      ]
+    },
+    {
+      "id": "practice-stage",
+      "title": "The practice",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "half-speed",
+          "instruction": "The piece goes at 92 beats per minute. Set the metronome to half speed, and press Check.",
+          "action": "set",
+          "target": "metro",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 46
+          },
+          "hint": "Half of 90 is 45. What is half of 92?",
+          "feedback": "Half speed is 92 ÷ 2."
+        },
+        {
+          "id": "plan-spot",
+          "instruction": "Put the card “Only the two hard measures, slowly” on “Helps a lot” or “Helps little”.",
+          "action": "place",
+          "target": "c-spot",
+          "to": "helps",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it small and slow?",
+          "feedback": "This is small and slow, so the hard measures get most of the time."
+        },
+        {
+          "id": "plan-whole",
+          "instruction": "Put the card “The whole piece, five times without thinking” on “Helps a lot” or “Helps little”.",
+          "action": "place",
+          "target": "c-whole",
+          "to": "little",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the hard spot get better this way?",
+          "feedback": "The hard spot comes only once each time, and nothing changes."
+        },
+        {
+          "id": "plan-days",
+          "instruction": "Put the card “Ten minutes on three days, not 30 at once” on “Helps a lot” or “Helps little”.",
+          "action": "place",
+          "target": "c-days",
+          "to": "helps",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it better to spread practice out, or to do it all at once?",
+          "feedback": "Short times help more than one long one."
+        },
+        {
+          "id": "plan-record",
+          "instruction": "Put the card “Make a recording, and listen for the beat” on “Helps a lot” or “Helps little”.",
+          "action": "place",
+          "target": "c-record",
+          "to": "helps",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does it show you what to work on?",
+          "feedback": "You can hear afterward whether the beat was steady."
+        },
+        {
+          "id": "plan-fast",
+          "instruction": "Put the card “Start at full speed, and hope” on “Helps a lot” or “Helps little”.",
+          "action": "place",
+          "target": "c-fast",
+          "to": "little",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do you practice when it goes wrong each time?",
+          "feedback": "At full speed, you repeat the mistake. Start slowly."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  }
+}

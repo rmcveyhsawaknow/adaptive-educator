@@ -1,0 +1,317 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "tension-and-release",
+  "title": "Tension and release",
+  "summary": "Make listeners wait, and then let them rest.",
+  "skills": ["arts.music.arrange"],
+  "modalities": ["read", "watch", "interact", "listen"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-job",
+        "type": "choice",
+        "skills": ["arts.music.arrange"],
+        "prompt": "A cello plays low notes below a tune. The note changes twice in each measure. What is this part?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a melody",
+            "feedback": "The tune is above it. This part supports the tune."
+          },
+          {
+            "id": "b",
+            "text": "a drone",
+            "feedback": "A drone does not move."
+          },
+          {
+            "id": "c",
+            "text": "a bass line"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Does it stay on one note, or does it move?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is low, it moves, and it supports the tune.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "open",
+      "type": "narrated",
+      "title": "Don’t stop there!",
+      "transcript": "Listen. The tune stops on D: E, E, F, G, G, F, E, D, C, C, D, E, E, D, D. Would you leave it like this? Many people want one more step, down to C. In this tune, C is the *home note*: the note where the music can rest.",
+      "audio": {
+        "src": "media/open-end.mp3"
+      }
+    },
+    {
+      "id": "tension",
+      "type": "text",
+      "title": "The swing",
+      "body": "This feeling of “it must go on” is called **tension**. When it goes away, we call it **release**. It is like a swing at its highest point, and then the way down. Music with little tension can seem dull. Music that never lets go can be tiring. Good pieces play with both.",
+      "sources": ["soc-tension"]
+    },
+    {
+      "id": "rub",
+      "type": "narrated",
+      "title": "Rough and smooth",
+      "transcript": "Listen to two sounds. In the first one, B and F sound together. They rub against each other. Then B moves up to C, and F moves down to E. Now it is smooth and restful.",
+      "audio": {
+        "src": "media/rub.mp3"
+      }
+    },
+    {
+      "id": "dissonance",
+      "type": "text",
+      "title": "Rough is not wrong",
+      "body": "Notes that rub against each other are called **dissonant**. Notes that blend are called **consonant**. Dissonant does not mean wrong! It is like pepper: you want some, but not only pepper. What sounds rough to people also depends on the music that they grew up with.",
+      "sources": ["soc-tension"]
+    },
+    {
+      "id": "curve",
+      "type": "image",
+      "title": "A line you can draw",
+      "image": {
+        "src": "media/curve.svg",
+        "alt": "A curve over time. It starts low, climbs to a high point after the middle, marked “tension”, then falls, marked “release”, and ends low."
+      },
+      "body": "Rubbing notes are not the only way. Tension also grows when the music gets\n\n- louder, little by little. This is called a **crescendo**.\n- faster, or busier\n- higher\n- or when it suddenly stops: a silence makes everyone hold their breath.\n\nRelease comes with the opposite: softer, slower, lower, and back to the home note.",
+      "sources": ["soc-tension"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Kenji in Osaka writes music for a short film. A girl opens an old box, and there is only a sleeping cat in it. How can he build tension and release?",
+      "work": [
+        "He starts with one low, soft note.",
+        "While she comes closer, the notes climb step by step and get louder.",
+        "Her hand is on the box: silence, for two beats.",
+        "The box opens: a soft, low tune that ends on the home note."
+      ],
+      "answer": "Three tools build it up: low to high, soft to loud, and then a stop. The soft tune at home lets it go."
+    },
+    {
+      "id": "try-build",
+      "type": "check",
+      "title": "Build it up",
+      "item": {
+        "id": "more-tension",
+        "type": "choice",
+        "skills": ["arts.music.arrange"],
+        "prompt": "You want the last measure before the end to be full of tension. Which plan works best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "soft, low, and slower",
+            "feedback": "This is release."
+          },
+          {
+            "id": "b",
+            "text": "louder, then a stop"
+          },
+          {
+            "id": "c",
+            "text": "the home note, four times",
+            "feedback": "At home, the ear can rest."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the curve. What makes the line climb?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both tools build tension. Then the end can release it.",
+        "difficulty": 1.35,
+        "sources": ["soc-tension"]
+      },
+      "others": [
+        {
+          "id": "release-word",
+          "type": "choice",
+          "skills": ["arts.music.arrange"],
+          "prompt": "What is *release* in music?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The tension goes away."
+            },
+            {
+              "id": "b",
+              "text": "The music gets louder and louder.",
+              "feedback": "This builds tension."
+            },
+            {
+              "id": "c",
+              "text": "A new song comes out.",
+              "feedback": "The word has this meaning, too. But what about a feeling in the music?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of the swing on its way down.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It often comes when the tune returns to its home note.",
+          "difficulty": 0.9,
+          "sources": ["soc-tension"]
+        },
+        {
+          "id": "all-loud",
+          "type": "choice",
+          "skills": ["arts.music.arrange"],
+          "prompt": "A piece is loud, high and fast from the first second to the last. After a minute, no one is excited any more. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Loud music is always dull.",
+              "feedback": "Many loud moments are thrilling. What came before them?"
+            },
+            {
+              "id": "b",
+              "text": "It has too few instruments.",
+              "feedback": "More instruments would make it even louder."
+            },
+            {
+              "id": "c",
+              "text": "It has nothing to grow from."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What would make the loud part feel loud?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Tension is a difference. A soft beginning makes the loud part strong.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "try-sort",
+      "type": "check",
+      "title": "Up and down again",
+      "item": {
+        "id": "film-curve",
+        "type": "order",
+        "skills": ["arts.music.arrange"],
+        "prompt": "A march should build tension and then release it. Put the four parts in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "It starts with one soft drum."
+          },
+          {
+            "id": "b",
+            "text": "A trumpet joins in, and it gets louder."
+          },
+          {
+            "id": "c",
+            "text": "The whole band plays the highest, loudest note. Then all stop."
+          },
+          {
+            "id": "d",
+            "text": "It ends with a soft, low home note."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which part has the most tension? What must come before it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It climbs, it stops at the top, and it comes home.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "crescendo-word",
+          "type": "choice",
+          "skills": ["arts.music.arrange"],
+          "prompt": "What happens in a *crescendo*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The music stops.",
+              "feedback": "That is a silence."
+            },
+            {
+              "id": "b",
+              "text": "It gets louder little by little."
+            },
+            {
+              "id": "c",
+              "text": "It gets softer little by little.",
+              "feedback": "That is the opposite."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of a train that comes closer.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This builds tension.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "which-end",
+          "type": "choice",
+          "skills": ["arts.music.arrange"],
+          "prompt": "Home is C. A story in a video ends with an open question: will they meet again? Which last note fits best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "C, long and soft",
+              "feedback": "This sounds finished."
+            },
+            {
+              "id": "b",
+              "text": "C, short and loud",
+              "feedback": "This sounds finished, too."
+            },
+            {
+              "id": "c",
+              "text": "D, long and soft"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which note does not feel like home?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "D wants to go to C. If it does not, the listener keeps waiting, like the people in the story.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Draw a song",
+      "body": "Draw the line of a song that you know well: up for more tension, down for less. Where is the highest point? What do you hear there?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Same and different”, you build a longer piece out of short parts."
+    }
+  ]
+}
