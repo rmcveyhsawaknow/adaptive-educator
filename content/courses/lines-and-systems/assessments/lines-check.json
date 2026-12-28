@@ -1,0 +1,677 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "lines-check",
+  "minutes": 33,
+  "title": "Show what you can do",
+  "summary": "Twenty-two questions about equations, lines, functions and systems.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-both",
+      "type": "numeric",
+      "skills": ["math.algebra.linear-equations"],
+      "prompt": "Solve $8x + 3 = 5x + 24$. What is x?",
+      "answer": 7,
+      "hints": [
+        {
+          "text": "Take $5x$ from both sides first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Subtract $5x$: $3x + 3 = 24$. Then $3x = 21$, so x = 7.",
+      "difficulty": 0.88,
+      "mistakes": [
+        {
+          "answer": 9,
+          "feedback": "You added 3 to 24. What undoes “plus 3”?"
+        },
+        {
+          "answer": 21,
+          "feedback": "That is $3x$."
+        }
+      ]
+    },
+    {
+      "id": "check-both-brackets",
+      "type": "numeric",
+      "skills": ["math.algebra.linear-equations"],
+      "prompt": "Solve $2(3x - 4) + x = 5x + 5$. What is x?",
+      "answer": 6.5,
+      "hints": [
+        {
+          "text": "Multiply out the parentheses first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$6x - 8 + x = 5x + 5$. So $7x - 8 = 5x + 5$. Then $2x = 13$, and x = 6.5.",
+      "difficulty": 1.5,
+      "mistakes": [
+        {
+          "answer": 4.5,
+          "feedback": "The 2 goes to the 4 as well: 2 × 4 = 8."
+        },
+        {
+          "answer": -1.5,
+          "feedback": "You subtracted 8. What undoes “minus 8”?"
+        },
+        {
+          "answer": 13,
+          "feedback": "That is $2x$."
+        }
+      ]
+    },
+    {
+      "id": "check-fraction-x",
+      "type": "numeric",
+      "skills": ["math.algebra.linear-equations"],
+      "prompt": "Solve $\\frac{3}{4}x + 2 = \\frac{1}{4}x + 9$. What is x?",
+      "answer": 14,
+      "hints": [
+        {
+          "text": "How much of x is left when you take away $\\frac{1}{4}x$?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Subtract $\\frac{1}{4}x$ and 2: $\\frac{1}{2}x = 7$. So x = 14.",
+      "difficulty": 1.8,
+      "mistakes": [
+        {
+          "answer": 3.5,
+          "feedback": "Half of x is 7. Then x is more than 7, not less."
+        },
+        {
+          "answer": 7,
+          "feedback": "That is half of x."
+        },
+        {
+          "answer": 22,
+          "feedback": "You added 2 to 9. What undoes “plus 2”?"
+        }
+      ]
+    },
+    {
+      "id": "check-solutions",
+      "type": "match",
+      "skills": ["math.algebra.linear-equations"],
+      "prompt": "How many solutions does each equation have? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "$5x - 3 = 5(x - 1)$",
+          "right": "none"
+        },
+        {
+          "id": "p2",
+          "left": "$2(x + 4) = 2x + 8$",
+          "right": "infinitely many"
+        },
+        {
+          "id": "p3",
+          "left": "$3x + 1 = x + 1$",
+          "right": "exactly one"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Multiply out the parentheses. Then take x away on both sides, where you can.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first leaves −3 = −5, which is false. The second leaves 8 = 8, which is true. The third gives x = 0, and that is one solution.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-slope-points",
+      "type": "numeric",
+      "skills": ["math.algebra.slope"],
+      "prompt": "What is the slope of the line through (2, 9) and (8, −3)?",
+      "answer": -2,
+      "hints": [
+        {
+          "text": "Subtract in the same order both times.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rise: −3 − 9 = −12. Run: 8 − 2 = 6. −12 ÷ 6 = −2.",
+      "difficulty": 1.2,
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "The line goes down to the right."
+        },
+        {
+          "answer": -1,
+          "feedback": "From 9 to −3 it is 12, not 6."
+        },
+        {
+          "answer": -0.5,
+          "feedback": "You divided the run by the rise."
+        }
+      ]
+    },
+    {
+      "id": "check-triangles",
+      "type": "choice",
+      "skills": ["math.algebra.slope"],
+      "prompt": "Two triangles sit under the same straight line. One is 6 wide and 4 high. The other is 9 wide. How high is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7",
+          "feedback": "You added 3 to both. But the slope must stay the same."
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "13.5",
+          "feedback": "You divided by the slope."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is the same for both triangles?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The slope is 4 ÷ 6 = $\\frac{2}{3}$. And 9 × $\\frac{2}{3}$ = 6.",
+      "difficulty": 1.8
+    },
+    {
+      "id": "check-rule",
+      "type": "choice",
+      "skills": ["math.algebra.slope"],
+      "prompt": "Which line goes through (0, −4) and has a slope of 3?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$y = 3x - 4$"
+        },
+        {
+          "id": "b",
+          "text": "$y = -4x + 3$",
+          "feedback": "You mixed up the slope and the start."
+        },
+        {
+          "id": "c",
+          "text": "$y = 3x + 4$",
+          "feedback": "It meets the y-axis *below* zero."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the point (0, −4) tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The slope goes with x. The point (0, −4) gives the start.",
+      "difficulty": 0.88
+    },
+    {
+      "id": "check-rates",
+      "type": "choice",
+      "skills": ["math.algebra.slope"],
+      "prompt": "Printer A prints $y = 18x$ pages in x minutes. Printer B is on the graph. Which one is faster?",
+      "image": {
+        "src": "media/printer.svg",
+        "alt": "A graph with minutes across and pages up. The line of printer B starts at 0 and goes through 5 minutes and 100 pages."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A, by 2 pages a minute",
+          "feedback": "Work out how many pages B prints in one minute."
+        },
+        {
+          "id": "b",
+          "text": "They are equal.",
+          "feedback": "100 ÷ 5 is not 18."
+        },
+        {
+          "id": "c",
+          "text": "B, by 2 pages a minute"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many pages does each one print in one minute?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "B prints 100 pages in 5 minutes. That is 20 pages a minute. A prints 18.",
+      "difficulty": 1.3
+    },
+    {
+      "id": "check-function",
+      "type": "choice",
+      "skills": ["math.functions.define-functions"],
+      "prompt": "The table shows pairs (x, y). Which one is **not** a function of x?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1, 5), (2, 5), (3, 5)",
+          "feedback": "Each input has one output."
+        },
+        {
+          "id": "b",
+          "text": "(4, 1), (4, 2), (5, 3)"
+        },
+        {
+          "id": "c",
+          "text": "(0, 0), (1, 1), (2, 4)",
+          "feedback": "Each input has one output."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Does an input have two outputs?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The input 4 has two outputs, 1 and 2.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-not-graph",
+      "type": "choice",
+      "skills": ["math.functions.define-functions"],
+      "prompt": "Is y a function of x in this graph?",
+      "image": {
+        "src": "media/s-curve.svg",
+        "alt": "An S-shaped curve that lies on its side. At x = 4, it has three points: at 2, 0 and −2."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because it is one curve without a gap.",
+          "feedback": "A function can still not have two outputs for one input."
+        },
+        {
+          "id": "b",
+          "text": "Yes, because each y has one x.",
+          "feedback": "Look the other way: does each x have one y?"
+        },
+        {
+          "id": "c",
+          "text": "No, because some x have more than one y."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Move a ruler, held straight up, across the graph.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At x = 4, there are three points: at 2, at 0 and at −2.",
+      "difficulty": 1.3
+    },
+    {
+      "id": "check-linear",
+      "type": "choice",
+      "skills": ["math.functions.define-functions"],
+      "prompt": "A square has sides of x centimeters. Which one is **not** a linear function of x?",
+      "options": [
+        {
+          "id": "a",
+          "text": "its perimeter",
+          "feedback": "That is $4x$."
+        },
+        {
+          "id": "b",
+          "text": "its area"
+        },
+        {
+          "id": "c",
+          "text": "half of its perimeter",
+          "feedback": "That is $2x$."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Write a rule for each one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The area is $x^2$. For 1, 2 and 3, it is 1, 4 and 9. The change is not steady.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "check-meaning",
+      "type": "choice",
+      "skills": ["math.functions.linear-functions"],
+      "prompt": "A tree is $y = 0.4x + 1.5$ meters high, x years after it was planted. What does 1.5 mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It grows 1.5 meters each year.",
+          "feedback": "That is the number with the x."
+        },
+        {
+          "id": "b",
+          "text": "It is 1.5 years old.",
+          "feedback": "The rule gives a height in meters."
+        },
+        {
+          "id": "c",
+          "text": "It was 1.5 meters high when it was planted."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Put in 0 years.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For x = 0, the height is 1.5 meters.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-build",
+      "type": "numeric",
+      "skills": ["math.functions.linear-functions"],
+      "prompt": "A repair shop charges a fixed amount to start, and then the same for each hour. 2 hours cost \\$95, and 5 hours cost \\$200. How much does it charge to start, in dollars?",
+      "answer": 25,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "How much does one more hour cost?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 hours more cost \\$105 more. That is \\$35 an hour. And 95 − 2 × 35 = 25.",
+      "difficulty": 1.4,
+      "mistakes": [
+        {
+          "answer": 35,
+          "feedback": "That is the price of one hour."
+        },
+        {
+          "answer": 47.5,
+          "feedback": "You divided 95 by 2. But the \\$95 include the start."
+        },
+        {
+          "answer": 60,
+          "feedback": "You went back only one hour. Go back 2 hours from \\$95."
+        }
+      ]
+    },
+    {
+      "id": "check-tank",
+      "type": "numeric",
+      "skills": ["math.functions.linear-functions"],
+      "prompt": "The graph shows the water in a tank. It drains at a steady rate. How many liters are left after 9 minutes?",
+      "image": {
+        "src": "media/test-tank.svg",
+        "alt": "A graph with minutes across and liters up. A line goes down from 90 at 0 minutes through 50 at 5 minutes."
+      },
+      "answer": 18,
+      "unit": "liters",
+      "hints": [
+        {
+          "text": "Read the start, and the point at 5 minutes. How much is lost in one minute?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It starts at 90 liters. In 5 minutes, it loses 40, so 8 a minute. 90 − 9 × 8 = 18.",
+      "difficulty": 1.85,
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "That is what drains in one minute."
+        },
+        {
+          "answer": 72,
+          "feedback": "That is what has drained in 9 minutes."
+        },
+        {
+          "answer": 10,
+          "feedback": "That is after 10 minutes."
+        }
+      ]
+    },
+    {
+      "id": "check-story",
+      "type": "choice",
+      "skills": ["math.functions.linear-functions"],
+      "prompt": "The graph shows how far a dog is from its house. When does it move the fastest?",
+      "image": {
+        "src": "media/test-trip.svg",
+        "alt": "A graph with seconds across and meters up. It goes up from P to Q, is level from Q to R, and goes down more slowly from R to S at 0."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "from P to Q"
+        },
+        {
+          "id": "b",
+          "text": "from Q to R",
+          "feedback": "Here, the distance does not change."
+        },
+        {
+          "id": "c",
+          "text": "from R to S",
+          "feedback": "It comes back. But it takes 20 seconds for the same distance."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which part is the steepest?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first part is the steepest: 6 meters in 10 seconds. On the way back, it takes 20 seconds.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-sketch",
+      "type": "choice",
+      "skills": ["math.functions.linear-functions"],
+      "prompt": "Sam walks to a bus stop, waits there, and then walks home. A graph shows Sam’s distance from home. What does it look like from left to right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "up, down to 0, level",
+          "feedback": "Sam waits at the stop, before the walk home."
+        },
+        {
+          "id": "b",
+          "text": "up, level, down to 0"
+        },
+        {
+          "id": "c",
+          "text": "level, up, level",
+          "feedback": "The walk home must bring the distance back to 0."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to the distance while Sam waits?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The distance grows, stays the same during the wait, and goes back to 0.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-compare",
+      "type": "choice",
+      "skills": ["math.functions.linear-functions"],
+      "prompt": "Two bank accounts, with x for the months. Account A: $y = 12x + 200$. Account B: \\$150 at the start, and \\$240 after 6 months, at a steady rate. Which one grows faster?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A, because it starts higher",
+          "feedback": "The start does not tell how fast it grows."
+        },
+        {
+          "id": "b",
+          "text": "B, by \\$3 a month"
+        },
+        {
+          "id": "c",
+          "text": "B, by \\$78 a month",
+          "feedback": "B gains \\$90 in 6 months, not in one."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How much does B gain in one month?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "B gains 90 ÷ 6 = \\$15 a month. A gains \\$12.",
+      "difficulty": 1.6
+    },
+    {
+      "id": "check-pair",
+      "type": "choice",
+      "skills": ["math.algebra.systems"],
+      "prompt": "You graph $x + y = 10$ and $y = x - 4$. At which point do the two lines cross?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(5, 5)",
+          "feedback": "It fits the first one only."
+        },
+        {
+          "id": "b",
+          "text": "(7, 3)"
+        },
+        {
+          "id": "c",
+          "text": "(6, 2)",
+          "feedback": "It fits the second one only."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Test each pair in *both* equations.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The crossing point is on both lines, so it fits both equations: 7 + 3 = 10, and 7 − 4 = 3.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-lines",
+      "type": "choice",
+      "skills": ["math.algebra.systems"],
+      "prompt": "Look at $2x + y = 3$ and $2x + y = 8$. What do you know about this system?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has no solution."
+        },
+        {
+          "id": "b",
+          "text": "It has exactly one solution.",
+          "feedback": "Then the lines would have to cross."
+        },
+        {
+          "id": "c",
+          "text": "It has infinitely many solutions.",
+          "feedback": "Then it would have to be the same line."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Compare the left sides.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same expression cannot be 3 and 8 at once. The lines are parallel.",
+      "difficulty": 1.3
+    },
+    {
+      "id": "check-substitute",
+      "type": "numeric",
+      "skills": ["math.algebra.systems"],
+      "prompt": "Solve $y = 2x - 1$ and $4x + y = 29$. What is y?",
+      "answer": 9,
+      "hints": [
+        {
+          "text": "First find x. Then go back for y.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$4x + 2x - 1 = 29$. So $6x = 30$ and x = 5. Then y = 2 × 5 − 1 = 9.",
+      "difficulty": 1.5,
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "That is x."
+        }
+      ]
+    },
+    {
+      "id": "check-tickets",
+      "type": "numeric",
+      "skills": ["math.algebra.systems"],
+      "prompt": "A school play sold 200 tickets. Adults paid \\$9 and students \\$5. In all, the school got \\$1,280. How many adult tickets were sold?",
+      "answer": 70,
+      "unit": "tickets",
+      "hints": [
+        {
+          "text": "What would the school get if all 200 were students?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$a + s = 200$ and $9a + 5s = 1280$. With $s = 200 - a$: $4a + 1000 = 1280$, so a = 70.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": 130,
+          "feedback": "That is the number of student tickets."
+        }
+      ]
+    },
+    {
+      "id": "check-eliminate",
+      "type": "numeric",
+      "skills": ["math.algebra.systems"],
+      "prompt": "3 pens and 2 notebooks cost \\$13. 5 pens and 4 notebooks cost \\$24. How much does one notebook cost, in dollars?",
+      "answer": 3.5,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "How can you get 4 notebooks in both?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Double the first one: 6 pens and 4 notebooks cost \\$26. So one pen costs \\$2. Then 13 − 6 = 7, and one notebook costs \\$3.50.",
+      "difficulty": 1.85,
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "That is the price of a pen."
+        },
+        {
+          "answer": 7,
+          "feedback": "That is the price of 2 notebooks."
+        },
+        {
+          "answer": 5.5,
+          "feedback": "24 − 13 = 11 is the price of 2 pens and 2 notebooks. Half of that is one of each."
+        }
+      ]
+    }
+  ]
+}
