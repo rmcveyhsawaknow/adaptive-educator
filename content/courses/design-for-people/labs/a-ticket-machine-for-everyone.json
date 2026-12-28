@@ -1,14 +1,14 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "a-ticket-machine-for-everyone",
-  "minutes": 20,
+  "minutes": 23,
   "title": "A ticket machine for everyone",
-  "summary": "Sort needs from ideas, build the body, add and cut parts, order the screen, and decide what to fix first.",
-  "sources": ["access-reach", "nn-testing"],
+  "summary": "Sort needs from ideas. Build a machine from parts. Decide what to fix first, and look into a finished machine.",
+  "sources": ["access-reach", "nn-testing", "ada-707", "ict"],
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["computing.design.user-needs", "computing.design.model-3d"],
   "difficulty": 1.4,
-  "goal": "A small train station needs a new ticket machine. Do parts 1 to 5 in order.\n\n1. Your team has four notes. A need says what a person must be able to do. An idea is only a thing that someone would like to build. Put each note on “Need” or “Idea”.\n2. Build the body from blocks. Each block is 1 foot (12 inches) on each side. Make it 3 blocks wide and 2 blocks deep. Then add layers, and make it as high as you can. But the top button is on the front, right at the upper edge, and no button may be higher than 48 inches. Then use the height line. Set the marker to the height where a small roof on top of the body starts, and press Check. Move it to a height between 15 and 48 inches where the headphones can plug in, and press Check again.\n3. Four solids will turn the body into a machine. Put each one on the tray “Add” if it sticks out, or on the tray “Cut out” if it makes a hole.\n4. Put the four buttons of the screen on the rack. The first one, on the left, will be at the top. “Language” comes first, because without it some people can’t read the others. Then go by how many people need each one. Of 100 travelers, 22 want train times, 70 buy a ticket and 8 have lost something. Then press Check.\n5. Five people have tested your machine. Put each result on “Fix first” if it stopped someone, or on “Can wait”.",
+  "goal": "A small train station needs a new ticket machine. Do parts 1 to 6 in order.\n\n1. Your team has four notes. A need says what a person must be able to do. An idea is only a thing that someone would like to build. Put each note on “Need” or “Idea”.\n2. Build the body from blocks. Each block is 1 foot (12 inches) on each side. Make it 3 blocks wide and 2 blocks deep. Then add layers, and make it as high as you can. But the top button is on the front, right at the upper edge, and no button may be higher than 48 inches. Then use the height line. Set the marker to the height where a small roof on top of the body starts, and press Check. Move it to a height between 15 and 48 inches where the headphones can plug in, and press Check again.\n3. Four solids will turn the body into a machine. Put each one on the tray “Add” if it sticks out, or on the tray “Cut out” if it makes a hole.\n4. Put the four buttons of the screen on the rack. The first one, on the left, will be at the top. “Language” comes first, because without it some people can’t read the others. Then go by how many people need each one. Of 100 travelers, 22 want train times, 70 buy a ticket and 8 have lost something. Then press Check.\n5. Five people have tested your machine. Put each result on “Fix first” if it stopped someone, or on “Can wait”.\n6. Go to the ticket machine on its own stand. Cut it open. Look closely at the part that lets one person hear the screen, and no one else. Then think of a traveler who can’t see and waits for the ticket. The machine should say: “Your ticket is in the pocket below.” Set the step in which it should say this.",
   "materials": [
     {
       "id": "need",
@@ -145,6 +145,12 @@
       "id": "r-sound",
       "name": "A blind tester heard nothing and could not start",
       "equipment": "card"
+    },
+    {
+      "id": "sample",
+      "name": "Ticket machine",
+      "equipment": "study-model",
+      "model": "ticket-machine"
     }
   ],
   "stages": [
@@ -415,6 +421,50 @@
           "feedback": "First come the problems that stop people. Taste can wait."
         }
       ]
+    },
+    {
+      "id": "sample-stage",
+      "title": "Look into a finished machine",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "sample-open",
+          "instruction": "Cut the ticket machine open.",
+          "action": "set",
+          "target": "sample",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "sample-listen",
+          "instruction": "Look closely at the part that lets one person hear the screen, and no one else.",
+          "action": "inspect",
+          "target": "sample-headphones",
+          "check": {
+            "type": "done"
+          },
+          "hint": "You plug something into it that you wear on your ears.",
+          "find": true
+        },
+        {
+          "id": "sample-touch",
+          "instruction": "A traveler can’t see and waits for the ticket. Set the step in which the machine should say: “Your ticket is in the pocket below.”",
+          "action": "set",
+          "target": "sample",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "When can a hand take the ticket?",
+          "feedback": "The machine should not say this too early. In which step is the ticket in the pocket?"
+        }
+      ]
     }
   ],
   "hazards": [],
@@ -425,7 +475,7 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 20,
+    "targetMinutes": 23,
     "passScore": 0.7
   }
 }

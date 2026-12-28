@@ -33,8 +33,28 @@ const DISCIPLINES = [
   'computer-engineering',
 ]
 
+/** Issue #583: other fields that go on after grade 12. */
+const FIELD_PATHS = [
+  'chemistry',
+  'physics',
+  'life-sciences',
+  'earth-and-space',
+  'energy',
+  'pharma',
+  'ecology',
+  'economics',
+]
+
 /** Other paths with tools, power or chemicals. */
-const HANDS_ON = ['mechatronics', 'lab-technician', 'engineering', ...DISCIPLINES]
+const HANDS_ON = [
+  'mechatronics',
+  'lab-technician',
+  'engineering',
+  'chemistry',
+  'energy',
+  'pharma',
+  ...DISCIPLINES,
+]
 
 const skills = new Map([...library.skills.values()].flatMap((file) => file.skills.map((s) => [s.id, s])))
 
@@ -98,6 +118,22 @@ describe('pathways', () => {
         careers.map(({ code }) => code).some((code) => /^17-3|^5/.test(code)),
         id,
       ).toBe(true)
+  })
+
+  it('lead through the skills after grade 12 of their own subjects', () => {
+    const listed = new Set(
+      pathways.flatMap(({ stages }) => stages.flatMap(({ skills: inStage }) => inStage)),
+    )
+    const own = FIELD_PATHS.flatMap((id) =>
+      library.pathways.get(id)!.stages.flatMap(({ skills: ids }) => ids),
+    )
+    const domains = new Set(
+      own.filter((id) => skills.get(id)!.grade > 12).map((id) => id.slice(0, id.lastIndexOf('.'))),
+    )
+    const after = [...skills.values()].filter(({ grade }) => grade > 12).map(({ id }) => id)
+    expect(after.filter((id) => domains.has(id.slice(0, id.lastIndexOf('.'))) && !listed.has(id))).toEqual(
+      [],
+    )
   })
 
   it('differ enough that the recommender can tell them apart', () => {

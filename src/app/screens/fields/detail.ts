@@ -1,4 +1,5 @@
 // One field or industry: what it is, how the learner is doing, ways to work in it, and where to start.
+import type { Fit } from '../../../engine/fit.ts'
 import { JOB_LEVELS, type JobLevel } from '../../../schema/field-names.ts'
 import type { GradeBand } from '../../../schema/content.ts'
 import { button, el, icon, progress, type Child, type IconName } from '../../../ui'
@@ -7,6 +8,7 @@ import { hrefTo, type Route } from '../../router.ts'
 import type { Screen } from '../../screen.ts'
 import { findSpeaker } from '../../speech.ts'
 import { speakable } from '../../text/speakable.ts'
+import { fitCard } from './fit.ts'
 import { needSection, type NeedOptions } from './need.ts'
 import { GRADE_BANDS } from '../grade-bands.ts'
 import { mapRoute, routeOf, skillWords, type Entry, type Progress } from './load.ts'
@@ -48,11 +50,17 @@ export async function detail(
   { kind, place, joined, pathways, courses, examples }: Entry,
   {
     made,
+    fit,
+    choose,
     band,
     grownUps,
     need,
   }: {
     made: Progress | undefined
+    /** Only when it is marked with a star on the map too. */
+    fit: Fit | undefined
+    /** "Learn toward this". Empty where it is not for this reader. */
+    choose: Child[]
     band: GradeBand | undefined
     grownUps: boolean
     /** Left out for young learners. */
@@ -101,6 +109,8 @@ export async function detail(
         progress(industry ? 'Skills of its fields you have' : 'Skills you have', made.have / made.of, {
           text: skillWords(made),
         }),
+      fit && fitCard(fit, grownUps),
+      ...choose,
       ...(industry && examples.length ? [heading('Try an example'), exampleLinks(examples)] : []),
       heading('Ways to work in it'),
       el(

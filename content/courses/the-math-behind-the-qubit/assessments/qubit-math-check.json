@@ -1,0 +1,423 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "qubit-math-check",
+  "minutes": 32,
+  "title": "Show what you can do",
+  "summary": "Eleven questions about amplitudes, columns and matrices, and one task on the complex plane.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-amp-easy",
+      "type": "numeric",
+      "skills": ["science.quantum.amplitudes"],
+      "prompt": "The amplitude of 1 is $0.9i$. How large is the chance of 1, in percent?",
+      "answer": 81,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Square the length.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$0.9^2=0.81$.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 90,
+          "feedback": "This is the length. Square it."
+        },
+        {
+          "answer": -81,
+          "feedback": "Take the length first. It is never negative."
+        }
+      ]
+    },
+    {
+      "id": "check-amp",
+      "type": "numeric",
+      "skills": ["science.quantum.amplitudes"],
+      "prompt": "The amplitude of 0 is $0.5-0.1i$. How large is the chance of 0, in percent?",
+      "answer": 26,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Square both parts, and add them.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$0.5^2+(-0.1)^2=0.25+0.01=0.26$.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 24,
+          "feedback": "A square is never negative, so add 0.01."
+        },
+        {
+          "answer": 16,
+          "feedback": "You subtracted first and then squared."
+        },
+        {
+          "answer": 36,
+          "feedback": "You added first and then squared."
+        }
+      ]
+    },
+    {
+      "id": "check-ways",
+      "type": "numeric",
+      "skills": ["science.quantum.amplitudes"],
+      "prompt": "Three ways lead to the same result. Their amplitudes are $0.6$, $0.2i$ and $-0.2$. How large is the chance of this result, in percent?",
+      "answer": 20,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Add all three first. Which of them lie on the same line?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sum is $0.4+0.2i$. And $0.4^2+0.2^2=0.20$.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 44,
+          "feedback": "You squared first and then added."
+        },
+        {
+          "answer": 36,
+          "feedback": "This is the chance of the first way alone."
+        }
+      ]
+    },
+    {
+      "id": "check-sum",
+      "type": "choice",
+      "skills": ["science.quantum.amplitudes"],
+      "prompt": "Why do we add amplitudes, and not chances, when two ways lead to the same result?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because it is easier to calculate, and the result is the same.",
+          "feedback": "It gives another number, so it is not the same."
+        },
+        {
+          "id": "b",
+          "text": "Because chances cannot be added at all.",
+          "feedback": "For different results, you do add them."
+        },
+        {
+          "id": "c",
+          "text": "Because only amplitudes can cancel each other."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What can an amplitude have that a chance cannot?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Chances are never negative, so they could only grow. But adding a second way can make a result rarer.",
+      "difficulty": 2.9,
+      "sources": ["qubobs"]
+    },
+    {
+      "id": "check-norm-easy",
+      "type": "numeric",
+      "skills": ["science.quantum.state-vectors"],
+      "prompt": "A state has the upper number $0.3$. How large is the chance of 1, in percent?",
+      "answer": 91,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Both chances add up to 1.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$1-0.3^2=1-0.09=0.91$.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 9,
+          "feedback": "This is the chance of 0."
+        },
+        {
+          "answer": 70,
+          "feedback": "Square 0.3 before you subtract."
+        }
+      ]
+    },
+    {
+      "id": "check-place",
+      "type": "choice",
+      "skills": ["science.quantum.state-vectors"],
+      "prompt": "Where on the sphere is $\\frac{1}{\\sqrt{2}}\\begin{pmatrix}i\\\\i\\end{pmatrix}$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "on the equator, at phase 0"
+        },
+        {
+          "id": "b",
+          "text": "on the equator, at phase 90",
+          "feedback": "Both numbers were turned by 90 degrees, so it does not count."
+        },
+        {
+          "id": "c",
+          "text": "at the top",
+          "feedback": "Then the lower number would be 0."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Take out what both numbers have in common.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The factor $i$ stands in both places, so it is a global phase. Without it, the column is 1 above 1.",
+      "difficulty": 2.9,
+      "sources": ["qubit-page"]
+    },
+    {
+      "id": "check-tensor",
+      "type": "numeric",
+      "skills": ["science.quantum.state-vectors"],
+      "prompt": "Qubit 1 gives 1 with 20%, and qubit 2 gives 1 with 50%. The qubits have nothing to do with each other. All amplitudes are real and positive. What is the amplitude of 11? Round to two digits.",
+      "answer": 0.32,
+      "tolerance": 0.005,
+      "hints": [
+        {
+          "text": "First the chance of 11. Then go back from the chance to the amplitude.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The chance of 11 is $0.2\\cdot 0.5=0.1$. The amplitude is $\\sqrt{0.1}$, about 0.32.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 0.1,
+          "feedback": "This is the chance of 11. Take the root."
+        },
+        {
+          "answer": 0.7,
+          "feedback": "Multiply the chances. Do not add them."
+        }
+      ]
+    },
+    {
+      "id": "check-column",
+      "type": "choice",
+      "skills": ["science.quantum.gate-matrices"],
+      "prompt": "The first column of a gate matrix is 0 above 1. What does the gate do to $|0\\rangle$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It leaves it alone.",
+          "feedback": "Then the first column would be 1 above 0."
+        },
+        {
+          "id": "b",
+          "text": "It turns it into $|1\\rangle$."
+        },
+        {
+          "id": "c",
+          "text": "It turns it into an even mix.",
+          "feedback": "Then both numbers would have the same length."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the first column of a gate tell?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first column is what the gate makes of $|0\\rangle$.",
+      "difficulty": 2.4,
+      "sources": ["info"]
+    },
+    {
+      "id": "check-product",
+      "type": "choice",
+      "skills": ["science.quantum.gate-matrices"],
+      "prompt": "The state $\\begin{pmatrix}0.8\\\\0.6\\end{pmatrix}$ goes through X, and then through S. Which column comes out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\begin{pmatrix}0.6\\\\0.8\\end{pmatrix}$",
+          "feedback": "S also turns the lower number."
+        },
+        {
+          "id": "b",
+          "text": "$\\begin{pmatrix}0.6\\\\0.8i\\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\begin{pmatrix}0.6i\\\\0.8\\end{pmatrix}$",
+          "feedback": "This is S first and then X."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Apply X first, and then multiply by S.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "X swaps the numbers: 0.6 above 0.8. The lower row of S is 0, i, so 0.8 becomes 0.8i.",
+      "difficulty": 2.9,
+      "sources": ["info", "ibm-circuits"]
+    },
+    {
+      "id": "check-unitary",
+      "type": "choice",
+      "skills": ["science.quantum.gate-matrices"],
+      "prompt": "A student writes down the matrix with the rows 0.6, 0.8 and 0.8, 0.6 as a gate. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its numbers are not complex.",
+          "feedback": "Real numbers are allowed."
+        },
+        {
+          "id": "b",
+          "text": "Its columns do not have the length 1, as they should.",
+          "feedback": "$0.36+0.64=1$, so they do."
+        },
+        {
+          "id": "c",
+          "text": "It makes the length of some states larger than 1."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Apply it to an even mix, and add up the chances.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For the state $\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1\\\\1\\end{pmatrix}$, both numbers become $\\frac{1.4}{\\sqrt{2}}$. The two chances would add up to 1.96. One of the four numbers needs a minus.",
+      "difficulty": 3.4,
+      "sources": ["info"]
+    },
+    {
+      "id": "check-cnot",
+      "type": "choice",
+      "skills": ["science.quantum.gate-matrices"],
+      "prompt": "The column of two qubits is 0.6, 0, 0, 0.8. Now comes a CNOT with qubit 1 as the control. What is true afterward?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Qubit 2 gives 0 for certain."
+        },
+        {
+          "id": "b",
+          "text": "The qubits are entangled.",
+          "feedback": "Before the gate, they were. Now test the new column."
+        },
+        {
+          "id": "c",
+          "text": "Only 00 can come up.",
+          "feedback": "10 can come up, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Swap the last two numbers. Which results are left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The new column is 0.6, 0, 0.8, 0. So only 00 and 10 come up, and qubit 2 is 0 in both.",
+      "difficulty": 2.9,
+      "sources": ["two-qubits"]
+    },
+    {
+      "id": "check-graph",
+      "type": "task",
+      "skills": ["science.quantum.amplitudes", "science.quantum.gate-matrices"],
+      "prompt": "Show a result on the complex plane, with no hints.",
+      "explanation": "The lower row of H subtracts: 0.5 + 0.5i minus 0.1 + 0.7i is 0.4 − 0.2i. With the factor 1/√2, the chance is (0.16 + 0.04) ÷ 2 = 0.10.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "A state has $0.5+0.5i$ above and $0.1+0.7i$ below. It goes through H. The new column is $\\frac{1}{\\sqrt{2}}$ times two complex numbers. On the complex plane, show the *lower* one of these two, in tenths. Then show the chance of 1 in percent on the number line.",
+      "materials": [
+        {
+          "id": "t-plane",
+          "name": "Complex plane",
+          "equipment": "graph-board",
+          "values": {
+            "x-from": -15,
+            "x-to": 15,
+            "y-from": -15,
+            "y-to": 15,
+            "points": 1,
+            "start-x1": 0,
+            "start-y1": 0
+          }
+        },
+        {
+          "id": "t-line",
+          "name": "Number line",
+          "equipment": "number-line",
+          "values": {
+            "from": 0,
+            "to": 100,
+            "step": 1,
+            "start": 0,
+            "label-every": 10
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "graph-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-point",
+              "instruction": "Set how many tenths the lower number goes across on the complex plane.",
+              "action": "set",
+              "target": "t-plane",
+              "check": {
+                "type": "equals",
+                "property": "x1",
+                "value": 4
+              },
+              "feedback": "The lower row of H is 1, −1. What does it make of the two numbers?"
+            },
+            {
+              "id": "t-point-up",
+              "instruction": "Set how many tenths it goes up or down.",
+              "action": "set",
+              "target": "t-plane",
+              "check": {
+                "type": "equals",
+                "property": "y1",
+                "value": -2
+              },
+              "feedback": "The lower row of H is 1, −1. What does it make of the two numbers?"
+            },
+            {
+              "id": "t-chance",
+              "instruction": "Show the chance of 1 in percent on the number line.",
+              "action": "set",
+              "target": "t-line",
+              "check": {
+                "type": "equals",
+                "property": "at",
+                "value": 10
+              },
+              "feedback": "Do not forget the factor in front. Its square is ½."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

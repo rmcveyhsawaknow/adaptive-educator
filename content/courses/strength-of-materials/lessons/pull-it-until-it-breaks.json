@@ -1,0 +1,329 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "pull-it-until-it-breaks",
+  "title": "Pull it until it breaks",
+  "summary": "Follow a tensile test, and read stiffness, strength and warning signs from its curve.",
+  "skills": ["engineering.core.stress-strain"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-stress",
+        "type": "numeric",
+        "skills": ["engineering.core.stress-strain"],
+        "prompt": "A strap of 60 mm² holds 9,000 N. How large is the stress?",
+        "answer": 150,
+        "unit": "MPa",
+        "hints": [
+          {
+            "text": "How many newtons does each square millimeter carry?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$9000 \\div 60 = 150$ MPa.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 540000,
+            "feedback": "You multiplied."
+          },
+          {
+            "answer": 15,
+            "feedback": "Check the zeros."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two gray bars",
+      "body": "You can’t see strength. Two gray bars look the same, and one breaks at half the load of the other. How does a factory find out before a bridge is built?"
+    },
+    {
+      "id": "machine",
+      "type": "scene",
+      "title": "A machine that pulls",
+      "cue": "show",
+      "target": "tensile-tester",
+      "model": "tensile-tester",
+      "view": "cutaway",
+      "body": "It pulls a sample until it breaks. Here you see a **tensile test machine**, cut open. A motor turns two long screws. The nuts on them lift the crosshead, and it pulls the sample. In each grip, two wedges press on the end of the sample. The harder the pull, the tighter they hold. The load cell measures the force. A small gauge, the extensometer, measures how far two rings on the sample move apart.",
+      "sources": ["manual", "wedge"]
+    },
+    {
+      "id": "curve",
+      "type": "image",
+      "title": "The curve of a steel",
+      "image": {
+        "src": "media/steel-curve.svg",
+        "alt": "Curve of a steel. Stress climbs steeply to 250 MPa at A, stays level, then rises to 400 MPa at B, at 20% strain. It falls to 320 MPa at C, at 28%, and ends."
+      },
+      "body": "The computer divides the force by the *first* cross section, and the stretch by the *first* length. So it draws a curve that belongs to the material, and not to the size of the sample.\n\n- Up to A, the steel springs back. The line is steep, because steel is stiff.\n- At A it **yields**. From now on, it stays longer. A is the **yield strength**.\n- B is the highest stress, the **tensile strength**.\n- At C it breaks.",
+      "sources": ["curve", "props"]
+    },
+    {
+      "id": "necking",
+      "type": "scene",
+      "title": "The neck",
+      "cue": "show",
+      "target": "tensile-tester",
+      "model": "tensile-tester",
+      "view": "complete",
+      "step": "neck",
+      "body": "Why does the curve go down after B, although the machine pulls on? One place gets thinner than the rest. It is called the **neck**. There, less steel carries the force. So the force falls, but the stress in the neck itself still goes up, until it breaks.",
+      "sources": ["uml", "curve"]
+    },
+    {
+      "id": "two-metals",
+      "type": "image",
+      "title": "With and without a warning",
+      "image": {
+        "src": "media/elastic.svg",
+        "alt": "Start of two curves. Steel P climbs straight to 250 MPa at 0.125%, then stays level. Iron Q bends over and ends at 214 MPa at 0.5%."
+      },
+      "body": "Here are only the first 0.5% of strain. Steel P yields and gives you a warning: it bends and stretches a lot before it breaks. Such materials are **ductile**. Gray cast iron Q breaks almost without a warning, like chalk. Such materials are **brittle**. (The numbers for Q are made up, but typical for cast iron.)\n\nMany metals have no clear corner at A. Then engineers draw a line beside the straight part, 0.2% to the right. Where it meets the curve, they read the yield strength.",
+      "sources": ["uml", "props"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A test gives this curve for steel P. A bolt has a cross section of 80 mm². At which pull does it start to stay longer? At which pull does it break?",
+      "work": [
+        "It starts to stay longer at the yield strength, 250 MPa. $250 \\times 80 = 20{,}000$ N.",
+        "The highest pull belongs to the tensile strength, 400 MPa. $400 \\times 80 = 32{,}000$ N."
+      ],
+      "answer": "From 20 kN on, it stays longer. At 32 kN, it is lost. The way from one to the other is the reserve that a ductile material gives you. Nobody plans to use it."
+    },
+    {
+      "id": "try-curve",
+      "type": "check",
+      "title": "Let go",
+      "item": {
+        "id": "read-yield",
+        "type": "choice",
+        "skills": ["engineering.core.stress-strain"],
+        "prompt": "Look at the curve. You pull this steel to 200 MPa and let go. What do you find?",
+        "image": {
+          "src": "media/steel-curve.svg",
+          "alt": "Curve of a steel. Stress climbs steeply to 250 MPa at A, stays level, then rises to 400 MPa at B, at 20% strain. It falls to 320 MPa at C, at 28%, and ends."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "It is as long as before."
+          },
+          {
+            "id": "b",
+            "text": "It is a little longer than before.",
+            "feedback": "This begins at 250 MPa."
+          },
+          {
+            "id": "c",
+            "text": "It has a neck.",
+            "feedback": "A neck begins at 400 MPa."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Is 200 MPa below or above A?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "200 MPa lies below the yield strength of 250 MPa. So it springs back.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "read-max",
+          "type": "choice",
+          "skills": ["engineering.core.stress-strain"],
+          "prompt": "What is the tensile strength of this steel?",
+          "image": {
+            "src": "media/steel-curve.svg",
+            "alt": "Curve of a steel. Stress climbs steeply to 250 MPa at A, stays level, then rises to 400 MPa at B, at 20% strain. It falls to 320 MPa at C, at 28%, and ends."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "250 MPa",
+              "feedback": "Here it yields."
+            },
+            {
+              "id": "b",
+              "text": "320 MPa",
+              "feedback": "Here it breaks. But it carried more before."
+            },
+            {
+              "id": "c",
+              "text": "400 MPa"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look for the highest point.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The tensile strength is the highest point of the curve.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "stays",
+          "type": "numeric",
+          "skills": ["engineering.core.stress-strain"],
+          "prompt": "You pull this steel to a strain of 2%, still at 250 MPa, and let go. It springs back along a line as steep as the first one. With $E = 200{,}000$ MPa, how much strain stays, in percent?",
+          "answer": 1.875,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How much strain belongs to 250 MPa in the springy part? Give three decimals, or round to 1.88.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It springs back by $250 \\div 200{,}000 = 0.00125 = 0.125\\%$. $2 - 0.125 = 1.875\\%$ stays.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "A little of it springs back."
+            },
+            {
+              "answer": 0.125,
+              "feedback": "This part springs back."
+            },
+            {
+              "answer": 0,
+              "feedback": "It has yielded, so it does not get back to its first length."
+            }
+          ],
+          "tolerance": 0.01
+        }
+      ]
+    },
+    {
+      "id": "try-warning",
+      "type": "check",
+      "title": "Choose a hook",
+      "item": {
+        "id": "which-brittle",
+        "type": "choice",
+        "skills": ["engineering.core.stress-strain"],
+        "prompt": "You must choose a metal for the hook of a crane. Look at the two curves. Which one, and why?",
+        "image": {
+          "src": "media/elastic.svg",
+          "alt": "Start of two curves. Steel P climbs straight to 250 MPa at 0.125%, then stays level. Iron Q bends over and ends at 214 MPa at 0.5%."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Q, because its curve gets steeper",
+            "feedback": "It does not. It bends over and ends at 214 MPa."
+          },
+          {
+            "id": "b",
+            "text": "P, because it stretches a lot before it breaks"
+          },
+          {
+            "id": "c",
+            "text": "either, because both hold more than 200 MPa",
+            "feedback": "One of them breaks without a warning."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens after the highest stress?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "An overloaded hook of P opens slowly, and people can see it. Q would snap. Steel P also holds more.",
+        "difficulty": 2.9,
+        "sources": ["uml"]
+      },
+      "others": [
+        {
+          "id": "stiffer",
+          "type": "choice",
+          "skills": ["engineering.core.stress-strain"],
+          "prompt": "Which number tells you how much a part stretches, long before it breaks?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Young’s modulus $E$"
+            },
+            {
+              "id": "b",
+              "text": "the tensile strength",
+              "feedback": "This says when it is lost."
+            },
+            {
+              "id": "c",
+              "text": "the strain at the break",
+              "feedback": "This says how far it goes before it is lost."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which part of the curve belongs to normal use?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In the springy part, the strain is stress divided by $E$.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "two-samples",
+          "type": "choice",
+          "skills": ["engineering.core.stress-strain"],
+          "prompt": "Two samples come from the same steel. One is twice as thick. What is the same for both?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the force at which they yield",
+              "feedback": "The thick one needs more force."
+            },
+            {
+              "id": "b",
+              "text": "the force and the stretch, but not the stress",
+              "feedback": "Stress and strain are what stays the same."
+            },
+            {
+              "id": "c",
+              "text": "the curve of stress and strain"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the computer divide by?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Stress is force by area, and strain is stretch by length. So the size drops out. That is why people test small samples to plan large bridges.",
+          "difficulty": 3.4,
+          "sources": ["curve"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it with a paper clip",
+      "body": "Bend a paper clip a little, and let go. Then bend it far. Where was its yield point? What did you feel?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What bending does”. Turn a board on its edge, and it carries far more."
+    }
+  ]
+}
