@@ -1,0 +1,213 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "try-it-many-times",
+  "title": "Try it many times",
+  "summary": "Compare a probability with what really happens.",
+  "skills": ["math.data.probability"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-not",
+        "type": "numeric",
+        "skills": ["math.data.probability"],
+        "prompt": "A bag has 7 lemon, 5 mint and 8 cherry candies. You take one without looking. What is the probability that it is not mint? Type a decimal.",
+        "answer": 0.75,
+        "hints": [
+          {
+            "text": "How many candies are not mint? How many are there in all?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "15 of 20 are not mint, and 15 ÷ 20 = 0.75.",
+        "difficulty": 0.8,
+        "mistakes": [
+          {
+            "answer": 0.25,
+            "feedback": "That is the probability of mint."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "200 flips",
+      "image": {
+        "src": "media/try-many.svg",
+        "alt": "A graph of the percent of heads during 200 flips. It jumps between 70 and 45 at first, then stays near a dashed line at 50."
+      },
+      "body": "Somebody flips a coin 200 times. They work out the percent of heads so far, again and again. At first, the line jumps up and down. What happens later?"
+    },
+    {
+      "id": "frequency",
+      "type": "text",
+      "title": "Few tries, many tries",
+      "body": "The part of all tries in which something happens is its **relative frequency**. With few tries, it can be far from the probability. With many tries, it usually gets close and stays close. In 10 flips, 7 heads are not unusual. In 1,000 flips, 700 heads would be very strange."
+    },
+    {
+      "id": "expect",
+      "type": "text",
+      "title": "About, not exactly",
+      "body": "A probability helps you to expect a number. The probability of a 6 on a die is one sixth. In 600 rolls, expect *about* 100 sixes. It will hardly be exactly 100. It may be 92 or 109."
+    },
+    {
+      "id": "unknown",
+      "type": "text",
+      "title": "When you cannot count parts",
+      "body": "For many things, no rule gives the probability. How likely is a thumbtack to land point up? The two ways are not equally likely. So drop it many times. If 124 of 200 land point up, your estimate is 124 ÷ 200 = 0.62."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A bakery checks 250 rolls at random. 10 are burned. Today it bakes 4,000 rolls. About how many are burned?",
+      "work": ["The relative frequency is 10 ÷ 250 = 0.04.", "0.04 × 4,000 = 160."],
+      "answer": "About 160 rolls."
+    },
+    {
+      "id": "try-expect",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "expect-wheel",
+        "type": "numeric",
+        "skills": ["math.data.probability"],
+        "prompt": "A wheel stops at “win” with the probability 0.15. You spin it 240 times. About how many wins do you expect?",
+        "answer": 36,
+        "unit": "wins",
+        "hints": [
+          {
+            "text": "What is 15% of 240?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.15 × 240 = 36.",
+        "difficulty": 1,
+        "mistakes": [
+          {
+            "answer": 15,
+            "feedback": "That would be for 100 spins."
+          },
+          {
+            "answer": 204,
+            "feedback": "Those are the spins without a win."
+          },
+          {
+            "answer": 16,
+            "feedback": "You divided 240 by 15. Multiply by 0.15."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "frequency-easy",
+          "type": "numeric",
+          "skills": ["math.data.probability"],
+          "prompt": "A player throws 50 times and hits 32 times. What is the relative frequency of a hit? Type a decimal.",
+          "answer": 0.64,
+          "hints": [
+            {
+              "text": "Divide the hits by all throws.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "32 ÷ 50 = 0.64.",
+          "difficulty": 0.55,
+          "mistakes": [
+            {
+              "answer": 1.5625,
+              "feedback": "You divided 50 by 32. A part of all throws is less than 1."
+            },
+            {
+              "answer": 0.36,
+              "feedback": "Those are the misses."
+            }
+          ]
+        },
+        {
+          "id": "fair-die",
+          "type": "choice",
+          "skills": ["math.data.probability"],
+          "prompt": "You roll a die 300 times. The 6 comes 95 times. What do you think?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is fair, because every result is possible.",
+              "feedback": "A fair die gives about 50 sixes. 95 is almost twice as many."
+            },
+            {
+              "id": "b",
+              "text": "It is probably not fair, because about 50 sixes were expected."
+            },
+            {
+              "id": "c",
+              "text": "The next rolls will have fewer sixes to make up for it.",
+              "feedback": "A die does not remember the rolls before."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many sixes do you expect in 300 rolls?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "300 ÷ 6 = 50. In so many rolls, 95 is very far away from that.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-model",
+      "type": "check",
+      "title": "A paper cup",
+      "item": {
+        "id": "model-from-data",
+        "type": "choice",
+        "skills": ["math.data.probability"],
+        "prompt": "A paper cup is dropped 80 times. 12 times it stands, 8 times it stands upside down, and 60 times it lies on its side. Which probabilities fit best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "one third for each way",
+            "feedback": "Then each way would come about 27 times."
+          },
+          {
+            "id": "b",
+            "text": "0.12, 0.08 and 0.60",
+            "feedback": "You divided by 100. The cup was dropped 80 times."
+          },
+          {
+            "id": "c",
+            "text": "0.15, 0.10 and 0.75"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Divide each number by all drops. What must the sum be?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 ÷ 80 = 0.15, 8 ÷ 80 = 0.10 and 60 ÷ 80 = 0.75. Together, they make 1.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A coin shows heads five times in a row. What is the probability of heads on the next flip? Does the coin remember?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Two things at once”. How many ways are there?"
+    }
+  ]
+}
