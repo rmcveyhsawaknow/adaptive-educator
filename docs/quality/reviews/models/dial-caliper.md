@@ -3,7 +3,7 @@
 - Verdict: passed
 - Fingerprint: 62a129aa641a0765
 - Reviewed: 2026-12-28
-- Reviewer: a second agent that did not make the model, for the pull request REPLACE-PR
+- Reviewer: a second agent that did not make the model, for the pull request #561
 
 ## Points
 
@@ -32,14 +32,14 @@ All four were compared as text.
 
 ## Found and fixed
 
-| Place        | What was wrong                                                                                             | Level         | Fixed in    |
-| ------------ | ---------------------------------------------------------------------------------------------------------- | ------------- | ----------- |
-| Inside jaws  | The straight edges faced each other, so the slanted sides would have touched the walls of a slot           | Stops release | #REPLACE-PR |
-| Pinion       | The large gear hid it from the front in every view                                                         | Fix first     | #REPLACE-PR |
-| Beam scale   | The text named the left edge of the slider, which is not where the marks are read. There is now a red edge | Fix first     | #REPLACE-PR |
-| Thumb wheel  | It did not turn, and it stuck in the lower rail                                                            | Fix first     | #REPLACE-PR |
-| Beam         | "Hard" steel had no source                                                                                 | Fix first     | #REPLACE-PR |
-| Step Read it | The red edge was too pale to see. The slider now shows, and the marks lie on a light strip                 | Can wait      | #REPLACE-PR |
+| Place        | What was wrong                                                                                             | Level         | Fixed in |
+| ------------ | ---------------------------------------------------------------------------------------------------------- | ------------- | -------- |
+| Inside jaws  | The straight edges faced each other, so the slanted sides would have touched the walls of a slot           | Stops release | #561     |
+| Pinion       | The large gear hid it from the front in every view                                                         | Fix first     | #561     |
+| Beam scale   | The text named the left edge of the slider, which is not where the marks are read. There is now a red edge | Fix first     | #561     |
+| Thumb wheel  | It did not turn, and it stuck in the lower rail                                                            | Fix first     | #561     |
+| Beam         | "Hard" steel had no source                                                                                 | Fix first     | #561     |
+| Step Read it | The red edge was too pale to see. The slider now shows, and the marks lie on a light strip                 | Can wait      | #561     |
 
 ## Not checked
 
