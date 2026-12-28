@@ -29,6 +29,6 @@ No single office counts jobs for the whole world the way BLS does for the United
 
 ## Where the numbers are kept
 
-They are in the folder [`content/need`](https://github.com/rmcveyhsawaknow/adaptive-educator/tree/develop/content/need), each with its source, its years and the day it was read. They are part of the app, so no request goes to these offices while you learn. BLS publishes new projections once a year, around the end of August, and the files are updated after that. Links to every source are there too. The first research is in [Fields, industries and workforce need](https://github.com/rmcveyhsawaknow/adaptive-educator/blob/develop/docs/research/fields-and-workforce.md).
+They are in the folder `content/need`, each with its source, its years and the day it was read. They are part of the app, so no request goes to these offices while you learn. BLS publishes new projections once a year, around the end of August, and the files are updated after that. Links to every source are there too. Progress is on issue [#567](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/567).
 
 Found a wrong or old number? [Tell us](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/new).
