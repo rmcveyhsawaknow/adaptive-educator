@@ -1,0 +1,250 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "fossils-and-clocks",
+  "title": "Fossils and clocks",
+  "summary": "Match layers by their fossils, and explain how rocks get a date.",
+  "skills": ["science.earth.geologic-time"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-layers",
+        "type": "choice",
+        "skills": ["science.earth.geologic-time"],
+        "prompt": "A band of dark rock cuts through a layer of sandstone. What do you know?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The band is older.",
+            "feedback": "You can only cut what is already there."
+          },
+          {
+            "id": "b",
+            "text": "Both are the same age.",
+            "feedback": "The sandstone had to be there first."
+          },
+          {
+            "id": "c",
+            "text": "The band is younger."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What had to be there first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What cuts is younger than what it cuts.",
+        "difficulty": 1.05
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "Two cliffs, one order",
+      "image": {
+        "src": "media/two-cliffs.svg",
+        "alt": "Two cliffs. Cliff 1 from the top: leaf, curled shell, fish, trilobite. Cliff 2: curled shell, fish, trilobite."
+      },
+      "body": "These two cliffs are 300 miles apart. The rock is not the same color. But the fossils come in the same order! Can they help you find out which layers are the same age?"
+    },
+    {
+      "id": "succession",
+      "type": "text",
+      "title": "Always the same order",
+      "body": "Life has changed through time. Each kind of living thing appeared, lived for a while and died out. After that, it never came back. So the fossils always follow in the same order, from the oldest layer to the youngest. This is true all over the world.",
+      "sources": ["usgs-succession"]
+    },
+    {
+      "id": "index",
+      "type": "text",
+      "title": "Fossils as labels",
+      "body": "Some kinds lived only for a short time, but in many places. Such a fossil is called an **index fossil**. If you find the same one in two cliffs, the layers are about the same age. It is like finding a coin with a date.",
+      "sources": ["usgs-succession", "usgs-indexf"]
+    },
+    {
+      "id": "atoms",
+      "type": "text",
+      "title": "A clock in the rock",
+      "body": "But how old is a layer in *years*? For this, we need a clock in the rock. **Atoms** are the tiny pieces that everything is made of. Some atoms are **radioactive**: they slowly change into other atoms, at a steady rate that we know. The more have changed, the older the rock is. This tells its **absolute age**, in years.",
+      "sources": ["usgs-numeric"]
+    },
+    {
+      "id": "half",
+      "type": "text",
+      "title": "Half, and half again",
+      "body": "The time in which half of the atoms change is called the **half-life**. After one half-life, half of them are left. After two, a quarter is left. It works best in igneous rock. There, the clock starts when the crystals form. It also works for *volcanic ash*, tiny bits of rock blown out of a volcano.",
+      "sources": ["usgs-numeric", "usgs-radio"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Lena digs in Montana. Her layer with a fossil has no such clock. But it lies between two layers of ash. The lower ash is 78 million years old, and the upper ash 74 million years. How old is the fossil?",
+      "work": [
+        "It lies above the lower ash. So it is younger than 78 million years.",
+        "It lies below the upper ash. So it is older than 74 million years."
+      ],
+      "answer": "Between 74 and 78 million years."
+    },
+    {
+      "id": "try-half",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "quarter-left",
+        "type": "numeric",
+        "skills": ["science.earth.geologic-time"],
+        "prompt": "A radioactive atom has a half-life of 700 million years. In a crystal, only a quarter of these atoms is left. How old is the crystal, in million years?",
+        "answer": 1400,
+        "unit": "million years",
+        "hints": [
+          {
+            "text": "How many times must you take half to get a quarter?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After 700 million years, half is left. After 700 more, a quarter is left. 700 + 700 = 1,400.",
+        "difficulty": 1.45,
+        "mistakes": [
+          {
+            "answer": 700,
+            "feedback": "After one half-life, half is left."
+          },
+          {
+            "answer": 2800,
+            "feedback": "You multiplied by 4. How many half-lives does it take to get to a quarter?"
+          },
+          {
+            "answer": 175,
+            "feedback": "You divided by 4. The crystal must be older than one half-life."
+          },
+          {
+            "answer": 2100,
+            "feedback": "After three half-lives, only one eighth is left."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "same-age",
+          "type": "choice",
+          "skills": ["science.earth.geologic-time"],
+          "prompt": "You find the same index fossil in Utah and in Morocco. What can you conclude?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both layers are about the same age."
+            },
+            {
+              "id": "b",
+              "text": "Both layers were once the same color.",
+              "feedback": "The color says little about the age."
+            },
+            {
+              "id": "c",
+              "text": "The animal walked from Utah to Morocco.",
+              "feedback": "The kind lived in many places at the same time."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is special about an index fossil?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This kind of animal lived for only a short time, but in many places.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "between-ash",
+          "type": "choice",
+          "skills": ["science.earth.geologic-time"],
+          "prompt": "A fossil lies *above* an ash layer that is 210 million years old. No ash is above it. What do you know for sure?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is exactly as old as the ash: 210 million years.",
+              "feedback": "That is the age of the ash below it."
+            },
+            {
+              "id": "b",
+              "text": "It is younger than 210 million years."
+            },
+            {
+              "id": "c",
+              "text": "It is older than 210 million years.",
+              "feedback": "It lies above the ash."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which came first: the ash or the layer above it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The ash was there first. How much younger the fossil is, you cannot tell without another date.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "try-cliffs",
+      "type": "check",
+      "title": "Compare the cliffs",
+      "item": {
+        "id": "missing-layer",
+        "type": "choice",
+        "skills": ["science.earth.geologic-time"],
+        "prompt": "Look at the two cliffs. Cliff 2 has no layer with leaves on top. What is the best explanation?",
+        "image": {
+          "src": "media/two-cliffs.svg",
+          "alt": "Two cliffs. Cliff 1 from the top: leaf, curled shell, fish, trilobite. Cliff 2: curled shell, fish, trilobite."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Cliff 2 is younger than cliff 1.",
+            "feedback": "Its layers have the same fossils, so the same ages."
+          },
+          {
+            "id": "b",
+            "text": "No trees grew there, so no leaves ever fell.",
+            "feedback": "The whole layer is missing, not only the leaves."
+          },
+          {
+            "id": "c",
+            "text": "That layer was worn away or never laid down."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What can happen to a top layer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A layer can be missing in one place, as a page can be torn out of a book.",
+        "difficulty": 1.25
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Would a pigeon make a good index fossil for people in the far future? Or a plastic bottle? Think of how long it is around, and where."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A very long calendar”. How long is 4.6 billion years?"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-puzzle-of-continents",
+  "title": "A puzzle of continents",
+  "summary": "Weigh the evidence that the continents were once together.",
+  "skills": ["science.earth.plate-tectonics"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-engines",
+        "type": "choice",
+        "skills": ["science.earth.rock-cycle"],
+        "prompt": "What moves mountains *up*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "strong wind and heavy rain",
+            "feedback": "They wear mountains down."
+          },
+          {
+            "id": "b",
+            "text": "gravity",
+            "feedback": "Gravity pulls down."
+          },
+          {
+            "id": "c",
+            "text": "heat from inside the Earth"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which engine builds?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The inner heat moves huge pieces of the Earth’s shell, and these push up mountains.",
+        "difficulty": 0.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A strange fit",
+      "body": "Look at a map of the world. The east coast of South America looks like it would fit into the west coast of Africa, like two pieces of a puzzle. Is that just chance?"
+    },
+    {
+      "id": "wegener",
+      "type": "text",
+      "title": "A bold claim",
+      "body": "In 1912, Alfred Wegener made a bold claim: the continents were once *one* large land. Then it broke apart, and the pieces moved. Most scientists did not believe him. He needed evidence, and more than just the shape of a coast.",
+      "sources": ["ng-drift"]
+    },
+    {
+      "id": "fossils",
+      "type": "image",
+      "title": "Evidence 1: fossils",
+      "image": {
+        "src": "media/coasts.svg",
+        "alt": "South America and Africa with an ocean between them. The bulge of one coast fits the hollow of the other. The same fossil is found on both sides."
+      },
+      "body": "Look at the fossils. *Mesosaurus* was a reptile that lived in fresh water. Its fossils are found in southern Africa and in South America. It could not have swum across the Atlantic Ocean. So the two lands must have been together when it lived.",
+      "sources": ["ng-drift"]
+    },
+    {
+      "id": "rocks",
+      "type": "text",
+      "title": "Evidence 2: rocks",
+      "body": "Then look at the rocks. Layers on the east coast of South America match layers on the west coast of Africa. The old Appalachian Mountains in the United States match mountains in northern Europe. Put the continents together, and the mountains form *one* chain.",
+      "sources": ["ng-drift"]
+    },
+    {
+      "id": "strong",
+      "type": "text",
+      "title": "Many clues, one answer",
+      "body": "One fit alone could be chance. But the coasts, the fossils and the rocks all point to the same answer. Many kinds of evidence make a claim strong. Still, nobody knew *how* a continent could move. That is one reason why most scientists did not accept his idea during his lifetime.",
+      "sources": ["ng-drift"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Fossils of the same land plant are found in India, Australia and Antarctica. What could explain it?",
+      "work": [
+        "Today, these lands have very different climates. One kind of plant could not grow in all of them.",
+        "If the lands were once joined, they could have shared one climate."
+      ],
+      "answer": "The lands were probably once joined. More evidence, such as matching rocks, would make this claim stronger.",
+      "sources": ["ng-drift"]
+    },
+    {
+      "id": "try-evidence",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-supports",
+        "type": "choice",
+        "skills": ["science.earth.plate-tectonics"],
+        "prompt": "Which finding best supports the idea that two continents were once joined?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both have high mountains and rivers near the coast.",
+            "feedback": "Many lands have mountains. Do these match?"
+          },
+          {
+            "id": "b",
+            "text": "Rock layers of the same kind and age end at both coasts."
+          },
+          {
+            "id": "c",
+            "text": "The same kind of whale swims at both coasts.",
+            "feedback": "Whales can cross an ocean."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which finding would be hard to explain by chance?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If a layer stops at one coast and goes on at the other, it was probably torn apart.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "land-animal",
+          "type": "choice",
+          "skills": ["science.earth.plate-tectonics"],
+          "prompt": "Why is a fossil of a *land* animal better evidence here than one of a fish from the open sea?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Land animals are larger.",
+              "feedback": "Size does not matter."
+            },
+            {
+              "id": "b",
+              "text": "Fish leave no fossils in the rock.",
+              "feedback": "Fish do leave fossils."
+            },
+            {
+              "id": "c",
+              "text": "It could not cross an ocean."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who could get from one coast to the other?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A sea fish could swim from coast to coast. A land animal could not.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "other-idea",
+          "type": "choice",
+          "skills": ["science.earth.plate-tectonics"],
+          "prompt": "Someone says: “A land bridge once joined the continents, and it sank. They never moved.” Which evidence is hardest to explain with this idea?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The coasts and mountains fit like a puzzle."
+            },
+            {
+              "id": "b",
+              "text": "The same land fossils are found on both sides.",
+              "feedback": "Animals could have walked over a bridge."
+            },
+            {
+              "id": "c",
+              "text": "There is an ocean between them today.",
+              "feedback": "This fits with a bridge that sank."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does a bridge explain, and what not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A bridge explains the fossils. But it does not explain why shapes and mountains fit together.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-sort",
+      "type": "check",
+      "title": "Who argues best?",
+      "item": {
+        "id": "best-argument",
+        "type": "choice",
+        "skills": ["science.earth.plate-tectonics"],
+        "prompt": "Who gives the best argument that the continents moved?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ann: “It is written in a book.”",
+            "feedback": "What evidence does the book give?"
+          },
+          {
+            "id": "b",
+            "text": "Ben: “The coasts look a bit alike on my map.”",
+            "feedback": "That is only one clue. It could be chance."
+          },
+          {
+            "id": "c",
+            "text": "Cho: “Coasts, fossils and rocks all fit.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who has the most kinds of evidence?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Three kinds of evidence point to the same answer.",
+        "difficulty": 0.75
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Wegener was right about the movement, but he could not explain it. Was it right to doubt him? What should scientists do with such a claim?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What the sea floor hides”. The best evidence was under water."
+    }
+  ]
+}

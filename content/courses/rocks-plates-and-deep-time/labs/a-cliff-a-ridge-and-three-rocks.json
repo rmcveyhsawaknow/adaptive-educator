@@ -1,0 +1,288 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-cliff-a-ridge-and-three-rocks",
+  "minutes": 22,
+  "title": "A cliff, a ridge and three rocks",
+  "summary": "Drill into a cliff, order its fossils, test the sea floor, and sort how rocks are made.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "sources": ["nps-rocks", "nps-geotime", "usgs-developing"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.earth.geologic-time", "science.earth.plate-tectonics", "science.earth.rock-cycle"],
+  "difficulty": 1.1,
+  "goal": "You are a geologist, a scientist who studies the Earth. Do parts 1 to 4 in order. The number line goes from 0 to 300. Set each answer on it, press Check, and then go on. The numbers in this lab are made up.\n\n1. Look closely at the model of a cliff. Its layers have not been turned over. Set the depth of the drill, and read what it brings up. Go down until you find rock with a *fish*. Then go on until you find rock that was once *melted*. How many million years lie between the layer with the fish and the layer with the curled shell? You can drill again.\n2. The cards name four fossils from the cliff. Lay them on the rack from the *oldest* on the left to the *youngest* on the right.\n3. At a ridge in the sea, the floor always moved at the same speed. Rock that lies 50 kilometers from the ridge is 2 million years old. How many million years old is the rock 200 kilometers from the ridge? How many kilometers from the ridge is rock that is 11 million years old?\n4. Each card tells what happened to a rock. Put it on the chart “Igneous”, “Sedimentary” or “Metamorphic”.",
+  "materials": [
+    {
+      "id": "cliff",
+      "name": "Cut cliff",
+      "equipment": "rock-layers"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 300,
+        "step": 1,
+        "start": 0,
+        "label-every": 30
+      }
+    },
+    {
+      "id": "rack",
+      "name": "Rack",
+      "equipment": "row"
+    },
+    {
+      "id": "leaf",
+      "name": "Card “leaf”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "fish",
+      "name": "Card “fish”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "spiral",
+      "name": "Card “curled shell”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "trilobite",
+      "name": "Card “trilobite”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "igneous",
+      "name": "Chart “Igneous”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "sedimentary",
+      "name": "Chart “Sedimentary”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "metamorphic",
+      "name": "Chart “Metamorphic”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-lava",
+      "name": "lava cooled in the sea",
+      "equipment": "card"
+    },
+    {
+      "id": "c-mud",
+      "name": "mud was buried and pressed",
+      "equipment": "card"
+    },
+    {
+      "id": "c-heat",
+      "name": "heat and pressure changed solid shale",
+      "equipment": "card"
+    },
+    {
+      "id": "c-magma",
+      "name": "magma cooled deep below",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "cliff-stage",
+      "title": "Drill into the cliff",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-cliff",
+          "instruction": "Look closely at the model of the cliff.",
+          "action": "inspect",
+          "target": "cliff",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Choose the cliff, and look closely at it."
+        },
+        {
+          "id": "find-fish",
+          "instruction": "Set the depth of the drill so that it brings up rock with a fish.",
+          "action": "set",
+          "target": "cliff",
+          "check": {
+            "type": "range",
+            "property": "depth",
+            "min": 25,
+            "max": 30
+          },
+          "hint": "Go down in steps, and read what the drill brings up.",
+          "feedback": "Read what the drill brings up at this depth. Is there a fish in it?"
+        },
+        {
+          "id": "find-melted",
+          "instruction": "Drill down to rock that was once melted.",
+          "action": "set",
+          "target": "cliff",
+          "check": {
+            "type": "range",
+            "property": "depth",
+            "min": 45,
+            "max": 50
+          },
+          "hint": "Look for crystals, and for a rock without fossils.",
+          "feedback": "Which kind of rock has crystals, and no fossils or layers? Read what the drill brings up."
+        },
+        {
+          "id": "years-between",
+          "instruction": "How many million years lie between the layer with the fish and the layer with the curled shell? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 280
+          },
+          "hint": "Drill to both layers, and read their ages.",
+          "feedback": "Read the age of both layers. Subtract the smaller number from the larger one."
+        }
+      ]
+    },
+    {
+      "id": "rack-stage",
+      "title": "Oldest to youngest",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "order-fossils",
+          "instruction": "Lay the four cards on the rack: the oldest fossil on the left, the youngest on the right.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "trilobite-fish-spiral-leaf"
+          },
+          "hint": "The lowest layer is the oldest. In which layer was each fossil?",
+          "feedback": "Which fossil lay lowest in the cliff? It is the oldest, so it goes on the left."
+        }
+      ]
+    },
+    {
+      "id": "ridge-stage",
+      "title": "A ridge in the sea",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "age-at-200",
+          "instruction": "How many million years old is the rock 200 kilometers from the ridge? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 8
+          },
+          "hint": "First find how far the floor moves in 1 million years.",
+          "feedback": "50 kilometers take 2 million years. How far is it in 1 million years? How many times does that fit into 200?"
+        },
+        {
+          "id": "distance-at-11",
+          "instruction": "How many kilometers from the ridge is rock that is 11 million years old? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 275
+          },
+          "hint": "How far does the floor move in 1 million years?",
+          "feedback": "Find how far the floor moves in 1 million years. Then multiply by 11."
+        }
+      ]
+    },
+    {
+      "id": "rock-stage",
+      "title": "Three kinds of rock",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-lava",
+          "instruction": "Put the card “lava cooled in the sea” on the chart where it belongs.",
+          "action": "place",
+          "target": "c-lava",
+          "to": "igneous",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Lava is melted rock.",
+          "feedback": "Was it melted, made from pieces, or changed while solid?",
+          "find": true
+        },
+        {
+          "id": "put-mud",
+          "instruction": "Put the card “mud was buried and pressed” on the chart where it belongs.",
+          "action": "place",
+          "target": "c-mud",
+          "to": "sedimentary",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Mud is made of tiny pieces.",
+          "feedback": "Was it melted, made from pieces, or changed while solid?",
+          "find": true
+        },
+        {
+          "id": "put-heat",
+          "instruction": "Put the card “heat and pressure changed solid shale” on the chart where it belongs.",
+          "action": "place",
+          "target": "c-heat",
+          "to": "metamorphic",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It stayed solid all the time.",
+          "feedback": "Was it melted, made from pieces, or changed while solid?",
+          "find": true
+        },
+        {
+          "id": "put-magma",
+          "instruction": "Put the card “magma cooled deep below” on the chart where it belongs.",
+          "action": "place",
+          "target": "c-magma",
+          "to": "igneous",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Magma is melted rock.",
+          "feedback": "Was it melted, made from pieces, or changed while solid?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.7
+  }
+}
