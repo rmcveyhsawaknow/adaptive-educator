@@ -1,0 +1,232 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "more-pull-more-mass",
+  "minutes": 18,
+  "title": "More pull, more mass",
+  "summary": "Time a cart on a ramp. Change one thing at a time, and find out what the pull does and what the mass does.",
+  "place": {
+    "bay": "demonstration-table"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.forces.force-mass-motion"],
+  "difficulty": 1,
+  "goal": "Time the cart on the ramp in three runs, so that you can compare them fairly. Run 1: empty cart, 15 degrees. The pull along the ramp is 1.3 N. Run 2: empty cart, 30 degrees. The pull is 2.5 N, and the mass is the same. Run 3: put the weight on the cart. That doubles the mass, and also the pull at each angle. Set the ramp so that the pull is 2.5 N again, and time it. At the end, find an angle at which the loaded cart takes between 1.0 and 1.2 seconds.",
+  "materials": [
+    {
+      "id": "ramp",
+      "name": "Ramp",
+      "equipment": "ramp"
+    },
+    {
+      "id": "cart",
+      "name": "Cart, 0.5 kg",
+      "equipment": "cart"
+    },
+    {
+      "id": "weight",
+      "name": "Weight, 0.5 kg",
+      "equipment": "weight"
+    },
+    {
+      "id": "stopwatch",
+      "name": "Stopwatch",
+      "equipment": "stopwatch"
+    }
+  ],
+  "stages": [
+    {
+      "id": "run-one",
+      "title": "Run 1: a small pull",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cart-on",
+          "instruction": "Put the empty cart on the ramp.",
+          "action": "place",
+          "target": "cart",
+          "to": "ramp",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Pick up the cart. Then put it on the ramp.",
+          "feedback": "The cart goes on the ramp. Leave the weight on the table for now."
+        },
+        {
+          "id": "low-angle",
+          "instruction": "Set the ramp to 15 degrees. The pull along the ramp is now 1.3 N.",
+          "action": "set",
+          "target": "ramp",
+          "check": {
+            "type": "range",
+            "property": "angle",
+            "min": 15,
+            "max": 15,
+            "unit": "degrees"
+          },
+          "hint": "Change the angle of the ramp in steps of 5 degrees.",
+          "feedback": "Set the ramp to 15 degrees for run 1."
+        },
+        {
+          "id": "time-low",
+          "instruction": "Time the run.",
+          "action": "measure",
+          "target": "ramp",
+          "with": "stopwatch",
+          "check": {
+            "type": "range",
+            "property": "time",
+            "min": 0.87,
+            "max": 0.9,
+            "unit": "s"
+          },
+          "hint": "Pick up the stopwatch. Then use it on the ramp.",
+          "feedback": "The ramp should be at 15 degrees. Set it, and time the run again."
+        }
+      ]
+    },
+    {
+      "id": "run-two",
+      "title": "Run 2: twice the pull",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "high-angle",
+          "instruction": "Now double the pull, and keep the mass. Set the ramp to 30 degrees. The pull is 2.5 N.",
+          "action": "set",
+          "target": "ramp",
+          "check": {
+            "type": "range",
+            "property": "angle",
+            "min": 30,
+            "max": 30,
+            "unit": "degrees"
+          },
+          "hint": "Leave the cart as it is. Only change the angle.",
+          "feedback": "Set the ramp to 30 degrees for run 2."
+        },
+        {
+          "id": "time-high",
+          "instruction": "Will the cart take more time or less? Guess, and then time it.",
+          "action": "measure",
+          "target": "ramp",
+          "with": "stopwatch",
+          "check": {
+            "type": "range",
+            "property": "time",
+            "min": 0.62,
+            "max": 0.66,
+            "unit": "s"
+          },
+          "hint": "Use the stopwatch on the ramp.",
+          "feedback": "The ramp should be at 30 degrees. Set it, and time the run again."
+        }
+      ]
+    },
+    {
+      "id": "run-three",
+      "title": "Run 3: twice the mass",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "load",
+          "instruction": "Now double the mass. Put the weight on the cart.",
+          "action": "place",
+          "target": "weight",
+          "to": "cart",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Pick up the weight. Then put it on the cart.",
+          "feedback": "The weight goes on top of the cart."
+        },
+        {
+          "id": "same-pull",
+          "instruction": "Gravity now pulls twice as hard. At 30 degrees, the pull along the ramp would be 4.9 N. For a fair test with run 2, it has to be 2.5 N again. Choose the angle.",
+          "action": "set",
+          "target": "ramp",
+          "check": {
+            "type": "range",
+            "property": "angle",
+            "min": 15,
+            "max": 15,
+            "unit": "degrees"
+          },
+          "hint": "At 15 degrees the empty cart was pulled with 1.3 N. What is the pull on twice the mass at that angle?",
+          "feedback": "That does not give 2.5 N. At 15 degrees the pull on the empty cart was 1.3 N. The loaded cart is pulled twice as hard."
+        },
+        {
+          "id": "time-loaded",
+          "instruction": "The pull is as in run 2, and the mass is twice as large. Guess first. Then time it.",
+          "action": "measure",
+          "target": "ramp",
+          "with": "stopwatch",
+          "check": {
+            "type": "range",
+            "property": "time",
+            "min": 0.87,
+            "max": 0.9,
+            "unit": "s"
+          },
+          "hint": "Use the stopwatch on the ramp. Then compare with run 2.",
+          "feedback": "Leave the weight on the cart, set the ramp to 15 degrees, and time the run again."
+        }
+      ]
+    },
+    {
+      "id": "your-design",
+      "title": "Your own design",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "slow-angle",
+          "instruction": "Compare runs 2 and 3: the same pull, twice the mass, more time. Run 3 took as long as run 1, because pull and mass both doubled. Now your design. The loaded cart should take between 1.0 and 1.2 seconds. Look at your runs, guess an angle, and time it. Change it until it fits.",
+          "action": "set",
+          "target": "ramp",
+          "check": {
+            "type": "range",
+            "property": "angle",
+            "min": 10,
+            "max": 10,
+            "unit": "degrees"
+          },
+          "hint": "At 15 degrees it takes about 0.9 seconds. Should the pull be larger or smaller?",
+          "feedback": "Not this angle. Time it. If it takes less than 1.0 seconds, make the ramp less steep. If it takes more than 1.2, make it steeper."
+        },
+        {
+          "id": "time-slow",
+          "instruction": "Time the run to show that it fits.",
+          "action": "measure",
+          "target": "ramp",
+          "with": "stopwatch",
+          "check": {
+            "type": "range",
+            "property": "time",
+            "min": 1.0,
+            "max": 1.2,
+            "unit": "s"
+          },
+          "hint": "Use the stopwatch on the ramp.",
+          "feedback": "The time should be between 1.0 and 1.2 seconds. Change the angle and try again."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 18,
+    "passScore": 0.7
+  },
+  "sources": ["openstax-4-3"]
+}

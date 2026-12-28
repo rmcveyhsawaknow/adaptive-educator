@@ -1,0 +1,394 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "forces-check",
+  "minutes": 18,
+  "title": "Forces check",
+  "summary": "Twelve questions on force and mass, pairs of forces, pressure and fields.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-blocks",
+      "type": "choice",
+      "skills": ["science.forces.force-mass-motion"],
+      "prompt": "Three blocks slide on ice without friction. The arrows show the net force. Which block has the largest acceleration?",
+      "image": {
+        "src": "media/three-blocks.svg",
+        "alt": "Three blocks with arrows. P: 2 kg, 8 N. Q: 4 kg, 8 N. R: 4 kg, 20 N."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "P",
+          "feedback": "8 ÷ 2 = 4. Work out the others too."
+        },
+        {
+          "id": "b",
+          "text": "Q",
+          "feedback": "8 ÷ 4 = 2. This one has the smallest acceleration."
+        },
+        {
+          "id": "c",
+          "text": "R"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Divide the force by the mass for each block.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "P: 8 ÷ 2 = 4. Q: 8 ÷ 4 = 2. R: 20 ÷ 4 = 5 m/s².",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-test-plan",
+      "type": "choice",
+      "skills": ["science.forces.force-mass-motion"],
+      "prompt": "You want to know how the load changes how fast a toy truck speeds up. What should you change from run to run?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The load and the battery",
+          "feedback": "Then you can not tell which one made the difference."
+        },
+        {
+          "id": "b",
+          "text": "Only the load of the truck"
+        },
+        {
+          "id": "c",
+          "text": "Only the track it runs on",
+          "feedback": "That tests the track, not the load."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the question ask about?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Change only the thing you ask about. Keep the battery and the track the same.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-cart-force",
+      "type": "numeric",
+      "skills": ["science.forces.force-mass-motion"],
+      "prompt": "A shopping cart of 20 kg should speed up at 0.5 m/s². Friction pushes back with 6 N. How hard must you push, in newtons?",
+      "answer": 16,
+      "tolerance": 0.01,
+      "unit": "N",
+      "hints": [
+        {
+          "text": "First find the net force. Then think of friction.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The net force must be 20 × 0.5 = 10 N. Friction takes 6 N away, so you push with 10 + 6 = 16 N.",
+      "difficulty": 1.45,
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "That is the net force. You must beat the friction too."
+        },
+        {
+          "answer": 4,
+          "feedback": "You took friction away. But friction works against you, so you need more."
+        },
+        {
+          "answer": 46,
+          "feedback": "Net force is mass times acceleration, 20 × 0.5. You used 20 ÷ 0.5."
+        }
+      ]
+    },
+    {
+      "id": "check-boat-pair",
+      "type": "choice",
+      "skills": ["science.forces.action-reaction"],
+      "prompt": "A paddle pushes the water backward. Which force is the other half of the pair?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The water pushes the paddle forward"
+        },
+        {
+          "id": "b",
+          "text": "The paddle pushes the boat forward",
+          "feedback": "That leaves out the water. Name the same two things: paddle and water."
+        },
+        {
+          "id": "c",
+          "text": "The water pushes the boat backward",
+          "feedback": "That is friction with the boat. Name the same two things: paddle and water."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Swap the two things in the sentence.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The pair always has the same two things: the paddle and the water.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-skaters",
+      "type": "choice",
+      "skills": ["science.forces.action-reaction"],
+      "prompt": "Two skaters stand still and push off each other. Ama has a mass of 40 kg, and Leo 80 kg. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leo feels less force, so Leo stays put",
+          "feedback": "The forces are a pair, so both are equally large."
+        },
+        {
+          "id": "b",
+          "text": "Both of them roll away equally fast",
+          "feedback": "The forces are equal, but the masses are not."
+        },
+        {
+          "id": "c",
+          "text": "Ama rolls away faster than Leo does"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Same force. Now compare the masses.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both feel the same force. Ama has half the mass, so she gets twice the acceleration.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-bumper",
+      "type": "choice",
+      "skills": ["science.forces.action-reaction"],
+      "prompt": "You build a bumper for a toy train car. In a crash it should lower the force on both cars. Which design is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A steel plate that does not give way",
+          "feedback": "It stops the car at once. A short stop needs a large force."
+        },
+        {
+          "id": "b",
+          "text": "A foam block that is squeezed slowly"
+        },
+        {
+          "id": "c",
+          "text": "A heavy block that keeps its shape",
+          "feedback": "It adds mass, but the stop is just as short."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one makes the stop take longer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The foam gives way, so the stop takes longer and needs less force. The two forces are a pair, so it gets smaller for both cars.",
+      "difficulty": 1.45,
+      "sources": ["iihs-crash"]
+    },
+    {
+      "id": "check-divers",
+      "type": "choice",
+      "skills": ["science.forces.pressure"],
+      "prompt": "Two divers are in a lake. Who feels the higher water pressure?",
+      "image": {
+        "src": "media/two-divers.svg",
+        "alt": "A lake from the side. Diver 1 is just below the surface. Diver 2 is much deeper."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Diver 2"
+        },
+        {
+          "id": "b",
+          "text": "Diver 1",
+          "feedback": "Diver 1 is near the surface. Less water presses down there."
+        },
+        {
+          "id": "c",
+          "text": "Both feel the same",
+          "feedback": "The depth is not the same. What does depth do?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What changes when you go deeper?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Diver 2 is deeper, so more water presses down from above.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-snowshoes",
+      "type": "choice",
+      "skills": ["science.forces.pressure"],
+      "prompt": "Boots sink into deep snow. Wide snowshoes do not. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Snowshoes make you weigh less",
+          "feedback": "Your weight stays the same, and they add a little."
+        },
+        {
+          "id": "b",
+          "text": "The same weight is spread out more"
+        },
+        {
+          "id": "c",
+          "text": "The snow under them turns to ice",
+          "feedback": "Not needed. Compare the area under your feet."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Pressure is force divided by area. Which of the two changes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The force is the same, but the area is larger. So the pressure on the snow is lower.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-bottle",
+      "type": "choice",
+      "skills": ["science.forces.pressure"],
+      "prompt": "You close an empty plastic bottle on a high mountain and carry it down to the sea. At the bottom, its sides are pushed in. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Some of the air has leaked out of it",
+          "feedback": "The bottle is closed. The same air is in it."
+        },
+        {
+          "id": "b",
+          "text": "The air in it got heavier on the way",
+          "feedback": "The same air has the same mass. Compare inside and outside."
+        },
+        {
+          "id": "c",
+          "text": "The air outside presses harder at the sea"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where is the air pressure higher, on the mountain or at the sea?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bottle holds air with the low pressure of the mountain. At sea level the air outside presses harder, and pushes the sides in.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-no-touch",
+      "type": "choice",
+      "skills": ["science.forces.fields"],
+      "prompt": "Which of these forces acts **without** touching?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A hand opening a drawer",
+          "feedback": "The hand has to touch the drawer."
+        },
+        {
+          "id": "b",
+          "text": "Friction that slows a sled",
+          "feedback": "The sled touches the snow."
+        },
+        {
+          "id": "c",
+          "text": "Earth pulling on an apple"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one works across a gap?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Earth pulls on the apple through its gravity, even while the apple is in the air.",
+      "difficulty": 0.85
+    },
+    {
+      "id": "check-compass",
+      "type": "choice",
+      "skills": ["science.forces.fields"],
+      "prompt": "You slowly move a compass away from a bar magnet. At first the needle points to the magnet. Far away, it points north again. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The field gets weaker with distance"
+        },
+        {
+          "id": "b",
+          "text": "The magnet has lost its strength",
+          "feedback": "Move the compass back, and the needle turns to the magnet again."
+        },
+        {
+          "id": "c",
+          "text": "The field ends at the magnet itself",
+          "feedback": "The needle turned before it touched the magnet."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is different close by and far away?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Close by, the field of the magnet turns the needle. Farther away it is too weak, and the field of Earth wins.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-field-shield",
+      "type": "choice",
+      "skills": ["science.forces.fields"],
+      "prompt": "A magnet pulls a steel key from 3 cm away. A sheet of wood between them changes nothing. A sheet of iron does: the key drops. Which idea fits **both** results?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A field can not go through solid things",
+          "feedback": "It went through the wood. So solid things do not stop it as such."
+        },
+        {
+          "id": "b",
+          "text": "The magnet has lost its strength",
+          "feedback": "Take the iron away, and the magnet pulls the key again."
+        },
+        {
+          "id": "c",
+          "text": "Iron changes the field, and wood does not"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Wood is solid as well. What is special about iron?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The wood is solid too, yet the pull goes through it. Iron is drawn to magnets, so it changes the field around it. The key then feels less of it.",
+      "difficulty": 1.85
+    }
+  ]
+}
