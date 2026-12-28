@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "move-a-scene",
+  "title": "Move a scene",
+  "summary": "See what changes when a story is told in another order.",
+  "skills": ["ela.literature.plot-structure"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-key",
+        "type": "choice",
+        "skills": ["ela.literature.plot-structure"],
+        "prompt": "A story begins with a girl who counts her coins and puts them back, one by one. At the end she spends them all on a stranger’s train ticket. What is the job of the first scene?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It shows how much a train ticket costs",
+            "feedback": "The coins matter. But is their number the point?"
+          },
+          {
+            "id": "b",
+            "text": "It tells the reader how the story will end",
+            "feedback": "Did you know the end after the first scene?"
+          },
+          {
+            "id": "c",
+            "text": "It shows what the coins mean to her"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What would the end be like without the first scene?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Because you saw how she counts them, you know what it costs her to give them away.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The same story, in order",
+      "body": "“Many years ago, two friends sat on a bench. One went away. The other one still pours tea for him.” This is the story of the second cup, told in the order of time. Is it still a good story? What has it lost?"
+    },
+    {
+      "id": "orders",
+      "type": "image",
+      "title": "Two orders",
+      "image": {
+        "src": "media/two-orders.svg",
+        "alt": "Two rows of boxes. In time: past, 1, 2, 3, 5. As it is told: 1, 2, 3, past, 5. An arrow moves the past from the front to the fourth place."
+      },
+      "body": "A story has two orders: the order in which things *happened*, and the order in which they are *told*. When a story stops and goes back to an earlier time, that scene is a **flashback**. Here the writer put it in place 4."
+    },
+    {
+      "id": "effects",
+      "type": "text",
+      "title": "Three choices",
+      "body": "What changes when you move the past?\n\n- **In place 1:** You know at once who the cup is for. You feel for Mr. Sato, but you no longer wonder. The boys’ jokes sound mean from the start.\n\n- **In place 4:** You wonder just as the boys do. You may even smile at their ideas. Then you find out, and you feel caught, like Jun.\n\n- **Left out:** You never know. The story stays a riddle."
+    },
+    {
+      "id": "odyssey",
+      "type": "text",
+      "title": "An old example",
+      "body": "This is a very old tool. In the *Odyssey*, a Greek poem, the hero comes home in disguise. An old nurse washes his feet. She feels a scar on his leg. Will she cry out his name? Just then the poem stops and goes back many years, to the wild boar that gave him the scar. Only then does it return to the nurse. You have to wait.",
+      "sources": ["perseus-odyssey"]
+    },
+    {
+      "id": "signals",
+      "type": "text",
+      "title": "How to notice it",
+      "body": "A flashback needs a signal, or the reader gets lost. Look for words of time such as *years ago* or *that summer*, for a new place, or for a thing that wakes a memory: a smell, a song, a scar."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A story begins: “The trophy lay in the river.” Then it goes back to the morning of the race, and to a quarrel between two friends. What does this order do?",
+      "work": [
+        "Put it in the order of time: the race, a quarrel, the trophy in the river. Now the quarrel is a surprise.",
+        "In the order of the story, you know from the start that something goes wrong.",
+        "So your question changes. It is not “Who wins?” It is “How did it come to this?”"
+      ],
+      "answer": "The order takes away one question and gives you another one. You read the happy morning with a bad feeling."
+    },
+    {
+      "id": "try-move",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "move-letter",
+        "type": "choice",
+        "skills": ["ela.literature.plot-structure"],
+        "prompt": "In a story, Lea is rude to the new boy for many pages. Near the end, a scene from last year shows that he looks just like someone who hurt her. What would change if this scene came **first**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Lea would be friendly to the new boy from the start.",
+            "feedback": "The events stay the same. What changes is what the reader knows."
+          },
+          {
+            "id": "b",
+            "text": "You would understand Lea early, and not be puzzled."
+          },
+          {
+            "id": "c",
+            "text": "The story would no longer have an ending.",
+            "feedback": "It would still have an end. What would you know, and when?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the reader know then, and what does the reader no longer wonder about?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The events are the same, but you know the reason early. As it is, you judge Lea first and have to change your mind later.",
+        "difficulty": 0.5
+      },
+      "others": [
+        {
+          "id": "find-flashback",
+          "type": "choice",
+          "skills": ["ela.literature.plot-structure"],
+          "prompt": "1. Tarek holds the old whistle in his hand. 2. He was six, and his father blew it on the beach to call him back. 3. Tarek puts it to his lips. 4. The dog stops and turns. Which sentence is a **flashback**?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sentence 1",
+              "feedback": "This is where the story is now. Which one goes back in time?"
+            },
+            {
+              "id": "b",
+              "text": "Sentence 2"
+            },
+            {
+              "id": "c",
+              "text": "Sentence 3",
+              "feedback": "This happens now, after he looked at the whistle."
+            },
+            {
+              "id": "d",
+              "text": "Sentence 4",
+              "feedback": "This happens last."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which sentence happened long before the others?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“He was six” takes you back to an earlier time. The whistle in his hand wakes the memory.",
+          "difficulty": 0
+        },
+        {
+          "id": "end-first",
+          "type": "choice",
+          "skills": ["ela.literature.plot-structure"],
+          "prompt": "A novel begins with its last scene: an old woman and her sister dance in a kitchen. Then it goes back to the day when the sisters stopped speaking. The rest tells how they stay apart for forty years. What does the first scene do for the reader?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It takes all tension out of the novel, since the end is known",
+              "feedback": "One question is answered. Which new one do you have now?"
+            },
+            {
+              "id": "b",
+              "text": "It shows that the quarrel was never serious",
+              "feedback": "Forty years is a long time. Does a dance make it small?"
+            },
+            {
+              "id": "c",
+              "text": "It makes the reader wonder if the sisters will ever meet again",
+              "feedback": "That is just what the first scene tells you. What do you still not know?"
+            },
+            {
+              "id": "d",
+              "text": "It turns “if they make up” into “how they make up”"
+            }
+          ],
+          "answer": "d",
+          "hints": [
+            {
+              "text": "What do you know after the first scene? What do you want to find out?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You know that they will dance again. So you read the forty years with hope, and look for the moment that changes it.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Tell someone about your day, but begin with the best or the worst moment. Then go back. What do they ask you?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Mr. Sato, Jun, the friend: a story has many people. Next: how your reader can tell who “he” is. We begin with the forms of these small words."
+    }
+  ]
+}
