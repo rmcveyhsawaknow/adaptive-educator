@@ -1,0 +1,250 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-tight-is-the-grip",
+  "title": "How tight is the grip?",
+  "summary": "Use the periodic table to predict how strongly an atom holds electrons.",
+  "skills": ["science.chemistry.electron-structure"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-column",
+        "type": "choice",
+        "skills": ["science.chemistry.electron-structure"],
+        "prompt": "Why do sodium and potassium react in much the same way?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They have the same number of electrons.",
+            "feedback": "Sodium has 11, and potassium has 19."
+          },
+          {
+            "id": "b",
+            "text": "They have the same number of shells.",
+            "feedback": "Sodium uses 3 shells, and potassium uses 4."
+          },
+          {
+            "id": "c",
+            "text": "Each has one valence electron."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do elements in one column share?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "[Ne] 3s¹ and [Ar] 4s¹: the outside is alike.",
+        "difficulty": 2.4,
+        "sources": ["nist-table"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who lets go?",
+      "body": "You want to build a battery that gives away electrons easily. Which element would you try first? You do not have to test all of them. The table can tell you where to look."
+    },
+    {
+      "id": "ionization",
+      "type": "image",
+      "title": "Across a row",
+      "image": {
+        "src": "media/ionization.svg",
+        "alt": "Graph from sodium to argon. Energy in electron volts: Na 5.1, Mg 7.6, Al 6.0, Si 8.2, P 10.5, S 10.4, Cl 13.0, Ar 15.8. Small dips at Al and S."
+      },
+      "body": "**Ionization energy** is the energy that it takes to pull one electron out of an atom in a gas. Its unit here is the electron volt, eV. From left to right in a row, it mostly *rises*. Each step adds a proton to the nucleus. The new electron goes into the same shell, and electrons in one shell hide the nucleus from each other only a little. So the pull on each of them grows.",
+      "sources": ["nist-table"]
+    },
+    {
+      "id": "down",
+      "type": "text",
+      "title": "Down a column",
+      "body": "Down a column, the ionization energy mostly *falls*: lithium 5.4 eV, sodium 5.1 eV, potassium 4.3 eV. The outer electron is farther away, and there are more full shells between it and the nucleus. This is called **shielding**. The size of atoms follows the same two reasons. Atoms get *smaller* from left to right, and *larger* down a column.",
+      "sources": ["nist-table"]
+    },
+    {
+      "id": "dips",
+      "type": "text",
+      "title": "Two dips that tell a story",
+      "body": "Now look at the two dips. Aluminum loses its electron more easily than magnesium. That electron is alone in 3p, and 3p lies a little higher than 3s. Sulfur has a dip, too. It is the first in the row with *two* electrons in one 3p box, and two electrons in one box repel each other. So the dips show the subshells.",
+      "sources": ["nist-table"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Which one has the higher ionization energy, magnesium or calcium? And which atom is larger?",
+      "work": [
+        "Both are in column 2, so both have two valence electrons.",
+        "Calcium is one row lower. Its outer electrons are in shell 4, and not in shell 3.",
+        "Farther out and better shielded means that they are held less tightly."
+      ],
+      "answer": "Magnesium has the higher one: 7.6 eV against 6.1 eV. Calcium is the larger atom.",
+      "sources": ["nist-table"]
+    },
+    {
+      "id": "try-rank",
+      "type": "check",
+      "title": "Put them in order",
+      "item": {
+        "id": "rank-ion",
+        "type": "order",
+        "skills": ["science.chemistry.electron-structure"],
+        "prompt": "Put these from the lowest ionization energy to the highest.",
+        "entries": [
+          {
+            "id": "k",
+            "text": "Potassium"
+          },
+          {
+            "id": "na",
+            "text": "Sodium"
+          },
+          {
+            "id": "si",
+            "text": "Silicon"
+          },
+          {
+            "id": "cl",
+            "text": "Chlorine"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Find each one in the periodic table. Low energy is at the bottom left.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4.3, 5.1, 8.2 and 13.0 eV. Potassium is lower in its column than sodium. The others follow from left to right.",
+        "difficulty": 2.4,
+        "sources": ["nist-table"]
+      },
+      "others": [
+        {
+          "id": "easier-lose",
+          "type": "choice",
+          "skills": ["science.chemistry.electron-structure"],
+          "prompt": "Which atom gives up an electron most easily?",
+          "options": [
+            {
+              "id": "a",
+              "text": "fluorine",
+              "feedback": "It is at the top right. Atoms there hold on tightly."
+            },
+            {
+              "id": "b",
+              "text": "lithium",
+              "feedback": "Look farther down in the same column."
+            },
+            {
+              "id": "c",
+              "text": "cesium"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look at the bottom left of the table.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is at the bottom of column 1: one outer electron, far away and well shielded.",
+          "difficulty": 1.9,
+          "sources": ["nist-table"]
+        },
+        {
+          "id": "n-over-o",
+          "type": "choice",
+          "skills": ["science.chemistry.electron-structure"],
+          "prompt": "Nitrogen needs 14.5 eV, and oxygen only 13.6 eV, although oxygen has one more proton. Why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "In oxygen, two electrons have to share a 2p box."
+            },
+            {
+              "id": "b",
+              "text": "The outer electrons of oxygen are in a higher shell.",
+              "feedback": "Both use shell 2."
+            },
+            {
+              "id": "c",
+              "text": "Oxygen has more shielding from its full inner shells.",
+              "feedback": "Both have the same inner shell, 1s²."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Compare 2p³ with 2p⁴. Draw the boxes.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two electrons in one box repel each other, so one of them leaves more easily. It is the same story as with sulfur.",
+          "difficulty": 2.9,
+          "sources": ["nist-table"]
+        }
+      ]
+    },
+    {
+      "id": "en",
+      "type": "text",
+      "title": "Tug of war in a bond",
+      "body": "In a bond, two atoms pull on the same electrons. How strongly an atom pulls on *shared* electrons is its **electronegativity**. It follows the same trend. It grows toward the top right of the table, up to fluorine. The noble gases are mostly left out, because they form few bonds. Three facts are enough for this course:\n\n- fluorine, oxygen, nitrogen and chlorine pull strongly\n- carbon and hydrogen pull much less, and almost equally\n- metals pull weakly",
+      "sources": ["cell"]
+    },
+    {
+      "id": "try-pull",
+      "type": "check",
+      "item": {
+        "id": "who-pulls",
+        "type": "choice",
+        "skills": ["science.chemistry.electron-structure"],
+        "prompt": "In a bond between carbon and oxygen, where are the shared electrons most of the time?",
+        "options": [
+          {
+            "id": "a",
+            "text": "exactly in the middle",
+            "feedback": "That would need two atoms that pull equally."
+          },
+          {
+            "id": "b",
+            "text": "closer to the oxygen"
+          },
+          {
+            "id": "c",
+            "text": "closer to the carbon",
+            "feedback": "Which one is farther to the right in the table?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Both are in the same row. Which way does the pull grow?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Oxygen has the higher electronegativity, so it gets the larger share.",
+        "difficulty": 2.4,
+        "sources": ["cell"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why do you think jewelry is made of gold, and not of sodium? Use the word “ionization energy”. Gold needs 9.2 eV."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Room for every pair”. Electron pairs repel each other, and this gives molecules their shape."
+    }
+  ]
+}

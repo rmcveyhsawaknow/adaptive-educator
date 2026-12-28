@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "silicon-guest",
+  "title": "Which atom do we add to silicon?",
+  "industry": "semiconductors",
+  "skills": ["science.chemistry.electron-structure"],
+  "scenario": "A chip maker in Taiwan starts with very pure silicon. A silicon atom has four valence electrons and uses all of them for bonds. To make the crystal conduct, a few atoms of another element take the place of silicon atoms. The team asks what each one brings along.",
+  "input": {
+    "ask": "Which element do they add?",
+    "options": [
+      {
+        "label": "boron",
+        "result": 3,
+        "familiar": 5,
+        "says": "One electron is missing for the four bonds. This gap can move through the crystal, and so it conducts."
+      },
+      {
+        "label": "germanium",
+        "result": 4,
+        "familiar": 32,
+        "says": "It has far more electrons than silicon, but just as many for bonds. So there is no spare one, and no gap."
+      },
+      {
+        "label": "phosphorus",
+        "result": 5,
+        "familiar": 15,
+        "says": "Four go into bonds, and one is left over. It can move, and so the crystal conducts."
+      },
+      {
+        "label": "arsenic",
+        "result": 5,
+        "familiar": 33,
+        "says": "It has more than twice as many electrons as phosphorus. For the crystal, both bring one spare electron."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Electrons that each atom brings"
+  },
+  "method": {
+    "name": "Count the valence electrons",
+    "about": "Write the electron configuration, and count only the electrons that can take part in bonds."
+  },
+  "familiar": {
+    "name": "Count all electrons",
+    "about": "Take the number of the element in the periodic table."
+  },
+  "leavesOut": [
+    "How many atoms are added. In a chip it is a tiny share.",
+    "The size of the added atom, which must fit into the crystal.",
+    "Heat, which also frees some electrons in pure silicon."
+  ],
+  "numbers": "measured",
+  "sources": ["nist-table", "psu-doping"]
+}

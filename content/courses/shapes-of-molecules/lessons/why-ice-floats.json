@@ -1,0 +1,220 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "why-ice-floats",
+  "title": "Why ice floats",
+  "summary": "Explain ice, drops and dissolving with the forces between molecules.",
+  "skills": ["science.chemistry.intermolecular-forces"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-force",
+        "type": "choice",
+        "skills": ["science.chemistry.intermolecular-forces"],
+        "prompt": "Which substance can form hydrogen bonds between its own molecules?",
+        "options": [
+          {
+            "id": "a",
+            "text": "CH₄, because it has four hydrogens",
+            "feedback": "Its hydrogens are bound to carbon."
+          },
+          {
+            "id": "b",
+            "text": "CH₃OH, because it has an O–H group"
+          },
+          {
+            "id": "c",
+            "text": "CH₃F, because it has fluorine and hydrogen",
+            "feedback": "The hydrogens are bound to carbon, and not to fluorine."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "To which atom is the hydrogen bound?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The hydrogen must be *bound* to N, O or F.",
+        "difficulty": 2.9,
+        "sources": ["cell"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A solid that floats",
+      "body": "Most solids sink in their own liquid. Ice does not. So lakes in Finland freeze from the top, and fish live below the ice. What is different about water?"
+    },
+    {
+      "id": "see-rings",
+      "type": "scene",
+      "title": "Rings with open space",
+      "cue": "show",
+      "target": "water-and-ice",
+      "model": "water-and-ice",
+      "view": "transparent",
+      "step": "open-rings",
+      "body": "In ice, each molecule holds on to four neighbors, at the corners of a tetrahedron. This builds rings of six molecules. The green lines mark one ring. The pale green tube marks the open space inside the rings. Nothing is in it, not even air.",
+      "sources": ["water-bonds"]
+    },
+    {
+      "id": "see-melted",
+      "type": "scene",
+      "title": "Melted",
+      "cue": "show",
+      "target": "water-and-ice",
+      "model": "water-and-ice",
+      "view": "transparent",
+      "step": "melted",
+      "body": "Now the ice has melted. Some hydrogen bonds are broken, and molecules have moved into the open space. They are packed more closely. So the same mass takes up less room, and the liquid is denser. Ice is about 9 percent less dense than water. The bonds *inside* the molecules are all still there.",
+      "sources": ["usgs-density", "water-bonds"]
+    },
+    {
+      "id": "cold",
+      "type": "text",
+      "title": "Drops and insects",
+      "body": "In liquid water, molecules still have three or four hydrogen bonds at any moment. But each one breaks and forms again in far less than a second. This is why water flows, although its molecules hold on so well. It also explains drops. A molecule at the surface has neighbors only beside it and below it, and they pull it inward. This **surface tension** is strong enough to carry some insects.",
+      "sources": ["water-bonds", "usgs-cohesion", "cell"]
+    },
+    {
+      "id": "dissolve",
+      "type": "text",
+      "title": "Like dissolves like",
+      "body": "What will mix with what? To dissolve something, new pulls must make up for the old ones. Water pulls strongly on charges. So it dissolves many salts: its positive side goes to the negative ions, and its negative side to the positive ions. Sugar and alcohol dissolve, too, because they form hydrogen bonds with water. Oil cannot offer such pulls. Water molecules hold on to each other, and the oil stays outside. In short: *like dissolves like*.",
+      "sources": ["usgs-solvent", "cell"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You have a stain of candle wax on a coat, and a stain of sugar syrup. Which liquid takes out which: water, or a cleaning liquid made of carbon and hydrogen?",
+      "work": [
+        "Wax: long chains of carbon and hydrogen. Not polar, only dispersion forces.",
+        "Sugar: many O–H groups. Polar, and it forms hydrogen bonds.",
+        "Match each one to a liquid with the same kind of forces."
+      ],
+      "answer": "Water takes out the syrup. The liquid of carbon and hydrogen takes out the wax.",
+      "sources": ["cell"]
+    },
+    {
+      "id": "try-dissolve",
+      "type": "check",
+      "title": "Which one goes into fat?",
+      "item": {
+        "id": "vitamin",
+        "type": "choice",
+        "skills": ["science.chemistry.intermolecular-forces"],
+        "prompt": "Vitamin C has many O–H groups. Vitamin A is one long chain of carbon and hydrogen with a single O–H group. Which one does the body store in fat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "vitamin A"
+          },
+          {
+            "id": "b",
+            "text": "vitamin C",
+            "feedback": "Its many O–H groups form hydrogen bonds. With what will it mix?"
+          },
+          {
+            "id": "c",
+            "text": "both, because both have an O–H group",
+            "feedback": "One group does little on a long chain. Which part is larger?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one is more like fat?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The long chain has only dispersion forces, so it mixes with fat. Vitamin C goes into water, and leaves the body with the urine.",
+        "difficulty": 2.9,
+        "sources": ["medline"]
+      },
+      "others": [
+        {
+          "id": "salt-oil",
+          "type": "choice",
+          "skills": ["science.chemistry.intermolecular-forces"],
+          "prompt": "Why does table salt not dissolve in cooking oil?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Oil is too thick for the grains to fall in.",
+              "feedback": "They do fall in. But they stay grains."
+            },
+            {
+              "id": "b",
+              "text": "Salt is already full of water.",
+              "feedback": "Table salt is dry. What would pull its ions apart?"
+            },
+            {
+              "id": "c",
+              "text": "Oil molecules hardly pull on ions."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does water do with the ions? Can oil do this?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Nothing in oil can make up for the strong pull between the ions.",
+          "difficulty": 2.4,
+          "sources": ["usgs-solvent"]
+        },
+        {
+          "id": "soap",
+          "type": "choice",
+          "skills": ["science.chemistry.intermolecular-forces"],
+          "prompt": "A soap molecule has a long chain of carbon and hydrogen, and an ion at one end. How does it get grease off your hands?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It breaks the grease molecules into small, polar pieces.",
+              "feedback": "No bonds inside the grease have to break."
+            },
+            {
+              "id": "b",
+              "text": "The chains go into the grease, and the ions stay in the water."
+            },
+            {
+              "id": "c",
+              "text": "It makes the water less polar, so that it can dissolve grease.",
+              "feedback": "The water stays as it is. Look at the two ends."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Match each end to a partner.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One end is like grease, and the other end is like water. So small drops of grease float away with the water.",
+          "difficulty": 3.4,
+          "sources": ["cell"]
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "type": "text",
+      "title": "Where this is used",
+      "body": "**Chips.** Pure silicon has four valence electrons and hardly conducts. A few atoms of phosphorus, with five, or boron, with three, change that. *What the count leaves out:* where exactly the atoms sit.\n\n**Medicine.** A drug must dissolve in blood, which is mostly water, and also pass through the fatty skin of a cell. So chemists balance polar groups against carbon chains. *What this leaves out:* how the liver changes the drug.\n\n**Paint and glue.** A maker in Vietnam looks for a solvent that dissolves a resin and dries fast. *What the forces leave out:* whether it is safe to breathe.",
+      "sources": ["psu-doping", "cell"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab “From formula to boiling point”. You predict shapes, and then you test the ideas on ice."
+    }
+  ]
+}

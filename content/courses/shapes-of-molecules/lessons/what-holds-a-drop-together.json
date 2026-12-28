@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-holds-a-drop-together",
+  "title": "What holds a drop together?",
+  "summary": "Tell the forces between molecules apart, and use them to compare boiling points.",
+  "skills": ["science.chemistry.intermolecular-forces"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-polar",
+        "type": "choice",
+        "skills": ["science.chemistry.molecular-shape"],
+        "prompt": "Which two things must be true for a polar molecule?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It has a lone pair, and it is large.",
+            "feedback": "CH₃Cl is polar without a lone pair on its carbon."
+          },
+          {
+            "id": "b",
+            "text": "It has double bonds, and it is flat.",
+            "feedback": "Think of the arrows."
+          },
+          {
+            "id": "c",
+            "text": "It has polar bonds that do not cancel."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Why is CO₂ not polar?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "CO₂ has polar bonds, but its shape cancels them.",
+        "difficulty": 2.9,
+        "sources": ["nist-dipole"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Same mass, different grip",
+      "body": "Lighter gas, nail polish remover and a propyl alcohol have molecules of almost the same mass. At room temperature, the first is a gas and the other two are liquids. What holds some molecules together so much better?"
+    },
+    {
+      "id": "three-boil",
+      "type": "image",
+      "title": "Three boiling points",
+      "image": {
+        "src": "media/three-boil.svg",
+        "alt": "Bars for boiling points of three substances with nearly equal mass: butane 0 °C, acetone 56 °C, 1-propanol 97 °C."
+      },
+      "body": "When a liquid boils, the molecules move apart. The bonds *inside* each molecule stay whole. So a boiling point tells how strongly the molecules pull on *each other*. These pulls are called **intermolecular forces**. Butane has C–H and C–C bonds only. Acetone has a polar C=O bond. Propanol has an O–H group.",
+      "sources": ["wb-butane", "wb-acetone", "wb-propanol"]
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Three kinds of pull",
+      "body": "There are three main kinds between molecules:\n\n1. **Dispersion forces** act between *all* molecules. Electrons move, so for a moment one side of a cloud is more negative. This shifts the electrons of the neighbor, and the two attract each other. Large molecules with many electrons, and long ones that touch along their whole length, attract most.\n2. **Dipole forces** act between polar molecules. The positive side of one attracts the negative side of the next.\n3. **Hydrogen bonds** form when hydrogen is bound to nitrogen, oxygen or fluorine. It is then strongly attracted to a lone pair on a nitrogen, oxygen or fluorine nearby.",
+      "sources": ["cell", "iupac-pentane"]
+    },
+    {
+      "id": "see-hbonds",
+      "type": "scene",
+      "title": "Four hydrogen bonds",
+      "cue": "show",
+      "target": "water-and-ice",
+      "model": "water-and-ice",
+      "view": "transparent",
+      "step": "four-bonds-step",
+      "body": "Look at the molecule in the middle. Its two hydrogens point at two neighbors. Its two lone pairs attract hydrogens of two more. The dark blue, dashed lines are these four hydrogen bonds. They are *not* the gray rods, which are the bonds inside a molecule. Those are much stronger.",
+      "sources": ["water-bonds", "cell"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Pentane, C₅H₁₂, boils at 36 °C. Neopentane has the same formula, but its molecule is almost a ball. It boils at 9 °C. Octane, C₈H₁₈, boils at 126 °C. Explain all three.",
+      "work": [
+        "None of them is notably polar, and none has O–H, N–H or F–H. So only dispersion forces matter.",
+        "Octane has more electrons and is longer, so its forces are the strongest.",
+        "Pentane and neopentane have the same number of electrons. But balls touch in one spot only, and long chains lie side by side."
+      ],
+      "answer": "More electrons and more contact mean stronger dispersion forces and a higher boiling point.",
+      "sources": ["wb-pentane", "wb-neopentane", "wb-octane", "iupac-pentane"]
+    },
+    {
+      "id": "try-boil",
+      "type": "check",
+      "title": "Explain a boiling point",
+      "item": {
+        "id": "hbr-hcl",
+        "type": "choice",
+        "skills": ["science.chemistry.intermolecular-forces"],
+        "prompt": "HCl boils at −85 °C, and HBr at −67 °C. HCl is the more polar one. What explains the higher boiling point of HBr?",
+        "options": [
+          {
+            "id": "a",
+            "text": "its stronger dispersion forces"
+          },
+          {
+            "id": "b",
+            "text": "its hydrogen bonds",
+            "feedback": "Hydrogen bonds need N, O or F. Does it have one?"
+          },
+          {
+            "id": "c",
+            "text": "its stronger bond between H and Br",
+            "feedback": "This bond does not break when it boils."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one has more electrons?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Bromine has 35 electrons, and chlorine has 17. Here dispersion counts for more than the dipole.",
+        "difficulty": 2.9,
+        "sources": ["water-boils"]
+      },
+      "others": [
+        {
+          "id": "what-breaks",
+          "type": "choice",
+          "skills": ["science.chemistry.intermolecular-forces"],
+          "prompt": "Water boils in a pot in Quito. What is in the bubbles?",
+          "options": [
+            {
+              "id": "a",
+              "text": "hydrogen and oxygen, because the bonds of the molecules break",
+              "feedback": "This needs far more energy than a stove gives the water."
+            },
+            {
+              "id": "b",
+              "text": "whole water molecules that have moved apart"
+            },
+            {
+              "id": "c",
+              "text": "air that the pot has let through",
+              "feedback": "A pot is tight. What does the heat do to the water?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which pulls are weaker, those inside a molecule or those between molecules?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Boiling overcomes the forces between molecules. H₂O stays H₂O.",
+          "difficulty": 2.4,
+          "sources": ["cell"]
+        },
+        {
+          "id": "rank-boil",
+          "type": "order",
+          "skills": ["science.chemistry.intermolecular-forces"],
+          "prompt": "All three have a bent molecule with two hydrogens. Put them from the lowest boiling point to the highest.",
+          "entries": [
+            {
+              "id": "h2s",
+              "text": "H₂S"
+            },
+            {
+              "id": "h2se",
+              "text": "H₂Se"
+            },
+            {
+              "id": "h2o",
+              "text": "H₂O"
+            }
+          ],
+          "hints": [
+            {
+              "text": "First find the one that forms strong hydrogen bonds. Then compare the electrons of the other two.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "−60 °C, −41 °C and 100 °C. H₂Se has more electrons than H₂S, so its dispersion forces are stronger. Water has few electrons, but it forms strong hydrogen bonds.",
+          "difficulty": 3.4,
+          "sources": ["water-boils"]
+        }
+      ]
+    },
+    {
+      "id": "honest",
+      "type": "text",
+      "title": "Still being studied",
+      "body": "Be careful with one word: “because”. Chemists still work on *why* hydrogen bonds in water are so strong. A study from recent years says that the small size of the molecule matters most. It lets the neighbors come very close. The rule still predicts well, even while its reasons are being tested.",
+      "sources": ["water-boils"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Candle wax is made of long chains of carbon and hydrogen. It is not polar at all, and yet it is solid. How can that be?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Why ice floats”. The four hydrogen bonds give ice a shape with much open space."
+    }
+  ]
+}
