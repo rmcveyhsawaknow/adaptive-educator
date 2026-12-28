@@ -8,7 +8,7 @@ import { baseAt, cloudAt, dropAt, FULL, isPink, sampleAt, spinAt, tapAt } from '
 const { PI } = Math
 const COLORS = {
   glass: 0xdfeef2,
-  base: 0x8fc4e8,
+  base: 0x6fb2e2,
   acid: 0xe3eef0,
   pink: 0xf08cb8,
   steel: 0xaab2b8,
@@ -182,6 +182,34 @@ export function build(tier: Tier): StudySource {
     'oil',
     COLORS.base,
   )
+  // The neck above the tap and the tip under it are always full
+  const still = body('base', 'base-below')
+  still(
+    lathe(
+      [
+        [0, TAP + 0.0066],
+        [0.0016, TAP + 0.0073],
+        [0.0051, BODY + 0.0012],
+        [0, BODY + 0.0012],
+      ],
+      by(12, 24, 40),
+    ).translate(BX, 0, 0),
+    'oil',
+    COLORS.base,
+  )
+  still(
+    lathe(
+      [
+        [0, TIP + 0.0002],
+        [0.0009, TIP + 0.0002],
+        [0.0015, TAP - 0.0072],
+        [0, TAP - 0.0066],
+      ],
+      by(12, 24, 40),
+    ).translate(BX, 0, 0),
+    'oil',
+    COLORS.base,
+  )
   const tap = body('tap')
   tap(cylinder(0.0062, 0.024, by(12, 26, 40)).rotateX(PI / 2), 'plastic', COLORS.tap)
   tap(block(0.034, 0.007, 0.005, 0.0015).translate(0, 0, 0.0148), 'plastic', COLORS.tap)
@@ -222,12 +250,12 @@ export function build(tier: Tier): StudySource {
   wire(bar([EX, BULB - 0.001, 0], [EX, CAP - 0.0205, 0], 0.0009), 'machined', COLORS.silver)
   const meter = body('meter')
   const MX = -0.15
-  meter(block(0.084, 0.12, 0.03, 0.006).rotateX(-0.16).translate(MX, 0.064, -0.02), 'plastic', COLORS.dark)
+  meter(block(0.084, 0.12, 0.03, 0.006).translate(MX, 0.0602, -0.02), 'plastic', COLORS.dark)
   meter(
     block(0.066, 0.04, 0.0012, 0.0004)
       .translate(0, 0.026, 0.0158)
-      .rotateX(-0.16)
-      .translate(MX, 0.064, -0.02),
+
+      .translate(MX, 0.0602, -0.02),
     'spark',
     COLORS.screen,
   )
@@ -235,8 +263,8 @@ export function build(tier: Tier): StudySource {
     meter(
       block(0.013, 0.009, 0.003, 0.001)
         .translate(x, -0.022, 0.0168)
-        .rotateX(-0.16)
-        .translate(MX, 0.064, -0.02),
+
+        .translate(MX, 0.0602, -0.02),
       'plastic',
       COLORS.steel,
     )
@@ -247,8 +275,8 @@ export function build(tier: Tier): StudySource {
         [EX - 0.006, CAP + 0.024, 0],
         [EX - 0.045, CAP + 0.02, -0.004],
         [EX - 0.09, 0.17, -0.014],
-        [MX + 0.01, 0.142, -0.026],
-        [MX, 0.12, -0.0285],
+        [MX + 0.01, 0.14, -0.02],
+        [MX, 0.1195, -0.02],
       ]),
       0.0017,
     ),

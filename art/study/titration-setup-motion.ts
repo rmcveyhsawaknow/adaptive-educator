@@ -5,7 +5,7 @@ const { max, min, PI } = Math
 
 /** The tap opens and closes in these moments of the cycle. */
 export const OPENS = 0.08
-export const CLOSES = 0.86
+export const CLOSES = 0.84
 /** From here on, the pink color stays. */
 export const TURNS = 0.84
 export const FULL = 0.27
@@ -15,14 +15,14 @@ export const LEFT = 0.5
 export const SAMPLE = { from: 0.042, to: 0.0475 }
 export const DROPS = 12
 
-const ran = (phase: number) => min(max((phase - OPENS) / (CLOSES - 0.02 - OPENS), 0), 1)
+const ran = (phase: number) => min(max((phase - OPENS) / (CLOSES - OPENS), 0), 1)
 /** How high the base stands in the burette */
 export const baseAt = (phase: number) => FULL * (1 - (1 - LEFT) * ran(phase))
 export const sampleAt = (phase: number) => SAMPLE.from + (SAMPLE.to - SAMPLE.from) * ran(phase)
 export const isPink = (phase: number) => phase >= TURNS
 /** The handle of the tap: 0 across the tube, a quarter turn along it */
 export const tapAt = (phase: number) =>
-  (PI / 2) * min(max((phase - OPENS + 0.03) / 0.03, 0), 1) * min(max((CLOSES + 0.03 - phase) / 0.03, 0), 1)
+  (PI / 2) * min(max((phase - OPENS + 0.03) / 0.03, 0), 1) * min(max((TURNS + 0.04 - phase) / 0.04, 0), 1)
 /** A drop on its way down, from 0 at the tip to 1 at the liquid */
 export const dropAt = (phase: number) => {
   const share = ran(phase)

@@ -8,7 +8,7 @@
     "axis": "z",
     "at": 0,
     "keeps": -1,
-    "removes": "the front half of the glass, the liquids and the stirrer"
+    "removes": "the front half of burette, beaker, liquids and stirrer"
   },
   "groups": [
     {
@@ -69,7 +69,7 @@
     {
       "id": "sample",
       "name": "Sample",
-      "about": "The liquid in the beaker. It has an unknown amount of acid in it, and a few drops of an indicator. It is clear at first and pink at the end.",
+      "about": "The liquid in the beaker. It has an unknown amount of acid in it, and a few drops of an indicator. It has no color at first and pink at the end.",
       "layer": "shell",
       "group": "mix",
       "sources": ["carleton"]
@@ -122,10 +122,10 @@
     {
       "id": "silver-wire",
       "name": "Silver wire",
-      "about": "A thin wire in the glass tube. It passes the voltage on to the meter.",
+      "about": "A thin silver wire in the glass tube. It connects the liquid inside the electrode to the cable.",
       "layer": "inside",
       "group": "read",
-      "sources": ["usgs-ph"]
+      "sources": ["edaq"]
     },
     {
       "id": "meter",
@@ -154,7 +154,7 @@
     {
       "id": "ready",
       "name": "Ready",
-      "body": "The burette is full, and the tap is shut. The sample is clear. The bar already turns.",
+      "body": "The burette is full, and the tap is shut. The sample has no color. The bar already turns.",
       "parts": ["burette", "base", "tap", "sample", "stir-bar"],
       "at": 0.02,
       "sources": ["carleton"]
@@ -170,7 +170,7 @@
     {
       "id": "near",
       "name": "Close to the end",
-      "body": "Each drop leaves a pink cloud, which fades more and more slowly. Now the base has to go in drop by drop. The pH starts to climb fast.",
+      "body": "Each drop leaves a larger pink cloud, and the stirring clears it. Now the base has to go in drop by drop. The pH starts to climb fast.",
       "parts": ["pink-cloud", "sample", "electrode", "meter"],
       "at": 0.7,
       "sources": ["carleton", "boston"]
@@ -235,10 +235,12 @@
     "The base has no color in real life. Here it is light blue, so that you can see its level.",
     "The burette is drawn shorter than a real one, which is often longer than half a meter. It also has fewer marks and no numbers.",
     "The cycle takes seconds. A real titration takes several minutes, and many more drops than the twelve that are shown.",
+    "The drops fall evenly here. In real life the base runs faster at first, and much more slowly near the end.",
+    "A pink cloud shrinks here. In real life it spreads out and gets paler.",
     "The picture always runs until half of the base is used. It does not change with the setting.",
     "The bar turns much faster in real life.",
-    "The electrode has a second part inside, with a liquid and a tiny opening to the sample. It is left out.",
-    "The path of the liquid through the tap is hidden. A hole goes through the plug, and the handle shows where it points.",
+    "The electrode is empty here. In real life it is full of a liquid. It also has a second part, with a tiny opening to the sample.",
+    "The glass around the plug of the tap is left out. A hole goes through the plug, and the handle shows where it points.",
     "The stirrer has no cable and no electronics here. The magnet is drawn as one plain bar.",
     "The volume that the drops add to the beaker is drawn a little too small.",
     "The set-up is our own design."
@@ -274,6 +276,17 @@
       "use": "reference",
       "quotes": [
         "A unitless measurement defined as the negative base-10 logarithm of the hydrogen ion activity."
+      ]
+    },
+    {
+      "id": "edaq",
+      "title": "The pH Electrode and Potentiometric Titrations, EXP011",
+      "publisher": "eDAQ",
+      "url": "https://www.edaq.com/w/images/6/6e/EXP011_The_pH_Electrode_and_Potentiometric_Titrations_PDF.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "A silver wire in this solution forms an internal silver/silver chloride reference electrode."
       ]
     }
   ]
