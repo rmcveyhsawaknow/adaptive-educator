@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "inside-an-electric-bell",
+  "minutes": 6,
+  "place": {
+    "bay": "circuit-bench"
+  },
+  "title": "Inside an electric bell",
+  "summary": "Open an electric bell, find what its magnet pulls, and find out where the loop breaks.",
+  "sources": ["wiki-bell"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.forces.electromagnets"],
+  "difficulty": 0.8,
+  "goal": "You have an electric bell. Yellow beads show the charge, and green arrows show the pull of the magnet. Work from 1 to 4.\n\n1. Cut the bell open. Find the part that the magnet pulls. It is made of iron, and it carries the hammer.\n2. Go through the steps. Stop when the hammer hits the gong.\n3. No current flows at that moment. Find the brass part that the spring has just left.\n4. Now find the step in which the gap is somewhere else: nobody holds the button down.",
+  "materials": [
+    {
+      "id": "bell",
+      "name": "Electric bell",
+      "equipment": "study-model",
+      "model": "electric-bell"
+    }
+  ],
+  "stages": [
+    {
+      "id": "magnet-stage",
+      "title": "What the magnet pulls",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Set the view to cut open.",
+          "action": "set",
+          "target": "bell",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the bell. Choose “cut open”.",
+          "feedback": "The bell is still closed. Set the view to cut open."
+        },
+        {
+          "id": "find-strip",
+          "instruction": "Which part does the magnet pull? Look closely at it.",
+          "action": "inspect",
+          "target": "bell-strip",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is flat and stands in front of the two iron rods.",
+          "feedback": "That is another part. Which one is made of iron and carries the hammer?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "gap-stage",
+      "title": "Where the loop breaks",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "go-hit",
+          "instruction": "Go through the steps. Stop when the hammer hits the gong.",
+          "action": "set",
+          "target": "bell",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "Orange lines appear beside the gong.",
+          "feedback": "Not this step. Does the ball touch the gong?"
+        },
+        {
+          "id": "find-screw",
+          "instruction": "The beads stand still. The loop has a gap. Which brass part has the spring just left? Look closely at it.",
+          "action": "inspect",
+          "target": "bell-screw",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Follow the spring to its free end. What did it touch before?",
+          "feedback": "That is another part. The gap is at the free end of the spring.",
+          "find": true
+        },
+        {
+          "id": "go-rest",
+          "instruction": "Now find the step in which the spring touches again, but still no charge moves.",
+          "action": "set",
+          "target": "bell",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 6
+          },
+          "hint": "The bell has a second place where the loop can have a gap. Someone has to hold it closed.",
+          "feedback": "Not this step. Is anybody pressing the button?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 6,
+    "passScore": 0.7
+  }
+}

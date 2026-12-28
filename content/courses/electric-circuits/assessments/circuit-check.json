@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "circuit-check",
-  "minutes": 20,
+  "minutes": 22,
   "title": "Circuit check",
-  "summary": "Eleven questions, one of them a circuit that you build on the bench.",
+  "summary": "Twelve questions. In one you build a circuit on the bench, and in one you open an electric bell.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -399,6 +399,69 @@
       ],
       "explanation": "In a fair test only one thing changes. Then a change in the result must come from it.",
       "difficulty": 0.95
+    },
+    {
+      "id": "bell-task",
+      "type": "task",
+      "skills": ["science.forces.electromagnets"],
+      "prompt": "Show how an electric bell uses its magnet, with no hints.",
+      "explanation": "With no current, the coils pull no more, and the spring pushes the iron strip back. Then the spring touches the screw again. The loop is closed, and the magnet pulls a second time.",
+      "difficulty": 1.2,
+      "points": 2,
+      "sources": ["wiki-bell"],
+      "goal": "Cut the bell open. Look closely at the part that pushes the iron strip back when the magnet lets go. Then set the step in which the bell has closed its own loop and the magnet pulls again.",
+      "materials": [
+        {
+          "id": "test-bell",
+          "name": "Electric bell",
+          "equipment": "study-model",
+          "model": "electric-bell"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-cut",
+              "instruction": "Cut the bell open.",
+              "action": "set",
+              "target": "test-bell",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-back",
+              "instruction": "Look closely at the part that pushes the iron strip back when the magnet lets go.",
+              "action": "inspect",
+              "target": "test-bell-spring",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which part bends?"
+            },
+            {
+              "id": "t-again",
+              "instruction": "Set the step in which the bell has closed its own loop and the magnet pulls again.",
+              "action": "set",
+              "target": "test-bell",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "Has the hammer been back in this step?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "door-magnet",
