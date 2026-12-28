@@ -396,9 +396,11 @@ export function build(tier: Tier): StudySource {
   })
   for (let i = 0; i < by(21, 46, 96); i++) {
     const onRoof = i % 7 === 0
+    // No drop lies on the cut, or a sliver of it would show there
+    const aside = (at: number) => (at < 0 ? -1.2 : 1.2) + at * (DEEP - 5.2)
     const [x, z] = onRoof
       ? [-98 + roll() * 20, -39 + roll() * 34]
-      : [-66 + roll() * 160, (roll() * 2 - 1) * (DEEP - 4)]
+      : [-66 + roll() * 160, aside(roll() * 2 - 1)]
     for (let y = landAt(x, z) + 5 + roll() * (FALL - 5); y < TOP; y += FALL)
       rain(
         new CylinderGeometry(0.28 * MM, 0.42 * MM, 5 * MM, by(3, 5, 7), 1, tier === 'low').translate(

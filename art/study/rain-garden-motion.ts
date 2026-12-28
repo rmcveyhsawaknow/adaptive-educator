@@ -93,12 +93,11 @@ export function heapAt(heap: number, phase: number): { at: Place; size: number }
   const [x, low, z] = heapSpot(heap)
   const sunk = smooth(between(phase, 0.4, 0.56))
   const float = max(levelAt(phase) - 1, low)
+  // On its way it never goes below what it floats over
+  const [nowX, nowZ] = [mix(INLET[0], x, way), mix(INLET[2], z, way)]
+  const bed = (edgeAt(nowX, nowZ) < 1 ? mulchAt(nowX, nowZ) : groundAt(nowX, nowZ)) + 0.4
   return {
-    at: [
-      mix(INLET[0], x, way),
-      mix(mix(INLET[1], float, min(1, way * 2)), low, sunk),
-      mix(INLET[2], z, way),
-    ],
+    at: [nowX, max(bed, mix(mix(INLET[1], float, min(1, way * 2)), low, sunk)), nowZ],
     size: smooth(way * 5) * (1 - smooth(between(phase, 0.96, 0.985))),
   }
 }

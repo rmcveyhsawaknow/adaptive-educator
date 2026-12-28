@@ -5,6 +5,7 @@ import model from '../../content/models/rain-garden.json'
 import { build } from '../../art/study/rain-garden'
 import {
   BOWL,
+  edgeAt,
   EMPTY,
   frontAt,
   FULL,
@@ -95,6 +96,10 @@ describe('the rain garden', () => {
       const [x, y, z] = heapSpot(heap)
       expect(y).toBeGreaterThan(mulchAt(x, z))
       for (const phase of phases) expect(heapAt(heap, phase).at[1]).toBeGreaterThanOrEqual(y - 1e-9)
+      for (const phase of phases) {
+        const [atX, atY, atZ] = heapAt(heap, phase).at
+        if (edgeAt(atX, atZ) < 1) expect(atY).toBeGreaterThan(mulchAt(atX, atZ))
+      }
       expect(heapAt(heap, at('dry')).at).toEqual([x, y, z])
       expect(heapAt(heap, at('dry')).size).toBe(1)
     }
