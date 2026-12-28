@@ -1,0 +1,310 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "check-and-balance",
+  "title": "Check and balance",
+  "summary": "Follow a fight between the branches, and count the votes.",
+  "skills": ["social-studies.civics.branches"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-limit",
+        "type": "choice",
+        "skills": ["social-studies.civics.branches"],
+        "prompt": "The president wants to build a new highway through three states. What is needed first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "money that Congress has approved"
+          },
+          {
+            "id": "b",
+            "text": "a permit from the highest court",
+            "feedback": "Courts step in only when there is a case."
+          },
+          {
+            "id": "c",
+            "text": "a vote by all citizens of the country",
+            "feedback": "There are no such votes in the United States."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who decides how money is spent?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "No money may be spent without a law from Congress.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A speech in the night",
+      "body": "April 8, 1952, half past ten at night. The United States is at war in Korea. President Truman speaks on the radio: the steel workers are about to stop work, and the army needs steel. So the government will now run the steel mills. Can he do that?",
+      "sources": ["ncc-steel"]
+    },
+    {
+      "id": "steel",
+      "type": "text",
+      "title": "What the court said",
+      "body": "The owners of the mills went to court. In June, the Supreme Court decided, 6 votes to 3: no. Neither the Constitution nor a law gave the president this power. Truman was shocked. But he gave the mills back at once.",
+      "sources": ["ncc-steel", "ncc-youngstown"]
+    },
+    {
+      "id": "veto",
+      "type": "text",
+      "title": "Saying no",
+      "body": "The president has a check on Congress, too. When Congress passes a **bill**, which is a plan for a law, the president can sign it or say no. This no is called a **veto**. But it is not the last word. Congress can **override** the veto if two thirds of each house vote for the bill.",
+      "sources": ["senate-const"]
+    },
+    {
+      "id": "votes",
+      "type": "image",
+      "title": "Two thirds",
+      "image": {
+        "src": "media/two-thirds.svg",
+        "alt": "100 dots in four rows. 67 of them are blue. Text: 67 of 100: at least two thirds."
+      },
+      "body": "If all 100 senators vote, two thirds means at least 67. This is hard to reach. President Franklin Roosevelt sent 372 bills back to Congress with a veto. Congress overrode only 9 of them.",
+      "sources": ["senate-const", "ucsb-veto"]
+    },
+    {
+      "id": "impeach",
+      "type": "text",
+      "title": "The strongest check",
+      "body": "There is also a check for a president or a judge who does serious wrong. The House of Representatives can **impeach**, which means to charge them. Then the Senate holds a trial. Only the Senate can remove them, and it takes two thirds of the votes.",
+      "sources": ["senate-const"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The House has 435 members. On one day, 420 of them vote on a veto. How many votes are needed to override it?",
+      "work": [
+        "Two thirds of those who vote are needed.",
+        "420 ÷ 3 = 140, so one third is 140.",
+        "2 × 140 = 280."
+      ],
+      "answer": "At least 280 votes. The Senate has to reach two thirds as well.",
+      "sources": ["senate-const"]
+    },
+    {
+      "id": "try-override",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "senate-override",
+        "type": "numeric",
+        "skills": ["social-studies.civics.branches"],
+        "prompt": "On one day, 96 senators vote on a veto. How many votes are needed to override it?",
+        "answer": 64,
+        "hints": [
+          {
+            "text": "Find one third first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "96 ÷ 3 = 32, and 2 × 32 = 64.",
+        "difficulty": 1,
+        "mistakes": [
+          {
+            "answer": 32,
+            "feedback": "That is one third. How much is two thirds?"
+          },
+          {
+            "answer": 49,
+            "feedback": "That is more than half. An override needs more than this."
+          },
+          {
+            "answer": 67,
+            "feedback": "That is right for 100 votes. Here only 96 vote."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "bill-order",
+          "type": "order",
+          "skills": ["social-studies.civics.branches"],
+          "prompt": "Put the steps in order.",
+          "entries": [
+            {
+              "id": "a",
+              "text": "Both houses of Congress pass a bill."
+            },
+            {
+              "id": "b",
+              "text": "The president says no."
+            },
+            {
+              "id": "c",
+              "text": "Two thirds of each house vote for the bill again."
+            },
+            {
+              "id": "d",
+              "text": "The bill is a law."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What must there be before someone can veto it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The veto comes after the bill has passed, and the override comes after the veto.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "one-house",
+          "type": "choice",
+          "skills": ["social-studies.civics.branches"],
+          "prompt": "A bill is vetoed. The House votes 300 to 120 for it. The Senate votes 60 to 40 for it. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is a law, because both houses voted for it.",
+              "feedback": "More than half is not enough after a veto."
+            },
+            {
+              "id": "b",
+              "text": "It is a law, because the House reached two thirds.",
+              "feedback": "Both houses must reach two thirds."
+            },
+            {
+              "id": "c",
+              "text": "It is not a law."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Check two thirds for each house.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The House has more than two thirds (280 of 420). But 60 of 100 is less than 67.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-check",
+      "type": "check",
+      "title": "Who checks whom?",
+      "item": {
+        "id": "name-check",
+        "type": "match",
+        "skills": ["social-studies.civics.branches"],
+        "prompt": "Match each event with the check that fits.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "The Senate says no to a new judge.",
+            "right": "Congress checks the president"
+          },
+          {
+            "id": "p2",
+            "left": "Judges stop an order of the president.",
+            "right": "The courts check the president"
+          },
+          {
+            "id": "p3",
+            "left": "The president says no to a bill.",
+            "right": "The president checks Congress"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who acts? Whose plan is stopped?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First find who acts. Then find whose plan is stopped.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "who-impeach",
+          "type": "choice",
+          "skills": ["social-studies.civics.branches"],
+          "prompt": "What does it mean to *impeach* a president?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to remove the president at once",
+              "feedback": "This needs a trial in the Senate first."
+            },
+            {
+              "id": "b",
+              "text": "to charge the president with serious wrongs"
+            },
+            {
+              "id": "c",
+              "text": "to vote against the president in an election",
+              "feedback": "Voters do this. Who impeaches?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the House do? What does the Senate do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The House charges, and the Senate decides.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "slow-good",
+          "type": "choice",
+          "skills": ["social-studies.civics.branches"],
+          "prompt": "“Checks and balances are bad, because they make everything slow.” Which answer weighs *both* sides?",
+          "options": [
+            {
+              "id": "a",
+              "text": "That is right. One strong leader would be better.",
+              "feedback": "What could happen with no one to stop this leader?"
+            },
+            {
+              "id": "b",
+              "text": "That is wrong. Laws are made in one day.",
+              "feedback": "They often take months or years."
+            },
+            {
+              "id": "c",
+              "text": "They cost time, but they can stop bad plans."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which answer names something good and something bad?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Checks can also stop good plans, or lead to a standstill. People argue about the right balance to this day.",
+          "difficulty": 1.5,
+          "sources": ["openstax-systems"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Your family or your class makes plans together. Who can say no? Can the others still change this?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “More than voting”, you look at the people outside the three branches."
+    }
+  ]
+}
