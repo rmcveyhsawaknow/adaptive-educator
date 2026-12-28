@@ -18,7 +18,7 @@ export const groundAt = (x: number) =>
   0.04 + 0.085 * (0.5 + 0.5 * cos((PI * Math.min(Math.abs(x), FOOT)) / FOOT))
 
 /** The deep cuts run down the slope and wind a little. */
-export const cutsAt = (x: number) => [-0.014 + 0.004 * sin(x * 60), 0.034 + 0.004 * sin(x * 52 + 1)]
+export const cutsAt = (x: number) => [-0.0085 + 0.003 * sin(x * 60), 0.034 + 0.004 * sin(x * 52 + 1)]
 /** How much soil is gone at a place in the end, in meters. The green side loses very little. */
 export const lostAt = (x: number, z: number) => {
   if (x >= 0) return 0.0008 * smooth(x, 0.02, 0.05) * (1 - smooth(x, 0.12, 0.15))

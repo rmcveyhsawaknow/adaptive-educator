@@ -230,9 +230,9 @@ export function build(tier: Tier): StudySource {
     const add = body('grains', `grain-${i}`)
     for (let n = 0; n < 4; n++)
       add(
-        new SphereGeometry(0.0016 + 0.0007 * chance(), by(5, 8, 12), by(4, 6, 9)).translate(
+        new SphereGeometry(0.0021 + 0.0009 * chance(), by(5, 8, 12), by(4, 6, 9)).translate(
           (chance() - 0.5) * 0.012,
-          chance() * 0.0015,
+          0.0008 + chance() * 0.002,
           (n % 2) * 0.048 + (chance() - 0.5) * 0.008,
         ),
         'bone',
