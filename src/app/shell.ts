@@ -2,7 +2,7 @@
 // the address, and catches what goes wrong.
 import { applyLook, button, el, icon, iconButton, loading, mainNav, note, toast, type NavItem } from '../ui'
 import { Content, NotFoundError, OldVersionError } from './content.ts'
-import { describePlace, openFeedback } from './feedback.ts'
+import { describePlace, openContribute, openFeedback } from './feedback.ts'
 import { isPortable, startOffline } from './offline.ts'
 import { hrefTo, parseRoute, type Route } from './router.ts'
 import { SceneHost } from './scene-host.ts'
@@ -34,6 +34,14 @@ function tabsFor(band: Preferences['look']): Partial<Record<TabId, NavItem>> {
     }
   return band === '3-5' ? { ...TABS, paths: { ...TABS.paths, label: 'Try-outs' } } : TABS
 }
+
+const WITH_FOOTER: Route['name'][] = ['home', 'plan', 'course', 'strengths', 'pathway', 'settings']
+const footer = () =>
+  el(
+    'footer',
+    { class: 'app-footer not-on-paper' },
+    button('Contribute', { kind: 'quiet', onPress: openContribute }),
+  )
 
 const TAB_LEARNER = 'learner'
 function readTabLearner(): string | undefined {
@@ -154,7 +162,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
     }
   }
 
-  const draw = (screen: Screen) => {
+  const draw = (screen: Screen, route?: Route) => {
     leave()
     shown = screen
     const { tab, scene: place, sceneIsDecoration } = screen
@@ -163,7 +171,12 @@ export async function startApp(root: HTMLElement): Promise<void> {
     heading.textContent = screen.title
     heading.classList.toggle('only-read', !!screen.hideTitle)
     document.title = screen.title === NAME ? NAME : `${screen.title} · ${NAME}`
-    scene.panel.replaceChildren(heading, ...screen.content.filter((child) => child instanceof Node))
+    scene.panel.replaceChildren(
+      heading,
+      ...screen.content.filter((child) => child instanceof Node),
+      // Not while someone learns or answers, where it would only distract.
+      ...(route && WITH_FOOTER.includes(route.name) ? [footer()] : []),
+    )
     scene.panel.parentElement!.scrollTop = 0
     scrollTo(0, 0) // on very short screens the whole page scrolls
     back.hidden = !screen.back
@@ -191,8 +204,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
       draw({ title: 'Opening…', hideTitle: true, content: [loading('Opening…')], ...frame })
     }, PATIENCE_MS)
     let screen: Screen
+    const route = parseRoute(location.hash)
     try {
-      const route = parseRoute(location.hash)
       if (!route) throw new NotFoundError(location.hash)
       // The table gives each route a function that takes that route.
       screen = await ((await screens[route.name]()) as ShowScreen)(context, route)
@@ -202,7 +215,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
     clearTimeout(waiting)
     if (mine !== turn) screen.destroy?.()
     else {
-      draw(screen)
+      draw(screen, route)
       drawn = true
     }
   }

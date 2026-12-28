@@ -28,6 +28,7 @@ const shapes: Record<string, RegExp> = {
   csta: /^(E[3-5]|MS|HS)-[A-Z]{3}-[A-Z]{2}-\d{2}$/,
   'qis-key-concepts': /^KC-[1-9]$/,
   'qt-competence': /^[1-8]\.\d{1,2}$/,
+  abet: /^EAC\.3\.[1-7]$/,
   ncas: /^(VA:(Cr|Pr|Re|Cn)\d{1,2}\.\d\.([258]|I)a|MU:(Cr|Pr)\d\.\d\.8[a-c])$/,
 }
 
@@ -38,6 +39,7 @@ const totals: Record<string, number> = {
   ngss: 208,
   c3: 283,
   csta: 148,
+  abet: 7,
   ncas: 73,
   'qis-key-concepts': 9,
   'qt-competence': 42,

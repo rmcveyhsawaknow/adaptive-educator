@@ -127,6 +127,20 @@ Every course with a physical focus point shows it as a [study model](../environm
 
 [Labs](../environments/labs.md#study-models) lists every control and value that a check can use.
 
+## Industry examples
+
+An industry example shows somebody at work who needs what the course teaches. It takes about a minute: read a question, change one thing, and compare the way this course teaches with a familiar one. It never counts toward progress. The course page lists its examples under "Where people use this". The format is in [fields.md](fields.md#example).
+
+1. Start from a real question of the industry, one that a person in that job would ask out loud: "Two teams need the same scanner. Can we avoid double booking?"
+2. Choose one thing to change, with 3 to 9 settings. Include one where the familiar way does as well or better, if there is one. That is honest, and it shows when the method is worth the effort.
+3. Work out both numbers for every setting. Write down how in the pull request, so that the reviewer can do it again.
+4. In `says`, tell what this setting shows. Do not repeat the numbers, because the page has them and reads them aloud.
+5. In `leavesOut`, name what would change the answer in a real case.
+6. Write `made-up` for numbers you chose yourself. The page says so. For real ones, name the sources.
+7. Open it at `#course=<course-id>&example=<id>`, listen to it once, and try it with the keyboard.
+
+The reading level of the course applies. Show people of any kind in any job, and do not promise a job or a wage.
+
 ## Facts and sources
 
 1. Read the source yourself, on the day you write. Do not write a fact from memory and look for a link later.
