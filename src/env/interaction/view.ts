@@ -48,6 +48,8 @@ export interface InteractionSetup {
   closeUps?: boolean | readonly string[]
   /** Things that wrap around what they are placed on. With a tool in hand, a click on one means what is inside. */
   covers?: readonly string[]
+  /** Whether this point of an object can be seen. Without it, everything that is drawn can. */
+  shows?(object: Object3D, point: Vector3): boolean
 }
 
 interface Pose {
@@ -375,7 +377,9 @@ export class InteractionView {
       new Vector2((x / clientWidth) * 2 - 1, 1 - (y / clientHeight) * 2),
       this.#camera,
     )
-    const hit = this.#raycaster.intersectObject(this.#scene).find(({ object }) => shown(object))
+    const hit = this.#raycaster
+      .intersectObject(this.#scene)
+      .find(({ object, point }) => shown(object) && (this.#setup.shows?.(object, point) ?? true))
     for (let node = hit?.object ?? null; node; node = node.parent) {
       const hitId = this.#subjects.get(node)
       if (hitId === undefined) continue

@@ -12,7 +12,7 @@ import {
 import type { World } from '../interaction/world'
 import { COLOR, contactShadows, Kit, lightRoom, SIZE, type Vec3 } from '../look'
 import type { ModelSet } from './models'
-import { WORK_TABLE } from './order'
+import { isOpenFloor, STUDY_STAND, WORK_TABLE } from './order'
 
 // One long room of bays, such as the workshop or the science lab. Each bay is 6 meters wide and draws itself
 // around its own middle, so bays can be added or moved.
@@ -139,8 +139,8 @@ export interface ShopPlan {
   floor: number
   /** The posts between bays. */
   post: number
-  /** The bay in front of which the table for cards and charts stands, when a lab has one. */
-  tableBay?: string
+  /** The bay in front of which the table for cards and charts stands, or a study model. */
+  tableBay: string
 }
 
 export interface Shop {
@@ -149,7 +149,7 @@ export interface Shop {
   objects: Record<string, Object3D>
   views: Record<string, { eye: Vector3; target: Vector3 }>
   slots: Record<string, Object3D[]>
-  /** Where the table for cards and charts stands. */
+  /** Where the table for cards and charts stands, or a study model. */
   tableAt: Vec3
   /** Call it for each frame. */
   update(): void
@@ -158,16 +158,19 @@ export interface Shop {
 /** Builds the bays, sets out what the world has in them, and lights them. */
 export function buildShop(
   world: World,
-  { bays: plans, models, shape, indicators, ends, floor, post, tableBay = '' }: ShopPlan,
+  { bays: plans, models, shape, indicators, ends, floor, post, tableBay }: ShopPlan,
 ): Shop {
   const stations = Object.keys(plans)
   const bayX = (station: string) =>
-    (stations.indexOf(station === WORK_TABLE ? tableBay : station) - (stations.length - 1) / 2) * BAY_WIDTH
+    (stations.indexOf(isOpenFloor(station) ? tableBay : station) - (stations.length - 1) / 2) * BAY_WIDTH
   const scene = new Scene()
   const objects: Record<string, Object3D> = {}
   const slots: Record<string, Object3D[]> = {}
   const views: Record<string, { eye: Vector3; target: Vector3 }> = {}
-  const lamps: Record<string, Vec3> = { [WORK_TABLE]: [TABLE_AT[0], 2.1, TABLE_AT[2] + 0.3] }
+  const lamps: Record<string, Vec3> = {
+    [WORK_TABLE]: [TABLE_AT[0], 2.1, TABLE_AT[2] + 0.3],
+    [STUDY_STAND]: [TABLE_AT[0] + 0.5, 2.2, TABLE_AT[2] + 0.6],
+  }
   const bays: Group[] = []
   const holders: { id: string; holder: Group }[] = []
   /** Small lights on machines that are switched on. */

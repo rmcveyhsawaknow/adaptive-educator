@@ -1,4 +1,5 @@
 import type { Lab } from '../../schema/content'
+import { midSentence } from './names'
 import {
   World,
   type Control,
@@ -49,11 +50,6 @@ export interface OutfitPlan {
   /** The station with room for this material of a lab. It is the one the learner starts at, unless set. */
   materialsAt?: (equipment?: string) => string | undefined
   materials?: Lab['materials']
-}
-
-/** "Pine board" reads as "pine board" in the middle of a sentence, and "MIG welder" stays as it is. */
-export function midSentence(name: string): string {
-  return /^\p{Lu}(?!\p{Lu})/u.test(name) ? name[0].toLowerCase() + name.slice(1) : name
 }
 
 function list(names: string[]): string {

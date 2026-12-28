@@ -151,7 +151,8 @@ export const create: SceneModule['create'] = async (
   const interaction: InteractionSetup = { world, objects, views }
   // The table for a lab stands in the room that the course names.
   const start = galleries.get(bay ?? '')?.x ?? 0
-  const setTable = await setTableIn(scene, world, interaction, [start, 0, 1])
+  const tableAt = [start, 0, 1] as const
+  const setTable = await setTableIn(scene, world, interaction, tableAt)
   const xOf = (id: string) => galleries.get(id)?.x ?? start
   let station = ''
   const camera = new PerspectiveCamera(46, 1, 0.1, 40)
@@ -169,6 +170,8 @@ export const create: SceneModule['create'] = async (
       station = world.station
       for (const { light, home } of lights) light.position.x = xOf(station) + home
     },
+    studyAt: tableAt,
+    stand: 'plinth',
     interaction,
   }
 }

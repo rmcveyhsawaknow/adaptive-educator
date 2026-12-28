@@ -87,7 +87,9 @@ export default defineConfig(({ mode }) => ({
           assetsInlineLimit: 0,
           rolldownOptions: {
             input: ['index.html', 'privacy.html'],
-            output: { codeSplitting: { groups: [{ name: 'three', test: /node_modules\/three/ }] } },
+            output: {
+              codeSplitting: { groups: [{ name: 'three', test: /node_modules\/three\/(?!examples)/ }] },
+            },
           },
         },
 }))

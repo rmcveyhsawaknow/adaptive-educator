@@ -5,11 +5,14 @@ import type { QualityMode } from './core/quality'
 import { mountFlatView } from './flat/flat-view'
 import type { InteractionHost, InteractiveLoader } from './interaction/interactive'
 import type { World } from './interaction/world'
+import type { StudyRequest } from './study/world'
 import { Board, type QuestionCard } from './question-card'
 import type { RoomSound } from './sound/player'
 import { supportsWebGL2 } from './support'
 
 export type SceneCue = Extract<LessonStep, { type: 'scene' }>['cue']
+/** How a step wants the study model to be: its view, and a step of its process by id. */
+export type StudyCue = Pick<Extract<LessonStep, { type: 'scene' }>, 'view' | 'step'>
 
 export interface PlaceHost extends InteractionHost {
   /** The positioned box around the canvas and overlay. The drawing of the 2D mode goes in it. */
@@ -24,6 +27,8 @@ export interface PlaceToShow {
   load: () => Promise<InteractiveLoader> | InteractiveLoader
   /** Nothing moves by itself here, for example during an assessment. */
   calm?: boolean
+  /** The model that stands here. */
+  study?: StudyRequest
   /** Adds words that belong to the place, such as museum labels. They stay when the view changes. */
   words?: (root: HTMLElement) => () => void
 }
@@ -130,9 +135,17 @@ export class PlaceView {
    * the thing and highlight it, `highlight` does so only when it is within reach, and `show` and `hide` do what they
    * say. Returns false when that is not possible here, and the words of the step say what matters.
    */
-  cue(cue: SceneCue, target: string): boolean {
-    const world = this.shown?.world
+  cue(cue: SceneCue, target: string, how: StudyCue = {}): boolean {
+    const { world, study } = this.shown ?? {}
     if (!world) return false
+    if (study && how.view !== undefined) {
+      const at = study.model.steps?.findIndex(({ id }) => id === how.step) ?? -1
+      world.preset(study.id, 'view', how.view)
+      world.preset(study.id, 'step', at + 1)
+      world.preset(study.id, 'running', cue === 'play' && at < 0)
+      // What the learner looked at before is not what this step is about.
+      world.setValue(study.id, 'part', 'none')
+    }
     if (cue === 'focus' || cue === 'play') return world.pointAt(target)
     if (!world.things.some(({ id }) => id === target)) return false
     if (cue === 'show' || cue === 'hide') {

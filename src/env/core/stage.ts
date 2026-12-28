@@ -26,6 +26,8 @@ export interface EnvironmentContext {
   quality: QualitySettings
   /** Aborted when the learner moves on before the scene is ready. */
   signal: AbortSignal
+  /** For light that is made on the device. A scene must not draw with it by itself. */
+  renderer?: WebGLRenderer
 }
 
 /**
@@ -137,6 +139,8 @@ export class Stage {
     this.#onEvent = onEvent
     this.#mode = quality
     this.#renderer = new WebGLRenderer({ canvas, antialias: true })
+    // Study models are cut open with a plane of their own.
+    this.#renderer.localClippingEnabled = true
     this.#governor = new FrameGovernor(pickTier(readCapability(this.#renderer)))
     this.#applyQuality()
 
@@ -199,7 +203,7 @@ export class Stage {
 
     let environment: EnvironmentScene
     try {
-      environment = await load({ assets, quality: this.quality, signal })
+      environment = await load({ assets, quality: this.quality, signal, renderer: this.#renderer })
     } catch (error) {
       assets.release()
       if (signal.aborted) return false

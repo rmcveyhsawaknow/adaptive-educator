@@ -6,10 +6,11 @@ import {
 } from '../engine/environment'
 import type { Course, GradeBand, Lab, Lesson } from '../schema/content'
 import type { EnvironmentContext } from './core/stage'
-import type { InteractiveEnvironment } from './interaction/interactive'
+import type { InteractiveEnvironment, InteractiveLoader } from './interaction/interactive'
 import type { World } from './interaction/world'
 import type { Wing } from './museum/wing'
 import type { Journey } from './places/journey'
+import type { StudyRequest } from './study/world'
 import type { PlaceToShow, PlaceView } from './place-view'
 
 // No three.js here, not even through another file. The flat view uses the rooms' worlds without it.
@@ -28,6 +29,8 @@ export interface RoomRequest {
   wing?: Wing
   /** The places on the globe, and the sites that can be visited. */
   journey?: Journey
+  /** The study model that stands in the room. */
+  study?: StudyRequest
   /** Turns the `src` of a picture in the wing or the journey into an address. */
   media?: (src: string) => string
   /** Makes a button that reads words aloud, when the device has a voice. The room never waits for it. */
@@ -155,6 +158,7 @@ export interface Setting {
   /** Takes the learner to the globe and its sites, also in a history course that otherwise uses the museum. */
   journey?: Journey
   media?: (src: string) => string
+  study?: StudyRequest
   visit?: VisitPlan
   /** Nothing moves by itself, for example during an assessment. */
   calm?: boolean
@@ -162,7 +166,7 @@ export interface Setting {
 
 /** Works out where an activity happens, from course data and the learner's choice of space. */
 export function placeFor(
-  { course, place, materials, wing, journey, media }: Setting,
+  { course, place, materials, wing, journey, media, study }: Setting,
   preference: LearnerSpacePreference,
 ): Place {
   const { kind, variant, bay } = { ...course.environment, ...place }
@@ -175,6 +179,7 @@ export function placeFor(
     wing,
     journey,
     media,
+    study,
   }
 }
 
@@ -185,6 +190,40 @@ export function roomFor(
 ): { id: EnvironmentId; room: Room } {
   const room = rooms[environment]
   return room ? { id: environment, room } : { id: 'study-nook', room: rooms['study-nook'] }
+}
+
+/**
+ * What is in a room and what can be done there. With a study model, that has a stand of its own. Everything that opens
+ * a room comes through here, so no room needs code for study models.
+ */
+export async function openWorld(room: Room, request: RoomRequest): Promise<World> {
+  if (!request.study) return (await room.world()).createWorld(request)
+  const [{ createWorld }, { standIn, withoutModel }] = await Promise.all([
+    room.world(),
+    import('./study/world'),
+  ])
+  const others = withoutModel(request)
+  const world = createWorld(others)
+  // With other things to work with, the learner starts where those are.
+  standIn(world, request.study, !others.materials?.length)
+  return world
+}
+
+/** Downloads what draws a room and its study model. Returns the function that does it. */
+export async function loadScene(
+  room: Room,
+  request: RoomRequest,
+  world: World,
+): Promise<InteractiveLoader> {
+  const { study } = request
+  const [{ create }, model] = await Promise.all([
+    room.scene(),
+    study && Promise.all([import('./study/place'), import('./study/world')]),
+  ])
+  if (!study || !model) return (context) => create(context, request, world)
+  const [{ addStudyModel }, { withoutModel }] = model
+  return async (context) =>
+    addStudyModel(await create(context, withoutModel(request), world), context, study, world)
 }
 
 /** One call of `enter` that goes to another room. */
@@ -240,6 +279,7 @@ export class EnvironmentGuide {
       request.bay,
       preference.learner,
       setting.visit?.id,
+      request.study && [request.study.id, request.study.model.id],
       ...(room.follows ?? []).map((part) => request[part]),
     ])
     const here = this.#visits.find(({ place }) => place && place === this.#view.shown)
@@ -273,9 +313,8 @@ export class EnvironmentGuide {
     plan?: VisitPlan,
   ): Promise<boolean> {
     try {
-      const [{ createWorld }, words] = await Promise.all([room.world(), room.words?.()])
+      const [world, words] = await Promise.all([openWorld(room, request), room.words?.()])
       if (this.#visits.at(-1) !== visit) return false
-      const world = createWorld(request)
       this.#furnish(world, room)
       plan?.arrived(world)
       visit.place = {
@@ -283,10 +322,9 @@ export class EnvironmentGuide {
         world,
         calm: visit.calm,
         words: words && ((root) => words.mountWords(root, world, { ...request, listen: this.#listen })),
-        load: async () => {
-          const { create } = await room.scene()
-          return (context) => create(context, request, world)
-        },
+        study: request.study,
+        // Downloaded before the old room makes way.
+        load: () => loadScene(room, request, world),
       }
       return await this.#view.show(visit.place)
     } catch (error) {
@@ -317,6 +355,7 @@ export class EnvironmentGuide {
     // The scene is not needed in 2D, and it brings three.js with it.
     const flat = this.#view.state.flat
     const parts: (Promise<unknown> | undefined)[] = [room.world()]
+    if (setting.study) parts.push(import('./study/world'), flat ? undefined : import('./study/place'))
     if (!flat) parts.push(room.scene(), setting.materials && room.table?.(setting.materials))
     Promise.all(parts).catch(() => {})
   }

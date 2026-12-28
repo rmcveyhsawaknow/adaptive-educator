@@ -536,6 +536,7 @@ export const create: SceneModule['create'] = async (_context, { bay = '' }, worl
   return {
     scene,
     camera,
+    studyAt: shop.tableAt,
     update(frame) {
       const { delta, reducedMotion } = frame
       shop.update()

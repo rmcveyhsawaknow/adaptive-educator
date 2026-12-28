@@ -1,5 +1,5 @@
 import { tableRoom } from '../equipment/tabletop'
-import { midSentence } from '../equipment/outfit'
+import { midSentence } from '../equipment/names'
 import type { Thing } from '../interaction/world'
 import {
   angleBetween,

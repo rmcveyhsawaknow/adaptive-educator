@@ -1,6 +1,6 @@
 import { Group, Light, PerspectiveCamera, Scene, Vector3, type Object3D } from 'three'
 import { disposeTree } from '../core/resources'
-import { WORK_TABLE } from '../equipment/order'
+import { isOpenFloor } from '../equipment/order'
 import { setTableIn } from '../equipment/set-table'
 import type { World } from '../interaction/world'
 import type { InteractionSetup } from '../interaction/view'
@@ -177,7 +177,7 @@ export const create: SceneModule['create'] = async (_context, _request, world) =
   let shown = ''
   const dress = (): void => {
     const { theme, time, lampOn } = choices(world)
-    const atTable = world.station === WORK_TABLE
+    const atTable = isOpenFloor(world.station)
     const key = `${theme} ${time} ${lampOn} ${atTable}`
     if (key === shown) return
     shown = key
@@ -226,6 +226,8 @@ export const create: SceneModule['create'] = async (_context, _request, world) =
       setTable(frame)
     },
     surfaces: { wall, desk },
+    studyAt: TABLE_AT,
+    stand: 'table',
     interaction,
   }
 }

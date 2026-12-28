@@ -177,8 +177,13 @@ export class Finishes {
     return material
   }
 
+  /** Frees the materials that were made, for when the model gets others. */
+  clear(): void {
+    for (const material of this.#made.splice(0)) material.dispose()
+  }
+
   dispose(): void {
-    for (const material of this.#made) material.dispose()
+    this.clear()
     this.#environment?.dispose()
   }
 }

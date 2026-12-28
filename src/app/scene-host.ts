@@ -105,8 +105,8 @@ export class SceneHost {
     // Another step or another place came first.
     if (arrival !== this.#arrival || cues !== this.#cues || this.#box.hidden || !this.#engine) return
     const { view } = await this.#engine
-    for (const { cue, target } of cues) {
-      if (!view.cue(cue, target)) continue
+    for (const { cue, target, ...how } of cues) {
+      if (!view.cue(cue, target, how)) continue
       if (cue === 'hide') this.#hidden.add(target)
       if (cue === 'show') this.#hidden.delete(target)
     }
@@ -114,6 +114,7 @@ export class SceneHost {
 
   async #show(setting: Screen['scene'], decoration: boolean): Promise<void> {
     const turn = ++this.#turn
+    Promise.resolve(setting).catch(() => {}) // it is looked at below, after the code has loaded
     if (this.#narrator?.playing) this.#narrator.stop()
     if (!setting) return this.#hide()
     this.element.classList.remove('without-scene')

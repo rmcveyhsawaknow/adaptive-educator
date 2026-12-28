@@ -219,7 +219,7 @@ describe('the drawn petrol engine', async () => {
   }
 
   it('moves as its rules say', () => {
-    const piston = scene.getObjectByName('piston-body')!
+    const piston = drawn.object.getObjectByName('piston-body')!
     const height = (phase: number) => {
       at(phase)
       return piston.getWorldPosition(new Vector3()).y
@@ -231,8 +231,8 @@ describe('the drawn petrol engine', async () => {
 
   it('pushes each valve open with the tip of its cam', () => {
     const [cam, valve] = [
-      scene.getObjectByName('inlet-cam-body')!,
-      scene.getObjectByName('inlet-valve-body')!,
+      drawn.object.getObjectByName('inlet-cam-body')!,
+      drawn.object.getObjectByName('inlet-valve-body')!,
     ]
     for (const phase of [0, 0.125, 0.5]) {
       at(phase)
@@ -248,18 +248,18 @@ describe('the drawn petrol engine', async () => {
     for (const phase of [0, 0.25]) {
       at(phase)
       const [piston, head] = ['piston', 'head'].map((id) =>
-        new Box3().setFromObject(scene.getObjectByName(id)!, true),
+        new Box3().setFromObject(drawn.object.getObjectByName(id)!, true),
       )
       expect(piston!.max.y).toBeLessThanOrEqual(head!.min.y)
     }
     // Nothing of the case is in the way below the cylinder.
     const down = new Raycaster(new Vector3(0, 0.1, 0.01), new Vector3(0, -1, 0), 0, 0.1)
-    expect(down.intersectObject(scene.getObjectByName('crankcase')!, true)).toEqual([])
+    expect(down.intersectObject(drawn.object.getObjectByName('crankcase')!, true)).toEqual([])
   })
 
   it('turns clockwise, seen from the front', () => {
     const turning: Object3D[] = []
-    scene.getObjectByName('crankshaft')!.traverse((node) => turning.push(node))
+    drawn.object.getObjectByName('crankshaft')!.traverse((node) => turning.push(node))
     const pointsRight = (phase: number) => {
       at(phase)
       return turning.map((node) => new Vector3(0, 1, 0).transformDirection(node.matrixWorld).x)
