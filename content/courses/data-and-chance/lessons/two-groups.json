@@ -1,0 +1,230 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-groups",
+  "title": "Two groups side by side",
+  "summary": "Compare two groups by their middle and their spread.",
+  "skills": ["math.data.sampling"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-biased",
+        "type": "choice",
+        "skills": ["math.data.sampling"],
+        "prompt": "You want to know how long people in a city sleep. You call 100 numbers at random at 11 p.m. Why is the sample biased?",
+        "options": [
+          {
+            "id": "a",
+            "text": "100 people are too few for a city.",
+            "feedback": "Even a larger sample at this time would be biased."
+          },
+          {
+            "id": "b",
+            "text": "Many are asleep by then."
+          },
+          {
+            "id": "c",
+            "text": "The numbers are random.",
+            "feedback": "That is good. But who picks up the phone?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who picks up the phone at 11 p.m.?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People who sleep already are missing.",
+        "difficulty": 0.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "Two teams",
+      "image": {
+        "src": "media/two-teams.svg",
+        "alt": "Two dot plots of heights. Team A: 64 to 68 inches, most at 66. Team B: 70 to 74 inches, most at 72."
+      },
+      "body": "Here are the heights of two teams. The shortest player of Team B is taller than every player of Team A. The dots do not overlap at all. But what if they did?"
+    },
+    {
+      "id": "measure",
+      "type": "text",
+      "title": "How many spreads apart?",
+      "body": "Team A has a mean of 66 inches, and Team B has a mean of 72. That is 6 inches apart. Is that much? Compare it with the *spread*. In both teams, the MAD is 0.8 inches. So the difference is 6 ÷ 0.8 = 7.5 times the spread. That is very clear."
+    },
+    {
+      "id": "overlap",
+      "type": "text",
+      "title": "When they overlap",
+      "body": "Now think of two classes. Their mean scores are 71 and 73, and the MAD is 8 in both. The difference is 2, just a quarter of the MAD. The dots of the two classes would mix almost completely. You could not guess the class from a score."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A student counts the words in 10 random sentences of two books. Book A: mean 9, MAD 2. Book B: mean 15, MAD 2. What do the samples say?",
+      "work": [
+        "The means are 15 − 9 = 6 words apart.",
+        "6 ÷ 2 = 3. That is 3 times the MAD.",
+        "So the two groups hardly overlap."
+      ],
+      "answer": "The sentences of Book B are usually longer."
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "mads-apart",
+        "type": "numeric",
+        "skills": ["math.data.sampling"],
+        "prompt": "Two kinds of beans grow for four weeks. Kind A: mean 32 cm, MAD 4 cm. Kind B: mean 42 cm, MAD 4 cm. How many times the MAD are the means apart?",
+        "answer": 2.5,
+        "hints": [
+          {
+            "text": "How far apart are the means? Compare that with the MAD.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "42 − 32 = 10, and 10 ÷ 4 = 2.5.",
+        "difficulty": 1,
+        "mistakes": [
+          {
+            "answer": 10,
+            "feedback": "That is the difference in centimeters. Divide it by the MAD."
+          },
+          {
+            "answer": 40,
+            "feedback": "You multiplied. How many times does 4 go into 10?"
+          },
+          {
+            "answer": 0.4,
+            "feedback": "You divided the wrong way around."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-taller",
+          "type": "choice",
+          "skills": ["math.data.sampling"],
+          "prompt": "In a random sample, the median wait at Doctor A is 12 minutes. At Doctor B, it is 25. Both have an IQR of 5. What does this suggest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You usually wait longer at Doctor B."
+            },
+            {
+              "id": "b",
+              "text": "You always wait longer at Doctor B.",
+              "feedback": "Single waits can still be short there."
+            },
+            {
+              "id": "c",
+              "text": "Both are about the same.",
+              "feedback": "13 minutes is more than twice the IQR."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Compare the medians. Then compare their distance with the spread.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The medians are 13 minutes apart, more than twice the IQR.",
+          "difficulty": 0.6
+        },
+        {
+          "id": "mostly-mix",
+          "type": "choice",
+          "skills": ["math.data.sampling"],
+          "prompt": "The means of two groups are 50 and 53. The MAD is 6 in both. What do the two dot plots look like?",
+          "options": [
+            {
+              "id": "a",
+              "text": "There is a wide gap between them.",
+              "feedback": "3 is less than the MAD."
+            },
+            {
+              "id": "b",
+              "text": "They overlap for the most part."
+            },
+            {
+              "id": "c",
+              "text": "They are exactly the same.",
+              "feedback": "The means are 3 apart."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is the difference larger or smaller than the spread?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The means are only half a MAD apart.",
+          "difficulty": 1.35
+        }
+      ]
+    },
+    {
+      "id": "try-boxes",
+      "type": "check",
+      "title": "Which bus?",
+      "item": {
+        "id": "two-boxes",
+        "type": "choice",
+        "skills": ["math.data.sampling"],
+        "prompt": "The box plots show how long two bus routes take. You must be there in 20 minutes. Which one do you choose?",
+        "image": {
+          "src": "media/test-box.svg",
+          "alt": "Two box plots in minutes. Route A: 5, 10, 14, 18 and 25. Route B: 12, 14, 16, 18 and 20."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Route A, because it can take only 5 minutes",
+            "feedback": "It can also take 25 minutes."
+          },
+          {
+            "id": "b",
+            "text": "Either one, because both boxes end at 18",
+            "feedback": "Look at the ends of the lines, too."
+          },
+          {
+            "id": "c",
+            "text": "Route B, because no trip took more than 20"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which trips would be too late?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "On Route B, the longest trip took 20 minutes. On Route A, some trips took up to 25 minutes.",
+        "difficulty": 1.15
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Is a group with the higher mean always “better”? Think of prices, of errors in a test, and of points in a game."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What are the chances?” From data to what may happen."
+    }
+  ]
+}

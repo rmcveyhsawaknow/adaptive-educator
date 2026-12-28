@@ -1,0 +1,262 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-things-at-once",
+  "title": "Two things at once",
+  "summary": "Find the probability when two things happen, with a list, a table or a tree.",
+  "skills": ["math.data.probability"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-expect",
+        "type": "numeric",
+        "skills": ["math.data.probability"],
+        "prompt": "The probability that a seed grows is 0.85. You plant 400 seeds. About how many will grow?",
+        "answer": 340,
+        "unit": "seeds",
+        "hints": [
+          {
+            "text": "What is 85% of 400?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.85 × 400 = 340.",
+        "difficulty": 0.9,
+        "mistakes": [
+          {
+            "answer": 60,
+            "feedback": "Those will not grow."
+          },
+          {
+            "answer": 85,
+            "feedback": "That would be for 100 seeds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Heads and red",
+      "body": "You flip a coin and draw a chip from a bag with one red, one blue and one green chip. What is the chance of heads *and* red?"
+    },
+    {
+      "id": "tree",
+      "type": "image",
+      "title": "Every path is one way",
+      "image": {
+        "src": "media/tree.svg",
+        "alt": "A tree. The start splits into heads and tails. Each of them splits into red, blue and green."
+      },
+      "body": "What can happen? This **tree diagram** shows every way. Follow each path from the start to its end. There are 6 paths, and they are equally likely.",
+      "sources": ["os-stat3"]
+    },
+    {
+      "id": "sample-space",
+      "type": "text",
+      "title": "The full list",
+      "body": "The list of all outcomes is the **sample space**: heads–red, heads–blue, heads–green, tails–red, tails–blue, tails–green. Only one of the 6 is heads–red. So its probability is one sixth. You can also count without a list: 2 × 3 = 6.",
+      "sources": ["os-stat3"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "All sums in a table",
+      "image": {
+        "src": "media/sum-table.svg",
+        "alt": "A table of two dice, 1 to 6 across and 1 to 6 down. Each field has the sum. The six fields with 7 lie on a slanted line."
+      },
+      "body": "You can also use a table. Here are all sums of two dice. One die goes across, and the other goes down. How often does each sum come up?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You roll two fair dice with 1 to 6. What is the probability that the sum is 7?",
+      "work": [
+        "The first die has 6 numbers, and so does the second. There are 6 × 6 = 36 outcomes.",
+        "These give 7: 1 + 6, 2 + 5, 3 + 4, 4 + 3, 5 + 2 and 6 + 1. That is 6 outcomes.",
+        "6 of 36 is one sixth."
+      ],
+      "answer": "One sixth, or about 17%."
+    },
+    {
+      "id": "try-two",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "sum-of-four",
+        "type": "numeric",
+        "skills": ["math.data.probability"],
+        "prompt": "You spin two wheels. Each has four equal parts with the numbers 1, 2, 3 and 4. What is the probability that the sum is 5? Type a decimal.",
+        "answer": 0.25,
+        "hints": [
+          {
+            "text": "Make a table with 4 rows and 4 columns.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There are 4 × 4 = 16 outcomes. 1 + 4, 2 + 3, 3 + 2 and 4 + 1 give 5. 4 ÷ 16 = 0.25.",
+        "difficulty": 1.15,
+        "mistakes": [
+          {
+            "answer": 0.125,
+            "feedback": "You counted only 1 + 4 and 2 + 3. 4 + 1 and 3 + 2 are other outcomes."
+          },
+          {
+            "answer": 0.5,
+            "feedback": "There are 4 × 4 outcomes, not 4 + 4."
+          },
+          {
+            "answer": 0.2,
+            "feedback": "You counted 1 + 4 and 4 + 1 as one outcome. They are two."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "count-outfits",
+          "type": "numeric",
+          "skills": ["math.data.probability"],
+          "prompt": "You have 5 shirts and 3 pairs of pants. How many different outfits can you make?",
+          "answer": 15,
+          "unit": "outfits",
+          "hints": [
+            {
+              "text": "How many outfits can you make with the first shirt?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each shirt goes with 3 pairs of pants. 5 × 3 = 15.",
+          "difficulty": 0.6,
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "You added. Each shirt goes with *every* pair."
+            }
+          ]
+        },
+        {
+          "id": "three-coins",
+          "type": "numeric",
+          "skills": ["math.data.probability"],
+          "prompt": "You flip three coins. What is the probability of exactly two heads? Type a decimal.",
+          "answer": 0.375,
+          "hints": [
+            {
+              "text": "Write all outcomes with H and T, such as HHT.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There are 2 × 2 × 2 = 8 outcomes. HHT, HTH and THH fit. 3 ÷ 8 = 0.375.",
+          "difficulty": 1.4,
+          "mistakes": [
+            {
+              "answer": 0.5,
+              "feedback": "HHH has three heads, not exactly two."
+            },
+            {
+              "answer": 0.25,
+              "feedback": "You divided 2 by 8. Count the outcomes with two heads."
+            },
+            {
+              "answer": 0.125,
+              "feedback": "There are three ways: HHT, HTH and THH."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simulate",
+      "type": "text",
+      "title": "Play it out",
+      "body": "Some problems are hard to count. Then play them out with something simple: a **simulation**. Say the probability of rain is 30% on each of the next three days. How likely is rain on at least one of them? Take random digits from 0 to 9. Let 0, 1 and 2 mean rain, and the others mean dry. Three digits are one try, such as 7–1–4: rain on the second day. Do it many times, and count. (We say here that one day does not change the chance of the next.)"
+    },
+    {
+      "id": "try-use",
+      "type": "check",
+      "title": "Count the tries",
+      "item": {
+        "id": "use-simulation",
+        "type": "numeric",
+        "skills": ["math.data.probability"],
+        "prompt": "Here are ten tries for the three days: 714, 581, 906, 462, 259, 848, 130, 795, 376, 664. The digits 0, 1 and 2 mean rain. In what part of the tries does it rain on at least one day? Type a decimal.",
+        "answer": 0.6,
+        "hints": [
+          {
+            "text": "Look for a 0, 1 or 2 in each try.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "714, 581, 906, 462, 259 and 130 have a 0, 1 or 2. That is 6 of 10.",
+        "difficulty": 1.15,
+        "mistakes": [
+          {
+            "answer": 0.4,
+            "feedback": "Those are the tries without rain."
+          },
+          {
+            "answer": 0.3,
+            "feedback": "That is the chance for one day."
+          },
+          {
+            "answer": 0.7,
+            "feedback": "Check each try again. 795 has no 0, 1 or 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "try-simulate",
+      "type": "check",
+      "title": "Plan a simulation",
+      "item": {
+        "id": "design-simulation",
+        "type": "choice",
+        "skills": ["math.data.probability"],
+        "prompt": "A player hits 60% of all throws. You want to simulate it with random digits from 0 to 9. What fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0 to 5 is a hit, and 6 to 9 is a miss."
+          },
+          {
+            "id": "b",
+            "text": "0 to 6 is a hit, and 7 to 9 is a miss.",
+            "feedback": "0 to 6 are seven digits. That is 70%."
+          },
+          {
+            "id": "c",
+            "text": "Even digits are a hit, and odd digits are a miss.",
+            "feedback": "That is 50%."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many of the ten digits must be a hit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0, 1, 2, 3, 4 and 5 are six of ten digits. That is 60%.",
+        "difficulty": 1.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it",
+      "body": "Roll two dice many times, or use random numbers. Which sum comes most often? Why is it not 2 or 12?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Clouds of dots”. Do two things go together?"
+    }
+  ]
+}

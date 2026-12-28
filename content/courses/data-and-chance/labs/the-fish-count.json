@@ -1,0 +1,347 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-fish-count",
+  "minutes": 20,
+  "title": "The fish count",
+  "summary": "Use samples, chances and a trend line to learn about the fish in a lake.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "math.data.summarize-data",
+    "math.data.sampling",
+    "math.data.probability",
+    "math.data.scatter-plots"
+  ],
+  "difficulty": 1.1,
+  "goal": "A team looks after a lake. It catches fish at random, measures them and lets them go. All numbers in this lab are made up. Work from 1 to 5. A number line from 0 to 300 lies on the desk. Set each answer, press Check, and then go on to the next one.\n\n1. The team takes three random samples of 20 fish. They hold 7, 9 and 8 trout. Show this on the bar chart “Trout”: bar 1 is the first sample, bar 2 the second and bar 3 the third. What percent of all 60 fish are trout?\n2. The lake has about 600 fish. About how many of them are trout?\n3. Seven trout weigh 12, 9, 30, 11, 14, 10 and 13 ounces. One of them is an outlier. What is the median, in ounces? What is the interquartile range, in ounces?\n4. The team now uses these probabilities for one fish: trout 0.40, perch 0.35, bass 0.20 and pike 0.05. Four cards show events. Put each card on the chart “Less than ¼” or on the chart “More than ½”.\n5. The graph “Age and length” shows six perch. The age in years goes across, and the length in inches goes up. Lay a trend line through the middle of the dots. On average, the dots should be less than 1 inch away from it. Another team found the trend line y = 2x + 3. Which length does *that* line predict for 7 years?",
+  "materials": [
+    {
+      "id": "graph",
+      "name": "Age and length",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 10,
+        "y-from": 0,
+        "y-to": 20,
+        "lines": 1,
+        "slope-step": 0.5,
+        "dot-1-x": 1,
+        "dot-1-y": 5,
+        "dot-2-x": 2,
+        "dot-2-y": 8,
+        "dot-3-x": 3,
+        "dot-3-y": 9,
+        "dot-4-x": 4,
+        "dot-4-y": 10,
+        "dot-5-x": 5,
+        "dot-5-y": 13,
+        "dot-6-x": 6,
+        "dot-6-y": 15
+      }
+    },
+    {
+      "id": "bars",
+      "name": "Trout",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 20,
+        "step": 1
+      }
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 300,
+        "step": 1,
+        "start": 0,
+        "label-every": 50
+      }
+    },
+    {
+      "id": "less",
+      "name": "Chart “Less than ¼”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "more",
+      "name": "Chart “More than ½”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "a-pike",
+      "name": "a pike",
+      "equipment": "card"
+    },
+    {
+      "id": "a-bass",
+      "name": "a bass",
+      "equipment": "card"
+    },
+    {
+      "id": "not-trout",
+      "name": "not a trout",
+      "equipment": "card"
+    },
+    {
+      "id": "trout-perch",
+      "name": "a trout or a perch",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "three-samples",
+      "title": "Three samples",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "bar-one",
+          "instruction": "The team takes three random samples of 20 fish. They hold 7, 9 and 8 trout. Show the first sample on the bar chart “Trout”. Set bar 1.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 7
+          },
+          "hint": "How many trout are in the first sample?",
+          "feedback": "The three samples hold 7, 9 and 8 trout, in this order."
+        },
+        {
+          "id": "bar-two",
+          "instruction": "Set bar 2 for the second sample.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 9
+          },
+          "hint": "How many trout are in the second sample?",
+          "feedback": "The three samples hold 7, 9 and 8 trout, in this order."
+        },
+        {
+          "id": "bar-three",
+          "instruction": "Set bar 3 for the third sample.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 8
+          },
+          "hint": "How many trout are in the third sample?",
+          "feedback": "The three samples hold 7, 9 and 8 trout, in this order."
+        },
+        {
+          "id": "percent",
+          "instruction": "What percent of all 60 fish are trout? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 40
+          },
+          "hint": "How many trout are there in all three samples?",
+          "feedback": "Add the three bars. What part of 60 is that? 1% of 60 is 0.6."
+        },
+        {
+          "id": "in-lake",
+          "instruction": "The lake has about 600 fish. About how many of them are trout? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 240
+          },
+          "hint": "Use your percent.",
+          "feedback": "The part in the lake should be about the same as in the samples."
+        }
+      ]
+    },
+    {
+      "id": "weights",
+      "title": "Seven trout",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "median",
+          "instruction": "Seven trout weigh 12, 9, 30, 11, 14, 10 and 13 ounces. What is the median, in ounces? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 12
+          },
+          "hint": "Put them in order first.",
+          "feedback": "In order, the fourth of the seven is in the middle."
+        },
+        {
+          "id": "iqr",
+          "instruction": "What is the interquartile range of the seven weights, in ounces? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 4
+          },
+          "hint": "Find the middle of the lower three and of the upper three.",
+          "feedback": "Leave the median out. Take the middle of the lower three and the middle of the upper three. Then subtract."
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "title": "One fish",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-pike",
+          "instruction": "The team now uses these probabilities for one fish: trout 0.40, perch 0.35, bass 0.20 and pike 0.05. Put the card “a pike” on the chart “Less than ¼” or on the chart “More than ½”.",
+          "action": "place",
+          "target": "a-pike",
+          "to": "less",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the probability with 0.25 and 0.5.",
+          "feedback": "Compare the probability with 0.25 and with 0.5.",
+          "find": true
+        },
+        {
+          "id": "put-bass",
+          "instruction": "Put the card “a bass” on the chart where it belongs.",
+          "action": "place",
+          "target": "a-bass",
+          "to": "less",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the probability with 0.25 and 0.5.",
+          "feedback": "Compare the probability with 0.25 and with 0.5.",
+          "find": true
+        },
+        {
+          "id": "put-not",
+          "instruction": "Put the card “not a trout” on the chart where it belongs.",
+          "action": "place",
+          "target": "not-trout",
+          "to": "more",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do all four probabilities make together?",
+          "feedback": "Take the probability of a trout away from 1.",
+          "find": true
+        },
+        {
+          "id": "put-either",
+          "instruction": "Put the card “a trout or a perch” on the chart where it belongs.",
+          "action": "place",
+          "target": "trout-perch",
+          "to": "more",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Two kinds of fish fit here.",
+          "feedback": "Add the two probabilities.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "trend",
+      "title": "Age and length",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "trend-slope",
+          "instruction": "The graph “Age and length” shows six perch. The age in years goes across, and the length in inches goes up. Lay a trend line through the dots. First set the slope.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "range",
+            "property": "slope",
+            "min": 1.5,
+            "max": 2.5
+          },
+          "hint": "How much longer is a perch after one more year, about?",
+          "feedback": "From 1 year to 6 years, the length goes from 5 to 15 inches. About how much is that for one year?"
+        },
+        {
+          "id": "trend-start",
+          "instruction": "Now set where the line starts. About as many dots should lie above it as below.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "range",
+            "property": "start",
+            "min": 1,
+            "max": 5
+          },
+          "hint": "Go back one year from the first dot.",
+          "feedback": "Look at the first dot: 5 inches at 1 year. Where would the line be at 0 years?"
+        },
+        {
+          "id": "trend-check",
+          "instruction": "Look at your line. The page tells how far the dots are from it on average. This should be less than 1 inch. If not, change the slope or the start.",
+          "action": "inspect",
+          "target": "graph",
+          "check": {
+            "type": "range",
+            "property": "miss",
+            "min": 0,
+            "max": 0.95
+          },
+          "hint": "Are most of the dots above the line, or below it?",
+          "feedback": "The line is still too far from the dots. Move it up or down, or change the slope."
+        },
+        {
+          "id": "predict",
+          "instruction": "Another team found the trend line y = 2x + 3. Which length in inches does this line predict for 7 years? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 17
+          },
+          "hint": "Put 7 in for x.",
+          "feedback": "First multiply 7 by the slope. Then add the start."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  }
+}

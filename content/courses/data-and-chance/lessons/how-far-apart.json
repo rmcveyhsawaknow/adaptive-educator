@@ -1,0 +1,289 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-far-apart",
+  "title": "How far apart?",
+  "summary": "Describe how spread out data are, with a box plot and the mean absolute deviation.",
+  "skills": ["math.data.summarize-data"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-median",
+        "type": "numeric",
+        "skills": ["math.data.summarize-data"],
+        "prompt": "What is the median of 5, 17, 8 and 12?",
+        "answer": 10,
+        "hints": [
+          {
+            "text": "Put them in order. Which two are in the middle?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In order: 5, 8, 12, 17. Halfway between 8 and 12 is 10.",
+        "difficulty": 0.4,
+        "mistakes": [
+          {
+            "answer": 12.5,
+            "feedback": "Put the numbers in order first."
+          },
+          {
+            "answer": 10.5,
+            "feedback": "That is the mean."
+          },
+          {
+            "answer": 12,
+            "feedback": "Two numbers are in the middle. Go halfway between them."
+          },
+          {
+            "answer": 8,
+            "feedback": "Two numbers are in the middle. Go halfway between them."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "Same middle",
+      "image": {
+        "src": "media/two-throwers.svg",
+        "alt": "Two dot plots of points in five games. Ana: 6, 8, 10, 12 and 14. Ben: 9, 10, 10, 10 and 11."
+      },
+      "body": "Ana and Ben each play five games. Both have a mean of 10 points and a median of 10. But are they alike? Whose next game can you guess better?"
+    },
+    {
+      "id": "range",
+      "type": "text",
+      "title": "From end to end",
+      "body": "The range is the greatest number minus the least. For Ana, it is 14 − 6 = 8. For Ben, it is 11 − 9 = 2. So Ana’s points are more spread out. But the range looks only at two numbers. One outlier can make it huge."
+    },
+    {
+      "id": "box",
+      "type": "image",
+      "title": "The middle half",
+      "image": {
+        "src": "media/bus-box.svg",
+        "alt": "A box plot of waiting times. Lowest 4, box from 7 to 15 with a line at 10, highest 22."
+      },
+      "body": "Eleven people wait for the bus: 4, 6, 7, 8, 9, 10, 12, 13, 15, 16 and 22 minutes. The median is 10. The middle of the lower half is 7, and the middle of the upper half is 15. These are the **quartiles**. A **box plot** shows all this: the box holds the middle half of the data. Its width, 15 − 7 = 8, is the **interquartile range**, or IQR.",
+      "sources": ["os-stat2"]
+    },
+    {
+      "id": "mad",
+      "type": "text",
+      "title": "The usual distance",
+      "body": "The other way uses the mean. How far is each game of Ana from her mean of 10? The distances are 4, 2, 0, 2 and 4. Their mean is 12 ÷ 5 = 2.4. This is the **mean absolute deviation**, or MAD. For Ben, the distances are 1, 0, 0, 0 and 1. The MAD is only 0.4."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Find the MAD of 3, 7, 8 and 14.",
+      "work": [
+        "The mean is 32 ÷ 4 = 8.",
+        "The distances from 8 are 5, 1, 0 and 6.",
+        "Their mean is 12 ÷ 4 = 3."
+      ],
+      "answer": "3. The numbers are 3 away from the mean, on average."
+    },
+    {
+      "id": "try-mad",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "mad-five",
+        "type": "numeric",
+        "skills": ["math.data.summarize-data"],
+        "prompt": "What is the mean absolute deviation of 2, 3, 4, 8 and 13?",
+        "answer": 3.6,
+        "hints": [
+          {
+            "text": "First find the mean. Then write how far each number is from it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The mean is 30 ÷ 5 = 6. The distances are 4, 3, 2, 2 and 7. Their mean is 18 ÷ 5 = 3.6.",
+        "difficulty": 0.75,
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "That is the mean."
+          },
+          {
+            "answer": 11,
+            "feedback": "That is the range."
+          },
+          {
+            "answer": 18,
+            "feedback": "That is the sum of the distances. Divide by how many there are."
+          },
+          {
+            "answer": 3.4,
+            "feedback": "You measured from the median, 4. Measure from the mean."
+          },
+          {
+            "answer": 0,
+            "feedback": "A distance is never negative. Add 4, 3, 2, 2 and 7."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "range-easy",
+          "type": "numeric",
+          "skills": ["math.data.summarize-data"],
+          "prompt": "What is the range of 14, 9, 21, 17 and 12?",
+          "answer": 12,
+          "hints": [
+            {
+              "text": "Which is the greatest, and which is the least?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "21 − 9 = 12.",
+          "difficulty": 0.2,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "You used the first and the last in the list. Take the greatest and the least."
+            },
+            {
+              "answer": 14,
+              "feedback": "That is the median."
+            }
+          ]
+        },
+        {
+          "id": "iqr-seven",
+          "type": "numeric",
+          "skills": ["math.data.summarize-data"],
+          "prompt": "What is the interquartile range of 3, 5, 6, 9, 12, 15 and 27? Leave the median out of both halves.",
+          "answer": 10,
+          "hints": [
+            {
+              "text": "First find the median. Then find the middle of each half without it.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The median is 9. The lower half is 3, 5, 6 with 5 in the middle. The upper half is 12, 15, 27 with 15 in the middle. 15 − 5 = 10.",
+          "difficulty": 0.95,
+          "mistakes": [
+            {
+              "answer": 24,
+              "feedback": "That is the range."
+            },
+            {
+              "answer": 9,
+              "feedback": "That is the median."
+            },
+            {
+              "answer": 11,
+              "feedback": "That is the mean."
+            },
+            {
+              "answer": 8,
+              "feedback": "You kept the median in both halves."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-box",
+      "type": "check",
+      "title": "Read a box plot",
+      "item": {
+        "id": "read-box",
+        "type": "choice",
+        "skills": ["math.data.summarize-data"],
+        "prompt": "Look at the box plot of the eleven people. What does it show?",
+        "image": {
+          "src": "media/bus-box.svg",
+          "alt": "A box plot of waiting times. Lowest 4, box from 7 to 15 with a line at 10, highest 22."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Most people wait more than 15 minutes.",
+            "feedback": "15 is the right side of the box. Only a quarter or less waits longer."
+          },
+          {
+            "id": "b",
+            "text": "The mean is 10 minutes.",
+            "feedback": "The line in the box is the median."
+          },
+          {
+            "id": "c",
+            "text": "The middle half waits 7 to 15 minutes."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the box stand for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The box goes from 7 to 15, and it holds the middle half.",
+        "difficulty": 0.65
+      }
+    },
+    {
+      "id": "pairs",
+      "type": "text",
+      "title": "Look at the shape",
+      "body": "Look at the shape of the data. Some look about the same on both sides. They are **symmetric**. Then use the mean and the MAD. Others have a long tail on one side, or an outlier. They are **skewed**. Then use the median and the IQR, because an outlier hardly changes them."
+    },
+    {
+      "id": "try-shape",
+      "type": "check",
+      "title": "Choose a pair",
+      "item": {
+        "id": "shape-pair",
+        "type": "choice",
+        "skills": ["math.data.summarize-data"],
+        "prompt": "Most of a group’s phone calls last 1 to 4 minutes. A few last 30 to 50 minutes. Which two numbers describe the calls best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the mean and the MAD",
+            "feedback": "The long calls pull the mean far to the right."
+          },
+          {
+            "id": "b",
+            "text": "the range and the mean",
+            "feedback": "The few long calls change both a lot."
+          },
+          {
+            "id": "c",
+            "text": "the median and the IQR"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Is the shape symmetric or skewed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The data have a long tail on one side. The median and the IQR hardly change because of it.",
+        "difficulty": 0.7
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A train is late by 5 minutes on average, with a MAD of 1 minute. A bus is late by 5 minutes on average, with a MAD of 4. Which one do you like better, and why?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Ask a few, learn about many”. You cannot ask everyone. What can you do?"
+    }
+  ]
+}

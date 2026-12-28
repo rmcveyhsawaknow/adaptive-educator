@@ -1,0 +1,1149 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "data-check",
+  "minutes": 50,
+  "title": "Show what you can do",
+  "summary": "Thirty-six questions about data, samples, chance and trends.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-statistical",
+      "type": "choice",
+      "skills": ["math.data.summarize-data"],
+      "prompt": "Which one is a statistical question?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How many legs does a spider have in all?",
+          "feedback": "All spiders have the same number."
+        },
+        {
+          "id": "b",
+          "text": "How long is this bridge?",
+          "feedback": "One measurement gives the answer."
+        },
+        {
+          "id": "c",
+          "text": "How long are the names in my grade?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which answers vary?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The names have different lengths.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-histogram",
+      "type": "numeric",
+      "skills": ["math.data.summarize-data"],
+      "prompt": "The histogram shows how many pages 25 students read on one day. How many of them read fewer than 10 pages?",
+      "image": {
+        "src": "media/test-hist.svg",
+        "alt": "A histogram of pages read. 0–4: three students, 5–9: seven, 10–14: nine, 15–19: four, 20–24: two."
+      },
+      "answer": 10,
+      "unit": "students",
+      "hints": [
+        {
+          "text": "Which groups lie below 10?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first two bars show 3 and 7. 3 + 7 = 10.",
+      "difficulty": 0.3,
+      "mistakes": [
+        {
+          "answer": 19,
+          "feedback": "You also counted the group 10–14."
+        },
+        {
+          "answer": 7,
+          "feedback": "Those read 5 to 9 pages. Who read even less?"
+        },
+        {
+          "answer": 15,
+          "feedback": "Those read 10 pages or more."
+        },
+        {
+          "answer": 3,
+          "feedback": "You left out the group 5–9."
+        }
+      ]
+    },
+    {
+      "id": "check-median",
+      "type": "numeric",
+      "skills": ["math.data.summarize-data"],
+      "prompt": "What is the median of 17, 8, 12, 25, 10 and 14?",
+      "answer": 13,
+      "hints": [
+        {
+          "text": "Put them in order. Two numbers are in the middle.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In order: 8, 10, 12, 14, 17, 25. Halfway between 12 and 14 is 13.",
+      "difficulty": 0.4,
+      "mistakes": [
+        {
+          "answer": 18.5,
+          "feedback": "Put the numbers in order first."
+        },
+        {
+          "answer": 12,
+          "feedback": "Two numbers are in the middle. Go halfway between them."
+        },
+        {
+          "answer": 14,
+          "feedback": "Two numbers are in the middle. Go halfway between them."
+        }
+      ]
+    },
+    {
+      "id": "check-outlier",
+      "type": "choice",
+      "skills": ["math.data.summarize-data"],
+      "prompt": "Seven workers earn 15, 16, 16, 17, 18, 19 and 95 dollars an hour. The one with 95 leaves. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The mean drops a lot, and the median changes only a little."
+        },
+        {
+          "id": "b",
+          "text": "The median drops a lot, and the mean changes only a little.",
+          "feedback": "Which of the two uses the *size* of the 95?"
+        },
+        {
+          "id": "c",
+          "text": "Both drop by the same amount.",
+          "feedback": "Work out both, with and without the 95."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Work out both, with and without the 95.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The mean falls from 28 to about 16.8. The median goes from 17 to 16.5.",
+      "difficulty": 0.65
+    },
+    {
+      "id": "check-mad",
+      "type": "numeric",
+      "skills": ["math.data.summarize-data"],
+      "prompt": "What is the mean absolute deviation of 4, 7, 8, 14 and 17?",
+      "answer": 4.4,
+      "hints": [
+        {
+          "text": "First find the mean. How far is each number from it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The mean is 50 ÷ 5 = 10. The distances are 6, 3, 2, 4 and 7. 22 ÷ 5 = 4.4.",
+      "difficulty": 0.8,
+      "mistakes": [
+        {
+          "answer": 4,
+          "feedback": "You measured from the median, 8. Measure from the mean."
+        },
+        {
+          "answer": 10,
+          "feedback": "That is the mean."
+        },
+        {
+          "answer": 13,
+          "feedback": "That is the range."
+        },
+        {
+          "answer": 22,
+          "feedback": "That is the sum of the distances. Divide by 5."
+        }
+      ]
+    },
+    {
+      "id": "check-iqr",
+      "type": "numeric",
+      "skills": ["math.data.summarize-data"],
+      "prompt": "Nine children jump 90, 95, 100, 110, 115, 120, 130, 140 and 150 centimeters. What is the interquartile range, in centimeters? Leave the median out of both halves.",
+      "answer": 37.5,
+      "unit": "centimeters",
+      "hints": [
+        {
+          "text": "Find the middle of the lower four and of the upper four.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The median is 115. The lower four have the middle 97.5, and the upper four have the middle 135. 135 − 97.5 = 37.5.",
+      "difficulty": 0.95,
+      "mistakes": [
+        {
+          "answer": 60,
+          "feedback": "That is the range."
+        },
+        {
+          "answer": 115,
+          "feedback": "That is the median."
+        },
+        {
+          "answer": 40,
+          "feedback": "You took 100 and 140. With four numbers, go halfway between the two in the middle."
+        },
+        {
+          "answer": 35,
+          "feedback": "You took 95 and 130. With four numbers, go halfway between the two in the middle."
+        },
+        {
+          "answer": 30,
+          "feedback": "You kept the median 115 in both halves."
+        }
+      ]
+    },
+    {
+      "id": "check-pair",
+      "type": "choice",
+      "skills": ["math.data.summarize-data"],
+      "prompt": "A data set has one large outlier. Which two numbers describe it best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the mean and the range",
+          "feedback": "Both are pulled far by the outlier."
+        },
+        {
+          "id": "b",
+          "text": "the median and the interquartile range"
+        },
+        {
+          "id": "c",
+          "text": "the mean and the mean absolute deviation",
+          "feedback": "The outlier pulls the mean."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which numbers does an outlier hardly change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The median and the middle half hardly change because of one outlier.",
+      "difficulty": 0.75
+    },
+    {
+      "id": "check-sample",
+      "type": "choice",
+      "skills": ["math.data.sampling"],
+      "prompt": "A city wants to know if people want more bike lanes. Which sample is fair?",
+      "options": [
+        {
+          "id": "a",
+          "text": "200 people drawn at random from the whole city"
+        },
+        {
+          "id": "b",
+          "text": "200 people who ride past on a bike",
+          "feedback": "They already ride a bike."
+        },
+        {
+          "id": "c",
+          "text": "the first 200 people who answer on a website for drivers",
+          "feedback": "Mostly drivers visit this website."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "In which sample has everyone the same chance?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each person in the city has the same chance to be chosen.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-estimate",
+      "type": "numeric",
+      "skills": ["math.data.sampling"],
+      "prompt": "A farm has 1,200 apples in boxes. In a random sample of 80 apples, 6 are bad. About how many of all apples are bad?",
+      "answer": 90,
+      "unit": "apples",
+      "hints": [
+        {
+          "text": "What part of the sample is bad?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 ÷ 80 = 0.075, and 0.075 × 1,200 = 90.",
+      "difficulty": 0.9,
+      "mistakes": [
+        {
+          "answer": 72,
+          "feedback": "You took 6%. But 6 of 80 is more than 6 of 100."
+        },
+        {
+          "answer": 1110,
+          "feedback": "Those are the good ones."
+        },
+        {
+          "answer": 15,
+          "feedback": "You divided 1,200 by 80. Now multiply by 6."
+        }
+      ]
+    },
+    {
+      "id": "check-vary",
+      "type": "choice",
+      "skills": ["math.data.sampling"],
+      "prompt": "Two people take random samples from the same large bag of beads. One finds 8 red beads in 10. The other finds 118 red beads in 200. What part of the bag is probably red?",
+      "options": [
+        {
+          "id": "a",
+          "text": "about 80%",
+          "feedback": "10 beads are very few. Such a sample varies a lot."
+        },
+        {
+          "id": "b",
+          "text": "exactly 59%, no more and no less",
+          "feedback": "Even a large sample gives only an estimate."
+        },
+        {
+          "id": "c",
+          "text": "about 60%"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which sample do you trust more, and why?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "118 ÷ 200 = 59%. Results of large samples lie closer to the truth.",
+      "difficulty": 1.15
+    },
+    {
+      "id": "check-mads",
+      "type": "numeric",
+      "skills": ["math.data.sampling"],
+      "prompt": "Look at the plants in Garden A and Garden B. In each garden, the dots are the same on both sides of the mean. The MAD is 0.8 in both. How many times the MAD are the means apart?",
+      "image": {
+        "src": "media/test-groups.svg",
+        "alt": "Two dot plots of heights in centimeters. Garden A: 10 to 14, most at 12. Garden B: 12 to 16, most at 14."
+      },
+      "answer": 2.5,
+      "hints": [
+        {
+          "text": "How far apart are the means? How many times does 0.8 go into that?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "14 − 12 = 2, and 2 ÷ 0.8 = 2.5.",
+      "difficulty": 1,
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "That is the difference. Divide it by the MAD."
+        },
+        {
+          "answer": 1.6,
+          "feedback": "You multiplied. Divide by the MAD."
+        },
+        {
+          "answer": 0.4,
+          "feedback": "You divided the wrong way around."
+        }
+      ]
+    },
+    {
+      "id": "check-infer",
+      "type": "choice",
+      "skills": ["math.data.sampling"],
+      "prompt": "Random samples of two kinds of batteries: Kind A has a median of 20 hours and an IQR of 8. Kind B has a median of 22 hours and an IQR of 8. What can you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Every battery of Kind B lasts longer.",
+          "feedback": "The groups overlap a lot."
+        },
+        {
+          "id": "b",
+          "text": "The two kinds overlap a lot."
+        },
+        {
+          "id": "c",
+          "text": "Kind B lasts more than twice as long.",
+          "feedback": "22 is just a little more than 20."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare the difference with the spread.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The medians are only 2 hours apart. That is a quarter of the IQR.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-scale",
+      "type": "choice",
+      "skills": ["math.data.probability"],
+      "prompt": "Which number **cannot** be a probability?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0",
+          "feedback": "That is the probability of something impossible."
+        },
+        {
+          "id": "b",
+          "text": "0.03",
+          "feedback": "That is the probability of something very unlikely."
+        },
+        {
+          "id": "c",
+          "text": "1.2"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is the probability of something certain?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A probability lies between 0 and 1.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-wheel",
+      "type": "numeric",
+      "skills": ["math.data.probability"],
+      "prompt": "All ten parts of the wheel are equal. What is the probability that it does **not** stop at B? Type a decimal.",
+      "image": {
+        "src": "media/test-wheel.svg",
+        "alt": "A wheel with ten equal parts. One part shows A, six parts show B and three parts show C."
+      },
+      "answer": 0.4,
+      "hints": [
+        {
+          "text": "How many parts show something else?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6 of the 10 parts show B. So 4 parts do not. 4 ÷ 10 = 0.4.",
+      "difficulty": 0.8,
+      "mistakes": [
+        {
+          "answer": 0.6,
+          "feedback": "That is the probability of B."
+        },
+        {
+          "answer": 0.67,
+          "feedback": "There are 3 letters, but B has more parts than the others."
+        },
+        {
+          "answer": 0.3,
+          "feedback": "You counted only C. A is not B, either."
+        }
+      ]
+    },
+    {
+      "id": "check-expect",
+      "type": "numeric",
+      "skills": ["math.data.probability"],
+      "prompt": "A machine makes 5,000 screws a day. In a test, 9 of 300 screws were bad. About how many bad screws does it make in a day?",
+      "answer": 150,
+      "unit": "screws",
+      "hints": [
+        {
+          "text": "What is the relative frequency of a bad screw?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9 ÷ 300 = 0.03, and 0.03 × 5,000 = 150.",
+      "difficulty": 1,
+      "mistakes": [
+        {
+          "answer": 450,
+          "feedback": "You took 9%. But the test had 300 screws, not 100."
+        },
+        {
+          "answer": 4850,
+          "feedback": "Those are the good screws."
+        }
+      ]
+    },
+    {
+      "id": "check-long-run",
+      "type": "choice",
+      "skills": ["math.data.probability"],
+      "prompt": "The probability of a win in a game is 0.25. Mia plays 8 times and wins 4 times. What fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "With so few games, this can happen by luck."
+        },
+        {
+          "id": "b",
+          "text": "The probability must be wrong.",
+          "feedback": "8 games are too few to say that."
+        },
+        {
+          "id": "c",
+          "text": "Mia will lose the next games to make up for it.",
+          "feedback": "The game does not remember what happened before."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many games did Mia play?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You expect about 2 wins in 8 games. But with few tries, the result can be far away from that.",
+      "difficulty": 1.1
+    },
+    {
+      "id": "check-dice",
+      "type": "numeric",
+      "skills": ["math.data.probability"],
+      "prompt": "You flip a coin and spin a wheel with five equal parts, 1 to 5. What is the probability of heads *and* a number greater than 3? Type a decimal.",
+      "answer": 0.2,
+      "hints": [
+        {
+          "text": "List all outcomes. How many are there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are 2 × 5 = 10 outcomes. Heads–4 and heads–5 fit. 2 ÷ 10 = 0.2.",
+      "difficulty": 1.25,
+      "mistakes": [
+        {
+          "answer": 0.4,
+          "feedback": "That is only for the wheel. The coin must show heads, too."
+        },
+        {
+          "answer": 0.9,
+          "feedback": "You added 0.5 and 0.4. Count the outcomes that fit both."
+        },
+        {
+          "answer": 0.3,
+          "feedback": "3 is not greater than 3."
+        }
+      ]
+    },
+    {
+      "id": "check-tree",
+      "type": "numeric",
+      "skills": ["math.data.probability"],
+      "prompt": "A family has three children. Boys and girls are equally likely. What is the probability of all girls or all boys? Type a decimal.",
+      "answer": 0.25,
+      "hints": [
+        {
+          "text": "Write all outcomes, such as GGB.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are 2 × 2 × 2 = 8 outcomes. GGG and BBB fit. 2 ÷ 8 = 0.25.",
+      "difficulty": 1.4,
+      "mistakes": [
+        {
+          "answer": 0.125,
+          "feedback": "That is only for all girls. All boys fits, too."
+        },
+        {
+          "answer": 0.33,
+          "feedback": "All girls, all boys and mixed are not equally likely. Six of the 8 outcomes are mixed."
+        },
+        {
+          "answer": 0.5,
+          "feedback": "You listed 0, 1, 2 or 3 girls. These are not equally likely. Write all 8 outcomes."
+        }
+      ]
+    },
+    {
+      "id": "check-simulation",
+      "type": "choice",
+      "skills": ["math.data.probability"],
+      "prompt": "One of four yogurt cups holds a prize. You want to simulate buying a cup. Which plan fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Flip a coin. Heads is a prize.",
+          "feedback": "That is a chance of one half."
+        },
+        {
+          "id": "b",
+          "text": "Spin a wheel with 4 equal parts. One is a prize."
+        },
+        {
+          "id": "c",
+          "text": "Roll a die with the numbers 1 to 6. A 4 is a prize.",
+          "feedback": "That is a chance of one sixth."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is the probability of a prize?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The prize must have the probability ¼.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-describe",
+      "type": "choice",
+      "skills": ["math.data.scatter-plots"],
+      "prompt": "Which picture shows a negative association?",
+      "image": {
+        "src": "media/test-clouds.svg",
+        "alt": "Three scatter plots. P: the dots jump between high and low. Q: from low on the left to high on the right. R: from high on the left to low on the right."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "P",
+          "feedback": "Here, the dots show no direction."
+        },
+        {
+          "id": "b",
+          "text": "Q",
+          "feedback": "Here, the dots go up from left to right."
+        },
+        {
+          "id": "c",
+          "text": "R"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "In which one does one number go down when the other goes up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In R, the dots go down from left to right.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-far-dot",
+      "type": "choice",
+      "skills": ["math.data.scatter-plots"],
+      "prompt": "In a scatter plot, one dot lies far away from all others. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Find out how it came about."
+        },
+        {
+          "id": "b",
+          "text": "Always leave it out of the picture.",
+          "feedback": "It may be right, and tell you something new."
+        },
+        {
+          "id": "c",
+          "text": "Move it closer to the others.",
+          "feedback": "Never change data."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Do you know why it is there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It may be a mistake in measuring, or something special.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-predict",
+      "type": "numeric",
+      "skills": ["math.data.scatter-plots"],
+      "prompt": "The dots show the heights of burning candles. The trend line is y = 36 − 3x. Here, x is the time in hours, and y is the height in centimeters. What height does the *line* predict after 7 hours?",
+      "image": {
+        "src": "media/test-line.svg",
+        "alt": "A scatter plot of candle heights. Nine dots go down from 34 at 1 hour to 10 at 9 hours, with a line through them."
+      },
+      "answer": 15,
+      "unit": "centimeters",
+      "hints": [
+        {
+          "text": "Put 7 in for x.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 × 7 = 21, and 36 − 21 = 15.",
+      "difficulty": 1.3,
+      "mistakes": [
+        {
+          "answer": 231,
+          "feedback": "Multiply first. Then subtract."
+        },
+        {
+          "answer": 21,
+          "feedback": "That is how much is gone."
+        },
+        {
+          "answer": 57,
+          "feedback": "The line goes down. Subtract."
+        },
+        {
+          "answer": 16,
+          "feedback": "That is the dot at 7 hours. The question asks for the line."
+        }
+      ]
+    },
+    {
+      "id": "check-slope",
+      "type": "choice",
+      "skills": ["math.data.scatter-plots"],
+      "prompt": "A trend line is y = 2.5x + 40. x is the time that students study, in hours, and y is their score. What does 40 mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each hour gives 40 more points.",
+          "feedback": "That is the number with the x."
+        },
+        {
+          "id": "b",
+          "text": "A student with 40 points studied for 2.5 hours.",
+          "feedback": "Put 2.5 in for x: it gives 46.25."
+        },
+        {
+          "id": "c",
+          "text": "It predicts 40 points for 0 hours of study."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Put 0 in for x.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For x = 0, the line gives 40.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-fit",
+      "type": "numeric",
+      "skills": ["math.data.scatter-plots"],
+      "prompt": "A trend line goes through (2, 31) and (8, 13). What does it predict for x = 5.5?",
+      "answer": 20.5,
+      "hints": [
+        {
+          "text": "First find the slope. Does the line go up or down?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The slope is −18 ÷ 6 = −3. The start is 31 + 6 = 37. And 37 − 3 × 5.5 = 20.5.",
+      "difficulty": 1.8,
+      "mistakes": [
+        {
+          "answer": 47.5,
+          "feedback": "You went up from 31. The line goes down, and 31 is the height at 2, not at 0."
+        },
+        {
+          "answer": 14.5,
+          "feedback": "You started at 31. But 31 is the height at 2, not at 0."
+        },
+        {
+          "answer": 53.5,
+          "feedback": "The start is right. But the line goes down. Subtract."
+        },
+        {
+          "answer": 41.5,
+          "feedback": "The slope is −3, not 3."
+        }
+      ]
+    },
+    {
+      "id": "check-far",
+      "type": "choice",
+      "skills": ["math.data.scatter-plots"],
+      "prompt": "A line fits the weight of puppies from 1 to 6 months very well. Can you use it for a 5-year-old dog?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, a good line is good everywhere.",
+          "feedback": "It was fitted only to 1 to 6 months."
+        },
+        {
+          "id": "b",
+          "text": "No, 5 years is far from the data."
+        },
+        {
+          "id": "c",
+          "text": "Yes, if you round the result.",
+          "feedback": "Rounding does not help."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "For which ages were the data collected?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A trend line is good only near the dots.",
+      "difficulty": 1.6
+    },
+    {
+      "id": "check-two-way",
+      "type": "numeric",
+      "skills": ["math.data.scatter-plots"],
+      "prompt": "Of 120 students in grade 7, 48 play an instrument. Of 80 students in grade 8, 40 do. What percent of each grade plays an instrument? Subtract the percent of grade 7 from the percent of grade 8.",
+      "answer": 10,
+      "unit": "percentage points",
+      "hints": [
+        {
+          "text": "Find the percent in each grade first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40 ÷ 80 is 50%, and 48 ÷ 120 is 40%. 50 − 40 = 10.",
+      "difficulty": 1.5,
+      "mistakes": [
+        {
+          "answer": -8,
+          "feedback": "You compared the counts. Compare the percents."
+        },
+        {
+          "answer": 8,
+          "feedback": "You compared the counts. Compare the percents."
+        }
+      ]
+    },
+    {
+      "id": "check-table",
+      "type": "choice",
+      "skills": ["math.data.scatter-plots"],
+      "prompt": "60 of 150 cat owners and 40 of 100 dog owners live in the city. Is there an association between the kind of pet and living in the city?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because 60 is more than 40.",
+          "feedback": "The two groups are not equally large."
+        },
+        {
+          "id": "b",
+          "text": "Yes, because there are more cat owners.",
+          "feedback": "Compare the parts of each group."
+        },
+        {
+          "id": "c",
+          "text": "No, because the part is the same in both groups."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What part of each group lives in the city?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60 ÷ 150 = 40%, and 40 ÷ 100 = 40%.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "check-best-line",
+      "type": "choice",
+      "skills": ["math.data.scatter-plots"],
+      "prompt": "Which line fits the dots best?",
+      "image": {
+        "src": "media/test-fit.svg",
+        "alt": "A scatter plot. Six dots go down from 17 to 5. Line p goes from 18 to 2, line q from 23 to 7. Line s is level at 11."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "p"
+        },
+        {
+          "id": "b",
+          "text": "q",
+          "feedback": "All dots lie below this line."
+        },
+        {
+          "id": "c",
+          "text": "s",
+          "feedback": "Three dots are above it, and three are below. But the line does not go down with the dots."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which line goes the same way as the dots, through the middle of them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Line p goes down with the dots. Each dot is close to it.",
+      "difficulty": 1.1
+    },
+    {
+      "id": "check-curve",
+      "type": "choice",
+      "skills": ["math.data.scatter-plots"],
+      "prompt": "A ball is thrown up. At seven equal times, its height is 0, 3, 5, 6, 5, 3 and 0 meters. What would a scatter plot of time and height show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a positive linear association",
+          "feedback": "Only the first half goes up."
+        },
+        {
+          "id": "b",
+          "text": "a nonlinear association"
+        },
+        {
+          "id": "c",
+          "text": "no association",
+          "feedback": "The dots follow a clear curve."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Sketch the seven dots.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The dots go up and then down, along a curve.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "check-groups",
+      "type": "choice",
+      "skills": ["math.data.scatter-plots"],
+      "prompt": "A scatter plot shows the length and weight of 40 animals. 20 dots lie close together at the lower left. The 20 others lie close together at the upper right. What fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There are 20 outliers.",
+          "feedback": "An outlier is far from *all* the others."
+        },
+        {
+          "id": "b",
+          "text": "There is no association.",
+          "feedback": "Longer animals are heavier here."
+        },
+        {
+          "id": "c",
+          "text": "There are two clusters."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you call a group of dots close together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each group of dots close together is a cluster. Perhaps two kinds of animals were measured.",
+      "difficulty": 1.0
+    },
+    {
+      "id": "check-fill",
+      "type": "numeric",
+      "skills": ["math.data.scatter-plots"],
+      "prompt": "120 people visit a park: 70 adults and 50 children. 28 adults bring lunch. In all, 58 people bring lunch. Make a two-way table. How many children do **not** bring lunch?",
+      "answer": 20,
+      "unit": "children",
+      "hints": [
+        {
+          "text": "Rows: adults and children. Columns: lunch and no lunch. Fill in what you know.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "58 − 28 = 30 children bring lunch. 50 − 30 = 20 do not.",
+      "difficulty": 1.35,
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "Those are the children who bring lunch."
+        },
+        {
+          "answer": 42,
+          "feedback": "Those are the adults without lunch."
+        },
+        {
+          "answer": 62,
+          "feedback": "Those are all people without lunch."
+        }
+      ]
+    },
+    {
+      "id": "check-cause",
+      "type": "choice",
+      "skills": ["math.data.scatter-plots"],
+      "prompt": "In a city, weeks with more umbrellas sold also have more wet streets. What can you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Umbrellas make the streets wet.",
+          "feedback": "Both go up in the same weeks. What brings both?"
+        },
+        {
+          "id": "b",
+          "text": "Rain may cause both."
+        },
+        {
+          "id": "c",
+          "text": "The two do not go together.",
+          "feedback": "They go up in the same weeks."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is there a third thing that both depend on?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An association alone does not show a cause. Here, a third thing explains both.",
+      "difficulty": 1.65
+    },
+    {
+      "id": "check-use-simulation",
+      "type": "numeric",
+      "skills": ["math.data.probability"],
+      "prompt": "One of four cups holds a prize. You simulate buying 3 cups, and you do this 40 times. In 22 of the tries, there is at least one prize. What probability do you estimate for at least one prize in 3 cups? Type a decimal.",
+      "answer": 0.55,
+      "hints": [
+        {
+          "text": "In what part of the tries was there a prize?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "22 ÷ 40 = 0.55.",
+      "difficulty": 1.15,
+      "mistakes": [
+        {
+          "answer": 0.45,
+          "feedback": "Those are the tries without a prize."
+        },
+        {
+          "answer": 0.25,
+          "feedback": "That is the chance for one cup."
+        },
+        {
+          "answer": 0.75,
+          "feedback": "You added ¼ three times. Two of the cups can both have a prize."
+        }
+      ]
+    },
+    {
+      "id": "check-box-plot",
+      "type": "numeric",
+      "skills": ["math.data.summarize-data"],
+      "prompt": "The box plot shows how many books the students of a class read in a year. What is the interquartile range?",
+      "image": {
+        "src": "media/iqr-box.svg",
+        "alt": "A box plot of books read. The lowest is 4. The box goes from 8 to 14, with a line at 12. The highest is 26."
+      },
+      "answer": 6,
+      "unit": "books",
+      "hints": [
+        {
+          "text": "Which two numbers are at the ends of the box?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The box goes from 8 to 14. 14 − 8 = 6.",
+      "difficulty": 0.6,
+      "mistakes": [
+        {
+          "answer": 22,
+          "feedback": "That is the range, from end to end."
+        },
+        {
+          "answer": 12,
+          "feedback": "That is the median."
+        },
+        {
+          "answer": 4,
+          "feedback": "You went only from the left side of the box to the median."
+        }
+      ]
+    },
+    {
+      "id": "check-report",
+      "type": "choice",
+      "skills": ["math.data.summarize-data"],
+      "prompt": "A dot plot shows the numbers 12, 15, 15 and 18. Which note tells best where the data come from?",
+      "options": [
+        {
+          "id": "a",
+          "text": "heights of 4 plants after two weeks, in centimeters, measured with a ruler"
+        },
+        {
+          "id": "b",
+          "text": "some plants, measured very carefully last month by everyone in our whole class",
+          "feedback": "How many plants? What was measured, and in which unit?"
+        },
+        {
+          "id": "c",
+          "text": "four numbers from 12 to 18, with the number 15 coming up exactly two times",
+          "feedback": "That only repeats the numbers."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do you need to know to understand the 12?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It tells how many, what, how, and in which unit.",
+      "difficulty": 0.35
+    },
+    {
+      "id": "check-shape",
+      "type": "choice",
+      "skills": ["math.data.summarize-data"],
+      "prompt": "In a data set, most numbers lie between 5 and 9. A long tail goes to the right, up to 40. Which statement fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The data are symmetric, so use the mean.",
+          "feedback": "One side has a long tail."
+        },
+        {
+          "id": "b",
+          "text": "The median is pulled far to the right.",
+          "feedback": "The median hardly changes. What happens to the mean?"
+        },
+        {
+          "id": "c",
+          "text": "The data are skewed, so use the median."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Do both sides look the same?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The long tail pulls the mean, but hardly the median.",
+      "difficulty": 0.85
+    }
+  ]
+}
