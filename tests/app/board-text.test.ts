@@ -15,6 +15,18 @@ describe('text for the board of a room', () => {
     }
   })
 
+  it('writes the names of functions, and says what a line cannot show', () => {
+    expect(boardMath('\\sin 30° = \\frac{1}{2}')).toBe('sin 30° = 1/2')
+    expect(boardMath('\\frac{3}{2} \\pm 2i')).toBe('3/2 ± 2i')
+    expect(boardMath('\\begin{bmatrix} 12 & 8 \\\\ 7 & 10 \\end{bmatrix}')).toBe(
+      'matrix with row 1: 12, 8; row 2: 7, 10',
+    )
+  })
+
+  it('points beside the room for a formula without good words', () => {
+    expect(boardText('Work out $\\int x$.')).toBe('Work out (see the formula beside the room).')
+  })
+
   it('gives each part of a list a line', () => {
     expect(boardText('Do **this**:\n\n- one\n- two')).toBe('Do this:\n• one\n• two')
   })

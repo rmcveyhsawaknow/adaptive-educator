@@ -27,14 +27,50 @@ it.each([
   ['1{,}000', '1,000'],
   ['\\text{one-half}', 'one-half'],
   ['\\sqrt{9}', 'the square root of 9'],
+  ['2\\sqrt[3]{8}', '2 times the cube root of 8'],
+  ['\\begin{bmatrix} 12 & -8 \\\\ 7 & 10 \\end{bmatrix}', 'matrix with row 1: 12, minus 8; row 2: 7, 10'],
+  [
+    '2 \\times \\begin{pmatrix} 1 \\\\ 4 \\end{pmatrix} = B',
+    '2 times matrix with row 1: 1; row 2: 4; equals B',
+  ],
+  ['\\lim_{x \\to 3} f(x) = 6', 'the limit as x goes to 3 of f(x) equals 6'],
+  ['\\lim_{x \\to 0^{+}} g', 'the limit as x goes to 0 from the right of g'],
+  ['x = 3 \\pm \\sqrt{7}', 'x equals 3 plus or minus the square root of 7'],
+  ['\\frac{-b \\pm \\sqrt{c}}{2a}', 'minus b plus or minus the square root of c, all over 2a'],
+  ['\\frac{\\log 90}{12}', 'the log of 90, all over 12'],
+  ['\\log_2 \\frac{1}{8}', 'the log base 2 of 1 over 8'],
+  ['\\log_{0.5} 0.3', 'the log base 0.5 of 0.3'],
+  ['y = 3\\sin(x) + 1', 'y equals 3 times the sine of (x) plus 1'],
+  ['\\tan^{-1}(12)', 'the inverse tangent of (12)'],
+  ['\\tan^{-1}', 'inverse tangent'],
+  ['\\cos^2 x', 'the cosine squared of x'],
+  ['\\vec{v}', 'vector v'],
+  ["f'(a)", 'f prime (a)'],
+  ["f''(a)", 'f double prime (a)'],
+  ['\\frac{3}{4} = \\frac{?}{8}', '3 over 4 equals ? over 8'],
+  ['\\frac{35}{?}', '35 over ?'],
+  ['\\frac{5^{-1}}{5^2}', '5 to the power of minus 1, all over 5 squared'],
+  ['6\\,\\mathrm{H_2O} \\xrightarrow{\\text{light}} x', '6 H 2 O, with light, gives x'],
+  ['P(A \\mid B)', 'P(A given B)'],
+  [
+    'CH_4 + 2\\,O_2 \\rightarrow CO_2 + {?}\\,H_2O',
+    'CH 4 plus 2 O 2 gives CO 2 plus an unknown number of H 2 O',
+  ],
 ])('says %s', (tex, words) => {
   expect(mathInWords(tex)).toBe(words)
+  expect(canSay(tex)).toBe(true)
 })
 
 it('knows which formulas it cannot say', () => {
   expect(canSay('1\\frac{1}{2} \\leq x^2')).toBe(true)
   expect(canSay('\\sum_{i=1}^{n} i')).toBe(false)
   expect(canSay('\\left\\lfloor x \\right\\rfloor')).toBe(false)
+  expect(canSay('\\sin^3 x')).toBe(false)
+  expect(canSay('\\sinh x')).toBe(false)
+  expect(canSay('\\lim_{x \\to \\frac{1}{2}} f(x)')).toBe(false)
+  expect(canSay('\\log_{\\frac{1}{2}} x')).toBe(false)
+  expect(canSay('\\log_{10}^2 x')).toBe(false)
+  expect(canSay('\\begin{cases} 1 \\\\ 2 \\end{cases}')).toBe(false)
 })
 
 it('reads choices in the order on screen, not the order of the answer', () => {
