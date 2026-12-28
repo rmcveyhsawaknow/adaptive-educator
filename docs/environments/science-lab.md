@@ -1,6 +1,6 @@
 # The science lab
 
-Where science courses happen. It has a safety station in the middle and two benches on each side. Measurements are calculated from the physics, so a learner who changes one thing sees the real effect.
+Where science courses happen. It has a safety station in the middle and benches on each side. Measurements are calculated from the physics, so a learner who changes one thing sees the real effect.
 
 ## Asking for a bench and materials
 
@@ -15,6 +15,7 @@ Where science courses happen. It has a safety station in the middle and two benc
 | `measuring-bench` | `balance`, `measuring-cylinder` | `aluminum-rod`, `brass-rod`, `oak-rod`, `pebble`, `ruler` |
 | `circuit-bench` | `power-supply`, `circuit-board` | `resistor-100`, `resistor-200`, `bulb`, `voltmeter`, `ammeter` |
 | `demonstration-table` | `ramp`, `pendulum` | `cart`, `weight`, `stopwatch` |
+| `discovery-table` | | Everything under [living things, weather, rocks and space](#living-things-weather-rocks-and-space) |
 
 A lab's `materials` work as in [the workshop](workshop.md#asking-for-a-bay-and-tools). They are set out in the bay the lab names. Bring at most one of each thing that is always there. A second one works, but it looks like a cardboard box.
 
@@ -45,6 +46,29 @@ A beaker also has `volume` (mL) and `color` (`clear`, `red`, `pink`, `purple`, `
 
 Settings: `on` for the `hot-plate` and the `power-supply`, `voltage` on the `power-supply` (1 to 12 V), `layout` on the `circuit-board` (`series` or `parallel`), `angle` on the `ramp` (5 to 30 degrees, in steps of 5) and `length` on the `pendulum` (20 to 80 cm, in steps of 10). The room refuses to change the `layout`, or to connect and disconnect parts, while the power supply is on.
 
+## Living things, weather, rocks and space
+
+These are models with a few settings. The result follows at once, and the learner reads it in words after each change. A check can use every setting and result.
+
+| `equipment` | Settings | Results |
+| --- | --- | --- |
+| `microscope` | `magnification`: `"40"`, `"100"` or `"400"`, which are texts and not numbers. `focus` from 0 to 100, sharp near 30 at 40 times, near 50 at 100 times and only at 70 at 400 times | `sharp`, `power` as a number, and `field`, the width of the view in mm. It holds one `slide` |
+| `slide` | `values`: `specimen`, 1 for onion skin, 2 for cheek cells, 3 for pond water, 4 for blood and 5 for the underside of a leaf. Name each slide | |
+| `plant` | `light` in hours a day, `water` in mL a day, and `days`, 0 to 28 in weeks | `height` in cm, `leaves`, and `color`: `green`, `yellow` or `brown` |
+| `body-model` | `system`: `bones`, `heart-and-blood`, `breathing`, `digestion` or `nerves`. `effort` from 0 to 10 | `heart-rate` and `breaths` a minute, `temperature` in °C |
+| `weather-model` | `temperature` from -10 to 40 °C and `vapor`, 0 to 40 g of water in a cubic meter of air | `humidity` in %. `dew-point` in °C, never above the temperature, and `none` without vapor. `sky`: `clear`, `hazy` from 70 %, `cloudy` when the air is full, and `rain` or `snow` when 1 g or more is too much. `fallen`, the grams that do not fit in the air |
+| `stream-table` | `slope` in degrees, `flow` in L a minute, `cover`: `bare-sand` or `plants`, and `minutes` | `eroded`, the grams of sand that were carried away |
+| `rock-layers` | `depth` of the drill, 0 to 50 m in steps of 5 | `rock`: `soil`, `sandstone`, `limestone`, `shale`, `mudstone` or `granite`. `fossil`: `none`, `leaf`, `ammonite`, `fish` or `trilobite`. `age` in millions of years |
+| `orbit-model` | `day`, counted from December 21, and `moon-day`, counted from the new moon | `phase`, such as `first quarter`, `lit` in %, `season` in the north, and `daylight` in hours at 40° north |
+| `food-web` | `grasshoppers`, `mice`, `frogs`, `snakes` and `hawks`: `there` or `gone` | How many there are of each, such as `mice-level`, and `grass-level`. 50 is usual |
+
+- **A fair test**: ask for one change at a time, and for the comparison in the reflection. The settings stay where the learner leaves them.
+- **The microscope** is small from where the learner stands. Start with a step to `inspect` it, which goes closer. It holds one slide, so ask for the first one to be taken off before the next.
+- **How large is a cell?** The view tells about how many cells would fit across it side by side. The learner divides `field` by that number. Ask for it in a question after the lab.
+- The page names no phase and no season, as naming them is the learner's work. It says where the Moon stands, how much of the side we see is lit and on which side, as seen from the north.
+- `day` and `moon-day` are set one by one. When 30 days pass, the Moon does not go around by itself.
+- `plant` with `days` at 0 always looks the same. Set light and water first, and then let the days pass.
+
 ## The models, and what they leave out
 
 | Experiment | Model | Left out |
@@ -53,6 +77,14 @@ Settings: `on` for the `hot-plate` and the `power-supply`, `voltage` on the `pow
 | Mixing | Vinegar is 5 % acetic acid, 50 mL at a time. A level spoon of baking soda is 4.2 g. One mole of each makes one mole of carbon dioxide, which leaves the beaker. The pH comes from the balance of charges, with pKa 4.76, 6.35 and 10.33 | Gas that stays dissolved, heat of the reaction, and the volume of the powder |
 | Heating | The hot plate gives 100 W. The beaker loses 0.5 W for each degree above the room at 20 °C. The `timer` lets one minute pass at once | Water that evaporates, and the heat the glass takes |
 | Circuits | Ohm's law, with 100, 200 and 150 ohms (`bulb`). In series, the board bridges the places between the parts. A board with no parts is an open circuit, and so is an empty place in parallel | A real bulb's resistance changes as it warms, and wires and meters have a little resistance |
+| Microscope | The width of the view is 180 mm divided by the magnification. Cells have typical sizes | The picture is not turned around as in a real one, the samples are stained, and pond life stands still |
+| Weather | The most water that air can hold, from the Magnus formula. Rain above 0 °C and snow below | Wind, pressure, and the heat that is freed when vapor turns into drops |
+| Seasons and phases | An axis that leans 23.4 degrees, a year of 365.25 days and a month of 29.53 days, both with an even speed | The stretched paths, the lean of the Moon's path, eclipses, and all sizes and distances |
+| Plant | It grows with light up to 12 hours and water up to 40 to 60 mL a day, and stretches in the dark | Temperature, soil and seasons. In real life a bean in the dark dies after some weeks. The numbers are typical and not measured |
+| Stream | Twice the slope, the flow or the time carries twice the sand. Plants keep back four fifths | Grain size, and the way real channels move |
+| Body | At rest 70 beats and 14 breaths a minute, and more with effort in even steps, up to 38 °C | Age, fitness and health. Real people differ, so say that in the lesson |
+| Food web | Less food means fewer animals, and fewer hunters mean more. A change goes on through the web until it settles | Time, seasons, and everything else the animals eat |
+| Rock layers | A made-up cliff with the oldest rock at the bottom | Folds and faults. Millions of years are missing between some layers, as in real cliffs, where rock wore away before the next layer came |
 | Motion | A track of 1 m without friction, and a pendulum with small swings. Gravity is 9.80665 m/s² | Friction, air, and the turning of the wheels |
 
 A measurement made twice gives the same result. Real ones differ a little, so say that in the lesson.

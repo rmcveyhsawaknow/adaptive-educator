@@ -28,6 +28,8 @@ const world = createWorld(request)
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const canvas = element<HTMLCanvasElement>('stage')
 const stage = new Stage(canvas)
+// For tests of words only. Drawing a full room can take a slow machine many seconds.
+if (query.has('still')) stage.pause()
 let environment!: InteractiveEnvironment
 await stage.goTo(
   interactive(async (context) => (environment = await create(context, request, world)), {

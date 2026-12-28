@@ -1,5 +1,6 @@
 import { outfit, type Catalog } from '../equipment/outfit'
 import { simulate } from '../lab/experiments'
+import { NATURE, simulateNature } from '../lab/nature'
 import type { WorldModule } from '../registry'
 
 // The safety rules follow the US rules for eyes and face (29 CFR 1910.133), hands (1910.138) and eyewash
@@ -289,7 +290,13 @@ export const LAB_EQUIPMENT = {
     about: 'A round steel watch with one button. It reads to a hundredth of a second.',
     movable: true,
   },
+
+  // Living things, weather, rocks and space
+  ...NATURE,
 } satisfies Catalog
+
+/** Tables with nothing of their own. A lab that uses another bay has no such place, because it would be empty. */
+const TABLES = [{ id: 'discovery-table', name: 'discovery table' }]
 
 export const createWorld: WorldModule['createWorld'] = ({ bay = 'safety-station', materials }) => {
   const world = outfit({
@@ -301,6 +308,7 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'safety-station'
       { id: 'measuring-bench', name: 'measuring bench' },
       { id: 'circuit-bench', name: 'circuit bench' },
       { id: 'demonstration-table', name: 'demonstration table' },
+      ...TABLES.filter(({ id }) => !materials || id === bay),
     ],
     fixed: {
       'safety-station': [
@@ -330,10 +338,12 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'safety-station'
       'measuring-bench': ['aluminum-rod', 'brass-rod', 'oak-rod', 'pebble', 'ruler'],
       'circuit-bench': ['resistor-100', 'resistor-200', 'bulb', 'voltmeter', 'ammeter'],
       'demonstration-table': ['cart', 'weight', 'stopwatch'],
+      'discovery-table': Object.keys(NATURE),
     },
     start: bay,
     materials,
   })
   simulate(world)
+  simulateNature(world)
   return world
 }
