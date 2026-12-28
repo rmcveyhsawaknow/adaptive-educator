@@ -1,0 +1,577 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "whole-economy-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about output, prices, jobs, recessions, budgets and central banks.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-gdp",
+      "type": "numeric",
+      "skills": ["social-studies.economics.measure-economy"],
+      "prompt": "Households spend \\$300 billion, and firms invest \\$70 billion. The government buys for \\$90 billion and pays \\$40 billion in pensions. Exports are \\$60 billion, and imports \\$45 billion. How large is GDP, in billion dollars?",
+      "answer": 475,
+      "unit": "billion dollars",
+      "hints": [
+        {
+          "text": "Which number only moves money?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "300 + 70 + 90 + 15 = 475.",
+      "difficulty": 2.9,
+      "sources": ["fed-gdp"],
+      "mistakes": [
+        {
+          "answer": 515,
+          "feedback": "The pensions only move money."
+        },
+        {
+          "answer": 520,
+          "feedback": "Subtract the imports."
+        },
+        {
+          "answer": 565,
+          "feedback": "Imports are subtracted, and not added."
+        },
+        {
+          "answer": 460,
+          "feedback": "Do not forget exports minus imports."
+        },
+        {
+          "answer": 445,
+          "feedback": "Exports minus imports is 15, and not −15."
+        }
+      ]
+    },
+    {
+      "id": "check-final",
+      "type": "choice",
+      "skills": ["social-studies.economics.measure-economy"],
+      "prompt": "Why does GDP leave out the tires that a carmaker buys?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The car’s price includes them."
+        },
+        {
+          "id": "b",
+          "text": "Tires wear out too fast to count.",
+          "feedback": "GDP counts bread, and that lasts days."
+        },
+        {
+          "id": "c",
+          "text": "Companies do not pay for tires.",
+          "feedback": "They do."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where does the cost of the tires show up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Tires for a new car are intermediate goods.",
+      "difficulty": 2.4,
+      "sources": ["fed-gdp"]
+    },
+    {
+      "id": "check-index",
+      "type": "numeric",
+      "skills": ["social-studies.economics.measure-economy"],
+      "prompt": "A bus ticket cost \\$1.50 when the index was 120. Now the index is 300. How many dollars would the ticket be in today’s prices?",
+      "answer": 3.75,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "How many times as high is the index?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1.50 × 300 ÷ 120 = 3.75.",
+      "difficulty": 2.9,
+      "sources": ["bls-cpi"],
+      "mistakes": [
+        {
+          "answer": 4.5,
+          "feedback": "Divide by 120, and not by 100."
+        },
+        {
+          "answer": 3.3,
+          "feedback": "Do not add the points."
+        },
+        {
+          "answer": 0.6,
+          "feedback": "You went backward in time."
+        }
+      ]
+    },
+    {
+      "id": "check-pay",
+      "type": "numeric",
+      "skills": ["social-studies.economics.measure-economy"],
+      "prompt": "Pay rises from \\$20 to \\$22 an hour, and the index from 250 to 275. By how many percent does buying power change?",
+      "answer": 0,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Work out both changes in percent.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both rise by 10%. Nothing is gained.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "This is the change in dollars. Prices rose, too."
+        },
+        {
+          "answer": -10,
+          "feedback": "Pay rose as well."
+        }
+      ]
+    },
+    {
+      "id": "check-rate",
+      "type": "numeric",
+      "skills": ["social-studies.economics.measure-economy"],
+      "prompt": "In a region, 760,000 people have a job, 40,000 are looking for one, and 200,000 do not look. What is the unemployment rate, in percent?",
+      "answer": 5,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Divide by the labor force only.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40,000 ÷ 800,000 = 5%.",
+      "difficulty": 2.4,
+      "sources": ["bls-how"],
+      "mistakes": [
+        {
+          "answer": 4,
+          "feedback": "Leave out those who do not look for work."
+        },
+        {
+          "answer": 24,
+          "feedback": "Those who do not look are not unemployed."
+        },
+        {
+          "answer": 5.3,
+          "feedback": "Divide by those with a job *and* those who are looking."
+        },
+        {
+          "answer": 5.26,
+          "feedback": "Divide by those with a job *and* those who are looking."
+        }
+      ]
+    },
+    {
+      "id": "check-hidden",
+      "type": "choice",
+      "skills": ["social-studies.economics.measure-economy"],
+      "prompt": "Unemployment falls from 8% to 6%. The number of people with a job has not changed at all. What must have happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Firms have hired many new workers.",
+          "feedback": "Then more people would have a job."
+        },
+        {
+          "id": "b",
+          "text": "Some people stopped looking."
+        },
+        {
+          "id": "c",
+          "text": "Prices have risen faster than pay.",
+          "feedback": "This does not change who is counted."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who can leave the group of the unemployed without a job?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With the same number of jobs, the rate can fall only if fewer people are looking.",
+      "difficulty": 3.4,
+      "sources": ["bls-how"]
+    },
+    {
+      "id": "check-define",
+      "type": "choice",
+      "skills": ["social-studies.economics.business-cycles"],
+      "prompt": "Which three things does the US committee look at to name a recession?",
+      "options": [
+        {
+          "id": "a",
+          "text": "prices, wages and profits",
+          "feedback": "These may matter, but they are not the three tests."
+        },
+        {
+          "id": "b",
+          "text": "the president, Congress and the central bank",
+          "feedback": "They act against a slump. They do not define it."
+        },
+        {
+          "id": "c",
+          "text": "depth, diffusion and duration"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Think of size, spread and time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "How deep, how widely spread and how long.",
+      "difficulty": 2.4,
+      "sources": ["nber-faq"]
+    },
+    {
+      "id": "check-expansion",
+      "type": "choice",
+      "skills": ["social-studies.economics.business-cycles"],
+      "prompt": "A year after the trough, a country still makes less than at its peak. What do economists call this time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "an expansion"
+        },
+        {
+          "id": "b",
+          "text": "a recession",
+          "feedback": "The economy is growing again since the trough."
+        },
+        {
+          "id": "c",
+          "text": "a peak",
+          "feedback": "The peak is the highest point."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is activity rising or falling?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "An expansion starts at the lowest point, even if the old level is still far away.",
+      "difficulty": 2.9,
+      "sources": ["nber-faq"]
+    },
+    {
+      "id": "check-level",
+      "type": "numeric",
+      "skills": ["social-studies.economics.business-cycles"],
+      "prompt": "Real GDP is 800. It falls by 5%, and then it grows by 5%. What is it now?",
+      "answer": 798,
+      "hints": [
+        {
+          "text": "Take one step at a time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "800 × 0.95 = 760, and 760 × 1.05 = 798.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 800,
+          "feedback": "The growth is 5% of a smaller number."
+        },
+        {
+          "answer": 760,
+          "feedback": "This is after the fall. Now comes the growth."
+        },
+        {
+          "answer": 840,
+          "feedback": "First comes the fall."
+        }
+      ]
+    },
+    {
+      "id": "check-lagging",
+      "type": "choice",
+      "skills": ["social-studies.economics.business-cycles"],
+      "prompt": "News: “The recession ended four months ago, but unemployment has just reached its highest level.” How can both be true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One of the two numbers must be wrong.",
+          "feedback": "Both can be right."
+        },
+        {
+          "id": "b",
+          "text": "Firms often wait before they hire again."
+        },
+        {
+          "id": "c",
+          "text": "Unemployment has nothing to do with recessions.",
+          "feedback": "It does. But it turns late."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a careful firm wait for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Unemployment is a lagging indicator.",
+      "difficulty": 2.9,
+      "sources": ["nber-faq"]
+    },
+    {
+      "id": "check-shock",
+      "type": "choice",
+      "skills": ["social-studies.economics.business-cycles"],
+      "prompt": "A drought ruins the harvest that a country lives on. Output falls, and prices climb. What kind of shock is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a demand shock, because people buy less",
+          "feedback": "They buy less because it is scarce and dear."
+        },
+        {
+          "id": "b",
+          "text": "no shock, because the weather is not part of the economy",
+          "feedback": "Its effects are."
+        },
+        {
+          "id": "c",
+          "text": "a supply shock"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which way do prices move?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Output and prices move in opposite directions.",
+      "difficulty": 2.9,
+      "sources": ["fed-shocks"]
+    },
+    {
+      "id": "check-evidence",
+      "type": "choice",
+      "skills": ["social-studies.economics.business-cycles"],
+      "prompt": "You think that a slump comes from *weak demand*. Which finding would speak against it most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Firms have full order books but can’t get parts."
+        },
+        {
+          "id": "b",
+          "text": "Shops cut their prices to get rid of goods.",
+          "feedback": "This fits weak demand."
+        },
+        {
+          "id": "c",
+          "text": "Hotels are empty, and rooms get cheaper.",
+          "feedback": "This fits weak demand."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would you see if nobody wanted to buy?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Full order books mean that buyers are there. Supply is the problem.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-stabilizer",
+      "type": "choice",
+      "skills": ["social-studies.economics.fiscal-monetary"],
+      "prompt": "Why do automatic stabilizers act faster than a new law?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are larger than any law could be.",
+          "feedback": "Often, they are smaller."
+        },
+        {
+          "id": "b",
+          "text": "They need no vote."
+        },
+        {
+          "id": "c",
+          "text": "They are paid by the central bank.",
+          "feedback": "They are part of the budget."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What has to happen before a new law can work?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Taxes and benefits change as soon as incomes do.",
+      "difficulty": 2.4,
+      "sources": ["cbo-auto"]
+    },
+    {
+      "id": "check-multiplier",
+      "type": "numeric",
+      "skills": ["social-studies.economics.fiscal-monetary"],
+      "prompt": "Output should rise by \\$36 billion. The multiplier for payments to families is 0.9. How many billion dollars must be paid out?",
+      "answer": 40,
+      "unit": "billion dollars",
+      "hints": [
+        {
+          "text": "Which number, times 0.9, gives 36?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "36 ÷ 0.9 = 40.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 32.4,
+          "feedback": "Divide, and do not multiply."
+        },
+        {
+          "answer": 36,
+          "feedback": "Each dollar brings only 90 cents."
+        }
+      ]
+    },
+    {
+      "id": "check-deficit",
+      "type": "choice",
+      "skills": ["social-studies.economics.fiscal-monetary"],
+      "prompt": "“The deficit fell by half last year, so the country owes less now.” What is wrong with this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing. A lower deficit means a lower debt.",
+          "feedback": "Only a surplus lowers the debt."
+        },
+        {
+          "id": "b",
+          "text": "A country does not have to pay back its debt.",
+          "feedback": "This is not what the sentence is about."
+        },
+        {
+          "id": "c",
+          "text": "There was still a deficit, so the debt has grown."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does a small deficit do to the debt?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has grown more slowly than before, but it has grown.",
+      "difficulty": 2.9,
+      "sources": ["treasury"]
+    },
+    {
+      "id": "check-real-rate",
+      "type": "numeric",
+      "skills": ["social-studies.economics.fiscal-monetary"],
+      "prompt": "A bank’s rate is 3%, and inflation is 7%. What is the real rate, in percent?",
+      "answer": -4,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "What does inflation do to the money that you pay back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 − 7 = −4. Loans cost less than nothing.",
+      "difficulty": 2.4,
+      "sources": ["crs-inflation"],
+      "mistakes": [
+        {
+          "answer": 4,
+          "feedback": "Watch the sign: inflation is higher than the rate."
+        },
+        {
+          "answer": 10,
+          "feedback": "Subtract inflation. Do not add it."
+        }
+      ]
+    },
+    {
+      "id": "check-timing",
+      "type": "choice",
+      "skills": ["social-studies.economics.fiscal-monetary"],
+      "prompt": "A central bank thinks that a slump will come in about a year. When should it cut its rate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "now, because a cut works slowly"
+        },
+        {
+          "id": "b",
+          "text": "in a year, when the slump is there",
+          "feedback": "Then the help would come much later."
+        },
+        {
+          "id": "c",
+          "text": "never, because slumps end without help",
+          "feedback": "Some last long, and people lose their jobs."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How long does a cut take to work?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The bank must aim at the future. The risk: if the forecast is wrong, the cut heats up a healthy economy.",
+      "difficulty": 3.4,
+      "sources": ["sf-lags"]
+    },
+    {
+      "id": "check-compare",
+      "type": "choice",
+      "skills": ["social-studies.economics.fiscal-monetary"],
+      "prompt": "A demand slump is deep, and the rate of the central bank is already near zero. The debt is moderate. Which step would add most to demand soon?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Raise the rate, so that savers earn more again.",
+          "feedback": "This makes loans dearer in a slump."
+        },
+        {
+          "id": "b",
+          "text": "Spend more or cut taxes for a while."
+        },
+        {
+          "id": "c",
+          "text": "Cut spending at once, so that debt does not grow.",
+          "feedback": "This takes away even more demand."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which step puts money into people’s hands?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At the floor, the bank has little room. Whether the extra debt is worth it is a question on which people disagree.",
+      "difficulty": 3.4,
+      "sources": ["fed-goals", "cbo-multi"]
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "map-a-town",
+  "minutes": 9,
+  "title": "Make a town map",
+  "summary": "Look at a street. Then make a map of a small town.",
+  "skills": ["geography.maps.map-familiar", "geography.maps.map-symbols"],
+  "goal": "You found the park and the river. Then you made a map. The park, the house, the school and the shop are where the clues say.",
+  "difficulty": -3.1,
+  "materials": [
+    {
+      "id": "street",
+      "name": "Street",
+      "equipment": "study-model",
+      "model": "city-street"
+    },
+    {
+      "id": "town",
+      "name": "Town map",
+      "equipment": "town-map",
+      "values": {
+        "river": 5
+      }
+    },
+    {
+      "id": "park",
+      "name": "Park",
+      "equipment": "town-park"
+    },
+    {
+      "id": "house",
+      "name": "House",
+      "equipment": "town-house"
+    },
+    {
+      "id": "school",
+      "name": "School",
+      "equipment": "town-school"
+    },
+    {
+      "id": "shop",
+      "name": "Shop",
+      "equipment": "town-shop"
+    }
+  ],
+  "stages": [
+    {
+      "id": "look",
+      "title": "Look at the street",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "find-park",
+          "instruction": "What is on the other side of the road from the big house? Look closely at it.",
+          "action": "inspect",
+          "target": "street-park",
+          "check": {
+            "type": "done"
+          },
+          "hint": "You can play there.",
+          "feedback": "That is another part. Look for grass and trees.",
+          "find": true
+        },
+        {
+          "id": "find-river",
+          "instruction": "What is at the end, next to the park? Look closely at it.",
+          "action": "inspect",
+          "target": "street-river",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is blue.",
+          "feedback": "That is another part. Look for water.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "title": "Make the map",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-park",
+          "instruction": "Put the park on the map.",
+          "action": "place",
+          "target": "park",
+          "to": "town",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Pick it up from the table. Then put it on the map.",
+          "feedback": "It belongs on the map."
+        },
+        {
+          "id": "park-place",
+          "instruction": "The river on the map is blue. Move the park next to it, on the left side.",
+          "action": "set",
+          "target": "park",
+          "check": {
+            "type": "equals",
+            "property": "across",
+            "value": 4
+          },
+          "hint": "The letters are at the top of the map. The river is in E. Which letter comes just before E?",
+          "feedback": "Is the park next to the river, on the left side? Look for D."
+        },
+        {
+          "id": "put-house",
+          "instruction": "Put the house on the map.",
+          "action": "place",
+          "target": "house",
+          "to": "town",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Pick it up from the table. Then put it on the map.",
+          "feedback": "It belongs on the map."
+        },
+        {
+          "id": "house-place",
+          "instruction": "Move the house down to the last row. Keep it on the left side.",
+          "action": "set",
+          "target": "house",
+          "check": {
+            "type": "equals",
+            "property": "down",
+            "value": 4
+          },
+          "hint": "Row 1 is at the top. Row 4 is at the bottom.",
+          "feedback": "It is not at the bottom yet. Go down to row 4."
+        },
+        {
+          "id": "put-shop",
+          "instruction": "Put the shop on the map.",
+          "action": "place",
+          "target": "shop",
+          "to": "town",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Pick it up from the table. Then put it on the map.",
+          "feedback": "It belongs on the map."
+        },
+        {
+          "id": "shop-place",
+          "instruction": "Move the shop down. It is right above the house.",
+          "action": "set",
+          "target": "shop",
+          "check": {
+            "type": "equals",
+            "property": "down",
+            "value": 3
+          },
+          "hint": "The house is in row 4. Which row is just above it?",
+          "feedback": "The shop must touch the house. Which row is just above row 4?"
+        },
+        {
+          "id": "shop-look",
+          "instruction": "Look closely at your map. Is the shop right above the house?",
+          "action": "inspect",
+          "target": "town",
+          "check": {
+            "type": "equals",
+            "property": "shop-from-house",
+            "value": "north"
+          },
+          "hint": "Both are in A. The shop is in row 3. The house is in row 4.",
+          "feedback": "The shop is not right above the house. Move them both to A."
+        },
+        {
+          "id": "put-school",
+          "instruction": "Put the school on the map.",
+          "action": "place",
+          "target": "school",
+          "to": "town",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Pick it up from the table. Then put it on the map.",
+          "feedback": "It belongs on the map."
+        },
+        {
+          "id": "school-place",
+          "instruction": "The school is next to the park, on the left side.",
+          "action": "set",
+          "target": "school",
+          "check": {
+            "type": "equals",
+            "property": "across",
+            "value": 3
+          },
+          "hint": "The park is in D. Which letter comes just before D?",
+          "feedback": "Is the school next to the park? Look for C."
+        },
+        {
+          "id": "look-map",
+          "instruction": "Now look closely at your map. Is all of it there?",
+          "action": "inspect",
+          "target": "town",
+          "check": {
+            "type": "equals",
+            "property": "pieces",
+            "value": 4
+          },
+          "hint": "Count: a park, a house, a shop, a school.",
+          "feedback": "One thing is not on the map. Put it back."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["nps-maps"]
+}

@@ -10,10 +10,11 @@ import { TABLETOP } from '../../src/env/equipment/tabletop'
 import { isBoard } from '../../src/env/equipment/board-models'
 import { buildMath, isMath } from '../../src/env/equipment/math-models'
 import { isSized, TABLETOP_MODELS } from '../../src/env/equipment/tabletop-models'
-import { placeFor, roomFor, ROOMS } from '../../src/env/registry'
+import { openWorld, placeFor, roomFor, ROOMS } from '../../src/env/registry'
 import { createWorld as nook } from '../../src/env/rooms/study-nook.world'
 import { createWorld as science } from '../../src/env/rooms/science-lab.world'
 import { createWorld as workshop } from '../../src/env/rooms/workshop.world'
+import { studyIn } from '../content/play'
 import { follow } from './follow'
 import type { Lab } from '../../src/schema/content'
 
@@ -171,7 +172,7 @@ describe('a lab from a content file', () => {
     const course = JSON.parse(readFileSync(join(dirname(file), '../course.json'), 'utf8'))
     return (['shared', 'private'] as const).map((space) => {
       const { environment, ...request } = placeFor(
-        { course, place: lab.place, materials: lab.materials },
+        { course, place: lab.place, materials: lab.materials, study: studyIn(lab.materials) },
         { space },
       )
       return { file, lab, room: roomFor(environment), request }
@@ -192,9 +193,11 @@ describe('a lab from a content file', () => {
   it.each(PLAYED)(
     'is finished by a learner who follows the steps: $lab.id',
     async ({ lab, room, request }) => {
-      const world = (await room.room.world()).createWorld(request)
+      const world = await openWorld(room.room, request)
       const { session } = start(lab, world)
       follow(world, lab.stages)
+      // A setting that is the last step of a lab waits for the Check button
+      session.check()
       expect(session.result).toMatchObject({ accuracy: 1, safety: 1, passed: true })
     },
   )
