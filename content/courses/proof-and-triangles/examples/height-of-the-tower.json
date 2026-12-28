@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "height-of-the-tower",
+  "title": "How tall is the radio tower?",
+  "industry": "telecommunications",
+  "skills": ["math.geometry.right-triangle-trig"],
+  "scenario": "A crew needs the height of a tower and cannot climb it. They stand 100 meters away and measure the angle up to the top.",
+  "input": {
+    "ask": "How large is the angle?",
+    "options": [
+      {
+        "label": "10 degrees",
+        "result": 17.63,
+        "familiar": 17.6,
+        "says": "The tower is low, and the guess is close to right."
+      },
+      {
+        "label": "30 degrees",
+        "result": 57.74,
+        "familiar": 52.8,
+        "says": "The height does not grow in step with the angle."
+      },
+      {
+        "label": "45 degrees",
+        "result": 100,
+        "familiar": 79.2,
+        "says": "Now the tower is as tall as the crew is far away."
+      },
+      {
+        "label": "70 degrees",
+        "result": 274.75,
+        "familiar": 123.2,
+        "says": "At steep angles, a small error in the angle becomes a large one in the height. The crew should step back."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Height of the tower",
+    "unit": "m"
+  },
+  "method": {
+    "name": "Tangent",
+    "about": "Multiply the distance by the tangent of the angle."
+  },
+  "familiar": {
+    "name": "Grow in step",
+    "about": "Measure once at 10 degrees, and scale the height with the angle."
+  },
+  "leavesOut": [
+    "The device is not on the ground, so its height must be added.",
+    "The ground may not be level."
+  ],
+  "numbers": "made-up"
+}

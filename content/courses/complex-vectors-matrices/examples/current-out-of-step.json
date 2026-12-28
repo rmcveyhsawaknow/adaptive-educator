@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "current-out-of-step",
+  "title": "How much current does the motor draw?",
+  "industry": "energy-utilities",
+  "skills": ["math.numbers.complex-numbers"],
+  "scenario": "An engineer picks a cable for a motor on 120 volts. The coil in the motor does not only hold current back. It also shifts it in time. A complex number holds both parts: 3 ohms, plus a part times i.",
+  "input": {
+    "ask": "How large is the part with i?",
+    "options": [
+      {
+        "label": "0i ohms",
+        "result": 40,
+        "familiar": 40,
+        "says": "Without a coil, this is a plain heater. Both ways agree."
+      },
+      {
+        "label": "1i ohms",
+        "result": 37.95,
+        "familiar": 40,
+        "says": "A small coil hardly changes the total."
+      },
+      {
+        "label": "4i ohms",
+        "result": 24,
+        "familiar": 40,
+        "says": "The two parts stand at right angles, so their sizes add up like the sides of a triangle."
+      },
+      {
+        "label": "6i ohms",
+        "result": 17.89,
+        "familiar": 40,
+        "says": "The coil now has more to say than the wire. Going by the wire alone, the cable would be far too thick."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Current in the cable",
+    "unit": "A"
+  },
+  "method": {
+    "name": "Size of a complex number",
+    "about": "Take 3 + xi, find its size, and divide the voltage by it."
+  },
+  "familiar": {
+    "name": "Only the wire",
+    "about": "Count the 3 ohms of the wire and leave out the coil."
+  },
+  "leavesOut": [
+    "A motor draws much more current when it starts.",
+    "Only trained people choose and connect such cables."
+  ],
+  "numbers": "made-up"
+}

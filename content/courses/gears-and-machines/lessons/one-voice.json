@@ -1,0 +1,244 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-voice",
+  "title": "One voice",
+  "summary": "Guide a lift as a team: one person signals, words are repeated, and anyone can stop it.",
+  "skills": ["practical.working.teamwork", "practical.tools.gears-mechanisms"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-parts",
+        "type": "choice",
+        "skills": ["practical.working.teamwork"],
+        "prompt": "What makes an instruction clear?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a name, an action, a thing and a place"
+          },
+          {
+            "id": "b",
+            "text": "a loud voice that everyone in the shop can hear",
+            "feedback": "Loud words can still be unclear."
+          },
+          {
+            "id": "c",
+            "text": "many words",
+            "feedback": "The important part can get lost in them."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of Omar and the red toolbox.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Then the other person does not have to guess.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Up! No, left!",
+      "body": "An engine hangs on a hoist. “Up!” calls one. “No, left!” calls another. A third one just points. The person at the hoist looks from one to the next. What should they do?"
+    },
+    {
+      "id": "area",
+      "type": "text",
+      "title": "A free floor",
+      "body": "Before you lift:\n\n- Nobody stands **under** the load, and nobody reaches under it. A line on the floor helps.\n- The load must not weigh more than the hoist may lift. The number is on its plate.\n- Hands, hair and sleeves stay away from gears, chain and drum. Even a slow shaft can grab a sleeve.\n- An adult looks over the hoist before each use.",
+      "sources": ["hoist-sop", "osha-guard"]
+    },
+    {
+      "id": "body",
+      "type": "text",
+      "title": "One voice, and a stop for all",
+      "body": "On building sites with cranes, US rules say:\n\n1. **One person** gives the signals.\n2. But *anyone* who sees a danger gives the signal to **stop**. And it must be obeyed at once.\n3. If the operator can’t see or hear the signals any more, the work stops.\n\nThese are good rules for a small hoist, too.",
+      "sources": ["osha-signals"]
+    },
+    {
+      "id": "repeat",
+      "type": "text",
+      "title": "Say it, repeat it, confirm it",
+      "body": "How do you know that you were understood? Close the loop. Doctors and nurses do this, too:\n\n- Say it: “Lower it, slowly.”\n- The other one repeats it: “Lowering, slowly.”\n- You confirm it: “Correct.”\n\nIf the answer is wrong, you hear it *before* the load moves.",
+      "sources": ["check-back"]
+    },
+    {
+      "id": "hands",
+      "type": "text",
+      "title": "When it is loud",
+      "body": "Where it is loud, hands talk. Agree on the signs *before* you start. A fixed sign for *up*, *down* and *stop* is enough for a small job. It also helps people who do not speak the same language."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Aisha gives the signals. She calls: “Raise it 4 inches.” Ben at the crank answers: “Lowering 4 inches.” What should Aisha do?",
+      "work": ["Compare the two: raise is not lower.", "Nothing has moved yet."],
+      "answer": "She calls “Stop!”, says it again, and waits until Ben repeats it right."
+    },
+    {
+      "id": "try-stop",
+      "type": "check",
+      "title": "Who may stop it?",
+      "item": {
+        "id": "who-stops",
+        "type": "choice",
+        "skills": ["practical.working.teamwork"],
+        "prompt": "Aisha gives the signals. You are only watching. You see a child run toward the load. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tell Aisha after the lift.",
+            "feedback": "Then it can be too late."
+          },
+          {
+            "id": "b",
+            "text": "Call “Stop!” at once."
+          },
+          {
+            "id": "c",
+            "text": "Nothing, because only Aisha may give signals.",
+            "feedback": "For danger, there is another rule."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which signal belongs to everyone?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One person guides the load. But anyone who sees a danger may stop it.",
+        "difficulty": 0.5,
+        "sources": ["osha-signals"]
+      },
+      "others": [
+        {
+          "id": "where-stand",
+          "type": "choice",
+          "skills": ["practical.working.teamwork"],
+          "prompt": "Where do you stand while a load hangs on a hoist?",
+          "options": [
+            {
+              "id": "a",
+              "text": "under it, so that you can hold it",
+              "feedback": "If it falls, it falls on you."
+            },
+            {
+              "id": "b",
+              "text": "close to the gears, to watch them",
+              "feedback": "They can grab a sleeve or your hair."
+            },
+            {
+              "id": "c",
+              "text": "outside the marked area"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is in the way if the load falls?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If the rope breaks or the hand slips, nobody is there.",
+          "difficulty": 0.04,
+          "sources": ["hoist-sop"]
+        },
+        {
+          "id": "lost-signal",
+          "type": "choice",
+          "skills": ["practical.working.teamwork"],
+          "prompt": "You work the hoist. A truck drives between you and the person who gives the signals. You can’t see them. What now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stop, and wait until you see each other again."
+            },
+            {
+              "id": "b",
+              "text": "Go on with the last signal until you see the person again.",
+              "feedback": "You do not know if it still counts."
+            },
+            {
+              "id": "c",
+              "text": "Go on, but slowly.",
+              "feedback": "A slow load can still hit someone."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you know about the area around the load now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without signals you are blind. So the load stands still until you have contact again.",
+          "difficulty": 1,
+          "sources": ["osha-signals"]
+        }
+      ]
+    },
+    {
+      "id": "try-loop",
+      "type": "check",
+      "title": "Close the loop",
+      "item": {
+        "id": "close-loop",
+        "type": "order",
+        "skills": ["practical.working.teamwork"],
+        "prompt": "Put the talk of a safe lift in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Signal person: “All clear? Nobody near the load?”"
+          },
+          {
+            "id": "b",
+            "text": "Signal person: “Raise it slowly.”"
+          },
+          {
+            "id": "c",
+            "text": "Operator: “Raising slowly.”"
+          },
+          {
+            "id": "d",
+            "text": "Signal person: “Correct.”"
+          },
+          {
+            "id": "e",
+            "text": "The operator turns the crank."
+          }
+        ],
+        "hints": [
+          {
+            "text": "When is the last moment to notice a wrong word?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First the area, then the words, and only then the load.",
+        "difficulty": 0.5,
+        "sources": ["check-back"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try the loop",
+      "body": "Try it with a partner. One closes their eyes and draws. The other one describes a simple figure. Do it once without repeating, and once with. Which drawing is better?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in the lab “Wake up a tired car”, you work with Mei, one step at a time."
+    }
+  ]
+}

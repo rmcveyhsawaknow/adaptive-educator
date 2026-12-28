@@ -72,7 +72,7 @@ async function request<T>(token: string, path: string, body: object): Promise<T>
       headers: {
         accept: 'application/vnd.github+json',
         authorization: `Bearer ${token}`,
-        'x-github-api-version': '2022-11-28',
+        'x-github-api-version': '2026-03-10',
       },
       body: JSON.stringify(body),
     })
@@ -179,27 +179,6 @@ async function syncBoard(token: string): Promise<string> {
   }
   fields = await readFields()
 
-  const { node: seen } = await ask<{ node: { views: { nodes: { id: string; name: string }[] } } }>(
-    `query ($id: ID!) { node(id: $id) { ... on ProjectV2 { views(first: 50) { nodes { id name } } } } }`,
-    { id: projectId },
-  )
-  const fieldId = (field: string) => fields.get(field)?.databaseId
-  for (const view of VIEWS) {
-    if (seen.views.nodes.some((each) => each.name === view.name)) continue
-    const group = view.group && [fieldId(view.group)]
-    await request(token, `/users/${user.databaseId}/projectsV2/${number}/views`, {
-      name: view.name,
-      layout: view.layout,
-      filter: view.filter,
-      visible_fields: view.show.map(fieldId).filter((id) => id !== undefined),
-      ...(group && (view.layout === 'board' ? { vertical_group_by: group } : { group_by: group })),
-    })
-  }
-  // The empty tab that GitHub puts first in a new project.
-  const first = isNew && seen.views.nodes.find((view) => view.name === 'View 1')
-  if (first)
-    await change([`deleteProjectV2View(input: { viewId: ${text(first.id)} }) { clientMutationId }`])
-
   const readItems = async () => {
     const items: BoardItem[] = []
     for (let after: string | null = null; ;) {
@@ -246,6 +225,51 @@ async function syncBoard(token: string): Promise<string> {
     return issue ? changesFor(projectId, item, sortIssue(issue, courses.get(issue.number)), fields) : []
   })
   await change(changes)
+
+  // Last, so that a problem with a view never leaves the board without its issues.
+  const { node: seen } = await ask<{ node: { views: { nodes: { id: string; name: string }[] } } }>(
+    `query ($id: ID!) { node(id: $id) { ... on ProjectV2 { views(first: 50) { nodes { id name } } } } }`,
+    { id: projectId },
+  )
+  const newViews = VIEWS.filter(({ name }) => !seen.views.nodes.some((each) => each.name === name))
+  for (const view of newViews) {
+    const shown = view.show.flatMap((field) => fields.get(field) ?? [])
+    const group = view.group && [fields.get(view.group)!.databaseId]
+    const body = {
+      name: view.name,
+      layout: view.layout,
+      filter: view.filter,
+      visible_fields: shown.map(({ databaseId }) => databaseId),
+      ...(group && (view.layout === 'board' ? { vertical_group_by: group } : { group_by: group })),
+    }
+    try {
+      await request(token, `/users/${user.databaseId}/projectsV2/${number}/views`, body)
+    } catch (error) {
+      // GraphQL makes the same view, but it cannot group it. That takes one click on the board.
+      console.log(
+        `::warning::"${view.name}" has no groups (${(error as Error).message}). On the board, group it by ${view.group}.`,
+      )
+      const { createProjectV2View } = await ask<{ createProjectV2View: { projectV2View: { id: string } } }>(
+        `mutation ($input: CreateProjectV2ViewInput!) { createProjectV2View(input: $input) { projectV2View { id } } }`,
+        {
+          input: {
+            projectId,
+            name: view.name,
+            layout: `${view.layout.toUpperCase()}_LAYOUT`,
+            configuration: { visibleFieldIds: shown.map(({ id }) => id) },
+          },
+        },
+      )
+      await ask(
+        `mutation ($input: UpdateProjectV2ViewInput!) { updateProjectV2View(input: $input) { clientMutationId } }`,
+        { input: { viewId: createProjectV2View.projectV2View.id, filter: view.filter } },
+      )
+    }
+  }
+  // The empty tab that GitHub puts first in a new project. Later it could be a tab that the owner made.
+  const first = newViews.length === VIEWS.length && seen.views.nodes.find(({ name }) => name === 'View 1')
+  if (first)
+    await change([`deleteProjectV2View(input: { viewId: ${text(first.id)} }) { clientMutationId }`])
   for (const milestone of newMilestones(all))
     console.log(
       `::warning::Milestone "${milestone}" is not in scripts/board-rules.ts, so its issues say Later.`,
