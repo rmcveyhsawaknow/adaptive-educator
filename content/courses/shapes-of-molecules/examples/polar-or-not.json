@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "polar-or-not",
+  "title": "Which of these solvents is polar?",
+  "industry": "pharma-life-sciences",
+  "skills": ["science.chemistry.molecular-shape"],
+  "scenario": "A drug lab in Ireland has a new powder that dissolves only in polar liquids. A new worker looks at four formulas on the shelf list and has to say how polar each one is.",
+  "input": {
+    "ask": "Which molecule do they look at?",
+    "options": [
+      {
+        "label": "CCl₄",
+        "result": 0,
+        "familiar": 4,
+        "says": "It has the most polar bonds of all, and it is not polar. The four pulls cancel."
+      },
+      {
+        "label": "CHCl₃",
+        "result": 1.04,
+        "familiar": 3,
+        "says": "One pull is missing, so the other three no longer cancel. The molecule is polar."
+      },
+      {
+        "label": "CH₂Cl₂",
+        "result": 1.62,
+        "familiar": 2,
+        "says": "It has fewer polar bonds than CHCl₃, and yet it is more polar. Counting bonds misleads."
+      },
+      {
+        "label": "CS₂",
+        "result": 0,
+        "familiar": 0,
+        "says": "Carbon and sulfur pull almost equally, and the molecule is straight. Here both ways give the right answer."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Dipole moment in debye, or number of polar bonds"
+  },
+  "method": {
+    "name": "Look at the shape, and check the dipole moment",
+    "about": "The arrows show if the pulls cancel. They do not give the size. So the number here is the measured dipole moment, in debye."
+  },
+  "familiar": {
+    "name": "Count the polar bonds",
+    "about": "Assume that more polar bonds make a molecule more polar. The number is the count."
+  },
+  "leavesOut": [
+    "Dispersion forces, which also decide what a liquid dissolves.",
+    "The harm to health, which is why labs look for other liquids.",
+    "What the liquid does to the drug itself."
+  ],
+  "numbers": "measured",
+  "sources": ["nist-dipole"]
+}
