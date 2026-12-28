@@ -1,0 +1,279 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "find-the-net-force",
+  "title": "Find the net force",
+  "summary": "Draw all forces on an object, and solve for the one that is missing.",
+  "skills": ["science.forces.newtons-second"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-law",
+        "type": "numeric",
+        "skills": ["science.forces.newtons-second"],
+        "prompt": "A net force of 45 N gives a wheelbarrow an acceleration of 1.5 m/s². What is its mass?",
+        "answer": 30,
+        "unit": "kg",
+        "hints": [
+          {
+            "text": "m = F ÷ a.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "45 ÷ 1.5 = 30.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 67.5,
+            "feedback": "Divide the force by the acceleration."
+          },
+          {
+            "answer": 43.5,
+            "feedback": "Divide, and do not subtract."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The scale in the elevator",
+      "body": "A person stands on a bathroom scale in an elevator. The elevator starts to go up. For a moment, the scale shows more. Did the person gain weight in one second?"
+    },
+    {
+      "id": "sled",
+      "type": "image",
+      "title": "Draw every force",
+      "image": {
+        "src": "media/sled.svg",
+        "alt": "A 20 kg sled. Rope: 60 N to the right. Friction: 20 N to the left. Ground: 196 N up. Weight: 196 N down."
+      },
+      "body": "Draw a box, and then one arrow for each force *on* it. This is a **free-body diagram**. Here, a rope pulls a sled of 20 kg to the right, and friction holds it back. Gravity pulls down, and the ground pushes up. These two cancel, so the sled does not rise or sink.",
+      "sources": ["os-second"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is the acceleration of the sled in the picture?",
+      "work": [
+        "Up and down: 196 − 196 = 0.",
+        "Left and right: 60 − 20 = 40 N to the right.",
+        "a = F ÷ m = 40 ÷ 20 = 2."
+      ],
+      "answer": "2 m/s² to the right.",
+      "sources": ["os-second"]
+    },
+    {
+      "id": "weight",
+      "type": "text",
+      "title": "Weight is not mass",
+      "body": "*Weight* is a force: the pull of gravity. Near the ground on Earth, a falling object speeds up by about 9.8 m/s in each second. (This is true if air does not slow it.) So\n\n**weight = mass × 9.8**\n\nThe sled of 20 kg weighs 20 × 9.8 = 196 N. On the Moon, gravity is about a sixth as strong. The sled would weigh only about 33 N there. Its mass would still be 20 kg.",
+      "sources": ["os-second"]
+    },
+    {
+      "id": "try-net",
+      "type": "check",
+      "title": "Net force first",
+      "item": {
+        "id": "crate-friction",
+        "type": "numeric",
+        "skills": ["science.forces.newtons-second"],
+        "prompt": "A 50 kg crate is pushed with 170 N. Friction holds back 95 N. What is its acceleration?",
+        "answer": 1.5,
+        "unit": "m/s²",
+        "hints": [
+          {
+            "text": "First find the net force.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "170 − 95 = 75 N, and 75 ÷ 50 = 1.5.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 3.4,
+            "feedback": "You left out the friction."
+          },
+          {
+            "answer": 5.3,
+            "feedback": "Friction works against the push. Subtract it."
+          },
+          {
+            "answer": 75,
+            "feedback": "This is the net force. Now divide by the mass."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "weight-bag",
+          "type": "numeric",
+          "skills": ["science.forces.newtons-second"],
+          "prompt": "What does a 10 kg bag of rice weigh on Earth, in newtons?",
+          "answer": 98,
+          "unit": "N",
+          "hints": [
+            {
+              "text": "Weight is mass times 9.8.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10 × 9.8 = 98.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "This is the mass in kilograms."
+            },
+            {
+              "answer": 1.02,
+              "feedback": "Multiply by 9.8, and do not divide."
+            }
+          ]
+        },
+        {
+          "id": "missing-friction",
+          "type": "numeric",
+          "skills": ["science.forces.newtons-second"],
+          "prompt": "You pull a 30 kg sled with 100 N. It speeds up by 2 m/s in each second. How large is the friction?",
+          "answer": 40,
+          "unit": "N",
+          "hints": [
+            {
+              "text": "What net force does this acceleration need? Where is the rest of your pull?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The net force is 30 × 2 = 60 N. So 100 − 60 = 40 N are lost to friction.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "This is the net force. What holds back the rest?"
+            },
+            {
+              "answer": 160,
+              "feedback": "Friction is smaller than your pull, because the sled speeds up."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-elevator",
+      "type": "check",
+      "title": "In the elevator",
+      "item": {
+        "id": "elevator-up",
+        "type": "choice",
+        "skills": ["science.forces.newtons-second"],
+        "prompt": "The elevator starts to go *up*. Which one is true for the person on the scale?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The scale pushes up with more than the weight, so there is a net force up."
+          },
+          {
+            "id": "b",
+            "text": "The scale pushes up with exactly the weight, because the person stands still on it.",
+            "feedback": "Then the net force would be zero, and nothing would speed up."
+          },
+          {
+            "id": "c",
+            "text": "Gravity pulls harder, because the elevator goes away from the ground.",
+            "feedback": "Over a few floors, gravity stays the same."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "In which direction is the acceleration?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "To speed up upward, there must be a net force upward. The scale shows its own push.",
+        "difficulty": 2.3,
+        "sources": ["os-second"]
+      },
+      "others": [
+        {
+          "id": "steady-speed",
+          "type": "choice",
+          "skills": ["science.forces.newtons-second"],
+          "prompt": "A bus drives straight ahead at a steady 20 m/s. What is the net force on it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "large, because the bus is fast",
+              "feedback": "Net force goes with a *change* in speed."
+            },
+            {
+              "id": "b",
+              "text": "20 N, because the speed is 20 m/s",
+              "feedback": "Speed is not force."
+            },
+            {
+              "id": "c",
+              "text": "zero"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is its acceleration?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The speed and the direction do not change, so the acceleration is zero.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "scale-reading",
+          "type": "numeric",
+          "skills": ["science.forces.newtons-second"],
+          "prompt": "A 60 kg person stands on a scale. The elevator speeds up *upward* by 1.2 m/s². With how many newtons does the scale push? (The weight is 588 N.)",
+          "answer": 660,
+          "unit": "N",
+          "hints": [
+            {
+              "text": "What net force is needed? The scale must hold the weight *and* give this extra.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The net force is 60 × 1.2 = 72 N up. So the scale pushes with 588 + 72 = 660 N.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 72,
+              "feedback": "This is only the net force. The scale must hold the weight, too."
+            },
+            {
+              "answer": 516,
+              "feedback": "This would be so if the elevator sped up downward."
+            },
+            {
+              "answer": 588,
+              "feedback": "This is so when the elevator stands still."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Still, but not without forces",
+      "body": "Look for something near you that stands still, such as a lamp that hangs or a cup on a table. Draw its free-body diagram. Which two forces must be equal?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Hard to stop”. A slow truck and a fast ball can both hurt. What do they have in common?"
+    }
+  ]
+}
