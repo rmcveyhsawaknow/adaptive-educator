@@ -66,6 +66,9 @@ export const CIRCUITS: Record<string, string> = {
   'run-opposite': 'h:1 x:2 cnot:1,2',
   'run-three': 'h:1 cnot:1,2 cnot:1,3',
   'run-test-pair': 'h:1 z:1 cnot:1,2',
+  // The math behind the qubit
+  'run-hsh': 'h:1 s:1 h:1',
+  'run-hth': 'h:1 t:1 h:1',
 }
 
 /** Clears a quantum board and lays a circuit such as "h:1 cnot:1,2 ry:1@45 mark@5 spread". */
@@ -108,7 +111,7 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
   if (!('property' in check) || !('value' in check)) return
   const { property, value } = check
   const fits = world.things.filter(({ equipment = '' }) =>
-    /^(letter-tile|word-card|event-card|museum-.+|art-.+)$/.test(equipment),
+    /^(letter-tile|word-card|event-card|picture-.+|museum-.+|art-.+)$/.test(equipment),
   )
   const wanted =
     property === 'pieces'

@@ -62,7 +62,7 @@
       "title": "Find again what you added",
       "tex": "\\text{recovery} = \\frac{c_{\\text{spiked}} - c_{\\text{sample}}}{c_{\\text{added}}} \\times 100\\%",
       "spoken": "Recovery is the spiked result minus the sample, divided by what was added, times one hundred percent.",
-      "body": "A **spike** is a known amount that you add to a part of a real sample. Then you see how much of it you find again. In one US method for drinking water, 75 to 125% is acceptable at first. For duplicates, look at the *difference* between the two results, in percent of their mean.",
+      "body": "A **spike** is a known amount that you add to a part of a real sample. Then you see how much of it you find again. In one US method for drinking water, 75 to 125% is acceptable at first. For **duplicates**, two parts of the same sample, look at the *difference* in percent of the mean. For 39 and 41, the difference is 2 and the mean is 40. That is 5%.",
       "sources": ["epa-300"]
     },
     {
@@ -70,7 +70,7 @@
       "type": "example",
       "problem": "A water sample has 12 mg/L of nitrate. You add 20 mg/L to a part of it. This part reads 29 mg/L. What is the recovery? The limits are 75 and 125%.",
       "work": ["Found again: 29 − 12 = 17 mg/L.", "17 ÷ 20 × 100% = 85%.", "85% lies between the limits."],
-      "answer": "85%. The spike passes. At 60%, something in the water would be hiding a part of the nitrate, and the results of this water would be too low.",
+      "answer": "85%. The spike passes. At 60%, something in the water would be hiding a part of the nitrate. The results of this water would be too low.",
       "sources": ["epa-300"]
     },
     {
@@ -88,15 +88,15 @@
       "id": "drift",
       "type": "text",
       "title": "A slow climb",
-      "body": "Look at the pattern as well. Ten dots that climb slowly, all inside the limits, are a warning, too. The lamp may be aging, or the standard may be drying out. Judge by the limits of your *chart*. The limits on the label of a product say what the customer accepts. They do not say if your work is steady.",
-      "sources": ["check-standard", "control-charts"]
+      "body": "Look at the pattern as well. Six dots in a row that climb, all inside the limits, are a warning, too. The lamp may be aging, or the standard may be drying out. Judge by the limits of your *chart*. The limits on the label of a product say what the customer accepts. They do not say if your work is steady.",
+      "sources": ["chart-rules"]
     },
     {
       "id": "record",
       "type": "text",
       "title": "If it is not written down",
-      "body": "All of this is worth nothing without a **record**. Rules for medicines ask for data that are *attributable* (who did it?), *legible* (can others read it?), written down *at the time* of the work, *original*, and *accurate*. Not on a scrap of paper to copy later. A correction leaves the old number readable, with the date, a name and the reason.",
-      "sources": ["records"]
+      "body": "All of this is worth nothing without a **record**. Rules for medicines ask five things of data. They are *attributable* (who did it?) and *legible* (can others read it?). They are written down *at the time* of the work. And they are *original* and *accurate*. Not on a scrap of paper to copy later. Rules for safety studies ask the same of a correction: the old number stays readable, with the date, a name and the reason.",
+      "sources": ["records", "corrections"]
     },
     {
       "id": "failed",
@@ -180,10 +180,37 @@
           "sources": ["epa-300"]
         },
         {
+          "id": "try-spike",
+          "type": "numeric",
+          "skills": ["science.chemistry.quality-control"],
+          "prompt": "A river sample has 8 mg/L of nitrate. You add 10 mg/L to a part of it, and this part reads 17 mg/L. What is the recovery, in percent?",
+          "answer": 90,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How much of the added amount did you find again?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "17 − 8 = 9. 9 ÷ 10 = 90%.",
+          "difficulty": 2.4,
+          "sources": ["epa-300"],
+          "mistakes": [
+            {
+              "answer": 170,
+              "feedback": "Take away what was in the river before."
+            },
+            {
+              "answer": 9,
+              "feedback": "This is in mg/L. Compare it with the 10 that you added."
+            }
+          ]
+        },
+        {
           "id": "eight-up",
           "type": "choice",
           "skills": ["science.chemistry.quality-control"],
-          "prompt": "On a control chart with a center of 50.0 and limits of 49.4 and 50.6, the last six dots are 50.0, 50.1, 50.2, 50.3, 50.4 and 50.5. What do you do?",
+          "prompt": "A control chart has a center of 50.0, and limits of 49.4 and 50.6. The last six dots are 50.0, 50.1, 50.2, 50.3, 50.4 and 50.5. What do you do?",
           "options": [
             {
               "id": "a",
@@ -209,7 +236,7 @@
           ],
           "explanation": "Chance does not climb step by step. Something is changing slowly. It is cheaper to find it now.",
           "difficulty": 2.9,
-          "sources": ["check-standard"]
+          "sources": ["chart-rules"]
         }
       ]
     },

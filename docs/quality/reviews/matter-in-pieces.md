@@ -1,7 +1,7 @@
 # Review of Matter in tiny pieces
 
 - Verdict: passed
-- Fingerprint: 387fb8730da7d120
+- Fingerprint: be759c9d9120cd98
 - Reviewed: 2026-12-27
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,4 +33,4 @@
 
 ## Later changes
 
-None.
+- 2026-12-28: a study model of a ball pump in a lesson, in a new lab and in the test. The model has [its own review](models/ball-pump.md). The lessons, labs and the task were played again in 3D and in the flat view, and the new sources were opened. It also names two people who use what the course teaches. Both fit.

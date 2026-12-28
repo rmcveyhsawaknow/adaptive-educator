@@ -3,7 +3,7 @@
   "id": "analytical-lab-check",
   "minutes": 30,
   "title": "Show what you can do",
-  "summary": "Twelve questions about calibration, spectra, peaks and control samples, and one task at the instrument.",
+  "summary": "Thirteen questions about calibration, spectra, peaks and control samples, and one task at the instrument.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -107,31 +107,31 @@
       "id": "check-limit-report",
       "type": "choice",
       "skills": ["science.chemistry.calibration"],
-      "prompt": "The limit for a dye in candy is 300 mg/kg. After multiplying back, a lab finds 310 mg/kg, with an uncertainty of 5. Another lab dilutes 10 times and reads 31 mg/kg, with an uncertainty of 3, in the *diluted* sample. Which lab can say that the limit is broken?",
+      "prompt": "The limit for a dye in candy is 300 mg/kg. A lab dilutes 10 times and reads 31 ± 3 mg/kg in the diluted sample. What may it report?",
       "options": [
         {
           "id": "a",
-          "text": "only the first lab"
+          "text": "310 ± 3, so the limit is broken",
+          "feedback": "Multiply the uncertainty back, too."
         },
         {
           "id": "b",
-          "text": "only the second lab",
-          "feedback": "Multiply its uncertainty back, too."
+          "text": "310 ± 30, so it is not sure that the limit is broken"
         },
         {
           "id": "c",
-          "text": "both, as both find 310",
-          "feedback": "They find the same number. How sure is each of them?"
+          "text": "31 ± 3, so the candy is far below the limit",
+          "feedback": "This is the diluted sample."
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "hints": [
         {
-          "text": "Write both results for the candy, with their uncertainties.",
+          "text": "Go back from the diluted sample to the candy, with both numbers.",
           "cost": 0.25
         }
       ],
-      "explanation": "The first lab has 310 ± 5, and 300 lies outside. The second one has 310 ± 30, and 300 lies well inside.",
+      "explanation": "Both numbers are multiplied by 10. The limit of 300 lies well inside 310 ± 30.",
       "difficulty": 2.9,
       "sources": ["uncertainty"]
     },
@@ -165,7 +165,7 @@
       ],
       "explanation": "X holds on to the polar coating and is slowed down.",
       "difficulty": 2.4,
-      "sources": ["epa-8000", "separation"]
+      "sources": ["gas-columns"]
     },
     {
       "id": "check-reaction",
@@ -175,7 +175,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The dips near 2,900 are gone.",
+          "text": "The dips near 2,900 are gone, and nothing else has changed.",
           "feedback": "C–H is in both molecules."
         },
         {
@@ -185,7 +185,7 @@
         },
         {
           "id": "c",
-          "text": "One above 3,200 is gone, and one near 1,700 is new."
+          "text": "One above 3,200 is gone. One near 1,700 is new."
         }
       ],
       "answer": "c",
@@ -293,31 +293,31 @@
       "id": "check-correct",
       "type": "choice",
       "skills": ["science.chemistry.quality-control"],
-      "prompt": "You notice that you wrote 0.415 into the lab notebook instead of 0.451. What do you do?",
+      "prompt": "The notebook is in the next room. So you wrote a reading on a paper towel, and copied it into the notebook an hour later. Then you threw the towel away. What is wrong with this record?",
       "options": [
         {
           "id": "a",
-          "text": "I paint over the wrong number neatly, and write the right one on top of it.",
-          "feedback": "Can an inspector still see what was there?"
+          "text": "The original is gone, and it was not written down at the time."
         },
         {
           "id": "b",
-          "text": "I tear out the page and copy it without the mistake.",
-          "feedback": "The original is gone. So is the trust."
+          "text": "Nothing, if you copied the number without a mistake.",
+          "feedback": "How could anyone check that?"
         },
         {
           "id": "c",
-          "text": "I strike it out once, and add the right one with date, name and reason."
+          "text": "Only the time: you should have copied it within ten minutes.",
+          "feedback": "A faster copy is still a copy. Where is the first note?"
         }
       ],
-      "answer": "c",
+      "answer": "a",
       "hints": [
         {
-          "text": "What would an inspector want to see?",
+          "text": "Which of the five things does this record miss?",
           "cost": 0.25
         }
       ],
-      "explanation": "Everybody must be able to see what was changed, when, by whom, and why.",
+      "explanation": "Nobody can check the copy against the first note. Write straight into the notebook, or keep the first note as the original.",
       "difficulty": 1.9,
       "sources": ["records"]
     },
@@ -354,10 +354,42 @@
       "sources": ["epa-300"]
     },
     {
+      "id": "check-chart",
+      "type": "choice",
+      "skills": ["science.chemistry.quality-control"],
+      "prompt": "The check sample of a lab has a center of 20.0 and a standard deviation of 0.4. Today it reads 21.5. The customer accepts 18 to 22. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I send the results, because the customer accepts 21.5.",
+          "feedback": "These limits say what the customer accepts. Is your work still steady?"
+        },
+        {
+          "id": "b",
+          "text": "I measure it again and again, until it is below 21.2.",
+          "feedback": "Repeating until it fits hides the cause."
+        },
+        {
+          "id": "c",
+          "text": "I stop, and look for the cause."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where are the limits of the control chart?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The upper limit of the chart is 20.0 + 3 × 0.4 = 21.2. So 21.5 lies outside, and something has changed.",
+      "difficulty": 2.9,
+      "sources": ["control-charts", "chart-rules"]
+    },
+    {
       "id": "check-duplicate",
       "type": "numeric",
       "skills": ["science.chemistry.quality-control"],
-      "prompt": "Two duplicates read 38 and 42 mg/L. How large is their difference, in percent of their mean?",
+      "prompt": "Two duplicates read 57 and 63 mg/L. How large is their difference, in percent of their mean?",
       "answer": 10,
       "unit": "%",
       "hints": [
@@ -366,12 +398,12 @@
           "cost": 0.25
         }
       ],
-      "explanation": "The difference is 4, and the mean is 40. 4 ÷ 40 = 10%.",
+      "explanation": "The difference is 6, and the mean is 60. 6 ÷ 60 = 10%.",
       "difficulty": 2.4,
       "sources": ["epa-300"],
       "mistakes": [
         {
-          "answer": 4,
+          "answer": 6,
           "feedback": "This is the difference in mg/L."
         },
         {
@@ -389,10 +421,10 @@
       "type": "task",
       "skills": ["science.chemistry.calibration"],
       "prompt": "Show what you know about the instrument at the model, with no hints.",
-      "explanation": "In the step “Pick one color”, the second slit lets one color through. The detector turns the light that arrives into a signal. Each 5 µmol/L give an absorbance of about 0.13, so 0.54 belongs to 20 µmol/L.",
+      "explanation": "In the step “Count the rest”, the detector measures what is left. The second slit lets one color through. 150 × 10 ÷ 50 = 30 µmol/L.",
       "difficulty": 2.9,
       "points": 3,
-      "goal": "Make the case transparent. Set the step in which one color is let through, and all others are stopped. Look closely at the part that turns the light that arrives into a signal. Then use ε = 26,800 L/(mol·cm): which amount of dye gives an absorbance of 0.54, in a cuvette of 1 cm? Set it.",
+      "goal": "Make the case transparent. Set the step in which the light that is left is measured, and compared with the light through a clear liquid. Look closely at the part that lets one color through and stops the others. Then work out this dilution: 10 mL of a drink with 150 µmol/L of dye is mixed with water, up to 50 mL. Set the amount of dye that is now in the cuvette.",
       "materials": [
         {
           "id": "test-model",
@@ -421,38 +453,38 @@
             },
             {
               "id": "t-step",
-              "instruction": "Set the step in which one color is let through, and all others are stopped.",
+              "instruction": "Set the step in which the light that is left is measured, and compared with the light through a clear liquid.",
               "action": "set",
               "target": "test-model",
               "check": {
                 "type": "equals",
                 "property": "step",
-                "value": 3
+                "value": 5
               },
-              "feedback": "The colors have to be spread out before one can be picked."
+              "feedback": "The light has to go through the sample first."
             },
             {
               "id": "t-part",
-              "instruction": "Look closely at the part that turns the light that arrives into a signal.",
+              "instruction": "Look closely at the part that lets one color through and stops the others.",
               "action": "inspect",
-              "target": "test-model-detector",
+              "target": "test-model-second-slit",
               "check": {
                 "type": "done"
               },
-              "feedback": "It is at the end of the way of the light.",
+              "feedback": "It is where the fan of colors arrives.",
               "find": true
             },
             {
               "id": "t-dye",
-              "instruction": "Set the amount of dye that gives an absorbance of 0.54.",
+              "instruction": "Set the amount of dye that is in the cuvette after the dilution.",
               "action": "set",
               "target": "test-model",
               "check": {
                 "type": "equals",
                 "property": "dye-amount",
-                "value": 20
+                "value": 30
               },
-              "feedback": "Divide 0.54 by 26,800. Then change to micromoles."
+              "feedback": "Concentration times volume stays the same. Only the volume grows."
             }
           ]
         }

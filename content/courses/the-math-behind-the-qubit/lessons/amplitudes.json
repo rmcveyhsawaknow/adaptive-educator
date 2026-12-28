@@ -1,0 +1,248 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "amplitudes",
+  "title": "Amplitudes: numbers with a direction",
+  "summary": "Work out a chance from a complex amplitude, and add amplitudes that lead to the same result.",
+  "skills": ["science.quantum.amplitudes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Less by adding?",
+      "body": "A chance is never negative. So how can two ways to reach a result make it *less* likely? With gates you saw it happen: H and H, and the result 1 was gone."
+    },
+    {
+      "id": "amp",
+      "type": "text",
+      "title": "The number behind the chance",
+      "body": "The answer: behind each chance is another number, the **amplitude**. It can be negative, and it can be complex, such as $0.6+0.4i$. A qubit has two of them, $a$ for the result 0 and $b$ for the result 1.",
+      "sources": ["qubobs", "qubit-page"]
+    },
+    {
+      "id": "rule",
+      "type": "math",
+      "title": "From amplitude to chance",
+      "tex": "\\begin{gathered}\\text{chance of }0=|a|^2\\\\[4pt] \\text{chance of }1=|b|^2\\end{gathered}",
+      "spoken": "The chance of 0 is the absolute value of a, squared. The chance of 1 is the absolute value of b, squared.",
+      "body": "For a complex number $x+yi$, the square of the absolute value is $x^2+y^2$. This is the theorem of Pythagoras: the square of the distance from zero.",
+      "sources": ["info", "qubit-page"]
+    },
+    {
+      "id": "plane",
+      "type": "image",
+      "title": "An arrow in the plane",
+      "image": {
+        "src": "media/one-amplitude.svg",
+        "alt": "The complex plane with a circle of radius 1. An arrow goes from the middle to 0.6 to the right and 0.4 up. It is labeled 0.6 + 0.4i."
+      },
+      "body": "In the complex plane, an amplitude is an arrow. Its *length* decides the chance: here $0.6^2+0.4^2=0.52$, so 52%. Its *direction* does not matter for the chance. It matters as soon as amplitudes are added.",
+      "sources": ["info"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A qubit has $a=0.8$ and $b=-0.6i$. What are the two chances?",
+      "work": ["$|a|^2=0.8^2=0.64$.", "$|b|^2=0^2+(-0.6)^2=0.36$.", "Check: $0.64+0.36=1$."],
+      "answer": "0 with 64%, and 1 with 36%."
+    },
+    {
+      "id": "try-chance",
+      "type": "check",
+      "title": "One amplitude",
+      "item": {
+        "id": "amp-chance",
+        "type": "numeric",
+        "skills": ["science.quantum.amplitudes"],
+        "prompt": "The amplitude of 1 is $0.3+0.4i$. How large is the chance of 1, in percent?",
+        "answer": 25,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Square both parts, and add them.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.3^2+0.4^2=0.09+0.16=0.25$.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 49,
+            "feedback": "You added first and then squared. Square each part by itself."
+          },
+          {
+            "answer": 70,
+            "feedback": "You only added the parts."
+          },
+          {
+            "answer": 50,
+            "feedback": "0.5 is the length. Square it once more."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "amp-easy",
+          "type": "numeric",
+          "skills": ["science.quantum.amplitudes"],
+          "prompt": "The amplitude of 0 is $-0.7$. How large is the chance of 0, in percent?",
+          "answer": 49,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Square it. What happens to the minus?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$(-0.7)^2=0.49$.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": -49,
+              "feedback": "A square is never negative."
+            },
+            {
+              "answer": 70,
+              "feedback": "This is the length. You still have to square it."
+            }
+          ]
+        },
+        {
+          "id": "amp-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.amplitudes"],
+          "prompt": "The amplitude of 0 is $\\frac{1}{3}+\\frac{2}{3}i$. How large is the chance of *1*, as a fraction or a decimal number?",
+          "answer": 0.444,
+          "tolerance": 0.005,
+          "hints": [
+            {
+              "text": "First work out the chance of 0.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$|a|^2=\\frac{1}{9}+\\frac{4}{9}=\\frac{5}{9}$. The rest is $\\frac{4}{9}$, about 0.444.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 0.556,
+              "feedback": "This is the chance of 0."
+            },
+            {
+              "answer": 0.56,
+              "feedback": "This is the chance of 0."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ways",
+      "type": "image",
+      "title": "Add first, then square",
+      "image": {
+        "src": "media/two-ways.svg",
+        "alt": "Two ways lead to the same result. Above: plus 0.5 and plus 0.5 make 1. Below: plus 0.5 and minus 0.5 make 0."
+      },
+      "body": "If two ways lead to the *same* result, add their amplitudes first, and square afterward. Then two ways can add up, or cancel. This is **interference**. In lesson 3 you see that the matrices do exactly this.",
+      "sources": ["qubobs"]
+    },
+    {
+      "id": "try-add",
+      "type": "check",
+      "title": "Two ways to one result",
+      "item": {
+        "id": "add-amps",
+        "type": "numeric",
+        "skills": ["science.quantum.amplitudes"],
+        "prompt": "Two ways lead to the result 0. Their amplitudes are $0.6$ and $0.2+0.3i$. How large is the chance of 0, in percent?",
+        "answer": 73,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Add the two numbers first. Then square both parts, and add.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The sum is $0.8+0.3i$. And $0.8^2+0.3^2=0.64+0.09=0.73$.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 49,
+            "feedback": "You squared first and then added. Add the amplitudes first."
+          },
+          {
+            "answer": 121,
+            "feedback": "The parts 0.8 and 0.3 point in different directions. Square each part by itself."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "add-easy",
+          "type": "numeric",
+          "skills": ["science.quantum.amplitudes"],
+          "prompt": "Two ways lead to the result 1. Their amplitudes are $0.5$ and $-0.5$. How large is the chance of 1, in percent?",
+          "answer": 0,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Add the two numbers first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.5-0.5=0$, so the chance is 0.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 50,
+              "feedback": "You squared first and then added. Add first."
+            },
+            {
+              "answer": 100,
+              "feedback": "One of the two is negative."
+            }
+          ]
+        },
+        {
+          "id": "add-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.amplitudes"],
+          "prompt": "Two ways lead to the same result. Their amplitudes are $0.6$ and $0.2$. By how many points is the true chance larger than the sum of the two single chances?",
+          "answer": 24,
+          "unit": "points",
+          "hints": [
+            {
+              "text": "Work out both: add first and then square; square first and then add.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Add first: $0.8^2=0.64$. The single chances are $0.36$ and $0.04$, together $0.40$. The difference is 24 points.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 64,
+              "feedback": "This is the true chance. Compare it with the other sum."
+            },
+            {
+              "answer": 40,
+              "feedback": "This is the sum of the single chances."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Waves in a pool",
+      "body": "Two waves in a pool meet. Where a crest meets a crest, the water gets higher. Where a crest meets a dip, it stays flat. Which part of this picture is the amplitude, and which is the chance?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A state is a vector”. Both amplitudes go into one column."
+    }
+  ]
+}

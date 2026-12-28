@@ -1,12 +1,12 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "switch-a-light",
-  "minutes": 20,
+  "minutes": 25,
   "title": "Switch a light",
-  "summary": "Wire a switch and a lamp on the practice board, then test your work.",
+  "summary": "Look inside a switch. Then wire a switch and a lamp on the practice board, and test your work.",
   "skills": ["practical.electrical.devices", "practical.safety.lockout"],
   "difficulty": 2.2,
-  "goal": "A lamp wired through its switch, with every joint tight. The switch cuts the hot wire, and the board is dead when you leave it.",
+  "goal": "First look inside the model of a switch on its stand. Cut it open. Find the strip that the handle holds away, and the black wire that comes from the breaker. Stop at the step “The lamp shines”. Then find the wire that carries the current but touches no screw of the switch. After that, use the practice board. At the end you have a lamp wired through its switch, with every joint tight. The switch cuts the hot wire, and the board is dead when you leave it.",
   "materials": [
     {
       "id": "board",
@@ -60,9 +60,84 @@
       "id": "driver",
       "name": "Screwdriver",
       "equipment": "screwdriver"
+    },
+    {
+      "id": "model-switch",
+      "name": "Model of a light switch",
+      "equipment": "study-model",
+      "model": "light-switch"
     }
   ],
   "stages": [
+    {
+      "id": "look-stage",
+      "title": "Look inside a switch",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-switch",
+          "instruction": "Set the view to cut open.",
+          "action": "set",
+          "target": "model-switch",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the model.",
+          "feedback": "The model is still closed. Set the view to cut open."
+        },
+        {
+          "id": "find-arm",
+          "instruction": "The switch is off. Which part does the tip of the handle hold away, so that there is a gap? Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "model-switch-contact-arm",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is bent, and it works like a spring.",
+          "feedback": "Look at the tip of the handle inside the switch. What does it push on?",
+          "find": true
+        },
+        {
+          "id": "find-hot",
+          "instruction": "The switch is still off. Which black wire comes from the breaker and ends at the open gap? Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "model-switch-hot-in",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It enters the box from below.",
+          "feedback": "There are two black wires. This one goes to the lamp, or it is not a black wire.",
+          "find": true
+        },
+        {
+          "id": "step-loop",
+          "instruction": "Go through the steps and read them. Stop at “The lamp shines”.",
+          "action": "set",
+          "target": "model-switch",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "The buttons already touch in the step before this one.",
+          "feedback": "Read the names of the steps again."
+        },
+        {
+          "id": "find-neutral",
+          "instruction": "Which wire carries the current but touches no screw of the switch? Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "model-switch-neutral",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Follow the dots after the lamp.",
+          "feedback": "The dots have to run along this wire, and it has to pass by the switch.",
+          "find": true
+        }
+      ]
+    },
     {
       "id": "ready",
       "title": "Get ready",
@@ -494,11 +569,12 @@
       "safety": 0.4,
       "time": 0
     },
-    "targetMinutes": 20,
+    "targetMinutes": 25,
     "passScore": 0.85
   },
   "place": {
     "bay": "electrical-bench"
   },
-  "guidance": ["guided", "hinted", "independent"]
+  "guidance": ["guided", "hinted", "independent"],
+  "sources": ["hawaii-devices", "hometips-switch", "patent-switch"]
 }

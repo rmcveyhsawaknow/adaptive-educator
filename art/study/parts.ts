@@ -91,6 +91,14 @@ export const smoothPath = (points: readonly Point[], closed = false) =>
   new CatmullRomCurve3(points.map(vector), closed, 'centripetal')
 
 const STROKES: Record<string, readonly (readonly [number, number])[]> = {
+  A: [
+    [-0.4, -0.5],
+    [-0.2, 0],
+    [0.2, 0],
+    [-0.2, 0],
+    [0, 0.5],
+    [0.4, -0.5],
+  ],
   N: [
     [-0.35, -0.5],
     [-0.35, 0.5],
