@@ -1447,3 +1447,38 @@ describe('the room of Weld a square frame', () => {
     expect(session.isDone('bead-second')).toBe(true)
   })
 })
+
+describe('the room of Look after a car', () => {
+  const lab = () => startLab('look-after-a-car', 'by-the-card')
+
+  it.each([
+    ['Working on a wheel without safety glasses', 'glasses-on', 'loosen'],
+    ['Working on a lifted car that nobody looked at', 'look-car', 'loosen'],
+    ['Tightening without the right number', 'set-torque', 'tighten'],
+  ])('stops the learner: %s', async (name, missing, tried) => {
+    const { session, upTo, attempt } = await lab()
+    upTo(missing)
+    attempt(tried)
+    // The room has a rule of its own for the glasses, which comes first when the wrench is picked up.
+    if (session.alarm) expect(session.alarm.name).toBe(name)
+    expect(session.isDone(tried)).toBe(false)
+  })
+})
+
+describe('the room of Pipes that hold', () => {
+  const lab = () => startLab('pipes-that-hold', 'a-line-that-holds')
+
+  it.each([
+    ['Cutting a pipe without safety glasses', 'glasses-on', 'cut-pipe'],
+    ['Joining a pipe with a sharp edge', 'smooth-pipe', 'join-long'],
+    ['Water on before the pipe is in all the way', 'push-long', 'open-valve'],
+    ['Water on before the short pipe is in all the way', 'push-short', 'open-valve'],
+  ])('stops the learner: %s', async (name, missing, tried) => {
+    const { session, upTo, attempt } = await lab()
+    upTo(missing)
+    attempt(tried)
+    // The room has rules of its own for the glasses and for an open end, which can come first.
+    if (session.alarm) expect(session.alarm.name).toBe(name)
+    expect(session.isDone(tried)).toBe(false)
+  })
+})

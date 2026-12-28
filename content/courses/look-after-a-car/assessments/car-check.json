@@ -1,0 +1,877 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "car-check",
+  "minutes": 40,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about order, nuts, pressure, faults and checking, and two tasks with your hands.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-why-chock",
+      "type": "choice",
+      "skills": ["practical.working.sequence-steps"],
+      "prompt": "What is a chock for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It keeps a wheel from rolling."
+        },
+        {
+          "id": "b",
+          "text": "It lifts one side of the car a little.",
+          "feedback": "This is what a jack does."
+        },
+        {
+          "id": "c",
+          "text": "It holds the nuts in order.",
+          "feedback": "It goes on the ground, at a wheel."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where do you put it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A wedge at a wheel on the ground stops the car from rolling.",
+      "difficulty": -1.1,
+      "sources": ["cdc-falling"]
+    },
+    {
+      "id": "check-lowered",
+      "type": "choice",
+      "skills": ["practical.working.sequence-steps"],
+      "prompt": "The spare wheel is on, and its nuts are turned by hand. The car is still up. When do the nuts get their full torque?",
+      "options": [
+        {
+          "id": "a",
+          "text": "now, while the wheel hangs in the air",
+          "feedback": "The wheel turns with the wrench."
+        },
+        {
+          "id": "b",
+          "text": "after the car is down on its wheels"
+        },
+        {
+          "id": "c",
+          "text": "after the first ten miles",
+          "feedback": "Nobody drives with loose nuts."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What holds the wheel still?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "On the ground, the wheel can’t turn, and the car can’t be pulled off the jack.",
+      "difficulty": -0.6,
+      "sources": ["aaa-tire"]
+    },
+    {
+      "id": "check-order",
+      "type": "order",
+      "skills": ["practical.working.sequence-steps"],
+      "prompt": "An oil change. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Set the car on stands made for it."
+        },
+        {
+          "id": "b",
+          "text": "Put the pan under the plug."
+        },
+        {
+          "id": "c",
+          "text": "Take out the plug, and let the oil run out."
+        },
+        {
+          "id": "d",
+          "text": "Put the plug back, and tighten it."
+        },
+        {
+          "id": "e",
+          "text": "Fill in the new oil."
+        },
+        {
+          "id": "f",
+          "text": "Run the engine briefly outdoors, and look for leaks."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What must be true before the new oil goes in?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The pan comes before the plug is opened. The plug is back before new oil goes in. Checking for leaks comes last.",
+      "difficulty": -0.1,
+      "sources": ["tru"]
+    },
+    {
+      "id": "check-under",
+      "type": "choice",
+      "skills": ["practical.working.sequence-steps"],
+      "prompt": "A car stands on a jack, with two wheels chocked. Lena wants to look at the bottom of it from below. What has to come first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a second person who holds the car",
+          "feedback": "Nobody can hold a car."
+        },
+        {
+          "id": "b",
+          "text": "a longer handle for the jack",
+          "feedback": "The jack can slip all the same."
+        },
+        {
+          "id": "c",
+          "text": "stands, on level ground"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is a jack not made for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A jack only lifts. Stands hold.",
+      "difficulty": -0.6,
+      "sources": ["cdc-falling", "hse-under"]
+    },
+    {
+      "id": "check-spring",
+      "type": "choice",
+      "skills": ["practical.tools.fasteners"],
+      "prompt": "What holds a wheel on its hub?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the weight of the car",
+          "feedback": "A lifted wheel stays on, too."
+        },
+        {
+          "id": "b",
+          "text": "the pull of the stretched studs"
+        },
+        {
+          "id": "c",
+          "text": "the air in the tire",
+          "feedback": "It carries the car, but does not hold the wheel on."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens inside a nut and bolt when you tighten them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A tight nut stretches its stud. The stud pulls back, and presses the wheel against the hub.",
+      "difficulty": 0.4,
+      "sources": ["mtd"]
+    },
+    {
+      "id": "check-torque",
+      "type": "numeric",
+      "skills": ["practical.tools.fasteners"],
+      "prompt": "You pull with 260 N at the end of a wrench of 0.5 m. How large is the torque, in N·m?",
+      "answer": 130,
+      "unit": "N·m",
+      "hints": [
+        {
+          "text": "Multiply the force by the length.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "260 × 0.5 = 130 N·m.",
+      "difficulty": 0.9,
+      "mistakes": [
+        {
+          "answer": 520,
+          "feedback": "You divided. Multiply."
+        },
+        {
+          "answer": 260.5,
+          "feedback": "You added the numbers."
+        },
+        {
+          "answer": 13,
+          "feedback": "Check the decimal point."
+        }
+      ]
+    },
+    {
+      "id": "check-star",
+      "type": "choice",
+      "skills": ["practical.tools.fasteners"],
+      "prompt": "On this wheel, you have just tightened P. Which nut can come next?",
+      "image": {
+        "src": "media/t-star.svg",
+        "alt": "A wheel with five nuts around its middle. Clockwise from the top, they carry the letters P, Q, R, S and T."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Q",
+          "feedback": "It is right beside P."
+        },
+        {
+          "id": "b",
+          "text": "T",
+          "feedback": "It is right beside P, on the other side."
+        },
+        {
+          "id": "c",
+          "text": "R"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where does the path of a star go?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Go across, not to a neighbor. R or S would both be right.",
+      "difficulty": 0.9,
+      "sources": ["aaa-tire", "tirerack"]
+    },
+    {
+      "id": "check-tight-all",
+      "type": "choice",
+      "skills": ["practical.tools.fasteners"],
+      "prompt": "“I tighten all nuts as hard as I can. Then nothing can get loose.” What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A stud that is stretched too far pulls less."
+        },
+        {
+          "id": "b",
+          "text": "That is right, if the wrench is long enough.",
+          "feedback": "A longer wrench makes it worse."
+        },
+        {
+          "id": "c",
+          "text": "That is right for steel, but not for softer metals.",
+          "feedback": "Steel can stretch too far, as well."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens to a spring that you pull too far?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Then the squeeze gets less, or the stud breaks. The number in the manual is the right middle.",
+      "difficulty": 1.4,
+      "sources": ["mtd"]
+    },
+    {
+      "id": "check-piston",
+      "type": "numeric",
+      "skills": ["science.forces.pressure"],
+      "prompt": "Look at the picture. The fluid joins both pistons. How hard does the large one push up, in newtons?",
+      "image": {
+        "src": "media/t-pistons.svg",
+        "alt": "Fluid joins two pistons. A push of 500 newtons goes down on the small one, 5 square centimeters. The large one has 30. Its push up has a question mark."
+      },
+      "answer": 3000,
+      "unit": "N",
+      "hints": [
+        {
+          "text": "First find the pressure under the small piston.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "500 ÷ 5 = 100 N on each cm². 100 × 30 = 3,000 N.",
+      "difficulty": 0.9,
+      "sources": ["illinois", "brake-math"],
+      "mistakes": [
+        {
+          "answer": 500,
+          "feedback": "The pressure is the same, not the force."
+        },
+        {
+          "answer": 100,
+          "feedback": "This is the push on each cm²."
+        },
+        {
+          "answer": 15000,
+          "feedback": "You multiplied 500 by 30. Divide by 5 first."
+        }
+      ]
+    },
+    {
+      "id": "check-gauge",
+      "type": "choice",
+      "skills": ["science.forces.pressure"],
+      "prompt": "A tire is full. Someone opens the valve. Why does air rush out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The air inside is lighter than the air outside.",
+          "feedback": "It is packed tighter, so it is heavier."
+        },
+        {
+          "id": "b",
+          "text": "The pressure inside is higher than outside."
+        },
+        {
+          "id": "c",
+          "text": "The air outside sucks it out.",
+          "feedback": "Air is always pushed, never sucked."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "On which side does the air push harder?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Air is pushed from the higher pressure to the lower one, until both are equal.",
+      "difficulty": 0.4
+    },
+    {
+      "id": "check-bubble",
+      "type": "choice",
+      "skills": ["science.forces.pressure"],
+      "prompt": "After a repair, the brake pedal goes down almost to the floor, and the car slows down badly. No fluid is missing. What fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The fluid is too cold to flow.",
+          "feedback": "Then the pedal would be stiff."
+        },
+        {
+          "id": "b",
+          "text": "The pads are brand new and too thick.",
+          "feedback": "Thick pads need less way, not more."
+        },
+        {
+          "id": "c",
+          "text": "There is air in the brake pipes."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What gives way when you press it: a gas or a liquid?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The foot squeezes the air instead of pushing the pistons. The car must not be driven.",
+      "difficulty": 1.4,
+      "sources": ["illinois", "aaa-brakes"]
+    },
+    {
+      "id": "check-when",
+      "type": "choice",
+      "skills": ["practical.tools.troubleshoot"],
+      "prompt": "A car pulls to the left. It does so *only* when the driver brakes. What do you look at first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the front brakes"
+        },
+        {
+          "id": "b",
+          "text": "the pressure in the back tires",
+          "feedback": "A soft tire would be felt without the brake, too."
+        },
+        {
+          "id": "c",
+          "text": "the steering wheel",
+          "feedback": "It is the same with and without the brake."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is different when the driver brakes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It happens only while braking. One brake may grip harder than the other.",
+      "difficulty": 1.2,
+      "sources": ["aaa-brakes"]
+    },
+    {
+      "id": "check-cold",
+      "type": "choice",
+      "skills": ["practical.tools.troubleshoot"],
+      "prompt": "Right after a fast drive of two hours, a tire shows 37 psi. The label says 34. What is the best thing to do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Let out 3 psi at once.",
+          "feedback": "Then it has too little when it is cold."
+        },
+        {
+          "id": "b",
+          "text": "Measure again when it is cold."
+        },
+        {
+          "id": "c",
+          "text": "Add air, because it was a long drive.",
+          "feedback": "It shows more than the label, not less."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does heat do to the air in the tire?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Warm air presses harder. The number on the label is for a cold tire.",
+      "difficulty": 1.7,
+      "sources": ["nhtsa", "nhtsa-pdf"]
+    },
+    {
+      "id": "check-one",
+      "type": "choice",
+      "skills": ["practical.tools.troubleshoot"],
+      "prompt": "A tire loses 5 psi each week. On Monday, Raj gets a new valve and has the edge of the wheel cleaned. The next Monday, the tire is full. What does he know?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The valve was the fault.",
+          "feedback": "The edge was cleaned as well."
+        },
+        {
+          "id": "b",
+          "text": "The edge of the wheel was the fault.",
+          "feedback": "The valve was changed as well."
+        },
+        {
+          "id": "c",
+          "text": "The leak is gone, that is all."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many things did he change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two things changed at once. For one car, this is fine. For the next car, he has learned nothing.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-card",
+      "type": "choice",
+      "skills": ["practical.working.quality-check"],
+      "prompt": "Look at the job card. How many lines do not fit the plan?",
+      "image": {
+        "src": "media/t-card.svg",
+        "alt": "Job card with plan and result. Lug nuts 140 and 120 N·m. Tire, cold: 35 and 35 psi. Oil level: MIN to MAX, over MAX. Pads: over 3 mm, 7 mm."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "one",
+          "feedback": "Look at the nuts, and at the oil."
+        },
+        {
+          "id": "b",
+          "text": "two"
+        },
+        {
+          "id": "c",
+          "text": "three",
+          "feedback": "The pads are thicker than 3 mm. This is good."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Go down line by line.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The nuts have 20 N·m too little, and there is too much oil.",
+      "difficulty": 0.4
+    },
+    {
+      "id": "check-next",
+      "type": "choice",
+      "skills": ["practical.working.quality-check"],
+      "prompt": "What has to happen with the car on this card?",
+      "image": {
+        "src": "media/t-card.svg",
+        "alt": "Job card with plan and result. Lug nuts 140 and 120 N·m. Tire, cold: 35 and 35 psi. Oil level: MIN to MAX, over MAX. Pads: over 3 mm, 7 mm."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It can go, because tires and pads are fine.",
+          "feedback": "A wrong line stays wrong."
+        },
+        {
+          "id": "b",
+          "text": "Only the nuts are done again, because oil does no harm.",
+          "feedback": "Too much oil can damage the engine."
+        },
+        {
+          "id": "c",
+          "text": "The nuts are tightened again, and some oil comes out."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is wrong in each of the two lines?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each line has to fit. Then both are measured again.",
+      "difficulty": 0.9,
+      "sources": ["mazda"]
+    },
+    {
+      "id": "check-record",
+      "type": "choice",
+      "skills": ["practical.working.quality-check"],
+      "prompt": "Which note helps the most when a wheel makes a noise three weeks later?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“June 3: front left, 5 nuts, 110 N·m, checked after 60 miles”"
+        },
+        {
+          "id": "b",
+          "text": "“Changed a wheel and drove it for 60 miles, all good, customer happy”",
+          "feedback": "Which wheel? How tight?"
+        },
+        {
+          "id": "c",
+          "text": "“Nuts very tight, will never come off”",
+          "feedback": "How tight is very tight?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would you want to know if somebody else had done the job?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Date, place, number and check: with these, someone else can go on.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-oil-where",
+      "type": "choice",
+      "skills": ["practical.working.quality-check"],
+      "prompt": "The job is done. Two liters of old oil are in the pan. What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pour it on the ground, far from any river.",
+          "feedback": "It goes down to the ground water."
+        },
+        {
+          "id": "b",
+          "text": "Bring it to recycling in a sealed can."
+        },
+        {
+          "id": "c",
+          "text": "Pour it into the drain with a lot of soap.",
+          "feedback": "It spoils the water all the same."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Can the oil still be of use?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Used oil can be cleaned and used again. In water, it does great harm.",
+      "difficulty": 0.9,
+      "sources": ["epa-oil"]
+    },
+    {
+      "id": "check-wheel-task",
+      "type": "task",
+      "skills": ["practical.tools.fasteners"],
+      "prompt": "Do the wheel by the card, with no hints.",
+      "explanation": "First the glasses and a look at the lifted car. Then the pressure, while the tire is cold. The lug wrench loosens, and the torque wrench tightens. Its number has to be set before the first nut.",
+      "difficulty": 0.9,
+      "points": 10,
+      "sources": ["aaa-tire", "tirerack", "cdc-falling"],
+      "goal": "*The job card:* tire pressure, cold. Lug nuts: 140 N·m. Old filter: for recycling. The car hangs on a lift, and its brakes are locked. Only because of this may the nuts be tightened in the air. The gauge gives no number here. Work as safely as in a real shop. Measure the tire first. Loosen the nuts, and tighten them to the number on the card. Then take care of the old filter, and look at the wheel once more.",
+      "materials": [
+        {
+          "id": "wheel",
+          "name": "Front wheel",
+          "equipment": "car-wheel"
+        },
+        {
+          "id": "lifted-car",
+          "name": "Car on the lift",
+          "equipment": "car"
+        },
+        {
+          "id": "glasses",
+          "name": "Safety glasses",
+          "equipment": "safety-glasses"
+        },
+        {
+          "id": "breaker-bar",
+          "name": "Lug wrench",
+          "equipment": "lug-wrench"
+        },
+        {
+          "id": "clicker",
+          "name": "Torque wrench",
+          "equipment": "torque-wrench"
+        },
+        {
+          "id": "gauge",
+          "name": "Tire gauge",
+          "equipment": "tire-gauge"
+        },
+        {
+          "id": "old-filter",
+          "name": "Old oil filter",
+          "equipment": "oil-filter"
+        },
+        {
+          "id": "pan",
+          "name": "Drain pan",
+          "equipment": "drain-pan"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-ready",
+          "title": "Get ready",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-glasses",
+              "instruction": "Protect your eyes.",
+              "action": "wear",
+              "target": "glasses",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-car",
+              "instruction": "Make sure that the car stands firm.",
+              "action": "inspect",
+              "target": "lifted-car",
+              "check": {
+                "type": "done"
+              }
+            }
+          ]
+        },
+        {
+          "id": "t-wheel",
+          "title": "The wheel",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-measure",
+              "instruction": "Measure the tire.",
+              "action": "measure",
+              "target": "wheel",
+              "with": "gauge",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-loosen",
+              "instruction": "Loosen the nuts.",
+              "action": "use",
+              "target": "wheel",
+              "with": "breaker-bar",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-set",
+              "instruction": "Set the number from the card.",
+              "action": "set",
+              "target": "clicker",
+              "check": {
+                "type": "range",
+                "property": "torque",
+                "min": 140,
+                "max": 140,
+                "unit": "N·m"
+              },
+              "feedback": "What does the card say about the nuts?"
+            },
+            {
+              "id": "t-tighten",
+              "instruction": "Tighten the nuts.",
+              "action": "use",
+              "target": "wheel",
+              "with": "clicker",
+              "check": {
+                "type": "done"
+              }
+            }
+          ]
+        },
+        {
+          "id": "t-finish",
+          "title": "Finish",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-filter",
+              "instruction": "Put the old filter where its oil can’t get out. In a real shop, wear nitrile gloves for this.",
+              "action": "place",
+              "target": "old-filter",
+              "to": "pan",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-look",
+              "instruction": "Look at the finished wheel.",
+              "action": "inspect",
+              "target": "wheel",
+              "check": {
+                "type": "done"
+              }
+            }
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "id": "no-glasses",
+          "name": "Working on a wheel without safety glasses",
+          "severity": "danger",
+          "teaching": "Rust and grit fall from a car. They can get into your eyes. Put on your safety glasses first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-glasses",
+            "before": "t-loosen"
+          },
+          "sources": ["cfr-133"]
+        },
+        {
+          "id": "not-looked",
+          "name": "Working on a lifted car that nobody looked at",
+          "severity": "danger",
+          "teaching": "A lifted car can fall. First check that it stands firm on its lift, and keep your body out from under it.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-car",
+            "before": "t-loosen"
+          },
+          "sources": ["cdc-falling", "hse-under"]
+        },
+        {
+          "id": "no-number",
+          "name": "Tightening without the right number",
+          "severity": "danger",
+          "teaching": "Too loose, and the wheel can come off. Too tight, and a stud can break. Set the torque from the job card first.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-set",
+            "before": "t-tighten"
+          },
+          "sources": ["mtd", "tirerack"]
+        }
+      ]
+    },
+    {
+      "id": "check-model-task",
+      "type": "task",
+      "skills": ["science.forces.pressure"],
+      "prompt": "Follow the push through the brake, with no hints.",
+      "explanation": "The fluid pushes the piston. The piston presses one pad on the disc, and the sliding caliper brings the other one. In the step “The brake squeezes”, both pads touch the disc.",
+      "difficulty": 0.9,
+      "points": 3,
+      "sources": ["haynes-brakes", "haynes-calipers"],
+      "goal": "Set the view of the wheel to cut open. Set the step in which the brake squeezes. Then look closely at the parts on the way of the push: first the liquid behind the piston, and last the parts that rub on the disc.",
+      "materials": [
+        {
+          "id": "show",
+          "name": "Wheel and brake",
+          "equipment": "study-model",
+          "model": "wheel-and-brake"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-parts",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "p-view",
+              "instruction": "Set the view to cut open.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of the settings."
+            },
+            {
+              "id": "p-step",
+              "instruction": "Set the step in which the brake squeezes.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "In which step do the pads touch the disc?"
+            },
+            {
+              "id": "p-fluid",
+              "instruction": "Look closely at the liquid that pushes.",
+              "action": "inspect",
+              "target": "show-fluid",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "What is behind the piston?",
+              "find": true
+            },
+            {
+              "id": "p-pads",
+              "instruction": "Look closely at the parts that rub on the disc.",
+              "action": "inspect",
+              "target": "show-pads",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "What does the piston press on?",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
