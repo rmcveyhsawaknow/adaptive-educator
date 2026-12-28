@@ -1,0 +1,228 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "same-shape-new-size",
+  "title": "Same shape, new size",
+  "summary": "Tell when figures are congruent or similar, and resize them.",
+  "skills": ["math.geometry.transformations"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-flip",
+        "type": "choice",
+        "skills": ["math.geometry.transformations"],
+        "prompt": "The point (−6, 2) is flipped over the x-axis. Where does it land?",
+        "options": [
+          {
+            "id": "a",
+            "text": "(−6, −2)"
+          },
+          {
+            "id": "b",
+            "text": "(6, 2)",
+            "feedback": "That is a flip over the y-axis."
+          },
+          {
+            "id": "c",
+            "text": "(6, −2)",
+            "feedback": "That is a half turn."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Does the point move up and down, or left and right?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Up and down trade places, so the second number changes its sign.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A bigger face",
+      "body": "You enlarge a photo on your phone. Your friend’s face gets bigger, but it still looks like your friend. If you pull only on one side, the face looks strange. What is the difference?"
+    },
+    {
+      "id": "congruent",
+      "type": "text",
+      "title": "Same shape, same size",
+      "body": "Can you move one figure onto another with slides, flips and turns? Then they are **congruent**: same shape, same size. In the first lesson, flip the triangle “start” over the y-axis, and then over the x-axis. It lands on “half turn”. So these two are congruent."
+    },
+    {
+      "id": "grow",
+      "type": "image",
+      "title": "Multiply both numbers",
+      "image": {
+        "src": "media/grow.svg",
+        "alt": "A small triangle and a large one of the same shape. Dashed lines from 0 go through matching corners."
+      },
+      "body": "To make a figure larger, multiply both numbers of each corner by the same number. Here, (3, 1) times 2 is (6, 2). This is a **dilation** from (0, 0), and 2 is its **scale factor**. Every side is now twice as long. The angles are the same. With a factor less than 1, the figure gets smaller."
+    },
+    {
+      "id": "similar",
+      "type": "text",
+      "title": "Same shape, any size",
+      "body": "Two figures are **similar** when a dilation takes one to the size of the other. You may also need a slide, a flip or a turn. All sides grow or shrink by the same factor. All angles stay the same."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A triangle has sides of 6, 8 and 10 inches. Another one has sides of 9, 12 and 15 inches. Are they similar?",
+      "work": [
+        "Compare the sides in order: 9 ÷ 6 = 1.5, 12 ÷ 8 = 1.5 and 15 ÷ 10 = 1.5.",
+        "The factor is the same for all three."
+      ],
+      "answer": "Yes. The scale factor is 1.5."
+    },
+    {
+      "id": "try-similar",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "similar-side",
+        "type": "numeric",
+        "skills": ["math.geometry.transformations"],
+        "prompt": "Two triangles are similar. The first one has sides of 4, 6 and 9 centimeters. The longest side of the second one is 22.5 centimeters. How long is its shortest side, in centimeters?",
+        "answer": 10,
+        "unit": "centimeters",
+        "hints": [
+          {
+            "text": "Find the factor with the two longest sides.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The factor is 22.5 ÷ 9 = 2.5. And 4 × 2.5 = 10.",
+        "difficulty": 1.4,
+        "mistakes": [
+          {
+            "answer": 17.5,
+            "feedback": "You added 13.5. In a dilation, you multiply."
+          },
+          {
+            "answer": 15,
+            "feedback": "That is the middle side."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "dilate-point",
+          "type": "choice",
+          "skills": ["math.geometry.transformations"],
+          "prompt": "A corner is at (3, 5). A dilation from (0, 0) has the scale factor 3. Where does the corner land?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(6, 8)",
+              "feedback": "You added 3. Multiply."
+            },
+            {
+              "id": "b",
+              "text": "(9, 5)",
+              "feedback": "Multiply both numbers."
+            },
+            {
+              "id": "c",
+              "text": "(9, 15)"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do you do with both numbers?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 × 3 = 9, and 5 × 3 = 15.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "two-steps",
+          "type": "choice",
+          "skills": ["math.geometry.transformations"],
+          "prompt": "A corner is at (−1, 4). First, flip it over the y-axis. Then use a dilation from (0, 0) with the scale factor $\\frac{1}{2}$. Where does it land?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(0.5, 2)"
+            },
+            {
+              "id": "b",
+              "text": "(−0.5, −2)",
+              "feedback": "That is a flip over the x-axis."
+            },
+            {
+              "id": "c",
+              "text": "(2, 8)",
+              "feedback": "A factor of $\\frac{1}{2}$ makes the figure smaller."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "One step at a time. Which sign changes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After the flip, it is at (1, 4). Half of both numbers: (0.5, 2).",
+          "difficulty": 1.7
+        }
+      ]
+    },
+    {
+      "id": "try-name",
+      "type": "check",
+      "title": "Photos",
+      "item": {
+        "id": "congruent-similar",
+        "type": "match",
+        "skills": ["math.geometry.transformations"],
+        "prompt": "What is true? Match.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "a photo of 4 by 6 inches, and the same photo turned on its side",
+            "right": "congruent"
+          },
+          {
+            "id": "p2",
+            "left": "a photo of 4 by 6 inches, and one of 8 by 12 inches",
+            "right": "similar, not congruent"
+          },
+          {
+            "id": "p3",
+            "left": "a photo of 4 by 6 inches, and one of 8 by 10 inches",
+            "right": "neither similar nor congruent"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is the factor the same for both sides?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 ÷ 4 = 2, and 12 ÷ 6 = 2. But 10 ÷ 6 is not 2.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Are all squares similar? Are all rectangles similar? Find an example or a reason."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Angles that meet”. Two lines cross, and you know one angle. How many can you find?"
+    }
+  ]
+}
