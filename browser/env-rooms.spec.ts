@@ -652,3 +652,38 @@ test('pictures and letters go into a row, and the learner moves them', async ({ 
     'my-picture-seed-my-picture-sprout-my-letter-tile',
   )
 })
+
+test('objects go on a timeline and pictures on a wall, and the dates can be shown', async ({ page }) => {
+  await openFixture(page, 'room.html?room=museum&materials=history')
+  await page.waitForFunction(() => window.room)
+  await page.evaluate(() => {
+    const { world } = window.room
+    const put = (id: string, to: string) => {
+      world.perform(`pick-up:my-${id}`)
+      world.perform(`receive:my-${to}`)
+    }
+    for (const id of ['museum-globe', 'museum-tablet', 'event-card']) put(id, 'timeline')
+    for (const id of ['art-city', 'art-waves']) put(id, 'gallery-wall')
+    window.room.stage.step(16)
+  })
+  const act = (id: string) => page.locator(`.env-actions [data-action="${id}"]`)
+  await act('choose.dates.shown:my-timeline').press('Enter')
+  await expect(page.getByText(/globe, 1492; the lab museum tablet, 3100 BCE;/).first()).toBeAttached()
+  // The globe goes to the end, and the waves to the lower right.
+  await act('slider.position:my-museum-globe').locator('input').press('End')
+  await act('slider.column:my-art-waves').locator('input').press('End')
+  const level = act('slider.level:my-art-waves').locator('input')
+  await level.press('End')
+  await expect(level).toHaveAttribute('aria-valuetext', 'the lower row')
+  expect(
+    await page.evaluate(() => {
+      const { world, stage } = window.room
+      stage.step(16)
+      return [
+        world.value('my-timeline', 'in-order'),
+        world.value('my-gallery-wall', 'balance'),
+        stage.stats.drawCalls < 100,
+      ]
+    }),
+  ).toEqual([true, 0, true])
+})

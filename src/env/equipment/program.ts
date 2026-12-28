@@ -20,6 +20,7 @@ const block = (name: string, about: string, ...controls: ReturnType<typeof numbe
       step: 1,
       value: 0,
       on: ['program-board'],
+      among: true,
       moves: ['Move it down', 'Move it up'],
     }),
   ],

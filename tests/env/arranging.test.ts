@@ -42,7 +42,7 @@ describe('a row', () => {
     world.perform('pick-up:e')
     expect(world.value('e', 'position')).toBe(0)
     // Further than the end is the end, and it says so.
-    expect(world.set('g', 'position', 9).message).toContain('row: 2.')
+    expect(world.set('g', 'position', 9).message).toContain('left: 2.')
     expect(world.perform('inspect:g').done).toBe(true)
     expect(world.actionsFor('g').some(({ label }) => label.includes('to the right'))).toBe(false)
     expect(stateOf(world, world.thing('e'))).toEqual([])

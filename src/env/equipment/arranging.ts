@@ -1,24 +1,13 @@
 import type { Consequence, Thing, World } from '../interaction/world'
 import { runModels } from '../lab/model-table'
-import { number, tidyList } from './numbers'
-import { arrange } from './order'
+import { tidyList } from './numbers'
+import { arrange, IN_ROW, PLACES } from './order'
 import type { Catalog, Equipment } from './outfit'
 import { PICTURE_CARDS, PICTURES } from './pictures'
 
 // Pictures, letters and words that a learner sorts or puts in a row. No three.js here. `arranging-models.ts` draws them.
 
-/** Holders that keep an order. */
-const ROWS = ['row']
-export const IN_ROW = 10
-const place = number('position', 'place in the row', {
-  min: 1,
-  max: IN_ROW,
-  step: 1,
-  value: 0,
-  on: ROWS,
-  moves: ['Move it to the right', 'Move it to the left'],
-})
-const movable = (equipment: Equipment): Equipment => ({ ...equipment, movable: true, controls: [place] })
+const movable = (equipment: Equipment): Equipment => ({ ...equipment, movable: true, controls: PLACES })
 
 /** "a" for 1 to "z" for 26. */
 export const letterOf = (values: Equipment | Record<string, number> = {}): string => {

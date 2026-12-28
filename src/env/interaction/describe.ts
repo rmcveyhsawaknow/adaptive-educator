@@ -22,10 +22,12 @@ export function stateOf(world: World, { id, controls = [] }: Thing): string[] {
     return place.at === 'on' && place.id === id && !world.isHidden(thing.id)
   })
   // Things in a row are read in their order.
-  const position = (thing: Thing) => {
-    const control = thing.controls?.find(({ property }) => property === 'position')
-    return control && world.isInUse(thing.id, control) ? Number(world.value(thing.id, 'position')) : 0
-  }
+  const position = (thing: Thing) =>
+    (thing.controls ?? []).reduce((sum, one) => {
+      if (one.type !== 'number' || !one.on || !world.isInUse(thing.id, one)) return sum
+      // On a wall it is read row by row.
+      return sum + Number(world.value(thing.id, one.property)) * (one.property === 'level' ? 100 : 1)
+    }, 0)
   carried.sort((a, b) => position(a) - position(b))
   if (carried.length) settings.push(`holding the ${join(carried.map(({ name }) => name))}`)
   return settings

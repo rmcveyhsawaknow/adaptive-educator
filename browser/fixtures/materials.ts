@@ -81,3 +81,14 @@ export const PICTURES: Lab['materials'] = [
   material('tray'),
 ]
 export const NETWORK: Lab['materials'] = [material('network-board')]
+
+/** For a history lab. */
+export const HISTORY: Lab['materials'] = [
+  material('timeline', 1, { dates: 1 }),
+  material('museum-tablet', 1, { year: -3100 }),
+  material('museum-globe', 1, { year: 1492 }),
+  material('event-card', 1, { year: 1450 }),
+  material('gallery-wall'),
+  material('art-city'),
+  material('art-waves', 1, { warm: 1 }),
+]
