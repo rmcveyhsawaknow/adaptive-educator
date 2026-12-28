@@ -293,6 +293,15 @@ export async function write(source: StudySource): Promise<Document> {
         if (!body.laps) target.setAttribute('NORMAL', accessor('VEC3', turned))
         primitive.addTarget(target)
       }
+      // A normal that turns far changes by more than 1, and short numbers cut that off. So then both the normal and its
+      // changes are stored at half their length. The shader brings the sum back to length 1.
+      const normals = [primitive, ...primitive.listTargets()].flatMap(
+        (from) => from.getAttribute('NORMAL') ?? [],
+      )
+      const changes = normals.slice(1).map((one) => one.getArray()!)
+      if (changes.some((array) => array.some((change) => Math.abs(change) > 1)))
+        for (const one of normals)
+          one.setArray(one.getArray()!.map((n) => n / 2) as Float32Array<ArrayBuffer>)
       mesh.addPrimitive(primitive)
     }
   }

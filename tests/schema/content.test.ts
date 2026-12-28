@@ -477,6 +477,13 @@ describe('museum wings', () => {
     ])
   })
 
+  it('lets a lesson happen in a room by name', () => {
+    const files = museum()
+    const lesson = JSON.parse(files.get(lessonFile)!)
+    const place = { room: 'field-station', bay: 'meadow' }
+    expect(problems(files.set(lessonFile, JSON.stringify({ ...lesson, place })))).toEqual([])
+  })
+
   it('asks for a room when a lesson moves to another wing', () => {
     const files = museum()
     const other = structuredClone(wing)
@@ -1041,6 +1048,18 @@ describe('journeys', () => {
     ])
   })
 
+  it('lets a lesson happen in a room by name, which has no journey', () => {
+    const at = (place: object) => {
+      const files = travel()
+      const lesson = JSON.parse(files.get(lessonFile)!)
+      return problems(files.set(lessonFile, JSON.stringify({ ...lesson, place })))
+    }
+    expect(at({ room: 'field-station', bay: 'meadow' })).toEqual([])
+    expect(at({ room: 'field-station', journey: 'nile' })).toEqual([
+      `${lessonFile} place.journey: A journey happens at the globe, so name a room or a journey`,
+    ])
+  })
+
   it('allows one globe in a lab, and only where the room has one', () => {
     const withGlobes = (place: object | undefined, ...quantities: number[]) => {
       const files = travel(undefined, undefined, true)
@@ -1056,6 +1075,7 @@ describe('journeys', () => {
     expect(withGlobes(nile, 1)).toEqual([])
     expect(withGlobes(nile, 1, 1)).toEqual(['last: The room has only one globe'])
     expect(withGlobes(nile, 2)).toEqual(['last: The room has only one globe'])
+    expect(withGlobes({ room: 'field-station' }, 1)).toHaveLength(1)
     expect(withGlobes(undefined, 1)).toEqual([
       'last: Only a geography course and a place with a journey have the globe',
     ])

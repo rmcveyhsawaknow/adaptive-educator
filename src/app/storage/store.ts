@@ -49,6 +49,8 @@ export const defaultPreferences: Preferences = {
   flatView: false,
   sound: 'off',
   captions: true,
+  fieldsAs: 'map',
+  ageGroup: null,
   reducedMotion: false,
   theme: 'auto',
   contrast: 'auto',

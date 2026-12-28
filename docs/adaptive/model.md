@@ -404,6 +404,45 @@ Rules the simulation does not cover, which unit tests must: the 10-minute stop, 
 - **Weights are judgments.** Which skills count as "mechanical" is decided by content authors, and needs the bias review in #69.
 - **This is guidance.** It is not a diagnosis, a credential or a prediction of what someone can become.
 
+## 13. Need for people (#571)
+
+| | |
+| --- | --- |
+| Inputs | The [need files](../content/fields.md#need): numbers from statistical offices, agencies, surveys and industry studies, and drivers |
+| Cold start | None. It says nothing about the learner |
+| Outputs | For one field or industry, in the US or worldwide: people now, growth, openings a year, its jobs, and a direction for later. Each number has its source, its years and its kind |
+
+- **Whose numbers.** A field counts the people in its jobs, by occupation code. An industry counts everyone who works in it, by industry code. A code that is part of another one is left out, so nobody counts twice. A number about the field itself is used when its codes have none.
+- **Adding up.** Only numbers for the same years are added. When some of the codes have no number, the sum says "at least". With fewer than half of them there is no sum, because a small part would look like low need. Growth comes from the people in the first and the last year together, not from the average of the percentages. Pay is never added or averaged, only shown per job.
+- **Now and ten years.** Growth is compared with that of all jobs in the same place over the same years. Within 1 point it is average, above that faster, below slower. At -1% or less there are fewer jobs. The US Bureau of Labor Statistics sets such ranges anew with each release, and its average covers about one point to each side of all jobs [7]. Without a figure for all jobs there is no word, only the number. When most of the known people work in jobs without a projection, the field has no growth figure. Growth that already happened is not shown as growth ahead, and an estimate for a later year not as people now. Openings stand beside growth, because most come from people who retire or change jobs.
+- **Later.** Only a direction, from drivers with a source. When drivers pull both ways, or there are none, it is not known. No number is worked out for years that nobody has projected.
+- **How sure.** The weakest kind of number decides: official, survey, then industry study. With only drivers it is direction only. Below 50,000 people (*assumed*) the field is marked small, unless the sum is only "at least", because fast growth then still means few jobs.
+
+Need never changes a plan by itself, and it is never a reason against a field.
+
+## 14. Fields and industries that fit (#573)
+
+| | |
+| --- | --- |
+| Inputs | Strengths, interests, the learner's own work, what fields and industries consist of, need, and what the learner decided about each |
+| Cold start | The same evidence as for pathways (section 9). Before that only the learner's own choices are named |
+| Update | After each session |
+| Outputs | For each field and industry: whether to mark it "Fits you", the reason in words, and progress in its skills |
+
+```
+match = pathway match (section 9) + 0.25 × own work
+own work = Σ trust × (estimate - own average) / (Σ trust + 1 / 0.8²), over the skills of the field, from -1 to 1
+```
+
+- **What matters in a field.** The average of its pathways' aptitudes and interests, because their authors chose those weights. A field without a pathway takes the average of what its courses teach and of whom they appeal to. An industry is made of the fields that mainly lead to it: those that name it as their first or second industry, or else the ones that name it soonest.
+- **Own work.** How well the learner does in the field's own skills, against their own average and not against other learners. It counts little (*assumed*), because strengths already contain the same answers. Pace is inside the strength scores (section 5) and does not count again.
+- **Which ones fit.** A match of 0.2 or more (*assumed*) and at least one strength or interest to name. Three are named, and the best fit of each family (trade, technical, advanced) that is missing. A field gets its families from its pathways and trade courses, or else from the level of its jobs. A family without a good fit stays out, and every field stays on the page.
+- **Industries.** An industry fits when a field that leads to it does. Its match is the average of the best two that fit, and its reason names them.
+- **The learner's choice** comes first, whatever the match. A field that was turned down is not named, and an industry does not fit because of it.
+- **Need** decides only between fields that fit equally well: those within 0.05 (*assumed*) of the best one not yet placed. Those that grow faster than all jobs go first. Low need moves nothing, and neither does a missing figure. A field that moved up because of it says so in a sentence of its own, apart from the reason. Fit and need are never added up to one number.
+- **No bad news.** The match is never shown. There is no word for a poor fit, only a mark on good ones.
+- **Age.** Suggestions are for the learner from grade 6. Below that they belong on the page for grown-ups.
+
 ## Sources
 
 1. Scammacca, Fall and Roberts, 2015, [Benchmarks for Expected Annual Academic Growth](https://pmc.ncbi.nlm.nih.gov/articles/PMC4696502).
@@ -412,3 +451,4 @@ Rules the simulation does not cover, which unit tests must: the 10-minute stop, 
 4. [O\*NET Career Exploration Tools license](https://onetcenter.org/license_tools.html), read 2026-12-27.
 5. Wilson and others, 2019, [The Eighty Five Percent Rule for optimal learning](https://pmc.ncbi.nlm.nih.gov/articles/PMC6831579/).
 6. Pelánek, 2016, [Applications of the Elo rating system in adaptive educational systems](https://www.fi.muni.cz/~xpelanek/publications/CAE-elo.pdf). Also the source for the guessing curve and the shrinking step size.
+7. US Bureau of Labor Statistics, [Occupational Outlook Handbook, frequently asked questions](https://www.bls.gov/ooh/about/ooh-faqs.htm). The ranges for 2018 to 2028, when all jobs grew by about 5%: 4 to 6% is average, 7% and more is faster, 2 to 3% is slower, and a fall of 2% or more is a decline. Read in a stored copy on 2026-12-28.

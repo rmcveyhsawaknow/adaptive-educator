@@ -1,0 +1,797 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "wall-check",
+  "minutes": 42,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about drawings, sizes, wood, rules and safety, and two tasks with your hands.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-part",
+      "type": "choice",
+      "skills": ["practical.drawings.read-plan"],
+      "prompt": "In the drawing, what is F?",
+      "image": {
+        "src": "media/drawing.svg",
+        "alt": "Framing drawing. A beam over the doorway. B short stud under it. C full stud beside B. D very short stud above A. E board on the floor. F full stud."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "a cripple stud",
+          "feedback": "A cripple stud is very short. F goes from plate to plate."
+        },
+        {
+          "id": "b",
+          "text": "a normal stud"
+        },
+        {
+          "id": "c",
+          "text": "a trimmer",
+          "feedback": "A trimmer ends under the header."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does it touch below and above?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "F runs from the bottom plate to the top plate, away from the doorway.",
+      "difficulty": 0.85,
+      "sources": ["fhb-anatomy"]
+    },
+    {
+      "id": "check-plan",
+      "type": "choice",
+      "skills": ["practical.drawings.read-plan"],
+      "prompt": "The framing drawing for one wall of this garage shows two headers. Which wall is it?",
+      "image": {
+        "src": "media/t-plan.svg",
+        "alt": "Floor plan of a garage. Wall 1, top: a window and a door. Wall 2, right: closed. Wall 3, bottom: a window. Wall 4, left: a door only."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "wall 1"
+        },
+        {
+          "id": "b",
+          "text": "wall 3",
+          "feedback": "It has one window, so it has one header."
+        },
+        {
+          "id": "c",
+          "text": "wall 4",
+          "feedback": "It has one door, so it has one header."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What needs a header? Count these things in each wall.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Wall 1 has a window and a door. Each hole needs a header.",
+      "difficulty": 1.35,
+      "sources": ["sweethome-symbols", "fhb-anatomy"]
+    },
+    {
+      "id": "check-remove",
+      "type": "choice",
+      "skills": ["practical.drawings.read-plan"],
+      "prompt": "Someone wants to take out the part marked B, to make the doorway wider. What happens?",
+      "image": {
+        "src": "media/drawing.svg",
+        "alt": "Framing drawing. A beam over the doorway. B short stud under it. C full stud beside B. D very short stud above A. E board on the floor. F full stud."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The header loses the support at one end."
+        },
+        {
+          "id": "b",
+          "text": "Nothing, because C is still there.",
+          "feedback": "C stands beside the header, and not under it."
+        },
+        {
+          "id": "c",
+          "text": "The bottom plate falls down.",
+          "feedback": "It lies on the floor."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What rests on B?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "B is a trimmer. The header rests on it, and carries the load from above to it.",
+      "difficulty": 1.85,
+      "sources": ["fhb-anatomy"]
+    },
+    {
+      "id": "check-mark",
+      "type": "numeric",
+      "skills": ["practical.measuring.add-measurements"],
+      "prompt": "Studs stand 24 inches apart on center. The middle of the second stud is at 24 inches. At how many inches is its near edge? Write a decimal.",
+      "answer": 23.25,
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Take half a stud away. A stud is 1 1/2 inches thick.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "24 − 3/4 = 23 1/4 = 23.25 inches.",
+      "difficulty": -0.5,
+      "sources": ["jlc-basic"],
+      "mistakes": [
+        {
+          "answer": 22.5,
+          "feedback": "This is a whole stud. Take half."
+        },
+        {
+          "answer": 24,
+          "feedback": "This is the middle."
+        },
+        {
+          "answer": 24.75,
+          "feedback": "This is the far edge."
+        }
+      ]
+    },
+    {
+      "id": "check-height",
+      "type": "numeric",
+      "skills": ["practical.measuring.add-measurements"],
+      "prompt": "Studs are 104 5/8 inches long. There is one plate below, and there are two on top. How high is the wall? Write a decimal.",
+      "answer": 109.125,
+      "unit": "in",
+      "hints": [
+        {
+          "text": "How thick are three plates?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 × 1 1/2 = 4 1/2. 104 5/8 + 4 1/2 = 109 1/8 = 109.125 inches.",
+      "difficulty": 0,
+      "sources": ["spib"],
+      "mistakes": [
+        {
+          "answer": 110.625,
+          "feedback": "Did you take plates of 2 inches? They are 1 1/2 inches thick."
+        },
+        {
+          "answer": 107.625,
+          "feedback": "This is with two plates."
+        }
+      ]
+    },
+    {
+      "id": "check-trimmer",
+      "type": "numeric",
+      "skills": ["practical.measuring.add-measurements"],
+      "prompt": "A rough opening is 83 1/4 inches high, from the floor. The trimmer stands on the bottom plate. How long is it? Write a decimal.",
+      "answer": 81.75,
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Where does the trimmer start?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "83 1/4 − 1 1/2 = 81 3/4 = 81.75 inches.",
+      "difficulty": 0.5,
+      "sources": ["spib"],
+      "mistakes": [
+        {
+          "answer": 83.25,
+          "feedback": "It does not start at the floor."
+        },
+        {
+          "answer": 84.75,
+          "feedback": "You added the plate."
+        },
+        {
+          "answer": 81.25,
+          "feedback": "You took 2 inches away."
+        }
+      ]
+    },
+    {
+      "id": "check-row",
+      "type": "numeric",
+      "skills": ["practical.estimating.materials-list"],
+      "prompt": "A wall is 128 inches long. Its studs stand 16 inches apart on center. How many studs are in the row?",
+      "answer": 9,
+      "hints": [
+        {
+          "text": "Spaces plus one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "128 ÷ 16 = 8 spaces, plus one: 9 studs.",
+      "difficulty": 0,
+      "sources": ["carpentry-lay"],
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "This is the number of spaces."
+        }
+      ]
+    },
+    {
+      "id": "check-plates",
+      "type": "numeric",
+      "skills": ["practical.estimating.materials-list"],
+      "prompt": "A wall is 32 feet long, with one plate below and two on top. The store sells boards of 16 feet. How many do you buy for the plates?",
+      "answer": 6,
+      "hints": [
+        {
+          "text": "How many rows of plates does a wall have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3 × 32 = 96 feet. 96 ÷ 16 = 6 boards.",
+      "difficulty": 0.5,
+      "sources": ["bc-h3"],
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "This is one row."
+        },
+        {
+          "answer": 4,
+          "feedback": "You counted two rows."
+        }
+      ]
+    },
+    {
+      "id": "check-list",
+      "type": "numeric",
+      "skills": ["practical.estimating.materials-list"],
+      "prompt": "A wall is 18 feet long, with studs 24 inches apart on center. A doorway needs 4 more studs, and each of the two ends needs 1 more. Nothing is left out. How many studs do you buy?",
+      "answer": 16,
+      "hints": [
+        {
+          "text": "First the row. Then add the extras.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "18 × 12 ÷ 24 = 9 spaces, plus one: 10 studs. 10 + 4 + 2 = 16.",
+      "difficulty": 1,
+      "sources": ["carpentry-lay", "bc-h3"],
+      "mistakes": [
+        {
+          "answer": 15,
+          "feedback": "You have the spaces, not the studs. Add one."
+        },
+        {
+          "answer": 14,
+          "feedback": "Add the studs for the two ends."
+        },
+        {
+          "answer": 10,
+          "feedback": "This is the row alone."
+        }
+      ]
+    },
+    {
+      "id": "check-share",
+      "type": "choice",
+      "skills": ["practical.working.building-codes"],
+      "prompt": "A rule allows a hole of 40% of the width. Which width do you use for a 2 by 4?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 inches",
+          "feedback": "This is only the name."
+        },
+        {
+          "id": "b",
+          "text": "1 1/2 inches",
+          "feedback": "This is the thickness."
+        },
+        {
+          "id": "c",
+          "text": "3 1/2 inches"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which side of the stud does the hole go through, and how wide is it really?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rules mean the real width of the wood.",
+      "difficulty": 1.2,
+      "sources": ["minneapolis", "spib"]
+    },
+    {
+      "id": "check-two-holes",
+      "type": "choice",
+      "skills": ["practical.working.building-codes"],
+      "prompt": "A 2 by 4 stud in a load-bearing wall has a hole of 1 3/8 inches, exactly in the middle. Go through all the sections about holes. What do you report?",
+      "image": {
+        "src": "media/rules.svg",
+        "alt": "1.1 roof only: studs 24 in. apart at most. 1.2 floor and roof: 16. 2.1 notch 25%. 2.2 hole 40%. 2.3 hole 5/8 in. from edge. 2.4 no load: notch 40%, hole 60%."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It passes."
+        },
+        {
+          "id": "b",
+          "text": "It breaks 2.2.",
+          "feedback": "1 3/8 is 1.375. And 40% of 3.5 is 1.4."
+        },
+        {
+          "id": "c",
+          "text": "It breaks 2.3.",
+          "feedback": "On each side, more than 1 inch of wood is left."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Work out the size, and then the wood that is left on each side.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "2.2: 1.375 is less than 1.4. 2.3: (3.5 − 1.375) ÷ 2 is about 1.06 inches to the edge. 2.4 is not needed.",
+      "difficulty": 1.7,
+      "sources": ["minneapolis", "jlc-guide"]
+    },
+    {
+      "id": "check-change",
+      "type": "choice",
+      "skills": ["practical.working.building-codes"],
+      "prompt": "A shed wall carries only a roof. Its studs stand 24 inches apart. Now the owner wants a storage floor on top. What has to change?",
+      "image": {
+        "src": "media/rules.svg",
+        "alt": "1.1 roof only: studs 24 in. apart at most. 1.2 floor and roof: 16. 2.1 notch 25%. 2.2 hole 40%. 2.3 hole 5/8 in. from edge. 2.4 no load: notch 40%, hole 60%."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing. It passed before.",
+          "feedback": "Now something else rests on it."
+        },
+        {
+          "id": "b",
+          "text": "It needs studs at 16 inches, by 1.2."
+        },
+        {
+          "id": "c",
+          "text": "It needs larger holes, by 2.4.",
+          "feedback": "This is for walls without load."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What rests on the wall before, and what after?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With a floor and a roof, 1.2 counts. So 24 inches are too much.",
+      "difficulty": 2.2,
+      "sources": ["mound", "jlc-guide"]
+    },
+    {
+      "id": "check-diagonal",
+      "type": "choice",
+      "skills": ["practical.measuring.square-level"],
+      "prompt": "What do you measure to see if a wall frame is square?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the length of each stud",
+          "feedback": "Boards of the right length can still lean."
+        },
+        {
+          "id": "b",
+          "text": "both diagonals"
+        },
+        {
+          "id": "c",
+          "text": "the height at both ends",
+          "feedback": "They can be the same in a frame that leans."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which lines change when a frame leans?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If the two diagonals are the same, the frame does not lean.",
+      "difficulty": 0,
+      "sources": ["bc-h3"]
+    },
+    {
+      "id": "check-push",
+      "type": "choice",
+      "skills": ["practical.measuring.square-level"],
+      "prompt": "From the lower left to the upper right corner it is 120 1/2 inches. The other way across it is 119 1/2. Which way does the top have to move?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to the right",
+          "feedback": "It leans to the right already."
+        },
+        {
+          "id": "b",
+          "text": "It is square.",
+          "feedback": "The diagonals differ by 1 inch."
+        },
+        {
+          "id": "c",
+          "text": "to the left"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where does the longer diagonal end?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The longer diagonal ends at the upper right, so the top leans to the right.",
+      "difficulty": 0.5,
+      "sources": ["bc-h3", "carpentry-lay"]
+    },
+    {
+      "id": "check-corner",
+      "type": "choice",
+      "skills": ["practical.measuring.square-level"],
+      "prompt": "You want to test the corner of a large room. Which marks work for a square corner?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9 feet and 12 feet, with 15 feet between them"
+        },
+        {
+          "id": "b",
+          "text": "5 feet and 5 feet, with 5 feet between them",
+          "feedback": "This gives 60 degrees."
+        },
+        {
+          "id": "c",
+          "text": "6 feet and 8 feet, with 12 feet between them",
+          "feedback": "Double 3, 4 and 5. What is the third number?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "By what do you multiply 3, 4 and 5?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "9, 12 and 15 are three times 3, 4 and 5.",
+      "difficulty": 1,
+      "sources": ["maine"]
+    },
+    {
+      "id": "check-lift",
+      "type": "choice",
+      "skills": ["practical.safety.spot-hazards"],
+      "prompt": "What does a crew need to know before it raises a wall?",
+      "options": [
+        {
+          "id": "a",
+          "text": "who built the last one",
+          "feedback": "This does not make it lighter."
+        },
+        {
+          "id": "b",
+          "text": "how heavy it is"
+        },
+        {
+          "id": "c",
+          "text": "what color it will have",
+          "feedback": "Paint comes much later."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What makes a wall fall back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The weight decides how many people or which machine the crew needs.",
+      "difficulty": -1.3,
+      "sources": ["lni"]
+    },
+    {
+      "id": "check-brace",
+      "type": "choice",
+      "skills": ["practical.safety.spot-hazards"],
+      "prompt": "A wall has just been raised and stands on its plate. What comes next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Everyone goes to lunch.",
+          "feedback": "Wind or a push can throw it over."
+        },
+        {
+          "id": "b",
+          "text": "Someone climbs up to check the top.",
+          "feedback": "It is not held by anything yet."
+        },
+        {
+          "id": "c",
+          "text": "The crew fastens the braces."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What keeps it from falling?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Until other walls hold it, only the braces do.",
+      "difficulty": -0.8,
+      "sources": ["jlc-basic", "lni"]
+    },
+    {
+      "id": "check-ready",
+      "type": "choice",
+      "skills": ["practical.safety.spot-hazards"],
+      "prompt": "Who is ready to drill?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lucia: safety glasses on, long hair tied back"
+        },
+        {
+          "id": "b",
+          "text": "Bo: no glasses, sleeves rolled up",
+          "feedback": "Chips can fly into his eyes."
+        },
+        {
+          "id": "c",
+          "text": "Mina: safety glasses on, a long necklace",
+          "feedback": "The bit can catch the necklace."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What flies? What turns?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Chips fly, so the eyes need glasses. And nothing loose may hang near the bit.",
+      "difficulty": -1.8,
+      "sources": ["stfx-drill", "clover-12"]
+    },
+    {
+      "id": "check-frame-task",
+      "type": "task",
+      "skills": ["practical.working.building-codes", "practical.measuring.square-level"],
+      "prompt": "Build the wall for the garage, with no hints.",
+      "explanation": "The wall carries a floor and a roof, so its studs stand 16 inches apart. In a square frame, both diagonals are the same. The glasses come before the drill.",
+      "difficulty": 1.7,
+      "points": 4,
+      "goal": "This wall stands under a floor and a roof. Under a floor and a roof, studs stand up to 16 inches apart. Under a roof only, up to 24 inches. Set the largest spacing that this wall may have. Place the four studs. Make the frame square, and prove it with the tape. Then put on safety glasses, look closely at the drill, and drive the screws.",
+      "materials": [
+        {
+          "id": "garage-wall",
+          "name": "Frame for the garage",
+          "equipment": "wall-frame"
+        },
+        {
+          "id": "wood",
+          "name": "Stud",
+          "equipment": "stud",
+          "quantity": 4
+        },
+        {
+          "id": "ruler",
+          "name": "Tape measure",
+          "equipment": "tape-measure"
+        },
+        {
+          "id": "driver",
+          "name": "Drill",
+          "equipment": "drill"
+        },
+        {
+          "id": "goggles",
+          "name": "Safety glasses",
+          "equipment": "safety-glasses"
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-build",
+          "title": "Build",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-spacing",
+              "instruction": "Set the largest spacing that this wall may have.",
+              "action": "set",
+              "target": "garage-wall",
+              "check": {
+                "type": "equals",
+                "property": "spacing",
+                "value": 16
+              },
+              "feedback": "What rests on this wall?"
+            },
+            {
+              "id": "t-fill",
+              "instruction": "Put the four studs into the frame.",
+              "action": "place",
+              "target": "wood",
+              "to": "garage-wall",
+              "check": {
+                "type": "equals",
+                "property": "placed",
+                "value": 4
+              },
+              "feedback": "The frame needs four studs."
+            },
+            {
+              "id": "t-square",
+              "instruction": "Make the frame square.",
+              "action": "set",
+              "target": "garage-wall",
+              "check": {
+                "type": "equals",
+                "property": "lean",
+                "value": 0
+              },
+              "feedback": "It still leans."
+            },
+            {
+              "id": "t-prove",
+              "instruction": "Prove it with the tape.",
+              "action": "measure",
+              "target": "garage-wall",
+              "with": "ruler",
+              "check": {
+                "type": "range",
+                "property": "diagonal-1",
+                "min": 68.9,
+                "max": 69,
+                "unit": "in"
+              },
+              "feedback": "The diagonals are not the same yet."
+            }
+          ]
+        },
+        {
+          "id": "t-fasten",
+          "title": "Fasten",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-eyes",
+              "instruction": "Put on the safety glasses.",
+              "action": "wear",
+              "target": "goggles",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-look",
+              "instruction": "Look closely at the drill.",
+              "action": "inspect",
+              "target": "driver",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-drive",
+              "instruction": "Drive the screws with the drill.",
+              "action": "use",
+              "target": "garage-wall",
+              "with": "driver",
+              "check": {
+                "type": "equals",
+                "property": "fastened",
+                "value": true
+              },
+              "feedback": "All four studs must be in the frame first."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-model-task",
+      "type": "task",
+      "skills": ["practical.drawings.read-plan"],
+      "prompt": "Find your way in a real wall, with no hints.",
+      "explanation": "The header carries the load over the doorway. The cripple studs stand on it and reach the top plate. In the step “Frame the doorway”, the header and the trimmers are in. The second top plate is still missing.",
+      "sources": ["fhb-how", "hd-door"],
+      "difficulty": 0.85,
+      "points": 3,
+      "goal": "Set the view of the large wall to transparent. Look closely at the part that carries the load over the doorway. Then look closely at the very short studs above it. Last, set the step in which the boards around the doorway go in.",
+      "materials": [
+        {
+          "id": "show",
+          "name": "Wall with a doorway",
+          "equipment": "study-model",
+          "model": "wall-section"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-parts",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "p-view",
+              "instruction": "Set the view to transparent.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings."
+            },
+            {
+              "id": "p-beam",
+              "instruction": "Look closely at the part that carries the load over the doorway.",
+              "action": "inspect",
+              "target": "show-header",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which part lies on the two trimmers?",
+              "find": true
+            },
+            {
+              "id": "p-short",
+              "instruction": "Look closely at the very short studs above it.",
+              "action": "inspect",
+              "target": "show-cripples",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which studs stand on the beam?",
+              "find": true
+            },
+            {
+              "id": "p-step",
+              "instruction": "Set the step in which the boards around the doorway go in.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "In which step do the header and the trimmers appear?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

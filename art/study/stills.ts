@@ -1,7 +1,6 @@
 // Draws a study model as the 2D mode shows it: every view, at rest and at every step. It uses the code of the app, so a
 // picture and the 3D view cannot differ.
 import {
-  Box3,
   DirectionalLight,
   HemisphereLight,
   PCFShadowMap,
@@ -11,6 +10,7 @@ import {
   WebGLRenderer,
 } from 'three'
 import { AssetCache } from '../../src/env/core/assets'
+import { boundsOf } from '../../src/env/study/bounds'
 import { loadShapes } from '../../src/env/study/asset'
 import { Finishes } from '../../src/env/study/finish'
 import { StudyModelView } from '../../src/env/study/view'
@@ -42,7 +42,7 @@ async function open(id: string) {
   view.object.rotation.y = -0.3
   scene.add(view.object)
   view.update(0, true, 0)
-  const box = new Box3().setFromObject(view.object)
+  const box = boundsOf(view.object)
   const [center, size] = [box.getCenter(new Vector3()), box.getSize(new Vector3())]
   const camera = new PerspectiveCamera(24, 1, 0.01, 10)
   const away = (Math.max(size.x, size.y) / 2 + size.z / 6) / Math.tan((12 * Math.PI) / 180)

@@ -35,7 +35,7 @@
       "about": "The thin outer skin of the cell. The protein is built inside it, in the space around the nucleus.",
       "layer": "shell",
       "group": "walls",
-      "sources": ["os-cells"]
+      "sources": ["nhgri-plasma", "ml-making"]
     },
     {
       "id": "nuclear-envelope",
@@ -43,7 +43,7 @@
       "about": "The wall around the nucleus. It has openings, called pores. RNA can pass through them. The DNA stays inside.",
       "layer": "shell",
       "group": "walls",
-      "sources": ["os-cells"]
+      "sources": ["nhgri-nuclear"]
     },
     {
       "id": "dna",
@@ -51,7 +51,7 @@
       "about": "Two strands, wound around each other. The colored bars are the bases. A (green) pairs with T (red), and G (yellow) pairs with C (blue).",
       "layer": "inside",
       "group": "recipe",
-      "sources": ["os-dna"]
+      "sources": ["ml-dna"]
     },
     {
       "id": "packed-dna",
@@ -59,7 +59,7 @@
       "about": "The same double strand goes on, drawn as one thread. Here it is wound around proteins, like yarn around spools. That is how a long thread fits into a small nucleus.",
       "layer": "inside",
       "group": "recipe",
-      "sources": ["os-dna"]
+      "sources": ["nhgri-chromosomes"]
     },
     {
       "id": "messenger-rna",
@@ -67,15 +67,15 @@
       "about": "The copy of the gene. It is a single strand, and it has the base U (red) in the place of T.",
       "layer": "inside",
       "group": "recipe",
-      "sources": ["os-transcription"]
+      "sources": ["nhgri-rna", "nigms-polymerase", "nhgri-uracil"]
     },
     {
       "id": "polymerase",
       "name": "RNA polymerase",
-      "about": "An enzyme, which is a protein that does a job. It moves along the open DNA and joins the bases of the copy.",
+      "about": "A protein that works like a tiny machine. It opens the DNA, moves along it and builds the copy.",
       "layer": "inside",
       "group": "work",
-      "sources": ["os-transcription"]
+      "sources": ["nigms-polymerase"]
     },
     {
       "id": "ribosome",
@@ -83,7 +83,7 @@
       "about": "The place where proteins are built. It has a small part and a large part. They close around the messenger RNA.",
       "layer": "inside",
       "group": "work",
-      "sources": ["os-translation", "os-cells"]
+      "sources": ["nhgri-ribosome", "ml-making"]
     },
     {
       "id": "carrier",
@@ -91,7 +91,7 @@
       "about": "It carries one amino acid. The three bases at its foot fit three bases of the messenger RNA.",
       "layer": "inside",
       "group": "work",
-      "sources": ["os-translation"]
+      "sources": ["ml-making", "nhgri-ribosome"]
     },
     {
       "id": "amino-acids",
@@ -99,7 +99,7 @@
       "about": "Each ball is one amino acid. The chain gets longer by one ball for every three bases.",
       "layer": "inside",
       "group": "product",
-      "sources": ["os-translation"]
+      "sources": ["ml-making"]
     },
     {
       "id": "protein",
@@ -107,7 +107,7 @@
       "about": "A longer chain that was built before. It has folded into its own shape.",
       "layer": "inside",
       "group": "product",
-      "sources": ["os-molecules"]
+      "sources": ["ml-proteins", "nhgri-ribosome"]
     }
   ],
   "steps": [
@@ -118,16 +118,16 @@
       "parts": ["dna", "polymerase"],
       "at": 0.142,
       "closeUp": "dna",
-      "sources": ["os-transcription"]
+      "sources": ["nigms-polymerase"]
     },
     {
       "id": "copy",
       "name": "The gene is copied",
-      "body": "The enzyme moves along the lower strand. For each base it adds the partner to the copy. Where the DNA has A, the copy gets U.",
+      "body": "The polymerase moves along the lower strand and builds the copy. Each base gets its partner. Where the DNA has A, the copy gets U.",
       "parts": ["polymerase", "dna", "messenger-rna"],
       "at": 0.29,
       "closeUp": "messenger-rna",
-      "sources": ["os-transcription"]
+      "sources": ["nigms-polymerase", "nhgri-uracil", "ml-dna"]
     },
     {
       "id": "leave",
@@ -135,7 +135,7 @@
       "body": "The DNA closes again and stays where it is. The messenger RNA goes out through a pore in the nuclear envelope.",
       "parts": ["messenger-rna", "nuclear-envelope", "dna"],
       "at": 0.515,
-      "sources": ["os-transcription", "os-cells"]
+      "sources": ["ml-making", "nhgri-nuclear"]
     },
     {
       "id": "read",
@@ -144,7 +144,7 @@
       "parts": ["ribosome", "messenger-rna", "carrier", "amino-acids"],
       "at": 0.68,
       "closeUp": "ribosome",
-      "sources": ["os-translation"]
+      "sources": ["ml-making", "nhgri-ribosome"]
     },
     {
       "id": "grow",
@@ -153,7 +153,7 @@
       "parts": ["ribosome", "carrier", "amino-acids", "messenger-rna"],
       "at": 0.875,
       "closeUp": "amino-acids",
-      "sources": ["os-translation"]
+      "sources": ["ml-making"]
     },
     {
       "id": "stop",
@@ -161,7 +161,7 @@
       "body": "The last codon means stop. The ribosome lets the chain go and opens. A real chain is much longer, and it folds into a protein.",
       "parts": ["ribosome", "messenger-rna", "amino-acids", "protein"],
       "at": 0.94,
-      "sources": ["os-translation", "os-molecules"]
+      "sources": ["ml-making", "ml-proteins", "nhgri-ribosome"]
     }
   ],
   "speed": {
@@ -170,19 +170,19 @@
   },
   "facts": [
     {
-      "text": "Many ribosomes can read the same messenger RNA at the same time.",
-      "sources": ["os-translation"]
+      "text": "Each cell has many ribosomes.",
+      "sources": ["nhgri-ribosome"]
     },
     {
       "text": "The copy here reads AUG GAA CCU UAA. That means Met, Glu, Pro and stop.",
-      "sources": ["os-translation"]
+      "sources": ["ncbi-code"]
     }
   ],
   "simplifies": [
     "The gene, the ribosome and the RNA are drawn far too large for the cell. At true scale you could not see them here.",
     "This gene has only 12 bases for the copy. Real genes have hundreds or thousands.",
     "The copy is trimmed and gets a cap and a tail before it leaves the nucleus. This is not shown.",
-    "The enzyme opens the DNA only near the place where it works. Here the whole gene opens at once.",
+    "The polymerase opens the DNA only near the place where it works. Here the whole gene opens at once.",
     "The copy really comes off the DNA while it is being made. Here it stays in place until it is finished.",
     "The nuclear envelope really has two membranes, one inside the other. It is drawn as one wall.",
     "The copy moves straight ahead here, with its last letters first. Do not take this from the picture. It only shows that the copy goes out through a pore.",
@@ -192,68 +192,127 @@
   ],
   "sources": [
     {
-      "id": "os-cells",
-      "title": "Concepts of Biology, section 3.3: Eukaryotic Cells",
-      "publisher": "OpenStax, Rice University",
-      "url": "https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells",
+      "id": "ml-dna",
+      "title": "What is DNA?",
+      "publisher": "MedlinePlus Genetics, National Library of Medicine",
+      "url": "https://medlineplus.gov/genetics/understanding/basics/dna/",
       "accessed": "2026-12-28",
       "use": "reference",
       "quotes": [
-        "pores that control the passage of ions, molecules, and RNA between the nucleoplasm and the cytoplasm",
-        "Ribosomes are the cellular structures responsible for protein synthesis."
+        "DNA bases pair up with each other, A with T and C with G, to form units called base pairs.",
+        "Nucleotides are arranged in two long strands that form a spiral called a double helix."
       ]
     },
     {
-      "id": "os-dna",
-      "title": "Concepts of Biology, section 9.1: The Structure of DNA",
-      "publisher": "OpenStax, Rice University",
-      "url": "https://openstax.org/books/concepts-biology/pages/9-1-the-structure-of-dna",
+      "id": "nhgri-chromosomes",
+      "title": "Chromosomes Fact Sheet",
+      "publisher": "National Human Genome Research Institute",
+      "url": "https://www.genome.gov/about-genomics/fact-sheets/Chromosomes-Fact-Sheet",
       "accessed": "2026-12-28",
       "use": "reference",
       "quotes": [
-        "to form a right-handed helix, called a double helix.",
-        "namely, A pairs with T, and G pairs with C.",
-        "DNA is wrapped around proteins known as histones to form structures called nucleosomes."
+        "The unique structure of chromosomes keeps DNA tightly wrapped around spool-like proteins, called histones."
       ]
     },
     {
-      "id": "os-transcription",
-      "title": "Concepts of Biology, section 9.3: Transcription",
-      "publisher": "OpenStax, Rice University",
-      "url": "https://openstax.org/books/concepts-biology/pages/9-3-transcription",
+      "id": "ml-making",
+      "title": "How do genes direct the production of proteins?",
+      "publisher": "MedlinePlus Genetics, National Library of Medicine",
+      "url": "https://medlineplus.gov/genetics/understanding/howgeneswork/makingprotein/",
       "accessed": "2026-12-28",
       "use": "reference",
       "quotes": [
-        "Transcription requires the DNA double helix to partially unwind in the region of mRNA synthesis.",
-        "with the exception that RNA contains a uracil (U) in place of the thymine (T) found in DNA.",
-        "the mRNA transcript must be transported to the cytoplasm",
-        "Introns are removed and degraded while the pre-mRNA is still in the nucleus."
+        "Each sequence of three nucleotides, called a codon, usually codes for one particular amino acid.",
+        "A type of RNA called transfer RNA (tRNA) assembles the protein, one amino acid at a time.",
+        "Protein assembly continues until the ribosome encounters a \"stop\" codon"
       ]
     },
     {
-      "id": "os-translation",
-      "title": "Concepts of Biology, section 9.4: Translation",
-      "publisher": "OpenStax, Rice University",
-      "url": "https://openstax.org/books/concepts-biology/pages/9-4-translation",
+      "id": "nhgri-rna",
+      "title": "RNA (Ribonucleic Acid)",
+      "publisher": "National Human Genome Research Institute",
+      "url": "https://www.genome.gov/genetics-glossary/RNA-Ribonucleic-Acid",
       "accessed": "2026-12-28",
       "use": "reference",
       "quotes": [
-        "Ribosomes are made up of a large and a small subunit that come together for translation.",
-        "Translation begins when a tRNA anticodon recognizes a codon on the mRNA.",
-        "the polypeptide becomes one amino acid longer",
-        "When the ribosome encounters the stop codon, the growing polypeptide is released",
-        "Each mRNA molecule is simultaneously translated by many ribosomes, all synthesizing protein in the same direction."
+        "Unlike DNA, however, RNA is most often single-stranded.",
+        "Attached to each sugar is one of four bases: adenine (A), uracil (U), cytosine (C) or guanine (G)."
       ]
     },
     {
-      "id": "os-molecules",
-      "title": "Concepts of Biology, section 2.3: Biological Molecules",
-      "publisher": "OpenStax, Rice University",
-      "url": "https://openstax.org/books/concepts-biology/pages/2-3-biological-molecules",
+      "id": "nhgri-nuclear",
+      "title": "Nuclear Membrane",
+      "publisher": "National Human Genome Research Institute",
+      "url": "https://www.genome.gov/genetics-glossary/Nuclear-Membrane",
       "accessed": "2026-12-28",
       "use": "reference",
       "quotes": [
-        "The sequence and number of amino acids ultimately determine a protein’s shape, size, and function."
+        "The nuclear membrane is a double layer that encloses the cell’s nucleus",
+        "An array of small holes or pores in the nuclear membrane permits the selective passage of certain materials"
+      ]
+    },
+    {
+      "id": "nhgri-ribosome",
+      "title": "Ribosome",
+      "publisher": "National Human Genome Research Institute",
+      "url": "https://www.genome.gov/genetics-glossary/Ribosome",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["There are many ribosomes in each cell, each made up of two subunits."]
+    },
+    {
+      "id": "nigms-polymerase",
+      "title": "RNA Polymerase: A Target for New Antibiotic Drugs?",
+      "publisher": "National Institute of General Medical Sciences",
+      "url": "https://nigms.nih.gov/biobeat/2019/08/rna-polymerase-a-target-for-new-antibiotic-drugs",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "RNAP uses a crab-claw-like structure to grasp and unwind the DNA double helix at that spot.",
+        "RNAP then copies (“transcribes”) the gene into messenger RNA (mRNA), a molecule similar to DNA."
+      ]
+    },
+    {
+      "id": "ml-proteins",
+      "title": "What are proteins and what do they do?",
+      "publisher": "MedlinePlus Genetics, National Library of Medicine",
+      "url": "https://medlineplus.gov/genetics/understanding/howgeneswork/protein/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The sequence of amino acids determines each protein’s unique 3-dimensional structure and its specific function."
+      ]
+    },
+    {
+      "id": "nhgri-plasma",
+      "title": "Plasma Membrane (Cell Membrane)",
+      "publisher": "National Human Genome Research Institute",
+      "url": "https://www.genome.gov/genetics-glossary/Plasma-Membrane",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "the membrane found in all cells that separates the interior of the cell from the outside environment."
+      ]
+    },
+    {
+      "id": "ncbi-code",
+      "title": "The Genetic Codes: the standard code",
+      "publisher": "National Center for Biotechnology Information",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["The Standard Code (transl_table=1)"]
+    },
+    {
+      "id": "nhgri-uracil",
+      "title": "Uracil",
+      "publisher": "National Human Genome Research Institute",
+      "url": "https://www.genome.gov/genetics-glossary/Uracil",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "In RNA, uracil pairs with adenine.",
+        "In a DNA molecule, the nucleotide thymine (T) is used in place of uracil."
       ]
     }
   ]

@@ -13,8 +13,12 @@ const routes: [string, Route][] = [
   ['#course=fractions&lesson=one-part', { name: 'lesson', course: 'fractions', id: 'one-part' }],
   ['#course=fractions&lab=strips', { name: 'lab', course: 'fractions', id: 'strips' }],
   ['#course=fractions&assessment=check', { name: 'assessment', course: 'fractions', id: 'check' }],
+  ['#course=fractions&example=boards', { name: 'example', course: 'fractions', id: 'boards' }],
   ['#strengths', { name: 'strengths' }],
   ['#pathway=welding', { name: 'pathway', id: 'welding' }],
+  ['#fields', { name: 'fields' }],
+  ['#fields=physics', { name: 'fields', id: 'physics' }],
+  ['#fields=industry.energy', { name: 'fields', id: 'industry.energy' }],
   ['#settings', { name: 'settings' }],
 ]
 

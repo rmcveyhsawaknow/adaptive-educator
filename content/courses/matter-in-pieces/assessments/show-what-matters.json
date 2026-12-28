@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "show-what-matters",
-  "minutes": 14,
+  "minutes": 16,
   "title": "Show what you can do",
-  "summary": "Ten questions on particles, weight and finding out what something is.",
+  "summary": "Ten questions and a task on particles, weight and finding out what something is.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -127,6 +127,69 @@
       ],
       "explanation": "The particles have less space, so they bump into the plunger more often. That makes a stronger push.",
       "difficulty": 0
+    },
+    {
+      "id": "pump-task",
+      "type": "task",
+      "skills": ["science.matter.particles"],
+      "prompt": "Show what you know about the air in the ball pump, with no hints.",
+      "explanation": "With the handle up, the dots below the piston are the farthest apart. When the piston goes down, it squeezes them into less space. Their number stays the same until the valve opens.",
+      "difficulty": -0.2,
+      "points": 3,
+      "sources": ["sciencing-pumps", "hew-air"],
+      "goal": "Cut the pump open. Set the step in which the air below the piston has the most space. Then look closely at the part that squeezes the air when the handle goes down.",
+      "materials": [
+        {
+          "id": "test-pump",
+          "name": "Ball pump",
+          "equipment": "study-model",
+          "model": "ball-pump"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-cut",
+              "instruction": "Cut the pump open.",
+              "action": "set",
+              "target": "test-pump",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-space",
+              "instruction": "Set the step in which the air below the piston has the most space.",
+              "action": "set",
+              "target": "test-pump",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 1
+              },
+              "feedback": "Look only below the piston. When are the dots there the farthest apart?"
+            },
+            {
+              "id": "t-piston",
+              "instruction": "Look closely at the part that squeezes the air when the handle goes down.",
+              "action": "inspect",
+              "target": "test-pump-piston",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "What moves down in the tube, right above the dots?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "butter-pan",
