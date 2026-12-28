@@ -1,3 +1,4 @@
+import { suggestFields, type FieldProfile } from '../../../src/engine/fit'
 import { Coach, type CoachItem } from '../../../src/engine/coach'
 import type { LearningEvent } from '../../../src/engine/events'
 import { Mastery, type MasteryState } from '../../../src/engine/mastery'
@@ -293,6 +294,12 @@ export class SimulatedEngine {
     const state = { ...this.saved, mastery: [...this.mastery.all()] }
     const time = this.interests?.updated ?? 0
     return suggestPathways(this.graph, state, PATHWAYS, time, this.mastery).suggestions
+  }
+
+  /** The fields of study that fit. */
+  fields(profiles: readonly FieldProfile[]) {
+    const state = { ...this.saved, mastery: [...this.mastery.all()] }
+    return suggestFields(this.graph, state, profiles, this.interests?.updated ?? 0)
   }
 }
 
