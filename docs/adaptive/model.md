@@ -212,6 +212,10 @@ Shares depend on how much of the required baseline is secure. Required means eve
 For each activity, every track earns its current share as credit. The track with the most credit is served and pays 1. Only finished work is settled, so skipped baseline work stays owed, up to 3 activities. Credit uses today's shares, so baseline work done earlier never counts against the baseline later. A track with nothing to offer gives its turn away. The 25 percent that remains at the end is review.
 
 - **Baseline:** skills due for review first, least remembered first. Then the lowest-grade open skill whose prerequisites are secure. Within a grade, subjects take turns, and then the skill closest to proficient comes first. A prerequisite that no activity teaches yet does not block what follows.
+  - **Work far below grade (#372).** A skill more than two grades below the learner's grade is *assumed* when they likely have it. It then does not block what builds on it. Without this, a new grade 8 learner started with a grade 3 lesson. Safety skills are never assumed, and an assumed skill does not count as secure.
+    - *While the check of its subject waits*, such a skill is left out of core work, and so are activities that are mainly about it. That ends when the learner's answers have lowered its estimate to where they more likely do not have it. When the content has nothing nearer, core work gives its turn away and keeps its credit. Exploration may still offer these activities, and a path shows them when it has no other step.
+    - *After the check*, a skill is assumed at 80% confidence or more, and it comes last instead of first. A real gap falls below that, so the lowest gap comes first.
+    - Two grades is a judgment, not a measurement. Section 11 compares the 80% with other limits.
 - **Stretch:** the open skill with the highest `Σ weight(d) × (1 + score(d))` over the top two dimensions, leaving out those the learner dismissed. Baseline subjects must be above grade. Other subjects may start up to two grades below, because the learner may be new to them. Difficulty is at most 0.5 above the current estimate. If nothing fits, use any skill within 1.0 of the estimate. A skill of a path the learner follows gets 1 more (section 9). Apart from safety, stretch does not wait for prerequisites to be secure, because proving that takes many answers. The difficulty limit keeps it within reach.
 - **Exploration:** an offer of three subjects, led by those with the least evidence. A trade is always one of them while there is one left to try. For each, the offer is the next new activity of the course whose difficulty is closest to 1.0 below the estimate. The one with the least evidence is suggested, or the best match once interests are known. The learner picks.
 
@@ -312,6 +316,16 @@ Rules that weigh only wrong answers less had a smaller loss when all is silent, 
 
 Answers dropped by the first rule are not counted again from the event log, because no version with that rule was released.
 
+For work far below grade that a checked learner likely has (section 7), 200 learners over 12 weeks and 100 over 36:
+
+| Rule | Baseline truly known after 12 weeks | After 36 weeks | Coverage gained in 12 weeks, 10th percentile |
+| --- | --- | --- | --- |
+| **Last, from 80% confidence** | 77% | 91% | 14 points |
+| Last, from 50% confidence | 77% | 89% | 7 points |
+| No rule, lowest grade first | 76% | 90% | 16 points |
+
+The simulation has no waiting checks, because every learner there takes the placement on day one. That half of the rule is tested on the real courses.
+
 Placement was built later, in #21, and measured on 300 learners with a fixed bank of 156 items per subject:
 
 | Question | Chosen | Alternatives |
@@ -345,8 +359,8 @@ Three items get most of the gain, so authors are asked for one easier and one ha
 | Already known claims that are true | at least 95% | 99% |
 | Baseline share for any learner while under 80% secure | at least 50% | 58% |
 | Baseline share once 80% is secure, average | at least 35% | 48% |
-| Baseline coverage gained in 12 weeks, 10th percentile | at least 10 points | 16 |
-| Baseline truly known after 36 weeks, average | at least 80% | 90% |
+| Baseline coverage gained in 12 weeks, 10th percentile | at least 10 points | 14 |
+| Baseline truly known after 36 weeks, average | at least 80% | 91% |
 | The same as estimated by the engine | at least 80% | 89% |
 | Stretch work above grade | at least 40% | 51% |
 | Strength rank correlation with the truth | at least 0.65 | 0.73 |

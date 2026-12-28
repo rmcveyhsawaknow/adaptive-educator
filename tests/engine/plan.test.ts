@@ -281,6 +281,62 @@ describe('checks', () => {
     expect(after.items[0]).toMatchObject({ kind: 'check', done: true })
     expect(after.credit).toEqual(plan.credit)
   })
+
+  describe('that still wait', () => {
+    const older: EngineState = { mastery: [], records: { start: { grade: 7 } } }
+    const core = (state: EngineState) =>
+      withChecks
+        .plan(state, noon(1))
+        .items.filter(({ kind }) => kind === 'baseline')
+        .map(({ skill }) => graph.get(skill!))
+    const mathGrades = (state: EngineState) =>
+      core(state).flatMap(({ id, grade }) => (id.startsWith('math') ? [grade] : []))
+    const answer = (skill: string, score: number): LearningEvent => ({
+      type: 'lesson',
+      course: 'math-number',
+      activity: 'g3-a',
+      time: noon(0),
+      verb: 'answered',
+      object: 'i',
+      skills: [skill],
+      difficulty: graph.difficulty(skill),
+      guess: 0,
+      score,
+      hints: 0,
+      attempt: 1,
+      seconds: 20,
+      readAloud: true,
+      modality: 'read',
+    })
+
+    it('keep core work within two grades, for the whole week', () => {
+      const planned = core(older)
+      expect(planned.length).toBeGreaterThan(3)
+      expect(Math.min(...planned.map(({ grade }) => grade))).toBe(7 - PLAN.nearGrades)
+    })
+
+    it('do not hide a gap that the learner’s own answers show', () => {
+      const right = save(older, [answer('math.number.g3', 1)])
+      expect(Math.min(...mathGrades(right))).toBe(5)
+      const wrong = save(
+        older,
+        Array.from({ length: 4 }, () => answer('math.number.g3', 0)),
+      )
+      expect(core(wrong).map(({ id }) => id)).toContain('math.number.g3')
+    })
+
+    it('give way to the lowest gap once the subject was checked', () => {
+      const mastery = new Mastery(graph, older)
+      const ids = graph.skills.filter(({ id }) => id.startsWith('math')).map(({ id }) => id)
+      mastery.seed(ids, GRADE_LEVEL[3]!, 0.5, noon(0))
+      const placement = { running: {}, results: { math: { ...result, ability: GRADE_LEVEL[3]! } } }
+      const state = { mastery: mastery.changes(), records: { ...older.records, placement } }
+      expect(mathGrades(state)[0]).toBe(3)
+      // Reading was not checked, so the result in math says nothing about it.
+      const reading = core(state).filter(({ id }) => id.startsWith('ela'))
+      expect(reading.every(({ grade }) => grade >= 5)).toBe(true)
+    })
+  })
 })
 
 describe('after a session', () => {
