@@ -1,0 +1,323 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-screen-for-everyone",
+  "title": "A screen for everyone",
+  "summary": "Find what keeps people out of a screen or machine, and fix it.",
+  "skills": ["computing.design.user-needs"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-open",
+        "type": "choice",
+        "skills": ["computing.design.user-needs"],
+        "prompt": "Which question is *open*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Is the text large enough?”",
+            "feedback": "This one can be answered with yes or no."
+          },
+          {
+            "id": "b",
+            "text": "“What did you read first?”"
+          },
+          {
+            "id": "c",
+            "text": "“You like it, don’t you?”",
+            "feedback": "This one pushes you toward yes."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one can’t be answered with yes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It leaves room for any answer.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "screens",
+      "type": "image",
+      "title": "Two screens",
+      "image": {
+        "src": "media/screens.svg",
+        "alt": "Two screens. 1: “Tariff zone?” in pale gray, six green and red dots with labels such as 1A. 2: “Where to?” and three large dark buttons: City, Airport, Zoo."
+      },
+      "body": "Both screens sell the same tickets. Which one would you like to use? Which one could a visitor use on the first day in town? Find at least three differences."
+    },
+    {
+      "id": "access",
+      "type": "text",
+      "title": "Three questions",
+      "body": "If people with different abilities can use a thing, it is **accessible**. For screens, there are guidelines that many countries use. They have four main ideas. Here are the first three, as plain questions: Can everyone *notice* it? Can everyone *use* it? Can everyone *understand* it? The fourth idea is that it must work with many devices.",
+      "sources": ["w3c-principles"]
+    },
+    {
+      "id": "notice",
+      "type": "text",
+      "title": "Notice",
+      "body": "**Can everyone notice it?**\n\n- Dark text on a light background, or the other way around. This difference is called *contrast*.\n- Never color alone. Not everyone can tell red from green. Add a word or a symbol.\n- A short text for each picture. A *screen reader* is a program that reads the screen aloud, and it can’t see pictures.\n- **Captions** for each video. These are the spoken words and sounds as text on the screen.",
+      "sources": ["w3c-principles"]
+    },
+    {
+      "id": "use",
+      "type": "image",
+      "title": "Use",
+      "image": {
+        "src": "media/reach.svg",
+        "alt": "A machine with a scale in inches. From 15 to 48 is marked “easy to reach”. Ticket slot at 30, help button at 42, pay button at 58."
+      },
+      "body": "**Can everyone use it?** Buttons must be large, and people must have enough time. On a computer, everything must also work with the keyboard and not only with a mouse. Real machines have rules, too. In the United States, buttons and slots in public places must usually be 15 to 48 inches (38 to 122 cm) above the floor. One hand must be enough, without a tight grip.",
+      "sources": ["access-reach", "w3c-principles"]
+    },
+    {
+      "id": "understand",
+      "type": "text",
+      "title": "Understand",
+      "body": "**Can everyone understand it?** Use words that people know. Keep the same button in the same place. And when something goes wrong, say what to do. “Error 47” helps no one. “The card was not read. Please try again.” does.",
+      "sources": ["w3c-principles"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A form on a website turns a box red if something is wrong in it. That is all. Who has a problem, and how would you fix it?",
+      "work": [
+        "Someone who can’t tell red from gray does not see it.",
+        "Someone with a screen reader does not hear it.",
+        "And no one learns *what* is wrong."
+      ],
+      "answer": "Add a symbol and a sentence beside the box: “Please write the date like this: 05/14.” Now it works for all three."
+    },
+    {
+      "id": "try-fix",
+      "type": "check",
+      "title": "Open the door",
+      "item": {
+        "id": "barrier-fix",
+        "type": "match",
+        "skills": ["computing.design.user-needs"],
+        "prompt": "Match each problem with the best fix.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "A video has no words for people who can’t hear.",
+            "right": "captions"
+          },
+          {
+            "id": "p2",
+            "left": "A screen reader can’t say what a picture shows.",
+            "right": "a short text for the picture"
+          },
+          {
+            "id": "p3",
+            "left": "The menu works only with a mouse.",
+            "right": "the same with the keyboard"
+          },
+          {
+            "id": "p4",
+            "left": "The words are pale gray on white.",
+            "right": "more contrast"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it about hearing, seeing, or moving?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each fix opens the door for someone.",
+        "difficulty": 1.35,
+        "sources": ["w3c-principles"]
+      },
+      "others": [
+        {
+          "id": "accessible-word",
+          "type": "choice",
+          "skills": ["computing.design.user-needs"],
+          "prompt": "What does *accessible* mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "People with different abilities can use it."
+            },
+            {
+              "id": "b",
+              "text": "It costs nothing.",
+              "feedback": "The price is another question."
+            },
+            {
+              "id": "c",
+              "text": "It has the newest design.",
+              "feedback": "New things can keep people out, too."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who can use it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is about who can use a thing.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "trail-map",
+          "type": "choice",
+          "skills": ["computing.design.user-needs"],
+          "prompt": "On a map, open trails are green and closed trails are red. What is the best fix?",
+          "options": [
+            {
+              "id": "a",
+              "text": "brighter green and brighter red",
+              "feedback": "Some people still can’t tell them apart."
+            },
+            {
+              "id": "b",
+              "text": "a note that says “colors matter”",
+              "feedback": "How does this help someone who can’t see them?"
+            },
+            {
+              "id": "c",
+              "text": "solid and dashed lines as well"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What could show the difference without color?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then the map does not depend on color alone.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "try-reach",
+      "type": "check",
+      "title": "In reach?",
+      "item": {
+        "id": "too-high",
+        "type": "choice",
+        "skills": ["computing.design.user-needs"],
+        "prompt": "Look at the machine again. What has to change so that all parts are between 15 and 48 inches?",
+        "image": {
+          "src": "media/reach.svg",
+          "alt": "A machine with a scale in inches. From 15 to 48 is marked “easy to reach”. Ticket slot at 30, help button at 42, pay button at 58."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "The ticket slot must go up.",
+            "feedback": "30 inches is between 15 and 48."
+          },
+          {
+            "id": "b",
+            "text": "The pay button must go down."
+          },
+          {
+            "id": "c",
+            "text": "The help button must go down.",
+            "feedback": "42 inches is between 15 and 48."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which part is outside of 15 to 48 inches?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The pay button is at 58 inches. Many people in wheelchairs, short people and children can’t reach it.",
+        "difficulty": 1.4,
+        "sources": ["access-reach"]
+      },
+      "others": [
+        {
+          "id": "ten-seconds",
+          "type": "choice",
+          "skills": ["computing.design.user-needs"],
+          "prompt": "A ticket machine goes back to the start after 10 seconds. For whom is this hardest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "someone who reads slowly"
+            },
+            {
+              "id": "b",
+              "text": "someone in a hurry",
+              "feedback": "This person is quick."
+            },
+            {
+              "id": "c",
+              "text": "someone who knows it well",
+              "feedback": "This person needs little time."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who needs more than 10 seconds?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Give people time, or let them ask for more.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "smooth-glass",
+          "type": "choice",
+          "skills": ["computing.design.user-needs"],
+          "prompt": "A new oven has no knobs, only a smooth glass screen. Why can this be hard for a blind person?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Glass gets too hot to touch.",
+              "feedback": "The question is how to find a button."
+            },
+            {
+              "id": "b",
+              "text": "The oven is too loud.",
+              "feedback": "A sound could even help."
+            },
+            {
+              "id": "c",
+              "text": "The fingers find no buttons."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How does a person find a knob without seeing it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Raised marks or a voice would help. So a modern look can take something away.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Without sound, without sight",
+      "body": "Turn the sound of a video off. Then listen to another one with your eyes closed. What did you miss each time? What would have helped?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Test and improve”, people try out your idea."
+    }
+  ]
+}

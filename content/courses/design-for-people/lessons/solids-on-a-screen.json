@@ -1,0 +1,266 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "solids-on-a-screen",
+  "title": "Solids on a screen",
+  "summary": "Plan a 3D model from boxes, cylinders, spheres and cones.",
+  "skills": ["computing.design.model-3d"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Things that do not exist yet",
+      "body": "A chair, a phone case, the handle of a door. Long before you can touch such things, they are on a screen. Someone built them there, turned them around, and changed them many times. It cost nothing but time. How do you build with nothing?"
+    },
+    {
+      "id": "directions",
+      "type": "image",
+      "title": "Three directions",
+      "image": {
+        "src": "media/directions.svg",
+        "alt": "A box in a slanted view. An arrow to the right: x, width. An arrow to the back: y, depth. An arrow up: z, height."
+      },
+      "body": "Programs for this are called **CAD**, which stands for *computer-aided design*. They need three directions. Here, *x* goes to the right, *y* goes to the back, and *z* goes up. The floor is at z = 0. With three numbers, you can name any place in the room."
+    },
+    {
+      "id": "solids",
+      "type": "image",
+      "title": "A box of solids",
+      "image": {
+        "src": "media/solids.svg",
+        "alt": "Four solids. A box needs 3 sizes, a cylinder 2, a sphere 1 and a cone 2."
+      },
+      "body": "You start with simple solids. You type in their sizes. A *box* needs a width, a depth and a height. A *cylinder* needs a diameter and a height. A *sphere* needs only a diameter, and a *cone* needs a diameter and a height. The **diameter** is the width of a circle, straight across the middle. Some programs ask for the *radius* instead, which is half of it."
+    },
+    {
+      "id": "move",
+      "type": "text",
+      "title": "Move, rotate, copy",
+      "body": "A new solid often appears at one corner, where x, y and z are 0. Then you **move** it to its place, **rotate** it, which means turn it, or **copy** it. A table has four legs, but you build only one. You copy it three times and move the copies.",
+      "sources": ["freecad-manual"]
+    },
+    {
+      "id": "stool",
+      "type": "image",
+      "title": "Five solids",
+      "image": {
+        "src": "media/stool.svg",
+        "alt": "A stool. A flat box, 4 cm high, lies on four cylinders. The cylinders are 40 cm high."
+      },
+      "body": "This stool has five solids: a flat box and four cylinders. The legs stand on the floor, so they start at z = 0. They are 40 cm high. The seat lies on top of them. So it starts at z = 40."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The seat of the stool is 4 cm high and starts at z = 40. How high is the whole stool? What would happen if the seat started at z = 38?",
+      "work": [
+        "The seat goes from 40 up to 40 + 4 = 44.",
+        "At z = 38, the seat would go from 38 to 42.",
+        "The legs would stick 2 cm into the seat. A screen lets you do this. Real wood does not."
+      ],
+      "answer": "The stool is 44 cm high. Always check where one part ends and the next one begins."
+    },
+    {
+      "id": "try-solids",
+      "type": "check",
+      "title": "Find the solids",
+      "item": {
+        "id": "which-solid",
+        "type": "match",
+        "skills": ["computing.design.model-3d"],
+        "prompt": "Which solid would you start with? Match them.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "a can of soup",
+            "right": "cylinder"
+          },
+          {
+            "id": "p2",
+            "left": "a carton of cereal",
+            "right": "box"
+          },
+          {
+            "id": "p3",
+            "left": "a marble",
+            "right": "sphere"
+          },
+          {
+            "id": "p4",
+            "left": "a party hat",
+            "right": "cone"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one rolls in all directions? Which one ends in a point?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Look for the simple solid inside the real thing.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "up-is-z",
+          "type": "choice",
+          "skills": ["computing.design.model-3d"],
+          "prompt": "In this lesson, which direction goes *up*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "x",
+              "feedback": "x goes to the right."
+            },
+            {
+              "id": "b",
+              "text": "y",
+              "feedback": "y goes to the back."
+            },
+            {
+              "id": "c",
+              "text": "z"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which arrow in the first picture goes up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The floor is at z = 0.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "lying-log",
+          "type": "choice",
+          "skills": ["computing.design.model-3d"],
+          "prompt": "You need a log that lies on the ground. You make a cylinder, and it stands upright. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "rotate it"
+            },
+            {
+              "id": "b",
+              "text": "copy it",
+              "feedback": "Then you have two that stand."
+            },
+            {
+              "id": "c",
+              "text": "make it higher",
+              "feedback": "Then it is a taller log that stands."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How do you get a standing thing to lie?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Turn it by 90 degrees. Then move it up or down, until it just touches the floor.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-height",
+      "type": "check",
+      "title": "Part on part",
+      "item": {
+        "id": "lamp-z",
+        "type": "numeric",
+        "skills": ["computing.design.model-3d"],
+        "prompt": "You build a lamp. A round foot, 3 cm high, stands on the floor. A pole of 25 cm stands on the foot. The shade sits on top of the pole. At which z does the shade start, in cm?",
+        "answer": 28,
+        "unit": "cm",
+        "hints": [
+          {
+            "text": "Go up from the floor, part by part.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 + 25 = 28.",
+        "difficulty": 1,
+        "mistakes": [
+          {
+            "answer": 25,
+            "feedback": "The pole does not start at the floor. It stands on the foot."
+          },
+          {
+            "answer": 22,
+            "feedback": "Add the two heights."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "box-sizes",
+          "type": "numeric",
+          "skills": ["computing.design.model-3d"],
+          "prompt": "How many sizes do you type in for a box?",
+          "answer": 3,
+          "hints": [
+            {
+              "text": "Think of the three directions.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Width, depth and height.",
+          "difficulty": 0.5,
+          "mistakes": [
+            {
+              "answer": 1,
+              "feedback": "This is enough for a sphere."
+            },
+            {
+              "answer": 2,
+              "feedback": "This is enough for a cylinder."
+            }
+          ]
+        },
+        {
+          "id": "right-leg",
+          "type": "numeric",
+          "skills": ["computing.design.model-3d"],
+          "prompt": "The seat of a bench goes from x = 0 to x = 90 cm. Each leg is a box, 6 cm wide. The right side of the last leg should end exactly at the end of the seat. At which x does this leg start, in cm?",
+          "answer": 84,
+          "unit": "cm",
+          "hints": [
+            {
+              "text": "Where does the leg end? How wide is it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It ends at 90 and is 6 wide. 90 − 6 = 84.",
+          "difficulty": 1.4,
+          "mistakes": [
+            {
+              "answer": 90,
+              "feedback": "Then the leg would begin where the seat ends."
+            },
+            {
+              "answer": 96,
+              "feedback": "Then the leg would be outside of the seat."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "See the solids",
+      "body": "Take something from your desk. Which simple solids is it made of? What sizes would you type in?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Add and cut away”, you make holes and handles."
+    }
+  ]
+}

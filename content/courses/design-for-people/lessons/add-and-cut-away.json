@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "add-and-cut-away",
+  "title": "Add and cut away",
+  "summary": "Join solids, cut holes, and change a model for the person who uses it.",
+  "skills": ["computing.design.model-3d"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-top",
+        "type": "numeric",
+        "skills": ["computing.design.model-3d"],
+        "prompt": "A candle, 12 cm high, stands on a box that is 5 cm high. The box stands on the floor. At which z is the top of the candle, in cm?",
+        "answer": 17,
+        "unit": "cm",
+        "hints": [
+          {
+            "text": "Where does the candle start?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 + 12 = 17.",
+        "difficulty": 0.95,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "The candle does not stand on the floor."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mug",
+      "type": "image",
+      "title": "A mug from cylinders",
+      "image": {
+        "src": "media/mug.svg",
+        "alt": "Three steps. 1: a solid cylinder. 2: the same cylinder with a smaller one cut out of it. 3: the same with a handle at its side."
+      },
+      "body": "There is no solid called “mug”. But you can make one from cylinders. Look at the three steps. What happens in step 2?"
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Add and cut",
+      "body": "There are two moves that you need all the time. **Add** joins two solids into one. **Cut** takes away from the first solid what the second one covers. So a hole is nothing but a solid that you take away. There is a third move, too: keep only the part that both solids share. Real CAD programs call these *Boolean operations*.",
+      "sources": ["freecad-manual"]
+    },
+    {
+      "id": "long",
+      "type": "text",
+      "title": "A little longer",
+      "body": "A tip for holes: make the cutting solid a little *longer* than the part. If both end at the same place, the program can get confused, and the cut may fail.",
+      "sources": ["freecad-manual"]
+    },
+    {
+      "id": "order",
+      "type": "image",
+      "title": "What comes first?",
+      "image": {
+        "src": "media/order.svg",
+        "alt": "A post goes down through a block. First cut, then add: the post fills the hole. First add, then cut: a round hole goes through post and block."
+      },
+      "body": "The order matters. Here, a post goes down through a block, and a round hole should go through both. On the left, the hole was cut first. Then the post was added, and it filled the hole. On the right, it was the other way around."
+    },
+    {
+      "id": "wall",
+      "type": "text",
+      "title": "How thick is the wall?",
+      "body": "What is left after a cut is the *wall*. A mug is 80 mm wide on the outside and 72 mm on the inside. The difference is 8 mm. But there is a wall on each side, so each one is 4 mm thick."
+    },
+    {
+      "id": "person",
+      "type": "text",
+      "title": "Change it for the person",
+      "body": "Sizes are numbers, and numbers are easy to change. This is the great strength of CAD. Someone whose fingers hurt needs a thicker handle. Someone with large hands needs more room in it. You type in a new number, and the model changes. So one design can fit many people."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You plan a pencil holder. The outside is a box of 60 × 60 mm, 100 mm high. The walls and the bottom should be 4 mm thick. Which box do you cut out?",
+      "work": [
+        "The width inside: 60 − 4 − 4 = 52 mm. The depth is the same.",
+        "The cut starts 4 mm above the floor, at z = 4. So the bottom stays.",
+        "It must go out at the top. So it ends higher than 100 mm."
+      ],
+      "answer": "A box of 52 × 52 mm, at least 97 mm high, that starts at z = 4."
+    },
+    {
+      "id": "try-build",
+      "type": "check",
+      "title": "Add or cut?",
+      "item": {
+        "id": "how-to-build",
+        "type": "match",
+        "skills": ["computing.design.model-3d"],
+        "prompt": "Match each thing with how you build it.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "a ring",
+            "right": "a flat cylinder, cut out a smaller one"
+          },
+          {
+            "id": "p2",
+            "left": "a snowman",
+            "right": "three spheres, add them"
+          },
+          {
+            "id": "p3",
+            "left": "a birdhouse with a round door",
+            "right": "a box, cut out a cylinder"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which ones have a hole?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Is something there, or is something missing? Add or cut.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "a-hole",
+          "type": "choice",
+          "skills": ["computing.design.model-3d"],
+          "prompt": "How do you make a hole in a model?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Paint a black circle on it.",
+              "feedback": "It would still be solid."
+            },
+            {
+              "id": "b",
+              "text": "Cut out a cylinder."
+            },
+            {
+              "id": "c",
+              "text": "Add a small sphere.",
+              "feedback": "Then there is a bump."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which move takes something away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A hole is a solid that you take away.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "closed-hole",
+          "type": "choice",
+          "skills": ["computing.design.model-3d"],
+          "prompt": "You cut a hole into a wall. Then you add a second wall right in the same place. The hole is gone. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Add first, then cut."
+            },
+            {
+              "id": "b",
+              "text": "Make the hole larger.",
+              "feedback": "The second wall would fill it again."
+            },
+            {
+              "id": "c",
+              "text": "Add a third wall.",
+              "feedback": "What closed the hole?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What closed the hole?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The second wall filled the hole. So the cut has to come last.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-wall",
+      "type": "check",
+      "title": "Walls and handles",
+      "item": {
+        "id": "tube-wall",
+        "type": "numeric",
+        "skills": ["computing.design.model-3d"],
+        "prompt": "A tube is 50 mm wide on the outside and 42 mm on the inside. How thick is its wall, in mm?",
+        "answer": 4,
+        "unit": "mm",
+        "hints": [
+          {
+            "text": "The difference is shared by two sides.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "50 − 42 = 8. This is for both sides together, so each wall is 4 mm.",
+        "difficulty": 0.95,
+        "mistakes": [
+          {
+            "answer": 8,
+            "feedback": "This is both walls together."
+          },
+          {
+            "answer": 92,
+            "feedback": "Subtract the two widths."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "through-plate",
+          "type": "choice",
+          "skills": ["computing.design.model-3d"],
+          "prompt": "A plate is 20 mm thick. How long should the cylinder be that cuts a hole all the way through?",
+          "options": [
+            {
+              "id": "a",
+              "text": "15 mm",
+              "feedback": "It would not go through."
+            },
+            {
+              "id": "b",
+              "text": "exactly 20 mm",
+              "feedback": "If both end at the same place, the cut may fail."
+            },
+            {
+              "id": "c",
+              "text": "24 mm"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Should it be shorter, equal or longer?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Let it stick out a little on both sides.",
+          "difficulty": 0.5,
+          "sources": ["freecad-manual"]
+        },
+        {
+          "id": "handle-length",
+          "type": "numeric",
+          "skills": ["computing.design.model-3d"],
+          "prompt": "You design a handle for Rosa. Her hand is 80 mm wide, and she needs 5 mm of free room on each side. At each end of the handle, there is a post of 12 mm. How long is the whole handle, in mm?",
+          "answer": 114,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "Draw it: post, room, hand, room, post.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 + 80 + 5 = 90 for the hand. 12 + 90 + 12 = 114.",
+          "difficulty": 1.4,
+          "mistakes": [
+            {
+              "answer": 90,
+              "feedback": "Add the two posts as well."
+            },
+            {
+              "answer": 97,
+              "feedback": "There is room on both sides and a post at both ends."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Build for someone",
+      "body": "Many schools and libraries have a CAD program or a 3D printer, and some programs are free. What would you build for someone you know? What would you have to measure first?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Who gets in?”, you look at more than the thing itself."
+    }
+  ]
+}
