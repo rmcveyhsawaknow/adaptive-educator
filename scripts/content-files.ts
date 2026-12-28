@@ -4,8 +4,15 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative, resolve, sep } from 'node:path'
 import type { Plugin } from 'vite'
 import { gradeBandSchema, type Pathway } from '../src/schema/content.ts'
-import type { ContentIndex, CourseCard, StateCoverage, StateList } from '../src/schema/content-index.ts'
+import type {
+  ContentIndex,
+  CourseCard,
+  FieldList,
+  StateCoverage,
+  StateList,
+} from '../src/schema/content-index.ts'
 import type { Coverage } from '../src/schema/coverage.ts'
+import { needRecords } from '../src/schema/fields.ts'
 import type { StateFacts } from '../src/schema/states.ts'
 import { validateContent, type ContentLibrary } from '../src/schema/validate.ts'
 
@@ -52,6 +59,28 @@ export function buildStates(library: ContentLibrary, sources = '{"sources":[]}')
   )
 }
 
+/** Puts fields, industries and need in one file. A source is named by the file it is written in and its id. */
+export function buildFields({ fields, industries, need }: ContentLibrary): FieldList {
+  const files = [...need.values()]
+  const cited = <T extends { sources: string[] }>(entries: T[] = [], file: string) =>
+    entries.map((entry) => ({ ...entry, sources: entry.sources.map((id) => `${file}/${id}`) }))
+  return {
+    fields: [...fields.values()].map(({ $schema: _, courses: _c, pathways: _p, ...field }) => field),
+    industries: [...industries.values()].map(({ $schema: _, ...industry }) => industry),
+    need: files.flatMap((file) => cited(needRecords(file), file.id)),
+    drivers: files.flatMap((file) => cited(file.drivers, file.id)),
+    sources: Object.fromEntries(
+      files.flatMap((file) => file.sources.map((source) => [`${file.id}/${source.id}`, source])),
+    ),
+  }
+}
+
+/** The fields that list a course or a pathway, for its card. */
+const fieldsOf = ({ fields }: ContentLibrary, kind: 'courses' | 'pathways', id: string) => {
+  const list = [...fields.values()].filter((field) => field[kind]?.includes(id)).map((field) => field.id)
+  return list.length > 0 && { fields: list }
+}
+
 const countCoverage = ({ courses }: ContentLibrary, { compared, subjects }: Coverage): StateCoverage => ({
   compared,
   subjects: Object.fromEntries(
@@ -70,7 +99,7 @@ const countCoverage = ({ courses }: ContentLibrary, { compared, subjects }: Cove
 export function buildIndex(library: ContentLibrary, drafts: boolean): ContentIndex {
   const courses = [...library.courses.values()]
     .filter(({ course }) => drafts || course.status === 'published')
-    .map(({ course, lessons, labs, assessments }): CourseCard => {
+    .map(({ course, lessons, labs, assessments, examples }): CourseCard => {
       const { id, status, subject, title, summary, gradeBand, environment, skills, interests, minutes } =
         course
       const parts = { lesson: lessons, lab: labs, assessment: assessments }
@@ -100,10 +129,14 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
         summary,
         gradeBand,
         environment,
+        ...fieldsOf(library, 'courses', id),
         skills,
         ...(interests && { interests }),
         minutes,
         activities,
+        ...(examples.size > 0 && {
+          examples: [...examples.values()].map(({ id, title, industry }) => ({ id, title, industry })),
+        }),
       }
     })
   const wings = new Set<string>()
@@ -143,6 +176,7 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
         title,
         summary,
         family,
+        ...fieldsOf(library, 'pathways', id),
         aptitudes,
         interests,
         skills: stages.flatMap(({ skills }) => skills),
@@ -218,6 +252,13 @@ export function shippedPathway(pathway: Pathway, index: ContentIndex): Pathway {
   }
 }
 
+/** Files that are not in the folder but made from it, by address. */
+const MADE: Record<string, (library: ContentLibrary, files: Map<string, string>) => object> = {
+  '/content/index.json': (library) => buildIndex(library, true),
+  '/content/states.json': (library, files) => buildStates(library, files.get(SOURCES)),
+  '/content/fields.json': buildFields,
+}
+
 /** `drafts` puts unpublished courses into a build too, for a private look at them or a test. */
 export function contentFiles(root = 'content', drafts = !!process.env.DRAFTS): Plugin {
   const load = () => {
@@ -239,6 +280,8 @@ export function contentFiles(root = 'content', drafts = !!process.env.DRAFTS): P
       this.emitFile({ type: 'asset', fileName: 'content/index.json', source: JSON.stringify(index) })
       const states = JSON.stringify(buildStates(library, files.get(SOURCES)))
       this.emitFile({ type: 'asset', fileName: 'content/states.json', source: states })
+      const fields = JSON.stringify(buildFields(library))
+      this.emitFile({ type: 'asset', fileName: 'content/fields.json', source: fields })
       for (const [file, text] of files) {
         if (!isShipped(file, index, library)) continue
         const pathway = library.pathways.get(/^pathways\/(.+)\.json$/.exec(file)?.[1] ?? '')
@@ -259,14 +302,12 @@ export function contentFiles(root = 'content', drafts = !!process.env.DRAFTS): P
       server.watcher.on('change', reload).on('add', reload).on('unlink', reload)
       server.middlewares.use((request, response, next) => {
         const file = request.url?.split('?')[0]
-        if (file !== '/content/index.json' && file !== '/content/states.json') return next()
+        const make = MADE[file ?? '']
+        if (!make) return next()
         try {
           const { files, library } = load()
-          const made = file.endsWith('states.json')
-            ? buildStates(library, files.get(SOURCES))
-            : buildIndex(library, true)
           response.setHeader('content-type', 'application/json')
-          response.end(JSON.stringify(made))
+          response.end(JSON.stringify(make(library, files)))
         } catch (error) {
           next(error)
         }

@@ -58,7 +58,7 @@ Return `studies`, the place that events get, to show the words about the [study 
 
 ## Content
 
-Two files are made by the build: `index.json` with all courses, and `states.json` with [the facts about each state](content/states.md).
+Three files are made by the build: `index.json` with all courses, `fields.json` with [fields, industries and the need for people](content/fields.md), and `states.json` with [the facts about each state](content/states.md).
 
 `context.content` reads course data (`src/app/content.ts`). `scripts/content-files.ts` puts the files of `content/` into the build and writes an index of the courses. A build has published courses only. `npm run dev` also shows drafts.
 

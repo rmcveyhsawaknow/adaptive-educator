@@ -1,7 +1,7 @@
 import type { Catalog } from '../../../src/engine/catalog'
 import { INTERESTS } from '../../../src/engine/interests'
 import type { PathwayProfile } from '../../../src/engine/pathways'
-import { difficultyOf, GRADE_LEVEL, type Challenge } from '../../../src/engine/scale'
+import { difficultyOf, GRADE_LEVEL, LAST_GRADE, type Challenge } from '../../../src/engine/scale'
 import { DIMENSIONS, SkillGraph, type Dimension } from '../../../src/engine/skill-graph'
 import { Rng } from './rng'
 
@@ -144,7 +144,7 @@ export function buildSkills(seed: number): Skill[] {
   const skills: Skill[] = []
   SUBJECTS.forEach((subject, s) => {
     let previous: number[] = []
-    for (let grade = 0; grade < GRADE_LEVEL.length; grade++) {
+    for (let grade = 0; grade <= LAST_GRADE; grade++) {
       const current: number[] = []
       for (let k = 0; k < CHALLENGES.length; k++) {
         // Skills in one subject lean on its dimensions in different proportions.
@@ -200,7 +200,7 @@ export function buildCatalog(skills: Skill[]): Catalog {
       interests: Object.fromEntries(INTERESTS.map((type, i) => [type, interest[i]])),
     })),
     courses: SUBJECTS.flatMap(({ name }, s) =>
-      GRADE_LEVEL.map((_, grade) => ({
+      GRADE_LEVEL.slice(0, LAST_GRADE + 1).map((_, grade) => ({
         id: `c${s}-${grade}`,
         subject: `s${s}`,
         trade: name === 'workshop',

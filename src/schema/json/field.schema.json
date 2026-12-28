@@ -1,0 +1,74 @@
+{
+  "title": "Adaptive Educator field",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": { "$ref": "#/definitions/__schema0" },
+    "id": { "$ref": "#/definitions/__schema2" },
+    "title": { "$ref": "#/definitions/__schema3" },
+    "summary": { "$ref": "#/definitions/__schema5" },
+    "jobs": { "$ref": "#/definitions/__schema6" },
+    "days": { "$ref": "#/definitions/__schema8" },
+    "industries": { "$ref": "#/definitions/__schema11" },
+    "pathways": { "$ref": "#/definitions/__schema13" },
+    "courses": { "$ref": "#/definitions/__schema14" }
+  },
+  "required": ["id", "title", "summary", "jobs", "days", "industries"],
+  "additionalProperties": false,
+  "description": "A field of study, with its courses and pathways, and the industries it leads to",
+  "definitions": {
+    "__schema0": {
+      "description": "Path to the JSON Schema, for editor help",
+      "allOf": [{ "$ref": "#/definitions/__schema1" }]
+    },
+    "__schema1": { "type": "string" },
+    "__schema2": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "__schema3": { "maxLength": 60, "allOf": [{ "$ref": "#/definitions/__schema4" }] },
+    "__schema4": { "type": "string", "maxLength": 160, "pattern": "^[^\\r\\n]*$" },
+    "__schema5": {
+      "type": "string",
+      "maxLength": 400,
+      "pattern": "^[^\\r\\n]*$",
+      "description": "Plain words, reading grade 6"
+    },
+    "__schema6": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema7" } },
+    "__schema7": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^\\d{2}-\\d{4}$",
+          "description": "SOC code. The need for people is found by it"
+        },
+        "title": {
+          "description": "The title in the SOC list",
+          "allOf": [{ "$ref": "#/definitions/__schema4" }]
+        },
+        "level": { "type": "string", "enum": ["technician", "professional", "researcher"] }
+      },
+      "required": ["code", "title", "level"],
+      "additionalProperties": false
+    },
+    "__schema8": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/definitions/__schema9" },
+      "additionalProperties": { "$ref": "#/definitions/__schema10" },
+      "description": "One typical working day for each level that has a job. For any kind of person"
+    },
+    "__schema9": { "type": "string", "enum": ["technician", "professional", "researcher"] },
+    "__schema10": { "type": "string", "maxLength": 500, "pattern": "^[^\\r\\n]*$" },
+    "__schema11": {
+      "description": "Ids of the industries it leads to, the main one first",
+      "allOf": [{ "$ref": "#/definitions/__schema12" }]
+    },
+    "__schema12": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema2" } },
+    "__schema13": {
+      "description": "Ids of the pathways that belong to it",
+      "allOf": [{ "$ref": "#/definitions/__schema12" }]
+    },
+    "__schema14": {
+      "description": "Ids of the courses that belong to it. Listed here, so that a link never resets a review",
+      "allOf": [{ "$ref": "#/definitions/__schema12" }]
+    }
+  }
+}

@@ -34,7 +34,14 @@ const KINDS: Record<string, CourseKind> = { practical: 'trade', science: 'scienc
 /** Many trade skills meet no school standard of their own, so the author picks one the course supports. */
 const CHOOSE_STANDARD = { framework: 'replace-framework', code: 'REPLACE: code of a standard' }
 
-const MINUTES: Record<GradeBand, number> = { 'k-2': 5, '3-5': 10, '6-8': 12, '9-12': 15, adult: 15 }
+const MINUTES: Record<GradeBand, number> = {
+  'k-2': 5,
+  '3-5': 10,
+  '6-8': 12,
+  '9-12': 15,
+  adult: 15,
+  'college-career': 20,
+}
 
 /** Every file by its path in the course folder. `templates` is that folder's content, by path. */
 export function newCourse(
