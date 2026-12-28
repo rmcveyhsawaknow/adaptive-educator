@@ -6,12 +6,13 @@ A lab runs from its content file in the room of its course. The [content schema]
 
 | Room | Materials |
 | --- | --- |
-| [Workshop](workshop.md) and [science lab](science-lab.md) | On the bench of the `bay` the lab names. A material that is a machine or safety gear of the room stands for that one, with the lab's name |
+| [Workshop](workshop.md) | On the bench of the `bay` the lab names. A material that is a machine or safety gear of the room stands for that one, with the lab's name |
+| [Science lab](science-lab.md) | The equipment of the lab as in the workshop. Everything under [Things for the work table](#things-for-the-work-table) is on a work table in the same bay, one step away. The learner starts at the bench |
 | Study nook, classroom, [museum](museum.md) and [historic places](places.md) | On a work table that only a lab has. The learner starts there and can still walk around. A lab can also use the [globe](#turning-the-globe) |
 
 With a `quantity`, each piece is a thing of its own, called for example "one-fourth strips 2". Steps name the material and accept any piece. `values` say how large each piece is, and the check compares with them.
 
-An `equipment` id that a room does not know appears as a small box with the name of the material. A material must not have the id of something that belongs to the room, such as `lamp`, `book` or `board`, or `globe` unless it is one, or of a station such as `desk`. A test sets out every lab to catch that.
+An `equipment` id that a room does not know appears as a small box with the name of the material. A test of the courses fails then, and names the lab and the id. A material must not have the id of something that belongs to the room, such as `lamp`, `book` or `board`, or `globe` unless it is one, or of a station such as `desk`. A test sets out every lab to catch that.
 
 ## Turning the globe
 
@@ -72,6 +73,8 @@ In the room with the [globe](places.md), a material with `"equipment": "globe"` 
 - Check each of the settings in a `set` step with `target` the route, such as `{ "type": "equals", "property": "from", "value": "rome" }`.
 
 ## Things for the work table
+
+They work in every room but the workshop. The science lab has no strips and no `paper-card`, because they are measured in inches and its ruler is in centimeters. Of its own things, a tray there takes a `pebble`, a `slide` and a `material-sample`.
 
 | `equipment` | What it is, and what checks can use |
 | --- | --- |

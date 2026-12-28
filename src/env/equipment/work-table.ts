@@ -161,7 +161,7 @@ export function addWorkTable(
     mats.forEach(layMat)
     const here = world.station === WORK_TABLE
     furniture.visible = here
-    for (const { id, holder } of holders) holder.visible = here || world.placeOf(id).at === 'hand'
+    for (const { id, holder } of holders) holder.visible = here || world.stationOf(id) === null // in the hand, or on what is in the hand
     // Strips lie end to end, however long each one is.
     for (const { id, equipment } of holding) {
       let from = -widthOf(equipment, lengthOf(world, id)) / 2

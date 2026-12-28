@@ -3,9 +3,12 @@ import { readContentFolder } from '../../scripts/content-files'
 import { AssessmentSession } from '../../src/app/assessment/session'
 import { parseNumber, scoreItem, type Response } from '../../src/app/assessment/score'
 import { LessonSession } from '../../src/app/lesson/session'
+import { TABLETOP } from '../../src/env/equipment/tabletop'
 import type { World } from '../../src/env/interaction/world'
 import { ProcedureSession } from '../../src/env/procedure/session'
 import { placeFor, roomFor } from '../../src/env/registry'
+import { LAB_EQUIPMENT, LAB_TABLE } from '../../src/env/rooms/science-lab.world'
+import { WORKSHOP_EQUIPMENT } from '../../src/env/rooms/workshop.world'
 import type { Course, Item, Lab, ProcedureStep } from '../../src/schema/content'
 import { validateContent, type CourseContent } from '../../src/schema/validate'
 
@@ -267,6 +270,35 @@ describe.each(courses)('course %s', (id, content) => {
       if (course.environment.kind === 'trade') expect(rubric.weights.safety).toBeGreaterThanOrEqual(0.3)
     }
   })
+
+  it.each(['shared', 'private'] as const)(
+    'asks only for equipment that the %s room of the lab has',
+    async (space) => {
+      const tasks = [...assessments.values()].flatMap(({ items, place }) =>
+        items.flatMap((item) => (item.type === 'task' ? [{ ...item, place }] : [])),
+      )
+      for (const { id: activity, place, materials } of [...labs.values(), ...tasks]) {
+        const journey = library.journeys.get(place?.journey ?? course.environment.journey ?? '')
+        const { environment, ...request } = placeFor({ course, place, journey }, { space })
+        const { things } = (await roomFor(environment).room.world()).createWorld(request)
+        const known = new Set([
+          ...things.map(({ equipment }) => equipment),
+          ...Object.keys(
+            environment === 'workshop'
+              ? WORKSHOP_EQUIPMENT
+              : environment === 'science-lab'
+                ? { ...LAB_EQUIPMENT, ...LAB_TABLE }
+                : TABLETOP,
+          ),
+        ])
+        const unknown = materials.filter(({ equipment }) => equipment && !known.has(equipment))
+        expect(
+          unknown.map(({ equipment }) => equipment),
+          `${activity} in the ${environment}`,
+        ).toEqual([])
+      }
+    },
+  )
 
   it.each(['shared', 'private'] as const)(
     'has labs and tasks that can be played to the end without a mistake, in the %s room',

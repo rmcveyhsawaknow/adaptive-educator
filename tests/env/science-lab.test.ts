@@ -342,6 +342,55 @@ describe('setting out', () => {
     expect(overlaps).toEqual([])
   })
 
+  it('sets out cards, charts and trays on a table of their own', async () => {
+    const materials = [
+      material('model', 'food-web'),
+      material('fewer', 'chart'),
+      material('fox', 'card'),
+      material('mystery', 'no-such-thing'),
+    ]
+    const world = createWorld({ bay: 'discovery-table', materials })
+    expect(world.station).toBe('discovery-table')
+    expect(world.reachable.map(({ id }) => id)).toEqual(['model', 'mystery'])
+    run(world, 'travel:work-table', 'pick-up:fox', 'travel:discovery-table', 'travel:work-table')
+    expect(run(world, 'receive:fewer').message).toBe('The fox is on the fewer.')
+    const names = (await boxes(world)).map(({ name }) => name)
+    expect(names.filter((name) => name === 'plain-box')).toHaveLength(1)
+    const without = createWorld({ bay: 'discovery-table', materials: [material('model', 'food-web')] })
+    expect(without.stations.map(({ id }) => id)).not.toContain('work-table')
+  })
+
+  it('keeps a card on its tray in sight on the way to the bench', async () => {
+    const world = createWorld({
+      bay: 'measuring-bench',
+      materials: [material('tray', 'tray'), material('note', 'card'), material('rod', 'brass-rod')],
+    })
+    const { interaction, update } = await create({} as never, { bay: 'measuring-bench' }, world)
+    const seen = () => {
+      update!({ delta: 0, elapsed: 0, reducedMotion: true })
+      return interaction!.objects.note!.parent!.visible
+    }
+    expect(seen()).toBe(false)
+    run(world, 'travel:work-table', 'pick-up:note', 'receive:tray')
+    expect(seen()).toBe(true)
+    run(world, 'pick-up:tray', 'travel:measuring-bench')
+    expect(seen()).toBe(true)
+    run(world, 'put-back:tray', 'pick-up:rod', 'travel:work-table')
+    expect(world.actions.map(({ id }) => id)).not.toContain('receive:tray') // it is too long
+  })
+
+  it('measures its own things as before when there is a table', () => {
+    const world = createWorld({
+      bay: 'measuring-bench',
+      materials: [material('rod', 'brass-rod'), material('ruler', 'ruler'), material('note', 'card')],
+    })
+    expect(world.stationOf('ruler')).toBe('measuring-bench')
+    expect(run(world, 'pick-up:ruler', 'measure:rod').message).toMatch(
+      /^You used the ruler on the rod. It is [\d.]+ cm long and [\d.]+ cm thick\.$/,
+    )
+    expect(texts(world).join()).not.toContain('in')
+  })
+
   it('loads with a second one of everything that is always there', async () => {
     const kinds = ['ramp', 'pendulum', 'measuring-cylinder', 'balance', 'circuit-board', 'power-supply']
     const world = createWorld({

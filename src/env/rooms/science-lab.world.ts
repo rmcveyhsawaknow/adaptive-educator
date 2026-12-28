@@ -1,4 +1,7 @@
+import type { Lab } from '../../schema/content'
+import { WORK_TABLE } from '../equipment/order'
 import { outfit, type Catalog } from '../equipment/outfit'
+import { simulateTable, TABLETOP } from '../equipment/tabletop'
 import { simulate } from '../lab/experiments'
 import { FORCES, simulateForces } from '../lab/forces'
 import { NATURE, simulateNature } from '../lab/nature'
@@ -334,9 +337,35 @@ const TABLES = [
   { id: 'physics-table', name: 'physics table' },
 ]
 
+/** Things that are measured in inches. The lab measures in centimeters. */
+const IN_INCHES = ['fraction-strip', 'paper-strip', 'paper-card']
+const forTable = Object.entries(TABLETOP).filter(
+  ([id]) => !Object.hasOwn(LAB_EQUIPMENT, id) && !IN_INCHES.includes(id),
+)
+/** Cards, charts and trays go on a table of their own, so a chart never covers an experiment. */
+export const LAB_TABLE: Catalog = {
+  ...Object.fromEntries(forTable),
+  tray: {
+    ...TABLETOP.tray!,
+    holds: {
+      action: 'place',
+      // Long tools and bottles have no place on it.
+      only: [
+        ...forTable.flatMap(([id, { movable }]) => (movable && id !== 'tray' ? [id] : [])),
+        ...['pebble', 'slide', 'material-sample'],
+      ],
+      capacity: 24,
+    },
+  },
+}
+const isForTable = (equipment = '') => Object.hasOwn(LAB_TABLE, equipment)
+export const needsTable = (materials: Lab['materials'] = []) =>
+  materials.some(({ equipment }) => isForTable(equipment))
+
 export const createWorld: WorldModule['createWorld'] = ({ bay = 'safety-station', materials }) => {
+  const hasTable = needsTable(materials)
   const world = outfit({
-    catalog: LAB_EQUIPMENT,
+    catalog: { ...LAB_TABLE, ...LAB_EQUIPMENT },
     gearStation: 'safety station',
     stations: [
       { id: 'safety-station', name: 'safety station' },
@@ -345,6 +374,7 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'safety-station'
       { id: 'circuit-bench', name: 'circuit bench' },
       { id: 'demonstration-table', name: 'demonstration table' },
       ...TABLES.filter(({ id }) => !materials || id === bay),
+      ...(hasTable ? [{ id: WORK_TABLE, name: 'work table' }] : []),
     ],
     fixed: {
       'safety-station': [
@@ -391,9 +421,11 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'safety-station'
     },
     start: bay,
     materials,
+    materialsAt: (equipment) => (isForTable(equipment) ? WORK_TABLE : undefined),
   })
   simulate(world)
   simulateNature(world)
   simulateForces(world)
+  if (hasTable) simulateTable(world)
   return world
 }

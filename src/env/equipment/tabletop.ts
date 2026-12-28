@@ -127,6 +127,12 @@ export function tableRoom({ stations, things, start, materials }: TableRoom): Wo
     fixed: {},
     tools: {},
   })
+  simulateTable(world)
+  return world
+}
+
+/** Makes the things on the work table do what they do. */
+export function simulateTable(world: World): void {
   simulate(world)
   simulateMath(world)
   simulateProgram(world)
@@ -134,7 +140,6 @@ export function tableRoom({ stations, things, start, materials }: TableRoom): Wo
   simulateArranging(world)
   simulateMuseumTable(world)
   simulateTown(world)
-  return world
 }
 
 /** The strips on a card or on a longer strip, from left to right, with their lengths in inches. */
@@ -173,6 +178,8 @@ function simulate(world: World) {
   })
   world.addEffect(({ action, target, with: tool, value }) => {
     cover()
+    // The room can have things of its own, with rulers of its own.
+    if (action === 'travel' || !Object.hasOwn(TABLETOP, world.thing(target).equipment ?? '')) return
     if (action === 'mark') {
       world.setValue(target, 'marked', value !== false)
       world.setValue(target, 'marked-with', value === false ? 'none' : tool!)

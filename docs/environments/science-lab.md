@@ -20,6 +20,8 @@ Where science courses happen. It has a safety station in the middle and benches 
 
 A lab's `materials` work as in [the workshop](workshop.md#asking-for-a-bay-and-tools). They are set out in the bay the lab names. Bring at most one of each thing that is always there. A second one works, but it looks like a cardboard box.
 
+To have learners say what an experiment shows, bring `card`, `chart`, `tray`, `row`, picture cards or anything else for [the work table](labs.md#things-for-the-work-table). They are on a table of their own in the same bay, so they never cover the experiment. The learner goes there and back with one button, and the notebook stays beside the room. In a chart that is for sorting, say [`"only": true`](labs.md#only-the-right-things).
+
 To weigh a beaker while things are mixed in it, use the `measuring-bench` and list the beaker and the chemicals as materials.
 
 ## What can be measured
