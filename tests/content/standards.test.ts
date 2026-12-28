@@ -25,7 +25,7 @@ const shapes: Record<string, RegExp> = {
     /^(RL|RI|RF|W|SL|L|RH|RST|WHST)\.(K|[1-8]|6-8|9-10|11-12)\.\d{1,2}(\.[a-j])?$|^CCRA\.(R|W|SL|L)\.\d{1,2}$/,
   ngss: /^(K|[1-5]|K-2|3-5|MS|HS)-(PS[1-4]|LS[1-4]|ESS[1-3]|ETS1)-\d$/,
   c3: /^D[1-4](\.(Civ|Eco|Geo|His))?\.\d{1,2}\.(K-2|3-5|6-8|9-12)$/,
-  csta: /^(MS|HS)-[A-Z]{3}-[A-Z]{2}-\d{2}$/,
+  csta: /^(E[3-5]|MS|HS)-[A-Z]{3}-[A-Z]{2}-\d{2}$/,
   ncas: /^VA:(Cr|Pr|Re|Cn)\d{1,2}\.\d\.([258]|I)a$/,
 }
 
@@ -35,7 +35,7 @@ const totals: Record<string, number> = {
   'ccss-ela': 1020,
   ngss: 208,
   c3: 283,
-  csta: 91,
+  csta: 148,
   ncas: 60,
 }
 

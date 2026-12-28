@@ -1,0 +1,241 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "again-and-again",
+  "title": "Again and again",
+  "summary": "Use a loop to repeat commands.",
+  "skills": ["computing.algorithms.repeat-decide"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-debug",
+        "type": "choice",
+        "skills": ["computing.algorithms.step-instructions"],
+        "prompt": "A program for a robot has 20 steps, and it ends in the wrong place. How do you find the bug fastest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Read only the last step.",
+            "feedback": "The bug can be anywhere."
+          },
+          {
+            "id": "b",
+            "text": "Find the first step that goes wrong."
+          },
+          {
+            "id": "c",
+            "text": "Write all 20 steps again.",
+            "feedback": "You may write the same bug again."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where does the trouble begin?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After the first wrong step, all the others start from the wrong place, too.",
+        "difficulty": -0.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Fifty times?",
+      "body": "The robot must go 50 squares ahead. Do you want to write *forward* fifty times? People who write programs do not like that either. How would you say it with fewer words?"
+    },
+    {
+      "id": "loop",
+      "type": "image",
+      "title": "One block for many",
+      "image": {
+        "src": "media/loop-program.svg",
+        "alt": "Blocks: repeat 4 times; inside it, forward; end; then right; then forward."
+      },
+      "body": "A **loop** repeats commands. This one says: repeat 4 times what stands between *repeat* and *end*. Then the robot goes on below. It goes forward 4 times. After that, it turns right *one* time and goes forward one more time.",
+      "sources": ["ncce"]
+    },
+    {
+      "id": "inside",
+      "type": "text",
+      "title": "Inside or outside?",
+      "body": "Look at what is pushed in. Only that part is repeated. What comes after *end* is done once. So it matters a lot on which side of *end* a command stands."
+    },
+    {
+      "id": "two-inside",
+      "type": "image",
+      "title": "Two commands in a loop",
+      "image": {
+        "src": "media/loop-inside.svg",
+        "alt": "Blocks: repeat 3 times; inside it, forward and right; end."
+      },
+      "body": "More than one command can be in a loop. The robot does the whole loop in order, and then starts at the top again: forward, right, forward, right, forward, right."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The robot walks around a square of 2 by 2. It comes back to its start. How?",
+      "work": [
+        "One side is: forward, then turn right.",
+        "A square has 4 equal sides. So it does the same thing 4 times.",
+        "Put *forward, right* into a loop: repeat 4 times."
+      ],
+      "answer": "Repeat 4 times: forward, right. 8 commands become one loop with 2 commands."
+    },
+    {
+      "id": "try-loop",
+      "type": "check",
+      "title": "Count the rounds",
+      "item": {
+        "id": "loop-count",
+        "type": "numeric",
+        "skills": ["computing.algorithms.repeat-decide"],
+        "prompt": "A program says: repeat 5 times (forward, forward, left), then forward. How many times does the robot go *forward* in all?",
+        "answer": 11,
+        "hints": [
+          {
+            "text": "How many times is it in one round? What comes after the loop?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In the loop, it goes forward 2 times each round. 5 × 2 = 10. After the loop, it goes forward once more: 11.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 10,
+            "feedback": "Did you count the one after the loop?"
+          },
+          {
+            "answer": 3,
+            "feedback": "That is how often you can *read* it. The loop runs 5 times."
+          },
+          {
+            "answer": 15,
+            "feedback": "The last forward is outside the loop."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "see-pattern",
+          "type": "choice",
+          "skills": ["computing.algorithms.repeat-decide"],
+          "prompt": "Clap, stamp, clap, stamp, clap, stamp. Which loop says the same?",
+          "options": [
+            {
+              "id": "a",
+              "text": "repeat 3 times: clap, stamp"
+            },
+            {
+              "id": "b",
+              "text": "repeat 3 times: clap",
+              "feedback": "Where does the stamp go?"
+            },
+            {
+              "id": "c",
+              "text": "repeat 6 times: clap, stamp",
+              "feedback": "That makes 12 sounds."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the part that comes again?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One round is *clap, stamp*, and it comes 3 times.",
+          "difficulty": -0.6
+        },
+        {
+          "id": "wrong-side",
+          "type": "choice",
+          "skills": ["computing.algorithms.repeat-decide"],
+          "prompt": "The robot should go 3 squares ahead and then turn right one time. The program is: repeat 3 times (forward, right). What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It repeats too often.",
+              "feedback": "It should go ahead 3 times."
+            },
+            {
+              "id": "b",
+              "text": "The right turn must come before the forward.",
+              "feedback": "It should turn at the end."
+            },
+            {
+              "id": "c",
+              "text": "The right turn must stand after the end."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many times does it turn now? How many times should it turn?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Inside the loop, it turns after each square. It should turn only once, so the turn comes after the loop.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-where",
+      "type": "check",
+      "title": "Round by round",
+      "item": {
+        "id": "loop-end",
+        "type": "choice",
+        "skills": ["computing.algorithms.repeat-decide"],
+        "prompt": "The robot is on B2 and looks up. It runs this program. Where does it end?",
+        "image": {
+          "src": "media/loop-inside.svg",
+          "alt": "Blocks: repeat 3 times; inside it, forward and right; end."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "on C2"
+          },
+          {
+            "id": "b",
+            "text": "on B2",
+            "feedback": "For that, it needs 4 rounds."
+          },
+          {
+            "id": "c",
+            "text": "on B5",
+            "feedback": "It turns after each move."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Go round by round. Where is it, and which way does it look?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Round 1: B3, then it looks right. Round 2: C3, then it looks down. Round 3: C2.",
+        "difficulty": 0.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Loops around you",
+      "body": "Where do you find loops in your day? Think of songs, knitting, brushing your teeth or walking up the stairs."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, your program learns to choose."
+    }
+  ]
+}

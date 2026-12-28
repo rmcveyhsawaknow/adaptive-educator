@@ -1,0 +1,239 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "exact-steps",
+  "title": "Exact steps",
+  "summary": "Write steps so clear that nobody can get them wrong.",
+  "skills": ["computing.algorithms.step-instructions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-processor",
+        "type": "choice",
+        "skills": ["computing.systems.parts"],
+        "prompt": "A computer adds two numbers. Which part does the work?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the processor"
+          },
+          {
+            "id": "b",
+            "text": "the screen",
+            "feedback": "It shows the answer."
+          },
+          {
+            "id": "c",
+            "text": "the keyboard",
+            "feedback": "It takes the numbers in."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which part does what the orders say?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The processor carries out the orders.",
+        "difficulty": -0.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Jam on bread",
+      "body": "“Put the jam on the bread,” you tell a robot. The robot takes the whole jar and puts it on top of the bread. It did what you said! What did you forget to tell it?"
+    },
+    {
+      "id": "algorithm",
+      "type": "text",
+      "title": "A list of steps",
+      "body": "A person can guess what you mean. A computer cannot. It needs exact steps in the right order. Such a list of steps for a task is called an **algorithm**. A recipe is a bit like that. So is the way you add big numbers on paper.",
+      "sources": ["ncce"]
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "title": "Where the word comes from",
+      "body": "The word is very old. It comes from the name of a Persian scholar, al-Khwarizmi. He lived about 1,200 years ago and wrote books about numbers.",
+      "sources": ["npr-word"]
+    },
+    {
+      "id": "exact",
+      "type": "text",
+      "title": "Three tests",
+      "body": "Good steps pass three tests. Each step says exactly *what* to do, and *how much* or *how often*. The steps are in the right order. And no step is missing. “Add some water” fails. “Add 2 cups of water” passes."
+    },
+    {
+      "id": "try-it",
+      "type": "text",
+      "title": "Be the robot",
+      "body": "Try it with someone. Write steps to draw a simple house. The other person does only what the steps say. Do not help! Where does the drawing go wrong? That is the step to fix."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Tariq writes: “1. Water the plant. 2. Fill the can. 3. Stop when it is enough.” What must he fix?",
+      "work": [
+        "The order is wrong. He must fill the can first.",
+        "“Enough” is not exact. A robot does not know how much that is.",
+        "So he writes: “1. Fill the can up to the line. 2. Pour all of it on the soil.”"
+      ],
+      "answer": "He puts the steps in order and says exactly how much."
+    },
+    {
+      "id": "try-exact",
+      "type": "check",
+      "title": "Pass the test",
+      "item": {
+        "id": "most-exact",
+        "type": "choice",
+        "skills": ["computing.algorithms.step-instructions"],
+        "prompt": "Which step is the most exact?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Walk a bit to the door.",
+            "feedback": "How much is “a bit”?"
+          },
+          {
+            "id": "b",
+            "text": "Walk 5 steps straight ahead."
+          },
+          {
+            "id": "c",
+            "text": "Go over there.",
+            "feedback": "Where is “there”?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one could a robot do without asking?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what to do, how far, and in which direction.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "missing-step",
+          "type": "choice",
+          "skills": ["computing.algorithms.step-instructions"],
+          "prompt": "“1. Put toothpaste on the brush. 2. Brush your teeth.” The toothpaste tube is closed. Which step is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Open the tube."
+            },
+            {
+              "id": "b",
+              "text": "Buy a new brush.",
+              "feedback": "There is a brush already."
+            },
+            {
+              "id": "c",
+              "text": "Look in the mirror.",
+              "feedback": "You can brush without that."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What must happen before the toothpaste comes out?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A person opens the tube without being told. A robot does not.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "two-ways",
+          "type": "choice",
+          "skills": ["computing.algorithms.step-instructions"],
+          "prompt": "Two algorithms sort the same cards. Both work each time. One needs 10 steps, and the other needs 30. What is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only one of them is right.",
+              "feedback": "Both work each time."
+            },
+            {
+              "id": "b",
+              "text": "The long one is better, since it is more exact.",
+              "feedback": "More steps do not make it more exact. Both work each time."
+            },
+            {
+              "id": "c",
+              "text": "Both are right, but one needs fewer steps."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Do both reach the goal? What is the difference?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There can be more than one good way to do a job.",
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "In order",
+      "item": {
+        "id": "plant-order",
+        "type": "order",
+        "skills": ["computing.algorithms.step-instructions"],
+        "prompt": "Put the steps for planting a seed in the right order.",
+        "entries": [
+          {
+            "id": "fill",
+            "text": "Fill the pot with soil."
+          },
+          {
+            "id": "hole",
+            "text": "Make a hole 2 cm deep in the soil."
+          },
+          {
+            "id": "seed",
+            "text": "Put one seed into the hole."
+          },
+          {
+            "id": "close",
+            "text": "Cover the seed with soil."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What must be there before you can make a hole?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You need soil before you can make a hole. The seed must be in before you cover it.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Think of something that you do each day without thinking, such as tying a shoe. Could you write exact steps for it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you give a robot its orders."
+    }
+  ]
+}
