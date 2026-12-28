@@ -126,6 +126,7 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
     const carried = tool ?? (action === 'connect' || action === 'place' ? piece : undefined)
     if (carried && world.held !== carried) {
       if (world.held) world.perform(`put-back:${world.held}`)
+      world.pointAt(carried) // It can lie on another bench than the thing it is used on.
       world.perform(`pick-up:${carried}`)
     }
     const thing = to ?? target
@@ -415,12 +416,13 @@ async function startLab(courseId: string, labId: string) {
     act(target: string, action: string, tool?: string) {
       if (tool && world.held !== tool) {
         if (world.held) world.perform(`put-back:${world.held}`)
+        world.pointAt(tool)
         world.perform(`pick-up:${tool}`)
       }
       world.pointAt(target)
       const next = world
         .actionsFor(target)
-        .find(({ deed }) => deed.action === action && (!tool || deed.with === tool))
+        .find(({ deed }) => deed.action === action && (!tool || [deed.with, deed.target].includes(tool)))
       expect(next, `${action} ${target}`).toBeDefined()
       world.perform(next!.id)
     },
@@ -518,6 +520,53 @@ describe('the two cards of Follow and explain', () => {
     act('beaker-one', 'use', 'vinegar')
     for (const id of ['sam-soda', 'sam-ph']) attempt(id)
     expect(session.isDone('sam-ph')).toBe(true)
+  })
+})
+
+describe('the lab of Atoms and reactions', () => {
+  it('can be saved after one pour too many', async () => {
+    const { session, upTo, act, attempt } = await startLab('atoms-and-reactions', 'used-up')
+    upTo('spoon-one')
+    act('beaker-one', 'use', 'vinegar')
+    act('beaker-one', 'use', 'soda')
+    expect(session.isDone('spoon-one')).toBe(false)
+    act('sink', 'use', 'beaker-one')
+    for (let i = 0; i < 2; i++) act('beaker-one', 'use', 'vinegar')
+    act('scale', 'place', 'beaker-one')
+    attempt('spoon-one')
+    expect(session.isDone('spoon-one')).toBe(true)
+  })
+
+  it('does not blame a learner who does all the spoons again', async () => {
+    const { session, upTo, act } = await startLab('atoms-and-reactions', 'used-up')
+    upTo('spoon-three')
+    act('beaker-one', 'use', 'vinegar')
+    act('sink', 'use', 'beaker-one')
+    for (let i = 0; i < 2; i++) act('beaker-one', 'use', 'vinegar')
+    act('scale', 'place', 'beaker-one')
+    act('beaker-one', 'use', 'soda')
+    expect(session.feedback?.kind).not.toBe('miss')
+    act('beaker-one', 'use', 'soda')
+    expect(session.feedback?.kind).not.toBe('miss')
+    act('beaker-one', 'use', 'soda')
+    expect(session.isDone('spoon-three')).toBe(true)
+  })
+
+  it('counts a spoon only while the beaker is on the scale', async () => {
+    const { session, upTo, act } = await startLab('atoms-and-reactions', 'used-up')
+    upTo('spoon-one')
+    act('beaker-one', 'pick-up')
+    act('beaker-one', 'place')
+    act('beaker-one', 'use', 'soda')
+    expect(session.isDone('spoon-one')).toBe(false)
+  })
+
+  it('wants only half the vinegar in beaker 2', async () => {
+    const { session, upTo, act } = await startLab('atoms-and-reactions', 'used-up')
+    upTo('half-one')
+    act('beaker-two', 'use', 'vinegar')
+    act('beaker-two', 'use', 'soda')
+    expect(session.isDone('half-one')).toBe(false)
   })
 })
 
