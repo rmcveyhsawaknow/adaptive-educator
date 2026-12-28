@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "weather-or-climate",
+  "title": "Weather or climate?",
+  "summary": "Compare what it is usually like in three far-away places.",
+  "skills": ["science.earth.climates"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What will you pack?",
+      "body": "You will visit a place in January, and you have never been there. Should you pack a warm coat or shorts? You cannot see next month’s weather. So what can help you?"
+    },
+    {
+      "id": "two-words",
+      "type": "text",
+      "title": "One day, or many years",
+      "body": "*Weather* is what happens in a short time, such as one hot day or one storm. **Climate** is what is usual in a place. To find it, people take the average of 30 years or more.",
+      "sources": ["noaa-climate"]
+    },
+    {
+      "id": "temperatures",
+      "type": "image",
+      "title": "Three places, two months",
+      "image": {
+        "src": "media/two-months.svg",
+        "alt": "A table of the usual temperature. Aswan: 16 in January, 35 in July. Ulaanbaatar: minus 21 and 19. Colombo: 27 and 28."
+      },
+      "body": "Aswan is in Egypt. Ulaanbaatar is in Mongolia. Colombo is in Sri Lanka, close to the equator. Look at January and July. In which place does it stay the same?",
+      "sources": ["jma-normals"]
+    },
+    {
+      "id": "rain",
+      "type": "image",
+      "title": "Dry places and wet places",
+      "image": {
+        "src": "media/rain-in-a-year.svg",
+        "alt": "Bars for a year of rain and snow: Aswan 4 millimeters, Ulaanbaatar 278, Colombo 2,371."
+      },
+      "body": "Temperature is only half of it. How much rain or snow falls in a year? Aswan gets almost nothing. In Colombo, the rain of one year would be deeper than a tall grown-up.",
+      "sources": ["jma-normals"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You visit Colombo in January. What do you pack?",
+      "work": [
+        "Temperature: it is usually 27 °C in January. So you need light clothes.",
+        "Rain: about 87 mm falls in January. So some rain is likely. Take a rain jacket.",
+        "The climate tells you what is *likely*. The weather of your days there can still surprise you."
+      ],
+      "answer": "Light clothes and a rain jacket.",
+      "sources": ["jma-normals"]
+    },
+    {
+      "id": "try-pack",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "port-ember",
+        "type": "choice",
+        "skills": ["science.earth.climates"],
+        "prompt": "Port Ember is a made-up town. The table shows its climate. You will live there for a whole year. What do you need?",
+        "image": {
+          "src": "media/port-ember.svg",
+          "alt": "A table for Port Ember. Temperature: 2 degrees in January, 24 in July. Rain: 60 millimeters and 55."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "only light clothes",
+            "feedback": "Look at January. It is close to freezing."
+          },
+          {
+            "id": "b",
+            "text": "only warm clothes",
+            "feedback": "Look at July."
+          },
+          {
+            "id": "c",
+            "text": "both warm and light clothes"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Compare January and July.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "January is cold, and July is warm. So you need both. And some rain falls in winter and in summer.",
+        "difficulty": -1.3
+      },
+      "others": [
+        {
+          "id": "which-climate",
+          "type": "choice",
+          "skills": ["science.earth.climates"],
+          "prompt": "Which sentence is about *climate*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is raining on our school right now.",
+              "feedback": "“Right now” is a short time. That is weather."
+            },
+            {
+              "id": "b",
+              "text": "Winters here are usually mild."
+            },
+            {
+              "id": "c",
+              "text": "Last Friday there was a big storm.",
+              "feedback": "One storm on one day is weather."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one is about many years?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Usually” tells you that it is about many years.",
+          "difficulty": -1.8
+        },
+        {
+          "id": "one-hot-day",
+          "type": "choice",
+          "skills": ["science.earth.climates"],
+          "prompt": "May is usually cool in Lund. This year, one day in May was very hot. Does Lund now have a hot climate?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No. One day hardly changes the average."
+            },
+            {
+              "id": "b",
+              "text": "Yes. A hot day means a hot climate.",
+              "feedback": "Climate is about 30 years or more. This is one day."
+            },
+            {
+              "id": "c",
+              "text": "Yes, but only until the next cool day.",
+              "feedback": "Climate does not change from day to day. What does?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many years do people look at to find the climate?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Climate is the average of many years. One hot day is weather.",
+          "difficulty": -0.8
+        }
+      ]
+    },
+    {
+      "id": "try-darwin",
+      "type": "check",
+      "title": "Wet months, dry months",
+      "item": {
+        "id": "darwin-dry",
+        "type": "choice",
+        "skills": ["science.earth.climates"],
+        "prompt": "Darwin is a city in Australia. The table shows its climate. What is different between January and July?",
+        "image": {
+          "src": "media/darwin.svg",
+          "alt": "A table for Darwin. Temperature: 28 degrees in January, 25 in July. Rain: 468 millimeters in January, 0 in July."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "January is freezing cold, and July is hot.",
+            "feedback": "Look at the temperatures. Both months are warm."
+          },
+          {
+            "id": "b",
+            "text": "January is very wet, and July is dry."
+          },
+          {
+            "id": "c",
+            "text": "Nothing. Both months are the same.",
+            "feedback": "Look at the rain."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look at both rows of the table.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both months are warm. But January is very wet, and July is dry. One number for the whole year would hide that.",
+        "difficulty": -1,
+        "sources": ["jma-normals"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "What is usual where *you* live, in January and in July? How could a person far away find that out?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you look at weather that can do harm, and at ways to be safe."
+    }
+  ]
+}
