@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "thirty-degrees-warmer",
+  "title": "How long does the batch take when it is warmer?",
+  "industry": "chemicals-materials",
+  "skills": ["science.chemistry.rate-laws"],
+  "scenario": "A paint factory in Turkey makes a resin. At 25 °C, a batch takes 40 hours. The factory wants to heat the tank to 55 °C, and has to plan the shifts. An old rule says: ten degrees more make a reaction twice as fast.",
+  "input": {
+    "ask": "How large is the activation energy of the reaction?",
+    "options": [
+      {
+        "label": "30 kJ/mol",
+        "result": 0,
+        "familiar": 8.2,
+        "says": "The batch needs much longer than the rule says. The next shift stands and waits."
+      },
+      {
+        "label": "50 kJ/mol",
+        "result": 0,
+        "familiar": 1.3,
+        "says": "The rule is close, but still a little too hopeful."
+      },
+      {
+        "label": "56 kJ/mol",
+        "result": 0,
+        "familiar": 0.0,
+        "says": "This is the case that the old rule was made for."
+      },
+      {
+        "label": "80 kJ/mol",
+        "result": 0,
+        "familiar": 2.9,
+        "says": "The batch is done much earlier. If it stays in the tank, it can spoil."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "How far the plan is off",
+    "unit": "hours",
+    "better": "less"
+  },
+  "method": {
+    "name": "Use the Arrhenius equation",
+    "about": "Measure the rate at two temperatures, find the activation energy, and calculate the time."
+  },
+  "familiar": {
+    "name": "Use the rule of ten degrees",
+    "about": "Three times ten degrees are three doublings. So the batch takes an eighth of the time."
+  },
+  "leavesOut": [
+    "The time that a large tank needs to get warm.",
+    "The heat of the reaction itself, which can make the tank hotter.",
+    "Side reactions that start when it is warm."
+  ],
+  "numbers": "made-up"
+}

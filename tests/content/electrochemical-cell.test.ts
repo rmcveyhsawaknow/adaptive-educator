@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { build } from '../../art/study/electrochemical-cell'
 import model from '../../content/models/electrochemical-cell.json'
 import {
   bridgeAt,
@@ -9,6 +10,8 @@ import {
   LIFT,
   needleAt,
   runs,
+  sizeAt,
+  TOUCH,
   volts,
   zincAt,
 } from '../../art/study/electrochemical-cell-motion'
@@ -17,13 +20,11 @@ const at = (id: string) => model.steps.find((step) => step.id === id)!.at
 const moments = Array.from({ length: 101 }, (_, i) => i / 100)
 
 describe('the electrochemical cell', () => {
-  it('lets nothing flow while the bridge is up', () => {
+  it('lets nothing flow while a foot of the bridge is out of the liquid', () => {
     for (const phase of moments) {
-      if (bridgeAt(phase) > 0) {
-        expect(runs(phase), `${phase}`).toBe(false)
-        expect(electronAt(phase, 0)).toBeUndefined()
-        expect(ionAt(phase, 0)).toBeUndefined()
-      }
+      const dry = bridgeAt(phase) > TOUCH
+      expect(runs(phase), `${phase}`).toBe(!dry)
+      if (dry) expect(sizeAt(phase, 0.5)).toBe(0)
     }
     expect(bridgeAt(at('open'))).toBeCloseTo(LIFT, 9)
     expect(needleAt(at('open'))).toBe(0)
@@ -31,17 +32,25 @@ describe('the electrochemical cell', () => {
 
   it('swings the needle once the bridge is down', () => {
     expect(bridgeAt(at('close'))).toBe(0)
-    expect(needleAt(at('close'))).toBeGreaterThan(0)
-    expect(needleAt(at('electrons'))).toBe(1)
+    expect(needleAt(at('close'))).toBe(1)
   })
 
-  it('moves electrons from the zinc to the copper, and shows them in the third step', () => {
-    for (let i = 0; i < ELECTRONS; i++) {
-      const [now, next] = [electronAt(0.4, i)!, electronAt(0.401, i)!]
-      expect((next - now + 1) % 1).toBeLessThan(0.1)
-    }
-    expect(runs(at('electrons'))).toBe(true)
-    expect(runs(at('balance'))).toBe(true)
+  it('moves electrons and ions forward, and never shows one on its way back', () => {
+    const { pose } = build('low')
+    const frames = Array.from({ length: 121 }, (_, i) => pose!(i / 120))
+    const balls = Object.keys(frames[0]!).filter((name) => /-\d$/.test(name))
+    expect(balls).toHaveLength(ELECTRONS + 8)
+    for (const name of balls)
+      for (let i = 1; i < frames.length; i++) {
+        const [a, b] = [frames[i - 1]![name]!, frames[i]![name]!]
+        const far = a.position!.distanceTo(b.position!)
+        if (far > 0.025) expect(Math.max(a.scale!.x, b.scale!.x), `${name} ${i}`).toBeLessThan(0.05)
+      }
+    expect(electronAt(at('electrons') + 0.001, 0)).toBeGreaterThan(electronAt(at('electrons'), 0))
+    for (const id of ['electrons', 'balance']) expect(runs(at(id))).toBe(true)
+    expect([ionAt(at('balance'), 0), ionAt(at('balance'), 1)].some((way) => way > 0.6 && way < 0.8)).toBe(
+      true,
+    )
   })
 
   it('makes the zinc thinner and the copper thicker', () => {
@@ -54,7 +63,7 @@ describe('the electrochemical cell', () => {
 
   it('reads the voltage of the Nernst equation', () => {
     const [setting, reading] = [model.settings[0]!, model.readings[0]!]
-    expect(reading.from).toBeCloseTo(volts(setting.min), 2)
-    expect(reading.to).toBeCloseTo(volts(setting.max), 2)
+    expect(reading.from).toBeCloseTo(volts(setting.min) * 1000, 0)
+    expect(reading.to).toBeCloseTo(volts(setting.max) * 1000, 0)
   })
 })

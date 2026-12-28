@@ -68,7 +68,7 @@
     {
       "id": "new-copper",
       "name": "New copper",
-      "about": "A bright layer on the copper strip, below the liquid. It is made of copper that was in the liquid before.",
+      "about": "A bright layer on the copper strip, inside the liquid. It is made of copper that was in the liquid before.",
       "layer": "inside",
       "group": "copper-side",
       "sources": ["mit"]
@@ -79,7 +79,7 @@
       "about": "A blue liquid with copper ions in it. The cell uses them up.",
       "layer": "shell",
       "group": "copper-side",
-      "sources": ["mit", "bu"]
+      "sources": ["mit", "copper"]
     },
     {
       "id": "copper-ions",
@@ -116,10 +116,10 @@
     {
       "id": "bridge-tube",
       "name": "Glass tube",
-      "about": "A bent glass tube. One end stands in each beaker.",
+      "about": "A bent glass tube. When it is down, one end is in each beaker.",
       "layer": "shell",
       "group": "bridge",
-      "sources": ["mit", "bu"]
+      "sources": ["okstate"]
     },
     {
       "id": "bridge-gel",
@@ -127,7 +127,7 @@
       "about": "A pale gel with a dissolved salt. Its ions can move, but the two liquids do not mix.",
       "layer": "shell",
       "group": "bridge",
-      "sources": ["mit", "bu"]
+      "sources": ["okstate", "mit"]
     },
     {
       "id": "negative-ions",
@@ -159,7 +159,7 @@
       "about": "A brown board that carries the beakers and the post of the voltmeter.",
       "layer": "outside",
       "group": "hold",
-      "sources": ["bu"]
+      "sources": ["okstate"]
     }
   ],
   "steps": [
@@ -169,7 +169,7 @@
       "body": "Wires and strips are in place, but the salt bridge hangs in the air. The circuit is open. Nothing flows, and the needle rests at zero.",
       "parts": ["bridge-tube", "bridge-gel", "voltmeter"],
       "at": 0.03,
-      "sources": ["mit"]
+      "sources": ["mit", "bu"]
     },
     {
       "id": "close",
@@ -192,15 +192,15 @@
       "name": "Ions balance",
       "body": "The zinc side would become positive, and the copper side negative. The bridge prevents this. Negative ions move to the zinc side, and positive ions to the copper side.",
       "parts": ["negative-ions", "positive-ions", "bridge-gel"],
-      "at": 0.55,
+      "at": 0.582,
       "sources": ["mit"]
     },
     {
       "id": "worn",
       "name": "Thinner and thicker",
-      "body": "After a while, the zinc strip is thinner below the liquid. The copper strip has a new layer of copper.",
+      "body": "After a while, the zinc strip is thinner where it stands in the liquid. The copper strip has a new layer of copper.",
       "parts": ["zinc-strip", "new-copper"],
-      "at": 0.88,
+      "at": 0.9,
       "sources": ["mit"]
     }
   ],
@@ -221,16 +221,16 @@
   "readings": [
     {
       "property": "voltage",
-      "name": "voltage",
+      "name": "voltage with the bridge down",
       "setting": "copper-power",
-      "unit": "V",
-      "from": 0.98,
-      "to": 1.1
+      "unit": "mV",
+      "from": 982,
+      "to": 1100
     }
   ],
   "facts": [
     {
-      "text": "The reading is for 25 °C and a zinc solution with 1 mol/L. Each step of ten in the copper solution changes it by about 0.03 V.",
+      "text": "The voltage is for a closed circuit at 25 °C, with 1 mol/L in the zinc solution. If the copper solution is ten times weaker, the voltage is about 30 mV lower.",
       "sources": ["nernst"]
     },
     {
@@ -243,16 +243,17 @@
     }
   ],
   "simplifies": [
-    "Electrons and ions are far too small to see. Here a few balls stand for a huge number of them.",
+    "Electrons and ions are far too small to see. Here a few balls in made-up colors stand for a huge number of them.",
     "The electrons ride on the outside of the wire here, so that you can see them. In real life they are inside the metal.",
     "In real life, each electron drifts very slowly. But all of them start to move at the same time.",
-    "Ions move everywhere in the liquids and in the gel. Only a few are shown, and the others of the salts in the beakers are left out.",
+    "Both kinds of ions are everywhere in the gel. Here each ball starts in the middle, so that you can see which way its kind moves. The other ions in the beakers are left out.",
     "Two electrons belong to each zinc or copper ion. The number of balls does not show this.",
     "A good voltmeter lets almost no current through. So with only a voltmeter, the strips would hardly change. A lamp or a motor would use more current.",
-    "The strips change within seconds here. In real life this takes hours or days, and they do not change so evenly.",
+    "The strips change within seconds here. In real life this takes hours or days, and less evenly. The set-up and its board are our own design.",
     "The blue of the copper solution would slowly fade. Here it stays the same.",
-    "The picture always runs in the same way. It does not change with the setting.",
-    "The set-up is our own design. The balls have made-up colors."
+    "The picture always runs in the same way. It does not change with the setting, and the scale has no numbers.",
+    "Nothing holds the strips and the bridge here. In a real set-up, clips and clamps do.",
+    "Each time the picture starts again, the strips are new. In real life they stay changed."
   ],
   "sources": [
     {
@@ -281,6 +282,24 @@
       "accessed": "2026-12-28",
       "use": "reference",
       "quotes": ["1.1030 V"]
+    },
+    {
+      "id": "okstate",
+      "title": "Activity 1: A Study of Voltaic Cells",
+      "publisher": "Oklahoma State University, ChemSource",
+      "url": "https://intro.chem.okstate.edu/ChemSource/electrochem/electrochem5.htm",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Mix 2 g potassium nitrate in 10 mL of water. Add 0.1 g agar."]
+    },
+    {
+      "id": "copper",
+      "title": "Reactions of copper(II) ions in solution",
+      "publisher": "Chemguide, Jim Clark",
+      "url": "https://www.chemguide.co.uk/inorganic/transition/copper.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["the typical blue hexaaquacopper(II) ion"]
     },
     {
       "id": "bu",

@@ -1,0 +1,199 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-fast-exactly",
+  "title": "How fast, exactly?",
+  "summary": "Find a rate law from measurements, and use a half-life.",
+  "skills": ["science.chemistry.rate-laws"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-gibbs",
+        "type": "choice",
+        "skills": ["science.chemistry.reaction-energy"],
+        "prompt": "A reaction gives out heat, and turns two gases into a solid. When does it run by itself?",
+        "options": [
+          {
+            "id": "a",
+            "text": "when it is cold enough"
+          },
+          {
+            "id": "b",
+            "text": "when it is hot enough",
+            "feedback": "ΔS is negative. Does T × ΔS then help or hurt?"
+          },
+          {
+            "id": "c",
+            "text": "always",
+            "feedback": "Heat out helps. But what happens to the entropy?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Look at the sign of ΔH and of ΔS.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "ΔH is negative, and so is ΔS. At a high temperature, −TΔS becomes large and positive.",
+        "difficulty": 2.4,
+        "sources": ["gibbs"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Six months",
+      "body": "A bottle of medicine says: “Use within 6 months.” How does anybody know this? Nobody can see the molecules fall apart. But they do so by a simple law."
+    },
+    {
+      "id": "law",
+      "type": "math",
+      "title": "A formula for the speed",
+      "tex": "\\text{rate} = k\\,[A]^m\\,[B]^n",
+      "spoken": "The rate is k times the concentration of A to the power m, times the concentration of B to the power n.",
+      "body": "This is a **rate law**. The powers *m* and *n* are the **orders**. They tell how strongly each substance counts. *k* is the **rate constant**. Never read the orders from the balanced equation of the whole reaction. They come from *measurements*.",
+      "sources": ["rates"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Read the orders",
+      "image": {
+        "src": "media/initial-rates.svg",
+        "alt": "Table of three runs. Run 1: A 0.10, B 0.10, rate 2.0. Run 2: A 0.20, B 0.10, rate 4.0. Run 3: A 0.10, B 0.20, rate 8.0."
+      },
+      "body": "Change *one* thing at a time. (Made-up data, in mol/L and mmol/(L·s).) Runs 1 and 2: A doubles, and the rate doubles. So the order in A is 1. Runs 1 and 3: B doubles, and the rate becomes four times as large, 2². So the order in B is 2."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is k for this reaction?",
+      "work": [
+        "rate = k × [A] × [B]². Take run 1: 0.0020 mol/(L·s) = k × 0.10 × 0.10².",
+        "k = 0.0020 ÷ 0.0010 = 2.0.",
+        "*Check* with run 3: 2.0 × 0.10 × 0.20² = 0.0080. This fits."
+      ],
+      "answer": "k = 2.0 L²/(mol²·s). The unit depends on the orders.",
+      "sources": ["rates"]
+    },
+    {
+      "id": "half",
+      "type": "math",
+      "title": "Half, and half again",
+      "tex": "t_{1/2} = \\frac{\\ln 2}{k} = \\frac{0.693}{k}",
+      "spoken": "The half-life is the natural logarithm of two, divided by k.",
+      "body": "Many substances fall apart by a law of *first* order: rate = k [A]. Then the **half-life** is always the same, however much is there. After one half-life, 50% are left, after two 25%, after three 12.5%. For any time, [A] = [A]₀ × e^(−kt). Radioactive decay follows the same law.",
+      "sources": ["rates"]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Find the order",
+      "item": {
+        "id": "find-order",
+        "type": "choice",
+        "skills": ["science.chemistry.rate-laws"],
+        "prompt": "You make [X] three times as large, and keep everything else. The rate becomes nine times as large. What is the order in X?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1",
+            "feedback": "Then the rate would only be three times as large."
+          },
+          {
+            "id": "b",
+            "text": "2"
+          },
+          {
+            "id": "c",
+            "text": "3",
+            "feedback": "3³ would be 27."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which power of 3 gives 9?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3² = 9.",
+        "difficulty": 2.4,
+        "sources": ["rates"]
+      },
+      "others": [
+        {
+          "id": "half-life-left",
+          "type": "numeric",
+          "skills": ["science.chemistry.rate-laws"],
+          "prompt": "A medicine has a half-life of 4 hours, by a law of first order. You start with 200 mg. How many mg are left after 12 hours?",
+          "answer": 25,
+          "unit": "mg",
+          "hints": [
+            {
+              "text": "How many half-lives are 12 hours?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 hours are three half-lives: 200, 100, 50, 25.",
+          "difficulty": 1.9,
+          "sources": ["rates"],
+          "mistakes": [
+            {
+              "answer": 0,
+              "feedback": "It halves each time. It never gets to zero all at once."
+            },
+            {
+              "answer": 67,
+              "feedback": "It does not fall by the same amount, but by the same *share*."
+            }
+          ]
+        },
+        {
+          "id": "rate-from-law",
+          "type": "numeric",
+          "skills": ["science.chemistry.rate-laws"],
+          "prompt": "rate = k × [A]² × [B], with k = 0.50 L²/(mol²·s). What is the rate for [A] = 0.20 and [B] = 0.30 mol/L, in mmol/(L·s)?",
+          "answer": 6,
+          "unit": "mmol/(L·s)",
+          "hints": [
+            {
+              "text": "Square [A] first. Then turn mol into mmol.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.50 × 0.04 × 0.30 = 0.0060 mol/(L·s) = 6.0 mmol/(L·s).",
+          "difficulty": 2.9,
+          "sources": ["rates"],
+          "mistakes": [
+            {
+              "answer": 30,
+              "feedback": "Do not forget the square on [A]."
+            },
+            {
+              "answer": 0.006,
+              "feedback": "This is in mol. Write it in mmol."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You add more of a substance, and the rate does not change at all. What is its order? What could this mean for the slowest step?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Over the hill”. Why does milk keep in the fridge, and what does a catalyst really do?"
+    }
+  ]
+}

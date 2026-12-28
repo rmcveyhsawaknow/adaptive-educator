@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "meal-that-heats-itself",
+  "title": "How much salt warms a meal?",
+  "industry": "food-beverage",
+  "skills": ["science.chemistry.reaction-energy"],
+  "scenario": "A company in Chile makes meals that heat themselves on a mountain. Water runs over calcium chloride in an outer bag, and the salt gives out heat while it dissolves. The water in the bag should get 40 degrees warmer, no more and no less.",
+  "input": {
+    "ask": "How much water is in the bag?",
+    "options": [
+      {
+        "label": "200 g",
+        "result": 0,
+        "familiar": 18,
+        "says": "With the standard packet, the bag gets far too hot. Somebody could burn a hand."
+      },
+      {
+        "label": "300 g",
+        "result": 0,
+        "familiar": 4,
+        "says": "The standard packet was made for about this size."
+      },
+      {
+        "label": "400 g",
+        "result": 0,
+        "familiar": 5,
+        "says": "A little too cool. On a warm day, nobody notices."
+      },
+      {
+        "label": "600 g",
+        "result": 0,
+        "familiar": 15,
+        "says": "The packet is much too small, and the meal stays lukewarm."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "How far the bag is from its goal",
+    "unit": "°C",
+    "better": "less"
+  },
+  "method": {
+    "name": "Calculate the heat",
+    "about": "Find the heat that the water and the salt need. Then divide by the heat that one mole of the salt gives."
+  },
+  "familiar": {
+    "name": "Always use the standard packet",
+    "about": "Each bag gets the same 100 grams of salt. It has worked well so far."
+  },
+  "leavesOut": [
+    "The heat that leaks out into the cold air.",
+    "The food itself, which has to get warm as well.",
+    "That the salt must never touch the food."
+  ],
+  "numbers": "made-up"
+}

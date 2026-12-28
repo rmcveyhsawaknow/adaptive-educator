@@ -2,7 +2,7 @@
 // The cut takes away the front half of the beakers, the solutions and the bridge.
 import { CylinderGeometry, SphereGeometry, Vector3 } from 'three'
 import type { Pose, StudySource, Tier } from './kit.ts'
-import { HIDDEN, smoothPath, turned, workshop, type Point } from './parts.ts'
+import { smoothPath, turned, workshop, type Point } from './parts.ts'
 import {
   bridgeAt,
   copperAt,
@@ -11,6 +11,7 @@ import {
   ionAt,
   NEEDLE,
   needleAt,
+  sizeAt,
   zincAt,
 } from './electrochemical-cell-motion.ts'
 
@@ -37,7 +38,7 @@ const COLORS = {
 export function build(tier: Tier): StudySource {
   const { by, bodies, body, lathe, bar, tube, block } = workshop(tier)
   const cylinder = (r: number, h: number, sides = by(16, 32, 52)) => new CylinderGeometry(r, r, h, sides)
-  const ball = (r: number) => new SphereGeometry(r, by(10, 18, 28), by(8, 14, 20))
+  const sphere = (r: number) => new SphereGeometry(r, by(10, 18, 28), by(8, 14, 20))
   const BOARD = 0.012
   /** The middle of each beaker, of each strip and of each leg of the bridge */
   const [CUP, STRIP, LEG] = [0.06, 0.074, 0.04]
@@ -159,7 +160,7 @@ export function build(tier: Tier): StudySource {
   // --- What moves ---
   const many = (part: string, count: number, r: number, color: number) =>
     Array.from({ length: count }, (_, i) => {
-      body(part, `${part}-${i}`)(ball(r), 'spark', color, { smooth: true })
+      body(part, `${part}-${i}`)(sphere(r), 'spark', color, { smooth: true })
       return `${part}-${i}`
     })
   const electrons = many('electrons', ELECTRONS, 0.0038, COLORS.electron)
@@ -170,31 +171,27 @@ export function build(tier: Tier): StudySource {
 
   const left = smoothPath(wireOf(-1))
   const right = smoothPath([...wireOf(1)].reverse())
-  /** Along the front of the left wire, behind the meter, and along the front of the right wire */
-  const onWire = (way: number) => {
-    const point =
-      way < 0.45
-        ? left.getPointAt(way / 0.45)
-        : way > 0.55
-          ? right.getPointAt((way - 0.55) / 0.45)
-          : undefined
-    return point?.add(new Vector3(0, 0, 0.001))
-  }
+  const [into, outOf] = [left.getPointAt(1), right.getPointAt(0)]
+  /** Along the left wire, straight through the case of the meter, and along the right wire */
+  const onWire = (way: number) =>
+    way < 0.38
+      ? left.getPointAt(way / 0.38)
+      : way > 0.62
+        ? right.getPointAt((way - 0.62) / 0.38)
+        : into.clone().lerp(outOf, (way - 0.38) / 0.24)
   /** From the middle of the arch down one leg and out into the liquid */
   const inBridge = (way: number, side: number) => {
-    if (way > 0.85) return new Vector3(side * LEG, FOOT - ((way - 0.85) / 0.15) * 0.009, 0)
-    const half = 0.5 + (way / 0.85) * 0.5
-    const point = path.getPointAt(half)
+    if (way > 0.75) return new Vector3(side * LEG, FOOT - ((way - 0.75) / 0.25) * 0.015, 0)
+    const point = path.getPointAt(0.5 + (way / 0.75) * 0.5)
     return new Vector3(side * point.x, point.y, 0)
   }
-  /** Ions fade in and out at the ends of their way */
-  const grown = (way: number) => {
-    const size = Math.min(1, way / 0.12, (1 - way) / 0.12)
-    return new Vector3(size, size, size)
-  }
-  const at = (position: Vector3 | undefined, way = 0.5): Pose =>
-    position && way > 0.002 && way < 0.998 ? { position, scale: grown(way) } : HIDDEN
+  const ball = (position: Vector3, size: number): Pose => ({
+    position,
+    scale: new Vector3(1, 1, 1).multiplyScalar(Math.max(size, 1e-5)),
+  })
 
+  /** The strip of zinc gets narrower, too */
+  const narrow = (phase: number) => 0.45 + 0.55 * zincAt(phase)
   const pose = (phase: number) => {
     const lift = new Vector3(0, bridgeAt(phase), 0)
     const poses: Record<string, Pose> = {
@@ -202,7 +199,7 @@ export function build(tier: Tier): StudySource {
       'bridge-gel': { position: lift },
       'zinc-below': {
         position: new Vector3(-STRIP, LOW + under / 2, 0),
-        scale: new Vector3(0.45 + 0.55 * zincAt(phase), 1, zincAt(phase)),
+        scale: new Vector3(narrow(phase), 1, zincAt(phase)),
       },
       'new-copper': {
         position: new Vector3(STRIP, LOW + (under * 0.94) / 2 - 0.0005, 0),
@@ -215,16 +212,17 @@ export function build(tier: Tier): StudySource {
     }
     electrons.forEach((name, i) => {
       const way = electronAt(phase, i)
-      poses[name] = way === undefined ? HIDDEN : at(onWire(way), way)
+      poses[name] = ball(onWire(way), sizeAt(phase, way))
     })
     const ions = (names: string[], where: (way: number, i: number) => Vector3) =>
       names.forEach((name, i) => {
         const way = ionAt(phase, i)
-        poses[name] = way === undefined ? HIDDEN : at(where(way, i), way)
+        poses[name] = ball(where(way, i), sizeAt(phase, way))
       })
-    const edge = STRIP - WIDE / 2
-    ions(zincIons, (way, i) => new Vector3(-edge + way * 0.013, FLOOR + 0.016 + i * 0.016, 0))
-    ions(copperIons, (way, i) => new Vector3(edge - (1 - way) * 0.013, FLOOR + 0.016 + i * 0.016, 0))
+    const height = (i: number) => FLOOR + 0.016 + i * 0.016
+    const thin = STRIP - (WIDE / 2) * narrow(phase)
+    ions(zincIons, (way, i) => new Vector3(-thin + way * 0.014, height(i), 0))
+    ions(copperIons, (way, i) => new Vector3(STRIP - WIDE / 2 - (1 - way) * 0.014, height(i), 0))
     ions(minus, (way) => inBridge(way, -1))
     ions(plus, (way) => inBridge(way, 1))
     return poses

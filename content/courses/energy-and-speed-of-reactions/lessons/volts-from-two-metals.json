@@ -1,0 +1,224 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "volts-from-two-metals",
+  "title": "Volts from two metals",
+  "summary": "Explain a cell, and predict its voltage.",
+  "skills": ["science.chemistry.electrochemistry"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 25,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-catalyst",
+        "type": "choice",
+        "skills": ["science.chemistry.rate-laws"],
+        "prompt": "With an enzyme, a reaction runs a million times faster. What does the enzyme do to ΔG of the reaction?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It makes ΔG more negative.",
+            "feedback": "ΔG depends on start and products only."
+          },
+          {
+            "id": "b",
+            "text": "It makes ΔG zero.",
+            "feedback": "That would be equilibrium."
+          },
+          {
+            "id": "c",
+            "text": "It leaves ΔG as it is."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does a catalyst never change?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The enzyme lowers the hill, and not the start or the end.",
+        "difficulty": 2.4,
+        "sources": ["catalysts"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Lost heat",
+      "body": "Put zinc into a blue copper solution. The zinc gets a brown coat, the blue fades, and it gets warm. All the energy is lost as heat. Could you use it to run a clock instead?"
+    },
+    {
+      "id": "redox",
+      "type": "text",
+      "title": "Give and take",
+      "body": "Zinc atoms give away two electrons each: Zn → Zn²⁺ + 2 e⁻. This is **oxidation**. Copper ions take them: Cu²⁺ + 2 e⁻ → Cu. This is **reduction**. The trick is to *keep the two apart*. Then the electrons have to go through a wire.",
+      "sources": ["cells"]
+    },
+    {
+      "id": "see-electrons",
+      "type": "scene",
+      "title": "Keep them apart",
+      "cue": "show",
+      "target": "electrochemical-cell",
+      "model": "electrochemical-cell",
+      "view": "cutaway",
+      "step": "electrons",
+      "body": "Here is such a **galvanic cell**. The strip where oxidation takes place is the **anode**. Here it is zinc. The strip where reduction takes place is the **cathode**. Here it is copper. The electrons run through the wire, always from anode to cathode.",
+      "sources": ["cells"]
+    },
+    {
+      "id": "see-balance",
+      "type": "scene",
+      "title": "Why a bridge?",
+      "cue": "show",
+      "target": "electrochemical-cell",
+      "model": "electrochemical-cell",
+      "view": "transparent",
+      "step": "balance",
+      "body": "Without the **salt bridge**, everything stops at once. The zinc side would get positive, and the copper side negative. Ions in the bridge prevent this. Negative ions move to the anode, and positive ones to the cathode.",
+      "sources": ["cells"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Who pulls harder?",
+      "image": {
+        "src": "media/potentials.svg",
+        "alt": "Table of half-reactions with E° in volts. Silver +0.80, copper +0.34, lead −0.13, iron −0.44, zinc −0.76, magnesium −2.37."
+      },
+      "body": "How strongly does each metal ion *pull* on electrons? The **standard potential** E° tells, measured against hydrogen, with 1 mol/L at 25 °C. The higher one is the cathode. The *lower* one gives its electrons away. Subtract: E°(cell) = E°(cathode) − E°(anode). Never multiply E° by the number of electrons.",
+      "sources": ["nernst"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A cell has a zinc strip in a zinc solution and a copper strip in a copper solution, each with 1 mol/L. What is its voltage? And what is ΔG?",
+      "work": [
+        "Copper has the higher E°, so it is the cathode.",
+        "E° = 0.34 − (−0.76) = 1.10 V.",
+        "ΔG = −n F E. Here n = 2 electrons, and F = 96,485 C/mol, the charge of one mole of electrons.",
+        "ΔG = −2 × 96,485 × 1.10 = −212,000 J/mol = −212 kJ/mol."
+      ],
+      "answer": "1.10 V. A positive voltage means a negative ΔG: the cell runs by itself.",
+      "sources": ["nernst"]
+    },
+    {
+      "id": "nernst",
+      "type": "math",
+      "title": "A battery runs down",
+      "tex": "E = E^\\circ - \\frac{0.0592}{n}\\,\\log_{10} Q",
+      "spoken": "E is E standard, minus zero point zero five nine two over n, times the logarithm of Q.",
+      "body": "What if the solutions are not 1 mol/L? The **Nernst equation** corrects for this at 25 °C. For our cell, Q = [Zn²⁺] ÷ [Cu²⁺]: the ion that is *made*, divided by the ion that is *used up*. While a cell runs, Q grows, and the voltage falls. When E is zero, the cell is at equilibrium. The battery is dead.",
+      "sources": ["nernst"]
+    },
+    {
+      "id": "try-cell",
+      "type": "check",
+      "title": "Predict a voltage",
+      "item": {
+        "id": "iron-silver",
+        "type": "numeric",
+        "skills": ["science.chemistry.electrochemistry"],
+        "prompt": "A cell has iron in an iron(II) solution, and silver in a silver solution, each with 1 mol/L. What is its voltage? Use the table: silver +0.80 V, iron −0.44 V.",
+        "answer": 1.24,
+        "unit": "V",
+        "hints": [
+          {
+            "text": "The higher one is the cathode. Subtract the lower one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.80 − (−0.44) = 1.24 V.",
+        "difficulty": 2.9,
+        "sources": ["nernst"],
+        "mistakes": [
+          {
+            "answer": 0.36,
+            "feedback": "Minus a negative number is plus."
+          },
+          {
+            "answer": 2.04,
+            "feedback": "Do not multiply E° by the number of electrons."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-anode",
+          "type": "choice",
+          "skills": ["science.chemistry.electrochemistry"],
+          "prompt": "You join lead (−0.13 V) and magnesium (−2.37 V) to a cell. Which strip gets thinner?",
+          "options": [
+            {
+              "id": "a",
+              "text": "lead, because its value is closer to zero",
+              "feedback": "Zero is only the value of hydrogen. Which of the two is lower?"
+            },
+            {
+              "id": "b",
+              "text": "magnesium"
+            },
+            {
+              "id": "c",
+              "text": "neither, because both values are negative",
+              "feedback": "Only the *difference* counts."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "The metal with the lower E° gives its electrons away.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Magnesium has the lower E°. So it is the anode, and its atoms go into the solution.",
+          "difficulty": 2.4,
+          "sources": ["nernst"]
+        },
+        {
+          "id": "nernst-cell",
+          "type": "numeric",
+          "skills": ["science.chemistry.electrochemistry"],
+          "prompt": "A zinc and copper cell (E° = 1.10 V, n = 2) has 1 mol/L of zinc ions, but only 0.0001 mol/L of copper ions. What is its voltage, to two decimals?",
+          "answer": 0.98,
+          "unit": "V",
+          "hints": [
+            {
+              "text": "Q = [Zn²⁺] ÷ [Cu²⁺].",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Q = 1 ÷ 0.0001 = 10,000, and log Q = 4. E = 1.10 − 0.0296 × 4 = 0.98 V.",
+          "difficulty": 3.4,
+          "sources": ["nernst"],
+          "mistakes": [
+            {
+              "answer": 1.22,
+              "feedback": "Is Q larger or smaller than 1? What does the minus do?"
+            },
+            {
+              "answer": 0.86,
+              "feedback": "Divide 0.0592 by n = 2."
+            }
+          ],
+          "tolerance": 0.005
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Two strips of *copper* stand in two copper solutions, one strong and one weak. Is there a voltage? Try the Nernst equation."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Rust never rests”. The same kind of cell eats bridges and ships."
+    }
+  ]
+}
