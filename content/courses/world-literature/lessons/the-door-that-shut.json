@@ -1,0 +1,317 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-door-that-shut",
+  "title": "The door that shut",
+  "summary": "Compare two endings of a famous play, and judge what each one does to it.",
+  "skills": ["ela.literature.interpret-drama", "ela.literature.complex-characters"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-version",
+        "type": "choice",
+        "skills": ["ela.literature.interpret-drama"],
+        "prompt": "In a play, a son says: “I am fine, Mother.” In version 1, he sits in the light and smiles. In version 2, he stands in the door with his coat on. What does version 2 stress?",
+        "options": [
+          {
+            "id": "a",
+            "text": "that he has caught a cold",
+            "feedback": "Is it about his health?"
+          },
+          {
+            "id": "b",
+            "text": "that his mother does not like him",
+            "feedback": "What does *he* do?"
+          },
+          {
+            "id": "c",
+            "text": "that he is about to leave her"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do people do when they stand in a door with a coat on?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The coat and the door speak against his words.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A sound",
+      "body": "The last thing that you hear in this play is not a word. It is a door. Some theaters did not want their audiences to hear it. What can be so bad about the sound of a door?",
+      "sources": ["pg-archer"]
+    },
+    {
+      "id": "play",
+      "type": "text",
+      "title": "The play so far",
+      "body": "“A Doll’s House” is by Henrik Ibsen, from Norway. It was first played in Copenhagen in December 1879. Torvald Helmer calls his wife Nora his “little lark” and his “little squirrel”. Years ago, she secretly borrowed money to save his life, and she forged her father’s signature. (To *forge* is to make a false copy and pretend that it is real.) When Torvald finds out, he thinks only of his own good name. Then the danger passes, and he forgives her. But Nora has seen who he is.",
+      "sources": ["uio-doll", "pg-doll", "se-doll"]
+    },
+    {
+      "id": "talk",
+      "type": "text",
+      "title": "The talk",
+      "body": "They sit down for their first serious talk in eight years of marriage.\n\nNora: “I have been your doll-wife, just as at home I was Papa’s doll-child.”\\\nHelmer: “Before all else, you are a wife and a mother.”\\\nNora: “I believe that before all else I am a reasonable human being.”\\\nHelmer: “But no man would sacrifice his honour for the one he loves.”\\\nNora: “It is a thing hundreds of thousands of women have done.”\n\nShe gives him back her ring. She leaves her husband and her three children. The last stage direction is: “The sound of a door shutting is heard from below.”",
+      "sources": ["se-doll"]
+    },
+    {
+      "id": "endings",
+      "type": "image",
+      "title": "The other ending",
+      "image": {
+        "src": "media/two-endings.svg",
+        "alt": "Two endings side by side. 1879: Nora leaves, a door shuts. Altered: Nora stays, for the children."
+      },
+      "body": "German theaters did not like this ending. The law did not protect the play there, so anybody could change it. Ibsen decided to change it himself, before others did. He said that he would rather “commit the outrage himself”. In the altered version, “the thought of her children restrained Nora from leaving home”. This ending “soon dropped out of use”.",
+      "sources": ["pg-archer"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What does the altered ending do to Nora’s line “I am a reasonable human being”?",
+      "work": [
+        "What does the line say? She is a person first, and a wife and mother second.",
+        "The first ending: she acts on it. The door is the proof.",
+        "The altered ending: her last act is that of a mother. So Helmer’s “Before all else, you are a wife and a mother” wins.",
+        "Does anything speak for this ending? Yes. She does love her children, and it hurts her to leave them."
+      ],
+      "answer": "The words stay the same, but the altered ending takes their force away. It follows one side of Nora, and drops the side that the talk has built up.",
+      "sources": ["se-doll", "pg-archer"]
+    },
+    {
+      "id": "try-ending",
+      "type": "check",
+      "title": "Which ending fits?",
+      "item": {
+        "id": "which-idea",
+        "type": "choice",
+        "skills": ["ela.literature.interpret-drama"],
+        "prompt": "“I am going to see if I can make out who is right, the world or I.” Which ending does this line support?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the first, because she must go out to find the answer"
+          },
+          {
+            "id": "b",
+            "text": "the altered one, because she says that the world is right",
+            "feedback": "Does she already know who is right?"
+          },
+          {
+            "id": "c",
+            "text": "neither, because the line is about a journey for fun",
+            "feedback": "What does she want to find out?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where can she find out?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "She wants to test it for herself. She can’t do this in the doll’s house.",
+        "difficulty": 2.3,
+        "sources": ["se-doll"]
+      },
+      "others": [
+        {
+          "id": "door-sound",
+          "type": "choice",
+          "skills": ["ela.literature.interpret-drama"],
+          "prompt": "In the first ending, what does the sound of the door tell us?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Helmer has gone to bed.",
+              "feedback": "He is still in the room."
+            },
+            {
+              "id": "b",
+              "text": "Nora has really left the house."
+            },
+            {
+              "id": "c",
+              "text": "A guest has come in from the street.",
+              "feedback": "Who has just gone down?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who has just gone out through the hall?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "We do not see her go into the street. The sound tells us.",
+          "difficulty": 1.85,
+          "sources": ["se-doll"]
+        },
+        {
+          "id": "ibsen-own",
+          "type": "choice",
+          "skills": ["ela.literature.interpret-drama"],
+          "prompt": "A friend says: “Ibsen wrote both endings. So both show equally well what he wanted.” What is the best answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Right, because each word of a writer counts the same.",
+              "feedback": "What did he call the change?"
+            },
+            {
+              "id": "b",
+              "text": "Wrong, because the second ending is by another writer.",
+              "feedback": "He wrote it himself."
+            },
+            {
+              "id": "c",
+              "text": "Not quite. He called the second one an “outrage”."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Why did he write the second one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "To judge a version, also ask *why* it was made.",
+          "difficulty": 2.75,
+          "sources": ["pg-archer"]
+        }
+      ]
+    },
+    {
+      "id": "stage-choices",
+      "type": "text",
+      "title": "The door is not the end of the choices",
+      "body": "Even with the first ending, much is open. How loud is the door? Does Helmer look like a cruel man, or like a man who understands too late? The text says that he buries his face in his hands. And then: “A hope flashes across his mind.” A version can let you feel sorry for him.",
+      "sources": ["se-doll"]
+    },
+    {
+      "id": "try-helmer",
+      "type": "check",
+      "title": "And Helmer?",
+      "item": {
+        "id": "helmer-alone",
+        "type": "choice",
+        "skills": ["ela.literature.complex-characters"],
+        "prompt": "At the end, Helmer looks around: “Empty. She is gone.” Then “a hope flashes across his mind”. What makes him a complex character here?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He is cruel to all people in each scene, and he never changes.",
+            "feedback": "Does a cruel man sit there and hope?"
+          },
+          {
+            "id": "b",
+            "text": "He is glad that she is gone at last.",
+            "feedback": "What does he do with his face?"
+          },
+          {
+            "id": "c",
+            "text": "He treated Nora like a doll, and he is lost without her."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which two sides of him do you see?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You can blame him and be sorry for him at the same time.",
+        "difficulty": 1.7,
+        "sources": ["se-doll"]
+      },
+      "others": [
+        {
+          "id": "lark-names",
+          "type": "choice",
+          "skills": ["ela.literature.complex-characters"],
+          "prompt": "Helmer calls Nora his “little lark” and his “little squirrel”. What do these names show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "He does not see her as an equal."
+            },
+            {
+              "id": "b",
+              "text": "He knows a lot about animals of the forest.",
+              "feedback": "Is he talking about animals?"
+            },
+            {
+              "id": "c",
+              "text": "He is afraid of her.",
+              "feedback": "Would you call a person you fear “little”?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Whom do people usually call by such names?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "She later finds the word for it herself: a doll.",
+          "difficulty": 1.25,
+          "sources": ["pg-doll"]
+        },
+        {
+          "id": "nora-children",
+          "type": "choice",
+          "skills": ["ela.literature.complex-characters"],
+          "prompt": "Nora says of her children: “I know they are in better hands than mine.” Which two motivations pull at her?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She wants to be rich, and she wants to be famous.",
+              "feedback": "Does she speak of money?"
+            },
+            {
+              "id": "b",
+              "text": "She wants what is best for them, and she must find out who she is."
+            },
+            {
+              "id": "c",
+              "text": "She wants to punish them, and she wants to punish Helmer even more.",
+              "feedback": "Does “better hands” sound like a punishment?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does “better hands” tell you about her wish for them?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "She cares about her children, and she leaves anyway. This is what makes the ending hard.",
+          "difficulty": 2.15,
+          "sources": ["se-doll"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "You decide",
+      "body": "Would you have let Nora stay or go? Which line of the talk would you use to defend your choice?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab “One scene, two versions”. A man sees a dagger. Do we see it, too?"
+    }
+  ]
+}
