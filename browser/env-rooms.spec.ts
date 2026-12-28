@@ -29,18 +29,17 @@ const ROOMS = {
   'research-lab': ['entrance', 'chemistry', 'light', 'motion', 'fields', 'dna', 'microbes'],
 }
 
-for (const [room, bays] of Object.entries(ROOMS)) {
-  test(`the ${room} draws at each station`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' })
-    await keepFrames(page)
-    for (const bay of bays) {
+// One test for each station, so that a room with many of them does not run out of time on a slow machine.
+for (const [room, bays] of Object.entries(ROOMS))
+  for (const bay of bays)
+    test(`the ${room} draws at the station ${bay}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await keepFrames(page)
       await openFixture(page, `room.html?room=${room}&bay=${bay}`)
       await page.waitForFunction(() => window.room)
       expect(await page.evaluate(() => window.room.world.station)).toBe(bay)
       expect(await countColors(page.locator('#stage'))).toBeGreaterThan(20)
-    }
-  })
-}
+    })
 
 test('the study nook follows the choices of the learner without piling up memory', async ({ page }) => {
   // The memory is the same for a small picture, which is drawn much faster.
