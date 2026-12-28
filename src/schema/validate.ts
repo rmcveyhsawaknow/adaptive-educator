@@ -73,7 +73,7 @@ type Report = (file: string, path: Path, message: string) => void
 const layout =
   'Files belong in subjects/<id>.json, skills/<subject>.json, banks/<id>.json, wings/<id>.json, journeys/<id>.json, pathways/<id>.json, models/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments}/<id>.json or a media/ folder beside them'
 
-const mediaFile = /^(banks|wings|journeys|courses\/[^/]+)\/media\/.+$/
+const mediaFile = /^(banks|wings|journeys|models|courses\/[^/]+)\/media\/.+$/
 
 /** Plainer wording for the two most common mistakes. Undefined keeps the message from Zod or the schema. */
 const describeIssue: z.core.$ZodErrorMap = (issue) => {
@@ -648,6 +648,8 @@ const findModel =
   ): FindModel =>
   (id, file, path) => {
     if (!files.has(`models/${id}.json`)) report(file, path, `There is no models/${id}.json`)
+    else if (!files.has(`models/media/${id}/low.glbz`))
+      report(file, path, `The model "${id}" has no shapes yet. See docs/environments/study-models.md`)
     return models.get(id)
   }
 

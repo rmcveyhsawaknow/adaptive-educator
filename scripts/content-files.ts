@@ -180,7 +180,8 @@ export function isShipped(file: string, index: ContentIndex, library: ContentLib
             ),
           ),
     )
-  if (top === 'models') return index.models.some((id) => file === `models/${id}.json`)
+  if (top === 'models')
+    return index.models.some((id) => file === `models/${id}.json` || file.startsWith(`models/media/${id}/`))
   return top === 'subjects' || top === 'skills' || top === 'banks' || top === 'pathways'
 }
 

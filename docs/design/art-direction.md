@@ -168,6 +168,8 @@ Build from code first. Use a model file only when the shape is hard to make with
 
 Allowed licenses are CC0, public domain, CC BY, MIT and Apache 2.0. Load models with three.js `GLTFLoader`. No decoder is needed.
 
+[Study models](#study-models) have a script in `art/study/` and files in `content/models/media/`. How to make one is in [study models](../environments/study-models.md#adding-a-model).
+
 The tape measure is the sample. `art/tape-measure.ts` makes a 37 KB source, and the pipeline ships 26 KB.
 
 ## Checklist for a new environment

@@ -16,6 +16,7 @@ const TYPES: Record<string, string> = {
   '.avif': 'image/avif',
   '.svg': 'image/svg+xml',
   '.glb': 'model/gltf-binary',
+  '.glbz': 'application/octet-stream',
 }
 
 rmSync(to, { recursive: true, force: true })
@@ -44,6 +45,8 @@ for (const entry of readdirSync(from, { recursive: true, withFileTypes: true }))
   const name = relative(from, path).split(sep).join('/')
   const type = TYPES[extname(name)]
   if (!/^(content|assets\/models)\//.test(name)) continue
+  // The light copy of a study model has every part and view. The others would make the folder too large.
+  if (/\/(medium|high)\.glbz$/.test(name)) continue
   if (name.endsWith('.json')) files[name] = readFileSync(path, 'utf8')
   else if (type) files[name] = `data:${type};base64,${readFileSync(path).toString('base64')}`
   else cpSync(path, join(to, name)) // sound plays from the disk

@@ -23,6 +23,7 @@ content/
   journeys/<journey>.json         places on the globe, shared by courses
   journeys/media/
   models/<model>.json             a study model, shared by courses
+  models/media/<model>/           its shapes and pictures, made by `npm run assets`
   pathways/<pathway>.json         a route toward a trade, technical field or advanced study
   standards/                      reference lists of standards codes, with their own format (#44)
   courses/<course>/

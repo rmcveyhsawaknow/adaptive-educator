@@ -6,14 +6,18 @@ import type { Control, Thing } from '../interaction/world'
 // content/models/. This file is its rules only, with no three.js and no DOM, so the 2D mode and the tests use it as it is. See
 // docs/environments/study-models.md.
 
+/** The views that every model has. A model with layers adds one for each, by the id of the layer. */
 export const VIEWS = ['complete', 'transparent', 'cutaway'] as const
-export type View = (typeof VIEWS)[number]
 
-const VIEW_LABEL: Record<View, string> = {
-  complete: 'complete',
-  transparent: 'transparent',
-  cutaway: 'cut open',
-}
+const VIEW_LABEL = ['complete', 'transparent', 'cut open']
+
+/** The views of a model, in the order they are offered. */
+export const viewsOf = ({
+  layers = [],
+}: Pick<StudyModel, 'layers'>): { value: string; label: string }[] => [
+  ...VIEWS.map((value, i) => ({ value, label: VIEW_LABEL[i]! })),
+  ...layers.map(({ id, name }) => ({ value: id, label: name })),
+]
 
 /**
  * The settings of a study model as controls of its thing. They are ordinary controls, so the 3D view, the
@@ -25,7 +29,7 @@ export function controls(model: StudyModel): Control[] {
       type: 'choice',
       property: 'view',
       name: 'view',
-      options: VIEWS.map((value) => ({ value, label: VIEW_LABEL[value] })),
+      options: viewsOf(model),
       value: 'complete',
     },
   ]
@@ -70,66 +74,83 @@ export function things(model: StudyModel, id: string, station: string): Thing[] 
 }
 
 /** What a person sees in a view, for the message after a change and for screen readers. */
-export function said(model: StudyModel, view: View): string {
+export function said(model: StudyModel, view: string): string {
+  const names = (parts: readonly ModelPart[]) => list(parts.map((part) => part.name.toLowerCase()))
   const of = (layer: ModelPart['layer']) => model.parts.filter((part) => part.layer === layer)
-  const shell = list(of('shell').map((part) => part.name.toLowerCase()))
+  const layer = model.layers?.findIndex(({ id }) => id === view) ?? -1
+  if (layer >= 0) {
+    const gone = model.layers!.slice(0, layer + 1).flatMap(({ hides }) => hides)
+    const [off, left] = [true, false].map((hidden) =>
+      model.parts.filter(({ id }) => gone.includes(id) === hidden),
+    )
+    return `The ${names(off!)} ${off!.length > 1 ? 'are' : 'is'} taken off. You see the ${names(left!.slice(0, 6))}.`
+  }
+  if (view === 'complete')
+    return `It is closed. From outside you see the ${names([...of('shell'), ...of('outside')])}.`
+  const shell = names(of('shell'))
   // A long list is hard to listen to. The parts are in the list of things, one by one.
   const inside = of('inside')
-  const some = list(inside.slice(0, 4).map((part) => part.name.toLowerCase()))
-  const outside = list([...of('shell'), ...of('outside')].map((part) => part.name.toLowerCase()))
+  const some = names(inside.slice(0, 4))
   const seen =
     inside.length > 4
       ? `${inside.length} parts are inside, among them the ${some}`
       : `Inside you see the ${some}`
-  if (view === 'complete') return `It is closed. From outside you see the ${outside}.`
   if (view === 'transparent')
     return `The ${shell} ${of('shell').length > 1 ? 'are' : 'is'} clear like glass. ${seen}.`
-  return `${model.cut.removes[0]!.toUpperCase()}${model.cut.removes.slice(1)} of the ${shell} is cut away. ${seen}.`
+  const { removes } = model.cut
+  return `${removes[0]!.toUpperCase()}${removes.slice(1)} of the ${shell} is cut away. ${seen}.`
 }
 
 function list(names: string[]): string {
   return names.length < 2 ? names.join() : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`
 }
 
-/** How the shell is drawn. `cut` runs from 0, whole, to 1, cut open at the model's cut plane. */
+/** How the model is opened. */
 export interface Shell {
   opacity: number
+  /** From 0, whole, to 1, cut open at the model's cut plane. */
   cut: number
+  /** How many layers are off. Between two whole numbers one is fading. */
+  off: number
 }
 
-export const SHELL: Record<View, Shell> = {
-  complete: { opacity: 1, cut: 0 },
-  transparent: { opacity: 0.14, cut: 0 },
-  cutaway: { opacity: 1, cut: 1 },
+/** What a view opens. */
+export function shellOf(model: StudyModel, view: string): Shell {
+  return {
+    opacity: view === 'transparent' ? GLASS : 1,
+    cut: view === 'cutaway' ? 1 : 0,
+    off: (model.layers?.findIndex(({ id }) => id === view) ?? -1) + 1,
+  }
 }
+
+/** How much of a clear or pale part is left. */
+const GLASS = 0.14
 
 /** Seconds for a change of view. The art direction allows moves of under a second. */
 export const CHANGE_SECONDS = 0.8
 
 /** Moves the shell toward a view. With less motion it is there at once. */
-export function toward(shell: Shell, view: View, delta: number, still: boolean): Shell {
-  const goal = SHELL[view]
+export function toward(shell: Shell, goal: Shell, delta: number, still: boolean): Shell {
   if (still) return { ...goal }
   const move = (now: number, to: number, range: number) => {
     const step = (delta / CHANGE_SECONDS) * range
     return Math.abs(to - now) <= step ? to : now + Math.sign(to - now) * step
   }
   return {
-    opacity: move(shell.opacity, goal.opacity, 1 - SHELL.transparent.opacity),
+    opacity: move(shell.opacity, goal.opacity, 1 - GLASS),
     cut: move(shell.cut, goal.cut, 1),
+    off: move(shell.off, goal.off, Math.max(1, Math.abs(goal.off - shell.off))),
   }
 }
 
 export interface Look {
-  /** From 0 to 1. Below 1 the part must not hide what is behind it. */
+  /** From 0 to 1. Below 1 the part must not hide what is behind it. At 0 it is not there. */
   opacity: number
-  /** How much of the cut is made, from 0 to 1. Always 0 for parts that are not shell. */
+  /** How much of the cut is made, from 0 to 1. Always 0 for parts that the cut leaves whole. */
   cut: number
   /** The part has stepped back, because another one is picked or the step is not about it. */
   pale: boolean
 }
-
-const PALE = 0.14
 
 /**
  * How one part is drawn. A picked part wins over a step. When a part is picked, every other part steps back,
@@ -142,14 +163,16 @@ export function look(
   shell: Shell,
   { picked, step }: { picked?: string; step?: number } = {},
 ): Look {
-  const own = part.layer === 'shell' ? shell.opacity : 1
-  const cut = part.layer === 'shell' ? shell.cut : 0
+  const layer = model.layers?.findIndex(({ hides }) => hides.includes(part.id)) ?? -1
+  const there = layer < 0 ? 1 : 1 - Math.min(1, Math.max(0, shell.off - layer))
+  const own = there * (part.layer === 'shell' ? shell.opacity : 1)
+  const cut = part.layer === 'shell' || part.cut ? shell.cut : 0
   if (picked)
     return picked === part.id
-      ? { opacity: 1, cut, pale: false }
-      : { opacity: Math.min(own, PALE), cut, pale: true }
+      ? { opacity: there, cut, pale: false }
+      : { opacity: Math.min(own, GLASS), cut, pale: true }
   const pale = Boolean(step) && part.layer !== 'shell' && !model.steps![step! - 1]!.parts.includes(part.id)
-  return { opacity: pale ? PALE : own, cut, pale }
+  return { opacity: pale ? Math.min(own, GLASS) : own, cut, pale }
 }
 
 /**

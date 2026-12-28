@@ -1,7 +1,8 @@
 // Turns every model in art/models/ into a small one in public/assets/models/. Run `npm run assets` after adding
 // or changing a source model, and commit both files. Guide: docs/design/art-direction.md.
-import { mkdirSync, readdirSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
+import { gzipSync } from 'node:zlib'
 import { NodeIO, type Document } from '@gltf-transform/core'
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
 import {
@@ -16,6 +17,10 @@ import {
 } from '@gltf-transform/functions'
 import { MeshoptSimplifier } from 'meshoptimizer'
 import sharp from 'sharp'
+import { write, type StudySource, type Tier } from '../art/study/kit.ts'
+import type {} from '../art/study/stills.ts'
+import { viewsOf } from '../src/env/study/model.ts'
+import type { StudyModel } from '../src/schema/content.ts'
 import budgets from './asset-budgets.json' with { type: 'json' }
 
 /**
@@ -52,5 +57,64 @@ if (import.meta.main) {
     await compress(document)
     await io.write(join(target, basename(file)), document)
     console.log(`Built ${file}`)
+  }
+  // A study model has a script that makes it at three levels of detail. Name some to build only those.
+  const wanted = process.argv.slice(2)
+  const made: string[] = []
+  for (const file of readdirSync(join(root, 'content/models')).filter((name) => name.endsWith('.json'))) {
+    const id = basename(file, '.json')
+    if (wanted.length && !wanted.includes(id)) continue
+    if (!existsSync(join(root, 'art/study', `${id}.ts`))) {
+      console.log(`The study model ${id} has no script in art/study/ yet`)
+      continue
+    }
+    const { build } = (await import(`../art/study/${id}.ts`)) as { build(tier: Tier): StudySource }
+    const media = join(root, 'content/models/media', id)
+    mkdirSync(media, { recursive: true })
+    for (const tier of ['low', 'medium', 'high'] as const)
+      // Packed here, because GitHub Pages does not compress this kind of file.
+      writeFileSync(
+        join(media, `${tier}.glbz`),
+        gzipSync(await io.writeBinary(await write(build(tier))), { level: 9 }),
+      )
+    made.push(id)
+    console.log(`Built the study model ${id}`)
+  }
+  if (made.length) await drawStills(root, made)
+}
+
+/** Pictures for 2D mode: every view of a model, at rest and at every step. */
+async function drawStills(root: string, ids: readonly string[]) {
+  const { chromium } = await import('@playwright/test')
+  const { createServer } = await import('vite')
+  const server = await createServer({ root, logLevel: 'error', server: { port: 0, host: '127.0.0.1' } })
+  await server.listen()
+  const browser = await chromium.launch({
+    args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+  })
+  try {
+    for (const id of ids) {
+      const model = JSON.parse(
+        readFileSync(join(root, 'content/models', `${id}.json`), 'utf8'),
+      ) as StudyModel
+      const page = await browser.newPage()
+      await page.goto(new URL('art/study/stills.html', server.resolvedUrls!.local[0]).href)
+      await page.waitForFunction(() => 'openModel' in window)
+      await page.evaluate(async (id) => void (window.drawModel = await window.openModel(id)), id)
+      for (const { value } of viewsOf(model))
+        for (let step = 0; step <= (model.steps?.length ?? 0); step++) {
+          const picture = await page.evaluate(([view, step]) => window.drawModel!(view, step), [
+            value,
+            step,
+          ] as const)
+          const file = join(root, 'content/models/media', id, `${value}-${step}.webp`)
+          writeFileSync(file, Buffer.from(picture.split(',')[1], 'base64'))
+        }
+      await page.close()
+      console.log(`Drew the pictures of ${id}`)
+    }
+  } finally {
+    await browser.close()
+    await server.close()
   }
 }

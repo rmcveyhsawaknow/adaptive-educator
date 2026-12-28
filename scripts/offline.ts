@@ -17,9 +17,26 @@ export function listFiles(files: ReadonlyMap<string, Buffer>): OfflineManifest {
     manifest.files[file] = [hash.slice(0, 16), bytes.length]
     const course = /^content\/courses\/([^/]+)\//.exec(file)?.[1]
     if (course) (manifest.courses[course] ??= []).push(file)
-    else if (/^(assets\/models\/|content\/((wings|journeys|models)\/|states\.json$))/.test(file))
+    // Study models are large. Each is kept once seen, and the light copy with a saved course that shows it.
+    else if (file.startsWith('content/models/')) continue
+    else if (/^(assets\/models\/|content\/((wings|journeys)\/|states\.json$))/.test(file))
       manifest.places.push(file)
     else manifest.core.push(file)
+  }
+  for (const [course, list] of Object.entries(manifest.courses)) {
+    const texts = list.filter((file) => file.endsWith('.json')).map((file) => files.get(file)!.toString())
+    const models = new Set(
+      texts.flatMap((text) => [...text.matchAll(/"model":\s*"([^"]+)"/g)].map(([, id]) => id)),
+    )
+    for (const model of models)
+      list.push(
+        ...Object.keys(manifest.files).filter(
+          (file) =>
+            file === `content/models/${model}.json` ||
+            (file.startsWith(`content/models/media/${model}/`) && !/(medium|high)\.glbz$/.test(file)),
+        ),
+      )
+    manifest.courses[course] = [...new Set(list)]
   }
   manifest.version = createHash('sha256').update(JSON.stringify(manifest)).digest('hex').slice(0, 16)
   return manifest
