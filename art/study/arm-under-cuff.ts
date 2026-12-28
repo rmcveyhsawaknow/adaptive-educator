@@ -116,7 +116,7 @@ export function build(tier: Tier): StudySource {
   /** Picks a number by tier. */
   const by = (low: number, medium: number, high: number) => ({ low, medium, high })[tier]
   /** Between solids that touch. The light copy has large triangles, so it needs more room. */
-  const GAP = by(0.0011, 0.0004, 0.0003)
+  const GAP = by(0.0017, 0.0004, 0.0003)
   const bodies: Body[] = []
   const body = (part: string, name: string, more: Partial<Body> = {}) => {
     const made: Body = { part, name, pieces: [], ...more }
@@ -177,14 +177,17 @@ export function build(tier: Tier): StudySource {
   const bones = both(any(upperBone, without(lowerBones, 0.0012, upperBone)), ends)
   const arteryRoom = tube(ARTERY.filter((_, i) => i % 5 === 0) as At[], WIDE.artery + GAP, false)
   const veinRoom = tube(VEIN, WIDE.vein + GAP, false)
-  const flesh = both(without(inner, GAP, upperBone, lowerBones), without(ends, 0, arteryRoom, veinRoom))
+  const flesh = both(
+    without(without(inner, by(0.003, GAP, GAP), upperBone), GAP, lowerBones),
+    without(ends, 0, arteryRoom, veinRoom),
+  )
   /** The muscle that bends the elbow lies in front of the bone and ends in a tendon below the elbow. */
   const split: Solid = (x, y) => (heightAt(x) + 0.0006 + 0.02 * ease(0.03, 0.085, x) - y) * 0.95
   const box = new Box3(new Vector3(ARM.from - 0.004, -0.05, -0.05), new Vector3(ARM.to + 0.004, 0.05, 0.05))
   const step = by(0.0026, 0.0017, 0.0012)
   const muscles = [pressed, flat]
   body('muscles', 'front-muscle', { morphs: muscles })(
-    surfaceOf(both(flesh, split), box, step, by(700, 7000, 28000)),
+    surfaceOf(both(flesh, split), box, step, by(640, 7000, 28000)),
     'muscle',
     COLORS.biceps,
     { smooth: true },
@@ -200,7 +203,7 @@ export function build(tier: Tier): StudySource {
     COLORS.muscle,
     { smooth: true },
   )
-  body('bones', 'bones')(surfaceOf(bones, box, step, by(600, 4000, 14000)), 'bone', COLORS.bone, {
+  body('bones', 'bones')(surfaceOf(bones, box, step, by(680, 4000, 14000)), 'bone', COLORS.bone, {
     smooth: true,
   })
 

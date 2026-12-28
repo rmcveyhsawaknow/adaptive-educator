@@ -46,7 +46,7 @@
     {
       "id": "bones",
       "name": "Bones",
-      "about": "Pale. One bone in the upper arm, and two in the forearm. They do not give way when the cuff presses.",
+      "about": "Pale. One bone in the upper arm, and two in the forearm. The cut goes between those two, so look for them in the transparent view. They do not give way when the cuff presses.",
       "layer": "inside",
       "cut": true,
       "group": "body"
@@ -93,7 +93,7 @@
     {
       "id": "gauge",
       "name": "Gauge",
-      "about": "The round dial on the cuff. Its needle shows the pressure of the air. The marks go from 0 to 200, and each small step is 10.",
+      "about": "The round dial on the cuff. Its needle shows the pressure of the air. The marks go from 0 to 200, and each small step is 10. Every second mark is longer.",
       "layer": "outside",
       "group": "tool"
     },
@@ -126,7 +126,7 @@
     {
       "id": "pump",
       "name": "Air goes in",
-      "body": "The pump fills the air bag. The cuff can’t stretch much, so the air presses on the arm. The needle climbs.",
+      "body": "The pump fills the air bag. The cuff can’t stretch much, so the air presses on the arm. The needle climbs, and the artery is pressed flat between the beats.",
       "parts": ["air-bag", "cuff", "pump", "gauge", "artery", "blood", "vein", "bones"],
       "at": 0.125,
       "sources": ["checklist"]
@@ -135,7 +135,7 @@
       "id": "closed",
       "name": "The artery is shut",
       "body": "The air now presses harder than the blood ever does. The artery is flat under the cuff. No blood gets through, and you hear nothing.",
-      "parts": ["artery", "blood", "air-bag", "gauge", "vein", "bones"],
+      "parts": ["artery", "blood", "air-bag", "stethoscope", "gauge", "vein", "bones"],
       "at": 0.23958,
       "sources": ["korotkoff"]
     },
@@ -160,7 +160,7 @@
       "name": "The tapping stops",
       "body": "Now the blood is stronger than the air all the time, also between the beats. The artery stays open, and the tapping is gone. The last tap was at the lower number: 76.",
       "parts": ["artery", "blood", "air-bag", "stethoscope", "gauge", "vein", "bones"],
-      "at": 0.76042,
+      "at": 0.80208,
       "sources": ["basics", "checklist"]
     }
   ],
@@ -170,25 +170,28 @@
   },
   "facts": [
     {
-      "text": "The numbers are pressures in millimeters of mercury, or mm Hg. The first gauges held real mercury, and its height was measured.",
-      "sources": ["basics"]
+      "text": "The numbers are pressures in millimeters of mercury, or mm Hg. An early gauge of 1896 held real mercury in a glass tube, and people read its height.",
+      "sources": ["basics", "riva-rocci"]
     },
     {
       "text": "A cuff that is too small gives a number that is too high. One that is too large gives a number that is too low.",
       "sources": ["basics"]
     },
     {
-      "text": "The air should be let out slowly, by 2 to 3 mm Hg each second. If it goes faster, you miss the first tap and the last one.",
-      "sources": ["checklist"]
+      "text": "The air should be let out slowly, by 2 to 3 mm Hg each second. If it goes faster, the upper number can come out too low, and the lower one too high.",
+      "sources": ["checklist", "aafp"]
     }
   ],
   "simplifies": [
     "The numbers 118 and 76 are one example. They differ from person to person and from hour to hour.",
-    "In the model, the air is let out about three times too fast, so that you do not have to wait long.",
+    "In the model, the air is let out three to four times too fast, so that you do not have to wait long. So there are only a few taps.",
     "The artery is drawn in the middle of the arm, where the cut can show it. In a real arm, it runs along the inner side. Its walls are drawn thicker than they are.",
     "Below the elbow, the artery really divides into two. The model shows one tube, and leaves out many smaller vessels and the nerves.",
     "Real blood is one stream and not single drops. It is always red. Blue only shows a vessel that leads back to the heart.",
     "The tapping comes from fast shaking of the artery and of what lies around it. Nobody can see it. The arcs only show when you hear it.",
+    "Where the arm is cut, skin, fat, muscle and the cloth of the cuff all have the same red color. Really, fat is yellow, and the cuff is blue all the way through.",
+    "The air bag is drawn as a ring all around the arm. In a real cuff, it fills only a part of the sleeve, and its middle must lie over the artery.",
+    "In the cut arm, the vein seems to end near the elbow. It goes on behind the cut. The bones have simple shapes, and the joint of the elbow is left out.",
     "The tube of the stethoscope is cut short. The ends of the arm are cut off flat."
   ],
   "sources": [
@@ -240,6 +243,28 @@
       "accessed": "2026-12-28",
       "use": "reference",
       "quotes": ["divides into its terminal branches"]
+    },
+    {
+      "id": "aafp",
+      "title": "New AHA Recommendations for Blood Pressure Measurement",
+      "publisher": "American Family Physician, American Academy of Family Physicians",
+      "url": "https://www.aafp.org/pubs/afp/issues/2005/1001/p1391.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Deflation rates greater than 2 mm per second can cause the systolic pressure to appear lower"
+      ]
+    },
+    {
+      "id": "riva-rocci",
+      "title": "Riva-Rocci Sphygmomanometer",
+      "publisher": "Wood Library-Museum of Anesthesiology",
+      "url": "https://www.woodlibrarymuseum.org/?p=3829",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Pressure in the cuff was measured by the height of the mercury in the sphygmomanometer’s vertical glass tube."
+      ]
     }
   ]
 }

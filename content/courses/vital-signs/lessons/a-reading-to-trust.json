@@ -1,0 +1,377 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-reading-to-trust",
+  "title": "A reading that you can trust",
+  "summary": "Prepare the person, choose the arm and the cuff, and find out what spoiled a number.",
+  "skills": ["health.vital-signs.blood-pressure", "health.vital-signs.repeat-report"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What did you measure?",
+      "body": "148 over 92. The person sits on the edge of the bed, legs crossed, the cuff over a sweater, and tells you about the bus that did not come. Is their blood pressure high? You can’t know yet."
+    },
+    {
+      "id": "mistakes",
+      "type": "image",
+      "title": "Small things, large numbers",
+      "image": {
+        "src": "media/mistakes.svg",
+        "alt": "What mistakes add to the upper number, in mm Hg. Cuff over clothing 5 to 50, talking 10, arm not supported 10, full bladder 10, small cuff 2 to 10, legs 2 to 8."
+      },
+      "body": "The numbers come from a sheet for clinics. They show how much each mistake can add. So a person with healthy blood pressure may look ill, and may get a medicine that they do not need.",
+      "sources": ["tips"]
+    },
+    {
+      "id": "prepare",
+      "type": "text",
+      "title": "Five quiet minutes",
+      "body": "**Before you measure:**\n\n1. Say what you are going to do, and ask if it is all right.\n2. Has the person been to the bathroom? No coffee, smoking or sport in the last 30 minutes?\n3. Back against the chair, both feet flat on the floor, legs uncrossed.\n4. Five minutes of rest. Nobody talks, and that includes you.\n5. Lay the bare arm on a table, so that the cuff is as high as the heart.\n\nIf somebody is in trouble, do not wait five minutes. Call the nurse at once.",
+      "sources": ["bp-home", "tips"]
+    },
+    {
+      "id": "try-prepare",
+      "type": "check",
+      "title": "Before the pump",
+      "item": {
+        "id": "what-first",
+        "type": "choice",
+        "skills": ["health.vital-signs.blood-pressure"],
+        "prompt": "Ms. Quinn feels well. She has hurried up the stairs because she was late. The nurse needs her blood pressure. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Let her sit and rest for five minutes, and then measure."
+          },
+          {
+            "id": "b",
+            "text": "Measure at once, and subtract 10 for the stairs.",
+            "feedback": "Nobody knows how much the stairs added."
+          },
+          {
+            "id": "c",
+            "text": "Measure at once, because she is late already.",
+            "feedback": "Then you measure the stairs."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What would you measure right now?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After a rest, the number says something about her, and not about the stairs.",
+        "difficulty": 2.9,
+        "sources": ["bp-home"]
+      },
+      "others": [
+        {
+          "id": "talk",
+          "type": "choice",
+          "skills": ["health.vital-signs.blood-pressure"],
+          "prompt": "While the cuff is filling, the person asks you about your weekend. What is best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Give a short answer, so that you are not rude.",
+              "feedback": "Talking and listening can both add about 10."
+            },
+            {
+              "id": "b",
+              "text": "Answer, and then take 10 off the result.",
+              "feedback": "You can’t correct it by calculating."
+            },
+            {
+              "id": "c",
+              "text": "Say kindly that you will both talk after it is done."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does a chat do to the number?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Tell people this *before* you start. Then nobody feels pushed away.",
+          "difficulty": 2.4,
+          "sources": ["tips"]
+        },
+        {
+          "id": "spot-errors",
+          "type": "multi",
+          "skills": ["health.vital-signs.blood-pressure"],
+          "prompt": "A person sits with the back against the chair and both feet on the floor. The cuff is on the bare arm. The arm hangs down, and the person is on the phone. What has to change? Choose two.",
+          "options": [
+            {
+              "id": "a",
+              "text": "the way the person sits on the chair",
+              "feedback": "Back and feet are supported."
+            },
+            {
+              "id": "b",
+              "text": "where the arm is"
+            },
+            {
+              "id": "c",
+              "text": "the place of the cuff on the bare arm",
+              "feedback": "A bare arm is right."
+            },
+            {
+              "id": "d",
+              "text": "the phone call"
+            }
+          ],
+          "answers": ["b", "d"],
+          "hints": [
+            {
+              "text": "Go through the list from the back to the arm.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The arm belongs on a table, as high as the heart, and nobody talks.",
+          "difficulty": 3.4,
+          "sources": ["tips"]
+        }
+      ]
+    },
+    {
+      "id": "arm",
+      "type": "text",
+      "title": "Arm and cuff",
+      "body": "**Which arm?** Ask, and look into the chart. Do not use an arm with an IV line, or one with the access for dialysis. After breast surgery, do not use the arm on that side. If you are not sure, ask the nurse.\n\n**Which cuff?** Marks inside the cuff show if it fits. If it is too small, the number comes out too high. If it is too large, it comes out too low. The lower edge sits about an inch above the crease of the elbow, and the middle of the air bag lies over the artery.",
+      "sources": ["na-data", "basics", "checklist"]
+    },
+    {
+      "id": "listen",
+      "type": "text",
+      "title": "With your own ears",
+      "body": "**By hand**, once somebody has trained you: feel the pulse at the arm, pump until it is gone, and remember the number. Let all the air out, and wait 30 seconds. Then put the stethoscope on, and pump to 30 mm Hg above that number. Let the air out slowly, by 2 to 3 mm Hg each second, and listen. At the end, let out *all* the air.\n\nIf you missed something, do not pump up again halfway. Let all the air out, wait at least 30 seconds, and start anew. A full cuff stops the blood, and it hurts. Never leave it like that.\n\nPractice only on people who agree, and with a trainer next to you.",
+      "sources": ["checklist", "basics"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The pulse at the arm is gone at 110 mm Hg. How high do you pump? And how long does it take to come down to 60 if you let out 2 mm Hg each second?",
+      "work": ["110 + 30 = 140 mm Hg.", "From 140 down to 60 it is 80 mm Hg.", "80 ÷ 2 = 40 seconds."],
+      "answer": "Pump up to 140. Then it takes about 40 seconds, so there is no reason to rush.",
+      "sources": ["checklist"]
+    },
+    {
+      "id": "try-pump",
+      "type": "check",
+      "title": "How far, how fast?",
+      "item": {
+        "id": "how-high",
+        "type": "numeric",
+        "skills": ["health.vital-signs.blood-pressure"],
+        "prompt": "The pulse is gone at 125 mm Hg. Up to which pressure do you pump?",
+        "answer": 155,
+        "unit": "mm Hg",
+        "hints": [
+          {
+            "text": "How much do you add?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "125 + 30 = 155.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 95,
+            "feedback": "Go higher, and not lower."
+          },
+          {
+            "answer": 125,
+            "feedback": "Go 30 higher, or you may miss the first tap."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "small-cuff",
+          "type": "choice",
+          "skills": ["health.vital-signs.blood-pressure"],
+          "prompt": "The only cuff at hand is clearly too small for the arm. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use it, and pump it up less than usual.",
+              "feedback": "The number would be wrong."
+            },
+            {
+              "id": "b",
+              "text": "Get one that fits."
+            },
+            {
+              "id": "c",
+              "text": "Use it, and write down a number that is a little lower.",
+              "feedback": "You would be making up a number."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Can the mistake be calculated away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Too small a cuff makes the number too high, and nobody knows by how much.",
+          "difficulty": 2.4,
+          "sources": ["basics"]
+        },
+        {
+          "id": "too-fast",
+          "type": "choice",
+          "skills": ["health.vital-signs.blood-pressure"],
+          "prompt": "The heart beats once a second. Somebody lets the air out by 10 mm Hg each second. What is wrong with the result?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing, because the gauge shows every value anyway.",
+              "feedback": "You read the gauge only when you hear a tap."
+            },
+            {
+              "id": "b",
+              "text": "Only the pulse is wrong, but both pressures are right.",
+              "feedback": "When do you read the two pressures?"
+            },
+            {
+              "id": "c",
+              "text": "Between two taps, the needle falls by 10, so both numbers are rough."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How far does the needle fall between two beats?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The real first opening can lie up to 10 mm Hg above the tap that you hear. At 2 to 3 mm Hg each second, the gap is small.",
+          "difficulty": 3.4,
+          "sources": ["checklist"]
+        }
+      ]
+    },
+    {
+      "id": "repeat",
+      "type": "text",
+      "title": "Once more, but why?",
+      "body": "**Repeat** a reading if you know what spoiled it. Put it right, let out all the air, wait a minute, and measure again. Write down *both* numbers, and what was different. The nurse gets to hear both.\n\nTwo things are not allowed: to measure until you like the number, and to let a repeat hold up the report. Is a number outside the limits, or is the person not well? Then the nurse comes first.",
+      "sources": ["bp-home", "ranges"]
+    },
+    {
+      "id": "try-repeat",
+      "type": "check",
+      "title": "Once more?",
+      "item": {
+        "id": "second-lower",
+        "type": "choice",
+        "skills": ["health.vital-signs.repeat-report"],
+        "prompt": "First, it was 152/90, with crossed legs and a chat. it is 134/82. The person feels well. What do you write down and tell the nurse?",
+        "options": [
+          {
+            "id": "a",
+            "text": "both, and what was different the first time"
+          },
+          {
+            "id": "b",
+            "text": "only the second one, because it looks better",
+            "feedback": "“Better” is no reason. And the nurse should know about the first."
+          },
+          {
+            "id": "c",
+            "text": "143/86, because this is the average of the two",
+            "feedback": "The average mixes a good reading with a spoiled one."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does the next reader need, to understand it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Now everyone can see what happened. The nurse decides if it has to be measured a third time.",
+        "difficulty": 2.9,
+        "sources": ["bp-home", "tips"]
+      },
+      "others": [
+        {
+          "id": "good-reason",
+          "type": "choice",
+          "skills": ["health.vital-signs.repeat-report"],
+          "prompt": "Which is a good reason to repeat a reading?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The number does not please the person.",
+              "feedback": "Then you would measure until it fits."
+            },
+            {
+              "id": "b",
+              "text": "The cuff was over a sleeve."
+            },
+            {
+              "id": "c",
+              "text": "There are ten minutes left in the shift.",
+              "feedback": "Free time is no reason."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one says that the *measuring* was wrong?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You know what was wrong, and can put it right.",
+          "difficulty": 2.4,
+          "sources": ["tips"]
+        },
+        {
+          "id": "three-times",
+          "type": "choice",
+          "skills": ["health.vital-signs.repeat-report"],
+          "prompt": "A colleague measures five times, and writes down only the lowest number. “The others were just nerves.” Why is this dangerous?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It takes too much time, and the cuff wears out.",
+              "feedback": "That is a nuisance. What is the danger?"
+            },
+            {
+              "id": "b",
+              "text": "It is not, because the lowest number is always right.",
+              "feedback": "Why should it be?"
+            },
+            {
+              "id": "c",
+              "text": "A real problem disappears from the chart."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the nurse not find out?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Choosing the number you like is not measuring. If four of five were high, the nurse must hear it.",
+          "difficulty": 3.4,
+          "sources": ["ranges"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "Now you have a number that you can trust. Is it a good one, an unusual one, or an alarm?"
+    }
+  ]
+}

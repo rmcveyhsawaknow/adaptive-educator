@@ -16,7 +16,7 @@ import {
 
 const at = (id: string) => model.steps.find((step) => step.id === id)!.at
 /** Every moment while the air is let out, from the closed artery to an almost empty cuff. */
-const falling = Array.from({ length: 2000 }, (_, i) => at('closed') + (i / 2000) * (0.83 - at('closed')))
+const falling = Array.from({ length: 2000 }, (_, i) => at('closed') + (i / 2000) * (0.86 - at('closed')))
 
 describe('the arm under a cuff', () => {
   it('ends a cycle where it began', () => {
@@ -52,7 +52,7 @@ describe('the arm under a cuff', () => {
 
   it('gives the last tap at the lower number, and stays open after it', () => {
     const last = falling.findLast((phase) => soundAt(phase) > 0.1)!
-    expect(Math.abs(cuffAt(last) - LOWER)).toBeLessThan(5)
+    expect(Math.abs(cuffAt(last) - LOWER)).toBeLessThan(3)
     expect(cuffAt(at('silent'))).toBeLessThan(LOWER)
     for (const phase of falling.filter((phase) => cuffAt(phase) < LOWER - 0.2)) {
       expect(openAt(phase)).toBeGreaterThan(0.95)

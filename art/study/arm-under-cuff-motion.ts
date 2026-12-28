@@ -12,13 +12,14 @@ export const LOWER = 76
 export const TOP = 160
 /** Heartbeats in one cycle. */
 export const BEATS = 24
-const FALL = { from: 0.2724, to: 0.8324, until: 60 }
+/** So slow that a tap falls on each of the two numbers. */
+const FALL = { from: 0.2512, to: 0.8613, until: 60 }
 
 /** The pressure of the air in the cuff, in mm Hg. */
 export function cuffAt(phase: number): number {
   if (phase <= FALL.from) return TOP * ease(0.05, 0.2, phase)
   if (phase <= FALL.to) return TOP - ((TOP - FALL.until) * (phase - FALL.from)) / (FALL.to - FALL.from)
-  return FALL.until * (1 - ease(FALL.to, 0.9, phase))
+  return FALL.until * (1 - ease(FALL.to, 0.93, phase))
 }
 
 /** The pressure of the blood in the artery. It jumps up with each beat and then falls slowly. */

@@ -1,0 +1,568 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "signs-check",
+  "minutes": 28,
+  "title": "Show what you can do",
+  "summary": "Fifteen questions about the vital signs, and one task with the arm under a cuff.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-pulse",
+      "type": "numeric",
+      "skills": ["health.vital-signs.temperature-pulse-breathing"],
+      "prompt": "You feel 36 even beats in 30 seconds. How many beats a minute is that?",
+      "answer": 72,
+      "unit": "beats a minute",
+      "hints": [
+        {
+          "text": "How many times does 30 seconds fit into a minute?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "36 × 2 = 72.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 62,
+          "feedback": "Double the tens and the ones, and carry the 1."
+        },
+        {
+          "answer": 36,
+          "feedback": "These are the beats in half a minute."
+        },
+        {
+          "answer": 144,
+          "feedback": "Double it only once."
+        }
+      ]
+    },
+    {
+      "id": "check-uneven",
+      "type": "choice",
+      "skills": ["health.vital-signs.temperature-pulse-breathing"],
+      "prompt": "The beats at the wrist come unevenly: two fast, then a gap. The person feels well. How do you go on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Count for 15 seconds, and multiply by 4.",
+          "feedback": "The gaps make a short count even less exact."
+        },
+        {
+          "id": "b",
+          "text": "Count for a full minute, and tell the nurse."
+        },
+        {
+          "id": "c",
+          "text": "Wait until the beats come evenly, and count then.",
+          "feedback": "They may stay uneven, and the nurse has to know it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which way of counting is hurt least by gaps?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A full minute evens out the gaps, and the uneven beat itself is worth reporting.",
+      "difficulty": 2.9,
+      "sources": ["pulse", "vital-signs"]
+    },
+    {
+      "id": "check-mouth",
+      "type": "multi",
+      "skills": ["health.vital-signs.temperature-pulse-breathing"],
+      "prompt": "Which of these can change the temperature in the mouth? Choose two.",
+      "options": [
+        {
+          "id": "a",
+          "text": "a glass of ice water a moment ago"
+        },
+        {
+          "id": "b",
+          "text": "the color of the nails",
+          "feedback": "This matters for the clip on the finger."
+        },
+        {
+          "id": "c",
+          "text": "chewing gum until just now"
+        },
+        {
+          "id": "d",
+          "text": "crossed legs on the chair",
+          "feedback": "This matters for the blood pressure."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What happens in the mouth?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "After food or a drink, wait 15 to 25 minutes, and after gum 5 minutes.",
+      "difficulty": 2.9,
+      "sources": ["vital-signs"]
+    },
+    {
+      "id": "check-breaths",
+      "type": "choice",
+      "skills": ["health.vital-signs.temperature-pulse-breathing"],
+      "prompt": "How do you count breaths so that the number is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask the person to breathe calmly while you count.",
+          "feedback": "Then they will think about it."
+        },
+        {
+          "id": "b",
+          "text": "Count in and out as two, and stop after half a minute.",
+          "feedback": "In and out is one breath."
+        },
+        {
+          "id": "c",
+          "text": "Keep holding the wrist, and watch the chest for a minute."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "When does somebody breathe differently?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The person does not notice the counting, and breathes as usual.",
+      "difficulty": 2.9,
+      "sources": ["na-data"]
+    },
+    {
+      "id": "check-oxygen",
+      "type": "choice",
+      "skills": ["health.vital-signs.temperature-pulse-breathing"],
+      "prompt": "The clip shows 97%. The person has dark skin and says: “I’m not getting enough air.” What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The clip may show too much, so call the nurse now."
+        },
+        {
+          "id": "b",
+          "text": "97% is normal, so the person is only nervous.",
+          "feedback": "What the person says counts more than an estimate."
+        },
+        {
+          "id": "c",
+          "text": "Put the clip on another finger, and decide after that.",
+          "feedback": "Do not lose time with the clip."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the person say? How sure is the number?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "On darker skin, the clip can show more oxygen than there is. And trouble breathing is reported at once anyway.",
+      "difficulty": 3.4,
+      "sources": ["oximeter-skin", "na-data"]
+    },
+    {
+      "id": "check-upper",
+      "type": "choice",
+      "skills": ["health.vital-signs.blood-pressure"],
+      "prompt": "A person has 126/70. What does 126 stand for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the lowest pressure between two heartbeats",
+          "feedback": "That is 70."
+        },
+        {
+          "id": "b",
+          "text": "the highest pressure, at the heartbeat"
+        },
+        {
+          "id": "c",
+          "text": "the average pressure during the whole day",
+          "feedback": "It is measured in one moment."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the heart do when the pressure is highest?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "When the heart squeezes, the pressure is highest.",
+      "difficulty": 2.4,
+      "sources": ["bp-test"]
+    },
+    {
+      "id": "check-tapping",
+      "type": "choice",
+      "skills": ["health.vital-signs.blood-pressure"],
+      "prompt": "A person has 130/80. At which cuff pressure do you hear tapping?",
+      "options": [
+        {
+          "id": "a",
+          "text": "at 150",
+          "feedback": "There the artery is shut all the time."
+        },
+        {
+          "id": "b",
+          "text": "at 70",
+          "feedback": "There it is open all the time."
+        },
+        {
+          "id": "c",
+          "text": "at 95"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Between which two numbers must it lie?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "95 lies between the two numbers, so the artery opens and shuts with each beat.",
+      "difficulty": 2.9,
+      "sources": ["korotkoff"]
+    },
+    {
+      "id": "check-pump",
+      "type": "numeric",
+      "skills": ["health.vital-signs.blood-pressure"],
+      "prompt": "The pulse at the arm is gone at 105 mm Hg. Up to which pressure do you pump?",
+      "answer": 135,
+      "unit": "mm Hg",
+      "hints": [
+        {
+          "text": "How much do you add?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "105 + 30 = 135.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 75,
+          "feedback": "Go higher, and not lower."
+        },
+        {
+          "answer": 105,
+          "feedback": "Go 30 higher, or you may miss the first tap."
+        }
+      ]
+    },
+    {
+      "id": "check-arm",
+      "type": "choice",
+      "skills": ["health.vital-signs.blood-pressure"],
+      "prompt": "A patient has an IV line in the left arm. On the right side, she had breast surgery. Which arm do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Neither yet. First ask the nurse."
+        },
+        {
+          "id": "b",
+          "text": "The left one, if you pump only a little.",
+          "feedback": "An arm with an IV line is not used."
+        },
+        {
+          "id": "c",
+          "text": "The right one, because the surgery was years ago.",
+          "feedback": "This is not for you to decide."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What speaks against each arm?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Something speaks against both arms. The nurse knows if another place, such as the leg, is right.",
+      "difficulty": 3.4,
+      "sources": ["na-data", "checklist"]
+    },
+    {
+      "id": "check-cuff",
+      "type": "choice",
+      "skills": ["health.vital-signs.blood-pressure"],
+      "prompt": "A reading is lower than usual. The cuff was much too large for the arm. What may the reason be?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A cuff that is too large gives a number that is too high.",
+          "feedback": "It is the other way around."
+        },
+        {
+          "id": "b",
+          "text": "A cuff that is too large gives a number that is too low."
+        },
+        {
+          "id": "c",
+          "text": "The size of the cuff changes only the pulse.",
+          "feedback": "It changes the pressure on the arm."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a small cuff do? And a large one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Take one that fits, and measure again. If the person is unwell or the number is outside the limits, tell the nurse first.",
+      "difficulty": 2.9,
+      "sources": ["basics"]
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["health.vital-signs.blood-pressure"],
+      "prompt": "Show what happens in the arm, with no hints.",
+      "explanation": "The artery is shut again in step 4, between two beats. The pump fills the cuff in step 1. In the cut-open view, you can see the artery and the blood.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "Cut the arm open. Look closely at the vessel that brings blood from the heart. Set the step in which this vessel is shut *between* two taps. Last, set the step in which the pump fills the cuff.",
+      "materials": [
+        {
+          "id": "test-arm",
+          "name": "Arm under a blood pressure cuff",
+          "equipment": "study-model",
+          "model": "arm-under-cuff"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-open",
+              "instruction": "Cut the arm open.",
+              "action": "set",
+              "target": "test-arm",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-artery",
+              "instruction": "Look closely at the vessel that brings blood from the heart.",
+              "action": "inspect",
+              "target": "test-arm-artery",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Arteries lead away from the heart, and veins lead back to it."
+            },
+            {
+              "id": "t-between",
+              "instruction": "Set the step in which it is shut between two taps.",
+              "action": "set",
+              "target": "test-arm",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "The tapping has already begun, but at this moment you hear nothing."
+            },
+            {
+              "id": "t-pump",
+              "instruction": "Set the step in which the pump fills the cuff.",
+              "action": "set",
+              "target": "test-arm",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 1
+              },
+              "feedback": "This comes before the artery is shut."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-limit",
+      "type": "choice",
+      "skills": ["health.vital-signs.repeat-report"],
+      "prompt": "Use the example card from the last lesson: 12 to 20 breaths a minute are normal. You count 24 breaths. The person feels well. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write it down, and look again at the end of the shift.",
+          "feedback": "That may be hours away."
+        },
+        {
+          "id": "b",
+          "text": "Tell the nurse at once."
+        },
+        {
+          "id": "c",
+          "text": "Ask the person to breathe more slowly.",
+          "feedback": "Then you change the sign instead of reporting it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is 24 within the limits?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "24 is outside the limits. That is reason enough, even if the person feels well.",
+      "difficulty": 2.4,
+      "sources": ["ranges"]
+    },
+    {
+      "id": "check-repeat",
+      "type": "choice",
+      "skills": ["health.vital-signs.repeat-report"],
+      "prompt": "The upper number was 144, with a full bladder and a chat. The person feels well. What is the right way to go on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write down 124, because two mistakes add about 20.",
+          "feedback": "Nobody can tell exactly how much they add."
+        },
+        {
+          "id": "b",
+          "text": "Write down 144, and measure again tomorrow.",
+          "feedback": "You can find out now what is true."
+        },
+        {
+          "id": "c",
+          "text": "Put both right, measure again, and pass on both numbers."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Can you calculate a mistake away?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You know what spoiled the reading, so a second one is worth it. And the nurse sees both.",
+      "difficulty": 2.9,
+      "sources": ["tips", "bp-home"]
+    },
+    {
+      "id": "check-first",
+      "type": "choice",
+      "skills": ["health.vital-signs.repeat-report"],
+      "prompt": "You are alone with four people. Whom do you help first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the one who is suddenly confused, with normal numbers"
+        },
+        {
+          "id": "b",
+          "text": "the one with 38.4 °C who is reading a newspaper",
+          "feedback": "The nurse has to know it at once. But someone else is in more danger."
+        },
+        {
+          "id": "c",
+          "text": "the one with a pulse of 106 who is watching TV",
+          "feedback": "The nurse has to know it at once. But someone else is in more danger."
+        },
+        {
+          "id": "d",
+          "text": "the one whose thermometer showed 31.9 °C, warm and joking",
+          "feedback": "This has to be measured again right after. But someone else is in danger now."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "First the person, then the number.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Sudden confusion is an emergency, even with normal numbers. Call for help and stay. Then the two outside the limits are reported at once, and the odd temperature is measured again.",
+      "difficulty": 3.4,
+      "sources": ["rapid-response", "na-data"]
+    },
+    {
+      "id": "check-very-high",
+      "type": "choice",
+      "skills": ["health.vital-signs.repeat-report"],
+      "prompt": "You read 188/104. The person has a sudden bad headache. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait five minutes, and then measure once more.",
+          "feedback": "With this headache, there is no time to wait."
+        },
+        {
+          "id": "b",
+          "text": "Call for help at once, and stay with the person."
+        },
+        {
+          "id": "c",
+          "text": "Give a tablet for the headache, and write it down.",
+          "feedback": "You must not decide about medicine."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the headache mean, together with this number?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Above 180, the nurse has to know it at once. With a sudden bad headache, it is an emergency.",
+      "difficulty": 2.9,
+      "sources": ["crisis"]
+    },
+    {
+      "id": "check-report",
+      "type": "choice",
+      "skills": ["health.vital-signs.repeat-report"],
+      "prompt": "Which report is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Mr. Diaz has an infection. Temperature is up.”",
+          "feedback": "You report what you measured, and not an illness."
+        },
+        {
+          "id": "b",
+          "text": "“Everyone is fine, only Mr. Diaz is a bit warm.”",
+          "feedback": "How warm? And how was it before?"
+        },
+        {
+          "id": "c",
+          "text": "“Mr. Diaz has 38.6 °C, 37.0 this morning. He is shivering. Can you come?”"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one could you act on without asking back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Number, comparison, what you see, and what you ask for.",
+      "difficulty": 3.4,
+      "sources": ["na-data"]
+    }
+  ]
+}
