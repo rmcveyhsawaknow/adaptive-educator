@@ -80,6 +80,7 @@ export const lab: ShowScreen<ActivityRoute> = async (context, { course: courseId
         throw error
       },
     ),
+    studies: { course: courseId, type: 'lab', activity: id },
     step: view.step,
     focus: view.focus,
     destroy: view.destroy,
