@@ -1,0 +1,224 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "warm-or-cold",
+  "title": "Warm or cold?",
+  "summary": "Use a thermometer to see how the day gets warm.",
+  "skills": ["science.earth.weather-patterns"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-week",
+        "type": "choice",
+        "skills": ["science.earth.weather-patterns"],
+        "prompt": "Look at Ana’s week. On how many days did it rain?",
+        "image": {
+          "src": "media/week-one.svg",
+          "alt": "Sunday sun, Monday sun, Tuesday rain, Wednesday clouds, Thursday sun, Friday sun, Saturday rain."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "4",
+            "feedback": "That is how many suns there are."
+          },
+          {
+            "id": "b",
+            "text": "1",
+            "feedback": "Look at both ends of the week."
+          },
+          {
+            "id": "c",
+            "text": "2"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Find the pictures with rain drops.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It rained on Tuesday and on Saturday. That is 2 days.",
+        "difficulty": -4.3
+      }
+    },
+    {
+      "id": "whole",
+      "type": "scene",
+      "title": "Meet the thermometer",
+      "cue": "show",
+      "target": "wall-thermometer",
+      "model": "wall-thermometer",
+      "view": "complete",
+      "body": "This is a **thermometer**. It tells how warm the air is. The red line goes up when it gets warm.",
+      "sources": ["acs-red"]
+    },
+    {
+      "id": "inside",
+      "type": "scene",
+      "title": "Look inside",
+      "cue": "show",
+      "target": "wall-thermometer",
+      "model": "wall-thermometer",
+      "view": "cutaway",
+      "step": "up",
+      "body": "Now it is cut open. The bulb is full of red liquid. When it gets warm, it needs more room. So it goes up the thin tube.",
+      "sources": ["acs-red", "hsw-thermometer"]
+    },
+    {
+      "id": "morning",
+      "type": "scene",
+      "title": "A cold morning",
+      "cue": "show",
+      "target": "wall-thermometer",
+      "model": "wall-thermometer",
+      "view": "complete",
+      "step": "morning",
+      "body": "It is early. The air is cold. The red line stops at 50.",
+      "sources": ["globe-day"]
+    },
+    {
+      "id": "noon",
+      "type": "scene",
+      "title": "A warm day",
+      "cue": "show",
+      "target": "wall-thermometer",
+      "model": "wall-thermometer",
+      "view": "complete",
+      "step": "noon",
+      "body": "Now it is after lunch. The air is warm. The red line stops at 80.",
+      "sources": ["globe-day"]
+    },
+    {
+      "id": "pattern",
+      "type": "text",
+      "title": "A pattern",
+      "body": "On most days it is cold in the early morning. It is warmest after lunch. A thing that happens again and again is a **pattern**.",
+      "sources": ["globe-day", "ngss-kess2"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "One line stops at 40. One line stops at 80. Which day is warmer?",
+      "work": ["80 is more than 40.", "The line at 80 is longer."],
+      "answer": "The day with 80 is warmer."
+    },
+    {
+      "id": "try-warm",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-warmer",
+        "type": "choice",
+        "skills": ["science.earth.weather-patterns"],
+        "prompt": "Look at the two thermometers. Which one hangs in the colder place?",
+        "image": {
+          "src": "media/two-thermometers.svg",
+          "alt": "Thermometer 1 has a short red line. It stops at 40. Thermometer 2 has a long red line. It stops at 80."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "number 1"
+          },
+          {
+            "id": "b",
+            "text": "number 2",
+            "feedback": "Its red line is long. So it is warm there."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Cold means a short red line.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The red line on number 1 is short. It is cold there.",
+        "difficulty": -4.3
+      },
+      "others": [
+        {
+          "id": "line-up",
+          "type": "choice",
+          "skills": ["science.earth.weather-patterns"],
+          "prompt": "It gets warm. What does the red line do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It goes away.",
+              "feedback": "It is still there. Does it get long or short?"
+            },
+            {
+              "id": "b",
+              "text": "It goes up."
+            },
+            {
+              "id": "c",
+              "text": "It goes down.",
+              "feedback": "It goes down when it gets cold."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of the warm day.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The red liquid needs more room when it is warm. It goes up.",
+          "difficulty": -4.8
+        },
+        {
+          "id": "when-warmest",
+          "type": "choice",
+          "skills": ["science.earth.weather-patterns"],
+          "prompt": "You want to play in the snow. You do not want it to melt. When do you go out?",
+          "options": [
+            {
+              "id": "a",
+              "text": "after lunch",
+              "feedback": "That is when it is warmest. Snow can melt then."
+            },
+            {
+              "id": "b",
+              "text": "early in the morning"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "When is it cold on most days?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Early in the morning it is cold. The snow does not melt so fast.",
+          "difficulty": -3.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why do you often take off your jacket after lunch?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Is there a thermometer at home or at school? Look at it in the morning and after lunch."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you look at a whole year."
+    }
+  ]
+}

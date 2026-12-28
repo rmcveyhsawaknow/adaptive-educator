@@ -1,0 +1,217 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "land-and-water-on-a-map",
+  "title": "Land and water on a map",
+  "summary": "Find land and water on a map.",
+  "skills": ["science.earth.maps-landforms"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-moon-dark",
+        "type": "choice",
+        "skills": ["science.earth.sun-patterns"],
+        "prompt": "The moon is all dark. What comes next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a thin bright part"
+          },
+          {
+            "id": "b",
+            "text": "a full moon",
+            "feedback": "It takes two weeks to get there."
+          },
+          {
+            "id": "c",
+            "text": "no moon at all, for a year",
+            "feedback": "The pattern starts again each month."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "The pattern starts again. It starts small.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After the new moon we see a thin bright part. Then it gets bigger.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "kinds",
+      "type": "image",
+      "title": "Land and water",
+      "image": {
+        "src": "media/land-water.svg",
+        "alt": "Four pictures: a high mountain, a river that bends, a lake with land all around, and an ocean with waves."
+      },
+      "body": "A mountain is very high land. A river is water that flows. A lake has land all around it. An ocean is very, very big.",
+      "sources": ["ngss-2ess2"]
+    },
+    {
+      "id": "map",
+      "type": "image",
+      "title": "A map of an island",
+      "image": {
+        "src": "media/island-map.svg",
+        "alt": "A map of an island with a key. Blue is water, green is flat land, and a brown peak is high land."
+      },
+      "body": "A **map** shows a place from above. The **key** tells what the colors mean. Here blue is water, and green is flat land.",
+      "sources": ["natgeo-map", "ngss-2ess2"]
+    },
+    {
+      "id": "find",
+      "type": "image",
+      "title": "What is where?",
+      "image": {
+        "src": "media/island-numbers.svg",
+        "alt": "The island map with numbers. 1 is at the mountains, 2 is on flat land by the river, 3 is on the lake, 4 is on the ocean."
+      },
+      "body": "Find the numbers. 1 is by the mountains. 3 is on the lake. 4 is on the ocean.",
+      "sources": ["ngss-2ess2"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is at number 3?",
+      "work": ["It is blue. So it is water.", "It has land all around it."],
+      "answer": "It is a lake."
+    },
+    {
+      "id": "try-map",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "river-start",
+        "type": "choice",
+        "skills": ["science.earth.maps-landforms"],
+        "prompt": "Look at the river. Where does it start?",
+        "image": {
+          "src": "media/island-map.svg",
+          "alt": "A map of an island. The river starts at the brown peaks at the top and goes down to the blue ocean. The lake is apart."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "in the ocean",
+            "feedback": "That is where it ends."
+          },
+          {
+            "id": "b",
+            "text": "in the mountains"
+          },
+          {
+            "id": "c",
+            "text": "in the lake",
+            "feedback": "The lake is by itself. No river goes to it."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Put your finger on the river. Go up.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The river starts in the mountains and flows down to the ocean.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "blue-means",
+          "type": "choice",
+          "skills": ["science.earth.maps-landforms"],
+          "prompt": "Look at the key. What does blue mean?",
+          "image": {
+            "src": "media/island-map.svg",
+            "alt": "A map of an island with a key. Blue is water, green is flat land, and a brown peak is high land."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "water"
+            },
+            {
+              "id": "b",
+              "text": "flat land",
+              "feedback": "Look at the green box in the key."
+            },
+            {
+              "id": "c",
+              "text": "high land",
+              "feedback": "Look at the brown peak in the key."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Find the blue box in the key.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The key says that blue is water.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "walk-to-lake",
+          "type": "choice",
+          "skills": ["science.earth.maps-landforms"],
+          "prompt": "You stand at 2. You want to walk to the mountains. You do not want to cross the river. Can you do it?",
+          "image": {
+            "src": "media/island-numbers.svg",
+            "alt": "A map with numbers. 1 is at the mountains and 2 is on flat land. Both are left of the river. 3 is on the lake, right of it."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "No, the river is in the way.",
+              "feedback": "Look again. Which side of the river is 2 on?"
+            },
+            {
+              "id": "b",
+              "text": "No, there is ocean in between.",
+              "feedback": "The ocean goes around the island."
+            },
+            {
+              "id": "c",
+              "text": "Yes, both are on the same side."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Go with your finger from 2 to 1.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Number 2 and the mountains at 1 are both on the left side of the river.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why do people like to live near a river or a lake?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Draw a map of an island. Give it a mountain, a river and a lake. Make a key, too."
+    },
+    {
+      "id": "lab",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you use a thermometer. Then you make a weather chart."
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "look-into-a-drum",
+  "minutes": 6,
+  "title": "Look into a drum",
+  "summary": "Open a drum, tap it, and see what shakes.",
+  "skills": ["science.waves.sound-vibration"],
+  "goal": "You found the part that you tap. You saw the air shake. Then you found the time when all is quiet.",
+  "difficulty": -3.1,
+  "materials": [
+    {
+      "id": "djembe",
+      "name": "Hand drum",
+      "equipment": "study-model",
+      "model": "hand-drum"
+    }
+  ],
+  "stages": [
+    {
+      "id": "open",
+      "title": "Open the drum",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "What is in the drum? Set the view to cut open.",
+          "action": "set",
+          "target": "djembe",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the drum.",
+          "feedback": "It is still closed. Set the view to cut open."
+        },
+        {
+          "id": "find-skin",
+          "instruction": "Which part do you tap with your hand? Look closely at it.",
+          "action": "inspect",
+          "target": "djembe-skin",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is at the top.",
+          "feedback": "That is another part. Look at the top.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "title": "Tap it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "to-air",
+          "instruction": "Go through the steps. Stop when the air shakes in the drum.",
+          "action": "set",
+          "target": "djembe",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "Look for the rings in the drum.",
+          "feedback": "Do you see rings in the drum? Try the next step."
+        },
+        {
+          "id": "find-air",
+          "instruction": "What shakes in the drum? Look closely at it.",
+          "action": "inspect",
+          "target": "djembe-air-inside",
+          "check": {
+            "type": "done"
+          },
+          "hint": "You can not see it in a real drum.",
+          "feedback": "That is another part. Look inside, at the rings.",
+          "find": true
+        },
+        {
+          "id": "to-quiet",
+          "instruction": "The sound gets softer and softer. Stop there.",
+          "action": "set",
+          "target": "djembe",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "It is the last step.",
+          "feedback": "Does the skin still shake a lot? Go on."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["nasa-vibrations", "ubc-djembe"]
+}

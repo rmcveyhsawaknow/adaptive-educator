@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "make-a-weather-chart",
+  "minutes": 9,
+  "title": "Make a weather chart",
+  "summary": "Sort the weather of six days, and make a bar for each kind. Then sort day and night.",
+  "skills": ["science.earth.weather-patterns", "science.earth.sun-patterns"],
+  "goal": "The cards of all six days lie on the right trays. The bars show 3 rainy days, 2 sunny days and 1 snow day. The sky pictures lie under day or night.",
+  "difficulty": -4.3,
+  "materials": [
+    {
+      "id": "sunny-tray",
+      "name": "Tray “Sunny”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "rainy-tray",
+      "name": "Tray “Rain”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "snowy-tray",
+      "name": "Tray “Snow”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "monday",
+      "name": "Monday: rain",
+      "equipment": "picture-rain"
+    },
+    {
+      "id": "tuesday",
+      "name": "Tuesday: sun",
+      "equipment": "picture-sun"
+    },
+    {
+      "id": "wednesday",
+      "name": "Wednesday: rain",
+      "equipment": "picture-rain"
+    },
+    {
+      "id": "thursday",
+      "name": "Thursday: snow",
+      "equipment": "picture-snow"
+    },
+    {
+      "id": "friday",
+      "name": "Friday: rain",
+      "equipment": "picture-rain"
+    },
+    {
+      "id": "saturday",
+      "name": "Saturday: sun",
+      "equipment": "picture-sun"
+    },
+    {
+      "id": "bars",
+      "name": "Bar chart",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 6,
+        "step": 1
+      }
+    },
+    {
+      "id": "day-tray",
+      "name": "Tray “Day”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "night-tray",
+      "name": "Tray “Night”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "the-sun",
+      "name": "Bright sun",
+      "equipment": "picture-sun"
+    },
+    {
+      "id": "the-stars",
+      "name": "Star",
+      "equipment": "picture-star"
+    },
+    {
+      "id": "the-rainbow",
+      "name": "Rainbow",
+      "equipment": "picture-rainbow"
+    }
+  ],
+  "stages": [
+    {
+      "id": "sort",
+      "title": "Six days",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-monday",
+          "instruction": "It is Monday. Which tray gets this card?",
+          "action": "place",
+          "target": "monday",
+          "to": "rainy-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do you see on the card?",
+          "feedback": "Look at the picture on the card. Is it sun, rain or snow?"
+        },
+        {
+          "id": "put-tuesday",
+          "instruction": "It is Tuesday. Which tray gets this card?",
+          "action": "place",
+          "target": "tuesday",
+          "to": "sunny-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do you see on the card?",
+          "feedback": "Look at the picture on the card. Is it sun, rain or snow?"
+        },
+        {
+          "id": "put-wednesday",
+          "instruction": "It is Wednesday. Which tray gets this card?",
+          "action": "place",
+          "target": "wednesday",
+          "to": "rainy-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do you see on the card?",
+          "feedback": "Look at the picture on the card. Is it sun, rain or snow?"
+        },
+        {
+          "id": "put-thursday",
+          "instruction": "It is Thursday. Which tray gets this card?",
+          "action": "place",
+          "target": "thursday",
+          "to": "snowy-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do you see on the card?",
+          "feedback": "Look at the picture on the card. Is it sun, rain or snow?"
+        },
+        {
+          "id": "put-friday",
+          "instruction": "It is Friday. Which tray gets this card?",
+          "action": "place",
+          "target": "friday",
+          "to": "rainy-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do you see on the card?",
+          "feedback": "Look at the picture on the card. Is it sun, rain or snow?"
+        },
+        {
+          "id": "put-saturday",
+          "instruction": "It is Saturday. Which tray gets this card?",
+          "action": "place",
+          "target": "saturday",
+          "to": "sunny-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do you see on the card?",
+          "feedback": "Look at the picture on the card. Is it sun, rain or snow?"
+        }
+      ]
+    },
+    {
+      "id": "bars",
+      "title": "Make the bars",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "bar-sun",
+          "instruction": "Count the sunny days. Set bar 1 to that number.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 2
+          },
+          "hint": "Count the cards on the tray “Sunny”.",
+          "feedback": "Count the cards with a sun again."
+        },
+        {
+          "id": "bar-rain",
+          "instruction": "Count the days with rain. Set bar 2 to that number.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 3
+          },
+          "hint": "Count the cards on the tray “Rain”.",
+          "feedback": "Count the cards with rain again."
+        },
+        {
+          "id": "bar-snow",
+          "instruction": "Count the days with snow. Set bar 3 to that number.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 1
+          },
+          "hint": "Count the cards on the tray “Snow”.",
+          "feedback": "Count the cards with snow again."
+        }
+      ]
+    },
+    {
+      "id": "sky",
+      "title": "Day or night?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-sun",
+          "instruction": "When do you see the sun?",
+          "action": "place",
+          "target": "the-sun",
+          "to": "day-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it bright or dark then?",
+          "feedback": "When the sun is up, it is bright. Is that day or night?"
+        },
+        {
+          "id": "put-star",
+          "instruction": "When do you see stars?",
+          "action": "place",
+          "target": "the-stars",
+          "to": "night-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is the sky bright or dark then?",
+          "feedback": "You see stars when the sky is dark."
+        },
+        {
+          "id": "put-rainbow",
+          "instruction": "A rainbow needs sun and rain. When do you see it?",
+          "action": "place",
+          "target": "the-rainbow",
+          "to": "day-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "When is the sun up?",
+          "feedback": "It needs the sun. When is the sun up?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ngss-kess2", "ngss-1ess1"]
+}
