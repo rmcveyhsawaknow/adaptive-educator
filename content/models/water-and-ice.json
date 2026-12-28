@@ -1,0 +1,239 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "water-and-ice",
+  "name": "Ice that melts",
+  "kind": "other",
+  "summary": "Twenty-six water molecules in a piece of ice, made about 150 million times larger. The ice melts into liquid water and freezes again.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the electron clouds"
+  },
+  "groups": [
+    {
+      "id": "one",
+      "name": "The middle molecule"
+    },
+    {
+      "id": "others",
+      "name": "The other molecules"
+    },
+    {
+      "id": "between",
+      "name": "Between molecules"
+    }
+  ],
+  "parts": [
+    {
+      "id": "middle-cloud",
+      "name": "Cloud of the middle molecule",
+      "about": "A smooth, bent shape around three atoms. It shows where the electrons are. It is red on the oxygen side, where the charge is a little negative. It is blue around the hydrogens, where the charge is a little positive.",
+      "layer": "shell",
+      "group": "one",
+      "sources": ["ncbi"]
+    },
+    {
+      "id": "clouds",
+      "name": "Other electron clouds",
+      "about": "The same shape around each of the other molecules. Blue ends point at red sides.",
+      "layer": "shell",
+      "group": "others"
+    },
+    {
+      "id": "oxygen",
+      "name": "Oxygen atom",
+      "about": "A red ball in the middle of the molecule. It pulls the shared electrons toward itself.",
+      "layer": "inside",
+      "group": "one",
+      "sources": ["ncbi"]
+    },
+    {
+      "id": "hydrogens",
+      "name": "Two hydrogen atoms",
+      "about": "Two small white balls on the same side of the oxygen. The angle between them is 104.5 degrees.",
+      "layer": "inside",
+      "group": "one",
+      "sources": ["nist"]
+    },
+    {
+      "id": "covalent-bonds",
+      "name": "Covalent bonds",
+      "about": "Two gray rods from the oxygen to its hydrogens. Each stands for a pair of electrons that two atoms share. They do not break when ice melts.",
+      "layer": "inside",
+      "group": "one"
+    },
+    {
+      "id": "lone-pairs",
+      "name": "Lone pairs",
+      "about": "Two yellow lobes on the side of the oxygen that has no hydrogens. Each stands for two electrons that belong to the oxygen alone.",
+      "layer": "inside",
+      "group": "one"
+    },
+    {
+      "id": "neighbors",
+      "name": "Four neighbors",
+      "about": "The four molecules nearest to the middle one. They stand around it like the corners of a pyramid with three sides and a floor.",
+      "layer": "inside",
+      "group": "others",
+      "sources": ["ncbi", "lsbu"]
+    },
+    {
+      "id": "other-molecules",
+      "name": "Molecules farther away",
+      "about": "The other 21 molecules of this piece of ice.",
+      "layer": "inside",
+      "group": "others",
+      "cut": true
+    },
+    {
+      "id": "four-bonds",
+      "name": "Hydrogen bonds of the middle molecule",
+      "about": "Four dark blue, dashed lines. Each runs from a hydrogen of one molecule to the oxygen of the next.",
+      "layer": "inside",
+      "group": "between",
+      "sources": ["lsbu"]
+    },
+    {
+      "id": "hydrogen-bonds",
+      "name": "Other hydrogen bonds",
+      "about": "Light blue, dashed lines between the other molecules. When the ice melts, some of them break.",
+      "layer": "inside",
+      "group": "between",
+      "cut": true
+    },
+    {
+      "id": "six-ring",
+      "name": "Ring of six",
+      "about": "Green lines that join six oxygens. You see them only while the water is ice.",
+      "layer": "inside",
+      "group": "between",
+      "sources": ["lsbu"]
+    },
+    {
+      "id": "open-channel",
+      "name": "Open channel",
+      "about": "A pale green tube through the ring. It marks a space with no molecules in it. You see it only while the water is ice.",
+      "layer": "inside",
+      "group": "between",
+      "sources": ["ncbi"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "one-molecule",
+      "name": "One molecule",
+      "body": "Look at the middle molecule. One oxygen holds two hydrogens. They stand on the same side, at an angle, so the molecule is bent.",
+      "parts": ["oxygen", "hydrogens", "covalent-bonds", "lone-pairs"],
+      "at": 0.08,
+      "closeUp": "middle-cloud",
+      "sources": ["nist"]
+    },
+    {
+      "id": "uneven-charge",
+      "name": "Uneven charge",
+      "body": "Oxygen pulls the shared electrons toward itself. So the oxygen side is a little negative, and the hydrogen side is a little positive. The molecule is polar.",
+      "parts": ["middle-cloud", "oxygen", "hydrogens"],
+      "at": 0.2,
+      "sources": ["ncbi"]
+    },
+    {
+      "id": "four-bonds-step",
+      "name": "Four hydrogen bonds",
+      "body": "Positive and negative attract. Each of the two hydrogens points at the oxygen of a neighbor. Two hydrogens of other neighbors point at the lone pairs. That makes four hydrogen bonds.",
+      "parts": ["oxygen", "hydrogens", "lone-pairs", "neighbors", "four-bonds"],
+      "at": 0.32,
+      "sources": ["ncbi", "lsbu"]
+    },
+    {
+      "id": "open-rings",
+      "name": "Rings with open space",
+      "body": "In ice every molecule keeps its four neighbors at the same distance. This builds rings of six. The rings lie behind each other and leave open channels.",
+      "parts": ["six-ring", "open-channel", "other-molecules", "hydrogen-bonds"],
+      "at": 0.46,
+      "sources": ["ncbi", "lsbu"]
+    },
+    {
+      "id": "melted",
+      "name": "Melted",
+      "body": "Heat has shaken the molecules loose. Some of the hydrogen bonds are broken, and the others hold for a moment only. Molecules have moved into the open space, so they are packed more closely. No covalent bond is broken.",
+      "parts": ["neighbors", "other-molecules", "four-bonds", "hydrogen-bonds"],
+      "at": 0.81,
+      "sources": ["usgs", "ncbi"]
+    }
+  ],
+  "speed": {
+    "from": 0.04,
+    "to": 0.04
+  },
+  "facts": [
+    {
+      "text": "Ice is about 9 percent less dense than liquid water. That is why it floats.",
+      "sources": ["usgs"]
+    },
+    {
+      "text": "In ice, the distance from one oxygen to the next is 0.276 nanometers. A nanometer is a millionth of a millimeter.",
+      "sources": ["lsbu"]
+    }
+  ],
+  "simplifies": [
+    "In the cutaway, the flat faces show where the clouds were cut. Their color says nothing about charge.",
+    "Real molecules have no color, no sticks and no dashes between them.",
+    "A real electron cloud has no sharp edge, and it reaches farther out. Here the clouds are smaller, so that you can tell one from the next.",
+    "This piece has 26 molecules. A snowflake has far more than a billion times a billion.",
+    "Molecules at the edge of this piece have lost some of their neighbors. Inside real ice each molecule has four.",
+    "Real molecules shake and turn about a trillion times faster. In liquid water they also change places all the time.",
+    "The liquid is only one moment, and its places were worked out with a simple rule. It is not a measured picture.",
+    "In real water most molecules still have three or four hydrogen bonds at any moment.",
+    "The hydrogens in real ice are not in one fixed order. Here you see one order that is possible.",
+    "The green ring and the green tube are not things. They only mark a place."
+  ],
+  "sources": [
+    {
+      "id": "nist",
+      "title": "Experimental geometry of water, Computational Chemistry Comparison and Benchmark Database",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://cccbdb.nist.gov/expgeom2x.asp?casno=7732185",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["104.4776"]
+    },
+    {
+      "id": "lsbu",
+      "title": "Hexagonal Ice",
+      "publisher": "London South Bank University",
+      "url": "https://water.lsbu.ac.uk/water/hexagonal_ice.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "with average nearest O···O distance = 2.76 Å",
+        "along with the four hydrogen bonds around each oxygen atom"
+      ]
+    },
+    {
+      "id": "ncbi",
+      "title": "How Water’s Properties Are Encoded in Its Molecular Structure and Energies",
+      "publisher": "Chemical Reviews, copy at PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5639468/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "leading to only four neighbors of any given water molecule.",
+        "Hexagonal ice has a relatively open structure and a lower density than that of liquid water.",
+        "the average number of hydrogen bonds in liquid water is in fact around 3.5"
+      ]
+    },
+    {
+      "id": "usgs",
+      "title": "Water Density",
+      "publisher": "US Geological Survey",
+      "url": "https://www.usgs.gov/special-topics/water-science-school/science/water-density",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Upon freezing, the density of ice decreases by about 9 percent.",
+        "The lattice arrangement allows water molecules to be more spread out than in a liquid."
+      ]
+    }
+  ]
+}
