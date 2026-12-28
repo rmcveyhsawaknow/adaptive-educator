@@ -35,7 +35,7 @@ const COLORS = {
   cast: 0xb9bec2,
   steel: 0xc9ced2,
   dark: 0x4c5358,
-  crank: 0xb5523f,
+  crank: 0x55724f,
   piston: 0xd8d2c4,
   brass: 0xd6a03a,
   white: 0xf3efe6,
@@ -452,12 +452,12 @@ export function buildPetrolEngine(finishes: Finishes): Built {
     valves['inlet-valve']!.position.y = 0.231 - now.inlet
     valves['exhaust-valve']!.position.y = 0.231 - now.exhaust
     // The tip of the inlet cam points down halfway through the first stroke.
-    camShafts[0]!.rotation.z = now.cam - PI / 4
-    camShafts[1]!.rotation.z = now.cam - (7 * PI) / 4
-    // The chain moves as far as the rim of the crank's small wheel.
+    camShafts[0]!.rotation.z = PI / 4 - now.cam
+    camShafts[1]!.rotation.z = (7 * PI) / 4 - now.cam
+    // The chain turns both wheels the way the crank turns. It moves as far as the rim of the crank's small wheel.
     const along = ((now.crank * 0.009) / length) % 1
     for (let index = 0; index < linkCount; index++) {
-      loop.getPointAt((((index / linkCount - along) % 1) + 1) % 1, point)
+      loop.getPointAt((((index / linkCount + along) % 1) + 1) % 1, point)
       links.setMatrixAt(index, linkAt.makeTranslation(point.x, point.y, point.z))
     }
     links.instanceMatrix.needsUpdate = true

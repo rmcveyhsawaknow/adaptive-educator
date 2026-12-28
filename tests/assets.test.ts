@@ -78,6 +78,10 @@ describe('asset check', () => {
     expect(checkEntry('a', entry)).toEqual([])
     expect(checkEntry('a', undefined)).toHaveLength(1)
     expect(checkEntry('a', { ...entry, license: 'CC-BY-NC-4.0' })[0]).toContain('not allowed')
+    expect(checkEntry('a', { ...entry, license: 'Apache-2.0' })[0]).toContain('license text')
+    expect(checkEntry('a', { ...entry, license: 'Apache-2.0', notice: 'none.txt' })[0]).toContain(
+      'not exist',
+    )
     expect(checkEntry('a', { ...entry, author: '', scenes: [] })).toHaveLength(2)
   })
 })

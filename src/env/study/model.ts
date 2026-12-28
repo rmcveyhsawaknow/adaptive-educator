@@ -20,8 +20,11 @@ export interface Part {
   name: string
   /** What a person would see and what it does. It is all that a learner without the picture gets. */
   about: string
-  /** Shell parts are what the transparent and cutaway views open up. Inside parts are never cut. */
-  layer: 'shell' | 'inside'
+  /**
+   * Shell parts are what the transparent and cutaway views open up. Inside parts are what they show. Outside
+   * parts, such as a pipe, stand beside the shell and look the same in every view.
+   */
+  layer: 'shell' | 'inside' | 'outside'
   /** Parts that do one job together, such as "opens the valves". */
   group?: string
 }
@@ -154,11 +157,12 @@ export function said(model: StudyModel, view: View): string {
   // A long list is hard to listen to. The parts are in the list of things, one by one.
   const inside = of('inside')
   const some = list(inside.slice(0, 4).map((part) => part.name.toLowerCase()))
+  const outside = list([...of('shell'), ...of('outside')].map((part) => part.name.toLowerCase()))
   const seen =
     inside.length > 4
       ? `${inside.length} parts are inside, among them the ${some}`
       : `Inside you see the ${some}`
-  if (view === 'complete') return `It is closed. From outside you see the ${shell}.`
+  if (view === 'complete') return `It is closed. From outside you see the ${outside}.`
   if (view === 'transparent')
     return `The ${shell} ${of('shell').length > 1 ? 'are' : 'is'} clear like glass. ${seen}.`
   return `One half of the ${shell} is cut away. ${seen}.`
@@ -200,7 +204,7 @@ export function toward(shell: Shell, view: View, delta: number, still: boolean):
 export interface Look {
   /** From 0 to 1. Below 1 the part must not hide what is behind it. */
   opacity: number
-  /** How much of the cut is made, from 0 to 1. Always 0 for inside parts. */
+  /** How much of the cut is made, from 0 to 1. Always 0 for parts that are not shell. */
   cut: number
   /** The part has stepped back, because another one is picked or the step is not about it. */
   pale: boolean
@@ -210,8 +214,8 @@ const PALE = 0.14
 
 /**
  * How one part is drawn. A picked part wins over a step. When a part is picked, every other part steps back,
- * and the picked one is solid even if it is a shell part in the transparent view. A step only makes the other
- * inside parts step back, because the shell is already open or clear in the view the learner chose.
+ * and the picked one is solid even if it is a shell part in the transparent view. A step makes every other
+ * part that is not shell step back, because the shell is already open or clear in the view the learner chose.
  */
 export function look(
   model: StudyModel,
@@ -223,9 +227,9 @@ export function look(
   const cut = part.layer === 'shell' ? shell.cut : 0
   if (picked)
     return picked === part.id
-      ? { opacity: Math.max(own, 0.6), cut, pale: false }
+      ? { opacity: 1, cut, pale: false }
       : { opacity: Math.min(own, PALE), cut, pale: true }
-  const pale = Boolean(step) && part.layer === 'inside' && !model.steps[step! - 1]!.parts.includes(part.id)
+  const pale = Boolean(step) && part.layer !== 'shell' && !model.steps[step! - 1]!.parts.includes(part.id)
   return { opacity: pale ? PALE : own, cut, pale }
 }
 

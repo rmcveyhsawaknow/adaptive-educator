@@ -10,6 +10,7 @@ import {
   type Material,
   type Texture,
   type WebGLRenderer,
+  type WebGLRenderTarget,
 } from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
@@ -82,7 +83,7 @@ function grainTexture(): Texture {
 
 export class Finishes {
   readonly #detail: Detail
-  readonly #environment: Texture | null
+  readonly #environment: WebGLRenderTarget | null
   readonly #grain: Texture | null
   readonly #made: Material[] = []
 
@@ -92,7 +93,7 @@ export class Finishes {
     if (full) {
       const generator = new PMREMGenerator(renderer)
       const room = new RoomEnvironment()
-      this.#environment = generator.fromScene(room as unknown as Scene, 0.04).texture
+      this.#environment = generator.fromScene(room as unknown as Scene, 0.04)
       room.dispose()
       generator.dispose()
       this.#grain = grainTexture()
@@ -126,7 +127,7 @@ export class Finishes {
         metalness: recipe.metalness,
         clearcoat: recipe.clearcoat ?? 0,
         clearcoatRoughness: 0.15,
-        envMap: this.#environment,
+        envMap: this.#environment.texture,
         envMapIntensity: 0.9,
         normalMap: recipe.grain ? this.#grain : null,
         normalScale: new Vector2(recipe.grain ?? 0, recipe.grain ?? 0),

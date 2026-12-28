@@ -80,9 +80,8 @@ export class StudyModelView {
             child.geometry,
             new MeshBasicMaterial({ color, side: BackSide, clippingPlanes: [this.#plane] }),
           )
-          cap.raycast = () => {}
           cap.visible = false
-          cap.userData.cap = true
+          cap.userData.part = part.id
           drawn.cap = cap
         }
         list.push(drawn)
@@ -123,7 +122,9 @@ export class StudyModelView {
     for (const { object, point } of raycaster.intersectObject(this.object, true)) {
       const part = object.userData.part as string | undefined
       if (!part) continue
-      const drawn = this.#drawn.get(part)!.find(({ mesh }) => mesh === object)!
+      const drawn = this.#drawn.get(part)!.find(({ mesh, cap }) => mesh === object || cap === object)!
+      // A cut face is there only while it is drawn, and the raycaster does not look at that.
+      if (object === drawn.cap && !drawn.cap.visible) continue
       if (drawn.material.opacity < 0.3) continue
       if (drawn.cap?.visible && this.#plane.distanceToPoint(point) < 0) continue
       return part

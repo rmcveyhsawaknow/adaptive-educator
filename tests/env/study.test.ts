@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { Matrix4, InstancedMesh, Raycaster, Vector3, type Mesh } from 'three'
 import { World } from '../../src/env/interaction/world'
 import {
   advance,
@@ -12,6 +13,9 @@ import {
   toward,
   type StudyModel,
 } from '../../src/env/study/model'
+import { Finishes } from '../../src/env/study/finish'
+import { buildPetrolEngine } from '../../src/env/study/models/petrol-engine'
+import { StudyModelView } from '../../src/env/study/view'
 import {
   bump,
   CRANK,
@@ -86,10 +90,10 @@ describe('a study model in a room', () => {
 
   it('says what each view shows without the picture', () => {
     expect(said(PETROL_ENGINE, 'complete')).toBe(
-      'It is closed. From outside you see the cylinder, cylinder head, valve cover and crankcase.',
+      'It is closed. From outside you see the cylinder, cylinder head, valve cover, crankcase, flywheel, timing chain, carburettor and exhaust pipe.',
     )
     expect(said(PETROL_ENGINE, 'cutaway')).toMatch(
-      /^One half of the cylinder.* is cut away\. 13 parts are inside/,
+      /^One half of the cylinder.* is cut away\. 9 parts are inside/,
     )
     expect(said(PETROL_ENGINE, 'transparent')).toMatch(/are clear like glass/)
   })
@@ -115,9 +119,7 @@ describe('the three views', () => {
 
   it('makes the other parts step back for a picked part, and shows a picked shell part solid', () => {
     expect(look(PETROL_ENGINE, part('rod'), SHELL.complete, { picked: 'piston' }).pale).toBe(true)
-    expect(
-      look(PETROL_ENGINE, part('barrel'), SHELL.transparent, { picked: 'barrel' }).opacity,
-    ).toBeGreaterThan(0.5)
+    expect(look(PETROL_ENGINE, part('barrel'), SHELL.transparent, { picked: 'barrel' }).opacity).toBe(1)
   })
 
   it('keeps the shell as the learner set it during a step', () => {
@@ -127,6 +129,7 @@ describe('the three views', () => {
       pale: false,
     })
     expect(look(PETROL_ENGINE, part('oil'), SHELL.cutaway, { step: 3 }).pale).toBe(true)
+    expect(look(PETROL_ENGINE, part('carburettor'), SHELL.cutaway, { step: 3 }).pale).toBe(true)
     expect(look(PETROL_ENGINE, part('spark-plug'), SHELL.cutaway, { step: 3 }).pale).toBe(false)
   })
 })
@@ -180,5 +183,52 @@ describe('the petrol engine', () => {
     expect(at(2, false)).toBe(0.4)
     expect(at(0, false)).toBe(0.9)
     expect(at(0, true)).toBeCloseTo(0.15)
+  })
+})
+
+describe('the drawn petrol engine', () => {
+  const built = buildPetrolEngine(new Finishes('low'))
+  const drawn = new StudyModelView(PETROL_ENGINE, built)
+
+  it('turns the crank, the chain and both cams the same way', () => {
+    const links = built.parts.chain!.children.find(
+      (child) => child instanceof InstancedMesh,
+    ) as InstancedMesh
+    const at = (phase: number) => {
+      built.pose!(phase)
+      const matrix = new Matrix4()
+      const heights = Array.from({ length: links.count }, (_, index) => {
+        links.getMatrixAt(index, matrix)
+        return new Vector3().setFromMatrixPosition(matrix)
+      })
+      return {
+        crank: built.parts.crankshaft!.rotation.z,
+        cams: (built.parts.cams!.children as Mesh[]).map((shaft) => shaft.rotation.z),
+        // A link on the left run of the chain, seen from the front
+        link: heights.findIndex(({ x, y }) => x < -0.02 && y > 0.1 && y < 0.2),
+        heights,
+      }
+    }
+    const [before, after] = [at(0.1), at(0.105)]
+    expect(after.crank).toBeLessThan(before.crank)
+    before.cams.forEach((angle, index) => expect(after.cams[index]).toBeLessThan(angle))
+    // Clockwise from the front, so the left run goes up.
+    expect(after.heights[before.link]!.y).toBeGreaterThan(before.heights[before.link]!.y)
+  })
+
+  it('finds the part whose cut face is under the pointer', () => {
+    drawn.object.updateMatrixWorld(true)
+    const from = (x: number, y: number) =>
+      drawn.hit(new Raycaster(new Vector3(x, y, 1), new Vector3(0, 0, -1)))
+    drawn.set('complete')
+    drawn.update(1, true)
+    expect(from(0.048, 0.15)).toBe('barrel')
+    drawn.set('cutaway')
+    drawn.update(1, true)
+    expect(from(0.048, 0.15)).toBe('barrel')
+    expect(from(0.05, 0.25)).toBe('head')
+    expect(from(0.06, 0.3)).toBe('cover')
+    expect(from(0.083, 0.01)).toBe('crankcase')
+    expect(from(0, 0.13)).not.toBe('barrel')
   })
 })

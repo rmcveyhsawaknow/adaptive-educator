@@ -27,7 +27,7 @@ To open it, run `npm run dev` and go to `/docs/environments/reference/study-mode
 
 ### A model is data
 
-`StudyModel` in `model.ts` has the same fields as the planned content file `content/models/<id>.json` (#481): parts with a `layer` of `shell` or `inside`, steps that name their parts, settings, `simplifies` and `sources` with a quote each. `problems(model)` lists what is wrong with a file.
+`StudyModel` in `model.ts` has the same fields as the planned content file `content/models/<id>.json` (#481): parts with a `layer` of `shell`, `inside` or `outside`, steps that name their parts, settings, `simplifies` and `sources` with a quote each. `problems(model)` lists what is wrong with a file.
 
 ### It is ordinary equipment
 
@@ -50,7 +50,7 @@ To open it, run `npm run dev` and go to `/docs/environments/reference/study-mode
 - **Cut open.** One clipping plane on the shell parts. Inside parts are never cut. A part that fills the shell, such as oil, is cut with it (`cutToo`).
 - A cut face is the back of the same shape drawn in one flat color. It needs no stencil buffer, which the stage's renderer does not have. From a steep angle a thick wall shows that the face is not flat. #483 decides whether to ask for a stencil buffer.
 - A change takes 0.8 seconds, and none with reduced motion.
-- A picked part stays solid and all others go pale. During a step only the other inside parts go pale, because the learner chose how the shell is shown.
+- A picked part stays solid and all others go pale. During a step only the other parts that are not shell go pale, because the learner chose how the shell is shown.
 
 The renderer needs `localClippingEnabled`. `Stage` does not set it yet (#483).
 
@@ -65,7 +65,14 @@ Measured on the reference page, workshop included:
 | Workshop with the engine, full detail, cut open | 82         | 43,590    |
 | The same on the low tier                        | 82         | 21,310    |
 
-Each part needs materials of its own to fade by itself, so the engine has more than 50 meshes. That is far over the 6 draw calls allowed for one model today, and is why #480 sets separate limits for study models.
+The engine by itself, against the [limits for a study model](../design/art-direction.md#limits):
+
+|             | Draw calls | Triangles | Limit                           |
+| ----------- | ---------- | --------- | ------------------------------- |
+| Low tier    | 57         | 15,112    | 40 draw calls, 10,000 triangles |
+| Full detail | 57         | 31,496    | 60 draw calls                   |
+
+The faces of the cut add 10 draw calls. **The proof is over the limits of the low tier.** Each part needs a material of its own to fade by itself, but this engine also has several meshes in one part. The model pipeline (#488) joins them and makes a lighter copy for the low tier.
 
 ## What the proof does not show
 

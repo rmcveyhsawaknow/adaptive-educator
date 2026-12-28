@@ -6,16 +6,16 @@ The short version: **a well-made wooden model of a real place.** Shapes are simp
 
 ![Study nook](reference/images/nook.jpg)
 
-| | |
-| --- | --- |
-| ![Classroom](reference/images/classroom.jpg) | ![Science lab](reference/images/sciencelab.jpg) |
-| ![Welding booth](reference/images/welding.jpg) | ![Woodshop](reference/images/woodshop.jpg) |
-| ![Museum](reference/images/museum.jpg) | ![Tape measure, the sample model](reference/images/tape.jpg) |
+|                                                |                                                              |
+| ---------------------------------------------- | ------------------------------------------------------------ |
+| ![Classroom](reference/images/classroom.jpg)   | ![Science lab](reference/images/sciencelab.jpg)              |
+| ![Welding booth](reference/images/welding.jpg) | ![Woodshop](reference/images/woodshop.jpg)                   |
+| ![Museum](reference/images/museum.jpg)         | ![Tape measure, the sample model](reference/images/tape.jpg) |
 
 These are live three.js scenes, not paintings. To open one, run `npm run dev` and go to `/docs/design/reference/?scene=nook`. The code is in [`reference/scenes.ts`](reference/scenes.ts), and teams can copy from it. On a phone the same scenes look like this:
 
-| | | |
-| --- | --- | --- |
+|                                                           |                                                                 |                                                         |
+| --------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------- |
 | ![Study nook on a phone](reference/images/phone-nook.jpg) | ![Welding booth on a phone](reference/images/phone-welding.jpg) | ![Museum on a phone](reference/images/phone-museum.jpg) |
 
 ## Principles
@@ -30,13 +30,13 @@ These are live three.js scenes, not paintings. To open one, run `npm run dev` an
 
 Import from `src/env/look`.
 
-| Part | Use |
-| --- | --- |
-| `COLOR`, `SAFETY`, `SKIN`, `HAIR` | Every color. Do not write a hex value in a scene unless it is a shade of one of these |
-| `SIZE` | Real heights in meters for desks, benches, doors and people |
-| `Kit` | Builds objects from boxes, cylinders, tubes and outlines, and joins them into one mesh per finish |
-| `contactShadows` | Soft dark patches under everything that stands on something |
-| `lightRoom` | Lights a room with one of four moods: day, evening, workshop, gallery |
+| Part                              | Use                                                                                               |
+| --------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `COLOR`, `SAFETY`, `SKIN`, `HAIR` | Every color. Do not write a hex value in a scene unless it is a shade of one of these             |
+| `SIZE`                            | Real heights in meters for desks, benches, doors and people                                       |
+| `Kit`                             | Builds objects from boxes, cylinders, tubes and outlines, and joins them into one mesh per finish |
+| `contactShadows`                  | Soft dark patches under everything that stands on something                                       |
+| `lightRoom`                       | Lights a room with one of four moods: day, evening, workshop, gallery                             |
 
 Use one `Kit` for everything in a room that never moves, and a separate one for each object the learner can move. That is why the reference rooms need only 4 to 8 draw calls.
 
@@ -71,24 +71,24 @@ Classmates are simulated, simple and calm: a rounded head, two dots for eyes, no
 
 A **study model** is the main subject of a course, standing in its room: an engine, a heart, a flower. It is the one thing that looks real. The owner chose this on 2026-12-28. Rooms, furniture, tools and classmates keep the look described above, so the realistic thing is also the thing to learn. How models work is in [study models](../environments/study-models.md).
 
-| | | |
-| --- | --- | --- |
-| ![Complete](../environments/reference/study-model/images/complete.jpg) | ![Transparent](../environments/reference/study-model/images/transparent.jpg) | ![Cut open](../environments/reference/study-model/images/cutaway.jpg) |
-| Complete | Transparent | Cut open |
-| ![A picked part](../environments/reference/study-model/images/pick.jpg) | ![A step](../environments/reference/study-model/images/step.jpg) | ![On a phone](../environments/reference/study-model/images/phone.jpg) |
-| A picked part | A step of the process | On a phone |
+|                                                                         |                                                                              |                                                                       |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| ![Complete](../environments/reference/study-model/images/complete.jpg)  | ![Transparent](../environments/reference/study-model/images/transparent.jpg) | ![Cut open](../environments/reference/study-model/images/cutaway.jpg) |
+| Complete                                                                | Transparent                                                                  | Cut open                                                              |
+| ![A picked part](../environments/reference/study-model/images/pick.jpg) | ![A step](../environments/reference/study-model/images/step.jpg)             | ![On a phone](../environments/reference/study-model/images/phone.jpg) |
+| A picked part                                                           | A step of the process                                                        | On a phone                                                            |
 
 ### Views
 
-| View | What it looks like |
-| --- | --- |
-| Complete | Every part is solid, as the real thing looks from outside |
-| Transparent | The outer parts are clear like glass, at about 14%, and never hide what is behind them |
-| Cut open | A flat cut takes away one side of the outer parts. Inside parts stay whole. The cut faces have one flat color |
+| View        | What it looks like                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------------------- |
+| Complete    | Every part is solid, as the real thing looks from outside                                               |
+| Transparent | The shell is clear like glass, at about 14%, and never hides what is behind them                        |
+| Cut open    | A flat cut takes away one side of the shell. Inside parts stay whole. The cut faces have one flat color |
 
-- The cut face of a **machine** is `COLOR.coral`, as cutaway engines in museums are painted. The cut face of a **living thing** is the plain color of the tissue inside. It never shows blood.
-- A picked part stays solid and bright, and all others go pale. In a step, the inside parts that the step is not about go pale.
-- A change of view takes under a second. With reduced motion it is there at once. Nothing flashes, and a spark or a flame is a steady glow.
+- The cut face of a **machine** is `COLOR.coral`, as cutaway engines in museums are painted. No part of a machine is painted coral or close to it, or it looks cut. The cut face of a **living thing** is the plain color of the tissue inside. It never shows blood.
+- A picked part stays solid and bright, and all others go pale. In a step, the parts that the step is not about go pale, except the shell, which stays as the learner set it. Parts beside the shell, such as a pipe, look the same in every view.
+- A change of view takes under a second. With reduced motion it is there at once. Nothing flashes. A spark or a flame swells and fades slowly, at most once in two seconds.
 - Color is never the only signal. Every view, step and part also has its name in the page, and a picked part has its label.
 
 ### Words
@@ -101,15 +101,17 @@ A **study model** is the main subject of a course, standing in its room: an engi
 - Study models may use physical materials with fine grain and baked shading. They are lit by the lamps of the room and by an environment light that is made on the device.
 - The environment light is set on the materials of the model only. The rule against tone mapping stays, because it would change the colors of the room.
 - On the low tier a model has flat materials like the room, with the same parts, views and steps.
-- Real shadows, clear coats and light that passes through tissue are for the high tier.
+- Clear coats, as on paint and glaze, are for the medium and high tiers. Real shadows and light that passes through tissue are for the high tier.
 
 ### Limits
 
-| One study model | Low | Medium | High |
-| --- | --- | --- | --- |
-| Download | 150 KB | 1,500 KB | 6,000 KB |
-| Triangles | 10,000 | 60,000 | 250,000 |
-| Draw calls | 40 | 60 | 60 |
+| One study model | Low    | Medium   | High     |
+| --------------- | ------ | -------- | -------- |
+| Download        | 150 KB | 1,500 KB | 6,000 KB |
+| Triangles       | 10,000 | 60,000   | 250,000  |
+| Draw calls      | 40     | 60       | 60       |
+
+The limits count the model itself. The faces of a cut are drawn on top of that and add up to one draw call for each mesh of the shell.
 
 Each part has materials of its own, because it fades by itself. That is why a study model may use more draw calls than a tool. A lab or lesson shows one study model at a time. The room around it stays within the limits for a scene. These are starting values that have not been measured on a phone.
 
@@ -118,11 +120,11 @@ Each part has materials of its own, because it fades by itself. That is why a st
 - Classmates do not change. A realistic human appears only as a study model. It is an invented adult, never a real person, and wears close-fitting sportswear.
 - Bodies are calm and healthy. No wounds, no blood outside its vessels, and no faces in pain.
 
-| Grade band | What is shown |
-| --- | --- |
-| K to 2 | The outside of the body, and single organs that are closed or clear |
-| 3 to 5 | The same, with bones and organs cut open |
-| 6 and up, and adults | Also muscles, and layers of the whole body |
+| Grade band           | What is shown                                                       |
+| -------------------- | ------------------------------------------------------------------- |
+| K to 2               | The outside of the body, and single organs that are closed or clear |
+| 3 to 5               | The same, with bones and organs cut open                            |
+| 6 and up, and adults | Also muscles, and layers of the whole body                          |
 
 Reproductive anatomy is not part of a whole-body model. A course whose standards ask for it needs the owner's decision first.
 
@@ -140,13 +142,13 @@ Reproductive anatomy is not part of a whole-body model. A course whose standards
 
 ## Limits
 
-| | One model | One scene, everything in view |
-| --- | --- | --- |
-| Download | 150 KB | 1,500 KB |
-| Triangles | 10,000 | 100,000 |
-| Draw calls | 6 | 100 |
-| Texture size | 1,024 px | |
-| Texture memory | | 32 MB |
+|                | One model | One scene, everything in view |
+| -------------- | --------- | ----------------------------- |
+| Download       | 150 KB    | 1,500 KB                      |
+| Triangles      | 10,000    | 100,000                       |
+| Draw calls     | 6         | 100                           |
+| Texture size   | 1,024 px  |                               |
+| Texture memory |           | 32 MB                         |
 
 [Study models](#study-models) have limits of their own. The numbers live in `scripts/asset-budgets.json`. The download limit is about four seconds on a 3 Mbps connection. The drawing limits are starting values for a mid-range phone and have not been measured on one. See [performance budgets](../quality/performance.md).
 
