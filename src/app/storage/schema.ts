@@ -103,6 +103,7 @@ const planSchema = z.strictObject({
         subject: id,
         skill: z.optional(id),
         path: z.optional(id),
+        field: z.optional(id),
         offer: z.optional(
           z
             .array(
