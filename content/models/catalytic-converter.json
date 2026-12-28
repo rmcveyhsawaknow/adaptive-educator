@@ -1,0 +1,238 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "catalytic-converter",
+  "name": "Catalytic converter",
+  "summary": "A part of the exhaust of a car, about as long as a forearm. Harmful gases from the engine flow in on the left, and most of them leave on the right as less harmful ones.",
+  "kind": "machine",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half"
+  },
+  "groups": [
+    {
+      "id": "holds",
+      "name": "Holds the coating"
+    },
+    {
+      "id": "speeds",
+      "name": "Speeds up the reactions"
+    },
+    {
+      "id": "gases",
+      "name": "Gases"
+    }
+  ],
+  "parts": [
+    {
+      "id": "case",
+      "name": "Steel case",
+      "about": "A metal can with a cone and a flat ring at each end, where it is bolted to the pipes. It holds everything and leads the gas through.",
+      "layer": "shell",
+      "sources": ["letstalk", "stem"]
+    },
+    {
+      "id": "mat",
+      "name": "Mat",
+      "about": "A soft gray layer between the case and the honeycombs. It swells when it gets hot, fills the gap and holds the brittle blocks tight.",
+      "layer": "shell",
+      "sources": ["magnaflow"]
+    },
+    {
+      "id": "front-honeycomb",
+      "name": "Front honeycomb",
+      "about": "A round block of ceramic with straight, narrow channels from end to end. All the gas has to go through them, close to a wall.",
+      "layer": "inside",
+      "group": "holds",
+      "cut": true,
+      "sources": ["stem", "letstalk"]
+    },
+    {
+      "id": "rear-honeycomb",
+      "name": "Rear honeycomb",
+      "about": "A second block, just like the first one. Together they have far more surface than a smooth pipe.",
+      "layer": "inside",
+      "group": "holds",
+      "cut": true,
+      "sources": ["magnaflow", "stem"]
+    },
+    {
+      "id": "metals",
+      "name": "Precious metals",
+      "about": "Shiny grains of platinum, palladium and rhodium on the walls of the channels. The gases react on them, and the metals are not used up.",
+      "layer": "inside",
+      "group": "speeds",
+      "sources": ["letstalk", "stem", "openstax"]
+    },
+    {
+      "id": "sensor",
+      "name": "Oxygen sensor",
+      "about": "A plug with a wire, screwed into the pipe on the left. It tells the computer of the car how much oxygen the exhaust has.",
+      "layer": "outside",
+      "sources": ["letstalk"]
+    },
+    {
+      "id": "exhaust-gas",
+      "name": "Exhaust gas",
+      "about": "Molecules from the engine: nitric oxide (blue and red), carbon monoxide (black and red), unburnt fuel (black and white) and oxygen (two red balls).",
+      "layer": "inside",
+      "group": "gases",
+      "sources": ["letstalk"]
+    },
+    {
+      "id": "cleaned-gas",
+      "name": "Cleaned gas",
+      "about": "The new molecules: nitrogen (two blue balls), carbon dioxide (red, black, red) and water (white, red, white).",
+      "layer": "inside",
+      "group": "gases",
+      "sources": ["letstalk"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "arrive",
+      "name": "Arrive",
+      "body": "Hot exhaust comes in from the engine. It carries nitric oxide, carbon monoxide, unburnt fuel and some oxygen.",
+      "parts": ["exhaust-gas", "sensor"],
+      "at": 0.08,
+      "sources": ["letstalk"]
+    },
+    {
+      "id": "spread",
+      "name": "Spread out",
+      "body": "The gas spreads into the narrow channels of the honeycomb. So most molecules soon meet a wall with metal on it.",
+      "parts": ["exhaust-gas", "front-honeycomb", "rear-honeycomb"],
+      "at": 0.25,
+      "closeUp": "front-honeycomb",
+      "sources": ["stem"]
+    },
+    {
+      "id": "split",
+      "name": "Take oxygen away",
+      "body": "On the metal, two molecules of nitric oxide lose their oxygen, and nitrogen forms. Two molecules of carbon monoxide take the oxygen and become carbon dioxide.",
+      "parts": ["metals", "cleaned-gas", "front-honeycomb"],
+      "at": 0.44,
+      "closeUp": "front-honeycomb",
+      "sources": ["letstalk", "openstax"]
+    },
+    {
+      "id": "burn",
+      "name": "Add oxygen",
+      "body": "In the second block, unburnt fuel meets oxygen on the metal. Carbon dioxide and water form.",
+      "parts": ["metals", "exhaust-gas", "cleaned-gas", "rear-honeycomb"],
+      "at": 0.64,
+      "closeUp": "rear-honeycomb",
+      "sources": ["letstalk"]
+    },
+    {
+      "id": "leave",
+      "name": "Leave",
+      "body": "Nitrogen, carbon dioxide and water leave. The metal stays where it was, ready for the next molecules.",
+      "parts": ["cleaned-gas", "metals"],
+      "at": 0.86,
+      "sources": ["openstax", "letstalk"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "temperature",
+      "name": "temperature",
+      "min": 200,
+      "max": 350,
+      "step": 25,
+      "value": 200,
+      "unit": "°C"
+    }
+  ],
+  "speed": {
+    "setting": "temperature",
+    "from": 0.08,
+    "to": 0.14
+  },
+  "readings": [
+    {
+      "property": "gas-changed",
+      "name": "gas changed",
+      "setting": "temperature",
+      "from": 5,
+      "to": 95,
+      "unit": "%"
+    }
+  ],
+  "facts": [
+    {
+      "text": "The metals speed up the reactions, but they are not used up. That is what a catalyst does.",
+      "sources": ["openstax"]
+    },
+    {
+      "text": "A large surface and a high temperature both speed up the reactions.",
+      "sources": ["stem"]
+    },
+    {
+      "text": "A cold converter does little. It has to get hot before it works well.",
+      "sources": ["letstalk", "magnaflow"]
+    }
+  ],
+  "simplifies": [
+    "Real channels are much narrower, about one millimeter wide, and there are thousands of them.",
+    "The molecules are drawn millions of times too large. Real gas has far too many to count, and most of it is nitrogen from the air.",
+    "The grains of metal are far too small to see in a real converter. The whole wall looks dark, and here it is light so that the grains stand out.",
+    "Here each block does one kind of reaction. In most real converters both kinds go on in every block.",
+    "The gas changed follows the temperature in a straight line, with rounded example numbers. In a real converter little happens at first, and then the share rises steeply. It also depends on the metals, their age and the speed of the gas.",
+    "The motion always shows molecules that react. When it is cool, most of them go through unchanged.",
+    "A real converter often has a heat shield and a second sensor. They are left out."
+  ],
+  "sources": [
+    {
+      "id": "letstalk",
+      "title": "Catalytic Converters",
+      "publisher": "Let’s Talk Science",
+      "url": "https://letstalkscience.ca/educational-resources/stem-in-context/catalytic-converters",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "It is a metal box with a ceramic honeycomb inside.",
+        "The honeycomb is coated with a mix of platinum (Pt), palladium (Pd) and rhodium (Rh).",
+        "catalytic converters only work at high temperatures.",
+        "It detects the ratio of fuel and air in the exhaust."
+      ]
+    },
+    {
+      "id": "stem",
+      "title": "Catalyst (volume 18, number 3)",
+      "publisher": "STEM Learning",
+      "url": "https://stem.org.uk/system/files/elibrary-resources/legacy_files_migrated/8583-catalyst_18_3_377.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "These metals are coated on a ceramic or steel honeycomb, to give a large surface area.",
+        "A large surface area and a high temperature speed up the reactions."
+      ]
+    },
+    {
+      "id": "openstax",
+      "title": "Chemistry 2e, section 12.7: Catalysis",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "a substance that can increase the reaction rate without being consumed in the reaction",
+        "which catalyzes the conversion of nitric oxide into dinitrogen and oxygen"
+      ]
+    },
+    {
+      "id": "magnaflow",
+      "title": "MagnaFlow on How Cats Work",
+      "publisher": "MagnaFlow",
+      "url": "https://www.magnaflow.com/blogs/magnaflow/magnaflow-on-how-cats-work",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "maximizing surface area is important for efficient catalytic function",
+        "anywhere from 500 to 1200 degrees Fahrenheit"
+      ]
+    }
+  ]
+}
