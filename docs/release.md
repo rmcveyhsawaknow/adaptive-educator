@@ -14,6 +14,13 @@ Pull requests and `develop` never publish.
 
 After the first run has created the `gh-pages` branch: Settings, Pages, Deploy from a branch, `gh-pages`, `/ (root)`. Then run the workflow again from the Actions tab. Until Pages is enabled the workflow publishes the branch and prints a warning instead of failing.
 
+## After the first release
+
+GitHub reads issue forms only from `main`, so they appear with the first release. Then:
+
+1. Open [the form chooser](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/new/choose) and check every form, above all the request for a course or study field (#541).
+2. Remove the note that the form is not open yet from `docs/wiki/Request-a-course-or-study-field.md`.
+
 ## Retry or undo
 
 - To retry, run the workflow manually on `main`.

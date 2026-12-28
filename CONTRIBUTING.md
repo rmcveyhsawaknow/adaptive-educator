@@ -21,7 +21,7 @@ To apply or update it, the owner opens Settings, Rules, Rulesets, New ruleset, I
 
 ## Issues
 
-- Every change starts from an issue. Use the issue forms.
+- Every change starts from an issue. Use the issue forms. Anyone can ask for a course or a study field with the [request form](.github/ISSUE_TEMPLATE/course-request.yml).
 - Each issue has one `domain:*` label, a `type:*` label, a `priority:*` label and a milestone, and is listed in its milestone epic.
 - Issues say what they depend on and what they unblock. Do not start one whose dependencies are still open.
 
@@ -42,6 +42,10 @@ Code is MIT and content is CC BY 4.0. Read the [licensing policy](docs/licensing
 ## Releases
 
 See [docs/release.md](docs/release.md).
+
+## Wiki
+
+The wiki is written in [docs/wiki](docs/wiki). A workflow copies it to GitHub after each merge into `develop`, so change it there and not in the wiki. When the order of work changes, update `docs/wiki/Roadmap.md` in the same pull request.
 
 ## Agents
 
