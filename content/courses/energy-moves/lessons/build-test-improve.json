@@ -1,0 +1,200 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "build-test-improve",
+  "title": "Build, test, improve",
+  "summary": "A first try is a question, not an answer.",
+  "skills": ["science.practices.prototype"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-trust",
+        "type": "choice",
+        "skills": ["science.practices.read-data"],
+        "prompt": "A plant grew 2 cm a week for the first 6 weeks. How tall is it after 5 years?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nobody can tell from this"
+          },
+          {
+            "id": "b",
+            "text": "About 520 cm, as 260 × 2 = 520",
+            "feedback": "That is far beyond the 6 weeks. Plants do not grow evenly for years."
+          },
+          {
+            "id": "c",
+            "text": "It is still 12 cm, as in week 6",
+            "feedback": "It will not have stopped just because nobody measured."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How far are 5 years from the weeks that were measured?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Five years are far beyond the data. The pattern may not hold.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Why test?",
+      "body": "In a NASA lesson, students build a thermos for Mars. They test it, and then they build a second one. Why not build it right the first time?",
+      "sources": ["jpl-thermos"]
+    },
+    {
+      "id": "proto",
+      "type": "text",
+      "title": "What a prototype is",
+      "body": "A **prototype** is a first version, made to learn from. It can be small, rough or made of other stuff. It only has to answer your question. A cardboard chair cannot hold you, but it can show if the seat is too high."
+    },
+    {
+      "id": "goal",
+      "type": "text",
+      "title": "What counts as good?",
+      "body": "Before you build, write down two things.\n\n- **Criteria:** what it has to do. “The tea stays above 60 °C for 20 minutes.”\n\n- **Constraints:** the limits. “It weighs less than 300 g and costs less than 5 dollars.”\n\nWithout them, you cannot say if a test went well."
+    },
+    {
+      "id": "loop",
+      "type": "text",
+      "title": "Go around again",
+      "body": "Then go around: **build, test, compare, improve**. Test each version in the same way. Change one thing at a time when you want to know what helped. When you know that, you can put the best parts together in one design, and test that too.",
+      "sources": ["jpl-thermos"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Three cup covers were tested. Foam: 64 °C and 40 g. Wool: 58 °C and 90 g. Foil: 52 °C and 5 g. The goal is above 60 °C and under 60 g. What next?",
+      "work": [
+        "Only the foam cover meets both limits, so start from it.",
+        "Foil is weak on its own. But it is very light, and it blocks another way out.",
+        "Foam and foil together weigh 45 g. That is still under 60 g."
+      ],
+      "answer": "Build foam with foil. Then test it like the others. Do not just hope that it is better."
+    },
+    {
+      "id": "try-boat",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "one-change",
+        "type": "choice",
+        "skills": ["science.practices.prototype"],
+        "prompt": "A paper boat sinks with 12 coins. You make the sides higher **and** add tape. Now it holds 20. What do you know?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The tape made it stronger",
+            "feedback": "It could have been the sides as well."
+          },
+          {
+            "id": "b",
+            "text": "The high sides kept the water out",
+            "feedback": "It could have been the tape as well."
+          },
+          {
+            "id": "c",
+            "text": "It got better, but not why"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many things changed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two things changed at once. To learn what helped, test high sides alone and tape alone.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "first-step",
+          "type": "choice",
+          "skills": ["science.practices.prototype"],
+          "prompt": "You want to build a holder that keeps a phone upright on a desk. What do you write down first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Which colors look the best on it",
+              "feedback": "That can wait until it works."
+            },
+            {
+              "id": "b",
+              "text": "What it must do, and its limits"
+            },
+            {
+              "id": "c",
+              "text": "How the finished holder will be sold",
+              "feedback": "You do not know yet if it works."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How will you know that a test went well?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With criteria and constraints, each test gives a clear answer.",
+          "difficulty": 0.85
+        },
+        {
+          "id": "which-to-improve",
+          "type": "choice",
+          "skills": ["science.practices.prototype"],
+          "prompt": "A box should keep at least 60 g of ice after 3 hours and weigh at most 350 g. M meets both. You have time for one more version. What is the best next step?",
+          "image": {
+            "src": "media/ice-boxes.svg",
+            "alt": "A table. Box K: 70 g of ice left, mass 500 g. Box L: 40 g left, 150 g. Box M: 65 g left, 300 g."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Change one thing in M, and test it again"
+            },
+            {
+              "id": "b",
+              "text": "Take K, since it keeps the most ice of all",
+              "feedback": "K weighs 500 g. That is over the limit."
+            },
+            {
+              "id": "c",
+              "text": "Take L, since it is the lightest of all",
+              "feedback": "L kept only 40 g. That is under the limit of 60 g."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which box is within the limits? Can it get better?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "M meets the limits, so it is a good base. A change that borrows from K could keep more ice. A new test shows if it does.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A test shows that your favorite idea is the worst. What is good about that?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now go around the loop yourself. In the lab you will warm water for a hand bath, and it takes more than one try."
+    }
+  ]
+}

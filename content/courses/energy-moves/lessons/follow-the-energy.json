@@ -1,0 +1,233 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "follow-the-energy",
+  "title": "Follow the energy",
+  "summary": "It changes form and moves on, but it is never lost.",
+  "skills": ["science.energy.energy-types"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-shelf",
+        "type": "choice",
+        "skills": ["science.energy.stored-energy"],
+        "prompt": "Which book stores the most energy?",
+        "image": {
+          "src": "media/shelf-books.svg",
+          "alt": "A table. Book P: 1 kg at 2 m. Book Q: 3 kg at 1 m. Book R: 1 kg at 1 m."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "P",
+            "feedback": "1 × 10 × 2 = 20 J. Work out Q as well."
+          },
+          {
+            "id": "b",
+            "text": "Q"
+          },
+          {
+            "id": "c",
+            "text": "R",
+            "feedback": "1 × 10 × 1 = 10 J. That is the least."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Multiply mass and height for each book.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "P: 20 J. Q: 3 × 10 × 1 = 30 J. R: 10 J.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Up, and down again",
+      "body": "Some power stations use spare electricity to pump water uphill. Later they let it run down again. Why would anyone do that?"
+    },
+    {
+      "id": "lakes",
+      "type": "image",
+      "title": "A battery made of water",
+      "image": {
+        "src": "media/two-lakes.svg",
+        "alt": "An upper lake and a lower lake joined by a sloping pipe. A turbine is in the middle of the pipe."
+      },
+      "body": "The two lakes work like a battery. Pumping stores energy in the lifted water. When people need power, the water runs down and turns a **turbine**, a wheel that drives a generator. In the US, most energy stored for the power grid is stored this way.",
+      "sources": ["doe-pumped"]
+    },
+    {
+      "id": "forms",
+      "type": "text",
+      "title": "Forms of energy",
+      "body": "Energy has many forms. Moving things have **kinetic energy**. Food, fuel and batteries store **chemical energy**. Warm things have **thermal energy**, which is the motion of their tiny particles. Electricity, light and sound carry energy too.",
+      "sources": ["eia-forms"]
+    },
+    {
+      "id": "kinetic",
+      "type": "text",
+      "title": "Mass and speed",
+      "body": "Kinetic energy depends on mass and speed, but not in the same way.\n\n- Twice the **mass** means 2 times the energy.\n\n- Twice the **speed** means 4 times the energy. Three times the speed means 9 times.\n\nThe formula says the same: half the mass, times speed, times speed. That is why speed matters so much in a crash.",
+      "sources": ["openstax-9-2"]
+    },
+    {
+      "id": "graphs",
+      "type": "image",
+      "title": "Two graphs",
+      "image": {
+        "src": "media/kinetic-graphs.svg",
+        "alt": "Two graphs of kinetic energy in J. With mass 1, 2, 3, 4 kg: 2, 4, 6, 8, a straight line. With speed 1, 2, 3, 4 m/s: 0.5, 2, 4.5, 8, a curve."
+      },
+      "body": "On the left, balls of different mass roll at 2 m/s. Each kilogram adds the same energy, so the line is straight. On the right, one ball of 1 kg rolls at different speeds. The curve gets steeper, because each extra bit of speed adds more energy than the last."
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "An energy chain",
+      "image": {
+        "src": "media/energy-chain.svg",
+        "alt": "Three boxes joined by arrows: height, motion, heat."
+      },
+      "body": "Draw what happens as a chain. A sled on a hill turns height into motion. On the flat, rubbing turns motion into heat. The sled and the snow get a tiny bit warmer.",
+      "sources": ["openstax-9-2"]
+    },
+    {
+      "id": "kept",
+      "type": "text",
+      "title": "Never lost",
+      "body": "Add up all the forms, and the total stays the same. This is the **law of conservation of energy**. When something slows down, ask where its energy went. Often the answer is: into heat, spread out so thinly that you hardly notice.",
+      "sources": ["openstax-9-2"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A ball falls from 100 J of stored energy. Just before it lands, it has 94 J of kinetic energy. Where are the other 6 J?",
+      "work": [
+        "The total has to stay 100 J.",
+        "100 − 94 = 6 J went somewhere else.",
+        "On the way, the ball pushed air aside."
+      ],
+      "answer": "The 6 J went into the air, which moved and got a tiny bit warmer."
+    },
+    {
+      "id": "try-flashlight",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "flashlight-chain",
+        "type": "order",
+        "skills": ["science.energy.energy-types"],
+        "prompt": "You shake a flashlight, and a magnet inside slides through a coil. The current charges a small battery. Later you switch the light on. Put the forms of energy in order.",
+        "entries": [
+          {
+            "id": "motion",
+            "text": "Kinetic energy of the magnet"
+          },
+          {
+            "id": "current",
+            "text": "Electrical energy in the coil"
+          },
+          {
+            "id": "battery",
+            "text": "Chemical energy in the battery"
+          },
+          {
+            "id": "light",
+            "text": "Light from the lamp"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What does your hand do first? What is stored for later?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The magnet moves first. That makes a current, which charges the battery. Later the battery feeds the lamp.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "speed-curve",
+          "type": "choice",
+          "skills": ["science.energy.energy-types"],
+          "prompt": "Look at the graph for the speed. What does the curve tell you?",
+          "image": {
+            "src": "media/kinetic-graphs.svg",
+            "alt": "Two graphs of kinetic energy in J. With mass 1, 2, 3, 4 kg: 2, 4, 6, 8, a straight line. With speed 1, 2, 3, 4 m/s: 0.5, 2, 4.5, 8, a curve."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Energy grows faster and faster with speed"
+            },
+            {
+              "id": "b",
+              "text": "Energy grows by the same step each time",
+              "feedback": "Then it would be a straight line. The steps here are 0.5, 1.5, 2.5 and 3.5 J."
+            },
+            {
+              "id": "c",
+              "text": "Energy grows at first, then levels off",
+              "feedback": "A curve that levels off gets flatter. This one gets steeper."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How large is the step from 1 to 2 m/s? And from 3 to 4?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each extra meter per second adds more energy than the one before. So the curve gets steeper.",
+          "difficulty": 0.85
+        },
+        {
+          "id": "four-times-speed",
+          "type": "numeric",
+          "skills": ["science.energy.energy-types"],
+          "prompt": "A bike rolls with 50 J of kinetic energy. It speeds up until it is 4 times as fast. How much kinetic energy does it have now, in joules?",
+          "answer": 800,
+          "unit": "J",
+          "hints": [
+            {
+              "text": "Twice the speed gives 2 × 2 times the energy. What do 4 times give?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 times the speed means 4 × 4 = 16 times the energy. 16 × 50 = 800.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 200,
+              "feedback": "You multiplied by 4. The energy grows with the speed times itself."
+            },
+            {
+              "answer": 400,
+              "feedback": "You multiplied by 8. It is 4 × 4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "People say “we are using up energy”. What do they really mean, if the total never changes?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: heat on the move, and how to slow it down."
+    }
+  ]
+}
