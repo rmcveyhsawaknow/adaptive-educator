@@ -1,0 +1,325 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-the-code-says",
+  "title": "What the code says",
+  "summary": "Find the right rule in a building code, and read it with its exceptions.",
+  "skills": ["practical.working.building-codes"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-safe",
+        "type": "choice",
+        "skills": ["practical.safety.spot-hazards"],
+        "prompt": "Which cable comes off a car battery first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the positive one (+)",
+            "feedback": "It comes off second."
+          },
+          {
+            "id": "b",
+            "text": "the negative one (−)"
+          },
+          {
+            "id": "c",
+            "text": "either one",
+            "feedback": "The order matters."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one goes back last?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Negative first when you take them off. Negative last when you put them back.",
+        "difficulty": -1.3,
+        "sources": ["tdi"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Too high?",
+      "body": "Luca builds a new stair to the basement. It is strong, and it looks good. Then the inspector comes with a tape measure, and says: “The steps are too high. Take it out.” Who decides what is too high?"
+    },
+    {
+      "id": "code",
+      "type": "text",
+      "title": "Rules for building",
+      "body": "A **building code** is a set of rules for how to build and repair. It asks for the *least* that is allowed. You may always do better. In the United States, there is no single code for the whole country. Most states and cities take a **model code**, such as the International Residential Code for homes, and may change it. A new edition comes out every three years. So always ask: *which code counts here, and which year?*\n\nOther countries have their own rules. In many US cities, a step in a home may be 7 3/4 inches high. That is about 197 millimeters. In England, it may be up to 220 millimeters.",
+      "sources": ["epa-codes", "boise", "uk-stairs"]
+    },
+    {
+      "id": "words",
+      "type": "image",
+      "title": "Know the words",
+      "image": {
+        "src": "media/stair-parts.svg",
+        "alt": "A stair from the side. The riser is marked as the height of one step, and the tread as the depth of one step."
+      },
+      "body": "Codes use words in an exact way. In the rules for stairs, a **riser** is how high one step is. A **tread** is how deep it is, from front to back. Look up each word in the chapter with definitions, even if you think that you know it.",
+      "sources": ["boise", "dgs"]
+    },
+    {
+      "id": "rules",
+      "type": "image",
+      "title": "How to use a code",
+      "image": {
+        "src": "media/rules.svg",
+        "alt": "5.1 riser 7 3/4 in. or less. 5.2 tread 10+. 5.3 differ 3/8 or less. 7.1 rail from 4 risers. 7.2 rail 34 to 38. 8.1 headroom 6 ft 8+. 8.2 old basement 6 ft 4."
+      },
+      "body": "These rules for homes follow what cities in the US give to builders. The section numbers are made up. To use such a page:\n\n1. Find the *topic* in the contents or in the index.\n2. Read the *whole section*, and any section that it points to.\n3. Look for **exceptions**. They say when a rule does not count, or changes.\n4. Compare with what you *measured*.\n5. Write down the *section number*.",
+      "sources": ["boise", "cda", "stpaul", "dgs"]
+    },
+    {
+      "id": "exception",
+      "type": "text",
+      "title": "“Except …”",
+      "body": "Look at 8.1 and 8.2. **Headroom** is the free height above a stair. It must be 6 feet 8 inches or more. But the exception is for an old basement stair that somebody changes. There, 6 feet 4 inches are enough. The city of Saint Paul has such a rule. Your town may not. Read the exception, and ask: does it *really* fit my case?",
+      "sources": ["stpaul"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A stair in a new house has risers of 7 1/2 inches and treads of 9 3/4 inches. Does it pass?",
+      "work": [
+        "5.1, riser: 7 1/2 is less than 7 3/4. Good.",
+        "5.2, tread: it must be 10 or more. 9 3/4 is less than 10.",
+        "No exception fits."
+      ],
+      "answer": "No. The treads are 1/4 inch too short. Write down: section 5.2."
+    },
+    {
+      "id": "try-rule",
+      "type": "check",
+      "title": "Find the section",
+      "item": {
+        "id": "which-section",
+        "type": "choice",
+        "skills": ["practical.working.building-codes"],
+        "prompt": "A stair has 6 risers and no handrail. Which section answers whether it needs one?",
+        "image": {
+          "src": "media/rules.svg",
+          "alt": "5.1 riser 7 3/4 in. or less. 5.2 tread 10+. 5.3 differ 3/8 or less. 7.1 rail from 4 risers. 7.2 rail 34 to 38. 8.1 headroom 6 ft 8+. 8.2 old basement 6 ft 4."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "5.1",
+            "feedback": "It is about how high a riser is."
+          },
+          {
+            "id": "b",
+            "text": "7.1"
+          },
+          {
+            "id": "c",
+            "text": "7.2",
+            "feedback": "It says how high a handrail is, once you need one."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which section says *when*?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7.1 says when a handrail is needed: with 4 or more risers. So this stair needs one.",
+        "difficulty": 1.7,
+        "sources": ["cda"]
+      },
+      "others": [
+        {
+          "id": "least",
+          "type": "choice",
+          "skills": ["practical.working.building-codes"],
+          "prompt": "The code asks for treads of 10 inches or more. You want to build 11 inches. May you?",
+          "image": {
+            "src": "media/rules.svg",
+            "alt": "5.1 riser 7 3/4 in. or less. 5.2 tread 10+. 5.3 differ 3/8 or less. 7.1 rail from 4 risers. 7.2 rail 34 to 38. 8.1 headroom 6 ft 8+. 8.2 old basement 6 ft 4."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes. That is better than the least."
+            },
+            {
+              "id": "b",
+              "text": "No. It must be 10 exactly.",
+              "feedback": "Read “or more” again."
+            },
+            {
+              "id": "c",
+              "text": "Only with a letter from the building office.",
+              "feedback": "Nobody has to allow you to do better than the least."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do the words “or more” say?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A code gives the least that is allowed.",
+          "difficulty": 1.2,
+          "sources": ["epa-codes", "boise"]
+        },
+        {
+          "id": "head-old",
+          "type": "choice",
+          "skills": ["practical.working.building-codes"],
+          "prompt": "Somebody builds a *new* basement stair in a *new* house. The headroom is 6 feet 5 inches. Does it pass?",
+          "image": {
+            "src": "media/rules.svg",
+            "alt": "5.1 riser 7 3/4 in. or less. 5.2 tread 10+. 5.3 differ 3/8 or less. 7.1 rail from 4 risers. 7.2 rail 34 to 38. 8.1 headroom 6 ft 8+. 8.2 old basement 6 ft 4."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, because of 8.2.",
+              "feedback": "8.2 is for an old stair that is changed."
+            },
+            {
+              "id": "b",
+              "text": "Yes, because 6 feet 5 inches are over 6 feet 4 inches.",
+              "feedback": "This number belongs to old stairs only."
+            },
+            {
+              "id": "c",
+              "text": "No. It needs 6 feet 8 inches."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Does the exception fit this case?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The exception is for old basement stairs. This one is new, so 8.1 counts.",
+          "difficulty": 2.2,
+          "sources": ["stpaul"]
+        }
+      ]
+    },
+    {
+      "id": "try-local",
+      "type": "check",
+      "title": "Which code counts?",
+      "item": {
+        "id": "which-code",
+        "type": "choice",
+        "skills": ["practical.working.building-codes"],
+        "prompt": "You find a stair rule on a website from another state. What do you do before you build?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ask your own building office which code counts."
+          },
+          {
+            "id": "b",
+            "text": "Build it. Codes are the same everywhere.",
+            "feedback": "States and cities choose and change their codes."
+          },
+          {
+            "id": "c",
+            "text": "Take the strictest rule that you can find online.",
+            "feedback": "You could still miss a rule that counts only in your town."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who decides which code counts?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The city or the county decides. Its building office can tell you the code and the year.",
+        "difficulty": 1.7,
+        "sources": ["epa-codes", "dgs"]
+      },
+      "others": [
+        {
+          "id": "word",
+          "type": "choice",
+          "skills": ["practical.working.building-codes"],
+          "prompt": "A rule uses the word “landing”, and you are not sure what counts as one. Where do you look?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in a dictionary for travelers",
+              "feedback": "There, it is about airplanes."
+            },
+            {
+              "id": "b",
+              "text": "in the definitions of the code"
+            },
+            {
+              "id": "c",
+              "text": "nowhere, because everybody knows the word",
+              "feedback": "A code may use it in its own exact way."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which chapter explains the words of the code?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Codes define their words, often in the second chapter.",
+          "difficulty": 1.2,
+          "sources": ["dgs"]
+        },
+        {
+          "id": "old-edition",
+          "type": "choice",
+          "skills": ["practical.working.building-codes"],
+          "prompt": "Your book is the edition of 2015. The city uses the edition of 2021. The number that you need stands in both. Which one do you write down?",
+          "options": [
+            {
+              "id": "a",
+              "text": "2015, because you have this book",
+              "feedback": "It is not the one that counts."
+            },
+            {
+              "id": "b",
+              "text": "both, to be safe",
+              "feedback": "Only one of them is the rule here."
+            },
+            {
+              "id": "c",
+              "text": "2021, after you have looked it up there"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which edition does the city use?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the edition that the city uses counts. The number may be the same, but check it.",
+          "difficulty": 2.2,
+          "sources": ["epa-codes"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Does the stair pass?”, you are the inspector."
+    }
+  ]
+}

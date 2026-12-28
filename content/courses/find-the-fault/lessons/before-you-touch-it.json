@@ -1,0 +1,209 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "before-you-touch-it",
+  "title": "Before you touch it",
+  "summary": "Know what a car battery can do to you, and work in the safe order.",
+  "skills": ["practical.safety.spot-hazards", "practical.tools.troubleshoot"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-path",
+        "type": "choice",
+        "skills": ["practical.tools.troubleshoot"],
+        "prompt": "The key is turned. The battery shows 11.5 V, and the starter gets 6.0 V. What is bad?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the path between them"
+          },
+          {
+            "id": "b",
+            "text": "the battery",
+            "feedback": "It holds its voltage well."
+          },
+          {
+            "id": "c",
+            "text": "the engine",
+            "feedback": "This does not explain why volts get lost."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How much gets lost, and where?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5.5 V get lost between the two. Look at the cables and their ends.",
+        "difficulty": 1.7,
+        "sources": ["aa1car"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Only 12 volts?",
+      "body": "A car battery has only 12 volts. It can still hurt you badly, in three ways: with acid, with gas, and with metal in the wrong place.",
+      "sources": ["purdue", "tdi"]
+    },
+    {
+      "id": "acid",
+      "type": "text",
+      "title": "It burns",
+      "body": "*Acid.* A car battery holds sulfuric acid. It burns skin and eyes. So wear chemical splash goggles, or safety glasses with side shields under a face shield. Wear gloves that keep acid out. If acid gets into an eye, hold the lids open and rinse with clean, flowing water for 30 minutes. Get someone to call for help at once.",
+      "sources": ["tdi", "osu-bat", "purdue"]
+    },
+    {
+      "id": "gas",
+      "type": "text",
+      "title": "It can blow up",
+      "body": "*Gas.* A battery gives off hydrogen when it charges. One spark can make it explode. So keep flames, sparks and cigarettes away. Charge only where fresh air gets in. Never work on a battery that is cracked.",
+      "sources": ["purdue", "osu-bat", "tdi"]
+    },
+    {
+      "id": "metal",
+      "type": "text",
+      "title": "A ring can burn",
+      "body": "*Metal.* A ring or a wrench that joins the two posts gets glowing hot at once. So:\n\n- Take off rings, watches and chains.\n- Never lay a tool on a battery.\n- When cables must come off: *negative (−) first*, then positive (+). Putting them back: *positive first*.",
+      "sources": ["tdi", "purdue"]
+    },
+    {
+      "id": "engine",
+      "type": "text",
+      "title": "It can start",
+      "body": "*And the engine.* When it turns, belts and fans turn as well.\n\n- Before a test: gear in Park or neutral, and parking brake on.\n- Keep hands, hair and sleeves away from everything that can turn.\n- Before you touch or clean anything: *key off*.\n- Do not run the starter for more than 10 seconds at a time. Longer use can damage it.",
+      "sources": ["tdi", "hagerty", "haynes-safe", "kia"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Noor wants to brush the white crust off the posts. What comes first?",
+      "work": [
+        "Key off, so that nothing can turn.",
+        "Rings and watch off. Goggles and gloves on.",
+        "Look at the battery: no crack, and no wet spot.",
+        "Cables off, negative first."
+      ],
+      "answer": "Now the posts can be brushed. Then the cables go back, positive first."
+    },
+    {
+      "id": "try-safe",
+      "type": "check",
+      "title": "Stay safe",
+      "item": {
+        "id": "cable-order",
+        "type": "order",
+        "skills": ["practical.safety.spot-hazards"],
+        "prompt": "You take the cables off a battery, clean them, and put them back. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Turn the key off."
+          },
+          {
+            "id": "b",
+            "text": "Take the negative cable off."
+          },
+          {
+            "id": "c",
+            "text": "Take the positive cable off."
+          },
+          {
+            "id": "d",
+            "text": "Put the positive cable on."
+          },
+          {
+            "id": "e",
+            "text": "Put the negative cable on."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which cable is off the longest?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Negative is the first to go and the last to come back.",
+        "difficulty": -1.3,
+        "sources": ["tdi"]
+      },
+      "others": [
+        {
+          "id": "ring",
+          "type": "choice",
+          "skills": ["practical.safety.spot-hazards"],
+          "prompt": "Why do you take off a ring before you work on a car battery?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It could get dirty, and grease is hard to clean off.",
+              "feedback": "The danger is much greater."
+            },
+            {
+              "id": "b",
+              "text": "It could join two points and get glowing hot."
+            },
+            {
+              "id": "c",
+              "text": "It could slip into the engine.",
+              "feedback": "Something worse can happen first."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does metal do between the two posts?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Metal lets a very large current through. The ring heats up while it is on your finger.",
+          "difficulty": -1.8,
+          "sources": ["tdi", "purdue"]
+        },
+        {
+          "id": "charge-where",
+          "type": "choice",
+          "skills": ["practical.safety.spot-hazards"],
+          "prompt": "It is cold, and the battery needs a night on the charger. Where do you put it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "in a small closet, where nobody trips over it",
+              "feedback": "The gas can’t get out there."
+            },
+            {
+              "id": "b",
+              "text": "beside the heater with the open flame, where it is warm",
+              "feedback": "A flame can light the gas."
+            },
+            {
+              "id": "c",
+              "text": "in the garage, with fresh air and no flames"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What comes out of a battery while it charges?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The battery gives off a gas that burns. Fresh air carries it away.",
+          "difficulty": -0.8,
+          "sources": ["purdue", "osu-bat"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “What the code says”, the fault is not in a car. It is in a stair. And there is a book that tells you what is right."
+    }
+  ]
+}
