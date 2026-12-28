@@ -34,7 +34,7 @@
       "name": "Heart muscle",
       "layer": "shell",
       "about": "A thick, reddish wall of muscle around the four spaces of the heart. It squeezes and relaxes by itself, and the wall around the left ventricle is the thickest.",
-      "sources": ["anatomy"]
+      "sources": ["anatomy", "book"]
     },
     {
       "id": "septum",
@@ -86,7 +86,7 @@
       "layer": "inside",
       "group": "valves",
       "about": "Three thin, pale flaps between the right atrium and the right ventricle. They let blood down and close when the ventricle squeezes.",
-      "sources": ["flow", "beat"]
+      "sources": ["book", "beat"]
     },
     {
       "id": "mitral-valve",
@@ -94,7 +94,7 @@
       "layer": "inside",
       "group": "valves",
       "about": "Two thin, pale flaps between the left atrium and the left ventricle. They let blood down and close when the ventricle squeezes.",
-      "sources": ["flow", "beat"]
+      "sources": ["book", "beat"]
     },
     {
       "id": "pulmonary-valve",
@@ -102,7 +102,7 @@
       "layer": "inside",
       "group": "valves",
       "about": "Three small, pale pockets at the way out of the right ventricle. They open when blood is pushed out and shut behind it.",
-      "sources": ["flow", "beat"]
+      "sources": ["book", "beat"]
     },
     {
       "id": "aortic-valve",
@@ -110,7 +110,7 @@
       "layer": "inside",
       "group": "valves",
       "about": "Three small, pale pockets at the way out of the left ventricle. They open when blood is pushed out and shut behind it.",
-      "sources": ["flow", "beat"]
+      "sources": ["book", "beat"]
     },
     {
       "id": "upper-vena-cava",
@@ -119,7 +119,7 @@
       "cut": true,
       "group": "right-side",
       "about": "A wide vein from above. It brings blood with little oxygen from the head and arms to the right atrium.",
-      "sources": ["flow"]
+      "sources": ["flow", "book"]
     },
     {
       "id": "lower-vena-cava",
@@ -128,7 +128,7 @@
       "cut": true,
       "group": "right-side",
       "about": "A wide vein from below. It brings blood with little oxygen from the belly and legs to the right atrium.",
-      "sources": ["flow"]
+      "sources": ["flow", "book"]
     },
     {
       "id": "pulmonary-artery",
@@ -146,7 +146,7 @@
       "cut": true,
       "group": "left-side",
       "about": "Four short tubes at the back, two from each lung. They bring blood full of oxygen to the left atrium.",
-      "sources": ["flow"]
+      "sources": ["flow", "book"]
     },
     {
       "id": "aorta",
@@ -155,7 +155,7 @@
       "cut": true,
       "group": "left-side",
       "about": "The largest artery of the body. It rises from the left ventricle, bends over in an arch and gives off three branches on top.",
-      "sources": ["flow"]
+      "sources": ["flow", "arch"]
     },
     {
       "id": "coronary-arteries",
@@ -164,7 +164,7 @@
       "cut": true,
       "group": "supply",
       "about": "Thin red tubes that start at the aorta and branch over the outside of the heart. They bring the heart muscle its own blood.",
-      "sources": ["flow"]
+      "sources": ["flow", "book"]
     }
   ],
   "steps": [
@@ -188,7 +188,15 @@
       "id": "top-up",
       "name": "Top up",
       "at": 0.56,
-      "parts": ["right-atrium", "left-atrium", "tricuspid-valve", "mitral-valve", "septum"],
+      "parts": [
+        "right-atrium",
+        "left-atrium",
+        "right-ventricle",
+        "left-ventricle",
+        "tricuspid-valve",
+        "mitral-valve",
+        "septum"
+      ],
       "body": "Both atria squeeze and push a last portion of blood down into the ventricles.",
       "sources": ["beat"]
     },
@@ -215,7 +223,7 @@
         "aorta"
       ],
       "closeUp": "aortic-valve",
-      "body": "The ventricles squeeze hard. The valves on the way out open. The right side sends blood to the lungs, and the left side sends blood to the body.",
+      "body": "The ventricles squeeze hard. The valves on the way out open. The right side sends blood to the lungs, and the left side sends blood to the body. The way from the right ventricle to the lungs is in the front half, so choose the transparent view to see it.",
       "sources": ["flow", "beat"]
     },
     {
@@ -262,14 +270,19 @@
       "sources": ["beat"]
     },
     {
+      "text": "Blood full of oxygen is bright red. Blood that has given its oxygen away is a duller, darker red.",
+      "sources": ["blood"]
+    },
+    {
       "text": "Blood passes through the heart twice on each round: once on the way to the lungs and once on the way to the body.",
       "sources": ["flow"]
     }
   ],
   "simplifies": [
-    "The model beats four times slower than a real heart, so that the valves can be watched.",
+    "The model beats four times slower than a real heart, so that the valves can be watched. When it beats faster, every part of the beat gets shorter by the same share, which is not so in a real heart.",
     "Blood with little oxygen is drawn in blue. Real blood is dark red then, and never blue.",
-    "The fine cords that hold the edges of the valves and the thin bag around the heart are left out. Fat is shown only as pale patches along the arteries.",
+    "The fine cords that hold the edges of the valves, the small muscles at their ends and the thin bag around the heart are left out. Fat is shown only as pale patches along the arteries.",
+    "The coronary veins, which bring the blood of the heart muscle back to the right atrium, are left out.",
     "The way the signal travels through the muscle is not shown.",
     "Every heart is a little different. The branches of the coronary arteries are drawn in a simple, common pattern.",
     "A real heart twists as it squeezes. This one only gets narrower and shorter."
@@ -314,6 +327,40 @@
       "quotes": [
         "The two upper chambers of your heart are called atria",
         "An internal wall of tissue divides the right and left sides of your heart."
+      ]
+    },
+    {
+      "id": "book",
+      "title": "Anatomy and Physiology 2e, Heart Anatomy",
+      "publisher": "OpenStax and Oregon State University",
+      "url": "https://open.oregonstate.education/anatomy2e/chapter/heart-anatomy/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "A typical heart is approximately the size of your fist",
+        "the muscle of the left ventricle is much thicker and better developed than that of the right ventricle",
+        "this valve consists of two cusps",
+        "The first portion of the aorta after it arises from the left ventricle gives rise to the coronary arteries."
+      ]
+    },
+    {
+      "id": "arch",
+      "title": "Anatomy, Thorax, Aortic Arch",
+      "publisher": "StatPearls, National Library of Medicine",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK499911/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["The aortic arch has 3 major branches."]
+    },
+    {
+      "id": "blood",
+      "title": "Anatomy and Physiology 2e, An Overview of Blood",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "This is because hemoglobin is a pigment that changes color, depending upon the degree of oxygen saturation."
       ]
     }
   ]

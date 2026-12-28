@@ -94,9 +94,17 @@ async function measure(id: EnvironmentId, burden = 0, study?: { model: string; t
   }
   const cost = { drawCalls: 0, triangles: 0, textureMegabytes: textureMegabytes(scene), scriptMs: 0 }
   if (study) {
-    // The most that it shows: the cut with all its faces, and a close-up.
-    world.preset('thing', 'view', 'cutaway')
+    // Every view, with a close-up. The time is taken in the last, which has the faces of the cut too.
     world.preset('thing', 'step', 1)
+    if (world.station !== STUDY_STAND) world.perform(`travel:${STUDY_STAND}`)
+    for (const view of ['complete', 'transparent', 'cutaway']) {
+      world.preset('thing', 'view', view)
+      for (let i = 0; i < 12; i++) {
+        stage.step(100)
+        cost.drawCalls = Math.max(cost.drawCalls, stage.stats.drawCalls)
+        cost.triangles = Math.max(cost.triangles, stage.stats.triangles)
+      }
+    }
   }
   for (const station of world.stations.filter(({ id }) => !study || id === STUDY_STAND)) {
     if (station.id !== world.station) world.perform(`travel:${station.id}`)

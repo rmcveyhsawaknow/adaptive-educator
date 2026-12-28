@@ -462,6 +462,27 @@ describe('steps', () => {
     expect(session.result?.passed).toBe(true)
   })
 
+  it('counts another setting of the same thing as no miss', () => {
+    const materials = [{ id: 'gun', name: 'Welding gun', equipment: 'welding-gun' }]
+    const world = workshop({ materials })
+    const step: Step = {
+      id: 'speed',
+      instruction: 'Set the travel speed to 12 inches a minute.',
+      action: 'set',
+      target: 'gun',
+      check: { type: 'equals', property: 'travel-speed', value: 12 },
+    }
+    const { session } = start(
+      { ...WELD, materials, hazards: [], stages: [{ id: 'a', title: 'A', ordered: true, steps: [step] }] },
+      world,
+    )
+    world.set('gun', 'travel-angle', 10)
+    expect(session.feedback).toBeUndefined()
+    world.set('gun', 'travel-speed', 12)
+    session.check()
+    expect(session.result).toMatchObject({ accuracy: 1, missed: [] })
+  })
+
   it('counts the wrong tool as a miss', () => {
     const steps: Procedure['stages'][number]['steps'] = [
       {

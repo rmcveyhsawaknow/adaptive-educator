@@ -574,6 +574,11 @@ export class World {
     return () => void this.#listeners.delete(listener)
   }
 
+  /** Tells the page that values were set without a deed, with `preset` or `setValue`. */
+  changed(): void {
+    this.#notify(null)
+  }
+
   #notify(outcome: Outcome | null) {
     for (const listener of [...this.#listeners]) listener(outcome)
   }

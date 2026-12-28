@@ -225,12 +225,30 @@ const rightAtrium = both(
   ),
   before(VALVES.tricuspid),
 )
+/**
+ * The stem of the left coronary artery. It leaves the aorta and runs behind the pulmonary artery, close to it and in
+ * the wall of the left atrium, to the front.
+ */
+const STEM = 0.0018
+const stemLine = (
+  [
+    [0.0005, 0.043, -0.007],
+    [0.008, 0.044, -0.009],
+    [0.015, 0.044, -0.0105],
+    [0.023, 0.044, -0.008],
+    [0.0285, 0.042, -0.002],
+  ] as const
+).map((at) => settle(wallOf(insideArtery), new Vector3(...at), STEM + 0.0003))
 const leftAtrium = both(
   without(
     egg([0.021, 0.031, -0.013], [0.019, 0.0145, 0.018]),
     0.0026,
     wallOf(insideAorta),
     wallOf(insideArtery),
+    tube(
+      stemLine.map(({ x, y, z }): At => [x, y, z]),
+      STEM,
+    ),
   ),
   before(VALVES.mitral),
 )
@@ -279,7 +297,12 @@ function squeezeVentricles(point: Vector3): Vector3 {
     [rightVentricle, 0.003],
   ] as const) {
     const d = space(x, y, z)
-    point.addScaledVector(outward(space, push.set(x, y, z), push), -depth * w * near(d, 0.0075))
+    outward(space, push.set(x, y, z), push)
+    // Where a space is thin, its two walls would pass through each other. This finds how far its middle is.
+    let deep = 0
+    for (let by = d + 0.0005; by < d + 0.0045; by += 0.0005)
+      deep = max(deep, -space(x - push.x * by, y - push.y * by, z - push.z * by))
+    point.addScaledVector(push, -min(depth, deep * 0.75) * w * near(d, 0.0075))
   }
   return point
 }
@@ -596,6 +619,8 @@ export function build(tier: Tier): StudySource {
   })
 
   const lines = CORONARY.map(onSurface)
+  const stem = new CatmullRomCurve3([...stemLine, lines[0].curve.points[0]])
+  lines.push({ curve: stem, radius: () => STEM })
   const beside = lines.flatMap(({ curve }) => curve.getSpacedPoints(24))
   const fat = new Color(COLORS.fat)
   const inner = new Color(COLORS.inner)
@@ -606,8 +631,8 @@ export function build(tier: Tier): StudySource {
     color.multiplyScalar(1 + spots * 0.09)
     if (outside(x, y, z) < -0.0012) return color.lerp(inner, 0.6)
     const away = min(...beside.map((place) => place.distanceTo(point)))
-    const share = min(1, max(0, 1.25 - away / 0.0052 + spots * 0.55))
-    return color.lerp(fat, share * 0.72)
+    const share = min(1, max(0, 1.1 - away / 0.0045 + spots * 0.55))
+    return color.lerp(fat, share * 0.62)
   }
   const mottled = (point: Vector3, color: Color) =>
     color.multiplyScalar(1 + noise(point.x * 1.4, point.y * 1.4, point.z * 1.4) * 0.05)

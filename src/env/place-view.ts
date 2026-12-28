@@ -145,6 +145,7 @@ export class PlaceView {
       world.preset(study.id, 'running', cue === 'play' && at < 0)
       // What the learner looked at before is not what this step is about.
       world.setValue(study.id, 'part', 'none')
+      world.changed()
     }
     if (cue === 'focus' || cue === 'play') return world.pointAt(target)
     if (!world.things.some(({ id }) => id === target)) return false

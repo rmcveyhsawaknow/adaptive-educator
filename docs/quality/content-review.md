@@ -53,8 +53,21 @@ The template has the list of points. This is how to check them.
 - **Safety.** For each step in a trades lab, ask what a beginner could get hurt by if they did the same thing in a real shop. The hazard must be taught before that step, and the lab must stop the unsafe move. Check settings and protective equipment against the source.
 - **Play it.** Take the whole course once in 3D, and once in flat view with the keyboard only.
 
+## Study models
+
+A [study model](../environments/study-models.md) has a review of its own, because several courses can show it. A course that shows a model without a passed review cannot be published.
+
+The reviewer did not make the model. They copy [the template for models](reviews/models/TEMPLATE.md) to `docs/quality/reviews/models/<model-id>.md` and work through it:
+
+- **Words.** Check the name and `about` of every part, the text of every step, every fact and every number against the source that it names, as for a course. A quote has to be on the page word for word.
+- **Shapes.** Open the model in all three views and at every step, on every tier. Compare it with a picture or a drawing from a source that can be named, such as a textbook or a maker's manual. Ask three things: is each part in its place, does it touch what it should touch, and does it move the way the text says?
+- **What it leaves out.** Every difference that could mislead a learner is in `simplifies`.
+- **Without the picture.** The words of each view and part say what a person would see.
+
+A model of the body, or of equipment that can hurt someone, gets the same care as a trades course. When a model shows a safety step or a safe setting, that needs the sign-off of the owner on the course that uses it. A person who knows the subject, such as a nurse or a mechanic, is still the best reviewer. Until one has looked, the review says so under "Not checked".
+
 ## After a change
 
 Any edit changes the fingerprint, and the test fails until the course is reviewed again. For a small edit, the reviewer checks only the edit and what depends on it, updates the fingerprint, and adds a line under "Later changes". A change to safety content needs a new sign-off from the owner.
 
-To see where every course stands, run `npm run check:reviews`. The fingerprint covers the course folder and the text of its museum wing. It does not cover the pictures of a wing or the shared item banks, so say in the review which of those were checked.
+To see where every course and model stands, run `npm run check:reviews`. The fingerprint covers the course folder and the text of its museum wing. It does not cover the pictures of a wing or the shared item banks, so say in the review which of those were checked. The fingerprint of a model covers its words and its shapes. Making the same shapes again does not change it.

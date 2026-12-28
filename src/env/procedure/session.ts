@@ -415,6 +415,8 @@ export class ProcedureSession {
       // The same thing with another tool or in another place, or another thing in its place. Doing any step again or early is no mistake.
       const isNear = ({ action, target, to }: Step) =>
         action === deed.action &&
+        // Another setting of the same thing is no wrong answer, such as the next step of a study model.
+        action !== 'set' &&
         (target === this.#checks!.material(deed.target)
           ? !to || deed.to
           : to && deed.to && to === this.#checks!.material(deed.to)) &&
