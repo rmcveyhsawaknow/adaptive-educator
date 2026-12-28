@@ -1,0 +1,277 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "count-the-wood",
+  "title": "Count the wood",
+  "summary": "Turn a wall into a list of studs, plates and panels.",
+  "skills": ["practical.estimating.materials-list"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-edge",
+        "type": "numeric",
+        "skills": ["practical.measuring.add-measurements"],
+        "prompt": "The middle of a stud is at 48 inches. At how many inches is its near edge? Write a decimal.",
+        "answer": 47.25,
+        "unit": "in",
+        "hints": [
+          {
+            "text": "Take half a stud away.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "48 − 3/4 = 47 1/4 = 47.25 inches.",
+        "difficulty": 0,
+        "sources": ["jlc-basic"],
+        "mistakes": [
+          {
+            "answer": 46.5,
+            "feedback": "This is a whole stud. Take half of it."
+          },
+          {
+            "answer": 48.75,
+            "feedback": "This is the far edge."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One short",
+      "body": "Twelve feet of wall, one stud every 16 inches. “That is 9 studs,” says Ilse, and drives to the store. In the evening, one end of her wall is open. Why?"
+    },
+    {
+      "id": "posts",
+      "type": "text",
+      "title": "Spaces plus one",
+      "body": "Think of a fence. For 9 spaces, you need 10 posts. It is the same with studs:\n\n1. Change feet to inches: 12 × 12 = 144.\n2. Divide by the spacing: 144 ÷ 16 = 9 spaces.\n3. Add one: 9 + 1 = **10 studs**.\n\nIs there a remainder? Then round the spaces *up*.",
+      "sources": ["carpentry-lay"]
+    },
+    {
+      "id": "quick",
+      "type": "text",
+      "title": "One for each foot",
+      "body": "That is only the row itself. Corners, doors and windows need more. So for a quick guess at 16 inches, many carpenters take *one stud for each foot* of wall. For 12 feet, this is 12. It is a guess. For the real list, count on the drawing.",
+      "sources": ["bc-h3"]
+    },
+    {
+      "id": "plates",
+      "type": "text",
+      "title": "Three times the wall",
+      "body": "Plates are sold by length. The wall has one below and two on top, so the length is 3 × the wall: 3 × 12 = 36 feet. With boards of 12 feet, that is 3 boards. The joints in the two top plates must not lie over each other. In many codes they are at least 24 inches apart.",
+      "sources": ["bc-h3", "mound"]
+    },
+    {
+      "id": "panels",
+      "type": "text",
+      "title": "Four by eight",
+      "body": "Panels are sold by the sheet. One is 4 by 8 feet, so it covers 4 × 8 = 32 square feet. A wall of 12 by 8 feet has 96 square feet: 96 ÷ 32 = 3 sheets. The doorway will be cut out of a sheet. Do not count on using that piece.",
+      "sources": ["bc-h3"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A shed wall is 14 feet long. The studs stand 24 inches apart. How many studs are in the row? How many feet of plates do you need?",
+      "work": [
+        "14 × 12 = 168 inches.",
+        "168 ÷ 24 = 7 spaces, plus one: 8 studs.",
+        "Plates: 3 × 14 = 42 feet."
+      ],
+      "answer": "8 studs in the row, and 42 feet of plates. Extra studs for corners and doors come on top."
+    },
+    {
+      "id": "try-studs",
+      "type": "check",
+      "title": "Count the row",
+      "item": {
+        "id": "row-20",
+        "type": "numeric",
+        "skills": ["practical.estimating.materials-list"],
+        "prompt": "A wall is 20 feet long. Its studs stand 16 inches apart on center. How many studs are in the row, without extras?",
+        "answer": 16,
+        "hints": [
+          {
+            "text": "First change feet to inches.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "20 × 12 = 240 inches. 240 ÷ 16 = 15 spaces, plus one: 16 studs.",
+        "difficulty": 0.5,
+        "sources": ["bc-h3"],
+        "mistakes": [
+          {
+            "answer": 15,
+            "feedback": "This is the number of spaces. How many studs are at their ends?"
+          },
+          {
+            "answer": 20,
+            "feedback": "This is the quick guess. Here, count the row itself."
+          },
+          {
+            "answer": 11,
+            "feedback": "This is for 24 inches."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "row-8",
+          "type": "numeric",
+          "skills": ["practical.estimating.materials-list"],
+          "prompt": "A wall is 96 inches long. Its studs stand 24 inches apart on center. How many studs are in the row?",
+          "answer": 5,
+          "hints": [
+            {
+              "text": "Draw it: a stud at each end.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "96 ÷ 24 = 4 spaces, plus one: 5 studs.",
+          "difficulty": 0,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "This is the number of spaces."
+            },
+            {
+              "answer": 3,
+              "feedback": "Count the studs at both ends, too."
+            }
+          ]
+        },
+        {
+          "id": "row-uneven",
+          "type": "numeric",
+          "skills": ["practical.estimating.materials-list"],
+          "prompt": "A wall is 15 feet long. Its studs stand 16 inches apart on center, with one more at the end. How many studs are in the row?",
+          "answer": 13,
+          "hints": [
+            {
+              "text": "The last space is smaller. It still needs a stud at its end.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "15 × 12 = 180 inches. 180 ÷ 16 = 11.25, so there are 12 spaces. Plus one: 13 studs.",
+          "difficulty": 1,
+          "sources": ["carpentry-lay"],
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "You have the spaces. Add one."
+            },
+            {
+              "answer": 12.25,
+              "feedback": "You can’t buy a quarter of a stud. Round the spaces up first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-plates",
+      "type": "check",
+      "title": "Buy it",
+      "item": {
+        "id": "plate-boards",
+        "type": "numeric",
+        "skills": ["practical.estimating.materials-list"],
+        "prompt": "A wall is 24 feet long, with one plate below and two on top. The store sells boards of 12 feet. How many do you buy for the plates?",
+        "answer": 6,
+        "hints": [
+          {
+            "text": "How many rows of plates are there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 × 24 = 72 feet. 72 ÷ 12 = 6 boards.",
+        "difficulty": 0.5,
+        "sources": ["bc-h3"],
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "This is enough for one row only."
+          },
+          {
+            "answer": 4,
+            "feedback": "You counted two rows. There are three."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "sheets",
+          "type": "numeric",
+          "skills": ["practical.estimating.materials-list"],
+          "prompt": "A wall without a door is 16 feet long and 8 feet high. How many sheets of 4 by 8 feet cover one side?",
+          "answer": 4,
+          "hints": [
+            {
+              "text": "Each sheet covers 4 feet of the wall’s length.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "16 × 8 = 128 square feet. 128 ÷ 32 = 4 sheets.",
+          "difficulty": 0,
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "This is for both sides."
+            },
+            {
+              "answer": 2,
+              "feedback": "Each sheet is 4 feet wide, not 8."
+            }
+          ]
+        },
+        {
+          "id": "save-studs",
+          "type": "choice",
+          "skills": ["practical.estimating.materials-list"],
+          "prompt": "A wall is 48 feet long. How many studs does the row save with 24 inches instead of 16 inches?",
+          "options": [
+            {
+              "id": "a",
+              "text": "6",
+              "feedback": "Count both rows again, in inches."
+            },
+            {
+              "id": "b",
+              "text": "12"
+            },
+            {
+              "id": "c",
+              "text": "24",
+              "feedback": "This is about half of them. Count both rows."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Work out each row by itself, and then take one from the other.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "48 feet are 576 inches. 576 ÷ 16 + 1 = 37, and 576 ÷ 24 + 1 = 25. That saves 12 studs.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Fewer studs save wood and money, and they leave more room for insulation. Why doesn’t everyone build with 24 inches?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “What the wood can take”, you read the rules for studs, holes and notches."
+    }
+  ]
+}

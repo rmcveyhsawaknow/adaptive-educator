@@ -14,6 +14,7 @@ const ROOMS = {
     'circuit-bench',
     'demonstration-table',
   ],
+  'field-station': ['shelter', 'meadow', 'stream-bank', 'field-edge', 'outcrop'],
 }
 
 for (const [room, bays] of Object.entries(ROOMS)) {

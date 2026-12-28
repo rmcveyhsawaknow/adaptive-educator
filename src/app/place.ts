@@ -38,6 +38,8 @@ export async function settingOf(
   course: Course,
   place?: Lesson['place'],
 ): Promise<Setting> {
+  // A room by name has nothing of the wing or the journey of the course.
+  if (place?.room !== undefined && place.journey === undefined) return { course, place }
   const { kind, variant, journey } = { ...course.environment, ...place }
   // Then the bay of the course is a place somewhere else.
   if (place?.journey !== undefined) place = { ...place, bay: place.bay }
