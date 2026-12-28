@@ -744,7 +744,7 @@ describe('the bench of Science at work', () => {
     upTo('water-in')
     act('beaker', 'use', 'vinegar')
     expect(session.alarm?.name).toBe('Acid before water')
-    session.resume()
+    session.goOn()
     attempt('water-in')
     attempt('vinegar-in')
     expect(session.isDone('vinegar-in')).toBe(true)
