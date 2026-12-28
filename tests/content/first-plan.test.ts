@@ -62,7 +62,8 @@ describe.each([5, 8, 11])('a new grade %i learner', (grade) => {
           records: { ...state.records, ...planner.finish(state, course, activity, time) },
         }
     }
-  })
+    // It plans 60 times with every course, which takes a slow machine more than 5 seconds
+  }, 30_000)
 })
 
 it('does not send a grade 8 learner far back after a check that shows no gap', () => {
