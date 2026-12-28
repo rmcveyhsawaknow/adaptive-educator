@@ -118,7 +118,14 @@ test('the grades narrow down standards and tests', async ({ page }) => {
   await open(page)
   await state(page).selectOption('Texas')
   await expect(heading(page, 'Grade 3 test')).toBeVisible()
+  await page.getByRole('button', { name: 'English', exact: true }).click()
   await page.getByLabel('Grades', { exact: true }).selectOption('6-8')
+  await expect(page.getByText('Shown for grades 6-8.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'English', exact: true })).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  )
+  await expect(page.getByRole('status').filter({ hasText: 'Texas, grades 6-8' })).toBeAttached()
   await expect(heading(page, 'Grade 3 test')).toBeHidden()
   await expect(heading(page, 'Grade 8 test')).toBeVisible()
   await expect(page.getByText('None for these grades')).toBeVisible()

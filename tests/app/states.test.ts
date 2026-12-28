@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest'
 import {
   aboutDocument,
   fitsGrades,
+  endOfTest,
   gradesInWords,
   groupTests,
   isOld,
   notFoundInWords,
+  notSetInWords,
   testRule,
   whoGraduates,
   whoTakes,
@@ -51,28 +53,45 @@ describe('state facts in words', () => {
     const facts = { title: 'T', link: 'https://a.example.gov/', ...read } satisfies StateDocument
     expect(aboutDocument(facts)).toEqual([])
     expect(
-      aboutDocument({
-        ...facts,
-        grades: [0, 1],
-        relation: 'adapted',
-        basedOn: ['Shared'],
-        basedOnOther: ['Other'],
-        adopted: 2020,
-        inUse: 2022,
-        until: 2030,
-        codeExample: '1.A',
-      }),
+      aboutDocument(
+        {
+          ...facts,
+          grades: [0, 1],
+          relation: 'adapted',
+          basedOn: ['Shared'],
+          basedOnOther: ['Other'],
+          adopted: 2020,
+          inUse: 2022,
+          until: 2030,
+          codeExample: '1.A',
+        },
+        new Date('2026-12-27T09:00'),
+      ),
     ).toEqual([
       'Kindergarten to grade 1.',
       'Based on: Shared and Other. The state made changes.',
       'Adopted in 2020.',
-      'Schools use it from fall 2022 to spring 2030.',
+      'Schools have used it since fall 2022.',
+      'Its use ends in spring 2030.',
       'A code looks like this: 1.A',
     ])
   })
 
+  it('tells what is still to come from what is over', () => {
+    const now = new Date('2026-12-27T09:00')
+    const facts = { title: 'T', link: 'https://a.example.gov/', ...read }
+    expect(aboutDocument({ ...facts, inUse: 2030 }, now)).toEqual(['Schools start to use it in fall 2030.'])
+    expect(aboutDocument({ ...facts, until: 2026 }, now)).toEqual(['Its use ended in spring 2026.'])
+    expect(endOfTest(test({}), now)).toBeUndefined()
+    expect(endOfTest(test({ until: 2027 }), now)).toBe('Given for the last time in spring 2027.')
+    expect(endOfTest(test({ until: 2026 }), now)).toMatch(/^This test has ended\./)
+  })
+
   it('names what was not found', () => {
     expect(notFoundInWords(undefined)).toBeUndefined()
+    expect(notSetInWords(['test'])).toBe(
+      'The state gives no single answer for: whether a test has to be passed. Ask your school.',
+    )
     expect(notFoundInWords(['inUse', 'grades'])).toBe(
       'We did not find on the state’s pages: when schools have to use it and the grades.',
     )
@@ -82,9 +101,11 @@ describe('state facts in words', () => {
     const rules: Diploma = { name: 'D', decidedBy: 'state', ...read }
     expect(whoGraduates(rules)).toBeUndefined()
     expect(testRule(rules)).toBeUndefined()
-    expect(whoGraduates({ ...rules, classOf: 2030 })).toBe('For students who graduate in 2030 or later.')
+    expect(whoGraduates({ ...rules, classOf: 2030 })).toBe(
+      'The first students with these rules graduate in 2030.',
+    )
     expect(whoGraduates({ ...rules, classOf: 2030, enteringGrade9: 2026 })).toBe(
-      'For students who start grade 9 in fall 2026 or later. Most of them graduate in 2030 or later.',
+      'The first students with these rules start grade 9 in fall 2026. Most of them graduate in 2030.',
     )
     expect(testRule({ ...rules, test: 'none', testNote: 'It ended.' })).toBe(
       'No test has to be passed. It ended.',

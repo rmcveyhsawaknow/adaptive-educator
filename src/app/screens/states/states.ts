@@ -3,6 +3,7 @@ import { button, card, el, icon, loading, note, uniqueId, type Child } from '../
 import { STATE_SUBJECTS, STATES, type StateCode, type StateSubject } from '../../../schema/state-names.ts'
 import type { StateFacts } from '../../../schema/states.ts'
 import type { StateList } from '../../../schema/content-index.ts'
+import { OldVersionError } from '../../content.ts'
 import type { ShowScreen } from '../../screen.ts'
 import {
   aboutDocument,
@@ -14,7 +15,9 @@ import {
   groupTests,
   isOld,
   listed,
+  endOfTest,
   notFoundInWords,
+  notSetInWords,
   testRule,
   whoGraduates,
   whoTakes,
@@ -28,11 +31,13 @@ const small = (words: string | undefined) => !!words && el('small', {}, words)
 const bullets = (items: readonly Child[]) =>
   items.length > 0 && el('ul', {}, ...items.map((item) => el('li', {}, item)))
 
-const officialLink = (href: string, label: string) =>
+/** `about` tells links with the same words apart for someone who hears them in a list. */
+const officialLink = (href: string, label: string, about?: string) =>
   el(
     'a',
     { class: 'state-link', href, target: '_blank', rel: 'noopener noreferrer external' },
     `${label} (${new URL(href).hostname.replace(/^www\./, '')})`,
+    !!about && el('span', { class: 'only-read' }, `, ${about}`),
   )
 
 interface Read {
@@ -41,9 +46,9 @@ interface Read {
   link?: string
 }
 /** The official page of a fact, the page that proves it when that is another one, and the day it was read. */
-const proof = ({ link, source, checked }: Read, label: string): Child[] => [
-  officialLink(link ?? source, label),
-  link !== undefined && link !== source && officialLink(source, 'Where we read this'),
+const proof = ({ link, source, checked }: Read, label: string, about?: string): Child[] => [
+  officialLink(link ?? source, label, about),
+  link !== undefined && link !== source && officialLink(source, 'Where we read this', about),
   small(
     `Read on ${dayInWords(checked)}.${isOld(checked) ? ' That is more than a year ago, so it may have changed.' : ''}`,
   ),
@@ -82,7 +87,8 @@ const documentPart = (facts: StateDocument) =>
     bullets(aboutDocument(facts)),
     text(facts.note),
     text(notFoundInWords(facts.missing)),
-    ...proof(facts, 'Read the state standards'),
+    text(notSetInWords(facts.notSet)),
+    ...proof(facts, 'Read the state standards', facts.title),
   )
 
 function subjectCard(
@@ -120,7 +126,7 @@ function testCards({ tests: entry }: StateFacts, state: string, grades: GradeCho
       text(entry.note),
       ...proof(entry, 'Where the state says so'),
     ]
-  const tests = entry.tests.filter((test) => fitsGrades(test.grades, grades))
+  const tests = entry.tests.filter((test) => fitsGrades(test.courses ? undefined : test.grades, grades))
   return [
     tests.length === 0 && el('p', {}, 'We found no state test for these grades.'),
     ...groupTests(tests).map((group) => {
@@ -128,10 +134,10 @@ function testCards({ tests: entry }: StateFacts, state: string, grades: GradeCho
       return card(
         ...group.flatMap((test) => [el('h3', {}, test.name), el('p', {}, `${whoTakes(test)}.`)]),
         !!first.schoolYear && small(`School year ${first.schoolYear}.`),
-        !!first.until && text(`Given for the last time in spring ${first.until}.`),
+        text(endOfTest(first) || undefined),
         text(first.note),
         text(notFoundInWords(first.missing)),
-        ...proof(first, group.length > 1 ? 'About these tests' : 'About this test'),
+        ...proof(first, group.length > 1 ? 'About these tests' : 'About this test', first.name),
       )
     }),
     entry.notFound &&
@@ -169,7 +175,8 @@ const diplomaCard = (rules: Diploma) =>
     rules.other && bullets(rules.other),
     text(rules.note),
     text(notFoundInWords(rules.missing)),
-    ...proof(rules, 'Read the rules'),
+    text(notSetInWords(rules.notSet)),
+    ...proof(rules, 'Read the rules', rules.name),
   )
 
 function graduation({ graduation: entry }: StateFacts, state: string): Child[] {
@@ -189,6 +196,12 @@ const factsOf = (facts: StateFacts, grades: GradeChoice): Child[] => [
     'info',
     'We have not compared our courses with this state yet. You can read what the state asks for.',
   ),
+  grades !== 'all' &&
+    el(
+      'p',
+      {},
+      `Shown for grades ${grades}. Tests at the end of a course are always shown, because they have no fixed grade.`,
+    ),
   el('h2', {}, `What ${facts.name} asks students to learn`),
   ...STATE_SUBJECTS.map((subject) => subjectCard(facts.name, subject, facts, grades)),
   el('h2', {}, `What ${facts.name} tests`),
@@ -229,9 +242,12 @@ function picker(label: string, options: readonly (readonly [string, string])[], 
 export const states: ShowScreen = ({ content }) => {
   const results = el('div', { class: 'state-results' })
   const status = el('p', { role: 'status', class: 'only-read' })
+  const handles = () => [...results.querySelectorAll<HTMLButtonElement>('.state-opening h3 button')]
+  const isOpen = (handle: HTMLButtonElement) => handle.getAttribute('aria-expanded') === 'true'
   const codes = Object.keys(STATES) as StateCode[]
   let list: StateList | undefined
-  let failed = false
+  let failed: 'connection' | 'old version' | undefined
+  let shown: string | undefined
 
   const show = () => {
     const code = state.select.value as StateCode | ''
@@ -252,7 +268,9 @@ export const states: ShowScreen = ({ content }) => {
       results.replaceChildren(
         note(
           'info',
-          'The state facts did not load. Check your connection and try again. Progress is safe.',
+          failed === 'old version'
+            ? 'The app was updated while it was open. Press Update now at the top of the page when it appears. Progress is safe.'
+            : 'The state facts did not load. Check your connection and try again. Progress is safe.',
         ),
         again,
       )
@@ -262,21 +280,31 @@ export const states: ShowScreen = ({ content }) => {
       status.textContent = ''
     } else {
       const facts = list[code]
+      // Another choice of grades keeps open what was open.
+      const open =
+        shown === code
+          ? handles()
+              .filter(isOpen)
+              .map(({ textContent }) => textContent)
+          : []
+      shown = code
       const children = facts
         ? factsOf(facts, grades.select.value as GradeChoice)
         : [el('h2', {}, name), note('info', `We have not read the pages of ${name} yet. Ask your school.`)]
       results.replaceChildren(...children.filter((child) => child != null && child !== false))
-      status.textContent = facts ? `${name}: the facts are below.` : `${name}: we have no facts yet.`
+      for (const handle of handles()) if (open.includes(handle.textContent)) handle.click()
+      const band = grades.select.value === 'all' ? '' : `, grades ${grades.select.value}`
+      status.textContent = facts ? `${name}${band}: the facts are below.` : `${name}: we have no facts yet.`
     }
   }
   function load() {
-    failed = false
+    failed = undefined
     void content
       .states()
       .then((all) => void (list = all))
       .catch((error: unknown) => {
         console.error(error)
-        failed = true
+        failed = error instanceof OldVersionError ? 'old version' : 'connection'
       })
       .then(show)
     show()
