@@ -1,0 +1,205 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-line-of-standards",
+  "title": "A line of standards",
+  "summary": "Make a calibration curve, and read an unknown sample from it.",
+  "skills": ["science.chemistry.calibration"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-beer",
+        "type": "numeric",
+        "skills": ["science.chemistry.calibration"],
+        "prompt": "A sample has an absorbance of 0.30. You mix it with the same volume of water. What is the absorbance now, in the same cuvette?",
+        "answer": 0.15,
+        "hints": [
+          {
+            "text": "What happens to the concentration?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Half the concentration gives half the absorbance.",
+        "difficulty": 2.4,
+        "sources": ["low-cost"],
+        "mistakes": [
+          {
+            "answer": 0.6,
+            "feedback": "With water, the dye gets *thinner*."
+          },
+          {
+            "answer": 0.3,
+            "feedback": "The amount of dye in the light has changed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A ruler for today",
+      "body": "A lab in Kenya tests well water for iron. Iron alone hardly colors water. So a chemical is added that makes an orange dye with it. How much color does 1 milligram of iron give? That depends on the chemical, on the instrument and even on the day."
+    },
+    {
+      "id": "standards",
+      "type": "text",
+      "title": "Solutions that you can trust",
+      "body": "So you make the ruler yourself. A **standard** is a solution whose concentration you know, because you made it with care. You make several, treat them exactly like the samples, and measure them. A US method for such tests asks for at least *five* different concentrations.",
+      "sources": ["epa-8000", "epa-300"]
+    },
+    {
+      "id": "line",
+      "type": "image",
+      "title": "The calibration curve",
+      "image": {
+        "src": "media/five-standards.svg",
+        "alt": "Graph of absorbance against iron in mg/L. Five standards at 2, 4, 6, 8 and 10 lie on a line that rises to 0.5 at 10."
+      },
+      "body": "Plot the absorbance of each standard against its concentration, and fit a line. This is the **calibration curve**. Here the slope is 0.05 for each mg/L. Now it works the other way round, too: measure the absorbance of a sample, and read its concentration.",
+      "sources": ["epa-8000"]
+    },
+    {
+      "id": "dilute",
+      "type": "math",
+      "title": "How to make them",
+      "tex": "c_1 V_1 = c_2 V_2",
+      "spoken": "Concentration one times volume one equals concentration two times volume two.",
+      "body": "You make the standards from one strong solution, the *stock*, by adding water. The amount of iron stays the same, so concentration times volume stays the same. For 100 mL with 4 mg/L from a stock with 200 mg/L, you take 4 × 100 ÷ 200 = 2 mL."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A sample of well water has A = 0.35. The slope is 0.05 for each mg/L, and the line starts at zero. How much iron is in it?",
+      "work": [
+        "The line says: A = 0.05 × c.",
+        "Turn it around: c = 0.35 ÷ 0.05 = 7.",
+        "Check: 7 lies between the lowest standard (2) and the highest one (10)."
+      ],
+      "answer": "7 mg/L.",
+      "sources": ["epa-300"]
+    },
+    {
+      "id": "bend",
+      "type": "image",
+      "title": "Do not trust the line beyond its end",
+      "image": {
+        "src": "media/the-bend.svg",
+        "alt": "Absorbance against concentration. The dashed ideal line goes straight up to 3 at 30 mg/L. The real curve leaves it above about 10 mg/L and gets flat near 1.9."
+      },
+      "body": "Why the check? The line is proved only between your lowest and your highest standard. Farther up, a real curve bends. A little **stray light** reaches the detector without the right color or the right way. When hardly any light gets through the sample, the stray light is most of what is measured. So never extend the line. *Dilute* the sample, measure again, and multiply back.",
+      "sources": ["nist-glass", "epa-300", "epa-8000"]
+    },
+    {
+      "id": "try-dilute",
+      "type": "check",
+      "title": "Off the end of the line",
+      "item": {
+        "id": "too-dark",
+        "type": "numeric",
+        "skills": ["science.chemistry.calibration"],
+        "prompt": "Water from another well is above the highest standard. You mix 10 mL of it with water, up to 50 mL. Now A = 0.40. The slope is 0.05 for each mg/L. How much iron is in the *well*, in mg/L?",
+        "answer": 40,
+        "unit": "mg/L",
+        "hints": [
+          {
+            "text": "First find what is in the cuvette. How many times thinner is it than the well water?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In the cuvette: 0.40 ÷ 0.05 = 8 mg/L. From 10 mL to 50 mL is 5 times thinner. 5 × 8 = 40.",
+        "difficulty": 2.4,
+        "sources": ["epa-300"],
+        "mistakes": [
+          {
+            "answer": 8,
+            "feedback": "This is in the cuvette. What about the water that you added?"
+          },
+          {
+            "answer": 1.6,
+            "feedback": "The well has *more* than the cuvette. Multiply."
+          },
+          {
+            "answer": 32,
+            "feedback": "10 mL become 50 mL. That is 5 times as much, and not 4 times."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "make-one",
+          "type": "numeric",
+          "skills": ["science.chemistry.calibration"],
+          "prompt": "You need 50 mL of a standard with 6 mg/L. The stock has 100 mg/L. How many milliliters of stock do you take?",
+          "answer": 3,
+          "unit": "mL",
+          "hints": [
+            {
+              "text": "c₁ × V₁ = c₂ × V₂",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 × 50 ÷ 100 = 3.",
+          "difficulty": 1.9,
+          "mistakes": [
+            {
+              "answer": 8.3,
+              "feedback": "Check with common sense: how many times weaker is the standard than the stock?"
+            },
+            {
+              "answer": 300,
+              "feedback": "Divide by the strength of the stock as well."
+            }
+          ]
+        },
+        {
+          "id": "bend-error",
+          "type": "choice",
+          "skills": ["science.chemistry.calibration"],
+          "prompt": "A coworker does not dilute. She reads A = 1.8 for a very strong sample and uses the straight line, far beyond her highest standard. Is her result too high or too low?",
+          "options": [
+            {
+              "id": "a",
+              "text": "too high, as the line goes up without end",
+              "feedback": "Compare the two curves in the picture at the same absorbance."
+            },
+            {
+              "id": "b",
+              "text": "too low, as the real curve lies under the line"
+            },
+            {
+              "id": "c",
+              "text": "exact, as the rule holds for each concentration",
+              "feedback": "The rule does. The instrument also sees stray light."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the instrument show compared with the ideal line?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At a true absorbance of 2.5, the instrument may show only 1.8. The line turns 1.8 into a concentration that is too small.",
+          "difficulty": 2.9,
+          "sources": ["nist-glass"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "The standards are measured in the morning, and the samples after lunch. In between, the lamp has become a little weaker. What could go wrong? How would you notice?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Plus or minus”. Is 7 mg/L really 7?"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import model from '../../content/models/spectrophotometer.json'
+import model from '../../content/models/open-spectrophotometer.json'
 import {
   chosenAt,
   CHOSEN,
@@ -13,7 +13,7 @@ import {
   TAKEN,
   wayOf,
   whiteAt,
-} from '../../art/study/spectrophotometer-motion'
+} from '../../art/study/open-spectrophotometer-motion'
 
 const at = (id: string) => model.steps.find((step) => step.id === id)!.at
 const dots = Array.from({ length: DOTS }, (_, i) => i)

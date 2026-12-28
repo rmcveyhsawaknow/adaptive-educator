@@ -1,5 +1,5 @@
 // A spectrophotometer for visible light that stands upright, so that the way of the light can be seen from the front.
-// The cut takes away the front half of the case and the lid. The way of the light is in spectrophotometer-motion.ts.
+// The cut takes away the front half of the case and the lid. The way of the light is in open-spectrophotometer-motion.ts.
 import { CylinderGeometry, Path, Shape, SphereGeometry, Vector3 } from 'three'
 import type { Pose, StudySource, Tier } from './kit.ts'
 import { HIDDEN, smoothPath, workshop, type Point } from './parts.ts'
@@ -20,7 +20,7 @@ import {
   wayOf,
   whiteAt,
   type Place,
-} from './spectrophotometer-motion.ts'
+} from './open-spectrophotometer-motion.ts'
 
 const { PI, cos, sin } = Math
 

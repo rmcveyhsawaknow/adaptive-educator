@@ -1,5 +1,5 @@
 // The way of the light through a spectrophotometer. No three.js. Lengths in meters. The parts, steps and texts are in
-// content/models/spectrophotometer.json. The light runs in one upright plane, seen from the front.
+// content/models/open-spectrophotometer.json. The light runs in one upright plane, seen from the front.
 
 export type Place = readonly [number, number]
 const { PI, asin, cos, sin } = Math

@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-race-through-a-column",
+  "title": "A race through a column",
+  "summary": "Separate a mixture by chromatography, and read what each peak says.",
+  "skills": ["science.chemistry.instrument-analysis"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-groups",
+        "type": "choice",
+        "skills": ["science.chemistry.instrument-analysis"],
+        "prompt": "An infrared spectrum shows a strong dip at 1,720 and a broad one around 3,400. Which groups does the substance have?",
+        "options": [
+          {
+            "id": "a",
+            "text": "only C=O",
+            "feedback": "What does the broad dip stand for?"
+          },
+          {
+            "id": "b",
+            "text": "C=O and O–H"
+          },
+          {
+            "id": "c",
+            "text": "C–H and nothing else",
+            "feedback": "C–H lies at 2,850 to 2,960."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which group is at which place?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1,720 is in the range of C=O, and 3,400 is in the range of O–H.",
+        "difficulty": 2.9,
+        "sources": ["infrared"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One in a crowd",
+      "body": "A cup of coffee holds hundreds of substances. You want to know one number: how much caffeine is in it. Any light that caffeine takes in is also taken in by some of the others. What now?"
+    },
+    {
+      "id": "principle",
+      "type": "text",
+      "title": "Some hold on, some run",
+      "body": "Take the mixture apart first. In **chromatography**, a liquid or a gas carries the mixture through a long tube, the **column**. This is the *mobile phase*. The column is filled or coated with a material that stays where it is: the *stationary phase*. A substance that holds on to it strongly moves slowly and comes out late. One that hardly holds on comes out early.",
+      "sources": ["epa-8000", "separation"]
+    },
+    {
+      "id": "forces",
+      "type": "text",
+      "title": "Like holds like",
+      "body": "What makes a substance hold on? The same forces that act between all molecules. In a column with a *polar* coating, polar substances stay longer. In a column with an oily, nonpolar coating, the nonpolar ones stay longer. Gases, and liquids that evaporate easily, go through a *gas* chromatograph. For most others, a pump pushes a liquid through the column.",
+      "sources": ["separation"]
+    },
+    {
+      "id": "peaks",
+      "type": "image",
+      "title": "Read a chromatogram",
+      "image": {
+        "src": "media/three-peaks.svg",
+        "alt": "Signal of the detector over time. Three separate peaks: P at 2 minutes, Q at 4.5 minutes, which is the highest, and R at 8 minutes."
+      },
+      "body": "A detector at the end draws a **chromatogram**. Each peak is one substance, if the separation was good. The time at the peak is its **retention time**. The *area* under the peak grows with the amount. But each substance gives its own signal. So Q is not simply “the most”. Each one needs its own standard.",
+      "sources": ["epa-8000"]
+    },
+    {
+      "id": "identity",
+      "type": "text",
+      "title": "The same time is not proof",
+      "body": "Is the peak at 4.5 minutes caffeine? A standard of caffeine that comes out at 4.5 minutes speaks for it. It is not proof, because another substance could take just as long. So labs confirm: with a second column that holds in a *different* way, or with a second instrument behind the column. An infrared spectrometer looks at the bonds. A **mass spectrometer** breaks the molecules and weighs the pieces.",
+      "sources": ["epa-8000", "gas-infrared"]
+    },
+    {
+      "id": "internal",
+      "type": "text",
+      "title": "A partner in each drop",
+      "body": "The tiny drop that goes into the instrument is never quite the same. The trick: put the *same known amount* of another substance into every standard and every sample. This is the **internal standard**. If the drop is 10% too small, both peaks shrink by 10%. Their *ratio* stays the same. The internal standard must be something that is not in the sample already.",
+      "sources": ["epa-8000"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A standard with 50 mg/L of caffeine gives an area of 4,000. The internal standard next to it gives 2,000. A cola gives 2,700 for caffeine and 1,800 for the internal standard. How much caffeine is in the cola?",
+      "work": [
+        "Ratio in the standard: 4,000 ÷ 2,000 = 2.0 for 50 mg/L.",
+        "Ratio in the cola: 2,700 ÷ 1,800 = 1.5.",
+        "1.5 ÷ 2.0 × 50 = 37.5."
+      ],
+      "answer": "37.5 mg/L. (The numbers are made up.) Without the internal standard, you would have found 2,700 ÷ 4,000 × 50 = about 34 mg/L.",
+      "sources": ["epa-8000"]
+    },
+    {
+      "id": "try-column",
+      "type": "check",
+      "title": "Who is first?",
+      "item": {
+        "id": "which-first",
+        "type": "choice",
+        "skills": ["science.chemistry.instrument-analysis"],
+        "prompt": "A column has a nonpolar, oily coating. The mixture has hexane (nonpolar) and ethanol (polar). Both evaporate easily. Which one comes out first, if only the hold of the coating counts?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ethanol, as it hardly holds on to the coating"
+          },
+          {
+            "id": "b",
+            "text": "hexane, as it fits the coating",
+            "feedback": "A substance that fits holds on. Does this make it faster?"
+          },
+          {
+            "id": "c",
+            "text": "both together, as they evaporate equally well",
+            "feedback": "Then the coating would do nothing."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one holds on to an oily surface?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Hexane holds on to the oily coating and stays behind. Ethanol runs on.",
+        "difficulty": 2.9,
+        "sources": ["epa-8000", "separation"]
+      },
+      "others": [
+        {
+          "id": "plain-area",
+          "type": "numeric",
+          "skills": ["science.chemistry.instrument-analysis"],
+          "prompt": "A standard with 20 mg/L of vitamin C gives a peak area of 500. A juice gives an area of 800 at the same retention time. There is no internal standard. How many mg/L does the juice have?",
+          "answer": 32,
+          "unit": "mg/L",
+          "hints": [
+            {
+              "text": "How many times larger is the area?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "800 ÷ 500 = 1.6. 1.6 × 20 = 32.",
+          "difficulty": 2.4,
+          "sources": ["epa-8000"],
+          "mistakes": [
+            {
+              "answer": 12.5,
+              "feedback": "The area of the juice is larger. So it has more."
+            },
+            {
+              "answer": 800,
+              "feedback": "This is the area. Compare it with the standard."
+            }
+          ]
+        },
+        {
+          "id": "one-peak-two",
+          "type": "choice",
+          "skills": ["science.chemistry.instrument-analysis"],
+          "prompt": "A pure standard gives a narrow peak at 6.0 minutes. The sample gives a peak at 6.0 minutes, too, but it is wider and has a shoulder. What is the best next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Report the whole area as this substance.",
+              "feedback": "A shoulder means that something else may be hidden there."
+            },
+            {
+              "id": "b",
+              "text": "Report only the left half of the peak.",
+              "feedback": "Which half belongs to what? You would be guessing."
+            },
+            {
+              "id": "c",
+              "text": "Try a different column first."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What could hide in the shoulder?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A second substance probably comes out at nearly the same time. You must separate the two, or tell them apart in another way, before you measure.",
+          "difficulty": 3.4,
+          "sources": ["epa-8000"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why must the internal standard be a substance that is *not* in the sample already? Think of what would happen to the ratio."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Trust the batch”. You have a number for 40 samples. How do you know that the whole day went well?"
+    }
+  ]
+}

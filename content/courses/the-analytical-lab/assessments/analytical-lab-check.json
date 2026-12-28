@@ -1,0 +1,463 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "analytical-lab-check",
+  "minutes": 30,
+  "title": "Show what you can do",
+  "summary": "Twelve questions about calibration, spectra, peaks and control samples, and one task at the instrument.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-blank",
+      "type": "choice",
+      "skills": ["science.chemistry.calibration"],
+      "prompt": "A lab measures dye in *milk*. What is the best blank?",
+      "options": [
+        {
+          "id": "a",
+          "text": "an empty holder",
+          "feedback": "Then the glass and the milk would count as dye."
+        },
+        {
+          "id": "b",
+          "text": "pure water in a cuvette",
+          "feedback": "Milk itself takes away light. Would water do the same?"
+        },
+        {
+          "id": "c",
+          "text": "milk without dye"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What takes away light, besides the dye?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The blank must have everything but the substance that you measure. Milk is cloudy, so water would not be enough.",
+      "difficulty": 1.9,
+      "sources": ["portable"]
+    },
+    {
+      "id": "check-share",
+      "type": "numeric",
+      "skills": ["science.chemistry.calibration"],
+      "prompt": "A solution lets 50% of the light through. You make a solution with three times the concentration. How many percent of the light get through now?",
+      "answer": 12.5,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Think of three equal layers, one after the other.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It acts like three layers: 0.5 × 0.5 × 0.5 = 0.125, or 12.5%.",
+      "difficulty": 2.4,
+      "sources": ["portable"],
+      "mistakes": [
+        {
+          "answer": 16.7,
+          "feedback": "Each layer takes the same *share* of what arrives. It is not divided by 3."
+        },
+        {
+          "answer": 25,
+          "feedback": "This is after two layers."
+        },
+        {
+          "answer": 0.125,
+          "feedback": "Write it in percent."
+        }
+      ]
+    },
+    {
+      "id": "check-fertilizer",
+      "type": "numeric",
+      "skills": ["science.chemistry.calibration"],
+      "prompt": "The calibration curve for phosphate has a slope of 0.040 for each mg/L and starts at zero. A liquid fertilizer is diluted 100 times. Then it reads A = 0.60. How many mg/L of phosphate are in the fertilizer?",
+      "answer": 1500,
+      "unit": "mg/L",
+      "hints": [
+        {
+          "text": "First the cuvette, then the bottle.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.60 ÷ 0.040 = 15 mg/L in the cuvette. 100 × 15 = 1,500.",
+      "difficulty": 2.4,
+      "sources": ["epa-300"],
+      "mistakes": [
+        {
+          "answer": 15,
+          "feedback": "This is in the cuvette."
+        },
+        {
+          "answer": 2.4,
+          "feedback": "Divide by the slope. Then multiply back."
+        },
+        {
+          "answer": 0.15,
+          "feedback": "The bottle is stronger than the cuvette."
+        }
+      ]
+    },
+    {
+      "id": "check-limit-report",
+      "type": "choice",
+      "skills": ["science.chemistry.calibration"],
+      "prompt": "The limit for a dye in candy is 300 mg/kg. After multiplying back, a lab finds 310 mg/kg, with an uncertainty of 5. Another lab dilutes 10 times and reads 31 mg/kg, with an uncertainty of 3, in the *diluted* sample. Which lab can say that the limit is broken?",
+      "options": [
+        {
+          "id": "a",
+          "text": "only the first lab"
+        },
+        {
+          "id": "b",
+          "text": "only the second lab",
+          "feedback": "Multiply its uncertainty back, too."
+        },
+        {
+          "id": "c",
+          "text": "both, as both find 310",
+          "feedback": "They find the same number. How sure is each of them?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Write both results for the candy, with their uncertainties.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first lab has 310 ± 5, and 300 lies outside. The second one has 310 ± 30, and 300 lies well inside.",
+      "difficulty": 2.9,
+      "sources": ["uncertainty"]
+    },
+    {
+      "id": "check-column-order",
+      "type": "choice",
+      "skills": ["science.chemistry.instrument-analysis"],
+      "prompt": "A gas chromatograph has a polar column. Two substances boil at the same temperature. X is polar, and Y is nonpolar. What do you expect in the chromatogram?",
+      "options": [
+        {
+          "id": "a",
+          "text": "one peak, because they boil at the same temperature",
+          "feedback": "Does the coating hold both equally?"
+        },
+        {
+          "id": "b",
+          "text": "Y first, then X"
+        },
+        {
+          "id": "c",
+          "text": "X first, then Y",
+          "feedback": "What does a polar coating do with a polar substance?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one does the coating hold?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "X holds on to the polar coating and is slowed down.",
+      "difficulty": 2.4,
+      "sources": ["epa-8000", "separation"]
+    },
+    {
+      "id": "check-reaction",
+      "type": "choice",
+      "skills": ["science.chemistry.instrument-analysis"],
+      "prompt": "A chemist turns an alcohol into a ketone: the C–O–H becomes a C=O. How does the infrared spectrum show that the reaction is complete?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The dips near 2,900 are gone.",
+          "feedback": "C–H is in both molecules."
+        },
+        {
+          "id": "b",
+          "text": "All dips are in the same places, but half as deep.",
+          "feedback": "Then there would only be less of the same."
+        },
+        {
+          "id": "c",
+          "text": "One above 3,200 is gone, and one near 1,700 is new."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which group is lost, and which one is new?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "O–H disappears, and C=O appears. If a part of the broad dip were left, some alcohol would still be there.",
+      "difficulty": 2.9,
+      "sources": ["infrared"]
+    },
+    {
+      "id": "check-internal",
+      "type": "numeric",
+      "skills": ["science.chemistry.instrument-analysis"],
+      "prompt": "A standard with 40 mg/L of a drug gives an area of 3,000, and its internal standard gives 1,500. For a blood sample, the drop was too small: the drug has an area of 900, and the internal standard has 1,200. How many mg/L of the drug are in the blood?",
+      "answer": 15,
+      "unit": "mg/L",
+      "hints": [
+        {
+          "text": "Compare the ratios, and not the areas.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Standard: 3,000 ÷ 1,500 = 2. Blood: 900 ÷ 1,200 = 0.75. 0.75 ÷ 2 × 40 = 15.",
+      "difficulty": 3.4,
+      "sources": ["epa-8000"],
+      "mistakes": [
+        {
+          "answer": 12,
+          "feedback": "You compared the areas alone. The drop was smaller. What corrects this?"
+        },
+        {
+          "answer": 30,
+          "feedback": "Compare the ratio with that of the standard. It is 2, and not 1."
+        }
+      ]
+    },
+    {
+      "id": "check-proof",
+      "type": "choice",
+      "skills": ["science.chemistry.instrument-analysis"],
+      "prompt": "In an athlete’s sample, there is a peak at exactly the retention time of a banned drug. What may the lab say at this point?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The drug is proved, because the time is exact.",
+          "feedback": "Can only one substance in the world take this long?"
+        },
+        {
+          "id": "b",
+          "text": "It may be the drug, and it has to be confirmed in another way."
+        },
+        {
+          "id": "c",
+          "text": "Nothing at all, because retention times mean nothing.",
+          "feedback": "A different time would rule the drug out. That is worth something."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does an equal time prove, and what not?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Another substance can have the same time. A mass spectrometer, or a column that holds in another way, can confirm it.",
+      "difficulty": 2.9,
+      "sources": ["epa-8000"]
+    },
+    {
+      "id": "check-spike",
+      "type": "numeric",
+      "skills": ["science.chemistry.quality-control"],
+      "prompt": "A sample of apple juice has 30 mg/L of vitamin C. The lab adds 50 mg/L to a part of it. This part reads 76 mg/L. What is the recovery, in percent?",
+      "answer": 92,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "How much of the added amount was found again?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "76 − 30 = 46. 46 ÷ 50 = 92%.",
+      "difficulty": 2.4,
+      "sources": ["epa-300"],
+      "mistakes": [
+        {
+          "answer": 95,
+          "feedback": "Take away what was in the juice before."
+        },
+        {
+          "answer": 152,
+          "feedback": "Take away what was in the juice before. Then divide by what you added."
+        },
+        {
+          "answer": 46,
+          "feedback": "This is in mg/L. Compare it with the 50 that were added."
+        }
+      ]
+    },
+    {
+      "id": "check-correct",
+      "type": "choice",
+      "skills": ["science.chemistry.quality-control"],
+      "prompt": "You notice that you wrote 0.415 into the lab notebook instead of 0.451. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I paint over the wrong number neatly, and write the right one on top of it.",
+          "feedback": "Can an inspector still see what was there?"
+        },
+        {
+          "id": "b",
+          "text": "I tear out the page and copy it without the mistake.",
+          "feedback": "The original is gone. So is the trust."
+        },
+        {
+          "id": "c",
+          "text": "I strike it out once, and add the right one with date, name and reason."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would an inspector want to see?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Everybody must be able to see what was changed, when, by whom, and why.",
+      "difficulty": 1.9,
+      "sources": ["records"]
+    },
+    {
+      "id": "check-blank-high",
+      "type": "choice",
+      "skills": ["science.chemistry.quality-control"],
+      "prompt": "The blank of a batch reads 4 µg/L of lead instead of 0. The check sample with 200 µg/L reads 203, and the limit is ± 5%. Two water samples read 5 and 6 µg/L. What do you do with the two samples?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I report them, because the check sample is right.",
+          "feedback": "Where do 4 of the 5 µg/L come from?"
+        },
+        {
+          "id": "b",
+          "text": "I report neither, find the dirt, and repeat the batch."
+        },
+        {
+          "id": "c",
+          "text": "I report only the one with 6, because it is farther from the blank.",
+          "feedback": "6 is hardly more than 4 as well."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How large is the dirt, next to each number?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The check sample is so strong that 4 µg/L more hardly show. For the weak samples, the dirt is most of the signal.",
+      "difficulty": 2.9,
+      "sources": ["epa-300"]
+    },
+    {
+      "id": "check-duplicate",
+      "type": "numeric",
+      "skills": ["science.chemistry.quality-control"],
+      "prompt": "Two duplicates read 38 and 42 mg/L. How large is their difference, in percent of their mean?",
+      "answer": 10,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Find the mean of the two first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The difference is 4, and the mean is 40. 4 ÷ 40 = 10%.",
+      "difficulty": 2.4,
+      "sources": ["epa-300"],
+      "mistakes": [
+        {
+          "answer": 4,
+          "feedback": "This is the difference in mg/L."
+        },
+        {
+          "answer": 9.5,
+          "feedback": "Divide by the mean, and not by the larger number."
+        },
+        {
+          "answer": 10.5,
+          "feedback": "Divide by the mean, and not by the smaller number."
+        }
+      ]
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["science.chemistry.calibration"],
+      "prompt": "Show what you know about the instrument at the model, with no hints.",
+      "explanation": "In the step “Pick one color”, the second slit lets one color through. The detector turns the light that arrives into a signal. Each 5 µmol/L give an absorbance of about 0.13, so 0.54 belongs to 20 µmol/L.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "Make the case transparent. Set the step in which one color is let through, and all others are stopped. Look closely at the part that turns the light that arrives into a signal. Then use ε = 26,800 L/(mol·cm): which amount of dye gives an absorbance of 0.54, in a cuvette of 1 cm? Set it.",
+      "materials": [
+        {
+          "id": "test-model",
+          "name": "Model of a spectrophotometer",
+          "equipment": "study-model",
+          "model": "open-spectrophotometer"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the case transparent.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which one color is let through, and all others are stopped.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "The colors have to be spread out before one can be picked."
+            },
+            {
+              "id": "t-part",
+              "instruction": "Look closely at the part that turns the light that arrives into a signal.",
+              "action": "inspect",
+              "target": "test-model-detector",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is at the end of the way of the light.",
+              "find": true
+            },
+            {
+              "id": "t-dye",
+              "instruction": "Set the amount of dye that gives an absorbance of 0.54.",
+              "action": "set",
+              "target": "test-model",
+              "check": {
+                "type": "equals",
+                "property": "dye-amount",
+                "value": 20
+              },
+              "feedback": "Divide 0.54 by 26,800. Then change to micromoles."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
