@@ -1,0 +1,488 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "run-a-stand-for-a-week",
+  "minutes": 25,
+  "title": "Run a stand for a week",
+  "summary": "Find the price for your fruit cups, change it when the news changes, meet your neighbors at the market, and choose a loan for a cooler.",
+  "sources": ["openstax-shift", "sba-structure"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "social-studies.economics.supply-demand",
+    "social-studies.economics.business-types",
+    "social-studies.economics.borrowing"
+  ],
+  "difficulty": 1.1,
+  "goal": "You sell fruit cups at a market for a week. Everything here is made up. Do parts 1 to 4 in order.\n\n1. The graph shows the market for fruit cups. The price in dollars goes across, and the number of cups goes up. Line 1 is demand, and line 2 is supply. Put the point where the lines cross. On Thursday, a heat wave begins: at each price, people want 40 more cups. Move line 1 up by 40, and put the point on the new crossing. On Saturday, fruit gets expensive: at each price, stands offer 40 fewer cups. Move line 2 down by 40, and put the point on the new crossing. Do not change the slopes.\n2. Read six pieces of news. Put each card on the chart “Price goes up” or “Price goes down”.\n3. Four groups work at the market. Put each card on the chart with its kind.\n4. You need a cooler for \\$600. Loan A: \\$55 a month for 12 months. Loan B: \\$33 a month for 24 months. You can pay up to \\$60 a month. Set the total of each loan on the number line, first A and then B. Then put the card of the loan with the lower total on the chart “My loan”.",
+  "materials": [
+    {
+      "id": "graph",
+      "name": "Graph of the fruit cups",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 8,
+        "x-step": 1,
+        "y-from": -40,
+        "y-to": 160,
+        "y-step": 20,
+        "lines": 2,
+        "points": 1,
+        "slope-step": 10,
+        "start-slope": -20,
+        "start-start": 120,
+        "start-slope-2": 20,
+        "start-start-2": 0
+      }
+    },
+    {
+      "id": "up",
+      "name": "Chart “Price goes up”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "down",
+      "name": "Chart “Price goes down”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "n-old",
+      "name": "Phones of last year: a new model is out",
+      "equipment": "card"
+    },
+    {
+      "id": "n-cold",
+      "name": "Warm coats: a very cold winter has begun",
+      "equipment": "card"
+    },
+    {
+      "id": "n-tour",
+      "name": "The Thai baht (Thailand’s money): far fewer tourists fly to Thailand",
+      "equipment": "card"
+    },
+    {
+      "id": "n-ship",
+      "name": "Bananas: a storm has sunk two ships full of them",
+      "equipment": "card"
+    },
+    {
+      "id": "n-crop",
+      "name": "Potatoes: the harvest is the largest in ten years",
+      "equipment": "card"
+    },
+    {
+      "id": "n-weld",
+      "name": "Wages of plumbers: many new houses need pipes",
+      "equipment": "card"
+    },
+    {
+      "id": "c-corp",
+      "name": "Chart “Corporation”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-non",
+      "name": "Chart “Nonprofit”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-union",
+      "name": "Chart “Labor union”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-coop",
+      "name": "Chart “Co-op”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "o-union",
+      "name": "The market workers bargain together for longer breaks",
+      "equipment": "card"
+    },
+    {
+      "id": "o-corp",
+      "name": "Fizz Inc. has 9,000 shareholders and builds coolers",
+      "equipment": "card"
+    },
+    {
+      "id": "o-coop",
+      "name": "Sixty fruit growers own a warehouse, with one vote each",
+      "equipment": "card"
+    },
+    {
+      "id": "o-non",
+      "name": "Clean Beach collects trash. What is left at the end of the year buys more bags",
+      "equipment": "card"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 900,
+        "step": 1,
+        "start": 0,
+        "label-every": 100
+      }
+    },
+    {
+      "id": "mine",
+      "name": "Chart “My loan”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "l-long",
+      "name": "Loan B: $33 a month",
+      "equipment": "card"
+    },
+    {
+      "id": "l-short",
+      "name": "Loan A: $55 a month",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "graph-stage",
+      "title": "Your price for the week",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "monday-price",
+          "instruction": "Monday: move the point across to the price where the two lines cross.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 3
+          },
+          "hint": "Look for the crossing. Then read the number below it.",
+          "feedback": "At this price, demand and supply are not the same. Look for the crossing."
+        },
+        {
+          "id": "monday-cups",
+          "instruction": "Now move the point up to the crossing. How many cups are sold?",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 60
+          },
+          "hint": "Read the number to the left of the crossing.",
+          "feedback": "The point is not on the crossing yet."
+        },
+        {
+          "id": "heat",
+          "instruction": "Thursday: a heat wave. At each price, people want 40 more cups. Move line 1, demand, up by 40. To do this, change its height at 0.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "start",
+            "value": 160
+          },
+          "hint": "Its height at 0 was 120. Add 40.",
+          "feedback": "The height at 0 was 120. It has to be 40 more now."
+        },
+        {
+          "id": "heat-price",
+          "instruction": "Move the point across to the new price.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 4
+          },
+          "hint": "Look for the new crossing, and read the number below it.",
+          "feedback": "The crossing has moved. Read the number below it."
+        },
+        {
+          "id": "heat-cups",
+          "instruction": "Move the point up to the new crossing.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 80
+          },
+          "hint": "Read the number to the left of the crossing.",
+          "feedback": "The point is not on the new crossing yet."
+        },
+        {
+          "id": "fruit",
+          "instruction": "Saturday: fruit is expensive. At each price, stands offer 40 fewer cups. Move line 2, supply, down by 40. To do this, change its height at 0.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "start-2",
+            "value": -40
+          },
+          "hint": "Its height at 0 was 0. Take away 40.",
+          "feedback": "The height at 0 was 0. It has to be 40 less now."
+        },
+        {
+          "id": "fruit-price",
+          "instruction": "Move the point across to the new price.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 5
+          },
+          "hint": "Look for the new crossing, and read the number below it.",
+          "feedback": "The crossing has moved. Read the number below it."
+        },
+        {
+          "id": "fruit-cups",
+          "instruction": "Move the point to the height of the new crossing.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 60
+          },
+          "hint": "Read the number to the left of the crossing.",
+          "feedback": "The point is not on the new crossing yet."
+        }
+      ]
+    },
+    {
+      "id": "news-stage",
+      "title": "The news",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "sort-cold",
+          "instruction": "Put the card “Warm coats: a very cold winter has begun” on the chart that fits.",
+          "action": "place",
+          "target": "n-cold",
+          "to": "up",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do more or fewer people want a coat?",
+          "feedback": "Ask first: does it change demand or supply? Then ask: up or down?",
+          "find": true
+        },
+        {
+          "id": "sort-crop",
+          "instruction": "Put the card “Potatoes: the harvest is the largest in ten years” on the chart that fits.",
+          "action": "place",
+          "target": "n-crop",
+          "to": "down",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Are there more potatoes for sale, or fewer?",
+          "feedback": "Ask first: does it change demand or supply? Then ask: up or down?",
+          "find": true
+        },
+        {
+          "id": "sort-ship",
+          "instruction": "Put the card “Bananas: a storm has sunk two ships full of them” on the chart that fits.",
+          "action": "place",
+          "target": "n-ship",
+          "to": "up",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Are there more bananas for sale, or fewer?",
+          "feedback": "Ask first: does it change demand or supply? Then ask: up or down?",
+          "find": true
+        },
+        {
+          "id": "sort-old",
+          "instruction": "Put the card “Phones of last year: a new model is out” on the chart that fits.",
+          "action": "place",
+          "target": "n-old",
+          "to": "down",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do more or fewer people want the old phone?",
+          "feedback": "Ask first: does it change demand or supply? Then ask: up or down?",
+          "find": true
+        },
+        {
+          "id": "sort-weld",
+          "instruction": "Put the card “Wages of plumbers: many new houses need pipes” on the chart that fits.",
+          "action": "place",
+          "target": "n-weld",
+          "to": "up",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do builders need more plumbers, or fewer?",
+          "feedback": "Ask first: does it change demand or supply? Then ask: up or down?",
+          "find": true
+        },
+        {
+          "id": "sort-tour",
+          "instruction": "Put the card “The Thai baht (Thailand’s money): far fewer tourists fly to Thailand” on the chart that fits.",
+          "action": "place",
+          "target": "n-tour",
+          "to": "down",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Tourists need baht. Do more or fewer people want them?",
+          "feedback": "Ask first: does it change demand or supply? Then ask: up or down?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "org-stage",
+      "title": "Your neighbors",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "kind-corp",
+          "instruction": "Put the card “Fizz Inc. has 9,000 shareholders and builds coolers” on the chart with its kind.",
+          "action": "place",
+          "target": "o-corp",
+          "to": "c-corp",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who owns it?",
+          "feedback": "Ask who owns it, and where the profit goes. Or does the group bargain with an owner?",
+          "find": true
+        },
+        {
+          "id": "kind-non",
+          "instruction": "Put the card “Clean Beach collects trash. What is left at the end of the year buys more bags” on the chart with its kind.",
+          "action": "place",
+          "target": "o-non",
+          "to": "c-non",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Where does the money go that is left?",
+          "feedback": "Ask who owns it, and where the profit goes. Or does the group bargain with an owner?",
+          "find": true
+        },
+        {
+          "id": "kind-union",
+          "instruction": "Put the card “The market workers bargain together for longer breaks” on the chart with its kind.",
+          "action": "place",
+          "target": "o-union",
+          "to": "c-union",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Do they own the market, or do they talk with the owner?",
+          "feedback": "Ask who owns it, and where the profit goes. Or does the group bargain with an owner?",
+          "find": true
+        },
+        {
+          "id": "kind-coop",
+          "instruction": "Put the card “Sixty fruit growers own a warehouse, with one vote each” on the chart with its kind.",
+          "action": "place",
+          "target": "o-coop",
+          "to": "c-coop",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who owns the warehouse?",
+          "feedback": "Ask who owns it, and where the profit goes. Or does the group bargain with an owner?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "loan-stage",
+      "title": "A loan for the cooler",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "total-a",
+          "instruction": "Loan A: \\$55 a month for 12 months. What is the total? Set the number line and press Check.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 660
+          },
+          "hint": "Multiply 55 by 12.",
+          "feedback": "Multiply the payment by the number of months."
+        },
+        {
+          "id": "total-b",
+          "instruction": "Loan B: \\$33 a month for 24 months. What is the total? Set the number line and press Check.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 792
+          },
+          "hint": "Multiply 33 by 24.",
+          "feedback": "Multiply the payment by the number of months."
+        },
+        {
+          "id": "pick-loan",
+          "instruction": "You can pay up to \\$60 a month. Put the card of the loan with the lower total on the chart “My loan”.",
+          "action": "place",
+          "target": "l-short",
+          "to": "mine",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare the two totals.",
+          "feedback": "This loan has the smaller payment. Which one has the smaller total?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 25,
+    "passScore": 0.7
+  }
+}

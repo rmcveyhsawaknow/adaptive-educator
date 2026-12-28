@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-owns-it",
+  "title": "Who owns it?",
+  "summary": "Compare companies, nonprofits and co-ops by their owners and goals.",
+  "skills": ["social-studies.economics.business-types"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-rate",
+        "type": "choice",
+        "skills": ["social-studies.economics.supply-demand"],
+        "prompt": "One dollar bought 120 yen last year. Now it buys 150. What has happened to the dollar?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It has become stronger."
+          },
+          {
+            "id": "b",
+            "text": "It has become weaker.",
+            "feedback": "Does a dollar buy more yen now, or fewer?"
+          },
+          {
+            "id": "c",
+            "text": "Its price has stayed the same.",
+            "feedback": "The price of a dollar in yen was 120. What is it now?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Do you get more or less for one dollar?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each dollar buys more yen than before.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three bakeries",
+      "body": "Three stores sell bread on the same street. All three have ovens, bakers and customers. At the end of the year, each has \\$10,000 left. Three quite different things happen to this money. Why?"
+    },
+    {
+      "id": "small",
+      "type": "text",
+      "title": "One owner or two",
+      "body": "What is left after all costs are paid is called **profit**. Many small businesses have one owner, who gets all of it. But if the business can’t pay what it owes, the owner may have to pay with their own savings. Two or more owners together form a *partnership*. They share the profit, and often this danger, too.",
+      "sources": ["sba-structure"]
+    },
+    {
+      "id": "corporation",
+      "type": "text",
+      "title": "Thousands of owners",
+      "body": "A **corporation** is separate from its owners in the eyes of the law. It is split into many small parts called *shares*. Whoever buys a share is a **shareholder** and owns a small part. Shareholders usually have votes, and more shares mean more votes. If the corporation fails, shareholders can lose what they paid for their shares, but usually not their homes. This helps a corporation to collect money from many people for large plans, such as a car factory.",
+      "sources": ["sba-structure"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Who gets what is left?",
+      "image": {
+        "src": "media/owners.svg",
+        "alt": "A table. Corporation: owned by shareholders, profit goes to the owners. Nonprofit: no one, profit goes into its mission. Co-op: its members, to members."
+      },
+      "body": "A **nonprofit** has no owners who can take out the profit. It works for a **mission**. This is its goal, such as helping the sick, teaching or protecting nature. It may earn money and pay its workers, but what is left goes back into the mission. A **co-op** is owned by the people who use it, or who work in it. (*Co-op* is short for *cooperative*.)",
+      "sources": ["sba-structure"]
+    },
+    {
+      "id": "roles",
+      "type": "text",
+      "title": "What each one does",
+      "body": "All of them do a job in the economy. Companies look for things that people will pay for. They take risks and build new products, because they hope for a profit. Nonprofits often do what is needed but brings in little money, such as running a food bank. They give people jobs, too.",
+      "sources": ["csu-nonprofit"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A museum of local history sells tickets, and people donate money. This year, \\$8,000 is left. The museum has no owners. It buys a glass case for old letters. Which kind is it? How can you tell?",
+      "work": [
+        "Does it earn money? Yes, but this does not decide it.",
+        "Who gets what is left? No person does.",
+        "The money goes into its mission."
+      ],
+      "answer": "It is a nonprofit. The question is not whether there is money left, but where it goes. (The museum is made up.)"
+    },
+    {
+      "id": "try-kinds",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "three-bakeries",
+        "type": "match",
+        "skills": ["social-studies.economics.business-types"],
+        "prompt": "Match each bakery with its kind. Each has \\$10,000 left.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "It pays part of the money to 200 people who own its shares.",
+            "right": "corporation"
+          },
+          {
+            "id": "p2",
+            "left": "It uses the money to teach more people without a job to bake.",
+            "right": "nonprofit"
+          },
+          {
+            "id": "p3",
+            "left": "It splits the money among the 12 bakers, who own it together.",
+            "right": "co-op"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who gets the money: people with shares, a mission, or the bakers?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Look at who gets what is left.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "shareholder",
+          "type": "choice",
+          "skills": ["social-studies.economics.business-types"],
+          "prompt": "What does a *shareholder* own?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a small part of a company"
+            },
+            {
+              "id": "b",
+              "text": "a share of the workers’ time",
+              "feedback": "The company pays workers for their time."
+            },
+            {
+              "id": "c",
+              "text": "a loan from the company",
+              "feedback": "A shareholder has paid money to the company."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you get when you buy a share?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If you have 5 of 100 shares, you own 5 percent.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "np-pay",
+          "type": "choice",
+          "skills": ["social-studies.economics.business-types"],
+          "prompt": "A friend says: “This animal shelter pays its vets. So it can’t be a nonprofit.” What is wrong with this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing. A nonprofit may not pay anyone.",
+              "feedback": "Is pay for work the same as profit?"
+            },
+            {
+              "id": "b",
+              "text": "Pay for work is a cost, not a profit."
+            },
+            {
+              "id": "c",
+              "text": "Vets never work for a nonprofit.",
+              "feedback": "Many of them do."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "When is something a profit: before or after the workers are paid?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A nonprofit may pay its workers. Only what is left may not go to owners.",
+          "difficulty": 1.45,
+          "sources": ["sba-structure"]
+        }
+      ]
+    },
+    {
+      "id": "try-owner",
+      "type": "check",
+      "title": "Owners and risks",
+      "item": {
+        "id": "risk",
+        "type": "choice",
+        "skills": ["social-studies.economics.business-types"],
+        "prompt": "Lena runs a repair shop alone. She has formed no company. The shop owes \\$30,000 and can’t pay. What may happen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Lena’s shareholders have to pay.",
+            "feedback": "She is the only owner, and there are no shares."
+          },
+          {
+            "id": "b",
+            "text": "No one has to pay, because the shop is closed.",
+            "feedback": "Who owes the money if the shop is not separate from Lena?"
+          },
+          {
+            "id": "c",
+            "text": "Lena may have to pay from her savings."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Is the shop separate from Lena in the eyes of the law?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A business with one owner is not separate from this person, unless the owner forms a company.",
+        "difficulty": 1,
+        "sources": ["sba-structure"]
+      },
+      "others": [
+        {
+          "id": "lose-most",
+          "type": "choice",
+          "skills": ["social-studies.economics.business-types"],
+          "prompt": "Omar buys one share of a corporation for \\$40. The company fails. What is the most that he can lose?",
+          "options": [
+            {
+              "id": "a",
+              "text": "all his savings",
+              "feedback": "The company is separate from its owners."
+            },
+            {
+              "id": "b",
+              "text": "\\$40"
+            },
+            {
+              "id": "c",
+              "text": "nothing",
+              "feedback": "Is a share of a failed company still worth something?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does Omar have to pay the debts of the company?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A shareholder can lose what the share cost, but does not have to pay the company’s debts.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "packers",
+          "type": "choice",
+          "skills": ["social-studies.economics.business-types"],
+          "prompt": "The Green Bay Packers, a football team, have more than 100,000 shareholders. Their shares pay no profit and can’t be sold. Why might fans still buy them?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They hope to sell them later for more.",
+              "feedback": "These shares can’t be sold."
+            },
+            {
+              "id": "b",
+              "text": "They want to help the team and have a vote."
+            },
+            {
+              "id": "c",
+              "text": "They must buy one to watch a game.",
+              "feedback": "No one has to own a share."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is left if you can’t earn money with it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This team is an unusual case: a nonprofit that has shareholders. They vote for the board, but they get no profit.",
+          "difficulty": 1.5,
+          "sources": ["npq-packers"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look at your last three purchases. Who owns the business behind each one? Its website often tells you."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Stronger together”, workers and farmers join forces."
+    }
+  ]
+}

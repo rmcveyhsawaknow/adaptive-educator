@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-rates-go-up",
+  "title": "When rates go up",
+  "summary": "See what people and companies do when interest rates rise or fall.",
+  "skills": ["social-studies.economics.borrowing", "social-studies.economics.supply-demand"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-total",
+        "type": "numeric",
+        "skills": ["social-studies.economics.borrowing"],
+        "prompt": "You borrow \\$400 and pay back \\$36 a month for 12 months. How many dollars does the loan cost you?",
+        "answer": 32,
+        "hints": [
+          {
+            "text": "Find the total first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 × 36 = 432, and 432 − 400 = 32.",
+        "difficulty": 1.3,
+        "mistakes": [
+          {
+            "answer": 432,
+            "feedback": "That is the total. What does the loan cost on top of the \\$400?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The same house?",
+      "body": "In 2021, many people in the United States got a loan for a house at about 3% interest. In October 2023, the rate was 7.79%. A family finds a house that it loves. Is it the same house at both rates?",
+      "sources": ["far-mortgage"]
+    },
+    {
+      "id": "mortgage",
+      "type": "image",
+      "title": "From 3% to 7.79%",
+      "image": {
+        "src": "media/mortgage.svg",
+        "alt": "Two bars. 2021: about 3 percent. 2023: 7.79 percent. The second bar is more than twice as long."
+      },
+      "body": "A loan for a house is called a **mortgage**. People often pay it back over 30 years, so the rate matters a lot. Many of these loans have a **fixed rate**: it stays the same until the loan is paid back. But new loans in 2023 cost hundreds of dollars more a month. Many people could not pay this, and fewer asked for a loan. So **higher rates lead to less borrowing**, and lower rates lead to more.",
+      "sources": ["far-mortgage"]
+    },
+    {
+      "id": "market",
+      "type": "text",
+      "title": "A market for loans",
+      "body": "You know this pattern. The *interest rate* is the price of borrowed money. People who borrow are the demand, and people who save are the supply. At a higher rate, people want to borrow less and save more. That is one more market with two lines.",
+      "sources": ["openstax-credit"]
+    },
+    {
+      "id": "fed",
+      "type": "text",
+      "title": "The Fed",
+      "body": "Who moves the rates? Many countries have a **central bank**. In the United States it is the *Federal Reserve*, or the Fed. It sets a rate that other rates often follow. After a rise, the rate on many credit cards goes up within one or two months. Rates for mortgages and savings can move in their own way. Central banks often raise rates when prices in the whole country rise too fast, because then people borrow and buy less.",
+      "sources": ["pbs-fed"]
+    },
+    {
+      "id": "invest",
+      "type": "text",
+      "title": "The bakery’s oven",
+      "body": "Companies borrow, too. To **invest** means to spend money now in order to earn more later, for example on a new machine. A bakery thinks about an oven that will bring in 8% a year on its cost. A loan at 5% makes sense: the oven earns more than the loan costs. At 10% it does not. (An oven also wears out, and the loan itself must be paid back. We leave this out here.) So higher rates also lead to **less investing**.\n\nIt is not the only reason. Some companies have savings, and some plans are so good that the rate matters little."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A farmer in Kenya wants a solar pump for 60,000 shillings. It would save her 9,000 shillings of fuel a year. A bank asks for 12% a year. Is it worth it in the first year?",
+      "work": [
+        "Interest for the first year: 12% of 60,000 is 7,200.",
+        "The pump saves 9,000.",
+        "9,000 is more than 7,200."
+      ],
+      "answer": "Yes. She saves 1,800 shillings more than the interest costs. At 18%, the interest would be 10,800, and it would not be worth it. (The numbers are made up.)"
+    },
+    {
+      "id": "try-who",
+      "type": "check",
+      "title": "Who does what?",
+      "item": {
+        "id": "rate-up",
+        "type": "match",
+        "skills": ["social-studies.economics.borrowing"],
+        "prompt": "Interest rates go up. Match each person with what they are likely to do.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Ivy wants to borrow for a new car.",
+            "right": "keep the old one for longer"
+          },
+          {
+            "id": "p2",
+            "left": "Jon has money in a savings account.",
+            "right": "leave more money in it"
+          },
+          {
+            "id": "p3",
+            "left": "Kim got a loan for ten years with a fixed rate.",
+            "right": "go on as before"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who borrows now? Who saves? Whose rate can’t change?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Borrowing costs more, and saving sometimes pays more. A *fixed* rate does not change.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "rate-down",
+          "type": "choice",
+          "skills": ["social-studies.economics.borrowing"],
+          "prompt": "Interest rates fall a lot. What do more people do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "borrow money to buy a house"
+            },
+            {
+              "id": "b",
+              "text": "put more money into savings",
+              "feedback": "Savings bring in less now."
+            },
+            {
+              "id": "c",
+              "text": "wait until the rates are lower",
+              "feedback": "They have just become lower."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Has borrowing become cheaper or more expensive?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Borrowing has become cheaper.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "machine",
+          "type": "choice",
+          "skills": ["social-studies.economics.borrowing"],
+          "prompt": "A company can buy a machine for \\$50,000. It would bring in \\$4,000 a year. The bank asks for 10% interest a year. What do you advise for now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Borrow. \\$4,000 is a lot of money.",
+              "feedback": "What does the loan cost in the first year?"
+            },
+            {
+              "id": "b",
+              "text": "Borrow. The interest is only \\$500 a year.",
+              "feedback": "10% of \\$50,000 is \\$5,000."
+            },
+            {
+              "id": "c",
+              "text": "Wait. The loan costs more than the machine brings in."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Find 10% of \\$50,000.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10% of \\$50,000 is \\$5,000. That is more than \\$4,000. At 6%, it would be \\$3,000, and the plan would make sense.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "What comes first?",
+      "item": {
+        "id": "rate-chain",
+        "type": "order",
+        "skills": ["social-studies.economics.borrowing"],
+        "prompt": "Prices in a country rise too fast. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "The central bank raises its rate."
+          },
+          {
+            "id": "b",
+            "text": "Banks ask for more interest on loans."
+          },
+          {
+            "id": "c",
+            "text": "People and companies borrow less."
+          },
+          {
+            "id": "d",
+            "text": "Less is bought, and prices rise more slowly."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Who acts first? Who feels it next?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The central bank does not set the prices. It works through loans.",
+        "difficulty": 1.3,
+        "sources": ["pbs-fed"]
+      },
+      "others": [
+        {
+          "id": "fed-is",
+          "type": "choice",
+          "skills": ["social-studies.economics.borrowing"],
+          "prompt": "What does a central bank such as the Fed do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It lends money to families for houses.",
+              "feedback": "Other banks do this."
+            },
+            {
+              "id": "b",
+              "text": "It sets the price of food.",
+              "feedback": "Buyers and sellers do this."
+            },
+            {
+              "id": "c",
+              "text": "It sets a rate that other rates often follow."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Does it deal with one family, or with the whole country?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It moves the price of borrowing in the whole country.",
+          "difficulty": 0.95,
+          "sources": ["pbs-fed"]
+        },
+        {
+          "id": "credit-market",
+          "type": "choice",
+          "skills": ["social-studies.economics.borrowing", "social-studies.economics.supply-demand"],
+          "prompt": "In a small country, many families suddenly want to save more. What happens to interest rates, if nothing else changes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They go up, because more money is saved.",
+              "feedback": "Savers are the supply of money for loans. What does more supply do?"
+            },
+            {
+              "id": "b",
+              "text": "They go down, because there is more money to lend."
+            },
+            {
+              "id": "c",
+              "text": "They stay the same, because no one borrows more.",
+              "feedback": "What happens when supply goes up and demand stays?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Are savers the supply or the demand?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Savers are the supply. Supply up: price down. The price of a loan is the interest rate.",
+          "difficulty": 1.85,
+          "sources": ["openstax-credit"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Ask at home",
+      "body": "Ask an adult: Did the interest rate ever change a plan that you had? What was the plan?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in the lab “Run a stand for a week”, all of this comes together. You set prices, read the news and choose a loan."
+    }
+  ]
+}

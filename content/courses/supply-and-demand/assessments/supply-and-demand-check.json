@@ -1,0 +1,620 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "supply-and-demand-check",
+  "minutes": 25,
+  "title": "Show what you can do",
+  "summary": "Twenty questions about prices, businesses and loans.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-demand",
+      "type": "choice",
+      "skills": ["social-studies.economics.supply-demand"],
+      "prompt": "A store lowers the price of its scarves from \\$18 to \\$9. What is most likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It sells fewer scarves.",
+          "feedback": "What do buyers do at a lower price?"
+        },
+        {
+          "id": "b",
+          "text": "It sells more scarves."
+        },
+        {
+          "id": "c",
+          "text": "It sells as many as before.",
+          "feedback": "Some people did not want to pay \\$18."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do buyers do when a price falls?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At a lower price, people buy more.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-surplus",
+      "type": "numeric",
+      "skills": ["social-studies.economics.supply-demand"],
+      "prompt": "At \\$6, growers bring 250 melons to a market, and people want 170. How many melons are left over?",
+      "answer": 80,
+      "hints": [
+        {
+          "text": "Compare what is offered with what people want.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "250 − 170 = 80. This is a surplus.",
+      "difficulty": 0.95,
+      "mistakes": [
+        {
+          "answer": 420,
+          "feedback": "You added. How many does no one buy?"
+        }
+      ]
+    },
+    {
+      "id": "check-balance",
+      "type": "choice",
+      "skills": ["social-studies.economics.supply-demand"],
+      "prompt": "A graph shows that people want 40 kites at \\$7, and that stores offer 40 kites at \\$7. What is true at this price?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There is no shortage and no surplus."
+        },
+        {
+          "id": "b",
+          "text": "There is a shortage of 40 kites.",
+          "feedback": "Compare the two numbers."
+        },
+        {
+          "id": "c",
+          "text": "There is a surplus of 40 kites.",
+          "feedback": "Do people want fewer than 40?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Are kites missing, or left over?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Demand and supply are the same. This is the equilibrium.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-shifts",
+      "type": "match",
+      "skills": ["social-studies.economics.supply-demand"],
+      "prompt": "Match each event with what happens in the market for chocolate.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "A plant disease kills cocoa trees.",
+          "right": "price up, less is sold"
+        },
+        {
+          "id": "p2",
+          "left": "A famous singer eats a bar in every video.",
+          "right": "price up, more is sold"
+        },
+        {
+          "id": "p3",
+          "left": "A new machine makes chocolate at half the cost.",
+          "right": "price down, more is sold"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Does the event affect the makers or the buyers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The disease makes supply go down. The singer makes demand go up. The machine makes supply go up.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-labor",
+      "type": "choice",
+      "skills": ["social-studies.economics.supply-demand"],
+      "prompt": "A new wind farm needs 80 technicians. Only 30 people in the region have the training. What is most likely to happen to wages?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They fall, and more people want the job.",
+          "feedback": "What will the wind farm do to fill its jobs?"
+        },
+        {
+          "id": "b",
+          "text": "They fall, and 80 people are hired at once.",
+          "feedback": "Only 30 have the training."
+        },
+        {
+          "id": "c",
+          "text": "They rise, and more people train for the job."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Is it a shortage or a surplus of workers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There is a shortage of technicians. Employers offer more to get them.",
+      "difficulty": 1.05
+    },
+    {
+      "id": "check-credit",
+      "type": "choice",
+      "skills": ["social-studies.economics.supply-demand"],
+      "prompt": "Many companies suddenly want loans. People save as much as before. What happens to interest rates, if nothing else changes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They fall, because companies need money.",
+          "feedback": "Companies are the demand here. What does more demand do?"
+        },
+        {
+          "id": "b",
+          "text": "They rise, because demand for loans goes up."
+        },
+        {
+          "id": "c",
+          "text": "They stay the same, because savings did not change.",
+          "feedback": "One side did change. Which one?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who is the demand in the market for loans? Who is the supply?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The interest rate is the price of a loan. Demand up: price up.",
+      "difficulty": 1.45,
+      "sources": ["openstax-credit"]
+    },
+    {
+      "id": "check-currency",
+      "type": "choice",
+      "skills": ["social-studies.economics.supply-demand"],
+      "prompt": "A US company sells music lessons online to people in Canada. They pay in Canadian dollars. The US price stays the same. The US dollar gets *weaker*. What is likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "more students from Canada, because the lessons cost them less"
+        },
+        {
+          "id": "b",
+          "text": "fewer students from Canada, because the lessons cost them more",
+          "feedback": "How many Canadian dollars buy one US dollar now: more or fewer?"
+        },
+        {
+          "id": "c",
+          "text": "no change, because the lessons are online",
+          "feedback": "The students still have to pay."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does a student in Canada have to pay now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With a weaker US dollar, people from Canada need fewer Canadian dollars for the same price.",
+      "difficulty": 1.45,
+      "sources": ["openstax-fx"]
+    },
+    {
+      "id": "check-news",
+      "type": "choice",
+      "skills": ["social-studies.economics.supply-demand"],
+      "prompt": "A headline says: “Strawberries cost less, and people buy *fewer* of them.” What could be the reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a very good harvest",
+          "feedback": "Then more would be sold."
+        },
+        {
+          "id": "b",
+          "text": "a frost in spring",
+          "feedback": "Then the price would go up."
+        },
+        {
+          "id": "c",
+          "text": "a scare about their safety"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which of the four rules has price down *and* less sold?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Price down and less sold: demand went down.",
+      "difficulty": 1.5
+    },
+    {
+      "id": "check-corp",
+      "type": "choice",
+      "skills": ["social-studies.economics.business-types"],
+      "prompt": "A company wants to collect \\$50 million from thousands of people to build ships. Each should own a small part. Which kind fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a corporation"
+        },
+        {
+          "id": "b",
+          "text": "a labor union",
+          "feedback": "It bargains for workers."
+        },
+        {
+          "id": "c",
+          "text": "a business with one owner",
+          "feedback": "Then there would be only one owner."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which kind has shares?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A corporation can sell shares to many people.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-roles",
+      "type": "match",
+      "skills": ["social-studies.economics.business-types"],
+      "prompt": "Match each group with its main role.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "corporation",
+          "right": "takes risks to make and sell things, and hopes for a profit"
+        },
+        {
+          "id": "p2",
+          "left": "nonprofit",
+          "right": "does needed work, even if it brings in little money"
+        },
+        {
+          "id": "p3",
+          "left": "labor union",
+          "right": "helps workers to agree with employers on pay and hours"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one works for a profit? Which one speaks for workers?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All three have a role in the economy, but their goals are different.",
+      "difficulty": 0.95,
+      "sources": ["sba-structure", "wc-union"]
+    },
+    {
+      "id": "check-coop",
+      "type": "choice",
+      "skills": ["social-studies.economics.business-types"],
+      "prompt": "Farm X belongs to the 50 people who work on it. Farm Y belongs to one investor. Both had a good year. What is different?",
+      "options": [
+        {
+          "id": "a",
+          "text": "whether the farm can make a profit",
+          "feedback": "Both had a good year."
+        },
+        {
+          "id": "b",
+          "text": "who gets the profit"
+        },
+        {
+          "id": "c",
+          "text": "whether the workers get paid",
+          "feedback": "People on both farms work for pay."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who owns each farm?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Profit goes to the owners. In a co-op, these are the members.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-union-sides",
+      "type": "choice",
+      "skills": ["social-studies.economics.business-types"],
+      "prompt": "A union wins a raise of \\$2 an hour at a hotel. Which answer looks at *both* sides?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Everyone gains, because pay is higher.",
+          "feedback": "What about the hotel, and people who look for a job there?"
+        },
+        {
+          "id": "b",
+          "text": "Everyone loses, because costs are higher.",
+          "feedback": "What about the workers who got the raise?"
+        },
+        {
+          "id": "c",
+          "text": "Workers there earn more, but fewer may be hired."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Who gains something? Who might lose something?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The raise helps the workers who are there. But higher labor costs can lead to fewer new jobs.",
+      "difficulty": 1.45,
+      "sources": ["openstax-union"]
+    },
+    {
+      "id": "check-liability",
+      "type": "choice",
+      "skills": ["social-studies.economics.business-types"],
+      "prompt": "Two friends open a skate shop. Both have savings and a house. They are afraid that the shop could fail with large debts. Why might they form a corporation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Their homes would be safer."
+        },
+        {
+          "id": "b",
+          "text": "It never has to pay its debts.",
+          "feedback": "The corporation itself still owes the money."
+        },
+        {
+          "id": "c",
+          "text": "It can’t fail, because it has shares.",
+          "feedback": "Corporations can fail, too."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who owes the money: the friends or the corporation?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A corporation is separate from its owners, so the debts are its own. The friends can lose what they put in, but usually not their homes.",
+      "difficulty": 1.5,
+      "sources": ["sba-structure"]
+    },
+    {
+      "id": "check-total",
+      "type": "numeric",
+      "skills": ["social-studies.economics.borrowing"],
+      "prompt": "A laptop costs \\$700. The store offers: pay \\$65 a month for 12 months. How many dollars more than the price do you pay?",
+      "answer": 80,
+      "hints": [
+        {
+          "text": "Find the total of all payments first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "12 × 65 = 780, and 780 − 700 = 80.",
+      "difficulty": 1.3,
+      "mistakes": [
+        {
+          "answer": 780,
+          "feedback": "That is the total. How much more is it than the price?"
+        }
+      ]
+    },
+    {
+      "id": "check-apr",
+      "type": "choice",
+      "skills": ["social-studies.economics.borrowing"],
+      "prompt": "You want to compare two loans for the same amount. Which number helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the size of the loan",
+          "feedback": "It is the same for both loans."
+        },
+        {
+          "id": "b",
+          "text": "the APR"
+        },
+        {
+          "id": "c",
+          "text": "the payment for one month",
+          "feedback": "A small payment can go on for a long time."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which number is made for comparing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The APR shows the cost for one year, and it includes most fees.",
+      "difficulty": 0.9,
+      "sources": ["cfpb-payday"]
+    },
+    {
+      "id": "check-rates-borrow",
+      "type": "choice",
+      "skills": ["social-studies.economics.borrowing"],
+      "prompt": "Interest rates on car loans go from 9% to 4%. What do car dealers expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "fewer sales",
+          "feedback": "Has it become harder or easier to pay for a car?"
+        },
+        {
+          "id": "b",
+          "text": "the same sales, because the cars are the same",
+          "feedback": "Many people need a loan to buy a car."
+        },
+        {
+          "id": "c",
+          "text": "more sales"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do people do when borrowing gets cheaper?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Loans are cheaper, so more people borrow and buy a car.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-invest",
+      "type": "choice",
+      "skills": ["social-studies.economics.borrowing"],
+      "prompt": "A farm wants to buy a milking robot for \\$200,000. It would bring in \\$14,000 a year. At which interest rate does a loan make sense?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5%"
+        },
+        {
+          "id": "b",
+          "text": "9%",
+          "feedback": "The loan would cost more than the robot brings in."
+        },
+        {
+          "id": "c",
+          "text": "12%",
+          "feedback": "The loan would cost more than the robot brings in."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How much is each percent of \\$200,000 in dollars?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "14,000 is 7% of 200,000. The robot has to bring in more than the loan costs. At 5%, the interest is only \\$10,000.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-whether",
+      "type": "choice",
+      "skills": ["social-studies.economics.borrowing"],
+      "prompt": "Interest rates go up. Which company will change its plans the *least*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "one that borrows for each new machine",
+          "feedback": "Its new loans cost more now."
+        },
+        {
+          "id": "b",
+          "text": "one that pays for machines from its savings"
+        },
+        {
+          "id": "c",
+          "text": "one whose plan earns only a little more than the old rate",
+          "feedback": "A small rise can turn this plan into a loss."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who needs a loan? For whom was it close before?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rates matter most to those who need a loan. But even this company may think again, because its savings could now earn more in a bank.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-longer",
+      "type": "choice",
+      "skills": ["social-studies.economics.borrowing"],
+      "prompt": "Loan 1: \\$210 a month for 10 months. Loan 2: \\$90 a month for 25 months. Both are for \\$2,000. Nia can pay up to \\$250 a month. Which one costs her less, and by how much?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Loan 2, by \\$120 a month",
+          "feedback": "This compares one month. What are the totals?"
+        },
+        {
+          "id": "b",
+          "text": "Loan 1, by \\$150"
+        },
+        {
+          "id": "c",
+          "text": "Loan 2, by \\$150",
+          "feedback": "Find both totals again."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Find the total of each loan.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Loan 1: 10 × 210 = 2,100. Loan 2: 25 × 90 = 2,250. Loan 1 is \\$150 cheaper, and Nia can pay it.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "check-central",
+      "type": "choice",
+      "skills": ["social-studies.economics.borrowing"],
+      "prompt": "The central bank lowers its rate. Which chain is the most likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "loans cost more → people save less → stores sell less",
+          "feedback": "A lower rate makes loans cheaper."
+        },
+        {
+          "id": "b",
+          "text": "loans cost less → companies invest less → fewer jobs",
+          "feedback": "What do companies do when loans are cheaper?"
+        },
+        {
+          "id": "c",
+          "text": "loans cost less → companies invest more → more jobs"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Check each arrow one by one.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Cheaper loans lead to more borrowing and more investing. The danger is that prices may rise faster.",
+      "difficulty": 1.8,
+      "sources": ["pbs-fed"]
+    }
+  ]
+}
