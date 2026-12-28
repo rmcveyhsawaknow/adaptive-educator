@@ -1,0 +1,226 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-ball-in-a-can",
+  "title": "A ball in a can",
+  "summary": "Find the volume of a sphere.",
+  "skills": ["math.geometry.round-solids"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cone",
+        "type": "numeric",
+        "skills": ["math.geometry.round-solids"],
+        "prompt": "A can holds 270 cubic centimeters. How many cubic centimeters does a cone hold that is just as wide and as high?",
+        "answer": 90,
+        "unit": "cubic centimeters",
+        "hints": [
+          {
+            "text": "How many cones fill the can?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One third of 270 is 90.",
+        "difficulty": 1.2,
+        "mistakes": [
+          {
+            "answer": 135,
+            "feedback": "You took half. It is one third."
+          },
+          {
+            "answer": 810,
+            "feedback": "The cone holds less than the can."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "A tight fit",
+      "image": {
+        "src": "media/ball-can.svg",
+        "alt": "A ball fits exactly into a can. It touches the sides, the bottom and the top. The radius is r, and the can is 2r high."
+      },
+      "body": "A ball just fits into a can. It touches the wall, the bottom and the lid. How much of the can does the ball fill: half, two thirds, or three fourths?"
+    },
+    {
+      "id": "archimedes",
+      "type": "text",
+      "title": "On his grave",
+      "body": "More than 2,200 years ago, Archimedes lived in Syracuse, on the island of Sicily. He proved that the ball fills exactly *two thirds* of the can. He was so proud of this that he wanted a ball and a can on his grave. Later, the Roman Cicero found the forgotten grave by this very sign.",
+      "sources": ["nyu-tomb"]
+    },
+    {
+      "id": "build",
+      "type": "text",
+      "title": "From the can to the rule",
+      "body": "The ball is called a **sphere**. However you cut it, you see a circle. The can around it has the base πr², and it is 2r high. So it holds 2πr³. Two thirds of it is $\\frac{4}{3} \\pi r^3$."
+    },
+    {
+      "id": "rule",
+      "type": "math",
+      "title": "Volume of a sphere",
+      "tex": "V = \\frac{4}{3} \\pi r^3",
+      "spoken": "V equals four thirds times pi times r cubed",
+      "body": "r³ means r × r × r.",
+      "sources": ["os-area"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A ball has a diameter of 12 centimeters. What is its volume?",
+      "work": [
+        "The radius is 6. And 6 × 6 × 6 = 216.",
+        "3.14 × 216 = 678.24.",
+        "Times 4 and divided by 3: 904.32."
+      ],
+      "answer": "About 904 cubic centimeters."
+    },
+    {
+      "id": "try-ball",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "small-ball",
+        "type": "numeric",
+        "skills": ["math.geometry.round-solids"],
+        "prompt": "A rubber ball is 3 centimeters across. What is its volume in cubic centimeters? Use 3.14 for π.",
+        "answer": 14.13,
+        "unit": "cubic centimeters",
+        "hints": [
+          {
+            "text": "What is the radius? Cube it first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The radius is 1.5, and 1.5 × 1.5 × 1.5 = 3.375. $\\frac{4}{3}$ × 3.14 × 3.375 = 14.13.",
+        "difficulty": 1.5,
+        "mistakes": [
+          {
+            "answer": 113.04,
+            "feedback": "You used 3 as the radius."
+          },
+          {
+            "answer": 9.42,
+            "feedback": "That is the way around, or you squared the radius. For a volume, cube it."
+          },
+          {
+            "answer": 18.84,
+            "feedback": "You took 3 × 1.5. But r³ is 1.5 × 1.5 × 1.5."
+          },
+          {
+            "answer": 10.5975,
+            "feedback": "You left out $\\frac{4}{3}$."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "ball-of-can",
+          "type": "numeric",
+          "skills": ["math.geometry.round-solids"],
+          "prompt": "A ball fits exactly into a can. The can holds 60 cubic inches. What is the volume of the ball in cubic inches?",
+          "answer": 40,
+          "unit": "cubic inches",
+          "hints": [
+            {
+              "text": "Which part of the can does the ball fill?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two thirds of 60 is 40.",
+          "difficulty": 0.95,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "That is one third. It is the space that stays empty."
+            },
+            {
+              "answer": 90,
+              "feedback": "The ball is smaller than the can."
+            }
+          ]
+        },
+        {
+          "id": "bowl",
+          "type": "numeric",
+          "skills": ["math.geometry.round-solids"],
+          "prompt": "A bowl is half of a sphere. Its radius is 9 centimeters. What is its volume in cubic centimeters? Use 3.14 for π.",
+          "answer": 1526.04,
+          "unit": "cubic centimeters",
+          "hints": [
+            {
+              "text": "First find the whole sphere.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "9 × 9 × 9 = 729. The whole sphere has $\\frac{4}{3}$ × 3.14 × 729 = 3,052.08. Half of it is 1,526.04.",
+          "difficulty": 1.8,
+          "mistakes": [
+            {
+              "answer": 3052.08,
+              "feedback": "That is the whole sphere."
+            },
+            {
+              "answer": 1144.53,
+              "feedback": "You left out $\\frac{4}{3}$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-melt",
+      "type": "check",
+      "title": "Will it fit?",
+      "item": {
+        "id": "ice-cream",
+        "type": "choice",
+        "skills": ["math.geometry.round-solids"],
+        "prompt": "Half of a ball of ice cream sits on a cone. Both have a radius of 3 centimeters. The cone is empty and 12 centimeters deep. The ice cream melts. Does it fit into the cone?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, it fills half of the cone."
+          },
+          {
+            "id": "b",
+            "text": "No, it is more than the cone holds.",
+            "feedback": "Half of the ball is only half of $\\frac{4}{3}$ × 3.14 × 27."
+          },
+          {
+            "id": "c",
+            "text": "Yes, it fills the cone exactly.",
+            "feedback": "That would be a whole ball."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Work out both volumes. Take care: it is only half of a ball.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Half of the ball: 56.52. The cone: 3.14 × 9 × 12 ÷ 3 = 113.04.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Put it together",
+      "body": "A cone, a ball and a can have the same width and the same height. Their volumes are in the ratio 1 to 2 to 3. Can you explain that with what you know now?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The box maker”. You will unfold a box, fill a carton with cubes, and find the right can for a ball."
+    }
+  ]
+}
