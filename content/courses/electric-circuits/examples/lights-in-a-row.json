@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "lights-in-a-row",
+  "title": "What happens when lamps in the hall burn out?",
+  "industry": "construction",
+  "skills": ["science.electricity.series-parallel"],
+  "scenario": "An electrician wires 12 lamps in a hall. They can all sit in one loop, or each can have its own branch. Some lamps will burn out one day.",
+  "input": {
+    "ask": "How many lamps burn out?",
+    "options": [
+      {
+        "label": "No lamp",
+        "result": 12,
+        "familiar": 12,
+        "says": "While every lamp works, the hall looks bright either way."
+      },
+      {
+        "label": "1 lamp",
+        "result": 11,
+        "familiar": 0,
+        "says": "In one loop, a single gap stops the current everywhere. With branches, the others stay on."
+      },
+      {
+        "label": "3 lamps",
+        "result": 9,
+        "familiar": 0,
+        "says": "The hall is a little darker, but people can still see the way out."
+      },
+      {
+        "label": "6 lamps",
+        "result": 6,
+        "familiar": 0,
+        "says": "Half of the lamps are out, and the branches still feed the rest."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Lamps still on",
+    "better": "more"
+  },
+  "method": {
+    "name": "Parallel branches",
+    "about": "Give each lamp its own path to the source."
+  },
+  "familiar": {
+    "name": "One loop",
+    "about": "Join all lamps one after the other. It needs less wire."
+  },
+  "leavesOut": [
+    "Real halls have several circuits with their own breakers.",
+    "Only a trained person may work on house wiring."
+  ],
+  "numbers": "made-up"
+}
