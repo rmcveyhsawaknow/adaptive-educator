@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "sheets-on-the-truck",
+  "title": "How many sheets go on the truck?",
+  "industry": "construction",
+  "skills": ["practical.estimating.materials-list"],
+  "scenario": "A carpenter orders panels for one side of a wall that is 8 feet high. One sheet covers 32 square feet. The store is an hour away, so a missing sheet costs more than two hours.",
+  "input": {
+    "ask": "How long is the wall?",
+    "options": [
+      {
+        "label": "8 feet",
+        "result": 2,
+        "familiar": 2,
+        "says": "The sheets fit with nothing left over. Both ways give the same list."
+      },
+      {
+        "label": "10 feet",
+        "result": 3,
+        "familiar": 2,
+        "says": "Two sheets leave a strip open at the end. You can only buy whole sheets."
+      },
+      {
+        "label": "12 feet",
+        "result": 3,
+        "familiar": 3,
+        "says": "It comes out even again, so rounding down does no harm."
+      },
+      {
+        "label": "18 feet",
+        "result": 5,
+        "familiar": 4,
+        "says": "Half a sheet is missing. The crew would stand in front of an open wall."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Sheets to order"
+  },
+  "method": {
+    "name": "Round up",
+    "about": "Divide the area of the wall by the area of a sheet. If there is a remainder, take one more."
+  },
+  "familiar": {
+    "name": "Round down",
+    "about": "Divide, and leave out what comes after the decimal point."
+  },
+  "leavesOut": ["Doors and windows change the list.", "Crews order extra for cuts and damage."],
+  "numbers": "made-up"
+}
