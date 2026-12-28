@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "when-worlds-meet-check",
-  "minutes": 30,
+  "minutes": 32,
   "title": "Show what you can do",
-  "summary": "Twenty-five questions about links, perspectives, causes and resistance.",
+  "summary": "Twenty-five questions about links, perspectives, causes and resistance, and one hands-on task with a ship.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -794,6 +794,83 @@
       "explanation": "People at that time could see the harm. Afonso wrote about it to the king of Portugal. But the trade went on, because it made money.",
       "difficulty": 1.95,
       "sources": ["yawp-afonso"]
+    },
+    {
+      "id": "check-nina",
+      "type": "task",
+      "skills": ["social-studies.history.connect-events"],
+      "prompt": "Find out how two places were linked, with no hints.",
+      "explanation": "In step 3, the boat goes to the shore. Beads, parrots and thread change hands. Goods traveled between the two places, so they were now connected. Living at the same time would only make them contemporary. Not all was trade: Columbus also took Taíno people by force.",
+      "difficulty": 0.95,
+      "points": 3,
+      "goal": "Columbus wrote that his crew gave glass beads to people on an island. The crew got parrots and cotton thread. Go to the caravel. Look closely at the part that takes people and goods to the shore. Then set the step in which the beads and parrots change hands. Last, find the card that shows why Spain and the island were now connected. Put it on the chart. One card is left over.",
+      "materials": [
+        {
+          "id": "test-nina",
+          "name": "Caravel Niña",
+          "equipment": "study-model",
+          "model": "caravel-nina"
+        },
+        {
+          "id": "t-chart",
+          "name": "Chart “Why Spain and the island are now connected”",
+          "equipment": "chart"
+        },
+        {
+          "id": "t-goods",
+          "name": "Card “Goods went both ways”",
+          "equipment": "card"
+        },
+        {
+          "id": "t-same",
+          "name": "Card “People lived in both places in 1492”",
+          "equipment": "card"
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-nina-stage",
+          "title": "Beads and parrots",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-carry",
+              "instruction": "Look closely at the part that takes people and goods to the shore.",
+              "action": "inspect",
+              "target": "test-nina-boat",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The ship itself can’t go up to the beach. What can?",
+              "find": true
+            },
+            {
+              "id": "t-when",
+              "instruction": "Set the step in which the beads and parrots change hands.",
+              "action": "set",
+              "target": "test-nina",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "Read the text of each step. In which one do people trade on an island?"
+            },
+            {
+              "id": "t-link",
+              "instruction": "Put the card that shows a real link on the chart.",
+              "action": "place",
+              "target": "t-goods",
+              "to": "t-chart",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "This only shows that people lived at the same time. What traveled?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     }
   ]
 }

@@ -1,0 +1,193 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "hand-drum",
+  "name": "Hand drum",
+  "kind": "machine",
+  "summary": "A drum from West Africa. It is called a djembe. Say \"JEM-bay\". You play it with your hands.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the wood and the skin"
+  },
+  "groups": [
+    {
+      "id": "shakes",
+      "name": "What shakes"
+    },
+    {
+      "id": "body",
+      "name": "The drum"
+    },
+    {
+      "id": "tight",
+      "name": "What pulls the skin tight"
+    },
+    {
+      "id": "hold",
+      "name": "What holds it"
+    }
+  ],
+  "parts": [
+    {
+      "id": "skin",
+      "name": "Skin",
+      "about": "The top of the drum. It is goat skin, pulled tight. You tap it here.",
+      "layer": "shell",
+      "group": "shakes",
+      "sources": ["grinnell-djembe"]
+    },
+    {
+      "id": "air-inside",
+      "name": "Air in the drum",
+      "about": "You can not see real air. Here, yellow rings show how it shakes.",
+      "layer": "inside",
+      "group": "shakes",
+      "sources": ["nasa-vibrations"]
+    },
+    {
+      "id": "sound",
+      "name": "Sound going out",
+      "about": "Blue rings show how the shaking goes out to your ears.",
+      "layer": "outside",
+      "group": "shakes",
+      "sources": ["nasa-vibrations", "ngss-sound"]
+    },
+    {
+      "id": "shell",
+      "name": "Wood",
+      "about": "Cut from one piece of a tree. It is wide at the top and thin in the middle.",
+      "layer": "shell",
+      "group": "body",
+      "sources": ["horniman-djembe", "grinnell-djembe"]
+    },
+    {
+      "id": "rings",
+      "name": "Rings",
+      "about": "Two rings of metal. The rope goes from ring to ring.",
+      "layer": "outside",
+      "group": "tight",
+      "sources": ["grinnell-djembe"],
+      "cut": true
+    },
+    {
+      "id": "rope",
+      "name": "Rope",
+      "about": "It pulls the skin down, so that the skin is tight.",
+      "layer": "outside",
+      "group": "tight",
+      "sources": ["grinnell-djembe"],
+      "cut": true
+    },
+    {
+      "id": "stand",
+      "name": "Stand",
+      "about": "It holds the drum up. The hole at the bottom stays open.",
+      "layer": "outside",
+      "group": "hold"
+    }
+  ],
+  "steps": [
+    {
+      "id": "still",
+      "name": "All is still",
+      "body": "No one taps the drum. The skin does not move. There is no sound.",
+      "parts": ["skin"],
+      "at": 0.04,
+      "sources": ["ngss-sound"]
+    },
+    {
+      "id": "tap",
+      "name": "Tap!",
+      "body": "A hand taps the skin. The skin goes down in the middle.",
+      "parts": ["skin"],
+      "at": 0.122,
+      "sources": ["nasa-vibrations"]
+    },
+    {
+      "id": "shake",
+      "name": "The skin shakes",
+      "body": "The skin goes up and down, up and down. It is so fast that you can not count it.",
+      "parts": ["skin"],
+      "at": 0.167,
+      "sources": ["nasa-vibrations"]
+    },
+    {
+      "id": "air",
+      "name": "The air shakes too",
+      "body": "The skin shakes the air in the drum and over it. That is the sound.",
+      "parts": ["skin", "air-inside", "sound"],
+      "at": 0.36,
+      "sources": ["nasa-vibrations", "ngss-sound"]
+    },
+    {
+      "id": "quiet",
+      "name": "It gets quiet",
+      "body": "The skin shakes less and less. The sound gets softer. Then both stop.",
+      "parts": ["skin"],
+      "at": 0.6,
+      "sources": ["ngss-sound"]
+    }
+  ],
+  "speed": {
+    "from": 0.07,
+    "to": 0.07
+  },
+  "facts": [
+    {
+      "text": "The djembe is a big part of the music of the Malinke and Sousou people of Guinea.",
+      "sources": ["horniman-djembe"]
+    }
+  ],
+  "simplifies": [
+    "A real skin shakes many, many times in one second. Here it shakes 9 times, so that you can see it.",
+    "A real skin moves only a tiny bit. Here it moves a lot.",
+    "You can not see air or sound. The yellow and blue rings only show the way they go.",
+    "A real drum has more rope, with many knots. We left most of it out.",
+    "Some people hold the drum between their knees. Here it stands on a stand.",
+    "No hand is shown. You only see what the skin does.",
+    "Many real drums have three rings. Here there are two."
+  ],
+  "sources": [
+    {
+      "id": "grinnell-djembe",
+      "title": "djembe",
+      "publisher": "Grinnell College Musical Instrument Collection",
+      "url": "https://omeka-s.grinnell.edu/s/MusicalInstruments/item/1525",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "the single-head goblet-shaped jembe is carved from a tree trunk",
+        "A soaked goatskin hide is placed over the larger opening",
+        "They use their bare hands to strike the head and produce three basic sounds"
+      ]
+    },
+    {
+      "id": "horniman-djembe",
+      "title": "Djembe, HC.2014.38",
+      "publisher": "Horniman Museum and Gardens",
+      "url": "https://www.horniman.ac.uk/object/HC.2014.38",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Central to musical heritage of the Malinke and Sousou people of Guinea in West Africa."]
+    },
+    {
+      "id": "nasa-vibrations",
+      "title": "Good Vibrations",
+      "publisher": "NASA",
+      "url": "https://www.nasa.gov/stem-content/noise-good-vibrations",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["All sounds are caused by vibrations."]
+    },
+    {
+      "id": "ngss-sound",
+      "title": "1-PS4-1 Waves and their Applications in Technologies for Information Transfer",
+      "publisher": "Next Generation Science Standards",
+      "url": "https://www.nextgenscience.org/pe/1-ps4-1-waves-and-their-applications-technologies-information-transfer",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Sound can make matter vibrate, and vibrating matter can make sound."]
+    }
+  ]
+}

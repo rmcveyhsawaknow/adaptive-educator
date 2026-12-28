@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-day-with-the-thermometer",
+  "minutes": 6,
+  "title": "A day with a thermometer",
+  "summary": "Open a thermometer, and see it get warm and cold.",
+  "skills": ["science.earth.weather-patterns"],
+  "goal": "You found the liquid in the bulb. Then you stopped the thermometer on a warm day and in the evening.",
+  "difficulty": -4.3,
+  "materials": [
+    {
+      "id": "therm",
+      "name": "Thermometer",
+      "equipment": "study-model",
+      "model": "wall-thermometer"
+    }
+  ],
+  "stages": [
+    {
+      "id": "open",
+      "title": "Open it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "The bulb is at the bottom, in a metal cup. Set the view to cut open.",
+          "action": "set",
+          "target": "therm",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the thermometer.",
+          "feedback": "It is still closed. Set the view to cut open."
+        },
+        {
+          "id": "find-store",
+          "instruction": "Where is most of the red liquid? Look closely at that part.",
+          "action": "inspect",
+          "target": "therm-store",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the bottom, in the round glass.",
+          "feedback": "That is another part. Look at the bottom.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "day",
+      "title": "One day",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "warmest",
+          "instruction": "Go through the steps of the day. Stop when it is warmest.",
+          "action": "set",
+          "target": "therm",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "The red line is long then.",
+          "feedback": "Is the red line as long as it can get? Try another step."
+        },
+        {
+          "id": "read",
+          "instruction": "What do you use to read how warm it is? Look closely at that part.",
+          "action": "inspect",
+          "target": "therm-scale",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The red line stops next to them.",
+          "feedback": "That is another part. Look for the numbers.",
+          "find": true
+        },
+        {
+          "id": "evening",
+          "instruction": "Now it is evening, and it gets cold. Stop at that step.",
+          "action": "set",
+          "target": "therm",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "It comes after the warm day.",
+          "feedback": "Look for the step where the red line goes down."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["acs-red", "globe-day"]
+}

@@ -1,0 +1,208 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "long-long-ago",
+  "title": "Long, long ago",
+  "summary": "Use years to put things in order.",
+  "skills": ["social-studies.history.timeline"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "place": {
+    "variant": "long-ago-and-now",
+    "bay": "light-room"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-timeline",
+        "type": "choice",
+        "skills": ["social-studies.history.timeline"],
+        "prompt": "Where on a timeline is the thing that came first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "on the right",
+            "feedback": "That is where the last thing is."
+          },
+          {
+            "id": "b",
+            "text": "in the middle",
+            "feedback": "Things in the middle came later than the first one."
+          },
+          {
+            "id": "c",
+            "text": "on the left"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Think of Kai as a baby.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "We start on the left. The first thing is there.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "lamp",
+      "type": "scene",
+      "title": "A very old lamp",
+      "cue": "focus",
+      "target": "old-lamp",
+      "body": "This lamp is very old. It is from Rome. People used lamps like this about 2,000 years ago. That is long before your grandma’s grandma was born!",
+      "sources": ["rumble-lamp", "asm-lamp"]
+    },
+    {
+      "id": "bulb",
+      "type": "scene",
+      "title": "A bulb",
+      "cue": "focus",
+      "target": "glass-bulb",
+      "body": "This is a light bulb. In 1879, Thomas Edison showed people his new light bulbs.",
+      "sources": ["si-bulb"]
+    },
+    {
+      "id": "line",
+      "type": "image",
+      "title": "Years in order",
+      "image": {
+        "src": "media/things-line.svg",
+        "alt": "A timeline. Oil lamp: long ago. Light bulb: 1879. Desk phone: 1949. Cell phone: now."
+      },
+      "body": "Each **year** has a number. The number goes up by one each year. So a small number is long ago. 1879 comes before 1949.",
+      "sources": ["rumble-lamp", "si-bulb", "si-phone"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A school was built in 1920. A bridge was built in 1880. Which one is older?",
+      "work": ["1880 is less than 1920.", "So 1880 came first."],
+      "answer": "The bridge is older."
+    },
+    {
+      "id": "try-years",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "which-older",
+        "type": "choice",
+        "skills": ["social-studies.history.timeline"],
+        "prompt": "A bike was made in 1950. A doll was made in 1900. A drum was made in 1980. Which is the oldest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the bike",
+            "feedback": "1900 comes before 1950."
+          },
+          {
+            "id": "b",
+            "text": "the doll"
+          },
+          {
+            "id": "c",
+            "text": "the drum",
+            "feedback": "1980 is the last of the three."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look for the smallest number.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1900 is the smallest number. So the doll is the oldest.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "after-bulb",
+          "type": "choice",
+          "skills": ["social-studies.history.timeline"],
+          "prompt": "Look at the timeline. What came after the light bulb?",
+          "image": {
+            "src": "media/things-line.svg",
+            "alt": "A timeline. Oil lamp: long ago. Light bulb: 1879. Desk phone: 1949. Cell phone: now."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "the desk phone"
+            },
+            {
+              "id": "b",
+              "text": "the oil lamp",
+              "feedback": "It is on the left of the bulb. It came before."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Look to the right of the bulb.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The desk phone is on the right of the bulb.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "where-put",
+          "type": "choice",
+          "skills": ["social-studies.history.timeline"],
+          "prompt": "You have a radio from 1930. Where on this timeline does it go?",
+          "image": {
+            "src": "media/things-line.svg",
+            "alt": "A timeline. Oil lamp: long ago. Light bulb: 1879. Desk phone: 1949. Cell phone: now."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "before the light bulb",
+              "feedback": "1930 is after 1879."
+            },
+            {
+              "id": "b",
+              "text": "after the desk phone",
+              "feedback": "1930 is before 1949."
+            },
+            {
+              "id": "c",
+              "text": "between the bulb and the desk phone"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is 1930 more than 1879? Is it more than 1949?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1930 comes after 1879 and before 1949.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "How can we know how old a thing is?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look at a few coins with a grown-up. Find the year on each. Put them in a line, old to new."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you look into the old lamp."
+    }
+  ]
+}
