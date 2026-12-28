@@ -1,0 +1,433 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "made-in-a-star",
+  "title": "Made in a star",
+  "summary": "Explain how stars of different mass live, and which elements they make.",
+  "skills": ["science.earth.stars"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sun",
+        "type": "choice",
+        "skills": ["science.earth.stars"],
+        "prompt": "Fusion makes the Sun lose mass. How?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Helium is lighter than air, so it floats away.",
+            "feedback": "The helium stays in the core."
+          },
+          {
+            "id": "b",
+            "text": "The hydrogen burns up in oxygen, like wood.",
+            "feedback": "Nothing burns in this way in the Sun."
+          },
+          {
+            "id": "c",
+            "text": "A bit of mass becomes energy."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does E = m × c² say?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "About 4 million tons each second.",
+        "difficulty": 2.3,
+        "sources": ["os-sun"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Older than Earth",
+      "body": "Your body has iron in its blood, calcium in its bones and oxygen in every cell. The young universe had almost only hydrogen and helium. So where did the rest come from?",
+      "sources": ["chandra"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Large stars live fast",
+      "image": {
+        "src": "media/star-table.svg",
+        "alt": "Table: mass (Sun = 1) and time with hydrogen in the core. A: 40, 1 million years. B: 16, 10 million. C: 1.7, 2.7 billion. D: 0.4, 200 billion years."
+      },
+      "body": "A star with more mass has more fuel. But look at the last column. Its gravity presses the core harder, so the core is hotter, and fusion runs *far* faster.",
+      "sources": ["os-life"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Star B has 16 times the mass of the Sun. The Sun lives for 10 billion years. How many times as fast does star B use its fuel?",
+      "work": [
+        "Life of the Sun ÷ life of star B: 10 billion ÷ 10 million = 1,000 times shorter",
+        "It has 16 times the fuel. So it uses this 16 × 1,000 = 16,000 times as fast."
+      ],
+      "answer": "About 16,000 times as fast. It is like a truck with a huge tank and a hole in it.",
+      "sources": ["os-life"]
+    },
+    {
+      "id": "try-mass",
+      "type": "check",
+      "title": "Mass and life",
+      "item": {
+        "id": "blue-star",
+        "type": "choice",
+        "skills": ["science.earth.stars"],
+        "prompt": "A star has 30 times the mass of the Sun. How long will it have hydrogen in its core?",
+        "image": {
+          "src": "media/star-table.svg",
+          "alt": "Table: mass (Sun = 1) and time with hydrogen in the core. A: 40, 1 million years. B: 16, 10 million. C: 1.7, 2.7 billion. D: 0.4, 200 billion years."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "some millions of years, between those of A and B"
+          },
+          {
+            "id": "b",
+            "text": "about 300 billion years, because it has 30 times the fuel",
+            "feedback": "Look at stars A and B."
+          },
+          {
+            "id": "c",
+            "text": "about 10 billion years, like the Sun",
+            "feedback": "Only a star like the Sun lives for this long."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Find 30 between two rows of the table.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Its mass lies between that of A and B, and so does its life.",
+        "difficulty": 2.3,
+        "sources": ["os-life"]
+      },
+      "others": [
+        {
+          "id": "longest-star",
+          "type": "choice",
+          "skills": ["science.earth.stars"],
+          "prompt": "Which star in the table has hydrogen in its core for the longest time?",
+          "image": {
+            "src": "media/star-table.svg",
+            "alt": "Table: mass (Sun = 1) and time with hydrogen in the core. A: 40, 1 million years. B: 16, 10 million. C: 1.7, 2.7 billion. D: 0.4, 200 billion years."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "A, because it has the most mass",
+              "feedback": "Look at the last column."
+            },
+            {
+              "id": "b",
+              "text": "D, because it uses its fuel slowly"
+            },
+            {
+              "id": "c",
+              "text": "C, because it is most like the Sun",
+              "feedback": "Look at the last column."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Read the last column.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "200 billion years.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "life-near",
+          "type": "choice",
+          "skills": ["science.earth.stars"],
+          "prompt": "Life on Earth needed billions of years to develop. Around which star is it hopeless to look for such life?",
+          "image": {
+            "src": "media/star-table.svg",
+            "alt": "Table: mass (Sun = 1) and time with hydrogen in the core. A: 40, 1 million years. B: 16, 10 million. C: 1.7, 2.7 billion. D: 0.4, 200 billion years."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "star C",
+              "feedback": "2.7 billion years are billions."
+            },
+            {
+              "id": "b",
+              "text": "star D",
+              "feedback": "It has the most time of all."
+            },
+            {
+              "id": "c",
+              "text": "star A"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which star has far too little time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After 1 million years, its hydrogen is gone.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "elements",
+      "type": "text",
+      "title": "Step by step to iron",
+      "body": "Stars build elements step by step. \n\n- *Stars like the Sun* make helium, and later carbon and oxygen.\n- *Stars with more than about 8 times the mass of the Sun* go on: up to **iron**. There it ends, because fusing iron *takes in* energy. The core falls in, and the star blows up. This is a **supernova**. It throws the elements into space. A **white dwarf**, the small rest of a star like the Sun, can blow up, too. More than half of the iron in your body came from such explosions.\n- *Elements heavier than iron* need many free neutrons. Gold most likely comes from two **neutron stars** that crash. A neutron star is the small, dense rest of a large star.\n\nFrom such clouds, new stars and planets form. Earth is one of them.",
+      "sources": ["nasa-stars", "chandra"]
+    },
+    {
+      "id": "try-elements",
+      "type": "check",
+      "title": "Who made what?",
+      "item": {
+        "id": "element-order",
+        "type": "order",
+        "skills": ["science.earth.stars"],
+        "prompt": "A very large star lives and dies. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Hydrogen fuses into helium."
+          },
+          {
+            "id": "b",
+            "text": "Helium fuses into carbon."
+          },
+          {
+            "id": "c",
+            "text": "The core has turned into iron, and fusion ends."
+          },
+          {
+            "id": "d",
+            "text": "The star blows up and throws its elements into space."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Start with the lightest nuclei.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From light to heavy elements, and then the supernova.",
+        "difficulty": 2.3,
+        "sources": ["nasa-stars"]
+      },
+      "others": [
+        {
+          "id": "who-made-it",
+          "type": "match",
+          "skills": ["science.earth.stars"],
+          "prompt": "Match each element with where most of it came from.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "hydrogen",
+              "right": "the Big Bang"
+            },
+            {
+              "id": "p2",
+              "left": "oxygen",
+              "right": "large stars that blew up"
+            },
+            {
+              "id": "p3",
+              "left": "gold",
+              "right": "neutron stars that crashed"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which one is the lightest? Which one is much heavier than iron?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Your body holds atoms from the first two for sure. A gold ring most likely holds atoms from the third.",
+          "difficulty": 1.85,
+          "sources": ["chandra"]
+        },
+        {
+          "id": "second-star",
+          "type": "choice",
+          "skills": ["science.earth.stars"],
+          "prompt": "The Sun fuses only hydrogen so far. But there is iron in its outer gas. What is the best explanation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The Sun made the iron at its surface, where it is cooler.",
+              "feedback": "No fusion happens there."
+            },
+            {
+              "id": "b",
+              "text": "It came from older stars that blew up."
+            },
+            {
+              "id": "c",
+              "text": "The Sun will make it later, and it is already on its way out.",
+              "feedback": "A star like the Sun never makes iron."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which stars make iron? When did they live?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The cloud that became the Sun already held it.",
+          "difficulty": 2.8,
+          "sources": ["nasa-stars"]
+        }
+      ]
+    },
+    {
+      "id": "spectrum",
+      "type": "image",
+      "title": "Read the light",
+      "image": {
+        "src": "media/spectrum.svg",
+        "alt": "Dark lines at places 1 to 9. The star: 1, 2, 4, 6, 7, 9. Hydrogen: 2, 7. Sodium: 5. Iron: 1, 4, 6, 9. Neon: 3, 8."
+      },
+      "body": "How can we know what a star is made of? The gas around a star takes out certain colors. This leaves dark lines in its light. Each element has its own pattern, like a fingerprint. (The patterns here are simplified.) By mass, hydrogen and helium make up 96 to 99% of a typical star.",
+      "sources": ["os-spectra"]
+    },
+    {
+      "id": "try-spectrum",
+      "type": "check",
+      "title": "Fingerprints of light",
+      "item": {
+        "id": "star-elements",
+        "type": "choice",
+        "skills": ["science.earth.stars"],
+        "prompt": "Look at the lines. Which elements are in this star?",
+        "image": {
+          "src": "media/spectrum.svg",
+          "alt": "Dark lines at places 1 to 9. The star: 1, 2, 4, 6, 7, 9. Hydrogen: 2, 7. Sodium: 5. Iron: 1, 4, 6, 9. Neon: 3, 8."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "hydrogen and iron"
+          },
+          {
+            "id": "b",
+            "text": "hydrogen, iron and sodium",
+            "feedback": "Sodium has a line at 5. Does the star have one there?"
+          },
+          {
+            "id": "c",
+            "text": "iron and neon",
+            "feedback": "Neon has lines at 3 and 8."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Check each line of an element. *All* of them must be there.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "All lines of hydrogen and of iron are there, and no others.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "fingerprint",
+          "type": "choice",
+          "skills": ["science.earth.stars"],
+          "prompt": "Why can the dark lines show which elements a star has?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The lines are gaps between the parts of the star.",
+              "feedback": "They are missing colors in its light."
+            },
+            {
+              "id": "b",
+              "text": "Hot elements are always dark.",
+              "feedback": "They shine."
+            },
+            {
+              "id": "c",
+              "text": "Each element takes out its own set of colors."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is special about the pattern of each element?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "So the pattern tells one element from another.",
+          "difficulty": 1.85,
+          "sources": ["os-spectra"]
+        },
+        {
+          "id": "missing-line",
+          "type": "choice",
+          "skills": ["science.earth.stars"],
+          "prompt": "Another star has lines at 1, 2, 3, 4, 6, 7 and 8. Which elements are surely in it?",
+          "image": {
+            "src": "media/spectrum.svg",
+            "alt": "Dark lines at places 1 to 9. The star: 1, 2, 4, 6, 7, 9. Hydrogen: 2, 7. Sodium: 5. Iron: 1, 4, 6, 9. Neon: 3, 8."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "hydrogen, neon and iron",
+              "feedback": "Iron also has a line at 9."
+            },
+            {
+              "id": "b",
+              "text": "hydrogen and neon"
+            },
+            {
+              "id": "c",
+              "text": "hydrogen alone",
+              "feedback": "Look at 3 and 8, too."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is every line of each element there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 and 7 fit hydrogen, and 3 and 8 fit neon. Iron needs 9, too. The lines at 1, 4 and 6 must come from something else.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "tell",
+      "type": "text",
+      "title": "Tell the story",
+      "body": "Explain it to someone at home in five sentences: Where was the iron in their blood made? How did it get out of the star? How did it get to Earth? Use the words *fusion*, *supernova* and *cloud*."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab “Power for Clear Lake”. You open the Sun, build a loop, and plan the power of a town."
+    }
+  ]
+}

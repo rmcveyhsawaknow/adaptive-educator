@@ -1,0 +1,289 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "power-for-a-town",
+  "title": "Power for a town",
+  "summary": "Compare energy sources by output, cost and effects.",
+  "skills": ["science.earth.resource-tradeoffs"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ratio",
+        "type": "numeric",
+        "skills": ["science.earth.resource-tradeoffs"],
+        "prompt": "A plan brings 350 million dollars. It costs 100 million to run, and 40 million to repair the damage to a forest. What is its benefit-cost ratio with all costs? (The numbers are made up.)",
+        "answer": 2.5,
+        "hints": [
+          {
+            "text": "Add up all costs first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "100 + 40 = 140, and 350 ÷ 140 = 2.5.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 3.5,
+            "feedback": "You left out the forest."
+          },
+          {
+            "answer": 0.4,
+            "feedback": "You divided the other way around."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The same number on the gate",
+      "body": "A solar field and a wind farm both say “10 megawatts” on the gate. One gives far more energy in a year than the other. How can that be? (A megawatt is one million watts.)"
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "How much really comes out",
+      "image": {
+        "src": "media/full-power.svg",
+        "alt": "Table: average output as a share of full power, United States, 2025. Nuclear 91%, heat of the earth 66%, water 34%, wind 34%, sunlight 24%."
+      },
+      "body": "The number on the gate is the *full* power. No plant runs at full power all the time: the sun sets, the wind drops, and machines are repaired. The table shows the **capacity factor**, the average output as a share of full power. Your place can differ a lot from this. Power from the heat of the earth is called **geothermal**.",
+      "sources": ["eia-capacity"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How much energy does a 5-megawatt wind farm give in an average day?",
+      "work": [
+        "Average power: 5 × 0.34 = 1.7 megawatts",
+        "Energy in a day: 1.7 × 24 hours = 40.8 megawatt-hours (MWh)"
+      ],
+      "answer": "About 41 MWh a day, and not 5 × 24 = 120.",
+      "sources": ["eia-capacity"]
+    },
+    {
+      "id": "try-output",
+      "type": "check",
+      "title": "From full to real",
+      "item": {
+        "id": "solar-day",
+        "type": "numeric",
+        "skills": ["science.earth.resource-tradeoffs"],
+        "prompt": "A solar field has a full power of 25 megawatts. It gives 24% of this on average. How many megawatt-hours does it give in an average day?",
+        "answer": 144,
+        "unit": "MWh",
+        "hints": [
+          {
+            "text": "First the average power. Then 24 hours.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "25 × 0.24 = 6, and 6 × 24 = 144.",
+        "difficulty": 1.7,
+        "sources": ["eia-capacity"],
+        "mistakes": [
+          {
+            "answer": 600,
+            "feedback": "This would be at full power all day."
+          },
+          {
+            "answer": 6,
+            "feedback": "This is the average power. Multiply by 24 hours."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "average-power",
+          "type": "numeric",
+          "skills": ["science.earth.resource-tradeoffs"],
+          "prompt": "A plant that uses the heat of the earth has a full power of 50 megawatts. It gives 66% of this on average. What is its average power, in megawatts?",
+          "answer": 33,
+          "unit": "MW",
+          "hints": [
+            {
+              "text": "Take 66% of 50.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "50 × 0.66 = 33.",
+          "difficulty": 1.25,
+          "sources": ["eia-capacity"],
+          "mistakes": [
+            {
+              "answer": 792,
+              "feedback": "This is the energy of a day, in megawatt-hours."
+            }
+          ]
+        },
+        {
+          "id": "match-output",
+          "type": "numeric",
+          "skills": ["science.earth.resource-tradeoffs"],
+          "prompt": "How many megawatts of *solar* give the same average power as 12 megawatts of *wind*? Use the table.",
+          "image": {
+            "src": "media/full-power.svg",
+            "alt": "Table: average output as a share of full power, United States, 2025. Nuclear 91%, heat of the earth 66%, water 34%, wind 34%, sunlight 24%."
+          },
+          "answer": 17,
+          "unit": "MW",
+          "hints": [
+            {
+              "text": "First find the average power of the wind farm.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 × 0.34 = 4.08, and 4.08 ÷ 0.24 = 17.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "Solar gives a smaller share of its full power."
+            },
+            {
+              "answer": 4.08,
+              "feedback": "This is the average power. How much solar gives it?"
+            },
+            {
+              "answer": 8.5,
+              "feedback": "You divided the other way around."
+            },
+            {
+              "answer": 8.47,
+              "feedback": "You divided the other way around."
+            },
+            {
+              "answer": 8,
+              "feedback": "You divided the other way around."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "type": "text",
+      "title": "What each one does",
+      "body": "Every source has a price beyond money.\n\n- *Coal:* over its whole life, about 20 times as much greenhouse gas for each kWh as wind, sunlight or nuclear.\n- *Water:* burns no fuel and can run at night, but it gives less in a dry year. A reservoir floods land, blocks fish, and may force people to move.\n- *Wind:* no smoke, little ground, but some birds and bats die at the blades, and it can be loud.\n- *Sunlight:* no smoke, but nothing at night. A large field takes land from plants and animals.\n- *Nuclear:* runs day and night, but its waste stays dangerous for thousands of years.",
+      "sources": ["nrel", "ucs-hydro", "eia-wind", "eia-solar", "eia-nuclear"]
+    },
+    {
+      "id": "kenya",
+      "type": "text",
+      "title": "A mix that fits the place",
+      "body": "What is best depends on the *place*. Kenya lies on a rift where hot rock is close to the surface. In 2023, almost half of its electricity came from this heat, and nearly 90% from *renewable* sources, which do not run out: heat of the earth, water, wind and sunlight.",
+      "sources": ["iea-kenya"]
+    },
+    {
+      "id": "try-place",
+      "type": "check",
+      "title": "Which one fits?",
+      "item": {
+        "id": "fit-place",
+        "type": "choice",
+        "skills": ["science.earth.resource-tradeoffs"],
+        "prompt": "An island has steady wind, no river and few flat places. A nesting site of rare birds is in the north. Which plan fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a dam, because water runs day and night",
+            "feedback": "There is no river."
+          },
+          {
+            "id": "b",
+            "text": "wind turbines in the north, where the wind is strongest",
+            "feedback": "Think of the birds."
+          },
+          {
+            "id": "c",
+            "text": "wind turbines in the south, and batteries for calm days"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the island have? What must be protected?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It uses what the island has, and it stays away from the birds.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "source-effect",
+          "type": "match",
+          "skills": ["science.earth.resource-tradeoffs"],
+          "prompt": "Match each source with its main problem.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "sunlight",
+              "right": "gives nothing at night"
+            },
+            {
+              "id": "p2",
+              "left": "a dam",
+              "right": "floods land"
+            },
+            {
+              "id": "p3",
+              "left": "coal",
+              "right": "gives off much greenhouse gas"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which one burns something? Which one needs a lake?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each source has its price.",
+          "difficulty": 1.25,
+          "sources": ["nrel", "ucs-hydro"]
+        },
+        {
+          "id": "hidden-coal",
+          "type": "choice",
+          "skills": ["science.earth.resource-tradeoffs"],
+          "prompt": "For each 100 dollars of electricity, a coal plant costs 50 dollars to run, and wind costs 60. The smoke causes 30 dollars of harm to health and climate. (The numbers are made up.) Which statement is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Coal wins on the bill, and wind with all costs."
+            },
+            {
+              "id": "b",
+              "text": "Coal is cheaper in both cases, on the bill and with all costs.",
+              "feedback": "Add the harm to its cost."
+            },
+            {
+              "id": "c",
+              "text": "Wind is cheaper in both cases.",
+              "feedback": "Compare 50 and 60."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Work out the cost of coal twice: with the harm, and without it.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "On the bill: 50 against 60. With all costs: 80 against 60.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Cut it into pieces”. A whole town is too much for one step."
+    }
+  ]
+}

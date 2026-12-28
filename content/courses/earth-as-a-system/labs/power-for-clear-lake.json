@@ -1,0 +1,539 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "power-for-clear-lake",
+  "minutes": 38,
+  "title": "Power for Clear Lake",
+  "summary": "Open the Sun, build a feedback loop, cut a big problem into parts, and choose an energy plan for a town.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.earth.stars",
+    "science.earth.earth-systems",
+    "science.practices.break-down-problems",
+    "science.earth.resource-tradeoffs",
+    "science.practices.evaluate-solutions"
+  ],
+  "difficulty": 2.0,
+  "sources": ["nasa-interior", "os-sun", "jpl-permafrost", "eia-capacity"],
+  "goal": "Do parts 1 to 5 in order. The Sun is on its own stand. All else is on the work table. Clear Lake is a made-up town, and so are its numbers.\n\n1. *Where the energy starts.* Cut the Sun open. Look closely at the one zone where fusion happens. Set the step in which a helium-4 nucleus is made. Then set the seconds so that the Sun has turned 28 million tons of mass into energy.\n2. *A loop in frozen soil.* In the far north, dead plants lie in soil that has been frozen for a very long time. Lay the four cards on the row, from left to right. Start with “warmer air”. The last card must lead back to the first. (Dead plants rot when tiny living things break them down. This sets gases free.) Then sort the two other loops: put each card on “Makes the change larger” or “Works against the change”.\n3. *Cut the problem.* Clear Lake wants clean power, day and night. Put each question on the chart it belongs to: “Make power”, “Store power” or “Carry power”.\n4. *Plan it.* The town uses 120 MWh a day. A small river plant gives 48 MWh. Each wind turbine gives 24 MWh a day on average. Set the line “Wind turbines” to the number that covers the rest. The longest calm time is 10 hours. In that time, the town needs 50 MWh, and the river plant gives 20 MWh. A battery block gives 6 MWh. Set the line “Battery blocks” to the number needed. A turbine costs 4 million dollars, and a block 1 million. Set the line “Cost” to the cost of all of them, in millions. The benefit is 51 million dollars. Set the line “Ratio” to the benefit-cost ratio.\n5. *Weigh it.* Your plan is A. Must-have: the plan has passed its safety test. A, B and C have passed. D has not. Weights: low cost 2, works in any weather 3, good for people and nature 3. Points in this order: A 3, 4, 4. B 2, 5, 1. C 4, 5, 1. D 5, 5, 2. Set bars 1, 2, 3 and 4 to the weighted points of A, B, C and D. Then put the card of the plan that should be built on the chart “Build this one”.",
+  "materials": [
+    {
+      "id": "sun",
+      "name": "Sun",
+      "equipment": "study-model",
+      "model": "the-sun"
+    },
+    {
+      "id": "loop",
+      "name": "Row for the loop",
+      "equipment": "row"
+    },
+    {
+      "id": "warm",
+      "name": "Card “warmer air”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "rot",
+      "name": "Card “dead plants rot”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "thaw",
+      "name": "Card “frozen soil thaws”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "gas",
+      "name": "Card “more greenhouse gas”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "larger",
+      "name": "Chart “Makes the change larger”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "against",
+      "name": "Chart “Works against the change”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "make",
+      "name": "Chart “Make power”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "store",
+      "name": "Chart “Store power”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "carry",
+      "name": "Chart “Carry power”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "turbines",
+      "name": "Line “Wind turbines”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "blocks",
+      "name": "Line “Battery blocks”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "cost",
+      "name": "Line “Cost”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 30,
+        "step": 1,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "ratio",
+      "name": "Line “Ratio”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 5,
+        "step": 0.5,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "bars",
+      "name": "Weighted points",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 40,
+        "step": 1
+      }
+    },
+    {
+      "id": "build",
+      "name": "Chart “Build this one”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "soil",
+      "name": "Bare soil washes away. Then fewer plants can grow, and more soil lies bare.",
+      "equipment": "card"
+    },
+    {
+      "id": "plants",
+      "name": "More carbon dioxide helps many plants grow. They take more carbon dioxide out of the air.",
+      "equipment": "card"
+    },
+    {
+      "id": "ridge",
+      "name": "How many solar panels fit on the school roof?",
+      "equipment": "card"
+    },
+    {
+      "id": "calm",
+      "name": "How much energy does a battery lose in a week?",
+      "equipment": "card"
+    },
+    {
+      "id": "poles",
+      "name": "Can the old line to the mill take more power?",
+      "equipment": "card"
+    },
+    {
+      "id": "river",
+      "name": "How much water does the river bring in August?",
+      "equipment": "card"
+    },
+    {
+      "id": "wire",
+      "name": "How thick must the wire to the hospital be?",
+      "equipment": "card"
+    },
+    {
+      "id": "plan-a",
+      "name": "Plan A",
+      "equipment": "card"
+    },
+    {
+      "id": "plan-b",
+      "name": "Plan B",
+      "equipment": "card"
+    },
+    {
+      "id": "plan-c",
+      "name": "Plan C",
+      "equipment": "card"
+    },
+    {
+      "id": "plan-d",
+      "name": "Plan D",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "sun-stage",
+      "title": "Where the energy starts",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Go to the stand, and cut the Sun open.",
+          "action": "set",
+          "target": "sun",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "find-core",
+          "instruction": "Which zone is hot enough for fusion? Look closely at it.",
+          "action": "inspect",
+          "target": "sun-core",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is the hottest zone.",
+          "feedback": "Fusion needs the highest temperature. Which zone has it?",
+          "find": true
+        },
+        {
+          "id": "see-helium",
+          "instruction": "Set the step in which a helium-4 nucleus is made.",
+          "action": "set",
+          "target": "sun",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "Go through the steps one by one, and read what happens.",
+          "feedback": "Helium-4 has two protons and two neutrons. In which step does it form?"
+        },
+        {
+          "id": "mass-to-energy",
+          "instruction": "Set the seconds so that 28 million tons of mass have become energy.",
+          "action": "set",
+          "target": "sun",
+          "check": {
+            "type": "equals",
+            "property": "seconds",
+            "value": 7
+          },
+          "hint": "The Sun shows the mass lost for each number of seconds.",
+          "feedback": "It is 4 million tons each second. How many seconds make 28?"
+        }
+      ]
+    },
+    {
+      "id": "loop-stage",
+      "title": "A loop in frozen soil",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "lay-loop",
+          "instruction": "Lay the four cards on the row, from left to right. Start with “warmer air”.",
+          "action": "set",
+          "target": "loop",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "warm-thaw-rot-gas"
+          },
+          "hint": "What must happen before the dead plants can rot?",
+          "feedback": "Read it aloud: does each card lead to the next, and the last one to the first?"
+        },
+        {
+          "id": "put-soil",
+          "instruction": "“Bare soil washes away. Then fewer plants can grow, and more soil lies bare.” Does this loop make the first change larger, or does it work against it? Put its card on the right chart.",
+          "action": "place",
+          "target": "soil",
+          "to": "larger",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Go around the loop once. Is the first change larger at the end, or smaller?",
+          "feedback": "Go around the loop once more. Does the end add to the start, or work against it?",
+          "find": true
+        },
+        {
+          "id": "put-plants",
+          "instruction": "“More carbon dioxide helps many plants grow. They take more carbon dioxide out of the air.” Does this loop make the first change larger, or does it work against it? Put its card on the right chart.",
+          "action": "place",
+          "target": "plants",
+          "to": "against",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Go around the loop once. Is the first change larger at the end, or smaller?",
+          "feedback": "Go around the loop once more. Does the end add to the start, or work against it?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "cut-stage",
+      "title": "Cut the problem",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-ridge",
+          "instruction": "“How many solar panels fit on the school roof?” Put this question on the chart it belongs to.",
+          "action": "place",
+          "target": "ridge",
+          "to": "make",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about making power, about keeping it, or about bringing it to the homes?",
+          "feedback": "What would the answer help you to choose: a power plant, a battery or a line?",
+          "find": true
+        },
+        {
+          "id": "put-calm",
+          "instruction": "“How much energy does a battery lose in a week?” Put this question on the chart it belongs to.",
+          "action": "place",
+          "target": "calm",
+          "to": "store",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about making power, about keeping it, or about bringing it to the homes?",
+          "feedback": "What would the answer help you to choose: a power plant, a battery or a line?",
+          "find": true
+        },
+        {
+          "id": "put-poles",
+          "instruction": "“Can the old line to the mill take more power?” Put this question on the chart it belongs to.",
+          "action": "place",
+          "target": "poles",
+          "to": "carry",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about making power, about keeping it, or about bringing it to the homes?",
+          "feedback": "What would the answer help you to choose: a power plant, a battery or a line?",
+          "find": true
+        },
+        {
+          "id": "put-river",
+          "instruction": "“How much water does the river bring in August?” Put this question on the chart it belongs to.",
+          "action": "place",
+          "target": "river",
+          "to": "make",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about making power, about keeping it, or about bringing it to the homes?",
+          "feedback": "What would the answer help you to choose: a power plant, a battery or a line?",
+          "find": true
+        },
+        {
+          "id": "put-wire",
+          "instruction": "“How thick must the wire to the hospital be?” Put this question on the chart it belongs to.",
+          "action": "place",
+          "target": "wire",
+          "to": "carry",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it about making power, about keeping it, or about bringing it to the homes?",
+          "feedback": "What would the answer help you to choose: a power plant, a battery or a line?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "plan-stage",
+      "title": "Plan it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-turbines",
+          "instruction": "How many turbines cover what the river plant does not give? Set the line “Wind turbines”.",
+          "action": "set",
+          "target": "turbines",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 3
+          },
+          "hint": "The town uses 120 MWh a day, and the river plant gives 48.",
+          "feedback": "First 120 − 48. How often does 24 fit into this?"
+        },
+        {
+          "id": "set-blocks",
+          "instruction": "How many blocks cover the longest calm time? Set the line “Battery blocks”.",
+          "action": "set",
+          "target": "blocks",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 5
+          },
+          "hint": "The town needs 50 MWh in this time, and the river plant gives 20.",
+          "feedback": "First 50 − 20. How often does 6 fit into this?"
+        },
+        {
+          "id": "set-cost",
+          "instruction": "What do your turbines and blocks cost together, in millions of dollars? Set the line “Cost”.",
+          "action": "set",
+          "target": "cost",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 17
+          },
+          "hint": "4 for each turbine, and 1 for each block.",
+          "feedback": "Multiply each number by its price. Then add."
+        },
+        {
+          "id": "set-ratio",
+          "instruction": "The benefit is 51 million dollars. Set the line “Ratio” to the benefit-cost ratio.",
+          "action": "set",
+          "target": "ratio",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 3
+          },
+          "hint": "Benefit divided by cost.",
+          "feedback": "Divide 51 by your cost."
+        }
+      ]
+    },
+    {
+      "id": "weigh-stage",
+      "title": "Weigh it",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "score-a",
+          "instruction": "Set bar 1 to the weighted points of plan A.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 30
+          },
+          "hint": "Multiply each number of points by its weight. The weights are 2, 3 and 3.",
+          "feedback": "Points times weight, and then add all three."
+        },
+        {
+          "id": "score-b",
+          "instruction": "Set bar 2 to the weighted points of plan B.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 22
+          },
+          "hint": "Multiply each number of points by its weight. The weights are 2, 3 and 3.",
+          "feedback": "Points times weight, and then add all three."
+        },
+        {
+          "id": "score-c",
+          "instruction": "Set bar 3 to the weighted points of plan C.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 26
+          },
+          "hint": "Multiply each number of points by its weight. The weights are 2, 3 and 3.",
+          "feedback": "Points times weight, and then add all three."
+        },
+        {
+          "id": "score-d",
+          "instruction": "Set bar 4 to the weighted points of plan D.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 31
+          },
+          "hint": "Multiply each number of points by its weight. The weights are 2, 3 and 3.",
+          "feedback": "Points times weight, and then add all three."
+        },
+        {
+          "id": "choose-plan",
+          "instruction": "Which plan should be built? Put its card on “Build this one”.",
+          "action": "place",
+          "target": "plan-a",
+          "to": "build",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "First check the must-have. Then compare the points.",
+          "feedback": "Did this plan pass its safety test? Does another safe plan have more points?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 38,
+    "passScore": 0.7
+  }
+}
