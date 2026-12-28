@@ -1,5 +1,6 @@
-// Fails when a published course has no passed review, or changed after it. A trades course also needs the owner's
-// sign-off. Rules: docs/quality/content-review.md. `npm run check:reviews` lists every course with its fingerprint.
+// Fails when a published course, or a study model in it, has no passed review, or changed after it. A trades course
+// also needs the owner's sign-off. Rules: docs/quality/content-review.md. `npm run check:reviews` lists every course
+// and model with its fingerprint.
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
@@ -27,6 +28,21 @@ export function courseFiles(id: string, content = join(ROOT, 'content')): Map<st
   return files
 }
 
+/** The words and shapes of a study model. Its pictures are drawn from these, so they are not counted again. */
+export function modelFiles(id: string, content = join(ROOT, 'content')): Map<string, Buffer> {
+  const shapes = ['low', 'medium', 'high'].map((tier) => `models/media/${id}/${tier}.glbz`)
+  const paths = [`models/${id}.json`, ...shapes.filter((path) => existsSync(join(content, path)))]
+  return new Map(paths.map((path) => [path, readFileSync(join(content, path))] as const))
+}
+
+/** The study models that a course names, in its details, lessons, labs and tasks. */
+export function modelsOf(files: ReadonlyMap<string, Buffer>): string[] {
+  const named = [...files]
+    .filter(([path]) => path.endsWith('.json'))
+    .flatMap(([, file]) => [...file.toString().matchAll(/"model": *"([^"]+)"/g)].map(([, id]) => id))
+  return [...new Set(named)].filter((id) => id !== 'none').sort()
+}
+
 /** Changes with any change to the course, except its status, so that publishing does not undo the review. */
 export function fingerprint(files: ReadonlyMap<string, Buffer>): string {
   const hash = createHash('sha256')
@@ -50,15 +66,10 @@ export function reviewProblems(
   print: string,
   review: string | undefined,
 ): string[] {
-  if (review === undefined) return ['has no review']
-  const problems: string[] = []
-  if (field(review, 'Verdict') !== 'passed') problems.push('has not passed its review')
-  if (field(review, 'Fingerprint') !== print)
-    problems.push(`changed after its review, and its fingerprint is now ${print}`)
-  const open = review.match(/^- \[ \]/gm)?.length
-  if (open) problems.push(`has ${open} open ${open === 1 ? 'point' : 'points'} in its review`)
-  const signOff = field(review, 'Owner sign-off')
+  const problems = pointProblems(print, review)
+  const signOff = field(review ?? '', 'Owner sign-off')
   if (
+    review !== undefined &&
     course.environment.kind === 'trade' &&
     !/^https:\/\/github\.com\/\S+#issuecomment-\d+$/.test(signOff ?? '')
   )
@@ -66,15 +77,55 @@ export function reviewProblems(
   return problems
 }
 
-/** The state of every course in content/. */
+/** What is missing in the review of a course or a study model. */
+export function pointProblems(print: string, review: string | undefined): string[] {
+  if (review === undefined) return ['has no review']
+  const problems: string[] = []
+  if (field(review, 'Verdict') !== 'passed') problems.push('has not passed its review')
+  if (field(review, 'Fingerprint') !== print)
+    problems.push(`changed after its review, and its fingerprint is now ${print}`)
+  const open = review.match(/^- \[ \]/gm)?.length
+  if (open) problems.push(`has ${open} open ${open === 1 ? 'point' : 'points'} in its review`)
+  return problems
+}
+
+const reviewOf = (path: string) => {
+  const file = join(ROOT, 'docs/quality/reviews', `${path}.md`)
+  return existsSync(file) ? readFileSync(file, 'utf8') : undefined
+}
+
+/** The state of every study model in content/. */
+export function checkModels() {
+  return readdirSync(join(ROOT, 'content/models'))
+    .filter((name) => name.endsWith('.json'))
+    .map((name) => {
+      const id = name.slice(0, -'.json'.length)
+      const print = fingerprint(modelFiles(id))
+      return { id, print, problems: pointProblems(print, reviewOf(`models/${id}`)) }
+    })
+}
+
+/** What holds a course back because of its study models. */
+export function modelProblems(
+  files: ReadonlyMap<string, Buffer>,
+  models: readonly { id: string; problems: readonly string[] }[],
+): string[] {
+  return modelsOf(files).flatMap((id) => {
+    const model = models.find((model) => model.id === id)
+    if (!model) return `shows the study model ${id}, which does not exist`
+    return model.problems.length ? `shows the study model ${id}, which has not passed its review` : []
+  })
+}
+
+/** The state of every course in content/. A course is not ready before its study models are. */
 export function checkCourses() {
+  const models = checkModels()
   return readdirSync(join(ROOT, 'content/courses')).map((id) => {
     const files = courseFiles(id)
     const course = JSON.parse(files.get(`courses/${id}/course.json`)!.toString()) as Course
-    const path = join(ROOT, 'docs/quality/reviews', `${id}.md`)
-    const review = existsSync(path) ? readFileSync(path, 'utf8') : undefined
     const print = fingerprint(files)
-    return { id, status: course.status, print, problems: reviewProblems(course, print, review) }
+    const problems = [...reviewProblems(course, print, reviewOf(id)), ...modelProblems(files, models)]
+    return { id, status: course.status, print, problems }
   })
 }
 
@@ -82,6 +133,9 @@ if (import.meta.main) {
   const courses = checkCourses()
   for (const { id, status, print, problems } of courses)
     console.log(`${id} (${status}, ${print}): ${problems.join('; ') || 'reviewed'}`)
+  console.log('\nStudy models')
+  for (const { id, print, problems } of checkModels())
+    console.log(`${id} (${print}): ${problems.join('; ') || 'reviewed'}`)
   if (courses.some(({ status, problems }) => status === 'published' && problems.length > 0)) {
     console.error('\nA published course needs a passed review. See docs/quality/content-review.md.')
     process.exit(1)

@@ -31,7 +31,9 @@ const VALVE = { x: 0.024, y: 0.232, radius: 0.0125, top: 0.312 }
 /** The round side of a cam rests on the top of its valve, and the tip pushes the valve down by its lift. */
 const CAM_Y = VALVE.top + 0.0015 + 0.0085
 const PORT_Y = 0.25
-const BACK = -0.074
+/** Where the chain runs: behind the fins, in front of the flywheel. */
+const BACK = -0.0895
+const FLYWHEEL = -0.121
 const WHEEL = 0.0108
 const FRONT = new Vector3(0, 0, 1)
 
@@ -487,17 +489,17 @@ export function build(tier: Tier): StudySource {
       [0.024, 0.013],
       [0.0088, 0.013],
       [0.0088, -0.013],
-    ]).translate(0, 0, -0.115),
+    ]).translate(0, 0, FLYWHEEL),
     'paint',
     COLORS.crank,
   )
   // A mark on the rim, so the turning can be seen
-  flywheel(new BoxGeometry(0.013, 0.0024, 0.0364).translate(0, 0.1005, -0.115), 'paint', COLORS.white)
+  flywheel(new BoxGeometry(0.013, 0.0024, 0.0364).translate(0, 0.1005, FLYWHEEL), 'paint', COLORS.white)
   if (fine)
     for (let i = 0; i < 5; i++) {
       const a = (i / 5) * 2 * PI
       flywheel(
-        plate(circle(0.0105, 0.053 * cos(a), 0.053 * sin(a)), -0.1215, -0.1085, 0.001),
+        plate(circle(0.0105, 0.053 * cos(a), 0.053 * sin(a)), FLYWHEEL - 0.0065, FLYWHEEL + 0.0065, 0.001),
         'paint',
         0x3f5640,
       )
@@ -545,7 +547,7 @@ export function build(tier: Tier): StudySource {
   for (const name of ['inlet-cam', 'exhaust-cam']) {
     const cam = body('cams', name)
     cam(
-      new CylinderGeometry(0.0046, 0.0046, 0.116, small).rotateX(PI / 2).translate(0, 0, -0.03),
+      new CylinderGeometry(0.0046, 0.0046, 0.124, small).rotateX(PI / 2).translate(0, 0, -0.034),
       'machined',
       COLORS.steel,
     )

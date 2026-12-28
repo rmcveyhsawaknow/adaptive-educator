@@ -24,7 +24,7 @@ export interface Pose {
   exhaust: number
   /** 0 fresh, 1 burning, 2 burnt. */
   gas: number
-  /** How large the spark is, from 0 to 1. It swells and fades, so nothing flashes. */
+  /** How large the spark is, from 0 to 1. It starts just before the top, and swells and fades, so nothing flashes. */
   spark: number
 }
 
@@ -45,6 +45,6 @@ export function pose(phase: number): Pose {
     inlet,
     exhaust,
     gas: phase < 0.5 ? 0 : burning ? 1 : 2,
-    spark: max(0, sin(((phase - 0.49) / 0.12) * PI)) * (phase > 0.49 && phase < 0.61 ? 1 : 0),
+    spark: max(0, sin(((phase - 0.475) / 0.09) * PI)) * (phase > 0.475 && phase < 0.565 ? 1 : 0),
   }
 }

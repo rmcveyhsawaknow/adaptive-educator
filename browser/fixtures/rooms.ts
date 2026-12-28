@@ -51,6 +51,39 @@ const SLOWDOWN = 4
 /** Frames in one round. The clock of the browser is too coarse to time a single one. */
 const FRAMES = 5
 
+/** Rounds. Enough to have a quiet one also on a busy machine. */
+const ROUNDS = 24
+
+/** Waits until the graphics process has drawn everything. Reading a pixel does that. */
+function drawn(gl: WebGL2RenderingContext) {
+  gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4))
+}
+
+/** Makes every draw call one of no triangles, or takes that back. */
+function emptyDraws(gl: WebGL2RenderingContext, empty: boolean) {
+  const { drawElements, drawArrays, drawElementsInstanced, drawArraysInstanced } =
+    WebGL2RenderingContext.prototype
+  Object.assign(
+    gl,
+    empty
+      ? {
+          drawElements: (mode: number, _: number, type: number, offset: number) =>
+            drawElements.call(gl, mode, 0, type, offset),
+          drawArrays: (mode: number, first: number) => drawArrays.call(gl, mode, first, 0),
+          drawElementsInstanced: (
+            mode: number,
+            _: number,
+            type: number,
+            offset: number,
+            instances: number,
+          ) => drawElementsInstanced.call(gl, mode, 0, type, offset, instances),
+          drawArraysInstanced: (mode: number, first: number, _: number, instances: number) =>
+            drawArraysInstanced.call(gl, mode, first, 0, instances),
+        }
+      : { drawElements, drawArrays, drawElementsInstanced, drawArraysInstanced },
+  )
+}
+
 /**
  * The most expensive station of a room, and the time its scripts need for one frame. That is the fastest of several
  * rounds: other work on the machine can only make a round slower, and says nothing about the room. `burden` adds that
@@ -92,30 +125,43 @@ async function measure(id: EnvironmentId, burden = 0, study?: { model: string; t
       for (const end = performance.now() + burden; performance.now() < end;);
     }
   }
+  const gl = canvas.getContext('webgl2')!
   const cost = { drawCalls: 0, triangles: 0, textureMegabytes: textureMegabytes(scene), scriptMs: 0 }
   if (study) {
-    // The most that it shows: the cut with all its faces, and a close-up.
-    world.preset('thing', 'view', 'cutaway')
+    // Every view, with a close-up. The time is taken in the last, which has the faces of the cut too.
     world.preset('thing', 'step', 1)
+    if (world.station !== STUDY_STAND) world.perform(`travel:${STUDY_STAND}`)
+    for (const view of ['complete', 'transparent', 'cutaway']) {
+      world.preset('thing', 'view', view)
+      for (let i = 0; i < 12; i++) {
+        stage.step(100)
+        cost.drawCalls = Math.max(cost.drawCalls, stage.stats.drawCalls)
+        cost.triangles = Math.max(cost.triangles, stage.stats.triangles)
+      }
+    }
   }
   for (const station of world.stations.filter(({ id }) => !study || id === STUDY_STAND)) {
     if (station.id !== world.station) world.perform(`travel:${station.id}`)
     for (let i = 0; i < 12; i++) stage.step(100) // arrive
     let best = Infinity
-    for (let i = 0; i < 12; i++) {
+    // Build machines draw on the processor, so the scripts wait for the drawing, and that would count as their time.
+    // For these rounds the draw calls are empty. The scripts still do all their work and make every call.
+    emptyDraws(gl, true)
+    for (let i = 0; i < ROUNDS; i++) {
+      drawn(gl)
       const start = performance.now()
       for (let frame = 0; frame < FRAMES; frame++) stage.step(16)
       best = Math.min(best, (performance.now() - start) / FRAMES)
-      await new Promise(requestAnimationFrame) // let the graphics process catch up
+      await new Promise(requestAnimationFrame)
     }
+    emptyDraws(gl, false)
     const { drawCalls, triangles } = stage.stats
     cost.drawCalls = Math.max(cost.drawCalls, drawCalls)
     cost.triangles = Math.max(cost.triangles, triangles)
     cost.scriptMs = Math.max(cost.scriptMs, best * SLOWDOWN)
   }
-  // Reading a pixel waits until everything is drawn. What is left over would hold up the next test on a slow machine.
-  const gl = canvas.getContext('webgl2')!
-  gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4))
+  // What is left over would hold up the next test on a slow machine.
+  drawn(gl)
   return cost
 }
 

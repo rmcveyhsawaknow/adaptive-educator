@@ -2,7 +2,16 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { checkCourses, courseFiles, fingerprint, reviewProblems } from '../scripts/check-reviews'
+import {
+  checkCourses,
+  checkModels,
+  courseFiles,
+  fingerprint,
+  modelFiles,
+  modelProblems,
+  modelsOf,
+  reviewProblems,
+} from '../scripts/check-reviews'
 
 const book = { environment: { kind: 'book' as const } }
 const trade = { environment: { kind: 'trade' as const } }
@@ -65,6 +74,40 @@ it('every published course has passed its review', () => {
     ({ status, problems }) => status === 'published' && problems.length > 0,
   )
   expect(missing).toEqual([])
+})
+
+describe('study models', () => {
+  it('finds the models that a course shows', () => {
+    expect(modelsOf(courseFiles('from-cells-to-bodies'))).toEqual(['human-heart'])
+    expect(modelsOf(courseFiles('sample-fractions'))).toEqual([])
+  })
+
+  it('needs a new review after a change to the words or the shapes, but not to the pictures', () => {
+    const files = modelFiles('human-heart')
+    expect([...files.keys()]).toEqual([
+      'models/human-heart.json',
+      'models/media/human-heart/low.glbz',
+      'models/media/human-heart/medium.glbz',
+      'models/media/human-heart/high.glbz',
+    ])
+    for (const path of files.keys())
+      expect(fingerprint(new Map(files).set(path, Buffer.from('other')))).not.toBe(fingerprint(files))
+  })
+
+  it('has one entry for each', () => {
+    expect(checkModels().map(({ id }) => id)).toContain('petrol-engine')
+  })
+
+  it('holds back a course whose model is not reviewed, or is not there', () => {
+    const files = new Map([['lessons/a.json', Buffer.from('{"model": "leaf"}')]])
+    expect(modelProblems(files, [{ id: 'leaf', problems: [] }])).toEqual([])
+    expect(modelProblems(files, [{ id: 'leaf', problems: ['has no review'] }])).toEqual([
+      'shows the study model leaf, which has not passed its review',
+    ])
+    expect(modelProblems(files, [{ id: 'heart', problems: [] }])).toEqual([
+      'shows the study model leaf, which does not exist',
+    ])
+  })
 })
 
 it('counts the wing and the journey that a course names as parts of it', () => {

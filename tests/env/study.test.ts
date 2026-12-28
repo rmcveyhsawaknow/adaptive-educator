@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { gunzipSync } from 'node:zlib'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { Box3, Raycaster, Vector3, type Object3D } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { World } from '../../src/env/interaction/world'
@@ -14,9 +14,11 @@ import {
   speed,
   things,
   toward,
+  viewsOf,
 } from '../../src/env/study/model'
 import { Finishes } from '../../src/env/study/finish'
 import { StudyModelView } from '../../src/env/study/view'
+import { build } from '../../art/study/petrol-engine'
 import { bump, CRANK, pose, ROD, VALVE_LIFT } from '../../art/study/petrol-engine-motion'
 import { beat } from '../../art/study/human-heart-motion'
 import heart from '../../content/models/human-heart.json'
@@ -72,7 +74,7 @@ describe('a study model in a room', () => {
 
   it('says what each view shows without the picture', () => {
     expect(said(PETROL_ENGINE, 'complete')).toBe(
-      'It is closed. From outside you see the cylinder, cylinder head, valve cover, crankcase, flywheel, timing chain, carburettor and exhaust pipe.',
+      'It is closed. From outside you see the cylinder, cylinder head, valve cover, crankcase, flywheel, timing chain, carburetor and exhaust pipe.',
     )
     expect(said(PETROL_ENGINE, 'cutaway')).toMatch(
       /^The front half of the cylinder.* is cut away\. 9 parts are inside/,
@@ -158,9 +160,25 @@ describe('the petrol engine', () => {
   it('burns at most once in two seconds, so nothing flashes', () => {
     expect(speed(PETROL_ENGINE, () => 100)).toBeLessThanOrEqual(0.5)
     expect(speed(PETROL_ENGINE, () => 10)).toBeCloseTo(0.14)
-    expect(pose(0.48).spark).toBe(0)
-    expect(pose(0.55).spark).toBeCloseTo(1)
-    expect(pose(0.62).spark).toBe(0)
+    expect(pose(0.47).spark).toBe(0)
+    expect(pose(0.52).spark).toBeCloseTo(1)
+    expect(pose(0.57).spark).toBe(0)
+  })
+
+  it('has its chain behind the fins and in front of the flywheel', () => {
+    const { bodies } = build('medium')
+    const reach = (name: string) => {
+      const box = new Box3()
+      for (const { geometry } of bodies.find((body) => body.name === name)!.pieces) {
+        geometry.computeBoundingBox()
+        box.union(geometry.boundingBox!)
+      }
+      return box
+    }
+    const chain = reach('chain')
+    for (const shell of ['barrel', 'head', 'crankcase'])
+      expect(reach(shell).min.z, shell).toBeGreaterThan(chain.max.z)
+    expect(reach('flywheel').max.z).toBeLessThan(chain.min.z)
   })
 
   it('holds still at a step and moves on when it runs', () => {
@@ -237,6 +255,36 @@ describe('the drawn human heart', async () => {
     expect(width('left-ventricle', 0.82)).toBeLessThan(width('left-ventricle', 0.3))
     expect(width('right-atrium', 0.565)).toBeLessThan(width('right-atrium', 0.3) * 0.95)
   })
+})
+
+describe.each(readdirSync('content/models/media'))('the model %s', (id) => {
+  const model = JSON.parse(readFileSync(`content/models/${id}.json`, 'utf8')) as StudyModel
+
+  it.each(['low', 'medium', 'high'])(
+    'opens in every view and at every step on the %s tier',
+    async (tier) => {
+      const file = gunzipSync(readFileSync(`content/models/media/${id}/${tier}.glbz`))
+      const { scene, animations } = await new GLTFLoader().parseAsync(new Uint8Array(file).buffer, '')
+      scene.animations = animations
+      const drawn = new StudyModelView(model)
+      drawn.dress(scene, new Finishes('low'))
+      const shell = model.parts.filter(({ layer }) => layer === 'shell')
+      for (const { value } of viewsOf(model)) {
+        drawn.set(value)
+        for (const [i, step] of [undefined, ...(model.steps ?? [])].entries()) {
+          drawn.step(i)
+          drawn.update(1, true, step?.at ?? 0)
+          for (const part of model.parts)
+            expect(new Box3().setFromObject(drawn.parts[part.id]!).isEmpty(), part.id).toBe(false)
+          if (value === 'complete') for (const { id } of shell) expect(drawn.isOpen(id), id).toBe(true)
+          // What a step is about can be seen once the model is open.
+          if (value === 'cutaway')
+            for (const part of step?.parts ?? []) expect(drawn.isOpen(part), part).toBe(true)
+        }
+      }
+      drawn.dispose()
+    },
+  )
 })
 
 describe('a model with layers', () => {

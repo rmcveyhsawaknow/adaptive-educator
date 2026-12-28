@@ -243,3 +243,9 @@ test('the keyboard shows what it will do with the model, and a click on a label 
   await page.evaluate(() => window.study.world.setFocus('thing'))
   await expect(page.locator('.env-bubble')).toContainText('Petrol engine')
 })
+
+test('a lesson that only shows a view changes the picture and the list too', async ({ page }) => {
+  await open(page, 'room=museum&flat')
+  await page.evaluate(() => window.study.view.cue('show', 'thing', { view: 'cutaway', step: 'bang' }))
+  await expect(page.locator('.flat-study img')).toHaveAttribute('src', /cutaway-3\.webp$/)
+})

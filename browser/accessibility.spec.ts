@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
+import lesson from '../content/courses/energy-moves/lessons/follow-the-energy.json' with { type: 'json' }
 import { DEV_URL, expect, test } from './helpers'
 
 // Checks every screen, and every kind of lesson step and question, against WCAG 2.2 AA. What a machine cannot
@@ -10,6 +11,8 @@ const STRIPS = `${COURSE}&lab=fraction-strips`
 const CIRCUIT = '#course=electric-circuits&lab=push-and-flow-lab'
 const LESSON = `${COURSE}&lesson=one-part`
 const ASSESSMENT = `${COURSE}&assessment=unit-check`
+/** How many steps of the lesson come before the engine. The first is a question, which can be left open. */
+const ENGINE_STEP = lesson.steps.findIndex(({ type }) => type === 'scene')
 const press = async (page: Page, name: string, times = 1) => {
   for (let i = 0; i < times; i++) await page.getByRole('button', { name, exact: true }).click()
 }
@@ -102,6 +105,21 @@ const SCREENS: Record<string, [string, ((page: Page) => Promise<void>)?]> = {
     },
   ],
   'lab result': [STRIPS, finishStrips],
+  'lab with a study model': [
+    '#course=from-cells-to-bodies&lab=inside-the-heart',
+    async (page) => {
+      await press(page, 'Start')
+      await act(page, 'inspect:heart')
+      await act(page, 'choose.view.cutaway:heart')
+    },
+  ],
+  'lesson with a study model': [
+    '#course=energy-moves&lesson=follow-the-energy',
+    async (page) => {
+      await press(page, 'Next', ENGINE_STEP)
+      await expect(page.getByText('A spark sets fire to the fuel')).toBeVisible()
+    },
+  ],
   ...Object.fromEntries(
     Array.from({ length: 8 }, (_, i) => [
       `lesson step ${i + 1}`,

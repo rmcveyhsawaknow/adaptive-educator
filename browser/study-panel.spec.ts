@@ -140,3 +140,23 @@ test('a lab shows the panel, which leads to the stand', async ({ page }) => {
   await panel.getByRole('button', { name: 'Next step' }).click()
   await expect(panel.getByRole('heading', { name: 'Step 1 of 6: Suck' })).toBeVisible()
 })
+
+test('a task of an assessment shows the model without the panel, which could give answers away', async ({
+  page,
+}) => {
+  await disableWebGL(page)
+  await page.route('**/content/courses/sample-fractions/assessments/*.json', async (route) => {
+    const response = await route.fetch()
+    const check = (await response.json()) as { items: { type: string; materials?: object[] }[] }
+    const engine = { id: 'engine', name: 'Petrol engine', equipment: 'study-model', model: 'petrol-engine' }
+    const items = check.items
+      .filter(({ type }) => type === 'task')
+      .map((task) => ({ ...task, materials: [...task.materials!, engine] }))
+    await route.fulfill({ response, json: { ...check, items } })
+  })
+  await page.goto(`${DEV_URL}/#course=sample-fractions&assessment=unit-check`)
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await page.getByRole('button', { name: 'Go to the stand with the petrol engine' }).click()
+  await expect(page.getByRole('button', { name: 'Set the view to cut open' })).toBeVisible()
+  await expect(panelOf(page)).toHaveCount(0)
+})

@@ -4,7 +4,7 @@ A study model is the thing a course teaches, standing in its 3D room: a petrol e
 
 This page describes the pattern and the proof of it. The backlog is epic #479. The owner asked for it on 2026-12-28 and chose that realistic detail applies to the study model only.
 
-**Status: equipment for every room, not yet in a course.** Its data has a schema and checks (#481), its shapes and pictures come from a pipeline (#488), and it stands in every room as the equipment `study-model` (#482, #483), with labels, close-ups, turning, a panel of explanations and pictures for the 2D mode (#484 to #490).
+**Status: in use.** The heart is in the course From cells to bodies (#492) and the engine is in Energy moves (#491), each in a lab and in one step of a lesson. Every model needs [a review of its own](../quality/content-review.md#study-models) (#495). Its data has a schema and checks (#481), its shapes and pictures come from a pipeline (#488), and it stands in every room as the equipment `study-model` (#482, #483), with labels, close-ups, turning, a panel of explanations and pictures for the 2D mode (#484 to #490).
 
 |                                                          |                                                              |                                                                    |
 | -------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------ |
@@ -130,13 +130,10 @@ The two models, against the [limits for a study model](../design/art-direction.m
 
 The faces of a cut add up to one draw call for each mesh of the shell.
 
-## The words beside it
-
 ## What is not shown yet
 
-- A course using it (#491, #492).
 - A frame rate on a real phone. The pictures were drawn by a software renderer.
-- A review of the accuracy of the engine by a mechanic, and of the heart by a nurse, a doctor or a teacher (#495).
+- A look at the engine by a mechanic, and at the heart by a nurse, a doctor or a teacher. A second agent has reviewed both.
 
 ## Adding a model
 

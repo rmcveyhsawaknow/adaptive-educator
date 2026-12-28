@@ -206,8 +206,22 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
   if (action === 'set') {
     const value = check.type === 'range' ? (check.min + check.max) / 2 : 'value' in check ? check.value : ''
     if (CORNERS[step.id]) drawCorners(world, target, CORNERS[step.id]!)
-    else if (typeof value === 'number' && 'property' in check) world.set(target, check.property, value)
-    else {
+    else if (typeof value === 'number' && 'property' in check) {
+      const { controls = [] } = world.thing(target)
+      if (controls.some(({ property }) => property === check.property))
+        world.set(target, check.property, value)
+      else {
+        // A reading of a study model follows one of its settings, so the learner turns that until it fits.
+        const fits = () => {
+          const now = Number(world.value(target, check.property))
+          return check.type === 'range' ? now >= check.min && now <= check.max : now === value
+        }
+        for (const control of controls)
+          if (control.type === 'number' && control.property !== 'step')
+            for (let at = control.min; at <= control.max && !fits(); at += control.step)
+              world.set(target, control.property, at)
+      }
+    } else {
       const next = world
         .actionsFor(target)
         .find(
