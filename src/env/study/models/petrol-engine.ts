@@ -20,7 +20,7 @@ import {
 } from 'three'
 import type { Finishes, Surface } from '../finish'
 import type { Built } from '../view'
-import { CRANK, pose, ROD } from './petrol-engine.data'
+import { CRANK, pose, ROD } from './petrol-engine.motion'
 
 // The petrol engine, built from its measurements. The crankshaft lies along z and is the origin. The cut takes
 // away the front half, where z is above 0. Lengths are in meters: it stands about 37 centimeters high.
@@ -475,8 +475,6 @@ export function buildPetrolEngine(finishes: Finishes): Built {
 
   return {
     parts,
-    cutToo: ['oil'],
-    cut: { axis: 'z', at: 0, keeps: -1 },
     section: COLORS.section,
     pose: set,
   }

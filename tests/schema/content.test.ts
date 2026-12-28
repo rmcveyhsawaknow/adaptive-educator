@@ -714,6 +714,223 @@ describe('pathways', () => {
   })
 })
 
+describe('study models', () => {
+  const modelFile = 'models/petrol-engine.json'
+  const engine = readFileSync(`content/${modelFile}`, 'utf8')
+  const steps = [
+    {
+      id: 'open',
+      instruction: 'Cut it open.',
+      action: 'set',
+      target: 'engine',
+      check: equals('view', 'cutaway'),
+    },
+    {
+      id: 'find',
+      instruction: 'Find it.',
+      action: 'inspect',
+      target: 'engine-piston',
+      check: { type: 'done' },
+    },
+  ]
+  function equals(property: string, value: unknown) {
+    return { type: 'equals', property, value }
+  }
+
+  /** The sample course with the engine in its lab. The edits get the model, the lab, the lesson and the course. */
+  function study(edit: (m: any, lab: any, lesson: any, course: any) => void = () => {}) {
+    const files = sample()
+    const read = (file: string) => JSON.parse(files.get(file)!)
+    const [model, lab, lesson, course] = [
+      JSON.parse(engine),
+      read(labFile),
+      read(lessonFile),
+      read(courseFile),
+    ]
+    lab.materials = [
+      { id: 'engine', name: 'Petrol engine', equipment: 'study-model', model: 'petrol-engine' },
+    ]
+    lab.stages = [{ id: 'look', title: 'Look', ordered: true, steps: structuredClone(steps) }]
+    lab.hazards = []
+    course.model = 'petrol-engine'
+    edit(model, lab, lesson, course)
+    return files
+      .set(modelFile, JSON.stringify(model))
+      .set(labFile, JSON.stringify(lab))
+      .set(lessonFile, JSON.stringify(lesson))
+      .set(courseFile, JSON.stringify(course))
+  }
+  const scene = (lesson: any) => lesson.steps.find((step: any) => step.type === 'scene')
+
+  it('loads a model that a lab and a lesson show, and ships only that one', () => {
+    const files = study((_, __, lesson) =>
+      Object.assign(scene(lesson), {
+        model: 'petrol-engine',
+        target: 'piston',
+        view: 'cutaway',
+        step: 'bang',
+      }),
+    ).set('models/human-heart.json', readFileSync('content/models/human-heart.json', 'utf8'))
+    const { library, problems } = validateContent(files)
+    expect(problems).toEqual([])
+    const shipped = (drafts: boolean) =>
+      [...files.keys()].filter(
+        (file) => file.startsWith('models/') && isShipped(file, buildIndex(library, drafts), library),
+      )
+    expect(shipped(true)).toEqual([modelFile])
+    expect(shipped(false)).toEqual([])
+  })
+
+  it.each<[string, (m: any) => void, string]>([
+    ['no shell', (m) => m.parts.forEach((p: any) => (p.layer = 'inside')), 'parts: No part is a shell'],
+    [
+      'nothing inside',
+      (m) => m.parts.forEach((p: any) => Object.assign(p, { layer: 'outside' })),
+      'No part is inside',
+    ],
+    ['a part without words', (m) => (m.parts[4].about = ' '), 'parts[4].about: Must not be blank'],
+    [
+      'a group that is not there',
+      (m) => (m.parts[4].group = 'x'),
+      'parts[4].group: This model has no group "x"',
+    ],
+    [
+      'a step with an unknown part',
+      (m) => (m.steps[0].parts[0] = 'x'),
+      'steps[0].parts[0]: This model has no part',
+    ],
+    ['a close-up of an unknown part', (m) => (m.steps[0].closeUp = 'x'), 'steps[0].closeUp'],
+    ['a step outside the cycle', (m) => (m.steps[0].at = 2), 'steps[0].at'],
+    [
+      'a step without a source',
+      (m) => delete m.steps[0].sources,
+      'steps[0].sources: This field is required',
+    ],
+    [
+      'a fact without a source',
+      (m) => delete m.facts[0].sources,
+      'facts[0].sources: This field is required',
+    ],
+    [
+      'a source that is not listed',
+      (m) => (m.facts[0].sources = ['x']),
+      '"x" is not listed in the sources',
+    ],
+    ['a source without a quote', (m) => (m.sources[0].quotes = []), 'sources[0].quotes'],
+    ['steps without a speed', (m) => delete m.speed, 'speed: Say how fast'],
+    ['a speed that could flash', (m) => (m.speed.to = 3), 'speed.to'],
+    ['a setting that jumps past its end', (m) => (m.settings[0].step = 500), 'Whole steps'],
+    ['Markdown in plain text', (m) => (m.parts[4].about = '**b**'), 'plain text'],
+    ['a reading of an unknown setting', (m) => (m.readings[0].setting = 'x'), 'no setting "x"'],
+    [
+      'a setting named like a built-in one',
+      (m) => (m.settings[0].property = 'view'),
+      'has this property already',
+    ],
+    [
+      'a layer named like a view',
+      (m) => (m.layers = [{ id: 'cutaway', name: 'x', hides: ['cover'] }]),
+      'name of a view',
+    ],
+    ['the name for no model', (m) => (m.id = 'none'), 'stands for no model'],
+  ])('refuses %s', (_, edit, message) => {
+    const found = problems(study(edit)).filter((line) => line.startsWith(modelFile))
+    expect(found.join('\n')).toContain(message)
+  })
+
+  it.each<[string, (lab: any) => void, string]>([
+    ['no model', (l) => delete l.materials[0].model, 'materials[0].model: Name a file'],
+    [
+      'an unknown model',
+      (l) => (l.materials[0].model = 'x'),
+      'materials[0].model: There is no models/x.json',
+    ],
+    ['a model on other equipment', (l) => (l.materials[0].equipment = 'mat'), 'Only the equipment'],
+    ['two of them', (l) => (l.materials[0].quantity = 2), 'one study model'],
+    ['an unknown part', (l) => (l.stages[0].steps[1].target = 'engine-wing'), 'has no part "wing"'],
+    ['an unknown view', (l) => (l.stages[0].steps[0].check.value = 'x-ray'), '"view" is one of: complete'],
+    [
+      'an unknown setting',
+      (l) => (l.stages[0].steps[0].check = equals('color', 'red')),
+      'This model has no "color"',
+    ],
+    [
+      'a value out of reach',
+      (l) => (l.stages[0].steps[0].check = equals('throttle', 120)),
+      'No setting brings "throttle" there. It can be 10, 20',
+    ],
+    ['a step to set a part', (l) => (l.stages[0].steps[1].action = 'set'), 'can only be inspected'],
+    [
+      'a value between two steps',
+      (l) => (l.stages[0].steps[0].check = equals('throttle', 35)),
+      'No setting brings',
+    ],
+    [
+      'a reading that no setting gives',
+      (l) => (l.stages[0].steps[0].check = equals('engine-speed', 3000)),
+      'No setting brings',
+    ],
+    [
+      'a step to set the picked part',
+      (l) => (l.stages[0].steps[0].check = equals('part', 'piston')),
+      'inspect step',
+    ],
+    [
+      'a switch that is on when off',
+      (l) => Object.assign(l.stages[0].steps[0], { action: 'switch-on', check: equals('running', false) }),
+      '"running" is true after this',
+    ],
+    [
+      'a limit on a part',
+      (l) =>
+        (l.hazards = [
+          {
+            id: 'hot',
+            name: 'Hot',
+            severity: 'caution',
+            teaching: 'x',
+            rule: { type: 'limit', target: 'engine-piston', property: 'heat', max: 3 },
+          },
+        ]),
+      'A part has no settings',
+    ],
+    ['a step to wear it', (l) => (l.stages[0].steps[0].action = 'wear'), 'can be inspected, set'],
+  ])('refuses a lab with %s', (_, edit, message) => {
+    expect(problems(study((_, lab) => edit(lab))).join('\n')).toContain(message)
+  })
+
+  it('checks what a lesson shows', () => {
+    const show = (fields: object) =>
+      problems(
+        study((_, __, lesson) =>
+          Object.assign(scene(lesson), { model: 'petrol-engine', target: 'piston' }, fields),
+        ),
+      )
+    expect(show({ target: 'wing' })[0]).toContain('"wing" is not the model or a part of it')
+    expect(show({ view: 'x-ray' })[0]).toContain('The view is one of')
+    expect(show({ step: 'x' })[0]).toContain('has no step "x"')
+    expect(show({ model: undefined, view: 'cutaway' })[0]).toContain('Name the model')
+  })
+
+  it('wants a course to show the model it names, or to say why it has none', () => {
+    const course = (fields: object) =>
+      problems(
+        study((_, lab, __, c) => {
+          if ('model' in fields) lab.materials[0].model = 'petrol-engine'
+          Object.assign(c, fields)
+        }),
+      )
+    expect(course({ model: 'human-heart' })[0]).toContain('There is no models/human-heart.json')
+    expect(course({ model: 'none' })[0]).toContain('Give a reason')
+    expect(course({ model: 'none', modelReason: 'It is about words.' })).toEqual([])
+    expect(problems(sample().set(modelFile, engine))).toEqual([])
+    const files = sample().set(modelFile, engine)
+    const plain = JSON.parse(files.get(courseFile)!)
+    files.set(courseFile, JSON.stringify({ ...plain, model: 'petrol-engine' }))
+    expect(problems(files)[0]).toContain('No lesson, lab or assessment of the course shows this model')
+  })
+})
+
 describe('journeys', () => {
   const journeyFile = 'journeys/nile.json'
   const words = { about: 'A red marker.', story: 'People built here.', sources: ['atlas'] }

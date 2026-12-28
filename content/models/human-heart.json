@@ -1,0 +1,318 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "human-heart",
+  "name": "Human heart",
+  "summary": "The heart of an adult, about as large as a fist, seen from the front. Its left side is on your right, as when you face a person.",
+  "kind": "living",
+  "cut": {
+    "axis": "z",
+    "at": 0.004,
+    "keeps": -1,
+    "removes": "the front half"
+  },
+  "groups": [
+    {
+      "id": "right-side",
+      "name": "Right side, to the lungs"
+    },
+    {
+      "id": "left-side",
+      "name": "Left side, to the body"
+    },
+    {
+      "id": "valves",
+      "name": "Valves"
+    },
+    {
+      "id": "supply",
+      "name": "Supplies the heart itself"
+    }
+  ],
+  "parts": [
+    {
+      "id": "muscle",
+      "name": "Heart muscle",
+      "layer": "shell",
+      "about": "A thick, reddish wall of muscle around the four spaces of the heart. It squeezes and relaxes by itself, and the wall around the left ventricle is the thickest.",
+      "sources": ["anatomy"]
+    },
+    {
+      "id": "septum",
+      "name": "Septum",
+      "layer": "inside",
+      "about": "The wall of muscle down the middle, inside the heart. It keeps the blood of the right side apart from the blood of the left side.",
+      "sources": ["anatomy"],
+      "cut": true
+    },
+    {
+      "id": "right-atrium",
+      "name": "Right atrium",
+      "layer": "inside",
+      "cut": true,
+      "group": "right-side",
+      "about": "The upper space on the right side of the heart. Blood with little oxygen comes in here from the body. The model shows it in blue.",
+      "sources": ["flow", "anatomy"]
+    },
+    {
+      "id": "right-ventricle",
+      "name": "Right ventricle",
+      "layer": "inside",
+      "cut": true,
+      "group": "right-side",
+      "about": "The lower space on the right side of the heart. It pumps blood to the lungs, where the blood takes up oxygen.",
+      "sources": ["flow"]
+    },
+    {
+      "id": "left-atrium",
+      "name": "Left atrium",
+      "layer": "inside",
+      "cut": true,
+      "group": "left-side",
+      "about": "The upper space on the left side, at the back of the heart. Blood full of oxygen comes in here from the lungs. The model shows it in red.",
+      "sources": ["flow"]
+    },
+    {
+      "id": "left-ventricle",
+      "name": "Left ventricle",
+      "layer": "inside",
+      "cut": true,
+      "group": "left-side",
+      "about": "The lower space on the left side, long and pointed at the end. It pumps blood out to the whole body.",
+      "sources": ["flow"]
+    },
+    {
+      "id": "tricuspid-valve",
+      "name": "Tricuspid valve",
+      "layer": "inside",
+      "group": "valves",
+      "about": "Three thin, pale flaps between the right atrium and the right ventricle. They let blood down and close when the ventricle squeezes.",
+      "sources": ["flow", "beat"]
+    },
+    {
+      "id": "mitral-valve",
+      "name": "Mitral valve",
+      "layer": "inside",
+      "group": "valves",
+      "about": "Two thin, pale flaps between the left atrium and the left ventricle. They let blood down and close when the ventricle squeezes.",
+      "sources": ["flow", "beat"]
+    },
+    {
+      "id": "pulmonary-valve",
+      "name": "Pulmonary valve",
+      "layer": "inside",
+      "group": "valves",
+      "about": "Three small, pale pockets at the way out of the right ventricle. They open when blood is pushed out and shut behind it.",
+      "sources": ["flow", "beat"]
+    },
+    {
+      "id": "aortic-valve",
+      "name": "Aortic valve",
+      "layer": "inside",
+      "group": "valves",
+      "about": "Three small, pale pockets at the way out of the left ventricle. They open when blood is pushed out and shut behind it.",
+      "sources": ["flow", "beat"]
+    },
+    {
+      "id": "upper-vena-cava",
+      "name": "Superior vena cava",
+      "layer": "outside",
+      "cut": true,
+      "group": "right-side",
+      "about": "A wide vein from above. It brings blood with little oxygen from the head and arms to the right atrium.",
+      "sources": ["flow"]
+    },
+    {
+      "id": "lower-vena-cava",
+      "name": "Inferior vena cava",
+      "layer": "outside",
+      "cut": true,
+      "group": "right-side",
+      "about": "A wide vein from below. It brings blood with little oxygen from the belly and legs to the right atrium.",
+      "sources": ["flow"]
+    },
+    {
+      "id": "pulmonary-artery",
+      "name": "Pulmonary artery",
+      "layer": "outside",
+      "cut": true,
+      "group": "right-side",
+      "about": "A wide tube that leaves the right ventricle, crosses in front of the aorta and splits in two, one branch for each lung.",
+      "sources": ["flow"]
+    },
+    {
+      "id": "pulmonary-veins",
+      "name": "Pulmonary veins",
+      "layer": "outside",
+      "cut": true,
+      "group": "left-side",
+      "about": "Four short tubes at the back, two from each lung. They bring blood full of oxygen to the left atrium.",
+      "sources": ["flow"]
+    },
+    {
+      "id": "aorta",
+      "name": "Aorta",
+      "layer": "outside",
+      "cut": true,
+      "group": "left-side",
+      "about": "The largest artery of the body. It rises from the left ventricle, bends over in an arch and gives off three branches on top.",
+      "sources": ["flow"]
+    },
+    {
+      "id": "coronary-arteries",
+      "name": "Coronary arteries",
+      "layer": "outside",
+      "cut": true,
+      "group": "supply",
+      "about": "Thin red tubes that start at the aorta and branch over the outside of the heart. They bring the heart muscle its own blood.",
+      "sources": ["flow"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "fill",
+      "name": "Fill",
+      "at": 0.3,
+      "parts": [
+        "right-atrium",
+        "left-atrium",
+        "right-ventricle",
+        "left-ventricle",
+        "tricuspid-valve",
+        "mitral-valve"
+      ],
+      "body": "The heart muscle is relaxed. Blood comes in from the body and the lungs, and runs through the two open valves into the ventricles.",
+      "sources": ["flow", "beat"]
+    },
+    {
+      "id": "top-up",
+      "name": "Top up",
+      "at": 0.56,
+      "parts": ["right-atrium", "left-atrium", "tricuspid-valve", "mitral-valve"],
+      "body": "Both atria squeeze and push a last portion of blood down into the ventricles.",
+      "sources": ["beat"]
+    },
+    {
+      "id": "lub",
+      "name": "Lub",
+      "at": 0.65,
+      "parts": ["tricuspid-valve", "mitral-valve", "right-ventricle", "left-ventricle"],
+      "closeUp": "mitral-valve",
+      "body": "The ventricles start to squeeze. The valves between the atria and the ventricles shut, so no blood goes back. That is the first sound of a heartbeat, the lub.",
+      "sources": ["beat"]
+    },
+    {
+      "id": "out",
+      "name": "Out",
+      "at": 0.78,
+      "parts": [
+        "right-ventricle",
+        "left-ventricle",
+        "pulmonary-valve",
+        "aortic-valve",
+        "pulmonary-artery",
+        "aorta"
+      ],
+      "closeUp": "aortic-valve",
+      "body": "The ventricles squeeze hard. The valves on the way out open. The right side sends blood to the lungs, and the left side sends blood to the body.",
+      "sources": ["flow", "beat"]
+    },
+    {
+      "id": "dub",
+      "name": "Dub",
+      "at": 0.93,
+      "parts": ["pulmonary-valve", "aortic-valve", "pulmonary-artery", "aorta"],
+      "closeUp": "aortic-valve",
+      "body": "The ventricles relax, and the two valves on the way out shut behind the blood. That is the second sound, the dub.",
+      "sources": ["beat"]
+    },
+    {
+      "id": "supply",
+      "name": "Supply",
+      "at": 0.1,
+      "parts": ["coronary-arteries", "aorta"],
+      "body": "The heart muscle needs blood too. The coronary arteries lead a part of the blood from the aorta back over the outside of the heart and into its wall.",
+      "sources": ["flow"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "heart-rate",
+      "name": "heart rate",
+      "min": 60,
+      "max": 100,
+      "step": 5,
+      "value": 70,
+      "unit": "beats a minute"
+    }
+  ],
+  "speed": {
+    "setting": "heart-rate",
+    "from": 0.25,
+    "to": 0.4167
+  },
+  "facts": [
+    {
+      "text": "At rest, 60 to 100 beats a minute is normal.",
+      "sources": ["beat"]
+    },
+    {
+      "text": "A small group of cells in the right atrium starts each beat with an electrical signal. The signal spreads over the atria first and reaches the ventricles a moment later.",
+      "sources": ["beat"]
+    },
+    {
+      "text": "Blood passes through the heart twice on each round: once on the way to the lungs and once on the way to the body.",
+      "sources": ["flow"]
+    }
+  ],
+  "simplifies": [
+    "The model beats four times slower than a real heart, so that the valves can be watched.",
+    "Blood with little oxygen is drawn in blue. Real blood is dark red then, and never blue.",
+    "The fine cords that hold the edges of the valves, the fat on the outside and the thin bag around the heart are left out.",
+    "The way the signal travels through the muscle is not shown.",
+    "Every heart is a little different. The branches of the coronary arteries are drawn in a simple, common pattern.",
+    "A real heart twists as it squeezes. This one only gets narrower and shorter."
+  ],
+  "sources": [
+    {
+      "id": "flow",
+      "title": "How Blood Flows through the Heart",
+      "publisher": "National Heart, Lung, and Blood Institute",
+      "url": "https://www.nhlbi.nih.gov/health/heart/blood-flow",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Oxygen-poor blood from the body enters your heart through two large veins called the superior and inferior vena cava.",
+        "The oxygen-rich blood from the lungs then enters the left atrium and is pumped to the left ventricle.",
+        "When blood leaves the heart to go to the rest of the body, it travels through a large artery called the aorta.",
+        "Heart valves control the flow of blood so that it moves in the right direction.",
+        "Your coronary arteries supply blood to your heart."
+      ]
+    },
+    {
+      "id": "beat",
+      "title": "How the Heart Beats",
+      "publisher": "National Heart, Lung, and Blood Institute",
+      "url": "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The signal begins in a group of cells, called pacemaker cells, located in the sinoatrial (SA) node in the right atrium.",
+        "The electrical signal travels through the atria, causing them to pump blood into the ventricles.",
+        "After your atria pump blood into the ventricles, the valves between the atria and ventricles close to prevent backflow.",
+        "At rest, a heart rate of 60 to 100 beats per minute is normal."
+      ]
+    },
+    {
+      "id": "anatomy",
+      "title": "What the Heart Looks Like",
+      "publisher": "National Heart, Lung, and Blood Institute",
+      "url": "https://www.nhlbi.nih.gov/health/heart/anatomy",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The two upper chambers of your heart are called atria",
+        "An internal wall of tissue divides the right and left sides of your heart."
+      ]
+    }
+  ]
+}

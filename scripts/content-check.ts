@@ -29,6 +29,6 @@ if (problems.length > 0) {
   process.exitCode = 1
 } else {
   console.log(
-    `Content is valid: ${library.subjects.size} subjects, ${library.courses.size} courses, ${library.banks.size} item banks, ${library.wings.size} museum wings, ${library.journeys.size} journeys, ${library.pathways.size} pathways, facts for ${library.states.size} of 51 states.`,
+    `Content is valid: ${library.subjects.size} subjects, ${library.courses.size} courses, ${library.banks.size} item banks, ${library.wings.size} museum wings, ${library.journeys.size} journeys, ${library.models.size} study models, ${library.pathways.size} pathways, facts for ${library.states.size} of 51 states.`,
   )
 }

@@ -22,6 +22,7 @@ content/
   wings/media/
   journeys/<journey>.json         places on the globe, shared by courses
   journeys/media/
+  models/<model>.json             a study model, shared by courses
   pathways/<pathway>.json         a route toward a trade, technical field or advanced study
   standards/                      reference lists of standards codes, with their own format (#44)
   courses/<course>/
@@ -51,6 +52,7 @@ A subject has an `id`, `title`, `summary` and `interests`, which says what kind 
 | `modalities` | Any of `read`, `watch`, `listen`, `interact`, `hands-on` |
 | `minutes` | Total of all lessons, labs and assessments |
 | `sources` | At least one. See below |
+| `model` | Optional. The [study model](#study-model) of the main subject, which a lesson, lab or assessment of the course has to show. Write `"none"` when a model would not help, with the reason in `modelReason` |
 | `units` | Each has an ordered list of `activities`, `{ "type": "lesson", "id": "one-part" }` |
 
 A **source** has an `id`, `title`, `publisher`, `https` link in `url`, and the date it was `accessed`. `use` is `reference` when facts were checked against it, or `adapted` when its text or media is reused. Adapted material needs a `license` of `public-domain`, `cc0` or `cc-by`, plus a row in `THIRD-PARTY-NOTICES.md`. See the [licensing policy](../licensing.md).
@@ -73,7 +75,7 @@ A lesson has `skills`, `modalities`, `minutes`, an optional `place` (`variant`, 
 | `narrated` | `transcript`. Optional `audio` recording and `image` |
 | `example` | A worked example: `problem`, `work` (revealed one step at a time) and `answer` |
 | `widget` | `widget` id, `settings`, and a `fallback` that teaches the same idea in text. Available: `fraction-bar` (`parts`, `max-parts` up to 24) |
-| `scene` | `cue` (`focus`, `highlight`, `show`, `hide`, `play`), `target` object id, and a `body` that also makes sense in 2D mode |
+| `scene` | `cue` (`focus`, `highlight`, `show`, `hide`, `play`), `target` object id, and a `body` that also makes sense in 2D mode. Optional `model` with `view` and `step`, to show a [study model](#study-model). The target is then the model or one of its parts |
 | `check` | A quick check holding one `item`, and optional `others` the app may use in its place. See [Lessons that adapt](../adaptive/lessons.md#writing-quick-checks) |
 
 ## Lab
@@ -83,6 +85,7 @@ A lesson has `skills`, `modalities`, `minutes`, an optional `place` (`variant`, 
 | `goal` | What the learner is trying to do |
 | `difficulty` | How hard the lab is for its grade, on the same scale as items |
 | `materials` | `id`, `name`, `equipment` id, and `quantity`, which is 1 unless set. Optional `values`, such as `{ "length": 2.375 }`, say how large each piece is. `"only": true` on a chart or a tray says that [nothing else may lie on it](../environments/labs.md#only-the-right-things) at the end. [Labs](../environments/labs.md) lists them |
+| `materials` with a model | `"equipment": "study-model"` with `"model": "petrol-engine"` puts a [study model](#study-model) in the room, one for each lab |
 | `stages` | Groups of steps, done one group after another. `ordered` says whether the steps in the group must be done in order |
 | `hazards` | `name`, `severity` (`caution` or `danger`), `teaching`, and a `rule` that detects it. Trade labs need at least one. Use `[]` when there are none |
 | `guidance` | Levels offered: `guided`, `hinted`, `independent` |
@@ -145,6 +148,41 @@ Rooms and exhibits share one set of ids, because lessons and labs refer to both.
 
 A journey is a set of places on the globe. A geography course happens there, and a lesson of any other course can go there by naming it in `place`: `{ "journey": "rivers", "bay": "giza" }`. The learner starts at the globe, or at the site that `bay` names. A journey has an `id`, `title`, `summary`, `sources` as in a course, and `locations`. [The globe and places to visit](../environments/places.md) explains each field and lists the shapes. A journey goes out with the app, with its pictures, when a published course names it. Images are files in `journeys/media/`.
 
+## Study model
+
+A study model is the thing a course teaches, such as an engine or a heart. It stands in the room of the course, whichever room that is, and the learner can see it complete, transparent or cut open. This file holds its words and rules. Its shapes are made by a script in `art/`. [Study models](../environments/study-models.md) explains both. `models/petrol-engine.json` and `models/human-heart.json` are complete examples.
+
+| Field | Meaning |
+| --- | --- |
+| `id`, `name`, `summary` | `summary` says what it is and how large |
+| `kind` | `machine`, `living` or `other`. It decides the color of the cut faces |
+| `cut` | Where the cut runs: the `axis`, the place `at` in meters, the side that it `keeps` (1 or -1), and what it `removes` in words, such as "the front half" |
+| `parts` | `id`, `name`, `about` (what a person would see and what it does), a `layer`, and optional `group` and `sources`. `shell` is what the views open, `inside` is what they show, and `outside` stands beside the shell, such as a pipe. `"cut": true` cuts an inside or outside part together with the shell, such as oil in a case. Give `sources` when `about` says more than what can be seen |
+| `groups` | Optional. Parts that do one job together, shown as a legend |
+| `layers` | Optional. More views for a model with more than one shell, from the outside in. Each has a `name`, such as "muscles", and lists the parts it `hides` |
+| `steps` | Optional. A process, step by step: `name`, `body`, the `parts` it is about, where the process stands (`at`, from 0 to 1 through one cycle), optional `closeUp` (a part shown large), and `sources` |
+| `speed` | Needed with steps. Cycles a second on the screen, `from` the lowest `to` the highest value of a `setting`. At most 2 |
+| `settings` | Optional. What the learner can change, such as the throttle: `property`, `name`, `min`, `max`, `step`, `value` and `unit` |
+| `readings` | Optional. Numbers that follow a setting in a straight line, such as the engine speed |
+| `facts` | Optional. Each has a `text` and `sources` |
+| `simplifies` | Where the model differs from the real thing. At least one entry |
+| `sources` | As in a course, each with `quotes`: the words of the source that back the model, exactly as they are there |
+
+A lab uses the model as a material and its parts as `<material>-<part>`:
+
+```json
+"materials": [{ "id": "engine", "name": "Petrol engine", "equipment": "study-model", "model": "petrol-engine" }]
+```
+
+```json
+{ "id": "open", "instruction": "Cut the engine open.", "action": "set", "target": "engine", "check": { "type": "equals", "property": "view", "value": "cutaway" } },
+{ "id": "find-piston", "instruction": "Find the part that slides up and down.", "action": "inspect", "target": "engine-piston", "find": true, "check": { "type": "done" } }
+```
+
+A check can read `view`, `step` (counted from 1, and 0 for none), `running`, `part` (the picked part), and every setting and reading. A part can only be inspected.
+
+A model goes out with the app when a published course shows it. An item bank cannot use one. Any change to a model is a change to every course that shows it.
+
 ## Pathway
 
 A pathway leads from the baseline to a kind of work or study. The [recommender](../adaptive/model.md#9-pathways-27) ranks pathways by `aptitudes` and `interests`. Both are our own estimates, informed by the interest codes on O*NET.
@@ -170,6 +208,7 @@ A pathway leads from the baseline to a kind of work or study. The [recommender](
 
 - A history course names a wing that exists, and every `bay` in it is a room of that wing.
 - A journey that is named exists, and a `bay` beside it is a location with a site. A history course names its wing, and only its lessons, labs and assessments name a journey.
+- A model that is named exists, with the parts, views, steps and settings that are asked for, and a check only asks for a value the model can reach.
 - Every course has at least one lab and one assessment.
 - Every activity in `course.json` has a file, and every file is used exactly once.
 - Every course skill is taught by a lesson or lab and covered by an assessment item. Items may also use the course prerequisites.

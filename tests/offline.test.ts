@@ -13,6 +13,7 @@ const build = (over: Record<string, string> = {}) =>
       'content/index.json': '{}',
       'content/wings/rivers.json': '{}',
       'content/journeys/nile.json': '{}',
+      'content/models/heart.json': '{}',
       'content/courses/parts/course.json': '{}',
       'content/courses/parts/media/a.webp': 'a',
       'licenses/font.txt': 'license',
@@ -34,12 +35,14 @@ it('sorts the files into what is kept from the start, places and courses', () =>
   expect(manifest.places).toEqual([
     'assets/models/saw.glb',
     'content/journeys/nile.json',
+    'content/models/heart.json',
     'content/states.json',
     'content/wings/rivers.json',
   ])
   expect(filesOf(manifest, 'parts')).toEqual([
     'assets/models/saw.glb',
     'content/journeys/nile.json',
+    'content/models/heart.json',
     'content/states.json',
     'content/wings/rivers.json',
     'content/courses/parts/course.json',

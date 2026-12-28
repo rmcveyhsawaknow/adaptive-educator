@@ -174,6 +174,9 @@ const materialSchema = z.strictObject({
     .boolean()
     .optional()
     .describe('At the end nothing may lie on it but what the steps put there, such as a chart for sorting'),
+  model: id
+    .optional()
+    .describe('Id of a file in models/. Only for the equipment "study-model", which needs it'),
 })
 
 const equalsCheck = z
@@ -479,13 +482,25 @@ export const lessonStepSchema = z.discriminatedUnion('type', [
     settings: z.record(id, z.union([z.string(), z.number(), z.boolean()])).optional(),
     fallback: markdown.describe('Teaches the same idea in text when the widget cannot run'),
   }),
-  z.strictObject({
-    ...stepFields,
-    type: z.literal('scene'),
-    cue: z.enum(['focus', 'highlight', 'show', 'hide', 'play']),
-    target: id.describe('Object id in the environment'),
-    body: markdown.describe('Describes what the scene shows, so the step works in 2D mode'),
-  }),
+  z
+    .strictObject({
+      ...stepFields,
+      type: z.literal('scene'),
+      cue: z.enum(['focus', 'highlight', 'show', 'hide', 'play']),
+      target: id.describe(
+        'Object id in the environment. With a model, its id or the id of one of its parts',
+      ),
+      body: markdown.describe('Describes what the scene shows, so the step works in 2D mode'),
+      model: id.optional().describe('Id of a file in models/, which then stands in the room'),
+      view: id
+        .optional()
+        .describe('How the model is shown: complete, transparent, cutaway or a layer of it'),
+      step: id.optional().describe('Id of the step of the model that is shown'),
+    })
+    .refine((step) => step.model !== undefined || (step.view === undefined && step.step === undefined), {
+      path: ['model'],
+      error: 'Name the model that the view or step belongs to',
+    }),
   z
     .strictObject({
       ...stepFields,
@@ -540,6 +555,9 @@ const unitSchema = z.strictObject({
   activities: z.array(activitySchema).min(1).describe('In the order the learner does them'),
 })
 
+/** What a course writes as its `model` when it has none, on purpose. */
+const NO_MODEL = 'none'
+
 const courseKind = z.enum([
   'book',
   'trade',
@@ -548,26 +566,35 @@ const courseKind = z.enum([
   'geography',
 ] as const satisfies readonly CourseKind[])
 
-export const courseSchema = z.strictObject({
-  ...editorSchema,
-  id,
-  status: z.enum(['draft', 'published']).describe('Learners only see published courses'),
-  subject: id,
-  title: label,
-  summary: markdown,
-  gradeBand: gradeBandSchema,
-  environment: placeSchema.extend({
-    kind: courseKind.describe('Chooses the environment. Book work follows the learner preference'),
-  }),
-  interests: interestsSchema.optional().describe('Only when it differs from the subject'),
-  skills: skills.describe('Skills the course teaches'),
-  prerequisites: z.array(skillId).optional().describe('Skills the learner should already have'),
-  standards: standards.min(1),
-  modalities: z.array(modalitySchema).min(1).refine(uniqueValues, 'The same modality is listed twice'),
-  minutes: z.number().int().min(1).describe('Total of all lessons, labs and assessments'),
-  sources: sources.min(1),
-  units: z.array(unitSchema).min(1).refine(uniqueIds, uniqueIdsMessage),
-})
+export const courseSchema = z
+  .strictObject({
+    ...editorSchema,
+    id,
+    status: z.enum(['draft', 'published']).describe('Learners only see published courses'),
+    subject: id,
+    title: label,
+    summary: markdown,
+    gradeBand: gradeBandSchema,
+    environment: placeSchema.extend({
+      kind: courseKind.describe('Chooses the environment. Book work follows the learner preference'),
+    }),
+    interests: interestsSchema.optional().describe('Only when it differs from the subject'),
+    skills: skills.describe('Skills the course teaches'),
+    prerequisites: z.array(skillId).optional().describe('Skills the learner should already have'),
+    standards: standards.min(1),
+    modalities: z.array(modalitySchema).min(1).refine(uniqueValues, 'The same modality is listed twice'),
+    minutes: z.number().int().min(1).describe('Total of all lessons, labs and assessments'),
+    sources: sources.min(1),
+    units: z.array(unitSchema).min(1).refine(uniqueIds, uniqueIdsMessage),
+    model: id
+      .optional()
+      .describe('The study model of the main subject, a file in models/. "none" when no model would help'),
+    modelReason: markdown.optional().describe('Why the course has no study model. Only with "none"'),
+  })
+  .refine((course) => (course.model === NO_MODEL) === (course.modelReason !== undefined), {
+    path: ['modelReason'],
+    error: 'Give a reason when the model is "none", and only then',
+  })
 
 export const lessonSchema = z.strictObject({
   ...editorSchema,
@@ -779,6 +806,196 @@ export const wingSchema = z
   })
   .describe('A wing of the museum, with its rooms and exhibits')
 
+// --- Study models ---
+
+/** The three views that every study model has. A model can add layers that come off, such as skin. */
+export const MODEL_VIEWS = ['complete', 'transparent', 'cutaway'] as const
+
+const plainText = (max: number) =>
+  text(max)
+    .regex(/^[^\r\n]*$/, 'Must be a single paragraph')
+    .refine((value) => !html.test(value), htmlMessage)
+    .refine(
+      (value) => !link.test(value) && !value.includes('**'),
+      'This is plain text, without Markdown or links',
+    )
+
+/** What a thing of the room uses already, so a setting or reading cannot have the name. */
+const MODEL_PROPERTIES = ['view', 'step', 'running', 'part', 'turn', 'zoom', 'placed']
+const property = id.refine(
+  (name) => !MODEL_PROPERTIES.includes(name),
+  'Every study model has this property already. Choose another id',
+)
+
+const modelPartSchema = z
+  .strictObject({
+    id,
+    name: label.max(40).describe('Short, because it stands beside the model'),
+    about: plainText(400).describe(
+      'What a person would see and what it does. It is all that a learner without the picture gets',
+    ),
+    layer: z
+      .enum(['shell', 'inside', 'outside'])
+      .describe(
+        '"shell" is made clear or cut open. "inside" is what that shows. "outside" stands beside the shell and looks the same in every view, unless `cut` is true',
+      ),
+    cut: z
+      .boolean()
+      .optional()
+      .describe('Cut open together with the shell, though it is no part of it, such as oil in a case'),
+    group: id.optional().describe('Id of a group'),
+    sources: cites,
+  })
+  .refine((part) => part.layer !== 'shell' || part.cut === undefined, {
+    path: ['cut'],
+    error: 'The shell is always cut',
+  })
+
+const modelStepSchema = z.strictObject({
+  id,
+  name: label.max(40),
+  body: plainText(500).describe('One to three sentences, shown in the page and read aloud'),
+  parts: ids.describe('The parts this step is about. The others step back'),
+  at: share.describe('Where the process stands, from 0 to 1 through one full cycle'),
+  closeUp: id.optional().describe('Id of the part shown large in a corner of the picture'),
+  sources: ids.describe('Ids of the sources that back this'),
+})
+
+const modelSettingSchema = z
+  .strictObject({
+    property,
+    name: label.max(40).describe('In lowercase, as in "Set the throttle"'),
+    min: z.number(),
+    max: z.number(),
+    step: z.number().positive(),
+    value: z.number().describe('At the start'),
+    unit: label.max(20).optional(),
+  })
+  .refine((setting) => setting.min < setting.max, { path: ['max'], error: 'max is not above min' })
+  .refine((setting) => setting.value >= setting.min && setting.value <= setting.max, {
+    path: ['value'],
+    error: 'The value is outside min and max',
+  })
+  .refine(
+    ({ min, max, value, step }) =>
+      [max, value].every((at) => Math.abs((at - min) / step - Math.round((at - min) / step)) < 1e-6),
+    { path: ['step'], error: 'Whole steps from min have to reach both value and max' },
+  )
+
+const uniqueProperties = (list: readonly { property: string }[]) =>
+  uniqueValues(list.map(({ property }) => property))
+
+export const modelSchema = z
+  .strictObject({
+    ...editorSchema,
+    id: id.refine((name) => name !== NO_MODEL, '"none" stands for no model'),
+    name: label.max(60),
+    summary: plainText(400).describe('What it is and how large'),
+    kind: z
+      .enum(['machine', 'living', 'other'])
+      .describe('Decides the color of cut faces. See docs/design/art-direction.md'),
+    cut: z
+      .strictObject({
+        axis: z.enum(['x', 'y', 'z']).describe('x points right, y up and z to the learner'),
+        at: z.number().describe('Where the cut is on that axis, in meters from the origin of the model'),
+        keeps: z
+          .union([z.literal(1), z.literal(-1)])
+          .describe('The side that stays: 1 above the cut, -1 below it'),
+        removes: label.max(60).describe('What is cut away, in words, such as "the front half"'),
+      })
+      .describe('The cut of the cutaway view'),
+    layers: z
+      .array(
+        z.strictObject({
+          id,
+          name: label.max(40).describe('What is then seen, such as "muscles"'),
+          hides: ids.describe('Ids of the parts that come off, besides those of the layers before it'),
+        }),
+      )
+      .min(1)
+      .max(4)
+      .refine(uniqueIds, uniqueIdsMessage)
+      .refine(
+        (layers) => !layers.some((layer) => (MODEL_VIEWS as readonly string[]).includes(layer.id)),
+        'A layer cannot have the name of a view that every model has',
+      )
+      .optional()
+      .describe('More views, from the outside in, for a model with more to take off than one shell'),
+    groups: z
+      .array(z.strictObject({ id, name: label.max(40) }))
+      .min(1)
+      .max(8)
+      .refine(uniqueIds, uniqueIdsMessage)
+      .optional()
+      .describe('Parts that do one job together, shown as a legend'),
+    parts: z.array(modelPartSchema).min(2).max(40).refine(uniqueIds, uniqueIdsMessage),
+    steps: z
+      .array(modelStepSchema)
+      .min(1)
+      .max(10)
+      .refine(uniqueIds, uniqueIdsMessage)
+      .optional()
+      .describe('A process, one step at a time. Left out when nothing in it moves or changes'),
+    settings: z
+      .array(modelSettingSchema)
+      .min(1)
+      .max(4)
+      .refine(uniqueProperties, 'Two settings have the same property')
+      .optional(),
+    speed: z
+      .strictObject({
+        setting: id.optional().describe('The setting that changes it'),
+        from: z.number().positive().max(2).describe('Cycles a second at the lowest setting'),
+        to: z.number().positive().max(2).describe('Cycles a second at the highest setting'),
+      })
+      .optional()
+      .describe('How fast the process runs on the screen. Needed when there are steps'),
+    readings: z
+      .array(
+        z.strictObject({
+          property,
+          name: label.max(40),
+          setting: id.describe('The setting that changes it'),
+          from: z.number().describe('At the lowest setting'),
+          to: z.number().describe('At the highest setting'),
+          unit: label.max(20).optional(),
+        }),
+      )
+      .min(1)
+      .max(4)
+      .refine(uniqueProperties, 'Two readings have the same property')
+      .optional()
+      .describe('Numbers that follow a setting in a straight line, such as the engine speed'),
+    facts: z
+      .array(z.strictObject({ text: plainText(400), sources: ids }))
+      .min(1)
+      .max(8)
+      .optional()
+      .describe('Each needs a source'),
+    simplifies: z
+      .array(plainText(300))
+      .min(1)
+      .max(12)
+      .describe('Where the model differs from the real thing, so nobody learns a simplification as a fact'),
+    sources: z
+      .array(
+        sourceSchema.extend({
+          quotes: z
+            .array(plainText(300))
+            .min(1)
+            .max(8)
+            .describe('The words of the source that back the model, exactly as they are there'),
+        }),
+      )
+      .min(1)
+      .refine(uniqueIds, uniqueIdsMessage)
+      .refine(
+        (list) => list.every((source) => source.use === 'reference' || source.license !== undefined),
+        'Adapted material needs its license',
+      ),
+  })
+  .describe('A thing that a course teaches, shown in its room as a model that can be opened')
+
 const aptitudesSchema = z
   .strictObject(
     Object.fromEntries(DIMENSIONS.map((name) => [name, share.optional()])) as Record<
@@ -946,6 +1163,7 @@ export const fileSchemas = {
   wing: wingSchema,
   journey: journeySchema,
   pathway: pathwaySchema,
+  model: modelSchema,
 }
 
 export type GradeBand = z.infer<typeof gradeBandSchema>
@@ -971,3 +1189,7 @@ export type Journey = z.infer<typeof journeySchema>
 export type Wing = z.infer<typeof wingSchema>
 export type WingRoom = z.infer<typeof wingRoomSchema>
 export type Exhibit = z.infer<typeof exhibitSchema>
+export type StudyModel = z.infer<typeof modelSchema>
+export type ModelPart = z.infer<typeof modelPartSchema>
+export type ModelStep = z.infer<typeof modelStepSchema>
+export type ModelSetting = z.infer<typeof modelSettingSchema>

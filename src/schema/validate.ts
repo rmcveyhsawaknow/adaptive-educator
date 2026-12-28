@@ -7,6 +7,8 @@ import {
   journeySchema,
   labSchema,
   lessonSchema,
+  MODEL_VIEWS,
+  modelSchema,
   pathwaySchema,
   skillsSchema,
   subjectSchema,
@@ -22,6 +24,7 @@ import {
   type Pathway,
   type SkillFile,
   type Source,
+  type StudyModel,
   type Subject,
   type Wing,
 } from './content.ts'
@@ -53,6 +56,8 @@ export interface ContentLibrary {
   /** Places on the globe, which courses share. */
   journeys: Map<string, Journey>
   pathways: Map<string, Pathway>
+  /** Study models, which labs, tasks, lessons and courses name. */
+  models: Map<string, StudyModel>
   /** What each US state asks for, by postal code. */
   states: Map<string, StateFacts>
 }
@@ -66,7 +71,7 @@ type Path = readonly PropertyKey[]
 type Report = (file: string, path: Path, message: string) => void
 
 const layout =
-  'Files belong in subjects/<id>.json, skills/<subject>.json, banks/<id>.json, wings/<id>.json, journeys/<id>.json, pathways/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments}/<id>.json or a media/ folder beside them'
+  'Files belong in subjects/<id>.json, skills/<subject>.json, banks/<id>.json, wings/<id>.json, journeys/<id>.json, pathways/<id>.json, models/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments}/<id>.json or a media/ folder beside them'
 
 const mediaFile = /^(banks|wings|journeys|courses\/[^/]+)\/media\/.+$/
 
@@ -100,6 +105,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     wings: new Map(),
     journeys: new Map(),
     pathways: new Map(),
+    models: new Map(),
     states: new Map(),
   }
   const problems: ContentProblem[] = []
@@ -153,7 +159,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
       if (courseId) partsOf(courseId)
       continue
     }
-    const top = /^(subjects|skills|banks|wings|journeys|pathways)\/([^/]+)\.json$/.exec(file)
+    const top = /^(subjects|skills|banks|wings|journeys|pathways|models)\/([^/]+)\.json$/.exec(file)
     const part = /^courses\/([^/]+)\/(?:(course)|(lessons|labs|assessments)\/([^/]+))\.json$/.exec(file)
     if (top?.[1] === 'subjects') {
       const subject = read(file, subjectSchema, top[2])
@@ -171,6 +177,9 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     } else if (top?.[1] === 'pathways') {
       const pathway = read(file, pathwaySchema, top[2])
       if (pathway) library.pathways.set(top[2], pathway)
+    } else if (top?.[1] === 'models') {
+      const model = read(file, modelSchema, top[2])
+      if (model) library.models.set(top[2], model)
     } else if (top) {
       const bank = read(file, bankSchema, top[2])
       if (bank) library.banks.set(top[2], bank)
@@ -229,6 +238,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     checkCourse(courseId, content, files, needs, report)
     checkWings(courseId, content, library.wings, files, report)
     checkJourneys(courseId, content, library.journeys, files, report)
+    checkModels(courseId, content, library.models, files, report)
     checkSkillIds(file, course)
     for (const folder of Object.values(folders))
       for (const [id, document] of entry[folder])
@@ -240,13 +250,22 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     checkSubject(file, bank.subject)
     checkReferences(bank, file, 'banks', bank.sources ?? [], files, report)
     checkSkillIds(file, bank)
-    bank.items.forEach((item, i) => checkItem(item, file, ['items', i], report))
+    bank.items.forEach((item, i) => {
+      checkItem(item, file, ['items', i], report)
+      if (item.type === 'task' && item.materials.some(({ equipment }) => equipment === STUDY_MODEL))
+        report(file, ['items', i, 'materials'], 'A study model belongs to a course, not to an item bank')
+    })
   }
 
   for (const [id, wing] of library.wings)
     checkReferences(wing, `wings/${id}.json`, 'wings', wing.sources, files, report)
   for (const [id, journey] of library.journeys)
     checkReferences(journey, `journeys/${id}.json`, 'journeys', journey.sources, files, report)
+
+  for (const [id, model] of library.models) {
+    checkReferences(model, `models/${id}.json`, 'models', model.sources, files, report)
+    checkModel(model, `models/${id}.json`, report)
+  }
 
   const skillsById = new Map([...library.skills.values()].flatMap((f) => f.skills).map((s) => [s.id, s]))
   for (const [id, pathway] of library.pathways) {
@@ -577,6 +596,264 @@ function checkJourneys(
       if (place) check(`courses/${courseId}/${folder}/${id}.json`, ['place'], place)
 }
 
+/** The ids inside a study model have to agree, and it needs something to open and something to find in it. */
+function checkModel(model: StudyModel, file: string, report: Report) {
+  const { parts, groups = [], layers = [], steps = [], settings = [], readings = [], speed } = model
+  const partIds = new Set(parts.map(({ id }) => id))
+  const known = (list: ReadonlySet<string>, id: string | undefined, path: Path, what: string) => {
+    if (id !== undefined && !list.has(id)) report(file, path, `This model has no ${what} "${id}"`)
+  }
+  if (!parts.some(({ layer }) => layer === 'shell'))
+    report(file, ['parts'], 'No part is a shell, so there is nothing to see through or cut open')
+  if (!parts.some(({ layer }) => layer === 'inside'))
+    report(file, ['parts'], 'No part is inside, so opening the shell shows nothing')
+  const groupIds = new Set(groups.map(({ id }) => id))
+  parts.forEach(({ group }, i) => known(groupIds, group, ['parts', i, 'group'], 'group'))
+  const hidden = new Set<string>()
+  layers.forEach(({ hides }, i) =>
+    hides.forEach((id, h) => {
+      const at = ['layers', i, 'hides', h]
+      known(partIds, id, at, 'part')
+      if (!partIds.has(id)) return
+      if (hidden.has(id)) report(file, at, 'An earlier layer already takes this part off')
+      hidden.add(id)
+    }),
+  )
+  if (hidden.size === partIds.size) report(file, ['layers'], 'The last layer has no parts left')
+  steps.forEach(({ parts, closeUp }, i) => {
+    parts.forEach((id, p) => known(partIds, id, ['steps', i, 'parts', p], 'part'))
+    known(partIds, closeUp, ['steps', i, 'closeUp'], 'part')
+  })
+  if (steps.length > 0 && !speed) report(file, ['speed'], 'Say how fast the steps run')
+  if (speed && !steps.length) report(file, ['speed'], 'There are no steps to run')
+  const settingIds = new Set(settings.map(({ property }) => property))
+  known(settingIds, speed?.setting, ['speed', 'setting'], 'setting')
+  if (speed && speed.setting === undefined && speed.from !== speed.to)
+    report(file, ['speed', 'setting'], 'Name the setting that changes the speed, or give one speed')
+  readings.forEach(({ property, setting }, i) => {
+    known(settingIds, setting, ['readings', i, 'setting'], 'setting')
+    if (settingIds.has(property))
+      report(file, ['readings', i, 'property'], `"${property}" is a setting already`)
+  })
+}
+
+type FindModel = (id: string, file: string, path: Path) => StudyModel | undefined
+
+/** Looks up a model that a course names. One that did not parse has its own problems listed. */
+const findModel =
+  (
+    models: ReadonlyMap<string, StudyModel>,
+    files: ReadonlyMap<string, string>,
+    report: Report,
+  ): FindModel =>
+  (id, file, path) => {
+    if (!files.has(`models/${id}.json`)) report(file, path, `There is no models/${id}.json`)
+    return models.get(id)
+  }
+
+/** The study model among the materials of a lab or a task, and the steps that use it or its parts. */
+function checkStudyMaterials(
+  { materials, stages, hazards }: Pick<Lab, 'materials' | 'stages' | 'hazards'>,
+  file: string,
+  path: Path,
+  find: FindModel,
+  report: Report,
+) {
+  const shown = materials.flatMap((material, i) => {
+    const at = [...path, 'materials', i]
+    if (material.equipment !== STUDY_MODEL) {
+      if (material.model !== undefined)
+        report(file, [...at, 'model'], `Only the equipment "${STUDY_MODEL}" has a model`)
+      return []
+    }
+    if (material.model === undefined) report(file, [...at, 'model'], 'Name a file in models/')
+    if ((material.quantity ?? 1) > 1) report(file, [...at, 'quantity'], 'A room has one study model')
+    if (material.values) report(file, [...at, 'values'], 'A study model takes its settings from its file')
+    return [{ at, id: material.id, name: material.model }]
+  })
+  if (shown.length > 1) report(file, shown[1].at, 'A room has one study model')
+  const [first] = shown
+  const model = first?.name === undefined ? undefined : find(first.name, file, [...first.at, 'model'])
+  if (!model) return
+  const parts = new Set(model.parts.map((part) => `${first.id}-${part.id}`))
+  materials.forEach(({ id }, i) => {
+    if (parts.has(id))
+      report(file, [...path, 'materials', i, 'id'], 'A part of the study model has this id in the room')
+  })
+  const others = new Set(materials.map(({ id }) => id))
+  const known = (id: string | undefined, at: Path) => {
+    if (id?.startsWith(`${first.id}-`) && !parts.has(id) && !others.has(id))
+      report(file, at, `The model "${model.id}" has no part "${id.slice(first.id.length + 1)}"`)
+  }
+  const check = (
+    { target, check }: { target: string; check: ProcedureCheck },
+    at: Path,
+    action?: string,
+  ) => {
+    known(target, [...at, 'target'])
+    if (parts.has(target)) {
+      if (action !== undefined && action !== 'inspect')
+        report(file, [...at, 'action'], 'A part of a study model can only be inspected')
+      if (check.type !== 'done')
+        report(file, [...at, 'check'], 'A part has no settings. Use { "type": "done" }')
+      return
+    }
+    if (target !== first.id) return
+    if (action !== undefined && !['inspect', 'set', 'switch-on', 'switch-off'].includes(action))
+      report(file, [...at, 'action'], 'A study model can be inspected, set, switched on and switched off')
+    if (action?.startsWith('switch') && !model.steps)
+      report(file, [...at, 'action'], 'This model has no process to run')
+    if (check.type === 'done') return
+    const { property } = check
+    const value = check.type === 'equals' ? check.value : undefined
+    if (action?.startsWith('switch') && property !== 'running')
+      report(file, [...at, 'check', 'property'], 'Switching the model on or off only changes "running"')
+    else if (action?.startsWith('switch') && value !== (action === 'switch-on'))
+      report(file, [...at, 'check', 'value'], `"running" is ${action === 'switch-on'} after this`)
+    else if (action === 'set' && property === 'part')
+      report(file, [...at, 'check', 'property'], 'A part is picked with an inspect step')
+    else if (action === 'set' && property === 'running')
+      report(file, [...at, 'action'], 'Use switch-on or switch-off')
+    else checkModelValue(model, check, file, [...at, 'check'], report)
+  }
+  stages.forEach((stage, s) =>
+    stage.steps.forEach((step, i) => {
+      const at = [...path, 'stages', s, 'steps', i]
+      check(step, at, step.action)
+      step.given?.forEach((given, g) => check(given, [...at, 'given', g]))
+      for (const field of ['with', 'to'] as const) {
+        known(step[field], [...at, field])
+        if (step[field] === first.id || parts.has(step[field] ?? ''))
+          report(file, [...at, field], 'A study model is no tool and nothing goes on it')
+      }
+    }),
+  )
+  hazards.forEach(({ rule }, h) => {
+    if (rule.type !== 'require-before') known(rule.target, [...path, 'hazards', h, 'rule', 'target'])
+    if (rule.type === 'limit' && parts.has(rule.target))
+      report(file, [...path, 'hazards', h, 'rule', 'target'], 'A part has no settings')
+    if (rule.type === 'limit' && rule.target === first.id && !numbersOf(model).has(rule.property))
+      report(file, [...path, 'hazards', h, 'rule', 'property'], `This model has no "${rule.property}"`)
+  })
+}
+
+type ProcedureCheck = Lab['stages'][number]['steps'][number]['check']
+
+/** The values that a learner can bring each number of a model to. */
+function numbersOf({ steps = [], settings = [], readings = [] }: StudyModel): Map<string, number[]> {
+  const values = new Map(
+    settings.map(({ property, min, max, step }) => [
+      property,
+      Array.from({ length: Math.floor((max - min) / step + 1e-9) + 1 }, (_, i) => min + i * step),
+    ]),
+  )
+  for (const { property, setting, from, to } of readings) {
+    const { min, max } = settings.find((entry) => entry.property === setting) ?? { min: 0, max: 1 }
+    const at = (value: number) => from + ((value - min) / (max - min)) * (to - from)
+    values.set(property, (values.get(setting) ?? []).map(at))
+  }
+  if (steps.length)
+    values.set(
+      'step',
+      Array.from({ length: steps.length + 1 }, (_, i) => i),
+    )
+  return values
+}
+
+const viewsOf = ({ layers = [] }: StudyModel): string[] => [...MODEL_VIEWS, ...layers.map(({ id }) => id)]
+
+/** Whether a learner can bring the model to what a step asks for. */
+function checkModelValue(
+  model: StudyModel,
+  check: Exclude<ProcedureCheck, { type: 'done' }>,
+  file: string,
+  path: Path,
+  report: Report,
+) {
+  const { property } = check
+  const reachable = numbersOf(model).get(property)
+  if (reachable) {
+    const [low, high] = check.type === 'range' ? [check.min, check.max] : [check.value, check.value]
+    if (typeof low !== 'number' || typeof high !== 'number')
+      report(file, [...path, 'value'], `"${property}" is a number`)
+    else if (!reachable.some((value) => value >= low - 1e-9 && value <= high + 1e-9)) {
+      const list = reachable.map((value) => Math.round(value * 100) / 100)
+      const some = list.length > 12 ? [...list.slice(0, 6), '...', list.at(-1)] : list
+      report(file, path, `No setting brings "${property}" there. It can be ${some.join(', ')}`)
+    }
+    return
+  }
+  const words =
+    property === 'view'
+      ? viewsOf(model)
+      : property === 'part'
+        ? model.parts.map(({ id }) => id)
+        : property === 'running' && model.steps
+          ? [true, false]
+          : undefined
+  if (!words) report(file, [...path, 'property'], `This model has no "${property}"`)
+  else if (check.type === 'range' || !(words as unknown[]).includes(check.value))
+    report(file, path, `"${property}" is one of: ${words.join(', ')}`)
+}
+
+/** The equipment id of every study model. */
+const STUDY_MODEL = 'study-model'
+
+/** Every study model that a course names exists, with the parts, views and steps that it asks for. */
+function checkModels(
+  courseId: string,
+  { course, lessons, labs, assessments }: CourseContent,
+  models: ReadonlyMap<string, StudyModel>,
+  files: ReadonlyMap<string, string>,
+  report: Report,
+) {
+  const root = `courses/${courseId}`
+  const find = findModel(models, files, report)
+  const used = new Set<string>()
+  const materials = (
+    procedure: Pick<Lab, 'materials' | 'stages' | 'hazards'>,
+    file: string,
+    path: Path,
+  ) => {
+    checkStudyMaterials(procedure, file, path, find, report)
+    for (const { model } of procedure.materials) if (model !== undefined) used.add(model)
+  }
+  for (const [id, lab] of labs) materials(lab, `${root}/labs/${id}.json`, [])
+  for (const [id, { items }] of assessments)
+    items.forEach((item, i) => {
+      if (item.type === 'task') materials(item, `${root}/assessments/${id}.json`, ['items', i])
+    })
+  for (const [id, lesson] of lessons) {
+    const file = `${root}/lessons/${id}.json`
+    const shown = new Set<string>()
+    lesson.steps.forEach((step, s) => {
+      if (step.type === 'check' && step.item.type === 'task') {
+        materials(step.item, file, ['steps', s, 'item'])
+        for (const { model } of step.item.materials) if (model !== undefined) shown.add(model)
+        if (shown.size > 1)
+          report(file, ['steps', s, 'item', 'materials'], 'A lesson shows one study model')
+      }
+      if (step.type !== 'scene' || step.model === undefined) return
+      const at = ['steps', s]
+      used.add(step.model)
+      shown.add(step.model)
+      if (shown.size > 1) report(file, [...at, 'model'], 'A lesson shows one study model')
+      const model = find(step.model, file, [...at, 'model'])
+      if (!model) return
+      if (step.target !== model.id && !model.parts.some((part) => part.id === step.target))
+        report(file, [...at, 'target'], `"${step.target}" is not the model or a part of it`)
+      if (step.view !== undefined && !viewsOf(model).includes(step.view))
+        report(file, [...at, 'view'], `The view is one of: ${viewsOf(model).join(', ')}`)
+      if (step.step !== undefined && !model.steps?.some(({ id }) => id === step.step))
+        report(file, [...at, 'step'], `The model has no step "${step.step}"`)
+    })
+  }
+  if (course.model === undefined || course.model === 'none') return
+  find(course.model, `${root}/course.json`, ['model'])
+  if (!used.has(course.model))
+    report(`${root}/course.json`, ['model'], 'No lesson, lab or assessment of the course shows this model')
+}
+
 /** What the unknown powder of the science lab is. */
 function checkPowders(materials: Lab['materials'], file: string, path: Path, report: Report) {
   for (const [i, { equipment, values }] of materials.entries())
@@ -643,10 +920,13 @@ function checkProcedure(
   report: Report,
 ) {
   const materials = new Set(procedure.materials.map((material) => material.id))
+  const studied = procedure.materials.find(({ equipment }) => equipment === STUDY_MODEL)?.id
   const steps = new Set(procedure.stages.flatMap((stage) => stage.steps.map((step) => step.id)))
   const material = (id: string | undefined, at: Path) => {
-    if (id !== undefined && !materials.has(id))
-      report(file, [...path, ...at], `"${id}" is not listed in materials`)
+    if (id === undefined || materials.has(id)) return
+    // The parts of a study model are things of the room too. checkStudyMaterials looks at them.
+    if (studied !== undefined && id.startsWith(`${studied}-`)) return
+    report(file, [...path, ...at], `"${id}" is not listed in materials`)
   }
   const step = (id: string, at: Path) => {
     if (!steps.has(id)) report(file, [...path, ...at], `There is no step "${id}"`)

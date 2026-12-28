@@ -1,94 +1,13 @@
+import type { ModelPart, StudyModel } from '../../schema/content'
 import type { Control, Thing } from '../interaction/world'
 
 // A study model is the thing a course teaches, standing in its room: built from named parts, shown complete,
-// transparent or cut open, and able to run through a process one step at a time. This file is data and rules
-// only, with no three.js and no DOM, so the 2D mode and the tests use it as it is. See
+// transparent or cut open, and able to run through a process one step at a time. The data is a file in
+// content/models/. This file is its rules only, with no three.js and no DOM, so the 2D mode and the tests use it as it is. See
 // docs/environments/study-models.md.
 
 export const VIEWS = ['complete', 'transparent', 'cutaway'] as const
 export type View = (typeof VIEWS)[number]
-
-export interface Source {
-  title: string
-  url: string
-  /** The words of the source that support the claim. */
-  quote: string
-}
-
-export interface Part {
-  id: string
-  name: string
-  /** What a person would see and what it does. It is all that a learner without the picture gets. */
-  about: string
-  /**
-   * Shell parts are what the transparent and cutaway views open up. Inside parts are what they show. Outside
-   * parts, such as a pipe, stand beside the shell and look the same in every view.
-   */
-  layer: 'shell' | 'inside' | 'outside'
-  /** Parts that do one job together, such as "opens the valves". */
-  group?: string
-}
-
-export interface Step {
-  id: string
-  name: string
-  /** One or two sentences, shown in the page and read aloud. */
-  body: string
-  /** The parts that this step is about. The others step back while it shows. */
-  parts: string[]
-  /** Where the process stands at this step, from 0 to 1 through one full cycle. */
-  at: number
-}
-
-export interface Setting {
-  property: string
-  name: string
-  min: number
-  max: number
-  step: number
-  value: number
-  unit?: string
-}
-
-export interface StudyModel {
-  id: string
-  name: string
-  summary: string
-  parts: Part[]
-  groups?: { id: string; name: string }[]
-  steps: Step[]
-  settings?: Setting[]
-  /** Where the model differs from the real thing. Said openly, so nobody learns the simplification as a fact. */
-  simplifies: string[]
-  sources: Source[]
-}
-
-/** The problems of a model file, in words. Empty when it can be shown. */
-export function problems(model: StudyModel): string[] {
-  const found: string[] = []
-  const ids = new Set<string>()
-  for (const part of model.parts) {
-    if (ids.has(part.id)) found.push(`Part "${part.id}" is listed twice`)
-    ids.add(part.id)
-    if (!part.about.trim()) found.push(`Part "${part.id}" has no description`)
-  }
-  if (!model.parts.some((part) => part.layer === 'shell'))
-    found.push('No part is a shell, so there is nothing to see through or cut open')
-  if (!model.parts.some((part) => part.layer === 'inside')) found.push('No part is inside the shell')
-  const groups = new Set(model.groups?.map((group) => group.id))
-  for (const part of model.parts)
-    if (part.group && !groups.has(part.group))
-      found.push(`Part "${part.id}" names the group "${part.group}", which is not listed`)
-  for (const step of model.steps) {
-    for (const id of step.parts)
-      if (!ids.has(id)) found.push(`Step "${step.id}" names the part "${id}", which is not in the model`)
-    if (step.at < 0 || step.at > 1) found.push(`Step "${step.id}" is not between 0 and 1`)
-  }
-  if (!model.sources.length) found.push('No source')
-  for (const source of model.sources)
-    if (!source.quote.trim()) found.push(`The source "${source.title}" has no quote`)
-  return found
-}
 
 const VIEW_LABEL: Record<View, string> = {
   complete: 'complete',
@@ -110,7 +29,7 @@ export function controls(model: StudyModel): Control[] {
       value: 'complete',
     },
   ]
-  if (model.steps.length) {
+  if (model.steps) {
     list.push(
       {
         type: 'number',
@@ -120,7 +39,7 @@ export function controls(model: StudyModel): Control[] {
         max: model.steps.length,
         step: 1,
         value: 0,
-        show: (value) => (value ? `${value}, ${model.steps[value - 1]!.name}` : 'none'),
+        show: (value) => (value ? `${value}, ${model.steps![value - 1]!.name}` : 'none'),
       },
       { type: 'switch', property: 'running', name: `${model.name} running`, on: false },
     )
@@ -152,7 +71,7 @@ export function things(model: StudyModel, id: string, station: string): Thing[] 
 
 /** What a person sees in a view, for the message after a change and for screen readers. */
 export function said(model: StudyModel, view: View): string {
-  const of = (layer: Part['layer']) => model.parts.filter((part) => part.layer === layer)
+  const of = (layer: ModelPart['layer']) => model.parts.filter((part) => part.layer === layer)
   const shell = list(of('shell').map((part) => part.name.toLowerCase()))
   // A long list is hard to listen to. The parts are in the list of things, one by one.
   const inside = of('inside')
@@ -165,7 +84,7 @@ export function said(model: StudyModel, view: View): string {
   if (view === 'complete') return `It is closed. From outside you see the ${outside}.`
   if (view === 'transparent')
     return `The ${shell} ${of('shell').length > 1 ? 'are' : 'is'} clear like glass. ${seen}.`
-  return `One half of the ${shell} is cut away. ${seen}.`
+  return `${model.cut.removes[0]!.toUpperCase()}${model.cut.removes.slice(1)} of the ${shell} is cut away. ${seen}.`
 }
 
 function list(names: string[]): string {
@@ -219,7 +138,7 @@ const PALE = 0.14
  */
 export function look(
   model: StudyModel,
-  part: Part,
+  part: ModelPart,
   shell: Shell,
   { picked, step }: { picked?: string; step?: number } = {},
 ): Look {
@@ -229,7 +148,7 @@ export function look(
     return picked === part.id
       ? { opacity: 1, cut, pale: false }
       : { opacity: Math.min(own, PALE), cut, pale: true }
-  const pale = Boolean(step) && part.layer !== 'shell' && !model.steps[step! - 1]!.parts.includes(part.id)
+  const pale = Boolean(step) && part.layer !== 'shell' && !model.steps![step! - 1]!.parts.includes(part.id)
   return { opacity: pale ? PALE : own, cut, pale }
 }
 
@@ -243,5 +162,14 @@ export function advance(
   { step, running, speed, delta }: { step: number; running: boolean; speed: number; delta: number },
 ): number {
   if (running) return (phase + speed * delta) % 1
-  return step ? model.steps[step - 1]!.at : phase
+  return step ? model.steps![step - 1]!.at : phase
+}
+
+/** Cycles a second when the settings stand at `values`. */
+export function speed({ speed, settings = [] }: StudyModel, values: (property: string) => number): number {
+  if (!speed) return 0
+  const setting = settings.find(({ property }) => property === speed.setting)
+  if (!setting) return speed.from
+  const share = (values(setting.property) - setting.min) / (setting.max - setting.min)
+  return speed.from + share * (speed.to - speed.from)
 }
