@@ -195,7 +195,7 @@ export function build(tier: Tier): StudySource {
       new BoxGeometry(right - left + 2, 0.35, slope)
         .translate(0, 0, side * (slope / 2))
         .rotateX(side * atan2(RIDGE, eave))
-        .translate(0, TOP + RIDGE + 0.05, 0),
+        .translate(0, TOP + RIDGE - 0.12, 0),
       'ceramic',
       COLORS.roof,
     )
