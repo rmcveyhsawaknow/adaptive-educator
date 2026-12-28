@@ -1,6 +1,6 @@
 # Review of the study model Arm under a blood pressure cuff
 
-- Verdict: passed
+- Verdict: changes needed
 - Fingerprint: c2df011a1233a13f
 - Reviewed: 2026-12-28
 - Reviewer: a second agent that did not make the model, for the pull request with the health courses (#718)
@@ -13,7 +13,7 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 - [x] The text of every step matches its source, and the picture shows what the text says
 - [x] Every fact, number, setting and reading was checked. The model has no settings and no readings
 - [x] Every quote is on its page, word for word. Read through a reader that answers from stored copies of the pages, so the raw pages were not seen
-- [x] Each part is in the right place and has the right shape, compared with a named picture or drawing. No drawing was seen, only written descriptions
+- [ ] Each part is in the right place and has the right shape, compared with a named picture or drawing. **Still open.** No drawing was seen, only written descriptions
 - [x] Each part moves the right way, and in the right order. From still pictures and the motion code, not by watching it run
 - [x] Every difference that could mislead is listed in `simplifies`
 - [x] The words of each view and part say what a person would see

@@ -1,0 +1,208 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-the-target-moves",
+  "title": "When the target moves",
+  "summary": "Tell a changed set point from a loop that cannot keep up, and see loops compete.",
+  "skills": ["science.biology.body-balance"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-negative",
+        "type": "choice",
+        "skills": ["science.biology.body-balance"],
+        "prompt": "Which one is an example of negative feedback?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A small crack in a dam lets water through, and the water makes the crack larger.",
+            "feedback": "Here the change makes itself larger."
+          },
+          {
+            "id": "b",
+            "text": "A lamp shines as long as its switch is on.",
+            "feedback": "Nothing measures the light, so there is no loop."
+          },
+          {
+            "id": "c",
+            "text": "You get too warm, you sweat, and you cool down."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "In which one does the answer work against the change?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The answer (cooling) works against the change (too warm).",
+        "difficulty": 2.4,
+        "sources": ["heat"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Hot and shivering",
+      "body": "You have a fever of 39 °C. Yet you feel *cold*. You shiver and pull up the blanket. Has the loop for temperature broken down?"
+    },
+    {
+      "id": "thermostat",
+      "type": "text",
+      "title": "The thermostat in the brain",
+      "body": "A part of the brain, the **hypothalamus**, works like a thermostat. Too warm? More blood flows through the skin, and you sweat. When sweat evaporates, it takes heat away. Too cold? Less blood flows through the skin, and your muscles shiver, which makes heat.",
+      "sources": ["heat", "fever"]
+    },
+    {
+      "id": "fever",
+      "type": "text",
+      "title": "A fever moves the target",
+      "body": "In a **fever**, the loop works well, but its *set point* has moved up. Signals from the immune system do this. If the new target is 39 °C, then 37 °C is “too cold”. So the body makes heat until it gets there. That is why you shiver. When the set point drops again, 39 °C is suddenly “too warm”, and you sweat.",
+      "sources": ["fever"]
+    },
+    {
+      "id": "overheat",
+      "type": "text",
+      "title": "A loop that cannot keep up",
+      "body": "**Overheating** is different. The set point is still at 37 °C, but the body takes in or makes more heat than it can get rid of. The loop is working as hard as it can, and loses. This happens in great heat, above all during hard work. It is an emergency: if someone is very hot and confused, call an ambulance at once (911 in the United States). Until it comes, bring the person into the shade, and cool the skin with cold, wet cloths or cold water.",
+      "sources": ["fever", "heat-illness"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Two people have a temperature of 39.5 °C. Ana lies in bed, her skin is pale and cool, and she shivers. Ben has worked on a roof in the sun, and his skin is hot and red. In whom has the set point moved?",
+      "work": [
+        "Ana: her body *makes* heat and *keeps* it in. So it aims for more than 39.5 °C.",
+        "Ben: his body sends warm blood to the skin to lose heat. So it aims for less."
+      ],
+      "answer": "In Ana. Ben’s set point is normal, but his body cannot get rid of the heat. The same number can come from two different problems.",
+      "sources": ["fever"]
+    },
+    {
+      "id": "try-fever",
+      "type": "check",
+      "title": "The fever breaks",
+      "item": {
+        "id": "fever-breaks",
+        "type": "choice",
+        "skills": ["science.biology.body-balance"],
+        "prompt": "During a fever, the set point falls from 39 °C back to 37 °C. What happens next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "shivering, because the body is still ill",
+            "feedback": "Shivering makes heat. Is the body above or below its target now?"
+          },
+          {
+            "id": "b",
+            "text": "nothing, because the body cools down by itself",
+            "feedback": "It gets rid of heat actively. Which effector does this?"
+          },
+          {
+            "id": "c",
+            "text": "sweating, because 39 °C is now too warm"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Compare the temperature with the new set point.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The body is 2 °C above its new target. So the effectors for heat loss start: more blood in the skin, and sweat.",
+        "difficulty": 2.4,
+        "sources": ["fever"]
+      },
+      "others": [
+        {
+          "id": "why-shiver",
+          "type": "choice",
+          "skills": ["science.biology.body-balance"],
+          "prompt": "What does shivering do for the body?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes heat."
+            },
+            {
+              "id": "b",
+              "text": "It gets rid of heat.",
+              "feedback": "Muscles at work get warm. Think of running."
+            },
+            {
+              "id": "c",
+              "text": "It moves the set point up.",
+              "feedback": "The set point is changed by signals to the brain. Shivering is an answer to it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happens to your muscles when they work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Muscles that work give off heat. Shivering is work without any other use.",
+          "difficulty": 1.9,
+          "sources": ["fever"]
+        },
+        {
+          "id": "two-loops",
+          "type": "choice",
+          "skills": ["science.biology.body-balance"],
+          "prompt": "A runner in great heat has lost much water with the sweat. There is less blood to go around. Two loops now want different things: one wants to cool the skin, the other one wants to keep up the blood pressure. What do they compete for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "for the oxygen from the lungs",
+              "feedback": "Both need oxygen, but look at what has become scarce here."
+            },
+            {
+              "id": "b",
+              "text": "for the blood that is left"
+            },
+            {
+              "id": "c",
+              "text": "for sugar from the liver",
+              "feedback": "Sugar helps the muscles. What do *both* loops send to different places?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does cooling need in the skin?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Cooling needs blood in the skin. Blood pressure is easier to keep up when little blood goes to the skin. When blood is short, both cannot be served.",
+          "difficulty": 2.9,
+          "sources": ["heat"]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "type": "text",
+      "title": "Three questions for any change",
+      "body": "So no organ system works alone. The skin cools, but the heart brings it the warm blood. The kidneys save water, and the brain makes you thirsty. When you study a change in the body, ask three things: *Which value has changed? Which loop answers? What does this answer cost another loop?*",
+      "sources": ["heat"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Drinking enough on a hot day helps the heart, and not only the thirst. Explain this in your own words."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Liters per minute”. How much does the heart pump, and how do we know?"
+    }
+  ]
+}
