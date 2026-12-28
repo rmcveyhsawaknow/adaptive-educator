@@ -78,7 +78,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | --- | --- | --- |
 | c3 | 67 | 283 |
 | ccss-ela | 68 | 574 |
-| ccss-math | 165 | 385 |
+| ccss-math | 166 | 385 |
 | csta | 26 | 148 |
 | ncas | 13 | 73 |
 | ngss | 98 | 208 |
