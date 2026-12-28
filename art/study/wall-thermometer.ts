@@ -189,7 +189,7 @@ export function build(tier: Tier): StudySource {
     const text = String(degrees)
     const tall = 0.0125
     for (const bar of numberBars(tier, text, {
-      x: 0.0235,
+      x: 0.0222,
       y: heightOf(degrees),
       z: Z,
       tall: text.length > 2 ? 0.0095 : tall,

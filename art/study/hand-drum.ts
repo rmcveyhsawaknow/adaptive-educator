@@ -24,7 +24,7 @@ const COLORS = {
   rope: 0x2f5fa8,
   ring: 0x3b3f44,
   stand: 0x5b6268,
-  inside: 0xe08a2c,
+  inside: 0xffd24a,
   outside: 0x2f7fb8,
 }
 
@@ -85,8 +85,8 @@ export function build(tier: Tier): StudySource {
         ...flat(TOP + 0.0042, true),
         new Vector2(0.167, TOP + 0.0036),
         new Vector2(0.1705, TOP),
-        new Vector2(0.1705, 0.556),
-        new Vector2(0.1676, 0.556),
+        new Vector2(0.1705, 0.535),
+        new Vector2(0.1676, 0.535),
         new Vector2(0.1676, TOP + 0.0006),
         ...flat(TOP + 0.0006, false),
       ].reverse(),
@@ -96,11 +96,11 @@ export function build(tier: Tier): StudySource {
   )
 
   // --- Rings and rope ---
-  const [HIGH, LOW] = [0.55, 0.3]
+  const [HIGH, LOW] = [0.55, 0.335]
   const rings = body('rings')
   for (const y of [HIGH, LOW])
     rings(
-      new TorusGeometry(reachAt(y) + 0.0095, 0.0045, by(5, 10, 16), around)
+      new TorusGeometry(reachAt(y) + (y === HIGH ? 0.0102 : 0.0095), 0.0045, by(5, 10, 16), around)
         .rotateX(PI / 2)
         .translate(0, y, 0),
       'dark-steel',
@@ -130,7 +130,7 @@ export function build(tier: Tier): StudySource {
 
   // --- A stand, so that the hole at the bottom stays open ---
   const stand = body('stand')
-  const hold = 0.13
+  const hold = 0.268
   stand(
     new TorusGeometry(reachAt(hold) + 0.007, 0.006, by(5, 10, 16), around)
       .rotateX(PI / 2)
@@ -140,8 +140,8 @@ export function build(tier: Tier): StudySource {
   )
   for (let i = 0; i < 3; i++) {
     const at = PI / 6 + (i / 3) * 2 * PI
-    const top = new Vector3(0.1 * sin(at), hold, 0.1 * cos(at))
-    const foot = new Vector3(0.2 * sin(at), -0.12, 0.2 * cos(at))
+    const top = new Vector3((reachAt(hold) + 0.007) * sin(at), hold, (reachAt(hold) + 0.007) * cos(at))
+    const foot = new Vector3(0.22 * sin(at), -0.12, 0.22 * cos(at))
     const way = foot.clone().sub(top)
     stand(
       new CylinderGeometry(0.0055, 0.0055, way.length(), by(6, 12, 20))

@@ -113,7 +113,7 @@
       "id": "a-goal-keeper",
       "type": "choice",
       "skills": ["science.forces.push-pull"],
-      "prompt": "A ball flies at the goal. Sam holds out both hands, and the ball stops. What did Sam do?",
+      "prompt": "A ball flies to Sam. Sam holds out both hands, and the ball stops. What did Sam do?",
       "options": [
         {
           "id": "a",
@@ -176,10 +176,10 @@
       "type": "task",
       "skills": ["science.waves.sound-vibration"],
       "prompt": "Now show it on the drum.",
-      "explanation": "A tap makes the skin shake. The skin shakes the air, and you hear it.",
+      "explanation": "The skin shakes the air. The rings over the drum show the sound on its way to your ears.",
       "difficulty": -2.6,
       "points": 2,
-      "goal": "Stop the drum when a hand taps it. Then look closely at the part that shakes first.",
+      "goal": "Cut the drum open, and stop when the air shakes. Then look closely at the sound that goes out to your ears.",
       "materials": [
         {
           "id": "test-drum",
@@ -207,26 +207,26 @@
               "feedback": "The view is a setting of the drum."
             },
             {
-              "id": "t-tap",
-              "instruction": "Go through the steps. Stop when the hand taps the drum.",
+              "id": "t-air",
+              "instruction": "Go through the steps. Stop when the air shakes, too.",
               "action": "set",
               "target": "test-drum",
               "check": {
                 "type": "equals",
                 "property": "step",
-                "value": 2
+                "value": 4
               },
-              "feedback": "The skin goes down when the hand taps it. Look for that step."
+              "feedback": "Do you see rings in the drum and over it? Try another step."
             },
             {
-              "id": "t-skin",
-              "instruction": "What shakes first? Look closely at that part.",
+              "id": "t-sound",
+              "instruction": "Which rings show the sound going out to your ears? Look closely at them.",
               "action": "inspect",
-              "target": "test-drum-skin",
+              "target": "test-drum-sound",
               "check": {
                 "type": "done"
               },
-              "feedback": "That is another part. What does the hand touch?",
+              "feedback": "That is another part. Look over the drum.",
               "find": true
             }
           ]
