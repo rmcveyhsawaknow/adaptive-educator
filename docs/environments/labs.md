@@ -49,7 +49,7 @@ In the room with the [globe](places.md), a material with `"equipment": "globe"` 
 | `ruler` | Marked in eighths of an inch |
 | `counter`, `tray` | Counters to sort into trays |
 | `card`, `chart` | Up to 12 cards go on a chart |
-| `pencil`, `highlighter` | Mark a card. `marked` is then true |
+| `pencil`, `highlighter` | Mark a card. `marked` is then true. Marking it again takes the mark off |
 
 ### For counting, measuring and algebra
 
@@ -124,7 +124,10 @@ A `bar-chart` has `bars` in its `values`, from 1 to 8 and 4 unless set, `most` f
 - **Measuring** needs a new reading. Set things up first, then measure.
 - Do not write `travel` steps. The learner can always walk around, and Show me where takes them there.
 - **Order**: placing on, connecting, using, marking and switching on are refused when their step comes later. The learner hears what is first. Looking, picking up, walking, putting on gear, measuring, setting and switching off are always free, and so is doing a finished step again.
-- **A wrong try** is one with the wrong tool, the wrong place or a value outside the check. The learner reads the `feedback` and tries again.
+- **Looking** at something with a check counts at its turn, when the check is true while the learner looks. An earlier look does not count.
+- **Finding** something is the task when a step has `"find": true`, such as "Only one rod weighs more than 100 g. Put it on the scale". The room then never points at the `target`. It points at the tool in `with` and, once the learner holds something, at the place in `to`. Show me where leads only to the station. Name the wrong ones in no hint, and give each thing an `about` or a reading that tells it apart. Use it only for steps where the instruction does not name the thing.
+- **Marks** on cards can be taken off again. In a practical task the marks at the end are the answer, so a mark on another card costs the step.
+- **A wrong try** is one with the wrong tool, the wrong place, a mark on the wrong card or a value outside the check. The learner reads the `feedback` and tries again.
 
 ## What must be true first
 

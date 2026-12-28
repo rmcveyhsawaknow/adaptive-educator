@@ -3,7 +3,15 @@ import type { NewEvent } from '../../app/storage/event-log'
 import { speakable } from '../../app/text/speakable'
 import type { Lab, LabAction } from '../../schema/content'
 import type { Deed, Guard, Outcome, World } from '../interaction/world'
-import { isSetting, StepChecks, type Hazard, type Procedure, type Stage, type Step } from './checks'
+import {
+  isSetting,
+  isUndone,
+  StepChecks,
+  type Hazard,
+  type Procedure,
+  type Stage,
+  type Step,
+} from './checks'
 
 // Follows a learner through the steps of a lab or a practical task, whatever room it happens in. It only
 // watches the `World` and may refuse a deed. No three.js and no DOM.
@@ -14,8 +22,8 @@ export type { Procedure, Stage, Step }
 export type Guidance = Lab['guidance'][number]
 
 export interface Feedback {
-  /** `stop` is for safety, `order` for something that comes later. */
-  kind: 'good' | 'miss' | 'order' | 'stop'
+  /** `stop` is for safety, `order` for something that comes later, `find` for what the learner has to find. */
+  kind: 'good' | 'miss' | 'order' | 'stop' | 'find'
   /** Markdown. */
   text: string
 }
@@ -232,22 +240,41 @@ export class ProcedureSession {
 
   /** Takes the learner to what the open step is about, wherever it is. */
   showMe(): void {
+    const [world, { step }] = [this.#world, this]
     const next = this.#nextThing()
-    if (next) this.#world!.pointAt(next)
+    if (next) world!.pointAt(next)
+    if (next || !world || !step?.find) return
+    // It leads to the place, and the rest is the task. It says the same whatever the learner holds.
+    const [unit] = this.#checks!.units(step.target)
+    const home = unit && world.thing(unit).station
+    const station = world.stations.find(({ id }) => id === home)
+    if (station) world.pointAt(station.id)
+    this.#feedback = {
+      kind: 'find',
+      text: `Finding the right one is your task${station ? `. Start at the ${station.name}` : ''}, and look closely at each.`,
+    }
+    this.#changed()
   }
 
-  /** What the learner needs for the open step. */
+  /** What the learner needs for the open step. Nothing when they have to find it themselves. */
   #nextThing(): string | undefined {
     const { step } = this
     if (!step || !this.#world) return
-    // First the tool, then the place for it, as the learner would do it.
     const held = this.#world.held
-    const order = [step.with, ['place', 'connect'].includes(step.action) ? step.target : undefined, step.to]
-    const next = order.find((id) => id && !(held && this.#checks!.material(held) === id)) ?? step.target
-    const thing =
-      this.#checks!.units(next).find((id) => this.#world!.placeOf(id).at === 'home') ??
-      this.#checks!.units(next)[0]
-    return thing ?? next
+    const has = (id: string) => held !== null && this.#checks!.material(held) === id
+    // First the tool, then the place for it, as the learner would do it.
+    const order = step.find
+      ? [step.with, held && !(step.with && has(step.with)) ? step.to : undefined]
+      : [
+          step.with,
+          ['place', 'connect'].includes(step.action) ? step.target : undefined,
+          step.to,
+          step.target,
+        ]
+    const next = order.find((id) => id && !has(id)) ?? (step.find ? undefined : step.target)
+    if (!next) return undefined
+    const units = this.#checks!.units(next)
+    return units.find((id) => this.#world!.placeOf(id).at === 'home') ?? units[0] ?? next
   }
 
   /** A step was read aloud, or the goal. Tell it once the learner really hears it. */
@@ -287,8 +314,21 @@ export class ProcedureSession {
     const matching = this.#steps.filter((step) => this.#checks!.matches(step, deed))
     for (const step of matching) this.#before.set(step.id, this.#checks!.valueFor(step, deed.target))
     if (this.#openSteps().some((step) => matching.includes(step))) return null
-    const later = matching.find(({ id }) => !this.#done.has(id))
+    const attempt = this.#openSteps().find((step) => this.#checks!.isAttempt(step, deed))
+    // Before it is time to find something, nothing tells the right one from the others.
+    const hidden = attempt
+      ? undefined
+      : this.#steps.find(
+          (step) => step.find && !this.#done.has(step.id) && this.#checks!.isAttempt(step, deed),
+        )
+    const later = matching.find(({ id }) => !this.#done.has(id)) ?? hidden
     if (!later) return null
+    // The wrong one now, although a later step asks for it.
+    if (attempt && (attempt.action === 'mark' || attempt.find)) {
+      this.#miss(attempt)
+      this.#changed()
+      return speakable(this.#feedback!.text)
+    }
     // Doing something again is fine, for example switching a circuit back on.
     const free =
       FREE.has(deed.action) ||
@@ -351,22 +391,27 @@ export class ProcedureSession {
         this.#miss(step, deed.target)
     } else {
       const others = this.#steps.filter((other) => this.#checks!.matches(other, deed))
-      if (!others.some(({ id }) => this.#done.has(id)))
-        for (const other of others)
-          if (!this.#checks!.missing(other, deed.target)) this.#early.add(other.id)
+      // A look at something with a check counts only while the check is true, so it has to come at its turn.
+      const early = others.filter(
+        (other) =>
+          (other.action !== 'inspect' || other.check.type === 'done') &&
+          !this.#checks!.missing(other, deed.target),
+      )
+      if (!others.some(({ id }) => this.#done.has(id))) for (const { id } of early) this.#early.add(id)
       // The same thing with another tool or in another place, or another thing in its place. Doing any step again or early is no mistake.
+      const isNear = ({ action, target, to }: Step) =>
+        action === deed.action &&
+        (target === this.#checks!.material(deed.target)
+          ? !to || deed.to
+          : to && deed.to && to === this.#checks!.material(deed.to)) &&
+        // A vise or a shelf of the room is not a wrong place, only a stop on the way.
+        (!deed.to || this.procedure.materials.some(({ id }) => id === this.#checks!.material(deed.to!)))
       const almost =
-        others.length === 0 &&
-        steps.find(
-          ({ action, target, to }) =>
-            action === deed.action &&
-            (target === this.#checks!.material(deed.target)
-              ? !to || deed.to
-              : to && deed.to && to === this.#checks!.material(deed.to)) &&
-            // A vise or a shelf of the room is not a wrong place, only a stop on the way.
-            (!deed.to ||
-              this.procedure.materials.some(({ id }) => id === this.#checks!.material(deed.to!))),
-        )
+        others.length === 0 && !isUndone(deed)
+          ? (steps.find(isNear) ??
+            // The wrong card was marked, for example.
+            steps.find((one) => one.action === 'mark' && this.#checks!.isAttempt(one, deed)))
+          : undefined
       if (almost) this.#miss(almost)
     }
     this.#settle()

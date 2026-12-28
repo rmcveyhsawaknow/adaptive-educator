@@ -127,10 +127,11 @@ export function outfit(plan: OutfitPlan): World {
       movable: kind.movable,
       wearable: kind.wearable,
       controls: typeof kind.controls === 'function' ? kind.controls(values) : kind.controls,
-      accepts: kind.accepts?.flatMap(({ with: needed, action, label }) =>
+      accepts: kind.accepts?.flatMap(({ with: needed, action, label, undoes }) =>
         allOf(needed).map((tool) => ({
           with: tool.id,
           action,
+          undoes,
           label: label?.replace('{thing}', name).replace('{tool}', nameOf(tool)),
         })),
       ),

@@ -10,6 +10,9 @@ export type Hazard = Procedure['hazards'][number]
 /** Deeds that leave something the way it should stay. */
 const LASTING: ReadonlySet<LabAction> = new Set(['wear', 'switch-on', 'switch-off', 'place', 'connect'])
 
+/** A mark was taken off again. No step asks for that. */
+export const isUndone = ({ action, value }: Deed) => action === 'mark' && value === false
+
 export const isSetting = ({ action, check }: Step) => action === 'set' && check.type !== 'done'
 
 const meets = (check: Given['check'], value: number | boolean | string | undefined): boolean =>
@@ -75,6 +78,7 @@ export class StepChecks {
     const { action, target, with: tool, to, check } = step
     return (
       action === deed.action &&
+      !isUndone(deed) &&
       target === this.material(deed.target) &&
       (!tool || (deed.with !== undefined && tool === this.material(deed.with))) &&
       (['place', 'connect'].includes(action)
@@ -130,11 +134,55 @@ export class StepChecks {
           return to
             ? this.placed(step) > 0
             : units.length > 0 && units.every((id) => world.placeOf(id).at === 'home')
+        case 'mark':
+          return this.isErasable(step) && some((id) => this.#isMarked(id, step.with))
         default:
           return false
       }
     }
     return state() && this.passes(step)
+  }
+
+  /** Another thing of the same kind as the target, or the target itself. */
+  isAlike({ target }: Step, id: string): boolean {
+    const { equipment } = this.#world.thing(id)
+    return this.units(target).some((unit) => this.#world.thing(unit).equipment === equipment)
+  }
+
+  /** The same work on something of the same kind, which can be the wrong one. */
+  isAttempt(step: Step, deed: Deed): boolean {
+    return (
+      step.action === deed.action &&
+      !isUndone(deed) &&
+      (deed.to === undefined ? !step.to : step.to === this.material(deed.to)) &&
+      this.isAlike(step, deed.target)
+    )
+  }
+
+  /** The step marks something from which the mark can be taken off again. */
+  isErasable({ action, target }: Step): boolean {
+    return (
+      action === 'mark' &&
+      this.units(target).some((id) => this.#world.thing(id).accepts?.some(({ undoes }) => undoes))
+    )
+  }
+
+  #isMarked(id: string, tool?: string): boolean {
+    const by = this.#world.value(id, 'marked-with')
+    return typeof by === 'string' && by !== 'none' && (!tool || this.material(by) === tool)
+  }
+
+  /** Whether something of the same kind has this mark, although no step asks for it. */
+  hasStrayMark(step: Step): boolean {
+    const wanted = this.#steps.filter(
+      ({ action, with: tool }) => action === 'mark' && (!tool || tool === step.with),
+    )
+    return this.#world.things.some(
+      ({ id }) =>
+        this.isAlike(step, id) &&
+        this.#isMarked(id, step.with) &&
+        !wanted.some(({ target }) => target === this.material(id)),
+    )
   }
 
   /** How many of the material are on what the step names, or on anything. */

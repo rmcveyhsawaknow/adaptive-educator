@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import sample from '../../content/courses/sample-fractions/labs/fraction-strips.json'
 import type { NewEvent } from '../../src/app/storage/event-log'
-import type { World } from '../../src/env/interaction/world'
+import { World } from '../../src/env/interaction/world'
 import { ProcedureSession, type Guidance, type Procedure, type Step } from '../../src/env/procedure/session'
 import { inches } from '../../src/env/equipment/inches'
 import { TABLETOP } from '../../src/env/equipment/tabletop'
@@ -423,6 +423,217 @@ describe('steps', () => {
     world.perform('pick-up:yellow')
     world.perform('mark:note')
     expect(session.result).toMatchObject({ accuracy: 0.5, missed: [{ misses: 1 }] })
+  })
+
+  it('counts a mark on the wrong card as a miss, and lets the learner take it off', () => {
+    const materials = [
+      { id: 'fact', name: 'Fact', equipment: 'card' },
+      { id: 'opinion', name: 'Opinion', equipment: 'card' },
+      { id: 'yellow', name: 'Highlighter', equipment: 'highlighter' },
+    ]
+    const world = nook({ materials })
+    const steps: Step[] = [
+      {
+        id: 'mark',
+        instruction: 'Highlight the fact.',
+        action: 'mark',
+        target: 'fact',
+        with: 'yellow',
+        check: { type: 'done' },
+        feedback: 'That is what someone thinks.',
+        find: true,
+      },
+    ]
+    const { session } = start(
+      { ...WELD, materials, hazards: [], stages: [{ id: 'a', title: 'A', ordered: true, steps }] },
+      world,
+    )
+    world.perform('pick-up:yellow')
+    // The room does not give the card away.
+    session.showMe()
+    expect(world.focus).not.toBe('fact')
+    expect(session.feedback).toMatchObject({ kind: 'find' })
+    world.perform('mark:opinion')
+    expect(session.feedback).toEqual({ kind: 'miss', text: 'That is what someone thinks.' })
+    expect(world.value('opinion', 'marked')).toBe(true)
+    const off = world.perform('mark:opinion')
+    expect(off.message).toContain('You took the mark off the opinion.')
+    expect(world.value('opinion', 'marked')).toBe(false)
+    expect(session.feedback).toBeUndefined()
+    world.perform('mark:fact')
+    expect(session.result).toMatchObject({ accuracy: 0.5, missed: [{ misses: 1 }] })
+  })
+
+  describe('with two cards to mark', () => {
+    const materials = [
+      { id: 'fact', name: 'Fact', equipment: 'card' },
+      { id: 'opinion', name: 'Opinion', equipment: 'card' },
+      { id: 'other', name: 'Other', equipment: 'card' },
+      { id: 'yellow', name: 'Highlighter', equipment: 'highlighter' },
+      { id: 'pen', name: 'Pencil', equipment: 'pencil' },
+    ]
+    const mark = (target: string, tool: string): Step => ({
+      id: target,
+      instruction: `Mark the ${target}.`,
+      action: 'mark',
+      target,
+      with: tool,
+      check: { type: 'done' },
+      feedback: `Not the ${target}.`,
+      find: true,
+    })
+    const play = (ordered: boolean, ...steps: Step[]) => {
+      const world = nook({ materials })
+      const { session } = start(
+        { ...WELD, materials, hazards: [], stages: [{ id: 'a', title: 'A', ordered, steps }] },
+        world,
+      )
+      return { world, session }
+    }
+
+    it('gives the feedback of the step that the card belongs to', () => {
+      const { world, session } = play(false, mark('fact', 'yellow'), mark('opinion', 'pen'))
+      world.perform('pick-up:yellow')
+      world.perform('mark:opinion')
+      expect(session.feedback).toEqual({ kind: 'miss', text: 'Not the opinion.' })
+    })
+
+    it('does not tell that a card belongs to a later step', () => {
+      const { world, session } = play(true, mark('fact', 'yellow'), mark('opinion', 'yellow'))
+      world.perform('pick-up:yellow')
+      expect(world.perform('mark:opinion').done).toBe(false)
+      expect(session.feedback).toEqual({ kind: 'miss', text: 'Not the fact.' })
+    })
+
+    it('refuses every card alike before it is time to look for one', () => {
+      const look: Step = {
+        id: 'look',
+        instruction: 'Look at the pencil.',
+        action: 'inspect',
+        target: 'pen',
+        check: { type: 'done' },
+      }
+      const { world } = play(true, look, mark('fact', 'yellow'))
+      world.perform('pick-up:yellow')
+      const [right, wrong] = ['fact', 'other'].map((id) => world.perform(`mark:${id}`))
+      expect([right!.done, wrong!.done]).toEqual([false, false])
+      expect(right!.message).toBe(wrong!.message)
+    })
+
+    it('counts a mark from before the start', () => {
+      const world = nook({ materials })
+      world.perform('pick-up:yellow')
+      world.perform('mark:fact')
+      const { session } = start(
+        {
+          ...WELD,
+          materials,
+          hazards: [],
+          stages: [{ id: 'a', title: 'A', ordered: true, steps: [mark('fact', 'yellow')] }],
+        },
+        world,
+      )
+      expect(session.result).toBeTruthy()
+    })
+  })
+
+  it('points at the tool and the place of a step, but not at what has to be found', () => {
+    const materials = [
+      { id: 'a', name: 'Card A', equipment: 'card' },
+      { id: 'b', name: 'Card B', equipment: 'card' },
+      { id: 'sheet', name: 'Sheet', equipment: 'chart' },
+    ]
+    const steps: Step[] = [
+      {
+        id: 'sort',
+        instruction: 'Put the fact on the sheet.',
+        action: 'place',
+        target: 'b',
+        to: 'sheet',
+        check: { type: 'done' },
+        find: true,
+      },
+    ]
+    const play = (find: boolean) => {
+      const world = nook({ materials })
+      const { session } = start(
+        {
+          ...WELD,
+          materials,
+          hazards: [],
+          stages: [{ id: 'a', title: 'A', ordered: true, steps: [{ ...steps[0]!, find }] }],
+        },
+        world,
+      )
+      return { world, session }
+    }
+    expect(play(false).world.focus).toBe('b')
+    const { world, session } = play(true)
+    session.showMe()
+    expect(world.focus).not.toBe('b')
+    const said = session.feedback
+    expect(said?.text).toContain('Start at the work table')
+    // It says the same with the right one in the hand.
+    world.perform('pick-up:b')
+    session.showMe()
+    expect(world.focus).toBe('sheet')
+    world.perform('put-back:b')
+    world.perform('pick-up:a')
+    session.showMe()
+    expect(world.focus).toBe('sheet')
+    world.perform('receive:sheet')
+    expect(session.feedback?.kind).toBe('miss')
+  })
+
+  it('counts a look only when it showed what the step asks for', () => {
+    const materials = [
+      { id: 'plant', name: 'Plant', equipment: 'plant' },
+      { id: 'lamp', name: 'Grow light', equipment: 'machine' },
+    ]
+    const world = new World({
+      stations: [{ id: 'bench', name: 'bench' }],
+      things: [
+        {
+          id: 'plant',
+          name: 'plant',
+          about: 'A plant.',
+          station: 'bench',
+          material: 'plant',
+          controls: [
+            { type: 'number', property: 'height', name: 'height', min: 0, max: 40, step: 1, value: 11 },
+          ],
+        },
+        { id: 'lamp', name: 'lamp', about: 'A lamp.', station: 'bench', material: 'lamp' },
+      ],
+    })
+    const steps: Step[] = [
+      {
+        id: 'light',
+        instruction: 'Look at the lamp.',
+        action: 'inspect',
+        target: 'lamp',
+        check: { type: 'done' },
+      },
+      {
+        id: 'grown',
+        instruction: 'Look at the plant once it has grown.',
+        action: 'inspect',
+        target: 'plant',
+        check: { type: 'range', property: 'height', min: 25, max: 30 },
+      },
+    ]
+    const { session } = start(
+      { ...WELD, materials, hazards: [], stages: [{ id: 'a', title: 'A', ordered: true, steps }] },
+      world,
+    )
+    world.set('plant', 'height', 28)
+    world.perform('inspect:plant') // before its turn
+    world.set('plant', 'height', 11)
+    world.perform('inspect:lamp')
+    expect(session.step?.id).toBe('grown')
+    world.set('plant', 'height', 28)
+    world.perform('inspect:plant')
+    expect(session.result).toBeTruthy()
   })
 })
 

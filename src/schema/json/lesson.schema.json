@@ -203,7 +203,7 @@
             "sources": { "$ref": "#/definitions/__schema10" },
             "type": { "$ref": "#/definitions/__schema16" },
             "item": { "$ref": "#/definitions/__schema17" },
-            "others": { "$ref": "#/definitions/__schema81" }
+            "others": { "$ref": "#/definitions/__schema82" }
           },
           "required": ["id", "type", "item"],
           "additionalProperties": false,
@@ -573,8 +573,8 @@
         "goal": { "$ref": "#/definitions/__schema3" },
         "materials": { "$ref": "#/definitions/__schema55" },
         "stages": { "$ref": "#/definitions/__schema59" },
-        "hazards": { "$ref": "#/definitions/__schema74" },
-        "type": { "$ref": "#/definitions/__schema80" }
+        "hazards": { "$ref": "#/definitions/__schema75" },
+        "type": { "$ref": "#/definitions/__schema81" }
       },
       "required": [
         "id",
@@ -670,6 +670,10 @@
         "feedback": {
           "description": "Shown when the check fails. Explain, do not only say wrong",
           "allOf": [{ "$ref": "#/definitions/__schema3" }]
+        },
+        "find": {
+          "description": "Finding the right thing is the task, so the room never points at the target",
+          "allOf": [{ "$ref": "#/definitions/__schema74" }]
         }
       },
       "required": ["id", "instruction", "action", "target", "check"],
@@ -739,8 +743,9 @@
       "required": ["target", "check", "feedback"],
       "additionalProperties": false
     },
-    "__schema74": { "type": "array", "items": { "$ref": "#/definitions/__schema75" } },
-    "__schema75": {
+    "__schema74": { "type": "boolean" },
+    "__schema75": { "type": "array", "items": { "$ref": "#/definitions/__schema76" } },
+    "__schema76": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
@@ -756,7 +761,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema76" },
+                "type": { "$ref": "#/definitions/__schema77" },
                 "step": { "$ref": "#/definitions/__schema1" },
                 "before": { "$ref": "#/definitions/__schema1" }
               },
@@ -767,7 +772,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema77" },
+                "type": { "$ref": "#/definitions/__schema78" },
                 "action": { "$ref": "#/definitions/__schema62" },
                 "target": { "$ref": "#/definitions/__schema1" }
               },
@@ -778,10 +783,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema78" },
+                "type": { "$ref": "#/definitions/__schema79" },
                 "target": { "$ref": "#/definitions/__schema1" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "max": { "$ref": "#/definitions/__schema79" }
+                "max": { "$ref": "#/definitions/__schema80" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -793,21 +798,21 @@
       "required": ["id", "name", "severity", "teaching", "rule"],
       "additionalProperties": false
     },
-    "__schema76": { "type": "string", "const": "require-before" },
-    "__schema77": { "type": "string", "const": "forbid" },
-    "__schema78": { "type": "string", "const": "limit" },
-    "__schema79": { "type": "number" },
-    "__schema80": { "type": "string", "const": "task" },
-    "__schema81": {
-      "description": "Items the app may use in place of `item`: on the same skills but easier or harder, or on a prerequisite. See docs/adaptive/lessons.md",
-      "allOf": [{ "$ref": "#/definitions/__schema82" }]
-    },
+    "__schema77": { "type": "string", "const": "require-before" },
+    "__schema78": { "type": "string", "const": "forbid" },
+    "__schema79": { "type": "string", "const": "limit" },
+    "__schema80": { "type": "number" },
+    "__schema81": { "type": "string", "const": "task" },
     "__schema82": {
+      "description": "Items the app may use in place of `item`: on the same skills but easier or harder, or on a prerequisite. See docs/adaptive/lessons.md",
+      "allOf": [{ "$ref": "#/definitions/__schema83" }]
+    },
+    "__schema83": {
       "minItems": 1,
       "maxItems": 20,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema83" }
+      "items": { "$ref": "#/definitions/__schema84" }
     },
-    "__schema83": { "allOf": [{ "$ref": "#/definitions/__schema17" }] }
+    "__schema84": { "allOf": [{ "$ref": "#/definitions/__schema17" }] }
   }
 }

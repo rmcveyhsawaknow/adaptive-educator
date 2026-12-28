@@ -88,7 +88,7 @@ A lesson has `skills`, `modalities`, `minutes`, an optional `place` (`variant`, 
 | `guidance` | Levels offered: `guided`, `hinted`, `independent` |
 | `rubric` | `weights` for `accuracy`, `order`, `safety` and `time` that add up to 1, `targetMinutes`, `passScore` |
 
-Each **step** has an `instruction`, an `action`, a `target` material, and a `check`. Optional are the tool it is done `with` and the material it is placed on or connected `to`. Add a `hint` and `feedback` that explains what to do differently. A `use`, `mark`, `measure` or `inspect` step can also say what must be true of other things, in [`given`](../environments/labs.md#what-must-be-true-first).
+Each **step** has an `instruction`, an `action`, a `target` material, and a `check`. Optional are the tool it is done `with` and the material it is placed on or connected `to`. Add a `hint` and `feedback` that explains what to do differently. A `use`, `mark`, `measure` or `inspect` step can also say what must be true of other things, in [`given`](../environments/labs.md#what-must-be-true-first). With `"find": true`, finding the right thing is the task, so the room does not point at the target. See [How steps are checked](../environments/labs.md#how-steps-are-checked).
 
 | Check | Passes when |
 | --- | --- |

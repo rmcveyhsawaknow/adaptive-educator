@@ -338,7 +338,7 @@ export function createLabView(options: LabViewOptions): LabView {
   }
 }
 
-const noteKind = { good: 'good', miss: 'info', order: 'info', stop: 'stop' } as const
+const noteKind = { good: 'good', miss: 'info', order: 'info', find: 'info', stop: 'stop' } as const
 
 const nodes = (...children: (Child | Child[])[]): Node[] =>
   children.flat().filter((child): child is Node => child instanceof Node)
