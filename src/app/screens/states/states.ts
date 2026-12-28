@@ -104,7 +104,6 @@ function coveragePart(entries: readonly CoverageCount[]): Child[] {
       isOlder(title) &&
         el('p', {}, 'The state has a newer version of this document. We have not compared with it yet.'),
     ]),
-    el('h4', {}, 'What the state says'),
   ]
 }
 
@@ -208,7 +207,7 @@ function subjectCard(
       ...proof(entry, 'Where the state says so'),
     )
   const documents = entry.documents.filter((document) => fitsGrades(document.grades, grades))
-  if (documents.length === 0)
+  if (documents.length + counts.length === 0)
     return opening(title, 'None for these grades', el('p', {}, 'We found standards for other grades only.'))
   return opening(
     title,
@@ -218,6 +217,7 @@ function subjectCard(
         ? documents[0].title
         : `${documents.length} documents`,
     ...coveragePart(counts),
+    counts.length > 0 && documents.length > 0 && el('h4', {}, 'What the state says'),
     ...documents.map(documentPart),
   )
 }

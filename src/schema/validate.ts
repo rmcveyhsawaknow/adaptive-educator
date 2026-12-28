@@ -224,7 +224,6 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     if (!files.has(`subjects/${id}.json`)) report(file, ['subject'], `There is no subjects/${id}.json`)
   }
 
-  checkCoverage(library, report)
   checkStates(library.states, files.get('standards/sources.json'), report)
   checkSkillFiles(library.skills, skillsBroken, checkSubject, report)
   const knownSkills = new Set([...library.skills.values()].flatMap((file) => file.skills.map((s) => s.id)))
@@ -299,6 +298,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
       report(file, ['taster', 'activity'], `Course "${course}" has no ${activity.type} "${activity.id}"`)
   }
 
+  checkCoverage(library, report)
   return { library, problems }
 }
 
