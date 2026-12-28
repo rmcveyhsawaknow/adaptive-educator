@@ -7,6 +7,7 @@ import type { World } from '../../src/env/interaction/world'
 import { ProcedureSession, type Guidance, type Procedure, type Step } from '../../src/env/procedure/session'
 import { inches } from '../../src/env/equipment/inches'
 import { TABLETOP } from '../../src/env/equipment/tabletop'
+import { buildMath, isMath } from '../../src/env/equipment/math-models'
 import { isSized, TABLETOP_MODELS } from '../../src/env/equipment/tabletop-models'
 import { placeFor, roomFor, ROOMS } from '../../src/env/registry'
 import { createWorld as nook } from '../../src/env/rooms/study-nook.world'
@@ -220,7 +221,8 @@ describe('the work table', () => {
     const guide = readFileSync('docs/environments/labs.md', 'utf8')
     for (const id of Object.keys(TABLETOP)) {
       expect(guide).toContain(`\`${id}\``)
-      if (!isSized(id)) expect(TABLETOP_MODELS.build(id).name).toBe(id)
+      if (isMath(id)) expect(buildMath(id).object.name).toBe(id)
+      else if (!isSized(id)) expect(TABLETOP_MODELS.build(id).name).toBe(id)
     }
   })
 

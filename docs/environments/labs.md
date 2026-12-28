@@ -51,6 +51,30 @@ In the room with the [globe](places.md), a material with `"equipment": "globe"` 
 | `card`, `chart` | Up to 12 cards go on a chart |
 | `pencil`, `highlighter` | Mark a card. `marked` is then true |
 
+### For counting, measuring and algebra
+
+Each of these has a value that a check can read. The learner reads what a setting does in words too, such as "3 rows of 4", so a task also works without the picture.
+
+| `equipment` | What it is, and what checks can use |
+| --- | --- |
+| `base-ten` | `values`: `cubes`, which is 1, 10, 100 or 1000, for a small cube, a rod, a flat or a large cube. Add `value` when a block stands for something else, such as 0.1 for a rod when the flat is one whole |
+| `coin`, `bill` | `values`: `cents`, such as 25 or 500. Coins of 1, 5, 10, 25 and 50 cents have their true sizes next to each other. Name each one, such as "Dime". Nothing is written on them |
+| `mat` | Up to 24 pieces go on it. `total` is what its blocks are worth together, and `cents` is the money on it. A `tray` has both too |
+| `shape-piece` | `values`: `sides`, from 3 to 12, or 0 for a circle, and 4 unless set. All sides are equal. With 4 sides, `width` makes it longer than it is high, such as 2 |
+| `tile-grid` | The learner sets `rows` and `columns`, from 1 to 12. It gives `area` and `perimeter`. With `layers` in its `values`, from 2 to 6, it has cubes in place of tiles, the learner also sets `high`, and it gives `volume` |
+| `number-line` | `values`: `from`, `to` and `step`, which are 0, 10 and 1 unless set. For thirds or sixths use `parts` in place of `step`, such as 3, and the numbers are written as fractions. `start` for where the marker is first, and `label-every` for which numbers are written. At most 11 are. The learner sets `at`. For a fraction, check a small range, such as 0.33 to 0.34 |
+| `clock` | The learner sets `hour`, from 1 to 12, and `minute`, in fives. `values`: `minute-step` 1 for single minutes, and `start-hour` |
+| `pan-balance` | The learner sets `left-bags`, `left-ones`, `right-bags` and `right-ones`, from 0 to 12. `values`: `bag`, the weight of each bag, 3 unless set, and `start-left-bags` and so on for what is in the pans first, also at most 12. `balanced` is true when both sides weigh the same |
+| `cube`, `square-pyramid`, `triangular-prism` | The learner sets `fold`, from 0 for flat to 100 for closed, in steps of 25. The learner reads how the faces lie when it is flat and how the edges run when it is closed |
+| `cylinder`, `cone`, `sphere` | To look at, pick up and sort |
+
+- **Make a number**: a `place` step with the blocks as `target`, the mat as `to` and a range on `total`. Give a step for each kind of block, with a range that goes up: 200, then 230, then 234. The stage must be `"ordered": true`, because 200 cannot be read any more once the rods are on. For a stage in any order, check `placed` for each kind of block. Set out more blocks than are needed.
+- **Set a time**: two steps, one for `hour` and one for `minute`. The hour hand moves on with the minutes, as on a real clock.
+- **Solve an equation**: for 2 bags and 3 = 9, take 3 from each side in two steps, and then set each side to one bag and what it weighs. One bag is not named anywhere, so ask for the answer in the reflection or on a number line.
+- A balance that is level at the start says so. Ask for a change on both sides, not only for `balanced`.
+- The numbers of faces, edges and corners are never told, so a question about them can follow the lab. A step cannot ask for them.
+- Other starting values are not read. A tile grid always starts with 1 row of 1.
+
 `placed` works everywhere. It is how many pieces of the `target` are on the material in `to`.
 
 ## How steps are checked
