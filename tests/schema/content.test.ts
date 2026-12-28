@@ -819,6 +819,8 @@ describe('study models', () => {
     ['a source without a quote', (m) => (m.sources[0].quotes = []), 'sources[0].quotes'],
     ['steps without a speed', (m) => delete m.speed, 'speed: Say how fast'],
     ['a speed that could flash', (m) => (m.speed.to = 3), 'speed.to'],
+    ['a setting that jumps past its end', (m) => (m.settings[0].step = 500), 'Whole steps'],
+    ['Markdown in plain text', (m) => (m.parts[4].about = '**b**'), 'plain text'],
     ['a reading of an unknown setting', (m) => (m.readings[0].setting = 'x'), 'no setting "x"'],
     [
       'a setting named like a built-in one',
@@ -855,9 +857,43 @@ describe('study models', () => {
     [
       'a value out of reach',
       (l) => (l.stages[0].steps[0].check = equals('throttle', 120)),
-      'only goes from 10 to 100',
+      'No setting brings "throttle" there. It can be 10, 20',
     ],
     ['a step to set a part', (l) => (l.stages[0].steps[1].action = 'set'), 'can only be inspected'],
+    [
+      'a value between two steps',
+      (l) => (l.stages[0].steps[0].check = equals('throttle', 35)),
+      'No setting brings',
+    ],
+    [
+      'a reading that no setting gives',
+      (l) => (l.stages[0].steps[0].check = equals('engine-speed', 3000)),
+      'No setting brings',
+    ],
+    [
+      'a step to set the picked part',
+      (l) => (l.stages[0].steps[0].check = equals('part', 'piston')),
+      'inspect step',
+    ],
+    [
+      'a switch that is on when off',
+      (l) => Object.assign(l.stages[0].steps[0], { action: 'switch-on', check: equals('running', false) }),
+      '"running" is true after this',
+    ],
+    [
+      'a limit on a part',
+      (l) =>
+        (l.hazards = [
+          {
+            id: 'hot',
+            name: 'Hot',
+            severity: 'caution',
+            teaching: 'x',
+            rule: { type: 'limit', target: 'engine-piston', property: 'heat', max: 3 },
+          },
+        ]),
+      'A part has no settings',
+    ],
     ['a step to wear it', (l) => (l.stages[0].steps[0].action = 'wear'), 'can be inspected, set'],
   ])('refuses a lab with %s', (_, edit, message) => {
     expect(problems(study((_, lab) => edit(lab))).join('\n')).toContain(message)

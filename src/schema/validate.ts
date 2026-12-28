@@ -252,8 +252,8 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     checkSkillIds(file, bank)
     bank.items.forEach((item, i) => {
       checkItem(item, file, ['items', i], report)
-      if (item.type === 'task')
-        checkStudyMaterials(item, file, ['items', i], findModel(library.models, files, report), report)
+      if (item.type === 'task' && item.materials.some(({ equipment }) => equipment === STUDY_MODEL))
+        report(file, ['items', i, 'materials'], 'A study model belongs to a course, not to an item bank')
     })
   }
 
@@ -614,6 +614,7 @@ function checkModel(model: StudyModel, file: string, report: Report) {
     hides.forEach((id, h) => {
       const at = ['layers', i, 'hides', h]
       known(partIds, id, at, 'part')
+      if (!partIds.has(id)) return
       if (hidden.has(id)) report(file, at, 'An earlier layer already takes this part off')
       hidden.add(id)
     }),
@@ -702,7 +703,18 @@ function checkStudyMaterials(
       report(file, [...at, 'action'], 'A study model can be inspected, set, switched on and switched off')
     if (action?.startsWith('switch') && !model.steps)
       report(file, [...at, 'action'], 'This model has no process to run')
-    if (check.type !== 'done') checkModelValue(model, check, file, [...at, 'check'], report)
+    if (check.type === 'done') return
+    const { property } = check
+    const value = check.type === 'equals' ? check.value : undefined
+    if (action?.startsWith('switch') && property !== 'running')
+      report(file, [...at, 'check', 'property'], 'Switching the model on or off only changes "running"')
+    else if (action?.startsWith('switch') && value !== (action === 'switch-on'))
+      report(file, [...at, 'check', 'value'], `"running" is ${action === 'switch-on'} after this`)
+    else if (action === 'set' && property === 'part')
+      report(file, [...at, 'check', 'property'], 'A part is picked with an inspect step')
+    else if (action === 'set' && property === 'running')
+      report(file, [...at, 'action'], 'Use switch-on or switch-off')
+    else checkModelValue(model, check, file, [...at, 'check'], report)
   }
   stages.forEach((stage, s) =>
     stage.steps.forEach((step, i) => {
@@ -718,6 +730,8 @@ function checkStudyMaterials(
   )
   hazards.forEach(({ rule }, h) => {
     if (rule.type !== 'require-before') known(rule.target, [...path, 'hazards', h, 'rule', 'target'])
+    if (rule.type === 'limit' && parts.has(rule.target))
+      report(file, [...path, 'hazards', h, 'rule', 'target'], 'A part has no settings')
     if (rule.type === 'limit' && rule.target === first.id && !numbersOf(model).has(rule.property))
       report(file, [...path, 'hazards', h, 'rule', 'property'], `This model has no "${rule.property}"`)
   })
@@ -725,16 +739,25 @@ function checkStudyMaterials(
 
 type ProcedureCheck = Lab['stages'][number]['steps'][number]['check']
 
-/** The numbers of a model that a step can check, with their lowest and highest value. */
-function numbersOf({ steps, settings = [], readings = [] }: StudyModel): Map<string, [number, number]> {
-  return new Map([
-    ...(steps ? [['step', [0, steps.length]] as [string, [number, number]]] : []),
-    ...settings.map(({ property, min, max }): [string, [number, number]] => [property, [min, max]]),
-    ...readings.map(({ property, from, to }): [string, [number, number]] => [
+/** The values that a learner can bring each number of a model to. */
+function numbersOf({ steps = [], settings = [], readings = [] }: StudyModel): Map<string, number[]> {
+  const values = new Map(
+    settings.map(({ property, min, max, step }) => [
       property,
-      [Math.min(from, to), Math.max(from, to)],
+      Array.from({ length: Math.floor((max - min) / step + 1e-9) + 1 }, (_, i) => min + i * step),
     ]),
-  ])
+  )
+  for (const { property, setting, from, to } of readings) {
+    const { min, max } = settings.find((entry) => entry.property === setting) ?? { min: 0, max: 1 }
+    const at = (value: number) => from + ((value - min) / (max - min)) * (to - from)
+    values.set(property, (values.get(setting) ?? []).map(at))
+  }
+  if (steps.length)
+    values.set(
+      'step',
+      Array.from({ length: steps.length + 1 }, (_, i) => i),
+    )
+  return values
 }
 
 const viewsOf = ({ layers = [] }: StudyModel): string[] => [...MODEL_VIEWS, ...layers.map(({ id }) => id)]
@@ -748,13 +771,16 @@ function checkModelValue(
   report: Report,
 ) {
   const { property } = check
-  const range = numbersOf(model).get(property)
-  if (range) {
+  const reachable = numbersOf(model).get(property)
+  if (reachable) {
     const [low, high] = check.type === 'range' ? [check.min, check.max] : [check.value, check.value]
     if (typeof low !== 'number' || typeof high !== 'number')
       report(file, [...path, 'value'], `"${property}" is a number`)
-    else if (high < range[0] || low > range[1])
-      report(file, path, `"${property}" only goes from ${range[0]} to ${range[1]}`)
+    else if (!reachable.some((value) => value >= low - 1e-9 && value <= high + 1e-9)) {
+      const list = reachable.map((value) => Math.round(value * 100) / 100)
+      const some = list.length > 12 ? [...list.slice(0, 6), '...', list.at(-1)] : list
+      report(file, path, `No setting brings "${property}" there. It can be ${some.join(', ')}`)
+    }
     return
   }
   const words =
@@ -801,8 +827,12 @@ function checkModels(
     const file = `${root}/lessons/${id}.json`
     const shown = new Set<string>()
     lesson.steps.forEach((step, s) => {
-      if (step.type === 'check' && step.item.type === 'task')
+      if (step.type === 'check' && step.item.type === 'task') {
         materials(step.item, file, ['steps', s, 'item'])
+        for (const { model } of step.item.materials) if (model !== undefined) shown.add(model)
+        if (shown.size > 1)
+          report(file, ['steps', s, 'item', 'materials'], 'A lesson shows one study model')
+      }
       if (step.type !== 'scene' || step.model === undefined) return
       const at = ['steps', s]
       used.add(step.model)

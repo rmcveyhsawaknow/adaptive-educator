@@ -16,6 +16,7 @@ import { Finishes } from '../../src/env/study/finish'
 import { buildPetrolEngine } from '../../src/env/study/models/petrol-engine'
 import { StudyModelView } from '../../src/env/study/view'
 import { bump, CRANK, pose, ROD, VALVE_LIFT } from '../../src/env/study/models/petrol-engine.motion'
+import heart from '../../content/models/human-heart.json'
 import petrolEngine from '../../content/models/petrol-engine.json'
 import type { StudyModel } from '../../src/schema/content'
 
@@ -67,6 +68,7 @@ describe('a study model in a room', () => {
     expect(said(PETROL_ENGINE, 'cutaway')).toMatch(
       /^The front half of the cylinder.* is cut away\. 9 parts are inside/,
     )
+    expect(said(heart as StudyModel, 'complete')).not.toMatch(/septum/)
     expect(said(PETROL_ENGINE, 'transparent')).toMatch(/are clear like glass/)
   })
 })

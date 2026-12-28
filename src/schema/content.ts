@@ -815,6 +815,10 @@ const plainText = (max: number) =>
   text(max)
     .regex(/^[^\r\n]*$/, 'Must be a single paragraph')
     .refine((value) => !html.test(value), htmlMessage)
+    .refine(
+      (value) => !link.test(value) && !value.includes('**'),
+      'This is plain text, without Markdown or links',
+    )
 
 /** What a thing of the room uses already, so a setting or reading cannot have the name. */
 const MODEL_PROPERTIES = ['view', 'step', 'running', 'part', 'turn', 'zoom', 'placed']
@@ -833,7 +837,7 @@ const modelPartSchema = z
     layer: z
       .enum(['shell', 'inside', 'outside'])
       .describe(
-        '"shell" is made clear or cut open. "inside" is what that shows. "outside" stands beside the shell and looks the same in every view',
+        '"shell" is made clear or cut open. "inside" is what that shows. "outside" stands beside the shell and looks the same in every view, unless `cut` is true',
       ),
     cut: z
       .boolean()
@@ -872,6 +876,11 @@ const modelSettingSchema = z
     path: ['value'],
     error: 'The value is outside min and max',
   })
+  .refine(
+    ({ min, max, value, step }) =>
+      [max, value].every((at) => Math.abs((at - min) / step - Math.round((at - min) / step)) < 1e-6),
+    { path: ['step'], error: 'Whole steps from min have to reach both value and max' },
+  )
 
 const uniqueProperties = (list: readonly { property: string }[]) =>
   uniqueValues(list.map(({ property }) => property))
