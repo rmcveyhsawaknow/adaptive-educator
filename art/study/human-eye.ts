@@ -363,8 +363,13 @@ export function build(tier: Tier): StudySource {
     SPOT,
   ]
   line(body('light', 'ray-middle', true), way(0), gate)
+  // Up to the back of the lens the outer lines grow along x. From there on, each one grows along its own way
   const outer = body('light', 'rays-outer', true)
-  for (const side of [1, -1]) line(outer, way(side), gate)
+  for (const side of [1, -1]) {
+    line(outer, way(side).slice(0, 3), gate)
+    const last = way(side).slice(2)
+    line(body('light', `ray-last-${side}`, true), last, last[0]!)
+  }
   body('light', 'shine', true)(
     new SphereGeometry(0.0027, by(12, 22, 34), by(8, 16, 24)),
     'gas',
@@ -399,9 +404,11 @@ export function build(tier: Tier): StudySource {
       'to-apple': grown(bulb, toAppleAt(phase)),
       'to-iris': grown(POINT, toIrisAt(phase)),
       'ray-middle': grown(gate, toRetinaAt(phase), true),
-      'rays-outer': grown(gate, outerAt(phase), true),
+      'rays-outer': grown(gate, Math.min(outerAt(phase) * 3.4, 1), true),
       shine: grown([LAMP[0], LAMP[1] + 0.0002, 0], lampAt(phase) * (0.72 + 0.6 * strongAt(phase))),
     }
+    for (const side of [1, -1])
+      made[`ray-last-${side}`] = grown(way(side)[2]!, Math.max(outerAt(phase) * 1.42 - 0.42, 0))
     for (let i = 0; i < SIGNALS; i++) {
       const at = signalAt(i, phase)
       made[`signal-${i}`] =

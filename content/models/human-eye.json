@@ -3,14 +3,34 @@
   "id": "human-eye",
   "name": "Human eye",
   "kind": "other",
-  "summary": "A human eye, about as big as a ping-pong ball, looking at a tiny apple below a lamp. Cut it open to follow the light from the lamp to the back of the eye.",
-  "cut": { "axis": "z", "at": 0, "keeps": -1, "removes": "the near half of the eyeball and its muscles" },
+  "summary": "A human eye, about as wide as a quarter, looking at a tiny apple below a lamp. Cut it open to follow the light from the lamp to the back of the eye.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the near half of the eyeball and its muscles"
+  },
   "groups": [
-    { "id": "way", "name": "Where light goes through" },
-    { "id": "feel", "name": "What feels the light" },
-    { "id": "holds", "name": "What holds and turns the eye" },
-    { "id": "outside", "name": "Lamp and apple" },
-    { "id": "moves", "name": "What moves" }
+    {
+      "id": "way",
+      "name": "Where light goes through"
+    },
+    {
+      "id": "feel",
+      "name": "At the back of the eye"
+    },
+    {
+      "id": "holds",
+      "name": "What holds and turns the eye"
+    },
+    {
+      "id": "outside",
+      "name": "Lamp and apple"
+    },
+    {
+      "id": "moves",
+      "name": "What moves"
+    }
   ],
   "parts": [
     {
@@ -68,7 +88,7 @@
     {
       "id": "vessels",
       "name": "Blood vessels",
-      "about": "Thin red lines on the retina. They start at a pale spot, where the nerve leaves the eye.",
+      "about": "Thin red lines on the inside of the eye. They start at a pale spot, where the nerve leaves the eye. Blood runs through them.",
       "layer": "inside",
       "group": "feel",
       "cut": true
@@ -94,7 +114,8 @@
       "name": "Eye muscles",
       "about": "Four red straps along the top, the bottom and the sides. They turn the eye.",
       "layer": "shell",
-      "group": "holds"
+      "group": "holds",
+      "sources": ["cc-eyes"]
     },
     {
       "id": "apple",
@@ -141,7 +162,7 @@
       "body": "Light goes from the lamp to the apple. Some of it bounces off, and a part of that goes to the eye. The lines show the light from one point of the apple.",
       "parts": ["lamp", "apple", "light", "cornea"],
       "at": 0.2,
-      "sources": ["nei-eyes"]
+      "sources": ["slh-reflection"]
     },
     {
       "id": "in",
@@ -164,7 +185,7 @@
       "id": "message",
       "name": "A message to the brain",
       "body": "The retina turns the light into a message. It runs through the nerve to the brain. Only then do you see the apple.",
-      "parts": ["message", "retina", "nerve", "vessels", "light"],
+      "parts": ["message", "retina", "nerve", "vessels", "light", "pupil", "iris", "lens", "cornea"],
       "at": 0.66,
       "sources": ["nei-eyes"]
     },
@@ -174,29 +195,45 @@
       "body": "The lamp is brighter now, and the pupil got small. So less light gets in. Look at the three lines of light. Only the middle one still gets to the retina.",
       "parts": ["iris", "pupil", "light", "lamp", "apple", "retina", "cornea"],
       "at": 0.85,
-      "closeUp": "iris",
       "sources": ["nei-eyes", "kh-eyes"]
     }
   ],
-  "speed": { "from": 0.06, "to": 0.06 },
+  "speed": {
+    "from": 0.06,
+    "to": 0.06
+  },
   "facts": [
     {
-      "text": "An eye is about as big as a ping-pong ball. Most of it sits in a hollow of the skull.",
-      "sources": ["kh-eyes"]
+      "text": "An eye is about 24 millimeters wide, a little less than one inch.",
+      "sources": ["cc-eyes"]
     },
-    { "text": "Your eyes do not send out light. They only take it in.", "sources": ["nei-eyes"] }
+    {
+      "text": "The muscles that turn your eyes are faster than any others in your body.",
+      "sources": ["cc-eyes"]
+    }
   ],
   "simplifies": [
     "The apple and the lamp are much too small and too close. A real apple is far bigger than an eye.",
     "Light goes from every point of the apple in all directions. Only three lines from one point are drawn.",
     "Real light is so fast that all of this seems to happen at once.",
     "Light has no lines that you could see from the side. The message is not made of blue dots.",
-    "The light from the top of the apple lands low on the retina, and the light from the bottom lands high. So the picture in the eye is upside down. The brain makes sense of it. This is not shown.",
     "The inside of a real eye is full of clear jelly and water. They are left out, so that you can see the parts.",
-    "Eyelids, skin and the bones around the eye are left out. So are two smaller muscles.",
-    "In a living eye, all of the inside looks dark through the pupil."
+    "Eyelids, skin and the bones around the eye are left out. So are two of the six muscles.",
+    "In a living eye, all of the inside looks dark through the pupil.",
+    "The picture that falls on the retina is upside down. The brain turns it around. This is not shown.",
+    "The pupil is drawn as a black disc. It is really a hole.",
+    "Where the wall and the muscles are cut, they are red here. A real eye has a white wall."
   ],
   "sources": [
+    {
+      "id": "slh-reflection",
+      "title": "Reflection of light",
+      "publisher": "Science Learning Hub, New Zealand",
+      "url": "https://www.sciencelearn.org.nz/resources/48-reflection-of-light",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Most of the things we see are because light from a source has reflected off it."]
+    },
     {
       "id": "nei-eyes",
       "title": "How the Eyes Work",
@@ -218,9 +255,20 @@
       "accessed": "2026-12-28",
       "use": "reference",
       "quotes": [
-        "The white part of the eyeball is called the sclera.",
-        "The pupils will get smaller when the light shines near them.",
-        "The eye is about as big as a ping-pong ball"
+        "The white part of the eyeball is called the sclera",
+        "The pupils will get smaller when the light shines near them"
+      ]
+    },
+    {
+      "id": "cc-eyes",
+      "title": "20 Fascinating Facts About Your Eyes",
+      "publisher": "Cleveland Clinic",
+      "url": "https://health.clevelandclinic.org/eye-facts",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Human eyes typically end up about 24 millimeters (mm) wide.",
+        "The six muscles in each of your eyes move faster than any other muscles in your body."
       ]
     }
   ]
