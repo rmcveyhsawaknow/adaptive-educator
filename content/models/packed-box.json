@@ -1,0 +1,182 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "packed-box",
+  "name": "Box of cubes",
+  "kind": "other",
+  "summary": "A wooden box without a lid. It is 5 inches long, 4 inches wide and 3 inches high inside, and it is packed with cubes of 1 inch. Cut it open to see the cubes that hide below.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the walls and the bottom"
+  },
+  "groups": [
+    {
+      "id": "cubes",
+      "name": "Cubes"
+    },
+    {
+      "id": "sides",
+      "name": "The three sides"
+    },
+    {
+      "id": "rest",
+      "name": "Box and board"
+    }
+  ],
+  "parts": [
+    {
+      "id": "first-cube",
+      "name": "First cube",
+      "about": "One red cube in a back corner. Each of its sides is 1 inch long. Its volume is 1 cubic inch.",
+      "layer": "inside",
+      "group": "cubes",
+      "sources": ["ck12-volume"]
+    },
+    {
+      "id": "first-row",
+      "name": "Rest of the first row",
+      "about": "Four orange cubes next to the red one, along the back wall. With the red cube, they make a row of 5.",
+      "layer": "inside",
+      "group": "cubes"
+    },
+    {
+      "id": "first-layer",
+      "name": "Rest of the bottom layer",
+      "about": "Fifteen pale yellow cubes in 3 rows. With the first row, they cover the bottom of the box.",
+      "layer": "inside",
+      "group": "cubes"
+    },
+    {
+      "id": "second-layer",
+      "name": "Middle layer",
+      "about": "Twenty blue cubes. In the full box, the walls and the top layer hide them.",
+      "layer": "inside",
+      "group": "cubes"
+    },
+    {
+      "id": "third-layer",
+      "name": "Top layer",
+      "about": "Twenty green cubes. They are all that you see when you look into the full box from above.",
+      "layer": "inside",
+      "group": "cubes"
+    },
+    {
+      "id": "box",
+      "name": "Box",
+      "about": "Four thin walls and a bottom of light wood. It has no lid.",
+      "layer": "shell",
+      "group": "rest"
+    },
+    {
+      "id": "length",
+      "name": "Length",
+      "about": "A white ruler along the front. It has a mark at each inch, and it is 5 inches long.",
+      "layer": "outside",
+      "group": "sides"
+    },
+    {
+      "id": "width",
+      "name": "Width",
+      "about": "A white ruler along the right side. It is 4 inches long.",
+      "layer": "outside",
+      "group": "sides"
+    },
+    {
+      "id": "height",
+      "name": "Height",
+      "about": "A white ruler that stands at the left front corner. It is 3 inches high.",
+      "layer": "outside",
+      "group": "sides"
+    },
+    {
+      "id": "board",
+      "name": "Board",
+      "about": "A dark wooden board below the box. It is not part of the box.",
+      "layer": "outside",
+      "group": "rest"
+    }
+  ],
+  "steps": [
+    {
+      "id": "cube",
+      "name": "One cube",
+      "body": "The box is empty but for one cube. It fills 1 cubic inch of the space.",
+      "parts": ["first-cube"],
+      "at": 0.18,
+      "sources": ["ck12-volume"]
+    },
+    {
+      "id": "row",
+      "name": "One row",
+      "body": "Now a whole row lies along the back wall. As many cubes fit in it as the box is long in inches: 5.",
+      "parts": ["first-cube", "first-row", "length"],
+      "at": 0.35,
+      "sources": ["ck12-volume"]
+    },
+    {
+      "id": "layer",
+      "name": "One layer",
+      "body": "The box is 4 inches wide, so 4 rows fit side by side. They cover the bottom. 4 rows of 5 cubes make 20.",
+      "parts": ["first-cube", "first-row", "first-layer", "length", "width"],
+      "at": 0.52,
+      "sources": ["ck12-volume"]
+    },
+    {
+      "id": "two-layers",
+      "name": "Two layers",
+      "body": "The second layer has just as many cubes as the first one: 20 more. That makes 40, and the box is not full yet.",
+      "parts": ["first-cube", "first-row", "first-layer", "second-layer"],
+      "at": 0.69,
+      "sources": ["ck12-volume"]
+    },
+    {
+      "id": "full",
+      "name": "Full",
+      "body": "The box is 3 inches high, so 3 layers fit. 5 × 4 × 3 = 60 cubes. The volume of the space in the box is 60 cubic inches.",
+      "parts": [
+        "first-cube",
+        "first-row",
+        "first-layer",
+        "second-layer",
+        "third-layer",
+        "length",
+        "width",
+        "height"
+      ],
+      "at": 0.88,
+      "sources": ["ck12-volume"]
+    }
+  ],
+  "speed": {
+    "from": 0.06,
+    "to": 0.06
+  },
+  "facts": [
+    {
+      "text": "Volume tells how much space a thing takes up or holds.",
+      "sources": ["ck12-volume"]
+    }
+  ],
+  "simplifies": [
+    "There are tiny gaps between the cubes, so that you can see each one. Cubes that measure volume leave no gaps.",
+    "The cubes grow as they come down. Real cubes keep their size.",
+    "The colors only show in what order the cubes go in.",
+    "The cut goes through the walls and the bottom, but the cubes stay whole. So some of them stand out in front.",
+    "The walls are a little higher than the cubes, so that the top layer does not stick out."
+  ],
+  "sources": [
+    {
+      "id": "ck12-volume",
+      "title": "Volume of Rectangular Prisms",
+      "publisher": "CK-12 Foundation, on K12 LibreTexts",
+      "url": "https://k12.libretexts.org/Bookshelves/Mathematics/Geometry/09%3A_Solid_Figures/9.14%3A_Volume_of_Rectangular_Prisms",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Volume is the measure of how much three-dimensional space an object takes up or holds.",
+        "Begin by counting the number of cubes that cover the bottom of the prism, and then count each layer."
+      ]
+    }
+  ]
+}

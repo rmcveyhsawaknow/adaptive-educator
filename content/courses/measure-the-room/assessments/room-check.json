@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "room-check",
-  "minutes": 20,
+  "minutes": 22,
   "title": "Show what you can do",
-  "summary": "Seventeen questions about area, perimeter and volume.",
+  "summary": "Seventeen questions and a task about area, perimeter and volume.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -413,6 +413,69 @@
           "feedback": "That is one layer. How many layers are there?"
         }
       ]
+    },
+    {
+      "id": "check-open-box",
+      "type": "task",
+      "skills": ["math.measurement.volume"],
+      "prompt": "Show what you know about the box of cubes, with no hints.",
+      "explanation": "One cube is 1 cubic inch, so a row of 5 cubes is 5 cubic inches. The width of the box tells how many such rows fit side by side: 4.",
+      "difficulty": 0.4,
+      "points": 3,
+      "sources": ["ck12-volume"],
+      "goal": "Cut the box open. Set the step in which the cubes fill 5 cubic inches. Then look closely at the ruler for the side that tells how many rows fit into one layer.",
+      "materials": [
+        {
+          "id": "test-box",
+          "name": "Box of cubes",
+          "equipment": "study-model",
+          "model": "packed-box"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-cut",
+              "instruction": "Cut the box open.",
+              "action": "set",
+              "target": "test-box",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-row",
+              "instruction": "Set the step in which the cubes fill 5 cubic inches.",
+              "action": "set",
+              "target": "test-box",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "How many cubic inches is one cube?"
+            },
+            {
+              "id": "t-width",
+              "instruction": "Look closely at the ruler for the side that tells how many rows fit into one layer.",
+              "action": "inspect",
+              "target": "test-box-width",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The rows lie side by side. Which side of the box do they fill?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-bottom",
