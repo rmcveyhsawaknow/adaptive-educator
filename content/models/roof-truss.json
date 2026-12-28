@@ -82,9 +82,9 @@
       "cut": true
     },
     {
-      "id": "fixed-shoe",
-      "name": "Fixed shoe",
-      "about": "The steel foot on the left wall. It stops the truss from moving up, down and sideways.",
+      "id": "pinned-shoe",
+      "name": "Pinned shoe",
+      "about": "The steel foot on the left wall. It stops the truss from moving up, down and sideways. The truss could still turn on it.",
       "layer": "outside",
       "group": "supports",
       "sources": ["statics"]
@@ -115,7 +115,7 @@
     {
       "id": "crate",
       "name": "Crate",
-      "about": "A heavy crate on a steel loop. It hangs from the middle of the tie beam.",
+      "about": "A heavy crate on two steel loops. It hangs from the middle of the tie beam.",
       "layer": "outside",
       "group": "loads"
     },
@@ -177,7 +177,7 @@
       "id": "tie-holds",
       "name": "Hold the feet together",
       "body": "The feet want to slide apart. The tie beam pulls them back with 8 kN. The king post does nothing yet.",
-      "parts": ["tie-beam", "pull-arrows", "king-post"],
+      "parts": ["tie-beam", "pull-arrows", "push-arrows", "king-post"],
       "at": 0.48,
       "sources": ["tfec"]
     },
@@ -185,14 +185,14 @@
       "id": "walls-carry",
       "name": "Ask the walls",
       "body": "The tie beam has taken all the sideways push. So the walls only push up, with 6 kN each.",
-      "parts": ["walls", "wall-arrows", "fixed-shoe", "rolling-shoe"],
+      "parts": ["walls", "wall-arrows", "pinned-shoe", "rolling-shoe"],
       "at": 0.64,
       "sources": ["statics"]
     },
     {
       "id": "crate-hangs",
       "name": "Hang a crate",
-      "body": "A crate pulls on the tie beam with 6 kN. Now the king post pulls it up, and brings this load to the peak. All other forces grow by half.",
+      "body": "A crate pulls on the tie beam with 6 kN. Now the king post pulls it up, and brings this load to the peak. The forces in the rafters, the tie beam and the walls grow by half.",
       "parts": ["crate", "king-post", "pull-arrows", "push-arrows", "wall-arrows"],
       "at": 0.88,
       "closeUp": "king-post",
@@ -254,11 +254,13 @@
       "sources": ["tfec"]
     },
     {
-      "text": "A pulled timber can be replaced by a steel rod. That is why many king posts are thin rods.",
+      "text": "A pulled timber can be replaced by a steel rod. When the king post is a rod, engineers speak of a kingrod truss.",
       "sources": ["tfec"]
     }
   ],
   "simplifies": [
+    "We count each joint as a pin. Real plates with several bolts hold a joint a little stiff, and the tie beam runs through its middle joint in one piece.",
+    "Nothing is drawn that fastens the shoes to the timber.",
     "The timbers and joints are drawn thicker than they would be, so that the plates can be seen.",
     "The weight of the truss is left out, and so are wind and snow.",
     "The slider changes the numbers for a truss without the crate. The arrows keep the length for 12 kN.",
@@ -272,7 +274,7 @@
   "sources": [
     {
       "id": "tfec",
-      "title": "Design Guide for Timber Trusses, chapter 5: Kingpost Trusses",
+      "title": "Design Guide for Timber Trusses, chapters 2 and 5",
       "publisher": "Timber Frame Engineering Council",
       "url": "https://www.carolinatimberworks.com/wp-content/uploads/2021/12/Design-Guide-For-Timber-Trusses.pdf",
       "accessed": "2026-12-28",
@@ -300,7 +302,7 @@
       "url": "https://www.woodsolutions.com.au/sites/default/files/2025-10/WS%20TDG%2052%20-%20Timber%20Connectors.pdf",
       "accessed": "2026-12-28",
       "use": "reference",
-      "quotes": ["doubles the shear planes"]
+      "quotes": ["usually slotted into the timber"]
     },
     {
       "id": "statics",

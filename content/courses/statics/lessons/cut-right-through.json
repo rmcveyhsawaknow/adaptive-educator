@@ -45,8 +45,8 @@
     {
       "id": "hook",
       "type": "text",
-      "title": "One out of sixty",
-      "body": "A bridge truss has 60 members. You worry about one of them, in the middle. Must you go through 30 joints to get there?"
+      "title": "One out of 61",
+      "body": "A bridge truss has 61 members and 32 joints. You worry about one member, in the middle. Must you go through half of the joints to get there?"
     },
     {
       "id": "section",
@@ -54,10 +54,10 @@
       "title": "Cut it in two",
       "image": {
         "src": "media/cut.svg",
-        "alt": "A bridge truss, 8 m long, 1.5 m high. Bottom joints A, D, B, top joints C, E. 24 kN pull down at D. A dashed cut goes through CE, CD and AD."
+        "alt": "A bridge truss, 8 m long, 1.5 m high. Bottom joints A, D, B, top joints C, E. C is 2 m from A, D is 4 m. 24 kN pull down at D. A cut goes through CE, CD and AD."
       },
-      "body": "No. Cut the whole truss in two, right through the member that you want. Keep one half. The cut members become arrows. This half is at rest, so all *three* rules of balance hold. If your cut goes through three members, you can find all three. This is the **method of sections**.",
-      "sources": ["trusses"]
+      "body": "No. Cut the whole truss in two, right through the member that you want. Keep one half. The cut members become arrows. This half is at rest, so all *three* rules of balance hold. If your cut goes through three members that do not all meet in one point, you can find all three. This is the **method of sections**.",
+      "sources": ["sections"]
     },
     {
       "id": "worked",
@@ -82,7 +82,7 @@
       "id": "joints-fail",
       "type": "text",
       "title": "A joint gave way",
-      "body": "Members are not everything. On August 1, 2007, a highway bridge in Minneapolis fell into the Mississippi in the evening traffic. 13 people died, and 145 were hurt. The bridge was a steel truss. The plates that joined its members at some of the joints were too weak, because of a mistake in the design. On that day, extra weight for road work stood on it. When engineers had checked the bridge earlier, they looked at the members and not at these plates.",
+      "body": "Members are not everything. On August 1, 2007, a highway bridge in Minneapolis fell into the Mississippi in the evening traffic. 13 people died, and 145 were hurt. The bridge was a steel truss. The plates that joined its members at some of the joints were too weak, because of a mistake in the design. On that day, extra weight for road work stood on it. When engineers had worked out earlier how much the bridge could carry, they had left these plates out.",
       "sources": ["ntsb"]
     },
     {
@@ -102,7 +102,7 @@
         "prompt": "Look at the same cut and the same load. Now you want the *bottom* member AD. Turn around C, which lies 2 m from A and 1.5 m above AD. How hard does AD pull?",
         "image": {
           "src": "media/cut.svg",
-          "alt": "A bridge truss, 8 m long, 1.5 m high. Bottom joints A, D, B, top joints C, E. 24 kN pull down at D. A dashed cut goes through CE, CD and AD."
+          "alt": "A bridge truss, 8 m long, 1.5 m high. Bottom joints A, D, B, top joints C, E. C is 2 m from A, D is 4 m. 24 kN pull down at D. A cut goes through CE, CD and AD."
         },
         "answer": 16,
         "unit": "kN",
@@ -160,7 +160,7 @@
           ],
           "explanation": "There are three rules of balance: sideways, up and down, and turning.",
           "difficulty": 2.4,
-          "sources": ["trusses"]
+          "sources": ["sections"]
         },
         {
           "id": "diagonal",
@@ -169,7 +169,7 @@
           "prompt": "Now find the slanted member CD in the same cut. It goes 2 m across and 1.5 m down, so it is 2.5 m long. How hard does it pull?",
           "image": {
             "src": "media/cut.svg",
-            "alt": "A bridge truss, 8 m long, 1.5 m high. Bottom joints A, D, B, top joints C, E. 24 kN pull down at D. A dashed cut goes through CE, CD and AD."
+            "alt": "A bridge truss, 8 m long, 1.5 m high. Bottom joints A, D, B, top joints C, E. C is 2 m from A, D is 4 m. 24 kN pull down at D. A cut goes through CE, CD and AD."
           },
           "answer": 20,
           "unit": "kN",
@@ -242,7 +242,7 @@
           "prompt": "A crate of 6 kN hangs from joint D of the roof truss, at the foot of the king post. How hard does the king post pull?",
           "image": {
             "src": "media/king.svg",
-            "alt": "A roof truss. A left, B right, C the peak, D the middle of the bottom. AC and BC are 5 m, AD and DB 4 m, CD 3 m. 12 kN press down on C."
+            "alt": "A roof truss. A left, B right, C the peak, D the middle of the bottom. AC and BC are 5 m, AD and DB 4 m, CD 3 m."
           },
           "options": [
             {
@@ -310,48 +310,56 @@
       "title": "A bend in a pipe",
       "image": {
         "src": "media/bend.svg",
-        "alt": "A pipe that turns down by 45°. At both ends, the water next to the bend pushes in with 21.0 MN. A third arrow at the corner points outward: push on the block."
+        "alt": "Seen from above, a pipe turns by 45°. The water next to the bend pushes in with 21.0 MN at both ends. An arrow points out of the corner: push on the block."
       },
-      "body": "Now a real-sized job. All engineering courses in this app work on one machine: a **pumped-storage power station**. Water comes down from the upper lake in a steel pipe, 3 m wide. At the bottom, the pipe bends by 45°. The station is made up.\n\nCut out the *water in the bend*. At both ends, the water next to it pushes in. What holds it?"
+      "body": "Now a real-sized job. All engineering courses in this app work on one machine: a **pumped-storage power station**. Water comes down from the upper lake in a steel pipe, 3 m wide. At the bottom, the pipe bends by 45°. You look at it from above. The station is made up.\n\nCut out the *water in the bend*. At both ends, the water next to it pushes in. What holds it?"
     },
     {
       "id": "station",
       "type": "example",
-      "problem": "“Pipes, pumps and turbines” hands you the highest pressure: 2.97 MPa. How hard does the water push on the bend?",
+      "problem": "“Pipes, pumps and turbines” hands you the highest pressure: 2.97 MPa. How hard does the water push on each end of the bend, and which way do the two pushes add up?",
       "work": [
-        "The pipe has an area of $\\pi \\times 1.5^2 = 7.07$ m². So each end pushes with $2.97 \\times 7.07 = 21.0$ MN.",
-        "If the pipe were straight, these two would cancel. In a bend, they do not point against each other. Added as arrows, they make $2 \\times 21.0 \\times \\sin 22.5° = 16.1$ MN.",
-        "The water also moves, and the bend turns it. This adds about 0.1 MN."
+        "The inside of the pipe has an area of $\\pi \\times 1.5^2 = 7.07$ m².",
+        "A megapascal is a meganewton on each square meter. So each end pushes with $2.97 \\times 7.07 = 21.0$ MN.",
+        "If the pipe were straight, the two would cancel. In a bend, they do not point against each other. Each has a part that points out of the corner: its size, times the sine of *half* the angle of the bend."
       ],
-      "answer": "About 16.2 MN, outward from the bend. That is the weight of about 1,650 tons. A block of concrete must hold it."
+      "answer": "Each end pushes with $F = 21.0$ MN. Together they push outward with $2 \\times F \\times \\sin(\\text{half the angle})$. The next number is yours."
     },
     {
       "id": "try-station",
       "type": "check",
       "title": "Push on a bend",
       "item": {
-        "id": "bend-area",
+        "id": "station-push",
         "type": "numeric",
         "skills": ["engineering.core.free-body"],
-        "prompt": "A smaller pipe has an area of 2 m², and the pressure is 1.5 MPa. How hard does the water push on *one end* of a bend, in meganewtons?",
-        "answer": 3,
+        "prompt": "The bend turns by 45°, so half the angle is 22.5°, and its sine is 0.383. Each end pushes with 21.0 MN. How hard does the water push the bend outward? Leave out its movement, and round to one decimal.",
+        "image": {
+          "src": "media/bend.svg",
+          "alt": "Seen from above, a pipe turns by 45°. The water next to the bend pushes in with 21.0 MN at both ends. An arrow points out of the corner: push on the block."
+        },
+        "answer": 16.1,
         "unit": "MN",
         "hints": [
           {
-            "text": "Force is pressure times area.",
+            "text": "Two ends push, each with 21.0 MN. Which part of each push points outward?",
             "cost": 0.25
           }
         ],
-        "explanation": "$1.5 \\times 2 = 3$ MN. A megapascal is a meganewton on each square meter.",
+        "explanation": "$2 \\times 21.0 \\times 0.383 = 16.1$ MN.",
         "difficulty": 2.9,
         "mistakes": [
           {
-            "answer": 0.75,
-            "feedback": "You divided. Force is pressure times area."
+            "answer": 42,
+            "feedback": "This is both pushes, as if they pointed the same way."
           },
           {
-            "answer": 6,
-            "feedback": "The question asks for one end."
+            "answer": 8,
+            "feedback": "This is one end only."
+          },
+          {
+            "answer": 21,
+            "feedback": "This is the whole push of one end."
           }
         ]
       },
@@ -423,7 +431,7 @@
       "id": "others",
       "type": "text",
       "title": "Meets the other disciplines",
-      "body": "*Meets the other disciplines.* You received a pressure from the fluids course. You hand on one number: the water pushes on the bend with *16.2 MN*. “Ground and foundations” will make the block that holds it. There, friction and the weight of the block have to do the work."
+      "body": "*Meets the other disciplines.* You received a pressure from the fluids course, and you found 16.1 MN. The water also moves, and the bend turns it. This adds 0.1 MN. So you hand on one number: the water pushes on the bend with *16.2 MN*. That is what about 1,650 metric tons weigh. “Ground and foundations” will make the block that holds it. There, friction and the weight of the block have to do the work."
     },
     {
       "id": "next",

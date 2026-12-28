@@ -8,7 +8,7 @@
   "skills": ["engineering.core.trusses", "engineering.core.moments-supports"],
   "difficulty": 2.9,
   "sources": ["trusses"],
-  "goal": "Work out what a truss does, and then measure it. The wooden roof truss is on its own stand. The truss rig has rods A–C, B–C, A–D, B–D and C–D, and the supports A and B are 120 cm apart. Do parts 1 to 4 in order.\n\n1. *The roof truss.* Cut the model open. Look closely at the part that hands the force from one timber to the next, out of sight in the slots. Then stop at the step in which the king post has something to carry. Set the load on the peak so that the tie beam pulls with 10 kN.\n2. *On paper.* The rig will be a roof truss, height 45 cm, loaded joint C, load 300 N. So rod AC goes 60 cm across and 45 cm up, and is 75 cm long. Set on the lines how hard AC pushes and how hard AD pulls, in newtons.\n3. *On the rig.* Set it up like this, and read the gauges with the data logger. Then move the load to joint D and read again.\n4. *Flat and strong.* Load C again. Set the height to 25 cm, keep the 300 N, and read. Then go back to 45 cm. Rod AD may carry at most 240 N. Set the largest load on C that it allows, and read once more.",
+  "goal": "Work out what a truss does, and then measure it. The wooden roof truss is on its own stand. The truss rig has rods A–C, B–C, A–D, B–D and C–D, and the supports A and B are 120 cm apart. Do parts 1 to 4 in order.\n\n1. *The roof truss.* Cut the model open. Look closely at the part that hands the force from one timber to the next, out of sight in the slots. Then stop at the step in which the king post has something to carry. Go back one step, to the truss without the crate, and set the load on the peak so that the tie beam pulls with 10 kN.\n2. *On paper.* The rig will be a roof truss, height 45 cm, loaded joint C, load 300 N. So rod AC goes 60 cm across and 45 cm up, and is 75 cm long. Set on the lines how hard AC pushes and how hard AD pulls, in newtons.\n3. *On the rig.* Set it up like this, and read the gauges with the data logger. A minus means that a rod is pushed together. Then move the load to joint D and read again.\n4. *Flat and strong.* Load C again. Set the height to 25 cm, keep the 300 N, and read. Then go back to 45 cm. Rod AD may carry at most 240 N. Set the largest load on C that it allows, and read once more.",
   "materials": [
     {
       "id": "hall-truss",
@@ -96,8 +96,21 @@
           "feedback": "The king post works only when something hangs from its foot."
         },
         {
+          "id": "no-crate",
+          "instruction": "Go back one step, to the truss without the crate.",
+          "action": "set",
+          "target": "hall-truss",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "In step 5, the walls push up, and no crate hangs there yet.",
+          "feedback": "Choose step 5."
+        },
+        {
           "id": "set-tie",
-          "instruction": "Set the load on the peak so that the tie beam pulls with 10 kN.",
+          "instruction": "No crate hangs on the truss now. Set the load on the peak so that the tie beam pulls with 10 kN.",
           "action": "set",
           "target": "hall-truss",
           "check": {
@@ -106,7 +119,7 @@
             "value": 10
           },
           "hint": "Half of the load, times 4, divided by 3.",
-          "feedback": "The tie beam pulls with two thirds of the load on the peak. The numbers are for a truss without the crate."
+          "feedback": "The tie beam pulls with two thirds of the load on the peak."
         }
       ]
     },
@@ -192,7 +205,7 @@
         },
         {
           "id": "read-top",
-          "instruction": "Read the gauges with the data logger. Compare the push in AC and the pull in AD with your numbers.",
+          "instruction": "Read the gauges with the data logger. A minus means that a rod is pushed together. Compare the push in AC and the pull in AD with your numbers.",
           "action": "measure",
           "target": "rig",
           "with": "logger",

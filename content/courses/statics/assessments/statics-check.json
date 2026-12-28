@@ -37,7 +37,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "This force acts on the ground. On the ladder, the ground pushes up.",
+      "explanation": "This force acts on the ground. On the ladder, the ground pushes up and keeps its foot from sliding.",
       "difficulty": 2.4,
       "sources": ["fbd"]
     },
@@ -194,45 +194,50 @@
       "difficulty": 3.4
     },
     {
-      "id": "check-tie",
-      "type": "numeric",
+      "id": "check-idle",
+      "type": "choice",
       "skills": ["engineering.core.trusses"],
-      "prompt": "24 kN press on the peak of this truss. How hard does each *wall* push up?",
+      "prompt": "30 kN press on C, and on no other joint. Which member of this truss carries *nothing*?",
       "image": {
         "src": "media/t-truss.svg",
-        "alt": "A roof truss. A left, B right, C the peak, D the middle of the bottom. AC and BC are 5 m, AD and DB 4 m, CD 3 m. 24 kN press down on C."
+        "alt": "A roof truss. A left, B right, C the peak, D the middle of the bottom. AC and BC are 5 m, AD and DB 4 m, CD 3 m. 30 kN press down on C."
       },
-      "answer": 12,
-      "unit": "kN",
+      "options": [
+        {
+          "id": "a",
+          "text": "AC",
+          "feedback": "This rafter carries the load down to the wall."
+        },
+        {
+          "id": "b",
+          "text": "AD",
+          "feedback": "It holds the feet of the rafters together."
+        },
+        {
+          "id": "c",
+          "text": "CD"
+        }
+      ],
+      "answer": "c",
       "hints": [
         {
-          "text": "Is one wall nearer to the load?",
+          "text": "Look at joint D. Who could pull down on CD?",
           "cost": 0.25
         }
       ],
-      "explanation": "The load is in the middle. Each wall carries half of 24 kN.",
-      "difficulty": 2.4,
-      "mistakes": [
-        {
-          "answer": 24,
-          "feedback": "Two walls share it."
-        },
-        {
-          "answer": 20,
-          "feedback": "This is the push in a rafter."
-        }
-      ]
+      "explanation": "At D, two members lie in one line and no load hangs there. So the upright member CD has nothing to pull against.",
+      "difficulty": 2.4
     },
     {
       "id": "check-rafter",
       "type": "numeric",
       "skills": ["engineering.core.trusses"],
-      "prompt": "24 kN press on the peak of this truss. How hard does the *rafter* AC push?",
+      "prompt": "30 kN press on the peak of this truss. How hard does the *rafter* AC push?",
       "image": {
         "src": "media/t-truss.svg",
-        "alt": "A roof truss. A left, B right, C the peak, D the middle of the bottom. AC and BC are 5 m, AD and DB 4 m, CD 3 m. 24 kN press down on C."
+        "alt": "A roof truss. A left, B right, C the peak, D the middle of the bottom. AC and BC are 5 m, AD and DB 4 m, CD 3 m. 30 kN press down on C."
       },
-      "answer": 20,
+      "answer": 25,
       "unit": "kN",
       "hints": [
         {
@@ -240,19 +245,19 @@
           "cost": 0.25
         }
       ],
-      "explanation": "The wall pushes with 12 kN. $\\frac{3}{5}F = 12$, so $F = 20$ kN.",
+      "explanation": "The wall pushes with 15 kN. $\\frac{3}{5}F = 15$, so $F = 25$ kN.",
       "difficulty": 2.9,
       "mistakes": [
         {
-          "answer": 12,
+          "answer": 15,
           "feedback": "This is the push of the wall."
         },
         {
-          "answer": 16,
+          "answer": 20,
           "feedback": "This is the tie beam."
         },
         {
-          "answer": 40,
+          "answer": 50,
           "feedback": "You used the whole load for one side."
         }
       ]
@@ -360,7 +365,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Each force goes through a joint on its way. In Minneapolis, the plates in the joints were the weak point, and earlier checks had looked at the members only.",
+      "explanation": "Each force goes through a joint on its way. In Minneapolis, the plates in the joints were the weak point, and earlier calculations had left them out.",
       "difficulty": 3.4,
       "sources": ["ntsb"]
     }

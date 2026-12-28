@@ -181,9 +181,9 @@ export function build(tier: Tier): StudySource {
     new BoxGeometry(wide, y2 - y1, deep).translate(x, (y1 + y2) / 2, 0)
   const walls = body('walls', 'walls')
   for (const x of [-4, 4]) walls(block(x, -1.3, -0.3, 0.62, 0.62), 'bone', COLORS.wall)
-  const fixed = body('fixed-shoe', 'fixed-shoe')
-  fixed(block(-4, -0.295, -0.265, 0.56, 0.44), 'dark-steel', COLORS.shoe)
-  fixed(
+  const pinned = body('pinned-shoe', 'pinned-shoe')
+  pinned(block(-4, -0.295, -0.265, 0.56, 0.44), 'dark-steel', COLORS.shoe)
+  pinned(
     slab(
       [
         [-4.2, -0.264],
@@ -228,16 +228,18 @@ export function build(tier: Tier): StudySource {
   const crate = body('crate', 'crate')
   crate(block(0, -1.25, -0.8, 0.6, 0.45), 'wood', COLORS.crate)
   for (const x of [-0.2, 0.2]) crate(block(x, -1.258, -0.792, 0.05, 0.466), 'dark-steel', COLORS.strap)
-  crate(
-    new CylinderGeometry(0.02, 0.02, 0.5, by(6, 12, 20)).translate(0, -0.55, 0),
-    'dark-steel',
-    COLORS.strap,
-  )
-  // A loop around the tie beam
-  for (const z of [-1, 1])
-    crate(new BoxGeometry(0.06, 0.5, 0.02).translate(0, -0.06, z * (W + 0.05)), 'dark-steel', COLORS.strap)
-  for (const y of [-0.3, 0.18])
-    crate(new BoxGeometry(0.06, 0.02, 2 * W + 0.12).translate(0, y, 0), 'dark-steel', COLORS.strap)
+  // Two loops around the tie beam, one on each side of the king post
+  for (const x of [-0.2, 0.2]) {
+    crate(
+      new CylinderGeometry(0.02, 0.02, 0.5, by(6, 12, 20)).translate(x, -0.55, 0),
+      'dark-steel',
+      COLORS.strap,
+    )
+    for (const z of [-1, 1])
+      crate(new BoxGeometry(0.06, 0.5, 0.02).translate(x, -0.06, z * (W + 0.05)), 'dark-steel', COLORS.strap)
+    for (const y of [-0.3, 0.18])
+      crate(new BoxGeometry(0.06, 0.02, 2 * W + 0.12).translate(x, y, 0), 'dark-steel', COLORS.strap)
+  }
 
   // --- Arrows, one meter long and drawn along +y ---
   const FRONT = W + 0.1
