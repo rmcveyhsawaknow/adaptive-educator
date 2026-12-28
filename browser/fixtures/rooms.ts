@@ -113,6 +113,9 @@ async function measure(id: EnvironmentId, burden = 0, study?: { model: string; t
     cost.triangles = Math.max(cost.triangles, triangles)
     cost.scriptMs = Math.max(cost.scriptMs, best * SLOWDOWN)
   }
+  // Reading a pixel waits until everything is drawn. What is left over would hold up the next test on a slow machine.
+  const gl = canvas.getContext('webgl2')!
+  gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4))
   return cost
 }
 

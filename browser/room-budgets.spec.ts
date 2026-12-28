@@ -7,10 +7,12 @@ import { ROOMS } from '../src/env/registry'
 import type {} from './fixtures/rooms'
 import { expect, openFixture, test } from './helpers'
 
+// Set here and not in a test, so that it also covers opening the page. A build machine can still be busy then.
+test.describe.configure({ timeout: 120_000 })
+
 // Every room in the registry is measured here, so a new one needs no test of its own for its budget.
 for (const id of Object.keys(ROOMS) as EnvironmentId[]) {
   test(`the ${id} fits the scene budget from every station`, async ({ page }) => {
-    test.setTimeout(60_000) // a room with five stations takes most of the usual 30 seconds on a build machine
     await openFixture(page, 'rooms.html')
     await page.waitForFunction(() => window.rooms)
     const session = await page.context().newCDPSession(page)
@@ -56,7 +58,6 @@ const PLACES: [EnvironmentId, string, readonly QualityTier[]][] = [
 ]
 for (const [room, model, tiers] of PLACES)
   test(`the ${room} with the model ${model} fits the budget on ${tiers.join(', ')}`, async ({ page }) => {
-    test.setTimeout(120_000)
     for (const tier of tiers) {
       await openFixture(page, 'rooms.html')
       await page.waitForFunction(() => window.rooms)
@@ -80,7 +81,6 @@ for (const [room, model, tiers] of PLACES)
   })
 
 test('a room whose scripts take too long goes over the budget', async ({ page }) => {
-  test.setTimeout(60_000)
   await openFixture(page, 'rooms.html')
   await page.waitForFunction(() => window.rooms)
   const { scriptMs } = await page.evaluate(() => window.rooms.measure('study-nook', 2.5))
