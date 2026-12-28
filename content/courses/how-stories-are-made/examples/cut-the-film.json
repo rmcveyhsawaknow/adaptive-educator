@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "cut-the-film",
+  "title": "How long is the film after the cut?",
+  "industry": "media-entertainment",
+  "skills": ["ela.literature.plot-structure"],
+  "scenario": "A film team has 120 minutes of scenes. The film should be easy to follow. Some scenes change nothing in the story.",
+  "input": {
+    "ask": "How many scenes of 3 minutes change nothing?",
+    "options": [
+      {
+        "label": "0 scenes",
+        "result": 120,
+        "familiar": 120,
+        "says": "Every scene pushes the story on. There is nothing to cut."
+      },
+      {
+        "label": "5 scenes",
+        "result": 105,
+        "familiar": 120,
+        "says": "The film gets tighter, and nobody will miss anything."
+      },
+      {
+        "label": "10 scenes",
+        "result": 90,
+        "familiar": 120,
+        "says": "The team asks of each scene: what is different after it? If the answer is nothing, it goes."
+      },
+      {
+        "label": "15 scenes",
+        "result": 75,
+        "familiar": 120,
+        "says": "So much can go that the story may have been too thin to start with."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Length of the film",
+    "unit": "min"
+  },
+  "method": {
+    "name": "Ask what each scene does",
+    "about": "Keep a scene if it changes the problem, a person or what we know."
+  },
+  "familiar": {
+    "name": "Keep everything",
+    "about": "Leave in every scene, because it was a lot of work."
+  },
+  "leavesOut": ["A quiet scene can matter for the mood.", "Shorter is not always better."],
+  "numbers": "made-up"
+}
