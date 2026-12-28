@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "laser-pulse",
+  "title": "How long should a laser pulse last?",
+  "industry": "research-photonics",
+  "skills": ["science.quantum.state-sphere"],
+  "scenario": "A lab turns ions with a laser. The longer the pulse, the more the arrow leans: 15 degrees for each microsecond. The team wants to know how often it will read 1.",
+  "input": {
+    "ask": "How long does the pulse last?",
+    "options": [
+      {
+        "label": "2 microseconds",
+        "result": 6.7,
+        "familiar": 16.7,
+        "says": "The arrow leans 30 degrees. The chance of 1 is still small."
+      },
+      {
+        "label": "4 microseconds",
+        "result": 25,
+        "familiar": 33.3,
+        "says": "60 degrees. The straight-line guess says a third, and the sphere says a quarter."
+      },
+      {
+        "label": "6 microseconds",
+        "result": 50,
+        "familiar": 50,
+        "says": "90 degrees, the equator. Here both ways agree."
+      },
+      {
+        "label": "8 microseconds",
+        "result": 75,
+        "familiar": 66.7,
+        "says": "120 degrees. Now the straight line guesses too low."
+      },
+      {
+        "label": "12 microseconds",
+        "result": 100,
+        "familiar": 100,
+        "says": "180 degrees. The qubit is in the state 1."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Chance of reading 1",
+    "unit": "%"
+  },
+  "method": {
+    "name": "Read it from the sphere",
+    "about": "The lean gives the chance: cos² of half the angle for 0, and the rest for 1."
+  },
+  "familiar": {
+    "name": "Guess along a straight line",
+    "about": "Half of the full time gives half of the chance, a third gives a third."
+  },
+  "leavesOut": [
+    "Real pulses are never quite the same, so the angle varies a little.",
+    "The readout itself makes errors."
+  ],
+  "numbers": "made-up"
+}

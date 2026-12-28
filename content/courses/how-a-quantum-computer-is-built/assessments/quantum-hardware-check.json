@@ -1,0 +1,494 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "quantum-hardware-check",
+  "minutes": 30,
+  "title": "Show what you can do",
+  "summary": "Thirteen questions about hardware, cold and limits, and one task at the refrigerator.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-kinds",
+      "type": "match",
+      "skills": ["science.quantum.hardware-kinds"],
+      "prompt": "Match each description with its kind of qubit.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "a circuit without electrical resistance",
+          "right": "superconducting"
+        },
+        {
+          "id": "p2",
+          "left": "an atom that has lost an electron, held by a voltage",
+          "right": "ion"
+        },
+        {
+          "id": "p3",
+          "left": "an atom without a charge, held by a laser beam",
+          "right": "neutral atom"
+        },
+        {
+          "id": "p4",
+          "left": "a particle of light",
+          "right": "photon"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Look for the words “charge”, “light” and “circuit”.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "What the qubit is decides what holds it.",
+      "difficulty": 2.7,
+      "sources": ["nist-qc"]
+    },
+    {
+      "id": "check-steps",
+      "type": "numeric",
+      "skills": ["science.quantum.hardware-kinds"],
+      "prompt": "A qubit holds its state for 90 microseconds. One gate takes 0.03 microseconds. How many gates fit in at most?",
+      "answer": 3000,
+      "unit": "gates",
+      "hints": [
+        {
+          "text": "How many times does the short time fit into the long one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "90 ÷ 0.03 = 3,000.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 2.7,
+          "feedback": "You multiplied. Divide the times."
+        },
+        {
+          "answer": 300,
+          "feedback": "Check the decimal point: 300 × 0.03 is only 9."
+        },
+        {
+          "answer": 30000,
+          "feedback": "Check the decimal point: 30,000 × 0.03 is 900."
+        }
+      ]
+    },
+    {
+      "id": "check-identical",
+      "type": "choice",
+      "skills": ["science.quantum.hardware-kinds"],
+      "prompt": "A team wants to set up one laser with exactly the same frequency for all of its qubits. Which qubits make this easiest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ions of one kind"
+        },
+        {
+          "id": "b",
+          "text": "circuits from one chip factory",
+          "feedback": "Each circuit has a slightly different frequency."
+        },
+        {
+          "id": "c",
+          "text": "neutral atoms of three different elements",
+          "feedback": "Each element needs its own frequency."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which qubits are the same everywhere?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Ions of one kind are exactly alike, so one frequency suits all of them.",
+      "difficulty": 3.2,
+      "sources": ["ions"]
+    },
+    {
+      "id": "check-tradeoff",
+      "type": "choice",
+      "skills": ["science.quantum.hardware-kinds"],
+      "prompt": "Machine P holds its state for 2 seconds, and a gate takes 40 microseconds. Machine Q holds it for 60 microseconds, and a gate takes 0.04 microseconds. A task has 8,000 gates in a row. Which one can do it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Q, because its gates are 1,000 times faster",
+          "feedback": "60 ÷ 0.04 = 1,500 gates. Then its state is lost."
+        },
+        {
+          "id": "b",
+          "text": "P, because its state lasts long enough for all the gates"
+        },
+        {
+          "id": "c",
+          "text": "neither, because 8,000 gates in a row are too many for any qubit",
+          "feedback": "Work out how many gates fit into 2 seconds."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What must be true before speed matters?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "P: 2,000,000 ÷ 40 = 50,000 gates. Q: 60 ÷ 0.04 = 1,500 gates.",
+      "difficulty": 3.7
+    },
+    {
+      "id": "check-heat-ways",
+      "type": "choice",
+      "skills": ["science.quantum.cold-vacuum-control"],
+      "prompt": "The space between the can and the shields is empty. By which way can heat *still* cross it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "by moving gas",
+          "feedback": "There is no gas left."
+        },
+        {
+          "id": "b",
+          "text": "by touch",
+          "feedback": "The can and the shields do not touch there."
+        },
+        {
+          "id": "c",
+          "text": "by shining"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How does the heat of the sun reach us?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Heat radiation needs nothing to travel in. Sunlight reaches us through empty space.",
+      "difficulty": 2.7,
+      "sources": ["bluefors"]
+    },
+    {
+      "id": "check-damping",
+      "type": "numeric",
+      "skills": ["science.quantum.cold-vacuum-control"],
+      "prompt": "A pulse of 6,000,000 units passes three attenuators. The first two let 1 part in 100 through, the last one 1 part in 10. How many units arrive?",
+      "answer": 60,
+      "unit": "units",
+      "hints": [
+        {
+          "text": "Go from one to the next, and divide each time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "6,000,000 → 60,000 → 600 → 60.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "You divided by 100 three times. What does the last one do?"
+        },
+        {
+          "answer": 600,
+          "feedback": "This is after two of them."
+        },
+        {
+          "answer": 60000,
+          "feedback": "This is after one of them."
+        }
+      ]
+    },
+    {
+      "id": "check-warm-chip",
+      "type": "choice",
+      "skills": ["science.quantum.cold-vacuum-control"],
+      "prompt": "In a refrigerator, the pumps for helium-3 stop. The pulse tube keeps running. What do you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All plates warm up to room temperature.",
+          "feedback": "The pulse tube still cools the upper plates."
+        },
+        {
+          "id": "b",
+          "text": "The lowest plate warms up to some kelvin."
+        },
+        {
+          "id": "c",
+          "text": "Nothing changes, because the vacuum is still there.",
+          "feedback": "The vacuum keeps heat out. It does not cool."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which plates does each of the two machines cool?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without the flow of helium-3, the mixing no longer takes up heat. The pulse tube reaches only about 4 kelvin.",
+      "difficulty": 3.2,
+      "sources": ["fermilab", "bluefors"]
+    },
+    {
+      "id": "check-two-vacuums",
+      "type": "choice",
+      "skills": ["science.quantum.cold-vacuum-control"],
+      "prompt": "Two labs have a small leak. Lab 1 has a superconducting chip, lab 2 has ions at room temperature. What goes wrong first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lab 1: the plates get warmer. Lab 2: ions are hit and lost."
+        },
+        {
+          "id": "b",
+          "text": "Both labs: the qubits get too warm to keep their state.",
+          "feedback": "Lab 2 works at room temperature. What else does air do?"
+        },
+        {
+          "id": "c",
+          "text": "In both labs, light is blocked.",
+          "feedback": "Air is clear, and the chip uses no light."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is the vacuum for in each lab?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same vacuum has two jobs: to keep out heat in one lab, and collisions in the other.",
+      "difficulty": 3.7,
+      "sources": ["ions", "bluefors"]
+    },
+    {
+      "id": "check-errors",
+      "type": "numeric",
+      "skills": ["science.quantum.hardware-limits"],
+      "prompt": "A machine makes one error in 500 operations on average. How many errors do you expect in 4,000 operations?",
+      "answer": 8,
+      "unit": "errors",
+      "hints": [
+        {
+          "text": "How many times does 500 fit into 4,000?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4,000 ÷ 500 = 8.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 3500,
+          "feedback": "You subtracted. Divide."
+        },
+        {
+          "answer": 4,
+          "feedback": "This would be one error in 1,000."
+        }
+      ]
+    },
+    {
+      "id": "check-logical",
+      "type": "numeric",
+      "skills": ["science.quantum.hardware-limits"],
+      "prompt": "A task needs 60 logical qubits, and each takes 800 physical ones. A machine has 30,000 physical qubits. How many are missing?",
+      "answer": 18000,
+      "unit": "physical qubits",
+      "hints": [
+        {
+          "text": "First find out how many the task needs.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60 × 800 = 48,000. And 48,000 − 30,000 = 18,000.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 48000,
+          "feedback": "This is how many the task needs. The machine has 30,000 already."
+        },
+        {
+          "answer": 29140,
+          "feedback": "You did not multiply 60 by 800."
+        }
+      ]
+    },
+    {
+      "id": "check-limit",
+      "type": "choice",
+      "skills": ["science.quantum.hardware-limits"],
+      "prompt": "A company wants to put ten times as many superconducting qubits into the same refrigerator, with the same kind of wiring. What gets in the way first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The qubits are too large for the room.",
+          "feedback": "A chip is small."
+        },
+        {
+          "id": "b",
+          "text": "There is not enough helium in the world for so many qubits.",
+          "feedback": "The refrigerator stays the same."
+        },
+        {
+          "id": "c",
+          "text": "Ten times as many wires bring heat and need room."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What grows along with the number of qubits?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With about 2.5 wires for each qubit, the wires fill the plates and use up the cooling.",
+      "difficulty": 3.2,
+      "sources": ["krinner"]
+    },
+    {
+      "id": "check-news",
+      "type": "choice",
+      "skills": ["science.quantum.hardware-limits"],
+      "prompt": "Which piece of news is the strongest sign that a *useful* machine is getting closer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A new chip has twice as many qubits, with the same error for each one.",
+          "feedback": "More qubits can help. But this does not show that they work together or correct errors."
+        },
+        {
+          "id": "b",
+          "text": "A refrigerator that is twice as tall.",
+          "feedback": "More room alone corrects no errors."
+        },
+        {
+          "id": "c",
+          "text": "Ten logical qubits ran a long program with fewer errors than before."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which news shows that qubits work together for many steps?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It shows that error correction, links and long programs work at the same time.",
+      "difficulty": 3.7,
+      "sources": ["gaps", "surface"]
+    },
+    {
+      "id": "check-way",
+      "type": "order",
+      "skills": ["science.quantum.cold-vacuum-control"],
+      "prompt": "Put the way of a signal in order, from sending it to reading the answer.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Electronics in the room send a strong pulse."
+        },
+        {
+          "id": "b",
+          "text": "Attenuators on cold plates make it weaker."
+        },
+        {
+          "id": "c",
+          "text": "The pulse reaches the qubit on the chip."
+        },
+        {
+          "id": "d",
+          "text": "A faint answer leaves the chip."
+        },
+        {
+          "id": "e",
+          "text": "A part on the 4 kelvin plate makes it stronger."
+        }
+      ],
+      "hints": [
+        {
+          "text": "First down, then up.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Down the wire, everything gets weaker. Up the wire, the answer gets stronger.",
+      "difficulty": 3.2,
+      "sources": ["krinner"]
+    },
+    {
+      "id": "check-fridge",
+      "type": "task",
+      "skills": ["science.quantum.cold-vacuum-control"],
+      "prompt": "Show what you know about the refrigerator, with no hints.",
+      "explanation": "The pulse tube cools the first two plates. The amplifier makes the answer stronger. In step 6, the pulse meets a qubit on the chip.",
+      "difficulty": 3.2,
+      "points": 3,
+      "goal": "Cut the refrigerator open. Look closely at the part that cools the plates at 50 and 4 kelvin. Then look closely at the part that makes the answer of the chip stronger. Last, set the step in which the state of a qubit can change.",
+      "materials": [
+        {
+          "id": "test-fridge",
+          "name": "Quantum computer refrigerator",
+          "equipment": "study-model",
+          "model": "quantum-refrigerator"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-open",
+              "instruction": "Cut the refrigerator open.",
+              "action": "set",
+              "target": "test-fridge",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-cooler",
+              "instruction": "Look closely at the part that cools the plates at 50 and 4 kelvin.",
+              "action": "inspect",
+              "target": "test-fridge-pulse-tube",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It hangs from the top plate and ends at the second plate."
+            },
+            {
+              "id": "t-stronger",
+              "instruction": "Look closely at the part that makes the answer of the chip stronger.",
+              "action": "inspect",
+              "target": "test-fridge-amplifier",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It sits on the wire that comes up from the chip."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which the state of a qubit can change.",
+              "action": "set",
+              "target": "test-fridge",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 6
+              },
+              "feedback": "First the pulse goes down the wire. What comes next?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
