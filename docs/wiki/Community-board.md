@@ -9,7 +9,7 @@ Everything this project builds is planned in public. These views sort the same i
 | Anyone planning ahead | What do people need to learn for the next 5, 10, 15 and 20 years? | [The next 20 years](The-next-20-years) |
 | Someone who wants to help | What can I do, and whom do I talk to? | [Contribute](Contribute) |
 
-The same views are planned as tabs of a [GitHub project](https://github.com/rmcveyhsawaknow/adaptive-educator/projects), where every issue is a card. It appears there once the owner has switched it on.
+The same views are tabs of the [community board on GitHub](https://github.com/users/rmcveyhsawaknow/projects/13), where every issue is a card.
 
 ## The goals, in order
 
