@@ -17,7 +17,7 @@ import {
   reportPlacement,
 } from '../../src/engine/placement'
 import type { EngineState, PlacementAnswer } from '../../src/engine/records'
-import { GRADE_LEVEL } from '../../src/engine/scale'
+import { GRADE_LEVEL, LAST_GRADE } from '../../src/engine/scale'
 import { SkillGraph, type SkillNode } from '../../src/engine/skill-graph'
 import type { Assessment, Item } from '../../src/schema/content'
 
@@ -34,7 +34,7 @@ const node = (id: string, grade: number, prerequisites: string[], verbal = 0): S
   aptitudes: verbal ? { verbal: 1 } : { quantitative: 1 },
   baseline: true,
 })
-const grades = GRADE_LEVEL.map((_, grade) => grade)
+const grades = GRADE_LEVEL.slice(0, LAST_GRADE + 1).map((_, grade) => grade)
 const graph = new SkillGraph([
   ...['number', 'shape'].flatMap((domain) =>
     grades.map((g) => node(`math.${domain}.g${g}`, g, g ? [`math.${domain}.g${g - 1}`] : [])),
