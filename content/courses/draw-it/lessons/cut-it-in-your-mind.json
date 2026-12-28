@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "cut-it-in-your-mind",
+  "title": "Cut it in your mind",
+  "summary": "Say which flat shape appears when you slice a box or a pyramid.",
+  "skills": ["math.geometry.cross-sections", "practical.drawings.views"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-dash",
+        "type": "choice",
+        "skills": ["practical.drawings.views"],
+        "prompt": "The top view of a box shows two solid circles. The front view shows four dashed lines from top to bottom. What does the box have?",
+        "options": [
+          {
+            "id": "a",
+            "text": "two holes that go all the way through"
+          },
+          {
+            "id": "b",
+            "text": "four holes",
+            "feedback": "One hole gives *two* dashed lines."
+          },
+          {
+            "id": "c",
+            "text": "two round lids that lie on top",
+            "feedback": "Lids on top would not give dashed lines down to the bottom."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many dashed lines does one hole give?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each hole gives a circle from above and two dashed lines from the front.",
+        "difficulty": 0.05
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What is inside the cake?",
+      "body": "Many hidden parts mean many dashed lines. Soon nobody can read the drawing. So people who draw machines use a trick that you know from the kitchen. How do you find out what is inside a cake?"
+    },
+    {
+      "id": "cut",
+      "type": "scene",
+      "title": "Cut open",
+      "cue": "show",
+      "target": "glass-box",
+      "model": "glass-box",
+      "view": "cutaway",
+      "body": "You cut it! Here the front half of the block is gone. Now you look right into the hole. The red face is where the cut goes through wood. The hole has no red, because there is nothing to cut.",
+      "sources": ["mit"]
+    },
+    {
+      "id": "section",
+      "type": "image",
+      "title": "A drawing of a cut",
+      "image": {
+        "src": "media/section.svg",
+        "alt": "Left: the front view, an L with two dashed lines for the hole. Right: the same view cut open. Slanted red lines fill the cut wood, and the hole is empty."
+      },
+      "body": "The flat shape that appears at a cut is a **cross-section**. In a drawing, thin slanted lines fill each place where the cut goes through the material. The empty part is the hole. Now you do not need any dashed lines.",
+      "sources": ["mit"]
+    },
+    {
+      "id": "box-cuts",
+      "type": "image",
+      "title": "Three ways to slice a box",
+      "image": {
+        "src": "media/box-cuts.svg",
+        "alt": "Three boxes with red cut lines. A level cut runs around the box. A straight cut goes down through it. A slanted cut takes off one corner."
+      },
+      "body": "Now slice a plain box in your mind. The shape depends on the direction:\n\n- A *level* cut gives a rectangle, just like the bottom.\n- A cut *straight down*, along a side, gives a rectangle like that side.\n- A slanted cut that takes off one *corner* gives a triangle."
+    },
+    {
+      "id": "pyramid-cuts",
+      "type": "image",
+      "title": "Three ways to slice a pyramid",
+      "image": {
+        "src": "media/pyramid-cuts.svg",
+        "alt": "Three pyramids with red cut lines. One runs level around the middle. One goes down from the top, dashed where the back hides it. One goes down beside the top."
+      },
+      "body": "A pyramid with a square bottom is more surprising:\n\n- A *level* cut gives a square. The higher you cut, the smaller it is.\n- Straight down *through the top* gives a triangle.\n- Straight down *beside the top*, along a side, gives a **trapezoid**. It has a long bottom, a short top and two slanted sides."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A block of butter is 12 cm long, 6 cm wide and 4 cm high. You cut straight down, across its length. Which shape do you see, and how large is it?",
+      "work": [
+        "The cut runs down, so one side of the shape is the height: 4 cm.",
+        "It runs across the block, so the other side is the width: 6 cm.",
+        "It does not matter where you cut. Every slice has the same shape."
+      ],
+      "answer": "A rectangle, 6 cm wide and 4 cm high."
+    },
+    {
+      "id": "try-box",
+      "type": "check",
+      "title": "Slice a box",
+      "item": {
+        "id": "level-slice",
+        "type": "choice",
+        "skills": ["math.geometry.cross-sections"],
+        "prompt": "A box of tea is 15 cm long, 8 cm wide and 10 cm high. You cut it level, 3 cm above the bottom. Which shape appears?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a rectangle of 15 cm by 3 cm",
+            "feedback": "The 3 cm only tell where you cut."
+          },
+          {
+            "id": "b",
+            "text": "a rectangle of 15 cm by 8 cm"
+          },
+          {
+            "id": "c",
+            "text": "a rectangle of 15 cm by 10 cm",
+            "feedback": "This is a cut straight down, along the length."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which side of the box is level, like the cut?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A level cut has the same shape as the bottom, no matter how high it is.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "loaf",
+          "type": "choice",
+          "skills": ["math.geometry.cross-sections"],
+          "prompt": "A loaf of bread has the shape of a box. You cut straight down, again and again. What shape is each slice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a triangle",
+              "feedback": "Only a cut at a corner gives a triangle."
+            },
+            {
+              "id": "b",
+              "text": "a circle",
+              "feedback": "Are there any round sides on this loaf?"
+            },
+            {
+              "id": "c",
+              "text": "a rectangle"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What shape is the end of the loaf?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each cut runs along the end of the loaf, and the end is a rectangle.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "corner",
+          "type": "choice",
+          "skills": ["math.geometry.cross-sections"],
+          "prompt": "You cut one corner off a wooden cube, with one straight cut. Which shape is the new face?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a triangle"
+            },
+            {
+              "id": "b",
+              "text": "a small square",
+              "feedback": "The cut goes through *three* edges. How many sides does the new face have?"
+            },
+            {
+              "id": "c",
+              "text": "a small cube",
+              "feedback": "The new face is flat."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many edges meet at one corner of a cube?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Three edges meet at a corner. The cut goes through all three, so the face has three sides.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-pyramid",
+      "type": "check",
+      "title": "Slice a pyramid",
+      "item": {
+        "id": "pyramid-slices",
+        "type": "match",
+        "skills": ["math.geometry.cross-sections"],
+        "prompt": "A pyramid has a square bottom. Match each cut with its shape.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "level, halfway up",
+            "right": "a square"
+          },
+          {
+            "id": "p2",
+            "left": "straight down, through the top",
+            "right": "a triangle"
+          },
+          {
+            "id": "p3",
+            "left": "straight down, beside the top and along a side",
+            "right": "a trapezoid"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does the cut reach the point at the top?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A level cut is like the bottom. A cut through the top has a point. A cut beside the top has a flat upper edge.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "higher",
+          "type": "choice",
+          "skills": ["math.geometry.cross-sections"],
+          "prompt": "You cut a pyramid level near the bottom and level near the top. How are the two shapes different?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One is a square, and one is a triangle.",
+              "feedback": "Both cuts are level. So both have the shape of the bottom."
+            },
+            {
+              "id": "b",
+              "text": "The upper one is smaller."
+            },
+            {
+              "id": "c",
+              "text": "There is no difference.",
+              "feedback": "Look at how a pyramid gets thinner."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens to the width as you climb up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both have the shape of the bottom. But the pyramid gets thinner toward the top.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "half-pyramid",
+          "type": "numeric",
+          "skills": ["math.geometry.cross-sections"],
+          "prompt": "A pyramid has a square bottom with sides of 20 cm. A level cut goes through it exactly halfway up. How long is each side of the square that appears?",
+          "answer": 10,
+          "unit": "cm",
+          "hints": [
+            {
+              "text": "How wide is the pyramid at the top? What is halfway between?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The sides shrink evenly from 20 cm at the bottom to 0 at the top. Halfway up, they are 10 cm.",
+          "difficulty": 1.4,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "This is the bottom. The pyramid gets thinner."
+            },
+            {
+              "answer": 5,
+              "feedback": "Halfway up, it is half as wide, not a quarter."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Guess before you cut",
+      "body": "Next time you cut a carrot or a loaf of bread, stop first. Say which shape will appear. Then look."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Sketch it”. Take a pencil and some paper."
+    }
+  ]
+}
