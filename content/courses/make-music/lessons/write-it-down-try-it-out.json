@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "write-it-down-try-it-out",
+  "title": "Write it down, try it out",
+  "summary": "Write down your arrangement for two players, check it, and give reasons for each change.",
+  "skills": ["arts.music.arrange"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-layers",
+        "type": "choice",
+        "skills": ["arts.music.arrange"],
+        "prompt": "A piece should grow from start to end. Which plan does this best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "first one, then all"
+          },
+          {
+            "id": "b",
+            "text": "all, then two, then one",
+            "feedback": "This gets smaller and smaller."
+          },
+          {
+            "id": "c",
+            "text": "all players in each part",
+            "feedback": "This stays the same."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do you need at the start, so that there is room to grow?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each step adds a layer.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Gone by evening",
+      "body": "You had the best idea ever in the shower. In the evening, it is gone. Composers know this. So they write their ideas down at once, or they record them."
+    },
+    {
+      "id": "grid",
+      "type": "image",
+      "title": "Two parts in a grid",
+      "image": {
+        "src": "media/grid.svg",
+        "alt": "A grid. Beats 1 to 4, twice. Flute: E, E, F, G, G, F, E, D. Cello: C on beat 1, held to beat 4. Then C on beat 1, held, and G on beat 3, held."
+      },
+      "body": "You do not need staff lines for this. A **grid** works well for two parts. Each column is one beat. A letter is a new note. A dash means: hold the note. Read the columns from top to bottom to see what sounds *together*. On beat 1, it is E above C."
+    },
+    {
+      "id": "ways",
+      "type": "text",
+      "title": "Which one is best?",
+      "body": "There are other ways, too. Notes on a staff show pitch and length exactly, and players all over the world can read them. A recording keeps the feeling, but it is hard to see how it is made. A plan with boxes shows the whole form. Many musicians use two of them together. Choose what your players can read.",
+      "sources": ["de-create"]
+    },
+    {
+      "id": "fit",
+      "type": "text",
+      "title": "Made for your players",
+      "body": "Now make the parts fit the players.\n\n- Can the instrument reach these notes?\n- Can the player breathe? A flute player can’t hold a note for a whole minute.\n- Is it too hard? A simple part, played well, sounds better.\n- When the melody has fast notes, let the accompaniment have long ones, and the other way around."
+    },
+    {
+      "id": "criteria",
+      "type": "text",
+      "title": "Change it with a reason",
+      "body": "Then try it out, and judge it by **criteria**, your own points for “good”. One of them is called a **criterion**. For example: Can you hear the melody all the time? Is there one highest point? Is something the same, and something new? Does it fit the style, such as a lullaby or a dance? Do the instruments suit it? Change *one* thing, listen again, and say *why* you changed it. “I gave the cello long notes, *because* it covered the flute.” With a reason, the others can agree or have a better idea.",
+      "sources": ["de-create"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A flute has the melody, and a trombone has fast, low notes. Their criterion is: “You can always hear the tune.” On the recording, it is gone in measure 3. What do they do?",
+      "work": [
+        "They find the place: measure 3. The flute plays low there, and low notes on a flute are soft.",
+        "They try one change: the trombone holds one long, soft note in this measure.",
+        "They record it again. Now the tune is there.",
+        "They write it into the grid, with the reason: “long note, because the flute is soft here”."
+      ],
+      "answer": "One place, one change, one reason. Then they check it with their ears."
+    },
+    {
+      "id": "try-grid",
+      "type": "check",
+      "title": "Read the columns",
+      "item": {
+        "id": "read-grid",
+        "type": "choice",
+        "skills": ["arts.music.arrange"],
+        "prompt": "Look at the grid again. Which two notes sound together on beat 3 of the *second* measure?",
+        "image": {
+          "src": "media/grid.svg",
+          "alt": "A grid. Beats 1 to 4, twice. Flute: E, E, F, G, G, F, E, D. Cello: C on beat 1, held to beat 4. Then C on beat 1, held, and G on beat 3, held."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "E and C",
+            "feedback": "This is in the first measure, on beat 1."
+          },
+          {
+            "id": "b",
+            "text": "F and C",
+            "feedback": "Which column is beat 3 of the second measure?"
+          },
+          {
+            "id": "c",
+            "text": "E and G"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "The second measure starts at the second “1”. Go to its beat 3, and read down.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The flute has E, and the cello moves to G at the same time.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "dash-means",
+          "type": "choice",
+          "skills": ["arts.music.arrange"],
+          "prompt": "What does a dash mean in this grid?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hold the note."
+            },
+            {
+              "id": "b",
+              "text": "Play it louder.",
+              "feedback": "The grid does not show loud and soft."
+            },
+            {
+              "id": "c",
+              "text": "Start again.",
+              "feedback": "A new letter starts a new note."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "The cello has C, then three dashes. What does it do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "So a C with three dashes lasts four beats.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "best-way",
+          "type": "choice",
+          "skills": ["arts.music.arrange"],
+          "prompt": "You send your arrangement to a cousin in Lagos. He can’t read staff notes, and he should play the bass line. What do you send?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the staff notes, and nothing else",
+              "feedback": "He can’t read them."
+            },
+            {
+              "id": "b",
+              "text": "a plan with boxes, and nothing else",
+              "feedback": "It shows who plays when, but not which notes."
+            },
+            {
+              "id": "c",
+              "text": "a grid and a recording"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can he read? What can he hear?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The grid shows which notes, and the recording shows how it should feel.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "try-reason",
+      "type": "check",
+      "title": "Because …",
+      "item": {
+        "id": "good-reason",
+        "type": "choice",
+        "skills": ["arts.music.arrange"],
+        "prompt": "Which sentence gives a good *reason* for a change?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“I took out the drum, because I really felt like it.”",
+            "feedback": "What did it do for the music?"
+          },
+          {
+            "id": "b",
+            "text": "“I took out the drum, because it covered the singer.”"
+          },
+          {
+            "id": "c",
+            "text": "“I took out the drum. It was in measure 9.”",
+            "feedback": "This tells where, but not why."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one says what gets better for the listener?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It names what was wrong and what gets better. Everyone can listen for it.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "breath",
+          "type": "choice",
+          "skills": ["arts.music.arrange"],
+          "prompt": "You write a part for a singer. Which one is **not** possible?",
+          "options": [
+            {
+              "id": "a",
+              "text": "two notes, one after the other",
+              "feedback": "This is easy."
+            },
+            {
+              "id": "b",
+              "text": "a rest of one beat",
+              "feedback": "A singer likes that."
+            },
+            {
+              "id": "c",
+              "text": "one note for five minutes"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does a singer need after some time?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Singers and wind players need to breathe.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "three-changes",
+          "type": "choice",
+          "skills": ["arts.music.arrange"],
+          "prompt": "Mia’s criterion is: “There is one clear highest point.” She hears two loud places, in measures 6 and 14. The piece has 18 measures. What is the best change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Make measure 6 softer."
+            },
+            {
+              "id": "b",
+              "text": "Make both even louder.",
+              "feedback": "Then there are still two."
+            },
+            {
+              "id": "c",
+              "text": "Take out measure 14, and add three loud places.",
+              "feedback": "Then there would be more than one."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How do you get from two peaks to one? Which one lies after the middle?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then measure 14 is the only peak, and it comes late, after a long way up.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your own grid",
+      "body": "Take the tune that you know: E, E, F, G, G, F, E, D. Draw a grid. Write a second part with C and G, for your voice or any instrument. Try it with a friend, or record the first part and play along."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Practice that works”, you find out how to get better in ten minutes."
+    }
+  ]
+}

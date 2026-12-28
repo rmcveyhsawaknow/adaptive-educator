@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "listen-to-yourself",
+  "title": "Listen to yourself",
+  "summary": "Judge a recording by criteria, and decide whether you are ready to perform.",
+  "skills": ["arts.music.rehearse"],
+  "modalities": ["read", "interact", "listen"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-goal",
+        "type": "choice",
+        "skills": ["arts.music.rehearse"],
+        "prompt": "Which one is a good goal for ten minutes?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Measure 4 is right three times.”"
+          },
+          {
+            "id": "b",
+            "text": "“Everything in my piece sounds perfect.”",
+            "feedback": "This is far too much for ten minutes."
+          },
+          {
+            "id": "c",
+            "text": "“I will try hard.”",
+            "feedback": "You can’t check this at the end."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one can you check after ten minutes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is small, and you can check it.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Is that me?",
+      "body": "While you play, your head is full: fingers, breath, notes, the next page. There is hardly any room to listen. That is why many players are surprised when they hear a recording of themselves. “Do I really get faster there?”"
+    },
+    {
+      "id": "take",
+      "type": "narrated",
+      "title": "Take one",
+      "transcript": "Listen to a recording. First: E, E, F, G, G, F, E, D. Then there is a gap that should not be there. Then it goes on: C, C, D, E, E, D, D. The notes are right, but the beat stops in the middle.",
+      "audio": {
+        "src": "media/take-one.mp3"
+      }
+    },
+    {
+      "id": "criteria",
+      "type": "text",
+      "title": "Four questions for one recording",
+      "body": "To judge it, take a few **criteria**. Good ones for playing are:\n\n- *Notes:* are they right?\n- *Beat:* is it steady?\n- *Sound:* is it clear, and not too loud for the others?\n- *Expression:* does it grow and rest where it should? Would it move someone?\n\nListen once for each one. No one can listen for all of them at once. In our recording, the notes are fine, and the beat is not."
+    },
+    {
+      "id": "evidence",
+      "type": "text",
+      "title": "Where and what",
+      "body": "Say *where* and *what*, not only how you feel. “It was bad” does not help. “I stop before measure 3, because my finger is late” does. Now you know what to practice. Say what went well, too, just as exactly: “The high note in measure 2 was clear.” You want to keep that.",
+      "sources": ["ut-practice"]
+    },
+    {
+      "id": "together",
+      "type": "text",
+      "title": "Together is different",
+      "body": "To **rehearse** means to practice for a performance, alone or with others. A meeting of the group for this is a **rehearsal**. If you play with others, learn your own notes at home. In a rehearsal, you work on what you can only do together: start at the same time, listen to who has the melody, breathe together, and get softer together. Speak kindly about the music, and not about the person."
+    },
+    {
+      "id": "ready",
+      "type": "text",
+      "title": "Am I ready?",
+      "body": "When are you **ready**? Not when it is perfect. Set the point yourself, before the day comes. For example: twice in a row without a stop, in front of someone, and the beat stays steady. Before a concert, also play from start to end without stopping, and play for a few friends. In a concert, you can’t go back either.",
+      "sources": ["umbc-practice"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Four days before a school evening, Tomás from Chile records his guitar piece. His point for “ready” is: twice without a stop, a steady beat, and a soft end. He hears: all notes are right. In measure 10, he gets faster. The end is as loud as the middle, but it should fade. What does he do?",
+      "work": [
+        "Beat: measure 10, slowly with the metronome, five minutes a day.",
+        "Expression: he writes “softer, step by step” above the last four measures. He tries it and records again.",
+        "Two days before: from start to end, for his sister, without stopping.",
+        "He checks his point: twice without a stop, a steady beat, and a soft end. Yes."
+      ],
+      "answer": "Two criteria were not met, so he worked on two things. He left the rest as it was."
+    },
+    {
+      "id": "try-judge",
+      "type": "check",
+      "title": "What next?",
+      "item": {
+        "id": "hear-fix",
+        "type": "match",
+        "skills": ["arts.music.rehearse"],
+        "prompt": "Match each thing that you hear with the best next step.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "“I get faster in measure 6.”",
+            "right": "measure 6 with a metronome"
+          },
+          {
+            "id": "p2",
+            "left": "“My drum covers the singer.”",
+            "right": "play softer while the voice sings"
+          },
+          {
+            "id": "p3",
+            "left": "“We do not start together.”",
+            "right": "one person counts in and breathes for all"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is the problem: speed, loudness, or the start?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each step answers one criterion: beat, balance, and playing together.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "why-record",
+          "type": "choice",
+          "skills": ["arts.music.rehearse"],
+          "prompt": "Why does it help to record yourself?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The recorder makes the sound better.",
+              "feedback": "It shows it as it is."
+            },
+            {
+              "id": "b",
+              "text": "You can listen without playing."
+            },
+            {
+              "id": "c",
+              "text": "Then you do not have to practice.",
+              "feedback": "It shows you what to practice."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is hard to do while you play?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "While you play, your head is busy.",
+          "difficulty": 0.9,
+          "sources": ["umbc-practice"]
+        },
+        {
+          "id": "fair-judge",
+          "type": "choice",
+          "skills": ["arts.music.rehearse"],
+          "prompt": "After a concert, Lina says: “It was terrible, I played one wrong note.” The recording shows a steady beat and a clear tone. There is one wrong note, in measure 12 of 60. Which judgment is fair?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“It was terrible from start to end.”",
+              "feedback": "What about the other 59 measures?"
+            },
+            {
+              "id": "b",
+              "text": "“It was perfect.”",
+              "feedback": "One note was wrong."
+            },
+            {
+              "id": "c",
+              "text": "“Steady and clear, but fix measure 12.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one fits what is on the recording?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It names what went well and what is next, and it says where.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "try-ready",
+      "type": "check",
+      "title": "Ready?",
+      "item": {
+        "id": "ready-or-not",
+        "type": "choice",
+        "skills": ["arts.music.rehearse"],
+        "prompt": "Your point for “ready” is: twice in a row without a stop, in front of someone. Which one shows that you are ready?",
+        "options": [
+          {
+            "id": "a",
+            "text": "You played it once without a stop, alone.",
+            "feedback": "How many times? And who listened?"
+          },
+          {
+            "id": "b",
+            "text": "Grandma heard it twice in a row, without a stop."
+          },
+          {
+            "id": "c",
+            "text": "You have practiced it for ten hours.",
+            "feedback": "Hours do not tell how it sounds."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Check each part of your point.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both parts are met: twice without a stop, and someone listened.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "home-or-group",
+          "type": "choice",
+          "skills": ["arts.music.rehearse"],
+          "prompt": "The group meets for one hour. What should they work on?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Each one learns the notes.",
+              "feedback": "This can be done at home."
+            },
+            {
+              "id": "b",
+              "text": "They talk about other bands.",
+              "feedback": "This is fun, but it does not help the piece."
+            },
+            {
+              "id": "c",
+              "text": "They start and stop together."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can you not do at home?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Use the time for what no one can do alone.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "last-day",
+          "type": "choice",
+          "skills": ["arts.music.rehearse"],
+          "prompt": "It is the day before the concert. In measure 20, you often miss one small note. No one hears it. What is the best plan?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Play it all, and never stop for it."
+            },
+            {
+              "id": "b",
+              "text": "Work on this note for three hours.",
+              "feedback": "You would be tired tomorrow, for a note that no one hears."
+            },
+            {
+              "id": "c",
+              "text": "Stop and start again each time you miss it.",
+              "feedback": "In the concert, you can’t start again."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What will you have to do tomorrow if it happens?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "On the last day, you practice to perform: keep the beat, and go on.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "One minute",
+      "body": "Record yourself for one minute: a tune, a poem or a joke. Listen three times. Each time, choose another criterion. Write down one thing to keep and one thing to work on."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in the lab “A tune for two”, you arrange a tune and plan the practice."
+    }
+  ]
+}
