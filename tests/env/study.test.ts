@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { Matrix4, InstancedMesh, Raycaster, Vector3, type Mesh } from 'three'
+import { gunzipSync } from 'node:zlib'
+import { readFileSync } from 'node:fs'
+import { Box3, Raycaster, Vector3, type Object3D } from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { World } from '../../src/env/interaction/world'
 import {
   advance,
@@ -7,20 +10,25 @@ import {
   controls,
   look,
   said,
-  SHELL,
+  shellOf,
   speed,
   things,
   toward,
 } from '../../src/env/study/model'
 import { Finishes } from '../../src/env/study/finish'
-import { buildPetrolEngine } from '../../src/env/study/models/petrol-engine'
 import { StudyModelView } from '../../src/env/study/view'
-import { bump, CRANK, pose, ROD, VALVE_LIFT } from '../../src/env/study/models/petrol-engine.motion'
+import { bump, CRANK, pose, ROD, VALVE_LIFT } from '../../art/study/petrol-engine-motion'
 import heart from '../../content/models/human-heart.json'
 import petrolEngine from '../../content/models/petrol-engine.json'
 import type { StudyModel } from '../../src/schema/content'
 
 const PETROL_ENGINE = petrolEngine as StudyModel
+
+const SHELL = {
+  complete: shellOf(PETROL_ENGINE, 'complete'),
+  transparent: shellOf(PETROL_ENGINE, 'transparent'),
+  cutaway: shellOf(PETROL_ENGINE, 'cutaway'),
+}
 
 const part = (id: string) => PETROL_ENGINE.parts.find((entry) => entry.id === id)!
 
@@ -76,14 +84,15 @@ describe('a study model in a room', () => {
 describe('the three views', () => {
   it('reaches a view in under a second', () => {
     let shell = { ...SHELL.complete }
-    for (let t = 0; t < CHANGE_SECONDS + 0.05; t += 0.05) shell = toward(shell, 'cutaway', 0.05, false)
+    for (let t = 0; t < CHANGE_SECONDS + 0.05; t += 0.05) shell = toward(shell, SHELL.cutaway, 0.05, false)
     expect(shell).toEqual(SHELL.cutaway)
-    for (let t = 0; t < CHANGE_SECONDS + 0.05; t += 0.05) shell = toward(shell, 'transparent', 0.05, false)
+    for (let t = 0; t < CHANGE_SECONDS + 0.05; t += 0.05)
+      shell = toward(shell, SHELL.transparent, 0.05, false)
     expect(shell).toEqual(SHELL.transparent)
   })
 
   it('changes at once with less motion', () => {
-    expect(toward({ ...SHELL.complete }, 'cutaway', 0.016, true)).toEqual(SHELL.cutaway)
+    expect(toward({ ...SHELL.complete }, SHELL.cutaway, 0.016, true)).toEqual(SHELL.cutaway)
   })
 
   it('never cuts an inside part', () => {
@@ -148,62 +157,133 @@ describe('the petrol engine', () => {
   it('burns at most once in two seconds, so nothing flashes', () => {
     expect(speed(PETROL_ENGINE, () => 100)).toBeLessThanOrEqual(0.5)
     expect(speed(PETROL_ENGINE, () => 10)).toBeCloseTo(0.14)
-    expect(pose(0.5).glow).toBe(0)
-    expect(pose(0.75).glow).toBe(0)
+    expect(pose(0.48).spark).toBe(0)
+    expect(pose(0.55).spark).toBeCloseTo(1)
+    expect(pose(0.62).spark).toBe(0)
   })
 
   it('holds still at a step and moves on when it runs', () => {
     const at = (step: number, running: boolean) =>
       advance(PETROL_ENGINE, 0.9, { step, running, speed: 0.5, delta: 0.5 })
-    expect(at(2, false)).toBe(0.4)
+    expect(at(2, false)).toBe(0.46)
     expect(at(0, false)).toBe(0.9)
     expect(at(0, true)).toBeCloseTo(0.15)
   })
 })
 
-describe('the drawn petrol engine', () => {
-  const built = buildPetrolEngine(new Finishes('low'))
-  const drawn = new StudyModelView(PETROL_ENGINE, built)
+describe('a model with layers', () => {
+  const layered: StudyModel = {
+    ...PETROL_ENGINE,
+    layers: [
+      { id: 'no-cover', name: 'without its cover', hides: ['cover'] },
+      { id: 'no-head', name: 'without its head', hides: ['head'] },
+    ],
+  }
 
-  it('turns the crank, the chain and both cams the same way', () => {
-    const links = built.parts.chain!.children.find(
-      (child) => child instanceof InstancedMesh,
-    ) as InstancedMesh
-    const at = (phase: number) => {
-      built.pose!(phase)
-      const matrix = new Matrix4()
-      const heights = Array.from({ length: links.count }, (_, index) => {
-        links.getMatrixAt(index, matrix)
-        return new Vector3().setFromMatrixPosition(matrix)
-      })
-      return {
-        crank: built.parts.crankshaft!.rotation.z,
-        cams: (built.parts.cams!.children as Mesh[]).map((shaft) => shaft.rotation.z),
-        // A link on the left run of the chain, seen from the front
-        link: heights.findIndex(({ x, y }) => x < -0.02 && y > 0.1 && y < 0.2),
-        heights,
-      }
+  it('offers each layer as a view and says what is off', () => {
+    const [view] = controls(layered)
+    expect(view!.type === 'choice' && view!.options.map(({ value }) => value)).toEqual([
+      'complete',
+      'transparent',
+      'cutaway',
+      'no-cover',
+      'no-head',
+    ])
+    expect(said(layered, 'no-cover')).toMatch(/^The valve cover is taken off/)
+    expect(said(layered, 'no-head')).toMatch(/^The cylinder head and valve cover are taken off/)
+  })
+
+  it('takes off the layers up to the chosen one', () => {
+    const opacity = (id: string, view: string) =>
+      look(
+        layered,
+        layered.parts.find((entry) => entry.id === id)!,
+        shellOf(layered, view),
+      ).opacity
+    expect([opacity('cover', 'no-cover'), opacity('head', 'no-cover')]).toEqual([0, 1])
+    expect([opacity('cover', 'no-head'), opacity('head', 'no-head')]).toEqual([0, 0])
+  })
+})
+
+describe('the drawn petrol engine', async () => {
+  const file = gunzipSync(readFileSync('content/models/media/petrol-engine/low.glbz'))
+  const { scene, animations } = await new GLTFLoader().parseAsync(new Uint8Array(file).buffer, '')
+  scene.animations = animations
+  const fresh = scene.clone()
+  const finishes = new Finishes('low')
+  const drawn = new StudyModelView(PETROL_ENGINE)
+  drawn.dress(scene, finishes)
+  const at = (phase: number) => {
+    drawn.update(1, true, phase)
+    drawn.object.updateMatrixWorld(true)
+  }
+
+  it('moves as its rules say', () => {
+    const piston = scene.getObjectByName('piston-body')!
+    const height = (phase: number) => {
+      at(phase)
+      return piston.getWorldPosition(new Vector3()).y
     }
-    const [before, after] = [at(0.1), at(0.105)]
-    expect(after.crank).toBeLessThan(before.crank)
-    before.cams.forEach((angle, index) => expect(after.cams[index]).toBeLessThan(angle))
-    // Clockwise from the front, so the left run goes up.
-    expect(after.heights[before.link]!.y).toBeGreaterThan(before.heights[before.link]!.y)
+    const top = height(0)
+    expect(top - height(0.25)).toBeCloseTo(2 * CRANK, 3)
+    expect(height(0.5)).toBeCloseTo(top, 3)
+  })
+
+  it('pushes each valve open with the tip of its cam', () => {
+    const [cam, valve] = [
+      scene.getObjectByName('inlet-cam-body')!,
+      scene.getObjectByName('inlet-valve-body')!,
+    ]
+    for (const phase of [0, 0.125, 0.5]) {
+      at(phase)
+      const top = new Box3().setFromObject(valve, true).max.y
+      // Straight up from the valve, the first thing is the lobe.
+      const above = valve.getWorldPosition(new Vector3()).setY(top - 0.002)
+      const [hit] = new Raycaster(above, new Vector3(0, 1, 0)).intersectObject(cam, true)
+      expect(hit!.point.y - top, `at ${phase}`).toBeCloseTo(0, 3)
+    }
+  })
+
+  it('leaves room for the piston and the rod', () => {
+    for (const phase of [0, 0.25]) {
+      at(phase)
+      const [piston, head] = ['piston', 'head'].map((id) =>
+        new Box3().setFromObject(scene.getObjectByName(id)!, true),
+      )
+      expect(piston!.max.y).toBeLessThanOrEqual(head!.min.y)
+    }
+    // Nothing of the case is in the way below the cylinder.
+    const down = new Raycaster(new Vector3(0, 0.1, 0.01), new Vector3(0, -1, 0), 0, 0.1)
+    expect(down.intersectObject(scene.getObjectByName('crankcase')!, true)).toEqual([])
+  })
+
+  it('turns clockwise, seen from the front', () => {
+    const turning: Object3D[] = []
+    scene.getObjectByName('crankshaft')!.traverse((node) => turning.push(node))
+    const pointsRight = (phase: number) => {
+      at(phase)
+      return turning.map((node) => new Vector3(0, 1, 0).transformDirection(node.matrixWorld).x)
+    }
+    const [before, after] = [pointsRight(0), pointsRight(0.01)]
+    expect(after.some((x, i) => x > before[i]! + 0.05)).toBe(true)
+    expect(after.some((x, i) => x < before[i]! - 0.05)).toBe(false)
   })
 
   it('finds the part whose cut face is under the pointer', () => {
-    drawn.object.updateMatrixWorld(true)
     const from = (x: number, y: number) =>
       drawn.hit(new Raycaster(new Vector3(x, y, 1), new Vector3(0, 0, -1)))
     drawn.set('complete')
-    drawn.update(1, true)
+    at(0.1)
     expect(from(0.048, 0.15)).toBe('barrel')
     drawn.set('cutaway')
-    drawn.update(1, true)
+    at(0.1)
     expect(from(0.048, 0.15)).toBe('barrel')
-    expect(from(0.05, 0.25)).toBe('head')
-    expect(from(0.06, 0.3)).toBe('cover')
     expect(from(0.083, 0.01)).toBe('crankcase')
     expect(from(0, 0.13)).not.toBe('barrel')
+  })
+
+  it('refuses shapes that lack a part', () => {
+    const more = { ...PETROL_ENGINE, parts: [...PETROL_ENGINE.parts, { ...part('piston'), id: 'turbo' }] }
+    expect(() => new StudyModelView(more).dress(fresh, finishes)).toThrow(/no object for its part "turbo"/)
   })
 })

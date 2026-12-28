@@ -61,6 +61,9 @@ export class Content {
   /** The address of a picture named in a wing. */
   wingMedia = (src: string) => portableAddress(`${this.#base}wings/${src}`)
 
+  /** The address of a file with the shapes of a study model, or a picture of it. */
+  modelMedia = (id: string, file: string) => portableAddress(`${this.#base}models/media/${id}/${file}`)
+
   /** The address of a picture named in a journey. */
   journeyMedia = (src: string) => portableAddress(`${this.#base}journeys/${src}`)
 

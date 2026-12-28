@@ -1,7 +1,16 @@
 import { Document } from '@gltf-transform/core'
 import { describe, expect, it } from 'vitest'
+import { BoxGeometry } from 'three'
+import { write, type Body, type Tier } from '../art/study/kit'
 import { compress } from '../scripts/build-assets'
-import { checkEntry, measure, overBudget, sceneTotals, type ManifestEntry } from '../scripts/check-assets'
+import {
+  checkEntry,
+  checkStudyModel,
+  measure,
+  overBudget,
+  sceneTotals,
+  type ManifestEntry,
+} from '../scripts/check-assets'
 
 /** A flat sheet of `cells` by `cells` squares, drawn by `copies` nodes. */
 function sheet(cells: number, copies = 1): Document {
@@ -99,5 +108,41 @@ describe('asset build', () => {
         .listExtensionsRequired()
         .map((e) => e.extensionName),
     ).toEqual(['KHR_mesh_quantization'])
+  })
+})
+
+describe('study model files', () => {
+  const model = {
+    id: 'pump',
+    parts: [{ id: 'case', name: 'Case', about: 'A box.', layer: 'shell' as const }],
+  }
+  const shape = async (part: string) => {
+    const body: Body = {
+      part,
+      name: 'box',
+      pieces: [{ geometry: new BoxGeometry(1, 1, 1), surface: 'cast', color: 0xffffff }],
+    }
+    return { document: await write({ bodies: [body] }), bytes: 1000 }
+  }
+  const pictures = new Set(['complete-0.webp', 'transparent-0.webp', 'cutaway-0.webp'])
+
+  it('needs every part, level and picture', async () => {
+    const right = await shape('case')
+    const all = new Map(['low', 'medium', 'high'].map((tier) => [tier as Tier, right]))
+    expect(checkStudyModel(model, pictures, all)).toEqual([])
+    expect(checkStudyModel(model, new Set(), all)).toHaveLength(3)
+    expect(checkStudyModel(model, pictures, new Map([...all].slice(1)))[0]).toContain('low.glbz is missing')
+    expect(checkStudyModel(model, pictures, new Map([...all, ['low', await shape('lid')]]))).toEqual([
+      'study model pump: the part "case" has no shape in low.glbz',
+      'study model pump: "lid" in low.glbz is no part of the model',
+    ])
+  })
+
+  it('holds each level to its limit', async () => {
+    const heavy = { ...(await shape('case')), bytes: 200 * 1024 }
+    const all = new Map(['low', 'medium', 'high'].map((tier) => [tier as Tier, heavy]))
+    expect(checkStudyModel(model, pictures, all)).toEqual([
+      'study model pump, low: kilobytes is 200, and the limit is 150',
+    ])
   })
 })

@@ -7,12 +7,13 @@ After one visit the app opens without a connection. Courses the learner saves un
 | Files | When |
 | --- | --- |
 | The app: pages, scripts, styles, fonts, icons, the course list, subjects and skills | In the background on the first visit, about 1.5 MB before compression |
-| Models, museum wings, journeys and the facts about each state | Once seen, and with the first saved course |
+| Models of tools, museum wings, journeys and the facts about each state | Once seen, and with the first saved course |
+| Study models, such as the petrol engine | Once seen. A saved course brings the light copy and the pictures for 2D mode of each model it shows. The detailed copies are kept only when they were opened |
 | A course, with its pictures and sound | Once seen, file by file, or all of it when the learner saves it. Sound is kept only when the course is saved |
 
 These files are in the browser's cache storage. Learner data is somewhere else, in IndexedDB, and nothing described here reads or changes it.
 
-`scripts/offline.ts` runs at the end of a build. It writes `offline.json`, a list of every file with its hash, and bundles `src/offline/worker.ts` as `sw.js`. A new file in the build is included by itself. Courses go by the name of their folder, and models by `assets/models/`.
+`scripts/offline.ts` runs at the end of a build. It writes `offline.json`, a list of every file with its hash, and bundles `src/offline/worker.ts` as `sw.js`. A new file in the build is included by itself. Courses go by the name of their folder, and models of tools by `assets/models/`. A study model belongs to each course whose files name it. When a saved course is removed, a model stays as long as another saved course shows it.
 
 ## Updates
 
@@ -31,7 +32,7 @@ If another app on the same address, or the browser, removes the kept files, the 
 
 `npm run build:portable` makes `dist-portable/`, a folder that opens from a disk or USB drive by its `index.html`, without a server. The release puts it on the site as `adaptive-educator-portable.zip`, as long as it is under 95 MB, because GitHub refuses larger files, and Use it offline links to it when it is there.
 
-A page opened from a disk may not load script modules or read other files. So this edition has one plain script, and `files.js` holds the content, pictures and models. Sound is played from the folder. It has no service worker and no updates: a new edition replaces the folder.
+A page opened from a disk may not load script modules or read other files. So this edition has one plain script, and `files.js` holds the content, pictures and models. Sound is played from the folder. Study models come with their light copy only, which has every part, view and step. It has no service worker and no updates: a new edition replaces the folder.
 
 Progress is saved by the browser on that computer, not on the drive. A progress file carries it to another one. Browsers may show every page opened from a disk the same storage, so other pages on that computer could read it.
 

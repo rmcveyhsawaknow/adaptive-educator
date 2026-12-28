@@ -14,6 +14,10 @@ const build = (over: Record<string, string> = {}) =>
       'content/wings/rivers.json': '{}',
       'content/journeys/nile.json': '{}',
       'content/models/heart.json': '{}',
+      'content/models/media/heart/low.glbz': 'light',
+      'content/models/media/heart/high.glbz': 'heavy',
+      'content/models/media/heart/complete-0.webp': 'picture',
+      'content/courses/body/labs/beat.json': '{"materials":[{"model":"heart"}]}',
       'content/courses/parts/course.json': '{}',
       'content/courses/parts/media/a.webp': 'a',
       'licenses/font.txt': 'license',
@@ -35,14 +39,12 @@ it('sorts the files into what is kept from the start, places and courses', () =>
   expect(manifest.places).toEqual([
     'assets/models/saw.glb',
     'content/journeys/nile.json',
-    'content/models/heart.json',
     'content/states.json',
     'content/wings/rivers.json',
   ])
   expect(filesOf(manifest, 'parts')).toEqual([
     'assets/models/saw.glb',
     'content/journeys/nile.json',
-    'content/models/heart.json',
     'content/states.json',
     'content/wings/rivers.json',
     'content/courses/parts/course.json',
@@ -57,4 +59,17 @@ it('has a new version exactly when a file of the app changed', () => {
     version,
   )
   expect(listFiles(build({ 'index.html': '<b>' })).version).not.toBe(version)
+})
+
+it('keeps the light copy of a study model with the courses that show it, and leaves out the large ones', () => {
+  const manifest = listFiles(build())
+  expect(manifest.courses.body).toEqual([
+    'content/courses/body/labs/beat.json',
+    'content/models/heart.json',
+    'content/models/media/heart/complete-0.webp',
+    'content/models/media/heart/low.glbz',
+  ])
+  expect(manifest.courses.parts.join()).not.toContain('heart')
+  expect(manifest.files).toHaveProperty(['content/models/media/heart/high.glbz'])
+  expect([...manifest.core, ...manifest.places].join()).not.toContain('heart')
 })

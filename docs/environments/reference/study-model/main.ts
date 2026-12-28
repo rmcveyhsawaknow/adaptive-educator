@@ -1,20 +1,20 @@
 // The proof for study models (epic #479): the petrol engine on a stand in the real workshop, with the three
 // views, parts and steps. Open /docs/environments/reference/study-model/ with the development server running.
-// Add ?detail=low for the low tier, &shadows for real shadows, and &view= &step= &pick= &turn= for a still.
+// Add ?model= for another model, ?detail=low or high for another level of detail, &shadows for real shadows, and &view= &step= &pick= &turn= for a still.
 import { Box3, PCFShadowMap, Raycaster, Vector2, Vector3, WebGLRenderer } from 'three'
 import { AssetCache } from '../../../../src/env/core/assets'
 import { QUALITY } from '../../../../src/env/core/quality'
 import { COLOR, contactShadows, Kit, SIZE } from '../../../../src/env/look'
 import { ROOMS } from '../../../../src/env/registry'
 import { Finishes } from '../../../../src/env/study/finish'
-import { advance, controls, said, speed, type View } from '../../../../src/env/study/model'
-import { buildPetrolEngine } from '../../../../src/env/study/models/petrol-engine'
+import { advance, controls, said, speed } from '../../../../src/env/study/model'
+import { loadShapes } from '../../../../src/env/study/asset'
 import { StudyModelView } from '../../../../src/env/study/view'
 import type { StudyModel } from '../../../../src/schema/content'
-import petrolEngine from '../../../../content/models/petrol-engine.json'
 
-const MODEL = petrolEngine as StudyModel
 const query = new URLSearchParams(location.search)
+const id = query.get('model') ?? 'petrol-engine'
+const MODEL = (await (await fetch(`/content/models/${id}.json`)).json()) as StudyModel
 const canvas = document.querySelector<HTMLCanvasElement>('#stage')!
 const panel = document.querySelector<HTMLElement>('#panel')!
 const labels = document.querySelector<HTMLElement>('#labels')!
@@ -53,14 +53,19 @@ const stand = new Kit()
 stand.position.copy(center)
 scene.add(stand, contactShadows([{ at: [center.x, 0, center.z], size: [0.7, 0.7] }]))
 
-const finishes = new Finishes(query.get('detail') === 'low' ? 'low' : 'full', renderer)
-const view = new StudyModelView(MODEL, buildPetrolEngine(finishes))
+const detail = (query.get('detail') ?? 'medium') as 'low' | 'medium' | 'high'
+const finishes = new Finishes(detail === 'low' ? 'low' : 'full', renderer)
+const view = new StudyModelView(MODEL)
+view.dress(
+  await loadShapes(new AssetCache().scope(), `/content/models/media/${id}/${detail}.glbz`),
+  finishes,
+)
 view.object.position.set(center.x, SIZE.benchHeight + 0.095, center.z)
 scene.add(view.object)
 
 // --- What the learner has set. The same values a lab check would read. ---
 const state = {
-  view: (query.get('view') ?? 'complete') as View,
+  view: query.get('view') ?? 'complete',
   step: Number(query.get('step') ?? 0),
   running: false,
   throttle: 30,
@@ -111,7 +116,7 @@ if (viewControl?.type === 'choice')
       label[0]!.toUpperCase() + label.slice(1),
       () => state.view === value,
       () => {
-        state.view = value as View
+        state.view = value
         say.textContent = said(MODEL, state.view)
       },
     )
@@ -279,7 +284,7 @@ function draw(now: number) {
   document.body.dataset.cost = JSON.stringify({
     drawCalls: renderer.info.render.calls,
     triangles: renderer.info.render.triangles,
-    view: view.view,
+    view: state.view,
   })
   document.body.dataset.frames = String(Number(document.body.dataset.frames ?? 0) + 1)
   requestAnimationFrame(draw)

@@ -756,6 +756,7 @@ describe('study models', () => {
     edit(model, lab, lesson, course)
     return files
       .set(modelFile, JSON.stringify(model))
+      .set('models/media/petrol-engine/low.glbz', '')
       .set(labFile, JSON.stringify(lab))
       .set(lessonFile, JSON.stringify(lesson))
       .set(courseFile, JSON.stringify(course))
@@ -777,7 +778,7 @@ describe('study models', () => {
       [...files.keys()].filter(
         (file) => file.startsWith('models/') && isShipped(file, buildIndex(library, drafts), library),
       )
-    expect(shipped(true)).toEqual([modelFile])
+    expect(shipped(true)).toEqual([modelFile, 'models/media/petrol-engine/low.glbz'])
     expect(shipped(false)).toEqual([])
   })
 
@@ -921,10 +922,13 @@ describe('study models', () => {
         }),
       )
     expect(course({ model: 'human-heart' })[0]).toContain('There is no models/human-heart.json')
+    const unmade = study()
+    unmade.delete('models/media/petrol-engine/low.glbz')
+    expect(problems(unmade)[0]).toContain('has no shapes yet')
     expect(course({ model: 'none' })[0]).toContain('Give a reason')
     expect(course({ model: 'none', modelReason: 'It is about words.' })).toEqual([])
     expect(problems(sample().set(modelFile, engine))).toEqual([])
-    const files = sample().set(modelFile, engine)
+    const files = sample().set(modelFile, engine).set('models/media/petrol-engine/low.glbz', '')
     const plain = JSON.parse(files.get(courseFile)!)
     files.set(courseFile, JSON.stringify({ ...plain, model: 'petrol-engine' }))
     expect(problems(files)[0]).toContain('No lesson, lab or assessment of the course shows this model')

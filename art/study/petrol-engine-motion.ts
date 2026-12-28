@@ -2,7 +2,7 @@
 // content/models/petrol-engine.json.
 
 export const CRANK = 0.035
-export const ROD = 0.12
+export const ROD = 0.136
 export const VALVE_LIFT = 0.008
 const { PI, cos, sin, sqrt, abs, max } = Math
 
@@ -24,8 +24,8 @@ export interface Pose {
   exhaust: number
   /** 0 fresh, 1 burning, 2 burnt. */
   gas: number
-  /** How bright the burning is, from 0 to 1. It rises and falls slowly, so nothing flashes. */
-  glow: number
+  /** How large the spark is, from 0 to 1. It swells and fades, so nothing flashes. */
+  spark: number
 }
 
 /** Where every moving part is when the cycle stands at `phase`, from 0 to 1. */
@@ -45,6 +45,6 @@ export function pose(phase: number): Pose {
     inlet,
     exhaust,
     gas: phase < 0.5 ? 0 : burning ? 1 : 2,
-    glow: burning ? max(0, sin((phase - 0.5) * 4 * PI)) : 0,
+    spark: max(0, sin(((phase - 0.49) / 0.12) * PI)) * (phase > 0.49 && phase < 0.61 ? 1 : 0),
   }
 }
