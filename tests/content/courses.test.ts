@@ -1057,6 +1057,39 @@ describe('the lab of Forces and magnets', () => {
   })
 })
 
+describe('the lab of First circuits', () => {
+  it('shares the current of one loop, and gives each bulb its own when the learner improves it', async () => {
+    const { session, world, upTo, attempt } = await startLab('first-circuits', 'light-the-bulb')
+    upTo('measure-twelve')
+    expect(world.value('bulb-one', 'current')).toBeCloseTo(80)
+    upTo('measure-two')
+    expect(world.value('bulb-two', 'current')).toBeCloseTo(40)
+    // The supply was turned down, so the reading does not count.
+    world.set('supply', 'voltage', 6)
+    attempt('measure-two')
+    expect(session.isDone('measure-two')).toBe(false)
+    world.set('supply', 'voltage', 12)
+    attempt('measure-two')
+    expect(session.isDone('measure-two')).toBe(true)
+    upTo('measure-three')
+    expect(world.value('bulb-two', 'current')).toBeCloseTo(80)
+  })
+
+  it('counts a careful learner’s tests as right, and wants the right name for each bar', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('first-circuits', 'light-the-bulb')
+    upTo('out-a')
+    expect([world.value('tester', 'lit'), world.value('tester', 'clings')]).toEqual([true, false])
+    upTo('name-a')
+    act('iron-tray', 'place', 'bar-a')
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/three clues/) })
+    for (const bar of ['d', 'b', 'a', 'c']) {
+      attempt(`name-${bar}`)
+      expect(session.isDone(`name-${bar}`), bar).toBe(true)
+    }
+    expect(session.result).toBeTruthy()
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',

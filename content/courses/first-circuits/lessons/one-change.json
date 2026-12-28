@@ -1,0 +1,237 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-change",
+  "title": "One change at a time",
+  "summary": "Plan a fair test, and repeat it.",
+  "skills": ["science.practices.fair-test"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-property",
+        "type": "choice",
+        "skills": ["science.electricity.conductors"],
+        "prompt": "Which one is a property that tells iron from aluminum?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Only iron sticks to a magnet."
+          },
+          {
+            "id": "b",
+            "text": "Both of them let current through.",
+            "feedback": "That is the same for both."
+          },
+          {
+            "id": "c",
+            "text": "Both are metals.",
+            "feedback": "That is the same for both."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which sentence tells you about a difference?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You need a property that is *different* for the two materials.",
+        "difficulty": -0.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Is Zoe right?",
+      "body": "Zoe says that long wires make a bulb dimmer. Her test: a long wire with an old battery, and a short wire with a new battery. The bulb with the long wire is dimmer. Is she right?"
+    },
+    {
+      "id": "fair",
+      "type": "text",
+      "title": "Only one change",
+      "body": "You cannot know. Was it the wire, or was it the old battery? In a **fair test**, you change only *one* thing. All else stays the same. Then you know what made the difference.",
+      "sources": ["sciencebuddies"]
+    },
+    {
+      "id": "three-lists",
+      "type": "text",
+      "title": "Three questions",
+      "body": "Before you start, answer three questions. What do I *change*? What do I *measure*? What do I *keep the same*? The things that can change in a test are called **variables**.",
+      "sources": ["sciencebuddies", "procedures"]
+    },
+    {
+      "id": "tries",
+      "type": "image",
+      "title": "Try it three times",
+      "image": {
+        "src": "media/three-tries.svg",
+        "alt": "A table of how bright the bulb is, from 0 to 10. Short wire: 8, 8, 7. Long wire: 8, 5, 8."
+      },
+      "body": "Zoe tries again with the same battery and bulb. A meter shows how bright the bulb is, from 0 to 10. She does each test three times. The numbers are made up. One result does not fit. What may have happened?",
+      "sources": ["procedures"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What does Zoe do with the 5 in her table?",
+      "work": [
+        "Two tries with the long wire gave 8. Only one gave 5.",
+        "Maybe a wire was loose. One try alone could have fooled her.",
+        "She checks all wires and does the test once more. Now she gets 8."
+      ],
+      "answer": "She repeats the test. The long wire makes no difference that she can see."
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "plan-battery",
+        "type": "choice",
+        "skills": ["science.practices.fair-test"],
+        "prompt": "Ben wants to know if *cold* batteries make a bulb dimmer. He has two batteries of the same kind. What should he do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Put one in the fridge, and use a smaller bulb with it.",
+            "feedback": "Now two things are different."
+          },
+          {
+            "id": "b",
+            "text": "Put one in the fridge, and change nothing else."
+          },
+          {
+            "id": "c",
+            "text": "Put both in the fridge.",
+            "feedback": "Then both are cold. What can he compare?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does he want to find out? Only that may be different.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the cold is different. So if the bulb is dimmer, the cold is the likely reason. He should repeat the test to be sure.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "what-to-measure",
+          "type": "choice",
+          "skills": ["science.practices.fair-test"],
+          "prompt": "Mina tests which of three wires is best for a flashlight. She uses the same battery and bulb each time. What should she *measure*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how old the battery is",
+              "feedback": "That stays the same in each test."
+            },
+            {
+              "id": "b",
+              "text": "the color of the wires",
+              "feedback": "That does not tell her how well they work."
+            },
+            {
+              "id": "c",
+              "text": "how bright the bulb is"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What tells her that one wire works better than another?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "She changes the wire and looks at what happens to the light.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "spot-the-flaw",
+          "type": "choice",
+          "skills": ["science.practices.fair-test"],
+          "prompt": "Two buzzers are tested. Buzzer A gets one battery and stands in a box. Buzzer B gets two batteries and stands on a table. B is louder. What can you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It could be the batteries or the box."
+            },
+            {
+              "id": "b",
+              "text": "More batteries make a buzzer louder.",
+              "feedback": "That could be. But what else was different?"
+            },
+            {
+              "id": "c",
+              "text": "A box makes a buzzer quieter.",
+              "feedback": "That could be. But what else was different?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many things are different between A and B?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two things changed at once, so nobody can tell which one did it. Test again, and change only one.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-repeat",
+      "type": "check",
+      "title": "Again, please",
+      "item": {
+        "id": "why-repeat",
+        "type": "choice",
+        "skills": ["science.practices.fair-test"],
+        "prompt": "A team tests a buzzer once. It works. The boss says: “Test it ten more times.” Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The first test does not count.",
+            "feedback": "It counts. But is one test enough to be sure?"
+          },
+          {
+            "id": "b",
+            "text": "Then the buzzer gets louder.",
+            "feedback": "A test does not change the buzzer."
+          },
+          {
+            "id": "c",
+            "text": "One good result could be luck."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Could something work once and fail the next time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If it works ten times in a row, you can trust it much more.",
+        "difficulty": 0.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Think of a claim in an ad, such as “lasts twice as long”. Which fair test would show if it is true?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you look for the weak spot in a design."
+    }
+  ]
+}
