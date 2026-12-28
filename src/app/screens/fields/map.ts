@@ -4,7 +4,17 @@ import { hrefTo } from '../../router.ts'
 import type { Need } from '../../../engine/need.ts'
 import { CHOOSE, markElement } from './need.ts'
 import { captionOf, markOf, PLACES, WHENS, type Place, type When } from './need-words.ts'
-import { grouped, routeOf, skillWords, type Entry, type Kind, type ProgressOf } from './load.ts'
+import { fitLine, fitName } from './fit.ts'
+import {
+  fitOf,
+  grouped,
+  routeOf,
+  skillWords,
+  type Entry,
+  type FitsOf,
+  type Kind,
+  type ProgressOf,
+} from './load.ts'
 
 export type View = 'names' | 'progress' | 'need'
 export type Layout = 'map' | 'list'
@@ -26,6 +36,8 @@ export interface MapOptions {
   progress?: ProgressOf
   /** Left out for young learners, who see no numbers about jobs. */
   needOf?: (entry: Entry, place: Place) => Need | undefined
+  /** Left out for young learners and before anyone is set up. */
+  fits?: FitsOf
   grownUps: boolean
   /** What is shown. The map changes it, and it lasts as long as the visit. */
   shown: Shown
@@ -33,7 +45,15 @@ export interface MapOptions {
   onLayout: (layout: Layout) => void
 }
 
-export function createMap({ entries, progress, needOf, grownUps, shown, onLayout }: MapOptions): Child[] {
+export function createMap({
+  entries,
+  progress,
+  needOf,
+  fits,
+  grownUps,
+  shown,
+  onLayout,
+}: MapOptions): Child[] {
   const box = el('div', { class: 'field-groups' })
   const status = el('p', { role: 'status', class: 'only-read' })
 
@@ -48,6 +68,7 @@ export function createMap({ entries, progress, needOf, grownUps, shown, onLayout
     const words = mark
       ? mark.word
       : now === 'progress' && (made ? skillWords(made) : 'Courses are being written')
+    const fit = now !== 'names' && fitOf(fits, entry) && fitName(grownUps)
     const inList = shown.layout === 'list'
     return el(
       'li',
@@ -58,10 +79,13 @@ export function createMap({ entries, progress, needOf, grownUps, shown, onLayout
           class: 'card',
           href: hrefTo(routeOf(kind, place.id, grownUps)),
           // A tile shows the count as a bar, and here it is in words.
-          'aria-label': !inList && words && `${place.title}, ${words}`,
+          'aria-label': !inList && words && [place.title, fit, words].filter(Boolean).join(', '),
         },
         icon(place.icon),
         el('span', { class: 'field-name' }, place.title),
+        // The space keeps the words apart for whoever compares them with the label.
+        fit && ' ',
+        fit && el('span', { class: 'field-words fit' }, icon('star'), fit),
         inList && !mark && words && el('span', { class: 'field-words' }, words),
         mark && el('span', { class: 'field-words' }, markElement(mark)),
         inList && !words && el('span', { class: 'field-words' }, place.summary),
@@ -85,13 +109,19 @@ export function createMap({ entries, progress, needOf, grownUps, shown, onLayout
     )
   }
   const caption = el('p')
-  const setNeed = () => {
+  const line = el('div')
+  const setLines = () => {
     need.hidden = caption.hidden = choose.hidden = view() !== 'need'
     caption.textContent = captionOf(shown.kind, shown.place, shown.when)
+    line.replaceChildren(
+      ...[fits && view() !== 'names' && fitLine(entries[shown.kind], fits, grownUps)].filter(
+        (child) => child instanceof Node,
+      ),
+    )
   }
   const change = () => {
     draw()
-    setNeed()
+    setLines()
     status.textContent = `${KINDS[shown.kind]}, ${VIEWS[view()]}, as ${shown.layout === 'list' ? 'a list' : 'tiles'}.${view() === 'need' ? ` ${captionOf(shown.kind, shown.place, shown.when)}` : ''}`
   }
   const pick = <T extends string>(
@@ -140,7 +170,7 @@ export function createMap({ entries, progress, needOf, grownUps, shown, onLayout
   )
   name()
   draw()
-  setNeed()
+  setLines()
   return [
     pick('Fields or industries', KINDS, shown.kind, (kind) => (shown.kind = kind)),
     views.length > 1 &&
@@ -152,6 +182,7 @@ export function createMap({ entries, progress, needOf, grownUps, shown, onLayout
       ),
     need,
     caption,
+    line,
     el('div', {}, layout),
     status,
     box,

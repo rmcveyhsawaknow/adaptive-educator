@@ -122,8 +122,8 @@ export class StudyModelView {
         if (shell || part.cut) {
           material.clippingPlanes = [this.#plane]
           // What fills the shell, such as oil, shows its own color where it is cut. So do clear shells, such as glass
-          // and water, because red would hide that one can see through them.
-          const plain = shell && !material.transparent
+          // and water, because red would hide that one can see through them, and things that glow, such as lava.
+          const plain = shell && !material.transparent && surface !== 'spark'
           const cap = new Mesh(
             child.geometry,
             new MeshBasicMaterial({

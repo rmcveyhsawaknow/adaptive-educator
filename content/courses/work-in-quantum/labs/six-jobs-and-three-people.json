@@ -1,0 +1,364 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "six-jobs-and-three-people",
+  "minutes": 22,
+  "title": "Six jobs and three people",
+  "summary": "Sort six job descriptions by the way in, then advise three people.",
+  "place": {
+    "bay": "desk"
+  },
+  "sources": ["roles", "ad-google", "ad-fermi", "boulder"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.quantum.quantum-jobs",
+    "science.quantum.support-skills",
+    "science.quantum.plan-a-path"
+  ],
+  "difficulty": 2.9,
+  "goal": "You advise people at a job center. The job cards are short versions of the kinds of ads you have read. The people are made up. Work through the parts in order.\n\n1. Put each of the six job cards on the shortest way in that meets its must-haves: “Trade or two-year degree”, “Bachelor’s degree” or “Doctorate”.\n2. Three people ask what to learn next. Put each person on the course that closes the gap to a quantum job closest to what they do now.\n3. Three statements are in a leaflet. Put each one on “The numbers support this” or “The numbers do not show this”.\n4. About 14% of ads asked for a master’s degree. Show on the number line how many of 50 ads would *not* ask for one.",
+  "materials": [
+    {
+      "id": "from-trade",
+      "name": "Chart “Trade or two-year degree”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "from-degree",
+      "name": "Chart “Bachelor’s degree”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "from-doctor",
+      "name": "Chart “Doctorate”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "job-cryo",
+      "name": "Card “Run a very cold refrigerator, 2 years with gas systems, no degree named”",
+      "equipment": "card"
+    },
+    {
+      "id": "job-optics",
+      "name": "Card “Line up lasers, associate degree or 3 years of optics”",
+      "equipment": "card"
+    },
+    {
+      "id": "job-boards",
+      "name": "Card “Design and test microwave boards, bachelor’s degree, Python”",
+      "equipment": "card"
+    },
+    {
+      "id": "job-tools",
+      "name": "Card “Write lab software, associate degree required, bachelor’s degree a plus”",
+      "equipment": "card"
+    },
+    {
+      "id": "job-theory",
+      "name": "Card “Invent new algorithms, doctorate in physics”",
+      "equipment": "card"
+    },
+    {
+      "id": "job-chips",
+      "name": "Card “Lead chip tests, bachelor’s degree required, doctorate preferred”",
+      "equipment": "card"
+    },
+    {
+      "id": "learn-vacuum",
+      "name": "Chart “Course: vacuum and leak checks”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "learn-micro",
+      "name": "Chart “Course: microwave signals”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "learn-python",
+      "name": "Chart “Course: Python for instruments”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "per-hvac",
+      "name": "Card “Services cold rooms, wants to use that skill”",
+      "equipment": "card"
+    },
+    {
+      "id": "per-phone",
+      "name": "Card “Repairs phones, solders well, knows Python”",
+      "equipment": "card"
+    },
+    {
+      "id": "per-web",
+      "name": "Card “Writes web pages, wants lab work”",
+      "equipment": "card"
+    },
+    {
+      "id": "supported",
+      "name": "Chart “The numbers support this”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "not-shown",
+      "name": "Chart “The numbers do not show this”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "st-share",
+      "name": "Card “Most ads of 2022 and 2023 did not ask for a doctorate”",
+      "equipment": "card"
+    },
+    {
+      "id": "st-many",
+      "name": "Card “There are now very many quantum jobs”",
+      "equipment": "card"
+    },
+    {
+      "id": "st-promise",
+      "name": "Card “In ten years, everyone will need quantum skills”",
+      "equipment": "card"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 50,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "ways-stage",
+      "title": "The way in",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-job-cryo",
+          "instruction": "Put the card “Run a very cold refrigerator, 2 years with gas systems, no degree named” on the shortest way in that meets its must-haves.",
+          "action": "place",
+          "target": "job-cryo",
+          "to": "from-trade",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for the must-have on the card.",
+          "feedback": "This card does not ask for a bachelor’s degree. Which way is shorter?"
+        },
+        {
+          "id": "put-job-optics",
+          "instruction": "Put the card “Line up lasers, associate degree or 3 years of optics” on the shortest way in that meets its must-haves.",
+          "action": "place",
+          "target": "job-optics",
+          "to": "from-trade",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for the must-have on the card.",
+          "feedback": "This card does not ask for a bachelor’s degree. Which way is shorter?"
+        },
+        {
+          "id": "put-job-boards",
+          "instruction": "Put the card “Design and test microwave boards, bachelor’s degree, Python” on the shortest way in that meets its must-haves.",
+          "action": "place",
+          "target": "job-boards",
+          "to": "from-degree",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for the must-have on the card.",
+          "feedback": "This card asks for a bachelor’s degree, and not for more."
+        },
+        {
+          "id": "put-job-tools",
+          "instruction": "Put the card “Write lab software, associate degree required, bachelor’s degree a plus” on the shortest way in that meets its must-haves.",
+          "action": "place",
+          "target": "job-tools",
+          "to": "from-trade",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for the must-have on the card.",
+          "feedback": "“A plus” marks a wish. What is required?"
+        },
+        {
+          "id": "put-job-theory",
+          "instruction": "Put the card “Invent new algorithms, doctorate in physics” on the shortest way in that meets its must-haves.",
+          "action": "place",
+          "target": "job-theory",
+          "to": "from-doctor",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for the must-have on the card.",
+          "feedback": "This card asks for a doctorate."
+        },
+        {
+          "id": "put-job-chips",
+          "instruction": "Put the card “Lead chip tests, bachelor’s degree required, doctorate preferred” on the shortest way in that meets its must-haves.",
+          "action": "place",
+          "target": "job-chips",
+          "to": "from-degree",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for the must-have on the card.",
+          "feedback": "“Preferred” marks a wish. What is required?"
+        }
+      ]
+    },
+    {
+      "id": "people-stage",
+      "title": "What to learn next",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-per-hvac",
+          "instruction": "Put the card “Services cold rooms, wants to use that skill” on the course that fits best.",
+          "action": "place",
+          "target": "per-hvac",
+          "to": "learn-vacuum",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of the four kinds of skills that carry over.",
+          "feedback": "Which quantum work is closest to what this person does now?"
+        },
+        {
+          "id": "put-per-phone",
+          "instruction": "Put the card “Repairs phones, solders well, knows Python” on the course that fits best.",
+          "action": "place",
+          "target": "per-phone",
+          "to": "learn-micro",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of the four kinds of skills that carry over.",
+          "feedback": "Which quantum work is closest to what this person does now?"
+        },
+        {
+          "id": "put-per-web",
+          "instruction": "Put the card “Writes web pages, wants lab work” on the course that fits best.",
+          "action": "place",
+          "target": "per-web",
+          "to": "learn-python",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of the four kinds of skills that carry over.",
+          "feedback": "Which quantum work is closest to what this person does now?"
+        }
+      ]
+    },
+    {
+      "id": "leaflet-stage",
+      "title": "Check the leaflet",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-st-share",
+          "instruction": "Put the card “Most ads of 2022 and 2023 did not ask for a doctorate” where it belongs.",
+          "action": "place",
+          "target": "st-share",
+          "to": "supported",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which number from the lessons speaks for it or against it?",
+          "feedback": "About 31% asked for one. So what about the others?"
+        },
+        {
+          "id": "put-st-many",
+          "instruction": "Put the card “There are now very many quantum jobs” where it belongs.",
+          "action": "place",
+          "target": "st-many",
+          "to": "not-shown",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which number from the lessons speaks for it or against it?",
+          "feedback": "Fivefold growth says nothing about how many there are."
+        },
+        {
+          "id": "put-st-promise",
+          "instruction": "Put the card “In ten years, everyone will need quantum skills” where it belongs.",
+          "action": "place",
+          "target": "st-promise",
+          "to": "not-shown",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which number from the lessons speaks for it or against it?",
+          "feedback": "Can any number from the past show this?"
+        }
+      ]
+    },
+    {
+      "id": "number-stage",
+      "title": "Work it out",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-line",
+          "instruction": "Show how many of 50 ads would not ask for a master’s degree.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 43,
+            "max": 43
+          },
+          "hint": "First find the percent that do not ask for one.",
+          "feedback": "100% − 14% = 86%. Now take 86% of 50."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.7
+  }
+}

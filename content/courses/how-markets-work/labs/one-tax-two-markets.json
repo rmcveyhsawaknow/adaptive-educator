@@ -1,0 +1,476 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "one-tax-two-markets",
+  "minutes": 30,
+  "title": "One tax, two markets",
+  "summary": "Put the same tax on two markets, and see who carries it. Then sort eight cases by what goes wrong.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["social-studies.economics.elasticity", "social-studies.economics.market-failure"],
+  "difficulty": 2.9,
+  "sources": ["erp-tax", "fed-env", "fed-public", "ftc-mono"],
+  "goal": "All numbers are made up. On the graph, the quantity in thousand bottles goes across, and the price in dollars goes up. Line 1 is demand, and line 2 is supply. Do parts 1 to 3 in order.\n\n1. *Soda.* People can drink something else. Put the point where the lines cross. Now sellers must hand in a tax of \\$4 on each bottle, so supply moves up by 4. Put the point on the new crossing. On the line “Sellers keep”, set what sellers keep of each price.\n2. *Medicine.* Few people can do without it. Bring supply back to start at 2. Give demand a slope of −3 and a start of 22. Put the point on the crossing. Then put the same tax of \\$4 on it, and put the point on the new crossing. Set “Sellers keep” again. On the line “Tax collected”, set how many thousand dollars this tax brings.\nCompare the two: by how much did the price for buyers rise each time?\n3. *Sort it.* Put each of the eight cards on the chart that names what goes wrong.",
+  "materials": [
+    {
+      "id": "graph",
+      "name": "Graph of the market",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 8,
+        "x-step": 1,
+        "y-from": 0,
+        "y-to": 24,
+        "y-step": 1,
+        "lines": 2,
+        "points": 1,
+        "slope-step": 1,
+        "start-slope": -1,
+        "start-start": 12,
+        "start-slope-2": 1,
+        "start-start-2": 2
+      }
+    },
+    {
+      "id": "keep",
+      "name": "Line “Sellers keep”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "take",
+      "name": "Line “Tax collected”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 20,
+        "step": 1,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "ext-cost",
+      "name": "Chart “Cost for others”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "ext-gain",
+      "name": "Chart “Benefit for others”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "public",
+      "name": "Chart “Public good”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "power",
+      "name": "Chart “Market power”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "k-river",
+      "name": "Card “A mill warms the river, and trout die downstream”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-truck",
+      "name": "Card “Night trucks rattle the windows of a village”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-bees",
+      "name": "Card “A beekeeper’s bees also visit the orchard next door”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-front",
+      "name": "Card “A firm trains bakers, and half of them later work for its rivals”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-dike",
+      "name": "Card “A dike keeps the sea out for everyone behind it”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-clock",
+      "name": "Card “A light on a reef warns every ship that passes”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-one",
+      "name": "Card “One firm owns every ferry and buys each new one”",
+      "equipment": "card"
+    },
+    {
+      "id": "k-deal",
+      "name": "Card “All four makers of pipes agree on one price list”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "soda",
+      "title": "Soda",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "soda-across",
+          "instruction": "Put point A where the lines cross. First set how far across it is.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 5
+          },
+          "hint": "At which quantity do buyers and sellers name the same price?",
+          "feedback": "At this quantity, the two lines are at different heights."
+        },
+        {
+          "id": "soda-up",
+          "instruction": "Now set how far up point A is.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 7
+          },
+          "hint": "Go up from the quantity to the lines.",
+          "feedback": "The point is not on the lines yet."
+        },
+        {
+          "id": "soda-tax",
+          "instruction": "Sellers must hand in \\$4 for each bottle. Move the start of line 2 up by 4.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "start-2",
+            "value": 6
+          },
+          "hint": "Supply started at 2.",
+          "feedback": "Sellers want \\$4 more than before at each quantity."
+        },
+        {
+          "id": "soda-new-across",
+          "instruction": "Put point A on the new crossing. First across.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 3
+          },
+          "hint": "The crossing has moved to the left.",
+          "feedback": "At this quantity, the two lines are at different heights."
+        },
+        {
+          "id": "soda-new-up",
+          "instruction": "Now up.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 9
+          },
+          "hint": "Go up from the quantity to the lines.",
+          "feedback": "The point is not on the lines yet."
+        },
+        {
+          "id": "soda-keep",
+          "instruction": "Buyers now pay the price at point A. Sellers hand in \\$4 of it. Set the line “Sellers keep”.",
+          "action": "set",
+          "target": "keep",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 5
+          },
+          "hint": "Take the tax off the new price.",
+          "feedback": "Take the *new* price, and subtract the tax."
+        }
+      ]
+    },
+    {
+      "id": "medicine",
+      "title": "Medicine",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "med-supply",
+          "instruction": "Take the tax away again: let line 2 start at 2.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "start-2",
+            "value": 2
+          },
+          "hint": "This is where supply started at first.",
+          "feedback": "Without the tax, supply starts at 2."
+        },
+        {
+          "id": "med-slope",
+          "instruction": "Give line 1 a slope of −3.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "slope",
+            "value": -3
+          },
+          "hint": "Slope belongs to line 1.",
+          "feedback": "Buyers of medicine hardly react, so the line is steeper."
+        },
+        {
+          "id": "med-start",
+          "instruction": "Let line 1 start at 22.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "start",
+            "value": 22
+          },
+          "hint": "The start is the height at 0.",
+          "feedback": "Set the start of line 1, and not of line 2."
+        },
+        {
+          "id": "med-across",
+          "instruction": "Put point A on the crossing. First across.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 5
+          },
+          "hint": "Find where the two lines meet.",
+          "feedback": "At this quantity, the two lines are at different heights."
+        },
+        {
+          "id": "med-up",
+          "instruction": "Now up.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 7
+          },
+          "hint": "Go up from the quantity to the lines.",
+          "feedback": "The point is not on the lines yet."
+        },
+        {
+          "id": "med-tax",
+          "instruction": "Put the same tax of \\$4 on it: move the start of line 2 up by 4.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "start-2",
+            "value": 6
+          },
+          "hint": "Do what you did for soda.",
+          "feedback": "Supply started at 2."
+        },
+        {
+          "id": "med-new-across",
+          "instruction": "Put point A on the new crossing. First across.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 4
+          },
+          "hint": "Find where the two lines meet now.",
+          "feedback": "At this quantity, the two lines are at different heights."
+        },
+        {
+          "id": "med-new-up",
+          "instruction": "Now up.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 10
+          },
+          "hint": "Go up from the quantity to the lines.",
+          "feedback": "The point is not on the lines yet."
+        },
+        {
+          "id": "med-keep",
+          "instruction": "Sellers hand in \\$4 of the new price. Set the line “Sellers keep” again.",
+          "action": "set",
+          "target": "keep",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 6
+          },
+          "hint": "Take the tax off the new price.",
+          "feedback": "Take the *new* price, and subtract the tax."
+        },
+        {
+          "id": "med-take",
+          "instruction": "Sellers hand in \\$4 for each bottle that is still sold. Set the line “Tax collected”, in thousand dollars.",
+          "action": "set",
+          "target": "take",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 16
+          },
+          "hint": "How many thousand bottles are sold now?",
+          "feedback": "Multiply the tax by the *new* quantity."
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "title": "Sort it",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-k-river",
+          "instruction": "What does the market leave out or get wrong here? “A mill warms the river, and trout die downstream”. Put the card on its chart.",
+          "action": "place",
+          "target": "k-river",
+          "to": "ext-cost",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who is hurt or helped without being asked? Can people be kept out? Can buyers switch?",
+          "feedback": "Look for the cause. Is a cost for others left out, or a benefit? Can nobody be shut out? Or do sellers hold the price up?"
+        },
+        {
+          "id": "put-k-truck",
+          "instruction": "What does the market leave out or get wrong here? “Night trucks rattle the windows of a village”. Put the card on its chart.",
+          "action": "place",
+          "target": "k-truck",
+          "to": "ext-cost",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who is hurt or helped without being asked? Can people be kept out? Can buyers switch?",
+          "feedback": "Look for the cause. Is a cost for others left out, or a benefit? Can nobody be shut out? Or do sellers hold the price up?"
+        },
+        {
+          "id": "put-k-bees",
+          "instruction": "What does the market leave out or get wrong here? “A beekeeper’s bees also visit the orchard next door”. Put the card on its chart.",
+          "action": "place",
+          "target": "k-bees",
+          "to": "ext-gain",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who is hurt or helped without being asked? Can people be kept out? Can buyers switch?",
+          "feedback": "Look for the cause. Is a cost for others left out, or a benefit? Can nobody be shut out? Or do sellers hold the price up?"
+        },
+        {
+          "id": "put-k-front",
+          "instruction": "What does the market leave out or get wrong here? “A firm trains bakers, and half of them later work for its rivals”. Put the card on its chart.",
+          "action": "place",
+          "target": "k-front",
+          "to": "ext-gain",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who is hurt or helped without being asked? Can people be kept out? Can buyers switch?",
+          "feedback": "Look for the cause. Is a cost for others left out, or a benefit? Can nobody be shut out? Or do sellers hold the price up?"
+        },
+        {
+          "id": "put-k-dike",
+          "instruction": "What does the market leave out or get wrong here? “A dike keeps the sea out for everyone behind it”. Put the card on its chart.",
+          "action": "place",
+          "target": "k-dike",
+          "to": "public",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who is hurt or helped without being asked? Can people be kept out? Can buyers switch?",
+          "feedback": "Look for the cause. Is a cost for others left out, or a benefit? Can nobody be shut out? Or do sellers hold the price up?"
+        },
+        {
+          "id": "put-k-clock",
+          "instruction": "What does the market leave out or get wrong here? “A light on a reef warns every ship that passes”. Put the card on its chart.",
+          "action": "place",
+          "target": "k-clock",
+          "to": "public",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who is hurt or helped without being asked? Can people be kept out? Can buyers switch?",
+          "feedback": "Look for the cause. Is a cost for others left out, or a benefit? Can nobody be shut out? Or do sellers hold the price up?"
+        },
+        {
+          "id": "put-k-one",
+          "instruction": "What does the market leave out or get wrong here? “One firm owns every ferry and buys each new one”. Put the card on its chart.",
+          "action": "place",
+          "target": "k-one",
+          "to": "power",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who is hurt or helped without being asked? Can people be kept out? Can buyers switch?",
+          "feedback": "Look for the cause. Is a cost for others left out, or a benefit? Can nobody be shut out? Or do sellers hold the price up?"
+        },
+        {
+          "id": "put-k-deal",
+          "instruction": "What does the market leave out or get wrong here? “All four makers of pipes agree on one price list”. Put the card on its chart.",
+          "action": "place",
+          "target": "k-deal",
+          "to": "power",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Who is hurt or helped without being asked? Can people be kept out? Can buyers switch?",
+          "feedback": "Look for the cause. Is a cost for others left out, or a benefit? Can nobody be shut out? Or do sellers hold the price up?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 30,
+    "passScore": 0.7
+  }
+}
