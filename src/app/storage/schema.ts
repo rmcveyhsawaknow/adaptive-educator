@@ -240,6 +240,7 @@ export const engineRecordsSchema = z.strictObject({
       }),
     ),
   ),
+  fields: z.optional(z.record(id, z.strictObject({ choice: z.enum(['followed', 'dismissed']) }))),
   plan: z.optional(planSchema),
   finished: z.optional(z.record(finishedKey, time)),
 }) satisfies z.ZodMiniType<Partial<EngineRecords>>
