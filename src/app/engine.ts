@@ -1,6 +1,7 @@
 // Connects the adaptive engine to the content. Loaded on demand, because most screens do not need it.
 import type { Catalog } from '../engine/catalog.ts'
 import { Coach, type Run } from '../engine/coach.ts'
+import { fieldProfiles, type FieldProfile } from '../engine/fit.ts'
 import { createLearn } from '../engine/learn.ts'
 import { dayOf } from '../engine/mastery.ts'
 import { Planner } from '../engine/plan.ts'
@@ -54,14 +55,28 @@ export const catalogOf = ({ subjects, placements, courses, pathways }: ContentIn
 export interface Engine {
   graph: SkillGraph
   catalog: Catalog
+  /** Fields of study and industries. Empty when their file could not be read. */
+  fields: readonly FieldProfile[]
   planner: Planner
   learn: Learn
 }
 
 export async function openEngine(content: Content): Promise<Engine> {
-  const [graph, index] = await Promise.all([loadGraph(content), content.index()])
-  const catalog = catalogOf(index)
-  return { graph, catalog, planner: new Planner(graph, catalog), learn: createLearn(graph, catalog) }
+  const [graph, index, list] = await Promise.all([
+    loadGraph(content),
+    content.index(),
+    // Learning goes on without them.
+    content.fields().catch(() => undefined),
+  ])
+  const fields = list ? fieldProfiles(graph, list, index) : []
+  const catalog = { ...catalogOf(index), fields }
+  return {
+    graph,
+    catalog,
+    fields,
+    planner: new Planner(graph, catalog),
+    learn: createLearn(graph, catalog),
+  }
 }
 
 export const loadEngine = async (content: Content): Promise<Learn> => (await openEngine(content)).learn

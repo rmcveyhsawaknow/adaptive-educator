@@ -21,6 +21,7 @@ import type {
 import { PATHWAY_DOUBTS } from '../../engine/records.ts'
 import { INTERESTS } from '../../engine/interests.ts'
 import type { GradeBand, Modality } from '../../schema/content.ts'
+import type { AgeGroup } from '../screens/fields/age.ts'
 import type { Response } from '../assessment/score.ts'
 
 // The security policy forbids the generated code Zod would otherwise try to use.
@@ -58,6 +59,13 @@ export const preferencesSchema = z.strictObject({
   sound: z._default(z.enum(['off', 'quiet', 'normal', 'loud']), 'off'),
   /** Shows what a voice says, and names sounds. */
   captions: z._default(z.boolean(), true),
+  /** How the page about fields and industries lays them out. */
+  fieldsAs: z._default(z.enum(['map', 'list']), 'map'),
+  /** Picked by an adult, for their working years. Null is "not given". docs/privacy.md, P13. */
+  ageGroup: z._default(
+    z.nullable(z.enum(['under-20', '20s', '30s', '40s', '50s', '60-and-up'] satisfies AgeGroup[])),
+    null,
+  ),
   /** In addition to the setting of the device. */
   reducedMotion: z.boolean(),
   /** `auto` follows the device. */
@@ -103,6 +111,7 @@ const planSchema = z.strictObject({
         subject: id,
         skill: z.optional(id),
         path: z.optional(id),
+        field: z.optional(id),
         offer: z.optional(
           z
             .array(
@@ -232,6 +241,7 @@ export const engineRecordsSchema = z.strictObject({
       }),
     ),
   ),
+  fields: z.optional(z.record(id, z.strictObject({ choice: z.enum(['followed', 'dismissed']) }))),
   plan: z.optional(planSchema),
   finished: z.optional(z.record(finishedKey, time)),
 }) satisfies z.ZodMiniType<Partial<EngineRecords>>
@@ -268,6 +278,7 @@ export const eventSchema = z.discriminatedUnion('verb', [
     ...placeFields,
     seconds,
     score: z.optional(share),
+    floorMissed: z.optional(z.literal(true)),
     modality: z.optional(modality),
   }),
   z.strictObject({ time, verb: z.literal('left'), ...placeFields, seconds }),

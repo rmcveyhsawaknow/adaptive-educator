@@ -4,8 +4,8 @@
   "title": "Who can read it?",
   "summary": "Learn how a lock keeps a message secret on its way.",
   "skills": ["computing.systems.stay-secure", "computing.systems.networks"],
-  "modalities": ["read", "interact"],
-  "minutes": 10,
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
   "steps": [
     {
       "id": "recall",
@@ -47,7 +47,7 @@
       "id": "hook",
       "type": "text",
       "title": "A postcard",
-      "body": "Your message passes through many computers on its way. You own none of them. It is a bit like a postcard. Who could read it?"
+      "body": "Your message passes through many computers on its way. You do not own most of them. It is a bit like a postcard. Who could read it?"
     },
     {
       "id": "encrypt",
@@ -64,17 +64,41 @@
       "sources": ["isoc-encryption", "ftc-wifi"]
     },
     {
+      "id": "router-look",
+      "type": "scene",
+      "title": "A look into a router",
+      "cue": "show",
+      "target": "wifi-router",
+      "model": "wifi-router",
+      "view": "cutaway",
+      "step": "look",
+      "body": "This router stands in a home. Its front is cut away. A packet for a laptop has come in. The *processor* reads its address. Then it looks into a list in the *memory*: which way leads to the laptop? It does not need to read your words for this.",
+      "sources": ["cf-router", "st-inside"]
+    },
+    {
       "id": "header",
       "type": "text",
       "title": "The envelope stays open",
-      "body": "The header can’t be locked for the routers. They have to read where the packet goes. So someone on the way may still see *which* website you visit, and when. They just can’t see what you do there.",
+      "body": "The header can’t be locked for the routers. They have to read it, as you have just seen. So someone on the way may still see *which* website you visit, and when. They just can’t see what you do there.",
       "sources": ["cf-packet", "eff-comm"]
+    },
+    {
+      "id": "router-waves",
+      "type": "scene",
+      "title": "Out by radio",
+      "cue": "show",
+      "target": "wifi-router",
+      "model": "wifi-router",
+      "view": "cutaway",
+      "step": "wireless",
+      "body": "The next packets are for a phone. They leave by radio. Any device within range can receive the waves, also a neighbor’s. A cable leads to one device only. So a home Wi-Fi needs a lock of its own. Ask the adult who looks after yours: Is encryption on? Was the password from the factory changed for a long one?",
+      "sources": ["ftc-home-wifi", "cisa-home", "cf-router"]
     },
     {
       "id": "wifi",
       "type": "text",
       "title": "Free Wi-Fi",
-      "body": "Free Wi-Fi at an airport or a café is handy. But you do not know who runs it, or who else is in it. Most websites are encrypted today, so it is usually safe. But look for the `https` first. And if you are not sure about the Wi-Fi, leave things such as banking for later.",
+      "body": "Free Wi-Fi at an airport or a café is handy. But others there can receive the same waves, and you do not know who runs it. Most websites are encrypted today, so it is usually safe. Still, look for the `https` first. If you are not sure about the Wi-Fi, leave things such as banking for later.",
       "sources": ["ftc-wifi", "cf-attacks"]
     },
     {

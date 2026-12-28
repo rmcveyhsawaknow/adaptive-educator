@@ -11,12 +11,13 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Arts | 0 of 2 | 0 of 4 | 0 of 8 | 0 of 2 | 0 of 0 | 0 of 16 |
 | Computing | 0 of 0 | 0 of 3 | 0 of 15 | 0 of 6 | 0 of 0 | 0 of 24 |
 | English | 15 of 15 | 20 of 20 | 14 of 14 | 12 of 14 | 0 of 0 | 61 of 63 |
+| Engineering | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 75 | 0 of 75 |
 | Geography | 4 of 4 | 7 of 7 | 7 of 7 | 4 of 5 | 0 of 0 | 22 of 23 |
 | Health and care | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 21 | 0 of 21 |
 | Math | 21 of 21 | 37 of 37 | 34 of 34 | 16 of 26 | 0 of 3 | 108 of 121 |
-| Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 9 | 0 of 0 | 8 of 40 |
-| Science | 10 of 10 | 21 of 21 | 32 of 35 | 16 of 22 | 0 of 57 | 79 of 145 |
-| Social studies | 8 of 8 | 11 of 11 | 16 of 16 | 10 of 12 | 0 of 0 | 45 of 47 |
+| Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 9 | 0 of 9 | 8 of 49 |
+| Science | 10 of 10 | 21 of 21 | 32 of 35 | 16 of 22 | 0 of 144 | 79 of 232 |
+| Social studies | 8 of 8 | 11 of 11 | 16 of 16 | 10 of 12 | 0 of 18 | 45 of 65 |
 
 ## By domain
 
@@ -37,6 +38,14 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | English | writing | 11 of 12 | 1 to 11 |
 | English | language | 4 of 4 | 2 to 9 |
 | English | speaking | 5 of 5 | 1 to 9 |
+| Engineering | core | 0 of 12 | 13 to 14 |
+| Engineering | mechanical | 0 of 12 | 14 to 15 |
+| Engineering | electrical | 0 of 12 | 13 to 15 |
+| Engineering | fluids | 0 of 9 | 13 to 14 |
+| Engineering | civil | 0 of 12 | 13 to 14 |
+| Engineering | computer | 0 of 12 | 13 to 14 |
+| Engineering | systems | 0 of 3 | 15 to 15 |
+| Engineering | capstone | 0 of 3 | 16 to 16 |
 | Geography | maps | 7 of 8 | 1 to 10 |
 | Geography | environment | 6 of 6 | 2 to 10 |
 | Geography | movement | 5 of 5 | 2 to 9 |
@@ -67,6 +76,8 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Practical skills | electrical | 0 of 2 | 9 to 10 |
 | Practical skills | welding | 0 of 3 | 9 to 10 |
 | Practical skills | working | 0 of 5 | 4 to 9 |
+| Practical skills | energy-work | 0 of 3 | 13 to 14 |
+| Practical skills | pharma-work | 0 of 6 | 13 to 14 |
 | Science | matter | 12 of 14 | 2 to 11 |
 | Science | forces | 9 of 11 | K to 11 |
 | Science | electricity | 3 of 7 | 4 to 11 |
@@ -83,8 +94,12 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Science | astronomy | 0 of 3 | 13 to 13 |
 | Science | fieldwork | 0 of 3 | 13 to 13 |
 | Science | labwork | 0 of 3 | 13 to 13 |
+| Science | quantum | 0 of 36 | 13 to 15 |
+| Science | energy-systems | 0 of 21 | 13 to 14 |
+| Science | pharma | 0 of 12 | 13 to 14 |
+| Science | ecology | 0 of 18 | 13 to 14 |
 | Social studies | civics | 14 of 14 | K to 11 |
-| Social studies | economics | 14 of 15 | 1 to 11 |
+| Social studies | economics | 14 of 33 | 1 to 14 |
 | Social studies | history | 13 of 14 | 2 to 12 |
 | Social studies | inquiry | 4 of 4 | 4 to 10 |
 
@@ -92,23 +107,19 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 
 | Framework | Cited by a skill | In our code list |
 | --- | --- | --- |
-| c3 | 67 | 283 |
-| ccss-ela | 68 | 574 |
-| ccss-math | 176 | 385 |
+| abet | 6 | 7 |
+| c3 | 71 | 283 |
+| ccss-ela | 70 | 574 |
+| ccss-math | 179 | 385 |
+| cip | 20 | 20 |
 | climate-literacy | 3 | 8 |
 | csta | 26 | 148 |
 | earth-science-literacy | 7 | 9 |
+| energy-literacy | 4 | 7 |
 | ncas | 15 | 73 |
-| ngss | 98 | 208 |
-| onet | 9 | 9 |
-| openstax-anatomy-physiology-2e | 6 | 45 |
-| openstax-astronomy-2e | 8 | 21 |
-| openstax-biology-2e | 13 | 46 |
-| openstax-chemistry-2e | 28 | 62 |
-| openstax-microbiology | 5 | 13 |
-| openstax-statistics-2e | 8 | 19 |
-| openstax-university-physics-1 | 12 | 60 |
-| openstax-university-physics-2 | 18 | 61 |
-| openstax-university-physics-3 | 5 | 24 |
+| ngss | 109 | 208 |
+| onet | 21 | 21 |
+| qis-key-concepts | 9 | 9 |
+| qt-competence | 23 | 42 |
 
 The code lists for computing and the arts are not complete yet, and a skill may cover only part of a standard it cites. [Standards](standards.md) says what is missing.

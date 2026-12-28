@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "choose-the-right-remedy",
+  "title": "Choose the right remedy",
+  "summary": "Match each kind of market failure with a remedy, and see what the remedy costs.",
+  "skills": ["social-studies.economics.market-failure"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-full",
+        "type": "numeric",
+        "skills": ["social-studies.economics.market-failure"],
+        "prompt": "A ton of cement costs the maker \\$80 and others \\$35. Buyers pay \\$80. How many dollars of cost does the price leave out? A tax of this size would make up for it.",
+        "answer": 35,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "Who bears a cost, but is neither buyer nor seller?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The tax should equal the harm to others, which is \\$35.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 115,
+            "feedback": "This is the full cost. How much of it is missing in the price?"
+          },
+          {
+            "answer": 45,
+            "feedback": "Do not subtract the harm from the cost."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three coins and a button",
+      "body": "Everyone in a village uses the lighthouse, and nobody can be shut out of its light. A box is put up: “Please pay what the light is worth to you.” After a month, it holds three coins and a button. Are the people bad?"
+    },
+    {
+      "id": "kinds",
+      "type": "image",
+      "title": "Two questions",
+      "image": {
+        "src": "media/kinds.svg",
+        "alt": "Table of goods. Used up: bread can be fenced off, fish in the sea cannot. Not used up: a pay TV film can be fenced off, a street light cannot."
+      },
+      "body": "Ask two questions about a good. Can someone be kept from using it? Is it used up when someone uses it?\n\nA **public good** is one where both answers are no, such as a street light. Everyone can wait for others to pay. Such a person is called a **free rider**. So a market offers too little of it, and it is often paid for with taxes.",
+      "sources": ["fed-public"]
+    },
+    {
+      "id": "commons",
+      "type": "text",
+      "title": "Everyone hurries",
+      "body": "Fish in the open sea are the other hard case. Nobody can be kept out, but each fish can be caught only once. So each boat hurries, and there are soon too few fish for all. This is called the **tragedy of the commons**. It comes from property rights that are not clear. Clear rights can help, such as a limit on the catch with a share for each boat.",
+      "sources": ["fed-env", "noaa-shares"]
+    },
+    {
+      "id": "remedies",
+      "type": "text",
+      "title": "A box of tools",
+      "body": "For pollution, there are several remedies:\n\n- *A tax* on each unit of harm. Those who can cut it cheaply do so, and the rest pay.\n- *Permits that can be traded*. The total is fixed, and the market finds the price.\n- *A rule or a ban*. It is clear and quick. But it may ask for the same step from all, even where it costs far more.\n- *Clear rights*. Then the harmed side can ask for payment.\n\nEach remedy has costs of its own, and a government can be wrong as well. So always compare it with the harm.",
+      "sources": ["fed-env"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Two plants each send out 10 tons of soot. The town wants 10 tons less in all. Plant A can cut a ton for \\$20, and plant B for \\$70. Compare “each cuts 5 tons” with a tax of \\$40 a ton. (The numbers are made up.)",
+      "work": [
+        "Rule: A pays 5 × 20 = \\$100. B pays 5 × 70 = \\$350. In all, \\$450.",
+        "Tax: for A, cutting (\\$20) is cheaper than paying (\\$40). A cuts all 10 tons for \\$200.",
+        "For B, paying is cheaper. B cuts nothing and pays 10 × 40 = \\$400 to the town."
+      ],
+      "answer": "The soot falls by 10 tons either way. The rule uses up \\$450 of work, and the tax only \\$200. The \\$400 from B is not lost: the town can use it. But people who live beside B still breathe the soot, so *where* the harm falls matters, too."
+    },
+    {
+      "id": "try-cut",
+      "type": "check",
+      "title": "Act or pay?",
+      "item": {
+        "id": "cheapest-cut",
+        "type": "numeric",
+        "skills": ["social-studies.economics.market-failure"],
+        "prompt": "Farm A can keep a ton of nitrogen out of the lake for \\$30, and farm B for \\$80. Each sends out 6 tons. The tax is \\$50 a ton. How many tons will be kept out in all?",
+        "answer": 6,
+        "unit": "tons",
+        "hints": [
+          {
+            "text": "For each farm: is it cheaper to act or to pay?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A keeps out all 6 tons, because \\$30 is less than \\$50. B pays the tax.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "For B, acting costs more than the tax."
+          },
+          {
+            "answer": 0,
+            "feedback": "For A, acting costs less than the tax."
+          },
+          {
+            "answer": 3,
+            "feedback": "Nothing here asks for half. Look at each farm."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "free-rider",
+          "type": "choice",
+          "skills": ["social-studies.economics.market-failure"],
+          "prompt": "Which of these people is a free rider?",
+          "options": [
+            {
+              "id": "a",
+              "text": "someone who enjoys the fireworks but did not chip in"
+            },
+            {
+              "id": "b",
+              "text": "someone who pays for a bus ticket and sits at the back",
+              "feedback": "They have paid."
+            },
+            {
+              "id": "c",
+              "text": "someone who buys the cheapest bread in the shop",
+              "feedback": "They have paid what was asked."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who uses something and leaves the bill to others?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They use a public good without paying for it.",
+          "difficulty": 2.4,
+          "sources": ["fed-public"]
+        },
+        {
+          "id": "permit-price",
+          "type": "numeric",
+          "skills": ["social-studies.economics.market-failure"],
+          "prompt": "A region hands out permits for 8 tons, 4 to each of two plants. Each plant sends out 8 tons today. Plant A can cut a ton for \\$20, and plant B for \\$60. They trade permits until no trade helps. How many tons does A cut?",
+          "answer": 8,
+          "unit": "tons",
+          "hints": [
+            {
+              "text": "8 tons must go in all. Who can do it for less?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A sells its 4 permits to B, because each is worth more to B. A cuts all 8 tons, and B cuts none.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "This is before they trade. Would both gain from a trade?"
+            },
+            {
+              "answer": 16,
+              "feedback": "The region allows 8 tons."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-remedy",
+      "type": "check",
+      "title": "Name the cause first",
+      "item": {
+        "id": "match-remedy",
+        "type": "match",
+        "skills": ["social-studies.economics.market-failure"],
+        "prompt": "Match each problem with the remedy that fits its cause best.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Each boat rushes to catch the last tuna.",
+            "right": "a limit on the catch, with a share for each boat"
+          },
+          {
+            "id": "p2",
+            "left": "Nobody will pay for a flood wall alone.",
+            "right": "taxes that pay for it together"
+          },
+          {
+            "id": "p3",
+            "left": "Two of three phone networks want to merge.",
+            "right": "a check by the office that protects competition"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Name the cause first. Then choose.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The causes are a commons, a public good and market power.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "public-good-pick",
+          "type": "choice",
+          "skills": ["social-studies.economics.market-failure"],
+          "prompt": "Which of these is closest to a public good?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a seat in a train",
+              "feedback": "Only one person can sit on it."
+            },
+            {
+              "id": "b",
+              "text": "a film behind a pay wall",
+              "feedback": "People can be kept out."
+            },
+            {
+              "id": "c",
+              "text": "a warning siren for storms"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Ask the two questions for each one.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All hear it, and one listener takes nothing from another.",
+          "difficulty": 2.4,
+          "sources": ["fed-public"]
+        },
+        {
+          "id": "remedy-cost",
+          "type": "choice",
+          "skills": ["social-studies.economics.market-failure"],
+          "prompt": "A rule would prevent \\$2 million of harm a year. It costs firms \\$3 million a year and the state \\$0.5 million. What follows from these numbers alone?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The rule should be made, because harm must always be stopped.",
+              "feedback": "What else could the \\$3.5 million do?"
+            },
+            {
+              "id": "b",
+              "text": "The rule costs more than it brings. Look for a cheaper remedy."
+            },
+            {
+              "id": "c",
+              "text": "Nothing can be said until all harm is gone.",
+              "feedback": "You can compare costs and benefits now."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Add up all costs of the remedy.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3.5 is more than 2. A person may still want the rule for reasons that are not in the numbers, such as who is hurt. Then they should say so.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Both can fail",
+      "body": "Many people want to “leave it to the market”, and many others want “the state to fix it”. Choose one real problem near you. Write two sentences on how the market could fail here, and two on how the state could."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next is the lab. You put the same tax on two markets, and you sort eight cases by what goes wrong in them."
+    }
+  ]
+}

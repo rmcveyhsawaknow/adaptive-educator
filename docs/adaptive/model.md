@@ -229,6 +229,13 @@ For each activity, every track earns its current share as credit. The track with
 
 **After grade 12 (#570).** Stretch and exploration offer a skill after grade 12 only when it is less than 0.5 above the estimate and each prerequisite that something teaches is secure, or proficient with at least an even chance. So a strong learner in grade 10 or an adult who tested well gets there, and a new grade 12 learner first shows the skills below. An even chance is enough because the difficulty limit and the first answers correct a wrong guess quickly (*assumed*). A subject that only starts after grade 12 gets its check at the same moment, not before. Every course stays open to anyone, and asking for the way to such a skill gives the first open step beneath it, down to the basics.
 
+**A chosen field or industry (#579).** The plan leads there from the learner's present level. Its way is the skills of the field and everything they build on.
+- In stretch, a skill on the way gets 1 more, like one of a followed path, and never both.
+- In core work, the order of grades and subjects stays. Between two skills of the same grade in subjects whose turn it is, the one on the way comes first. On a day with one core activity that is mostly the subject the field builds on, until that grade's skills on the way are done. The shares do not change, and no core skill is left out.
+- The reason names the choice, and says whether the skill is part of the field or leads to it. With several choices it names the first one that has the skill itself, or else the first it leads to.
+- When the learner takes the choice back, the items that name it leave the plan of that day.
+- Asking for the way to a field (or a path) leaves out assumed skills far below grade, unless nothing else is left.
+
 **Safety first (#122).** An activity is planned only when the learner has shown every `practical.safety` skill beneath each of its skills, however far down, in at least 4 answers of their own. The skill must be secure, and the estimate from those answers alone (`Σ (I × θ + pull) / Σ I`, as in section 5) must be at the proficient bar or above. A placement or a high grade cannot make up for wrong answers, because knowing math or tools says nothing about safe habits. The forecast does not count either. Where an activity is held back, the plan offers its first missing safety skill in the same track. When no activity teaches that, the activity stays out of the plan, and what builds on it is not blocked. After "Reset my strengths" the learner shows safety again, because the answers behind it are gone. The course itself stays open, as section 10 asks.
 
 **Activities.** A skill is practiced through its next new activity in course order, or else the one finished longest ago. An activity that is mainly about another skill comes last, and only when the learner is ready for that skill too. Each skill comes up at most once a day, so practice is spread out, and each activity once per plan.
@@ -404,6 +411,61 @@ Rules the simulation does not cover, which unit tests must: the 10-minute stop, 
 - **Weights are judgments.** Which skills count as "mechanical" is decided by content authors, and needs the bias review in #69.
 - **This is guidance.** It is not a diagnosis, a credential or a prediction of what someone can become.
 
+## 13. Need for people (#571)
+
+| | |
+| --- | --- |
+| Inputs | The [need files](../content/fields.md#need): numbers from statistical offices, agencies, surveys and industry studies, and drivers |
+| Cold start | None. It says nothing about the learner |
+| Outputs | For one field or industry, in the US or worldwide: people now, growth, openings a year, its jobs, and a direction for later. Each number has its source, its years and its kind |
+
+- **Whose numbers.** A field counts the people in its jobs, by occupation code. An industry counts everyone who works in it, by industry code. A code that is part of another one is left out, so nobody counts twice. A number about the field itself is used when its codes have none.
+- **Adding up.** Only numbers for the same years are added. When some of the codes have no number, the sum says "at least". With fewer than half of them there is no sum, because a small part would look like low need. Growth comes from the people in the first and the last year together, not from the average of the percentages. Pay is never added or averaged, only shown per job.
+- **Now and ten years.** Growth is compared with that of all jobs in the same place over the same years. Within 1 point it is average, above that faster, below slower. At -1% or less there are fewer jobs. The US Bureau of Labor Statistics sets such ranges anew with each release, and its average covers about one point to each side of all jobs [7]. Without a figure for all jobs there is no word, only the number. When most of the known people work in jobs without a projection, the field has no growth figure. Growth that already happened is not shown as growth ahead, and an estimate for a later year not as people now. Openings stand beside growth, because most come from people who retire or change jobs.
+- **Later.** Only a direction, from drivers with a source. When drivers pull both ways, or there are none, it is not known. No number is worked out for years that nobody has projected.
+- **How sure.** The weakest kind of number decides: official, survey, then industry study. With only drivers it is direction only. Below 50,000 people (*assumed*) the field is marked small, unless the sum is only "at least", because fast growth then still means few jobs.
+
+Need never changes a plan by itself, and it is never a reason against a field.
+
+## 14. Fields and industries that fit (#573)
+
+| | |
+| --- | --- |
+| Inputs | Strengths, interests, the learner's own work, what fields and industries consist of, need, and what the learner decided about each |
+| Cold start | The same evidence as for pathways (section 9). Before that only the learner's own choices are named |
+| Update | After each session |
+| Outputs | For each field and industry: whether to mark it "Fits you", the reason in words, and progress in its skills |
+
+```
+match = pathway match (section 9) + 0.25 × own work
+own work = Σ trust × (estimate - own average) / (Σ trust + 1 / 0.8²), over the skills of the field, from -1 to 1
+```
+
+- **What matters in a field.** The average of its pathways' aptitudes and interests, because their authors chose those weights. A field without a pathway takes the average of what its courses teach and of whom they appeal to. An industry is made of the fields that mainly lead to it: those that name it as their first or second industry, or else the ones that name it soonest.
+- **Own work.** How well the learner does in the field's own skills, against their own average and not against other learners. It counts little (*assumed*), because strengths already contain the same answers. Pace is inside the strength scores (section 5) and does not count again.
+- **Which ones fit.** A match of 0.2 or more (*assumed*) and at least one strength or interest to name. Three are named, and the best fit of each family (trade, technical, advanced) that is missing. A field gets its families from its pathways and trade courses, or else from the level of its jobs. A family without a good fit stays out, and every field stays on the page.
+- **Industries.** An industry fits when a field that leads to it does. Its match is the average of the best two that fit, and its reason names them.
+- **The learner's choice** comes first, whatever the match. A field that was turned down is not named, and an industry does not fit because of it.
+- **Need** decides only between fields that fit equally well: those within 0.05 (*assumed*) of the best one not yet placed. Those that grow faster than all jobs go first. Low need moves nothing, and neither does a missing figure. A field that moved up because of it says so in a sentence of its own, apart from the reason. Fit and need are never added up to one number.
+- **No bad news.** The match is never shown. There is no word for a poor fit, only a mark on good ones.
+- **Age.** Suggestions are for the learner from grade 6. Below that they belong on the page for grown-ups.
+
+## 15. A test across disciplines (#671)
+
+| | |
+| --- | --- |
+| Inputs | The points of each task or question, the skills it is about, and the disciplines of the test, each with a floor |
+| Cold start | None. It rests on this test alone |
+| Outputs | Passed or not, a result for each discipline, and what to review in it |
+
+- **Evidence.** Each answer counts as evidence for all its skills, as in every assessment (section 2). So a capstone moves the estimates in all disciplines, and through them strengths, fields and the plan.
+- **Result of a discipline.** The share of points of the tasks that need this discipline and no other. A task that needs two counts for the whole test and as evidence for its skills, but for neither discipline, because a miss does not say which of the two was missing.
+- **Passing.** The whole test must reach its pass score and every discipline its floor. A strong discipline never makes up for a weak one. A try that misses a floor is never listed as passed, whatever its score. The content check asks for at least 4 points in each discipline, and that one miss still leaves the floor within reach.
+- **What to strengthen.** The disciplines below their floor, the weakest first, each with up to three skills that went least well.
+- **Limits.** A discipline has few tasks, so its result is a rough one. The text says what to strengthen and never that a learner is unable. A learner can take the test again.
+
+A floor of 0.6 with a pass score of 0.7 is a good start (*assumed*). In the simulation there are five disciplines with 8 tasks each, and 5 tasks that need two. A learner who is strong in one (2 logits above the tasks) and weak in the others (0.5 below) is told to strengthen each of the four at least 9 times in 10 when tasks have five steps, and at least 8 times in 10 when a task is only right or wrong. A learner who is strong in all passes at least 9 times in 10.
+
 ## Sources
 
 1. Scammacca, Fall and Roberts, 2015, [Benchmarks for Expected Annual Academic Growth](https://pmc.ncbi.nlm.nih.gov/articles/PMC4696502).
@@ -412,3 +474,4 @@ Rules the simulation does not cover, which unit tests must: the 10-minute stop, 
 4. [O\*NET Career Exploration Tools license](https://onetcenter.org/license_tools.html), read 2026-12-27.
 5. Wilson and others, 2019, [The Eighty Five Percent Rule for optimal learning](https://pmc.ncbi.nlm.nih.gov/articles/PMC6831579/).
 6. Pelánek, 2016, [Applications of the Elo rating system in adaptive educational systems](https://www.fi.muni.cz/~xpelanek/publications/CAE-elo.pdf). Also the source for the guessing curve and the shrinking step size.
+7. US Bureau of Labor Statistics, [Occupational Outlook Handbook, frequently asked questions](https://www.bls.gov/ooh/about/ooh-faqs.htm). The ranges for 2018 to 2028, when all jobs grew by about 5%: 4 to 6% is average, 7% and more is faster, 2 to 3% is slower, and a fall of 2% or more is a decline. Read in a stored copy on 2026-12-28.

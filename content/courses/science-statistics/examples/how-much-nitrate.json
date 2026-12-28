@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "how-much-nitrate",
+  "title": "How much nitrate is in this water?",
+  "industry": "water-sanitation",
+  "skills": ["math.data.regression"],
+  "scenario": "A lab in Peru tests well water for a town. Its instrument does not show milligrams. It shows a number that grows with the nitrate, and it shows a small number even for pure water. The lab has to turn each number into an amount.",
+  "input": {
+    "ask": "What does the instrument show?",
+    "options": [
+      {
+        "label": "0.07",
+        "result": 0.99,
+        "familiar": 1.35,
+        "says": "In weak samples, the small number that pure water gives makes up much of the reading. One standard cannot see that."
+      },
+      {
+        "label": "0.12",
+        "result": 1.99,
+        "familiar": 2.31,
+        "says": "This sample was made with exactly 2 milligrams. The line is almost right. The familiar way is about 16 percent too high."
+      },
+      {
+        "label": "0.27",
+        "result": 5,
+        "familiar": 5.2,
+        "says": "In the middle of the range, the two ways are closer to each other."
+      },
+      {
+        "label": "0.42",
+        "result": 8.01,
+        "familiar": 8.09,
+        "says": "Near the one standard, the familiar way is nearly as good."
+      },
+      {
+        "label": "0.52",
+        "result": 10.01,
+        "familiar": 10.02,
+        "says": "At the standard itself both ways agree. If all samples were like this one, one standard would do."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Nitrate",
+    "unit": "mg per liter"
+  },
+  "method": {
+    "name": "Fit a line to six standards",
+    "about": "The lab measures six samples with known amounts, from 0 to 10. It fits a line, and reads each unknown sample from it."
+  },
+  "familiar": {
+    "name": "Compare with one standard",
+    "about": "The lab measures one sample with 10 milligrams. It takes half the reading for half the amount."
+  },
+  "leavesOut": [
+    "Other substances in the water that change the reading.",
+    "Amounts above 10 milligrams. The line has not been tested there.",
+    "The spread of repeated readings, which gives each result a margin of error."
+  ],
+  "numbers": "made-up"
+}

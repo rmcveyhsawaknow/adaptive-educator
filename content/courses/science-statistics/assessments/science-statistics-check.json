@@ -1,0 +1,435 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "science-statistics-check",
+  "minutes": 30,
+  "title": "Show what you can do",
+  "summary": "Fourteen questions about plans, intervals, p-values and lines.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-response",
+      "type": "choice",
+      "skills": ["math.data.design-experiment"],
+      "prompt": "A lab in Brazil tests how salt changes the time that seeds need to sprout. What is the factor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the amount of salt"
+        },
+        {
+          "id": "b",
+          "text": "the time until they sprout",
+          "feedback": "You measure this. It is the response."
+        },
+        {
+          "id": "c",
+          "text": "the kind of dish",
+          "feedback": "This should be the same for all, or it is a nuisance factor."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the lab decide?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The factor is what you set.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-block",
+      "type": "choice",
+      "skills": ["math.data.design-experiment"],
+      "prompt": "You compare three paints on 12 walls. Six face north, and six face south. The sun bleaches paint. Which plan is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Paints 1 and 2 on the north walls, and paint 3 on the south walls",
+          "feedback": "Then paint 3 gets all the sun."
+        },
+        {
+          "id": "b",
+          "text": "Each wall gets a paint at random, and the direction is left out of the report",
+          "feedback": "You know about the sun. Use it in the plan."
+        },
+        {
+          "id": "c",
+          "text": "Each paint on two north walls and two south walls, drawn at random"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you know about the walls before you start?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "North and south are the blocks. Every paint meets both.",
+      "difficulty": 2.9,
+      "sources": ["nist-block"]
+    },
+    {
+      "id": "check-units",
+      "type": "numeric",
+      "skills": ["math.data.design-experiment"],
+      "prompt": "A water filter is tested in 10 houses, 5 with the new kind and 5 with the old. In each house you take 8 water samples. How many experimental units are there?",
+      "answer": 10,
+      "hints": [
+        {
+          "text": "What gets a filter by itself?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A filter goes to a house. The 8 samples are repeated measurements in one house.",
+      "difficulty": 2.9,
+      "sources": ["arrive-unit"],
+      "mistakes": [
+        {
+          "answer": 80,
+          "feedback": "Samples from one house share one filter."
+        },
+        {
+          "answer": 40,
+          "feedback": "These are the samples of one kind of filter."
+        },
+        {
+          "answer": 5,
+          "feedback": "This is only one kind of filter."
+        }
+      ]
+    },
+    {
+      "id": "check-confirm",
+      "type": "choice",
+      "skills": ["math.data.design-experiment"],
+      "prompt": "A trial planned one main response and found no effect. Afterward the authors found that left-handed women over 50 did better. Why is this weak evidence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Women over 50 were not allowed in the trial.",
+          "feedback": "Nothing says that. When was this group chosen?"
+        },
+        {
+          "id": "b",
+          "text": "The group was chosen after the data were in, from many possible groups."
+        },
+        {
+          "id": "c",
+          "text": "A trial can never say anything about a group that is smaller than the whole trial.",
+          "feedback": "It can, if the group is planned and large enough."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many groups could they have looked at?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With enough groups, one will look good by luck. It needs a new study with this group in the plan.",
+      "difficulty": 3.4,
+      "sources": ["fda-e9"]
+    },
+    {
+      "id": "check-se",
+      "type": "numeric",
+      "skills": ["math.data.test-interval"],
+      "prompt": "Forty-nine readings have a standard deviation of 14. What is the standard error?",
+      "answer": 2,
+      "hints": [
+        {
+          "text": "Take the root of n.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The root of 49 is 7, and 14 ÷ 7 = 2.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 0.286,
+          "feedback": "You divided by 49. Take the root first."
+        },
+        {
+          "answer": 98,
+          "feedback": "Divide by the root. Do not multiply."
+        }
+      ]
+    },
+    {
+      "id": "check-lower",
+      "type": "numeric",
+      "skills": ["math.data.test-interval"],
+      "prompt": "Twenty-five loaves weigh 800 g on average, with a standard deviation of 15 g. For 24 degrees of freedom t is 2.06. What is the lower end of the 95% interval, in grams? Give two decimals.",
+      "answer": 793.82,
+      "unit": "g",
+      "hints": [
+        {
+          "text": "Standard error first, then the margin.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "15 ÷ 5 = 3. Then 2.06 × 3 = 6.18, and 800 − 6.18 = 793.82.",
+      "difficulty": 2.9,
+      "sources": ["nist-limits"],
+      "mistakes": [
+        {
+          "answer": 769.1,
+          "feedback": "You used the standard deviation in place of the standard error."
+        },
+        {
+          "answer": 806.18,
+          "feedback": "This is the upper end."
+        },
+        {
+          "answer": 6.18,
+          "feedback": "This is the margin. Take it away from the mean."
+        }
+      ]
+    },
+    {
+      "id": "check-quarter",
+      "type": "choice",
+      "skills": ["math.data.test-interval"],
+      "prompt": "An interval is 8 cm wide with 30 samples. About how many samples make it 4 cm wide, if the spread stays the same?",
+      "options": [
+        {
+          "id": "a",
+          "text": "60",
+          "feedback": "Twice as many samples make it only about 1.4 times narrower."
+        },
+        {
+          "id": "b",
+          "text": "900",
+          "feedback": "You squared 30. How many times narrower must it be?"
+        },
+        {
+          "id": "c",
+          "text": "120"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the root do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Half the width needs four times as many samples: 4 × 30 = 120. The value of t changes only a little.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-p",
+      "type": "choice",
+      "skills": ["math.data.test-interval"],
+      "prompt": "A test of a new tire gives p = 0.02. What is the 0.02?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the chance that the new tire is no better",
+          "feedback": "The p-value starts from “no difference”. It cannot say how likely that is."
+        },
+        {
+          "id": "b",
+          "text": "how often data at least this extreme would come up if the tires did not differ"
+        },
+        {
+          "id": "c",
+          "text": "the share of all drivers for whom the new tire turns out to be no better than the old",
+          "feedback": "It is not about shares of drivers."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a p-value assume?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a statement about the data, under the assumption of no difference.",
+      "difficulty": 2.9,
+      "sources": ["asa-principles"]
+    },
+    {
+      "id": "check-size",
+      "type": "choice",
+      "skills": ["math.data.test-interval"],
+      "prompt": "Study A: a course raises scores by 0.2 points of 100, p = 0.001, with 90,000 students. Study B: a course raises scores by 9 points, p = 0.06, with 24 students. What is a fair reading?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A shows a tiny effect clearly. B hints at a large one, but it needs a larger study."
+        },
+        {
+          "id": "b",
+          "text": "Only A found something, because its p-value is below 0.05 and the p-value of B is not below that line.",
+          "feedback": "What would 0.2 points mean for a student?"
+        },
+        {
+          "id": "c",
+          "text": "B is proven, because 9 points are more than 0.2 points.",
+          "feedback": "With 24 students, how wide is the interval?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look at the size first. Then look at the number of students.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A p-value does not measure the size of an effect. Look at the size and at how well it is known.",
+      "difficulty": 3.4,
+      "sources": ["asa-principles"]
+    },
+    {
+      "id": "check-predict",
+      "type": "numeric",
+      "skills": ["math.data.regression"],
+      "prompt": "A calibration line says: reading = 0.10 + 0.05 × concentration. What reading does it give for a concentration of 12?",
+      "answer": 0.7,
+      "hints": [
+        {
+          "text": "Multiply first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.05 × 12 = 0.60, and 0.10 + 0.60 = 0.70.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 1.8,
+          "feedback": "Multiply 0.05 by 12 first, and then add 0.10."
+        },
+        {
+          "answer": 0.6,
+          "feedback": "Do not forget the 0.10."
+        }
+      ]
+    },
+    {
+      "id": "check-residual",
+      "type": "numeric",
+      "skills": ["math.data.regression"],
+      "prompt": "A line for a truck says: fuel in liters = 4 + 0.3 × distance in km. On a trip of 60 km it used 20 liters. What is the residual, in liters?",
+      "answer": -2,
+      "unit": "liters",
+      "hints": [
+        {
+          "text": "What does the line say for 60 km?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The line gives 4 + 18 = 22. Then 20 − 22 = −2.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "Take measured minus line."
+        },
+        {
+          "answer": 22,
+          "feedback": "This is the value on the line."
+        }
+      ]
+    },
+    {
+      "id": "check-leftover",
+      "type": "choice",
+      "skills": ["math.data.regression"],
+      "prompt": "A line has R² = 0.96. Its residuals are below 0 at both ends and above 0 in the middle. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the line, because 0.96 is close to 1.",
+          "feedback": "R² can be high although the shape is wrong."
+        },
+        {
+          "id": "b",
+          "text": "Try a model with a curve, because the pattern shows that one is missing."
+        },
+        {
+          "id": "c",
+          "text": "Take out the dots at both ends, so that R² gets even higher than 0.96 now.",
+          "feedback": "You would throw away the dots that show the problem."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What should residuals look like?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If the line fitted, the residuals would show no pattern.",
+      "difficulty": 3.4,
+      "sources": ["nist-residuals", "nist-fit"]
+    },
+    {
+      "id": "check-range",
+      "type": "choice",
+      "skills": ["math.data.regression"],
+      "prompt": "Fish were kept at 12 to 20 °C. A line fits their growth well. A farm wants to keep them at 28 °C, and uses the line. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fine, because the line fits well.",
+          "feedback": "It fits where there are data."
+        },
+        {
+          "id": "b",
+          "text": "Fine, if the p-value of the slope is far below 0.01.",
+          "feedback": "A p-value says nothing about 28 °C."
+        },
+        {
+          "id": "c",
+          "text": "Test it first, because this study has no data near 28 °C."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where are the data?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "This is extrapolation. The fish may grow slower or die at 28 °C.",
+      "difficulty": 3.4,
+      "sources": ["nist-squares"]
+    },
+    {
+      "id": "check-abstract",
+      "type": "choice",
+      "skills": ["math.data.regression"],
+      "prompt": "A made-up paper watched 50 lakes. It says: “Each extra 1 mg/L of phosphorus goes with 4 µg/L more algae (95% interval 1 to 7, R² 0.13).” Which claim is supported?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lakes with more phosphorus tend to have more algae, and the size of the link is not well known."
+        },
+        {
+          "id": "b",
+          "text": "Phosphorus is the cause of 13% of all algae.",
+          "feedback": "R² is a share of the *variation*. And who set the phosphorus?"
+        },
+        {
+          "id": "c",
+          "text": "If you take 1 mg/L of phosphorus out of any lake, its algae will fall by 4 µg/L, give or take a little.",
+          "feedback": "The lakes were only watched. What else differs between them?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Was it an experiment? How wide is the interval?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The interval is wide, and nobody drew by lot which lake gets phosphorus. So the study shows a link, but not a cause and not an exact size.",
+      "difficulty": 3.9
+    }
+  ]
+}

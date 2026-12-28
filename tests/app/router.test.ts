@@ -16,6 +16,9 @@ const routes: [string, Route][] = [
   ['#course=fractions&example=boards', { name: 'example', course: 'fractions', id: 'boards' }],
   ['#strengths', { name: 'strengths' }],
   ['#pathway=welding', { name: 'pathway', id: 'welding' }],
+  ['#fields', { name: 'fields' }],
+  ['#fields=physics', { name: 'fields', id: 'physics' }],
+  ['#fields=industry.energy', { name: 'fields', id: 'industry.energy' }],
   ['#settings', { name: 'settings' }],
 ]
 

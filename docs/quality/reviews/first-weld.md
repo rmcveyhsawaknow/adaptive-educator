@@ -1,7 +1,7 @@
 # Review of Welding
 
 - Verdict: passed
-- Fingerprint: 9036ab722f6fb7a3
+- Fingerprint: d51b789344acef30
 - Reviewed: 2026-12-27
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/54#issuecomment-8132781607
@@ -38,4 +38,4 @@
 
 ## Later changes
 
-None.
+- 2026-12-28: a study model of a MIG gun in two lessons, in the lab “Three beads” and in the test, and one industry example. The model has [its own review](models/mig-gun.md). The lessons, labs and tasks were played again in 3D and in the flat view, the new sources were opened, and the numbers of the example were worked out again. No safety sentence has changed, so the sign-off of the owner still holds.

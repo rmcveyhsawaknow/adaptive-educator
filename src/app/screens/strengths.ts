@@ -4,6 +4,8 @@ import { Mastery } from '../../engine/mastery.ts'
 import { DIMENSIONS, type Dimension } from '../../engine/skill-graph.ts'
 import { rankStrengths, STRENGTH_LABELS, type Strength } from '../../engine/strengths.ts'
 import { button, card, el, icon, progress, strength, toast, type Child, type IconName } from '../../ui'
+import { fieldsLink } from './fields/link.ts'
+import { GROWN_UPS as FOR_GROWN_UPS } from './fields/load.ts'
 import { NotFoundError } from '../content.ts'
 import { hrefTo } from '../router.ts'
 import type { AppContext, Learner, Screen, ShowScreen } from '../screen.ts'
@@ -166,13 +168,14 @@ const bar = (title: string, entry: Strength, evidence: string) =>
 
 /** Grade 6 and up, and the page for grown-ups. */
 async function report(
-  { store, go }: AppContext,
+  context: AppContext,
   learner: Learner,
   { planner, state, graph, subjects }: Dashboard,
   { strong, unsure, growing, dismissed }: Ranking,
   mastery: Mastery,
   grownUps: boolean,
 ): Promise<Screen> {
+  const { store, go } = context
   const { profile } = learner
   const evidence = ({ skills }: Strength) => `From: ${skills.map((id) => graph.get(id).name).join('; ')}`
   const list = (title: string, text: string, entries: readonly Strength[], ranks = false) =>
@@ -271,6 +274,7 @@ async function report(
         { class: 'button plain', href: hrefTo({ name: 'settings', id: 'states' }) },
         'State standards and tests',
       ),
+    grownUps && (await fieldsLink(context, undefined, { name: 'fields', id: FOR_GROWN_UPS })),
     el('small', {}, 'This is only on this device.'),
   ]
   return {

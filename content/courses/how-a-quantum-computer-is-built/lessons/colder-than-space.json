@@ -1,0 +1,339 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "colder-than-space",
+  "title": "Colder than space",
+  "summary": "Open the refrigerator of a quantum chip, and see how cold and vacuum protect a qubit.",
+  "skills": ["science.quantum.cold-vacuum-control"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cold",
+        "type": "choice",
+        "skills": ["science.quantum.hardware-kinds"],
+        "prompt": "Which kind of qubit needs a temperature near absolute zero?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a photon in a glass fiber",
+            "feedback": "It can fly at room temperature."
+          },
+          {
+            "id": "b",
+            "text": "an ion in a trap between metal parts",
+            "feedback": "It needs a vacuum. Many traps stand at room temperature."
+          },
+          {
+            "id": "c",
+            "text": "a superconducting circuit"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which metal parts must lose their resistance?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The metal must be cold to lose its resistance, and heat would disturb the state.",
+        "difficulty": 2.7,
+        "sources": ["nist-qc"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A cold place on Earth",
+      "body": "Empty space, far from all stars, is at 2.7 kelvin. The kelvin scale starts at absolute zero, −273 °C, where nothing can get colder. In some rooms on Earth, there are places more than 100 times colder than space. How would you keep heat out of such a place?",
+      "sources": ["cobe", "fermilab"]
+    },
+    {
+      "id": "ways",
+      "type": "image",
+      "title": "Three ways in",
+      "image": {
+        "src": "media/three-ways.svg",
+        "alt": "Three ways heat gets in. By touch, from rods and wires: make them thin. By moving gas, from air: pump it out. By shining, from warm walls: shiny shields."
+      },
+      "body": "Heat travels in three ways. A machine for the cold needs an answer to each one.",
+      "sources": ["bluefors", "fermilab"]
+    },
+    {
+      "id": "scene-shell",
+      "type": "scene",
+      "title": "Keep heat out",
+      "cue": "focus",
+      "target": "can",
+      "model": "quantum-refrigerator",
+      "view": "cutaway",
+      "body": "This is a **dilution refrigerator**, the machine that cools superconducting chips. Its outer can holds a *vacuum*, a space with nearly no air. Inside are three thin metal shields. Each one is colder than the one around it, and stops heat that shines in. The plates hang on thin rods of a material that carries little heat.",
+      "sources": ["bluefors", "fermilab", "krinner"]
+    },
+    {
+      "id": "stairs",
+      "type": "image",
+      "title": "Cold in steps",
+      "image": {
+        "src": "media/stairs.svg",
+        "alt": "Six steps down. Room 300 kelvin, first plate 50, second plate 4, still 1, cold plate 0.1, mixing chamber 0.01 kelvin."
+      },
+      "body": "The cold is made in steps, like stairs. Each plate takes away most of the heat before it can reach the next one. The numbers are rounded.\n\nThe last three have names. In the **still**, helium turns to gas. The **cold plate** is a stop on the way. The **mixing chamber** is the coldest place, and you will see it next.",
+      "sources": ["fermilab"]
+    },
+    {
+      "id": "scene-mix",
+      "type": "scene",
+      "title": "The last step",
+      "cue": "focus",
+      "target": "mixing-chamber",
+      "model": "quantum-refrigerator",
+      "view": "cutaway",
+      "step": "mix",
+      "body": "The first two plates are cooled by a **pulse tube**, which squeezes helium gas and lets it go again. The lowest plate needs a trick. Two liquids meet in the mixing chamber. One is nearly pure **helium-3**, a rare, light kind of helium. The other is mostly ordinary helium. When helium-3 moves from the first into the second, it takes up heat, as sweat does when it dries. Then it is pumped out and sent around again.",
+      "sources": ["fermilab", "bluefors"]
+    },
+    {
+      "id": "why-cold",
+      "type": "text",
+      "title": "Why cold?",
+      "body": "Why all this work? A qubit in a circuit has two states with very little energy between them. The jiggle of heat at room temperature is far larger. It would push the qubit from one state to the other at random. Heat is not the only danger: stray radiation can also make a qubit lose its state.",
+      "sources": ["fermilab", "pnnl"]
+    },
+    {
+      "id": "vacuum",
+      "type": "text",
+      "title": "Two jobs of a vacuum",
+      "body": "Ions and atoms need a vacuum for another reason. One molecule of air that hits an atom can knock it out of its trap. So the pressure has to be extremely low. The vacuum in the refrigerator keeps *heat* out. The vacuum in a trap keeps *collisions* out.",
+      "sources": ["ions", "bluefors"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How many times colder than empty space is the lowest plate? Space is at 2.7 kelvin, the plate at 0.01 kelvin.",
+      "work": [
+        "On the kelvin scale, zero really means no more heat to take. So you may divide.",
+        "2.7 ÷ 0.01 = 270."
+      ],
+      "answer": "Its temperature is 270 times lower.",
+      "sources": ["cobe", "fermilab"]
+    },
+    {
+      "id": "try-leak",
+      "type": "check",
+      "title": "Where does the heat come from?",
+      "item": {
+        "id": "small-leak",
+        "type": "choice",
+        "skills": ["science.quantum.cold-vacuum-control"],
+        "prompt": "A little helium gas leaks into the vacuum can, and the lowest plate gets warmer. Which way of heat got stronger first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "heat that shines in",
+            "feedback": "The walls are as warm as before, and the shields are still there."
+          },
+          {
+            "id": "b",
+            "text": "heat carried by moving gas"
+          },
+          {
+            "id": "c",
+            "text": "heat through the thin rods",
+            "feedback": "The rods have not changed."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What was not there before the leak?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The gas picks up heat at the warm wall and brings it to the cold parts.",
+        "difficulty": 3.2,
+        "sources": ["bluefors"]
+      },
+      "others": [
+        {
+          "id": "leak-easy",
+          "type": "choice",
+          "skills": ["science.quantum.cold-vacuum-control"],
+          "prompt": "What do the shiny shields stop?",
+          "options": [
+            {
+              "id": "a",
+              "text": "heat that shines in from warmer walls"
+            },
+            {
+              "id": "b",
+              "text": "air that leaks in through the seals of the can",
+              "feedback": "The can and its seals must do that."
+            },
+            {
+              "id": "c",
+              "text": "heat that comes down the wires",
+              "feedback": "The wires go past the shields."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What travels through empty space?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Every warm wall sends out heat radiation. A shiny, cold shield catches or reflects it.",
+          "difficulty": 2.7,
+          "sources": ["bluefors"]
+        },
+        {
+          "id": "leak-hard",
+          "type": "choice",
+          "skills": ["science.quantum.cold-vacuum-control"],
+          "prompt": "An engineer wants to swap the thin rods, which carry heat badly, for thick copper ones, “because they are stronger”. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing, because there is a vacuum.",
+              "feedback": "A vacuum does not stop heat inside a solid rod."
+            },
+            {
+              "id": "b",
+              "text": "It gets colder, because copper is a good conductor.",
+              "feedback": "It conducts heat well. From where to where?"
+            },
+            {
+              "id": "c",
+              "text": "More heat flows down to the cold plates."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which end of the rod is warm?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Copper carries heat very well, and a thick rod carries more than a thin one. The heat comes from the warm end.",
+          "difficulty": 3.7
+        }
+      ]
+    },
+    {
+      "id": "try-vacuum",
+      "type": "check",
+      "title": "What is the vacuum for?",
+      "item": {
+        "id": "trap-vacuum",
+        "type": "choice",
+        "skills": ["science.quantum.cold-vacuum-control"],
+        "prompt": "A lab holds single atoms with laser beams at room temperature. Why does it still need a very good vacuum?",
+        "options": [
+          {
+            "id": "a",
+            "text": "to keep the room cool",
+            "feedback": "Hardly any heat is involved here."
+          },
+          {
+            "id": "b",
+            "text": "so that the laser light can get through",
+            "feedback": "Light goes through air without trouble."
+          },
+          {
+            "id": "c",
+            "text": "so that no air molecule hits the atoms"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is all around the atoms when there is no vacuum?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One hit can throw an atom out of its beam.",
+        "difficulty": 3.2,
+        "sources": ["ions"]
+      },
+      "others": [
+        {
+          "id": "vacuum-easy",
+          "type": "choice",
+          "skills": ["science.quantum.cold-vacuum-control"],
+          "prompt": "Why is the space in the outer can of the refrigerator empty?",
+          "options": [
+            {
+              "id": "a",
+              "text": "so that no gas can carry heat inward"
+            },
+            {
+              "id": "b",
+              "text": "so that the whole machine weighs less",
+              "feedback": "The air weighs very little next to all the metal."
+            },
+            {
+              "id": "c",
+              "text": "so that the chip can float",
+              "feedback": "The chip is screwed to a holder."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which way of heat needs a gas?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without gas, one of the three ways for heat is closed.",
+          "difficulty": 2.7,
+          "sources": ["bluefors"]
+        },
+        {
+          "id": "vacuum-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.cold-vacuum-control"],
+          "prompt": "Another plate is at 0.02 kelvin, and its shield at 4 kelvin. How many times higher is the temperature of the shield?",
+          "answer": 200,
+          "hints": [
+            {
+              "text": "How many times does 0.02 fit into 4?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 ÷ 0.02 = 200.",
+          "difficulty": 3.7,
+          "mistakes": [
+            {
+              "answer": 0.08,
+              "feedback": "You multiplied. Divide the two temperatures."
+            },
+            {
+              "answer": 3.98,
+              "feedback": "This is the difference. The question asks how many times."
+            },
+            {
+              "answer": 20,
+              "feedback": "Check the decimal point: 0.02 × 20 is only 0.4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "The thermos",
+      "body": "Look at a thermos bottle: two walls, a gap with no air, a shiny coating. Which way of heat does each of them stop? Which way is left at the lid?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A whisper to the chip”. The cold is ready. How do you talk to the qubit without warming it?"
+    }
+  ]
+}

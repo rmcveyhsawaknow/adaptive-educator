@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "wiring-check",
-  "minutes": 25,
+  "minutes": 28,
   "title": "Wiring check",
-  "summary": "Eleven questions and one light that you wire and test by yourself.",
+  "summary": "Eleven questions, one task with a model of a switch, and one light that you wire and test by yourself.",
   "passScore": 0.75,
   "delivery": {
     "mode": "fixed"
@@ -354,13 +354,76 @@
       "difficulty": 2
     },
     {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["practical.electrical.devices"],
+      "prompt": "Show how a switch works, with no hints.",
+      "explanation": "The gap cuts the black wire to the lamp off from the breaker. In step 2 the handle is on its way, and the gap is getting smaller.",
+      "difficulty": 2.0,
+      "points": 3,
+      "sources": ["hometips-switch", "patent-switch"],
+      "goal": "Make the switch transparent. Look closely at the wire that the switch cuts off from the breaker when it is off. Then stop at the step in which the handle is on its way from off to on.",
+      "materials": [
+        {
+          "id": "test-switch",
+          "name": "Light switch",
+          "equipment": "study-model",
+          "model": "light-switch"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-clear",
+              "instruction": "Make the switch transparent.",
+              "action": "set",
+              "target": "test-switch",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-wire",
+              "instruction": "Look closely at the wire that the switch cuts off from the breaker when it is off.",
+              "action": "inspect",
+              "target": "test-switch-hot-out",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Only one wire loses its connection when the gap opens. On which side of the gap is it?"
+            },
+            {
+              "id": "t-flip",
+              "instruction": "Stop at the step in which the handle is on its way from off to on.",
+              "action": "set",
+              "target": "test-switch",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "At this moment there is still a small gap, and the lamp is dark."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
       "id": "wire-to-plan",
       "type": "task",
       "skills": ["practical.electrical.devices", "practical.safety.lockout"],
       "prompt": "Wire a lamp and its switch, with the switch in the right wire. Work as safely as you would on a real circuit. Test your work and leave the board safe.",
       "explanation": "The breaker is locked. The meter is checked on a live outlet before and after the board is proved dead. Only then do wires go in. The switch cuts the hot wire. Before the power comes on, all screws are tight, the tools are away, and everyone knows. The lock comes off last. With the light off and the breaker on, the lamp holder shows 0 volts to ground. At the end the board is dead again, and the meter shows it.",
       "difficulty": 2.4,
-      "points": 4,
+      "points": 6,
       "goal": "A tested light circuit with the switch in the right wire. The lamp holder is dead when the light is off, and the board is dead when you leave it.",
       "materials": [
         {

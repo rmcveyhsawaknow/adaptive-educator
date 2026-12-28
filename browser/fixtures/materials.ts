@@ -61,6 +61,16 @@ export const GRAPHS: Lab['materials'] = [
   material('bar-chart'),
 ]
 
+/** A quantum board with a tile of each kind. */
+export const QUBITS: Lab['materials'] = [
+  material('quantum-board', 1, { qubits: 3, seed: 7 }),
+  material('gate-h', 3),
+  material('gate-x', 2),
+  ...['z', 's', 't', 'ry', 'phase', 'cz', 'toffoli', 'mark', 'spread'].map((id) => material(`gate-${id}`)),
+  material('gate-cnot', 2),
+  material('gate-wait', 2),
+]
+
 /** A robot with a program, and a network. */
 export const BOARDS: Lab['materials'] = [
   material('program-board', 1, { 'goal-column': 2, 'goal-row': 3, 'wall-1-column': 3, 'wall-1-row': 3 }),

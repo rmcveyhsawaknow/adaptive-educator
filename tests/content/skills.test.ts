@@ -29,8 +29,9 @@ const lists = new Map(
 const subjectOf = (id: string) => id.split('.')[0]!
 const inBand = (grade: number, [from, to]: readonly [number, number]) => grade >= from && grade <= to
 
-/** Textbooks, literacy guides and job lists for college and career. Their codes name no grade. */
-const AFTER_GRADE_12 = /^(openstax-.+|onet|earth-science-literacy|climate-literacy)$/
+/** Lists of fields, jobs and literacy guides for college and career. Their codes name no grade. */
+const AFTER_GRADE_12 =
+  /^(abet|cip|onet|earth-science-literacy|climate-literacy|energy-literacy|qis-key-concepts|qt-competence)$/
 
 /** The grades a code covers, such as 3 to 5 for `D2.Geo.1.3-5` and 9 to 12 for `HSA.CED.A.1`. */
 function gradesOf(code: string, framework: string): [number, number] {
@@ -113,6 +114,8 @@ describe('skill graph content', () => {
     ['practical.tools.saw-drill', 'practical.safety.electrical-safety'],
     ['practical.tools.saw-drill', 'practical.safety.protective-gear'],
     ['practical.tools.troubleshoot', 'practical.safety.lockout'],
+    ['engineering.capstone.control-protect', 'engineering.core.free-body'],
+    ['engineering.capstone.control-protect', 'math.numbers.vectors'],
   ])('%s builds on %s', (id, needed) => {
     expect(requiredBy(id)).toContain(needed)
   })
