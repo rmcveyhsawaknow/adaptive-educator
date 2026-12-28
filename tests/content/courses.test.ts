@@ -1372,3 +1372,30 @@ describe('the shed of Frame a wall', () => {
     expect(world.value('frame', 'fastened')).not.toBe(true)
   })
 })
+
+describe('the room of Plan and wire a room', () => {
+  const lab = () => startLab('plan-and-wire-a-room', 'power-for-a-room')
+
+  it('stops work in the box without a lock, or before the board was proved dead', async () => {
+    const { session, upTo, attempt } = await lab()
+    upTo('lock-on')
+    attempt('connect-window')
+    expect(session.alarm?.name).toBe('Working without your lock on the breaker')
+    const later = await lab()
+    later.upTo('prove-dead')
+    later.attempt('connect-window')
+    expect(later.session.alarm?.name).toBe('Working on a board that nobody tested')
+  })
+
+  it('does not take a lamp with its switch in the neutral wire', async () => {
+    const { session, world, upTo, attempt } = await lab()
+    upTo('choose-wire')
+    world.pointAt('switch')
+    const wrong = world.actionsFor('switch').find(({ deed }) => 'value' in deed && deed.value === 'neutral')
+    world.perform(wrong!.id)
+    session.check()
+    expect(session.isDone('choose-wire')).toBe(false)
+    attempt('choose-wire')
+    expect(session.isDone('choose-wire')).toBe(true)
+  })
+})
