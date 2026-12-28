@@ -1,6 +1,7 @@
 import { Group, Object3D } from 'three'
 import type { World } from '../interaction/world'
-import { arrow, blob, line } from '../lab/drawing'
+import { arrow, blob, line, text } from '../lab/drawing'
+import { buildArranged, isArranged } from './arranging-models'
 import { COLOR, Kit } from '../look'
 import { DEVICES, LINKS, NETWORK, type DeviceId } from './network'
 import { hex, plate } from './plate'
@@ -8,7 +9,6 @@ import { boardOf, layout, MOST_BLOCKS, PROGRAM, run, squaresOf, blocksOn, type B
 
 // How the program board, its blocks and the network board look.
 
-type Context = CanvasRenderingContext2D
 export interface Frame {
   delta: number
   reducedMotion: boolean
@@ -18,19 +18,6 @@ export interface BoardModel {
   slots?: Object3D[]
   /** Call it for each frame. */
   update(frame: Frame): void
-}
-
-const text = (
-  context: Context,
-  words: string,
-  x: number,
-  y: number,
-  size: number,
-  color: number | string,
-) => {
-  context.fillStyle = typeof color === 'number' ? hex(color) : color
-  context.font = `600 ${size}px sans-serif`
-  context.fillText(words, x, y)
 }
 
 // --- Blocks ---
@@ -430,14 +417,16 @@ function buildNetwork(world: World, id: string): BoardModel {
 }
 
 export const isBoard = (equipment = ''): boolean =>
-  Object.hasOwn(PROGRAM, equipment) || Object.hasOwn(NETWORK, equipment)
+  Object.hasOwn(PROGRAM, equipment) || Object.hasOwn(NETWORK, equipment) || isArranged(equipment)
 
 export function buildBoard(world: World, id: string, equipment: string): BoardModel {
   const model = isBlock(equipment)
     ? buildBlock(world, id, equipment)
     : equipment === 'program-board'
       ? buildProgram(world, id)
-      : buildNetwork(world, id)
+      : isArranged(equipment)
+        ? buildArranged(world, id, equipment)
+        : buildNetwork(world, id)
   model.object.name = equipment
   return model
 }

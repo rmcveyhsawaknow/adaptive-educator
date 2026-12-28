@@ -279,6 +279,32 @@ describe('the work table', () => {
 })
 
 describe('steps', () => {
+  it('let a learner arrange a row freely until they press Check', () => {
+    const card = (name: string) => ({ id: name, name, equipment: `picture-${name}`, quantity: 1 })
+    const names = ['tree', 'seed', 'sprout']
+    const world = nook({
+      materials: [{ id: 'row', name: 'Row', equipment: 'row', quantity: 1 }, ...names.map(card)],
+    })
+    const order: Step = {
+      id: 'order',
+      instruction: 'Put the story in order.',
+      action: 'set',
+      target: 'row',
+      check: { type: 'equals', property: 'order', value: 'seed-sprout-tree' },
+    }
+    const stage = { id: 'story', title: 'Story', ordered: true, steps: [order] }
+    const { session } = start({ ...WELD, hazards: [], stages: [stage] } as Procedure, world)
+    for (const name of names) {
+      world.perform(`pick-up:${name}`)
+      world.perform('receive:row')
+    }
+    expect([session.needsCheck, session.feedback?.kind]).toEqual([true, undefined])
+    world.set('tree', 'position', 3)
+    expect(session.result).toBeUndefined()
+    session.check()
+    expect(session.result).toMatchObject({ accuracy: 1 })
+  })
+
   it('count a run of a program that gets only part of the way, but not one that cannot start', () => {
     const gem = (at: number) => ({ [`gem-${at}-column`]: 1, [`gem-${at}-row`]: at + 1 })
     const piece = (id: string, quantity = 1, values = {}) => ({

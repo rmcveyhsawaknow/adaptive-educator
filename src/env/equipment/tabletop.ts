@@ -1,5 +1,6 @@
 import type { Lab } from '../../schema/content'
 import { World, type Reading, type Station, type Thing } from '../interaction/world'
+import { ARRANGING, simulateArranging } from './arranging'
 import { inches } from './inches'
 import { MATH_TABLE, simulateMath } from './math-table'
 import { NETWORK, simulateNetwork } from './network'
@@ -82,6 +83,7 @@ export const TABLETOP = {
   ...MATH_TABLE,
   ...PROGRAM,
   ...NETWORK,
+  ...ARRANGING,
   pencil: { name: 'pencil', about: 'A sharp pencil.', movable: true },
   highlighter: {
     name: 'highlighter',
@@ -125,6 +127,7 @@ export function tableRoom({ stations, things, start, materials }: TableRoom): Wo
   simulateMath(world)
   simulateProgram(world)
   simulateNetwork(world)
+  simulateArranging(world)
   return world
 }
 

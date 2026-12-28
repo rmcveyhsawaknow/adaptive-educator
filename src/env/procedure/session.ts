@@ -293,7 +293,9 @@ export class ProcedureSession {
   check(): void {
     const { step } = this
     if (!this.open || this.#alarm || !step || !isSetting(step)) return
-    if (this.#checks!.passes(step)) this.#complete(step)
+    // In a stage without an order, another setting can be right first.
+    const right = this.#openSteps().find((one) => isSetting(one) && this.#checks!.passes(one))
+    if (right) this.#complete(right)
     else this.#miss(step)
     if (!this.#openSteps().length) this.#finishWhenTidy()
     this.#changed()

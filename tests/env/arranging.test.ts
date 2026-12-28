@@ -1,0 +1,123 @@
+import { describe, expect, it } from 'vitest'
+import { ARRANGING, letterOf, numberOn, wordOf } from '../../src/env/equipment/arranging'
+import { buildBoard, isBoard } from '../../src/env/equipment/board-models'
+import { stateOf } from '../../src/env/interaction/describe'
+import type { World } from '../../src/env/interaction/world'
+import { createWorld } from '../../src/env/rooms/study-nook.world'
+
+const one = (id: string, equipment: string, values?: Record<string, number>, quantity = 1, name = id) => ({
+  id,
+  name,
+  equipment,
+  quantity,
+  values,
+})
+const letters = (word: string) =>
+  [...new Set(word)].map((letter) =>
+    one(letter, 'letter-tile', { letter: letter.charCodeAt(0) - 96 }, word.split(letter).length - 1),
+  )
+const put = (world: World, holder: string, ...ids: string[]) =>
+  ids.map((id) => {
+    world.perform(`pick-up:${id}`)
+    return world.perform(`receive:${holder}`)
+  })
+
+describe('a row', () => {
+  it('reads what its letters say, in the order that the learner makes', () => {
+    const world = createWorld({ materials: [one('row', 'row'), ...letters('egg'), one('tray', 'tray')] })
+    expect(world.value('row', 'spells')).toBe('none')
+    expect(put(world, 'row', 'g', 'e', 'g-2').at(-1)!.message).toContain('It reads: g, e, g.')
+    expect(world.value('row', 'spells')).toBe('geg')
+    world.set('e', 'position', 1)
+    expect(['spells', 'order', 'pieces'].map((property) => world.value('row', property))).toEqual([
+      'egg',
+      'e-g-g',
+      3,
+    ])
+    expect(world.noteOf('row')).toBe('it reads: e, g, g')
+    // On a tray it has no place in a row.
+    put(world, 'tray', 'e')
+    expect(world.value('row', 'spells')).toBe('gg')
+    expect(() => world.set('e', 'position', 2)).toThrow()
+    world.perform('pick-up:e')
+    expect(world.value('e', 'position')).toBe(0)
+    // Further than the end is the end, and it says so.
+    expect(world.set('g', 'position', 9).message).toContain('row: 2.')
+    expect(world.perform('inspect:g').done).toBe(true)
+    expect(world.actionsFor('g').some(({ label }) => label.includes('to the right'))).toBe(false)
+    expect(stateOf(world, world.thing('e'))).toEqual([])
+  })
+
+  it('reads the words of a sentence, and joins a word made of letters', () => {
+    const words = ['The dog', 'runs.'].map((word, i) =>
+      one(`w${i}`, 'word-card', undefined, 1, `Word “${word}”`),
+    )
+    const world = createWorld({ materials: [one('row', 'row'), ...words, ...letters('up')] })
+    put(world, 'row', 'w0', 'w1', 'u', 'p')
+    expect(world.value('row', 'spells')).toBe('the-dog-runs-up')
+    expect(world.noteOf('row')).toBe('')
+    // A quantity adds numbers to names, and not to words.
+    const cards = createWorld({ materials: [one('row', 'row'), one('i', 'word-card', undefined, 2, 'I')] })
+    expect(put(cards, 'row', 'i', 'i-2').at(-1)!.message).toContain('It reads: I I.')
+    expect(wordOf({ name: 'word “Sam” 2' })).toBe('Sam')
+  })
+
+  it('takes letters and numbers from the values of a lab', () => {
+    expect([letterOf(), letterOf({ letter: 26 }), letterOf({ letter: 2, capital: 1 })]).toEqual([
+      'a',
+      'z',
+      'B',
+    ])
+    expect([numberOn(), numberOn({ number: 0 }), numberOn({ number: 99 })]).toEqual([1, 0, 20])
+  })
+})
+
+describe('a number card', () => {
+  it('compares its number with the counters on it, and does not tell', () => {
+    const world = createWorld({
+      materials: [one('two', 'number-card', { number: 2 }), one('c', 'counter', undefined, 3)],
+    })
+    const matches = ['c', 'c-2', 'c-3'].map((id) => {
+      const [{ message }] = put(world, 'two', id)
+      expect(message).not.toMatch(/right|match/)
+      return world.value('two', 'matches')
+    })
+    expect(matches).toEqual([false, true, false])
+    expect(world.value('two', 'pieces')).toBe(3)
+  })
+})
+
+describe('a picture', () => {
+  it('can keep to itself what it shows', () => {
+    const cards = [one('a', 'picture-cat'), one('b', 'picture-cat', { unnamed: 1 })]
+    const world = createWorld({ materials: cards })
+    expect(['a', 'b'].map((id) => world.thing(id).about.includes('cat'))).toEqual([true, false])
+  })
+})
+
+describe('their models', () => {
+  it('are there for every kind, without a browser', () => {
+    for (const equipment of Object.keys(ARRANGING)) {
+      expect(isBoard(equipment)).toBe(true)
+      const world = createWorld({ materials: [one('it', equipment)] })
+      expect(buildBoard(world, 'it', equipment).object.name).toBe(equipment)
+    }
+  })
+
+  it('stand side by side in the order of the learner, and never past the end', () => {
+    const word = one('long', 'word-card', undefined, 10, 'Extraordinarily')
+    const world = createWorld({ materials: [one('row', 'row'), word] })
+    const model = buildBoard(world, 'row', 'row')
+    const ids = world.things.filter(({ equipment }) => equipment === 'word-card').map(({ id }) => id)
+    put(world, 'row', ...ids)
+    world.set('long-10', 'position', 1)
+    model.update({ delta: 0, reducedMotion: true })
+    const x = (id: string) => {
+      const at = world.placeOf(id)
+      return at.at === 'on' ? model.slots![at.slot]!.position.x : NaN
+    }
+    const order = [...ids].sort((a, b) => x(a) - x(b))
+    expect(order.slice(0, 3)).toEqual(['long-10', 'long', 'long-2'])
+    expect(Math.max(...ids.map(x))).toBeLessThan(0.48)
+  })
+})

@@ -18,8 +18,9 @@ const block = (name: string, about: string, ...controls: ReturnType<typeof numbe
       min: 1,
       max: MOST_BLOCKS,
       step: 1,
-      value: 1,
-      placed: true,
+      value: 0,
+      on: ['program-board'],
+      moves: ['Move it down', 'Move it up'],
     }),
   ],
 })

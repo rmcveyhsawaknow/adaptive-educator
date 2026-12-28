@@ -171,7 +171,7 @@ describe('the program board', () => {
     expect(['go', 'go-2'].map((id) => world.value(id, 'position'))).toEqual([1, 2])
     world.perform('receive:program-board')
     expect(world.value('right', 'position')).toBe(3)
-    expect(world.set('right', 'position', 4).message).toContain('last one already')
+    expect(world.set('right', 'position', 4).message).toContain('forward, forward, turn right')
     // Further than the end is the end.
     expect(world.set('go', 'position', 16).done).toBe(true)
     expect(read(world, 'program')).toEqual(['forward-right-forward'])

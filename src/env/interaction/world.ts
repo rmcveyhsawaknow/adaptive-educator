@@ -23,8 +23,13 @@ export interface NumberControl {
   unit?: string
   /** How the value reads, when it is more than the number and its unit. */
   show?: (value: number) => string
-  /** It is on offer only while the thing lies on another one, such as its place in a row there. */
-  placed?: boolean
+  /**
+   * Its place among the things on a holder, counted from 1. The equipment ids of such holders. It is on offer only
+   * there, and it goes as far as there are things.
+   */
+  on?: readonly string[]
+  /** What going up and down is called, when it is a move, such as "Move it to the right". */
+  moves?: readonly [up: string, down: string]
 }
 
 /** The value with its unit, as every view shows it. */
@@ -62,6 +67,8 @@ export interface Thing {
   equipment?: string
   /** The material of a lab that it is one of. */
   material?: string
+  /** Its name as the lab wrote it, before it was fitted into a sentence. */
+  label?: string
   /** What it measures, such as its length. A room's simulation and lab checks read them like settings. */
   values?: Record<string, number>
   /** What the learner reads when inspecting it. */
@@ -395,14 +402,17 @@ export class World {
       }
       return
     }
-    if (control.placed && this.placeOf(thing.id).at !== 'on') return
+    if (!this.isInUse(thing.id, control)) return
     for (const [key, word, change] of [
       ['raise', 'Raise', control.step],
       ['lower', 'Lower', -control.step],
     ] as const) {
-      const next = this.#clamp(control, (value as number) + change)
+      const next = this.#clamp(thing.id, control, (value as number) + change)
       if (next === value) continue
-      const label = `${word} the ${control.name} to ${shown(control, next)}`
+      const move = control.moves?.[change > 0 ? 0 : 1]
+      const label = move
+        ? `${move}, to place ${shown(control, next)}`
+        : `${word} the ${control.name} to ${shown(control, next)}`
       add(`${key}.${property}`, label, { action: 'set', target: thing.id, property, value: next }, property)
     }
   }
@@ -416,6 +426,24 @@ export class World {
     return this.#attempt(action.deed)
   }
 
+  /** Whether a control means anything now. Some do only while the thing lies on something. */
+  isInUse(id: string, control: Control): boolean {
+    if (control.type !== 'number' || !control.on) return true
+    const place = this.placeOf(id)
+    return place.at === 'on' && control.on.includes(this.thing(place.id).equipment ?? '')
+  }
+
+  /** How far a control goes now. */
+  maxOf(id: string, control: NumberControl): number {
+    const place = this.placeOf(id)
+    if (!control.on || place.at !== 'on') return control.max
+    const beside = this.things.filter((other) => {
+      const at = this.placeOf(other.id)
+      return at.at === 'on' && at.id === place.id
+    })
+    return Math.min(control.max, beside.length)
+  }
+
   /** Sets a number control directly, as a slider does. The value is moved to the nearest step in range. */
   set(id: string, property: string, value: number): Outcome {
     const control = this.thing(id).controls?.find((candidate) => candidate.property === property)
@@ -423,7 +451,7 @@ export class World {
     if (!this.actionsFor(id).some(({ adjusts }) => adjusts === property)) {
       throw new Error(`"${id}" cannot be set now`)
     }
-    return this.#attempt({ action: 'set', target: id, property, value: this.#clamp(control, value) })
+    return this.#attempt({ action: 'set', target: id, property, value: this.#clamp(id, control, value) })
   }
 
   /**
@@ -639,7 +667,9 @@ export class World {
     return place.at === 'on' && (place.id === carrier || this.#isOn(place.id, carrier))
   }
 
-  #clamp({ min, max, step }: NumberControl, value: number): number {
+  #clamp(id: string, control: NumberControl, value: number): number {
+    const { min, step } = control
+    const max = this.maxOf(id, control)
     const stepped = min + Math.round((value - min) / step) * step
     return Number(Math.min(max, Math.max(min, stepped)).toFixed(6))
   }

@@ -75,11 +75,12 @@ export function outfit(plan: OutfitPlan): World {
   /** Each piece is a thing of its own. The first keeps the id of the material. */
   const open = materials.flatMap(({ id, name, equipment, quantity = 1, values }) =>
     Array.from({ length: quantity }, (_, i) => {
-      if (i === 0) return { id, equipment, material: id, values, name: quantity > 1 ? `${name} 1` : name }
+      if (i === 0)
+        return { id, equipment, label: name, material: id, values, name: quantity > 1 ? `${name} 1` : name }
       let own = `${id}-${i + 1}`
       while (taken.has(own)) own = `${own}-more`
       taken.add(own)
-      return { id: own, equipment, material: id, values, name: `${name} ${i + 1}` }
+      return { id: own, equipment, label: name, material: id, values, name: `${name} ${i + 1}` }
     }),
   )
 
@@ -88,6 +89,7 @@ export function outfit(plan: OutfitPlan): World {
     equipment: string
     station: string
     name?: string
+    label?: string
     material?: string
     values?: Record<string, number>
   }[] = []
@@ -123,16 +125,27 @@ export function outfit(plan: OutfitPlan): World {
     name ? midSentence(name) : catalog[equipment].name
   const allOf = (equipment: string) => items.filter((item) => item.equipment === equipment)
   const things = items.map((item): Thing => {
-    const { id, equipment, station, material, values } = item
+    const { id, equipment, station, material, label, values } = item
     const name = nameOf(item)
     const kind = Object.hasOwn(catalog, equipment) ? catalog[equipment] : null
     if (!kind) {
-      return { id, equipment, material, values, station, name, about: `${item.name}.`, movable: true }
+      return {
+        id,
+        equipment,
+        material,
+        label,
+        values,
+        station,
+        name,
+        about: `${item.name}.`,
+        movable: true,
+      }
     }
     return {
       id,
       equipment,
       material,
+      label,
       values,
       station,
       name,

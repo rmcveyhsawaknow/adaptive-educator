@@ -78,7 +78,6 @@ export function mountActionList(
     if (!existing) {
       input.type = 'range'
       input.min = String(control.min)
-      input.max = String(control.max)
       input.step = String(control.step)
       input.addEventListener('input', () => describe(input.valueAsNumber))
       input.addEventListener('change', () => {
@@ -90,6 +89,7 @@ export function mountActionList(
     }
     const reset = () => {
       const value = world.value(subject, control.property) as number
+      input.max = String(world.maxOf(subject, control))
       input.value = String(value)
       describe(value)
     }

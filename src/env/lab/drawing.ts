@@ -98,3 +98,17 @@ export function arrow(
       width,
     )
 }
+
+/** Words around a point. */
+export const text = (
+  context: CanvasRenderingContext2D,
+  words: string,
+  x: number,
+  y: number,
+  size: number,
+  color: number | string,
+) => {
+  context.fillStyle = typeof color === 'number' ? hex(color) : color
+  context.font = `600 ${size}px sans-serif`
+  context.fillText(words, x, y)
+}
