@@ -11,7 +11,7 @@ import {
 } from 'three'
 import type { Pose, StudySource, Tier } from './kit.ts'
 import { dotAt, DOTS, GAP, lightAt, PIECE, SLIDE, switchAt } from './flashlight-motion.ts'
-import { HIDDEN, smoothPath, vector, workshop, type Point } from './shapes.ts'
+import { HIDDEN, smoothPath, vector, workshop, type Point } from './parts.ts'
 
 const { PI, cos, sin, sqrt } = Math
 

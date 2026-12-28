@@ -13,7 +13,7 @@ import {
   storageAt,
   workAt,
 } from './laptop-motion.ts'
-import { HIDDEN, letter, smoothPath, turned, workshop, type Point } from './shapes.ts'
+import { HIDDEN, letter, smoothPath, turned, workshop, type Point } from './parts.ts'
 
 const { PI } = Math
 
@@ -209,7 +209,14 @@ export function build(tier: Tier): StudySource {
   ]
   for (const [x, y, w, h] of spots)
     board(new BoxGeometry(w, h, 0.0014).translate(x, y, BOARD + 0.0007), 'plastic', COLORS.chip)
-  // A flat cable runs over the hinge to the screen
+  // The switch below the A key
+  board(bar([KEY[0], KEY[1], BOARD], [KEY[0], KEY[1], 0.0078], 0.0036), 'plastic', COLORS.chip)
+  // A flat cable runs through a slot in the case and over the hinge to the screen
+  board(
+    new BoxGeometry(0.0125, 0.0032, 0.0046).translate(px + 0.008, -0.0052, 0.0076),
+    'rubber',
+    COLORS.chip,
+  )
   const cable = smoothPath([
     [px + 0.008, -0.015, BOARD + 0.0003],
     [px + 0.008, -0.006, BOARD + 0.0016],
@@ -274,7 +281,7 @@ export function build(tier: Tier): StudySource {
   fan(extruded(frame, 0.0075, 0, by(12, 26, 40)).translate(FAN[0], FAN[1], 0.0064), 'plastic', COLORS.fan)
   // A flat copper pipe takes the heat from the processor to the fan
   fan(
-    block(0.05, 0.0062, 0.0014, 0.0006).translate(0.0633, -0.0465, BOARD + 0.0039),
+    block(0.0415, 0.0062, 0.0014, 0.0006).translate(0.0588, -0.0465, BOARD + 0.0039),
     'brass',
     COLORS.copper,
   )
@@ -329,7 +336,7 @@ export function build(tier: Tier): StudySource {
 
   // --- The letter where it is kept, and the signals ---
   for (const name of ['memory', 'storage']) {
-    const tile = body('copy', `copy-${name}`)
+    const tile = body(name, `copy-${name}`)
     tile(block(0.017, 0.016, 0.001, 0.0015), 'paint', COLORS.paper)
     for (const stroke of letter('A', 0.0115, 0.0004))
       tile(stroke.translate(0, 0, 0.0006), 'paint', COLORS.ink)
@@ -390,9 +397,10 @@ export function build(tier: Tier): StudySource {
     }
     for (let i = 0; i < DOTS; i++) {
       const dot = dotAt(i, phase)
-      made[`dot-${i}`] = dot
-        ? { position: ways[dot.id]!.getPointAt(dot.along) }
-        : { ...HIDDEN, position: ways.in!.getPointAt(0) }
+      made[`dot-${i}`] = {
+        position: ways[dot.id]!.getPointAt(dot.along),
+        scale: dot.seen ? new Vector3(1, 1, 1) : HIDDEN.scale!,
+      }
     }
     return made
   }

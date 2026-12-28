@@ -14,7 +14,11 @@ import {
 
 const at = (id: string) => model.steps.find((step) => step.id === id)!.at
 const streams = (phase: number) =>
-  new Set(Array.from({ length: DOTS }, (_, i) => dotAt(i, phase)?.id).filter(Boolean))
+  new Set(
+    Array.from({ length: DOTS }, (_, i) => dotAt(i, phase))
+      .filter(({ seen }) => seen)
+      .map(({ id }) => id),
+  )
 const kept = (id: string) => [memoryAt(at(id)), screenAt(at(id)), storageAt(at(id))].map(Math.round)
 
 describe('the laptop', () => {

@@ -17,7 +17,7 @@ import {
   toIrisAt,
   toRetinaAt,
 } from './human-eye-motion.ts'
-import { HIDDEN, smoothPath, workshop, type Point } from './shapes.ts'
+import { HIDDEN, smoothPath, workshop, type Point } from './parts.ts'
 
 const { PI, cos, sin, sqrt } = Math
 

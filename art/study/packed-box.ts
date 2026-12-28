@@ -3,7 +3,7 @@
 import { BoxGeometry, Vector3 } from 'three'
 import type { Pose, StudySource, Tier } from './kit.ts'
 import { COUNT, CUBE, GROUPS, shareAt } from './packed-box-motion.ts'
-import { workshop } from './shapes.ts'
+import { workshop } from './parts.ts'
 
 const COLORS = {
   box: 0xc9a06a,

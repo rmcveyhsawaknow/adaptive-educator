@@ -15,7 +15,7 @@ import {
   WATER,
   wornAt,
 } from './hillside-motion.ts'
-import { HIDDEN, smoothPath, workshop, type Point } from './shapes.ts'
+import { HIDDEN, smoothPath, workshop, type Point } from './parts.ts'
 
 const { PI, sin } = Math
 
@@ -29,7 +29,7 @@ const COLORS = {
   root: 0xeadcb8,
   cloud: 0x9aa7b3,
   rain: 0x4aa3e0,
-  muddy: 0x9a6a3a,
+  muddy: 0x5c8aa3,
   clear: 0x3f9be6,
   grain: 0xb9783f,
   pile: 0x9b6b3f,
@@ -106,8 +106,7 @@ export function build(tier: Tier): StudySource {
       {
         tint: (point, target) => {
           const under = groundAt(point.x) - point.y
-          if (point.x > 0.004 && under < 0.002 && Math.abs(point.z) > FACE + 0.0001)
-            return target.set(COLORS.green)
+          if (point.x > 0.004 && under < 0.002) return target.set(COLORS.green)
           return target.multiplyScalar(0.92 + 0.12 * sin(point.x * 310) * sin(point.z * 270))
         },
       },
@@ -161,7 +160,7 @@ export function build(tier: Tier): StudySource {
       (x, z) => {
         const along = Math.min(Math.max((-x - near) / (far - near), 0), 1)
         return (
-          groundAt(x) - groundAt(FOOT) + 0.019 * sin(PI * along ** 0.8) * (1 + 0.12 * sin(z * 95 + x * 60))
+          groundAt(x) - groundAt(FOOT) + 0.017 * sin(PI * along) ** 1.5 * (1 + 0.12 * sin(z * 95 + x * 60))
         )
       },
       -far,
@@ -211,7 +210,7 @@ export function build(tier: Tier): StudySource {
       bare(
         new SphereGeometry(0.0034, by(8, 14, 20), by(6, 10, 14))
           .scale(1.7, 0.55, 1)
-          .translate(0, 0, line * 0.048),
+          .translate(0, 0, line * 0.04),
         'spark',
         COLORS.muddy,
       )
@@ -220,7 +219,7 @@ export function build(tier: Tier): StudySource {
       green(
         new SphereGeometry(0.0026, by(8, 14, 20), by(6, 10, 14))
           .scale(1.5, 0.6, 1)
-          .translate(0, 0, line * 0.048),
+          .translate(0, 0, line * 0.04),
         'spark',
         COLORS.clear,
       )
@@ -233,7 +232,7 @@ export function build(tier: Tier): StudySource {
         new SphereGeometry(0.0021 + 0.0009 * chance(), by(5, 8, 12), by(4, 6, 9)).translate(
           (chance() - 0.5) * 0.012,
           0.0008 + chance() * 0.002,
-          (n % 2) * 0.048 + (chance() - 0.5) * 0.008,
+          (n % 2) * 0.04 - 0.001 - chance() * 0.005,
         ),
         'bone',
         COLORS.grain,
@@ -246,7 +245,7 @@ export function build(tier: Tier): StudySource {
   const down = (side: number, along: number, phase: number): Pose => {
     if (along < 0)
       return { ...HIDDEN, position: new Vector3(side * 0.03, groundAt(0.03), cutsAt(-0.03)[0]) }
-    const x = side * (0.03 + along * (side < 0 ? 0.125 : 0.15))
+    const x = side * (0.03 + along * (side < 0 ? 0.1 : 0.15))
     const z = cutsAt(x)[0]!
     const y = groundAt(x) - lostAt(x, z) * wornAt(phase) + 0.0014
     const size = Math.min(1, along * 8, (1 - along) * 8) + 1e-4
@@ -277,7 +276,7 @@ export function build(tier: Tier): StudySource {
       made[`green-${i}`] = down(1, againAt(phase, WATER.green, i / runs, WATER.from, WATER.to), phase)
     }
     for (let i = 0; i < grains; i++)
-      made[`grain-${i}`] = down(-1, againAt(phase, WATER.bare, (i + 0.5) / grains, 0.1, WATER.to), phase)
+      made[`grain-${i}`] = down(-1, againAt(phase, WATER.bare, (i + 0.5) / grains, 0.1, 0.54), phase)
     return made
   }
   return { bodies, pose, frames: 320 }

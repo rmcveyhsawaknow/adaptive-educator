@@ -34,12 +34,13 @@ export const STREAMS = [
   { id: 'save', from: 0.56, to: 0.7 },
 ] as const
 export const DOTS = 5
-/** Which stream runs, and how far dot i is along it, from 0 to 1. */
+/** Which stream runs, how far dot i is along it, from 0 to 1, and whether it can be seen. */
 export const dotAt = (i: number, phase: number) => {
-  const stream = STREAMS.find(({ from, to }) => phase > from && phase < to)
-  if (!stream) return undefined
-  const along = ((phase - stream.from) / (stream.to - stream.from)) * 2 - i / DOTS
-  return along > 0 && along < 1 ? { id: stream.id, along } : undefined
+  // A dot waits at the end of its way, unseen, until the next stream is about to start
+  const stream = STREAMS.findLast(({ from }) => phase > from - 0.012) ?? STREAMS[0]
+  const way = ((phase - stream.from) / (stream.to - stream.from)) * 2 - i / DOTS
+  const along = Math.min(Math.max(way, 0), 1)
+  return { id: stream.id, along, seen: along > 0 && along < 1 }
 }
 
 /** The turn of the fan. It runs while the power is on, and it turns whole rounds in a cycle. */

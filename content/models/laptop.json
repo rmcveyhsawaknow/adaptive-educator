@@ -77,7 +77,7 @@
     {
       "id": "memory",
       "name": "Memory",
-      "about": "A blue card with black chips, above the other one. It holds what the laptop is using right now. It needs power for that.",
+      "about": "A blue card with black chips, above the other one. It holds what the laptop is using right now. It needs power for that. A pale tile with an A shows when the letter is in it.",
       "layer": "inside",
       "group": "inside",
       "sources": ["unm-memory", "oak-computer"]
@@ -85,7 +85,7 @@
     {
       "id": "storage",
       "name": "Storage",
-      "about": "A purple card with black chips, below the other one. It keeps your files, even when the power is off.",
+      "about": "A purple card with black chips, below the other one. It keeps your files, even when the power is off. A pale tile with an A shows when the letter is in it.",
       "layer": "inside",
       "group": "inside",
       "sources": ["oak-computer"]
@@ -100,7 +100,7 @@
     {
       "id": "battery",
       "name": "Battery",
-      "about": "Three dark packs with a yellow flash on them. They give the laptop its power when it is not plugged in.",
+      "about": "Three dark packs, with a yellow flash in the middle. They give the laptop its power when it is not plugged in.",
       "layer": "inside",
       "group": "power"
     },
@@ -115,13 +115,6 @@
       "id": "signal",
       "name": "Signals",
       "about": "Blue dots. They show the way of the letter from part to part.",
-      "layer": "inside",
-      "group": "moves"
-    },
-    {
-      "id": "copy",
-      "name": "The kept letter",
-      "about": "A pale tile with an A. It lies on each card that holds the letter.",
       "layer": "inside",
       "group": "moves"
     },
@@ -146,15 +139,15 @@
       "id": "work",
       "name": "The processor works",
       "body": "The processor finds out which letter it is. It puts the letter into memory. Memory holds what the laptop is using now.",
-      "parts": ["processor", "signal", "memory", "copy", "board", "key-a", "storage", "screen"],
+      "parts": ["processor", "signal", "memory", "board", "key-a", "storage", "screen"],
       "at": 0.335,
       "sources": ["oak-computer", "unm-memory"]
     },
     {
       "id": "show",
       "name": "The screen shows it",
-      "body": "The processor sends signals up to the screen. Now you see the A. This is output. All of it took much less than a second.",
-      "parts": ["screen", "signal", "processor", "memory", "copy", "board", "key-a", "storage"],
+      "body": "The processor sends signals up to the screen. Now you see the A. This is output.",
+      "parts": ["screen", "signal", "processor", "memory", "board", "key-a", "storage"],
       "at": 0.485,
       "sources": ["lumen-devices"]
     },
@@ -162,15 +155,15 @@
       "id": "save",
       "name": "You save it",
       "body": "When you save your work, the processor puts a copy into storage. Now the letter is in two places.",
-      "parts": ["storage", "copy", "signal", "processor", "memory", "board", "screen", "key-a"],
+      "parts": ["storage", "signal", "processor", "memory", "board", "screen", "key-a"],
       "at": 0.665,
       "sources": ["oak-computer"]
     },
     {
       "id": "off",
       "name": "The power goes off",
-      "body": "The screen is dark, and the fan stands still. Look at the two cards. One of them has lost the letter, and the other one still has it.",
-      "parts": ["screen", "memory", "storage", "copy", "board", "processor", "fan", "key-a"],
+      "body": "Someone switched the laptop off. The screen is dark, and the fan stands still. Look at the two cards. One of them has lost the letter, and the other one still has it.",
+      "parts": ["screen", "memory", "storage", "board", "processor", "fan", "key-a"],
       "at": 0.82,
       "sources": ["unm-memory", "oak-computer"]
     }
@@ -181,7 +174,7 @@
   },
   "facts": [
     {
-      "text": "Memory is the workspace of a computer. When you close a program, it makes room for something else.",
+      "text": "Memory loses everything when a computer is switched off. That is why you save your work.",
       "sources": ["unm-memory"]
     }
   ],
@@ -193,7 +186,9 @@
     "In many laptops, memory and storage are not on cards. Their chips are fixed to the board.",
     "The real parts are smaller and closer together, and there are many more wires. This laptop is our own design.",
     "You use a laptop lying on a table, not standing up. Here it stands, so that you can see both halves.",
-    "Where the case is cut, its edge is red. In a real laptop it is gray."
+    "Where the case is cut, its edge is red. In a real laptop it is gray.",
+    "Some laptops have no fan. They get rid of the heat without one.",
+    "At the end, the letter is cleared from storage, so that it can all start again. A real laptop keeps it until you delete it."
   ],
   "sources": [
     {
@@ -203,9 +198,7 @@
       "url": "https://www.thenational.academy/teachers/programmes/computing-secondary-ks3/units/computer-systems-and-data-science/lessons/computer-architecture",
       "accessed": "2026-12-28",
       "use": "reference",
-      "quotes": [
-        "Storage - where the computer keeps data and files permanently, even when it's turned off."
-      ]
+      "quotes": ["where the computer keeps data and files permanently, even when it's turned off"]
     },
     {
       "id": "lumen-devices",

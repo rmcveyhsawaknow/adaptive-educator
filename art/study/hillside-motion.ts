@@ -18,17 +18,21 @@ export const groundAt = (x: number) =>
   0.04 + 0.085 * (0.5 + 0.5 * cos((PI * Math.min(Math.abs(x), FOOT)) / FOOT))
 
 /** The deep cuts run down the slope and wind a little. */
-export const cutsAt = (x: number) => [-0.0085 + 0.003 * sin(x * 60), 0.034 + 0.004 * sin(x * 52 + 1)]
+export const cutsAt = (x: number) => [
+  -0.003 + 0.003 * sin(x * 60),
+  0.037 + 0.003 * sin(x * 60),
+  -0.04 + 0.004 * sin(x * 52 + 1),
+]
 /** How much soil is gone at a place in the end, in meters. The green side loses very little. */
 export const lostAt = (x: number, z: number) => {
   if (x >= 0) return 0.0008 * smooth(x, 0.02, 0.05) * (1 - smooth(x, 0.12, 0.15))
   const where = smooth(-x, 0.012, 0.05) * (1 - smooth(-x, 0.1, 0.134))
-  const cut = Math.max(...cutsAt(x).map((middle) => exp(-(((z - middle) / 0.007) ** 2))))
-  return where * (0.017 + (DEEPEST - 0.017) * cut)
+  const cut = Math.max(...cutsAt(x).map((middle) => exp(-(((z - middle) / 0.0055) ** 2))))
+  return where * (0.008 + (DEEPEST - 0.008) * cut)
 }
 
 /** How much of all this has happened, from 0 to 1. At the end of the cycle the hill is new again. */
-export const wornAt = (phase: number) => smooth(phase, 0.12, 0.76) - smooth(phase, 0.93, 0.99)
+export const wornAt = (phase: number) => smooth(phase, 0.12, 0.56) - smooth(phase, 0.93, 0.99)
 /** How hard it rains, from 0 to 1. */
 export const rainAt = (phase: number) => smooth(phase, 0.02, 0.05) - smooth(phase, 0.76, 0.79)
 
