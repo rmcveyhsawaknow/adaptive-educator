@@ -30,7 +30,7 @@ export interface Body {
   pieces: Piece[]
   /** Shapes that the body can take. Each says where a point goes, in the coordinates of the body. */
   morphs?: ((point: Vector3) => Vector3)[]
-  /** The first morph runs from 0 to 1 this many times in a cycle, for a chain or a belt. */
+  /** The first morph runs from 0 to 1 this many times in a cycle, for a chain or a belt. The pose can move it too. */
   laps?: number
   /** Leaves out the baked shading, for gas and other things that cast none. */
   unshaded?: boolean
@@ -215,9 +215,9 @@ export async function write(source: StudySource): Promise<Document> {
   const paths = ['translation', 'rotation', 'scale', 'weights'] as const
   const tracks = new Map(
     bodies.map(({ name, laps }) => {
-      if (laps) return [name, ['weights' as const]]
       const values = samples.map((sample) => full(sample[name]))
-      return [name, paths.filter((path) => values.some((value) => !same(value[path], values[0][path])))]
+      const moves = paths.filter((path) => values.some((value) => !same(value[path], values[0][path])))
+      return [name, laps ? ['weights' as const, ...moves] : moves]
     }),
   )
   const joined = bodies.flatMap(join)
@@ -299,8 +299,10 @@ export async function write(source: StudySource): Promise<Document> {
 
   const animation = document.createAnimation('cycle')
   const times = accessor('SCALAR', Float32Array.from(moments))
-  for (const { name, laps = 0 } of bodies)
-    for (const path of tracks.get(name)!) {
+  for (const body of bodies)
+    for (const path of tracks.get(body.name)!) {
+      const { name } = body
+      const laps = path === 'weights' ? (body.laps ?? 0) : 0
       // A lap ends just before the next one starts, so the chain never runs back.
       const input = laps
         ? accessor(
