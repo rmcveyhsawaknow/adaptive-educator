@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "odd-or-even",
+  "title": "Odd or even",
+  "summary": "Make pairs. Is one left over?",
+  "skills": ["math.operations.equal-groups"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-hundreds-450",
+        "type": "choice",
+        "skills": ["math.operations.skip-count"],
+        "prompt": "Count by hundreds: 250, 350, 450. What comes next?",
+        "options": [
+          {
+            "id": "a",
+            "text": "460",
+            "feedback": "That is ten more. Jump by a hundred."
+          },
+          {
+            "id": "b",
+            "text": "550"
+          },
+          {
+            "id": "c",
+            "text": "500",
+            "feedback": "Keep the 50. Just the hundreds change."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which digit changes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first digit goes up by one: 550.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Find a partner",
+      "transcript": "A class goes out in pairs. Each child holds the hand of a friend. Will someone be left over?"
+    },
+    {
+      "id": "even",
+      "type": "image",
+      "title": "Nobody is left over",
+      "image": {
+        "src": "media/pairs-12.svg",
+        "alt": "Twelve dots in six pairs. No dot is left over."
+      },
+      "body": "Each dot has a partner. So 12 is an **even** number.",
+      "sources": ["ccss-2oa"]
+    },
+    {
+      "id": "odd",
+      "type": "image",
+      "title": "One is left over",
+      "image": {
+        "src": "media/pairs-9.svg",
+        "alt": "Nine dots. There are four pairs, and one dot alone."
+      },
+      "body": "One dot has no partner. So 9 is an **odd** number.",
+      "sources": ["ccss-2oa"]
+    },
+    {
+      "id": "double",
+      "type": "image",
+      "title": "Two rows the same",
+      "image": {
+        "src": "media/pairs-12.svg",
+        "alt": "Twelve dots in two rows. Each row has six."
+      },
+      "body": "Split 12 into two rows the same: $6 + 6 = 12$. You can do that with each even number.",
+      "sources": ["ccss-2oa"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Is 14 odd or even?",
+      "work": ["Count by twos: 2, 4, 6, 8, 10, 12, 14.", "You land on 14. And $7 + 7 = 14$."],
+      "answer": "14 is even."
+    },
+    {
+      "id": "try-odd",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "odd-or-even-13",
+        "type": "choice",
+        "skills": ["math.operations.equal-groups"],
+        "prompt": "Is 13 odd or even?",
+        "image": {
+          "src": "media/pairs-13.svg",
+          "alt": "Dots in pairs. There are 6 pairs. Then comes 1 dot with no partner."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Odd: one is left over."
+          },
+          {
+            "id": "b",
+            "text": "Even: all have a partner.",
+            "feedback": "Look at the last dot. Does it have a partner?"
+          },
+          {
+            "id": "c",
+            "text": "Even: it makes 6 pairs.",
+            "feedback": "There are 6 pairs. And then? Look at the last dot."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Make pairs. Look at the end.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There are six pairs, and one is alone. So 13 is odd.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "even-of-three",
+          "type": "choice",
+          "skills": ["math.operations.equal-groups"],
+          "prompt": "Which number is even?",
+          "options": [
+            {
+              "id": "a",
+              "text": "7",
+              "feedback": "Make pairs: 3 pairs, and one is left over."
+            },
+            {
+              "id": "b",
+              "text": "5",
+              "feedback": "Make pairs: 2 pairs, and one is left over."
+            },
+            {
+              "id": "c",
+              "text": "8"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Count by twos. Which one do you say?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8 makes four pairs. Nothing is left over.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "double-for-18",
+          "type": "choice",
+          "skills": ["math.operations.equal-groups"],
+          "prompt": "18 is even. Which one shows it with two groups that are the same?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$10 + 8 = 18$",
+              "feedback": "That is right, but the groups are not the same."
+            },
+            {
+              "id": "b",
+              "text": "$9 + 9 = 18$"
+            },
+            {
+              "id": "c",
+              "text": "$8 + 8 = 18$",
+              "feedback": "The groups are the same. What is $8 + 8$?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Split 18 into two rows that are the same.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two groups of 9 make 18.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Take an even number. Add one. Is the new number odd or even? Try it with a drawing."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Take a handful of beans. Make pairs. Is it an odd or an even number?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you put things in rows."
+    }
+  ]
+}
