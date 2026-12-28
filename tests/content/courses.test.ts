@@ -1165,6 +1165,27 @@ describe('the lab of First circuits', () => {
   })
 })
 
+describe('the lab of Ratios and percent', () => {
+  it('takes the right mix only, and does not end with a bill too many on the mat', async () => {
+    const { session, upTo, attempt, act } = await startLab('ratios-and-percent', 'drink-stand')
+    upTo('choose-pack')
+    act('best', 'place', 'pack-60')
+    expect(session.feedback).toMatchObject({ kind: 'miss' })
+    act('pack-60', 'pick-up')
+    upTo('mark-percent')
+    act('line', 'set')
+    expect(session.isDone('mark-percent')).toBe(false)
+    upTo('give-tens')
+    for (const id of ['give-ones', 'give-five']) attempt(id)
+    act('money-mat', 'place', 'one-3')
+    attempt('give-tens')
+    expect(session.isDone('give-tens')).toBe(true)
+    expect(session.result).toBeFalsy()
+    act('one-3', 'pick-up')
+    expect(session.result).toBeTruthy()
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',

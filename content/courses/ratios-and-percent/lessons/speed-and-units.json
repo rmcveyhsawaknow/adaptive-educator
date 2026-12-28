@@ -1,0 +1,257 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "speed-and-units",
+  "title": "Speed and units",
+  "summary": "Use unit rates for travel, and change from one unit to another.",
+  "skills": ["math.ratios.unit-rates"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-unit",
+        "type": "choice",
+        "skills": ["math.ratios.unit-rates"],
+        "prompt": "9 meters of rope cost \\$12. Which calculation gives the price of *one* meter?",
+        "options": [
+          {
+            "id": "a",
+            "text": "9 ÷ 12",
+            "feedback": "That tells how many meters you get for \\$1."
+          },
+          {
+            "id": "b",
+            "text": "12 − 9",
+            "feedback": "A price for one comes from sharing."
+          },
+          {
+            "id": "c",
+            "text": "12 ÷ 9"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is shared: the money or the meters?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The \\$12 is shared among 9 meters. That is about \\$1.33 for each.",
+        "difficulty": 0.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The last ferry",
+      "body": "The last ferry is 60 kilometers from the dock. It comes 15 kilometers closer every 20 minutes. You need an hour to get to the dock. Will you be there before the ferry?"
+    },
+    {
+      "id": "train",
+      "type": "image",
+      "title": "80 for each hour",
+      "image": {
+        "src": "media/train-line.svg",
+        "alt": "Two number lines. Above: 0 to 5 hours. Below: 0, 80, 160, 240, 320, 400 kilometers."
+      },
+      "body": "Look at a train first. It goes 240 kilometers in 3 hours, and its speed stays the same. That is a **constant speed**. 240 ÷ 3 = 80, so it goes 80 kilometers in one hour. We say “80 kilometers **per** hour”. *Per* means “for each”.",
+      "sources": ["im-family"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The train goes on at 80 kilometers per hour. How far does it get in 6 hours? How long does it take for 560 kilometers?",
+      "work": [
+        "Each hour gives 80 kilometers. 6 × 80 = 480 kilometers.",
+        "How many times does 80 fit into 560? 560 ÷ 80 = 7."
+      ],
+      "answer": "480 kilometers in 6 hours. And 7 hours for 560 kilometers."
+    },
+    {
+      "id": "back",
+      "type": "text",
+      "title": "Back to the ferry",
+      "body": "Now the ferry. 15 kilometers in 20 minutes is 45 kilometers in 60 minutes. After an hour, the ferry is still 60 − 45 = 15 kilometers away. So you are there first, with 20 minutes to spare."
+    },
+    {
+      "id": "try-speed",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "bus-way",
+        "type": "numeric",
+        "skills": ["math.ratios.unit-rates"],
+        "prompt": "A bus goes 42 kilometers in 3 hours, always at the same speed. How many kilometers does it go in 5 hours?",
+        "answer": 70,
+        "unit": "kilometers",
+        "hints": [
+          {
+            "text": "How far does it go in one hour?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "42 ÷ 3 = 14 kilometers per hour. 5 × 14 = 70.",
+        "difficulty": 0.4,
+        "mistakes": [
+          {
+            "answer": 44,
+            "feedback": "You added 2. Each of the 2 more hours gives many kilometers."
+          },
+          {
+            "answer": 14,
+            "feedback": "That is one hour. How far is it in 5?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "scooter",
+          "type": "numeric",
+          "skills": ["math.ratios.unit-rates"],
+          "prompt": "An electric scooter goes 18 kilometers in an hour. It keeps its speed. How many kilometers does it go in 3 hours?",
+          "answer": 54,
+          "unit": "kilometers",
+          "hints": [
+            {
+              "text": "It goes 18 kilometers in *each* hour.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 × 18 = 54.",
+          "difficulty": 0.1,
+          "mistakes": [
+            {
+              "answer": 21,
+              "feedback": "You added 3. Each hour gives 18 kilometers."
+            },
+            {
+              "answer": 6,
+              "feedback": "You divided. In 3 hours, it goes farther than in one."
+            }
+          ]
+        },
+        {
+          "id": "bike-minutes",
+          "type": "numeric",
+          "skills": ["math.ratios.unit-rates"],
+          "prompt": "Kwame bikes 6 kilometers in 25 minutes. At the same speed, how many minutes does he need for 9 kilometers?",
+          "answer": 37.5,
+          "unit": "minutes",
+          "hints": [
+            {
+              "text": "How long does he need for 3 kilometers?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 kilometers take 25 ÷ 2 = 12.5 minutes. 9 kilometers are 3 × 3, so 3 × 12.5 = 37.5 minutes.",
+          "difficulty": 0.9,
+          "mistakes": [
+            {
+              "answer": 28,
+              "feedback": "You added 3. How long does he need for the 3 more kilometers?"
+            },
+            {
+              "answer": 54,
+              "feedback": "You multiplied 6 by 9. How long does he need for 3 kilometers?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "type": "text",
+      "title": "Units are rates",
+      "body": "A change of units is a rate, too. 1 yard has 3 feet. So there are 3 feet *per* yard. In 7 yards, there are 7 × 3 = 21 feet. The other way around, you divide: 24 feet are 24 ÷ 3 = 8 yards."
+    },
+    {
+      "id": "worked-units",
+      "type": "example",
+      "problem": "A snail crawls 5 centimeters in a minute. How many meters is that in 2 hours?",
+      "work": [
+        "Minutes first: 2 hours × 60 minutes per hour = 120 minutes.",
+        "120 × 5 = 600 centimeters.",
+        "100 centimeters are 1 meter. 600 ÷ 100 = 6."
+      ],
+      "answer": "The snail crawls 6 meters in 2 hours."
+    },
+    {
+      "id": "try-units",
+      "type": "check",
+      "title": "Feet and yards",
+      "item": {
+        "id": "feet-yards",
+        "type": "numeric",
+        "skills": ["math.ratios.unit-rates"],
+        "prompt": "A rope is 45 feet long. There are 3 feet in 1 yard. How many yards is that?",
+        "answer": 15,
+        "unit": "yards",
+        "hints": [
+          {
+            "text": "Will the number of yards be bigger or smaller than 45?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "45 ÷ 3 = 15. A yard is longer than a foot, so there are fewer of them.",
+        "difficulty": 0.1,
+        "mistakes": [
+          {
+            "answer": 135,
+            "feedback": "You multiplied. A yard is longer than a foot, so you need fewer yards."
+          }
+        ]
+      }
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "title": "Who is faster?",
+      "item": {
+        "id": "who-is-faster",
+        "type": "choice",
+        "skills": ["math.ratios.unit-rates"],
+        "prompt": "Noor rolls 300 meters in a wheelchair in 4 minutes. Pablo walks 420 meters in 6 minutes. Who is faster?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Noor"
+          },
+          {
+            "id": "b",
+            "text": "Pablo",
+            "feedback": "He gets farther, but he also takes more time."
+          },
+          {
+            "id": "c",
+            "text": "Both are equally fast.",
+            "feedback": "Find the meters per minute for each."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many meters does each one go in one minute?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Noor: 300 ÷ 4 = 75 meters per minute. Pablo: 420 ÷ 6 = 70 meters per minute.",
+        "difficulty": 0.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Is your speed on the way to a friend constant? What makes it change? When is it still useful to work with one number?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Out of 100”. It is about a rate that you see every day."
+    }
+  ]
+}

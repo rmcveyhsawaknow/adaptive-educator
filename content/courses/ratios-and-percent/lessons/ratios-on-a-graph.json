@@ -1,0 +1,246 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "ratios-on-a-graph",
+  "title": "Ratios on a graph",
+  "summary": "Fill in a ratio table, and see its pattern on a graph.",
+  "skills": ["math.ratios.ratio-language"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-same",
+        "type": "choice",
+        "skills": ["math.ratios.ratio-language"],
+        "prompt": "A green paint is 3 parts blue to 2 parts yellow. Which mix gives the same green?",
+        "options": [
+          {
+            "id": "a",
+            "text": "5 parts blue to 4 parts yellow",
+            "feedback": "Here, 2 was added to both."
+          },
+          {
+            "id": "b",
+            "text": "12 parts blue to 8 parts yellow"
+          },
+          {
+            "id": "c",
+            "text": "8 parts blue to 12 parts yellow",
+            "feedback": "Look at the order. Which color is there more of?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "By what was each number multiplied?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 × 4 = 12 and 2 × 4 = 8. Both were multiplied by 4.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Spot the wrong mix",
+      "body": "Amina makes a small jug, a big jug and a bucket. All of them should taste the same. She writes down each mix. Is there a quick way to *see* if one of them is wrong?"
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Fill the gap",
+      "image": {
+        "src": "media/dough-table.svg",
+        "alt": "A table for dough. Flour: 5, 10, 15, unknown. Water: 2, 4, 6, 10."
+      },
+      "body": "Here is a table for bread dough: 5 cups of flour for every 2 cups of water. One number is missing. Look for what the other number was multiplied by: 2 × 5 = 10. So the flour is 5 × 5 = 25 cups. In a table, the columns can be in any order.",
+      "sources": ["im-family"]
+    },
+    {
+      "id": "graph",
+      "type": "image",
+      "title": "Each mix is a point",
+      "image": {
+        "src": "media/mix-graph.svg",
+        "alt": "A graph with syrup across and water up. The points 2 and 3, 4 and 6, 6 and 9, 10 and 15 lie on one straight line from zero."
+      },
+      "body": "Each mix is a point. Go across for the syrup and up for the water. Amina’s mixes are (2, 3), (4, 6), (6, 9) and (10, 15). They lie on one straight line, and the line starts at (0, 0). No syrup, no water, no drink."
+    },
+    {
+      "id": "steep",
+      "type": "text",
+      "title": "On the line or not?",
+      "body": "A mix that is *not* on the line tastes different. Above the line, there is more water for the same syrup, so it is weaker. Below the line, there is less water, so it is sweeter."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Amina finds a note: “8 cups of syrup, 11 cups of water”. Does it belong to her drink?",
+      "work": [
+        "Her ratio is 2 : 3. For 8 cups of syrup, multiply both by 4: 8 : 12.",
+        "So the line goes through (8, 12). The point (8, 11) is below it."
+      ],
+      "answer": "No. It has 1 cup of water too little, so it is sweeter."
+    },
+    {
+      "id": "try-point",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "same-paste",
+        "type": "choice",
+        "skills": ["math.ratios.ratio-language"],
+        "prompt": "Paste for paper lamps needs 1 cup of flour for every 2 cups of water. Three mixes are on the graph. Which one is right?",
+        "image": {
+          "src": "media/paste-graph.svg",
+          "alt": "A graph with flour across and water up. Point P is at 2 and 4, Q at 4 and 6, R at 6 and 14."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "P"
+          },
+          {
+            "id": "b",
+            "text": "Q",
+            "feedback": "For 4 cups of flour, how many cups of water do you need?"
+          },
+          {
+            "id": "c",
+            "text": "R",
+            "feedback": "For 6 cups of flour, how many cups of water do you need?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Read each point: first across, then up. Is the second number double the first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "P is (2, 4), and 1 : 2 = 2 : 4. Q is (4, 6) and should be (4, 8). R is (6, 14) and should be (6, 12).",
+        "difficulty": 0.3
+      },
+      "others": [
+        {
+          "id": "clay-more",
+          "type": "numeric",
+          "skills": ["math.ratios.ratio-language"],
+          "prompt": "A clay mix needs 3 cups of flour for every 2 cups of salt. How many cups of flour go with 14 cups of salt?",
+          "answer": 21,
+          "unit": "cups",
+          "hints": [
+            {
+              "text": "By what do you multiply 2 to get 14?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 × 7 = 14, so multiply the flour by 7, too: 3 × 7 = 21.",
+          "difficulty": 0,
+          "mistakes": [
+            {
+              "answer": 15,
+              "feedback": "You added 12 to both. In a ratio table, you multiply."
+            },
+            {
+              "answer": 42,
+              "feedback": "You multiplied 3 by 14. How many times 2 is 14?"
+            }
+          ]
+        },
+        {
+          "id": "weaker-mix",
+          "type": "choice",
+          "skills": ["math.ratios.ratio-language"],
+          "prompt": "The graph shows drink A (round points) and drink B (square points). Which one is weaker, and how do you see it?",
+          "image": {
+            "src": "media/two-mixes.svg",
+            "alt": "A graph with syrup across and water up. Drink A goes through 2 and 2, 4 and 4, 6 and 6. Drink B goes through 2 and 6, 4 and 12."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "A, since its line is not as steep",
+              "feedback": "A less steep line means less water for the same syrup."
+            },
+            {
+              "id": "b",
+              "text": "B, since it has more water for the same syrup"
+            },
+            {
+              "id": "c",
+              "text": "B, since its points start higher up",
+              "feedback": "Both lines start at (0, 0). Compare the water at 2 cups of syrup."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Go to 2 cups of syrup. How much water does each drink have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At 2 cups of syrup, A has 2 cups of water and B has 6. So B is weaker, and its line is steeper.",
+          "difficulty": 0.8
+        }
+      ]
+    },
+    {
+      "id": "try-table",
+      "type": "check",
+      "title": "One is wrong",
+      "item": {
+        "id": "odd-column",
+        "type": "choice",
+        "skills": ["math.ratios.ratio-language"],
+        "prompt": "Leila writes down mixes of nuts and raisins that should all taste the same. One pair is wrong. Which one?",
+        "options": [
+          {
+            "id": "a",
+            "text": "6 to 10",
+            "feedback": "Divide both by 2, and compare with the others."
+          },
+          {
+            "id": "b",
+            "text": "9 to 15",
+            "feedback": "Divide both by 3, and compare with the others."
+          },
+          {
+            "id": "c",
+            "text": "12 to 21"
+          },
+          {
+            "id": "d",
+            "text": "15 to 25",
+            "feedback": "Divide both by 5, and compare with the others."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Write each pair in its simplest form.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The others are all equal to 3 : 5. For 12 cups of nuts, you need 20 cups of raisins.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "When would you use a table, and when a graph? What does each one show quickly?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “How much for one?” You learn a short cut that works for any amount."
+    }
+  ]
+}

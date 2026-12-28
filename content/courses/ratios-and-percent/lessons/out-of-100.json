@@ -1,0 +1,230 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "out-of-100",
+  "title": "Out of 100",
+  "summary": "Find out what percent means, and find a percent of an amount.",
+  "skills": ["math.ratios.percent"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-speed",
+        "type": "numeric",
+        "skills": ["math.ratios.unit-rates"],
+        "prompt": "A pump moves 90 liters in 5 minutes. How many liters does it move in 2 minutes?",
+        "answer": 36,
+        "unit": "liters",
+        "hints": [
+          {
+            "text": "How many liters in one minute?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "90 ÷ 5 = 18 liters in one minute. 2 × 18 = 36.",
+        "difficulty": 0.2,
+        "mistakes": [
+          {
+            "answer": 18,
+            "feedback": "That is one minute. The question asks for 2."
+          },
+          {
+            "answer": 87,
+            "feedback": "You took away 3. Each minute less is many liters less."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The same sign everywhere",
+      "body": "A phone says 40%. A label says 15% sugar. A shop says 30% off. The numbers are about a battery, a food and a price. Why do they all use the same sign?"
+    },
+    {
+      "id": "hundred",
+      "type": "image",
+      "title": "For each 100",
+      "image": {
+        "src": "media/hundred.svg",
+        "alt": "A hundred small squares. Seventy-one of them are filled."
+      },
+      "body": "**Percent** means “for each 100”. It is a ratio with 100. About 71% of Earth’s surface is covered by water. So if you cut the surface into 100 equal pieces, about 71 of them are under water.",
+      "sources": ["os-percent", "usgs-water"]
+    },
+    {
+      "id": "forms",
+      "type": "text",
+      "title": "Three ways to write it",
+      "body": "You can write a percent as a fraction or a decimal, too. 25% is $\\frac{25}{100}$, and that is $\\frac{1}{4}$ or 0.25.",
+      "sources": ["os-key"]
+    },
+    {
+      "id": "by-heart",
+      "type": "text",
+      "title": "Know these three",
+      "body": "Some are good to know by heart: 50% is one half, 25% is one fourth, and 10% is one tenth."
+    },
+    {
+      "id": "line",
+      "type": "image",
+      "title": "Two lines again",
+      "image": {
+        "src": "media/percent-line.svg",
+        "alt": "Two number lines. Above: 0, 20, 40, 60, 80 and 100 percent. Below: 0, 50, 100, 150, 200 and 250 grams."
+      },
+      "body": "What is 60% of 250 grams? Put 100% above the whole, 250. One fifth of the way is 20%, and that is 50 grams. So 60% is 3 × 50 = 150 grams."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A bread has 400 grams of flour. 30% of it should be rye. How many grams is that? Do it in two ways.",
+      "work": [
+        "With 10%: 400 ÷ 10 = 40 grams. Three times that is 120 grams.",
+        "With a decimal: 30% is 0.30. And 0.30 × 400 = 120."
+      ],
+      "answer": "120 grams of rye flour. Both ways give the same."
+    },
+    {
+      "id": "more",
+      "type": "text",
+      "title": "More than the whole",
+      "body": "Can there be more than 100%? Yes. 100% is the whole, so 150% is the whole and a half more. 150% of 40 is 40 + 20 = 60. But a battery can’t have 150%, because nothing can be fuller than full."
+    },
+    {
+      "id": "try-percent",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "tickets",
+        "type": "numeric",
+        "skills": ["math.ratios.percent"],
+        "prompt": "A hall has 140 seats. 45% of them are taken. How many seats are taken?",
+        "answer": 63,
+        "unit": "seats",
+        "hints": [
+          {
+            "text": "Find 10% first. Then find 5%.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10% is 14, so 40% is 56. 5% is half of 14, so 7. And 56 + 7 = 63.",
+        "difficulty": 0.4,
+        "mistakes": [
+          {
+            "answer": 77,
+            "feedback": "That is how many seats are free."
+          },
+          {
+            "answer": 45,
+            "feedback": "45% means 45 for each 100. But there are 140 seats."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "quarter-of",
+          "type": "numeric",
+          "skills": ["math.ratios.percent"],
+          "prompt": "What is 25% of 60?",
+          "answer": 15,
+          "hints": [
+            {
+              "text": "Which fraction is 25%?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "25% is one fourth. 60 ÷ 4 = 15.",
+          "difficulty": 0,
+          "mistakes": [
+            {
+              "answer": 25,
+              "feedback": "25% is 25 for each 100. Here, the whole is only 60."
+            },
+            {
+              "answer": 35,
+              "feedback": "You subtracted 25 from 60. Which fraction is 25%?"
+            }
+          ]
+        },
+        {
+          "id": "rain-more",
+          "type": "numeric",
+          "skills": ["math.ratios.percent"],
+          "prompt": "In most Aprils, a town gets 80 millimeters of rain. This April, it got 120% of that. How many millimeters?",
+          "answer": 96,
+          "unit": "millimeters",
+          "hints": [
+            {
+              "text": "Is it more or less than 80? How much is 20%?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "100% is 80. 20% more is 16. 80 + 16 = 96.",
+          "difficulty": 0.9,
+          "mistakes": [
+            {
+              "answer": 100,
+              "feedback": "You added 20. But 20% of 80 is not 20."
+            },
+            {
+              "answer": 16,
+              "feedback": "That is only the extra 20%."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-estimate",
+      "type": "check",
+      "title": "A quick guess",
+      "item": {
+        "id": "close-to",
+        "type": "choice",
+        "skills": ["math.ratios.percent"],
+        "prompt": "About how much is 48% of 397? Choose without exact work.",
+        "options": [
+          {
+            "id": "a",
+            "text": "about 20",
+            "feedback": "That would be about 5%."
+          },
+          {
+            "id": "b",
+            "text": "about 200"
+          },
+          {
+            "id": "c",
+            "text": "about 350",
+            "feedback": "That would be most of the 397. What fraction is close to 48%?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which easy percent is close to 48%?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "48% is close to one half, and 397 is close to 400. Half of 400 is 200.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "“30% off” on a \\$10 hat and on a \\$100 coat: Is that the same amount of money? Why, or why not?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Find the missing one”. You know the part, and you look for the whole or for the percent."
+    }
+  ]
+}
