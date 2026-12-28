@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { AssessmentSession } from '../../src/app/assessment/session'
 import { parseNumber, scoreItem, type Response } from '../../src/app/assessment/score'
 import { LessonSession } from '../../src/app/lesson/session'
+import type { Site } from '../../src/env/equipment/site'
 import { TABLETOP } from '../../src/env/equipment/tabletop'
 import { PIN, ROUTE } from '../../src/env/places/layers'
 import { ProcedureSession } from '../../src/env/procedure/session'
@@ -165,7 +166,8 @@ describe.each(courses)('course %s', (id, content) => {
       for (const { id: activity, place, materials } of [...labs.values(), ...tasks]) {
         const journey = library.journeys.get(place?.journey ?? course.environment.journey ?? '')
         const { environment, ...request } = placeFor({ course, place, journey }, { space })
-        const { things } = (await roomFor(environment).room.world()).createWorld(request)
+        const module = await roomFor(environment).room.world()
+        const { things } = module.createWorld(request)
         const known = new Set([
           // It has a stand in every room.
           STUDY_MODEL,
@@ -175,7 +177,9 @@ describe.each(courses)('course %s', (id, content) => {
               ? WORKSHOP_EQUIPMENT
               : environment === 'science-lab'
                 ? { ...LAB_EQUIPMENT, ...LAB_TABLE }
-                : TABLETOP,
+                : 'equipment' in module
+                  ? (module as Site).equipment
+                  : TABLETOP,
           ),
           // Pins and routes belong to the globe, not to the table.
           ...(environment === 'world-location' ? [PIN, ROUTE] : []),

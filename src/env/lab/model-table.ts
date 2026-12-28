@@ -1,5 +1,5 @@
 import type { Equipment } from '../equipment/outfit'
-import type { Control, NumberControl, Thing, World } from '../interaction/world'
+import type { Control, Deed, NumberControl, Thing, World } from '../interaction/world'
 
 // Models with settings, and results that follow from them at once. No three.js here.
 
@@ -35,6 +35,55 @@ export const lyingOn = (world: World, id: string) =>
     return place.at === 'on' && place.id === id
   })
 
+const modelOf = (world: World, id: string): Model => ({
+  id,
+  equipment: world.thing(id).equipment ?? '',
+  read: (property) => Number(world.value(id, property)),
+  show(results) {
+    for (const [property, value] of Object.entries(results)) world.setValue(id, property, value)
+  },
+  say: (note) => world.setNote(id, note),
+  on: () => lyingOn(world, id),
+})
+
+export interface Tried {
+  /** Full sentences */
+  message: string
+  /** What goes into the notebook. The text has the unit. */
+  readings?: { property: string; value: number; text: string }[]
+  /** What the readings depend on, such as "at 5 m" */
+  setup?: string
+}
+export interface Use {
+  /** Why it cannot be done now */
+  refuse?(target: Model, tool: Model): string | undefined
+  try(target: Model, tool: Model): Tried
+}
+
+/**
+ * What happens when a tool is used on a thing or measures it, by "tool > thing" in equipment ids. Call it before
+ * `runModels`, so that the models follow what the tools change.
+ */
+export function useTools(world: World, uses: Record<string, Use>): void {
+  const find = ({ action, target, with: tool }: Deed) => {
+    if (!tool || !['use', 'measure'].includes(action)) return undefined
+    const [on, by] = [modelOf(world, target), modelOf(world, tool)]
+    const use = uses[`${by.equipment} > ${on.equipment}`]
+    return use && { use, on, by }
+  }
+  world.addGuard((deed) => {
+    const found = find(deed)
+    return found?.use.refuse?.(found.on, found.by) ?? null
+  })
+  world.addEffect((deed) => {
+    const found = find(deed)
+    if (!found) return undefined
+    const { message, readings = [], setup } = found.use.try(found.on, found.by)
+    const { id: of, name } = world.thing(found.on.id)
+    return { message, readings: readings.map((reading) => ({ ...reading, of, name, setup })) }
+  })
+}
+
 /** Works out every model now and after each deed. When the learner changes one, they hear what it does. */
 export function runModels(
   world: World,
@@ -42,20 +91,7 @@ export function runModels(
   update: (model: Model) => void,
 ): void {
   const models = world.things.flatMap(({ id, equipment = '' }): Model[] =>
-    Object.hasOwn(kinds, equipment)
-      ? [
-          {
-            id,
-            equipment,
-            read: (property) => Number(world.value(id, property)),
-            show(results) {
-              for (const [property, value] of Object.entries(results)) world.setValue(id, property, value)
-            },
-            say: (note) => world.setNote(id, note),
-            on: () => lyingOn(world, id),
-          },
-        ]
-      : [],
+    Object.hasOwn(kinds, equipment) ? [modelOf(world, id)] : [],
   )
   if (!models.length) return
   models.forEach(update)
