@@ -38,7 +38,7 @@ const COLORS = {
   valve: 0xc8372d,
   clean: 0x49b4ec,
   drop: 0x1f7fd6,
-  dirt: 0x5b3a1e,
+  dirt: 0x8f5524,
   blade: 0x9aa2a9,
   glass: 0xe6f3f7,
 }
@@ -114,7 +114,10 @@ export function build(tier: Tier): StudySource {
   for (let row = 0; row < rows; row++)
     for (let i = 0; i < across; i++) {
       const [x, y] = [
-        left + (i + 0.5 + (row % 2 ? 0.2 : -0.2)) * pebble,
+        Math.min(
+          Math.max(left + (i + 0.5 + (row % 2 ? 0.2 : -0.2)) * pebble, left + pebble * 0.6),
+          right - pebble * 0.6,
+        ),
         FLOOR + ((row + 0.5) / rows) * (GRAVEL - FLOOR - 0.001),
       ]
       pebbles(
@@ -259,7 +262,7 @@ export function build(tier: Tier): StudySource {
           pick() * 0.0016,
           [-0.01, -0.022, -0.034, -0.048, -0.064][n]! + pick() * 0.007,
         ),
-        'paint',
+        'cast',
         COLORS.dirt,
       )
   }
