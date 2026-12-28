@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "school-and-chores",
+  "title": "School and jobs at home",
+  "summary": "Compare a child’s day long ago and now.",
+  "skills": ["social-studies.history.past-present"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "place": {
+    "variant": "long-ago-and-now",
+    "bay": "day-room"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-wick",
+        "type": "choice",
+        "skills": ["social-studies.history.past-present"],
+        "prompt": "What is different about light now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "We push a switch."
+          },
+          {
+            "id": "b",
+            "text": "We want light at night.",
+            "feedback": "That is the same as long ago."
+          },
+          {
+            "id": "c",
+            "text": "We need eyes to see.",
+            "feedback": "That is the same as long ago."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do you do when you come into a dark room?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Long ago, people filled a lamp with oil. Now we push a switch.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "slate",
+      "type": "scene",
+      "title": "A slate",
+      "cue": "focus",
+      "target": "school-slate",
+      "body": "This is a **slate**. In the United States, more than 100 years ago, children wrote on it at school. They could wipe it off and use it again. Paper cost a lot.",
+      "sources": ["nps-tools"]
+    },
+    {
+      "id": "yoke",
+      "type": "scene",
+      "title": "A yoke",
+      "cue": "focus",
+      "target": "water-yoke",
+      "body": "Many homes had no water inside. Children got it from a well or a river. They put this on their neck. It is a **yoke**. It held two buckets at once.",
+      "sources": ["nps-tools"]
+    },
+    {
+      "id": "school",
+      "type": "image",
+      "title": "What is the same?",
+      "image": {
+        "src": "media/then-now-school.svg",
+        "alt": "Two pictures. Long ago: a slate with 2 plus 2. Now: a tablet with 2 plus 2."
+      },
+      "body": "Look at the slate and the tablet. They are not the same. But the children learn the same thing!"
+    },
+    {
+      "id": "play",
+      "type": "text",
+      "title": "Time to play",
+      "body": "What did they play? Tag, jump rope and marbles. Do you know these games?",
+      "sources": ["nps-kids"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Children got water with a yoke. Now you turn on the tap. What is different, and what is the same?",
+      "work": ["Different: how we get the water.", "Same: we all need water."],
+      "answer": "We still need water, but it is much less work."
+    },
+    {
+      "id": "try-school",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "why-slate",
+        "type": "choice",
+        "skills": ["social-studies.history.past-present"],
+        "prompt": "Why did children use a slate and not lots of paper?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Paper was too heavy.",
+            "feedback": "A slate is heavier than paper."
+          },
+          {
+            "id": "b",
+            "text": "There was no school.",
+            "feedback": "They used the slate at school."
+          },
+          {
+            "id": "c",
+            "text": "Paper cost a lot."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What can you do with a slate that you can not do with paper?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They could wipe the slate and write on it again.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "what-same-play",
+          "type": "choice",
+          "skills": ["social-studies.history.past-present"],
+          "prompt": "Which game did children play then and still play now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a game on a tablet",
+              "feedback": "There were no tablets then."
+            },
+            {
+              "id": "b",
+              "text": "tag"
+            },
+            {
+              "id": "c",
+              "text": "a game on TV",
+              "feedback": "There was no TV then."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which game needs no power?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All you need for tag is a friend.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "water-change",
+          "type": "choice",
+          "skills": ["social-studies.history.past-present"],
+          "prompt": "How did pipes change a child’s day?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They had to go to the well more.",
+              "feedback": "With pipes, water comes to the home."
+            },
+            {
+              "id": "b",
+              "text": "Water was not needed.",
+              "feedback": "We all need water."
+            },
+            {
+              "id": "c",
+              "text": "They had more time for other things."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did they not have to do any more?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "No one had to carry the water. So there was time for school and play.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "What do you do each day that children long ago did, too?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Ask an older person: What was school like for you? What is different now?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you see how people talk when they are far apart."
+    }
+  ]
+}
