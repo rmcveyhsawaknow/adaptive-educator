@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "safe-and-connected-check",
-  "minutes": 25,
+  "minutes": 27,
   "title": "Show what you can do",
-  "summary": "Nineteen questions about packets, networks, attacks and personal data.",
+  "summary": "Nineteen questions about packets, networks, attacks and personal data, and one hands-on task with a router.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -613,6 +613,69 @@
       "explanation": "The people that the data comes from should have the say.",
       "difficulty": 1.05,
       "sources": ["plos-ids"]
+    },
+    {
+      "id": "check-router",
+      "type": "task",
+      "skills": ["computing.systems.networks"],
+      "prompt": "Show how a router passes packets on. There are no hints.",
+      "explanation": "The working memory holds the list of ways. In step 3, the packets leave by cable. The cable leads to one device, so a neighbor’s device does not receive them.",
+      "difficulty": 1,
+      "points": 3,
+      "goal": "Make the outer parts of the router transparent. Look closely at the part that holds the list of which way leads where. Then set the step in which only *one* device can receive the packets that leave the router.",
+      "materials": [
+        {
+          "id": "test-router",
+          "name": "Wi-Fi router",
+          "equipment": "study-model",
+          "model": "wifi-router"
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-router-stage",
+          "title": "Inside the box",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-clear",
+              "instruction": "Make the outer parts transparent.",
+              "action": "set",
+              "target": "test-router",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-list",
+              "instruction": "Look closely at the part that holds the list of which way leads where.",
+              "action": "inspect",
+              "target": "test-router-memory",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The processor looks things up there.",
+              "find": true
+            },
+            {
+              "id": "t-wire",
+              "instruction": "Set the step in which only one device can receive the packets that leave the router.",
+              "action": "set",
+              "target": "test-router",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "Radio waves spread to all sides. Which other way out is there?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     }
   ]
 }

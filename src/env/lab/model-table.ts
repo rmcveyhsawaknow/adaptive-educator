@@ -84,6 +84,7 @@ export function useTools(world: World, uses: Record<string, Use>): void {
   })
 }
 
+const TOLD = ['set', 'switch-on', 'switch-off']
 /** Works out every model now and after each deed. When the learner changes one, they hear what it does. */
 export function runModels(
   world: World,
@@ -102,10 +103,16 @@ export function runModels(
   world.addEffect(({ action, target, to }) => {
     if (action === 'travel') return
     models.forEach(update)
-    // What is laid on a model changes what it shows.
-    const changed = action === 'place' && to !== undefined ? to : action === 'set' ? target : undefined
-    if (!models.some(({ id }) => id === changed)) return
-    const note = world.noteOf(changed!)
-    return note ? { message: `${note[0]!.toUpperCase()}${note.slice(1)}.` } : undefined
+    // What is laid on a model changes what it shows, and so does a setting of what already lies there.
+    const isPut = action === 'place' || action === 'connect'
+    const changed = isPut ? to : TOLD.includes(action) ? target : undefined
+    if (changed === undefined) return
+    const place = world.placeOf(changed)
+    const message = [changed, ...(place.at === 'on' ? [place.id] : [])]
+      .filter((id) => models.some((model) => model.id === id))
+      .flatMap((id) => world.noteOf(id) || [])
+      .map((note) => `${note[0]!.toUpperCase()}${note.slice(1)}.`)
+      .join(' ')
+    return message ? { message } : undefined
   })
 }

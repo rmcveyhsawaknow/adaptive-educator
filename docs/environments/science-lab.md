@@ -2,6 +2,20 @@
 
 Where science courses happen. It has a safety station in the middle and benches on each side. Measurements are calculated from the physics, so a learner who changes one thing sees the real effect.
 
+Courses after grade 12 have [the research lab](research-lab.md) as well. Its instruments:
+
+| Instrument                          | `equipment`                                                        |
+| ----------------------------------- | ------------------------------------------------------------------ |
+| Burette with pH meter               | `titrator`                                                         |
+| Calorimeter, and two half-cells     | `calorimeter`, `half-cells`                                        |
+| Spectrophotometer                   | `spectrophotometer` with a `cuvette`                               |
+| Optical bench with gratings         | `optical-bench` with a `light-source`                              |
+| Air track with timers, oscilloscope | `air-track`, `oscilloscope` with a `sensor`                        |
+| Thermal cycler and gel box          | `thermal-cycler`, `gel-box` with a `sample-tube`                   |
+| Incubator and plates                | `incubator`, `gas-burner`, `wire-loop`, `pipette`, `culture-plate` |
+
+The microscope with slides is here, on the [discovery table](#living-things-weather-rocks-and-space).
+
 ## Asking for a bench and materials
 
 ```json

@@ -18,6 +18,7 @@ A lesson, lab or assessment can go somewhere else than its course, with the same
 | `science-lab`   | Benches for chemistry, circuits, motion and more                 | [The science lab](science-lab.md)         |
 | `field-station` | Outdoors: a meadow, a stream, soil, a rock face and a survey     | [The field station](field-station.md)     |
 | `test-hall`     | Rigs for materials, structures, water, air, machines and control | [The engineering test hall](test-hall.md) |
+| `research-lab`  | Instruments for chemistry, light, motion, DNA and microbes       | [The research lab](research-lab.md)       |
 
 Keep the `kind` that fits the work. It still decides which rules and reviews a course needs, such as the safety sign-off of a trade course.
 

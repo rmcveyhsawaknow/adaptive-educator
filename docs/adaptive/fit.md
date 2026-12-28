@@ -29,6 +29,14 @@ suggestFields(graph, state, profiles, time, { needOf })
 
 `records.fields` holds a `choice` for a field or industry: `followed` or `dismissed`. Without one it is open like any other. The learner can take it back at any time.
 
+```ts
+store.changeEngine(learner, (state) => chooseField(planner, state, id, 'followed', Date.now()))
+```
+
+`chooseField` returns the choice together with a plan that fits it, so today keeps nothing that rests on an old choice. Pass `undefined` to open it again. It saves nothing itself: call it without saving to show what would change, and compare the item ids of the two plans. When today has no plan yet, there is none in the result.
+
+What is open today stays when it still makes sense, so a choice mostly changes the days after. To show where the way starts, use `planner.towards(state, profile.skills, time, 3)`. Items chosen for a field have its id in `field`.
+
 ## For content authors
 
 The order of `industries` in a field matters. The first two are the industries it mainly leads to, and the profile of an industry comes from such fields. An industry that no field names that early uses the ones that name it soonest.
