@@ -96,6 +96,21 @@ describe('state facts', () => {
     expect(new Set(Object.values(STATES)).size).toBe(51)
   })
 
+  it('hold rules by entry into grade 9, tests taken once and shared standards without an id', () => {
+    expect(
+      problems((s) => {
+        Object.assign(s.standards.math.documents[0], {
+          relation: 'adapted',
+          basedOnOther: ['ISTE Standards'],
+        })
+        Object.assign(s.tests.tests[0], { grades: [10, 11, 12], once: true, until: 2027 })
+        Object.assign(s.graduation.diplomas[0], { enteringGrade9: 2026, note: 'The total is our sum.' })
+        for (const note of ['Ethnic studies', 'Speech'])
+          s.graduation.diplomas[0].subjects.push({ areas: ['other'], amount: 0.5, note })
+      }),
+    ).toEqual([])
+  })
+
   it('pass when every fact has a source and a date', () => {
     expect(problems()).toEqual([])
     expect(
@@ -165,6 +180,16 @@ describe('state facts', () => {
         s.graduation.diplomas[0].missing = ['unit']
       },
       'counted in',
+    ],
+    [
+      '"other" without a note',
+      (s) => (s.graduation.diplomas[0].subjects = [{ areas: ['other'], amount: 1 }]),
+      'what "other" stands for',
+    ],
+    [
+      'an area twice',
+      (s) => s.graduation.diplomas[0].subjects.push({ areas: ['math'], amount: 1 }),
+      'listed twice',
     ],
     ['no subjects without a word', (s) => (s.graduation.diplomas[0].subjects = []), 'diplomas[0].subjects'],
     [

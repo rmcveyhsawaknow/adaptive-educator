@@ -50,7 +50,7 @@ List the version in use. When a new one is decided, list both, with `until` on t
 | `until` | Optional. The year of the spring in which the use ends |
 | `codeExample` | One code as the state writes it, such as `111.6(b)(3)(A)` |
 | `relation` | `adopted`: a shared set of standards, unchanged. `adapted`: a shared set, changed or extended. `own`: written by the state. Say only what the state or the document says. Otherwise it is `missing` |
-| `basedOn` | For `adopted` and `adapted`: a list with the ids of the shared sets in `content/standards/sources.json`, such as `["ccss-math"]` |
+| `basedOn` | For `adopted` and `adapted`: a list with the ids of the shared sets in `content/standards/sources.json`, such as `["ccss-math"]`. A set without an id goes in `basedOnOther`, by name |
 | `note` | Optional |
 
 May be open: `grades`, `adopted`, `inUse`, `codeExample`, `relation`.
@@ -64,8 +64,10 @@ When the pages leave unclear whether there is a test in some subject, name that 
 | `id`, `name`, `link` | The link is the official page about the test |
 | `subjects` | From the list above |
 | `grades`, `courses` | Grades as numbers, or the courses it ends, such as `Algebra I`. One of the two is needed |
+| `once` | `true` when a student takes it in only one of these grades, such as 10, 11 or 12. Then write the grades with a yearly test as an entry of their own |
 | `schoolYear` | The school year the page speaks of, such as `2026-27` |
-| `note` | Optional, for example that a test is about to be replaced or that districts choose between two |
+| `until` | Optional. The year of the last spring it is given, when that is decided |
+| `note` | Optional, for example that districts choose between two tests |
 
 May be open: `schoolYear`. Write one test with different grades for each subject as one entry for each subject.
 
@@ -78,9 +80,11 @@ The standard one comes first. Add others that the state offers to everyone, and 
 | `name` | The diploma, or the rules, as the state calls them |
 | `decidedBy` | `state`, `district`, or `both` when districts add to a minimum set by the state |
 | `classOf` | The first graduating class the rules are for |
+| `enteringGrade9` | Optional. The year of the fall in which these students start grade 9, when the state counts that way. `classOf` is then four years later: 2030 for the fall of 2026 |
 | `unit`, `total` | `credits`, `years` or `courses`, and how many in all |
-| `subjects` | A list of `areas`, `amount` and an optional `note`. Areas are the subjects above and `health-pe`, `languages`, `electives` and `other`. Name several areas when the student may choose, such as `["arts", "languages", "practical"]` |
+| `subjects` | A list of `areas`, `amount` and an optional `note`. Areas are the subjects above and `health-pe`, `languages`, `personal-finance`, `electives` and `other`. With `other`, a note says what it is. Name several areas when the student may choose, such as `["arts", "languages", "practical"]` |
 | `test` | `required`, `one-of-several` when there are other ways to meet the rule, or `none`. `testNote` explains it |
 | `other` | Optional list of everything else, such as a civics course |
+| `note` | Optional, for example that the total is our sum |
 
 May be open: `classOf`, `unit`, `total`, `subjects`, `test`.

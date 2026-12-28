@@ -71,7 +71,14 @@ export const STATE_SUBJECTS = [
 export type StateSubject = (typeof STATE_SUBJECTS)[number]
 
 /** What a diploma can ask for: our subjects and the areas we have no courses in. */
-export const DIPLOMA_AREAS = [...STATE_SUBJECTS, 'health-pe', 'languages', 'electives', 'other'] as const
+export const DIPLOMA_AREAS = [
+  ...STATE_SUBJECTS,
+  'health-pe',
+  'languages',
+  'personal-finance',
+  'electives',
+  'other',
+] as const
 
 const line = (max: number) =>
   z
@@ -175,12 +182,14 @@ const documentSchema = fact(
         'To the shared standards: taken over unchanged, changed or extended, or written by the state itself',
       ),
     basedOn: listOnce(z.string()).optional().describe('Ids from content/standards/sources.json'),
+    basedOnOther: listOnce(name).optional().describe('Names of shared standards that have no id there'),
     note: note.optional(),
   },
   ['grades', 'adopted', 'inUse', 'codeExample', 'relation'],
 )
   .refine(
-    ({ relation, basedOn }) => ['adopted', 'adapted'].includes(relation!) === (basedOn !== undefined),
+    ({ relation, basedOn, basedOnOther }) =>
+      ['adopted', 'adapted'].includes(relation!) === Boolean(basedOn ?? basedOnOther),
     {
       path: ['basedOn'],
       error: 'Name the shared standards for "adopted" and "adapted", and only for these',
@@ -202,6 +211,7 @@ const testSchema = fact(
     link: url.describe('The official page about the test'),
     subjects: listOnce(z.enum(STATE_SUBJECTS)),
     grades: grades.optional().describe('Kindergarten is 0'),
+    once: z.literal(true).optional().describe('Each student takes it in only one of these grades'),
     courses: listOnce(name).optional().describe('For a test at the end of a course, such as "Algebra I"'),
     schoolYear: z
       .string()
@@ -211,6 +221,7 @@ const testSchema = fact(
       })
       .optional()
       .describe('The school year that the page speaks of'),
+    until: year.optional().describe('Year of the last spring it is given, when that is decided'),
     note: note.optional(),
   },
   ['schoolYear'],
@@ -227,23 +238,31 @@ const diplomaSchema = fact(
       .enum(['state', 'district', 'both'])
       .describe('"both" when the state sets a minimum and districts add to it'),
     classOf: year.optional().describe('The first graduating class these rules are for'),
+    enteringGrade9: year
+      .optional()
+      .describe('Year of the fall in which these students start grade 9, when the state counts so'),
     unit: z.enum(['credits', 'years', 'courses']).optional(),
     total: amount.optional().describe('Counted in `unit`'),
     subjects: z
       .array(
-        z.strictObject({
-          areas: listOnce(z.enum(DIPLOMA_AREAS)).describe(
-            'Several when the student may choose between them',
-          ),
-          amount,
-          note: note.optional(),
-        }),
+        z
+          .strictObject({
+            areas: listOnce(z.enum(DIPLOMA_AREAS)).describe(
+              'Several when the student may choose between them',
+            ),
+            amount,
+            note: note.optional(),
+          })
+          .refine((entry) => !entry.areas.includes('other') || entry.note !== undefined, {
+            path: ['note'],
+            error: 'Say in a note what "other" stands for',
+          }),
       )
       .min(1)
-      .refine(
-        (list) => unique(list.map(({ areas }) => [...areas].sort().join())),
-        'An entry is listed twice',
-      )
+      .refine((list) => {
+        const named = list.filter(({ areas }) => !areas.includes('other'))
+        return unique(named.map(({ areas }) => [...areas].sort().join()))
+      }, 'An entry is listed twice')
       .optional(),
     test: z
       .enum(['required', 'one-of-several', 'none'])
@@ -251,6 +270,7 @@ const diplomaSchema = fact(
       .describe('Whether a test has to be passed: always, as one of several ways, or never'),
     testNote: note.optional(),
     other: listOnce(note).optional().describe('Everything else that is asked, such as a civics course'),
+    note: note.optional(),
   },
   ['classOf', 'unit', 'total', 'subjects', 'test'],
 ).refine(
