@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FIELDS, newMilestones, sortIssue, VIEWS } from '../scripts/board-rules.ts'
-import { changesFor, type BoardField } from '../scripts/project-board.ts'
+import { changesFor, hasGroups, type BoardField } from '../scripts/project-board.ts'
 import type { CourseRow, Issue } from '../scripts/wiki-status.ts'
 
 const issue = (number: number, more: Partial<Issue> = {}): Issue => ({
@@ -82,6 +82,23 @@ describe('the views', () => {
         for (const value of values!.match(/"[^"]*"|[^,]+/g)!)
           expect(Object.keys(options!), name).toContain(value.replaceAll('"', ''))
       }
+  })
+})
+
+describe('the tabs on the board', () => {
+  const tab = (name: string, rows: string[], columns: string[]) => ({
+    name,
+    rows: { nodes: rows.map((each) => ({ name: each })) },
+    columns: { nodes: columns.map((each) => ({ name: each })) },
+  })
+  const [roadmap, learners] = VIEWS as [(typeof VIEWS)[0], (typeof VIEWS)[0]]
+
+  it('count only with the planned columns or rows', () => {
+    expect(hasGroups(roadmap, tab(roadmap.name, [], ['When']))).toBe(true)
+    expect(hasGroups(roadmap, tab(roadmap.name, [], ['Status']))).toBe(false)
+    expect(hasGroups(learners, tab(learners.name, ['Subject'], []))).toBe(true)
+    expect(hasGroups(learners, tab(learners.name, [], []))).toBe(false)
+    expect(hasGroups(learners, tab('Another tab', ['Subject'], []))).toBe(false)
   })
 })
 
