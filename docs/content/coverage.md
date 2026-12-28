@@ -97,8 +97,8 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | earth-science-literacy | 7 | 9 |
 | energy-literacy | 4 | 7 |
 | ncas | 15 | 73 |
-| ngss | 108 | 208 |
-| onet | 16 | 16 |
+| ngss | 109 | 208 |
+| onet | 17 | 17 |
 | openstax-anatomy-physiology-2e | 6 | 45 |
 | openstax-astronomy-2e | 8 | 21 |
 | openstax-biology-2e | 13 | 46 |
