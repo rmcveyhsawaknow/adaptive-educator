@@ -1,0 +1,337 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-letters-to-proteins",
+  "title": "From letters to proteins",
+  "summary": "Follow the way from a gene to a protein, and read a codon table.",
+  "skills": ["science.life.dna"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-strand",
+        "type": "choice",
+        "skills": ["science.life.dna"],
+        "prompt": "One strand reads T T C. What stands across from it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A A G"
+          },
+          {
+            "id": "b",
+            "text": "T T C",
+            "feedback": "Bases do not pair with themselves."
+          },
+          {
+            "id": "c",
+            "text": "G G A",
+            "feedback": "T pairs with A, and C with G."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What pairs with T?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "T with A, T with A, C with G.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The book stays in the library",
+      "body": "A cook has one very old book. It must never leave the library. So the cook copies one recipe onto a note, takes the note to the kitchen, and cooks. Your cells do the same thing, all day long."
+    },
+    {
+      "id": "transcription",
+      "type": "text",
+      "title": "Copy the recipe",
+      "body": "*Step 1: Copy.* The DNA stays in the nucleus. The cell copies one gene into **messenger RNA**, or mRNA. This is called *transcription*. The letters pair as before, with one difference: RNA uses U instead of T. So across from an A in the DNA stands a U in the mRNA. Then the mRNA leaves the nucleus.",
+      "sources": ["os-transcription"]
+    },
+    {
+      "id": "translation",
+      "type": "text",
+      "title": "Build the protein",
+      "body": "*Step 2: Build.* A small machine in the cell, the *ribosome*, reads the mRNA. It reads three letters at a time. Three letters are a **codon**. Each codon stands for one **amino acid**, or it says “stop”. The ribosome links the amino acids into a chain. The chain folds up, and it is a protein. This step is called *translation*.",
+      "sources": ["os-translation", "nhgri-codon"]
+    },
+    {
+      "id": "steps",
+      "type": "image",
+      "title": "Two steps, one direction",
+      "image": {
+        "src": "media/two-steps.svg",
+        "alt": "Three rows. DNA: TAC CTT. mRNA: AUG GAA. Protein: Met, Glu. Arrows lead from each group of three letters to the next row."
+      },
+      "body": "Follow the arrows down. TAC in the DNA becomes AUG in the mRNA. AUG stands for the amino acid Met, and it is also the sign for “start here”.",
+      "sources": ["os-transcription", "os-translation"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "A dictionary with 64 words",
+      "image": {
+        "src": "media/codons.svg",
+        "alt": "A codon table. AUG: Met, start. GAA: Glu. GAG: Glu. UGG: Trp. GUG: Val. CCU: Pro. AAA: Lys. UAA: stop."
+      },
+      "body": "This is a small part of the codon table. The names of the amino acids are short forms: Glu is glutamic acid, and Val is valine. There are 64 codons in all: 61 for amino acids, and 3 that say “stop”. But there are just 20 common amino acids. So most of them have more than one codon.",
+      "sources": ["nhgri-codon", "os-translation"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A piece of DNA reads TAC GGA TTT. Which amino acids does it stand for?",
+      "work": [
+        "Copy into mRNA: T→A, A→U, C→G, G→C. So TAC becomes AUG.",
+        "GGA becomes CCU, and TTT becomes AAA.",
+        "Read the table: AUG is Met, CCU is Pro, AAA is Lys."
+      ],
+      "answer": "Met, Pro, Lys",
+      "sources": ["os-translation"]
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Read the message",
+      "item": {
+        "id": "read-chain",
+        "type": "choice",
+        "skills": ["science.life.dna"],
+        "prompt": "An mRNA reads AUG UGG GAA UAA. Which chain does the ribosome build?",
+        "image": {
+          "src": "media/codons.svg",
+          "alt": "A codon table. AUG: Met, start. GAA: Glu. GAG: Glu. UGG: Trp. GUG: Val. CCU: Pro. AAA: Lys. UAA: stop."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Met, Trp, Glu, Lys",
+            "feedback": "UAA is not Lys. Look it up."
+          },
+          {
+            "id": "b",
+            "text": "Met, Trp, Glu"
+          },
+          {
+            "id": "c",
+            "text": "Trp, Glu, stop, Met",
+            "feedback": "Read from left to right."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Take three letters at a time. What does UAA mean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "UAA says “stop”. No amino acid is added for it.",
+        "difficulty": 1.7,
+        "sources": ["os-translation"]
+      },
+      "others": [
+        {
+          "id": "to-mrna",
+          "type": "choice",
+          "skills": ["science.life.dna"],
+          "prompt": "A piece of DNA reads CAT. What does the mRNA read?",
+          "options": [
+            {
+              "id": "a",
+              "text": "GTA",
+              "feedback": "RNA has no T."
+            },
+            {
+              "id": "b",
+              "text": "CAU",
+              "feedback": "Do not copy the letters. Pair them."
+            },
+            {
+              "id": "c",
+              "text": "GUA"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What stands across from A in RNA?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "C with G, A with U, and T with A.",
+          "difficulty": 1.25,
+          "sources": ["os-transcription"]
+        },
+        {
+          "id": "dna-to-chain",
+          "type": "choice",
+          "skills": ["science.life.dna"],
+          "prompt": "A piece of DNA reads TAC CTC ATT. What does the cell build from it?",
+          "image": {
+            "src": "media/codons.svg",
+            "alt": "A codon table. AUG: Met, start. GAA: Glu. GAG: Glu. UGG: Trp. GUG: Val. CCU: Pro. AAA: Lys. UAA: stop."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Met, Glu"
+            },
+            {
+              "id": "b",
+              "text": "Met, Glu, stop",
+              "feedback": "“Stop” is a sign, and not a part of the chain."
+            },
+            {
+              "id": "c",
+              "text": "Tyr, Leu, Ile",
+              "feedback": "First turn the DNA into mRNA. Then read the table."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Write down the mRNA first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The mRNA is AUG GAG UAA: Met, Glu, and then stop.",
+          "difficulty": 2.2,
+          "sources": ["os-translation"]
+        }
+      ]
+    },
+    {
+      "id": "shape",
+      "type": "text",
+      "title": "Order makes shape, shape makes the job",
+      "body": "Why does the order of the amino acids matter so much? Each amino acid has its own nature. Some like water, and some avoid it. So each chain folds in its own way. The *shape* of a protein decides what it can do. One protein can carry oxygen, and another can break down food.",
+      "sources": ["os-molecules"]
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "From gene to job",
+      "item": {
+        "id": "gene-to-job",
+        "type": "order",
+        "skills": ["science.life.dna"],
+        "prompt": "How does a gene lead to the job of a protein? Put the steps in order.",
+        "entries": [
+          {
+            "id": "copied",
+            "text": "The gene is copied into mRNA."
+          },
+          {
+            "id": "read",
+            "text": "A ribosome reads the mRNA, three letters at a time."
+          },
+          {
+            "id": "linked",
+            "text": "Amino acids are linked into a chain."
+          },
+          {
+            "id": "folds",
+            "text": "The chain folds into a shape."
+          },
+          {
+            "id": "works",
+            "text": "The protein does its job."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What leaves the nucleus first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "DNA, mRNA, chain, shape, job: each step decides the next.",
+        "difficulty": 1.75,
+        "sources": ["os-translation"]
+      },
+      "others": [
+        {
+          "id": "three-letters",
+          "type": "choice",
+          "skills": ["science.life.dna"],
+          "prompt": "How many amino acids can 12 letters of mRNA stand for, at most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "12",
+              "feedback": "One letter is not enough. How many make a codon?"
+            },
+            {
+              "id": "b",
+              "text": "4"
+            },
+            {
+              "id": "c",
+              "text": "3",
+              "feedback": "Three letters make one codon. How many codons are in 12?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many letters are in a codon?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 ÷ 3 = 4 codons.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "lost-letter",
+          "type": "choice",
+          "skills": ["science.life.dna"],
+          "prompt": "“THE CAT ATE THE RAT”: you take out the first letter, and then you read three letters at a time again. What happens? And what does this tell you about a gene that loses one base?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the first word changes. So only one amino acid changes.",
+              "feedback": "Try it: HEC ATA …"
+            },
+            {
+              "id": "b",
+              "text": "Nothing changes. The cell skips it.",
+              "feedback": "Try it: HEC ATA …"
+            },
+            {
+              "id": "c",
+              "text": "All words after it change. So the whole chain changes."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Write the new groups down.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "HEC ATA TET HER AT: each group of three moves by one letter.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "A slip of the pen",
+      "body": "A cook who copies a recipe can make a mistake. Which mistake would you not even taste? Which one would spoil the meal?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “One letter”. A single base can change a life."
+    }
+  ]
+}

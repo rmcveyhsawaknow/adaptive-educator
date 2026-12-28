@@ -1,0 +1,296 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "same-book-other-pages",
+  "title": "Same book, different pages",
+  "summary": "Explain why cells with the same DNA do different jobs, and what a child gets.",
+  "skills": ["science.life.dna"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-variant",
+        "type": "choice",
+        "skills": ["science.life.dna"],
+        "prompt": "A change of one base turns GAG into GUG in the mRNA. What happens in the protein?",
+        "image": {
+          "src": "media/codons.svg",
+          "alt": "A codon table. AUG: Met, start. GAA: Glu. GAG: Glu. UGG: Trp. GUG: Val. CCU: Pro. AAA: Lys. UAA: stop."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "All amino acids after this place change.",
+            "feedback": "The groups of three stay the same."
+          },
+          {
+            "id": "b",
+            "text": "Nothing, because one letter is too small to matter.",
+            "feedback": "Look up GAG and GUG."
+          },
+          {
+            "id": "c",
+            "text": "Glu is replaced with Val at one place."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look up both codons.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "GAG stands for Glu, and GUG for Val.",
+        "difficulty": 1.7,
+        "sources": ["os-translation"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "An eye with a stomach’s recipe",
+      "body": "You began as one single cell. It divided, again and again, and copied its DNA each time. So the cells in your eye have the instructions for stomach acid. Why does your eye not digest itself?"
+    },
+    {
+      "id": "same",
+      "type": "image",
+      "title": "Each cell reads different pages",
+      "image": {
+        "src": "media/same-dna.svg",
+        "alt": "Same DNA leads to three cells. Muscle cell: proteins that pull. Young red blood cell: protein that carries oxygen. Stomach cell: proteins that digest food."
+      },
+      "body": "All these cells have the same book. But each one reads only the pages that it needs. When a cell uses a gene to make a protein, the gene is *turned on*. This is called **gene expression**. A muscle cell turns on genes for proteins that pull. A young red blood cell turns on the genes for hemoglobin.",
+      "sources": ["os-regulated"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A scientist finds a lot of mRNA for hemoglobin in one cell, and none in another cell of the same person. What does this tell her?",
+      "work": [
+        "mRNA is the copy of a gene that is in use.",
+        "A lot of mRNA: the gene is turned on in the first cell.",
+        "None: it is turned off in the second one. But the gene is still there."
+      ],
+      "answer": "The first cell will probably become a red blood cell. Both have the same DNA, but they use different genes.",
+      "sources": ["os-regulated"]
+    },
+    {
+      "id": "try-expression",
+      "type": "check",
+      "title": "On or off?",
+      "item": {
+        "id": "same-genes",
+        "type": "choice",
+        "skills": ["science.life.dna"],
+        "prompt": "A nerve cell and a skin cell of the same person look very different. Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They use different genes."
+          },
+          {
+            "id": "b",
+            "text": "They have different genes, because each cell gets only a part of the DNA.",
+            "feedback": "Both have a full copy."
+          },
+          {
+            "id": "c",
+            "text": "One of them is much older than the other one.",
+            "feedback": "Age does not make a skin cell into a nerve cell."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Do they have different books, or different open pages?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The DNA is the same. Different genes are turned on, so different proteins are made.",
+        "difficulty": 1.7,
+        "sources": ["os-regulated"]
+      },
+      "others": [
+        {
+          "id": "which-cell",
+          "type": "choice",
+          "skills": ["science.life.dna"],
+          "prompt": "Which cell needs to turn on many genes for proteins that break down food?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a cell in the middle of a finger bone",
+              "feedback": "Is food broken down there?"
+            },
+            {
+              "id": "b",
+              "text": "a cell in the wall of the stomach"
+            },
+            {
+              "id": "c",
+              "text": "a cell in the lens of the eye",
+              "feedback": "Is food broken down there?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where in the body is food broken down?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The job of the cell decides which proteins it needs.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "skin-change",
+          "type": "choice",
+          "skills": ["science.life.dna"],
+          "prompt": "Strong sun changes one base in the DNA of a skin cell on Omar’s arm. Can his children inherit this change?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, because all of his cells always have the same DNA.",
+              "feedback": "The change is new, and it is in one skin cell only."
+            },
+            {
+              "id": "b",
+              "text": "Yes, but only if they also sit in the sun.",
+              "feedback": "What does a parent hand on to a child?"
+            },
+            {
+              "id": "c",
+              "text": "No, because children come from egg and sperm cells."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which cells do children come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only changes in egg or sperm cells can be passed on.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "pass-on",
+      "type": "text",
+      "title": "What a child gets",
+      "body": "What does a child get? In humans, an egg cell and a sperm cell carry 23 chromosomes each. Together, they make 46. So you have two copies of nearly every gene, one from each parent. The shuffling of the chromosomes makes each egg cell and each sperm cell different. That is why brothers and sisters are not the same.",
+      "sources": ["nhgri-chromosomes"]
+    },
+    {
+      "id": "try-pass-on",
+      "type": "check",
+      "title": "From parent to child",
+      "item": {
+        "id": "dog-chromosomes",
+        "type": "numeric",
+        "skills": ["science.life.dna"],
+        "prompt": "The body cells of a dog have 78 chromosomes. How many are in a sperm cell of a dog?",
+        "answer": 39,
+        "hints": [
+          {
+            "text": "How many come from each parent?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A sperm cell has half: 78 ÷ 2 = 39. Together with an egg cell, that makes 78 again.",
+        "difficulty": 1.7,
+        "sources": ["nhgri-chromosomes"],
+        "mistakes": [
+          {
+            "answer": 78,
+            "feedback": "Then the puppy would have twice as many."
+          },
+          {
+            "answer": 156,
+            "feedback": "Take half. Do not double it."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "half-from-each",
+          "type": "choice",
+          "skills": ["science.life.dna"],
+          "prompt": "Where do the two copies of a gene in your cells come from?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one from each parent"
+            },
+            {
+              "id": "b",
+              "text": "both from your mother",
+              "feedback": "Your father gave you something, too."
+            },
+            {
+              "id": "c",
+              "text": "both from the food that you eat",
+              "feedback": "Food gives you matter, and not genes."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which two cells did you begin from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The egg cell brings one, and the sperm cell brings the other.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "question-siblings",
+          "type": "choice",
+          "skills": ["science.life.dna"],
+          "prompt": "Two rabbits have the same parents. One has long fur, and the other has short fur. Which question about chromosomes could explain the difference?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Did one of them get all of its chromosomes from the mother?",
+              "feedback": "Each young gets half from each parent."
+            },
+            {
+              "id": "b",
+              "text": "Did they get different copies of a fur gene from their parents?"
+            },
+            {
+              "id": "c",
+              "text": "Did the food in the first week change the number of their chromosomes?",
+              "feedback": "Food does not change the number."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which copy does a parent hand on?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each parent has two copies, and hands on one of them. So two young can get different ones.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "More than DNA",
+      "body": "Identical twins have the same DNA. Yet they are not the same person. What else makes you who you are?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Relatives in the code”. What do you share with a banana?"
+    }
+  ]
+}
