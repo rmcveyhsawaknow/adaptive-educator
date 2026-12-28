@@ -397,12 +397,11 @@ export function build(tier: Tier): StudySource {
     for (let i = 0; i < OTHERS; i++) made[`other-${i}`] = piecePose(otherAt(i, phase), true)
     const quake = quakeAt(phase)
     made.earthquake = { position: at(quakeSpot, -1), scale: all(quake) }
-    const fade = (way: number | undefined) =>
-      way === undefined ? none : all(Math.min(1, way * 6, (1 - way) * 6))
+    const fade = (way: number) => all(Math.min(1, way * 6, (1 - way) * 6))
     for (let i = 0; i < WATERS; i++) {
       const way = waterAt(i, phase)
       made[`water-${i}`] = {
-        position: at([source[0] + (way ?? 0), source[1] + RISE * (way ?? 0)]),
+        position: at([source[0] + way, source[1] + RISE * way]),
         scale: fade(way),
       }
     }
@@ -410,7 +409,7 @@ export function build(tier: Tier): StudySource {
       const way = dropAt(i, phase)
       const start = source[0] + 1 + 3 * sin(i * 2)
       made[`drop-${i}`] = {
-        position: at([mix(start, VOLCANO, way ?? 0), mix(source[1] + RISE, ROOM - 2, way ?? 0)], -3),
+        position: at([mix(start, VOLCANO, way), mix(source[1] + RISE, ROOM - 2, way)], -3),
         scale: fade(way),
       }
     }
@@ -432,7 +431,7 @@ export function build(tier: Tier): StudySource {
     // The arrows fade in, drift forward and fade out again
     const drift = (phase * 3) % 1
     FLOWS.forEach(([spot, turn], i) => {
-      const grown = Math.min(1, drift * 6, (1 - drift) * 6)
+      const grown = Math.min(1, drift * 6, (0.95 - drift) * 6)
       const way = 10 * (drift - 0.5)
       made[`flow-${i}`] = {
         position: at([spot[0] + way * cos(turn), spot[1] + way * sin(turn)], -6),

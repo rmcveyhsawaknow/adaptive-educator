@@ -61,9 +61,13 @@ export const LENGTH = hypot(PATH[1]![0] - PATH[0]![0], PATH[1]![1] - PATH[0]![1]
 export const PIECES = 12
 /** Pieces of the other plate, which goes to the left and out of the block, just as fast. */
 export const OTHERS = 4
-/** Half of a piece, and the way from one piece to the next, as shares of the plate. The rest is the gap. */
-const HALF = 0.45 / (PIECES - 0.9)
-const NEXT = (1 + 2 * HALF) / PIECES
+/**
+ * Half of a piece, and the way from one piece to the next, as shares of the plate. The rest is the gap. A piece is gone
+ * for a short time before it starts again, so that it is not seen on its way back.
+ */
+const REST = 0.25
+const HALF = 0.45 / (PIECES - REST - 0.9)
+const NEXT = (1 + 2 * HALF) / (PIECES - REST)
 /** The wall of the plate, which no piece goes through, and the first and last share inside of it. */
 export const WALL = 0.7
 const EDGE = (WALL + 0.3) / LENGTH
@@ -115,20 +119,17 @@ export const quakeAt = (phase: number) => {
 /** Water leaves the plate far below in small groups, one after the other, and rises a short way into the hot rock. */
 export const WATERS = 4
 export const RISE = 11
-const share = (phase: number, from: number, to: number): number | undefined => {
-  const way = between(phase, from, to)
-  return way <= 0 || way >= 1 ? undefined : way
-}
+const share = (phase: number, from: number, to: number) => clamp(between(phase, from, to))
 export const waterAt = (group: number, phase: number) =>
-  share(phase, 0.61 + group * 0.04, 0.71 + group * 0.04)
+  share(phase, 0.61 + group * 0.045, 0.71 + group * 0.045)
 /** Melted rock on its way from the end of the water up to the room below the volcano, in drops. */
 export const DROPS = 3
 export const dropAt = (drop: number, phase: number) => share(phase, 0.7 + drop * 0.035, 0.84 + drop * 0.035)
 
 /** How far the lava has come. At the end it has become a part of the mountain, so it sinks into the slope. */
 export const lavaAt = (phase: number) => smooth(between(phase, 0.85, 0.9))
-export const coldAt = (phase: number) => smooth(between(phase, 0.96, 0.995))
+export const coldAt = (phase: number) => smooth(between(phase, 0.955, 0.985))
 /** How big the cloud of ash is. It grows out of the crater, rises, and fades high above it. */
 export const ashAt = (phase: number) =>
-  smooth(between(phase, 0.85, 0.9)) * (1 - smooth(between(phase, 0.95, 0.995)))
+  smooth(between(phase, 0.85, 0.9)) * (1 - smooth(between(phase, 0.95, 0.985)))
 export const ashUp = (phase: number) => clamp(between(phase, 0.9, 1))

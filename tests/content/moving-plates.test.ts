@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import model from '../../content/models/moving-plates.json'
+import { build } from '../../art/study/moving-plates'
 import {
   ashAt,
   ashUp,
@@ -52,7 +53,7 @@ describe('the block with moving plates', () => {
     expect(Math.abs(spot(at('trench'))[0] - TRENCH)).toBeLessThan(12)
     expect(spot(at('melt'))[1]).toBeLessThan(-40)
     expect(spot(at('erupt'))[1]).toBeLessThan(spot(at('melt'))[1])
-    for (const { at: now } of model.steps) expect(pieceAt(0, now).long).toBeGreaterThan(12)
+    for (const { at: now } of model.steps) expect(pieceAt(0, now).long).toBeGreaterThan(11)
   })
 
   it('moves both plates away from the ridge at the same speed', () => {
@@ -73,6 +74,20 @@ describe('the block with moving plates', () => {
           const way = Math.hypot(next.at[0] - now.at[0], next.at[1] - now.at[1])
           expect(Math.min(way, now.long, next.long)).toBeLessThan(0.5)
         }
+  })
+
+  it('hides whatever goes back to its start, also between two frames', () => {
+    const source = build('low')
+    const [bodies, pose, frames] = [source.bodies, source.pose!, source.frames!]
+    for (let i = 0; i < frames; i++) {
+      const [now, next] = [pose(i / frames), pose(((i + 1) % frames) / frames)]
+      for (const { name } of bodies) {
+        const [a, b] = [now[name], next[name]]
+        if (!a?.position || !b?.position || a.position.distanceTo(b.position) < 0.0095) continue
+        const seen = [a, b].map(({ scale }) => (scale ? Math.min(...scale.toArray()) : 1))
+        expect(Math.max(...seen), `${name} at frame ${i}`).toBeLessThan(0.001)
+      }
+    }
   })
 
   it('keeps every piece inside the plate', () => {
@@ -103,10 +118,10 @@ describe('the block with moving plates', () => {
     const drops = Array.from({ length: DROPS }, (_, i) => first((phase) => dropAt(i, phase)))
     // The first group of water is at the end of its way when the first drop appears there
     expect(waterAt(0, drops[0]!)).toBeGreaterThan(0.85)
-    const groups = Array.from({ length: WATERS }, (_, i) => waterAt(i, at('melt')) ?? 1)
+    const groups = Array.from({ length: WATERS }, (_, i) => waterAt(i, at('melt')))
     expect(Math.min(...groups)).toBeLessThan(0.45)
     expect(dropAt(0, at('melt'))).toBeGreaterThan(0.3)
-    expect(first((phase) => (dropAt(0, phase) ?? 0) > 0.98)).toBeLessThan(first(lavaAt))
+    expect(first((phase) => dropAt(0, phase) > 0.98)).toBeLessThan(first(lavaAt))
     expect(lavaAt(at('erupt'))).toBe(1)
     expect(coldAt(at('erupt'))).toBe(0)
     expect(ashAt(at('erupt'))).toBeGreaterThan(0.8)
