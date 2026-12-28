@@ -1,0 +1,314 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "find-the-weak-link",
+  "minutes": 20,
+  "title": "Find the weak link in an argument",
+  "summary": "Test the arguments for a dog park, answer the other side, and read two old texts.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "ela.informational.delineate-argument",
+    "ela.writing.counterclaims",
+    "ela.informational.foundational-documents"
+  ],
+  "difficulty": 1.8,
+  "sources": ["na-declaration", "nps-lincoln"],
+  "goal": "The town of Arden talks about a dog park. (The town and its numbers are made up.) Do parts 1 to 3 in order.\n\n1. Five people have spoken. Put each card on a chart: “Too few cases”, “False choice”, “Attack on a person” or “Holds up”. Two cards hold up.\n2. Build a fair answer to a worry. Put one card each on “The other side”, “Concession” and “Rebuttal”. One card is left over.\n3. Two cards quote famous American texts. Put each one on the chart that names its purpose: “Explain a break” or “Heal after a war”.",
+  "materials": [
+    {
+      "id": "cases",
+      "name": "Chart “Too few cases”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "choice",
+      "name": "Chart “False choice”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "person",
+      "name": "Chart “Attack on a person”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "sound",
+      "name": "Chart “Holds up”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "other",
+      "name": "Chart “The other side”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "grant",
+      "name": "Chart “Concession”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "answer",
+      "name": "Chart “Rebuttal”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "break",
+      "name": "Chart “Explain a break”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "heal",
+      "name": "Chart “Heal after a war”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "few-dogs",
+      "name": "I met two calm dogs there last week. So all dogs in the park are calm.",
+      "equipment": "card"
+    },
+    {
+      "id": "either-or",
+      "name": "Either we get a dog park, or dogs will run on the road.",
+      "equipment": "card"
+    },
+    {
+      "id": "baker",
+      "name": "The baker is against it. But he burns his bread, so forget him.",
+      "equipment": "card"
+    },
+    {
+      "id": "fence-cost",
+      "name": "The city says that a fence costs $9,000. This is in its price list.",
+      "equipment": "card"
+    },
+    {
+      "id": "survey-park",
+      "name": "In a town survey of 600 homes, 380 want a dog park.",
+      "equipment": "card"
+    },
+    {
+      "id": "noise",
+      "name": "Soccer players fear that they will lose a field to the dog park.",
+      "equipment": "card"
+    },
+    {
+      "id": "true-noise",
+      "name": "It is true that the town has only a few open fields.",
+      "equipment": "card"
+    },
+    {
+      "id": "close-early",
+      "name": "However, the park would use the empty lot behind the mill, so no field would be lost.",
+      "equipment": "card"
+    },
+    {
+      "id": "complain",
+      "name": "People who complain about dogs just have no heart.",
+      "equipment": "card"
+    },
+    {
+      "id": "bands",
+      "name": "“… it becomes necessary for one people to dissolve the political bands which have connected them with another …”",
+      "equipment": "card"
+    },
+    {
+      "id": "peace",
+      "name": "“… to do all which may achieve and cherish a just and lasting peace, among ourselves, and with all nations.”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "test-stage",
+      "title": "Test the arguments",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-few-dogs",
+          "instruction": "Which chart fits this card? “I met two calm dogs there last week. So all dogs in the park are calm.”",
+          "action": "place",
+          "target": "few-dogs",
+          "to": "cases",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask: how many cases are there? Are there other ways? Is it about the reason, or about a person?",
+          "feedback": "Look again. Can it be checked, and is it enough? If not, what goes wrong?",
+          "find": true
+        },
+        {
+          "id": "put-either-or",
+          "instruction": "Which chart fits this card? “Either we get a dog park, or dogs will run on the road.”",
+          "action": "place",
+          "target": "either-or",
+          "to": "choice",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask: how many cases are there? Are there other ways? Is it about the reason, or about a person?",
+          "feedback": "Look again. Can it be checked, and is it enough? If not, what goes wrong?",
+          "find": true
+        },
+        {
+          "id": "put-baker",
+          "instruction": "Which chart fits this card? “The baker is against it. But he burns his bread, so forget him.”",
+          "action": "place",
+          "target": "baker",
+          "to": "person",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask: how many cases are there? Are there other ways? Is it about the reason, or about a person?",
+          "feedback": "Look again. Can it be checked, and is it enough? If not, what goes wrong?",
+          "find": true
+        },
+        {
+          "id": "put-fence-cost",
+          "instruction": "Which chart fits this card? “The city says that a fence costs \\$9,000. This is in its price list.”",
+          "action": "place",
+          "target": "fence-cost",
+          "to": "sound",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask: how many cases are there? Are there other ways? Is it about the reason, or about a person?",
+          "feedback": "Look again. Can it be checked, and is it enough? If not, what goes wrong?",
+          "find": true
+        },
+        {
+          "id": "put-survey-park",
+          "instruction": "Which chart fits this card? “In a town survey of 600 homes, 380 want a dog park.”",
+          "action": "place",
+          "target": "survey-park",
+          "to": "sound",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Ask: how many cases are there? Are there other ways? Is it about the reason, or about a person?",
+          "feedback": "Look again. Can it be checked, and is it enough? If not, what goes wrong?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "answer-stage",
+      "title": "Answer the other side",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-worry",
+          "instruction": "Which card tells a worry of people who are against the park, in a fair way? Put it on “The other side”.",
+          "action": "place",
+          "target": "noise",
+          "to": "other",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which card would these people agree with?",
+          "feedback": "Would they say: “Yes, that is our worry”?",
+          "find": true
+        },
+        {
+          "id": "put-grant",
+          "instruction": "Which card grants that they have a point? Put it on “Concession”.",
+          "action": "place",
+          "target": "true-noise",
+          "to": "grant",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for words that grant a point.",
+          "feedback": "A concession says what is right in the other view.",
+          "find": true
+        },
+        {
+          "id": "put-answer",
+          "instruction": "Which card answers the worry? Put it on “Rebuttal”.",
+          "action": "place",
+          "target": "close-early",
+          "to": "answer",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look for a word that turns back.",
+          "feedback": "A rebuttal answers the worry itself. It does not insult anybody.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "text-stage",
+      "title": "Two old texts",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-bands",
+          "instruction": "What is the purpose of this text? “… it becomes necessary for one people to dissolve the political bands which have connected them with another …” Put the card on “Explain a break” or “Heal after a war”.",
+          "action": "place",
+          "target": "bands",
+          "to": "break",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is something ending here, or is something mended?",
+          "feedback": "Which words speak of ties that are cut, and which of peace?",
+          "find": true
+        },
+        {
+          "id": "put-peace",
+          "instruction": "What is the purpose of this text? “… to do all which may achieve and cherish a just and lasting peace, among ourselves, and with all nations.” Put the card on “Explain a break” or “Heal after a war”.",
+          "action": "place",
+          "target": "peace",
+          "to": "heal",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is something ending here, or is something mended?",
+          "feedback": "Which words speak of ties that are cut, and which of peace?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  }
+}

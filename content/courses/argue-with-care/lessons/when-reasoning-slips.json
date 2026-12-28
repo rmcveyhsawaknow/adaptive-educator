@@ -1,0 +1,301 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-reasoning-slips",
+  "title": "When reasoning slips",
+  "summary": "Name six common mistakes in reasoning, and say what is wrong.",
+  "skills": ["ela.informational.delineate-argument"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-assumption",
+        "type": "choice",
+        "skills": ["ela.informational.delineate-argument"],
+        "prompt": "“Our store should sell umbrellas, because it rains a lot in May.” What does this argument assume?",
+        "options": [
+          {
+            "id": "a",
+            "text": "People do not have enough umbrellas yet."
+          },
+          {
+            "id": "b",
+            "text": "It rains more in May than in all other months of the year.",
+            "feedback": "“A lot” is enough here. It need not be the most."
+          },
+          {
+            "id": "c",
+            "text": "Umbrellas are cheap to make.",
+            "feedback": "The argument does not need this."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "When would rain in May *not* help the store?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If everybody already has one, rain does not help the store.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The garlic cure",
+      "body": "“I had a cold, and I ate garlic. Three days later, I was well. Garlic cures colds!” Many people have said something like this. What is wrong?"
+    },
+    {
+      "id": "slips",
+      "type": "image",
+      "title": "Six slips with names",
+      "image": {
+        "src": "media/slips.svg",
+        "alt": "Six slips. Too few cases. “After” is no proof. Only two ways out. One step to disaster. Attack on the person, not on the reason. A view that was not stated."
+      },
+      "body": "A mistake in reasoning is called a **fallacy**. It often sounds right, and that makes it dangerous. The garlic story is a *false cause*: one thing came after another, but that does not mean that it was the reason. Most colds end after some days anyway.",
+      "sources": ["unc-fallacies"]
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Slips with the evidence",
+      "body": "Three slips with the evidence:\n\n- **Hasty generalization:** “Two of my cousins hate math. So the whole family hates math.” Two cases are too few.\n- **False cause:** “We got a new coach, and then we won. So the coach made us win.” Maybe. But were the other teams weaker?\n- **Slippery slope:** “If we allow one late paper, soon nobody will hand in anything.” Each step needs its own evidence.",
+      "sources": ["unc-fallacies"]
+    },
+    {
+      "id": "three-more",
+      "type": "text",
+      "title": "Slips with people",
+      "body": "Three slips with other people and other ways:\n\n- **False choice:** “Either we cut down the tree, or it will fall on the school.” You could also tie it up, or trim it.\n- **Attack on the person:** “Do not listen to Sam’s plan. He can’t even cook rice!” This says nothing about the plan.\n- **Straw man:** Ana wants *less* homework. Leo answers: “So you want us to learn nothing!” That is easy to beat, but Ana did not say it.",
+      "sources": ["unc-fallacies"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is wrong here? “Since the town put up lights in the park, the number of owls has gone down. The lights drive the owls away.”",
+      "work": [
+        "The order is clear: first the lights, then fewer owls.",
+        "But “after” is not “because”. What else changed? Maybe trees were cut, or there were fewer mice.",
+        "To be sure, compare with a park that has no new lights."
+      ],
+      "answer": "It is a false cause, at least so far. The claim could be true, but it needs better evidence."
+    },
+    {
+      "id": "try-name",
+      "type": "check",
+      "title": "Name the slip",
+      "item": {
+        "id": "name-the-slip",
+        "type": "choice",
+        "skills": ["ela.informational.delineate-argument"],
+        "prompt": "“You can’t trust what Mr. Hale says about the water in the lake. He never even says hello.” Which slip is this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "false choice",
+            "feedback": "No two ways are offered here."
+          },
+          {
+            "id": "b",
+            "text": "false cause",
+            "feedback": "Nothing is said to cause something else."
+          },
+          {
+            "id": "c",
+            "text": "attack on the person"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Does it speak about the water or about the man?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Being unfriendly says nothing about what he knows of the water.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "two-buses",
+          "type": "choice",
+          "skills": ["ela.informational.delineate-argument"],
+          "prompt": "“I took the number 5 bus twice, and it was late both times. That bus is always late.” What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Two rides are too few."
+            },
+            {
+              "id": "b",
+              "text": "It attacks the driver of the bus.",
+              "feedback": "The driver is not mentioned at all."
+            },
+            {
+              "id": "c",
+              "text": "It offers only two ways out of the problem.",
+              "feedback": "No ways are offered here."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many rides is “always” based on?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This is a hasty generalization. “Always” needs many more rides.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "straw-or-slope",
+          "type": "choice",
+          "skills": ["ela.informational.delineate-argument"],
+          "prompt": "Rosa: “We should eat meat only three times a week.” Tim: “Rosa wants to take away all our meat. But meat has vitamins that we need!” Which slip does Tim make?",
+          "options": [
+            {
+              "id": "a",
+              "text": "slippery slope",
+              "feedback": "He does not describe a chain of steps."
+            },
+            {
+              "id": "b",
+              "text": "straw man"
+            },
+            {
+              "id": "c",
+              "text": "hasty generalization",
+              "feedback": "He does not draw a large claim from few cases."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What did Rosa really say?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Rosa said “three times a week”, and not “never”. Tim answers something that she did not say.",
+          "difficulty": 2.15
+        }
+      ]
+    },
+    {
+      "id": "try-repair",
+      "type": "check",
+      "title": "Answer a slip",
+      "item": {
+        "id": "repair-choice",
+        "type": "choice",
+        "skills": ["ela.informational.delineate-argument"],
+        "prompt": "“Either we buy every student a laptop, or our students will fall behind.” Which answer shows the problem best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Laptops break too easily, and they are too expensive.”",
+            "feedback": "This is another reason. But it does not show the slip."
+          },
+          {
+            "id": "b",
+            "text": "“We could also share some laptops.”"
+          },
+          {
+            "id": "c",
+            "text": "“You only say this because you like computers so much!”",
+            "feedback": "This attacks the person."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many ways does the speaker allow?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A third way shows that the choice was false.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "find-slope",
+          "type": "choice",
+          "skills": ["ela.informational.delineate-argument"],
+          "prompt": "Which one is a slippery slope?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Three teams have won here, so this field brings luck.”",
+              "feedback": "This is a false cause."
+            },
+            {
+              "id": "b",
+              "text": "“You are too young to know anything about roads.”",
+              "feedback": "This attacks the person."
+            },
+            {
+              "id": "c",
+              "text": "“If one dog may come in, we will soon have a zoo in here.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one jumps from something small to a disaster?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From one dog to a zoo, there are many steps, and none has evidence.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "real-cause",
+          "type": "choice",
+          "skills": ["ela.informational.delineate-argument"],
+          "prompt": "“After the school started a chess club, math scores went up.” Which fact would make “the club was the reason” *much weaker*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Scores rose just as much in schools without a club."
+            },
+            {
+              "id": "b",
+              "text": "Some members of the club also like to play soccer.",
+              "feedback": "This says nothing about the scores."
+            },
+            {
+              "id": "c",
+              "text": "The club meets twice a week, and it has 15 members.",
+              "feedback": "This does not tell you about another reason."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What would you compare the school with?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If scores rose everywhere, something else was at work.",
+          "difficulty": 2.15
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Wrong reason, right claim",
+      "body": "An argument with a slip can still have a true claim. Can you think of an example?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Give the other side its best”. You learn to answer people who do not agree."
+    }
+  ]
+}

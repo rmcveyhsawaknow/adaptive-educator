@@ -1,0 +1,263 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "test-every-link",
+  "title": "Test every link",
+  "summary": "Take an argument apart, and check each link of the chain.",
+  "skills": ["ela.informational.delineate-argument"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A poster at the bus stop",
+      "body": "“Make the buses free, and our air will be clean!” That is on a poster in the town of Arden. (The town and its numbers are made up.) It sounds good. But does the second part follow from the first?"
+    },
+    {
+      "id": "parts",
+      "type": "text",
+      "title": "Take it apart",
+      "body": "To *delineate* an argument means to show its parts:\n\n- The **claim**: what the writer wants you to accept.\n- The reasons: why you should accept it.\n- The evidence: facts, numbers and examples that support a reason.\n- The **assumption**: something that must be true, too, but that the writer does not say."
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "A chain of reasons",
+      "image": {
+        "src": "media/chain.svg",
+        "alt": "A chain: free buses, more riders, fewer cars, cleaner air. Questions at the arrows: Is there evidence? Did they drive? By how much?"
+      },
+      "body": "An argument is often a chain. It is only as strong as its weakest link. So ask a question at each arrow. The middle one shows a hidden assumption: that the new riders drove a car before. Maybe they walked or rode a bike! Then there would be just as many cars as before."
+    },
+    {
+      "id": "tests",
+      "type": "text",
+      "title": "Four tests",
+      "body": "Ask three things about the evidence:\n\n1. Is it true? Can you check it?\n2. Is it **relevant**: does it belong to this reason?\n3. Is it **sufficient**: is it enough for a claim of this size?\n\nAnd ask one thing about the reasoning. Suppose that all of it is true. Does the claim follow?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Test this argument: “(1) Arden should make its buses free. (2) In Lowen, rides went up by 30% in the first free year. (3) If more people take the bus, there are fewer cars, and our air gets cleaner. (4) And as we all know, buses cause no pollution at all.”",
+      "work": [
+        "Sentence 1 is the claim.",
+        "Sentence 2 is evidence. It is relevant. But it is one city, and one year. Was something else new there, such as more bus lines?",
+        "Sentence 3 is the reasoning. It assumes that the new riders drove before.",
+        "Sentence 4 is false. Buses with diesel engines do pollute. “As we all know” is no evidence."
+      ],
+      "answer": "The claim may still be right. But this argument does not show it yet."
+    },
+    {
+      "id": "try-assumption",
+      "type": "check",
+      "title": "Find what is hidden",
+      "item": {
+        "id": "find-assumption",
+        "type": "choice",
+        "skills": ["ela.informational.delineate-argument"],
+        "prompt": "“The library should open on Sundays. Then more families would read together.” What does this argument assume?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Libraries have many good books for children and for adults.",
+            "feedback": "That may be so. But is it what links Sunday with more families?"
+          },
+          {
+            "id": "b",
+            "text": "Families have time on Sundays."
+          },
+          {
+            "id": "c",
+            "text": "No library in the state is open on a Sunday now.",
+            "feedback": "The argument does not need this."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What must be true so that Sunday helps families?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If families are busy on Sundays, the reason does not hold. The writer does not say this, but it must be true.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "find-claim",
+          "type": "choice",
+          "skills": ["ela.informational.delineate-argument"],
+          "prompt": "“Our pool is always full by noon. A second pool would cost less than the new parking lot. We should build one.” What is the claim?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The town should build a second pool."
+            },
+            {
+              "id": "b",
+              "text": "The pool is always full by noon, on every day of the week.",
+              "feedback": "This is a reason."
+            },
+            {
+              "id": "c",
+              "text": "A second pool costs less than a new parking lot.",
+              "feedback": "This is a reason."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the writer want?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The last sentence says what should happen. The others support it.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "weakest-link",
+          "type": "choice",
+          "skills": ["ela.informational.delineate-argument"],
+          "prompt": "“Students who eat breakfast get better grades. So a free breakfast at school will raise all our grades.” Which question goes to the weakest link?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Does breakfast at school taste as good as breakfast at home?",
+              "feedback": "Taste is not a part of this chain."
+            },
+            {
+              "id": "b",
+              "text": "Do students like to get better grades?",
+              "feedback": "The argument does not depend on this."
+            },
+            {
+              "id": "c",
+              "text": "Do most of our students already eat breakfast?"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "For whom would the free breakfast change something?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If most already eat at home, a free breakfast changes little. The word “all” makes the claim very large.",
+          "difficulty": 2.15
+        }
+      ]
+    },
+    {
+      "id": "try-relevant",
+      "type": "check",
+      "title": "Test the evidence",
+      "item": {
+        "id": "which-relevant",
+        "type": "choice",
+        "skills": ["ela.informational.delineate-argument"],
+        "prompt": "Claim: “Oak Street has been safer since the new crossing opened.” Which evidence is relevant *and* sufficient?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The crossing has bright new lines, and it cost only \\$4,000.",
+            "feedback": "This says nothing about safety."
+          },
+          {
+            "id": "b",
+            "text": "Last Monday, nobody was hurt on Oak Street.",
+            "feedback": "It is relevant, but one day is not enough."
+          },
+          {
+            "id": "c",
+            "text": "There were 21 accidents in the two years before, and 6 in the two years after."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one is about safety? And does it cover enough time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is about safety, and it compares two years with two years.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "is-it-relevant",
+          "type": "choice",
+          "skills": ["ela.informational.delineate-argument"],
+          "prompt": "Claim: “This helmet protects well.” Which fact is relevant?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It passed a crash test."
+            },
+            {
+              "id": "b",
+              "text": "It comes in six colors.",
+              "feedback": "A color does not protect your head."
+            },
+            {
+              "id": "c",
+              "text": "A famous singer wears it on tour.",
+              "feedback": "Does the singer know how well it protects?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which fact is about protection?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A crash test shows how well a helmet protects.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "size-of-claim",
+          "type": "choice",
+          "skills": ["ela.informational.delineate-argument"],
+          "prompt": "A survey asked 40 students of one school. 30 of them like to work in groups. Which claim is supported?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Students all over the country like to work in groups.",
+              "feedback": "40 students of one school cannot speak for a whole country."
+            },
+            {
+              "id": "b",
+              "text": "Many students of this school like to work in groups."
+            },
+            {
+              "id": "c",
+              "text": "Working in groups leads to better results than working alone.",
+              "feedback": "The survey asked what they like, and not what they learn."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How large is the group that was asked?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The claim is no larger than the evidence.",
+          "difficulty": 2.15
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your own side",
+      "body": "You find a weak link in an argument for something you believe in. What do you do with it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When reasoning slips”. Some mistakes are so common that they have names."
+    }
+  ]
+}
