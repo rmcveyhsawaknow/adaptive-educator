@@ -6,6 +6,7 @@ import { COLOR, Kit, SAFETY, SIZE, type Vec3 } from '../look'
 import type { SceneModule } from '../registry'
 import { table } from './furniture'
 import { WORKSHOP_MODELS } from './workshop-tools'
+import { TRADE_BAYS, TRADE_INDICATORS, viewTrades } from './workshop-trades'
 import { viewWork } from './workshop-work'
 
 const BENCH = SIZE.benchHeight
@@ -285,8 +286,11 @@ function automotiveBay(): Bay {
 const BAYS: Record<string, () => Bay> = {
   'welding-booth': weldingBooth,
   'electrical-bench': electricalBench,
+  'climate-bench': TRADE_BAYS['climate-bench']!,
+  'plumbing-bench': TRADE_BAYS['plumbing-bench']!,
   'gear-wall': gearWall,
   'woodworking-bench': woodworkingBench,
+  'machining-bench': TRADE_BAYS['machining-bench']!,
   'automotive-bay': automotiveBay,
 }
 
@@ -303,6 +307,7 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
   })
   const { scene, camera, objects, views } = shop
   const slots = work.slots(objects, shop.slots)
+  const showTrades = viewTrades(world, objects, slots)
 
   const particles = new Particles()
   const arc = new Mesh(new SphereGeometry(0.022, 12, 8), new MeshBasicMaterial({ color: COLOR.arc }))
@@ -337,6 +342,7 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
     camera,
     update({ delta, reducedMotion }) {
       shop.update()
+      showTrades({ delta, still: reducedMotion })
       arcLeft = Math.max(0, arcLeft - delta)
       arc.visible = arcLeft > 0
       // The arc and the bead move along the joint. With less motion, the whole bead is there at once.
@@ -359,4 +365,5 @@ const INDICATORS: Record<string, Vec3> = {
   'fume-hood': [0, 0.02, 0.26],
   breaker: [0, -0.15, 0.065],
   'band-saw': [0.08, 1.86, 0.09],
+  ...TRADE_INDICATORS,
 }

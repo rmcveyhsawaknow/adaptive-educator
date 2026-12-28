@@ -1,6 +1,7 @@
 import { inches } from '../equipment/inches'
 import { outfit, type Catalog } from '../equipment/outfit'
 import { simulateWork } from '../equipment/shop-work'
+import { simulateTrades, TRADES } from '../equipment/trades'
 import { simulateWiring } from '../equipment/wiring'
 import type { Control } from '../interaction/world'
 import type { WorldModule } from '../registry'
@@ -395,6 +396,7 @@ export const WORKSHOP_EQUIPMENT = {
     movable: true,
     holds: { action: 'place', only: ['oil-filter'] },
   },
+  ...TRADES,
 } satisfies Catalog
 
 export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', materials }) => {
@@ -403,6 +405,9 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
     gearStation: 'gear wall',
     stations: [
       { id: 'gear-wall', name: 'gear wall' },
+      { id: 'plumbing-bench', name: 'plumbing bench' },
+      { id: 'machining-bench', name: 'machining bench' },
+      { id: 'climate-bench', name: 'heating and cooling bench' },
       { id: 'welding-booth', name: 'welding booth' },
       { id: 'electrical-bench', name: 'electrical bench' },
       { id: 'woodworking-bench', name: 'woodworking bench' },
@@ -422,6 +427,9 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
       'electrical-bench': ['practice-board', 'breaker', 'test-point'],
       'woodworking-bench': ['vise', 'band-saw'],
       'automotive-bay': ['car-wheel', 'car'],
+      'plumbing-bench': ['test-rig', 'water-valve', 'drain-pipe'],
+      'machining-bench': ['lathe'],
+      'climate-bench': ['condenser', 'air-handler', 'thermostat', 'cut-off'],
     },
     tools: {
       'welding-booth': ['steel-plate', 'wire-brush', 'welding-gun'],
@@ -442,13 +450,40 @@ export const createWorld: WorldModule['createWorld'] = ({ bay = 'gear-wall', mat
         'hand-saw',
         'hammer',
         'clamp',
+        'wall-frame',
+        ...Array<string>(4).fill('stud'),
+        'framing-square',
+        'drill',
       ],
-      'automotive-bay': ['lug-wrench', 'torque-wrench', 'tire-gauge', 'oil-filter', 'drain-pan'],
+      'automotive-bay': [
+        'lug-wrench',
+        'torque-wrench',
+        'tire-gauge',
+        'gear-set',
+        'car-battery',
+        'starter',
+        'battery-charger',
+        'ignition-key',
+        'oil-filter',
+        'drain-pan',
+      ],
+      'plumbing-bench': [
+        'water-pipe',
+        'water-pipe',
+        'pipe-fitting',
+        'pipe-cutter',
+        'reamer',
+        'pressure-gauge',
+        'spirit-level',
+      ],
+      'machining-bench': ['round-bar', 'gauge-part', 'turning-tool', 'caliper', 'micrometer'],
+      'climate-bench': ['gauge-set', 'air-thermometer', 'coil-brush', 'air-filter'],
     },
     start: bay,
     materials,
   })
   simulateWork(world)
   simulateWiring(world)
+  simulateTrades(world)
   return world
 }

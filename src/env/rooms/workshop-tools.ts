@@ -1,6 +1,7 @@
 // How each tool in the workshop looks. The words and rules for it are in workshop.world.ts.
 import { gloves, ModelSet, type Model } from '../equipment/models'
 import { COLOR, SAFETY } from '../look'
+import { TRADE_MODELS } from './workshop-trades'
 import type { WORKSHOP_EQUIPMENT } from './workshop.world'
 
 type EquipmentId = keyof typeof WORKSHOP_EQUIPMENT
@@ -300,4 +301,4 @@ const MODELS: Partial<Record<EquipmentId, Model>> = {
   },
 }
 
-export const WORKSHOP_MODELS = new ModelSet(MODELS)
+export const WORKSHOP_MODELS = new ModelSet({ ...MODELS, ...TRADE_MODELS })
