@@ -88,14 +88,16 @@ Ranked by the number of US jobs added. Planned as a research issue, not as cours
 
 No national K-12 style standard exists after grade 12. Courses name these public frameworks instead, by title and section, without copying their text.
 
-| Area                        | Framework                                                                                          |
-| --------------------------- | -------------------------------------------------------------------------------------------------- |
-| Chemistry                   | American Chemical Society guidelines for two-year and bachelor's programs                          |
-| Physics, biology, economics | Open textbooks from OpenStax (CC BY 4.0) as the topic reference                                    |
-| Engineering                 | ABET student outcomes, and the NCEES Fundamentals of Engineering exam specifications               |
-| Technician and trade work   | National Career Clusters Framework (Advance CTE), and O\*NET knowledge and skill lists (CC BY 4.0) |
-| Economics                   | Voluntary National Content Standards in Economics (Council for Economic Education)                 |
-| Quantum                     | Key Concepts for Future Quantum Information Science Learners (2020), and the QIS K-12 Framework    |
+| Area                        | Framework                                                                                                          |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Chemistry                   | American Chemical Society guidelines for two-year and bachelor's programs                                          |
+| Physics, biology, economics | Topic lists written by the course team from several public syllabuses. OpenStax books are not a source (see below) |
+| Engineering                 | ABET student outcomes, and the NCEES Fundamentals of Engineering exam specifications                               |
+| Technician and trade work   | National Career Clusters Framework (Advance CTE), and O\*NET knowledge and skill lists (CC BY 4.0)                 |
+| Economics                   | Voluntary National Content Standards in Economics (Council for Economic Education)                                 |
+| Quantum                     | Key Concepts for Future Quantum Information Science Learners (2020), and the QIS K-12 Framework                    |
+
+**OpenStax is not used.** Its books state CC BY-NC-SA 4.0 and forbid use in generative AI offerings without written permission ([Chemistry 2e preface](https://openstax.org/books/chemistry-2e/pages/preface), read 2026-12-28). This project takes no NC or SA material and its courses are written by AI agents, so nothing is copied or adapted from OpenStax. An earlier version of this page called these books CC BY 4.0, which was wrong.
 
 ## The plan
 
