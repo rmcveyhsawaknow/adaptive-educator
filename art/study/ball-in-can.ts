@@ -24,7 +24,7 @@ const COLORS = {
   mark: 0x3b3a38,
   water: 0x3f97d8,
   dish: 0xe6f3f7,
-  ball: 0xd9542b,
+  ball: 0xf2b22e,
   steel: 0x9aa2a9,
 }
 
