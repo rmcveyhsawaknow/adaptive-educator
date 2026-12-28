@@ -1,7 +1,7 @@
 # Review of Fractions
 
 - Verdict: passed
-- Fingerprint: e1dacb9ac535e36e
+- Fingerprint: adad6c214b06e9a3
 - Reviewed: 2026-12-27
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -39,4 +39,4 @@
 
 ## Later changes
 
-None.
+- 2026-12-28: `course.json` now gives the reason why the course has no study model, which is right, and names two people who use what the course teaches. Both fit the course.

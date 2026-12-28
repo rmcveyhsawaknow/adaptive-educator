@@ -1,7 +1,7 @@
 # Review of Facts from texts
 
 - Verdict: passed
-- Fingerprint: 6e0a0e15bde7467c
+- Fingerprint: e8f6ce03f8de0316
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -37,4 +37,5 @@
 
 ## Later changes
 
-None. Verdict after the recheck in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/217#issuecomment-8134361148).
+- None. Verdict after the recheck in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/217#issuecomment-8134361148).
+- 2026-12-28: `course.json` now gives the reason why the course has no study model, which is right, and names two people who use what the course teaches. Both fit the course.

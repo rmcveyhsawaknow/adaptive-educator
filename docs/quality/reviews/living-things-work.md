@@ -1,7 +1,7 @@
 # Review of How living things work
 
 - Verdict: passed
-- Fingerprint: f2effa18356ddfc6
+- Fingerprint: 663c75c998846d58
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -32,4 +32,5 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-The study model of a bean plant has its own review.
+- The study model of a bean plant has its own review.
+- 2026-12-28: `course.json` now names two people who use what the course teaches. Both fit the course, and nothing else has changed.

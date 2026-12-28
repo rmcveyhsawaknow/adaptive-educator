@@ -1,7 +1,7 @@
 # Review of From cells to bodies
 
 - Verdict: passed
-- Fingerprint: 715bb4655813ad2a
+- Fingerprint: 6cb8a9d4684b6533
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -33,4 +33,5 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-The study model of a human heart has its own review.
+- The study model of a human heart has its own review.
+- 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.
