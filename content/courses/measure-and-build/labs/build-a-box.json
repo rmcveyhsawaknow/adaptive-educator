@@ -1,13 +1,13 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "build-a-box",
-  "minutes": 22,
+  "minutes": 26,
   "place": {
     "bay": "woodworking-bench"
   },
   "guidance": ["guided", "hinted", "independent"],
   "title": "Build a small box",
-  "summary": "Mark the nail lines, nail four boards together and check that the corner is square.",
+  "summary": "Look inside a joint. Then mark the nail lines, nail four boards together and check that the corner is square.",
   "skills": [
     "practical.tools.layout-mark",
     "practical.measuring.square-level",
@@ -16,7 +16,7 @@
     "practical.tools.name-tools"
   ],
   "difficulty": 0.5,
-  "goal": "Join two sides and two ends into a box of 9 by $6\\frac{1}{4}$ inches with square corners. The holes for the nails are already drilled.",
+  "goal": "First cut open the model of a screw joint on its stand. Stop at the step “Drill the pilot hole”. Find the part that keeps the wood from splitting. Then stop at “Pull tight” and find the part of the screw that grips the lower board. After that, join two sides and two ends into a box of 9 by $6\\frac{1}{4}$ inches with square corners. The holes for the nails are already drilled.",
   "materials": [
     {
       "id": "tape",
@@ -67,9 +67,85 @@
       "id": "glasses",
       "name": "Safety glasses",
       "equipment": "safety-glasses"
+    },
+    {
+      "id": "model-joint",
+      "name": "Model of a screw joint",
+      "equipment": "study-model",
+      "model": "screw-joint"
     }
   ],
   "stages": [
+    {
+      "id": "look-stage",
+      "title": "Look inside a joint",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-joint",
+          "instruction": "Set the view to cut open.",
+          "action": "set",
+          "target": "model-joint",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the model.",
+          "feedback": "The boards are still whole. Set the view to cut open."
+        },
+        {
+          "id": "step-pilot",
+          "instruction": "Stop at the step “Drill the pilot hole”.",
+          "action": "set",
+          "target": "model-joint",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 1
+          },
+          "hint": "It is the first thing that happens to the boards.",
+          "feedback": "Read the names of the steps again."
+        },
+        {
+          "id": "find-pilot",
+          "instruction": "Which part keeps the wood from splitting? Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "model-joint-pilot-hole",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is not made of wood or metal.",
+          "feedback": "Look for the narrow space that goes into both boards.",
+          "find": true
+        },
+        {
+          "id": "step-tight",
+          "instruction": "Now stop at the step “Pull tight”.",
+          "action": "set",
+          "target": "model-joint",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "It is the last step.",
+          "feedback": "Read the names of the steps again."
+        },
+        {
+          "id": "find-thread",
+          "instruction": "Which part of the screw grips the lower board? Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "model-joint-threads",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It winds around the screw.",
+          "feedback": "This part should be deep in the lower board, and it should have sharp edges.",
+          "find": true
+        }
+      ]
+    },
     {
       "id": "get-safe",
       "title": "Get ready",
@@ -371,7 +447,8 @@
       "safety": 0.3,
       "time": 0
     },
-    "targetMinutes": 22,
+    "targetMinutes": 26,
     "passScore": 0.75
-  }
+  },
+  "sources": ["fine", "wood-handbook"]
 }

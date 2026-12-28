@@ -9,8 +9,9 @@ import { createWorld as nook } from '../../src/env/rooms/study-nook.world'
 import { createWorld as science } from '../../src/env/rooms/science-lab.world'
 import { createWorld as workshop } from '../../src/env/rooms/workshop.world'
 import { scoreItem } from '../../src/app/assessment/score'
-import { placeFor, roomFor } from '../../src/env/registry'
+import { openWorld, placeFor, roomFor } from '../../src/env/registry'
 import type { Assessment, Item } from '../../src/schema/content'
+import { studyIn } from '../content/play'
 import { follow } from './follow'
 
 const TASK = unitCheck.items.find(({ type }) => type === 'task') as Extract<Item, { type: 'task' }>
@@ -391,10 +392,10 @@ describe('a practical task', () => {
     async ({ item, course, place }) => {
       for (const space of ['shared', 'private'] as const) {
         const { environment, ...request } = placeFor(
-          { course, place, materials: item.materials },
+          { course, place, materials: item.materials, study: studyIn(item.materials) },
           { space },
         )
-        const world = (await roomFor(environment).room.world()).createWorld(request)
+        const world = await openWorld(roomFor(environment).room, request)
         const session = new TaskSession(world, { procedure: item })
         expect(scoreItem(item, { type: 'task', passed: session.passed })).toBeLessThan(0.5)
         follow(world, item.stages)
