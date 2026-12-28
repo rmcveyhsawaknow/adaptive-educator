@@ -1,0 +1,209 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-same-in-each",
+  "title": "The same in each group",
+  "summary": "Find out if groups are equal.",
+  "skills": ["math.operations.equal-groups"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-even-ten",
+        "type": "choice",
+        "skills": ["math.operations.equal-groups"],
+        "prompt": "Which number is odd?",
+        "options": [
+          {
+            "id": "a",
+            "text": "10",
+            "feedback": "10 makes five pairs. Nothing is left over."
+          },
+          {
+            "id": "b",
+            "text": "6",
+            "feedback": "6 makes three pairs. Nothing is left over."
+          },
+          {
+            "id": "c",
+            "text": "11"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Make pairs. Is one left over?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "11 makes five pairs, and one is left over.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Fair plates",
+      "transcript": "You lay the table. Each plate gets some apples. How can you make it fair?"
+    },
+    {
+      "id": "same",
+      "type": "image",
+      "title": "Equal groups",
+      "image": {
+        "src": "media/plates-same.svg",
+        "alt": "Four plates. Each plate has three apples."
+      },
+      "body": "Each plate has the same number. These are equal groups."
+    },
+    {
+      "id": "not",
+      "type": "image",
+      "title": "Not equal",
+      "image": {
+        "src": "media/plates-not-same.svg",
+        "alt": "Three plates. They have four apples, two apples, and four apples."
+      },
+      "body": "These groups are not equal. The plate in the middle has fewer."
+    },
+    {
+      "id": "add",
+      "type": "text",
+      "title": "Add again and again",
+      "body": "For equal groups, add the same number again and again. Four plates with three apples: $3 + 3 + 3 + 3 = 12$.",
+      "sources": ["ccss-2oa"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "There are 3 boxes. Each box has 4 pears. How many pears are there?",
+      "work": ["Write a 4 for each box: $4 + 4 + 4$.", "4 and 4 is 8. And 4 more is 12."],
+      "answer": "There are 12 pears."
+    },
+    {
+      "id": "try-groups",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "balls-3-fives",
+        "type": "choice",
+        "skills": ["math.operations.equal-groups"],
+        "prompt": "Which one tells how many balls there are?",
+        "image": {
+          "src": "media/plates-5-5-5.svg",
+          "alt": "Three plates. Each plate has 5 balls."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "$5 + 3$",
+            "feedback": "There are 3 plates with 5 balls on each. Write a 5 for each plate."
+          },
+          {
+            "id": "b",
+            "text": "$5 + 5 + 5$"
+          },
+          {
+            "id": "c",
+            "text": "$3 + 3 + 3$",
+            "feedback": "How many balls are on one plate?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many are on one plate? How many plates are there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There are 3 plates with 5 balls each: $5 + 5 + 5 = 15$.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "two-groups-of-4",
+          "type": "choice",
+          "skills": ["math.operations.equal-groups"],
+          "prompt": "There are 2 nests. Each nest has 4 eggs. How many eggs are there?",
+          "options": [
+            {
+              "id": "a",
+              "text": "8"
+            },
+            {
+              "id": "b",
+              "text": "6",
+              "feedback": "You added 2 and 4. Write a 4 for each nest."
+            },
+            {
+              "id": "c",
+              "text": "4",
+              "feedback": "That is just one nest."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Write a 4 for each nest.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$4 + 4 = 8$.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "make-it-equal",
+          "type": "choice",
+          "skills": ["math.operations.equal-groups"],
+          "prompt": "Three bags have 5, 5 and 2 nuts. How can you make equal groups with the nuts you have?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Put 3 more nuts in the last bag.",
+              "feedback": "Then you need new nuts. Move the ones you have."
+            },
+            {
+              "id": "b",
+              "text": "Take the last bag away.",
+              "feedback": "Then some nuts are gone. Use all of them."
+            },
+            {
+              "id": "c",
+              "text": "Put 4 nuts in each bag."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many nuts are there in all?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$5 + 5 + 2 = 12$ nuts. And $4 + 4 + 4 = 12$.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You can make equal groups with 7 cards in just two ways. Can you find them?"
+    },
+    {
+      "id": "answer",
+      "type": "text",
+      "title": "Two ways",
+      "body": "One group of 7. Or 7 groups with one card each!"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you put equal groups in rows."
+    }
+  ]
+}

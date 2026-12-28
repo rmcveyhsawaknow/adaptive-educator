@@ -25,12 +25,16 @@ content/
   models/<model>.json             a study model, shared by courses
   models/media/<model>/           its shapes and pictures, made by `npm run assets`
   pathways/<pathway>.json         a route toward a trade, technical field or advanced study
+  fields/<field>.json             fields of study (docs/content/fields.md)
+  industries/<industry>.json      industries that fields lead to
+  need/<id>.json                  numbers about the need for people, with sources
   standards/                      reference lists of standards codes, with their own format (#44)
   courses/<course>/
     course.json                   details, sources, and units that list the activities in order
     lessons/<lesson>.json
     labs/<lab>.json
     assessments/<assessment>.json
+    examples/<example>.json       questions from an industry (docs/content/fields.md)
     media/                        images and audio, lowercase names
 ```
 
@@ -210,6 +214,7 @@ A pathway leads from the baseline to a kind of work or study. The [recommender](
 - A history course names a wing that exists, and every `bay` in it is a room of that wing.
 - A journey that is named exists, and a `bay` beside it is a location with a site. A history course names its wing, and only its lessons, labs and assessments name a journey.
 - A model that is named exists, with the parts, views, steps and settings that are asked for, and a check only asks for a value the model can reach.
+- Every field, industry and source that is named exists, and at least two fields lead to every industry.
 - Every course has at least one lab and one assessment.
 - Every activity in `course.json` has a file, and every file is used exactly once.
 - Every course skill is taught by a lesson or lab and covered by an assessment item. Items may also use the course prerequisites.
