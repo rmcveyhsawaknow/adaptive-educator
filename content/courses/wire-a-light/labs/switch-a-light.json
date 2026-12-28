@@ -3,10 +3,10 @@
   "id": "switch-a-light",
   "minutes": 25,
   "title": "Switch a light",
-  "summary": "Wire a switch and a lamp on the practice board, then test your work.",
+  "summary": "Look inside a switch. Then wire a switch and a lamp on the practice board, then test your work.",
   "skills": ["practical.electrical.devices", "practical.safety.lockout"],
   "difficulty": 2.2,
-  "goal": "First cut open the model of a switch on its stand. It is not connected to anything. Find the part that the handle holds away, the wire that takes the current back, and the black wire that the switch never cuts off from the breaker. Then use the practice board. At the end you have a lamp wired through its switch, with every joint tight. The switch cuts the hot wire, and the board is dead when you leave it.",
+  "goal": "First look inside the model of a switch on its stand. Cut it open. Find the strip that the handle holds away, and the black wire that comes from the breaker. Stop at the step “The lamp shines”. Then find the wire that carries the current but touches no screw of the switch. After that, use the practice board. At the end you have a lamp wired through its switch, with every joint tight. The switch cuts the hot wire, and the board is dead when you leave it.",
   "materials": [
     {
       "id": "board",
@@ -100,8 +100,20 @@
           "find": true
         },
         {
+          "id": "find-hot",
+          "instruction": "The switch is still off. Which black wire comes from the breaker and ends at the open gap? Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "model-switch-hot-in",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It enters the box from below.",
+          "feedback": "There are two black wires. This one goes to the lamp, or it is not a black wire.",
+          "find": true
+        },
+        {
           "id": "step-loop",
-          "instruction": "Go through the steps and read them. Stop at the one in which the lamp shines and you can follow the dots all the way.",
+          "instruction": "Go through the steps and read them. Stop at “The lamp shines”.",
           "action": "set",
           "target": "model-switch",
           "check": {
@@ -110,43 +122,18 @@
             "value": 4
           },
           "hint": "The buttons already touch in the step before this one.",
-          "feedback": "Is this step about the whole loop?"
+          "feedback": "Read the names of the steps again."
         },
         {
           "id": "find-neutral",
-          "instruction": "Which wire takes the current from the lamp back to the breaker panel? Find it, and look closely at it.",
+          "instruction": "Which wire carries the current but touches no screw of the switch? Find it, and look closely at it.",
           "action": "inspect",
           "target": "model-switch-neutral",
           "check": {
             "type": "done"
           },
-          "hint": "It goes past the switch and touches none of its screws.",
-          "feedback": "Follow the dots after the lamp. Which wire do they take?",
-          "find": true
-        },
-        {
-          "id": "step-open",
-          "instruction": "Stop at the step in which the handle goes back down.",
-          "action": "set",
-          "target": "model-switch",
-          "check": {
-            "type": "equals",
-            "property": "step",
-            "value": 5
-          },
-          "hint": "The lamp has just gone dark.",
-          "feedback": "Read the names of the steps. In which one is the switch off again?"
-        },
-        {
-          "id": "find-hot",
-          "instruction": "The switch is off. Which black wire is still connected to the breaker? Find it, and look closely at it.",
-          "action": "inspect",
-          "target": "model-switch-hot-in",
-          "check": {
-            "type": "done"
-          },
-          "hint": "It comes from below, and it is the first one that the current reaches.",
-          "feedback": "This one is on the other side of the gap, or it is not a black wire.",
+          "hint": "Follow the dots after the lamp.",
+          "feedback": "The dots have to run along this wire, and it has to pass by the switch.",
           "find": true
         }
       ]

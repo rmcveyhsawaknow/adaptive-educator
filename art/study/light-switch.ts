@@ -84,6 +84,7 @@ export function build(tier: Tier): StudySource {
     z: number,
     hole: readonly [low: number, high: number, wide: number],
     bevel = 0,
+    round?: readonly [y: number, radius: number],
   ) => {
     const shape = new Shape()
     const edge = (path: Path, low: number, high: number, wide: number) =>
@@ -92,12 +93,14 @@ export function build(tier: Tier): StudySource {
     const opening = new Path()
     edge(opening, ...hole)
     shape.holes.push(opening)
+    if (round) shape.holes.push(new Path().absarc(0, round[0], round[1], 0, 2 * PI, true))
     return new ExtrudeGeometry(shape, {
       depth: x1 - x0 - bevel,
       bevelEnabled: bevel > 0,
       bevelSize: bevel,
       bevelThickness: bevel,
       bevelSegments: by(1, 2, 3),
+      curveSegments: by(8, 16, 28),
     })
       .rotateY(-PI / 2)
       .translate(x1, 0, 0)
@@ -113,8 +116,10 @@ export function build(tier: Tier): StudySource {
 
   // --- Wall, cover, box and switch housing ---
   const DEEP = 0.092
+  /** The height of the lamp. */
+  const LAMP = 0.165
   body('wall', 'wall')(
-    board([0.0003, 0.013], [-0.105, 0.215], 0.058, [-0.0702, 0.0702, 0.0402]),
+    board([0.0003, 0.013], [-0.105, 0.215], 0.058, [-0.0702, 0.0702, 0.0402], 0, [LAMP, 0.0145]),
     'paint',
     COLORS.wall,
   )
@@ -127,7 +132,7 @@ export function build(tier: Tier): StudySource {
   const side = (y: number, holes: readonly number[]) => {
     const shape = new Shape()
     shape.moveTo(0.001, -0.04).lineTo(DEEP, -0.04).lineTo(DEEP, 0.04).lineTo(0.001, 0.04).closePath()
-    for (const x of holes) shape.holes.push(new Path().absarc(x, 0, 0.0092, 0, 2 * PI, true))
+    for (const x of holes) shape.holes.push(new Path().absarc(x, 0, 0.0125, 0, 2 * PI, true))
     return new ExtrudeGeometry(shape, { depth: 0.003, bevelEnabled: false, curveSegments: by(8, 18, 30) })
       .rotateX(PI / 2)
       .translate(0, y, 0)
@@ -242,12 +247,13 @@ export function build(tier: Tier): StudySource {
   }
   screw(0.028, 0.0425, COLORS.brass)
   screw(0.0292, -0.0425, COLORS.brass)
-  screws(rod([0.0022, -0.055, -0.003], [0.0052, -0.055, -0.003], 0.0042), 'machined', COLORS.green)
+  screws(rod([0.0022, -0.055, -0.003], [0.0052, -0.055, -0.003], 0.0017), 'machined', COLORS.green)
+
+  screws(rod([0.0043, -0.055, -0.003], [0.0062, -0.055, -0.003], 0.0044), 'machined', COLORS.green)
 
   // --- Wires. The cable from the breaker comes from below, and the one to the lamp leaves above ---
   const sides = by(6, 14, 22)
   const fine = by(3, 6, 10)
-  const LAMP = 0.165
   const feed: Place[] = [
     [0.068, -0.105, 0],
     [0.068, -0.07, 0],
@@ -265,18 +271,29 @@ export function build(tier: Tier): StudySource {
     [0.02, LAMP, 0],
     [-0.004, LAMP, 0],
   ]
+  /** From the lamp down past the cap, and up into it. */
   const back: Place[] = [
     [-0.004, LAMP + 0.0075, -0.006],
     [0.022, LAMP + 0.0075, -0.008],
     [0.055, 0.15, -0.008],
     [0.072, 0.11, -0.007],
-    [0.0725, 0.07, -0.006],
-    [0.078, 0.04, -0.012],
-    [0.08, 0.012, -0.016],
-    [0.08, -0.012, -0.016],
-    [0.078, -0.04, -0.012],
-    [0.0725, -0.07, -0.006],
-    [0.0725, -0.105, -0.006],
+    [0.0725, 0.07, -0.007],
+    [0.08, 0.045, -0.013],
+    [0.0856, 0.018, -0.018],
+    [0.0856, -0.008, -0.018],
+    [0.0828, -0.0165, -0.018],
+    [0.0798, -0.012, -0.018],
+    [0.0794, 0, -0.018],
+    [0.0794, 0.008, -0.018],
+  ]
+  /** From the cap down to the breaker panel. */
+  const home: Place[] = [
+    [0.075, 0.008, -0.018],
+    [0.075, 0, -0.018],
+    [0.0745, -0.02, -0.017],
+    [0.0752, -0.045, -0.011],
+    [0.0765, -0.07, -0.003],
+    [0.0765, -0.105, -0.003],
   ]
   const wire = (line: readonly Place[], color: number, part: string, radius = 0.0021) => {
     const put = body(part, part)
@@ -302,11 +319,9 @@ export function build(tier: Tier): StudySource {
     )
   wire(feed, COLORS.black, 'hot-in')(hook(0.0272, -0.0425, [0.0362, -0.0455, 0]), 'machined', COLORS.copper)
   wire(lead, COLORS.black, 'hot-out')(hook(0.026, 0.0425, [0.0362, 0.0455, 0]), 'machined', COLORS.copper)
-  wire(back, COLORS.white, 'neutral')(
-    rod([0.08, -0.009, -0.016], [0.08, 0.009, -0.016], 0.0056),
-    'plastic',
-    COLORS.nut,
-  )
+  const neutral = wire(back, COLORS.white, 'neutral')
+  neutral(limb(smooth(home, fine), 0.0021, sides), 'plastic', COLORS.white)
+  neutral(rod([0.0772, -0.005, -0.018], [0.0772, 0.014, -0.018], 0.0056), 'plastic', COLORS.nut)
   const ground = wire(
     [
       [0.0635, -0.105, -0.006],
@@ -318,7 +333,7 @@ export function build(tier: Tier): StudySource {
       [0.0612, 0.072, -0.007],
       [0.057, 0.11, -0.009],
       [0.04, 0.142, -0.011],
-      [0.0, LAMP - 0.012, -0.012],
+      [0, LAMP - 0.006, -0.006],
     ],
     COLORS.copper,
     'ground',
@@ -331,8 +346,11 @@ export function build(tier: Tier): StudySource {
           [0.0548, -0.052, -0.0155],
           [0.036, -0.058, -0.013],
           [0.016, -0.06, -0.008],
-          [0.0042, -0.0585, -0.0035],
-          [0.0036, -0.0525, -0.001],
+          [0.0042, -0.0585, -0.0045],
+          [0.0032, -0.0572, -0.0008],
+          [0.0031, -0.0542, 0.0001],
+          [0.0031, -0.0522, -0.0022],
+          [0.0031, -0.0528, -0.005],
         ],
         fine,
       ),
@@ -392,7 +410,8 @@ export function build(tier: Tier): StudySource {
     [
       ...feed.slice(0, -1),
       [0.034, -0.0455, 0.001],
-      [0.03, -0.036, 0.005],
+      [0.0302, -0.042, 0.0055],
+      [0.03, -0.034, 0.0052],
       [0.0235, -0.022, 0.0052],
       [0.0205, -0.005, 0.0052],
       [0.0145, 0.0062, 0.0052],
@@ -406,6 +425,7 @@ export function build(tier: Tier): StudySource {
       ...lead.slice(1),
       [-0.05, LAMP + 0.002, 0],
       ...back,
+      ...home,
     ],
     8,
   )
@@ -423,7 +443,12 @@ export function build(tier: Tier): StudySource {
     const [here, next] = [places[best]!, places[best + 1]!]
     return p.add(new Vector3(next[0] - here[0], next[1] - here[1], next[2] - here[2]))
   }
-  const dots = body('current', 'current', { morphs: [slide], laps: 30, unshaded: true })
+  const flip = (p: Vector3) => p.setX(-p.x)
+  const dots = body('current', 'current', {
+    morphs: [(p: Vector3) => flip(slide(flip(p)))],
+    laps: 30,
+    unshaded: true,
+  })
   for (let i = 0; i < COUNT; i++)
     dots(
       new IcosahedronGeometry(0.0019, by(0, 1, 2)).translate(...(places[i] as [number, number, number])),
@@ -432,19 +457,35 @@ export function build(tier: Tier): StudySource {
       true,
     )
 
+  // So far the room was at the left, as in light-switch-motion.ts. A learner first sees the model from the front right, so
+  // the room goes to the right, where the cover and the handle show.
+  const mirror = (geometry: BufferGeometry) => {
+    const flat = geometry.index ? geometry.toNonIndexed() : geometry
+    flat.scale(-1, 1, 1)
+    for (const { array, itemSize } of Object.values(flat.attributes))
+      for (let i = 0; i < array.length; i += 3 * itemSize)
+        for (let k = 0; k < itemSize; k++) {
+          const kept = array[i + itemSize + k]!
+          array[i + itemSize + k] = array[i + 2 * itemSize + k]!
+          array[i + 2 * itemSize + k] = kept
+        }
+    return flat
+  }
+  for (const { pieces } of bodies) for (const piece of pieces) piece.geometry = mirror(piece.geometry)
+
   const Z = new Vector3(0, 0, 1)
   const pose = (phase: number): Record<string, Pose> => {
     const lit = Math.max(lightAt(phase), 1e-3)
     return {
       handle: {
-        position: new Vector3(...PIVOT),
-        rotation: new Quaternion().setFromAxisAngle(Z, turnAt(phase)),
+        position: flip(new Vector3(...PIVOT)),
+        rotation: new Quaternion().setFromAxisAngle(Z, -turnAt(phase)),
       },
       'contact-arm': {
-        position: new Vector3(...ANCHOR),
-        rotation: new Quaternion().setFromAxisAngle(Z, -armAt(phase)),
+        position: flip(new Vector3(...ANCHOR)),
+        rotation: new Quaternion().setFromAxisAngle(Z, armAt(phase)),
       },
-      glow: { position: new Vector3(-0.066, LAMP, 0), scale: new Vector3(lit, lit, lit) },
+      glow: { position: new Vector3(0.066, LAMP, 0), scale: new Vector3(lit, lit, lit) },
       current: { scale: new Vector3(lit, lit, lit) },
     }
   }

@@ -11,8 +11,14 @@
     "removes": "the front half of the wall, the box and the switch"
   },
   "groups": [
-    { "id": "loop", "name": "Part of the loop through the lamp" },
-    { "id": "holds", "name": "Holds or covers other parts" }
+    {
+      "id": "loop",
+      "name": "Part of the loop through the lamp"
+    },
+    {
+      "id": "holds",
+      "name": "Holds or covers other parts"
+    }
   ],
   "parts": [
     {
@@ -32,7 +38,7 @@
     {
       "id": "box",
       "name": "Switch box",
-      "about": "The blue box in the wall. It needs enough room for the switch and all the wires.",
+      "about": "The blue box in the wall. It holds the switch and the ends of the wires.",
       "layer": "shell",
       "group": "holds",
       "sources": ["hawaii-devices"]
@@ -61,7 +67,7 @@
     {
       "id": "contact-arm",
       "name": "Moving contact",
-      "about": "A bent strip of brass that works like a spring. At its end is a small silver button. The spring presses the button closed, unless the handle holds it away.",
+      "about": "A bent strip of metal that works like a spring. At its end is a small silver button. The spring presses the button closed, unless the handle holds it away.",
       "layer": "inside",
       "group": "loop",
       "sources": ["patent-switch"]
@@ -79,7 +85,7 @@
       "name": "Screws",
       "about": "Two brass screws hold the two hot wires. The green screw holds the ground wire.",
       "layer": "inside",
-      "sources": ["hawaii-devices"]
+      "sources": ["hometips-switch", "hawaii-devices"]
     },
     {
       "id": "hot-in",
@@ -100,17 +106,17 @@
     {
       "id": "neutral",
       "name": "Neutral wire",
-      "about": "The white wire from the lamp back to the breaker panel. It passes by the switch without touching it. The yellow cap joins two pieces.",
+      "about": "The white wire from the lamp back to the breaker panel. It passes by the switch without touching it. Under the yellow cap, two pieces are joined.",
       "layer": "inside",
       "group": "loop",
-      "sources": ["hawaii-devices"]
+      "sources": ["hometips-switch", "hawaii-devices"]
     },
     {
       "id": "ground",
       "name": "Ground wire",
       "about": "The bare copper wire. A short piece of it goes to the green screw.",
       "layer": "inside",
-      "sources": ["hawaii-devices"]
+      "sources": ["hometips-switch", "hawaii-devices"]
     },
     {
       "id": "lamp",
@@ -131,7 +137,7 @@
     {
       "id": "off",
       "name": "The switch is off",
-      "body": "The handle points down. Inside, its tip holds the brass strip away. There is a gap between the two silver buttons, so the loop is open. No current flows, and the lamp is dark.",
+      "body": "The handle points down. Inside, its tip holds the metal strip away. There is a gap between the two silver buttons, so the loop is open. No current flows, and the lamp is dark.",
       "parts": ["handle", "contact-arm", "fixed-contact", "lamp"],
       "at": 0.06,
       "closeUp": "contact-arm",
@@ -140,7 +146,7 @@
     {
       "id": "flip",
       "name": "The handle goes up",
-      "body": "A finger pushes the handle up. Inside, its tip goes down and slides off the bend of the brass strip. The strip springs back, and the gap gets smaller.",
+      "body": "A finger pushes the handle up. Inside, its tip goes down and slides off the bend of the metal strip. The strip springs back, and the gap gets smaller.",
       "parts": ["handle", "contact-arm", "fixed-contact"],
       "at": 0.212,
       "closeUp": "contact-arm",
@@ -159,20 +165,32 @@
       "id": "loop",
       "name": "The lamp shines",
       "body": "Follow the dots. They come in on the black wire, pass through the switch, and go up to the lamp. They go back on the white wire, past the switch.",
-      "parts": ["hot-in", "hot-out", "lamp", "neutral", "current"],
+      "parts": [
+        "hot-in",
+        "contact-arm",
+        "fixed-contact",
+        "screws",
+        "hot-out",
+        "lamp",
+        "neutral",
+        "current"
+      ],
       "at": 0.5,
       "sources": ["hometips-switch", "hawaii-devices"]
     },
     {
       "id": "open",
       "name": "Off again",
-      "body": "The handle goes down. Its tip pushes the strip away, and the gap opens. The black wire from the breaker is still connected to it, up to the gap.",
-      "parts": ["handle", "contact-arm", "hot-in", "lamp"],
+      "body": "The handle goes down. Its tip pushes the strip away, and the gap opens. The lamp is dark. The black wire from the breaker still has voltage, all the way to the gap.",
+      "parts": ["handle", "contact-arm", "fixed-contact", "screws", "hot-in", "lamp"],
       "at": 0.84,
       "sources": ["patent-switch", "hometips-switch"]
     }
   ],
-  "speed": { "from": 0.08, "to": 0.08 },
+  "speed": {
+    "from": 0.08,
+    "to": 0.08
+  },
   "facts": [
     {
       "text": "The switch cuts only the hot wire. The white neutral wire is not connected to a plain switch.",
@@ -185,12 +203,13 @@
   ],
   "simplifies": [
     "The lamp is drawn small and close to the switch. In a house it can be many feet away.",
-    "The wires are shorter than real ones, and their outer jackets are left out. So are the screws of the cover plate.",
+    "The wires are shorter than real ones, and their outer jackets are left out. So are the screws that hold the switch and the cover plate.",
     "The dots do not show the speed or the direction of real current. In a house it changes direction many times each second.",
-    "There are many kinds of switches. In some of them the contacts have a different shape. The gap is drawn wide so that it is easy to see.",
-    "A real switch snaps from off to on much faster than this one.",
-    "The breaker panel is not shown. The two wires that end at the bottom go there, and so does the bare one.",
-    "In a real box, the ground wires are joined under a cap. Here you see one wire with a branch."
+    "There are many kinds of switches. In many of them, a small slider sits between the handle and the metal strip. The gap is drawn wide so that it is easy to see.",
+    "A real strip bends. Here it turns as one stiff piece. A real switch also moves much faster.",
+    "The breaker panel is not shown. The three wires that end at the bottom go there.",
+    "In a real box, the ground wires are joined. Here you see one wire with a branch.",
+    "Here the power comes to the switch first. In some houses it comes to the lamp first. Then a white wire at the switch can be a hot wire."
   ],
   "sources": [
     {
@@ -219,19 +238,24 @@
       "quotes": [
         "A standard single-pole switch opens or closes the hot conductor on its way to a light.",
         "With the switch on, the circuit is closed and power can reach the fixture.",
-        "With the switch off, the switch opens the circuit."
+        "With the switch off, the switch opens the circuit.",
+        "The incoming hot conductor connects to one brass terminal.",
+        "The bare copper or green grounding conductor connects to the green screw.",
+        "The white neutral wires generally pass through the switch box and remain connected to each other.",
+        "A white wire connected to a switch is not necessarily a neutral."
       ]
     },
     {
       "id": "patent-switch",
-      "title": "US Patent 5,382,768: Rocker-Type Electrical Switch",
+      "title": "US Patent 5,906,272: Electrical toggle-type switch",
       "publisher": "United States Patent and Trademark Office",
-      "url": "https://patentimages.storage.googleapis.com/d4/ef/f0/ac7845f1826549/US5382768.pdf",
+      "url": "https://patentimages.storage.googleapis.com/69/07/3a/91e72c079bb4d7/US5906272.pdf",
       "accessed": "2026-12-28",
       "use": "reference",
       "quotes": [
-        "the movable button contact 268 is resiliently urged into contact with the fixed button contact 256.",
-        "to separate the button contacts 256 and 268, and open the circuit"
+        "Spring arm movable contacts are biased to engage certain fixed contacts eliminating the need for separate springs.",
+        "nose 202 acts upon the left resilient arm 132 to hold movable contacts 136, 134 away from fixed contacts 124",
+        "to move said at least one movable contact away from said at least one fixed contact to open the circuit"
       ]
     }
   ]
