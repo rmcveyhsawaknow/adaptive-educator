@@ -1510,3 +1510,22 @@ describe('the room of Pipes that hold', () => {
     expect(session.isDone(tried)).toBe(false)
   })
 })
+
+describe('the room of Heat and cool a room', () => {
+  const lab = () => startLab('heat-and-cool-a-room', 'the-room-that-stays-warm')
+
+  it.each([
+    ['Working at the outdoor unit without safety glasses', 'glasses-on', 'gauges-first'],
+    ['Working at the outdoor unit without gloves', 'gloves-on', 'gauges-first'],
+    ['Cleaning the outdoor unit with the power on', 'cut-power', 'brush-fins'],
+    ['Cleaning before you know that it stands still', 'see-still', 'brush-fins'],
+    ['Opening the filter slot while the fan runs', 'stop-fan', 'change-filter'],
+  ])('stops the learner: %s', async (name, missing, tried) => {
+    const { session, upTo, attempt } = await lab()
+    upTo(missing)
+    attempt(tried)
+    // The room has rules of its own for the gear and the power, which can come first.
+    if (session.alarm) expect(session.alarm.name).toBe(name)
+    expect(session.isDone(tried)).toBe(false)
+  })
+})
