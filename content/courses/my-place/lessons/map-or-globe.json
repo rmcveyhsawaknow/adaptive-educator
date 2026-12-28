@@ -1,0 +1,210 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "map-or-globe",
+  "title": "A map or a globe",
+  "summary": "Find land and water on a globe and on a map.",
+  "skills": ["geography.maps.map-symbols"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-key",
+        "type": "choice",
+        "skills": ["geography.maps.map-symbols"],
+        "prompt": "What does the key of a map do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It opens the map like a door.",
+            "feedback": "It is a key of a new kind. What does it tell?"
+          },
+          {
+            "id": "b",
+            "text": "It says who made the map.",
+            "feedback": "Look for the small pictures."
+          },
+          {
+            "id": "c",
+            "text": "It tells what the symbols mean."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "There are small pictures and words in it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The key shows each symbol and what it means.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "globe",
+      "type": "image",
+      "title": "The globe",
+      "image": {
+        "src": "media/a-globe.svg",
+        "alt": "A round globe on a stand, with much blue and some green."
+      },
+      "body": "A **globe** is a model of the Earth. It is round, like the Earth. Blue is water. The other parts are land.",
+      "sources": ["jpl-globe"]
+    },
+    {
+      "id": "turn",
+      "type": "scene",
+      "title": "Turn it",
+      "cue": "focus",
+      "target": "globe",
+      "body": "Here is the globe of this room. Turn it. Do you see more blue, or more land?"
+    },
+    {
+      "id": "blue",
+      "type": "text",
+      "title": "So much water",
+      "body": "Most of the Earth is water. Take ten same parts of the Earth. About seven are sea!",
+      "sources": ["jpl-globe"]
+    },
+    {
+      "id": "both",
+      "type": "image",
+      "title": "Two ways to see the world",
+      "image": {
+        "src": "media/globe-or-map.svg",
+        "alt": "1: a round globe. 2: a flat map of the world."
+      },
+      "body": "A globe is round. You see just one side at a time. A map is flat. You see all of the world at once. You can fold it up, too."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You go on a walk in your town. Do you take a map or a globe?",
+      "work": [
+        "A globe shows the whole Earth. Your town is far too small to see.",
+        "A town map shows the streets."
+      ],
+      "answer": "You take a map of your town."
+    },
+    {
+      "id": "try-globe",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "fold-up",
+        "type": "choice",
+        "skills": ["geography.maps.map-symbols"],
+        "prompt": "You want to see all lands at once, on one sheet. What do you use?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a flat map of the world"
+          },
+          {
+            "id": "b",
+            "text": "a globe",
+            "feedback": "You see one side of a globe. The other side is behind it."
+          },
+          {
+            "id": "c",
+            "text": "a map of a town",
+            "feedback": "It shows just one town."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one is flat and shows the world?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A flat map shows all sides of the world at once.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "which-globe",
+          "type": "choice",
+          "skills": ["geography.maps.map-symbols"],
+          "prompt": "Which picture shows a globe?",
+          "image": {
+            "src": "media/globe-or-map.svg",
+            "alt": "1: a round globe. 2: a flat map of the world."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "picture 1"
+            },
+            {
+              "id": "b",
+              "text": "picture 2",
+              "feedback": "That one is flat. It is a map."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one is round?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A globe is round, like the Earth.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "finger-globe",
+          "type": "choice",
+          "skills": ["geography.maps.map-symbols"],
+          "prompt": "You close your eyes and put a finger on a globe. Where does it land most of the time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "on land",
+              "feedback": "There is less land than water."
+            },
+            {
+              "id": "b",
+              "text": "on water"
+            },
+            {
+              "id": "c",
+              "text": "on the stand",
+              "feedback": "You put it on the globe."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is there more blue or more land?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Most of the Earth is water. So your finger lands on blue more often.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why is a globe round and not flat?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look for a globe or a map of the world. Can you find the place where you live?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you see how the weather of a place changes what people do."
+    }
+  ]
+}

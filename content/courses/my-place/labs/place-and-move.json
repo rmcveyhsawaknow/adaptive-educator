@@ -1,0 +1,267 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "place-and-move",
+  "minutes": 9,
+  "title": "Sort places and trips",
+  "summary": "Which home fits which place? What is on the move?",
+  "skills": ["geography.environment.place-weather", "geography.movement.why-move"],
+  "goal": "Each card lies on a tray that fits.",
+  "difficulty": -2.1,
+  "materials": [
+    {
+      "id": "cold-tray",
+      "name": "Tray “Cold and snow”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "hot-tray",
+      "name": "Tray “Hot and dry”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "lake-tray",
+      "name": "Tray “In a lake”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "warm-boots",
+      "name": "Warm boots",
+      "equipment": "word-card"
+    },
+    {
+      "id": "mud-home",
+      "name": "Cool home of mud and straw",
+      "equipment": "word-card"
+    },
+    {
+      "id": "pole-home",
+      "name": "Home on tall poles",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sun-hat",
+      "name": "Light clothes and a sun hat",
+      "equipment": "word-card"
+    },
+    {
+      "id": "school-boat",
+      "name": "Boat to school",
+      "equipment": "word-card"
+    },
+    {
+      "id": "people-tray",
+      "name": "Tray “People”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "goods-tray",
+      "name": "Tray “Goods”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "news-tray",
+      "name": "Tray “News”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "new-job",
+      "name": "A family moves for a job",
+      "equipment": "word-card"
+    },
+    {
+      "id": "banana-ship",
+      "name": "Bananas go by ship",
+      "equipment": "word-card"
+    },
+    {
+      "id": "a-letter",
+      "name": "A letter tells: It is a boy!",
+      "equipment": "word-card"
+    },
+    {
+      "id": "visit-aunt",
+      "name": "Kim goes to see her aunt",
+      "equipment": "word-card"
+    },
+    {
+      "id": "shoe-truck",
+      "name": "A truck brings shoes",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "places",
+      "title": "Which place fits?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-warm-boots",
+          "instruction": "Warm boots. Which place fits?",
+          "action": "place",
+          "target": "warm-boots",
+          "to": "cold-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is the place like? What helps people there?",
+          "feedback": "Where do your feet get cold and wet?"
+        },
+        {
+          "id": "put-mud-home",
+          "instruction": "A cool home of mud and straw. Which place fits?",
+          "action": "place",
+          "target": "mud-home",
+          "to": "hot-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is the place like? What helps people there?",
+          "feedback": "Where do people want a cool home? Where does mud stay dry?"
+        },
+        {
+          "id": "put-pole-home",
+          "instruction": "A home on tall poles. Which place fits?",
+          "action": "place",
+          "target": "pole-home",
+          "to": "lake-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is the place like? What helps people there?",
+          "feedback": "What do the poles keep the floor away from?"
+        },
+        {
+          "id": "put-sun-hat",
+          "instruction": "Light clothes and a sun hat. Which place fits?",
+          "action": "place",
+          "target": "sun-hat",
+          "to": "hot-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is the place like? What helps people there?",
+          "feedback": "Where is the sun strong?"
+        },
+        {
+          "id": "put-school-boat",
+          "instruction": "A boat to school. Which place fits?",
+          "action": "place",
+          "target": "school-boat",
+          "to": "lake-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What is the place like? What helps people there?",
+          "feedback": "What does a boat need?"
+        }
+      ]
+    },
+    {
+      "id": "moves",
+      "title": "What is on the move?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-new-job",
+          "instruction": "A family moves for a job. Who or what is on the move?",
+          "action": "place",
+          "target": "new-job",
+          "to": "people-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it a person, a thing, or a message?",
+          "feedback": "Who goes to the new town?"
+        },
+        {
+          "id": "put-banana-ship",
+          "instruction": "Bananas go by ship. Who or what is on the move?",
+          "action": "place",
+          "target": "banana-ship",
+          "to": "goods-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it a person, a thing, or a message?",
+          "feedback": "Can you buy bananas?"
+        },
+        {
+          "id": "put-a-letter",
+          "instruction": "A letter tells: It is a boy! Who or what is on the move?",
+          "action": "place",
+          "target": "a-letter",
+          "to": "news-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it a person, a thing, or a message?",
+          "feedback": "What does the letter bring: a thing to use, or a message?"
+        },
+        {
+          "id": "put-visit-aunt",
+          "instruction": "Kim goes to see her aunt. Who or what is on the move?",
+          "action": "place",
+          "target": "visit-aunt",
+          "to": "people-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it a person, a thing, or a message?",
+          "feedback": "Who goes on the trip?"
+        },
+        {
+          "id": "put-shoe-truck",
+          "instruction": "A truck brings shoes. Who or what is on the move?",
+          "action": "place",
+          "target": "shoe-truck",
+          "to": "goods-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Is it a person, a thing, or a message?",
+          "feedback": "Can you buy shoes?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["afd-ganvie", "si-mules"]
+}
