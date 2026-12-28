@@ -232,6 +232,8 @@ export async function write(source: StudySource): Promise<Document> {
   const materials = new Map<Surface, ReturnType<Document['createMaterial']>>()
   const parts = new Map<string, Node>()
   const nodes = new Map<string, Node>()
+  /** Whether a normal changes by more than 1, which short numbers cannot hold: they would cut it off. */
+  let steep = false
   const holders = new Map<string, Node>()
   for (const body of bodies) {
     if (!parts.has(body.part)) {
@@ -288,6 +290,7 @@ export async function write(source: StudySource): Promise<Document> {
           s.cross(t).normalize()
           turned.set((s.lengthSq() ? s.sub(n) : s).toArray(), i * 3)
         }
+        steep ||= !body.laps && turned.some((change) => Math.abs(change) > 1)
         const target = document.createPrimitiveTarget().setAttribute('POSITION', accessor('VEC3', moved))
         // A link of a chain hardly turns on its way to the next place, so it keeps its shading.
         if (!body.laps) target.setAttribute('NORMAL', accessor('VEC3', turned))
@@ -325,7 +328,11 @@ export async function write(source: StudySource): Promise<Document> {
   if (!animation.listChannels().length) animation.dispose()
   await document.transform(
     dedup({ propertyTypes: [PropertyType.ACCESSOR] }),
-    quantize({ quantizePosition: 14, quantizeNormal: 8 }),
+    quantize({
+      quantizePosition: 14,
+      quantizeNormal: 8,
+      ...(steep ? { patternTargets: /^POSITION$/ } : {}),
+    }),
     // After the rounding, because points that were almost the same are the same then.
     weld(),
     prune({ keepAttributes: true, keepLeaves: true }),

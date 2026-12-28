@@ -1,3 +1,7 @@
+import { readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
+import { NodeIO } from '@gltf-transform/core'
+import { KHRMeshQuantization } from '@gltf-transform/extensions'
 import { describe, expect, it } from 'vitest'
 import model from '../../content/models/pea-flower.json'
 import {
@@ -7,6 +11,7 @@ import {
   STIGMA,
   cellAt,
   fallAt,
+  foldAt,
   grainAt,
   growAt,
   inPod,
@@ -76,6 +81,30 @@ describe('the pea flower', () => {
       expect([openAt(phase), fallAt(phase), peaAt(phase)]).toEqual([0, 0, 0])
       expect(podSize(phase)).toEqual(podSize(0))
       expect(all.some((i) => cellAt(i, phase).there || grainAt(i, phase).there)).toBe(false)
+    }
+  })
+
+  it('wrinkles only when the peas are fully grown', () => {
+    expect(foldAt(at('pod'))).toBe(0)
+    expect(peaAt(0.88)).toBe(PEA)
+    expect(foldAt(at('peas'))).toBe(1)
+  })
+
+  // A point that lost its way once drew a line across the picture and made the flower small.
+  it.each(['low', 'medium', 'high'])('moves no point of a petal too far (%s)', async (tier) => {
+    const file = gunzipSync(readFileSync(`content/models/media/pea-flower/${tier}.glbz`))
+    const document = await new NodeIO().registerExtensions([KHRMeshQuantization]).readBinary(file)
+    for (const name of ['sepals', 'banner', 'wings']) {
+      const node = document
+        .getRoot()
+        .listNodes()
+        .find((one) => one.getName() === `${name}-shape`)!
+      const move = node.getMesh()!.listPrimitives()[0]!.listTargets()[0]!.getAttribute('POSITION')!
+      let far = 0
+      for (let i = 0; i < move.getCount(); i++)
+        far = Math.max(far, Math.hypot(...move.getElement(i, [])) * node.getScale()[0])
+      expect(far, name).toBeGreaterThan(0.01)
+      expect(far, name).toBeLessThan(0.2)
     }
   })
 })

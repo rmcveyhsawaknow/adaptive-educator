@@ -28,12 +28,12 @@ export const NEW = 0.97
 
 // --- The pistil: an ovary that lies flat, a style that bends up, and a stigma at its tip ---
 export const OVARY = { from: 6, long: 68, tall: 11.5, wide: 9, wall: 1.7 }
-export const STIGMA: Point = [97, 55, 0]
+export const STIGMA: Point = [97, 45, 0]
 /** The line that the pollen tubes follow: down the style, and along the upper edge of the ovary. */
 export const WAY: readonly Point[] = [
-  [97, 54, 0],
-  [96, 42, 0],
-  [92, 28, 0],
+  [97, 44, 0],
+  [95.5, 35, 0],
+  [91.5, 25, 0],
   [84, 15, 0],
   [74, 8, 0],
 ]
@@ -59,13 +59,15 @@ export function along(line: readonly Point[], share: number): Point {
 }
 
 // --- Pollen ---
-/** Ten stamens stand around the style. The tenth is free of the others. */
+/** Where a stamen stands around the style, as an angle. The first is free of the others, and stands behind them. */
+export const stamenAt = (i: number) => ((i - 5) * PI) / 5 + 0.14
+/** Ten anthers stand around the stigma, and a little higher. */
 export const antherAt = (i: number): Point => {
-  const turn = (i / 10) * 2 * PI + PI / 2
-  return [94 + 7.5 * cos(turn), 44 + (i % 2) * 5, 8.2 * sin(turn)]
+  const turn = stamenAt(i)
+  return [96 + 7.8 * cos(turn), 51 + (i % 2) * 4, 8.2 * sin(turn)]
 }
 /** The anthers on the far side of the cut give the six grains that we follow. */
-const FROM = [4, 5, 6, 3, 7, 4]
+const FROM = [1, 2, 3, 4, 0, 2]
 const landed = (i: number): Point => {
   const turn = PI + (i / 5) * PI
   return [STIGMA[0] + 4.6 * cos(turn), STIGMA[1] + 1.6 + (i % 2) * 2.4, 3.4 * sin(turn) * (i % 5 ? 1 : 0)]
@@ -75,7 +77,7 @@ export function grainAt(i: number, phase: number): { at: Point; there: boolean }
   const fly = smooth(between(phase, 0.1 + i * 0.012, 0.15 + i * 0.012))
   const [from, to] = [antherAt(FROM[i]!), landed(i)]
   const at = from.map((n, axis) => mix(n, to[axis]!, fly)) as Point
-  at[1] += 9 * sin(PI * fly)
+  at[1] += 2 * sin(PI * fly)
   return { at, there: phase >= 0.1 + i * 0.012 && phase < 0.58 }
 }
 /** How long a line is up to each of its points. */
@@ -120,7 +122,7 @@ export const openAt = (phase: number) => (phase >= NEW ? 0 : smooth(between(phas
 export const fallAt = (phase: number) => (phase >= NEW ? 0 : between(phase, 0.55, 0.66))
 
 // --- The ovary grows into a pod, and the young seeds into peas ---
-export const POD = { long: 2.3, tall: 1.85, wide: 1.9 }
+export const POD = { long: 1.95, tall: 1.5, wide: 1.5 }
 export const growAt = (phase: number) => (phase >= NEW ? 0 : smooth(between(phase, 0.58, 0.88)))
 /** The size of the ovary or pod, as a factor in each direction from its place on the stalk. */
 export function podSize(phase: number): Point {
@@ -132,6 +134,9 @@ export function inPod([x, y, z]: Point, phase: number): Point {
   const [a, b, c] = podSize(phase)
   return [OVARY.from + (x - OVARY.from) * a, y * b, z * c]
 }
-/** The radius of a ripe pea, and of one that still grows. */
-export const PEA = 11
-export const peaAt = (phase: number) => (phase >= NEW ? 0 : mix(0, PEA, smooth(between(phase, 0.58, 0.9))))
+/** The radius of a ripe pea. */
+export const PEA = 9.6
+/** The radius of a pea while it grows. */
+export const peaAt = (phase: number) => (phase >= NEW ? 0 : mix(0, PEA, smooth(between(phase, 0.58, 0.88))))
+/** The folds of the wrinkled pea come only when it is fully grown and begins to dry. */
+export const foldAt = (phase: number) => (phase >= NEW ? 0 : smooth(between(phase, 0.87, 0.92)))

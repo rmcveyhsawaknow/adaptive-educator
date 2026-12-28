@@ -24,6 +24,7 @@ import {
   antherAt,
   cellAt,
   fallAt,
+  foldAt,
   grainAt,
   inPod,
   isRound,
@@ -32,10 +33,12 @@ import {
   pieceAt,
   podSize,
   seedAt,
+  stamenAt,
   type Point,
 } from './pea-flower-motion.ts'
 import type { Body, Piece, Pose, StudySource, Tier } from './kit.ts'
 
+const mix = (a: number, b: number, t: number) => a + (b - a) * t
 const { PI, abs, cos, max, min, sin, sqrt } = Math
 
 const COLORS = {
@@ -144,6 +147,17 @@ export function build(tier: Tier): StudySource {
       [x, y, z].map((n) => Math.round((n / mm) * 200)).join(' ')
     /** For each point: where it goes, and how what lies close to it turns and stretches. */
     const goes = new Map<string, { to: Vector3; turn: Matrix3 }>()
+    /** Finds a point again. Numbers are rounded on the way, so it may have the key of a place right beside it. */
+    const near = ({ x, y, z }: Vector3) => {
+      const e = mm / 250
+      for (const a of [0, -e, e])
+        for (const b of [0, -e, e])
+          for (const c of [0, -e, e]) {
+            const found = goes.get(key(x + a, y + b, z + c))
+            if (found) return found
+          }
+      return undefined
+    }
     // The kit asks for a point of the sheet, and then for two that lie close beside it
     let last = { at: new Vector3(), to: new Vector3(), turn: new Matrix3() }
     const add = body(part, part, {
@@ -151,7 +165,7 @@ export function build(tier: Tier): StudySource {
       unshaded: true,
       morphs: [
         (point) => {
-          const found = goes.get(key(point.x, point.y, point.z))
+          const found = near(point)
           if (found) last = { at: point.clone(), ...found }
           return point.clone().sub(last.at).applyMatrix3(last.turn).add(last.to)
         },
@@ -166,7 +180,7 @@ export function build(tier: Tier): StudySource {
           to: new Vector3().fromBufferAttribute(q as BufferAttribute, i).multiplyScalar(mm),
           turn: g[i]!.clone().multiply(f[i]!.clone().invert()),
         })
-      add(a, surface, color, { crease: 60 })
+      add(a, surface, color, { smooth: true })
     }
   }
   const curve = (points: readonly Point[]) =>
@@ -235,8 +249,9 @@ export function build(tier: Tier): StudySource {
     [22, 20, 0],
     [48, 47, 0],
     [84, 73, 0],
-    [116, 70, 0],
-    [132, 44, 0],
+    [115, 68, 0],
+    [131, 43, 0],
+    [130, 16, 0],
   ])
   const standing = spine([
     [3, 5, 0],
@@ -251,7 +266,7 @@ export function build(tier: Tier): StudySource {
     const near = min(1, n / to)
     return near * near * (3 - 2 * near)
   }
-  const broad = (s: number) => 4 + 66 * widen(s, 0.36) * sqrt(max(0, 1 - max(0, (s - 0.6) / 0.4) ** 2.2))
+  const broad = (s: number) => 4 + 66 * widen(s, 0.42) * sqrt(max(0, 1 - max(0, (s - 0.6) / 0.4) ** 2.2))
   const banner =
     (open: boolean): Skin =>
     (s, t) => {
@@ -341,14 +356,12 @@ export function build(tier: Tier): StudySource {
   const anthers = body('anthers', 'anthers')
   for (let i = 0; i < 10; i++) {
     const at = antherAt(i)
-    const turn = (i / 10) * 2 * PI + PI / 2
-    // The free one is on top, over the slit of the others
-    const start: Point =
-      i === 0 ? [8, 14, 0] : [72, -13 * cos(((i - 5) / 4.5) * PI * 0.8) + 1.5, 10.8 * sin(turn) + 0.01]
-    const line: Point[] =
-      i === 0
-        ? [start, [40, 14, 0], [70, 17, 0], [84, 28, 0], at]
-        : [start, [84, start[1] + 6, start[2]], [93 + (at[0] - 94) * 1.05, 26, at[2] * 1.05], at]
+    const turn = stamenAt(i)
+    const [down, aside] = [-13 * cos(turn * 0.8) + 1.5, 10.8 * sin(turn * 0.8)]
+    // The free one lies over the slit of the others
+    const line: Point[] = i
+      ? [[72, down, aside], [84, down + 6, aside], [mix(at[0], 95, 0.2), 27 + down * 0.35, at[2]], at]
+      : [[12, 9.4, -1], [28, 13.4, -1], [70, 14.5, -1], [83, 27, -1], at]
     stamens(new TubeGeometry(curve(line), by(6, 18, 34), 0.75, by(3, 7, 10)), 'membrane', COLORS.filament)
     for (const half of [-1, 1])
       anthers(
@@ -476,29 +489,21 @@ export function build(tier: Tier): StudySource {
   // --- Peas ---
   PEAS.forEach((_, i) => {
     const round = isRound(i)
-    const shape = ball(PEA, by(round ? 12 : 22, 28, 48), by(round ? 8 : 16, 20, 34))
-    if (!round) {
-      const at = shape.attributes.position!
-      const point = new Vector3()
-      for (let k = 0; k < at.count; k++) {
-        point.fromBufferAttribute(at as BufferAttribute, k)
-        const { x, y, z } = point.clone().divideScalar(PEA)
-        const fold =
-          abs(sin(5.2 * x + 2.4 * sin(3.1 * y) + 1.3 * z)) * 0.5 +
-          abs(sin(4.6 * y - 2.1 * sin(2.7 * z) + 1.7 * x)) * 0.5
-        at.setXYZ(
-          k,
-          ...point.multiplyScalar(by(0.52, 0.6, 0.6) + by(0.48, 0.4, 0.4) * fold ** 0.6).toArray(),
-        )
-      }
-      shape.computeVertexNormals()
+    const folds = (point: Vector3) => {
+      const { x, y, z } = point.clone().divideScalar(PEA * mm)
+      const fold =
+        abs(sin(5.2 * x + 2.4 * sin(3.1 * y) + 1.3 * z)) * 0.5 +
+        abs(sin(4.6 * y - 2.1 * sin(2.7 * z) + 1.7 * x)) * 0.5
+      return point.multiplyScalar(0.58 + 0.42 * fold ** 0.6)
     }
-    body(round ? 'round-peas' : 'wrinkled-pea', `pea-${i}`, { unshaded: true })(
-      shape,
+    body(round ? 'round-peas' : 'wrinkled-pea', `pea-${i}`, {
+      unshaded: true,
+      morphs: round ? undefined : [folds],
+    })(
+      ball(PEA, by(round ? 12 : 22, 28, 48), by(round ? 8 : 16, 20, 34)),
       'plastic',
       round ? COLORS.pea : COLORS.wrinkled,
-      // Sharp edges show the folds better
-      round ? { smooth: true } : { crease: by(12, 40, 40) },
+      { smooth: true },
     )
   })
 
@@ -527,8 +532,8 @@ export function build(tier: Tier): StudySource {
     made['ovules'] = { position: root, scale: young }
     const eggs = phase >= NEW || phase < 0.64 ? size : none
     for (const letter of ['R', 'r']) made[`eggs-${letter}`] = { position: root, scale: eggs }
-    // The style dries to a small beak at the tip of the pod
-    const beak = 1 - 0.72 * fall
+    // The style dries up at the tip of the pod
+    const beak = max(1e-5, 1 - fall)
     const tip = inPod([from + long, 0, 0], phase)
     const start = inPod([from + long, 0, 0], 0)
     const styleAt = new Vector3(...STIGMA).sub(new Vector3(...start)).multiplyScalar(beak)
@@ -557,6 +562,7 @@ export function build(tier: Tier): StudySource {
         position: place([px, 0, pz]),
         rotation: new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), i * 0.7),
         scale: r > 0.01 ? new Vector3(r, r, r) : none,
+        ...(isRound(i) ? {} : { morphs: [foldAt(phase)] }),
       }
     })
     return made
