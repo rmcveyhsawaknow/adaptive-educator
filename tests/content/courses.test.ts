@@ -1345,3 +1345,30 @@ describe('the car of Find the fault', () => {
     expect(session.isDone('mend')).toBe(false)
   })
 })
+
+describe('the shed of Frame a wall', () => {
+  const lab = () => startLab('frame-a-wall', 'a-wall-for-the-shed')
+
+  it('does not take the closer spacing for the largest one', async () => {
+    const { session, world, upTo, act } = await lab()
+    upTo('spacing')
+    act('frame', 'inspect')
+    world.set('frame', 'spacing', 16)
+    session.check()
+    expect(session.isDone('spacing')).toBe(false)
+    world.set('frame', 'spacing', 24)
+    session.check()
+    expect(session.isDone('spacing')).toBe(true)
+  })
+
+  it('stops a drill without glasses, or one that nobody has looked at', async () => {
+    const { session, world, upTo, act } = await lab()
+    upTo('glasses-on')
+    if (world.held) world.perform(`put-back:${world.held}`)
+    expect(world.perform('pick-up:drill')).toMatchObject({ done: false, unsafe: true })
+    act('glasses', 'wear')
+    act('frame', 'use', 'drill')
+    expect(session.alarm?.name).toBe('Using a drill that you did not check')
+    expect(world.value('frame', 'fastened')).not.toBe(true)
+  })
+})
