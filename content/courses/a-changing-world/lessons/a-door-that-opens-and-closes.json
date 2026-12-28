@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-door-that-opens-and-closes",
+  "title": "A door that opens and closes",
+  "summary": "Use numbers and laws to split history into periods.",
+  "skills": ["social-studies.history.us-history-change"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "place": {
+    "variant": "a-changing-world",
+    "bay": "america"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-continuity",
+        "type": "choice",
+        "skills": ["social-studies.history.us-history-change"],
+        "prompt": "Reading tests kept Black people in Mississippi from voting from 1890 to 1965. What is this 75-year stretch an example of?",
+        "options": [
+          {
+            "id": "a",
+            "text": "continuity, held up by laws and violence"
+          },
+          {
+            "id": "b",
+            "text": "a turning point, because it was so long",
+            "feedback": "What changed in the middle of these years?"
+          },
+          {
+            "id": "c",
+            "text": "a spark that set off the Civil War",
+            "feedback": "A spark takes a moment."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Did it change, or stay the same?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It lasted because people with power kept it going.",
+        "difficulty": 2,
+        "sources": ["usccr"]
+      }
+    },
+    {
+      "id": "chart",
+      "type": "image",
+      "title": "Down and up again",
+      "image": {
+        "src": "media/born-abroad.svg",
+        "alt": "Bar chart: people born in another country, percent of all people in the United States. 1850: 9.7. 1890: 14.8. 1970: 4.7. 2024: 14.8."
+      },
+      "body": "How many people in the United States were born in another country? Compare the bars of 1890 and 2024, and then look at the one from 1970. (Between these years, there are more numbers that the chart does not show.)",
+      "sources": ["census"]
+    },
+    {
+      "id": "laws",
+      "type": "text",
+      "title": "Three laws",
+      "body": "Laws moved the door.\n\n- 1882: The **Chinese Exclusion Act** bans workers from China. It is the first important law to keep a group out. It stays until 1943.\n- 1924: **Quotas**, highest numbers for each country outside the Americas, become strict and lasting. A first quota law came in 1921. They are set so that most people come from the north and west of Europe. Most people from Asia are kept out.\n- 1965: These quotas end. New limits take their place, but they no longer favor one part of Europe.",
+      "sources": ["archives-exclusion", "mpi-1924"]
+    },
+    {
+      "id": "period",
+      "type": "text",
+      "title": "Where to cut",
+      "body": "To make sense of a long time, historians cut it into **periods**. The borders are *their* decision. A good border stands where the direction changes. For immigration, 1924 and 1965 make sense. For the right to vote, 1870, 1890 and 1965 do."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What changed between 1890 and 2024, and what stayed the same?",
+      "work": [
+        "Share born abroad: 14.8% in both years. In between, it fell to 4.7%.",
+        "Where from? In the middle of the 1800s, nine of ten came from Europe. In 2024, about half came from Latin America, and three of ten from Asia.",
+        "The argument about who “fits in” is old: it was there in 1882, in 1924 and today."
+      ],
+      "answer": "The share is the same, but this hides two great changes: the fall in between, and the places that people come from.",
+      "sources": ["census", "archives-exclusion"]
+    },
+    {
+      "id": "try-claim",
+      "type": "check",
+      "title": "Same number, same story?",
+      "item": {
+        "id": "same-share",
+        "type": "choice",
+        "skills": ["social-studies.history.us-history-change"],
+        "prompt": "The chart shows the share of people in the United States who were born abroad. Someone says: “It was 14.8% in 1890 and in 2024. So nothing has changed.” What is the best answer?",
+        "image": {
+          "src": "media/born-abroad.svg",
+          "alt": "Bar chart: people born in another country, percent of all people in the United States. 1850: 9.7. 1890: 14.8. 1970: 4.7. 2024: 14.8."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "That is right, because both of the numbers are exactly the same.",
+            "feedback": "What lies between the two years?"
+          },
+          {
+            "id": "b",
+            "text": "It fell in between, and people come from other places now."
+          },
+          {
+            "id": "c",
+            "text": "That is wrong, because one of the numbers must be a mistake.",
+            "feedback": "Both come from the Census Bureau."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look at 1970. And where did people come from?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two equal end points can hide a lot of change.",
+        "difficulty": 2,
+        "sources": ["census"]
+      },
+      "others": [
+        {
+          "id": "share-fall",
+          "type": "numeric",
+          "skills": ["social-studies.history.us-history-change"],
+          "prompt": "The chart shows the share of people in the United States who were born abroad. By how many percentage points did it fall from 1890 to 1970?",
+          "image": {
+            "src": "media/born-abroad.svg",
+            "alt": "Bar chart: people born in another country, percent of all people in the United States. 1850: 9.7. 1890: 14.8. 1970: 4.7. 2024: 14.8."
+          },
+          "answer": 10.1,
+          "unit": "points",
+          "hints": [
+            {
+              "text": "Subtract.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "14.8 − 4.7 = 10.1.",
+          "difficulty": 1.55,
+          "mistakes": [
+            {
+              "answer": 19.5,
+              "feedback": "Subtract, and do not add."
+            }
+          ]
+        },
+        {
+          "id": "how-many-people",
+          "type": "numeric",
+          "skills": ["social-studies.history.us-history-change"],
+          "prompt": "In 2024, about 340 million people lived in the United States, and 14.8% of them were born abroad. About how many million is this? Round to a whole number.",
+          "answer": 50,
+          "unit": "million people",
+          "hints": [
+            {
+              "text": "Take 15% of 340 to get close.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "340 × 0.148 = 50.3.",
+          "difficulty": 2.45,
+          "sources": ["census"],
+          "mistakes": [
+            {
+              "answer": 51,
+              "feedback": "This is 15%. Use 14.8%."
+            },
+            {
+              "answer": 503,
+              "feedback": "Check the decimal point."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-border",
+      "type": "check",
+      "title": "Where would you cut?",
+      "item": {
+        "id": "period-border",
+        "type": "choice",
+        "skills": ["social-studies.history.us-history-change"],
+        "prompt": "You write about immigration from Asia to the United States. Which cut makes the most sense?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1900, because a new century begins",
+            "feedback": "Did anything change for these people in that year?"
+          },
+          {
+            "id": "b",
+            "text": "1945, because the Second World War ends",
+            "feedback": "This is a border for another story."
+          },
+          {
+            "id": "c",
+            "text": "1965, because the quotas end"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "In which year does the direction change for *this* story?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After it, the share of people from Asia grew strongly.",
+        "difficulty": 2,
+        "sources": ["archives-exclusion", "census"]
+      },
+      "others": [
+        {
+          "id": "first-ban",
+          "type": "choice",
+          "skills": ["social-studies.history.us-history-change"],
+          "prompt": "Which group did the law of 1882 keep out?",
+          "options": [
+            {
+              "id": "a",
+              "text": "farmers from Ireland",
+              "feedback": "The law named another country."
+            },
+            {
+              "id": "b",
+              "text": "workers from China"
+            },
+            {
+              "id": "c",
+              "text": "teachers from Canada",
+              "feedback": "The law named another country."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look at the name of the law.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The law was called the Chinese Exclusion Act.",
+          "difficulty": 1.55,
+          "sources": ["archives-exclusion"]
+        },
+        {
+          "id": "other-story",
+          "type": "choice",
+          "skills": ["social-studies.history.us-history-change"],
+          "prompt": "One historian cuts American history at 1920, and another one at 1965. Can both be right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, because each asks another question."
+            },
+            {
+              "id": "b",
+              "text": "No, because there is only one true border.",
+              "feedback": "Periods are tools that people make."
+            },
+            {
+              "id": "c",
+              "text": "Yes, because dates do not matter in history.",
+              "feedback": "They matter. But which date matters depends on the question."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What could each one be writing about?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The first may write about women’s right to vote, and the second about civil rights.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your own periods",
+      "body": "Take the history of your family, your street or your school. Where would you put a border between two periods? What changed there, and what went on?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Three witnesses”. You become the historian, and your sources do not agree."
+    }
+  ]
+}

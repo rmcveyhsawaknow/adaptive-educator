@@ -1,0 +1,296 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "build-a-case",
+  "title": "Build a case",
+  "summary": "Write a claim about the past, back it up, and answer the other side.",
+  "skills": ["social-studies.history.historical-argument"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "variant": "a-changing-world",
+    "bay": "workroom"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-check",
+        "type": "choice",
+        "skills": ["social-studies.history.historical-argument"],
+        "prompt": "You have a letter from a mine owner who says that his mine is safe. What do you do first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Throw it away, because he has a good reason to lie.",
+            "feedback": "It still shows what he wanted people to think."
+          },
+          {
+            "id": "b",
+            "text": "Believe it, because he knows the mine best.",
+            "feedback": "He also has something to lose."
+          },
+          {
+            "id": "c",
+            "text": "Keep it, and look for another source."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is his purpose? Who could check it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "For example a doctor’s list of injured miners.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "More than an opinion",
+      "body": "“Life got better.” “Life got worse.” Two students shout at each other, and both have sources. A historian does something else: they build a **case**."
+    },
+    {
+      "id": "numbers",
+      "type": "text",
+      "title": "Output and wages",
+      "body": "Here is one more piece. The historian Robert Allen used numbers that others had put together. Between 1780 and 1840, what each worker *made* rose by 46%. What each worker could *buy with the wage* rose by only 12%. After 1840, this turned: from 1840 to 1900, output rose by 90%, and wages by 123%.",
+      "sources": ["allen-pause"]
+    },
+    {
+      "id": "parts",
+      "type": "text",
+      "title": "Four parts",
+      "body": "A case has four parts.\n\n- **Claim**: your answer to the question, with its limits: *who*, *where*, *when*.\n- **Evidence**: from *several* sources of different kinds.\n- **Reasoning**: why this evidence supports the claim.\n- **Counterclaim**: the best point of the other side, and your answer to it."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Did the factories make life better for British workers before 1840? Build a case.",
+      "work": [
+        "*Claim:* Before 1840, many workers in the factory cities gained little and paid a high price.",
+        "*Evidence:* Wages rose by only 12% in 60 years. In Manchester, workers’ families died at 17 on average, and in the country district of Rutland at 38. Crabtree was at the mill for 14 hours a day at the age of eight.",
+        "*Reasoning:* A little more money does not make up for shorter lives and lost childhoods.",
+        "*Counterclaim:* Ure says that wages were good. But he wrote to praise the factories, and the numbers show slow growth."
+      ],
+      "answer": "The claim says *before 1840*. After 1840, wages rose fast, and the answer could be a different one.",
+      "sources": ["allen-pause", "chadwick", "crabtree", "ure"]
+    },
+    {
+      "id": "try-claim",
+      "type": "check",
+      "title": "Which claim is the strongest?",
+      "item": {
+        "id": "claim-with-limits",
+        "type": "choice",
+        "skills": ["social-studies.history.historical-argument"],
+        "prompt": "Which claim about the railways in India under British rule is built best? (You would still have to check it.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "The railways were the best thing that ever happened to India and its people.",
+            "feedback": "Who says so? And for whom?"
+          },
+          {
+            "id": "b",
+            "text": "Under British rule, they moved goods, but British companies gained more than farmers."
+          },
+          {
+            "id": "c",
+            "text": "Railways are good.",
+            "feedback": "Where? When? For whom?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one can be tested, and names different groups?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says who gained what, and it can be checked with sources.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "parts-of-case",
+          "type": "match",
+          "skills": ["social-studies.history.historical-argument"],
+          "prompt": "Match each sentence with its part of the case. (This example is made up.)",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "“The canal helped the town to grow.”",
+              "right": "claim"
+            },
+            {
+              "id": "p2",
+              "left": "“From 1810 to 1830, the number of shops rose from 12 to 60.”",
+              "right": "evidence"
+            },
+            {
+              "id": "p3",
+              "left": "“Some say that the new road did it. But the road came in 1835.”",
+              "right": "counterclaim, with an answer"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which one has numbers? Which one speaks about the other side?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The claim answers the question. The evidence was counted. The last one takes up the other side.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "weak-spot",
+          "type": "choice",
+          "skills": ["social-studies.history.historical-argument"],
+          "prompt": "Claim: “All workers were better off in 1840.” Evidence: “Wages rose by 12% on average.” What is the weak spot?",
+          "options": [
+            {
+              "id": "a",
+              "text": "12% is a small number, so it must be wrong.",
+              "feedback": "A small number can be right."
+            },
+            {
+              "id": "b",
+              "text": "Wages have nothing to do with being better off.",
+              "feedback": "They are a part of it."
+            },
+            {
+              "id": "c",
+              "text": "An average hides who gets nothing."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look at the word “all”, and at the word “average”.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“All” is far too strong. Better: “On average, wages rose a little.”",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-counter",
+      "type": "check",
+      "title": "Answer the other side",
+      "item": {
+        "id": "answer-the-other",
+        "type": "choice",
+        "skills": ["social-studies.history.historical-argument"],
+        "prompt": "You claim that Japan’s change after 1868 hurt farmers. The other side says: “But their children could go to school.” Which answer is the best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "That is true, but the taxes hurt families at once."
+          },
+          {
+            "id": "b",
+            "text": "Schools are not important.",
+            "feedback": "Do not push a good point away."
+          },
+          {
+            "id": "c",
+            "text": "I have found more sources than you, so I am right about this.",
+            "feedback": "This does not answer the point."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "A good answer first says what is right about the point.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It accepts what is true, and then it weighs.",
+        "difficulty": 2.3,
+        "sources": ["whe-meiji", "afe-meiji"]
+      },
+      "others": [
+        {
+          "id": "best-counter",
+          "type": "choice",
+          "skills": ["social-studies.history.historical-argument"],
+          "prompt": "Claim: “The new road made the village rich.” (This example is made up.) Which one is a *counterclaim*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The road is 9 km long, and it has two bridges.",
+              "feedback": "This is a fact about the road."
+            },
+            {
+              "id": "b",
+              "text": "A mine made the village rich."
+            },
+            {
+              "id": "c",
+              "text": "The road was built in 1840.",
+              "feedback": "This is a fact about the road."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one speaks against the claim?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It gives another reason for the same result.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "change-claim",
+          "type": "choice",
+          "skills": ["social-studies.history.historical-argument"],
+          "prompt": "You find a new source: in three factory towns, workers lived longer than in the countryside. (This example is made up.) What is the best thing to do with your claim that cities were deadly for workers?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave the source out, so that the case stays clear and strong.",
+              "feedback": "Then you hide what speaks against you."
+            },
+            {
+              "id": "b",
+              "text": "Drop the claim at once.",
+              "feedback": "Three towns do not undo all other evidence."
+            },
+            {
+              "id": "c",
+              "text": "Name the source, and limit the claim."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What would an honest judge do with it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A claim that takes in the hard evidence gets stronger.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "write",
+      "type": "text",
+      "title": "Your own case",
+      "body": "Now write your own case in six sentences: *Was 1868 good for the people of Japan?* Use a claim with limits, two pieces of evidence, your reasoning, and one counterclaim with an answer. Read it aloud to someone who disagrees."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “One event, three historians”. They know the same facts and still disagree. How can that be?"
+    }
+  ]
+}
