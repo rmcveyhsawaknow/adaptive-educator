@@ -507,6 +507,20 @@ describe('the hand bath of Energy moves', () => {
   })
 })
 
+describe('the two cards of Follow and explain', () => {
+  it('does not take 100 mL and two spoons for what Sam does', async () => {
+    const { session, upTo, act, attempt } = await startLab('follow-and-explain', 'two-cards')
+    upTo('sam-soda')
+    act('beaker-one', 'use', 'vinegar')
+    for (let i = 0; i < 2; i++) act('beaker-one', 'use', 'soda')
+    expect(session.isDone('sam-soda')).toBe(false)
+    act('sink', 'use', 'beaker-one')
+    act('beaker-one', 'use', 'vinegar')
+    for (const id of ['sam-soda', 'sam-ph']) attempt(id)
+    expect(session.isDone('sam-ph')).toBe(true)
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',
