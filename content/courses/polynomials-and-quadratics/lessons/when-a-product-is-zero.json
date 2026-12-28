@@ -1,0 +1,282 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-a-product-is-zero",
+  "title": "When a product is zero",
+  "summary": "Solve quadratic equations by factoring and with square roots.",
+  "skills": ["math.algebra.quadratics"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-factor2",
+        "type": "choice",
+        "skills": ["math.algebra.quadratics"],
+        "prompt": "Factor $x^2 + x - 12$.",
+        "options": [
+          {
+            "id": "a",
+            "text": "$(x - 4)(x + 3)$",
+            "feedback": "Their sum is −1."
+          },
+          {
+            "id": "b",
+            "text": "$(x + 6)(x - 2)$",
+            "feedback": "Their sum is 4."
+          },
+          {
+            "id": "c",
+            "text": "$(x + 4)(x - 3)$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "You need the product −12 and the sum 1.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 × (−3) = −12, and 4 − 3 = 1.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "ball",
+      "type": "image",
+      "title": "When does it land?",
+      "image": {
+        "src": "media/ball.svg",
+        "alt": "The height of a ball as a curve. It starts at 64 feet, reaches its top at (1.5, 100), and is at 0 after 4 seconds."
+      },
+      "body": "Someone throws a ball up from a roof that is 64 feet high. After t seconds, its height is $h = -16t^2 + 48t + 64$ feet. 64 is the start. 48t is the push upward: 48 feet per second. And $-16t^2$ is the pull of gravity. When does the ball hit the ground? Then h is 0. So you must solve $-16t^2 + 48t + 64 = 0$.",
+      "sources": ["os-height"]
+    },
+    {
+      "id": "zero",
+      "type": "text",
+      "title": "Only zero does this",
+      "body": "You can’t get t alone by undoing steps, because it is there twice. But look at this: if a product is 0, at least one of its factors must be 0. This is the **zero product property**. So $(x - 2)(x + 7) = 0$ means x − 2 = 0 or x + 7 = 0. The solutions are 2 and −7. It works *only* with zero. If a product is 12, you do not know the factors."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "When does the ball hit the ground? Solve $-16t^2 + 48t + 64 = 0$.",
+      "work": [
+        "Divide by −16: $t^2 - 3t - 4 = 0$.",
+        "Factor: $(t - 4)(t + 1) = 0$.",
+        "So t = 4 or t = −1.",
+        "Back to the story: −1 is one second *before* the throw. This does not fit."
+      ],
+      "answer": "After 4 seconds."
+    },
+    {
+      "id": "order",
+      "type": "text",
+      "title": "First zero, then factor",
+      "body": "So the recipe is: bring everything to one side, so that the other side is 0. Factor. Set each factor equal to 0. And never divide by x. In $x^2 = 5x$, you would lose the solution 0. Write $x^2 - 5x = 0$ and $x(x - 5) = 0$. The solutions are 0 and 5."
+    },
+    {
+      "id": "roots",
+      "type": "text",
+      "title": "Plus or minus",
+      "body": "If x is there only once, you can undo the steps. From $(x - 3)^2 = 49$, take the square root. But *two* numbers have the square 49: 7 and −7. We write ±7. So x − 3 = 7 or x − 3 = −7, and x is 10 or −4. If the square root does not come out exactly, keep the root sign: $x^2 = 5$ has the solutions $\\pm\\sqrt{5}$. This is exact, and 2.24 is not.",
+      "sources": ["os-quad"]
+    },
+    {
+      "id": "try-solve",
+      "type": "check",
+      "title": "Solve",
+      "item": {
+        "id": "solve-larger",
+        "type": "numeric",
+        "skills": ["math.algebra.quadratics"],
+        "prompt": "Solve $x^2 - 4x = 21$. What is the *larger* solution?",
+        "answer": 7,
+        "hints": [
+          {
+            "text": "Bring the 21 to the left side first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$x^2 - 4x - 21 = 0$, so $(x - 7)(x + 3) = 0$. The solutions are 7 and −3.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": -3,
+            "feedback": "This is the smaller one."
+          },
+          {
+            "answer": 25,
+            "feedback": "You can’t set x equal to 21 or x − 4 equal to 21. The product must be 0."
+          },
+          {
+            "answer": 3,
+            "feedback": "Set each factor equal to 0, and solve. Watch the signs."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "solve-product",
+          "type": "numeric",
+          "skills": ["math.algebra.quadratics"],
+          "prompt": "Solve $(x - 6)(x + 1) = 0$. What is the larger solution?",
+          "answer": 6,
+          "hints": [
+            {
+              "text": "For which x is the first factor 0? And the second one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "x − 6 = 0 gives 6. x + 1 = 0 gives −1.",
+          "difficulty": 1.25,
+          "mistakes": [
+            {
+              "answer": -1,
+              "feedback": "This is the smaller one."
+            },
+            {
+              "answer": 1,
+              "feedback": "For which x is x + 1 equal to 0?"
+            }
+          ]
+        },
+        {
+          "id": "solve-square",
+          "type": "numeric",
+          "skills": ["math.algebra.quadratics"],
+          "prompt": "Solve $2(x + 1)^2 = 72$. What is the *smaller* solution?",
+          "answer": -7,
+          "hints": [
+            {
+              "text": "Get the square alone first. Which two numbers have this square?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Divide by 2: $(x + 1)^2 = 36$. So x + 1 is 6 or −6, and x is 5 or −7.",
+          "difficulty": 2.15,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "This is the larger one. What about −6?"
+            },
+            {
+              "answer": -37,
+              "feedback": "Take the square root of 36."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-think",
+      "type": "check",
+      "title": "Check the solutions",
+      "item": {
+        "id": "lost-solution",
+        "type": "choice",
+        "skills": ["math.algebra.quadratics"],
+        "prompt": "Mia solves $x^2 = 9x$. She divides both sides by x and gets x = 9. What do you say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "All correct.",
+            "feedback": "Try x = 0 in the equation."
+          },
+          {
+            "id": "b",
+            "text": "She lost the solution 0."
+          },
+          {
+            "id": "c",
+            "text": "It should be x = 3.",
+            "feedback": "3 × 3 is 9, but 9 × 3 is 27."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is there another number that fits?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You may only divide by x if x is not 0. $x(x - 9) = 0$ gives both solutions: 0 and 9.",
+        "difficulty": 1.75
+      },
+      "others": [
+        {
+          "id": "solve-roots",
+          "type": "choice",
+          "skills": ["math.algebra.quadratics"],
+          "prompt": "What are the solutions of $x^2 = 64$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "8 and −8"
+            },
+            {
+              "id": "b",
+              "text": "8 only",
+              "feedback": "What is −8 times −8?"
+            },
+            {
+              "id": "c",
+              "text": "32 and −32",
+              "feedback": "A square is not “times 2”."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which numbers have the square 64?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8 × 8 = 64, and −8 × −8 = 64.",
+          "difficulty": 1.3
+        },
+        {
+          "id": "garden-width",
+          "type": "numeric",
+          "skills": ["math.algebra.quadratics"],
+          "prompt": "A rectangle is 5 meters longer than it is wide. Its area is 84 square meters. How wide is it, in meters?",
+          "answer": 7,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "Write an equation for the area. Then bring everything to one side.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$w(w + 5) = 84$, so $w^2 + 5w - 84 = 0$ and $(w + 12)(w - 7) = 0$. A width can’t be −12.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "This is the length."
+            },
+            {
+              "answer": -12,
+              "feedback": "A width can’t be negative."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Before the throw",
+      "body": "For the ball, the solution −1 did not fit. Does this mean that −1 is wrong for the *equation*? What would −1 second mean for the curve?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Fill the corner”. What do you do when no pair fits?"
+    }
+  ]
+}
