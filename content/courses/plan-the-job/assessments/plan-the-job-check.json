@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "plan-the-job-check",
-  "minutes": 30,
+  "minutes": 33,
   "title": "Show what you can do",
-  "summary": "Twenty questions about plans, scale, materials lists and costs.",
+  "summary": "Twenty questions about plans, scale, materials lists and costs, and one task with a model of a house.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -169,6 +169,69 @@
       "explanation": "One stroke stands for feet, and 5 × 12 = 60.",
       "difficulty": 1.3,
       "sources": ["sweethome-symbols"]
+    },
+    {
+      "id": "check-house",
+      "type": "task",
+      "skills": ["practical.drawings.read-plan"],
+      "prompt": "Show how a house becomes a plan, with no hints.",
+      "explanation": "The windows begin 3 feet above the floor and end higher than 4 feet. So the cut goes through the glass. In step 4 the walls are drawn, but the symbols are still missing.",
+      "difficulty": 1.4,
+      "points": 1,
+      "sources": ["wiki-plan"],
+      "goal": "Cut the house open. Look closely at the parts made of glass that the cut goes through. Then stop at the step in which the sheet shows only thick lines with gaps.",
+      "materials": [
+        {
+          "id": "test-house",
+          "name": "Clubhouse",
+          "equipment": "study-model",
+          "model": "clubhouse"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-cut",
+              "instruction": "Cut the house open.",
+              "action": "set",
+              "target": "test-house",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-glass",
+              "instruction": "Look closely at the parts made of glass that the cut goes through.",
+              "action": "inspect",
+              "target": "test-house-windows",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "They are in the outer walls, and light comes in through them."
+            },
+            {
+              "id": "t-draw",
+              "instruction": "Stop at the step in which the sheet shows only thick lines with gaps.",
+              "action": "set",
+              "target": "test-house",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "At this moment the walls are drawn, but there are no arcs and no sizes yet."
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-scale",

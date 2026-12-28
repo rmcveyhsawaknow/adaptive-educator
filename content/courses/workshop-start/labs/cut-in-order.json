@@ -1,16 +1,16 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "cut-in-order",
-  "minutes": 14,
+  "minutes": 18,
   "title": "Cut a board in the right order",
-  "summary": "Plan the steps, then cut one board to 10 inches. Use a real saw only when an adult who knows it is with you.",
+  "summary": "Look inside a vise. Plan the steps, then cut one board to 10 inches. Use a real saw only when an adult who knows it is with you.",
   "skills": ["practical.working.sequence-steps", "practical.safety.spot-hazards"],
   "difficulty": -0.5,
   "place": {
     "bay": "woodworking-bench"
   },
   "guidance": ["guided", "hinted", "independent"],
-  "goal": "One board is cut to 10 inches (about 25 centimeters) and measured. Your eyes were safe, the saw was checked, and the vise held the board before you cut.",
+  "goal": "First look at the model of a vise. It is on its own stand. Cut it open. Find the small part that stays still while the screw turns in it. Stop at the step “The board is held”. Then you cut a board. At the end, one board is cut to 10 inches (about 25 centimeters) and measured. Your eyes were safe, the saw was checked, and the vise held the board before you cut.",
   "materials": [
     {
       "id": "glasses",
@@ -57,9 +57,60 @@
       "id": "welder",
       "name": "Welder",
       "equipment": "welder"
+    },
+    {
+      "id": "model-vise",
+      "name": "Model of a vise",
+      "equipment": "study-model",
+      "model": "bench-vise"
     }
   ],
   "stages": [
+    {
+      "id": "look",
+      "title": "Look inside a vise",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-vise",
+          "instruction": "Look at the model of a vise. Set the view to cut open.",
+          "action": "set",
+          "target": "model-vise",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the model.",
+          "feedback": "You cannot see inside yet. Choose the view that is cut open."
+        },
+        {
+          "id": "find-nut",
+          "instruction": "The screw turns inside one small part. This part stays still. Find it. Look at it closely.",
+          "action": "inspect",
+          "target": "model-vise-nut",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is under the bench. The screw goes through it.",
+          "feedback": "This part is small. The screw goes right through it.",
+          "find": true
+        },
+        {
+          "id": "step-hold",
+          "instruction": "Go through the steps. Stop when both jaws press on the board.",
+          "action": "set",
+          "target": "model-vise",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "Look for two red arrows.",
+          "feedback": "Do both jaws press now? Read the names of the steps."
+        }
+      ]
+    },
     {
       "id": "ready",
       "title": "Get ready",
@@ -241,8 +292,8 @@
       "safety": 0.3,
       "time": 0
     },
-    "targetMinutes": 14,
+    "targetMinutes": 18,
     "passScore": 0.7
   },
-  "sources": ["osha-3080"]
+  "sources": ["osha-3080", "wiki-vise"]
 }
