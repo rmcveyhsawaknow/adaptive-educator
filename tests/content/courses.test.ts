@@ -132,6 +132,26 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
   }
 }
 
+const ROOM_7_BY_5: [number, number][] = [
+  [0, 0],
+  [7, 0],
+  [7, 5],
+  [0, 5],
+]
+/** Where the corners of a drawing go, for steps that ask for its area or perimeter. */
+const CORNERS: Record<string, [number, number][]> = {
+  'draw-area': ROOM_7_BY_5,
+  'draw-walls': ROOM_7_BY_5,
+}
+
+/** Moves the points of a graph board, one after the other. */
+function drawCorners(world: World, board: string, corners: [number, number][]) {
+  corners.forEach(([x, y], index) => {
+    world.set(board, `x${index + 1}`, x)
+    world.set(board, `y${index + 1}`, y)
+  })
+}
+
 /** Does one step the way a learner would, by the actions on offer. Returns why it could not be done. */
 function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pieces: string[]) {
   const { action, target, with: tool, to, check } = step
@@ -147,7 +167,8 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
   }
   if (action === 'set') {
     const value = check.type === 'range' ? (check.min + check.max) / 2 : 'value' in check ? check.value : ''
-    if (typeof value === 'number' && 'property' in check) world.set(target, check.property, value)
+    if (CORNERS[step.id]) drawCorners(world, target, CORNERS[step.id]!)
+    else if (typeof value === 'number' && 'property' in check) world.set(target, check.property, value)
     else {
       const next = world
         .actionsFor(target)
@@ -1182,6 +1203,32 @@ describe('the lab of Ratios and percent', () => {
     expect(session.isDone('give-tens')).toBe(true)
     expect(session.result).toBeFalsy()
     act('one-3', 'pick-up')
+  })
+})
+
+describe('the lab of Proportions at work', () => {
+  it('sends back a room of the right area with wrong walls, and paint that costs too much with tax', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('proportions-at-work', 'plan-a-clubroom')
+    upTo('draw-area')
+    // The same area, but one wall leans.
+    drawCorners(world, 'graph', [
+      [0, 0],
+      [7, 0],
+      [9, 5],
+      [2, 5],
+    ])
+    session.check()
+    expect(session.isDone('draw-area')).toBe(true)
+    session.check()
+    expect(session.isDone('draw-walls')).toBe(false)
+    drawCorners(world, 'graph', CORNERS['draw-area']!)
+    session.check()
+    expect(session.isDone('draw-walls')).toBe(true)
+    for (const id of ['floor-area', 'floor-full', 'floor-price']) attempt(id)
+    act('buy', 'place', 'paint-b')
+    expect(session.feedback).toMatchObject({ kind: 'miss' })
+    act('paint-b', 'pick-up')
+    attempt('choose-paint')
     expect(session.result).toBeTruthy()
   })
 })
