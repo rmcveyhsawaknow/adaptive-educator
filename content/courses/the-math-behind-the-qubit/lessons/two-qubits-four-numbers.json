@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-qubits-four-numbers",
+  "title": "Two qubits, four numbers",
+  "summary": "Write the state of two qubits as a column, and apply a CNOT to it.",
+  "skills": ["science.quantum.state-vectors", "science.quantum.gate-matrices"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-order",
+        "type": "choice",
+        "skills": ["science.quantum.gate-matrices"],
+        "prompt": "In $Z\\,X\\,|\\psi\\rangle$, which gate works first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Z, because it is written first",
+            "feedback": "The gate next to the state works first."
+          },
+          {
+            "id": "b",
+            "text": "X"
+          },
+          {
+            "id": "c",
+            "text": "Both work at the same time.",
+            "feedback": "They work on the same qubit, one after the other."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which matrix meets the column first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "X stands next to the state.",
+        "difficulty": 2.4,
+        "sources": ["ibm-circuits"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Guess the size",
+      "body": "One qubit needs 2 numbers. How many do 2 qubits need, or 10, or 50? Guess before you read on."
+    },
+    {
+      "id": "four-rows",
+      "type": "math",
+      "title": "Each with each",
+      "tex": "\\begin{pmatrix}a\\\\b\\end{pmatrix}\\otimes\\begin{pmatrix}c\\\\d\\end{pmatrix}=\\begin{pmatrix}ac\\\\ad\\\\bc\\\\bd\\end{pmatrix}\\begin{matrix}\\leftarrow 00\\\\\\leftarrow 01\\\\\\leftarrow 10\\\\\\leftarrow 11\\end{matrix}",
+      "spoken": "The column a, b combined with the column c, d gives a column of four: a c for 00, a d for 01, b c for 10, and b d for 11.",
+      "body": "Two qubits have four results, so the column has four numbers, in the order 00, 01, 10, 11. If the qubits have nothing to do with each other, multiply each number of the first by each number of the second. As before, qubit 1 is the first digit. Some programs and pages count the other way around. The sign $\\otimes$ is called the **tensor product**.",
+      "sources": ["two-qubits"]
+    },
+    {
+      "id": "grow",
+      "type": "text",
+      "title": "Twice as long each time",
+      "body": "With each qubit, the column gets twice as long: 2, 4, 8, 16 … For $n$ qubits it has $2^n$ numbers. At 30 qubits there are more than a billion. At 50 there are about a million billions. This is why an ordinary computer cannot follow a large quantum computer number by number.",
+      "sources": ["two-qubits"]
+    },
+    {
+      "id": "cnot",
+      "type": "math",
+      "title": "CNOT swaps the last two",
+      "tex": "\\text{CNOT}\\begin{pmatrix}p\\\\q\\\\r\\\\s\\end{pmatrix}=\\begin{pmatrix}p\\\\q\\\\s\\\\r\\end{pmatrix}",
+      "spoken": "CNOT turns the column p, q, r, s into p, q, s, r. The last two numbers change places.",
+      "body": "With qubit 1 as the control, CNOT swaps 10 and 11. So the last two numbers change places, and the first two stay.",
+      "sources": ["two-qubits"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Qubit 1 is in $\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1\\\\1\\end{pmatrix}$ and qubit 2 in $|0\\rangle$. Then comes a CNOT. Write down the column before and after it.",
+      "work": [
+        "Each with each: $\\frac{1}{\\sqrt{2}}$ times 1, 0, 1, 0.",
+        "CNOT swaps the last two: $\\frac{1}{\\sqrt{2}}$ times 1, 0, 0, 1.",
+        "Chances: 00 with 50%, 11 with 50%."
+      ],
+      "answer": "This is the linked pair that you know from the circuit H, CNOT."
+    },
+    {
+      "id": "split",
+      "type": "text",
+      "title": "A column that will not come apart",
+      "body": "Can you take this column apart again, into one for each qubit? Then $ac$ and $bd$ would not be 0, but $ad$ and $bc$ would be. If $ad=0$, then $a$ or $d$ is 0. But then $ac$ or $bd$ is 0 as well. So it is impossible. A state that cannot be taken apart is **entangled**. A quick test: it can be taken apart only if first times last equals second times third.",
+      "sources": ["two-qubits"]
+    },
+    {
+      "id": "try-tensor",
+      "type": "check",
+      "title": "Together and apart",
+      "item": {
+        "id": "tensor-chance",
+        "type": "numeric",
+        "skills": ["science.quantum.state-vectors"],
+        "prompt": "Qubit 1 is in $\\begin{pmatrix}0.6\\\\0.8\\end{pmatrix}$, and qubit 2 is in $\\begin{pmatrix}0.8\\\\0.6\\end{pmatrix}$. How large is the amplitude of 10?",
+        "answer": 0.64,
+        "hints": [
+          {
+            "text": "10 belongs to the lower number of qubit 1 and to the upper number of qubit 2.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$b\\cdot c=0.8\\cdot 0.8=0.64$.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 0.36,
+            "feedback": "This is $a\\cdot d$, for the result 01."
+          },
+          {
+            "answer": 0.48,
+            "feedback": "This belongs to 00 and to 11."
+          },
+          {
+            "answer": 1.6,
+            "feedback": "Multiply the two numbers. Do not add them."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "tensor-easy",
+          "type": "numeric",
+          "skills": ["science.quantum.state-vectors"],
+          "prompt": "How many numbers does the column of 5 qubits have?",
+          "answer": 32,
+          "hints": [
+            {
+              "text": "Double the length for each qubit: 2, 4, 8 …",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2^5=32$.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "You multiplied 2 by 5. Double it five times."
+            },
+            {
+              "answer": 25,
+              "feedback": "This is $5^2$. You need $2^5$."
+            }
+          ]
+        },
+        {
+          "id": "tensor-hard",
+          "type": "choice",
+          "skills": ["science.quantum.state-vectors"],
+          "prompt": "Which column can be taken apart into two single qubits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{1}{2}$ times 1, 1, 1, 1"
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{1}{\\sqrt{2}}$ times 0, 1, 1, 0",
+              "feedback": "First times last is 0, but second times third is not."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{1}{2}$ times 1, 1, 1, −1",
+              "feedback": "First times last is negative, and second times third is positive."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Test: first times last, and second times third.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First times last equals second times third. Both qubits are in an even mix with phase 0.",
+          "difficulty": 3.4,
+          "sources": ["two-qubits"]
+        }
+      ]
+    },
+    {
+      "id": "try-cnot",
+      "type": "check",
+      "title": "CNOT on a column",
+      "item": {
+        "id": "cnot-column",
+        "type": "choice",
+        "skills": ["science.quantum.gate-matrices"],
+        "prompt": "The column is 0, 0.6, 0.8, 0. Then comes a CNOT with qubit 1 as the control. Which results can come up?",
+        "options": [
+          {
+            "id": "a",
+            "text": "01 and 10",
+            "feedback": "This is before the gate."
+          },
+          {
+            "id": "b",
+            "text": "01 and 11"
+          },
+          {
+            "id": "c",
+            "text": "00 and 10",
+            "feedback": "The first two numbers do not change."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Swap the last two numbers. Which places are not 0?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The last two numbers change places: 0, 0.6, 0, 0.8. So 01 has 36%, and 11 has 64%.",
+        "difficulty": 2.9,
+        "sources": ["two-qubits"]
+      },
+      "others": [
+        {
+          "id": "cnot-easy",
+          "type": "choice",
+          "skills": ["science.quantum.gate-matrices"],
+          "prompt": "Which numbers does the CNOT leave in place, if qubit 1 is the control?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the first two"
+            },
+            {
+              "id": "b",
+              "text": "the last two",
+              "feedback": "They change places."
+            },
+            {
+              "id": "c",
+              "text": "the first and the last",
+              "feedback": "The last one belongs to 11, and it moves."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "For which results is the control 0?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They belong to 00 and 01. Here, the control is 0.",
+          "difficulty": 2.4,
+          "sources": ["two-qubits"]
+        },
+        {
+          "id": "cnot-hard",
+          "type": "choice",
+          "skills": ["science.quantum.gate-matrices"],
+          "prompt": "Now qubit *2* is the control, and qubit 1 is the target. Which two numbers in the column change places?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the third and the fourth",
+              "feedback": "This is right if qubit 1 is the control."
+            },
+            {
+              "id": "b",
+              "text": "the first and the third",
+              "feedback": "They belong to 00 and 10. Here, qubit 2 is 0."
+            },
+            {
+              "id": "c",
+              "text": "the second and the fourth"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "In which results is qubit 2 a 1?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Qubit 2 is 1 in 01 and 11. In these two, qubit 1 is swapped, so they change places.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "It doubles and doubles",
+      "body": "A password with one more letter is many times harder to guess. A column with one more qubit is twice as long. Where do you meet growth like this in daily life?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now the lab: you calculate first, and then the machine runs."
+    }
+  ]
+}
