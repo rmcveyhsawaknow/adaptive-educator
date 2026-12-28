@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "way-finder",
-  "minutes": 20,
+  "minutes": 22,
   "title": "Way finder check",
-  "summary": "Ten questions about maps, coordinates and biomes.",
+  "summary": "Eleven questions and tasks about maps, coordinates and biomes.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -156,6 +156,57 @@
       "explanation": "From 4° S to the equator is 4 degrees, and then 8 more. $12 \\times 111 = 1{,}332$ km.",
       "difficulty": 0.5,
       "sources": ["noaa-latitude"]
+    },
+    {
+      "id": "check-globe",
+      "type": "task",
+      "skills": ["geography.maps.lat-long"],
+      "prompt": "Show on a globe how two numbers make one address, with no hints.",
+      "explanation": "Counting to the east starts at the prime meridian. A latitude is a whole ring, and a longitude is a whole line from pole to pole. The two cross at one point only. So you need both numbers.",
+      "difficulty": 0.4,
+      "points": 2,
+      "sources": ["wiki-longitude", "wiki-latitude"],
+      "goal": "Find the line from which you count degrees to the east and to the west, and look closely at it. Then set the step in which the two coordinates lead to one place.",
+      "materials": [
+        {
+          "id": "test-globe",
+          "name": "Globe that opens",
+          "equipment": "study-model",
+          "model": "address-globe"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-start",
+              "instruction": "From which line do you count degrees to the east and to the west? Look closely at it.",
+              "action": "inspect",
+              "target": "test-globe-prime",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "This line has the longitude 0°."
+            },
+            {
+              "id": "t-place",
+              "instruction": "Set the step in which the two coordinates lead to one place.",
+              "action": "set",
+              "target": "test-globe",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "One number alone gives a whole ring or a whole line. When do you see a single place?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-tundra",
