@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "read-the-power-curve",
+  "title": "When should the town save power?",
+  "industry": "energy-utilities",
+  "skills": ["math.functions.read-graphs", "math.numbers.quantities"],
+  "scenario": "A power company watches a graph of the day. The town uses 50 megawatts at night and often much more in the evening. The company must have enough for the peak, not only for the average.",
+  "input": {
+    "ask": "How high is the evening peak?",
+    "options": [
+      {
+        "label": "50 megawatts",
+        "result": 50,
+        "familiar": 50,
+        "says": "The curve is flat. The average is a fair guide."
+      },
+      {
+        "label": "80 megawatts",
+        "result": 80,
+        "familiar": 60,
+        "says": "The average hides the hill in the evening."
+      },
+      {
+        "label": "110 megawatts",
+        "result": 110,
+        "familiar": 70,
+        "says": "With only the average ready, part of the town would go dark."
+      },
+      {
+        "label": "140 megawatts",
+        "result": 140,
+        "familiar": 80,
+        "says": "A short, high peak costs a lot. Moving some use to the night would help everyone."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Power to keep ready",
+    "unit": "MW"
+  },
+  "method": {
+    "name": "Read the highest point",
+    "about": "Look for the top of the graph, and plan for that."
+  },
+  "familiar": {
+    "name": "Take the average",
+    "about": "Divide the energy of the day by its 24 hours."
+  },
+  "leavesOut": [
+    "A company also keeps some extra for a plant that fails.",
+    "Hot and cold days have other curves."
+  ],
+  "numbers": "made-up"
+}

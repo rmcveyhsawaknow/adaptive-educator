@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "loan-for-the-oven",
+  "title": "What does the baker's new oven really cost?",
+  "industry": "banking-finance",
+  "skills": ["social-studies.economics.borrowing"],
+  "scenario": "A baker borrows $10,000 for an oven. Every year, the bank takes 8% of the loan as interest. The baker pays the loan back in one piece at the end.",
+  "input": {
+    "ask": "After how many years is it paid back?",
+    "options": [
+      {
+        "label": "Less than a day",
+        "result": 10000,
+        "familiar": 10000,
+        "says": "Without time, a loan costs nothing. Nobody lends money like that for long."
+      },
+      {
+        "label": "1 year",
+        "result": 10800,
+        "familiar": 10000,
+        "says": "The oven costs a bit more than its price tag."
+      },
+      {
+        "label": "5 years",
+        "result": 14000,
+        "familiar": 10000,
+        "says": "The interest has grown to a large part of the price. The oven must earn that too."
+      },
+      {
+        "label": "10 years",
+        "result": 18000,
+        "familiar": 10000,
+        "says": "The baker nearly pays for two ovens and gets one."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Money paid in all",
+    "unit": "dollars"
+  },
+  "method": {
+    "name": "Add the interest",
+    "about": "Work out the interest for each year, and add it to the loan."
+  },
+  "familiar": {
+    "name": "Look at the price tag",
+    "about": "Count only the money that was borrowed."
+  },
+  "leavesOut": ["Most loans are paid back bit by bit, which costs less interest.", "Banks may add fees."],
+  "numbers": "made-up"
+}

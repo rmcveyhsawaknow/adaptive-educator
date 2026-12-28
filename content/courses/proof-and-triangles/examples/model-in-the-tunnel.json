@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "model-in-the-tunnel",
+  "title": "How much paint does the real plane need?",
+  "industry": "aerospace",
+  "skills": ["math.geometry.similarity"],
+  "scenario": "A team builds a small model of a plane for the wind tunnel. The model is similar to the real one. It took 2 liters of paint. Now the real plane has to be painted.",
+  "input": {
+    "ask": "How long is the real plane, compared with the model?",
+    "options": [
+      {
+        "label": "As long as the model",
+        "result": 2,
+        "familiar": 2,
+        "says": "The model is as large as the plane. Nothing changes."
+      },
+      {
+        "label": "5 times as long",
+        "result": 50,
+        "familiar": 10,
+        "says": "Length grows five times, but skin grows in two directions."
+      },
+      {
+        "label": "10 times as long",
+        "result": 200,
+        "familiar": 20,
+        "says": "Going by the length, the paint would cover only a small part."
+      },
+      {
+        "label": "20 times as long",
+        "result": 800,
+        "familiar": 40,
+        "says": "The larger the scale, the more the mistake grows."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Paint needed",
+    "unit": "L"
+  },
+  "method": {
+    "name": "Scale the area",
+    "about": "Similar shapes: the area grows with the square of the length."
+  },
+  "familiar": {
+    "name": "Scale the length",
+    "about": "Multiply the paint by the length."
+  },
+  "leavesOut": [
+    "Real planes get several thin coats.",
+    "Paint adds weight, so airlines think about each layer."
+  ],
+  "numbers": "made-up"
+}

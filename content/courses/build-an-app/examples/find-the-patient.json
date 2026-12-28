@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "find-the-patient",
+  "title": "How long does it take to find one file?",
+  "industry": "healthcare",
+  "skills": ["computing.programming.data-structures", "computing.algorithms.compare-algorithms"],
+  "scenario": "A hospital app looks for one patient in a list. It can go through the list from the start. If the list is sorted by number, it can also halve it again and again.",
+  "input": {
+    "ask": "How many patients are in the list?",
+    "options": [
+      {
+        "label": "2 patients",
+        "result": 2,
+        "familiar": 2,
+        "says": "In a tiny list, any way is fast."
+      },
+      {
+        "label": "100 patients",
+        "result": 7,
+        "familiar": 100,
+        "says": "Halving gets there in a few looks."
+      },
+      {
+        "label": "10,000 patients",
+        "result": 14,
+        "familiar": 10000,
+        "says": "A hundred times more patients cost only a few looks more."
+      },
+      {
+        "label": "1,000,000 patients",
+        "result": 20,
+        "familiar": 1000000,
+        "says": "Going one by one would now slow down every nurse in the building."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Looks, at most",
+    "better": "less"
+  },
+  "method": {
+    "name": "Binary search",
+    "about": "Keep the list sorted, look in the middle, and drop the half that cannot hold the patient."
+  },
+  "familiar": {
+    "name": "One by one",
+    "about": "Start at the first patient and go on."
+  },
+  "leavesOut": ["Keeping a list sorted takes work too.", "A table with keys can be faster still."],
+  "numbers": "made-up"
+}

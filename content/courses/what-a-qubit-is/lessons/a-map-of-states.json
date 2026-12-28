@@ -1,0 +1,321 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-map-of-states",
+  "title": "A map of states",
+  "summary": "Read the chances for 0 and 1 from an arrow on a ball.",
+  "skills": ["science.quantum.state-sphere"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-measure",
+        "type": "choice",
+        "skills": ["science.quantum.qubit-states"],
+        "prompt": "A qubit in an even mix is measured and gives 1. What is its state now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "still the even mix",
+            "feedback": "The measurement changed it."
+          },
+          {
+            "id": "b",
+            "text": "1"
+          },
+          {
+            "id": "c",
+            "text": "0",
+            "feedback": "It gave 1, so it is in the state 1."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does a second measurement give?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The measurement left it in the state that came up.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two numbers for a place",
+      "body": "You can point to any town on Earth with two numbers. Could you do the same for every state of a qubit?"
+    },
+    {
+      "id": "scene-map",
+      "type": "scene",
+      "title": "The qubit sphere",
+      "cue": "focus",
+      "target": "sphere",
+      "model": "qubit-sphere",
+      "view": "complete",
+      "body": "Look at the ball on its stand. The state 0 is at the top, and the state 1 at the bottom. The arrow shows the state of the qubit. This map is called the **Bloch sphere**, or qubit sphere. It is only a map: no real qubit has an arrow, and 0 is not “higher” than 1. The two columns beside it show the chances.",
+      "sources": ["bloch"]
+    },
+    {
+      "id": "scene-lean",
+      "type": "scene",
+      "title": "Lean 60 degrees",
+      "cue": "focus",
+      "target": "arrow",
+      "model": "qubit-sphere",
+      "view": "transparent",
+      "step": "lean",
+      "body": "The arrow leans 60 degrees away from the top. Look at the columns: the chance of 0 is 75%, and the chance of 1 is 25%. So 60 degrees is not “a third of the way”. The chance grows slowly near the top, and faster in the middle.",
+      "sources": ["student"]
+    },
+    {
+      "id": "leans",
+      "type": "image",
+      "title": "Five angles to remember",
+      "image": {
+        "src": "media/five-leans.svg",
+        "alt": "Five spheres with an arrow. 0 degrees from the top: chance of 1 is 0 percent. 60 degrees: 25. 90 degrees: 50. 120 degrees: 75. 180 degrees: 100 percent."
+      },
+      "body": "These five are worth knowing. The more the arrow leans toward 1, the greater the chance of 1. Both chances always add up to 100%.",
+      "sources": ["student"]
+    },
+    {
+      "id": "formula",
+      "type": "text",
+      "title": "For every angle",
+      "body": "For any other angle, there is a formula. Take half of the angle, find its cosine, and square it:\n\n**chance of 0 = cos²(angle ÷ 2)**\n\nFor 60 degrees: cos 30° is about 0.866, and 0.866 × 0.866 is 0.75. You do not need it for this course. It comes back in “The math behind the qubit”.",
+      "sources": ["student", "bloch"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "An arrow leans 120 degrees from the top. You prepare 400 qubits like this and measure each once. About how many give 0?",
+      "work": [
+        "At 120 degrees, the chance of 1 is 75%.",
+        "So the chance of 0 is 100% − 75% = 25%.",
+        "25% of 400 is 100."
+      ],
+      "answer": "About 100. It will rarely be exactly 100, because each result is chance."
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "From the arrow to the chance",
+      "item": {
+        "id": "read-lean",
+        "type": "numeric",
+        "skills": ["science.quantum.state-sphere"],
+        "prompt": "The arrow leans 60 degrees from the top. You measure 800 qubits that were prepared like this. About how many give *1*?",
+        "image": {
+          "src": "media/five-leans.svg",
+          "alt": "Five spheres with an arrow. 0 degrees from the top: chance of 1 is 0 percent. 60 degrees: 25. 90 degrees: 50. 120 degrees: 75. 180 degrees: 100 percent."
+        },
+        "answer": 200,
+        "unit": "qubits",
+        "hints": [
+          {
+            "text": "Which chance belongs to 60 degrees?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At 60 degrees, the chance of 1 is 25%, and 25% of 800 is 200.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 600,
+            "feedback": "This is about how many give 0."
+          },
+          {
+            "answer": 400,
+            "feedback": "This would be the equator, at 90 degrees."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "read-top",
+          "type": "choice",
+          "skills": ["science.quantum.state-sphere"],
+          "prompt": "Where does the arrow point when a measurement gives 0 every time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to the bottom",
+              "feedback": "There, it always gives 1."
+            },
+            {
+              "id": "b",
+              "text": "to the equator",
+              "feedback": "There, 0 and 1 are equally likely."
+            },
+            {
+              "id": "c",
+              "text": "to the top"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which end of the ball is marked 0?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The top is the state 0.",
+          "difficulty": 2.4,
+          "sources": ["bloch"]
+        },
+        {
+          "id": "read-between",
+          "type": "choice",
+          "skills": ["science.quantum.state-sphere"],
+          "prompt": "An arrow leans 75 degrees from the top. What can you say about the chance of 1, without a formula?",
+          "image": {
+            "src": "media/five-leans.svg",
+            "alt": "Five spheres with an arrow. 0 degrees from the top: chance of 1 is 0 percent. 60 degrees: 25. 90 degrees: 50. 120 degrees: 75. 180 degrees: 100 percent."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "It is 75%.",
+              "feedback": "The angle is not the percent. 90 degrees already means 50%."
+            },
+            {
+              "id": "b",
+              "text": "It is between 25% and 50%."
+            },
+            {
+              "id": "c",
+              "text": "It is between 50% and 75%.",
+              "feedback": "That is below the equator."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Between which two of the five spheres does it lie?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At 60 degrees it is 25%, and at 90 degrees it is 50%. So 75 degrees lies between (it is about 37%).",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "try-back",
+      "type": "check",
+      "title": "From the results to the arrow",
+      "item": {
+        "id": "back-lean",
+        "type": "choice",
+        "skills": ["science.quantum.state-sphere"],
+        "prompt": "Out of 1,000 equal qubits, 748 gave 1. How far does the arrow probably lean from the top?",
+        "image": {
+          "src": "media/five-leans.svg",
+          "alt": "Five spheres with an arrow. 0 degrees from the top: chance of 1 is 0 percent. 60 degrees: 25. 90 degrees: 50. 120 degrees: 75. 180 degrees: 100 percent."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "about 60 degrees",
+            "feedback": "There, about 250 would give 1."
+          },
+          {
+            "id": "b",
+            "text": "about 75 degrees",
+            "feedback": "75% belongs to another angle."
+          },
+          {
+            "id": "c",
+            "text": "about 120 degrees"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which of the five angles has a chance of 1 near 75%?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "748 of 1,000 is close to 75%, and this belongs to 120 degrees.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "back-half",
+          "type": "choice",
+          "skills": ["science.quantum.state-sphere"],
+          "prompt": "About half of the results are 0, and half are 1. Where is the arrow?",
+          "options": [
+            {
+              "id": "a",
+              "text": "on the equator"
+            },
+            {
+              "id": "b",
+              "text": "at the top",
+              "feedback": "Then all of them would be 0."
+            },
+            {
+              "id": "c",
+              "text": "at the bottom end",
+              "feedback": "Then all of them would be 1."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which place is just as far from 0 as from 1?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Everywhere on the equator, both chances are 50%.",
+          "difficulty": 2.4,
+          "sources": ["bloch"]
+        },
+        {
+          "id": "back-angle",
+          "type": "numeric",
+          "skills": ["science.quantum.state-sphere"],
+          "prompt": "A ball has its arrow at 60 degrees. A gate turns it on by the same amount, two more times, always away from the top. How many percent is the chance of 1 now?",
+          "answer": 100,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "First add up the angles.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "60 + 60 + 60 = 180 degrees. This is the bottom, the state 1.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 75,
+              "feedback": "This is at 120 degrees, after one more turn."
+            },
+            {
+              "answer": 25,
+              "feedback": "This is at the start, at 60 degrees."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "What a map hides",
+      "body": "A flat map of the world bends sizes near the poles. What does the qubit sphere show well, and what could it make you believe that is not true?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Around the ball”. The chances use only one of the two numbers. What is the other one for?"
+    }
+  ]
+}

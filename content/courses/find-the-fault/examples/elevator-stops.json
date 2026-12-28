@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "elevator-stops",
+  "title": "How long does it take to find the fault?",
+  "industry": "real-estate",
+  "skills": ["practical.tools.troubleshoot"],
+  "scenario": "An elevator in an office building stops. The fault can sit in one of several parts that follow each other in a chain. A technician can test in the middle and see on which side the trouble is.",
+  "input": {
+    "ask": "How many parts are in the chain?",
+    "options": [
+      {
+        "label": "2 parts",
+        "result": 10,
+        "familiar": 10,
+        "says": "With two parts, there is nothing to halve. One test of 10 minutes tells it."
+      },
+      {
+        "label": "8 parts",
+        "result": 30,
+        "familiar": 70,
+        "says": "Each test in the middle rules out half of the parts."
+      },
+      {
+        "label": "16 parts",
+        "result": 40,
+        "familiar": 150,
+        "says": "Twice the parts need just one more test."
+      },
+      {
+        "label": "64 parts",
+        "result": 60,
+        "familiar": 630,
+        "says": "Testing part by part would take more than a whole working day."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Minutes to find the fault, at most",
+    "unit": "min",
+    "better": "less"
+  },
+  "method": {
+    "name": "Test in the middle",
+    "about": "Split the chain, test, and go on in the half that has the fault."
+  },
+  "familiar": {
+    "name": "Part by part",
+    "about": "Start at the first part and test each one."
+  },
+  "leavesOut": [
+    "Two faults at once make it harder.",
+    "Only trained people work on elevators, with the power locked off."
+  ],
+  "numbers": "made-up"
+}
