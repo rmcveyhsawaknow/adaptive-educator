@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "how-steep-is-the-roof",
+  "title": "How strong must the roof timbers be?",
+  "industry": "construction",
+  "skills": ["engineering.core.trusses"],
+  "scenario": "A family wants a flat roof over a barn, because it looks modern. The roof presses on the peak of each truss with 10 kN. The carpenter has to order the sloping timbers.",
+  "input": {
+    "ask": "How steep is the roof?",
+    "options": [
+      {
+        "label": "10 degrees",
+        "result": 28.8,
+        "familiar": 5,
+        "says": "Almost flat. Each timber pushes with nearly three times the whole load."
+      },
+      {
+        "label": "20 degrees",
+        "result": 14.6,
+        "familiar": 5,
+        "says": "Still much more than half of the load. The walls would feel it, too, without a tie beam."
+      },
+      {
+        "label": "30 degrees",
+        "result": 10,
+        "familiar": 5,
+        "says": "Now each timber pushes just as hard as the whole roof presses."
+      },
+      {
+        "label": "45 degrees",
+        "result": 7.1,
+        "familiar": 5,
+        "says": "Steep timbers have an easier job. But they are longer, so they need more wood."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Push in each sloping timber",
+    "unit": "kN",
+    "better": "less"
+  },
+  "method": {
+    "name": "Joint by joint",
+    "about": "Cut out one joint, and find the push that holds the load at this slope."
+  },
+  "familiar": {
+    "name": "Half for each side",
+    "about": "Two timbers share the load, so plan each one for half of it."
+  },
+  "leavesOut": [
+    "Snow and wind press on the whole slope, and not only on the peak.",
+    "Long timbers can bend out sideways.",
+    "Building rules set the loads and the reserve. A qualified engineer checks them."
+  ],
+  "numbers": "made-up"
+}

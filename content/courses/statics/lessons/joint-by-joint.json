@@ -1,0 +1,325 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "joint-by-joint",
+  "title": "Joint by joint",
+  "summary": "See why triangles are strong, and find the force in each member of a truss.",
+  "skills": ["engineering.core.trusses"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-supports",
+        "type": "numeric",
+        "skills": ["engineering.core.moments-supports"],
+        "prompt": "A roof presses with 12 kN on the exact middle between two walls. How hard does each wall push up?",
+        "answer": 6,
+        "unit": "kN",
+        "hints": [
+          {
+            "text": "Is one wall nearer to the load?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The arms are equal. So each wall carries half: 6 kN.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "Together the walls would push with 24 kN."
+          },
+          {
+            "answer": 3,
+            "feedback": "There are two walls, not four."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A square and a triangle",
+      "body": "Take four sticks and join them with one screw at each corner. Push on a corner, and the square folds flat. Now do the same with three sticks. The triangle stays as it is. Nothing bends, nothing slides. Why?"
+    },
+    {
+      "id": "truss",
+      "type": "text",
+      "title": "Made of triangles",
+      "body": "The sides of a square can turn at the corners. A triangle can change its shape only if a stick gets longer or shorter, and this is hard. So a frame of triangles is stiff. It is called a **truss**. You see it in roofs, bridges, cranes and towers.\n\nWe think of each joint as a pin, and we let loads act only on joints. Then each member can do just two things: it *pushes* against both of its ends, or it *pulls* them together.",
+      "sources": ["trusses"]
+    },
+    {
+      "id": "forces",
+      "type": "scene",
+      "title": "Who pushes, who pulls?",
+      "cue": "show",
+      "target": "roof-truss",
+      "model": "roof-truss",
+      "view": "complete",
+      "step": "tie-holds",
+      "body": "Look at the roof truss. It is 8 m wide and 3 m high. Follow the arrows. The rafters are squeezed, so they push the peak up and their feet apart. The tie beam is pulled. It holds the feet together.",
+      "sources": ["battle", "tfec"]
+    },
+    {
+      "id": "joint",
+      "type": "image",
+      "title": "One joint alone",
+      "image": {
+        "src": "media/joint-a.svg",
+        "alt": "Joint A alone, with three arrows: wall 6 kN up, rafter down and to the left into the joint, tie beam to the right, away from the joint."
+      },
+      "body": "How do we find the numbers? Cut out *one joint*. All its forces go through one point, so there is nothing to turn. Two rules of balance are left, up and sideways. So you can find two unknown forces. Start at a joint with at most two of them, such as A at the left wall.\n\nThen go on to the next joint. This is the **method of joints**.",
+      "sources": ["trusses"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The roof presses with 12 kN on the peak. Each wall pushes up with 6 kN. The rafter is 5 m long, 4 m across and 3 m high. Find the forces at joint A.",
+      "work": [
+        "Up and down: the wall pushes up with 6 kN. The tie beam is flat, so only the rafter can push down.",
+        "The part of the rafter’s force that points down is $\\frac{3}{5}F$. So $\\frac{3}{5}F = 6$ kN, and $F = 10$ kN.",
+        "Sideways: the rafter pushes the joint out with $\\frac{4}{5} \\times 10 = 8$ kN. So the tie beam pulls it back with 8 kN."
+      ],
+      "answer": "The rafter pushes with 10 kN, and the tie beam pulls with 8 kN. For the other side, all is the same."
+    },
+    {
+      "id": "plates",
+      "type": "scene",
+      "title": "Inside the joints",
+      "cue": "show",
+      "target": "roof-truss",
+      "model": "roof-truss",
+      "view": "cutaway",
+      "step": "empty",
+      "body": "How does a force get from one timber into the next? Look into the joints. Steel plates sit in slots, and bolts go through wood and plate. Squeezed timbers also press on each other. But the pulled tie beam hangs on its bolts alone."
+    },
+    {
+      "id": "try-joint",
+      "type": "check",
+      "title": "Another roof",
+      "item": {
+        "id": "rafter-force",
+        "type": "numeric",
+        "skills": ["engineering.core.trusses"],
+        "prompt": "On another roof, 18 kN press on the peak of the same truss. How hard does each rafter push?",
+        "image": {
+          "src": "media/king.svg",
+          "alt": "A roof truss. A left, B right, C the peak, D the middle of the bottom. AC and BC are 5 m, AD and DB 4 m, CD 3 m. 12 kN press down on C."
+        },
+        "answer": 15,
+        "unit": "kN",
+        "hints": [
+          {
+            "text": "How hard does each wall push up? Then look at joint A.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each wall pushes up with 9 kN. $\\frac{3}{5}F = 9$, so $F = 15$ kN.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "This is the push of the wall. The rafter is slanted, so it pushes harder."
+          },
+          {
+            "answer": 30,
+            "feedback": "You used the whole load for one side."
+          },
+          {
+            "answer": 5.4,
+            "feedback": "You multiplied by 3/5. Which way around is it?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "pull-push",
+          "type": "choice",
+          "skills": ["engineering.core.trusses"],
+          "prompt": "Which member of the roof truss could you replace with a steel *rope*?",
+          "image": {
+            "src": "media/king.svg",
+            "alt": "A roof truss. A left, B right, C the peak, D the middle of the bottom. AC and BC are 5 m, AD and DB 4 m, CD 3 m. 12 kN press down on C."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "a rafter",
+              "feedback": "A rope can’t push. The peak would come down."
+            },
+            {
+              "id": "b",
+              "text": "the tie beam"
+            },
+            {
+              "id": "c",
+              "text": "none of them",
+              "feedback": "One of them is only ever pulled."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What can a rope do, and what can’t it do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A rope can pull, but it can’t push. The tie beam is pulled.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "flat-roof",
+          "type": "numeric",
+          "skills": ["engineering.core.trusses"],
+          "prompt": "A flatter truss is 24 m wide and 5 m high at its peak. So each rafter goes 12 m across and is 13 m long. 10 kN press on the peak. How hard does each rafter push?",
+          "answer": 13,
+          "unit": "kN",
+          "hints": [
+            {
+              "text": "What part of the rafter’s push points down?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each wall pushes with 5 kN. $\\frac{5}{13}F = 5$, so $F = 13$ kN. That is more than the whole load.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "This is the push of the wall."
+            },
+            {
+              "answer": 26,
+              "feedback": "You used the whole load for one side."
+            },
+            {
+              "answer": 5.4,
+              "feedback": "You used 12/13, which is the part to the side."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-tie",
+      "type": "check",
+      "title": "And the tie beam?",
+      "item": {
+        "id": "tie-force",
+        "type": "numeric",
+        "skills": ["engineering.core.trusses"],
+        "prompt": "18 kN press on the peak of the same truss. How hard does the *tie beam* pull?",
+        "image": {
+          "src": "media/king.svg",
+          "alt": "A roof truss. A left, B right, C the peak, D the middle of the bottom. AC and BC are 5 m, AD and DB 4 m, CD 3 m. 12 kN press down on C."
+        },
+        "answer": 12,
+        "unit": "kN",
+        "hints": [
+          {
+            "text": "Look at joint A again. Which part of the rafter’s push points sideways?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The rafter pushes with 15 kN. Sideways, this makes $\\frac{4}{5} \\times 15 = 12$ kN, and the tie beam holds against it.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "This is the push of the wall."
+          },
+          {
+            "answer": 15,
+            "feedback": "This is the rafter."
+          },
+          {
+            "answer": 24,
+            "feedback": "The tie beam is one timber. Look at one end only."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "no-tie",
+          "type": "choice",
+          "skills": ["engineering.core.trusses"],
+          "prompt": "Someone saws through the tie beam to make room for a lamp. What happens first?",
+          "image": {
+            "src": "media/king.svg",
+            "alt": "A roof truss. A left, B right, C the peak, D the middle of the bottom. AC and BC are 5 m, AD and DB 4 m, CD 3 m. 12 kN press down on C."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "The feet of the rafters slide apart, and the peak comes down."
+            },
+            {
+              "id": "b",
+              "text": "The king post carries the roof from now on.",
+              "feedback": "Nothing stands under the king post. It hangs from the peak."
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because the walls carry the roof.",
+              "feedback": "The walls carry it only while the rafters keep their shape."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which way do the rafters push their feet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The tie beam holds the feet together. Without it, only the walls could, and walls are easy to push over. So never cut a member of a truss.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "steeper",
+          "type": "choice",
+          "skills": ["engineering.core.trusses"],
+          "prompt": "You make the same roof steeper, with the same width and the same load. What happens to the forces?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both rafters and tie beam get more to carry, because the rafters are longer.",
+              "feedback": "They are longer, but more of their push points up."
+            },
+            {
+              "id": "b",
+              "text": "Rafters and tie beam both get less to carry."
+            },
+            {
+              "id": "c",
+              "text": "Only the walls get less to carry.",
+              "feedback": "The walls carry the same load as before."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which part of the push carries the load?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A steep rafter points more upward. So it needs less push for the same load, and it presses less to the side.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Triangles around you",
+      "body": "Find a truss near you: a bridge, a crane, a roof, a sign over a road. Which members do you think are pulled? What makes you think so?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Cut right through”. One cut gives you a force in the middle of a long bridge."
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "cut-right-through",
+  "title": "Cut right through",
+  "summary": "Find one force in the middle of a truss, spot members that carry nothing, and hold a pipe in its bend.",
+  "skills": ["engineering.core.trusses", "engineering.core.free-body"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 24,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-joint",
+        "type": "numeric",
+        "skills": ["engineering.core.trusses"],
+        "prompt": "At the left wall, a truss gets a push of 12 kN up. Its first slanted member is 5 m long, 4 m across and 3 m high. How hard does this member push?",
+        "answer": 20,
+        "unit": "kN",
+        "hints": [
+          {
+            "text": "Only the slanted member can balance the push of the wall.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{3}{5}F = 12$, so $F = 20$ kN.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 7.2,
+            "feedback": "You multiplied by 3/5. Divide, because the slanted force must be larger."
+          },
+          {
+            "answer": 16,
+            "feedback": "This is the part to the side."
+          },
+          {
+            "answer": 15,
+            "feedback": "You used 4/5."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One out of sixty",
+      "body": "A bridge truss has 60 members. You worry about one of them, in the middle. Must you go through 30 joints to get there?"
+    },
+    {
+      "id": "section",
+      "type": "image",
+      "title": "Cut it in two",
+      "image": {
+        "src": "media/cut.svg",
+        "alt": "A bridge truss, 8 m long, 1.5 m high. Bottom joints A, D, B, top joints C, E. 24 kN pull down at D. A dashed cut goes through CE, CD and AD."
+      },
+      "body": "No. Cut the whole truss in two, right through the member that you want. Keep one half. The cut members become arrows. This half is at rest, so all *three* rules of balance hold. If your cut goes through three members, you can find all three. This is the **method of sections**.",
+      "sources": ["trusses"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The load at D is 24 kN, so each support pushes with 12 kN. The truss is 1.5 m high, and A is 4 m from D. Find the force in the top member CE.",
+      "work": [
+        "Keep the left half. Its cut members are CE, CD and AD.",
+        "Turn around D. The members CD and AD go through D, so they drop out.",
+        "The support turns the half with $12 \\times 4 = 48$ kN·m. CE must hold against it, with an arm of 1.5 m.",
+        "$48 \\div 1.5 = 32$ kN. It pushes against C."
+      ],
+      "answer": "CE is squeezed with 32 kN. One cut and one line of math."
+    },
+    {
+      "id": "zero",
+      "type": "text",
+      "title": "Members that carry nothing",
+      "body": "Some members carry *nothing*. Look for a joint without a load where three members meet, two of them in one line. The third has nobody to pull against, so its force is 0. In the roof truss, this is the king post, as long as no load hangs at D.\n\nThen why build it? It holds up the middle of the tie beam. When somebody hangs a crate there, it carries all of it. And it can keep a long, squeezed member from bending out.",
+      "sources": ["trusses", "tfec"]
+    },
+    {
+      "id": "joints-fail",
+      "type": "text",
+      "title": "A joint gave way",
+      "body": "Members are not everything. On August 1, 2007, a highway bridge in Minneapolis fell into the Mississippi in the evening traffic. 13 people died, and 145 were hurt. The bridge was a steel truss. The plates that joined its members at some of the joints were too weak, because of a mistake in the design. On that day, extra weight for road work stood on it. When engineers had checked the bridge earlier, they looked at the members and not at these plates.",
+      "sources": ["ntsb"]
+    },
+    {
+      "id": "frame",
+      "type": "text",
+      "title": "Truss or frame?",
+      "body": "And if a member is loaded in its *middle*, or if it runs through a joint without a hinge? Then it does not only push or pull. It bends. Such a structure is a **frame**. A ladder and a chair are frames. For a frame, cut out each piece on its own, with two unknown forces at each pin. How much bending a beam can take is a subject of “Strength of materials”."
+    },
+    {
+      "id": "try-section",
+      "type": "check",
+      "title": "The bottom member",
+      "item": {
+        "id": "bottom-chord",
+        "type": "numeric",
+        "skills": ["engineering.core.trusses"],
+        "prompt": "Look at the same cut and the same load. Now you want the *bottom* member AD. Turn around C, which lies 2 m from A and 1.5 m above AD. How hard does AD pull?",
+        "image": {
+          "src": "media/cut.svg",
+          "alt": "A bridge truss, 8 m long, 1.5 m high. Bottom joints A, D, B, top joints C, E. 24 kN pull down at D. A dashed cut goes through CE, CD and AD."
+        },
+        "answer": 16,
+        "unit": "kN",
+        "hints": [
+          {
+            "text": "CE and CD go through C, so they drop out. Which forces are left?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The support turns the half with $12 \\times 2 = 24$ kN·m. $24 \\div 1.5 = 16$ kN.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 32,
+            "feedback": "This is CE. The arm from C to the support is only 2 m."
+          },
+          {
+            "answer": 12,
+            "feedback": "This is the push of the support."
+          },
+          {
+            "answer": 36,
+            "feedback": "You multiplied by 1.5. Divide by this arm."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "how-many-cut",
+          "type": "choice",
+          "skills": ["engineering.core.trusses"],
+          "prompt": "How many members with unknown forces may your cut go through, so that you can find them all?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one",
+              "feedback": "You can find more than one."
+            },
+            {
+              "id": "b",
+              "text": "three"
+            },
+            {
+              "id": "c",
+              "text": "as many as you like",
+              "feedback": "Each unknown needs a rule of balance."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many rules of balance are there?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There are three rules of balance: sideways, up and down, and turning.",
+          "difficulty": 2.4,
+          "sources": ["trusses"]
+        },
+        {
+          "id": "diagonal",
+          "type": "numeric",
+          "skills": ["engineering.core.trusses"],
+          "prompt": "Now find the slanted member CD in the same cut. It goes 2 m across and 1.5 m down, so it is 2.5 m long. How hard does it pull?",
+          "image": {
+            "src": "media/cut.svg",
+            "alt": "A bridge truss, 8 m long, 1.5 m high. Bottom joints A, D, B, top joints C, E. 24 kN pull down at D. A dashed cut goes through CE, CD and AD."
+          },
+          "answer": 20,
+          "unit": "kN",
+          "hints": [
+            {
+              "text": "Use the rule for up and down. Which cut members can carry something up or down?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Up and down, only the support and CD count, because CE and AD are flat. $\\frac{1.5}{2.5}F = 12$, so $F = 20$ kN.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "CD is slanted, so it pulls harder than that."
+            },
+            {
+              "answer": 15,
+              "feedback": "You used 2/2.5."
+            },
+            {
+              "answer": 7.2,
+              "feedback": "You multiplied. Divide by 0.6."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-zero",
+      "type": "check",
+      "title": "Nothing to carry",
+      "item": {
+        "id": "find-zero",
+        "type": "choice",
+        "skills": ["engineering.core.trusses"],
+        "prompt": "In a truss, joint K carries no load. Three members meet there. Two lie in one line, the third is slanted. What do you know at once?",
+        "options": [
+          {
+            "id": "a",
+            "text": "All three carry the same force.",
+            "feedback": "Two in one line can carry the same. But the slanted one has a part to the side."
+          },
+          {
+            "id": "b",
+            "text": "Nothing, before you have worked out all the supports.",
+            "feedback": "You can see this without any numbers."
+          },
+          {
+            "id": "c",
+            "text": "The slanted member carries nothing."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What could hold against the slanted one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If it pulled, its part to the side would have nothing to hold against it.",
+        "difficulty": 2.9,
+        "sources": ["trusses"]
+      },
+      "others": [
+        {
+          "id": "crate-post",
+          "type": "choice",
+          "skills": ["engineering.core.trusses"],
+          "prompt": "A crate of 6 kN hangs from joint D of the roof truss, at the foot of the king post. How hard does the king post pull?",
+          "image": {
+            "src": "media/king.svg",
+            "alt": "A roof truss. A left, B right, C the peak, D the middle of the bottom. AC and BC are 5 m, AD and DB 4 m, CD 3 m. 12 kN press down on C."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "6 kN"
+            },
+            {
+              "id": "b",
+              "text": "0 kN, as before",
+              "feedback": "That was without a crate."
+            },
+            {
+              "id": "c",
+              "text": "3 kN",
+              "feedback": "The tie beam is flat. It can’t carry half of the crate."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which member at D can pull up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At D, the tie beam pulls to the left and right only. So the king post carries the whole crate.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "take-out",
+          "type": "choice",
+          "skills": ["engineering.core.trusses"],
+          "prompt": "A worker says: “This member carries nothing. The numbers say 0. Let’s take it out and save steel.” What is the best answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "For *this* load it is 0. Check other loads, and what else it holds in place."
+            },
+            {
+              "id": "b",
+              "text": "Fine. A member with no force has no use at all.",
+              "feedback": "Wind, snow or a crane may load it. It may also keep another member from bending out."
+            },
+            {
+              "id": "c",
+              "text": "No. The numbers must be wrong, because every member carries something.",
+              "feedback": "Members with no force are common."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Does the load always stay the same?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A structure must stand under every load that can come. A zero counts for one of them.",
+          "difficulty": 3.4,
+          "sources": ["trusses"]
+        }
+      ]
+    },
+    {
+      "id": "bend",
+      "type": "image",
+      "title": "A bend in a pipe",
+      "image": {
+        "src": "media/bend.svg",
+        "alt": "A pipe that turns down by 45°. At both ends, the water next to the bend pushes in with 21.0 MN. A third arrow at the corner points outward: push on the block."
+      },
+      "body": "Now a real-sized job. All engineering courses in this app work on one machine: a **pumped-storage power station**. Water comes down from the upper lake in a steel pipe, 3 m wide. At the bottom, the pipe bends by 45°. The station is made up.\n\nCut out the *water in the bend*. At both ends, the water next to it pushes in. What holds it?"
+    },
+    {
+      "id": "station",
+      "type": "example",
+      "problem": "“Pipes, pumps and turbines” hands you the highest pressure: 2.97 MPa. How hard does the water push on the bend?",
+      "work": [
+        "The pipe has an area of $\\pi \\times 1.5^2 = 7.07$ m². So each end pushes with $2.97 \\times 7.07 = 21.0$ MN.",
+        "If the pipe were straight, these two would cancel. In a bend, they do not point against each other. Added as arrows, they make $2 \\times 21.0 \\times \\sin 22.5° = 16.1$ MN.",
+        "The water also moves, and the bend turns it. This adds about 0.1 MN."
+      ],
+      "answer": "About 16.2 MN, outward from the bend. That is the weight of about 1,650 tons. A block of concrete must hold it."
+    },
+    {
+      "id": "try-station",
+      "type": "check",
+      "title": "Push on a bend",
+      "item": {
+        "id": "bend-area",
+        "type": "numeric",
+        "skills": ["engineering.core.free-body"],
+        "prompt": "A smaller pipe has an area of 2 m², and the pressure is 1.5 MPa. How hard does the water push on *one end* of a bend, in meganewtons?",
+        "answer": 3,
+        "unit": "MN",
+        "hints": [
+          {
+            "text": "Force is pressure times area.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$1.5 \\times 2 = 3$ MN. A megapascal is a meganewton on each square meter.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 0.75,
+            "feedback": "You divided. Force is pressure times area."
+          },
+          {
+            "answer": 6,
+            "feedback": "The question asks for one end."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "straight-pipe",
+          "type": "choice",
+          "skills": ["engineering.core.free-body"],
+          "prompt": "Why does a *straight* pipe need no such block?",
+          "options": [
+            {
+              "id": "a",
+              "text": "In a straight pipe, the water has no pressure.",
+              "feedback": "It has the same pressure."
+            },
+            {
+              "id": "b",
+              "text": "The pushes at its two ends point against each other and cancel."
+            },
+            {
+              "id": "c",
+              "text": "A straight pipe is made of stronger steel.",
+              "feedback": "The steel is not the reason. Look at the arrows."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Draw both arrows for a straight pipe.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Equal and opposite forces in one line are in balance. In a bend, they are not in one line.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "right-angle",
+          "type": "numeric",
+          "skills": ["engineering.core.free-body"],
+          "prompt": "A pipe turns by a full 90°. The water pushes on each end with 10 MN. How large is the push on the bend? Use $\\sin 45° = 0.707$, and leave out the movement of the water.",
+          "answer": 14.1,
+          "unit": "MN",
+          "hints": [
+            {
+              "text": "The formula is 2 × F × the sine of *half* the angle.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2 \\times 10 \\times \\sin 45° = 14.1$ MN. The two arrows stand at a right angle, so this is also $\\sqrt{10^2 + 10^2}$.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "You added them as if they pointed the same way."
+            },
+            {
+              "answer": 10,
+              "feedback": "Both ends push."
+            },
+            {
+              "answer": 7.07,
+              "feedback": "This is one end only."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Meets the other disciplines",
+      "body": "*Meets the other disciplines.* You received a pressure from the fluids course. You hand on one number: the water pushes on the bend with *16.2 MN*. “Ground and foundations” will make the block that holds it. There, friction and the weight of the block have to do the work."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you open a roof truss, work out a truss on paper, and then let the gauges in the test hall tell you if you were right."
+    }
+  ]
+}

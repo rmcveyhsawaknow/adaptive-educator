@@ -1,0 +1,296 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-turning-effect",
+  "title": "The turning effect",
+  "summary": "Work out how strongly a force turns something, and balance it.",
+  "skills": ["engineering.core.moments-supports"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-part",
+        "type": "numeric",
+        "skills": ["engineering.core.free-body"],
+        "prompt": "A force of 250 N acts along a slope that is 5 long, 4 across and 3 up. How large is its part that points *up*?",
+        "answer": 150,
+        "unit": "N",
+        "hints": [
+          {
+            "text": "Which side of the triangle points up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$250 \\times \\frac{3}{5} = 150$ N.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 200,
+            "feedback": "This is the part to the side."
+          },
+          {
+            "answer": 250,
+            "feedback": "This is the whole force."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "At the hinge",
+      "body": "Push a door close to its hinge. Then push it at the handle. It is the same door and the same hand. Why is one so much harder?"
+    },
+    {
+      "id": "moment",
+      "type": "image",
+      "title": "Force times distance",
+      "image": {
+        "src": "media/wrench.svg",
+        "alt": "A wrench on a nut. A force of 40 N pushes down on the handle, 0.25 m from the middle of the nut."
+      },
+      "body": "How strongly a force turns something depends on two things: its size, and its distance from the turning point. Multiply them. This is the **moment**. For a shaft or a nut, people also say *torque*. Its unit is the newton-meter, N·m.\n\nHere: $40 \\times 0.25 = 10$ N·m."
+    },
+    {
+      "id": "formula",
+      "type": "math",
+      "title": "The arm of a force",
+      "tex": "M = F \\cdot d",
+      "spoken": "M equals F times d",
+      "body": "Take care with $d$. It is the shortest way from the turning point to the *line* of the force. This is always at a right angle to the force. If you push along the wrench, toward the nut, $d$ is 0, and nothing turns."
+    },
+    {
+      "id": "balance",
+      "type": "text",
+      "title": "The third rule",
+      "body": "A thing at rest does not turn. So all moments that turn it one way are as large as all that turn it the other way. This is the third rule of balance, and it holds around *any* point. You may choose the point.\n\nThat is a gift. Put it where a force acts that you don’t know. This force has no arm there, so it drops out.",
+      "sources": ["fbd"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A tower crane holds 20 kN, 30 m from its tower. The counterweight sits 6 m from the tower on the other side. How heavy must it be, if the crane should be in balance? Leave out the weight of its arms. (The numbers are made up.)",
+      "work": [
+        "Turn around the tower.",
+        "The load turns one way with $20 \\times 30 = 600$ kN·m.",
+        "The counterweight turns the other way with $W \\times 6$.",
+        "In balance: $W = 600 \\div 6 = 100$ kN."
+      ],
+      "answer": "100 kN. But without a load, this weight would turn the crane backward with 600 kN·m. So a real crane has a counterweight for about the middle, and the tower and its base carry the rest."
+    },
+    {
+      "id": "crane",
+      "type": "image",
+      "title": "Why the distance counts",
+      "image": {
+        "src": "media/crane.svg",
+        "alt": "A tower crane. On the right arm, 20 kN hang 30 m from the tower. On the left arm, 6 m from the tower, sits a counterweight marked with a question mark."
+      },
+      "body": "The nearer the load is to the tower, the less it turns the crane. So the same crane may carry a heavy load close to the tower and only a light one far out. A chart in the cabin says how much for each distance. Nobody guesses it."
+    },
+    {
+      "id": "try-moment",
+      "type": "check",
+      "title": "Balance the seesaw",
+      "item": {
+        "id": "seesaw",
+        "type": "numeric",
+        "skills": ["engineering.core.moments-supports"],
+        "prompt": "A child of 300 N sits 2 m from the middle of a seesaw. Where must a child of 400 N sit on the other side, so that it balances?",
+        "answer": 1.5,
+        "unit": "m",
+        "hints": [
+          {
+            "text": "How strongly does the first child turn it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$300 \\times 2 = 600$ N·m. $600 \\div 400 = 1.5$ m.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 2.7,
+            "feedback": "The heavier child must sit closer, not farther out."
+          },
+          {
+            "answer": 2,
+            "feedback": "Then the heavier child would win."
+          },
+          {
+            "answer": 600,
+            "feedback": "This is the moment, in N·m."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "longer-wrench",
+          "type": "numeric",
+          "skills": ["engineering.core.moments-supports"],
+          "prompt": "You push with 60 N at the end of a wrench, 0.5 m from the nut and at a right angle. How large is the moment?",
+          "answer": 30,
+          "unit": "N·m",
+          "hints": [
+            {
+              "text": "Multiply the force by the distance.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$60 \\times 0.5 = 30$ N·m.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 120,
+              "feedback": "You divided. A longer wrench turns more, not less."
+            },
+            {
+              "answer": 60.5,
+              "feedback": "Multiply, and do not add."
+            }
+          ]
+        },
+        {
+          "id": "slanted-push",
+          "type": "numeric",
+          "skills": ["engineering.core.moments-supports"],
+          "prompt": "You push on a wrench 0.4 m long with 100 N. But you push at an angle of 30° to the handle, not at a right angle. How large is the moment?",
+          "answer": 20,
+          "unit": "N·m",
+          "hints": [
+            {
+              "text": "Which part of your push stands at a right angle to the handle?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the part at a right angle to the handle turns it: $100 \\times \\sin 30° = 50$ N. $50 \\times 0.4 = 20$ N·m.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 40,
+              "feedback": "This would be a push at a right angle."
+            },
+            {
+              "answer": 34.6,
+              "feedback": "You used the cosine. This part points along the handle and turns nothing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-point",
+      "type": "check",
+      "title": "Choose your point",
+      "item": {
+        "id": "which-point",
+        "type": "choice",
+        "skills": ["engineering.core.moments-supports"],
+        "prompt": "A gate hangs on two hinges. You don’t know the force in either of them. You want the force in the *upper* one first. Around which point do you take the moments?",
+        "options": [
+          {
+            "id": "a",
+            "text": "around the upper hinge",
+            "feedback": "Then the force that you look for drops out."
+          },
+          {
+            "id": "b",
+            "text": "around the lower hinge"
+          },
+          {
+            "id": "c",
+            "text": "around the middle of the gate",
+            "feedback": "You may do that, but then both unknown forces stay in."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which unknown force should disappear?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The force in the lower hinge has no arm there. So only one unknown is left.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "no-arm",
+          "type": "choice",
+          "skills": ["engineering.core.moments-supports"],
+          "prompt": "A force points straight at the turning point. How large is its moment?",
+          "options": [
+            {
+              "id": "a",
+              "text": "zero"
+            },
+            {
+              "id": "b",
+              "text": "as large as the force",
+              "feedback": "A moment is force times distance. How large is the distance?"
+            },
+            {
+              "id": "c",
+              "text": "it depends on how far away it starts",
+              "feedback": "Moving a force along its line does not change its arm."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How long is the arm?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The line of the force goes through the point. So the arm is 0.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "couple",
+          "type": "choice",
+          "skills": ["engineering.core.moments-supports"],
+          "prompt": "Two hands turn a steering wheel. One pushes up with 20 N, the other pulls down with 20 N, each 0.2 m from the middle. What is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The forces cancel, so nothing happens.",
+              "feedback": "They cancel as forces. But both turn the wheel the same way."
+            },
+            {
+              "id": "b",
+              "text": "The wheel moves up and turns.",
+              "feedback": "Up and down are equally large. So it does not move up."
+            },
+            {
+              "id": "c",
+              "text": "The sum of the forces is 0, and the moment is 8 N·m."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look at the forces first. Then look at the moments.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$20 \\times 0.2 + 20 \\times 0.2 = 8$ N·m. That is why you need all *three* rules of balance.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Long handles",
+      "body": "Which tool in your kitchen or workshop has a long handle for a good reason? Where is its turning point?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What the supports do”. A board pulls on one of its supports, although a person stands on it."
+    }
+  ]
+}
