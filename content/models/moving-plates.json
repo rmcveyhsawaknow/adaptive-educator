@@ -54,7 +54,7 @@
       "about": "Fine mud that sinks down through the sea. The older the sea floor is, the more mud lies on it.",
       "layer": "shell",
       "group": "top",
-      "sources": ["usgs-dev"]
+      "sources": ["noaa-mud"]
     },
     {
       "id": "sea-plate",
@@ -126,7 +126,8 @@
       "about": "Magma that has come out. When it cools, it turns into new rock.",
       "layer": "outside",
       "group": "top",
-      "sources": ["usgs-sub"]
+      "sources": ["usgs-sub"],
+      "cut": true
     },
     {
       "id": "ash",
@@ -148,10 +149,10 @@
     {
       "id": "ride",
       "name": "A long ride",
-      "body": "The plate carries the marked piece away from the ridge. It gets older, and the plate below the sea gets thicker. Mud sinks down on it.",
+      "body": "The plate carries the marked piece away from the ridge. The piece gets older. Mud sinks down through the sea, and a layer grows on the plate.",
       "parts": ["sea-plate", "marked-rock", "sea-floor-rock", "mud", "sea", "mantle"],
       "at": 0.3,
-      "sources": ["usgs-dev"]
+      "sources": ["usgs-dev", "noaa-mud"]
     },
     {
       "id": "trench",
@@ -165,8 +166,8 @@
       "id": "melt",
       "name": "Water makes rock melt",
       "body": "Heat and pressure press water out of the sinking plate. The water rises into the hot rock above it. It helps this rock to melt.",
-      "parts": ["water", "marked-rock", "sea-floor-rock", "sea-plate", "mantle", "land"],
-      "at": 0.71,
+      "parts": ["water", "marked-rock", "sea-floor-rock", "sea-plate", "mantle", "land", "magma"],
+      "at": 0.76,
       "sources": ["nps-sub"]
     },
     {
@@ -217,6 +218,7 @@
     "The layers are drawn as hollow boxes. Real ones are solid rock.",
     "The colors only help to tell the parts apart. Magma does not lie in one big room, but in many small and larger spaces.",
     "The mantle is drawn all in one. Its cool upper part is really a part of the plates.",
+    "The sinking plate ends inside the block. A real one goes on, much deeper.",
     "One earthquake and one eruption stand for a great many.",
     "Not all plates meet like this. Some slide past each other, and some push up mountains."
   ],
@@ -253,7 +255,8 @@
       "use": "reference",
       "quotes": [
         "The rate of spreading along the Mid-Atlantic Ridge averages about 2.5 centimeters per year",
-        "Trenches are the deepest parts of the ocean floor and are created by subduction."
+        "Trenches are the deepest parts of the ocean floor and are created by subduction.",
+        "the oceanic Nazca Plate is pushing into and being subducted under the continental part of the South American Plate"
       ]
     },
     {
@@ -287,6 +290,17 @@
       "quotes": [
         "A by-product of the metamorphism is the release of hot fluids, especially water.",
         "The rising hot water causes overlying rock to melt, generating magma"
+      ]
+    },
+    {
+      "id": "noaa-mud",
+      "title": "NeMO August 9, 2007 Logbook",
+      "publisher": "NOAA Pacific Marine Environmental Laboratory",
+      "url": "https://www.pmel.noaa.gov/eoi/nemo/logbook/aug09.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "As you move away from the source onto older ocean floor, the amount of sediment on the surfaces increases."
       ]
     },
     {

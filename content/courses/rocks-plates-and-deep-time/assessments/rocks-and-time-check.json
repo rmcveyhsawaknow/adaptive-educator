@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "rocks-and-time-check",
-  "minutes": 30,
+  "minutes": 31,
   "title": "Show what you can do",
-  "summary": "Twenty-four questions about rocks, moving plates and the history of the Earth.",
+  "summary": "Twenty-five questions about rocks, moving plates and the history of the Earth.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -457,6 +457,68 @@
           "feedback": "Check the units: 100,000 centimeters is 1 kilometer."
         }
       ]
+    },
+    {
+      "id": "check-block",
+      "type": "task",
+      "skills": ["science.earth.plate-tectonics"],
+      "prompt": "Show how new sea floor forms, with no hints.",
+      "explanation": "New sea floor forms at the ridge. Magma rises there, fills the gap between the two plates and gets hard.",
+      "difficulty": 1.2,
+      "points": 3,
+      "goal": "Cut the block open. One piece of the sea floor is purple. Set the step in which this piece has just formed. Then look closely at the part that turns into new sea floor when it cools.",
+      "materials": [
+        {
+          "id": "test-block",
+          "name": "Block of the Earth",
+          "equipment": "study-model",
+          "model": "moving-plates"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the block open.",
+              "action": "set",
+              "target": "test-block",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-new",
+              "instruction": "Set the step in which the purple piece has just formed.",
+              "action": "set",
+              "target": "test-block",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 1
+              },
+              "feedback": "Where is the purple piece when it is new?"
+            },
+            {
+              "id": "t-magma",
+              "instruction": "Look closely at the part that turns into new sea floor when it cools.",
+              "action": "inspect",
+              "target": "test-block-magma",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "New rock comes from something that is still melted."
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-earth-size",

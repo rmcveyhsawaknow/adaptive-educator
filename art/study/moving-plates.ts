@@ -157,7 +157,7 @@ export function build(tier: Tier): StudySource {
   const shelf = faceAt(touch, 1, 2.6)
   const lands = shares(touch, 1, 200)
     .map((s) => faceAt(s, 1, 0.4))
-    .filter(([x, y]) => x > shelf[0] - 1 && y > -39)
+    .filter(([x, y]) => x > shelf[0] - 1 && y > -30)
   const contact = Array.from(
     { length: by(6, 12, 24) + 1 },
     (_, i, all = by(6, 12, 24)) => lands[Math.round((i / all) * (lands.length - 1))]!,
@@ -249,9 +249,23 @@ export function build(tier: Tier): StudySource {
   )
   // Below the ridge, hot rock rises and a part of it melts
   body('magma', 'magma-ridge', { unshaded: true })(
-    new ConeGeometry(9 * MM, 17 * MM, by(14, 28, 48)).translate((RIDGE - 0.3) * MM, -24 * MM, -4 * MM),
+    turned(
+      [
+        [0, -14],
+        [4, -13],
+        [7, -10],
+        [7.4, -7],
+        [6, -3],
+        [3.4, 1],
+        [1.6, 4],
+        [0.9, 8.5],
+        [0, 8.6],
+      ].map(([r, y]) => [r! * MM, y! * MM] as const),
+      by(14, 28, 48),
+    ).translate((RIDGE - 0.3) * MM, -23 * MM, -4 * MM),
     'spark',
     COLORS.hot,
+    { smooth: true },
   )
 
   // --- Pieces of the plate, drawn at the middle of the block and as long as their share of the way ---
@@ -288,7 +302,7 @@ export function build(tier: Tier): StudySource {
   quake(new SphereGeometry(2.6 * MM, by(8, 14, 20), by(6, 10, 14)), 'spark', COLORS.quake)
 
   const roll = dice(7)
-  const wet = shares(0, 1, 400).find((s) => placeAt(s).at[0] > VOLCANO - 15)!
+  const wet = shares(0, 1, 400).find((s) => placeAt(s).at[0] > VOLCANO - 9)!
   const source = faceAt(wet, 1, 1)
   const water = body('water', 'water')
   for (let i = 0; i < 9; i++)
@@ -304,7 +318,7 @@ export function build(tier: Tier): StudySource {
     )
   for (let i = 0; i < DROPS; i++)
     body('magma', `drop-${i}`, { unshaded: true })(
-      new SphereGeometry(2 * MM, by(8, 14, 22), by(6, 10, 16)).scale(1, 1.4, 1),
+      new SphereGeometry(2.6 * MM, by(8, 14, 22), by(6, 10, 16)).scale(1, 1.4, 1),
       'spark',
       COLORS.hot,
       { smooth: true },
@@ -394,14 +408,14 @@ export function build(tier: Tier): StudySource {
     made.earthquake = { position: at(quakeSpot, -1), scale: all(quake) }
     const wetWay = waterAt(phase)
     made.water = {
-      position: at([source[0] + 2 * (wetWay ?? 0), source[1] + 13 * (wetWay ?? 0)]),
+      position: at([source[0] + 2 * (wetWay ?? 0), source[1] + 16 * (wetWay ?? 0)]),
       scale: wetWay === undefined ? none : all(Math.min(1, wetWay * 8, (1 - wetWay) * 8)),
     }
     for (let i = 0; i < DROPS; i++) {
       const way = dropAt(i, phase)
       made[`drop-${i}`] = {
         position: at(
-          [mix(source[0] + 4, VOLCANO, way ?? 0) + 3 * sin(i * 2), mix(source[1] + 14, ROOM - 2, way ?? 0)],
+          [mix(source[0] + 4, VOLCANO, way ?? 0) + 3 * sin(i * 2), mix(source[1] + 17, ROOM - 2, way ?? 0)],
           -3,
         ),
         scale: way === undefined ? none : all(Math.min(1, way * 6, (1 - way) * 6)),

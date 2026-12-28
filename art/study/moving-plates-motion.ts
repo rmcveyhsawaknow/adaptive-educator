@@ -59,7 +59,7 @@ export function faceAt(s: number, side: number, off = 0): Spot {
 export const PIECES = 11
 export const shareOf = (piece: number, phase: number) => (phase + piece / PIECES) % 1
 /** A piece grows at the ridge, and leaves the picture at the end of the way. */
-export const sizeOf = (s: number) => smooth(s / 0.035) * (1 - smooth(between(s, 0.955, 0.995)))
+export const sizeOf = (s: number) => smooth(s / 0.035) * (1 - smooth(between(s, 0.945, 0.985)))
 export const LENGTH = hypot(PATH[1]![0] - PATH[0]![0], PATH[1]![1] - PATH[0]![1]) * (PATH.length - 1)
 
 /** Pieces of the other plate, which goes to the left and out of the block. */
@@ -73,13 +73,13 @@ export const quakeAt = (phase: number) => {
 }
 /** Water leaves the plate far below, and rises into the hot rock. */
 export function waterAt(phase: number): number | undefined {
-  const way = between(phase, 0.62, 0.8)
+  const way = between(phase, 0.64, 0.82)
   return way <= 0 || way >= 1 ? undefined : way
 }
 /** Melted rock on its way up to the room below the volcano, in drops one after the other. */
 export const DROPS = 4
 export function dropAt(drop: number, phase: number): number | undefined {
-  const way = between(phase, 0.69 + drop * 0.035, 0.84 + drop * 0.035)
+  const way = between(phase, 0.67 + drop * 0.04, 0.85 + drop * 0.04)
   return way <= 0 || way >= 1 ? undefined : way
 }
 /** How far the lava has come, and how big the cloud of ash is. */
