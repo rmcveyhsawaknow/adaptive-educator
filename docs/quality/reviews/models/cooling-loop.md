@@ -3,7 +3,7 @@
 - Verdict: passed
 - Fingerprint: 1a5236899783784a
 - Reviewed: 2026-12-28
-- Reviewer: a second agent that did not make the model, for the pull request #REPLACE-PR
+- Reviewer: a second agent that did not make the model, for the pull request #829
 
 ## Points
 
@@ -30,14 +30,14 @@ Both were compared as text.
 
 ## Found and fixed
 
-| Place                  | What was wrong                                                         | Level     | Fixed in    |
-| ---------------------- | ---------------------------------------------------------------------- | --------- | ----------- |
-| `fan`                  | Its blades pushed the air down, against the arrows                     | Fix first | #REPLACE-PR |
-| `compressor`           | Its feet ended above the floor                                         | Fix first | #REPLACE-PR |
-| `simplifies`           | Nothing on ducts, holders, the drive of the piston, or the warm liquid | Fix first | #REPLACE-PR |
-| `wide-pipe`            | The foam began halfway to the wall                                     | Can wait  | #REPLACE-PR |
-| `hot-pipe`, `hot-coil` | Small gaps at the joints                                               | Can wait  | #REPLACE-PR |
-| `refrigerant`          | White bubbles were not explained                                       | Can wait  | #REPLACE-PR |
+| Place                  | What was wrong                                                         | Level     | Fixed in |
+| ---------------------- | ---------------------------------------------------------------------- | --------- | -------- |
+| `fan`                  | Its blades pushed the air down, against the arrows                     | Fix first | #829     |
+| `compressor`           | Its feet ended above the floor                                         | Fix first | #829     |
+| `simplifies`           | Nothing on ducts, holders, the drive of the piston, or the warm liquid | Fix first | #829     |
+| `wide-pipe`            | The foam began halfway to the wall                                     | Can wait  | #829     |
+| `hot-pipe`, `hot-coil` | Small gaps at the joints                                               | Can wait  | #829     |
+| `refrigerant`          | White bubbles were not explained                                       | Can wait  | #829     |
 
 ## Not checked
 
