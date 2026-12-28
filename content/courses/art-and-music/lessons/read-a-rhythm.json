@@ -1,0 +1,262 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-a-rhythm",
+  "title": "Read a rhythm",
+  "summary": "Read notes for long and short sounds, and count to four.",
+  "skills": ["arts.music.read-rhythm"],
+  "modalities": ["read", "watch", "listen", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-beat",
+        "type": "choice",
+        "skills": ["arts.music.steady-beat"],
+        "prompt": "A band plays. Your foot taps the same way all the time, even when nobody sings. What does your foot follow?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the beat"
+          },
+          {
+            "id": "b",
+            "text": "the words",
+            "feedback": "Nobody sings, and it still taps."
+          },
+          {
+            "id": "c",
+            "text": "how high the song is",
+            "feedback": "That is about high and low sounds."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What goes on again and again, always the same?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The beat goes on, also in a pause.",
+        "difficulty": -2.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A rhythm in a letter",
+      "body": "You made up a great clapping game. Your cousin lives far away and wants to play it. You have only paper. How can you send a rhythm?"
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Signs for sounds",
+      "image": {
+        "src": "media/note-table.svg",
+        "alt": "Four signs. Quarter note, ta, 1 beat. Two eighth notes, ti-ti, a half and a half. Half note, too, 2 beats. Quarter rest, shh, 1 beat."
+      },
+      "body": "A **note** is a sign for a sound. Its look tells how long the sound lasts. Here a quarter note lasts one beat. To say it, use “ta”. The sign for a silence is called a **rest**. A rest has beats, too!",
+      "sources": ["omt-rhythm", "macewan", "ta-titi"]
+    },
+    {
+      "id": "fractions",
+      "type": "text",
+      "title": "Hello, fractions",
+      "body": "Look at the two eighth notes. They share one beat, so each one gets half of it. A half note lasts as long as two quarter notes. Do these names remind you of fractions? They should. Take a group of four beats. A quarter note is a fourth of it. A half note is half of it.",
+      "sources": ["omt-rhythm", "macewan"]
+    },
+    {
+      "id": "measure",
+      "type": "image",
+      "title": "Groups of four",
+      "image": {
+        "src": "media/measure-one.svg",
+        "alt": "Four beats. Beat 1: quarter note, ta. Beat 2: two eighth notes, ti-ti. Beat 3: quarter note, ta. Beat 4: quarter note, ta."
+      },
+      "body": "Beats come in groups. One group is called a **measure**. Here, each measure has four beats. Count out loud: 1, 2, 3, 4. Then say: ta, ti-ti, ta, ta.",
+      "sources": ["macewan", "lumen-music"]
+    },
+    {
+      "id": "hear",
+      "type": "narrated",
+      "title": "Now hear it",
+      "transcript": "Here is the same measure, two times. Small ticks show the beat. Ta, ti-ti, ta, ta. Ta, ti-ti, ta, ta. Clap along!",
+      "audio": {
+        "src": "media/measure-one.mp3"
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How many beats does this have: *too, ta, ti-ti*? Does it fill a measure of four?",
+      "work": [
+        "*Too* is a half note: 2 beats.",
+        "*Ta* is a quarter note: 1 beat. Now it is 3.",
+        "*Ti-ti* are two eighth notes: 1 beat together. Now it is 4."
+      ],
+      "answer": "2 + 1 + 1 = 4. Yes, it fills the measure."
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "read-measure",
+        "type": "choice",
+        "skills": ["arts.music.read-rhythm"],
+        "prompt": "How do you say this measure?",
+        "image": {
+          "src": "media/measure-read.svg",
+          "alt": "Four beats. Beat 1: two joined black notes. Beat 2: two joined black notes. Beats 3 and 4: one note with an empty head."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "ta, ta, too",
+            "feedback": "Look at the first notes. They are joined at the top."
+          },
+          {
+            "id": "b",
+            "text": "ti-ti, ti-ti, too"
+          },
+          {
+            "id": "c",
+            "text": "ti-ti, too, ti-ti",
+            "feedback": "Look at which note comes last."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Go from left to right. What stands on beat 1?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two pairs of eighth notes, and then one half note.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "which-longest",
+          "type": "choice",
+          "skills": ["arts.music.read-rhythm"],
+          "prompt": "Which one lasts the longest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one eighth note",
+              "feedback": "It lasts only half a beat."
+            },
+            {
+              "id": "b",
+              "text": "one quarter note",
+              "feedback": "It lasts one beat."
+            },
+            {
+              "id": "c",
+              "text": "one half note"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one do you say as “too”?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A half note lasts two beats.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "fill-measure",
+          "type": "choice",
+          "skills": ["arts.music.read-rhythm"],
+          "prompt": "This measure needs four beats. What can fill the rest of it?",
+          "image": {
+            "src": "media/measure-gap.svg",
+            "alt": "First a note with an empty head and a stem. Then an empty place. Then a black note with a stem."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "two eighth notes"
+            },
+            {
+              "id": "b",
+              "text": "two quarter notes",
+              "feedback": "They have 2 beats. How many are missing?"
+            },
+            {
+              "id": "c",
+              "text": "one half note",
+              "feedback": "It has 2 beats. How many are missing?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Count the beats that are there. How many are missing?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A half note and a quarter note make 3 beats. One beat is missing, and two eighth notes make one beat.",
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": "try-rest",
+      "type": "check",
+      "title": "Shh!",
+      "item": {
+        "id": "where-rest",
+        "type": "choice",
+        "skills": ["arts.music.read-rhythm"],
+        "prompt": "You clap this measure. On which beat do you *not* clap?",
+        "image": {
+          "src": "media/measure-rest.svg",
+          "alt": "Four signs. First a black note, then a zigzag line, then two joined black notes, then a black note."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "beat 1",
+            "feedback": "There is a black note. You clap."
+          },
+          {
+            "id": "b",
+            "text": "beat 2"
+          },
+          {
+            "id": "c",
+            "text": "beat 4",
+            "feedback": "There is a black note. You clap."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Each of the four signs takes one beat. Which sign is no note?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The second sign is a rest. It is silent, but you still count it.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Send a rhythm",
+      "body": "Write a measure of four beats for a friend. Use at least one rest. Can your friend clap it without hearing it from you?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, sounds go up and down."
+    }
+  ]
+}
