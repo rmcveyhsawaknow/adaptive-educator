@@ -1,0 +1,303 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-places-change",
+  "title": "Two places change",
+  "summary": "See how a move changes the place that people leave and the place they go to.",
+  "skills": ["geography.movement.migration"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-factor",
+        "type": "choice",
+        "skills": ["geography.movement.migration"],
+        "prompt": "“Our cousins already live in Detroit, and the car factories pay well.” What does this sentence name?",
+        "options": [
+          {
+            "id": "a",
+            "text": "two push factors",
+            "feedback": "Both are about the new place. Do they push or pull?"
+          },
+          {
+            "id": "b",
+            "text": "a push factor and a barrier",
+            "feedback": "Nothing here holds the family back or drives it away."
+          },
+          {
+            "id": "c",
+            "text": "two pull factors"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Is the sentence about the old home or about the new one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Family and jobs draw people to the new place.",
+        "difficulty": 0.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Six million people",
+      "body": "From about 1910 to 1970, some 6 million Black Americans left the South of the United States. They went to cities such as New York, Chicago, Detroit and Los Angeles. This is called the **Great Migration**. It changed the whole country.",
+      "sources": ["archives-gm"]
+    },
+    {
+      "id": "causes",
+      "type": "text",
+      "title": "Why they left",
+      "body": "In the South, *Jim Crow* laws forced Black people into separate schools, train cars and other places. Such a forced separation is called **segregation**. Other rules kept many of them from voting. Black people were also attacked and killed by white mobs. In the North, factories needed workers, above all during the two World Wars. Later, many people followed friends and family who had gone before.",
+      "sources": ["archives-gm", "census-gm", "loc-jim"]
+    },
+    {
+      "id": "chain",
+      "type": "text",
+      "title": "One follows another",
+      "body": "A path like this grows by itself. One person goes and writes home. A sister follows, then a friend. That is called **chain migration**. It is one reason why people from one town often live close to each other in the new city.",
+      "sources": ["census-gm"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Around 1940, 8 of every 100 people in Chicago were Black. By 1970, it was 33 of every 100. (This is worked out from census numbers.) How many more of every 100 people was that?",
+      "work": ["Both numbers are out of 100, so you can compare them.", "Subtract: 33 − 8 = 25."],
+      "answer": "25 more of every 100 people. The city changed a lot in 30 years.",
+      "sources": ["census-gm", "census-pop", "chicago-black"]
+    },
+    {
+      "id": "new-place",
+      "type": "text",
+      "title": "The new place",
+      "body": "New people bring skills, music, food and ideas. Factories and shops get workers. But the North was not free of racism. Landlords and banks shut Black families out of most neighborhoods, so they were crowded into a few. More people needed homes there, and rents could rise. In some cities, white crowds attacked Black people. These unfair rules shaped the cities for a long time.",
+      "sources": ["archives-gm"]
+    },
+    {
+      "id": "old-place",
+      "type": "text",
+      "title": "The old place",
+      "body": "The old place changes, too. Fields and shops lose workers, and often it is young people who go. But many send money home. Around the world, people who work abroad sent about 656 billion dollars to poorer countries in 2023. Families use it for food, homes and school.",
+      "sources": ["wb-remit", "ifad"]
+    },
+    {
+      "id": "try-effects",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "in-the-village",
+        "type": "choice",
+        "skills": ["geography.movement.migration"],
+        "prompt": "Many young people move from a village to a city. Which change happens in the *village*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The bus line gets too full.",
+            "feedback": "That happens where people arrive."
+          },
+          {
+            "id": "b",
+            "text": "A class has only four children left."
+          },
+          {
+            "id": "c",
+            "text": "A new restaurant cooks the food of the village.",
+            "feedback": "People who moved open it in their new place."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which place loses people?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Young people leave, and later fewer children are born there.",
+        "difficulty": 0.9
+      },
+      "others": [
+        {
+          "id": "money-home",
+          "type": "choice",
+          "skills": ["geography.movement.migration"],
+          "prompt": "Tala works on a ship and sends half of her pay to her parents in the Philippines. Which place does this help most directly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the town of her parents"
+            },
+            {
+              "id": "b",
+              "text": "the ship",
+              "feedback": "The ship gets her work, not her money."
+            },
+            {
+              "id": "c",
+              "text": "a town where no one from her family lives",
+              "feedback": "How would the money get there?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where is the money spent?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Money sent home pays for food, school or a house there.",
+          "difficulty": 0.4
+        },
+        {
+          "id": "two-sides",
+          "type": "choice",
+          "skills": ["geography.movement.migration"],
+          "prompt": "A newspaper writes: “When people move away, their old town only loses.” Which fact speaks *against* this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The school in the old town has fewer children.",
+              "feedback": "That is a loss, so it fits the claim."
+            },
+            {
+              "id": "b",
+              "text": "Money from abroad pays for a new clinic there."
+            },
+            {
+              "id": "c",
+              "text": "Two shops in the old town have closed.",
+              "feedback": "That is a loss, so it fits the claim."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which fact shows something good for the old town?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The town loses people, and it also gains something from them.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "One street",
+      "item": {
+        "id": "why-same-street",
+        "type": "choice",
+        "skills": ["geography.movement.migration"],
+        "prompt": "In a city, many families on one street come from the same small town, 1,000 km away. What explains this best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Their old town is the closest one to the city.",
+            "feedback": "1,000 km is far. Other towns are closer."
+          },
+          {
+            "id": "b",
+            "text": "The city told each family to live there.",
+            "feedback": "That is not needed. How did they hear of this street?"
+          },
+          {
+            "id": "c",
+            "text": "The first families helped others to come."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How does someone find a room and a job in a new city?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "That is chain migration: news and help travel along family lines.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "chain-order",
+          "type": "order",
+          "skills": ["geography.movement.migration"],
+          "prompt": "Put the story in order.",
+          "entries": [
+            {
+              "id": "a",
+              "text": "Kwame moves from his village to Accra, the capital of Ghana."
+            },
+            {
+              "id": "b",
+              "text": "He writes home that there is work."
+            },
+            {
+              "id": "c",
+              "text": "His sister comes and sleeps at his place at first."
+            },
+            {
+              "id": "d",
+              "text": "She finds a job and tells her best friend."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Who has to be there before others can follow?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each move makes the next one easier.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "claim-evidence",
+          "type": "choice",
+          "skills": ["geography.movement.migration"],
+          "prompt": "A report says: “The Great Migration changed Northern cities.” Which piece of evidence supports it best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the share of Black people in Chicago in 1910 and in 1970"
+            },
+            {
+              "id": "b",
+              "text": "a photo of one train station in 1920",
+              "feedback": "One photo shows one moment, not a change."
+            },
+            {
+              "id": "c",
+              "text": "the number of people in the whole United States in 1970",
+              "feedback": "It does not tell about single cities."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one compares before and after?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It shows the same city before and after.",
+          "difficulty": 1.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Which music, food or word in your town came with people from somewhere else?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “A chocolate bar’s long way”, it is not people but goods that travel."
+    }
+  ]
+}
