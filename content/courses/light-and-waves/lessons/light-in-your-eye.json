@@ -1,0 +1,247 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "light-in-your-eye",
+  "title": "Light in your eye",
+  "summary": "Follow the light that lets you see.",
+  "skills": ["science.waves.light-see"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-amplitude",
+        "type": "choice",
+        "skills": ["science.waves.wave-patterns"],
+        "prompt": "Two waves have crests that are the same distance apart. One wave is twice as high. What is different?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the wavelength",
+            "feedback": "That is the distance between the crests."
+          },
+          {
+            "id": "b",
+            "text": "nothing",
+            "feedback": "One of them is higher."
+          },
+          {
+            "id": "c",
+            "text": "the amplitude"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does each word measure?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The amplitude tells how high the crests are above the middle line.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Where is the sweater?",
+      "body": "You wake up at night. You know that your red sweater lies on the chair, but you see only gray and black. You turn on the lamp, and there it is. What did the lamp do?"
+    },
+    {
+      "id": "safe",
+      "type": "text",
+      "title": "Take care of your eyes",
+      "body": "Light is powerful. Never look straight at the Sun. Never shine a laser at anyone’s eyes, or into a mirror. It can hurt an eye forever. Do not flash sunlight into anyone’s eyes, either.",
+      "sources": ["aao-sun", "psu-lasers"]
+    },
+    {
+      "id": "path",
+      "type": "image",
+      "title": "Lamp, apple, eye",
+      "image": {
+        "src": "media/see-an-apple.svg",
+        "alt": "Light goes from a lamp to an apple. From the apple, it goes on into an eye."
+      },
+      "body": "Follow the arrows. Light goes from the lamp to the apple. There, some of it bounces off. We say that it is **reflected**. Some of the reflected light goes into your eye. Now you see the apple.",
+      "sources": ["slh-reflection"]
+    },
+    {
+      "id": "inside",
+      "type": "text",
+      "title": "Into the eye",
+      "body": "Light gets into your eye through a small dark hole, the *pupil*. At the back of the eye, it hits a layer that feels light. From there, a message goes to your brain.",
+      "sources": ["nei-eyes"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Two things make their own light: a candle flame and the Sun. Most things do not. How do you see a candle flame, and how do you see the table under it?",
+      "work": [
+        "The flame makes light. It goes straight from the flame into your eye.",
+        "The table makes no light. Light from the flame falls on it.",
+        "The table reflects some of that light into your eye."
+      ],
+      "answer": "You see the flame by its own light, and the table by reflected light."
+    },
+    {
+      "id": "try-board",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "board-in-way",
+        "type": "choice",
+        "skills": ["science.waves.light-see"],
+        "prompt": "Someone holds a board between the apple and the eye. Can the eye still see the apple?",
+        "image": {
+          "src": "media/board-between.svg",
+          "alt": "Light goes from a lamp to an apple. From the apple, it goes toward an eye, but a dark board is in the way."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, since the lamp still shines on the apple.",
+            "feedback": "That is true. But does the light get into the eye?"
+          },
+          {
+            "id": "b",
+            "text": "No, since the light does not get to the eye."
+          },
+          {
+            "id": "c",
+            "text": "Yes, since the eye is still open.",
+            "feedback": "An open eye is not enough. What has to get in?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Follow the arrow from the apple. Where does it end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The apple still reflects light. But the board stops it before it gets to the eye.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "own-light",
+          "type": "choice",
+          "skills": ["science.waves.light-see"],
+          "prompt": "Which of these makes its own light?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a campfire"
+            },
+            {
+              "id": "b",
+              "text": "a white wall",
+              "feedback": "It reflects light. Can you see it in full darkness?"
+            },
+            {
+              "id": "c",
+              "text": "a mirror",
+              "feedback": "A mirror only sends on the light that falls on it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one would you see in a room with no other light?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A fire makes light. A wall and a mirror only reflect it.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "see-the-moon",
+          "type": "choice",
+          "skills": ["science.waves.light-see"],
+          "prompt": "The Moon is a ball of rock. It makes no light. So how can you see it at night?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Your eyes send light to the Moon.",
+              "feedback": "Eyes send out no light. They take it in."
+            },
+            {
+              "id": "b",
+              "text": "Rock glows when it is dark.",
+              "feedback": "Rock makes no light of its own."
+            },
+            {
+              "id": "c",
+              "text": "It reflects light from the Sun."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where could the light come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The Sun shines on the Moon. The Moon reflects some of that light, and it gets into your eyes.",
+          "difficulty": -0.1,
+          "sources": ["nasa-moon"]
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "From lamp to brain",
+      "item": {
+        "id": "order-path",
+        "type": "order",
+        "skills": ["science.waves.light-see"],
+        "prompt": "Put the path of the light in order.",
+        "entries": [
+          {
+            "id": "l1",
+            "text": "The lamp sends out light."
+          },
+          {
+            "id": "l2",
+            "text": "Light falls on the page of a book."
+          },
+          {
+            "id": "l3",
+            "text": "The page reflects some of the light."
+          },
+          {
+            "id": "l4",
+            "text": "Light goes in through the pupil."
+          },
+          {
+            "id": "l5",
+            "text": "A message goes to the brain."
+          }
+        ],
+        "hints": [
+          {
+            "text": "Where does the light come from first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without each one of these steps, you would not see the page.",
+        "difficulty": -0.4
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Close one eye and look at a picture. Now hold your hand between the picture and your eye. Draw the path of the light both times."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you send light around a corner."
+    }
+  ]
+}

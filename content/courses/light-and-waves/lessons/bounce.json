@@ -1,0 +1,236 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "bounce",
+  "title": "Bounce!",
+  "summary": "Use mirrors to change the path of light.",
+  "skills": ["science.waves.light-see"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-path",
+        "type": "choice",
+        "skills": ["science.waves.light-see"],
+        "prompt": "You read a sign in the sunshine. What is the path of the light?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sun, sign, eye"
+          },
+          {
+            "id": "b",
+            "text": "eye, sign, Sun",
+            "feedback": "Eyes do not send out light."
+          },
+          {
+            "id": "c",
+            "text": "sign, Sun, eye",
+            "feedback": "The sign makes no light. Where does the light start?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Where does the light start? Where does it have to end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Light from the Sun falls on the sign. The sign reflects it into your eye.",
+        "difficulty": -0.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A look behind you",
+      "body": "A driver in a bus cannot see the door at the back. But there is a mirror above the seat. One look, and the driver knows if someone is still getting off. How does that work?"
+    },
+    {
+      "id": "straight",
+      "type": "text",
+      "title": "Straight, then a bounce",
+      "body": "Light goes in straight lines. It does not bend around a corner by itself. But a mirror is very smooth, and it sends light off in one new direction.",
+      "sources": ["slh-reflection"]
+    },
+    {
+      "id": "corner",
+      "type": "image",
+      "title": "Around the wall",
+      "image": {
+        "src": "media/round-the-corner.svg",
+        "alt": "An eye and a ball on two sides of a wall. Light goes from the ball to a mirror above the wall, and from the mirror into the eye."
+      },
+      "body": "The wall stops the light that goes straight from the ball to the eye. But other light from the ball goes up to the mirror. The mirror reflects it into the eye."
+    },
+    {
+      "id": "angle",
+      "type": "text",
+      "title": "Same slant",
+      "body": "Throw a ball at a wall at a slant. It bounces off at the same slant, on the other side. Light does that at a mirror, too. So you can aim light by turning the mirror.",
+      "sources": ["osa-mirror"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You stand in front of a bathroom mirror and see your sister’s face in it. Can she see yours?",
+      "work": [
+        "Light goes from her face to the mirror, and then into your eye.",
+        "Light can go the same way back: from your face to the mirror, and into her eye.",
+        "Nothing stops it."
+      ],
+      "answer": "Yes. If you see her eyes in the mirror, she can see yours."
+    },
+    {
+      "id": "try-shop",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "shop-mirror",
+        "type": "choice",
+        "skills": ["science.waves.light-see"],
+        "prompt": "In a small shop in Peru, the owner wants to see the corner behind a tall shelf. Where should a mirror go?",
+        "options": [
+          {
+            "id": "a",
+            "text": "on the back of the shelf, where nobody can bump into it",
+            "feedback": "Can light get from there to the owner?"
+          },
+          {
+            "id": "b",
+            "text": "flat on the floor, right behind the tall shelf",
+            "feedback": "The shelf still stands in the way."
+          },
+          {
+            "id": "c",
+            "text": "high on the wall, past the end of the shelf"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Draw the light in two straight lines. Where can they meet?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Light has to go from the corner to the mirror and from the mirror to the owner. Nothing may stop it on the way.",
+        "difficulty": -0.5
+      },
+      "others": [
+        {
+          "id": "dark-mirror",
+          "type": "choice",
+          "skills": ["science.waves.light-see"],
+          "prompt": "What does a mirror do with the light that falls on it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It sends the light off in a new direction."
+            },
+            {
+              "id": "b",
+              "text": "It makes the light stronger and sends it back.",
+              "feedback": "A mirror adds no light. What does it do with the light it gets?"
+            },
+            {
+              "id": "c",
+              "text": "It keeps the light inside.",
+              "feedback": "Then a mirror would look black."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of a ball that comes to a wall.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A mirror reflects light. It does not make any light, and it keeps very little.",
+          "difficulty": -1
+        },
+        {
+          "id": "two-mirrors",
+          "type": "choice",
+          "skills": ["science.waves.light-see"],
+          "prompt": "You look into the bottom of a tall box. A slanted mirror at the bottom shows you a slanted mirror at the top. The top one faces the street. What is the box good for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to make the street brighter",
+              "feedback": "Mirrors make no light."
+            },
+            {
+              "id": "b",
+              "text": "to look over a high wall"
+            },
+            {
+              "id": "c",
+              "text": "to see in full darkness",
+              "feedback": "Mirrors need light."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Follow the light from the street. Where does it bounce?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Light from the street hits the top mirror and goes down. The lower mirror sends it into your eye.",
+          "difficulty": 0
+        }
+      ]
+    },
+    {
+      "id": "try-model",
+      "type": "check",
+      "title": "Fix the drawing",
+      "item": {
+        "id": "bad-model",
+        "type": "choice",
+        "skills": ["science.waves.light-see"],
+        "prompt": "Kim draws how she sees a tree. She draws one arrow from her eye to the tree. What must she change?",
+        "options": [
+          {
+            "id": "a",
+            "text": "She must draw the arrow longer.",
+            "feedback": "The length is not the problem. Which way does light go?"
+          },
+          {
+            "id": "b",
+            "text": "She must draw Sun to tree, then tree to eye."
+          },
+          {
+            "id": "c",
+            "text": "Nothing. The drawing is right.",
+            "feedback": "Does an eye send out light?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where does light come from? Where does it end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The light starts at the Sun. The tree reflects it, and it ends in her eye.",
+        "difficulty": -0.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Where do people use mirrors to see around things? Think of cars, dentists and shops."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you use light to send a message."
+    }
+  ]
+}
