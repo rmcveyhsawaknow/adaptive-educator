@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "six-peas-from-one-flower",
+  "minutes": 9,
+  "title": "Six peas from one flower",
+  "summary": "Open a pea flower, and find out which alleles each pea gets.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "sources": ["os-mendel", "os-inherit"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.life.inheritance"],
+  "difficulty": 1.1,
+  "goal": "You have a large model of a pea flower. The plant has the alleles Rr, and it fertilizes itself. Orange cells carry R (round), and purple ones carry r (wrinkled). The flower stands beside the table, and the number line lies on it. Work from 1 to 3.\n\n1. Cut the flower open. Look closely at the part that catches the pollen.\n2. Go through the steps. Stop when each young seed gets its pair of alleles. How many of the six pairs are made of one R and one r? Set the number on the number line.\n3. Go on to the ripe pod. Look closely at the pea with the genotype rr.",
+  "materials": [
+    {
+      "id": "flower",
+      "name": "Pea flower",
+      "equipment": "study-model",
+      "model": "pea-flower"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 6,
+        "step": 1,
+        "start": 0,
+        "label-every": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "open-stage",
+      "title": "Open the flower",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-flower",
+          "instruction": "Set the view to cut open.",
+          "action": "set",
+          "target": "flower",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the flower.",
+          "feedback": "The flower is still closed. Set the view to cut open."
+        },
+        {
+          "id": "find-stigma",
+          "instruction": "Pollen comes from the anthers. Which part catches it? Look closely at that part.",
+          "action": "inspect",
+          "target": "flower-stigma",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the tip of the curved green stem.",
+          "feedback": "That is another part. Look for the place where the pollen lands.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "pairs-stage",
+      "title": "Read the pairs",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "stop-pairs",
+          "instruction": "Go through the steps. Stop when each young seed gets its pair of alleles.",
+          "action": "set",
+          "target": "flower",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "Each pair needs an allele from both sides. When are both in the young seeds?",
+          "feedback": "Not here. Look for two small balls in each young seed."
+        },
+        {
+          "id": "count-mixed",
+          "instruction": "How many of the six pairs are made of one R and one r? Set the number on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 3
+          },
+          "hint": "Look for one orange and one purple ball. The texts about the egg cells and the pollen cells name the letters in order.",
+          "feedback": "Count the pairs with two different letters. Rr and rR are the same genotype."
+        }
+      ]
+    },
+    {
+      "id": "peas-stage",
+      "title": "Look at the peas",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "find-rr",
+          "instruction": "Go on to the ripe pod. Look closely at the pea with the genotype rr.",
+          "action": "inspect",
+          "target": "flower-wrinkled-pea",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Without an R, which trait can you see?",
+          "feedback": "This pea has at least one R. Look for the one that has none.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 9,
+    "passScore": 0.7
+  }
+}

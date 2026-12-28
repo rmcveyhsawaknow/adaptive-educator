@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "how-life-changes-check",
-  "minutes": 30,
+  "minutes": 31,
   "title": "Show what you can do",
-  "summary": "Twenty-four questions about ecosystems, traits and populations that change.",
+  "summary": "Twenty-five questions about ecosystems, traits and populations that change.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -512,6 +512,68 @@
       ],
       "explanation": "Each coin gives one allele, by chance. Together they are the genotype of one child.",
       "difficulty": 1.6
+    },
+    {
+      "id": "check-flower",
+      "type": "task",
+      "skills": ["science.life.inheritance"],
+      "prompt": "Show what you know about the pea flower, with no hints.",
+      "explanation": "The egg cells bring the alleles of the mother, and the pollen brings those of the father. Both meet in the young seeds. Here, one plant is mother and father.",
+      "difficulty": 1.3,
+      "points": 3,
+      "goal": "Make the flower transparent. Look closely at the cells that bring the alleles of the *mother*. Then set the step in which the alleles of the *father* are on their way through the style.",
+      "materials": [
+        {
+          "id": "test-flower",
+          "name": "Pea flower",
+          "equipment": "study-model",
+          "model": "pea-flower"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the flower transparent.",
+              "action": "set",
+              "target": "test-flower",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-egg",
+              "instruction": "Look closely at the cells that bring the alleles of the mother.",
+              "action": "inspect",
+              "target": "test-flower-egg-cells",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which cells wait in the young seeds?"
+            },
+            {
+              "id": "t-way",
+              "instruction": "Set the step in which the alleles of the father are on their way through the style.",
+              "action": "set",
+              "target": "test-flower",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "What brings the alleles of the father? Follow it from the stigma."
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-needs",
