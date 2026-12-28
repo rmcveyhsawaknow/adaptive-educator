@@ -17,6 +17,7 @@ The shell (`src/app/shell.ts`) opens the store, follows the address, and draws t
 | `#course=<id>&example=<id>` | An industry example of the course |
 | `#strengths`                                            | Strengths                                |
 | `#pathway`, `#pathway=<id>`                             | Pathways                                 |
+| `#fields`, `#fields=<field>`, `#fields=industry.<industry>` | Fields and industries, or one of them. The view is never in the address |
 | `#settings` | Settings |
 | `#settings=offline` | Use it offline: save courses on the device |
 | `#settings=states` | State standards and tests. The chosen state is never in the address |
@@ -56,6 +57,12 @@ export const plan: ShowScreen = async ({ store, learner, go }) => ({
 Return `scene` to show a place beside the text. Make it with `settingOf(content, course, place)`, which also loads the museum wing of a history course. `place` is that of the activity, when it has one. `cue()` points at things in the room, or hides and shows them. It waits until the learner has arrived, and the room is put back for the next activity. The shell keeps one canvas for the whole visit, and downloads three.js the first time a place is shown in 3D. [Flat view](quality/flat-view.md) takes over when the learner chooses it or 3D does not work. If the room itself cannot load, the text takes the whole page. Set `sceneIsDecoration` when there is nothing to do in the room.
 
 Return `studies`, the place that events get, to show the words about the [study model](environments/study-models.md) of the scene: its views and steps, the picked part, facts, what it simplifies and its sources with their quotes (`src/app/study/panel.ts`). The panel stands above the list of actions and acts through the world of the room, so it works in 3D and in 2D mode. Everything the learner looks at is recorded as an `explored` event, once each time the activity is opened. What a step of a lesson shows is not recorded. An assessment leaves `studies` out, because the facts could give an answer away.
+
+## Fields and industries
+
+`src/app/screens/fields.ts` shows [flows.md, 15](design/flows.md). `load.ts` joins the lists of `fields.json` with the courses and paths of this edition, `map.ts` draws tiles or a list, and `detail.ts` opens one. Tiles and list hold the same links in the same order, and no view changes that order. A field counts the skills of its paths, or of its courses while it has no path. An industry counts those of all fields that lead to it.
+
+Learners up to grade 5 see names and things to try. Their grown-ups open the same page with progress from "For grown-ups" (`#fields=grown.ups`, and `grown.` before the id of a field or industry). Nothing links to the page while no course or path belongs to a field.
 
 ## Content
 
