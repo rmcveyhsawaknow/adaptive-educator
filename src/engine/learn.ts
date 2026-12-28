@@ -6,7 +6,14 @@ import { observePlacement } from './placement.ts'
 import { profilesOf, type Catalog } from './catalog.ts'
 import { noInterests, observeInterest } from './interests.ts'
 import { Planner, type PlanOptions } from './plan.ts'
-import type { EngineChanges, EngineRecords, EngineState, Learn, StrengthHistory } from './records.ts'
+import type {
+  EngineChanges,
+  EngineRecords,
+  EngineState,
+  FieldNote,
+  Learn,
+  StrengthHistory,
+} from './records.ts'
 import type { SkillGraph } from './skill-graph.ts'
 import { rankStrengths } from './strengths.ts'
 
@@ -96,6 +103,23 @@ export const replan = (
   time: number,
 ): Pick<EngineRecords, 'plan'> | undefined =>
   state.records.plan?.day === dayOf(time) ? makePlan(planner, state, time).records : undefined
+
+/**
+ * What the learner decided about a field or industry, with a plan that fits it. Without a choice it is open again.
+ * Nothing is saved here, so it also shows what would change.
+ */
+export function chooseField(
+  planner: Planner,
+  state: EngineState,
+  id: string,
+  choice: FieldNote['choice'] | undefined,
+  time: number,
+): EngineChanges & { records: Pick<EngineRecords, 'fields'> & Partial<EngineRecords> } {
+  const { [id]: _, ...others } = state.records.fields ?? {}
+  const fields = choice ? { ...others, [id]: { choice } } : others
+  const records = { ...state.records, fields }
+  return { records: { fields, ...replan(planner, { ...state, records }, time) } }
+}
 
 /**
  * "Reset my strengths" (P11 in docs/privacy.md). Forgets the evidence behind strengths and behavior, and keeps
