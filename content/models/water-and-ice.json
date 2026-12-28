@@ -31,7 +31,7 @@
       "about": "A smooth, bent shape around three atoms. It shows where the electrons are. It is red on the oxygen side, where the charge is a little negative. It is blue around the hydrogens, where the charge is a little positive.",
       "layer": "shell",
       "group": "one",
-      "sources": ["ncbi"]
+      "sources": ["cell"]
     },
     {
       "id": "clouds",
@@ -46,7 +46,7 @@
       "about": "A red ball in the middle of the molecule. It pulls the shared electrons toward itself.",
       "layer": "inside",
       "group": "one",
-      "sources": ["ncbi"]
+      "sources": ["cell"]
     },
     {
       "id": "hydrogens",
@@ -112,11 +112,11 @@
     },
     {
       "id": "open-channel",
-      "name": "Open channel",
+      "name": "Open space",
       "about": "A pale green tube through the ring. It marks a space with no molecules in it. You see it only while the water is ice.",
       "layer": "inside",
       "group": "between",
-      "sources": ["ncbi"]
+      "sources": ["lsbu", "ncbi"]
     }
   ],
   "steps": [
@@ -132,10 +132,10 @@
     {
       "id": "uneven-charge",
       "name": "Uneven charge",
-      "body": "Oxygen pulls the shared electrons toward itself. So the oxygen side is a little negative, and the hydrogen side is a little positive. The molecule is polar.",
+      "body": "Oxygen pulls the shared electrons toward itself. So the oxygen side is a little negative, and the hydrogen side is a little positive. The molecule is polar. In the cutaway, look at the outside of the clouds for the colors.",
       "parts": ["middle-cloud", "oxygen", "hydrogens"],
       "at": 0.2,
-      "sources": ["ncbi"]
+      "sources": ["cell"]
     },
     {
       "id": "four-bonds-step",
@@ -148,16 +148,34 @@
     {
       "id": "open-rings",
       "name": "Rings with open space",
-      "body": "In ice every molecule keeps its four neighbors at the same distance. This builds rings of six. The rings lie behind each other and leave open channels.",
-      "parts": ["six-ring", "open-channel", "other-molecules", "hydrogen-bonds"],
+      "body": "In ice every molecule keeps its neighbors at the same distance. This builds rings of six. The rings lie behind each other, and there is open space inside them.",
+      "parts": [
+        "six-ring",
+        "open-channel",
+        "oxygen",
+        "hydrogens",
+        "covalent-bonds",
+        "neighbors",
+        "four-bonds",
+        "other-molecules",
+        "hydrogen-bonds"
+      ],
       "at": 0.46,
-      "sources": ["ncbi", "lsbu"]
+      "sources": ["lsbu", "ncbi"]
     },
     {
       "id": "melted",
       "name": "Melted",
-      "body": "Heat has shaken the molecules loose. Some of the hydrogen bonds are broken, and the others hold for a moment only. Molecules have moved into the open space, so they are packed more closely. No covalent bond is broken.",
-      "parts": ["neighbors", "other-molecules", "four-bonds", "hydrogen-bonds"],
+      "body": "Heat has shaken the molecules loose. A hydrogen bond breaks when a hydrogen no longer points at its neighbor. Some are broken here. Molecules have moved into the open space, so they are packed more closely. No covalent bond is broken.",
+      "parts": [
+        "oxygen",
+        "hydrogens",
+        "covalent-bonds",
+        "neighbors",
+        "other-molecules",
+        "four-bonds",
+        "hydrogen-bonds"
+      ],
       "at": 0.81,
       "sources": ["usgs", "ncbi"]
     }
@@ -178,15 +196,18 @@
   ],
   "simplifies": [
     "In the cutaway, the flat faces show where the clouds were cut. Their color says nothing about charge.",
-    "Real molecules have no color, no sticks and no dashes between them.",
+    "Real molecules have no color. Red and blue show charge only on the clouds. The red of the oxygen balls and the blue of the dashed lines only tell parts apart.",
+    "The sticks and the dashes are signs for bonds. You would not see them on a real molecule.",
+    "The two lone pairs are not separate lobes in a real molecule. They are part of the electron cloud.",
+    "The angle and the length of the bonds are those of a single molecule. In ice the angle is about 2 degrees wider.",
     "A real electron cloud has no sharp edge, and it reaches farther out. Here the clouds are smaller, so that you can tell one from the next.",
     "This piece has 26 molecules. A snowflake has far more than a billion times a billion.",
     "Molecules at the edge of this piece have lost some of their neighbors. Inside real ice each molecule has four.",
-    "Real molecules shake and turn about a trillion times faster. In liquid water they also change places all the time.",
-    "The liquid is only one moment, and its places were worked out with a simple rule. It is not a measured picture.",
     "In real water most molecules still have three or four hydrogen bonds at any moment.",
     "The hydrogens in real ice are not in one fixed order. Here you see one order that is possible.",
-    "The green ring and the green tube are not things. They only mark a place."
+    "The green ring and the green tube are not things. They only mark a place.",
+    "Real molecules shake and turn about a trillion times faster. In liquid water they also change places all the time and form new hydrogen bonds.",
+    "The liquid is only one moment, and its places were worked out with a simple rule. It is not a measured picture. The piece is too small to show the 9 percent exactly."
   ],
   "sources": [
     {
@@ -207,7 +228,10 @@
       "use": "reference",
       "quotes": [
         "with average nearest O···O distance = 2.76 Å",
-        "along with the four hydrogen bonds around each oxygen atom"
+        "along with the four hydrogen bonds around each oxygen atom",
+        "It possesses a relatively open low-density structure",
+        "planes consist of chair-form hexamers",
+        "As the H-O-H angles are about 106.6º"
       ]
     },
     {
@@ -234,6 +258,15 @@
         "Upon freezing, the density of ice decreases by about 9 percent.",
         "The lattice arrangement allows water molecules to be more spread out than in a liquid."
       ]
+    },
+    {
+      "id": "cell",
+      "title": "The Chemical Components of a Cell, Molecular Biology of the Cell",
+      "publisher": "NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26883/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["the O is strongly attractive for electrons, whereas the H is only weakly attractive."]
     }
   ]
 }

@@ -165,7 +165,7 @@ function melted(seed: number): Molecule[] {
   const near = (k: number): Point => times([random() - 0.5, random() - 0.5, random() - 0.5], 2 * k)
   let places: Point[] = OXYGENS.map((one, i) => (i ? add(times(one, 0.965), near(0.55)) : one))
   for (let round = 0; round < 400; round++) {
-    const pull = round < 300 ? 0.0005 : 0
+    const pull = round < 300 ? 0.0002 : 0
     places = places.map((one, i) => {
       if (!i) return one
       let next = times(one, 1 - pull)
