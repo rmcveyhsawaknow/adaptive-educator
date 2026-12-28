@@ -1,0 +1,239 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "moths-and-percentages",
+  "title": "Moths and percentages",
+  "summary": "Use numbers to show how a trait becomes more common or more rare.",
+  "skills": ["science.life.natural-selection"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-selection",
+        "type": "choice",
+        "skills": ["science.life.natural-selection"],
+        "prompt": "What changes in natural selection?",
+        "options": [
+          {
+            "id": "a",
+            "text": "each animal during its life",
+            "feedback": "A bird keeps the beak it has."
+          },
+          {
+            "id": "b",
+            "text": "how common a trait is"
+          },
+          {
+            "id": "c",
+            "text": "the wishes of the animals",
+            "feedback": "Animals do not choose their genes."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Do single animals change, or the population?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The share of a trait in the population changes from generation to generation.",
+        "difficulty": 1.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Black moths",
+      "body": "Peppered moths rest on trees by day. Most used to be pale with dark spots. Black ones were rare. Then the factories of England covered the trees with soot, black dust from burning coal. By 1895, 98% of the moths near Manchester were black. How could that happen?",
+      "sources": ["darwin-moth"]
+    },
+    {
+      "id": "explain",
+      "type": "text",
+      "title": "Who gets seen?",
+      "body": "Birds eat the moths that they see. On clean, pale bark, black moths stand out. On sooty bark, pale ones do. More black moths lived and had young, and their color is inherited. The *share* of black moths rose, year after year.",
+      "sources": ["darwin-moth"]
+    },
+    {
+      "id": "back",
+      "type": "text",
+      "title": "And back again",
+      "body": "Later, laws made the air cleaner. The trees became pale again. Between 1959 and 1984, the share of pale moths rose from 6% to 30%. The same trait can help in one time and harm in another.",
+      "sources": ["darwin-moth"]
+    },
+    {
+      "id": "share",
+      "type": "text",
+      "title": "Count the survivors",
+      "body": "Use percentages to see such a change. Take 20 black and 80 pale moths. That is 100 moths, so 20% are black. Now birds eat 5 black and 50 pale ones. Then 15 black and 30 pale moths are left. What percent is black now?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "15 black and 30 pale moths are left. What percent of them is black?",
+      "work": ["Altogether: 15 + 30 = 45 moths.", "15 ÷ 45 is about 0.33."],
+      "answer": "About 33% are black. Before, it was 20%. If the young look like their parents, the next generation starts at about 33%."
+    },
+    {
+      "id": "germs",
+      "type": "image",
+      "title": "Germs that survive",
+      "image": {
+        "src": "media/germs.svg",
+        "alt": "A bar graph. Germs that the drug cannot kill: 1% at first, 5% after one use, 20% after two, 50% after three."
+      },
+      "body": "Bacteria change in the same way. An **antibiotic** is a drug that kills bacteria. A few may survive it, because they are a bit different. They multiply, and soon there are many. Each bar shows what percent of the germs the drug cannot kill. (The numbers are made up.) This is called **antibiotic resistance**. It is the *germs* that become resistant, not your body.",
+      "sources": ["cdc-amr"]
+    },
+    {
+      "id": "try-percent",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "beetle-share",
+        "type": "numeric",
+        "skills": ["science.life.natural-selection"],
+        "prompt": "On a green bush live 40 green and 60 brown beetles. Birds eat 10 green and 40 brown ones. What percent of the beetles *left* are green?",
+        "answer": 60,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "First count how many of each are left. Then add them.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 green and 20 brown ones are left. 30 of 50 is 60%.",
+        "difficulty": 1.4,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "30 green ones are left, but out of 50, not out of 100."
+          },
+          {
+            "answer": 75,
+            "feedback": "You compared the green ones left with the 40 at the start. Compare them with all beetles left."
+          },
+          {
+            "answer": 40,
+            "feedback": "That was the percentage before."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "trend",
+          "type": "choice",
+          "skills": ["science.life.natural-selection"],
+          "prompt": "The share of green beetles on a bush was 20%, then 35%, then 50%. What is the most likely reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Brown beetles turned green.",
+              "feedback": "A beetle keeps its color."
+            },
+            {
+              "id": "b",
+              "text": "Green ones survived more often."
+            },
+            {
+              "id": "c",
+              "text": "Chance alone",
+              "feedback": "Chance goes up and down. Here it rises each time, and by a lot."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which beetles are harder to see on a green bush?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A trait that helps to survive becomes more common.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "next-gen",
+          "type": "numeric",
+          "skills": ["science.life.natural-selection"],
+          "prompt": "20 dark and 80 light mice live on dark lava. In a year, 1 of every 2 dark ones survives, and 1 of every 8 light ones. Then each number triples. What percent of the mice are dark now?",
+          "answer": 50,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Find how many of each survive. Then multiply each number by 3.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Dark: 10, then 30. Light: 10, then 30. So 30 of 60 are dark, which is 50%.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "That was the percentage at the start."
+            },
+            {
+              "answer": 30,
+              "feedback": "There are 30 dark ones. But how many are there altogether?"
+            },
+            {
+              "answer": 10,
+              "feedback": "10 dark mice survive. Now find how many there are after they triple, and out of how many."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-antibiotic",
+      "type": "check",
+      "title": "Drugs and germs",
+      "item": {
+        "id": "who-resists",
+        "type": "choice",
+        "skills": ["science.life.natural-selection"],
+        "prompt": "An antibiotic no longer works against a kind of bacteria. What has happened?",
+        "options": [
+          {
+            "id": "a",
+            "text": "People have become used to the drug.",
+            "feedback": "It is the germs that change, not the people."
+          },
+          {
+            "id": "b",
+            "text": "Each germ has learned to live with the drug.",
+            "feedback": "Germs do not learn. Some were different before."
+          },
+          {
+            "id": "c",
+            "text": "Germs that resist it are now common."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who survived the drug, and what did they pass on?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They survived the drug and multiplied. The others died.",
+        "difficulty": 1.25,
+        "sources": ["cdc-amr"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Farmers spray a field against insects each year. After ten years, the spray hardly works. What would you tell them, and what could they try?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A trait through the generations”. You will follow desert mice for three years."
+    }
+  ]
+}
