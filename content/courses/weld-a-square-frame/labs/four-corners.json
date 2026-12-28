@@ -1,0 +1,828 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "four-corners",
+  "minutes": 28,
+  "place": {
+    "bay": "welding-booth"
+  },
+  "title": "Four corners",
+  "summary": "Look into a weld. Then read the drawing, run a test piece, and weld the four corners of a frame in an order that spreads the heat.",
+  "sources": [
+    "cfr-1910-252",
+    "cfr-1910-133",
+    "osha-3647",
+    "tdi-welding",
+    "osu-arc",
+    "miller-gun",
+    "miller-101",
+    "lincoln-vrtex",
+    "lw-distortion"
+  ],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["practical.welding.bead", "practical.welding.joints", "practical.working.quality-check"],
+  "difficulty": 2,
+  "goal": "*The drawing:* another flat frame, from thinner bar than in the lessons. It is $\\frac{3}{32}$ inch thick, with butt joints in all corners. It is clamped, tacked and square. On this table, each corner is a pair of plates of its own, so that you can reach it. The plates do not bend here, as real ones would. The weld on its own stand is there to be looked at.\n\n1. *Look.* Cut the weld open. Look closely at the place where both plates melted. Then set the step in which the first weld cools and pulls.\n2. *Get ready.* Fire check, machine check and glasses. Measure the test piece, and brush all five pieces. Then dress.\n3. *Set it.* Current for this thickness, 10 to 16 inches a minute, $\\frac{3}{8}$ to $\\frac{1}{2}$ inch of wire, 10 to 15 degrees of lean. Switch on the extractor, then the welder.\n4. *Test piece first.* Then corner A, and always the corner across before the one beside it: A, C, B, D.\n5. *Shut down,* and look at your work.",
+  "materials": [
+    {
+      "id": "model",
+      "name": "Large weld",
+      "equipment": "study-model",
+      "model": "fillet-weld"
+    },
+    {
+      "id": "mig-welder",
+      "name": "MIG welder",
+      "equipment": "welder"
+    },
+    {
+      "id": "extractor",
+      "name": "Fume extractor",
+      "equipment": "fume-hood"
+    },
+    {
+      "id": "extinguisher",
+      "name": "Fire extinguisher",
+      "equipment": "fire-extinguisher"
+    },
+    {
+      "id": "glasses",
+      "name": "Safety glasses",
+      "equipment": "safety-glasses"
+    },
+    {
+      "id": "jacket",
+      "name": "Welding jacket",
+      "equipment": "welding-jacket"
+    },
+    {
+      "id": "helmet",
+      "name": "Welding helmet, shade 10",
+      "equipment": "welding-helmet"
+    },
+    {
+      "id": "gloves",
+      "name": "Welding gloves",
+      "equipment": "welding-gloves"
+    },
+    {
+      "id": "brush",
+      "name": "Wire brush",
+      "equipment": "wire-brush"
+    },
+    {
+      "id": "gun",
+      "name": "Welding gun",
+      "equipment": "welding-gun"
+    },
+    {
+      "id": "tape",
+      "name": "Tape measure",
+      "equipment": "tape-measure"
+    },
+    {
+      "id": "test-piece",
+      "name": "Test piece",
+      "equipment": "steel-plate",
+      "values": {
+        "thickness": 0.09375
+      }
+    },
+    {
+      "id": "corner-a",
+      "name": "Corner A, top left",
+      "equipment": "steel-plate",
+      "values": {
+        "thickness": 0.09375
+      }
+    },
+    {
+      "id": "corner-b",
+      "name": "Corner B, top right",
+      "equipment": "steel-plate",
+      "values": {
+        "thickness": 0.09375
+      }
+    },
+    {
+      "id": "corner-c",
+      "name": "Corner C, bottom right",
+      "equipment": "steel-plate",
+      "values": {
+        "thickness": 0.09375
+      }
+    },
+    {
+      "id": "corner-d",
+      "name": "Corner D, bottom left",
+      "equipment": "steel-plate",
+      "values": {
+        "thickness": 0.09375
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "look-inside",
+      "title": "The large weld",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-model",
+          "instruction": "Set the view of the large weld to cut open.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Choose the view that takes the front end away."
+        },
+        {
+          "id": "find-melted",
+          "instruction": "Look closely at the place where the steel of both plates melted and mixed with the wire.",
+          "action": "inspect",
+          "target": "model-melted",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lies deeper than the bead.",
+          "feedback": "Which part is hidden when the weld is whole?",
+          "find": true
+        },
+        {
+          "id": "pull-step",
+          "instruction": "Set the step in which the first weld cools and pulls.",
+          "action": "set",
+          "target": "model",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "There is no arc in this step.",
+          "feedback": "In which step does the upright lean the most?"
+        }
+      ]
+    },
+    {
+      "id": "get-ready",
+      "title": "Get ready",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "check-extinguisher",
+          "instruction": "Look around. Move things that burn at least 35 feet (11 m) away and close the screen. Then find the fire extinguisher.",
+          "action": "inspect",
+          "target": "extinguisher",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It hangs near the welding table."
+        },
+        {
+          "id": "check-machine",
+          "instruction": "Look at the cables, the clamp and the gun. If you see damage, leave the machine off and tell your teacher.",
+          "action": "inspect",
+          "target": "mig-welder",
+          "check": {
+            "type": "done"
+          }
+        },
+        {
+          "id": "wear-glasses",
+          "instruction": "Put on the safety glasses.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the gear wall."
+        }
+      ]
+    },
+    {
+      "id": "steel",
+      "title": "Measure and clean the steel",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "measure-test",
+          "instruction": "Measure how thick the test piece is.",
+          "action": "measure",
+          "target": "test-piece",
+          "with": "tape",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Take the tape measure. For thin steel, a real shop uses a caliper."
+        },
+        {
+          "id": "brush-test",
+          "instruction": "Brush the test piece until it is bright.",
+          "action": "use",
+          "target": "test-piece",
+          "with": "brush",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Glasses first."
+        },
+        {
+          "id": "brush-a",
+          "instruction": "Brush corner A.",
+          "action": "use",
+          "target": "corner-a",
+          "with": "brush",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Take the wire brush."
+        },
+        {
+          "id": "brush-b",
+          "instruction": "Brush corner B.",
+          "action": "use",
+          "target": "corner-b",
+          "with": "brush",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Take the wire brush."
+        },
+        {
+          "id": "brush-c",
+          "instruction": "Brush corner C.",
+          "action": "use",
+          "target": "corner-c",
+          "with": "brush",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Take the wire brush."
+        },
+        {
+          "id": "brush-d",
+          "instruction": "Brush corner D.",
+          "action": "use",
+          "target": "corner-d",
+          "with": "brush",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Take the wire brush."
+        }
+      ]
+    },
+    {
+      "id": "dress",
+      "title": "Dress",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "wear-jacket",
+          "instruction": "Put on the welding jacket and close the collar.",
+          "action": "wear",
+          "target": "jacket",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the gear wall."
+        },
+        {
+          "id": "wear-helmet",
+          "instruction": "Put on the welding helmet. Lower it before every arc.",
+          "action": "wear",
+          "target": "helmet",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the gear wall."
+        },
+        {
+          "id": "wear-gloves",
+          "instruction": "Put on the welding gloves. They have to be dry, with no holes.",
+          "action": "wear",
+          "target": "gloves",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the gear wall."
+        }
+      ]
+    },
+    {
+      "id": "set-up",
+      "title": "Set and switch on",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-current",
+          "instruction": "Set the current for this thickness.",
+          "action": "set",
+          "target": "mig-welder",
+          "check": {
+            "type": "range",
+            "property": "amperage",
+            "min": 90,
+            "max": 100,
+            "unit": "A"
+          },
+          "hint": "3/32 inch is 0.094 inch. How many thousandths is that?",
+          "feedback": "1 amp for each thousandth of an inch: about 94."
+        },
+        {
+          "id": "set-speed",
+          "instruction": "Pick up the gun. Set a travel speed from 10 to 16 inches a minute.",
+          "action": "set",
+          "target": "gun",
+          "check": {
+            "type": "range",
+            "property": "travel-speed",
+            "min": 10,
+            "max": 16,
+            "unit": "in/min"
+          },
+          "hint": "It is too fast now.",
+          "feedback": "Stay between 10 and 16 inches a minute."
+        },
+        {
+          "id": "set-wire",
+          "instruction": "Let 3/8 to 1/2 inch of wire show.",
+          "action": "set",
+          "target": "gun",
+          "check": {
+            "type": "range",
+            "property": "stick-out",
+            "min": 0.375,
+            "max": 0.5,
+            "unit": "in"
+          },
+          "hint": "It is too long now.",
+          "feedback": "Stay between 3/8 and 1/2 inch."
+        },
+        {
+          "id": "set-lean",
+          "instruction": "Lean the gun 10 to 15 degrees along the joint.",
+          "action": "set",
+          "target": "gun",
+          "check": {
+            "type": "range",
+            "property": "travel-angle",
+            "min": 10,
+            "max": 15,
+            "unit": "degrees"
+          },
+          "hint": "Straight up is 0 degrees.",
+          "feedback": "Aim for 10 or 15 degrees."
+        },
+        {
+          "id": "hood-on",
+          "instruction": "Switch on the fume extractor.",
+          "action": "switch-on",
+          "target": "extractor",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": true
+          },
+          "feedback": "The extractor is still off."
+        },
+        {
+          "id": "machine-on",
+          "instruction": "Switch on the welder.",
+          "action": "switch-on",
+          "target": "mig-welder",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": true
+          },
+          "feedback": "The welder is still off."
+        }
+      ]
+    },
+    {
+      "id": "weld-it",
+      "title": "Weld it in the right order",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "bead-test",
+          "instruction": "Run a bead on the test piece.",
+          "action": "use",
+          "target": "test-piece",
+          "with": "gun",
+          "check": {
+            "type": "range",
+            "property": "bead-score",
+            "min": 0.8,
+            "max": 1
+          },
+          "hint": "The settings are made. Take the gun.",
+          "feedback": "Read the message about the bead, change what it names, and weld again."
+        },
+        {
+          "id": "bead-first",
+          "instruction": "The test is good. Weld corner A.",
+          "action": "use",
+          "target": "corner-a",
+          "with": "gun",
+          "check": {
+            "type": "range",
+            "property": "bead-score",
+            "min": 0.8,
+            "max": 1
+          },
+          "hint": "It is at the top left.",
+          "feedback": "Read the message about the bead, change what it names, and weld again."
+        },
+        {
+          "id": "bead-second",
+          "instruction": "Weld the corner across from A.",
+          "action": "use",
+          "target": "corner-c",
+          "with": "gun",
+          "check": {
+            "type": "range",
+            "property": "bead-score",
+            "min": 0.8,
+            "max": 1
+          },
+          "hint": "It is the farthest from the heat.",
+          "feedback": "Read the message about the bead, change what it names, and weld again."
+        },
+        {
+          "id": "bead-third",
+          "instruction": "Two corners are left. Weld corner B.",
+          "action": "use",
+          "target": "corner-b",
+          "with": "gun",
+          "check": {
+            "type": "range",
+            "property": "bead-score",
+            "min": 0.8,
+            "max": 1
+          },
+          "hint": "It is at the top right.",
+          "feedback": "Read the message about the bead, change what it names, and weld again."
+        },
+        {
+          "id": "bead-fourth",
+          "instruction": "Weld the last corner.",
+          "action": "use",
+          "target": "corner-d",
+          "with": "gun",
+          "check": {
+            "type": "range",
+            "property": "bead-score",
+            "min": 0.8,
+            "max": 1
+          },
+          "hint": "It lies across from B.",
+          "feedback": "Read the message about the bead, change what it names, and weld again."
+        }
+      ]
+    },
+    {
+      "id": "shut-down",
+      "title": "Shut down and check",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "machine-off",
+          "instruction": "Switch off the welder.",
+          "action": "switch-off",
+          "target": "mig-welder",
+          "check": {
+            "type": "equals",
+            "property": "on",
+            "value": false
+          },
+          "feedback": "The welder is still on."
+        },
+        {
+          "id": "look-weld",
+          "instruction": "The steel is still hot. Do not touch it. Look at the bead on corner A.",
+          "action": "inspect",
+          "target": "corner-a",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Is it even? Do you see holes or grooves?"
+        },
+        {
+          "id": "last-look",
+          "instruction": "Mark the steel HOT. Then look around for smoke and glowing sparks, and watch for at least 30 minutes more.",
+          "action": "inspect",
+          "target": "extinguisher",
+          "check": {
+            "type": "done"
+          },
+          "hint": "A spark can glow where nobody sees it."
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "bare-eyes-1",
+      "name": "Brushing steel without safety glasses",
+      "severity": "caution",
+      "teaching": "Bristles and rust fly off the brush. Put on your safety glasses first.",
+      "rule": {
+        "type": "require-before",
+        "step": "wear-glasses",
+        "before": "brush-test"
+      },
+      "sources": ["cfr-1910-133"]
+    },
+    {
+      "id": "bare-eyes-2",
+      "name": "Brushing steel without safety glasses",
+      "severity": "caution",
+      "teaching": "Bristles and rust fly off the brush. Put on your safety glasses first.",
+      "rule": {
+        "type": "require-before",
+        "step": "wear-glasses",
+        "before": "brush-a"
+      },
+      "sources": ["cfr-1910-133"]
+    },
+    {
+      "id": "bare-eyes-3",
+      "name": "Brushing steel without safety glasses",
+      "severity": "caution",
+      "teaching": "Bristles and rust fly off the brush. Put on your safety glasses first.",
+      "rule": {
+        "type": "require-before",
+        "step": "wear-glasses",
+        "before": "brush-b"
+      },
+      "sources": ["cfr-1910-133"]
+    },
+    {
+      "id": "bare-eyes-4",
+      "name": "Brushing steel without safety glasses",
+      "severity": "caution",
+      "teaching": "Bristles and rust fly off the brush. Put on your safety glasses first.",
+      "rule": {
+        "type": "require-before",
+        "step": "wear-glasses",
+        "before": "brush-c"
+      },
+      "sources": ["cfr-1910-133"]
+    },
+    {
+      "id": "bare-eyes-5",
+      "name": "Brushing steel without safety glasses",
+      "severity": "caution",
+      "teaching": "Bristles and rust fly off the brush. Put on your safety glasses first.",
+      "rule": {
+        "type": "require-before",
+        "step": "wear-glasses",
+        "before": "brush-d"
+      },
+      "sources": ["cfr-1910-133"]
+    },
+    {
+      "id": "no-fire-check",
+      "name": "A spark with nothing ready for a fire",
+      "severity": "danger",
+      "teaching": "Sparks can start a fire. Clear away what burns, close the screen and find the extinguisher before the first spark.",
+      "rule": {
+        "type": "require-before",
+        "step": "check-extinguisher",
+        "before": "machine-on"
+      },
+      "sources": ["cfr-1910-252"]
+    },
+    {
+      "id": "no-machine-check",
+      "name": "A machine that nobody looked at",
+      "severity": "caution",
+      "teaching": "A damaged cable can give you a shock. Look at the cables, the clamp and the gun before you switch on.",
+      "rule": {
+        "type": "require-before",
+        "step": "check-machine",
+        "before": "machine-on"
+      },
+      "sources": ["osu-arc", "tdi-welding"]
+    },
+    {
+      "id": "no-helmet-1",
+      "name": "An arc without a helmet",
+      "severity": "danger",
+      "teaching": "The arc can burn your eyes within seconds, and you may not feel it until hours later. Put the helmet on before the machine goes on.",
+      "rule": {
+        "type": "require-before",
+        "step": "wear-helmet",
+        "before": "machine-on"
+      },
+      "sources": ["tdi-welding", "cfr-1910-252"]
+    },
+    {
+      "id": "no-extraction-1",
+      "name": "Welding without fume extraction",
+      "severity": "danger",
+      "teaching": "Welding smoke can damage your lungs. The extractor has to run before the first smoke, close to the weld.",
+      "rule": {
+        "type": "require-before",
+        "step": "hood-on",
+        "before": "machine-on"
+      },
+      "sources": ["osha-3647"]
+    },
+    {
+      "id": "no-helmet-2",
+      "name": "An arc without a helmet",
+      "severity": "danger",
+      "teaching": "The arc can burn your eyes within seconds, and you may not feel it until hours later. Put the helmet on before the machine goes on.",
+      "rule": {
+        "type": "require-before",
+        "step": "wear-helmet",
+        "before": "bead-test"
+      },
+      "sources": ["tdi-welding", "cfr-1910-252"]
+    },
+    {
+      "id": "no-extraction-2",
+      "name": "Welding without fume extraction",
+      "severity": "danger",
+      "teaching": "Welding smoke can damage your lungs. The extractor has to run before the first smoke, close to the weld.",
+      "rule": {
+        "type": "require-before",
+        "step": "hood-on",
+        "before": "bead-test"
+      },
+      "sources": ["osha-3647"]
+    },
+    {
+      "id": "no-helmet-3",
+      "name": "An arc without a helmet",
+      "severity": "danger",
+      "teaching": "The arc can burn your eyes within seconds, and you may not feel it until hours later. Put the helmet on before the machine goes on.",
+      "rule": {
+        "type": "require-before",
+        "step": "wear-helmet",
+        "before": "bead-first"
+      },
+      "sources": ["tdi-welding", "cfr-1910-252"]
+    },
+    {
+      "id": "no-extraction-3",
+      "name": "Welding without fume extraction",
+      "severity": "danger",
+      "teaching": "Welding smoke can damage your lungs. The extractor has to run before the first smoke, close to the weld.",
+      "rule": {
+        "type": "require-before",
+        "step": "hood-on",
+        "before": "bead-first"
+      },
+      "sources": ["osha-3647"]
+    },
+    {
+      "id": "no-helmet-4",
+      "name": "An arc without a helmet",
+      "severity": "danger",
+      "teaching": "The arc can burn your eyes within seconds, and you may not feel it until hours later. Put the helmet on before the machine goes on.",
+      "rule": {
+        "type": "require-before",
+        "step": "wear-helmet",
+        "before": "bead-second"
+      },
+      "sources": ["tdi-welding", "cfr-1910-252"]
+    },
+    {
+      "id": "no-extraction-4",
+      "name": "Welding without fume extraction",
+      "severity": "danger",
+      "teaching": "Welding smoke can damage your lungs. The extractor has to run before the first smoke, close to the weld.",
+      "rule": {
+        "type": "require-before",
+        "step": "hood-on",
+        "before": "bead-second"
+      },
+      "sources": ["osha-3647"]
+    },
+    {
+      "id": "no-helmet-5",
+      "name": "An arc without a helmet",
+      "severity": "danger",
+      "teaching": "The arc can burn your eyes within seconds, and you may not feel it until hours later. Put the helmet on before the machine goes on.",
+      "rule": {
+        "type": "require-before",
+        "step": "wear-helmet",
+        "before": "bead-third"
+      },
+      "sources": ["tdi-welding", "cfr-1910-252"]
+    },
+    {
+      "id": "no-extraction-5",
+      "name": "Welding without fume extraction",
+      "severity": "danger",
+      "teaching": "Welding smoke can damage your lungs. The extractor has to run before the first smoke, close to the weld.",
+      "rule": {
+        "type": "require-before",
+        "step": "hood-on",
+        "before": "bead-third"
+      },
+      "sources": ["osha-3647"]
+    },
+    {
+      "id": "no-helmet-6",
+      "name": "An arc without a helmet",
+      "severity": "danger",
+      "teaching": "The arc can burn your eyes within seconds, and you may not feel it until hours later. Put the helmet on before the machine goes on.",
+      "rule": {
+        "type": "require-before",
+        "step": "wear-helmet",
+        "before": "bead-fourth"
+      },
+      "sources": ["tdi-welding", "cfr-1910-252"]
+    },
+    {
+      "id": "no-extraction-6",
+      "name": "Welding without fume extraction",
+      "severity": "danger",
+      "teaching": "Welding smoke can damage your lungs. The extractor has to run before the first smoke, close to the weld.",
+      "rule": {
+        "type": "require-before",
+        "step": "hood-on",
+        "before": "bead-fourth"
+      },
+      "sources": ["osha-3647"]
+    },
+    {
+      "id": "hot-steel-1",
+      "name": "Picking up steel that can be hot",
+      "severity": "danger",
+      "teaching": "Steel stays hot long after it stops glowing. Never touch it to find out. Leave the plates where they are.",
+      "rule": {
+        "type": "forbid",
+        "action": "pick-up",
+        "target": "test-piece"
+      },
+      "sources": ["cfr-1910-252", "miller-gun"]
+    },
+    {
+      "id": "hot-steel-2",
+      "name": "Picking up steel that can be hot",
+      "severity": "danger",
+      "teaching": "Steel stays hot long after it stops glowing. Never touch it to find out. Leave the plates where they are.",
+      "rule": {
+        "type": "forbid",
+        "action": "pick-up",
+        "target": "corner-a"
+      },
+      "sources": ["cfr-1910-252", "miller-gun"]
+    },
+    {
+      "id": "hot-steel-3",
+      "name": "Picking up steel that can be hot",
+      "severity": "danger",
+      "teaching": "Steel stays hot long after it stops glowing. Never touch it to find out. Leave the plates where they are.",
+      "rule": {
+        "type": "forbid",
+        "action": "pick-up",
+        "target": "corner-b"
+      },
+      "sources": ["cfr-1910-252", "miller-gun"]
+    },
+    {
+      "id": "hot-steel-4",
+      "name": "Picking up steel that can be hot",
+      "severity": "danger",
+      "teaching": "Steel stays hot long after it stops glowing. Never touch it to find out. Leave the plates where they are.",
+      "rule": {
+        "type": "forbid",
+        "action": "pick-up",
+        "target": "corner-c"
+      },
+      "sources": ["cfr-1910-252", "miller-gun"]
+    },
+    {
+      "id": "hot-steel-5",
+      "name": "Picking up steel that can be hot",
+      "severity": "danger",
+      "teaching": "Steel stays hot long after it stops glowing. Never touch it to find out. Leave the plates where they are.",
+      "rule": {
+        "type": "forbid",
+        "action": "pick-up",
+        "target": "corner-d"
+      },
+      "sources": ["cfr-1910-252", "miller-gun"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.45,
+      "order": 0.2,
+      "safety": 0.35,
+      "time": 0
+    },
+    "targetMinutes": 28,
+    "passScore": 0.75
+  }
+}
