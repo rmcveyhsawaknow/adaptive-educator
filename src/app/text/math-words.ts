@@ -13,7 +13,7 @@ export function mathInWords(tex: string): string {
     // A hyphen in a word is not a minus.
     .replace(
       /\\(?:text|mathrm|mathbf)\{([^{}]*)\}/g,
-      (_, words: string) => ` ${words.replaceAll('-', HYPHEN)} `,
+      (_, words: string) => ` ${words.replace(/(?<=\w)-/g, HYPHEN)} `,
     )
   // From the inside out, because a fraction may hold another.
   for (let before = ''; before !== text;) {
@@ -39,11 +39,12 @@ export function mathInWords(tex: string): string {
     [/\+/g, ' plus '],
     [/<|\\lt(?![a-z])/g, ' is less than '],
     [/>|\\gt(?![a-z])/g, ' is greater than '],
-    [/(?<=[\w)]\s*)-/g, ' minus '],
+    // Also in front of a number: without its sign, -3/4 would sound like 3/4.
+    [/[-−]/g, ' minus '],
     [/\\[a-zA-Z]+|[\\{}]/g, ' '],
   ]
   for (const [pattern, word] of words) text = text.replace(pattern, word)
-  return text.replaceAll(HYPHEN, '-').replace(/\s+/g, ' ').trim()
+  return text.replaceAll(HYPHEN, '-').replace(/\s+/g, ' ').replaceAll('( ', '(').trim()
 }
 
 /** What `mathInWords` can say. It leaves out every other command, so its words would be wrong without them. */
