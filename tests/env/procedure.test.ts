@@ -736,6 +736,38 @@ describe('steps', () => {
       expect(moved.session.result?.accuracy).toBe(1)
     })
 
+    it.each([
+      { type: 'equals' as const, property: 'placed', value: 1 },
+      { type: 'range' as const, property: 'placed', min: 1, max: 1 },
+    ])('says that there is too much when one piece too many lies there ($type)', (check) => {
+      const set: Procedure['materials'] = [
+        { id: 'dots', name: 'Counters', equipment: 'counter', quantity: 3 },
+        { id: 'cat', name: 'Cat', equipment: 'card' },
+        { id: 'tray', name: 'Tray', equipment: 'tray', only: true },
+        { id: 'chart', name: 'Chart', equipment: 'chart', only: true },
+        { id: 'card', name: 'Card', equipment: 'card' },
+      ]
+      const world = nook({ materials: set })
+      const one = { ...steps[0]!, id: 'one', target: 'dots', to: 'tray', check }
+      const look = { ...steps[0]!, id: 'look', action: 'inspect' as const, target: 'card', to: undefined }
+      const cat = { ...steps[0]!, id: 'cat-on', target: 'cat', to: 'chart' }
+      const stages = [{ id: 'a', title: 'A', ordered: true, steps: [cat, one, look] }]
+      const { session } = start({ ...WELD, materials: set, hazards: [], stages }, world)
+      const run = (...ids: string[]) => {
+        for (const id of ids) expect(world.perform(id).done, id).toBe(true)
+        return session.feedback?.text
+      }
+      run('pick-up:cat', 'receive:chart', 'pick-up:dots', 'receive:tray', 'pick-up:dots-2', 'receive:tray')
+      run('pick-up:dots-3', 'receive:tray', 'pick-up:cat', 'put-back:cat')
+      expect(run('inspect:card')).toBe('Something that belongs on the chart is gone.')
+      const tooMuch = 'There is too much on the tray. Count again.'
+      expect(run('pick-up:cat', 'receive:chart')).toBe(tooMuch)
+      expect(run('pick-up:dots-3')).toBe(tooMuch)
+      expect(session.result).toBeUndefined()
+      run('put-back:dots-3', 'pick-up:dots-2')
+      expect(session.result).toBeDefined()
+    })
+
     it('leaves other labs as they are', () => {
       const { session, put } = sorting(false)
       put('dog', 'animals')

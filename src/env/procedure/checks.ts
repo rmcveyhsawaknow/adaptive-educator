@@ -226,7 +226,14 @@ export class StepChecks {
     return check.type !== 'done' && check.property === 'placed' ? this.holds(step) : this.placed(step) > 0
   }
 
-  /** Steps that put something on such a thing, from which it was taken away again. */
+  /** More pieces lie there than the step allows. */
+  hasTooMany(step: Step): boolean {
+    const { check } = step
+    if (check.type === 'done' || check.property !== 'placed') return false
+    return this.placed(step) > (check.type === 'range' ? check.max : Number(check.value))
+  }
+
+  /** Steps that put something on such a thing, where it no longer lies as it was: something is gone, or too much. */
   undone(): Step[] {
     return [...this.#only].flatMap((surface) => {
       const units = this.units(surface)
