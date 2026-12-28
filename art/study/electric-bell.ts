@@ -147,8 +147,8 @@ export function build(tier: Tier): StudySource {
     core(bar([-0.052, y, 0], [CORE_END, y, 0], CORE), 'machined', COLORS.iron)
   }
   core(box(-0.0565, -0.0515, COILS[0] - 0.009, COILS[1] + 0.009, -0.009, 0.009), 'machined', COLORS.iron)
-  for (const y of [COILS[0] - 0.004, COILS[1] + 0.004])
-    core(box(-0.0565, -0.0515, y - 0.003, y + 0.003, FRONT, -0.009), 'machined', COLORS.iron)
+  for (const y of [COILS[0] - 0.0072, COILS[1] + 0.0072])
+    core(box(-0.0565, -0.0515, y - 0.0018, y + 0.0018, FRONT, -0.009), 'machined', COLORS.iron)
 
   // --- Strip, spring and hammer. They turn around PIVOT, which is their 0 ---
   const [px, py] = PIVOT
