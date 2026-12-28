@@ -27,12 +27,14 @@ The app is being built and **has not had its first public release yet**. The lea
 
 | You want to | Go to |
 | --- | --- |
+| See the plan as a learner, parent, educator, employer or funder | [Community board](Community-board) |
 | See pictures of the app and its courses | [A look inside](A-look-inside) |
 | See the numbers of today | [Status](Status) |
 | See what is done, what is next and what is not planned | [Roadmap](Roadmap) |
 | See the courses and fields | [Courses and study fields](Courses-and-study-fields) |
 | Ask for a new course or field | [Request a course or study field](Request-a-course-or-study-field) |
-| Learn how the project works, or help | [How the project works](How-the-project-works) |
+| Learn how the project works | [How the project works](How-the-project-works) |
+| Help, or talk to the developer | [Contribute](Contribute) |
 | Report a problem or ask a question | [Feedback form](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/new?template=feedback.yml) |
 
 Simulated trades work teaches ideas, procedure and safety. It does not replace supervised hands-on training.
