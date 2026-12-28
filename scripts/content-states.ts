@@ -15,6 +15,6 @@ if (waiting.length > 0) console.log(`No file yet: ${waiting.map((code) => STATES
 for (const facts of library.states.values()) {
   const gaps = gapsOf(facts)
   console.log(
-    `\n${facts.name}: ${gaps.length ? `not found\n${gaps.map((gap) => `  - ${gap}`).join('\n')}` : 'nothing is missing'}`,
+    `\n${facts.name}: ${gaps.length ? `these were not found\n${gaps.map((gap) => `  - ${gap}`).join('\n')}` : 'nothing is missing'}`,
   )
 }
