@@ -1,0 +1,309 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "push-crash-protect",
+  "minutes": 28,
+  "title": "Push, crash, protect, shake",
+  "summary": "Predict a push, a crash and a wave with numbers, and test each one. Between them, open a helmet in a drop test.",
+  "place": {
+    "bay": "physics-table"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.forces.newtons-second", "science.forces.momentum", "science.waves.wave-equation"],
+  "difficulty": 2.3,
+  "sources": ["os-second", "os-conserve", "os-impulse", "os-wave", "cfr"],
+  "goal": "Do parts 1 to 4 in order. The helmet is on its own stand. The number lines are on the work table.\n\n1. *Push.* The box has a mass of 2 kg. Rough wood holds back 3 N. Which push from the left gives it an acceleration of 2.5 m/s²? Set the line “Push” to your answer. Then choose rough wood, and set the push from the left. The push from the right stays 0.\n2. *Crash.* Use clay as bumpers. The red cart: 1.5 kg at 2 m/s. The blue cart: 2 kg, and it goes to the left. How fast must the blue one be, so that both carts stand still after the crash? Set all of this.\n3. *Protect.* Cut the helmet open. Look closely at the whole thick layer that makes the stop longer, and not at its beads. Set the step in which this layer is crushed and the momentum shrinks. Then set the speed at which the head has 20 kg m/s to lose.\n4. *Shake.* Use the loose spring. On it, waves run at 2 m/s. Set how often it shakes, so that each wave is 0.8 m long. On the tight spring, waves run at 4 m/s. How long is a wave there, with the *same* frequency? Set the line “Wavelength” to your answer. Then change to the tight spring, and look closely at it.",
+  "materials": [
+    {
+      "id": "box",
+      "name": "Box",
+      "equipment": "push-box"
+    },
+    {
+      "id": "track",
+      "name": "Collision track",
+      "equipment": "collision-track"
+    },
+    {
+      "id": "spring",
+      "name": "Long spring",
+      "equipment": "wave-spring"
+    },
+    {
+      "id": "helmet",
+      "name": "Bike helmet in a drop test",
+      "equipment": "study-model",
+      "model": "bike-helmet"
+    },
+    {
+      "id": "push-line",
+      "name": "Line “Push”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "wave-line",
+      "name": "Line “Wavelength”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 4,
+        "step": 0.2,
+        "start": 0,
+        "label-every": 1
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "push-stage",
+      "title": "Push",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "plan-push",
+          "instruction": "The box has 2 kg, and rough wood holds back 3 N. Which push gives it 2.5 m/s²? Set the line “Push”.",
+          "action": "set",
+          "target": "push-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 8
+          },
+          "hint": "First find the net force: mass times acceleration. Then think of the wood.",
+          "feedback": "The net force must be 2 × 2.5. Your push must also make up for what the wood holds back."
+        },
+        {
+          "id": "choose-wood",
+          "instruction": "Go to the box, and choose rough wood as the ground.",
+          "action": "set",
+          "target": "box",
+          "check": {
+            "type": "equals",
+            "property": "ground",
+            "value": "rough-wood"
+          },
+          "hint": "The ground is one of the settings of the box.",
+          "feedback": "Set the ground to rough wood."
+        },
+        {
+          "id": "do-push",
+          "instruction": "Set the push from the left that you planned. Then read the acceleration of the box. Is it 2.5 m/s²?",
+          "action": "set",
+          "target": "box",
+          "check": {
+            "type": "equals",
+            "property": "from-left",
+            "value": 8
+          },
+          "hint": "Leave the push from the right at 0.",
+          "feedback": "Read the acceleration of the box. The push from the right should be 0. Is your push large enough?"
+        }
+      ]
+    },
+    {
+      "id": "crash-stage",
+      "title": "Crash",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "use-clay",
+          "instruction": "Set the bumpers of the carts to clay, so that they stick together.",
+          "action": "set",
+          "target": "track",
+          "check": {
+            "type": "equals",
+            "property": "bumpers",
+            "value": "clay"
+          },
+          "hint": "The bumpers are one of the settings of the track.",
+          "feedback": "Set the bumpers to clay."
+        },
+        {
+          "id": "red-mass",
+          "instruction": "Set the mass of the red cart to 1.5 kg.",
+          "action": "set",
+          "target": "track",
+          "check": {
+            "type": "equals",
+            "property": "mass-1",
+            "value": 1.5
+          },
+          "hint": "It is a setting of the track.",
+          "feedback": "The red cart should have 1.5 kg."
+        },
+        {
+          "id": "red-speed",
+          "instruction": "Set the speed of the red cart to 2 m/s.",
+          "action": "set",
+          "target": "track",
+          "check": {
+            "type": "equals",
+            "property": "speed-1",
+            "value": 2
+          },
+          "hint": "It is a setting of the track.",
+          "feedback": "The red cart should have 2 m/s."
+        },
+        {
+          "id": "blue-mass",
+          "instruction": "Set the mass of the blue cart to 2 kg. Leave its way to the left.",
+          "action": "set",
+          "target": "track",
+          "check": {
+            "type": "equals",
+            "property": "mass-2",
+            "value": 2
+          },
+          "hint": "It is a setting of the track.",
+          "feedback": "The blue cart should have 2 kg."
+        },
+        {
+          "id": "blue-speed",
+          "instruction": "How fast must the blue cart come, so that both stand still after the crash? Set its speed.",
+          "action": "set",
+          "target": "track",
+          "check": {
+            "type": "equals",
+            "property": "speed-2",
+            "value": 1.5
+          },
+          "hint": "Both momenta must have the same size: mass times speed.",
+          "feedback": "The red cart has 1.5 × 2 = 3 kg m/s. Does the blue one have as much, to the left?"
+        }
+      ]
+    },
+    {
+      "id": "protect-stage",
+      "title": "Protect",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Go to the stand, and cut the helmet open.",
+          "action": "set",
+          "target": "helmet",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "find-foam",
+          "instruction": "Which thick layer makes the stop longer? Look closely at the whole layer, and not at its beads.",
+          "action": "inspect",
+          "target": "helmet-foam",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is thick, and it can be crushed.",
+          "feedback": "The shell is thin, and the pads are only for the fit. What lies between them? Choose the whole layer, and not its beads.",
+          "find": true
+        },
+        {
+          "id": "see-crush",
+          "instruction": "Set the step in which this layer is crushed and the momentum shrinks.",
+          "action": "set",
+          "target": "helmet",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "Go through the steps one by one, and watch the arrows.",
+          "feedback": "In which step does the blue arrow shrink, while the red one is there?"
+        },
+        {
+          "id": "set-speed",
+          "instruction": "The head has a mass of 5 kg. Set the speed at which it has 20 kg m/s to lose.",
+          "action": "set",
+          "target": "helmet",
+          "check": {
+            "type": "equals",
+            "property": "hit-speed",
+            "value": 4
+          },
+          "hint": "Momentum is mass times speed.",
+          "feedback": "Which speed times 5 gives 20?"
+        }
+      ]
+    },
+    {
+      "id": "shake-stage",
+      "title": "Shake",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "choose-loose",
+          "instruction": "Go back to the physics table. The spring should be loose. Waves run on it at 2 m/s. Set how often it shakes, so that each wave is 0.8 m long.",
+          "action": "set",
+          "target": "spring",
+          "check": {
+            "type": "equals",
+            "property": "frequency",
+            "value": 2.5
+          },
+          "hint": "Frequency is speed divided by wavelength.",
+          "feedback": "Divide 2 by 0.8."
+        },
+        {
+          "id": "plan-wave",
+          "instruction": "On the tight spring, waves run at 4 m/s. How long is a wave there, with the same frequency? Set the line “Wavelength”.",
+          "action": "set",
+          "target": "wave-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 1.59,
+            "max": 1.61
+          },
+          "hint": "Wavelength is speed divided by frequency.",
+          "feedback": "The frequency stays 2.5. The speed is now 4 m/s."
+        },
+        {
+          "id": "change-spring",
+          "instruction": "Now change to the tight spring. Were you right?",
+          "action": "set",
+          "target": "spring",
+          "check": {
+            "type": "equals",
+            "property": "spring",
+            "value": "tight"
+          },
+          "hint": "The spring is loose or tight.",
+          "feedback": "Set the spring to tight."
+        },
+        {
+          "id": "look-spring",
+          "instruction": "Look closely at the spring, and compare it with your line.",
+          "action": "inspect",
+          "target": "spring",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look closely at the long spring.",
+          "feedback": "Look closely at the long spring."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 28,
+    "passScore": 0.7
+  }
+}
