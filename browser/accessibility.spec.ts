@@ -65,6 +65,14 @@ const SCREENS: Record<string, [string, ((page: Page) => Promise<void>)?]> = {
   'my data': ['#settings=data'],
   offline: ['#settings=offline'],
   accessibility: ['#settings=accessibility'],
+  'state standards': [
+    '#settings=states',
+    async (page) => {
+      await page.getByLabel('State', { exact: true }).selectOption('Texas')
+      await press(page, 'Math')
+      await press(page, 'Foundation High School Program')
+    },
+  ],
   'a wrong address': ['#nowhere'],
   'a large picture': [
     LESSON,

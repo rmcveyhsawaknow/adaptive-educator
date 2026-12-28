@@ -1,84 +1,9 @@
 // What each US state asks for: standards, tests and graduation (content/standards/states/<code>.json).
 // docs/content/states.md explains every field. As in content.ts, app code uses `import type` only.
 import { z } from 'zod'
+import { DIPLOMA_AREAS, STATES, STATE_SUBJECTS, type StateCode, type StateSubject } from './state-names.ts'
 
-/** The 50 states and Washington, D.C., by postal code in lowercase. */
-export const STATES = {
-  al: 'Alabama',
-  ak: 'Alaska',
-  az: 'Arizona',
-  ar: 'Arkansas',
-  ca: 'California',
-  co: 'Colorado',
-  ct: 'Connecticut',
-  de: 'Delaware',
-  dc: 'District of Columbia',
-  fl: 'Florida',
-  ga: 'Georgia',
-  hi: 'Hawaii',
-  id: 'Idaho',
-  il: 'Illinois',
-  in: 'Indiana',
-  ia: 'Iowa',
-  ks: 'Kansas',
-  ky: 'Kentucky',
-  la: 'Louisiana',
-  me: 'Maine',
-  md: 'Maryland',
-  ma: 'Massachusetts',
-  mi: 'Michigan',
-  mn: 'Minnesota',
-  ms: 'Mississippi',
-  mo: 'Missouri',
-  mt: 'Montana',
-  ne: 'Nebraska',
-  nv: 'Nevada',
-  nh: 'New Hampshire',
-  nj: 'New Jersey',
-  nm: 'New Mexico',
-  ny: 'New York',
-  nc: 'North Carolina',
-  nd: 'North Dakota',
-  oh: 'Ohio',
-  ok: 'Oklahoma',
-  or: 'Oregon',
-  pa: 'Pennsylvania',
-  ri: 'Rhode Island',
-  sc: 'South Carolina',
-  sd: 'South Dakota',
-  tn: 'Tennessee',
-  tx: 'Texas',
-  ut: 'Utah',
-  vt: 'Vermont',
-  va: 'Virginia',
-  wa: 'Washington',
-  wv: 'West Virginia',
-  wi: 'Wisconsin',
-  wy: 'Wyoming',
-} as const
-export type StateCode = keyof typeof STATES
-
-/** Our subjects, as far as states write standards for them. Geography is part of social studies there. */
-export const STATE_SUBJECTS = [
-  'math',
-  'ela',
-  'science',
-  'social-studies',
-  'arts',
-  'computing',
-  'practical',
-] as const
-export type StateSubject = (typeof STATE_SUBJECTS)[number]
-
-/** What a diploma can ask for: our subjects and the areas we have no courses in. */
-export const DIPLOMA_AREAS = [
-  ...STATE_SUBJECTS,
-  'health-pe',
-  'languages',
-  'personal-finance',
-  'electives',
-  'other',
-] as const
+export * from './state-names.ts'
 
 const line = (max: number) =>
   z

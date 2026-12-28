@@ -7,7 +7,7 @@ After one visit the app opens without a connection. Courses the learner saves un
 | Files | When |
 | --- | --- |
 | The app: pages, scripts, styles, fonts, icons, the course list, subjects and skills | In the background on the first visit, about 1.5 MB before compression |
-| Models, museum wings and journeys | Once seen, and with the first saved course |
+| Models, museum wings, journeys and the facts about each state | Once seen, and with the first saved course |
 | A course, with its pictures and sound | Once seen, file by file, or all of it when the learner saves it. Sound is kept only when the course is saved |
 
 These files are in the browser's cache storage. Learner data is somewhere else, in IndexedDB, and nothing described here reads or changes it.

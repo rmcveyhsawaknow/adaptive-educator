@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { buildIndex, isShipped, readContentFolder } from '../scripts/content-files'
+import { buildIndex, buildStates, isShipped, readContentFolder } from '../scripts/content-files'
 import { validateContent } from '../src/schema/validate'
 
 const files = readContentFolder('content')
@@ -49,4 +49,16 @@ it('joins the placement banks of a subject from the lowest grades up', () => {
   expect(placements.find(({ subject }) => subject === 'math')!.banks).toEqual(
     ['k-2', '3-5', '6-8', '9-12'].map((band) => `placement-math-${band}`),
   )
+})
+
+it('puts the facts of all states in one file, with shared standards by name', () => {
+  const text = JSON.stringify(buildStates(library, files.get('standards/sources.json')))
+  const list = JSON.parse(text) as ReturnType<typeof buildStates>
+  expect(Object.keys(list)).toEqual([...library.states.keys()])
+  expect(text).not.toContain('moreSources')
+  const { math } = list.ca!.standards
+  expect(math.status === 'found' && math.documents[0].basedOn).toEqual([
+    'Common Core State Standards for Mathematics',
+  ])
+  expect(math.status === 'found' && math.documents[0].source).toMatch(/^https:/)
 })

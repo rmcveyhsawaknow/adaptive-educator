@@ -13,7 +13,7 @@ import type {
 } from '../schema/content.ts'
 import { CHANGED_STATUS } from '../offline/files.ts'
 import { portableAddress as findPortable } from './portable.ts'
-import type { ContentIndex } from '../schema/content-index.ts'
+import type { ContentIndex, StateList } from '../schema/content-index.ts'
 
 /** In the portable edition, pictures are inside a script (src/app/portable.ts). */
 const portableAddress = (url: string) => (import.meta.env.MODE === 'portable' ? findPortable(url) : url)
@@ -33,6 +33,8 @@ export class Content {
   }
 
   index = () => this.#read<ContentIndex>('index.json')
+  /** What each state asks for, all states at once. A state that was not read yet is not in it. */
+  states = () => this.#read<StateList>('states.json')
   subject = (id: string) => this.#read<Subject>(`subjects/${id}.json`)
   skills = (subject: string) => this.#read<SkillFile>(`skills/${subject}.json`)
   bank = (id: string) => this.#read<ItemBank>(`banks/${id}.json`)

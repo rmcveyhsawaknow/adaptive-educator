@@ -18,6 +18,7 @@ The shell (`src/app/shell.ts`) opens the store, follows the address, and draws t
 | `#pathway`, `#pathway=<id>`                             | Pathways                                 |
 | `#settings` | Settings |
 | `#settings=offline` | Use it offline: save courses on the device |
+| `#settings=states` | State standards and tests. The chosen state is never in the address |
 | `#settings=accessibility` | What works for whom, and what does not yet |
 | `#settings=data` | My data: save, reset or erase a learner |
 | `#kit`                                                  | The component gallery, outside the shell |
@@ -54,6 +55,8 @@ export const plan: ShowScreen = async ({ store, learner, go }) => ({
 Return `scene` to show a place beside the text. Make it with `settingOf(content, course, place)`, which also loads the museum wing of a history course. `place` is that of the activity, when it has one. `cue()` points at things in the room, or hides and shows them. It waits until the learner has arrived, and the room is put back for the next activity. The shell keeps one canvas for the whole visit, and downloads three.js the first time a place is shown in 3D. [Flat view](quality/flat-view.md) takes over when the learner chooses it or 3D does not work. If the room itself cannot load, the text takes the whole page. Set `sceneIsDecoration` when there is nothing to do in the room.
 
 ## Content
+
+Two files are made by the build: `index.json` with all courses, and `states.json` with [the facts about each state](content/states.md).
 
 `context.content` reads course data (`src/app/content.ts`). `scripts/content-files.ts` puts the files of `content/` into the build and writes an index of the courses. A build has published courses only. `npm run dev` also shows drafts.
 

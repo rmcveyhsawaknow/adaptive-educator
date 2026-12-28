@@ -4,7 +4,8 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative, resolve, sep } from 'node:path'
 import type { Plugin } from 'vite'
 import { gradeBandSchema, type Pathway } from '../src/schema/content.ts'
-import type { ContentIndex, CourseCard } from '../src/schema/content-index.ts'
+import type { ContentIndex, CourseCard, StateList } from '../src/schema/content-index.ts'
+import type { StateFacts } from '../src/schema/states.ts'
 import { validateContent, type ContentLibrary } from '../src/schema/validate.ts'
 
 /** Every file under the folder by its path with forward slashes. Only JSON files carry their text. */
@@ -26,6 +27,27 @@ function skillsOf(items: readonly { skills: readonly string[] }[]): string[] {
   const leads = new Map(items.flatMap(({ skills }) => skills).map((skill) => [skill, 0]))
   for (const { skills } of items) leads.set(skills[0], leads.get(skills[0])! + 1)
   return [...leads].sort(([, a], [, b]) => b - a).map(([skill]) => skill)
+}
+
+/**
+ * What the page about the states needs, in one file, so that its request does not tell which state was chosen. The
+ * shared standards go by their names, and pages that only back up a fact stay in the repository.
+ */
+export function buildStates(library: ContentLibrary, sources = '{"sources":[]}'): StateList {
+  const { sources: list } = JSON.parse(sources) as { sources: { id: string; title: string }[] }
+  const titles = new Map(list.map(({ id, title }) => [id, title]))
+  return Object.fromEntries(
+    [...library.states].map(([code, { $schema: _, ...facts }]) => [
+      code,
+      JSON.parse(JSON.stringify(facts), (key, value: unknown) =>
+        key === 'moreSources'
+          ? undefined
+          : key === 'basedOn'
+            ? (value as string[]).map((id) => titles.get(id) ?? id)
+            : value,
+      ) as StateFacts,
+    ]),
+  )
 }
 
 export function buildIndex(library: ContentLibrary, drafts: boolean): ContentIndex {
@@ -105,6 +127,7 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
   }
 }
 
+const SOURCES = 'standards/sources.json'
 const BANDS = Object.values(gradeBandSchema.enum)
 
 /** A bank is part of a placement check when its name starts with "placement-" (docs/content/authoring.md). */
@@ -181,6 +204,8 @@ export function contentFiles(root = 'content', drafts = !!process.env.DRAFTS): P
       const { files, library } = load()
       const index = buildIndex(library, drafts)
       this.emitFile({ type: 'asset', fileName: 'content/index.json', source: JSON.stringify(index) })
+      const states = JSON.stringify(buildStates(library, files.get(SOURCES)))
+      this.emitFile({ type: 'asset', fileName: 'content/states.json', source: states })
       for (const [file, text] of files) {
         if (!isShipped(file, index, library)) continue
         const pathway = library.pathways.get(/^pathways\/(.+)\.json$/.exec(file)?.[1] ?? '')
@@ -192,7 +217,7 @@ export function contentFiles(root = 'content', drafts = !!process.env.DRAFTS): P
         this.emitFile({ type: 'asset', fileName: `content/${file}`, source })
       }
     },
-    // The development server already serves the folder itself, so only the index is missing.
+    // The development server already serves the folder itself, so only the files made here are missing.
     configureServer(server) {
       // Saved content shows up in the open page at once, which keeps its place in the address.
       const reload = (file: string) => {
@@ -200,11 +225,15 @@ export function contentFiles(root = 'content', drafts = !!process.env.DRAFTS): P
       }
       server.watcher.on('change', reload).on('add', reload).on('unlink', reload)
       server.middlewares.use((request, response, next) => {
-        if (request.url?.split('?')[0] !== '/content/index.json') return next()
+        const file = request.url?.split('?')[0]
+        if (file !== '/content/index.json' && file !== '/content/states.json') return next()
         try {
-          const index = JSON.stringify(buildIndex(load().library, true))
+          const { files, library } = load()
+          const made = file.endsWith('states.json')
+            ? buildStates(library, files.get(SOURCES))
+            : buildIndex(library, true)
           response.setHeader('content-type', 'application/json')
-          response.end(index)
+          response.end(JSON.stringify(made))
         } catch (error) {
           next(error)
         }

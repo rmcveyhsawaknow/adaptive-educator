@@ -1,0 +1,137 @@
+import { describe, expect, it } from 'vitest'
+import {
+  aboutDocument,
+  fitsGrades,
+  endOfTest,
+  gradesInWords,
+  groupTests,
+  isOld,
+  notFoundInWords,
+  notSetInWords,
+  testRule,
+  whoGraduates,
+  whoTakes,
+  type Diploma,
+  type StateDocument,
+  type StateTest,
+} from '../../src/app/screens/states/words'
+
+const read = { source: 'https://a.example.gov/', checked: '2026-12-27' }
+const test = (over: Partial<StateTest>): StateTest => ({
+  id: 'a',
+  name: 'A',
+  link: 'https://a.example.gov/',
+  subjects: ['math'],
+  ...read,
+  ...over,
+})
+
+describe('state facts in words', () => {
+  it.each([
+    [[3], 'grade 3'],
+    [[0], 'kindergarten'],
+    [[5, 8], 'grades 5 and 8'],
+    [[7, 8], 'grades 7 and 8'],
+    [[11, 3, 4, 5, 6, 7, 8], 'grades 3 to 8 and 11'],
+    [[0, 1, 2], 'kindergarten to grade 2'],
+    [[0, 1], 'kindergarten to grade 1'],
+    [[0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12], 'kindergarten to grade 8 and grades 10 to 12'],
+    [[0, 4], 'kindergarten and grade 4'],
+  ])('names the grades %j', (grades, words) => expect(gradesInWords(grades)).toBe(words))
+
+  it('says who takes a test', () => {
+    expect(whoTakes(test({ subjects: ['math', 'ela'], grades: [3, 4, 5] }))).toBe(
+      'Math and English: grades 3 to 5',
+    )
+    expect(whoTakes(test({ grades: [10, 11, 12], once: true }))).toBe('Math: once, in grade 10, 11 or 12')
+    expect(whoTakes(test({ courses: ['Algebra I', 'Geometry'] }))).toBe(
+      'Math: at the end of Algebra I or Geometry',
+    )
+  })
+
+  it('says what a document is and leaves out what is not known', () => {
+    const facts = { title: 'T', link: 'https://a.example.gov/', ...read } satisfies StateDocument
+    expect(aboutDocument(facts)).toEqual([])
+    expect(
+      aboutDocument(
+        {
+          ...facts,
+          grades: [0, 1],
+          relation: 'adapted',
+          basedOn: ['Shared'],
+          basedOnOther: ['Other'],
+          adopted: 2020,
+          inUse: 2022,
+          until: 2030,
+          codeExample: '1.A',
+        },
+        new Date('2026-12-27T09:00'),
+      ),
+    ).toEqual([
+      'Kindergarten to grade 1.',
+      'Based on: Shared and Other. The state made changes.',
+      'Adopted in 2020.',
+      'Schools have used it since fall 2022.',
+      'Its use ends in spring 2030.',
+      'A code looks like this: 1.A',
+    ])
+  })
+
+  it('tells what is still to come from what is over', () => {
+    const now = new Date('2026-12-27T09:00')
+    const facts = { title: 'T', link: 'https://a.example.gov/', ...read }
+    expect(aboutDocument({ ...facts, inUse: 2030 }, now)).toEqual(['Schools start to use it in fall 2030.'])
+    expect(aboutDocument({ ...facts, until: 2026 }, now)).toEqual(['Its use ended in spring 2026.'])
+    expect(endOfTest(test({}), now)).toBeUndefined()
+    expect(endOfTest(test({ until: 2027 }), now)).toBe('Given for the last time in spring 2027.')
+    expect(endOfTest(test({ until: 2026 }), now)).toMatch(/^This test has ended\./)
+  })
+
+  it('names what was not found', () => {
+    expect(notFoundInWords(undefined)).toBeUndefined()
+    expect(notSetInWords(['test'])).toBe(
+      'The state gives no single answer for: whether a test has to be passed. Ask your school.',
+    )
+    expect(notFoundInWords(['inUse', 'grades'])).toBe(
+      'We did not find on the state’s pages: when schools have to use it and the grades.',
+    )
+  })
+
+  it('says whom a diploma is for and what its tests are', () => {
+    const rules: Diploma = { name: 'D', decidedBy: 'state', ...read }
+    expect(whoGraduates(rules)).toBeUndefined()
+    expect(testRule(rules)).toBeUndefined()
+    expect(whoGraduates({ ...rules, classOf: 2030 })).toBe(
+      'The first students with these rules graduate in 2030.',
+    )
+    expect(whoGraduates({ ...rules, classOf: 2030, enteringGrade9: 2026 })).toBe(
+      'The first students with these rules start grade 9 in fall 2026. Most of them graduate in 2030.',
+    )
+    expect(testRule({ ...rules, test: 'none', testNote: 'It ended.' })).toBe(
+      'No test has to be passed. It ended.',
+    )
+  })
+})
+
+it('filters by grades, and keeps what has none', () => {
+  expect(fitsGrades([3, 4], 'all')).toBe(true)
+  expect(fitsGrades([5, 6], '3-5')).toBe(true)
+  expect(fitsGrades([5, 6], '9-12')).toBe(false)
+  expect(fitsGrades([0], 'K-2')).toBe(true)
+  expect(fitsGrades(undefined, 'K-2')).toBe(true)
+})
+
+it('calls a fact old after a year', () => {
+  expect(isOld('2026-12-27', new Date('2027-12-27T09:00'))).toBe(false)
+  expect(isOld('2026-12-27', new Date('2027-12-28T09:00'))).toBe(true)
+})
+
+it('puts tests together only when everything said about them is the same', () => {
+  const groups = groupTests([
+    test({ id: 'a' }),
+    test({ id: 'b', note: 'New.' }),
+    test({ id: 'c' }),
+    test({ id: 'd', until: 2027 }),
+  ])
+  expect(groups.map((group) => group.map(({ id }) => id))).toEqual([['a', 'c'], ['b'], ['d']])
+})
