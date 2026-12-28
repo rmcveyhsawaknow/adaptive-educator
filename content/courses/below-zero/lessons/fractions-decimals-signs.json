@@ -1,0 +1,227 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "fractions-decimals-signs",
+  "title": "Fractions, decimals and signs",
+  "summary": "Turn fractions into decimals, and solve problems with all kinds of numbers.",
+  "skills": ["math.numbers.integer-operations"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-times",
+        "type": "numeric",
+        "skills": ["math.numbers.integer-operations"],
+        "prompt": "What is −6 × (−7) ÷ (−2)?",
+        "answer": -21,
+        "hints": [
+          {
+            "text": "Do one step at a time, and watch the sign.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "−6 × (−7) = 42. And 42 ÷ (−2) = −21.",
+        "difficulty": 0.8,
+        "mistakes": [
+          {
+            "answer": 21,
+            "feedback": "Count the minus signs again. There are three."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Which stone is deeper?",
+      "body": "A stone lies $\\frac{5}{8}$ of a meter under the ice. A machine shows −0.6 meters for another stone. Which one is deeper? To compare, you need the same kind of number."
+    },
+    {
+      "id": "to-decimal",
+      "type": "image",
+      "title": "A fraction is a division",
+      "image": {
+        "src": "media/long-division.svg",
+        "alt": "Three steps of 5 divided by 8. 50 tenths give 6, 2 left. 20 hundredths give 2, 4 left. 40 thousandths give 5, 0 left."
+      },
+      "body": "A fraction is a division: $\\frac{5}{8}$ means 5 ÷ 8. 5 ones are 50 tenths. 8 fits in 6 times, and 2 is left. Go on with the rest until nothing is left. You get 0.625. So the first stone is at −0.625 meters, a little deeper than −0.6.",
+      "sources": ["os-decimals"]
+    },
+    {
+      "id": "repeat",
+      "type": "text",
+      "title": "Some never stop",
+      "body": "Try 2 ÷ 3. You get 0.666… and there is always 2 left. So the 6 comes back forever. This is a **repeating decimal**. Every fraction does one of the two: its decimal stops, or it repeats."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Write −$\\frac{3}{11}$ as a decimal.",
+      "work": [
+        "Leave the sign for the end. Divide 3 by 11. 3 ones are 30 tenths. 11 fits in 2 times, and 8 is left.",
+        "8 tenths are 80 hundredths. 11 fits in 7 times, and 3 is left. That is where you began, so it repeats.",
+        "3 ÷ 11 = 0.272727…"
+      ],
+      "answer": "−0.272727… The block 27 repeats."
+    },
+    {
+      "id": "try-decimal",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "stop-or-repeat",
+        "type": "choice",
+        "skills": ["math.numbers.integer-operations"],
+        "prompt": "Which fraction has a decimal that *repeats*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{7}{20}$",
+            "feedback": "7 ÷ 20 = 0.35. It stops."
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{9}{16}$",
+            "feedback": "9 ÷ 16 = 0.5625. It stops."
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{5}{6}$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Divide, and watch what is left. Does it come back?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 ÷ 6 = 0.8333… There is always 2 left, so the 3 repeats.",
+        "difficulty": 0.9
+      },
+      "others": [
+        {
+          "id": "minus-three-eighths",
+          "type": "numeric",
+          "skills": ["math.numbers.integer-operations"],
+          "prompt": "Write −$\\frac{3}{8}$ as a decimal.",
+          "answer": -0.375,
+          "hints": [
+            {
+              "text": "Divide 3 by 8.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 ÷ 8 = 0.375, and the minus sign stays.",
+          "difficulty": 0.6,
+          "mistakes": [
+            {
+              "answer": 0.375,
+              "feedback": "What about the minus sign?"
+            },
+            {
+              "answer": -2.67,
+              "feedback": "You divided 8 by 3."
+            },
+            {
+              "answer": -3.8,
+              "feedback": "The line in a fraction means “divided by”."
+            }
+          ]
+        },
+        {
+          "id": "close-pair",
+          "type": "choice",
+          "skills": ["math.numbers.integer-operations"],
+          "prompt": "Which number is the *least*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "−$\\frac{2}{3}$"
+            },
+            {
+              "id": "b",
+              "text": "−0.66",
+              "feedback": "Compare it with −0.666…"
+            },
+            {
+              "id": "c",
+              "text": "−$\\frac{13}{20}$",
+              "feedback": "13 ÷ 20 = 0.65."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Write all of them as decimals. Which one is farthest to the left?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "−$\\frac{2}{3}$ = −0.666…, and that is a little less than −0.66 and −0.65.",
+          "difficulty": 1.2
+        }
+      ]
+    },
+    {
+      "id": "worked-problem",
+      "type": "example",
+      "problem": "A hiker has 2$\\frac{1}{2}$ liters of water. She drinks 0.75 liters, and then she spills $\\frac{1}{4}$ liter. Then she adds 0.5 liters. How much does she have now, and how much did it change in all?",
+      "work": [
+        "Use decimals for all: 2.5, −0.75, −0.25 and +0.5.",
+        "The change: −0.75 + (−0.25) + 0.5 = −1 + 0.5 = −0.5.",
+        "2.5 + (−0.5) = 2."
+      ],
+      "answer": "She has 2 liters. The change is −0.5 liters in all."
+    },
+    {
+      "id": "try-problem",
+      "type": "check",
+      "title": "Water in a tank",
+      "item": {
+        "id": "stock-week",
+        "type": "numeric",
+        "skills": ["math.numbers.integer-operations"],
+        "prompt": "The top edge of a tank is 0. The water is at −1.5 meters. It rises by $\\frac{3}{4}$ meter. Then it falls by 0.4 meters each day for 2 days. Where is it now, in meters?",
+        "answer": -1.55,
+        "unit": "meters",
+        "hints": [
+          {
+            "text": "Write $\\frac{3}{4}$ as a decimal. Then do one step at a time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "−1.5 + 0.75 = −0.75. Then 2 × (−0.4) = −0.8. And −0.75 − 0.8 = −1.55.",
+        "difficulty": 1.2,
+        "mistakes": [
+          {
+            "answer": -1.15,
+            "feedback": "The water falls on 2 days."
+          },
+          {
+            "answer": 0.05,
+            "feedback": "Falling means going down. Which sign does the 0.8 get?"
+          },
+          {
+            "answer": -3.05,
+            "feedback": "It *rises* by $\\frac{3}{4}$ meter first."
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "When do you like fractions better, and when decimals? Give an example for each."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you spend “A day at the ice station” in the lab."
+    }
+  ]
+}
