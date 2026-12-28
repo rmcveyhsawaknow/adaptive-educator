@@ -4,6 +4,8 @@ Which standards and references the content is planned from, and what may be copi
 
 The same register is in [`content/standards/sources.json`](../../content/standards/sources.json) for tools.
 
+What each US state asks for, with its tests and rules for graduation, is in [Facts about each state](states.md).
+
 ## The rule for authors
 
 Our content is published under CC BY 4.0, which lets anyone reuse it, including commercially. Most standards allow less than that. So:

@@ -25,6 +25,7 @@ import {
   type Subject,
   type Wing,
 } from './content.ts'
+import { stateSchema, type StateFacts } from './states.ts'
 import { checkSkills } from '../engine/skill-graph.ts'
 
 export interface ContentProblem {
@@ -52,6 +53,8 @@ export interface ContentLibrary {
   /** Places on the globe, which courses share. */
   journeys: Map<string, Journey>
   pathways: Map<string, Pathway>
+  /** What each US state asks for, by postal code. */
+  states: Map<string, StateFacts>
 }
 
 export interface ContentResult {
@@ -97,6 +100,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     wings: new Map(),
     journeys: new Map(),
     pathways: new Map(),
+    states: new Map(),
   }
   const problems: ContentProblem[] = []
   const report: Report = (file, path, message) => problems.push({ file, path: formatPath(path), message })
@@ -136,6 +140,12 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
   const courses = new Map<string, Course>()
 
   for (const file of [...files.keys()].sort()) {
+    const state = /^standards\/states\/([^/]+)\.json$/.exec(file)
+    if (state) {
+      const facts = read(file, stateSchema, state[1])
+      if (facts) library.states.set(state[1], facts)
+      continue
+    }
     // Reference lists of standards codes. They have their own format and owner (#44).
     if (file.startsWith('standards/')) continue
     if (mediaFile.test(file)) {
@@ -195,6 +205,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     if (!files.has(`subjects/${id}.json`)) report(file, ['subject'], `There is no subjects/${id}.json`)
   }
 
+  checkStates(library.states, files.get('standards/sources.json'), report)
   checkSkillFiles(library.skills, skillsBroken, checkSubject, report)
   const knownSkills = new Set([...library.skills.values()].flatMap((file) => file.skills.map((s) => s.id)))
   const needs = skillsBroken
@@ -297,6 +308,25 @@ function checkStages(
     if (skillsById.has(skill) && !covered.has(skill))
       report(file, ['taster', 'skills', i], 'This skill is not part of the pathway')
   })
+}
+
+/** The shared standards that a state builds on have to be in our own list of sources. */
+function checkStates(states: ReadonlyMap<string, StateFacts>, sources: string | undefined, report: Report) {
+  if (!states.size) return
+  const known = new Set(
+    (JSON.parse(sources ?? '{"sources":[]}') as { sources: { id: string }[] }).sources.map(({ id }) => id),
+  )
+  for (const [code, { standards }] of states)
+    for (const [subject, entry] of Object.entries(standards))
+      if (entry.status === 'found')
+        entry.documents.forEach(({ basedOn }, i) => {
+          for (const id of basedOn?.filter((id) => !known.has(id)) ?? [])
+            report(
+              `standards/states/${code}.json`,
+              ['standards', subject, 'documents', i, 'basedOn'],
+              `There is no "${id}" in standards/sources.json`,
+            )
+        })
 }
 
 function checkSkillFiles(
