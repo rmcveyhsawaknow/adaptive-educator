@@ -1,0 +1,201 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "find-the-answer",
+  "title": "Find the answer",
+  "summary": "Listen to a text, and use it to answer.",
+  "skills": ["ela.informational.ask-answer"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-when",
+        "type": "choice",
+        "skills": ["ela.informational.ask-answer"],
+        "prompt": "Which word asks for a time?",
+        "options": [
+          {
+            "id": "a",
+            "text": "who",
+            "feedback": "“Who” asks for a person or an animal."
+          },
+          {
+            "id": "b",
+            "text": "when"
+          },
+          {
+            "id": "c",
+            "text": "where",
+            "feedback": "“Where” asks for a place."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "The answer can be “at night”.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“When” asks for a time, such as “at night”.",
+        "difficulty": -3.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "A book about frogs",
+      "transcript": "Some books tell a story. Other books tell you about real things. This one is about frogs."
+    },
+    {
+      "id": "frog",
+      "type": "image",
+      "title": "From egg to frog",
+      "image": {
+        "src": "media/frog-life.svg",
+        "alt": "Four pictures. One: eggs in water. Two: a small animal with a tail and no legs. Three: it has legs and a tail. Four: a frog."
+      },
+      "body": "Frogs lay eggs in water. A **tadpole** comes out. It has a tail, and it swims. Then it grows legs. The tail goes away. Now it is a frog.",
+      "sources": ["aus-frog"]
+    },
+    {
+      "id": "look",
+      "type": "text",
+      "title": "Go back and look",
+      "body": "How do you know that it is right? Go back to the text. Point to the place that tells you.",
+      "sources": ["ccss-ri1"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What does a tadpole do with its tail?",
+      "work": ["Go back to the text. It says: “It has a tail, and it swims.”"],
+      "answer": "It swims with its tail.",
+      "sources": ["aus-frog"]
+    },
+    {
+      "id": "try-find",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "tadpole-legs",
+        "type": "choice",
+        "skills": ["ela.informational.ask-answer"],
+        "prompt": "Think of the text about frogs. What does the tadpole grow?",
+        "image": {
+          "src": "media/frog-life.svg",
+          "alt": "1 is eggs in water. 2 is a tadpole with a tail. 3 is a tadpole with legs and a tail. 4 is a frog."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "A tail",
+            "feedback": "It has a tail from the start."
+          },
+          {
+            "id": "b",
+            "text": "Legs"
+          },
+          {
+            "id": "c",
+            "text": "Wings",
+            "feedback": "Birds have wings. Look at the pictures again."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look at picture 3.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The text says: “Then it grows legs.”",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "eggs-where",
+          "type": "choice",
+          "skills": ["ela.informational.ask-answer"],
+          "prompt": "Frogs lay eggs in water. Where are the eggs?",
+          "options": [
+            {
+              "id": "a",
+              "text": "In a nest in a tree",
+              "feedback": "Listen again. Frogs lay eggs in …"
+            },
+            {
+              "id": "b",
+              "text": "In the sand",
+              "feedback": "Listen again. Frogs lay eggs in …"
+            },
+            {
+              "id": "c",
+              "text": "In water"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Listen to the first part again.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The text says: “Frogs lay eggs in water.”",
+          "difficulty": -3.6
+        },
+        {
+          "id": "snail-not-told",
+          "type": "choice",
+          "skills": ["ela.informational.ask-answer"],
+          "prompt": "“A snail has a shell. It goes in when it is dry.” Which question can you answer with this text?",
+          "options": [
+            {
+              "id": "a",
+              "text": "When does a snail go in?"
+            },
+            {
+              "id": "b",
+              "text": "What does a snail eat?",
+              "feedback": "The text does not say what it eats."
+            },
+            {
+              "id": "c",
+              "text": "How old does a snail get?",
+              "feedback": "The text does not say how old it gets."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which answer is in the text?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The text says: “It goes in when it is dry.” It does not tell you the other two.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "The text does not say what frogs eat. Where can you find that out?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Ask for a book about an animal. Find one thing you did not know."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find out what a text is about."
+    }
+  ]
+}
