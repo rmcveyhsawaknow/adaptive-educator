@@ -107,7 +107,7 @@ export function build(tier: Tier): StudySource {
   const holes = pores.map((at, i): Solid => {
     const way = [0, 1, 2].map((n) => (at[n]! - middle[n]!) / NUCLEUS.r)
     const beside = (by: number) => at.map((n, k) => n + way[k]! * by) as unknown as Place
-    const r = i ? 0.0036 : 0.0066
+    const r = i ? 0.0036 : 0.0078
     return cone(beside(-0.006), r, beside(0.006), r)
   })
   const envelope = body('nuclear-envelope', 'nuclear-envelope')
@@ -118,7 +118,7 @@ export function build(tier: Tier): StudySource {
       new Vector3(0, 1, 0),
       new Vector3(...PORE).sub(new Vector3(...middle)).normalize(),
     )
-    const hole = Math.asin(0.0066 / NUCLEUS.r)
+    const hole = Math.asin(0.0078 / NUCLEUS.r)
     const side = (r: number) =>
       new SphereGeometry(r, 24, 12, 0, 2 * PI, hole, PI - hole)
         .applyQuaternion(toPore)
@@ -146,7 +146,7 @@ export function build(tier: Tier): StudySource {
     )
   pores.forEach((at, i) => {
     const way = new Vector3(...at).sub(new Vector3(...middle)).normalize()
-    const r = i ? 0.0036 : 0.0066
+    const r = i ? 0.0036 : 0.0078
     envelope(
       new TorusGeometry(r, 0.0015, by(3, 7, 10), by(6, 20, 32))
         .translate(0, 0, -NUCLEUS.wall / 2)
@@ -170,12 +170,15 @@ export function build(tier: Tier): StudySource {
 
   // --- DNA. It is drawn wound up. The shape at weight 1 is flat and open in the gene ---
   const [g0, g1] = GENE_X
+  const count = CODING.length
+  const ends = [DNA.from, DNA.from + count * PITCH] as const
   const turnAt = (x: number) => (2 * PI * (x - g0)) / (12 * PITCH)
-  const strandAt = (x: number, side: number, r = DNA.r): Place => [
-    x,
-    DNA.y + side * r * cos(turnAt(x)),
-    side * r * sin(turnAt(x)),
-  ]
+  const strandAt = (x: number, side: number): Place => {
+    // Past the drawn bases the two strands come together and run on as the packed thread
+    const past = clamp(Math.max(ends[0] - x, x - ends[1]) / (NUCLEUS.x - 0.047 - ends[0]) / -1)
+    const r = DNA.r * (1 - 0.88 * past * past * (3 - 2 * past))
+    return [x, DNA.y + side * r * cos(turnAt(x)), side * r * sin(turnAt(x))]
+  }
   const opened = (p: Vector3) => {
     if (p.x <= g0 || p.x >= g1) return p
     const back = -turnAt(p.x)
@@ -188,14 +191,12 @@ export function build(tier: Tier): StudySource {
     return p
   }
   const dna = body('dna', 'dna', { morphs: [opened] })
-  const count = CODING.length
-  const ends = [DNA.from, DNA.from + count * PITCH] as const
   const joints = by(32, 84, 160)
   for (const side of [1, -1])
     dna(
       limb(
         Array.from({ length: joints + 1 }, (_, i) =>
-          strandAt(ends[0] + ((ends[1] - ends[0]) * i) / joints, side),
+          strandAt(NUCLEUS.x - 0.0472 + (0.0944 * i) / joints, side),
         ),
         0.0017,
         by(4, 9, 16),
@@ -219,28 +220,33 @@ export function build(tier: Tier): StudySource {
 
   // --- The rest of the thread, wound around proteins ---
   const thread = smooth(
-    [
-      [ends[0], DNA.y, 0],
-      [-0.0835, 0.017, -0.006],
-      [-0.072, 0.03, -0.015],
-      [-0.06, 0.024, -0.022],
-      [-0.049, 0.037, -0.019],
-      [-0.038, 0.027, -0.025],
-      [-0.026, 0.038, -0.018],
-      [-0.014, 0.027, -0.021],
-      [-0.0045, 0.022, -0.012],
-      [ends[1], DNA.y, 0],
-    ],
+    (
+      [
+        [-0.047, 0.01, 0],
+        [-0.0455, 0.0125, -0.008],
+        [-0.038, 0.02, -0.019],
+        [-0.027, 0.029, -0.024],
+        [-0.018, 0.018, -0.029],
+        [-0.009, 0.031, -0.027],
+        [0, 0.018, -0.031],
+        [0.009, 0.031, -0.027],
+        [0.018, 0.018, -0.029],
+        [0.027, 0.029, -0.024],
+        [0.038, 0.02, -0.019],
+        [0.0455, 0.0125, -0.008],
+        [0.047, 0.01, 0],
+      ] as const
+    ).map(([x, y, z]): Place => [NUCLEUS.x + x, y, z]),
     12,
   )
   const packed = body('packed-dna', 'packed-dna')
-  packed(limb(thin(thread, by(24, 60, 109)), 0.0017, by(4, 9, 16)), 'plastic', COLORS.thread)
-  for (let i = 0; i < 8; i++) {
-    const at = along(thread, 0.13 + (i / 7) * 0.72)
-    packed(ballAt(at, 0.0056, by(8, 20, 32), by(6, 14, 24)), 'ceramic', COLORS.spool)
-    for (const lean of [-0.0018, 0.0018])
+  packed(limb(thin(thread, by(40, 90, 145)), 0.002, by(4, 9, 16)), 'plastic', COLORS.thread)
+  for (let i = 0; i < 7; i++) {
+    const at = along(thread, 0.27 + (i / 6) * 0.46)
+    packed(ballAt(at, 0.0045, by(8, 20, 32), by(6, 14, 24)), 'ceramic', COLORS.spool)
+    for (const lean of [-0.0017, 0.0017])
       packed(
-        new TorusGeometry(0.0058, 0.0013, by(4, 8, 12), by(10, 26, 40))
+        new TorusGeometry(0.0048, 0.0014, by(4, 8, 12), by(10, 26, 40))
           .rotateY(PI / 2)
           .translate(at[0] + lean, at[1], at[2]),
         'plastic',
@@ -255,7 +261,7 @@ export function build(tier: Tier): StudySource {
     surfaceOf(
       melt(
         0.006,
-        egg([0, 0, -0.0135], [0.0125, 0.021, 0.0075]),
+        egg([0, 0, -0.0142], [0.0115, 0.021, 0.0045]),
         egg([0, far + 0.0035, -0.005], [0.0105, 0.005, 0.0095]),
         egg([0, -far - 0.0035, -0.005], [0.0105, 0.005, 0.0095]),
       ),
@@ -283,7 +289,7 @@ export function build(tier: Tier): StudySource {
       'plastic',
       COLORS.message,
     )
-    base(new BoxGeometry(0.0023, 0.0066, 0.0034).translate(0, -0.0045, 0), 'plastic', LETTERS[letter]!)
+    base(new BoxGeometry(0.0023, 0.0078, 0.0034).translate(0, -0.0045, 0), 'plastic', LETTERS[letter]!)
   })
 
   // --- The ribosome: a small part below the copy and a large part behind and above it ---
@@ -425,7 +431,7 @@ export function build(tier: Tier): StudySource {
     const at = codonX(codonAt(phase))
     const apart = 1 - closedAt(phase)
     made['small-part'] = { position: new Vector3(at, ROAD - 0.004 * apart, 0) }
-    made['large-part'] = { position: new Vector3(at, ROAD + 0.021 * apart, -0.004 * apart) }
+    made['large-part'] = { position: new Vector3(at, ROAD + 0.015 * apart, -0.004 * apart) }
     chain.forEach((_, i) => {
       const carrier = carrierAt(i, phase)
       made[`carrier-${i}`] = sized(carrier.at, carrier.size)

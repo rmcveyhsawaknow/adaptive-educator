@@ -10,8 +10,11 @@ import {
   CODONS,
   copiedAt,
   enzymeAt,
+  codonX,
+  joinsAt,
   MESSAGE,
   messageAt,
+  NUCLEUS,
   openAt,
   PITCH,
   PORE,
@@ -54,6 +57,19 @@ describe('the cell that builds a protein', () => {
     expect(first).toBeLessThan(PORE[0])
     expect(first + 11 * PITCH).toBeGreaterThan(PORE[0])
     expect(messageAt(at('read')).x).toBeGreaterThan(PORE[0])
+  })
+
+  it('keeps the ribosome outside the nucleus', () => {
+    // The widest point of the ribosome is 21 mm from its middle
+    expect(codonX(0) - 0.021).toBeGreaterThan(NUCLEUS.x + NUCLEUS.r)
+  })
+
+  it('holds the chain on a carrier until the next one has it', () => {
+    for (const i of [1, 2]) {
+      const taken = joinsAt(i) + 0.014
+      expect(carrierAt(i - 1, taken).size).toBe(1)
+      expect(carrierAt(i - 1, taken).at).toEqual(carrierAt(i - 1, joinsAt(i)).at)
+    }
   })
 
   it('adds one amino acid for each codon, and none for stop', () => {

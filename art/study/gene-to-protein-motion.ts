@@ -29,16 +29,18 @@ export const antiOf = (codon: string) => [...codon].map((base) => PAIR[base]!).j
 
 // --- Places ---
 
-export const CELL = { x: 0.108, y: 0.07, z: 0.058 }
-export const NUCLEUS = { x: -0.041, y: 0, r: 0.05, wall: 0.0018 }
+export const CELL = { x: 0.118, y: 0.075, z: 0.064 }
+export const NUCLEUS = { x: -0.047, y: 0, r: 0.055, wall: 0.0018 }
 export const PITCH = 0.0042
-export const DNA = { y: 0.01, from: -0.083, r: 0.0088, open: 0.0076 }
+export const DNA = { y: 0.01, from: -0.089, r: 0.0088, open: 0.0076 }
 export const baseX = (i: number) => DNA.from + (i + 0.5) * PITCH
 /** Where the gene begins and ends. */
 export const GENE_X = [DNA.from + 4 * PITCH, DNA.from + 16 * PITCH] as const
 /** The height of the way out, and of the copy while it is read. */
 export const ROAD = -0.012
-export const PORE: Place = [NUCLEUS.x + Math.sqrt(NUCLEUS.r ** 2 - ROAD ** 2), ROAD, 0]
+// The letters stand on the backbone, so the middle of the copy is a little higher
+const MIDDLE = ROAD + 0.0031
+export const PORE: Place = [NUCLEUS.x + Math.sqrt(NUCLEUS.r ** 2 - MIDDLE ** 2), MIDDLE, 0]
 
 // --- When ---
 
@@ -58,9 +60,8 @@ export const openAt = (phase: number) => during(TIMES.open, 0.14, 0.375, 0.425, 
 /** How many letters are copied. */
 export const copiedAt = (phase: number) => 12 * clamp((phase - TIMES.copy) / (TIMES.copied - TIMES.copy))
 export const enzymeAt = (phase: number): { at: Place; size: number } => {
-  const there = during(0.05, 0.13, 0.375, 0.44, phase)
   const x = GENE_X[0] + copiedAt(phase) * PITCH
-  return { at: [x, DNA.y, -0.03 * (1 - there)], size: during(0.03, 0.08, 0.41, 0.46, phase) }
+  return { at: [x, DNA.y, 0], size: during(0.03, 0.08, 0.41, 0.46, phase) }
 }
 
 /** The copy as a whole: where its first letter is, how far it has turned over, and its size. */
@@ -78,10 +79,10 @@ export function messageAt(phase: number) {
     size: 1 - ease(0.965, 0.995, phase),
   }
 }
-export const READ = 0.018
+export const READ = 0.026
 
 /** How closed the ribosome is around the copy, from 0 to 1. */
-export const closedAt = (phase: number) => during(0.575, 0.63, 0.93, 0.965, phase)
+export const closedAt = (phase: number) => during(0.575, 0.63, 0.92, 0.955, phase)
 /** At which codon the ribosome stands, from 0 to 3. */
 export function codonAt(phase: number) {
   if (phase > 0.965) return 3 * (1 - ease(0.965, 0.995, phase))
@@ -97,12 +98,12 @@ export const TOP = 0.0365
 export function carrierAt(index: number, phase: number): { at: Place; size: number } {
   const start = TIMES.read + index * EACH
   const come = ease(start - 0.035, start + 0.02, phase)
-  const go = ease(start + EACH * 1.0, start + EACH * 1.0 + 0.05, phase)
+  // It holds the chain until the next one has taken it over. The last one leaves when the chain comes free
+  const leave = index < 2 ? start + EACH + 0.05 : 0.925
+  const go = ease(leave, leave + 0.05, phase)
   return {
     at: [codonX(index) - 0.022 * go, ROAD + 0.024 * (1 - come) + 0.012 * go, 0.02 * go],
-    size:
-      ease(start - 0.045, start - 0.02, phase) *
-      (1 - ease(start + EACH + 0.02, start + EACH + 0.05, phase)),
+    size: ease(start - 0.045, start - 0.02, phase) * (1 - ease(leave + 0.02, leave + 0.05, phase)),
   }
 }
 /** When an amino acid joins the chain. */
@@ -118,7 +119,7 @@ export function aminoAt(index: number, phase: number): { at: Place; size: number
     x += moved * (3 * PITCH - 0.005)
     y += moved * 0.0058
   }
-  const free = ease(0.93, 0.965, phase)
+  const free = ease(0.92, 0.955, phase)
   x += free * 0.006
   y += free * 0.012
   z += free * 0.006
