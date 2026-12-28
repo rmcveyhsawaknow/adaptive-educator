@@ -5,6 +5,7 @@ import type { Setting } from '../env/registry.ts'
 import type { Child } from '../ui'
 import type { Content } from './content.ts'
 import type { Route } from './router.ts'
+import type { EventPlace } from '../engine/events.ts'
 import type { EventLog } from './storage/event-log.ts'
 import type { Preferences, Profile } from './storage/schema.ts'
 import type { LearnerStore } from './storage/store.ts'
@@ -57,6 +58,11 @@ export interface Screen {
   scene?: Setting | Promise<Setting>
   /** The scene is only a picture here, so the keyboard skips it. */
   sceneIsDecoration?: boolean
+  /**
+   * Shows the words about the study model of the scene, and records what the learner looks at under this activity.
+   * An assessment leaves it out, because the facts could give an answer away.
+   */
+  studies?: EventPlace
   /** The step or question on screen, by its id in content/. A problem report names it, so say nothing about the learner. */
   step?(): string | undefined
   /** Replaces moving the focus to the heading after a change of screen. */

@@ -19,6 +19,14 @@ export interface EventPlace {
  */
 export type Adaptation = 'easier' | 'harder' | 'hint' | 'example' | 'prerequisite' | 'form'
 
+/** One thing the learner looked at on a study model: a view, a step of its process, a part or a setting, by id. */
+export interface Exploration {
+  /** Id of the file in content/models/. */
+  model: string
+  what: 'view' | 'step' | 'part' | 'setting'
+  object: string
+}
+
 /** What every answered item and lab step carries. Section 2 of docs/adaptive/model.md uses all of it. */
 interface Scored {
   /** Item or lab step id. */
@@ -63,6 +71,8 @@ export type LearningEvent = { time: number } & (
   | ({ verb: 'adapted'; change: Adaptation; object: string; skills: string[] } & EventPlace)
   /** Set off a hazard in a lab. The object is the hazard id. */
   | ({ verb: 'endangered'; object: string } & EventPlace)
+  /** Looked at something on the study model of the activity. Recorded once each time the activity is opened. */
+  | ({ verb: 'explored' } & EventPlace & Exploration)
   /** Made a free choice, which shows interest against what else was on offer. */
   | {
       verb: 'chose'
@@ -87,7 +97,7 @@ export interface EventSummary {
   course: string
   /** Skill id, or empty. An event with several skills counts once for each. */
   skill: string
-  /** For completed: type and activity, such as "lesson.one-part". For chose: the choice. For adapted: the change. Otherwise empty. */
+  /** For completed: type and activity, such as "lesson.one-part". For chose: the choice. For adapted: the change. For explored: the study model and the kind of thing. Otherwise empty. */
   object: string
   count: number
   /** How many of them had a score. */
@@ -113,6 +123,8 @@ function objectOf(event: LearningEvent): string {
       return `${event.among}.${event.object}`
     case 'adapted':
       return event.change
+    case 'explored':
+      return `${event.model}.${event.what}`
     case 'endangered':
       return `${event.activity}.${event.object}`
     default:
