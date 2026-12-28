@@ -1397,6 +1397,34 @@ describe('the shed of Frame a wall', () => {
   })
 })
 
+describe('the workshop of Cut, drill and join', () => {
+  it.each(
+    ['build-a-planter-box', 'frame-for-a-playhouse'].flatMap((lab) => [
+      [lab, 'big-saw', 'Switching on the band saw'],
+      [lab, 'power', 'Switching the breaker'],
+      [lab, 'welder', 'Switching on the welder'],
+    ]),
+  )('stops a hand in %s on the switch of: %s', async (lab, target, name) => {
+    const { session, act } = await startLab('cut-drill-join', lab)
+    for (const gear of ['glasses', 'welding-helmet', 'welding-jacket', 'welding-gloves']) act(gear, 'wear')
+    act(target, 'switch-on')
+    expect(session.alarm?.name).toBe(name)
+  })
+
+  it('does not take screws in a frame that leans again', async () => {
+    const { session, world, upTo, attempt } = await startLab('cut-drill-join', 'frame-for-a-playhouse')
+    upTo('drive-screws')
+    world.set('frame', 'lean', 2)
+    attempt('drive-screws')
+    expect(session.isDone('drive-screws')).toBe(false)
+    // The drill takes the screws out again. Then the frame can be made square
+    attempt('drive-screws')
+    world.set('frame', 'lean', 0)
+    attempt('drive-screws')
+    expect(session.isDone('drive-screws')).toBe(true)
+  })
+})
+
 describe('the room of Plan and wire a room', () => {
   const lab = () => startLab('plan-and-wire-a-room', 'power-for-a-room')
 
