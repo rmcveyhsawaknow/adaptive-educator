@@ -1,0 +1,308 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "find-fix-prove",
+  "title": "Find it, fix it, prove it",
+  "summary": "Track a fault down by halves, and show that it is gone for good.",
+  "skills": ["engineering.computer.testing-review"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-limits",
+        "type": "choice",
+        "skills": ["engineering.computer.testing-review"],
+        "prompt": "A heater should switch off at 60 °C or more. Which test would show that someone wrote “more than 60”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "59 °C",
+            "feedback": "Both rules leave the heater on."
+          },
+          {
+            "id": "b",
+            "text": "60 °C"
+          },
+          {
+            "id": "c",
+            "text": "61 °C",
+            "feedback": "Both rules switch it off."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where do “more than” and “at least” differ?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only at 60 °C do the two rules disagree.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Into the river",
+      "body": "A map app used to find the way to the clinic. Today it leads into a river. In between, 16 new versions were made by nine people. Everyone says: “It was not me.”\n\n(This example is made up.)"
+    },
+    {
+      "id": "halves",
+      "type": "image",
+      "title": "Halve it",
+      "image": {
+        "src": "media/halves.svg",
+        "alt": "A row of 16 versions. An arrow at version 8 says “works”. An arrow at version 12 says “fails”. The versions from 9 to 12 are yellow."
+      },
+      "body": "Do you remember the search in a sorted list? The same trick works here. Don’t read all 16 changes. Try the version in the *middle*. Version 8 works, so the fault came later. Next, try the middle of the rest: version 12 fails. So the fault came with 9, 10, 11 or 12. Each test halves what is left. After 4 tests, one version remains.\n\nThe version control system Git has a command for this, `git bisect`. For 675 versions, it needs roughly 10 steps.",
+      "sources": ["git-bisect"]
+    },
+    {
+      "id": "four",
+      "type": "text",
+      "title": "Four steps to a proof",
+      "body": "You have found the change. Now slow down.\n\n1. **Write a test that fails** because of this fault.\n2. **Find the cause**, and not only the place. Why was it possible?\n3. **Change one thing.** Now the new test passes.\n4. **Run all the other tests again.** A repair can break something else. This is called **regression testing**.\n\nKeep the new test for ever. If the fault comes back, you will know on the same day.",
+      "sources": ["nasa-test"]
+    },
+    {
+      "id": "review",
+      "type": "text",
+      "title": "A reader finds other things",
+      "body": "A test shows *that* something is wrong. A person who reads the change can see *why*, and can see what no test tries. So ask someone else to review it.\n\n- Send a small change. Mistakes hide well in 2,000 lines.\n- Say which requirement it serves, and which test shows it.\n- Ask the reviewer to look for what is *missing*: a limit, a unit, a case where the sensor is silent.\n\nTests and review find different mistakes. You need both."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A shop’s program adds shipping twice for orders of exactly 50 dollars. How do you find, fix and prove it? (This example is made up.)",
+      "work": [
+        "Test first: an order of 50 dollars should cost 55 dollars. It costs 60. The test fails, as it should.",
+        "The cause: one rule says “up to 50”, and the next one says “from 50 on”. Both add 5 dollars at 50.",
+        "The fix: the second rule becomes “more than 50”. The new test passes.",
+        "All 40 older tests run again. All pass. Then a colleague reads the change and asks: “What about 0 dollars?” That becomes test 42."
+      ],
+      "answer": "One failing test that now passes, all old tests still green, and a second reader."
+    },
+    {
+      "id": "try-halves",
+      "type": "check",
+      "title": "How many tests?",
+      "item": {
+        "id": "how-many-tests",
+        "type": "numeric",
+        "skills": ["engineering.computer.testing-review"],
+        "prompt": "A fault came in with one of 64 versions. Each test halves what is left. How many tests do you need to find the version?",
+        "answer": 6,
+        "unit": "tests",
+        "hints": [
+          {
+            "text": "Halve 64 again and again until 1 is left. Count the halvings.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "64, 32, 16, 8, 4, 2, 1. That is 6 halvings, because $2^6 = 64$.",
+        "difficulty": 2.9,
+        "sources": ["git-bisect"],
+        "mistakes": [
+          {
+            "answer": 32,
+            "feedback": "This is what is left after one test."
+          },
+          {
+            "answer": 64,
+            "feedback": "You would try each version. Halving is much faster."
+          },
+          {
+            "answer": 8,
+            "feedback": "8 × 8 is 64. But how often can you halve it?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "next-version",
+          "type": "choice",
+          "skills": ["engineering.computer.testing-review"],
+          "prompt": "Version 1 works and version 9 fails. You try version 5, and it works. Which one do you try next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "version 3",
+              "feedback": "It lies before 5, and 5 still works."
+            },
+            {
+              "id": "b",
+              "text": "version 7"
+            },
+            {
+              "id": "c",
+              "text": "version 1 again, to be sure",
+              "feedback": "You know this result already."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "On which side of version 5 is the fault?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The fault came after 5 and not later than 9. Version 7 is in the middle.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "sometimes",
+          "type": "choice",
+          "skills": ["engineering.computer.testing-review"],
+          "prompt": "A fault shows up in only one of three runs of the same version. What does this mean for the search by halves?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing changes, because one run for each version is always enough.",
+              "feedback": "A bad version can pass by luck. Then you search on the wrong side."
+            },
+            {
+              "id": "b",
+              "text": "The search is impossible, so read all of the changes one by one.",
+              "feedback": "You can still search, if each version gets a fair trial."
+            },
+            {
+              "id": "c",
+              "text": "Run each version many times before you call it good."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How sure are you after one good run?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One pass proves little here. With 10 runs, a bad version would pass each time in only about 2 of 100 cases.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "In the right order",
+      "item": {
+        "id": "proof-order",
+        "type": "order",
+        "skills": ["engineering.computer.testing-review"],
+        "prompt": "A test bench stops at random. Put the steps in order.",
+        "entries": [
+          {
+            "id": "repeat",
+            "text": "Find an input that makes it stop every time."
+          },
+          {
+            "id": "fail",
+            "text": "Write a test with this input, and see it fail."
+          },
+          {
+            "id": "fix",
+            "text": "Change the one thing that causes it."
+          },
+          {
+            "id": "pass",
+            "text": "See the new test pass."
+          },
+          {
+            "id": "all",
+            "text": "Run all the older tests again."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you need before you can write a test?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If you never saw the test fail, you don’t know that it can find the fault. And if you skip the old tests, you may have moved the fault.",
+        "difficulty": 2.9,
+        "sources": ["nasa-test"]
+      },
+      "others": [
+        {
+          "id": "why-again",
+          "type": "choice",
+          "skills": ["engineering.computer.testing-review"],
+          "prompt": "You repaired one line. The new test passes. Why run the 200 old tests again?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The repair may have broken something else."
+            },
+            {
+              "id": "b",
+              "text": "The old tests get out of date if they rest.",
+              "feedback": "Tests don’t age overnight. What did you change?"
+            },
+            {
+              "id": "c",
+              "text": "The more tests run, the faster the program gets.",
+              "feedback": "Tests check a program. They don’t speed it up."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What else could use this line?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Other parts may rely on the line that you changed. NASA’s handbook asks for regression testing after each change.",
+          "difficulty": 2.4,
+          "sources": ["nasa-test"]
+        },
+        {
+          "id": "place-cause",
+          "type": "choice",
+          "skills": ["engineering.computer.testing-review"],
+          "prompt": "A program stops when a name is empty. A programmer adds: “If the name is empty, skip this person.” The program runs again. Then 30 patients are missing on a list. What went wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The test was wrong, because names are never empty in a hospital.",
+              "feedback": "They were empty. That is why the program stopped."
+            },
+            {
+              "id": "b",
+              "text": "The repair hid the fault, and nobody asked why the names were empty."
+            },
+            {
+              "id": "c",
+              "text": "Nothing. A program that runs is always better than one that stops.",
+              "feedback": "The people who read the list now trust a wrong list."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which question was never asked?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The place was found, but not the cause. A stop is loud. A list that silently leaves people out is worse.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Look back",
+      "body": "When did you last “fix” something, and it came back? Which of the four steps had you left out?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When a part fails”. Your program is perfect, and the sensor is broken."
+    }
+  ]
+}

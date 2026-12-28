@@ -38,12 +38,23 @@ export interface CatalogPathway {
   skills: readonly string[]
 }
 
+/** A field of study or an industry. `fieldProfiles` in fit.ts makes them. */
+export interface CatalogField {
+  /** The key of its note in the learner's records. */
+  id: string
+  kind: 'field' | 'industry'
+  title: string
+  /** In learning order. */
+  skills: readonly string[]
+}
+
 export interface Catalog {
   /** Checked for placement in this order, so reading comes first. */
   subjects: readonly CatalogSubject[]
   /** Published courses only. */
   courses: readonly CatalogCourse[]
   pathways?: readonly CatalogPathway[]
+  fields?: readonly CatalogField[]
 }
 
 /** Finds the interest profile of a course, subject or pathway. */

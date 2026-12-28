@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "people-on-the-move-check",
-  "minutes": 30,
+  "minutes": 32,
   "title": "Show what you can do",
-  "summary": "Twenty-four questions about maps, culture, migration, trade and cities.",
+  "summary": "Twenty-four questions about maps, culture, migration, trade and cities, and one hands-on task with a ship.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -763,6 +763,69 @@
       ],
       "explanation": "A custom is something that people usually do in the same way. The timetable changed when families eat.",
       "difficulty": 1.85
+    },
+    {
+      "id": "check-ship",
+      "type": "task",
+      "skills": ["geography.regions.global-links"],
+      "prompt": "Find out when trade between two far places pays off. There are no hints.",
+      "explanation": "With 5,000 containers, the trip costs \\$3,500,000. 3,500,000 ÷ 5,000 = \\$700 for each one. With 4,000 it is still \\$800. All boxes share the cost of the trip. Cheap shipping lets a shop and a factory far apart depend on each other.",
+      "difficulty": 1.2,
+      "points": 3,
+      "goal": "A shop in Rotterdam wants to buy lamps from a factory in Singapore. It does so only if *one* container costs \\$700 or less to ship. Make the outer parts of the ship transparent. Look closely at the part that keeps the seawater out of the holds *and* carries more boxes. Then set the lowest number of containers at which the shop buys. The ship shows the cost of the whole trip in thousand dollars. (The costs are made up.)",
+      "materials": [
+        {
+          "id": "test-ship",
+          "name": "Container ship",
+          "equipment": "study-model",
+          "model": "container-ship"
+        }
+      ],
+      "stages": [
+        {
+          "id": "check-ship-stage",
+          "title": "Load the ship",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Make the outer parts transparent.",
+              "action": "set",
+              "target": "test-ship",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-lid",
+              "instruction": "Look closely at the part that keeps the seawater out of the holds and carries more boxes.",
+              "action": "inspect",
+              "target": "test-ship-hatch-covers",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It lies between the boxes below and the boxes on deck.",
+              "find": true
+            },
+            {
+              "id": "t-boxes",
+              "instruction": "Set the lowest number of containers at which the shop in Rotterdam buys.",
+              "action": "set",
+              "target": "test-ship",
+              "check": {
+                "type": "equals",
+                "property": "boxes",
+                "value": 5
+              },
+              "feedback": "The shop buys at \\$700 or less for one container. Divide the cost of the trip by the number of containers. Would a lower number do, too?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     }
   ]
 }

@@ -1,0 +1,305 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "shaft-bearing",
+  "name": "Shaft in a bearing",
+  "kind": "machine",
+  "summary": "A steel shaft, 25 mm thick, turns in a bronze bushing. The bushing sits tight in a cast housing. One joint, two fits.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the bearing, but not of the shaft"
+  },
+  "groups": [
+    {
+      "id": "press",
+      "name": "The tight fit"
+    },
+    {
+      "id": "run",
+      "name": "The running fit"
+    },
+    {
+      "id": "oiling",
+      "name": "Oil"
+    },
+    {
+      "id": "hold",
+      "name": "Around the joint"
+    }
+  ],
+  "parts": [
+    {
+      "id": "housing",
+      "name": "Housing",
+      "about": "A block of cast iron with two feet. It holds the bushing and carries the load of the shaft down to the frame of the machine.",
+      "layer": "shell",
+      "group": "hold"
+    },
+    {
+      "id": "housing-bore",
+      "name": "Hole in the housing",
+      "about": "The smooth wall of the large hole. Its basic size is 30 mm. On the drawing it may measure from 30.000 to 30.021 mm.",
+      "layer": "inside",
+      "group": "press",
+      "sources": ["iso-table"],
+      "cut": true
+    },
+    {
+      "id": "bushing",
+      "name": "Bushing",
+      "about": "A sleeve of bronze. Outside it is larger than the hole in the housing, so it holds without a screw. Inside, its hole is 25.000 to 25.033 mm wide.",
+      "layer": "inside",
+      "group": "press",
+      "sources": ["iso-table"],
+      "cut": true
+    },
+    {
+      "id": "lead-in",
+      "name": "Lead-in slope",
+      "about": "A short slope around the front edge of the bushing. It guides the bushing into the hole, so that it starts straight.",
+      "layer": "inside",
+      "group": "press",
+      "sources": ["nhbb"],
+      "cut": true
+    },
+    {
+      "id": "shaft",
+      "name": "Journal",
+      "about": "The ground part of the shaft that turns in the bushing. It may measure from 24.959 to 24.980 mm, so it is always smaller than its hole.",
+      "layer": "inside",
+      "group": "run",
+      "sources": ["iso-table"]
+    },
+    {
+      "id": "shoulder",
+      "name": "Shoulder",
+      "about": "A thicker ring on the shaft. It stops the shaft at the right depth.",
+      "layer": "outside",
+      "group": "run"
+    },
+    {
+      "id": "drive-end",
+      "name": "Drive end",
+      "about": "The end of the shaft that sticks out. A wheel or a coupling sits here.",
+      "layer": "outside",
+      "group": "hold"
+    },
+    {
+      "id": "key",
+      "name": "Key",
+      "about": "A small steel bar, half in the shaft. It makes the wheel turn together with the shaft.",
+      "layer": "outside",
+      "group": "hold"
+    },
+    {
+      "id": "oil-cup",
+      "name": "Oil cup",
+      "about": "A small brass cup on top. Oil runs from it through a hole in the housing and the bushing.",
+      "layer": "outside",
+      "group": "oiling",
+      "cut": true
+    },
+    {
+      "id": "oil",
+      "name": "Oil",
+      "about": "It fills the thin gap around the shaft. While the shaft turns fast enough, the metal parts do not touch.",
+      "layer": "inside",
+      "group": "oiling",
+      "sources": ["film"],
+      "cut": true
+    },
+    {
+      "id": "press-tool",
+      "name": "Press tool",
+      "about": "A stepped steel plug. A press pushes on it. Its nose fits into the bushing, and its shoulder pushes on the end.",
+      "layer": "outside",
+      "group": "press",
+      "sources": ["ggb"]
+    },
+    {
+      "id": "bolts",
+      "name": "Bolts",
+      "about": "They hold the feet of the housing to the frame.",
+      "layer": "outside",
+      "group": "hold",
+      "cut": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "line-up",
+      "name": "Line it up",
+      "body": "The bushing waits in front of its hole. It is 0.001 to 0.035 mm larger than the hole, so it does not slide in.",
+      "parts": ["bushing", "lead-in", "housing-bore", "press-tool"],
+      "at": 0.03,
+      "sources": ["iso-table"]
+    },
+    {
+      "id": "press-in",
+      "name": "Press it in",
+      "body": "The slope has found the hole. The press pushes the bushing in, and the housing stretches a little and grips it.",
+      "parts": ["bushing", "lead-in", "housing-bore", "press-tool", "housing"],
+      "at": 0.175,
+      "sources": ["ggb", "nhbb"]
+    },
+    {
+      "id": "slide-in",
+      "name": "Slide the shaft in",
+      "body": "The journal is smaller than the hole in the bushing. So it went in by hand, until the shoulder stopped it. It lies on the bottom, with the gap above it.",
+      "parts": ["shaft", "shoulder", "bushing"],
+      "at": 0.505,
+      "closeUp": "shaft",
+      "sources": ["iso-table", "mcgill"]
+    },
+    {
+      "id": "let-oil-in",
+      "name": "Let the oil in",
+      "body": "Oil has run down from the cup and has filled the gap. The shaft stands still, and at the bottom metal still touches metal.",
+      "parts": ["oil-cup", "oil", "shaft", "bushing", "shoulder"],
+      "at": 0.62,
+      "sources": ["film"]
+    },
+    {
+      "id": "run",
+      "name": "Let it turn",
+      "body": "The shaft turns and drags oil under itself. The oil lifts it off the bushing. Now a thin film carries the load.",
+      "parts": ["shaft", "shoulder", "drive-end", "key", "oil", "bushing", "oil-cup"],
+      "at": 0.8,
+      "sources": ["film"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "settings": [
+    {
+      "property": "shaft-under",
+      "name": "shaft smaller than 25 mm by",
+      "min": 0,
+      "max": 50,
+      "step": 10,
+      "value": 0,
+      "unit": "μm"
+    }
+  ],
+  "readings": [
+    {
+      "property": "clearance",
+      "name": "clearance in a hole of 25.010 mm",
+      "setting": "shaft-under",
+      "from": 10,
+      "to": 60,
+      "unit": "μm"
+    }
+  ],
+  "facts": [
+    {
+      "text": "1 micrometer (μm) is a thousandth of a millimeter: 0.001 mm.",
+      "sources": ["iso-table"]
+    },
+    {
+      "text": "This running fit is called H8/f7. Its clearance lies between 0.020 and 0.074 mm at a basic size of 25 mm.",
+      "sources": ["iso-table"]
+    },
+    {
+      "text": "This tight fit is called H7/p6. The bushing is always larger than the hole, by 0.001 to 0.035 mm at a basic size of 30 mm.",
+      "sources": ["iso-table"]
+    },
+    {
+      "text": "A letter says where the allowed zone lies, and a number how wide it is. Capital letters are for holes and small letters for shafts.",
+      "sources": ["letters"]
+    },
+    {
+      "text": "A real shaft of this fit is 20 to 41 μm smaller than 25 mm. With the slider, you can also try sizes that a check would reject.",
+      "sources": ["iso-table"]
+    }
+  ],
+  "simplifies": [
+    "The gap for the oil is drawn many times too wide. In a real bearing of this size you could not see it.",
+    "The setting changes only the numbers. The change is far too small to see, so the picture stays the same.",
+    "The tight fit looks like a plain touch. The squeeze in the metal cannot be seen in a real one, either.",
+    "The model is shown twice as large as the real joint.",
+    "Pressing narrows the hole in the bushing a little. In real work it is measured again and often finished afterwards. This is left out.",
+    "The oil hole is round on a real part. Here it is square, and a bearing would also have grooves that spread the oil and seals that keep it in.",
+    "The shaft turns far too slowly for a real oil film, and it only rises. In a real bearing it also moves a little to the side.",
+    "The wheel, the frame, the second bearing and the press itself are left out.",
+    "The colors only tell the parts apart. When the motion starts again, new parts lie ready."
+  ],
+  "sources": [
+    {
+      "id": "iso-table",
+      "title": "American National Standard Preferred Hole Basis Metric Fits, ANSI B4.2-1978 (R1994), handbook pages 648 to 655",
+      "publisher": "King Saud University, course handout",
+      "url": "https://faculty.ksu.edu.sa/sites/default/files/2_-_n7h6_ansi_b4_2_fit.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "All fits shown in this table have clearance.",
+        "A plus sign indicates clearance; a minus sign indicates interference."
+      ]
+    },
+    {
+      "id": "mcgill",
+      "title": "Principles of Tolerancing",
+      "publisher": "McGill University, Engineering Design",
+      "url": "https://www.mcgill.ca/engineeringdesign/node/641",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Clearance fit occurs when two toleranced mating parts will always leave a space or clearance when assembled.",
+        "Interference fit occurs when two toleranced mating parts will always interfere when assembled."
+      ]
+    },
+    {
+      "id": "ggb",
+      "title": "Determining force to press a sleeve bearing into its housing",
+      "publisher": "GGB",
+      "url": "https://ggbearings.com/en/tribou/design-press-fit-installation",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "elastic expansion of the housing due to the interference fit with the sleeve bearing",
+        "Installation mandrel to guide the sleeve bearing into its housing"
+      ]
+    },
+    {
+      "id": "nhbb",
+      "title": "Bearing Installation",
+      "publisher": "New Hampshire Ball Bearings",
+      "url": "https://www.nhbb.com/knowledge-center/engineering-reference/rod-end-spherical-bearings/bearing-installation",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "A lead chamfer or radius on either the bearing or housing is essential.",
+        "Use of an arbor press or hydraulic press is recommended."
+      ]
+    },
+    {
+      "id": "film",
+      "title": "Journal Bearings: Hydrodynamic or Fluid Film Lubrication",
+      "publisher": "Engineers Edge",
+      "url": "https://engineersedge.com/lubrication/hydrodynamic_fluid_film_lubrication_journal_bearings.htm",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "the journal rests on the bearing surface",
+        "The pressure of the oil wedge increases until the journal is lifted off the bearing.",
+        "At the same time fluid adhering to the journal is drawn into the contact area."
+      ]
+    },
+    {
+      "id": "letters",
+      "title": "Fits and Tolerances, chapter 1",
+      "publisher": "King Saud University",
+      "url": "https://faculty.ksu.edu.sa/sites/default/files/lecture-01-fits_and_tolerances_ams_feb08.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "a capital letter for holes and a small letter",
+        "Tolerance Grade defines range of dimensions (dimensional variation)."
+      ]
+    }
+  ]
+}
