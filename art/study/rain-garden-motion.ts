@@ -34,37 +34,52 @@ export const looseAt = (x: number, z: number) => groundAt(x, z) - LOOSE * smooth
 export const mulchAt = (x: number, z: number) =>
   groundAt(x, z) + max(MULCH * min(1, (0.97 - edgeAt(x, z)) * 6), -0.5)
 
-/** It rains. */
-export const rainAt = (phase: number) => phase > 0.02 && phase < 0.35
-/** How often the drops have fallen by their own distance. */
+/** The slope of the roof, which a drop meets before the ground. */
+export const ROOF = { x: [-100, -77], y: [59.5, 49.5], z: [-41, -3] } as const
+/** Where a drop of rain ends: on the roof, on the grass, or in the hollow, where the pool will be. */
+export function landAt(x: number, z: number): number {
+  const { x: across, y, z: along } = ROOF
+  if (x < across[1] && z > along[0] && z < along[1])
+    return mix(y[0], y[1], (x - across[0]) / (across[1] - across[0]))
+  return edgeAt(x, z) < 1 ? max(mulchAt(x, z), -5) : groundAt(x, z)
+}
+/** It rains. The first drops come down in the first lap, and the last ones run out in the last lap. */
+export const LAPS = 8
+export const rainAt = (phase: number) => phase > 0 && phase < LAPS * LAP
+export const startAt = (phase: number) => 1 - between(phase, 0, LAP)
+export const stopAt = (phase: number) => between(phase, (LAPS - 1) * LAP, LAPS * LAP)
+/** How often the drops have fallen by the distance to the next one. */
 export const FALL = 22
 export const LAP = 0.05
-export const fallAt = (phase: number) => ((phase + 1e-7) % LAP) / LAP
+export const fallAt = (phase: number) =>
+  phase < LAP || phase >= (LAPS - 1) * LAP - 1e-7 ? 0 : ((phase + 1e-7) % LAP) / LAP
 
 /** The water from the roof runs through the pipe and over the stones: how far its front and its end have come. */
 export const frontAt = (phase: number) => between(phase, 0.05, 0.1)
-export const tailAt = (phase: number) => between(phase, 0.38, 0.44)
+export const tailAt = (phase: number) => between(phase, 0.4, 0.46)
 
 /** How high the water stands: at the top, as deep as it gets, and at the bottom. */
 export const FULL = -1.6
 export const EMPTY = -BOWL.depth + MULCH
 export function levelAt(phase: number): number {
   const up = smooth(between(phase, 0.1, 0.38))
-  const down = between(phase, 0.44, 0.76)
+  const down = between(phase, 0.46, 0.78)
   return mix(EMPTY, FULL, min(up, 1 - down))
 }
 
 /** The water in the soil goes down in groups, one after the other. */
-export const GROUPS = 6
+export const GROUPS = 5
+/** How high a group is at the start and at the end of its way. */
+export const SEEP = [-20, -80] as const
 export const seepAt = (group: number, phase: number) =>
-  between(phase, 0.3 + group * 0.07, 0.52 + group * 0.07)
+  between(phase, 0.5 + group * 0.04, 0.71 + group * 0.04)
 /** The roots take up water from the soil. */
 export const SIPS = 3
-export const sipAt = (sip: number, phase: number) => between(phase, 0.6 + sip * 0.07, 0.74 + sip * 0.07)
+export const sipAt = (sip: number, phase: number) => between(phase, 0.62 + sip * 0.06, 0.75 + sip * 0.06)
 /** Vapor leaves the plants. */
 export const PUFFS = 3
 export const puffAt = (puff: number, phase: number) =>
-  between(phase, 0.72 + puff * 0.07, 0.84 + puff * 0.07)
+  between(phase, 0.74 + puff * 0.06, 0.86 + puff * 0.06)
 
 /** Dirt comes in with the water, spreads out, sinks and stays on the mulch. */
 export const HEAPS = 3
@@ -76,7 +91,7 @@ const INLET: Place = [-52, 0.5, -10]
 export function heapAt(heap: number, phase: number): { at: Place; size: number } {
   const way = between(phase, 0.12 + heap * 0.05, 0.28 + heap * 0.05)
   const [x, low, z] = heapSpot(heap)
-  const sunk = smooth(between(phase, 0.38, 0.56))
+  const sunk = smooth(between(phase, 0.4, 0.56))
   const float = max(levelAt(phase) - 1, low)
   return {
     at: [
@@ -105,6 +120,6 @@ export const footOf = ({ x, z }: { x: number; z: number }): Place => [x, groundA
 export const sipSpot = (sip: number, way: number): Place => {
   const plant = PLANTS[sip * 2 - (sip ? 1 : 0)]!
   const [x, y, z] = footOf(plant)
-  const down = (1 - way) * plant.deep * 0.8
-  return [x + 3 * sin((down / plant.deep) * PI), y - down - 1, z + 3.5]
+  const down = (1 - way) * (plant.deep - 9)
+  return [x + 3 * sin((down / plant.deep) * PI), y - down - 8, z + 3.5]
 }

@@ -3,7 +3,7 @@
   "id": "rain-garden",
   "name": "Rain garden",
   "kind": "other",
-  "summary": "A garden in a shallow hollow next to a house. After a storm, it holds the water from the roof and lets it sink into the ground.",
+  "summary": "A garden in a shallow hollow next to a house. It holds the water from the roof after a storm. Then the water sinks into the ground.",
   "cut": {
     "axis": "z",
     "at": 0,
@@ -38,7 +38,7 @@
       "about": "It leads the water from the roof to the garden.",
       "layer": "outside",
       "group": "top",
-      "sources": ["epa-garden"]
+      "sources": ["vt-garden"]
     },
     {
       "id": "stones",
@@ -61,7 +61,7 @@
     {
       "id": "mulch",
       "name": "Mulch",
-      "about": "Chips of wood on top of the soil, about 2 or 3 inches (5 to 8 cm) thick. They keep the soil damp. Dirt from the water stays on top of them.",
+      "about": "Shredded or chipped wood on top of the soil. It is 2 or 3 inches (5 to 8 cm) thick. It keeps the soil damp. Most of the dirt stays on top of it.",
       "layer": "shell",
       "group": "soil",
       "sources": ["wsu-garden", "epa-tool"]
@@ -77,10 +77,10 @@
     {
       "id": "roots",
       "name": "Roots",
-      "about": "They make the plants hold on. They also leave small gaps in the soil that let water in.",
+      "about": "They take up water from the soil. They also make small gaps in the soil that let water in.",
       "layer": "inside",
       "group": "soil",
-      "sources": ["wsu-garden"],
+      "sources": ["wsu-garden", "usgs-plants"],
       "cut": true
     },
     {
@@ -96,14 +96,15 @@
       "about": "Water that fills all the gaps between the grains of sand, deep below.",
       "layer": "shell",
       "group": "soil",
-      "sources": ["vt-garden"]
+      "sources": ["usgs-water"]
     },
     {
       "id": "rain",
       "name": "Rain",
       "about": "It falls on the roof, on the grass and on the garden.",
       "layer": "outside",
-      "group": "water"
+      "group": "water",
+      "cut": true
     },
     {
       "id": "runoff",
@@ -117,9 +118,10 @@
       "id": "pool",
       "name": "Pool",
       "about": "Water that stands in the hollow for a short time. It is not a pond.",
-      "layer": "shell",
+      "layer": "inside",
       "group": "water",
-      "sources": ["wsu-garden"]
+      "sources": ["wsu-garden"],
+      "cut": true
     },
     {
       "id": "dirt",
@@ -135,7 +137,7 @@
       "about": "It sinks through the gaps between the grains. Roots take up some of it.",
       "layer": "inside",
       "group": "water",
-      "sources": ["vt-garden"]
+      "sources": ["vt-garden", "usgs-plants"]
     },
     {
       "id": "vapor",
@@ -143,7 +145,7 @@
       "about": "Water that the plants give off as a gas. You cannot see real water vapor.",
       "layer": "outside",
       "group": "water",
-      "sources": ["vt-garden"]
+      "sources": ["usgs-plants"]
     }
   ],
   "steps": [
@@ -178,7 +180,7 @@
     {
       "id": "sink",
       "name": "The water sinks in",
-      "body": "The rain is over. The water sinks through the mulch and the loose soil. The dirt cannot follow, so it stays on top.",
+      "body": "The rain is over. The water sinks through the mulch and the loose soil. Most of the dirt cannot follow, so it stays on top.",
       "parts": [
         "pool",
         "soil-water",
@@ -212,8 +214,8 @@
         "pipe",
         "stones"
       ],
-      "at": 0.7,
-      "sources": ["vt-garden"]
+      "at": 0.74,
+      "sources": ["usgs-water", "usgs-plants"]
     },
     {
       "id": "dry",
@@ -232,7 +234,7 @@
         "stones"
       ],
       "at": 0.9,
-      "sources": ["wsu-garden", "vt-garden"]
+      "sources": ["wsu-garden", "usgs-plants"]
     }
   ],
   "speed": {
@@ -246,7 +248,7 @@
     },
     {
       "text": "A rain garden should be at least 10 feet (3 m) away from a house. If not, water could get into the basement.",
-      "sources": ["wsu-garden", "vt-garden"]
+      "sources": ["wsu-garden"]
     },
     {
       "text": "Never add sand to soil with a lot of clay. It can make things worse.",
@@ -316,6 +318,24 @@
         "Infiltration rain gardens allow runoff to pass through the top mulch and the middle soil layers of the rain garden.",
         "Many facilities in Oregon today have riprap placed at the entrance to dissipate energy;"
       ]
+    },
+    {
+      "id": "usgs-water",
+      "title": "The Water Cycle",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://www.usgs.gov/special-topics/water-science-school/science/water-cycle",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Water moves into the ground through infiltration and groundwater recharge."]
+    },
+    {
+      "id": "usgs-plants",
+      "title": "Evapotranspiration and the Water Cycle",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["The release of water vapor (gas) from plant leaves."]
     },
     {
       "id": "vt-garden",

@@ -27,7 +27,9 @@ import {
   GROUPS,
   heapAt,
   HEAPS,
+  landAt,
   LAP,
+  LAPS,
   levelAt,
   looseAt,
   mix,
@@ -37,8 +39,11 @@ import {
   PUFFS,
   rainAt,
   SAND,
+  SEEP,
   seepAt,
   sipAt,
+  startAt,
+  stopAt,
   SIPS,
   sipSpot,
   tailAt,
@@ -191,7 +196,7 @@ export function build(tier: Tier): StudySource {
   ground(
     round(
       across + 1,
-      (i, turn) => (i ? mix(reach(turn, 1), side(turn), (i - 1) / across) : reach(turn, 0.96)),
+      (i, turn) => (i ? mix(reach(turn, 1), side(turn, -0.2), (i - 1) / across) : reach(turn, 0.96)),
       (x, z) => groundAt(x, z) + 0.15,
       (x, z) => groundAt(x, z) - 1.6,
       true,
@@ -371,7 +376,7 @@ export function build(tier: Tier): StudySource {
         m([x + out * bend * cos(turn), y - deep * share, z + min(out * 0.6 * bend * sin(turn), 5)])
       roots(
         limb(
-          curve([reach(-0.02, 0.05), reach(0.3, 0.55), reach(0.7, 0.8), reach(1, 1.1)], by(2, 4, 7)),
+          curve([reach(0.09, 0.1), reach(0.3, 0.55), reach(0.7, 0.8), reach(1, 1.1)], by(2, 4, 7)),
           (share) => 0.75 * MM * (1.12 - share),
           by(3, 5, 8),
         ),
@@ -382,10 +387,19 @@ export function build(tier: Tier): StudySource {
   }
 
   // --- Water ---
-  const rain = body('rain', 'rain', { unshaded: true })
-  for (let i = 0; i < by(12, 40, 85); i++) {
-    const [x, z] = [-68 + roll() * 162, (roll() * 2 - 1) * (DEEP - 4)]
-    for (let y = groundAt(x, z) + 6 + roll() * FALL; y < 84; y += FALL)
+  // Each drop ends where it meets something. The shapes that the rain can take: one lap later, not yet begun, and over
+  const TOP = 88
+  const land = (p: Vector3) => landAt(p.x / MM, p.z / MM) * MM
+  const rain = body('rain', 'rain', {
+    unshaded: true,
+    morphs: [(p) => p.setY(max(p.y - FALL * MM, land(p))), (p) => p.setY(TOP * MM), (p) => p.setY(land(p))],
+  })
+  for (let i = 0; i < by(21, 46, 96); i++) {
+    const onRoof = i % 7 === 0
+    const [x, z] = onRoof
+      ? [-98 + roll() * 20, -39 + roll() * 34]
+      : [-66 + roll() * 160, (roll() * 2 - 1) * (DEEP - 4)]
+    for (let y = landAt(x, z) + 5 + roll() * (FALL - 5); y < TOP; y += FALL)
       rain(
         new CylinderGeometry(0.28 * MM, 0.42 * MM, 5 * MM, by(3, 5, 7), 1, tier === 'low').translate(
           ...m([x, y, z]),
@@ -411,7 +425,7 @@ export function build(tier: Tier): StudySource {
   })(limb(run, 1.5 * MM, by(7, 14, 24)), 'ceramic', COLORS.water, { smooth: true })
 
   // The pool: a flat top, and the mulch as its bed. As it sinks, its edge moves inward with the waterline
-  const bed: Heights = (x, z) => mulchAt(x, z) + 0.3
+  const bed: Heights = (x, z) => mulchAt(x, z) + by(1.1, 0.5, 0.3)
   const LEVELS = [1, 0.75, 0.5, 0.25, 0].map((share) => mix(EMPTY + 0.7, FULL, share))
   const lines = LEVELS.map((level) => {
     let edge = 0.45
@@ -494,7 +508,10 @@ export function build(tier: Tier): StudySource {
   const at = (place: readonly number[]) => new Vector3(...m(place))
   const pose = (phase: number): Record<string, Pose> => {
     const made: Record<string, Pose> = {}
-    made.rain = { position: at([0, -FALL * fallAt(phase), 0]), scale: rainAt(phase) ? undefined : none }
+    made.rain = {
+      morphs: [fallAt(phase), startAt(phase), stopAt(phase)],
+      scale: rainAt(phase) ? undefined : none,
+    }
     const [front, tail] = [frontAt(phase), tailAt(phase)]
     made.runoff = { morphs: [1 - front, tail], scale: front > 0 && tail < 1 ? undefined : none }
     // Between two stored levels, both have a share
@@ -503,7 +520,7 @@ export function build(tier: Tier): StudySource {
     made.pool = { morphs: levels.map((_, i) => weight(i + 1)), scale: height > 3.99 ? none : undefined }
     for (let i = 0; i < GROUPS; i++) {
       const way = seepAt(i, phase)
-      made[`seep-${i}`] = { position: at([0, mix(-20, -80, way), 0]), scale: fade(way) }
+      made[`seep-${i}`] = { position: at([0, mix(...SEEP, way), 0]), scale: fade(way) }
     }
     for (let i = 0; i < SIPS; i++) {
       const way = sipAt(i, phase)
@@ -519,6 +536,6 @@ export function build(tier: Tier): StudySource {
     }
     return made
   }
-  const jumps = Array.from({ length: 7 }, (_, i) => (i + 1) * LAP)
+  const jumps = Array.from({ length: LAPS }, (_, i) => (i + 1) * LAP)
   return { bodies, pose, frames: 120, jumps }
 }

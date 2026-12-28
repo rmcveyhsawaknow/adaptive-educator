@@ -1,3 +1,5 @@
+import type { BufferAttribute } from 'three'
+import { Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import model from '../../content/models/rain-garden.json'
 import { build } from '../../art/study/rain-garden'
@@ -11,13 +13,16 @@ import {
   heapAt,
   HEAPS,
   heapSpot,
+  landAt,
   levelAt,
   looseAt,
+  mix,
   mulchAt,
   PLANTS,
   puffAt,
   rainAt,
   SAND,
+  SEEP,
   seepAt,
   sipAt,
   tailAt,
@@ -56,12 +61,33 @@ describe('the rain garden', () => {
 
   it('leads water down to the groundwater, then into the roots, and then into the air', () => {
     const deep = Array.from({ length: GROUPS }, (_, i) => seepAt(i, at('deep')))
-    expect(deep.some((way) => way > 0.75 && way < 1)).toBe(true)
+    const height = (way: number) => mix(...SEEP, way)
+    expect(deep.some((way) => height(way) < SAND && way < 1)).toBe(true)
+    // While the pool sinks in, no water has left the garden soil. So only one step shows water at the groundwater
+    for (const id of ['storm', 'full', 'sink'])
+      for (let i = 0; i < GROUPS; i++) expect(height(seepAt(i, at(id)))).toBeGreaterThan(looseAt(BOWL.x, 0))
     expect(sipAt(0, at('deep'))).toBeGreaterThan(0)
     expect(puffAt(1, at('dry'))).toBeGreaterThan(0)
     const first = (of: (phase: number) => number) => phases.find((phase) => of(phase) > 0)!
     expect(first((phase) => seepAt(0, phase))).toBeLessThan(first((phase) => sipAt(0, phase)))
     expect(first((phase) => sipAt(0, phase))).toBeLessThan(first((phase) => puffAt(0, phase)))
+  })
+
+  it('lets no drop of rain fall through the roof, the ground or the mulch', () => {
+    const source = build('low')
+    const rain = source.bodies.find(({ name }) => name === 'rain')!
+    let onRoof = 0
+    for (const { geometry } of rain.pieces) {
+      const { position } = geometry.attributes
+      for (let i = 0; i < position!.count; i++) {
+        const start = new Vector3().fromBufferAttribute(position as BufferAttribute, i)
+        const land = landAt(start.x * 1000, start.z * 1000)
+        for (const shape of [(p: Vector3) => p, ...rain.morphs!])
+          expect(shape(start.clone()).y * 1000).toBeGreaterThan(land - 0.01)
+        if (land > 40) onRoof++
+      }
+    }
+    expect(onRoof).toBeGreaterThan(0)
   })
 
   it('leaves the dirt on top of the mulch', () => {
