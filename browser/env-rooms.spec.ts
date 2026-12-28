@@ -356,10 +356,9 @@ test('the museum tour leads through every room, and labels open for what the lea
 })
 
 test('museum labels close for the next activity, and for what a lesson hides', async ({ page }) => {
-  await openFixture(page, 'room.html?room=museum&wing=1')
-  await page.waitForFunction(() => window.room)
   // Only the words change here, so nothing has to be drawn.
-  await page.evaluate(() => window.room.stage.pause())
+  await openFixture(page, 'room.html?room=museum&wing=1&still')
+  await page.waitForFunction(() => window.room)
   const words = page.getByRole('region', { name: 'Museum tour' })
   const heading = words.getByRole('heading').first()
   const point = (id: string) => page.evaluate((to) => void window.room.world.pointAt(to), id)
