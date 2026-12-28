@@ -78,6 +78,9 @@ export class ProcedureSession {
   readonly #early = new Set<string>()
   readonly #misses = new Map<string, number>()
   readonly #hints = new Map<string, number>()
+  /** Steps that were read aloud. Without step by step words, the goal is all there is to read. */
+  readonly #heard = new Set<string>()
+  #heardGoal = false
   /** Steps that were tried before their turn, although the order matters. */
   readonly #outOfOrder = new Set<string>()
   readonly #ranInto: Hazard[] = []
@@ -245,6 +248,12 @@ export class ProcedureSession {
       this.#checks!.units(next).find((id) => this.#world!.placeOf(id).at === 'home') ??
       this.#checks!.units(next)[0]
     return thing ?? next
+  }
+
+  /** A step was read aloud, or the goal. Tell it once the learner really hears it. */
+  markReadAloud(step?: Step): void {
+    if (step) this.#heard.add(step.id)
+    else this.#heardGoal = true
   }
 
   /** Checks a setting. */
@@ -437,7 +446,7 @@ export class ProcedureSession {
       hints: this.#hints.get(step.id) ?? 0,
       attempt,
       seconds: round(this.#onStep),
-      readAloud: false,
+      readAloud: this.#guidance === 'independent' ? this.#heardGoal : this.#heard.has(step.id),
       modality: 'hands-on',
     })
   }

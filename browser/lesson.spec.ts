@@ -55,7 +55,7 @@ const recorded = (page: Page) =>
     const store = await openStore()
     const events = await store.events((await store.activeProfile()).id)
     store.close()
-    return events as { verb: string; attempt?: number; object?: string }[]
+    return events as { verb: string; attempt?: number; object?: string; readAloud?: boolean }[]
   })
 
 const savedPreferences = (page: Page) =>
@@ -460,4 +460,28 @@ for (const [width, height, screen] of [
         return frame.evaluate((box) => box.scrollLeft)
       })
       .toBeGreaterThan(0)
+  })
+
+for (const [ageBand, how] of [
+  ['k-2', 'by itself'],
+  ['6-8', 'with the button'],
+] as const)
+  test(`a lab step counts as heard when it was read aloud ${how}`, async ({ page }) => {
+    await withVoices(page)
+    await withLearner(page, ageBand)
+    await page.goto(`${DEV_URL}/#course=sample-fractions&lab=fraction-strips`)
+    await expect(page.locator('[data-scene=ready]')).toBeVisible()
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
+    const look = (id: string) => page.locator(`.env-actions [data-action="inspect:${id}"]`).press('Enter')
+    const lab = page.locator('.lab')
+    await look('whole')
+    await expect(lab.locator('h2')).toHaveText('Look at a one-fourth strip.')
+    if (ageBand === '6-8') await lab.getByRole('button', { name: 'Read aloud' }).click()
+    await expect(lab.getByRole('button', { name: 'Stop reading' })).toBeVisible()
+    await look('fourths')
+    await expect
+      .poll(async () =>
+        (await recorded(page)).filter(({ verb }) => verb === 'performed').map(({ readAloud }) => readAloud),
+      )
+      .toEqual([ageBand === 'k-2', true])
   })

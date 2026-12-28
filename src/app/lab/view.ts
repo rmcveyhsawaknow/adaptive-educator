@@ -54,6 +54,8 @@ export function createLabView(options: LabViewOptions): LabView {
   let session: ProcedureSession | undefined
   let guidance = options.guidance ?? lab.guidance[0]
   let broken = false
+  /** The learner listened to the goal before the start. */
+  let heardGoal = false
   /** What is on the page now, so that a change of screen moves the focus and a small change does not. */
   let shown = ''
   let release = () => {}
@@ -64,10 +66,11 @@ export function createLabView(options: LabViewOptions): LabView {
 
   const actions = (...buttons: Child[]) => el('div', { class: 'lesson-actions' }, ...buttons)
 
-  const heading = (text: string, words: string) => {
+  /** `heard` runs when the learner listens to the words. */
+  const heading = (text: string, words: string, heard?: () => void) => {
     release()
     title = el('h2', { tabindex: -1 }, ...inlineMarkdown(text))
-    const listen = narrator.can({ words }) ? narrator.button(() => ({ words })) : undefined
+    const listen = narrator.can({ words }) ? narrator.button(() => ({ words }), heard) : undefined
     release = listen?.release ?? (() => {})
     return el('div', { class: 'lesson-title' }, listen?.element, title)
   }
@@ -96,7 +99,7 @@ export function createLabView(options: LabViewOptions): LabView {
   const drawIntro = () => {
     page.replaceChildren(
       ...nodes(
-        heading(lab.title, `${lab.title}. ${speakable(lab.goal)}`),
+        heading(lab.title, `${lab.title}. ${speakable(lab.goal)}`, () => (heardGoal = true)),
         ...markdown(lab.goal),
         el(
           'p',
@@ -115,6 +118,7 @@ export function createLabView(options: LabViewOptions): LabView {
             kind: 'main',
             onPress() {
               session = start(guidance, () => draw())
+              if (heardGoal) session.markReadAloud()
               session.begin()
               draw(true)
             },
@@ -161,7 +165,9 @@ export function createLabView(options: LabViewOptions): LabView {
     page.replaceChildren(
       ...nodes(
         progress('Lab', how.done / how.of, { text: `${how.done} of ${how.of} steps done. ${stage.title}` }),
-        heading(alone ? 'Your goal' : text, speakable(text)),
+        heading(alone ? 'Your goal' : text, speakable(text), () =>
+          session!.markReadAloud(alone ? undefined : step),
+        ),
         alone && el('div', {}, ...markdown(lab.goal)),
         !alone &&
           others &&
@@ -293,7 +299,11 @@ export function createLabView(options: LabViewOptions): LabView {
       const next = changed && !alone && step ? `Next: ${speakable(step.instruction)}` : ''
       if (miss || next) news.textContent = [miss, next].filter(Boolean).join(' ')
     }
-    if (changed && narrate && session && !document.hidden) narrator.play({ words: aloud(state) })
+    if (changed && narrate && session && !document.hidden) {
+      const { alarm, result, step, guidance: level } = session
+      const heard = () => session!.markReadAloud(level === 'independent' ? undefined : step)
+      narrator.play({ words: aloud(state) }, alarm || result ? undefined : heard)
+    }
   }
 
   const aloud = (state: string): string => {
