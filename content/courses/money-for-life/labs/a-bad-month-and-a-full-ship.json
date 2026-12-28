@@ -1,0 +1,357 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-bad-month-and-a-full-ship",
+  "minutes": 36,
+  "title": "A bad month and a full ship",
+  "summary": "Find out when a ship earns its trip, save a budget in a bad month, choose the number of extra ferry trips, read an economy, and plan a trade.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "social-studies.economics.personal-budget",
+    "social-studies.economics.marginal-choices",
+    "social-studies.economics.economic-indicators",
+    "social-studies.economics.global-trade"
+  ],
+  "difficulty": 2.2,
+  "sources": ["mi-container", "ftc-budget", "cfpb-fund", "os-choice", "os-gdp", "os-trade"],
+  "goal": "Do parts 1 to 5 in order. The ship is on its own stand, and all else is on the work table. All numbers are made up.\n\n1. *The ship.* Cut the ship open. Set the step in which a container goes into the hold. Then set the lowest number of containers at which the income of the trip covers its cost.\n2. *A bad month.* Dana usually takes home \\$1,800. Her needs cost \\$1,200, and she spends \\$350 on wants. This month, only \\$1,500 arrives, and a repair of her bike for work costs \\$180. Set bar 1 to what is left after her needs in this month. Set bar 2 to what is left after the repair, too. Then put the card with the best plan for the rest on “This month”.\n3. *One more?* A ferry can make extra trips. Each one costs \\$70. The first brings \\$160, the second \\$110, the third \\$80 and the fourth \\$50. Set the number line to the number of extra trips that pay off.\n4. *Read an economy.* Real growth went from 3% to 0.5%. Unemployment stayed at 5%. New orders fell by 15%. Put the card that describes now on “Now”, and the card for what may come on “Next”.\n5. *Plan a trade.* In a day, a worker in Pinia can make 30 cheeses or 10 pots. A worker in Quorra can make 12 cheeses or 6 pots. Put the card of what each country should make on its chart. Then put a price that helps both on “Our price”.",
+  "materials": [
+    {
+      "id": "ship",
+      "name": "Container ship",
+      "equipment": "study-model",
+      "model": "container-ship"
+    },
+    {
+      "id": "bars",
+      "name": "Dollars left",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 2,
+        "most": 600,
+        "step": 10
+      }
+    },
+    {
+      "id": "month",
+      "name": "Chart “This month”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "b-pause",
+      "name": "Card “Pause the wants, and save what is left.”",
+      "equipment": "card"
+    },
+    {
+      "id": "b-usual",
+      "name": "Card “Spend $350 on wants, as always, and borrow the rest.”",
+      "equipment": "card"
+    },
+    {
+      "id": "b-skip",
+      "name": "Card “Skip the rent, so that the wants can stay.”",
+      "equipment": "card"
+    },
+    {
+      "id": "line",
+      "name": "Extra trips",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 6,
+        "step": 1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "now",
+      "name": "Chart “Now”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "later",
+      "name": "Chart “Next”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "e-slow",
+      "name": "Card “It still grows, but slowly.”",
+      "equipment": "card"
+    },
+    {
+      "id": "e-fall",
+      "name": "Card “Companies may soon cut jobs.”",
+      "equipment": "card"
+    },
+    {
+      "id": "e-boom",
+      "name": "Card “It grows faster than ever.”",
+      "equipment": "card"
+    },
+    {
+      "id": "pinia",
+      "name": "Chart “Pinia makes”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "quorra",
+      "name": "Chart “Quorra makes”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "t-cheese",
+      "name": "Card “Cheese”",
+      "equipment": "card"
+    },
+    {
+      "id": "t-pots",
+      "name": "Card “Pots”",
+      "equipment": "card"
+    },
+    {
+      "id": "price",
+      "name": "Chart “Our price”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "r-low",
+      "name": "Card “1 pot for 1 cheese”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-mid",
+      "name": "Card “2 pots for 5 cheeses”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-high",
+      "name": "Card “1 pot for 4 cheeses”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "ship-stage",
+      "title": "The ship",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Cut the ship open.",
+          "action": "set",
+          "target": "ship",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "see-hold",
+          "instruction": "Set the step in which a container goes into the hold.",
+          "action": "set",
+          "target": "ship",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 1
+          },
+          "hint": "Go through the steps, and watch the grab of the crane.",
+          "feedback": "The hold is below the deck. In which step is it still open?"
+        },
+        {
+          "id": "break-even",
+          "instruction": "Set the lowest number of containers at which the income covers the cost.",
+          "action": "set",
+          "target": "ship",
+          "check": {
+            "type": "equals",
+            "property": "boxes",
+            "value": 5
+          },
+          "hint": "Add a thousand at a time, and compare the two numbers.",
+          "feedback": "Is the income at least as large as the cost? Is there a lower number that works, too?"
+        }
+      ]
+    },
+    {
+      "id": "month-stage",
+      "title": "A bad month",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "bar-needs",
+          "instruction": "Set bar 1 to what is left after Dana’s needs in this month.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 300
+          },
+          "hint": "Start with the money that really arrives this month.",
+          "feedback": "Use \\$1,500, and take away her needs."
+        },
+        {
+          "id": "bar-repair",
+          "instruction": "Set bar 2 to what is left after the repair, too.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 120
+          },
+          "hint": "Take the repair away from bar 1.",
+          "feedback": "The repair costs \\$180."
+        },
+        {
+          "id": "put-plan",
+          "instruction": "Which plan is the best for the rest of the month? Put its card on “This month”.",
+          "action": "place",
+          "target": "b-pause",
+          "to": "month",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look at bar 2. Would it be enough for her usual wants?",
+          "feedback": "Does this plan fit the money that is left, without a loan and with a home?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "margin-stage",
+      "title": "One more?",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "extra-trips",
+          "instruction": "How many extra trips of the ferry pay off? Set the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 3
+          },
+          "hint": "Compare each trip with \\$70.",
+          "feedback": "Go on while the next trip brings more than it costs."
+        }
+      ]
+    },
+    {
+      "id": "economy-stage",
+      "title": "Read an economy",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-now",
+          "instruction": "Which card describes the economy now? Put it on “Now”.",
+          "action": "place",
+          "target": "e-slow",
+          "to": "now",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Look at real growth.",
+          "feedback": "Did real growth stop, or did it only get smaller?",
+          "find": true
+        },
+        {
+          "id": "put-next",
+          "instruction": "Which card tells what may come? Put it on “Next”.",
+          "action": "place",
+          "target": "e-fall",
+          "to": "later",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What do companies do when they get fewer orders?",
+          "feedback": "Look at the new orders. What do they hint at?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "trade-stage",
+      "title": "Plan a trade",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-pinia",
+          "instruction": "What should Pinia make? Put that card on “Pinia makes”.",
+          "action": "place",
+          "target": "t-cheese",
+          "to": "pinia",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does one pot cost each country in cheeses?",
+          "feedback": "Compare what the two countries give up for one pot.",
+          "find": true
+        },
+        {
+          "id": "put-quorra",
+          "instruction": "What should Quorra make? Put that card on “Quorra makes”.",
+          "action": "place",
+          "target": "t-pots",
+          "to": "quorra",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What does one pot cost each country in cheeses?",
+          "feedback": "Compare what the two countries give up for one pot.",
+          "find": true
+        },
+        {
+          "id": "put-price",
+          "instruction": "Which price helps both? Put its card on “Our price”.",
+          "action": "place",
+          "target": "r-mid",
+          "to": "price",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "It must lie between what a pot costs in Quorra and what it costs in Pinia.",
+          "feedback": "Work out how many cheeses one pot costs at this price.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 36,
+    "passScore": 0.7
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "clean-enough",
+  "title": "Clean enough?",
+  "summary": "Argue for or against a plan with marginal benefits and marginal costs.",
+  "skills": ["social-studies.economics.marginal-choices"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-margin",
+        "type": "choice",
+        "skills": ["social-studies.economics.marginal-choices"],
+        "prompt": "A shop is open until 8 p.m. When should it stay open until 9 p.m., too?",
+        "options": [
+          {
+            "id": "a",
+            "text": "when the shop makes good money over the whole day",
+            "feedback": "This says nothing about the last hour."
+          },
+          {
+            "id": "b",
+            "text": "when the hour from 8 to 9 brings more than it costs"
+          },
+          {
+            "id": "c",
+            "text": "when other shops are open until 10 p.m.",
+            "feedback": "Their costs may be different."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which hour is the question about?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the extra hour counts for this decision.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A dirty river",
+      "body": "A river is dirty. Everybody wants it to be clean. But *how* clean? The first half of the dirt can be stopped with a simple filter. The very last bit would need a plant that costs more than the town has. Is “as clean as possible” a good answer?"
+    },
+    {
+      "id": "argue",
+      "type": "text",
+      "title": "Three parts",
+      "body": "An **argument at the margin** has three parts.\n\n- *What* is the next step? (Not “all or nothing”.)\n- What does this step add in *benefits*, and for whom?\n- What does it add in *costs*, and who pays?\n\nSome benefits have no price tag, such as health or a quiet night. Name them anyway, and say how much they count for you.",
+      "sources": ["os-choice"]
+    },
+    {
+      "id": "fair",
+      "type": "text",
+      "title": "Who gains, who pays?",
+      "body": "Totals can mislead. A step can bring more than it costs and still be unfair, because one group pays and another one gains. So a good argument also asks: can the winners make up for the losses?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A town can clean its river in steps. Step 1 costs \\$1 million and brings \\$5 million. Step 2 costs \\$2 million and brings \\$3 million. Step 3 costs \\$6 million and brings \\$1 million. Argue for one plan. (The numbers are made up.)",
+      "work": [
+        "Step 1: 5 against 1. Yes.",
+        "Step 2: 3 against 2. Yes.",
+        "Step 3: 1 against 6. The next step costs more than it brings."
+      ],
+      "answer": "“The town should take steps 1 and 2. Step 3 would cost \\$6 million for \\$1 million of benefits. With this money, the town could clean *another* river.” If step 3 removed a deadly poison, the benefits would be far larger, and the answer could change."
+    },
+    {
+      "id": "try-argue",
+      "type": "check",
+      "title": "Make it marginal",
+      "item": {
+        "id": "best-argument",
+        "type": "choice",
+        "skills": ["social-studies.economics.marginal-choices"],
+        "prompt": "Which argument about a second nurse for a school uses marginal thinking? (The numbers are made up.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "Schools need nurses, so we need as many as possible.",
+            "feedback": "This has no next step and no cost."
+          },
+          {
+            "id": "b",
+            "text": "A nurse costs money, so we should have none.",
+            "feedback": "What about the benefits?"
+          },
+          {
+            "id": "c",
+            "text": "A second nurse would see 20 more children a day for \\$300."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one is about *one more* nurse?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It names the next step, its benefit and its cost.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "argue-parts",
+          "type": "match",
+          "skills": ["social-studies.economics.marginal-choices"],
+          "prompt": "A town talks about one more hour of light in its park. (The numbers are made up.) Match each sentence with its part.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "Should the lights stay on until 11 instead of 10?",
+              "right": "the next step"
+            },
+            {
+              "id": "p2",
+              "left": "More people would feel safe on the way home.",
+              "right": "the benefit"
+            },
+            {
+              "id": "p3",
+              "left": "The power would cost \\$12 a night.",
+              "right": "the cost"
+            }
+          ],
+          "hints": [
+            {
+              "text": "What is asked, what is gained, and what is paid?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An argument at the margin needs all three.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "last-good-step",
+          "type": "numeric",
+          "skills": ["social-studies.economics.marginal-choices"],
+          "prompt": "Each new bike lane costs \\$40,000. The first one saves \\$90,000 in accidents, the second one \\$60,000, the third one \\$45,000, and the fourth one \\$30,000. (The numbers are made up.) What is the largest total gain after costs, in dollars?",
+          "answer": 75000,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Stop before a lane costs more than it saves. Then add the gains.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Build three: (90 + 60 + 45) − 3 × 40 = 75, so \\$75,000.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 65000,
+              "feedback": "The fourth lane costs more than it saves. Leave it out."
+            },
+            {
+              "answer": 70000,
+              "feedback": "The third lane still brings \\$5,000 more."
+            },
+            {
+              "answer": 195000,
+              "feedback": "Subtract the costs of the three lanes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-against",
+      "type": "check",
+      "title": "Argue against",
+      "item": {
+        "id": "argue-against",
+        "type": "choice",
+        "skills": ["social-studies.economics.marginal-choices"],
+        "prompt": "Someone wants to test all water in the city every hour, and not once a day. The daily test has found every problem in time for ten years. Which is the best argument *against* the plan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "More tests would add much cost and little safety."
+          },
+          {
+            "id": "b",
+            "text": "Water tests are useless.",
+            "feedback": "The daily test finds problems."
+          },
+          {
+            "id": "c",
+            "text": "Water is not important.",
+            "feedback": "It is very important."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What would the *extra* tests bring?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It accepts the daily test, and it looks only at what the extra tests add.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "missing-benefit",
+          "type": "choice",
+          "skills": ["social-studies.economics.marginal-choices"],
+          "prompt": "“A new playground costs \\$50,000 and brings no money. So it is a bad idea.” (The numbers are made up.) What is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the color of the slides",
+              "feedback": "This does not decide it."
+            },
+            {
+              "id": "b",
+              "text": "the value of play and health"
+            },
+            {
+              "id": "c",
+              "text": "the price of the old playground",
+              "feedback": "This is a sunk cost."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do children get from it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A benefit without a price is still a benefit.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "who-bears",
+          "type": "choice",
+          "skills": ["social-studies.economics.marginal-choices"],
+          "prompt": "A new highway would save drivers \\$9 million a year. It would cost \\$4 million a year. 200 families next to it would get noise and bad air. Walls and new windows for them would cost \\$1 million a year. (The numbers are made up.) What makes the argument for it stronger?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to leave the families out of the report",
+              "feedback": "Then the costs are not all counted."
+            },
+            {
+              "id": "b",
+              "text": "to say that 9 is more than 4",
+              "feedback": "This does not help the families."
+            },
+            {
+              "id": "c",
+              "text": "to pay for walls and windows from the gains"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What could the winners do for the others?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "9 − 4 − 1 = 4, so there is still a gain of \\$4 million a year. The families are better protected, although some harm may stay.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "write",
+      "type": "text",
+      "title": "Your argument",
+      "body": "Choose one question: Should your school open one hour later? Should your town run one more bus? Write four sentences: the next step, its benefits, its costs and who pays, and your answer."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “How large is an economy?” You zoom out from a town to a whole country."
+    }
+  ]
+}

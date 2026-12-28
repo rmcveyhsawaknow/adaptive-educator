@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "prices-and-jobs",
+  "title": "Prices and jobs",
+  "summary": "Work out inflation and unemployment, and see who is not counted.",
+  "skills": ["social-studies.economics.economic-indicators"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-real",
+        "type": "choice",
+        "skills": ["social-studies.economics.economic-indicators"],
+        "prompt": "GDP grew by 8% and prices by 8%. What happened to real GDP?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It grew by 16%, twice as much.",
+            "feedback": "Take the prices out. Do not add them."
+          },
+          {
+            "id": "b",
+            "text": "It stayed about the same."
+          },
+          {
+            "id": "c",
+            "text": "It grew by 8%.",
+            "feedback": "This growth came only from prices."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Take the rise in prices out.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 − 8 = 0.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "inflation",
+      "type": "text",
+      "title": "The basket",
+      "body": "**Inflation** is a rise of prices in general, and not of one price. Economists fill a *basket* with things that families buy: bread, rent, gas, shoes. Then they look every month at what the same basket costs. In June 2022, it cost 9.1% more in the United States than one year before. This was the largest rise since 1981. By the end of 2025, the rate was 2.7%.",
+      "sources": ["os-inflation", "bls-2022", "erp-2026"]
+    },
+    {
+      "id": "hurts",
+      "type": "text",
+      "title": "Who feels it?",
+      "body": "Who feels inflation? A worker whose pay rises by 3% while prices rise by 5% can buy *less*. People who save cash lose, too. Someone with an old loan at a fixed rate can gain. They pay back with dollars that are worth less.",
+      "sources": ["os-inflation"]
+    },
+    {
+      "id": "jobless",
+      "type": "text",
+      "title": "The jobs",
+      "body": "The **unemployment rate** looks at the **labor force**: all people who have a job, and all who have none but are looking for one. The rate is the share of the labor force that is looking.\n\nStudents who do not look for work are not in it. Nor are people who have *given up* looking. So the rate can fall for a sad reason.",
+      "sources": ["os-jobs", "crs-jobs"]
+    },
+    {
+      "id": "chart",
+      "type": "image",
+      "title": "A sudden stop",
+      "image": {
+        "src": "media/jobless.svg",
+        "alt": "Bar chart: unemployment rate, United States, in percent. February 2020: 3.5. April 2020: 14.8. June 2021: 5.9. November 2026: 4.0."
+      },
+      "body": "In spring 2020, the COVID-19 pandemic closed shops and factories. In two months, the rate went from very low to the highest since the count began in 1948. Read the dates under the bars. The rise took two months. More than a year later, the rate was still higher than before.",
+      "sources": ["crs-jobs", "bls-glance"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A town has 5,000 adults. 2,850 have a job, 150 are looking for one, and 2,000 are in school, retired or not looking. What is the unemployment rate? (The numbers are made up.)",
+      "work": ["Labor force: 2,850 + 150 = 3,000.", "Looking for a job: 150.", "150 ÷ 3,000 = 0.05."],
+      "answer": "5%. Notice that the 2,000 others are not in the count.",
+      "sources": ["os-jobs"]
+    },
+    {
+      "id": "try-rate",
+      "type": "check",
+      "title": "Work out the rate",
+      "item": {
+        "id": "jobless-rate",
+        "type": "numeric",
+        "skills": ["social-studies.economics.economic-indicators"],
+        "prompt": "In a city, 47,000 people have a job, 3,000 are looking for one, and 30,000 are not looking. (The numbers are made up.) What is the unemployment rate, in percent?",
+        "answer": 6,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "The labor force is those with a job plus those who are looking.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3,000 ÷ 50,000 = 0.06.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 3.75,
+            "feedback": "Leave out the people who are not looking."
+          },
+          {
+            "answer": 6.4,
+            "feedback": "Divide by the whole labor force, and not only by those with a job."
+          },
+          {
+            "answer": 6.38,
+            "feedback": "Divide by the whole labor force, and not only by those with a job."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "basket-rate",
+          "type": "numeric",
+          "skills": ["social-studies.economics.economic-indicators"],
+          "prompt": "A basket cost \\$200 last year. Today it costs \\$208. (The numbers are made up.) What is the inflation rate, in percent?",
+          "answer": 4,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "How much more is it, compared with last year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8 ÷ 200 = 0.04.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "This is the change in dollars. Compare it with 200."
+            },
+            {
+              "answer": 3.8,
+              "feedback": "Divide by the price of last year."
+            },
+            {
+              "answer": 3.85,
+              "feedback": "Divide by the price of last year."
+            }
+          ]
+        },
+        {
+          "id": "sad-fall",
+          "type": "choice",
+          "skills": ["social-studies.economics.economic-indicators"],
+          "prompt": "A mine closes. After a year, many people stop looking for work. What happens to the unemployment rate?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It rises, because more people have no job.",
+              "feedback": "Those who do not look are not counted."
+            },
+            {
+              "id": "b",
+              "text": "It falls, although nobody found a job."
+            },
+            {
+              "id": "c",
+              "text": "It stays the same, because the mine is still closed.",
+              "feedback": "The count changes when people stop looking."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who is counted as unemployed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They leave the labor force. So always ask how many people *have* a job, too.",
+          "difficulty": 2.8,
+          "sources": ["os-jobs", "crs-jobs"]
+        }
+      ]
+    },
+    {
+      "id": "try-pay",
+      "type": "check",
+      "title": "What is your pay worth?",
+      "item": {
+        "id": "real-pay",
+        "type": "choice",
+        "skills": ["social-studies.economics.economic-indicators"],
+        "prompt": "Ravi’s pay rises from \\$20 to \\$21 an hour. In the same year, prices rise by 7%. (The numbers are made up.) What is true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He can buy less than before."
+          },
+          {
+            "id": "b",
+            "text": "He can buy more than before.",
+            "feedback": "His pay rose by 5%, and prices rose faster."
+          },
+          {
+            "id": "c",
+            "text": "Nothing has changed for him.",
+            "feedback": "Compare 5% with 7%."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "By how many percent did his pay rise?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 ÷ 20 = 5%. This is less than 7%.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "points-jobless",
+          "type": "numeric",
+          "skills": ["social-studies.economics.economic-indicators"],
+          "prompt": "Look at the chart. By how many percentage points did the rate rise from February to April 2020?",
+          "image": {
+            "src": "media/jobless.svg",
+            "alt": "Bar chart: unemployment rate, United States, in percent. February 2020: 3.5. April 2020: 14.8. June 2021: 5.9. November 2026: 4.0."
+          },
+          "answer": 11.3,
+          "unit": "points",
+          "hints": [
+            {
+              "text": "Subtract.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "14.8 − 3.5 = 11.3.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 18.3,
+              "feedback": "Subtract, and do not add."
+            },
+            {
+              "answer": 2.4,
+              "feedback": "Compare April 2020 with February 2020."
+            }
+          ]
+        },
+        {
+          "id": "one-price",
+          "type": "choice",
+          "skills": ["social-studies.economics.economic-indicators"],
+          "prompt": "After a frost, oranges cost 40% more. All other prices stay the same. Is this inflation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, because 40% is a very large rise in price.",
+              "feedback": "One price is not the whole basket."
+            },
+            {
+              "id": "b",
+              "text": "Yes, because oranges are food.",
+              "feedback": "Inflation is about prices in general."
+            },
+            {
+              "id": "c",
+              "text": "No, because only one price has changed."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many prices have changed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Fewer oranges are for sale, so their price rises. Inflation means that prices rise in general.",
+          "difficulty": 2.8,
+          "sources": ["os-inflation"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Read the dashboard”. One number is never enough."
+    }
+  ]
+}
