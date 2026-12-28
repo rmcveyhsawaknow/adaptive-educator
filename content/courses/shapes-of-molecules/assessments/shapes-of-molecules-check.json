@@ -129,13 +129,14 @@
         }
       ],
       "explanation": "Na⁺ has the electrons of neon. The next electron is in shell 2, close to the nucleus and little shielded.",
-      "difficulty": 2.9
+      "difficulty": 2.9,
+      "sources": ["we-na"]
     },
     {
       "id": "check-groups",
       "type": "choice",
       "skills": ["science.chemistry.molecular-shape"],
-      "prompt": "In hydrogen cyanide, HCN, carbon has a single bond to hydrogen and a triple bond to nitrogen. It has no lone pair. What shape is it?",
+      "prompt": "In hydrogen cyanide, HCN, carbon has a single bond to hydrogen and a triple bond to nitrogen. The carbon has no lone pair. What shape is the molecule?",
       "options": [
         {
           "id": "a",
@@ -176,12 +177,12 @@
         },
         {
           "id": "p2",
-          "left": "NF₃: three bonds, one lone pair",
+          "left": "AsH₃: three bonds, one lone pair",
           "right": "low pyramid"
         },
         {
           "id": "p3",
-          "left": "AlCl₃ as a gas: three bonds",
+          "left": "BBr₃: three bonds",
           "right": "flat triangle"
         },
         {
@@ -204,12 +205,12 @@
       "id": "check-polar",
       "type": "choice",
       "skills": ["science.chemistry.molecular-shape"],
-      "prompt": "Why is CCl₄ not polar?",
+      "prompt": "SiF₄ has four polar bonds, and silicon has no lone pair. Why is the molecule not polar?",
       "options": [
         {
           "id": "a",
-          "text": "Chlorine and carbon pull equally on shared electrons.",
-          "feedback": "Chlorine pulls harder."
+          "text": "Silicon and fluorine pull equally on shared electrons.",
+          "feedback": "Then the bonds would not be polar."
         },
         {
           "id": "b",
@@ -218,7 +219,7 @@
         {
           "id": "c",
           "text": "It has no lone pairs anywhere in the molecule.",
-          "feedback": "The chlorines have lone pairs. And CH₃Cl is polar without one on its carbon."
+          "feedback": "The fluorines have lone pairs. And CH₃Cl is polar without one on its carbon."
         }
       ],
       "answer": "b",
@@ -230,7 +231,7 @@
       ],
       "explanation": "The bonds are polar, but the sum of the four pulls is zero.",
       "difficulty": 2.9,
-      "sources": ["nist-dipole"]
+      "sources": ["vsepr"]
     },
     {
       "id": "check-two-forms",
@@ -260,8 +261,9 @@
           "cost": 0.25
         }
       ],
-      "explanation": "On the same side, the pulls add up. On opposite sides, they cancel.",
-      "difficulty": 3.4
+      "explanation": "On the same side, the pulls add up. On opposite sides, they cancel. The dipole moments are 1.90 and 0 debye.",
+      "difficulty": 3.4,
+      "sources": ["nist-dipole"]
     },
     {
       "id": "check-stronger",
@@ -340,7 +342,7 @@
         {
           "id": "a",
           "text": "The bond inside the molecule gets stronger from Cl₂ to I₂.",
-          "feedback": "This bond does not break when they melt or boil."
+          "feedback": "This bond does not break when they melt or boil. In fact it gets weaker."
         },
         {
           "id": "b",
@@ -360,8 +362,8 @@
         }
       ],
       "explanation": "None of them is polar. Cl₂ has 34 electrons, Br₂ has 70, and I₂ has 106.",
-      "difficulty": 2.9,
-      "sources": ["iupac-pentane"]
+      "difficulty": 3.4,
+      "sources": ["lanl-br", "cell"]
     },
     {
       "id": "check-solvent",
@@ -399,7 +401,7 @@
       "id": "check-other-solid",
       "type": "choice",
       "skills": ["science.chemistry.intermolecular-forces"],
-      "prompt": "Solid benzene sinks in liquid benzene. Ice floats on water. What is special about ice?",
+      "prompt": "Most solids sink in their own liquid. Ice floats on water. What is special about ice?",
       "options": [
         {
           "id": "a",
@@ -424,7 +426,7 @@
         }
       ],
       "explanation": "Four neighbors at fixed corners leave open space. When ice melts, molecules move into it.",
-      "difficulty": 3.4,
+      "difficulty": 2.9,
       "sources": ["water-bonds", "usgs-density"]
     },
     {
@@ -435,7 +437,7 @@
       "explanation": "In the transparent view, step 4 shows the rings with open space. The open space has no molecules in it, so ice is less dense than water. The four neighbors stand at the corners of a tetrahedron.",
       "difficulty": 2.9,
       "points": 3,
-      "goal": "Make the model of ice transparent. Set the step that shows why ice is less dense than water. Look closely at the part that shows where no molecule is. Last, look closely at the molecules that form hydrogen bonds with the one in the middle.",
+      "goal": "Make the model of ice transparent. Set the step that shows, before the ice melts, why it is less dense than water. Look closely at the part that shows where no molecule is. Last, look closely at the molecules that form hydrogen bonds with the one in the middle.",
       "materials": [
         {
           "id": "test-ice",
@@ -464,7 +466,7 @@
             },
             {
               "id": "t-step",
-              "instruction": "Set the step that shows why ice is less dense than water.",
+              "instruction": "Set the step that shows, before the ice melts, why it is less dense than water.",
               "action": "set",
               "target": "test-ice",
               "check": {
