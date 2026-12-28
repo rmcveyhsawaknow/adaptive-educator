@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "does-the-stair-pass",
+  "title": "Does the stair pass?",
+  "summary": "Compare what you measured with the code, and write a report that others can use.",
+  "skills": ["practical.working.building-codes", "practical.tools.troubleshoot"],
+  "modalities": ["read", "interact", "hands-on"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-code",
+        "type": "choice",
+        "skills": ["practical.working.building-codes"],
+        "prompt": "What does an *exception* in a building code do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It says who does not have to follow the code.",
+            "feedback": "It is about cases, and not about people."
+          },
+          {
+            "id": "b",
+            "text": "It changes a rule for certain cases."
+          },
+          {
+            "id": "c",
+            "text": "It is an old rule that no longer counts.",
+            "feedback": "It counts just as much as the rule."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the old basement stair.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First see if your case is one of them. If not, the rule counts.",
+        "difficulty": 1.7,
+        "sources": ["dgs", "stpaul"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The third step",
+      "body": "“That stair feels wrong.” Everybody trips on the third step. Why? To feel it is a symptom. To find it, you need a tape measure, and a rule."
+    },
+    {
+      "id": "same",
+      "type": "text",
+      "title": "Should be, and is",
+      "body": "It is the same work as with the car. What *should* be? The code tells you. What *is*? You measure. A fault is the difference.\n\nYour feet learn the height of a step after one or two steps. If the next one is higher, you trip. So codes say how much the risers in one stair may differ: 3/8 inch from the lowest to the highest.",
+      "sources": ["boise"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Four risers measure 7 3/8, 7 1/2, 7 7/8 and 7 3/8 inches. Check 5.1 and 5.3.",
+      "work": [
+        "5.1: at most 7 3/4. The third riser is 7 7/8, which is 7 6/8 and 1/8 more. It is too high.",
+        "5.3: the highest is 7 7/8, and the lowest is 7 3/8. They differ by 4/8. Only 3/8 is allowed."
+      ],
+      "answer": "The third riser breaks both rules. That is why people trip there."
+    },
+    {
+      "id": "report",
+      "type": "text",
+      "title": "Write it so others can act",
+      "body": "A good report lets somebody else find the fault, without you:\n\n- *Where:* basement stair, third riser from the bottom\n- *What it is:* 7 7/8 inches\n- *What it should be:* 7 3/4 inches or less\n- *Which rule:* section 5.1 of the stair rules\n- *What next:* rebuild the stair, and measure again\n\nNo blame, and no “I think”."
+    },
+    {
+      "id": "limits",
+      "type": "text",
+      "title": "When to call someone",
+      "body": "Know your limits, too. You can measure and report. But whether a building is safe is decided by the building office. You may see something that could hurt a person *now*, such as a loose rail. Keep away from it. Tell an adult or the owner at once.",
+      "sources": ["epa-codes", "cdc-falls"]
+    },
+    {
+      "id": "try-stair",
+      "type": "check",
+      "title": "You are the inspector",
+      "item": {
+        "id": "riser-diff",
+        "type": "numeric",
+        "skills": ["practical.working.building-codes"],
+        "prompt": "The risers of a stair measure 7, 7 1/8, 7 1/4 and 7 3/4 inches. By how much do the highest and the lowest differ? Give inches as a decimal.",
+        "image": {
+          "src": "media/rules.svg",
+          "alt": "5.1 riser 7 3/4 in. or less. 5.2 tread 10+. 5.3 differ 3/8 or less. 7.1 rail from 4 risers. 7.2 rail 34 to 38. 8.1 headroom 6 ft 8+. 8.2 old basement 6 ft 4."
+        },
+        "answer": 0.75,
+        "unit": "in",
+        "hints": [
+          {
+            "text": "Find the highest and the lowest riser.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7 3/4 − 7 = 3/4 = 0.75 inch. Only 3/8 is allowed, so the stair fails 5.3.",
+        "difficulty": 1.7,
+        "sources": ["boise"],
+        "mistakes": [
+          {
+            "answer": 0.5,
+            "feedback": "You took the second highest or the second lowest one."
+          },
+          {
+            "answer": 0.375,
+            "feedback": "This is what the rule allows. What did you measure?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "rail-height",
+          "type": "choice",
+          "skills": ["practical.working.building-codes"],
+          "prompt": "A handrail is 33 inches high. Does it pass 7.2?",
+          "image": {
+            "src": "media/rules.svg",
+            "alt": "5.1 riser 7 3/4 in. or less. 5.2 tread 10+. 5.3 differ 3/8 or less. 7.1 rail from 4 risers. 7.2 rail 34 to 38. 8.1 headroom 6 ft 8+. 8.2 old basement 6 ft 4."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, because it is less than 38 inches.",
+              "feedback": "It has to be 34 or more as well."
+            },
+            {
+              "id": "b",
+              "text": "No, it is 1 inch too low."
+            },
+            {
+              "id": "c",
+              "text": "No, it is 5 inches too high.",
+              "feedback": "33 is less than 34."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compare it with both ends of the range.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It must be from 34 to 38 inches high.",
+          "difficulty": 1.2,
+          "sources": ["cda", "stpaul"]
+        },
+        {
+          "id": "three-faults",
+          "type": "choice",
+          "skills": ["practical.working.building-codes"],
+          "prompt": "A stair has 3 risers of 7 1/2 inches each, treads of 10 1/2 inches, and no handrail. What does your report say?",
+          "image": {
+            "src": "media/rules.svg",
+            "alt": "5.1 riser 7 3/4 in. or less. 5.2 tread 10+. 5.3 differ 3/8 or less. 7.1 rail from 4 risers. 7.2 rail 34 to 38. 8.1 headroom 6 ft 8+. 8.2 old basement 6 ft 4."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "It passes. It needs no handrail."
+            },
+            {
+              "id": "b",
+              "text": "It fails 7.1, because the handrail is missing.",
+              "feedback": "Count the risers. From how many on is one needed?"
+            },
+            {
+              "id": "c",
+              "text": "It fails 5.1, because the risers are too high.",
+              "feedback": "7 1/2 is less than 7 3/4."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Go through the sections one by one.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The risers and treads are good, and a handrail is needed only from 4 risers on.",
+          "difficulty": 2.2,
+          "sources": ["cda", "boise"]
+        }
+      ]
+    },
+    {
+      "id": "try-report",
+      "type": "check",
+      "title": "Write the report",
+      "item": {
+        "id": "good-report",
+        "type": "choice",
+        "skills": ["practical.working.building-codes"],
+        "prompt": "Which line belongs in the report?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“The rail on the porch is way too low. This is bad work!”",
+            "feedback": "How low? And the blame does not help."
+          },
+          {
+            "id": "b",
+            "text": "“The rail should be fixed soon.”",
+            "feedback": "Which rail? What is wrong with it?"
+          },
+          {
+            "id": "c",
+            "text": "“Porch rail: 31 inches. Section 7.2: 34 or more.”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Could someone who has never been there act on it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says where, what is, what should be, and which rule.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "who-decides",
+          "type": "choice",
+          "skills": ["practical.working.building-codes"],
+          "prompt": "Who decides whether a stair in your town passes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the building office"
+            },
+            {
+              "id": "b",
+              "text": "the person who built it",
+              "feedback": "They can check, but not decide."
+            },
+            {
+              "id": "c",
+              "text": "the shop that sold the wood",
+              "feedback": "It does not know the stair."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who sends the inspector?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The building office applies the code. Its inspector looks at the work.",
+          "difficulty": 1.2,
+          "sources": ["epa-codes", "dgs"]
+        },
+        {
+          "id": "two-sections",
+          "type": "choice",
+          "skills": ["practical.working.building-codes"],
+          "prompt": "Your measurements show that a stair breaks 5.2 and 7.2. Which report is the most useful?",
+          "options": [
+            {
+              "id": "a",
+              "text": "one line: “The stair breaks the code in two places.”",
+              "feedback": "Nobody knows what to repair."
+            },
+            {
+              "id": "b",
+              "text": "only 5.2, because one fault is enough",
+              "feedback": "Then the second fault stays."
+            },
+            {
+              "id": "c",
+              "text": "one line for each, with size, rule and place"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the carpenter need to know?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each fault gets its own repair, so each one gets its own line.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "do",
+      "type": "text",
+      "title": "Try it for real",
+      "body": "Take a tape measure to a stair at home or at school. Ask first, and stay out of the way of others. Measure three risers and one tread. Do the risers differ? Compare with the page of rules. Your own town may have other numbers."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next is the lab “It only clicks”. The car from the first lesson is waiting."
+    }
+  ]
+}

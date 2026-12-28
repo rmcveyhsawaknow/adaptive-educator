@@ -61,7 +61,7 @@ describe('skill files', () => {
     ['an unknown strength', (d) => (d.skills[0].aptitudes.luck = 0.1), 'luck'],
     ['weights that miss 1', (d) => (d.skills[0].aptitudes.spatial = 0.9), 'add up to 1'],
     ['a baseline skill with no standard', (d) => (d.skills[0].standards = []), 'must cite a standard'],
-    ['a grade that does not exist', (d) => (d.skills[0].grade = 13), 'skills[0].grade'],
+    ['a grade that does not exist', (d) => (d.skills[0].grade = 17), 'skills[0].grade'],
   ]
   it.each(cases)('refuses %s', (_, edit, expected) => {
     expect(problemsAfter(edit).join('\n')).toContain(expected)
