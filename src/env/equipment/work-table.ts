@@ -2,6 +2,7 @@ import { Box3, Group, Object3D, Scene, Vector3 } from 'three'
 import type { World } from '../interaction/world'
 import { COLOR, contactShadows, Kit, type Vec3 } from '../look'
 import { table } from '../rooms/furniture'
+import { buildMath, isMath, MAT } from './math-models'
 import { pack } from './shop'
 import { lengthOf, stripsOn, WORK_TABLE } from './tabletop'
 import { drawSized, isSized, TABLE, TABLETOP_MODELS, widthOf } from './tabletop-models'
@@ -28,7 +29,7 @@ export function addWorkTable(scene: Scene, world: World, setup: Setup, [x, y, z]
   furniture.position.set(x, y, z)
   scene.add(furniture)
   setup.views[WORK_TABLE] = {
-    eye: new Vector3(x, top + 1.05, z + 1),
+    eye: new Vector3(x, top + 1.15, z + 1.1),
     target: new Vector3(x, top, z - 0.06),
   }
   setup.slots ??= {}
@@ -38,12 +39,21 @@ export function addWorkTable(scene: Scene, world: World, setup: Setup, [x, y, z]
   ]
   const items = world.things
     .filter(({ station }) => station === WORK_TABLE)
-    .map(({ id, equipment, material }) => {
-      const object = isSized(equipment)
-        ? drawSized(new Kit(), equipment, lengthOf(world, id), colors.indexOf(material)).build()
-        : TABLETOP_MODELS.build(equipment)
+    .map(({ id, equipment, material, values }) => {
+      const { object, follow } =
+        equipment !== undefined && isMath(equipment)
+          ? buildMath(equipment, values)
+          : {
+              object: isSized(equipment)
+                ? drawSized(new Kit(), equipment, lengthOf(world, id), colors.indexOf(material)).build()
+                : TABLETOP_MODELS.build(equipment),
+            }
       const box = new Box3().setFromObject(object)
-      return { id, equipment, object, box }
+      follow?.((property) => (property === 'fold' ? 100 : 0))
+      // A net is laid out with room to unfold, and goes on a mat as the closed solid.
+      const closed = follow ? new Box3().setFromObject(object) : box
+      const math = follow !== undefined || isMath(equipment)
+      return { id, equipment, object, box, closed, math, follow, seen: '' }
     })
   // When there is too much for the table, everything becomes a little smaller.
   let scale = 1
@@ -58,10 +68,11 @@ export function addWorkTable(scene: Scene, world: World, setup: Setup, [x, y, z]
     scale -= 0.1
     places = arrange()
   }
-  const holders = items.map(({ id, equipment, object }, i) => {
+  const holders = items.map(({ id, equipment, object, box, math }, i) => {
     const place = places[i] ?? { x: 0, y: 0 }
     object.scale.setScalar(scale)
-    object.position.set(x + place.x, top + 0.001, z + place.y)
+    const middle = math ? box.getCenter(new Vector3()).multiplyScalar(scale) : new Vector3()
+    object.position.set(x + place.x - middle.x, top + 0.001, z + place.y - middle.z)
     object.traverse((part) => (part.castShadow = false))
     const holder = new Group().add(object)
     scene.add(holder)
@@ -77,7 +88,50 @@ export function addWorkTable(scene: Scene, world: World, setup: Setup, [x, y, z]
     equipment === 'fraction-strip' || equipment === 'paper-card' ? [{ id, equipment }] : [],
   )
 
+  // Blocks and money come in many sizes, so they are laid side by side. A tray of counters keeps its rows.
+  const pieces = items.some(({ equipment, math }) => math && equipment !== 'mat')
+  const mats = items
+    .filter(({ equipment }) => equipment === 'mat' || (pieces && equipment === 'tray'))
+    .map(({ id, equipment }) => ({
+      id,
+      seen: '',
+      ...(equipment === 'mat'
+        ? { width: MAT.width - 0.04, depth: MAT.depth - 0.04, floor: 0.007 }
+        : { width: 0.35, depth: 0.23, floor: 0.011 }),
+    }))
+  const layMat = (mat: (typeof mats)[number]) => {
+    const on = items.flatMap(({ id, closed }) => {
+      const place = world.placeOf(id)
+      if (place.at !== 'on' || place.id !== mat.id) return []
+      const [size, middle] = [closed.getSize(new Vector3()), closed.getCenter(new Vector3())]
+      return [{ id, slot: place.slot, w: size.x, h: size.z, high: size.y, middle }]
+    })
+    const seen = on.map(({ id, slot }) => `${id}:${slot}`).join()
+    if (seen === mat.seen) return
+    mat.seen = seen
+    // What does not fit any more goes on top of the others.
+    for (let left = on, floor = mat.floor; left.length;) {
+      const places = pack(left, mat.width, mat.depth, 0.008)
+      if (!places.some(Boolean)) places[0] = { x: 0, y: 0 }
+      for (const [i, { slot, middle }] of left.entries()) {
+        const place = places[i]
+        if (place) setup.slots![mat.id][slot].position.set(place.x - middle.x, floor, place.y - middle.z)
+      }
+      floor += Math.max(...left.map(({ high }, i) => (places[i] ? high : 0)))
+      left = left.filter((_, i) => !places[i])
+    }
+  }
+
   return () => {
+    for (const item of items) {
+      if (!item.follow) continue
+      const { controls = [] } = world.thing(item.id)
+      const seen = controls.map(({ property }) => world.value(item.id, property)).join()
+      if (seen === item.seen) continue
+      item.seen = seen
+      item.follow((property) => Number(world.value(item.id, property) ?? 0))
+    }
+    mats.forEach(layMat)
     const here = world.station === WORK_TABLE
     furniture.visible = here
     for (const { id, holder } of holders) holder.visible = here || world.placeOf(id).at === 'hand'
@@ -112,6 +166,8 @@ function slotsFor(equipment = ''): Object3D[] {
       for (const slot of slots) slot.position.z = 0.08
       return slots
     }
+    case 'mat':
+      return grid(6, 4, MAT.width, MAT.depth, 0.007)
     case 'tray':
       return grid(6, 4, 0.33, 0.21, 0.011)
     case 'chart':

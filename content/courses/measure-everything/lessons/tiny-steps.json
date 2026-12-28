@@ -1,0 +1,193 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "tiny-steps",
+  "title": "Tiny steps on a ruler",
+  "summary": "Measure in centimeters and millimeters.",
+  "skills": ["practical.measuring.metric-ruler"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Which screw?",
+      "body": "Tariq needs a new screw for a toy car. The old one is longer than 1 centimeter, but shorter than 2. In the shop, screws come in many sizes in between. What should he ask for?"
+    },
+    {
+      "id": "parts",
+      "type": "image",
+      "title": "Ten in each one",
+      "image": {
+        "src": "media/zoom-parts.svg",
+        "alt": "A close look at a ruler from 0 to 2. Each centimeter has 10 small spaces. A is at the fifth small mark after 0. B is at 1."
+      },
+      "body": "This is a close look at a ruler. The numbers count **centimeters** (cm). Each centimeter has 10 small spaces. One small space is a **millimeter** (mm). So 10 mm are 1 cm. A is at 5 mm. B is at 10 mm, or 1 cm.",
+      "sources": ["nist-hb44"]
+    },
+    {
+      "id": "size",
+      "type": "text",
+      "title": "How small is it?",
+      "body": "How small is a millimeter? It is about as thick as a dime. A dime is a thin coin from the United States. A centimeter is ten times as long.",
+      "sources": ["nist-bookmark"]
+    },
+    {
+      "id": "leaf",
+      "type": "image",
+      "title": "Read the end",
+      "image": {
+        "src": "media/zoom-leaf.svg",
+        "alt": "A close look at a ruler from 4 to 6. A bar that starts at 0 ends at the sixth small mark after 4."
+      },
+      "body": "This bar starts at 0. We only see its end. It passes 4 cm. Then it goes on for 6 small spaces. That is 4 cm and 6 mm.\n\nWe can say it all in millimeters too. 4 cm are 40 mm, and 6 more make 46 mm."
+    },
+    {
+      "id": "dot",
+      "type": "text",
+      "title": "A number with a dot",
+      "body": "Some tools show a dot, like 4.6 cm. The number after the dot counts the small spaces. So 4.6 cm is 4 cm and 6 mm."
+    },
+    {
+      "id": "worked-key",
+      "type": "image",
+      "title": "A key to measure",
+      "image": {
+        "src": "media/zoom-key.svg",
+        "alt": "A close look at a ruler from 6 to 8. A bar that starts at 0 ends at the third small mark after 7."
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A key starts at 0 and ends where the bar ends. How long is it, in millimeters?",
+      "work": [
+        "The last centimeter it passes is 7. That is 70 mm.",
+        "Count the small spaces after 7. There are 3.",
+        "70 + 3 = 73"
+      ],
+      "answer": "The key is 73 mm long. That is 7 cm and 3 mm."
+    },
+    {
+      "id": "try-screw",
+      "type": "check",
+      "item": {
+        "id": "screw-mm",
+        "type": "numeric",
+        "skills": ["practical.measuring.metric-ruler"],
+        "prompt": "The bar starts at 0. How long is it, in millimeters?",
+        "image": {
+          "src": "media/zoom-screw.svg",
+          "alt": "A close look at a ruler from 3 to 5. A bar ends at a small mark between 3 and 4. It is 2 small spaces after the middle mark."
+        },
+        "answer": 37,
+        "unit": "mm",
+        "hints": [
+          {
+            "text": "Which centimeter does it pass? How many millimeters is that?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It passes 3 cm, which is 30 mm. Then come 7 small spaces. 30 + 7 = 37.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 10,
+            "feedback": "You added 3 and 7. But 3 cm are 30 mm."
+          },
+          {
+            "answer": 7,
+            "feedback": "Those are the small spaces after 3. Add the 30 mm before them."
+          },
+          {
+            "answer": 43,
+            "feedback": "The number 4 comes after the end. Count from the 3."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "bean-mm",
+          "type": "numeric",
+          "skills": ["practical.measuring.metric-ruler"],
+          "prompt": "The bar starts at 0. How long is it, in millimeters?",
+          "image": {
+            "src": "media/zoom-bean.svg",
+            "alt": "A close look at a ruler from 1 to 3. A bar ends at a small mark between 1 and 2. It is 2 small spaces before the 2."
+          },
+          "answer": 18,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "How many millimeters are in 1 cm? Then count the small spaces.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It passes 1 cm, which is 10 mm. Then come 8 small spaces. 10 + 8 = 18.",
+          "difficulty": -1.1,
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "You added 1 and 8. But 1 cm is 10 mm."
+            },
+            {
+              "answer": 8,
+              "feedback": "Those are the small spaces after 1. Add the 10 mm before them."
+            },
+            {
+              "answer": 22,
+              "feedback": "The number 2 comes after the end. Count from the 1."
+            }
+          ]
+        },
+        {
+          "id": "from-two-mm",
+          "type": "numeric",
+          "skills": ["practical.measuring.metric-ruler"],
+          "prompt": "This bar does **not** start at 0. How long is it, in millimeters?",
+          "image": {
+            "src": "media/zoom-from-two.svg",
+            "alt": "A close look at a ruler from 2 to 4. A bar starts at 2. It ends at a small mark, 2 small spaces before the 4."
+          },
+          "answer": 18,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "Where does the bar start? Count from there.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It starts at 2 cm and ends at 3 cm and 8 mm. From 20 mm to 38 mm it is 18 mm.",
+          "difficulty": -0.1,
+          "mistakes": [
+            {
+              "answer": 38,
+              "feedback": "That is where it ends. It starts at 20 mm."
+            },
+            {
+              "answer": 58,
+              "feedback": "You added the start and the end. Take the start away."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "do-it",
+      "type": "text",
+      "title": "Try it yourself",
+      "body": "Take a ruler with centimeters. Find 4 small things, such as a coin, a button, a key and a seed. Guess how long each one is. Then measure it in millimeters."
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Would you measure a football field in millimeters? Why, or why not?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "A ruler tells how long. Next: how heavy, and how much is in the cup?"
+    }
+  ]
+}

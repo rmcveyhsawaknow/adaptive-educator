@@ -7,6 +7,7 @@ import type { World } from '../../src/env/interaction/world'
 import { ProcedureSession, type Guidance, type Procedure, type Step } from '../../src/env/procedure/session'
 import { inches } from '../../src/env/equipment/inches'
 import { TABLETOP } from '../../src/env/equipment/tabletop'
+import { buildMath, isMath } from '../../src/env/equipment/math-models'
 import { isSized, TABLETOP_MODELS } from '../../src/env/equipment/tabletop-models'
 import { placeFor, roomFor, ROOMS } from '../../src/env/registry'
 import { createWorld as nook } from '../../src/env/rooms/study-nook.world'
@@ -220,7 +221,8 @@ describe('the work table', () => {
     const guide = readFileSync('docs/environments/labs.md', 'utf8')
     for (const id of Object.keys(TABLETOP)) {
       expect(guide).toContain(`\`${id}\``)
-      if (!isSized(id)) expect(TABLETOP_MODELS.build(id).name).toBe(id)
+      if (isMath(id)) expect(buildMath(id).object.name).toBe(id)
+      else if (!isSized(id)) expect(TABLETOP_MODELS.build(id).name).toBe(id)
     }
   })
 
@@ -346,6 +348,33 @@ describe('steps', () => {
     expect(world.perform('receive:whole').message).toBe('Something else has to be done before that.')
     session.showSteps()
     expect(session.guidance).toBe('hinted')
+  })
+
+  it('records which steps the learner heard', () => {
+    const look = (id: string): Step => ({
+      id,
+      instruction: `Look at the ${id}.`,
+      action: 'inspect',
+      target: id,
+      check: { type: 'done' },
+    })
+    const stage = { id: 'look', title: 'Look', ordered: true, steps: ['red', 'blue', 'green'].map(look) }
+    const heard = (guidance: Guidance, listen: (session: ProcedureSession) => void) => {
+      const world = nook({
+        materials: stage.steps.map(({ id }) => ({ id, name: id, equipment: 'counter', quantity: 1 })),
+      })
+      const { session, of } = start({ ...WELD, stages: [stage], hazards: [] }, world, { guidance })
+      for (const { target } of stage.steps) {
+        if (target === 'blue') listen(session)
+        world.perform(`inspect:${target}`)
+      }
+      return of('performed').map((event) => 'readAloud' in event && event.readAloud)
+    }
+    expect(heard('guided', () => {})).toEqual([false, false, false])
+    expect(heard('guided', (session) => session.markReadAloud(session.step))).toEqual([false, true, false])
+    // Without steps to read, the goal is all there is to hear.
+    expect(heard('independent', (session) => session.markReadAloud())).toEqual([false, true, true])
+    expect(heard('guided', (session) => session.markReadAloud())).toEqual([false, false, false])
   })
 
   it('does not count what was true from the start as the work of the learner', () => {

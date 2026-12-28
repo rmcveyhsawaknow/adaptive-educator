@@ -1,7 +1,9 @@
 import { markdown } from '../app/text/markdown'
+import { speakable } from '../app/text/speakable'
 import type { Course, Exhibit } from '../schema/content'
 import { el, type Child } from '../ui'
 import type { World } from './interaction/world'
+import type { Listen, Voice } from './registry'
 import './tour.css'
 
 /** One place on a tour, with its words. */
@@ -13,6 +15,8 @@ export interface Stop {
   ids: string[]
   title: string
   build: () => Child[]
+  /** What is read aloud after the title, in Markdown. */
+  say: string
 }
 
 export interface Tour {
@@ -22,6 +26,7 @@ export interface Tour {
   title: string
   summary: string
   stops: Stop[]
+  listen?: Listen
 }
 
 /** What a label says about a thing. */
@@ -68,7 +73,7 @@ export function storyWords(
 export function mountTour(
   root: HTMLElement,
   world: World,
-  { label, title: name, summary, stops }: Tour,
+  { label, title: name, summary, stops, listen }: Tour,
 ): () => void {
   let open: Stop | undefined
   /** Without what a lesson has hidden for now. */
@@ -79,15 +84,23 @@ export function mountTour(
   const position = el('p', { class: 'tour-position' })
   const previous = el('button', { type: 'button' }, 'Previous')
   const next = el('button', { type: 'button' })
-  const section = el(
-    'section',
-    { class: 'tour-words', 'aria-label': label },
-    el('div', { class: 'tour-steps' }, previous, next, position),
-    title,
-    words,
+  const steps = el('div', { class: 'tour-steps' }, previous, next, position)
+  const section = el('section', { class: 'tour-words', 'aria-label': label }, steps, title, words)
+
+  let voice: Voice | undefined
+  let isGone = false
+  listen?.(() => `${open?.title ?? name}. ${speakable(open?.say ?? summary)}`).then(
+    (found) => {
+      if (isGone) return found?.release()
+      voice = found
+      if (found) steps.append(found.element)
+    },
+    () => {}, // the label is still there to read
   )
 
   const render = () => {
+    // The words change, so the voice must not go on with the old ones.
+    voice?.stop()
     const tour = seen()
     const at = open ? tour.indexOf(open) : -1
     title.textContent = open?.title ?? name
@@ -148,6 +161,9 @@ export function mountTour(
   root.append(section)
   return () => {
     unsubscribe()
+    isGone = true
+    voice?.stop()
+    voice?.release()
     section.remove()
   }
 }

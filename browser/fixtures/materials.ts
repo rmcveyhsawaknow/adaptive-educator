@@ -37,3 +37,26 @@ export const WOODWORK: Lab['materials'] = [
 
 /** A lab that only turns the globe. */
 export const GLOBE = [{ id: 'sphere', name: 'Classroom globe', equipment: 'globe', quantity: 1 }]
+
+/** Things to count, measure and weigh with. */
+export const MATH: Lab['materials'] = [
+  material('mat'),
+  material('base-ten', 2, { cubes: 100 }, 'flat'),
+  material('base-ten', 3, { cubes: 10 }, 'rod'),
+  material('base-ten', 4, { cubes: 1 }, 'cube-of-one'),
+  material('coin', 2, { cents: 25 }, 'quarter'),
+  material('bill', 1, { cents: 100 }),
+  material('clock'),
+  material('number-line', 1, { from: -10, to: 10, 'label-every': 2 }),
+  material('pan-balance', 1, { bag: 3, 'start-left-bags': 2, 'start-left-ones': 3, 'start-right-ones': 9 }),
+  material('tile-grid', 1, { layers: 4 }),
+  material('shape-piece', 1, { sides: 6 }),
+  ...['cube', 'square-pyramid', 'triangular-prism', 'cylinder', 'cone', 'sphere'].map((id) => material(id)),
+]
+
+/** Three kinds of graph at once. */
+export const GRAPHS: Lab['materials'] = [
+  material('graph-board', 1, { points: 3, join: 2 }, 'shape-graph'),
+  material('graph-board', 1, { lines: 2, 'dot-1-x': 1, 'dot-1-y': 4 }, 'line-graph'),
+  material('bar-chart'),
+]

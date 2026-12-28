@@ -1,0 +1,221 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "give-a-short-talk",
+  "title": "Give a short talk",
+  "summary": "Plan a talk with a topic and key facts. Then say it out loud.",
+  "skills": ["ela.speaking.present-topic"],
+  "modalities": ["read", "listen", "interact"],
+  "minutes": 10,
+  "place": {
+    "bay": "desk"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-reports",
+        "type": "choice",
+        "skills": ["ela.informational.two-accounts"],
+        "prompt": "**Omar writes:** “I stood in line for the new slide. It is so fast!”\n\n**The park sign says:** “The new slide is 9 meters long.”\n\nWhat does only the sign tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "How long the slide is"
+          },
+          {
+            "id": "b",
+            "text": "That there is a slide",
+            "feedback": "Both of them speak of a slide."
+          },
+          {
+            "id": "c",
+            "text": "How the slide feels",
+            "feedback": "Omar tells that, not the sign."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Look for the fact that Omar leaves out.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the sign gives the length. Omar tells how it feels.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What was it about?",
+      "body": "Sana talks to the class about chinampas. Sana starts with a canoe. Then comes a cousin. Then comes mud. At the end a friend asks: “What was it about?” What went wrong?"
+    },
+    {
+      "id": "plan",
+      "type": "image",
+      "title": "Three parts",
+      "image": {
+        "src": "media/talk-plan.svg",
+        "alt": "Three boxes, one under the other. 1. Say your topic. 2. Tell key facts. 3. Say it again."
+      },
+      "body": "A good talk has three parts. Say your **topic** early. Next, tell a few **key facts**. At the end, say the main point again. So your listeners know what to keep.",
+      "sources": ["natgeo-talk", "msu-talk"]
+    },
+    {
+      "id": "key",
+      "type": "text",
+      "title": "What is a key fact?",
+      "body": "A key fact helps people understand your topic. A few are enough. Leave out what does not help, even if it is fun.",
+      "sources": ["natgeo-talk", "toastmasters"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Help Sana. The topic is: how a field can stand in a lake. Sana has four notes: a fence holds the mud, roots hold the soil, my cousin likes corn, trees grow at the edges.",
+      "work": [
+        "Topic first: “I will tell you how a field can stand in a lake.”",
+        "Does the fence help to explain it? Yes. Do the roots? Yes. Do the trees? Yes.",
+        "Does the cousin help? No. Leave that out.",
+        "End: “So a fence and roots keep the field in place.”"
+      ],
+      "answer": "Sana now has a topic, three key facts and an end.",
+      "sources": ["fao-chinampa", "hilo-chinampa"]
+    },
+    {
+      "id": "listen",
+      "type": "narrated",
+      "title": "Hear the talk",
+      "transcript": "Hello. I will tell you how a field can stand in a lake. First, people build a fence. They fill it with mud. Then trees grow at the edges. Their roots hold the soil. So a fence and roots keep the field in place. Thank you.",
+      "sources": ["fao-chinampa", "hilo-chinampa"]
+    },
+    {
+      "id": "voice",
+      "type": "text",
+      "title": "How to say it",
+      "body": "Now think about your voice.\n\n1. **Not too fast.** Stop for a moment when a fact should sink in.\n\n2. **Loud enough.** Speak up, so everyone can hear.\n\n3. **Look up.** Look at your listeners. Short notes help you not to read.\n\nA picture can help your listeners too.",
+      "sources": ["msu-talk", "toastmasters", "melbourne", "natgeo-talk"]
+    },
+    {
+      "id": "try-key",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "key-fact-bees",
+        "type": "choice",
+        "skills": ["ela.speaking.present-topic"],
+        "prompt": "Your topic is: how bees help apple trees. Which fact belongs in your talk?",
+        "options": [
+          {
+            "id": "a",
+            "text": "My aunt sells apple pie",
+            "feedback": "That is about pie. It does not say what bees do."
+          },
+          {
+            "id": "b",
+            "text": "Bees have two pairs of wings",
+            "feedback": "That is about bees, but not about the trees."
+          },
+          {
+            "id": "c",
+            "text": "Bees carry pollen from tree to tree"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which fact tells how bees **help**?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Apple trees need pollen from another tree to make apples. So this fact tells how bees help.",
+        "difficulty": -0.6,
+        "sources": ["msu-apples"]
+      },
+      "others": [
+        {
+          "id": "best-start",
+          "type": "choice",
+          "skills": ["ela.speaking.present-topic"],
+          "prompt": "You will talk about how to fix a flat tire. How do you start?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“So then I found the hole.”",
+              "feedback": "Your listeners do not know the topic yet."
+            },
+            {
+              "id": "b",
+              "text": "“I will show how to fix a tire.”"
+            },
+            {
+              "id": "c",
+              "text": "“That is all. Thank you.”",
+              "feedback": "These words belong at the end."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do listeners need to know first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It names the topic. Now your listeners know what is coming.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "order-a-talk",
+          "type": "order",
+          "skills": ["ela.speaking.present-topic"],
+          "prompt": "Put this talk about a school garden in order.",
+          "entries": [
+            {
+              "id": "open",
+              "text": "I will tell you how we made our garden."
+            },
+            {
+              "id": "dig",
+              "text": "We dug up the hard soil."
+            },
+            {
+              "id": "plant",
+              "text": "We put bean seeds in the soft soil."
+            },
+            {
+              "id": "close",
+              "text": "So that is how a bare yard became a garden."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What had to be done before the seeds went in?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The topic comes first. The soil has to be soft before the seeds go in. The end says the main point again.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "do-it",
+      "type": "text",
+      "title": "Now you",
+      "body": "Pick something you know well. Plan a topic, three key facts and an end. Say it out loud to a friend, a pet or a wall. Then say it again, a bit slower. What got better?"
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why say the main point two times in one talk? How is a talk not like a book?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next you get two reports about one balloon. You will sort them. Then you will plan a talk about it."
+    }
+  ]
+}

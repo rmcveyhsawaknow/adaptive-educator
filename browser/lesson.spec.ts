@@ -55,7 +55,7 @@ const recorded = (page: Page) =>
     const store = await openStore()
     const events = await store.events((await store.activeProfile()).id)
     store.close()
-    return events as { verb: string; attempt?: number; object?: string }[]
+    return events as { verb: string; attempt?: number; object?: string; readAloud?: boolean }[]
   })
 
 const savedPreferences = (page: Page) =>
@@ -224,6 +224,33 @@ test('reads by itself for the youngest learners', async ({ page }) => {
   const texts = (await said(page)).map(({ text }) => text).filter((text) => text !== '(stop)')
   expect(texts).toHaveLength(2)
   expect(texts[1]).toContain('A bar split into four equal parts.')
+})
+
+test('reads the label of a place aloud, and never together with the lesson', async ({ page }) => {
+  await withVoices(page)
+  await withLearner(page)
+  await page.goto(`${DEV_URL}/#course=ancient-egypt&lesson=visit-giza`)
+  const words = page.getByRole('region', { name: 'Tour of the places' })
+  await words.getByRole('button', { name: 'Start the tour' }).click()
+  await words.getByRole('button', { name: 'Read this label aloud' }).click()
+  const label = await words.getByRole('heading').textContent()
+  expect((await said(page)).at(-1)!.text).toMatch(new RegExp(`^${label}\\. .{20}`))
+  const lesson = page.locator('.screen').getByRole('button', { name: 'Read aloud' }).first()
+  await lesson.click()
+  await expect(words.getByRole('button', { name: 'Read this label aloud' })).toBeVisible()
+  expect((await said(page)).at(-1)!.text).toContain('Why is the diary of Merer such good evidence?')
+  // The next label stops only the voice of the label before it.
+  const count = (await said(page)).length
+  await words.getByRole('button', { name: 'Next' }).click()
+  expect(await said(page)).toHaveLength(count)
+  await words.getByRole('button', { name: 'Read this label aloud' }).click()
+  await words.getByRole('button', { name: 'Next' }).click()
+  expect((await said(page)).at(-1)!.text).toBe('(stop)')
+  // Leaving the place ends it.
+  await words.getByRole('button', { name: 'Read this label aloud' }).click()
+  await page.goto(`${DEV_URL}/#home`)
+  await expect(words).toHaveCount(0)
+  expect((await said(page)).at(-1)!.text).toBe('(stop)')
 })
 
 test('has no listen button without a voice on the device', async ({ page }) => {
@@ -433,4 +460,28 @@ for (const [width, height, screen] of [
         return frame.evaluate((box) => box.scrollLeft)
       })
       .toBeGreaterThan(0)
+  })
+
+for (const [ageBand, how] of [
+  ['k-2', 'by itself'],
+  ['6-8', 'with the button'],
+] as const)
+  test(`a lab step counts as heard when it was read aloud ${how}`, async ({ page }) => {
+    await withVoices(page)
+    await withLearner(page, ageBand)
+    await page.goto(`${DEV_URL}/#course=sample-fractions&lab=fraction-strips`)
+    await expect(page.locator('[data-scene=ready]')).toBeVisible()
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
+    const look = (id: string) => page.locator(`.env-actions [data-action="inspect:${id}"]`).press('Enter')
+    const lab = page.locator('.lab')
+    await look('whole')
+    await expect(lab.locator('h2')).toHaveText('Look at a one-fourth strip.')
+    if (ageBand === '6-8') await lab.getByRole('button', { name: 'Read aloud' }).click()
+    await expect(lab.getByRole('button', { name: 'Stop reading' })).toBeVisible()
+    await look('fourths')
+    await expect
+      .poll(async () =>
+        (await recorded(page)).filter(({ verb }) => verb === 'performed').map(({ readAloud }) => readAloud),
+      )
+      .toEqual([ageBand === 'k-2', true])
   })
