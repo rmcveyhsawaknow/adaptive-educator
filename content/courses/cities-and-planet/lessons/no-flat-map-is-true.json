@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "no-flat-map-is-true",
+  "title": "No flat map is true",
+  "summary": "Find out why every flat map of the world has to distort something.",
+  "skills": ["geography.maps.projections"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Try it with an orange",
+      "body": "Peel an orange in one piece, and press the peel flat on a table. It tears, or it wrinkles. The Earth is round, too. So how do you press it flat onto a sheet of paper?"
+    },
+    {
+      "id": "projection",
+      "type": "text",
+      "title": "Four things, and never all of them",
+      "body": "A **map projection** is a set of rules that moves each point of the round Earth to a flat map. Something always gets lost. No flat map can keep all of these right at once: *shape*, *area*, *distance* and *direction*. A map maker has to choose. The error that is left is called **distortion**.",
+      "sources": ["usgs-maps"]
+    },
+    {
+      "id": "mercator",
+      "type": "image",
+      "title": "A famous map",
+      "image": {
+        "src": "media/mercator.svg",
+        "alt": "World map in the Mercator projection. All grid lines are straight. Greenland looks about as large as Africa."
+      },
+      "body": "You may know this map. It is the **Mercator projection**, with straight lines from south to north. On it, Greenland looks about as large as Africa. In truth, Africa is about *14 times* as large. (Antarctica is left out here.)",
+      "sources": ["eu-maps"]
+    },
+    {
+      "id": "stretch",
+      "type": "image",
+      "title": "The farther, the larger",
+      "image": {
+        "src": "media/stretch.svg",
+        "alt": "Table: how much a Mercator map stretches. At the equator: length 1 times, area 1 times. 30°: 1.2 and 1.3. 60°: 2 and 4. 75°: 3.9 and 15."
+      },
+      "body": "Why does this happen? On a globe, the lines from pole to pole meet at the poles. On a Mercator map, they never meet. So the map has to stretch the land from side to side. To keep the shapes right, it stretches from north to south just as much. The farther from the equator, the more.",
+      "sources": ["usgs-maps"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "On a Mercator map, a lake at 60° north and a lake at the equator have the same area. How large is the northern lake in truth?",
+      "work": [
+        "Read the table: at 60°, areas are stretched 4 times.",
+        "So the northern lake is drawn 4 times too large.",
+        "Its true area is a quarter of what you see."
+      ],
+      "answer": "The lake at the equator is 4 times as large as the northern lake."
+    },
+    {
+      "id": "try-true",
+      "type": "check",
+      "title": "How large is it?",
+      "item": {
+        "id": "true-area",
+        "type": "numeric",
+        "skills": ["geography.maps.projections"],
+        "prompt": "On a Mercator map, an island at 75° looks as large as one at the equator. The one at the equator has 30,000 square kilometers. Look at the table. How large is the northern island in truth, in square kilometers?",
+        "image": {
+          "src": "media/stretch.svg",
+          "alt": "Table: how much a Mercator map stretches. At the equator: length 1 times, area 1 times. 30°: 1.2 and 1.3. 60°: 2 and 4. 75°: 3.9 and 15."
+        },
+        "answer": 2000,
+        "unit": "square kilometers",
+        "hints": [
+          {
+            "text": "How many times is the area stretched at 75°?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30,000 ÷ 15 = 2,000.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 7692,
+            "feedback": "Use the column for area, and not for length."
+          },
+          {
+            "answer": 450000,
+            "feedback": "The map draws it too large. So divide."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "where-worst",
+          "type": "choice",
+          "skills": ["geography.maps.projections"],
+          "prompt": "Where does a Mercator map stretch the land the most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "along the equator",
+              "feedback": "There, the map does not stretch the land."
+            },
+            {
+              "id": "b",
+              "text": "close to the poles"
+            },
+            {
+              "id": "c",
+              "text": "in the middle of each continent",
+              "feedback": "It depends on the distance from the equator."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where should the lines from north to south meet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The lines should meet at the poles, but the map keeps them apart.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "length-sixty",
+          "type": "choice",
+          "skills": ["geography.maps.projections"],
+          "prompt": "Two roads look equally long on a Mercator map. Road 1 is at the equator, and road 2 is at 60° north. What is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both are equally long.",
+              "feedback": "The map stretches road 2."
+            },
+            {
+              "id": "b",
+              "text": "Road 2 is twice as long.",
+              "feedback": "It is drawn too long, so it is shorter."
+            },
+            {
+              "id": "c",
+              "text": "Road 2 is half as long."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Is road 2 drawn too long or too short?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At 60°, lengths are drawn twice too long.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "try-why",
+      "type": "check",
+      "title": "Can it be done?",
+      "item": {
+        "id": "why-not-all",
+        "type": "choice",
+        "skills": ["geography.maps.projections"],
+        "prompt": "A company says: “Our new flat world map has no distortion at all!” What do you answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "This can’t be. Something is always distorted."
+          },
+          {
+            "id": "b",
+            "text": "It works if the map is large enough, such as a whole wall.",
+            "feedback": "A larger sheet is still flat."
+          },
+          {
+            "id": "c",
+            "text": "It works if a computer draws it.",
+            "feedback": "A computer has to choose, too."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of the orange peel.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A round surface can’t be pressed flat without a change.",
+        "difficulty": 1.7,
+        "sources": ["usgs-maps"]
+      },
+      "others": [
+        {
+          "id": "what-is-right",
+          "type": "choice",
+          "skills": ["geography.maps.projections"],
+          "prompt": "Which model of the Earth shows areas, shapes and distances right, all at once?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a very large wall map",
+              "feedback": "It is flat."
+            },
+            {
+              "id": "b",
+              "text": "a globe"
+            },
+            {
+              "id": "c",
+              "text": "a map on a phone",
+              "feedback": "It is flat, too."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one is not flat?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A globe is round, like the Earth. But it does not fit into your pocket.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "small-map",
+          "type": "choice",
+          "skills": ["geography.maps.projections"],
+          "prompt": "A map of one town uses the same rules as a Mercator world map. Why does nobody notice the distortion?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Towns have no shape.",
+              "feedback": "They have one."
+            },
+            {
+              "id": "b",
+              "text": "A town map has no north.",
+              "feedback": "It has one."
+            },
+            {
+              "id": "c",
+              "text": "All of the town is stretched by nearly the same amount."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is different between the top and the bottom of a world map?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "So all parts still fit together. The problem shows only when you compare places at very different latitudes.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Look around",
+      "body": "Look at a map on a wall or in a book. Is Greenland as large as Africa? Then you know something about its projection."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Pick your map”. If every map is wrong, which one should you use?"
+    }
+  ]
+}
