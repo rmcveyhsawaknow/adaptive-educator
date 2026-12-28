@@ -59,6 +59,7 @@ describe('the Moon', () => {
     const now = crustNow(at('crust-forms'))
     expect(now.there).toBe(true)
     expect(now.noBasin).toBe(1)
+    expect(now.grown).toBeGreaterThan(0.5)
     expect(meltAt(at('crust-forms'))).toBeLessThan(1)
   })
 
@@ -69,13 +70,14 @@ describe('the Moon', () => {
     expect(crustNow(now).noBasin).toBe(0)
     expect(fullAt(now)).toBe(0)
     expect(wayUpAt(now)).toBe(0)
+    expect(crustNow(at('lava-rises')).noCraters).toBe(0)
     expect(fullAt(at('lava-rises'))).toBe(1)
     expect(wayUpAt(at('lava-rises'))).toBeGreaterThan(0.9)
   })
 
   it('ends and starts with the Moon of today', () => {
     for (const phase of [0, at('today'), 1]) {
-      expect(crustNow(phase)).toEqual({ there: true, thin: 0, noBasin: 0, noCraters: 0 })
+      expect(crustNow(phase)).toEqual({ there: true, grown: 1, noBasin: 0, noCraters: 0 })
       expect(meltAt(phase)).toBe(1)
       expect(wayUpAt(phase)).toBe(0)
     }

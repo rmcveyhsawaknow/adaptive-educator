@@ -37,17 +37,17 @@ const angle = (a: Point, b: Point) => acos(clamp(a[0] * b[0] + a[1] * b[1] + a[2
 
 /** Wide basins: the middle, and how wide they are as an angle. The first is cut in half by the cut. */
 export const BASINS: readonly { at: Point; wide: number }[] = [
-  { at: unit([0.84, 0.54, 0]), wide: 0.34 },
-  { at: unit([0.58, 0.38, 0.7]), wide: 0.29 },
+  { at: unit([0.84, 0.54, 0]), wide: 0.42 },
+  { at: unit([0.42, 0.36, 0.83]), wide: 0.27 },
   { at: unit([0.8, -0.24, 0.5]), wide: 0.27 },
   { at: unit([0.95, -0.2, -0.2]), wide: 0.19 },
-  { at: unit([0.62, 0.42, -0.66]), wide: 0.27 },
+  { at: unit([0.45, 0.3, -0.84]), wide: 0.27 },
   { at: unit([-0.62, 0.3, 0.72]), wide: 0.1 },
 ]
 /** Real shores are not round: how much wider or narrower a basin is on this side. */
 const shore = ([x, y, z]: Point) =>
   1 + 0.09 * sin(8 * x + 5 * y) + 0.08 * sin(11 * z - 7 * y) + 0.04 * sin(23 * y + 9 * x)
-export const BASIN_DEPTH = 0.016
+export const BASIN_DEPTH = 0.018
 /** How far below the plains around it the lava stands. */
 export const LAVA_LEVEL = 0.0042
 
@@ -57,8 +57,8 @@ export function basinAt(way: Point): number {
   for (const { at, wide } of BASINS) {
     const from = angle(way, at) / (wide * shore(way))
     if (from > 1.5) continue
-    const floor = BASIN_DEPTH * (1 - smooth(between(from, 0.68, 1)))
-    const rim = 0.0035 * smooth(between(from, 0.86, 1.02)) * (1 - smooth(between(from, 1.02, 1.5)))
+    const floor = BASIN_DEPTH * (1 - smooth(between(from, 0.8, 1)))
+    const rim = 0.006 * smooth(between(from, 0.88, 1.02)) * (1 - smooth(between(from, 1.02, 1.5)))
     depth = Math.max(depth, floor) - rim
   }
   return depth
@@ -75,7 +75,7 @@ export const CRATERS: readonly { at: Point; wide: number }[] = (() => {
     const out = Math.sqrt(1 - up * up)
     const at: Point = [out * cos(turn), up, out * sin(turn)]
     const wide = 0.05 + 0.13 * random() ** 3
-    if (BASINS.some((basin) => angle(at, basin.at) < basin.wide * 1.2 + wide)) continue
+    if (BASINS.some((basin) => angle(at, basin.at) < basin.wide * 1.75 + wide * 1.45)) continue
     if (list.some((other) => angle(at, other.at) < (wide + other.wide) * 0.95)) continue
     list.push({ at, wide })
   }
@@ -84,6 +84,7 @@ export const CRATERS: readonly { at: Point; wide: number }[] = (() => {
 
 /** How deep the ground lies in a crater, or how high its rim stands (below 0). */
 export function craterAt(way: Point): number {
+  let depth = 0
   for (const { at, wide } of CRATERS) {
     if (abs(way[0] - at[0]) > wide * 1.5 || abs(way[1] - at[1]) > wide * 1.5) continue
     const from = angle(way, at) / wide
@@ -91,29 +92,29 @@ export function craterAt(way: Point): number {
     const deep = Math.min(0.016, 0.17 * wide)
     const bowl = deep * (1 - smooth(between(from, 0.35, 0.95)))
     const rim = deep * 0.45 * smooth(between(from, 0.72, 1)) * (1 - smooth(between(from, 1, 1.45)))
-    return bowl - rim
+    depth += bowl - rim
   }
-  return 0
+  return depth
 }
 
 /** The thickness of the crust: thin on the side that faces Earth, thick on the far side. */
 export const crustAt = (way: Point) => mix(FAR_CRUST, NEAR_CRUST, smooth((way[0] + 0.7) / 1.4))
 
+/** From here on there is a crust, thin at first. */
+export const FIRM = 0.24
 /** How far in the ocean of melted rock reaches, from its deep start to nothing. */
 export const MELT = 0.72
 export const meltAt = (phase: number) =>
   phase < YOUNG || phase > 0.38 ? 1 : smooth(between(phase, 0.15, 0.37))
-/** The top of the melted rock. It sinks when the crust grows down into it. */
-export const topAt = (phase: number) => mix(1, 0.972, smooth(between(phase, 0.25, 0.34)))
 
-/** The crust: whether it is there, how much of its thickness is missing, and what has hit it so far. */
+/** The crust: whether it is there, how much of its thickness is there, and what has hit it so far. */
 export function crustNow(phase: number) {
   const today = phase < YOUNG
   return {
-    there: today || phase > 0.22,
-    thin: today ? 0 : 1 - smooth(between(phase, 0.25, 0.36)),
+    there: today || phase >= FIRM,
+    grown: today ? 1 : phase < FIRM ? 0 : mix(0.35, 1, smooth(between(phase, FIRM, 0.35))),
     noBasin: today ? 0 : 1 - smooth(between(phase, HIT, HIT + 0.03)),
-    noCraters: today ? 0 : 1 - smooth(between(phase, 0.76, 0.86)),
+    noCraters: today ? 0 : 1 - smooth(between(phase, 0.53, 0.6)),
   }
 }
 
@@ -122,7 +123,7 @@ export const RINGS = 3
 export function crystalsAt(ring: number, phase: number): number | undefined {
   const start = 0.09 + ring * 0.05
   const way = between(phase, start, start + 0.13)
-  return way < 0 || phase > 0.3 ? undefined : mix(MELT + 0.03, 0.978, smooth(way))
+  return way < 0 || phase > 0.29 ? undefined : mix(MELT + 0.03, 0.978, smooth(way))
 }
 
 /** The rock from space, on its way to the first basin. */
@@ -133,7 +134,7 @@ export function rockAt(phase: number): number | undefined {
 /** How far the broken pieces have flown. */
 export function piecesAt(phase: number): number | undefined {
   const way = between(phase, HIT, HIT + 0.11)
-  return way < 0 || way >= 1 ? undefined : 0.15 + way
+  return way < 0 || way >= 1 ? undefined : 0.12 + 0.9 * way
 }
 
 /** Lava comes up from below, and then it fills the basins. */

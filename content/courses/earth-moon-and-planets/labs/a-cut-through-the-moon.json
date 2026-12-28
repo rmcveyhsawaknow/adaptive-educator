@@ -7,11 +7,11 @@
   "place": {
     "bay": "discovery-table"
   },
-  "sources": ["nasa-moon", "nasa-moon-in", "asu-moon"],
+  "sources": ["nasa-moon", "nasa-moon-in", "nasa-form", "asu-moon"],
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.earth.solar-system"],
   "difficulty": 1.1,
-  "goal": "You have a large model of the Moon. It has its own stand. The number line lies on the work table. Work from 1 to 3.\n\n1. Cut the Moon open. Look closely at its thickest layer.\n2. The core has two parts. Read about both. How many kilometers is it from the center of the Moon to the outside of the whole core? Set the number on the number line.\n3. Go through the steps. Stop when lava fills the basins. Then go on to the Moon of today, and look closely at what the lava has become.",
+  "goal": "You have a large model of the Moon. It has its own stand. The number line lies on the work table. Work from 1 to 3.\n\n1. Cut the Moon open. Look closely at its thickest layer.\n2. The core has two parts. Read about both. How many kilometers is it from the center of the Moon to the outside of the whole core? Set the number on the number line.\n3. Follow the story of the Moon. After the crust has formed, melted rock reaches the ground again. Stop there. Then go on to the time when that rock has become cold and dark. Close the Moon, so that it is complete, and look closely at the dark rock.",
   "materials": [
     {
       "id": "moon",
@@ -92,7 +92,7 @@
       "steps": [
         {
           "id": "stop-lava",
-          "instruction": "Go through the steps. Stop when lava fills the basins.",
+          "instruction": "The crust has formed. When does melted rock reach the ground again? Go through the steps, and stop there.",
           "action": "set",
           "target": "moon",
           "check": {
@@ -100,12 +100,12 @@
             "property": "step",
             "value": 4
           },
-          "hint": "First a rock must make a basin. Lava comes after that.",
-          "feedback": "Not here. Look for the step in which lava comes up from below."
+          "hint": "First a rock from space must make a basin. This comes later.",
+          "feedback": "Not here. Look for the step in which melted rock comes up through the crust."
         },
         {
           "id": "go-today",
-          "instruction": "Go on to the Moon of today.",
+          "instruction": "Go on until this rock is cold and dark.",
           "action": "set",
           "target": "moon",
           "check": {
@@ -113,18 +113,31 @@
             "property": "step",
             "value": 5
           },
-          "hint": "It is the last step.",
-          "feedback": "This is still the past. Go on."
+          "hint": "It takes one more step.",
+          "feedback": "The rock still glows, or it has not come up yet. Go on."
+        },
+        {
+          "id": "close-moon",
+          "instruction": "Set the view to complete, so that you see the ground.",
+          "action": "set",
+          "target": "moon",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "complete"
+          },
+          "hint": "The view is a setting of the Moon.",
+          "feedback": "The Moon is not complete yet. Change its view."
         },
         {
           "id": "find-plains",
-          "instruction": "Look closely at what the lava has become.",
+          "instruction": "Look closely at the rock that was once lava.",
           "action": "inspect",
           "target": "moon-plains",
           "check": {
             "type": "done"
           },
-          "hint": "The lava has cooled. Which color does the rock have now?",
+          "hint": "It lies in the wide basins. It has another color than the ground around it.",
           "feedback": "That is another part. Look where the lava was.",
           "find": true
         }

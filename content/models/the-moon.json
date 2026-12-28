@@ -1,7 +1,7 @@
 {
   "$schema": "../../src/schema/json/model.schema.json",
   "id": "the-moon",
-  "name": "The Moon",
+  "name": "Moon",
   "kind": "other",
   "summary": "The Moon, cut open down to its core. Follow how an ocean of melted rock became the gray ball of today.",
   "cut": {
@@ -52,10 +52,10 @@
     {
       "id": "soft-rock",
       "name": "Partly melted rock",
-      "about": "A layer around the core. The rock here is still so hot that a part of it is melted.",
+      "about": "A layer around the core. The rock here is still so hot that a part of it is melted. It is about 150 km thick.",
       "layer": "inside",
       "group": "layers",
-      "sources": ["nasa-in", "nasa-facts"]
+      "sources": ["nasa-in", "nasa-deep"]
     },
     {
       "id": "outer-core",
@@ -95,7 +95,7 @@
       "about": "A huge asteroid. It races toward the Moon and breaks up when it hits.",
       "layer": "outside",
       "group": "past",
-      "sources": ["asu-moon"]
+      "sources": ["asu-moon", "nasa-form"]
     },
     {
       "id": "pieces",
@@ -103,7 +103,7 @@
       "about": "Broken and melted rock that the hit throws out.",
       "layer": "outside",
       "group": "past",
-      "sources": ["asu-moon"]
+      "sources": ["nasa-form"]
     },
     {
       "id": "lava-lakes",
@@ -116,10 +116,10 @@
     {
       "id": "lava",
       "name": "Rising lava",
-      "about": "Melted rock from below. It comes up through cracks.",
+      "about": "Melted rock from below. It comes up through cracks in the crust.",
       "layer": "inside",
       "group": "past",
-      "sources": ["nasa-in", "asu-moon"]
+      "sources": ["nasa-form"]
     }
   ],
   "steps": [
@@ -129,7 +129,7 @@
       "body": "The young Moon is so hot that an ocean of melted rock covers it. Light crystals form in it and begin to float up.",
       "parts": ["melted-rock", "crystals", "mantle", "outer-core", "inner-core", "soft-rock"],
       "at": 0.17,
-      "sources": ["nasa-facts"]
+      "sources": ["nasa-form", "nasa-facts"]
     },
     {
       "id": "crust-forms",
@@ -145,20 +145,20 @@
       "body": "A rock from space has hit the Moon. It broke up, and pieces fly out. A wide, round basin is left in the crust.",
       "parts": ["pieces", "crust", "mantle", "outer-core", "inner-core", "soft-rock"],
       "at": 0.51,
-      "sources": ["asu-moon"]
+      "sources": ["asu-moon", "nasa-form"]
     },
     {
       "id": "lava-rises",
       "name": "Lava fills the basin",
-      "body": "Long after the hit, lava comes up from below. It fills the basin, and other basins too.",
+      "body": "Many smaller rocks have made round craters. Long after the big hit, lava comes up from below. It fills the basin, and other basins too.",
       "parts": ["lava", "lava-lakes", "crust", "mantle", "outer-core", "inner-core", "soft-rock"],
       "at": 0.71,
-      "sources": ["asu-moon", "nasa-in"]
+      "sources": ["asu-moon", "nasa-form"]
     },
     {
       "id": "today",
       "name": "The Moon today",
-      "body": "The lava has turned into dark plains. Smaller rocks have made many craters. The mantle is solid, but around the inner core there is still melted iron.",
+      "body": "The lava has cooled and turned into dark plains. The light ground around them is older and full of craters. The mantle is solid, but around the inner core there is still melted iron.",
       "parts": ["crust", "plains", "mantle", "soft-rock", "outer-core", "inner-core"],
       "at": 0.92,
       "sources": ["nasa-in", "nasa-facts"]
@@ -187,7 +187,10 @@
     }
   ],
   "simplifies": [
-    "The layers have their true thickness, but the basins, craters and mountains are much deeper and higher than real ones.",
+    "The layers have their true thickness, but the basins and craters are much deeper than real ones.",
+    "The cut edge of the crust and of the dark plains is drawn in red. That only marks the cut. The rock there is cold and gray.",
+    "The layers are drawn as flat discs at the cut. Real ones are hollow balls, one inside the other.",
+    "Rocks from space hit the Moon all the time, also after the lava. Here all craters appear between the big hit and the lava.",
     "The colors of the layers only help to tell them apart. Nobody has seen the inside of the Moon.",
     "The changes took hundreds of millions of years and more. Here they take some seconds.",
     "Real basins formed one after the other. Here they all appear at once, and you see only one rock hit.",
@@ -222,6 +225,30 @@
         "The crust is about 37 miles (60 km) thick on the side farthest from Earth, but only 25 miles (40 km) thick on the near side.",
         "The lunar mantle is the thickest layer of the Moon.",
         "Maria are seas of cooled lava which flooded vast impact basins between 4.2 and 1.2 billion years ago."
+      ]
+    },
+    {
+      "id": "nasa-form",
+      "title": "Moon Formation",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/moon/formation/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The Moon was once covered in an ocean of magma.",
+        "Meteorites have shattered and melted rocks on the Moon's surface through impacts.",
+        "Lava flowed up through cracks in the Moon's crust and filled its impact basins."
+      ]
+    },
+    {
+      "id": "nasa-deep",
+      "title": "Earth's Moon: In Depth",
+      "publisher": "NASA Solar System Exploration",
+      "url": "https://solarsystem.nasa.gov/moons/earths-moon/in-depth.amp",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "A partially molten layer with a thickness of 93 miles (150 kilometers) surrounds the iron core."
       ]
     },
     {

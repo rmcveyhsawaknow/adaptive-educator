@@ -27,6 +27,7 @@ import {
   crystalsAt,
   DARK,
   fullAt,
+  FIRM,
   HIT,
   INNER_CORE,
   LAVA_LEVEL,
@@ -39,7 +40,6 @@ import {
   RINGS,
   rockAt,
   SOFT,
-  topAt,
   wayUpAt,
   YOUNG,
 } from './moon-motion.ts'
@@ -52,8 +52,8 @@ const COLORS = {
   dull: 0x7f7b75,
   dark: 0x4b4d52,
   lava: 0xff7a1f,
-  melt: 0xf0621a,
-  crystal: 0xf7f4ea,
+  melt: 0xff9426,
+  crystal: 0xe3e9ee,
   mantle: 0x7f8a5c,
   soft: 0xc4763a,
   core: 0xffb03a,
@@ -111,7 +111,7 @@ export function build(tier: Tier): StudySource {
     const way = wayOf(point)
     return point.set(...way).multiplyScalar(height(way) * MOON)
   }
-  const thin = (point: Vector3) => (isInner(point) ? at(point, () => 0.996) : point)
+  const thin = (point: Vector3) => (isInner(point) ? at(point, () => 1) : point)
   const noBasin = (point: Vector3) => (isInner(point) ? point : at(point, (way) => 1 - craterAt(way)))
   const noCraters = (point: Vector3) => (isInner(point) ? point : at(point, (way) => 1 - basinAt(way)))
   const crust = body('crust', 'crust', { morphs: [thin, noBasin, noCraters] })
@@ -211,13 +211,14 @@ export function build(tier: Tier): StudySource {
     })
   }
   const under = (turn: number) => 1 - crustAt([cos(turn), sin(turn), 0]) - 0.002
-  // While the ocean of melted rock is deep, the outer half of the mantle slides behind the inner half
-  body('mantle', 'mantle')(
+  body('mantle', 'mantle')(plate(SOFT, under, 0.0004), 'rubber', COLORS.mantle)
+  // While the ocean of melted rock is deep, there are two plates, and the outer one slides behind the inner one
+  body('mantle', 'mantle-in')(
     plate(SOFT, () => MELT, 0.0004),
     'rubber',
     COLORS.mantle,
   )
-  body('mantle', 'mantle-out')(plate(MELT * 0.96, under, 0.0004), 'rubber', COLORS.mantle)
+  body('mantle', 'mantle-out')(plate(MELT * 0.96, under, 0.0003), 'rubber', COLORS.mantle)
   body('soft-rock', 'soft-rock')(
     plate(CORE, () => SOFT, 0.0008),
     'rubber',
@@ -237,13 +238,15 @@ export function build(tier: Tier): StudySource {
 
   // --- The ocean of melted rock: a thick shell whose floor rises ---
   const floorUp = (point: Vector3) =>
-    point.length() < MOON * 0.9 ? point.normalize().multiplyScalar(MOON * 0.996) : point
-  const melt = body('melted-rock', 'melted-rock', { morphs: [floorUp] })
+    point.length() < MOON * 0.9 ? at(point, (way) => 1 - crustAt(way) - by(0.014, 0.006, 0.005)) : point
+  const topDown = (point: Vector3) =>
+    point.length() < MOON * 0.9 ? point : at(point, (way) => 1 - crustAt(way) - by(0.008, 0.003, 0.0025))
+  const melt = body('melted-rock', 'melted-rock', { morphs: [floorUp, topDown] })
   const glow = (point: Vector3, target: Color) => {
     const [x, y, z] = wayOf(point)
     const heat =
       sin(9 * x + 3 * sin(8 * y)) * cos(9 * z + 3 * sin(7 * x)) + 0.4 * sin(23 * y + 4 * sin(19 * x))
-    return target.lerp(new Shade(heat > 0 ? 0xffc04a : 0x9c2c0a), min(0.65, 0.6 * Math.abs(heat)))
+    return target.lerp(new Shade(heat > 0 ? 0xffd873 : 0xd2470f), min(0.65, 0.6 * Math.abs(heat)))
   }
   melt(new SphereGeometry(MOON, by(24, 64, 128), by(13, 36, 80)), 'spark', COLORS.melt, {
     smooth: true,
@@ -262,9 +265,9 @@ export function build(tier: Tier): StudySource {
     const count = by(12, 22, 30)
     for (let i = 0; i < count; i++) {
       const turn = ((i + ring / RINGS + 0.3 * random()) / count) * 2 * PI
-      const size = 0.0032 + 0.0016 * random()
+      const size = 0.0044 + 0.002 * random()
       add(
-        new BoxGeometry(size, size * 0.7, 0.0024)
+        new BoxGeometry(size, size * 0.7, 0.004)
           .rotateZ(random() * 3)
           .translate(cos(turn) * MOON * (1 - 0.02 * random()), sin(turn) * MOON, 0),
         'ceramic',
@@ -287,7 +290,7 @@ export function build(tier: Tier): StudySource {
   )
   const pieces = body('pieces', 'pieces')
   const lean = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), target)
-  for (let i = 0; i < by(14, 36, 60); i++) {
+  for (let i = 0; i < by(10, 36, 60); i++) {
     const turn = i * PI * (3 - Math.sqrt(5))
     const out = 0.35 + 0.6 * random()
     const long = 0.035 + 0.03 * random()
@@ -339,15 +342,14 @@ export function build(tier: Tier): StudySource {
     const lava = wayUpAt(phase)
     const wide = mix(MELT, 1, melted)
     const made: Record<string, Pose> = {
-      crust: { scale: now.there ? undefined : none, morphs: [now.thin, now.noBasin, now.noCraters] },
+      crust: { scale: now.there ? undefined : none, morphs: [1 - now.grown, now.noBasin, now.noCraters] },
       plains: { scale: dark ? undefined : none, morphs: [0] },
       'lava-pools': { scale: !dark && full > 0 ? undefined : none, morphs: [1 - full] },
       'lava-ways': { scale: lava > 0 ? undefined : none, morphs: [1 - lava] },
-      'melted-rock': {
-        scale: melted < 1 ? all(topAt(phase) * (now.there ? 0.996 : 1)) : none,
-        morphs: [melted],
-      },
-      'mantle-out': { scale: new Vector3(1, 1, 1).setComponent(0, wide).setComponent(1, wide) },
+      'melted-rock': { scale: melted < 1 ? undefined : none, morphs: [melted, now.there ? now.grown : 0] },
+      mantle: { scale: melted < 1 ? none : undefined },
+      'mantle-in': { scale: melted < 1 ? undefined : none },
+      'mantle-out': { scale: melted > 0 && melted < 1 ? new Vector3(wide, wide, 1) : none },
       'space-rock': {
         position: target.clone().multiplyScalar(MOON * (rock ?? 1)),
         scale: rock ? undefined : none,
@@ -363,5 +365,5 @@ export function build(tier: Tier): StudySource {
     }
     return made
   }
-  return { bodies, pose, frames: 100, jumps: [YOUNG, HIT, DARK] }
+  return { bodies, pose, frames: 100, jumps: [YOUNG, FIRM, HIT, DARK] }
 }
