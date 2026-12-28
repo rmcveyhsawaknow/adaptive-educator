@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "river-generator",
+  "title": "How many volts at this speed?",
+  "industry": "energy-utilities",
+  "skills": ["science.physics.induction"],
+  "scenario": "A village in Nepal builds a small water turbine. The coil of its generator has 200 turns. Each time the magnet makes half a turn, the flux swings from 0.01 weber in one direction to 0.01 weber in the other. The river is low in winter and high in summer, so the speed changes.",
+  "input": {
+    "ask": "How fast does the magnet turn?",
+    "options": [
+      {
+        "label": "10 turns per second",
+        "result": 80,
+        "familiar": 160,
+        "says": "In winter, the flux changes half as fast. The lamps would be dim, and the rule of thumb does not warn anyone."
+      },
+      {
+        "label": "20 turns per second",
+        "result": 160,
+        "familiar": 160,
+        "says": "This is the speed at which the maker tested the coil. Here both ways give the same."
+      },
+      {
+        "label": "30 turns per second",
+        "result": 240,
+        "familiar": 160,
+        "says": "In summer, the voltage is half as high again. That can burn out lamps, so the generator needs a control."
+      },
+      {
+        "label": "40 turns per second",
+        "result": 320,
+        "familiar": 160,
+        "says": "Twice the test speed gives twice the voltage. Without a control, this would be dangerous."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Average voltage of the coil",
+    "unit": "V"
+  },
+  "method": {
+    "name": "Use Faraday’s law",
+    "about": "Multiply the turns by the change in flux, and divide by the time for half a turn."
+  },
+  "familiar": {
+    "name": "Count only the turns",
+    "about": "The maker measured 160 volts for this coil, at 20 turns per second. So take 160 volts for each coil like it."
+  },
+  "leavesOut": [
+    "The voltage that is lost in the wire of the coil when a current flows.",
+    "The highest voltage. The number here is the average size during half a turn.",
+    "How a load slows the turbine down."
+  ],
+  "numbers": "made-up"
+}
