@@ -1,5 +1,6 @@
 import { CylinderGeometry } from 'three'
 import { firstAidKit, ModelSet, type Model } from '../equipment/models'
+import { casing, rigTable as table } from '../equipment/rig-parts'
 import { placed, WALL, type Bay } from '../equipment/shop'
 import { siteScene } from '../equipment/site-scene'
 import { WING } from '../rigs/fluids'
@@ -27,22 +28,6 @@ const PAINT = COLOR.teal
 /** Where the front of most rigs is */
 const BACK = -1.95
 
-const table = (kit: Kit, [x, y, z]: readonly [number, number, number], width: number, depth: number) => {
-  kit
-    .box([width, 0.05, depth], COLOR.oak, { at: [x, y - 0.025, z] })
-    .box([width - 0.1, 0.04, depth - 0.1], COLOR.slate, { at: [x, 0.22, z] })
-  for (const sx of [-1, 1])
-    for (const sz of [-1, 1])
-      kit.box([0.06, y - 0.05, 0.06], COLOR.slate, {
-        at: [x + sx * (width / 2 - 0.05), (y - 0.05) / 2, z + sz * (depth / 2 - 0.05)],
-      })
-}
-/** The case around a screen on the wall or on a rig */
-const casing = (
-  kit: Kit,
-  [x, y, z]: readonly [number, number, number],
-  [w, h]: readonly [number, number],
-) => kit.box([w + 0.06, h + 0.06, 0.05], COLOR.slate, { at: [x, y, z - 0.03] })
 /** Yellow lines on the floor around a rig */
 const lines = (kit: Kit, x: number, width: number, front = -1.2) => {
   kit.box([width, 0.006, 0.06], SAFETY.caution, { at: [x, 0.003, front] })

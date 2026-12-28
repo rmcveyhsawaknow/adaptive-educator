@@ -101,6 +101,19 @@ const PLACES: Record<EnvironmentId, { wall: number; shapes: Shape[] }> = {
       ...room(COLOR.slate, COLOR.concrete),
     ],
   },
+  'research-lab': {
+    wall: COLOR.paper,
+    shapes: [
+      [COLOR.denim, rect(40, 26, 210, 34) + rect(40, 112, 210, 38)],
+      [COLOR.daylight, rect(48, 32, 60, 22) + rect(115, 32, 60, 22) + rect(182, 32, 60, 22)],
+      [COLOR.slate, rect(34, 104, 222, 8) + rect(64, 74, 52, 30)],
+      [COLOR.leaf, rect(70, 80, 26, 14)],
+      [COLOR.coral, `M206 66h8v20l12 18h-32l12-18z`],
+      [COLOR.steel, rect(290, 30, 80, 120)],
+      [COLOR.daylight, rect(298, 40, 64, 62)],
+      ...room(COLOR.concrete, COLOR.slate),
+    ],
+  },
   museum: {
     wall: COLOR.aubergine,
     shapes: [
