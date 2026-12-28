@@ -1,0 +1,234 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "find-the-weak-spot",
+  "title": "Find the weak spot",
+  "summary": "Test a design until something fails, and make it better.",
+  "skills": ["science.practices.fair-test"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-fair",
+        "type": "choice",
+        "skills": ["science.practices.fair-test"],
+        "prompt": "You compare two bulbs. What has to be the same for both?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the bulbs",
+            "feedback": "The bulbs are what you compare."
+          },
+          {
+            "id": "b",
+            "text": "the battery and wires"
+          },
+          {
+            "id": "c",
+            "text": "the result of the test",
+            "feedback": "You do not know the results before you test."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you want to compare? What else is in the circuit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the bulb may be different. So the battery and the wires stay the same.",
+        "difficulty": -0.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Why break it?",
+      "body": "A company builds a new flashlight. Then its workers drop it, freeze it and leave it in the rain. Why would they treat it so badly?"
+    },
+    {
+      "id": "weak",
+      "type": "text",
+      "title": "A useful failure",
+      "body": "They want to find the weak spot *before* you do. A test that ends with “It broke here” is a good test. It tells you what to change next.",
+      "sources": ["jpl-fair"]
+    },
+    {
+      "id": "lanterns",
+      "type": "image",
+      "title": "Two lanterns, three tests",
+      "image": {
+        "src": "media/lantern-tests.svg",
+        "alt": "A table. Drop it: A works, B breaks. Rain on it: both work. Use it 5 hours: A goes dark, B works."
+      },
+      "body": "Here are two lanterns for a camping trip. Both had the same tests. The results are made up. Neither lantern is perfect. Each has a different weak spot."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How can the team make one lantern that passes all three tests?",
+      "work": [
+        "Lantern A is strong, but it goes dark too soon. Lantern B lasts long, but it breaks.",
+        "Take the strong case from A, and the battery and bulb from B.",
+        "Then do all three tests *again*. A change can cause a new problem."
+      ],
+      "answer": "Put the best parts together, and test again.",
+      "sources": ["jpl-fair"]
+    },
+    {
+      "id": "try-improve",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "improve-b",
+        "type": "choice",
+        "skills": ["science.practices.fair-test"],
+        "prompt": "Look at the table again. You may change only one thing on lantern B. Which change helps most?",
+        "image": {
+          "src": "media/lantern-tests.svg",
+          "alt": "A table. Drop it: A works, B breaks. Rain on it: both work. Use it 5 hours: A goes dark, B works."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "a stronger case"
+          },
+          {
+            "id": "b",
+            "text": "a larger battery inside",
+            "feedback": "Lantern B already shines for 5 hours."
+          },
+          {
+            "id": "c",
+            "text": "a lid against the rain",
+            "feedback": "Lantern B already passed the test with rain."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which test did lantern B fail?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Lantern B failed only when it was dropped. So work on that.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "fair-drop",
+          "type": "choice",
+          "skills": ["science.practices.fair-test"],
+          "prompt": "You want to compare how well two lanterns survive a fall. How do you test them?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Drop one on grass and one on stone.",
+              "feedback": "Then the ground is different, too."
+            },
+            {
+              "id": "b",
+              "text": "Drop the heavier one from lower down.",
+              "feedback": "Then the height is different, too."
+            },
+            {
+              "id": "c",
+              "text": "Give both the very same fall."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What has to be the same for both?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the lantern may be different.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "which-part-failed",
+          "type": "choice",
+          "skills": ["science.practices.fair-test"],
+          "prompt": "A toy boat has a battery, a switch and a motor. After a day in the water, it does not run. You put in a new battery. It still does not run. All the wires are fine. You connect the motor to the new battery without the switch, and it turns. Which part failed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the motor",
+              "feedback": "The motor turned when you tested it alone."
+            },
+            {
+              "id": "b",
+              "text": "the switch"
+            },
+            {
+              "id": "c",
+              "text": "the new battery",
+              "feedback": "It made the motor turn."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which parts have you shown to work? What is left?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The battery, the wires and the motor all work. So the switch is the weak spot. Test one part at a time.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-next",
+      "type": "check",
+      "title": "Test it all again",
+      "item": {
+        "id": "after-change",
+        "type": "choice",
+        "skills": ["science.practices.fair-test"],
+        "prompt": "The team gives the lantern a stronger case. Now it survives the fall. Why should they do the test with rain again?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because rain is more fun.",
+            "feedback": "What could the new case have changed?"
+          },
+          {
+            "id": "b",
+            "text": "Because the first test with rain was wrong.",
+            "feedback": "It was right for the old case."
+          },
+          {
+            "id": "c",
+            "text": "Because the new case may let water in."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is different now? What could that do in the rain?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each change can fix one thing and spoil another. So test everything again.",
+        "difficulty": 0.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Think of something that broke at your home. Where was its weak spot? How would you change it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next comes the lab. You light bulbs, change one thing at a time, and name four secret bars."
+    }
+  ]
+}

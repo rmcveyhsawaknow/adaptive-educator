@@ -1,0 +1,486 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "circuits-check",
+  "minutes": 20,
+  "title": "Show what you can do",
+  "summary": "Fifteen questions about circuits, energy, materials and fair tests.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-loop",
+      "type": "choice",
+      "skills": ["science.electricity.simple-circuit"],
+      "prompt": "Which one is a full loop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "one end of the battery → bulb → other end"
+        },
+        {
+          "id": "b",
+          "text": "one end of the battery → bulb",
+          "feedback": "How does the current get back?"
+        },
+        {
+          "id": "c",
+          "text": "bulb → bulb → bulb → bulb",
+          "feedback": "What pushes the current here?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where does current have to end up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Current leaves one end of the battery and comes back to the *other* end.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-lights",
+      "type": "choice",
+      "skills": ["science.electricity.simple-circuit"],
+      "prompt": "A string of lights is one single loop. One bulb falls out. What happens to the other bulbs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They get brighter.",
+          "feedback": "Can current still go around?"
+        },
+        {
+          "id": "b",
+          "text": "Only the next one goes dark.",
+          "feedback": "A gap stops the current everywhere."
+        },
+        {
+          "id": "c",
+          "text": "They all go dark."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the missing bulb do to the loop?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The empty place is a gap. In one single loop, a gap stops the current everywhere.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-energy",
+      "type": "choice",
+      "skills": ["science.electricity.simple-circuit"],
+      "prompt": "A radio plays loudly. A thin sheet of paper lies on the table next to it, and the paper trembles. What carried energy to the paper?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the light of the radio",
+          "feedback": "Does the light make paper tremble?"
+        },
+        {
+          "id": "b",
+          "text": "the sound of the radio"
+        },
+        {
+          "id": "c",
+          "text": "the current in the radio",
+          "feedback": "The current stays inside the radio."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What goes from the radio to the paper?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Sound carries energy from place to place. Here, it makes the paper move.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-forms",
+      "type": "multi",
+      "skills": ["science.electricity.simple-circuit"],
+      "prompt": "An electric popcorn maker heats the corn, blows it out with a fan and is quite loud. Into what does the energy change? Pick every right answer.",
+      "options": [
+        {
+          "id": "a",
+          "text": "heat"
+        },
+        {
+          "id": "b",
+          "text": "motion"
+        },
+        {
+          "id": "c",
+          "text": "light",
+          "feedback": "Does the story tell you about any light?"
+        },
+        {
+          "id": "d",
+          "text": "sound"
+        }
+      ],
+      "answers": ["a", "b", "d"],
+      "hints": [
+        {
+          "text": "Look for what you would feel, see move and hear.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It heats the corn, moves the air and makes noise.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "check-alarm",
+      "type": "choice",
+      "skills": ["science.electricity.simple-circuit"],
+      "prompt": "A drawer has an alarm with a battery and a buzzer. In the loop, a strip of plastic keeps two wires apart, so no current flows. The strip is tied to the drawer. What happens when someone opens the drawer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The strip lets current through.",
+          "feedback": "The strip stops the current. Where does it go?"
+        },
+        {
+          "id": "b",
+          "text": "The wires touch: buzz!"
+        },
+        {
+          "id": "c",
+          "text": "The loop opens, so the buzzer stops.",
+          "feedback": "Was the buzzer on before?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What keeps the loop open? What happens to it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The strip slides out, and the two wires touch. The loop is full, and the buzzer sounds.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-redesign",
+      "type": "choice",
+      "skills": ["science.electricity.simple-circuit"],
+      "prompt": "A toy lighthouse has two bulbs in one loop. In a test, both are too dim. The battery must stay the same. Which change fits the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give each bulb its own loop."
+        },
+        {
+          "id": "b",
+          "text": "Put a switch between the bulbs.",
+          "feedback": "A switch only opens and closes the loop."
+        },
+        {
+          "id": "c",
+          "text": "Make the lighthouse taller.",
+          "feedback": "That does not change the light of the bulbs."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "When are two bulbs dim? What helped?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With its own loop, each bulb gets as much current as one bulb alone. Then test again.",
+      "difficulty": -0.2
+    },
+    {
+      "id": "check-conductor",
+      "type": "choice",
+      "skills": ["science.electricity.conductors"],
+      "prompt": "A circuit has a small battery and a bulb. There is a gap in the loop. Which thing in the gap will *not* light the bulb?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a strip of aluminum foil",
+          "feedback": "Aluminum is a metal."
+        },
+        {
+          "id": "b",
+          "text": "a strip of glass"
+        },
+        {
+          "id": "c",
+          "text": "a copper pipe",
+          "feedback": "Copper is a metal."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one is an insulator?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Glass is an insulator. The two metals let current through.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-handle",
+      "type": "choice",
+      "skills": ["science.electricity.conductors"],
+      "prompt": "A pan for a hot plate has a metal bottom. The cord of the hot plate has metal inside and rubber outside. Why is the *outside* of the cord not metal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Metal is too soft for a cord.",
+          "feedback": "Think of current. What does metal do with it?"
+        },
+        {
+          "id": "b",
+          "text": "Metal stops the current.",
+          "feedback": "Metals are conductors."
+        },
+        {
+          "id": "c",
+          "text": "You would touch a conductor."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would happen if you touched a cord with metal outside?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Current could go through the metal into your body. Rubber is an insulator and keeps it in.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-identify",
+      "type": "choice",
+      "skills": ["science.electricity.conductors"],
+      "prompt": "A bar lights the bulb of a tester. A magnet pulls it. It is dark gray. Which material fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "iron"
+        },
+        {
+          "id": "b",
+          "text": "aluminum",
+          "feedback": "A magnet does not pull aluminum."
+        },
+        {
+          "id": "c",
+          "text": "glass",
+          "feedback": "Glass does not light the bulb."
+        },
+        {
+          "id": "d",
+          "text": "copper",
+          "feedback": "A magnet does not pull copper, and it is reddish."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Go through the clues one by one. Which materials are out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All three clues fit iron.",
+      "difficulty": -0.4
+    },
+    {
+      "id": "check-next-test",
+      "type": "choice",
+      "skills": ["science.electricity.conductors"],
+      "prompt": "Two bars do not light the bulb, and a magnet does not pull them. One is glass, and one is rubber. Which test tells you which is which?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Test again if they light the bulb.",
+          "feedback": "You know that already. Neither does."
+        },
+        {
+          "id": "b",
+          "text": "See if they bend."
+        },
+        {
+          "id": "c",
+          "text": "Hold a stronger magnet to them.",
+          "feedback": "Magnets do not pull glass or rubber."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "For which test do glass and rubber give a different result?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rubber bends, and glass does not. So this property is different for the two.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-one-thing",
+      "type": "choice",
+      "skills": ["science.practices.fair-test"],
+      "prompt": "Eva tests which battery lasts longest in a flashlight. She has three kinds. What must be *different* in her tests?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the battery and the bulb",
+          "feedback": "Then two things are different."
+        },
+        {
+          "id": "b",
+          "text": "nothing",
+          "feedback": "Then she cannot compare anything."
+        },
+        {
+          "id": "c",
+          "text": "only the battery"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does she want to find out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If only the kind of battery is different, then the battery makes the difference.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-keep-same",
+      "type": "choice",
+      "skills": ["science.practices.fair-test"],
+      "prompt": "Hugo wants to know if a wet cloth or a dry cloth lets current through. He uses a tester. What must he keep the same?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the kind of cloth"
+        },
+        {
+          "id": "b",
+          "text": "how wet the cloth is",
+          "feedback": "That is what he wants to compare."
+        },
+        {
+          "id": "c",
+          "text": "what the bulb does",
+          "feedback": "That is what he looks at."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What could change the result, besides the water?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Another cloth could give another result. Then he could not tell if the water did it.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-odd",
+      "type": "choice",
+      "skills": ["science.practices.fair-test"],
+      "prompt": "Someone tests a buzzer four times, each time with a new battery of the same kind. It sounds for 30, 31, 12 and 30 minutes. What is the best next step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write down 31, since it is the largest.",
+          "feedback": "Which number does not fit? What could be the reason?"
+        },
+        {
+          "id": "b",
+          "text": "Check the parts, and test again."
+        },
+        {
+          "id": "c",
+          "text": "Write that the buzzer sounds for 12 minutes.",
+          "feedback": "Three other tests gave about 30."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which result does not fit? What could be the reason?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One result is very different. Maybe a wire was loose. Another test helps to find out.",
+      "difficulty": 0.2
+    },
+    {
+      "id": "check-weak-spot",
+      "type": "choice",
+      "skills": ["science.practices.fair-test"],
+      "prompt": "A lamp for a boat passes the test with heat and the test with salt water. When it is shaken, it goes dark after 2 minutes. What should the team do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Test it with heat once more.",
+          "feedback": "It passed that test. What did it fail?"
+        },
+        {
+          "id": "b",
+          "text": "Sell it now, since it passed two of its three tests.",
+          "feedback": "A boat shakes all the time."
+        },
+        {
+          "id": "c",
+          "text": "Fix the part that shakes loose. Then do all tests."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which test did it fail? What do you do after a change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The test with shaking shows the weak spot. After the change, do all tests again. A change can cause a new problem.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-second-bulb",
+      "type": "choice",
+      "skills": ["science.practices.fair-test"],
+      "prompt": "A class tests a paper bridge. They put on one coin after another. At 14 coins, the bridge bends in the middle and falls. What is most useful for the next model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It bent in the middle."
+        },
+        {
+          "id": "b",
+          "text": "Someone used 14 coins.",
+          "feedback": "That tells how strong it was. What tells you where to change it?"
+        },
+        {
+          "id": "c",
+          "text": "The test is over.",
+          "feedback": "A failure tells you something. What?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What tells the class which part to change?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The middle is the weak spot. So they make the middle stronger, and test again with coins.",
+      "difficulty": 0.1
+    }
+  ]
+}

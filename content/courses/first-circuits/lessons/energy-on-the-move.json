@@ -1,0 +1,241 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "energy-on-the-move",
+  "title": "Energy on the move",
+  "summary": "Follow energy from a battery to light, heat, sound and motion.",
+  "skills": ["science.electricity.simple-circuit"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-gap",
+        "type": "choice",
+        "skills": ["science.electricity.simple-circuit"],
+        "prompt": "A toy car does not run. The battery is new. What should you look for first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a gap in the loop"
+          },
+          {
+            "id": "b",
+            "text": "a longer wire",
+            "feedback": "A longer wire does not help if the loop is open."
+          },
+          {
+            "id": "c",
+            "text": "a heavier battery",
+            "feedback": "The battery is new. What else does the current need?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does current need besides a battery?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Without a full loop, no current flows.",
+        "difficulty": -0.8
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A quiet little battery",
+      "body": "A battery makes no light and no noise. Now put it into a toy fire truck. The lights flash. The horn sounds. The wheels turn. Where does all that come from?"
+    },
+    {
+      "id": "paths",
+      "type": "image",
+      "title": "The current carries energy",
+      "image": {
+        "src": "media/energy-paths.svg",
+        "alt": "Arrows go from a battery to the current, and from the current to four boxes: light, heat, sound and motion."
+      },
+      "body": "A battery holds stored energy. The current carries it to other places. There it changes into light, heat, sound or motion.",
+      "sources": ["teachengineering", "uh-circuits"]
+    },
+    {
+      "id": "not-used-up",
+      "type": "text",
+      "title": "The current comes back",
+      "body": "Does the bulb use up the current? No. Just as much current comes back to the battery as went out. What changes is the *energy*. The current brings energy to the bulb, and the bulb gives it off as light and heat."
+    },
+    {
+      "id": "travel",
+      "type": "text",
+      "title": "Energy through the air",
+      "body": "Light, sound and heat carry energy to other places, too. Light from a lamp falls on your hand, and your hand gets warm. A loud horn can make a window shake. In both cases, energy came to a new place."
+    },
+    {
+      "id": "more-than-one",
+      "type": "text",
+      "title": "More than one",
+      "body": "Often there is more than one change at a time. A bulb gives light, and it gets warm. A blender gives motion, and it is loud. Look for each kind: What do I see? What do I hear? Does it get warm? Do not touch things that may be hot."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A hair dryer is on. How does the energy change?",
+      "work": [
+        "It blows air. That is motion.",
+        "The air is hot. That is heat.",
+        "You can hear it. That is sound."
+      ],
+      "answer": "The current brings energy. It changes into motion, heat and sound."
+    },
+    {
+      "id": "try-doorbell",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "doorbell",
+        "type": "choice",
+        "skills": ["science.electricity.simple-circuit"],
+        "prompt": "You press a doorbell. You hear it ring in the kitchen. What carried the energy from the battery to the bell?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the sound",
+            "feedback": "The sound starts at the bell. What came to the bell?"
+          },
+          {
+            "id": "b",
+            "text": "your finger",
+            "feedback": "Your finger only closed the switch."
+          },
+          {
+            "id": "c",
+            "text": "the current in the wires"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What moves in the wires when the loop is closed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The current carried the energy through the wires. At the bell, it changed into sound.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "what-kind",
+          "type": "match",
+          "skills": ["science.electricity.simple-circuit"],
+          "prompt": "Into what does each thing mostly change the energy?",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "a fan",
+              "right": "motion"
+            },
+            {
+              "id": "p2",
+              "left": "a reading lamp",
+              "right": "light"
+            },
+            {
+              "id": "p3",
+              "left": "a toaster",
+              "right": "heat"
+            }
+          ],
+          "hints": [
+            {
+              "text": "What do you use each thing for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each one has a main job. But the fan and the lamp also get a little warm.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "warm-phone",
+          "type": "choice",
+          "skills": ["science.electricity.simple-circuit"],
+          "prompt": "A strong lamp shines on a dark cloth. After a while, the cloth is warm. The lamp does not touch it. How did the energy get to the cloth?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The light carried it there."
+            },
+            {
+              "id": "b",
+              "text": "The current flowed through the air.",
+              "feedback": "The current stays in the loop. What does the lamp send out?"
+            },
+            {
+              "id": "c",
+              "text": "The cloth made it by itself.",
+              "feedback": "Would it get warm without the lamp?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What goes from the lamp to the cloth?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Light carries energy from place to place. At the cloth, it changes into heat.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "try-evidence",
+      "type": "check",
+      "title": "What is the evidence?",
+      "item": {
+        "id": "evidence-current",
+        "type": "choice",
+        "skills": ["science.electricity.simple-circuit"],
+        "prompt": "A battery, a switch and a small motor are in one loop. The motor turns only while the switch is closed. What does this show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The switch makes the energy.",
+            "feedback": "It only closes the loop. Where is energy stored?"
+          },
+          {
+            "id": "b",
+            "text": "The current brings the energy."
+          },
+          {
+            "id": "c",
+            "text": "The motor has its own energy.",
+            "feedback": "Then it would also turn with an open switch."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is different when the switch is open?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With an open switch, no current flows, and the motor stops. So the current brings the energy.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Walk through a room and find three things that use electricity. Into what do they change the energy? Which change does nobody need? Only look. Do not touch hot things."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you design a thing that changes energy."
+    }
+  ]
+}
