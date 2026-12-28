@@ -1,0 +1,337 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "garden-shop",
+  "minutes": 18,
+  "title": "The garden shop",
+  "summary": "Find out what is in closed bags with two balances, and plan a patio of tiles.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "math.algebra.one-step-equations",
+    "math.algebra.two-step-equations",
+    "math.algebra.expressions"
+  ],
+  "difficulty": 0.9,
+  "goal": "You help in a garden shop. Some seed bags have lost their labels. You must not open them. All bags on the same balance weigh the same. A “one” is a weight of 1 kilogram.\n\n1. **The first balance** is level: 2 bags and 5 ones on the left, 11 ones on the right. Put the card that fits on the chart “First balance”. Then find out how much one bag weighs. Whatever you do on one side, do on the other side, too. Then the balance is level again.\n2. **The second balance** is level, too: 3 bags of another kind and 6 ones on the left, 12 ones on the right. This time, start by dividing. How much does one of these bags weigh?\n3. **The patio** has 4 rows. In each row, there are x plain tiles and 2 tiles with a pattern. First, build it for x = 5. Then a customer has 45 tiles. What is the greatest x that she can choose?\n\nShow your answers on the number line. It goes from 0 to 40.",
+  "materials": [
+    {
+      "id": "first",
+      "name": "First balance",
+      "equipment": "pan-balance",
+      "values": {
+        "bag": 3,
+        "start-left-bags": 2,
+        "start-left-ones": 5,
+        "start-right-ones": 11
+      }
+    },
+    {
+      "id": "second",
+      "name": "Second balance",
+      "equipment": "pan-balance",
+      "values": {
+        "bag": 2,
+        "start-left-bags": 3,
+        "start-left-ones": 6,
+        "start-right-ones": 12
+      }
+    },
+    {
+      "id": "patio",
+      "name": "Patio",
+      "equipment": "tile-grid"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 40,
+        "step": 1,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "chart",
+      "name": "Chart “First balance”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "wrong-times",
+      "name": "2(x + 5) = 11",
+      "equipment": "card"
+    },
+    {
+      "id": "right",
+      "name": "2x + 5 = 11",
+      "equipment": "card"
+    },
+    {
+      "id": "wrong-add",
+      "name": "x + 7 = 11",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "one-bag",
+      "title": "The first balance",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "write-it",
+          "instruction": "2 bags and 5 ones weigh as much as 11 ones. Which card says that? Put it on the chart “First balance”.",
+          "action": "place",
+          "target": "right",
+          "to": "chart",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "x is what one bag weighs. How many ones lie next to the bags?",
+          "feedback": "Two bags are 2 times x. The 5 ones are there only once, and they are not bags.",
+          "find": true
+        },
+        {
+          "id": "left-ones",
+          "instruction": "Take the ones away from the left pan of the first balance.",
+          "action": "set",
+          "target": "first",
+          "check": {
+            "type": "equals",
+            "property": "left-ones",
+            "value": 0
+          },
+          "hint": "How many ones are in the left pan? Take them all.",
+          "feedback": "You want only bags on the left. Set the ones on the left to zero."
+        },
+        {
+          "id": "right-ones",
+          "instruction": "Now the balance tips. Do the same on the right side.",
+          "action": "set",
+          "target": "first",
+          "check": {
+            "type": "equals",
+            "property": "right-ones",
+            "value": 6
+          },
+          "hint": "How many ones did you take from the left? Take as many from the right.",
+          "feedback": "Take away as many ones on the right as you did on the left. Start from 11."
+        },
+        {
+          "id": "one-left",
+          "instruction": "Two bags are on the left. Keep only half of them.",
+          "action": "set",
+          "target": "first",
+          "check": {
+            "type": "equals",
+            "property": "left-bags",
+            "value": 1
+          },
+          "hint": "Half of 2 bags.",
+          "feedback": "Divide the left side by 2."
+        },
+        {
+          "id": "half-right",
+          "instruction": "Keep only half on the right side, too.",
+          "action": "set",
+          "target": "first",
+          "check": {
+            "type": "equals",
+            "property": "right-ones",
+            "value": 3
+          },
+          "hint": "Half of the ones that are there now.",
+          "feedback": "You divided the left side by 2. Do the same on the right."
+        },
+        {
+          "id": "bag-one",
+          "instruction": "How many kilograms does one bag weigh? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 3
+          },
+          "hint": "Read the balance. One bag is on the left.",
+          "feedback": "The balance is level, with one bag on the left. What lies on the right?"
+        }
+      ]
+    },
+    {
+      "id": "divide-first",
+      "title": "The second balance",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "third-bags",
+          "instruction": "The second balance shows 3(x + 2) = 12. Split each side into 3 equal parts, and keep only one part. Start with the bags on the left.",
+          "action": "set",
+          "target": "second",
+          "check": {
+            "type": "equals",
+            "property": "left-bags",
+            "value": 1
+          },
+          "hint": "Share 3 bags among 3 equal parts.",
+          "feedback": "Each of the three parts has the same number of bags."
+        },
+        {
+          "id": "third-ones",
+          "instruction": "Now keep only one third of the ones on the left.",
+          "action": "set",
+          "target": "second",
+          "check": {
+            "type": "equals",
+            "property": "left-ones",
+            "value": 2
+          },
+          "hint": "Share 6 ones among 3 equal parts.",
+          "feedback": "Divide the 6 ones by 3, too. Look at the parentheses: x + 2."
+        },
+        {
+          "id": "third-right",
+          "instruction": "Do the same with the 12 ones on the right.",
+          "action": "set",
+          "target": "second",
+          "check": {
+            "type": "equals",
+            "property": "right-ones",
+            "value": 4
+          },
+          "hint": "You divided the left side by 3.",
+          "feedback": "Divide the right side by 3 as well."
+        },
+        {
+          "id": "left-empty",
+          "instruction": "Now only the bag should stay on the left. Take the ones away.",
+          "action": "set",
+          "target": "second",
+          "check": {
+            "type": "equals",
+            "property": "left-ones",
+            "value": 0
+          },
+          "hint": "Set the ones on the left to zero.",
+          "feedback": "Take both ones away from the left."
+        },
+        {
+          "id": "right-two",
+          "instruction": "And the same on the right side.",
+          "action": "set",
+          "target": "second",
+          "check": {
+            "type": "equals",
+            "property": "right-ones",
+            "value": 2
+          },
+          "hint": "How many ones did you just take from the left?",
+          "feedback": "Take away as many as you did on the left. Start from 4."
+        },
+        {
+          "id": "bag-two",
+          "instruction": "How many kilograms does one of these bags weigh? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 2
+          },
+          "hint": "Read the second balance.",
+          "feedback": "One bag is on the left. What lies on the right?"
+        }
+      ]
+    },
+    {
+      "id": "patio-plan",
+      "title": "The patio",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "rows",
+          "instruction": "The patio has 4 rows. Set the rows.",
+          "action": "set",
+          "target": "patio",
+          "check": {
+            "type": "equals",
+            "property": "rows",
+            "value": 4
+          },
+          "hint": "Set only the rows for now.",
+          "feedback": "The patio has 4 rows."
+        },
+        {
+          "id": "columns",
+          "instruction": "In each row, there are x plain tiles and 2 tiles with a pattern. Now x = 5. Set the columns.",
+          "action": "set",
+          "target": "patio",
+          "check": {
+            "type": "equals",
+            "property": "columns",
+            "value": 7
+          },
+          "hint": "How many tiles are in one row? Put 5 in place of x.",
+          "feedback": "One row has x + 2 tiles. Do not forget the 2."
+        },
+        {
+          "id": "count",
+          "instruction": "How many tiles are that in all? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 28
+          },
+          "hint": "There are 4 rows, and each has x + 2 tiles.",
+          "feedback": "Multiply the 4 by all tiles of a row, also by the 2 with a pattern."
+        },
+        {
+          "id": "greatest",
+          "instruction": "A customer has 45 tiles. So 4(x + 2) must be at most 45. What is the greatest whole number x? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 9
+          },
+          "hint": "Divide 45 by 4 first. How many whole tiles fit in one row?",
+          "feedback": "A row has x + 2 tiles. Four rows may need 45 tiles, but no more. Test your number, and the next one."
+        },
+        {
+          "id": "build-it",
+          "instruction": "Set the columns for her patio.",
+          "action": "set",
+          "target": "patio",
+          "check": {
+            "type": "equals",
+            "property": "columns",
+            "value": 11
+          },
+          "hint": "Put your x into x + 2.",
+          "feedback": "One row has x plain tiles and 2 with a pattern."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 18,
+    "passScore": 0.7
+  }
+}

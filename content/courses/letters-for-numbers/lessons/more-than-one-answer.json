@@ -1,0 +1,234 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "more-than-one-answer",
+  "title": "More than one answer",
+  "summary": "Write and draw inequalities.",
+  "skills": ["math.algebra.two-step-equations"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-solve",
+        "type": "numeric",
+        "skills": ["math.algebra.one-step-equations"],
+        "prompt": "Solve $x - 6.5 = 4$. What is x?",
+        "answer": 10.5,
+        "hints": [
+          {
+            "text": "How do you undo “minus 6.5”?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Add 6.5 to both sides: 4 + 6.5 = 10.5.",
+        "difficulty": 0.5,
+        "mistakes": [
+          {
+            "answer": -2.5,
+            "feedback": "You subtracted 6.5. What undoes minus?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "At least 3",
+      "body": "A sign at a boat rental says: “Children need to be at least 3 years old.” Can a child who is 3 go? One who is 4$\\frac{1}{2}$? One who is 2$\\frac{1}{2}$? How many answers are there?"
+    },
+    {
+      "id": "at-least",
+      "type": "image",
+      "title": "From 3 on",
+      "image": {
+        "src": "media/at-least.svg",
+        "alt": "A number line from 0 to 8. A filled circle at 3, and a thick line with an arrow to the right."
+      },
+      "body": "Ages from 3 on are fine. We write $a \\ge  3$: a is greater than 3, or equal to 3. This is an **inequality**. The filled circle says that 3 itself belongs to it. The arrow says that it goes on."
+    },
+    {
+      "id": "less",
+      "type": "image",
+      "title": "Less than 1",
+      "image": {
+        "src": "media/less-than.svg",
+        "alt": "A number line from −4 to 4. An empty circle at 1, and a thick line with an arrow to the left."
+      },
+      "body": "Here is $x < 1$. The circle is *empty*, because 1 is not less than 1. But 0.9 is a solution, and so is 0.99. So are 0 and −300. There are more solutions than anyone can count."
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Four signs",
+      "body": "“At least 3” means 3 or more: ≥. “At most 3” means 3 or less: ≤. “More than 3” and “less than 3” leave the 3 out: > and <."
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "read-ray",
+        "type": "choice",
+        "skills": ["math.algebra.two-step-equations"],
+        "prompt": "Which inequality does the picture show?",
+        "image": {
+          "src": "media/more-than.svg",
+          "alt": "A number line from −5 to 3. An empty circle at −2, and a thick line with an arrow to the right."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "$x \\ge  -2$",
+            "feedback": "Look at the circle. Is it filled or empty?"
+          },
+          {
+            "id": "b",
+            "text": "$x > -2$"
+          },
+          {
+            "id": "c",
+            "text": "$x < -2$",
+            "feedback": "Which way does the arrow point?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Does −2 belong to it? Which way does it go on?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The circle at −2 is empty, and the arrow points to greater numbers.",
+        "difficulty": 0.6
+      },
+      "others": [
+        {
+          "id": "at-most",
+          "type": "choice",
+          "skills": ["math.algebra.two-step-equations"],
+          "prompt": "A bridge can carry at most 5 tons. Which one says that? The letter w is the weight in tons.",
+          "options": [
+            {
+              "id": "a",
+              "text": "$w \\le  5$"
+            },
+            {
+              "id": "b",
+              "text": "$w < 5$",
+              "feedback": "Then exactly 5 tons would be too much."
+            },
+            {
+              "id": "c",
+              "text": "$w \\ge  5$",
+              "feedback": "Would 100 tons be fine?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "May a truck of exactly 5 tons go over it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“At most 5” means 5 or less.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "greatest-whole",
+          "type": "numeric",
+          "skills": ["math.algebra.two-step-equations"],
+          "prompt": "What is the greatest *whole* number n for which $6n \\le  50$ is true?",
+          "answer": 8,
+          "hints": [
+            {
+              "text": "Divide first. Then test the whole numbers next to it.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "50 ÷ 6 is a little more than 8. And 6 × 8 = 48 is fine, but 6 × 9 = 54 is too much.",
+          "difficulty": 0.95,
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "6 × 9 = 54. Is that at most 50?"
+            },
+            {
+              "answer": 44,
+              "feedback": "You subtracted 6. $6n$ means 6 *times* n."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "An elevator can carry at most 600 kilograms. There are 420 kilograms in it. How much more can go in?",
+      "work": [
+        "Let m be the kilograms that go in. Then $420 + m \\le  600$.",
+        "As with an equation, subtract 420 from both sides: $m \\le  180$.",
+        "Check with one number: m = 100 gives 520, and that is fine."
+      ],
+      "answer": "At most 180 kilograms more."
+    },
+    {
+      "id": "try-solutions",
+      "type": "check",
+      "title": "Which ones fit?",
+      "item": {
+        "id": "which-fit",
+        "type": "multi",
+        "skills": ["math.algebra.two-step-equations"],
+        "prompt": "Which numbers are solutions of $x + 3 < 7$? Choose all that fit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "−10"
+          },
+          {
+            "id": "b",
+            "text": "0"
+          },
+          {
+            "id": "c",
+            "text": "3.9"
+          },
+          {
+            "id": "d",
+            "text": "4",
+            "feedback": "4 + 3 is exactly 7, not less."
+          },
+          {
+            "id": "e",
+            "text": "7",
+            "feedback": "7 + 3 is 10."
+          }
+        ],
+        "answers": ["a", "b", "c"],
+        "hints": [
+          {
+            "text": "Put each number in place of x.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Subtract 3 from both sides: $x < 4$. All numbers less than 4 fit, and so do all negative numbers.",
+        "difficulty": 0.8
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look for signs with “at least”, “at most” or “under”. Write one of them as an inequality. Does your letter stand for whole numbers only?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Two steps back”. You will solve equations where two things happened to x."
+    }
+  ]
+}

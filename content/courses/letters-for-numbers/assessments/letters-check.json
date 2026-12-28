@@ -1,0 +1,938 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "letters-check",
+  "minutes": 38,
+  "title": "Show what you can do",
+  "summary": "Thirty questions about powers, expressions, equations and inequalities.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-power",
+      "type": "choice",
+      "skills": ["math.numbers.exponents"],
+      "prompt": "What does $4^3$ mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 × 3",
+          "feedback": "That is only 12. The exponent says how many fours you multiply."
+        },
+        {
+          "id": "b",
+          "text": "4 × 4 × 4"
+        },
+        {
+          "id": "c",
+          "text": "3 × 3 × 3 × 3",
+          "feedback": "That is $3^4$."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which number is the base?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The base 4 is there 3 times as a factor. It makes 64.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-write-power",
+      "type": "choice",
+      "skills": ["math.numbers.exponents"],
+      "prompt": "Which one is the same as 5 × 5 × 5 × 7 × 7?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$35^5$",
+          "feedback": "There are 3 fives and only 2 sevens. They are not 5 pairs."
+        },
+        {
+          "id": "b",
+          "text": "$15 \\times  14$",
+          "feedback": "You multiplied the bases by the exponents."
+        },
+        {
+          "id": "c",
+          "text": "$5^3 \\times  7^2$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Count the fives. Then count the sevens.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Three fives are $5^3$, and two sevens are $7^2$.",
+      "difficulty": 0.4
+    },
+    {
+      "id": "check-power-order",
+      "type": "numeric",
+      "skills": ["math.numbers.exponents"],
+      "prompt": "What is $30 - 3 \\times  2^3$?",
+      "answer": 6,
+      "hints": [
+        {
+          "text": "Which comes first: minus, times or the power?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$2^3$ = 8. Then 3 × 8 = 24, and 30 − 24 = 6.",
+      "difficulty": 0.7,
+      "mistakes": [
+        {
+          "answer": 216,
+          "feedback": "You subtracted 3 from 30 first."
+        },
+        {
+          "answer": 12,
+          "feedback": "You worked out 2 × 3. But $2^3$ is 2 × 2 × 2."
+        },
+        {
+          "answer": -186,
+          "feedback": "You worked out 3 × 2 first. The exponent belongs only to the 2."
+        }
+      ]
+    },
+    {
+      "id": "check-fraction-power",
+      "type": "choice",
+      "skills": ["math.numbers.exponents"],
+      "prompt": "What is $(\\frac{2}{3})^3$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{8}{3}$",
+          "feedback": "The 3 at the bottom is multiplied, too."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{8}{27}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{6}{9}$",
+          "feedback": "You multiplied the top and the bottom by 3. Write three factors."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Write it as a product of three fractions.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\frac{2}{3}$ × $\\frac{2}{3}$ × $\\frac{2}{3}$ = $\\frac{8}{27}$.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-coefficient",
+      "type": "match",
+      "skills": ["math.algebra.expressions"],
+      "prompt": "Look at $9k + 4$. Which words fit which part? Match.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "9",
+          "right": "the coefficient"
+        },
+        {
+          "id": "p2",
+          "left": "$9k$",
+          "right": "a product, and one of the terms"
+        },
+        {
+          "id": "p3",
+          "left": "4",
+          "right": "the constant"
+        },
+        {
+          "id": "p4",
+          "left": "$9k + 4$",
+          "right": "a sum of two terms"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which number is multiplied by k?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The coefficient is the number in front of the variable. $9k$ means 9 times k. A constant is a term without a letter.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-words",
+      "type": "choice",
+      "skills": ["math.algebra.expressions"],
+      "prompt": "You divide 15 by a number n. Then you add 2. Which expression is that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{n}{15} + 2$",
+          "feedback": "Here, n is divided by 15."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{15}{n + 2}$",
+          "feedback": "Here, you add 2 to n first."
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{15}{n} + 2$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which number is divided?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "15 is divided, so it is at the top. The 2 is added afterward.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-fahrenheit",
+      "type": "numeric",
+      "skills": ["math.algebra.expressions"],
+      "prompt": "This rule turns degrees Celsius into degrees Fahrenheit: $F = 1.8C + 32$. How many degrees Fahrenheit are 25 °C?",
+      "answer": 77,
+      "unit": "degrees",
+      "hints": [
+        {
+          "text": "Put 25 in place of C. Times comes before plus.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1.8 × 25 = 45, and 45 + 32 = 77.",
+      "difficulty": 0.6,
+      "mistakes": [
+        {
+          "answer": 102.6,
+          "feedback": "You added 25 and 32 first."
+        },
+        {
+          "answer": 58.8,
+          "feedback": "You added 1.8. But $1.8C$ means 1.8 *times* C."
+        }
+      ]
+    },
+    {
+      "id": "check-two-letters",
+      "type": "numeric",
+      "skills": ["math.algebra.expressions"],
+      "prompt": "What is $3(a + b^2)$ when a = 4 and b = 5?",
+      "answer": 87,
+      "hints": [
+        {
+          "text": "Work inside the parentheses first. What comes first there?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$5^2$ = 25. Then 4 + 25 = 29, and 3 × 29 = 87.",
+      "difficulty": 0.95,
+      "mistakes": [
+        {
+          "answer": 37,
+          "feedback": "The 3 goes with the whole sum, not only with a."
+        },
+        {
+          "answer": 42,
+          "feedback": "You worked out 5 × 2. But $5^2$ is 5 × 5."
+        },
+        {
+          "answer": 243,
+          "feedback": "You added 4 and 5 before you squared."
+        }
+      ]
+    },
+    {
+      "id": "check-graph",
+      "type": "choice",
+      "skills": ["math.algebra.expressions"],
+      "prompt": "Which rule fits the points?",
+      "image": {
+        "src": "media/test-graph.svg",
+        "alt": "A graph with x across and y up. Points: 2 and 8, 3 and 12, 4 and 16, 5 and 20."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "$y = x + 6$",
+          "feedback": "For x = 3, this gives 9. What does the graph show?"
+        },
+        {
+          "id": "b",
+          "text": "$y = 4x$"
+        },
+        {
+          "id": "c",
+          "text": "$y = 2x + 4$",
+          "feedback": "For x = 3, this gives 10. What does the graph show?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Test each rule with two points.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8 is 4 × 2, 12 is 4 × 3, and so on.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-table",
+      "type": "choice",
+      "skills": ["math.algebra.expressions"],
+      "prompt": "2 meters of rope cost \\$7, 4 meters cost \\$14, and 7 meters cost \\$24.50. Which rule gives the price p for m meters?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$p = 7m$",
+          "feedback": "\\$7 is the price of 2 meters."
+        },
+        {
+          "id": "b",
+          "text": "$p = m + 5$",
+          "feedback": "That fits only 2 meters. Test 4 meters."
+        },
+        {
+          "id": "c",
+          "text": "$p = 3.5m$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does one meter cost?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7 ÷ 2, 14 ÷ 4 and 24.5 ÷ 7 are all 3.5.",
+      "difficulty": 0.8
+    },
+    {
+      "id": "check-depends",
+      "type": "choice",
+      "skills": ["math.algebra.expressions"],
+      "prompt": "A lamp is on for h hours and uses e units of energy. Which sentence is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "h depends on e, so h is the dependent variable.",
+          "feedback": "Which one follows from the other?"
+        },
+        {
+          "id": "b",
+          "text": "Neither one depends on the other.",
+          "feedback": "What happens to e when the lamp is on for longer?"
+        },
+        {
+          "id": "c",
+          "text": "e depends on h, so e is the dependent variable."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you decide, and what follows from it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The longer the lamp is on, the more energy it uses.",
+      "difficulty": 0.25
+    },
+    {
+      "id": "check-true",
+      "type": "choice",
+      "skills": ["math.algebra.one-step-equations"],
+      "prompt": "Which number makes $20 - x = 12$ true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8"
+        },
+        {
+          "id": "b",
+          "text": "32",
+          "feedback": "20 − 32 is negative."
+        },
+        {
+          "id": "c",
+          "text": "12",
+          "feedback": "20 − 12 is 8, not 12."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Put each number in place of x.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 − 8 = 12.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-ride",
+      "type": "multi",
+      "skills": ["math.algebra.two-step-equations"],
+      "prompt": "You must be at least 120 centimeters tall for a ride. Let h be the height in centimeters. Which ones are right? Choose all that fit.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$h \\ge  120$"
+        },
+        {
+          "id": "b",
+          "text": "$h > 120$",
+          "feedback": "Then exactly 120 centimeters would be too short."
+        },
+        {
+          "id": "c",
+          "text": "A height of 120 is a solution."
+        },
+        {
+          "id": "d",
+          "text": "A height of 119.5 is a solution.",
+          "feedback": "119.5 is less than 120."
+        },
+        {
+          "id": "e",
+          "text": "There are more solutions than you can list."
+        }
+      ],
+      "answers": ["a", "c", "e"],
+      "hints": [
+        {
+          "text": "May a person of exactly 120 centimeters go on the ride?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“At least 120” means 120 or more. All numbers from 120 on are solutions.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-equation",
+      "type": "choice",
+      "skills": ["math.algebra.one-step-equations"],
+      "prompt": "One third of a class plays an instrument. That is 9 students. Let x be the number of students in the class. Which equation fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$3x = 9$",
+          "feedback": "Then the class would have only 3 students."
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{x}{3} = 9$"
+        },
+        {
+          "id": "c",
+          "text": "$x - 3 = 9$",
+          "feedback": "“One third of” is not “3 less than”."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you do with x to get one third of it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One third of x is x ÷ 3. The class has 27 students.",
+      "difficulty": 0.6
+    },
+    {
+      "id": "check-decimal-equation",
+      "type": "numeric",
+      "skills": ["math.algebra.one-step-equations"],
+      "prompt": "Solve $x + 2.75 = 6.5$. What is x?",
+      "answer": 3.75,
+      "hints": [
+        {
+          "text": "How do you undo “plus 2.75”?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Subtract 2.75 from both sides: 6.5 − 2.75 = 3.75.",
+      "difficulty": 0.5,
+      "mistakes": [
+        {
+          "answer": 9.25,
+          "feedback": "You added. What undoes plus?"
+        },
+        {
+          "answer": 4.25,
+          "feedback": "Check it: 4.25 + 2.75 is 7. You are 0.5 too high."
+        }
+      ]
+    },
+    {
+      "id": "check-fraction-equation",
+      "type": "numeric",
+      "skills": ["math.algebra.one-step-equations"],
+      "prompt": "Three fifths of the seats in a hall are taken. That is 24 seats. How many seats does the hall have?",
+      "answer": 40,
+      "unit": "seats",
+      "hints": [
+        {
+          "text": "How many seats are one fifth?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$\\frac{3}{5}x = 24$. One fifth is 8, so all five fifths are 40.",
+      "difficulty": 0.95,
+      "mistakes": [
+        {
+          "answer": 14.4,
+          "feedback": "That is three fifths *of* 24. But 24 is only a part of the seats."
+        },
+        {
+          "answer": 8,
+          "feedback": "That is one fifth of the seats."
+        },
+        {
+          "answer": 72,
+          "feedback": "You multiplied by 3. First find one fifth."
+        },
+        {
+          "answer": 120,
+          "feedback": "You multiplied by 5. First divide by 3 to find one fifth."
+        }
+      ]
+    },
+    {
+      "id": "check-area",
+      "type": "choice",
+      "skills": ["math.algebra.simplify"],
+      "prompt": "Which one gives the area of the whole rectangle?",
+      "image": {
+        "src": "media/area-five.svg",
+        "alt": "A rectangle, 5 high. It is cut into a part that is x wide and a part that is 6 wide."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "$5x + 6$",
+          "feedback": "The second part is 5 high, too."
+        },
+        {
+          "id": "b",
+          "text": "$11x$",
+          "feedback": "You added 5 and 6. But the 6 has no x, and it must be multiplied by 5."
+        },
+        {
+          "id": "c",
+          "text": "$5x + 30$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Find the area of each part.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$5(x + 6) = 5x + 30$.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-like",
+      "type": "choice",
+      "skills": ["math.algebra.simplify"],
+      "prompt": "Simplify $0.5(8a - 6) + 1.5a$.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$5.5a - 3$"
+        },
+        {
+          "id": "b",
+          "text": "$5.5a - 6$",
+          "feedback": "The 0.5 goes to the 6 as well."
+        },
+        {
+          "id": "c",
+          "text": "$5.5a + 3$",
+          "feedback": "Look at the sign in front of the 6."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Multiply out the parentheses first. Then combine the like terms.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$4a - 3 + 1.5a = 5.5a - 3$.",
+      "difficulty": 1.1
+    },
+    {
+      "id": "check-one-number",
+      "type": "choice",
+      "skills": ["math.algebra.simplify"],
+      "prompt": "Lin tests $3x + 2$ and $5x$ with x = 1. Both give 5. What follows from that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are equal for every x.",
+          "feedback": "Test them with x = 2."
+        },
+        {
+          "id": "b",
+          "text": "They are equal for x = 1, and maybe not for other numbers."
+        },
+        {
+          "id": "c",
+          "text": "They are never equal.",
+          "feedback": "Lin has just found a number for which they are."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Test one more number.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For x = 2, you get 8 and 10. So they are not equivalent.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-factor",
+      "type": "choice",
+      "skills": ["math.algebra.simplify"],
+      "prompt": "Which one is equal to $15x + 20$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$5(3x + 20)$",
+          "feedback": "The 20 is multiplied by 5, too."
+        },
+        {
+          "id": "b",
+          "text": "$5(3x + 4)$"
+        },
+        {
+          "id": "c",
+          "text": "$35x$",
+          "feedback": "These are not like terms."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which number goes into both terms?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 × $3x$ = $15x$, and 5 × 4 = 20.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-percent",
+      "type": "choice",
+      "skills": ["math.algebra.simplify"],
+      "prompt": "A town has g gardens. A year later, there are 3% fewer. How many are there now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$g - 3$",
+          "feedback": "That is 3 gardens fewer, not 3%."
+        },
+        {
+          "id": "b",
+          "text": "$0.03g$",
+          "feedback": "That is the part that is gone."
+        },
+        {
+          "id": "c",
+          "text": "$0.97g$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many percent are left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$1g - 0.03g = 0.97g$.",
+      "difficulty": 0.8
+    },
+    {
+      "id": "check-subtract",
+      "type": "choice",
+      "skills": ["math.algebra.simplify"],
+      "prompt": "Simplify $(4x - 5) - (x + 2)$.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$3x - 3$",
+          "feedback": "You take away the 2 as well."
+        },
+        {
+          "id": "b",
+          "text": "$3x - 7$"
+        },
+        {
+          "id": "c",
+          "text": "$5x - 3$",
+          "feedback": "The second part is taken away, not added."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you take away: only x, or all of $x + 2$?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$4x - 5 - x - 2 = 3x - 7$.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-minus-factor",
+      "type": "choice",
+      "skills": ["math.algebra.simplify"],
+      "prompt": "Simplify $8 - 3(2x - 4)$.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$20 - 6x$"
+        },
+        {
+          "id": "b",
+          "text": "$-4 - 6x$",
+          "feedback": "−3 × (−4) is 12, not −12."
+        },
+        {
+          "id": "c",
+          "text": "$10x - 20$",
+          "feedback": "You worked out 8 − 3 first. Times comes before minus."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which number is multiplied by the parentheses? Mind its sign.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$8 - 6x + 12 = 20 - 6x$.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-ray",
+      "type": "choice",
+      "skills": ["math.algebra.two-step-equations"],
+      "prompt": "The picture shows all solutions of one inequality. Which one is it?",
+      "image": {
+        "src": "media/test-ray.svg",
+        "alt": "A number line from −2 to 4 with marks at every half. A filled circle at 1.5, and a thick line with an arrow to the left."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "$2x + 3 < 6$",
+          "feedback": "Then 1.5 would not be a solution, and the circle would be empty."
+        },
+        {
+          "id": "b",
+          "text": "$-2x + 3 \\le  0$",
+          "feedback": "The sign turns here: $x \\ge  1.5$."
+        },
+        {
+          "id": "c",
+          "text": "$2x + 3 \\le  6$"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Solve each one. Then look at the circle and the arrow.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Subtract 3: $2x \\le  3$. Divide by 2: $x \\le  1.5$.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-two-steps",
+      "type": "numeric",
+      "skills": ["math.algebra.two-step-equations"],
+      "prompt": "Solve $6x - 9 = 27$. What is x?",
+      "answer": 6,
+      "hints": [
+        {
+          "text": "Undo “minus 9” first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Add 9: $6x = 36$. Divide by 6: x = 6.",
+      "difficulty": 0.7,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "You subtracted 9. What undoes minus?"
+        },
+        {
+          "answer": 36,
+          "feedback": "That is $6x$."
+        }
+      ]
+    },
+    {
+      "id": "check-shelf",
+      "type": "numeric",
+      "skills": ["math.algebra.two-step-equations"],
+      "prompt": "A wall is 4.1 meters wide. A shelf of 2$\\frac{1}{2}$ meters hangs in the middle. How many meters are free on *each* side?",
+      "answer": 0.8,
+      "unit": "meters",
+      "hints": [
+        {
+          "text": "Write 2$\\frac{1}{2}$ as a decimal. How much is free in all?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$2x + 2.5 = 4.1$. So $2x = 1.6$, and x = 0.8.",
+      "difficulty": 1,
+      "mistakes": [
+        {
+          "answer": 1.6,
+          "feedback": "That is both sides together."
+        },
+        {
+          "answer": 3.3,
+          "feedback": "You added the shelf to the wall."
+        }
+      ]
+    },
+    {
+      "id": "check-brackets",
+      "type": "numeric",
+      "skills": ["math.algebra.two-step-equations"],
+      "prompt": "Solve $5(x + 1.2) = 21$. What is x?",
+      "answer": 3,
+      "hints": [
+        {
+          "text": "Which step happened last? Undo it first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Divide by 5: $x + 1.2 = 4.2$. So x = 3.",
+      "difficulty": 1.1,
+      "mistakes": [
+        {
+          "answer": 4.2,
+          "feedback": "That is x + 1.2."
+        },
+        {
+          "answer": 3.96,
+          "feedback": "You subtracted 1.2 first. But the 1.2 is in the parentheses, so it is there 5 times."
+        }
+      ]
+    },
+    {
+      "id": "check-sense",
+      "type": "choice",
+      "skills": ["math.algebra.two-step-equations"],
+      "prompt": "Four equal boxes and one bag of 2.1 kilograms weigh 17.9 kilograms together. Sam says that one box weighs 7.9 kilograms. Can that be right? Use easy numbers.",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, 4 boxes of about 8 kilograms weigh far more than 18."
+        },
+        {
+          "id": "b",
+          "text": "Yes, 7.9 and 2.1 make 10.",
+          "feedback": "There are 4 boxes, not one."
+        },
+        {
+          "id": "c",
+          "text": "No, one box must weigh more than 7.9 kilograms.",
+          "feedback": "What would 4 such boxes weigh?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "About how much would 4 such boxes weigh?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 × 8 is 32. One box weighs (17.9 − 2.1) ÷ 4 = 3.95 kilograms.",
+      "difficulty": 0.6
+    },
+    {
+      "id": "check-bus",
+      "type": "numeric",
+      "skills": ["math.algebra.two-step-equations"],
+      "prompt": "Kiran has \\$80 on a card. Each bus ride costs \\$2.75. At least \\$20 must stay on the card. How many rides can Kiran take at most?",
+      "answer": 21,
+      "unit": "rides",
+      "hints": [
+        {
+          "text": "How much may Kiran spend on rides?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$80 - 2.75r \\ge  20$. So $-2.75r \\ge  -60$, and $r \\le  21.8$, about. That makes 21 whole rides.",
+      "difficulty": 1.2,
+      "mistakes": [
+        {
+          "answer": 22,
+          "feedback": "22 rides cost \\$60.50. Then less than \\$20 stays on the card."
+        },
+        {
+          "answer": 29,
+          "feedback": "You used the whole \\$80."
+        },
+        {
+          "answer": 36,
+          "feedback": "You added the \\$20."
+        }
+      ]
+    },
+    {
+      "id": "check-turn",
+      "type": "choice",
+      "skills": ["math.algebra.two-step-equations"],
+      "prompt": "Solve $-5x - 4 > 11$.",
+      "options": [
+        {
+          "id": "a",
+          "text": "$x > -3$",
+          "feedback": "Test it with 0: Is −4 greater than 11?"
+        },
+        {
+          "id": "b",
+          "text": "$x < -3$"
+        },
+        {
+          "id": "c",
+          "text": "$x < -1.4$",
+          "feedback": "You subtracted 4. What undoes “minus 4”?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What kind of number do you divide by?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Add 4: $-5x > 15$. Divide by −5 and turn the sign: $x < -3$.",
+      "difficulty": 1.4
+    }
+  ]
+}

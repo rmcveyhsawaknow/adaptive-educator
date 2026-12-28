@@ -1,0 +1,242 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-number-follows-another",
+  "title": "One number follows another",
+  "summary": "Describe two numbers that change together with a rule, a table and a graph.",
+  "skills": ["math.algebra.expressions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-write",
+        "type": "choice",
+        "skills": ["math.algebra.expressions"],
+        "prompt": "A hall has 40 chairs. Then r rows with 8 chairs each are added. How many chairs are there now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$48r$",
+            "feedback": "That would be 48 chairs in each row."
+          },
+          {
+            "id": "b",
+            "text": "$40 + 8r$"
+          },
+          {
+            "id": "c",
+            "text": "$40r + 8$",
+            "feedback": "You multiplied the 40 by r. Those chairs are there only once."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many chairs do 2 more rows bring?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "40 chairs were there, and each row brings 8 more.",
+        "difficulty": 0.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Look at the clock",
+      "body": "A garden hose fills a barrel with 5 liters of water each minute. You look at the clock and know how much water is in the barrel, without looking inside. How?"
+    },
+    {
+      "id": "graph",
+      "type": "image",
+      "title": "One story, three ways",
+      "image": {
+        "src": "media/water-graph.svg",
+        "alt": "A graph with minutes across and liters up. Points at 0 and 0, 1 and 5, 2 and 10, up to 5 and 25, on a straight line."
+      },
+      "body": "Let t be the minutes and w the liters of water. Then $w = 5t$. After 1 minute, there are 5 liters, after 2 minutes 10, after 3 minutes 15. Each pair is a point on the graph."
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "The same in a table",
+      "image": {
+        "src": "media/water-table.svg",
+        "alt": "A table. The minutes t are 0, 1, 2, 3 and 4. The liters w are 0, 5, 10, 15 and 20."
+      },
+      "body": "You can write the pairs in a table, too. In each column, w is 5 times t. The rule, the table and the graph all tell the same story."
+    },
+    {
+      "id": "names",
+      "type": "text",
+      "title": "Who follows whom?",
+      "body": "Which number follows the other? The time goes on by itself, so t is the **independent variable**. The water follows the time, so w is the **dependent variable**. On a graph, the independent one goes across."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A shop sells rice by the kilogram. Find the rule: 2 kg cost \\$5, 4 kg cost \\$10, and 6 kg cost \\$15. What do 9 kg cost?",
+      "work": [
+        "Divide each price by the kilograms: 5 ÷ 2, 10 ÷ 4 and 15 ÷ 6 are all 2.5.",
+        "With k for the kilograms and c for the price: $c = 2.5k$.",
+        "Put 9 in place of k: 2.5 × 9 = 22.5."
+      ],
+      "answer": "9 kg cost \\$22.50."
+    },
+    {
+      "id": "try-table",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "tram-table",
+        "type": "numeric",
+        "skills": ["math.algebra.expressions"],
+        "prompt": "A train goes at the same speed all the time. After 2 minutes, it has gone 3 kilometers, after 4 minutes 6, and after 10 minutes 15. How many kilometers has it gone after 14 minutes?",
+        "answer": 21,
+        "unit": "kilometers",
+        "hints": [
+          {
+            "text": "How many kilometers does it go in one minute?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 ÷ 2 = 1.5, and so are 6 ÷ 4 and 15 ÷ 10. So d = 1.5t, and 1.5 × 14 = 21.",
+        "difficulty": 0.6,
+        "mistakes": [
+          {
+            "answer": 19,
+            "feedback": "You added 4, as if the train went 1 kilometer each minute."
+          },
+          {
+            "answer": 15,
+            "feedback": "That is how far it was after 10 minutes. It goes on for 4 more."
+          },
+          {
+            "answer": 42,
+            "feedback": "You multiplied 14 by 3. But 3 kilometers take 2 minutes."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "who-follows",
+          "type": "choice",
+          "skills": ["math.algebra.expressions"],
+          "prompt": "You buy apples. The more you take, the more you pay. Which one is the dependent variable?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the number of apples",
+              "feedback": "You choose this number yourself."
+            },
+            {
+              "id": "b",
+              "text": "the price that you pay"
+            },
+            {
+              "id": "c",
+              "text": "the price of one apple",
+              "feedback": "This number does not change here."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which number follows from the other one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The price follows from how many apples you take.",
+          "difficulty": 0.2
+        },
+        {
+          "id": "back-to-time",
+          "type": "numeric",
+          "skills": ["math.algebra.expressions"],
+          "prompt": "A pump moves 12 liters each minute, so $w = 12t$. After how many minutes has it moved 150 liters?",
+          "answer": 12.5,
+          "unit": "minutes",
+          "hints": [
+            {
+              "text": "Now you know w. Which number times 12 makes 150?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "12 × 12.5 = 150.",
+          "difficulty": 0.95,
+          "mistakes": [
+            {
+              "answer": 1800,
+              "feedback": "You put 150 in place of t. But 150 is the liters of water."
+            },
+            {
+              "answer": 138,
+              "feedback": "You subtracted 12. $12t$ means 12 *times* t."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plus-rule",
+      "type": "text",
+      "title": "A rule with plus",
+      "body": "Not every rule multiplies. Leo is 3 years older than his sister. Let s be her age and a be his age. Then $a = s + 3$. Test a rule with two pairs of numbers. One pair can fit by accident."
+    },
+    {
+      "id": "try-graph",
+      "type": "check",
+      "title": "Find the rule",
+      "item": {
+        "id": "rule-of-graph",
+        "type": "choice",
+        "skills": ["math.algebra.expressions"],
+        "prompt": "Which rule fits the points?",
+        "image": {
+          "src": "media/steps-graph.svg",
+          "alt": "A graph with x across and y up. Five points: 1 and 3, 2 and 6, 3 and 9, 4 and 12, 5 and 15."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "$y = 3x$"
+          },
+          {
+            "id": "b",
+            "text": "$y = x + 3$",
+            "feedback": "For x = 1, this rule gives 4. What does the graph show?"
+          },
+          {
+            "id": "c",
+            "text": "$x = 3y$",
+            "feedback": "Here, x is 3 times y. Which one is bigger on the graph?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Read two points, and test each rule with both.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The points are (1, 3), (2, 6), (3, 9) and so on. Each time, y is 3 times x.",
+        "difficulty": 0.7
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it",
+      "body": "Why should you test a rule with more than one pair of numbers? Find two rules that both fit x = 2 and y = 4."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Open the parentheses”. Two expressions can look different and still always give the same number."
+    }
+  ]
+}
