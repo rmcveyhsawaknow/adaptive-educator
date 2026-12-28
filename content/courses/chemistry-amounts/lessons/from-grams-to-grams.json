@@ -1,0 +1,276 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-grams-to-grams",
+  "title": "From grams to grams",
+  "summary": "Work out how much of a product you get from a mass that you can weigh.",
+  "skills": ["science.matter.stoichiometry"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ratio",
+        "type": "numeric",
+        "skills": ["science.matter.stoichiometry"],
+        "prompt": "2 Al + 3 I₂ → 2 AlI₃. How many moles of iodine, I₂, do 10 moles of aluminum need?",
+        "answer": 15,
+        "unit": "moles",
+        "hints": [
+          {
+            "text": "The recipe says 3 I₂ for 2 Al.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10 is 5 times 2, and 5 × 3 = 15.",
+        "difficulty": 2.3,
+        "sources": ["os-stoich"],
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "The 3 is for *two* aluminum atoms."
+          },
+          {
+            "answer": 10,
+            "feedback": "Then the ratio would be one to one."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Just enough gas",
+      "body": "In a crash, an airbag must be full in less time than a blink. Many older airbags hold a solid that turns into nitrogen gas. Too little, and the bag stays soft. Too much, and it bursts. How do you find the right number of grams?",
+      "sources": ["os-stoich"]
+    },
+    {
+      "id": "path",
+      "type": "image",
+      "title": "Three steps",
+      "image": {
+        "src": "media/path.svg",
+        "alt": "Four boxes: grams you have, moles you have, moles you want, grams you want. Divide by the mass of one mole, use the ratio, multiply by the mass of one mole."
+      },
+      "body": "The equation speaks in moles, and your scale speaks in grams. So walk over a bridge in three steps:\n\n1. Turn grams into moles. *Divide.*\n2. Use the ratio in the equation.\n3. Turn moles into grams. *Multiply.*",
+      "sources": ["os-stoich"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "2 NaN₃ → 3 N₂ + 2 Na. An older airbag holds 130 grams of NaN₃. How many grams of nitrogen form? (One mole of NaN₃ weighs 65 grams, and one mole of N₂ weighs 28.)",
+      "work": [
+        "130 ÷ 65 = 2 moles of NaN₃.",
+        "The recipe gives 3 N₂ for 2 NaN₃. So there are 3 moles of N₂.",
+        "3 × 28 = 84 grams of nitrogen.",
+        "Check: 2 moles of Na are 46 grams, and 84 + 46 = 130."
+      ],
+      "answer": "84 grams of nitrogen.",
+      "sources": ["os-stoich"]
+    },
+    {
+      "id": "try-bridge",
+      "type": "check",
+      "title": "Over the bridge",
+      "item": {
+        "id": "stove-co2",
+        "type": "numeric",
+        "skills": ["science.matter.stoichiometry"],
+        "prompt": "CH₄ + 2 O₂ → CO₂ + 2 H₂O. How many grams of CO₂ form when 32 grams of methane burn? (One mole of CH₄ weighs 16 grams, and one mole of CO₂ weighs 44.)",
+        "answer": 88,
+        "unit": "grams",
+        "hints": [
+          {
+            "text": "Begin with the moles of methane.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "32 ÷ 16 = 2 moles of CH₄. They give 2 moles of CO₂, and 2 × 44 = 88.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 44,
+            "feedback": "This is for one mole of methane. How many are 32 grams?"
+          },
+          {
+            "answer": 32,
+            "feedback": "The grams are not equal. Change the grams into moles first."
+          },
+          {
+            "answer": 1408,
+            "feedback": "First divide 32 by the mass of one mole of methane."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "lime-gas",
+          "type": "numeric",
+          "skills": ["science.matter.stoichiometry"],
+          "prompt": "CaCO₃ → CaO + CO₂. How many grams of CO₂ form from 3 moles of CaCO₃? (One mole of CO₂ weighs 44 grams.)",
+          "answer": 132,
+          "unit": "grams",
+          "hints": [
+            {
+              "text": "How many moles of CO₂ form? Then multiply.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One for one, so 3 moles of CO₂. And 3 × 44 = 132.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 44,
+              "feedback": "This is one mole."
+            },
+            {
+              "answer": 47,
+              "feedback": "Multiply, and do not add."
+            }
+          ]
+        },
+        {
+          "id": "airbag-back",
+          "type": "numeric",
+          "skills": ["science.matter.stoichiometry"],
+          "prompt": "2 NaN₃ → 3 N₂ + 2 Na. A bag needs 126 grams of nitrogen. How many grams of NaN₃ does it need? (One mole of N₂ weighs 28 grams, and one mole of NaN₃ weighs 65.)",
+          "answer": 195,
+          "unit": "grams",
+          "hints": [
+            {
+              "text": "Walk over the bridge backward. Which ratio takes you from N₂ to NaN₃?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "126 ÷ 28 = 4.5 moles of N₂. They come from 3 moles of NaN₃, and 3 × 65 = 195.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 292.5,
+              "feedback": "You took one NaN₃ for each N₂. The ratio is 2 to 3."
+            },
+            {
+              "answer": 438.75,
+              "feedback": "You used 3 to 2. You need fewer moles of NaN₃ than of N₂."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-steps",
+      "type": "check",
+      "title": "In order",
+      "item": {
+        "id": "order-steps",
+        "type": "order",
+        "skills": ["science.matter.stoichiometry"],
+        "prompt": "You know the grams of propane in a tank. You want the grams of oxygen that it needs. Put the steps in order.",
+        "entries": [
+          {
+            "id": "divide",
+            "text": "Turn the grams of propane into moles of propane."
+          },
+          {
+            "id": "ratio",
+            "text": "Use C₃H₈ + 5 O₂ to turn moles of propane into moles of O₂."
+          },
+          {
+            "id": "multiply",
+            "text": "Turn the moles of O₂ into grams of O₂."
+          },
+          {
+            "id": "compare",
+            "text": "Look at your result: is it more than the mass of propane, as it should be?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "You start with grams and end with grams. What lies between?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Grams, moles, ratio, moles, grams. A last look at the size catches many mistakes.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "first-step",
+          "type": "choice",
+          "skills": ["science.matter.stoichiometry"],
+          "prompt": "You have 50 grams of a substance and a balanced equation. What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Multiply the 50 grams by the coefficient.",
+              "feedback": "Coefficients count moles, and not grams."
+            },
+            {
+              "id": "b",
+              "text": "Divide the 50 grams by the mass of one mole."
+            },
+            {
+              "id": "c",
+              "text": "Divide the 50 grams by the coefficient.",
+              "feedback": "Coefficients count moles, and not grams."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "In which unit is the recipe written?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The recipe is written in moles.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "find-the-slip",
+          "type": "choice",
+          "skills": ["science.matter.stoichiometry"],
+          "prompt": "N₂ + 3 H₂ → 2 NH₃. A student has 6 grams of H₂ and writes: “6 g of H₂ gives 4 g of NH₃, because 3 gives 2.” What went wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They used the ratio on grams instead of moles."
+            },
+            {
+              "id": "b",
+              "text": "They used the wrong ratio. It should be 3 to 1.",
+              "feedback": "For H₂ and NH₃, it is 3 to 2."
+            },
+            {
+              "id": "c",
+              "text": "Nothing is wrong. The ratio 3 to 2 is in the equation.",
+              "feedback": "Test it: can 6 grams of H₂ and the nitrogen make only 4 grams?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do the coefficients count?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 grams of H₂ are 3 moles. They give 2 moles of NH₃, which weigh 34 grams.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "More out than in?",
+      "body": "88 grams of CO₂ come out of 32 grams of methane. A friend says: “That can’t be. You can’t get out more than you put in.” What did your friend forget?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What runs out first”. In real life, you hardly ever have exactly the right amounts."
+    }
+  ]
+}

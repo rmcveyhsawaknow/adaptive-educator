@@ -1,0 +1,342 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "nuclei-that-change",
+  "title": "Nuclei that change",
+  "summary": "Write what happens in alpha, beta and gamma decay, and predict how much is left.",
+  "skills": ["science.matter.nuclear"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-nucleus",
+        "type": "choice",
+        "skills": ["science.matter.nuclear"],
+        "prompt": "Radium-226 has 88 protons. How many neutrons does it have?",
+        "options": [
+          {
+            "id": "a",
+            "text": "226",
+            "feedback": "This is all particles in the nucleus."
+          },
+          {
+            "id": "b",
+            "text": "138"
+          },
+          {
+            "id": "c",
+            "text": "88",
+            "feedback": "These are the protons."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Take the protons away from the mass number.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "226 − 88 = 138.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A grain on the ceiling",
+      "body": "On the ceiling, there may be a small white box that listens for smoke. In many of them sits a tiny grain of americium. Again and again, one of its nuclei shoots out a small piece, day and night, for centuries. Nothing can speed it up or slow it down. What is happening?",
+      "sources": ["os-uses"]
+    },
+    {
+      "id": "decays",
+      "type": "image",
+      "title": "Three ways to change",
+      "image": {
+        "src": "media/decays.svg",
+        "alt": "Table. Alpha sends out 2 protons and 2 neutrons: mass − 4, protons − 2. Beta sends out 1 electron: mass same, protons + 1. Gamma: both stay the same."
+      },
+      "body": "An unstable nucleus changes by itself and sends something out. This is **radioactive decay**. There are three main kinds:\n\n- *Alpha*: a piece with 2 protons and 2 neutrons flies off. This is a helium nucleus.\n- *Beta*: a neutron turns into a proton, and an electron flies off.\n- *Gamma*: only energy leaves, as a ray.",
+      "sources": ["os-decay"]
+    },
+    {
+      "id": "balance",
+      "type": "text",
+      "title": "Two sums",
+      "body": "Two sums must match on both sides: the *mass numbers* and the *charge*. Each proton counts +1. An electron counts −1, and a neutron counts 0. The element may change, because the number of protons makes the element.\n\nuranium-238 (92 protons) → helium-4 (2) + thorium-234 (90)\n\nMass numbers: 238 = 4 + 234. Charge: 92 = 2 + 90. It fits.",
+      "sources": ["os-decay"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Iodine-131 (53 protons) sends out a beta particle. What is left? Xenon has 54 protons, and tellurium has 52.",
+      "work": [
+        "Beta: a neutron becomes a proton. So there are 53 + 1 = 54 protons.",
+        "One neutron less, one proton more: the mass number stays 131.",
+        "54 protons are xenon.",
+        "Check the charge: 53 = 54 − 1. The electron counts −1."
+      ],
+      "answer": "Xenon-131.",
+      "sources": ["os-decay"]
+    },
+    {
+      "id": "try-decay",
+      "type": "check",
+      "title": "What is left?",
+      "item": {
+        "id": "radium-alpha",
+        "type": "choice",
+        "skills": ["science.matter.nuclear"],
+        "prompt": "Radium-226 (88 protons) sends out an alpha particle. What is left?",
+        "image": {
+          "src": "media/decays.svg",
+          "alt": "Table. Alpha sends out 2 protons and 2 neutrons: mass − 4, protons − 2. Beta sends out 1 electron: mass same, protons + 1. Gamma: both stay the same."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "radon-222, with 86 protons"
+          },
+          {
+            "id": "b",
+            "text": "radon-224, with 86 protons",
+            "feedback": "An alpha particle has 4 particles in all."
+          },
+          {
+            "id": "c",
+            "text": "actinium-226, with 89 protons",
+            "feedback": "This would be beta decay."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What leaves with an alpha particle?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "226 − 4 = 222, and 88 − 2 = 86.",
+        "difficulty": 2.3,
+        "sources": ["os-decay"]
+      },
+      "others": [
+        {
+          "id": "gamma-change",
+          "type": "choice",
+          "skills": ["science.matter.nuclear"],
+          "prompt": "A nucleus of technetium-99 has extra energy. It sends out a *gamma* ray and nothing else. What happens to its two numbers?",
+          "image": {
+            "src": "media/decays.svg",
+            "alt": "Table. Alpha sends out 2 protons and 2 neutrons: mass − 4, protons − 2. Beta sends out 1 electron: mass same, protons + 1. Gamma: both stay the same."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "The mass number falls by 4.",
+              "feedback": "This is alpha."
+            },
+            {
+              "id": "b",
+              "text": "It gets one proton more.",
+              "feedback": "This is beta."
+            },
+            {
+              "id": "c",
+              "text": "Both stay as they are."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is a gamma ray made of?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only energy leaves.",
+          "difficulty": 1.85,
+          "sources": ["os-decay", "os-uses"]
+        },
+        {
+          "id": "chain-two",
+          "type": "choice",
+          "skills": ["science.matter.nuclear"],
+          "prompt": "Thorium-234 (90 protons) sends out *two* beta particles, one after the other. What is left?",
+          "image": {
+            "src": "media/decays.svg",
+            "alt": "Table. Alpha sends out 2 protons and 2 neutrons: mass − 4, protons − 2. Beta sends out 1 electron: mass same, protons + 1. Gamma: both stay the same."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "thorium-232, with 90 protons",
+              "feedback": "The mass number does not change in beta decay."
+            },
+            {
+              "id": "b",
+              "text": "uranium-234, with 92 protons"
+            },
+            {
+              "id": "c",
+              "text": "radium-234, with 88 protons",
+              "feedback": "In beta decay, there is one proton *more*."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does one beta decay do to the protons?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each time, there is one proton more: 91, then 92. The mass number stays.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "half",
+      "type": "image",
+      "title": "Half, and half again",
+      "image": {
+        "src": "media/half-life.svg",
+        "alt": "Falling curve of iodine-131 in percent. Start 100. After 8 days 50, after 16 days 25, after 24 days 12.5."
+      },
+      "body": "Nobody can say *when* one nucleus will change. But for a large number, there is a sure pattern: after a fixed time, half of them have changed. This time is the **half-life**. For iodine-131, it is 8 days. After another 8 days, half of *that half* is left. Carbon-14 takes 5,730 years, and uranium-238 takes 4.5 billion years.",
+      "sources": ["os-decay"]
+    },
+    {
+      "id": "try-half",
+      "type": "check",
+      "title": "How much is left?",
+      "item": {
+        "id": "iodine-left",
+        "type": "numeric",
+        "skills": ["science.matter.nuclear"],
+        "prompt": "A hospital gets 40 micrograms of iodine-131 (a made-up amount). Its half-life is 8 days. How many micrograms are left after 24 days?",
+        "image": {
+          "src": "media/half-life.svg",
+          "alt": "Falling curve of iodine-131 in percent. Start 100. After 8 days 50, after 16 days 25, after 24 days 12.5."
+        },
+        "answer": 5,
+        "unit": "µg",
+        "hints": [
+          {
+            "text": "How many times do 8 days fit into 24?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "24 days are three half-lives: 40, 20, 10, 5.",
+        "difficulty": 2.3,
+        "sources": ["os-decay"],
+        "mistakes": [
+          {
+            "answer": 0,
+            "feedback": "It is never cut by the same *amount*, but by half of what is left."
+          },
+          {
+            "answer": 20,
+            "feedback": "This is after 8 days."
+          },
+          {
+            "answer": 10,
+            "feedback": "This is after 16 days."
+          },
+          {
+            "answer": 13.3,
+            "feedback": "Do not divide by 3. Cut in half three times."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "one-half-life",
+          "type": "choice",
+          "skills": ["science.matter.nuclear"],
+          "prompt": "How much of a radioactive substance is left after *two* half-lives?",
+          "image": {
+            "src": "media/half-life.svg",
+            "alt": "Falling curve of iodine-131 in percent. Start 100. After 8 days 50, after 16 days 25, after 24 days 12.5."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "one quarter"
+            },
+            {
+              "id": "b",
+              "text": "nothing",
+              "feedback": "Half of the half is still there."
+            },
+            {
+              "id": "c",
+              "text": "one half",
+              "feedback": "This is after one."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Cut it in half. And again.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Half of a half is a quarter.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "old-wood",
+          "type": "numeric",
+          "skills": ["science.matter.nuclear"],
+          "prompt": "A living tree takes in carbon-14. When it dies, this stops. A wooden tool has one eighth of the carbon-14 of living wood. The half-life is 5,730 years. How old is the tool, in years?",
+          "answer": 17190,
+          "unit": "years",
+          "hints": [
+            {
+              "text": "How many times do you cut in half to get one eighth?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One eighth is half, and half, and half: three half-lives. 3 × 5,730 = 17,190.",
+          "difficulty": 2.8,
+          "sources": ["os-decay"],
+          "mistakes": [
+            {
+              "answer": 45840,
+              "feedback": "One eighth is not 8 half-lives."
+            },
+            {
+              "answer": 5730,
+              "feedback": "This would leave one half."
+            },
+            {
+              "answer": 11460,
+              "feedback": "This would leave one quarter."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safe",
+      "type": "text",
+      "title": "Time, distance, shield",
+      "body": "Radiation can damage living cells. *Alpha* is stopped by skin. *Beta* is stopped by thin aluminum, but some of it goes through skin and can burn it. *Gamma* goes through the whole body. It takes thick lead or concrete to stop it. A substance that sends out alpha or beta is most harmful when you breathe it in or swallow it.\n\n*Stay safe*: a short time, a large distance, and a shield between. The radiation sign has three dark blades around a dot, often on yellow. If you find something with this sign, do not touch it. Move away, keep others away, and tell an adult or call for help.\n\nA smoke alarm is safe when it is whole, and it saves lives. Leave it up, and never open it.",
+      "sources": ["epa-basics", "epa-protect", "nrc-smoke"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "The right half-life",
+      "body": "Doctors give some patients a substance that sends out gamma rays, to see inside the body. Its half-life is 6 hours. Why gamma and not alpha? Why not 6 minutes, or 6 years?",
+      "sources": ["os-uses"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Split or join”. A nucleus can also be *made* to change. This sets free far more energy."
+    }
+  ]
+}
