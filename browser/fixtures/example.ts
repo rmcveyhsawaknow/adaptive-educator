@@ -28,6 +28,8 @@ const industry: Industry = {
   id: 'construction',
   title: 'Construction',
   summary: 'Builds homes, roads and bridges.',
+  group: 'build',
+  icon: 'tool',
   jobs: [{ code: '47-2031', title: 'Carpenters', level: 'technician' }],
   days: { technician: 'Measures, cuts and joins wood.' },
   naics: ['23'],

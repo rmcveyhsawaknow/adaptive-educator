@@ -23,6 +23,8 @@ The app reads all fields, industries and numbers from one file, `content/fields.
 | Field | Meaning |
 | --- | --- |
 | `id`, `title`, `summary` | Plain words, reading grade 6. Say what people do, for any kind of person |
+| `group` | Where its tile stands on the page: `science`, `health`, `build` (Build and power), `computing`, `land` (Food, land and sea), `people` (People and money) or `arts` (Arts and ideas) |
+| `icon` | One of the icons in the list of the schema. The title always stands beside it, so two fields may share one |
 | `jobs` | `{ "code": "17-2051", "title": "Civil Engineers", "level": "professional" }`. `level` is `technician`, `professional` or `researcher`. The code is the six-digit SOC code, without the `.00` of O*NET |
 | `days` | One typical working day for each level that has a job, and for no other |
 | `industries` | Fields only. Industries it leads to, the main one first |
