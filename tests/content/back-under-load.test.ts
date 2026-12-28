@@ -4,7 +4,7 @@ import {
   aidAt,
   bentAt,
   liftAt,
-  loadAt,
+  heightAt,
   placeAt,
   pressedAt,
   pullAt,
@@ -18,7 +18,7 @@ const all = Array.from({ length: 1001 }, (_, i) => i / 1000)
 
 describe('the lower back under a load', () => {
   it('ends a cycle where it began', () => {
-    for (const value of [loadAt, aidAt, bentAt, pullAt, placeAt, pressedAt])
+    for (const value of [reachAt, heightAt, liftAt, aidAt, bentAt, pullAt, placeAt, pressedAt])
       expect(value(1)).toBeCloseTo(value(0), 6)
   })
 
@@ -28,7 +28,7 @@ describe('the lower back under a load', () => {
     expect(pullAt(at('far'))).toBeCloseTo(REACH.far, 6)
     expect(model.steps.find(({ id }) => id === 'close')!.body).toContain(`${REACH.close} times`)
     expect(model.steps.find(({ id }) => id === 'far')!.body).toContain(`${REACH.far} times`)
-    for (const phase of all.filter((phase) => loadAt(phase) === 1 && liftAt(phase) === 0))
+    for (const phase of all.filter((phase) => liftAt(phase) === 0))
       expect(pullAt(phase)).toBeCloseTo(reachAt(phase), 6)
   })
 

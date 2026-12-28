@@ -24,21 +24,23 @@ export const SHAPES = [
   { bent: 1, pressed: 1 },
 ] as const
 
-/** Is the load there? From 0 to 1. */
-export const loadAt = (phase: number) => ease(0.07, 0.1, phase) * (1 - ease(0.95, 0.975, phase))
-/** How far away the load is, in steps. */
+/** How far away the box is, in steps. At first and at the end, it hangs on the lift. */
 export const reachAt = (phase: number) =>
-  REACH.close +
+  REACH.bent +
+  (REACH.close - REACH.bent) * ease(0.06, 0.12, phase) +
   (REACH.far - REACH.close) * ease(0.27, 0.36, phase) +
   (REACH.bent - REACH.far) * ease(0.48, 0.6, phase)
+/** How high the middle of the box is above the lowest disc, in meters. */
+export const heightAt = (phase: number) =>
+  0.085 - 0.023 * ease(0.06, 0.12, phase) - 0.075 * ease(0.48, 0.6, phase) + 0.098 * ease(0.8, 0.88, phase)
 /** How much of the load the lift carries, from 0 to 1. */
-export const liftAt = (phase: number) => ease(0.75, 0.79, phase)
-/** Where the lift is on its way down to the load, from 0 to 1. */
-export const aidAt = (phase: number) => ease(0.68, 0.74, phase) * (1 - ease(0.95, 0.975, phase))
+export const liftAt = (phase: number) => 1 - ease(0.125, 0.15, phase) + ease(0.75, 0.79, phase)
+/** Is the lift there? From 0 to 1. */
+export const aidAt = (phase: number) => 1 - ease(0.15, 0.175, phase) + ease(0.68, 0.74, phase)
 /** How far the trunk is bent, from 0 to 1. */
 export const bentAt = (phase: number) => ease(0.48, 0.6, phase) * (1 - ease(0.8, 0.88, phase))
 /** The pull of the back muscles for the load, counted in weights of the load. */
-export const pullAt = (phase: number) => loadAt(phase) * (1 - liftAt(phase)) * reachAt(phase)
+export const pullAt = (phase: number) => (1 - liftAt(phase)) * reachAt(phase)
 /** Where the trunk is among its stored shapes, from 0 to the last. */
 export function placeAt(phase: number): number {
   const bent = bentAt(phase)

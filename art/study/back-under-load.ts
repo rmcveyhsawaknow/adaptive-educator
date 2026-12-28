@@ -20,7 +20,8 @@ import {
   BEND,
   bentAt,
   DISC,
-  loadAt,
+  heightAt,
+  liftAt,
   PITCH,
   placeAt,
   pullAt,
@@ -233,19 +234,40 @@ export function build(tier: Tier): StudySource {
   const boneOf = (i: number): Solid => {
     // The bones get larger toward the hips, because they carry more
     const size = 1 - 0.02 * i
+    const more = by(0.0005, 0, 0)
     const front = block(middleOf(i), 0.0092 * size, 0.0124 * size, HALF - GAP / 2, 0.0014)
     const sides = [-1, 1].flatMap((side) => [
-      cone(spot(i, -0.006, 0.002, side * 0.0088), 0.0026, spot(i, -0.0185, 0.002, side * 0.0096), 0.0025),
+      cone(
+        spot(i, -0.006, 0.002, side * 0.0088),
+        0.0026 + more,
+        spot(i, -0.0185, 0.002, side * 0.0096),
+        0.0025 + more,
+      ),
       cone(
         spot(i, -0.0195, 0.0052, side * 0.0098),
-        0.0029,
+        0.0029 + more,
         spot(i, -0.0195, -0.0048, side * 0.0098),
-        0.0029,
+        0.0029 + more,
       ),
-      cone(spot(i, -0.0195, 0.0, side * 0.0092), 0.0029, spot(i, -0.0238, -0.0015, 0), 0.0028),
-      cone(spot(i, -0.018, 0.0015, side * 0.0098), 0.0024, spot(i, -0.0205, 0.0025, side * 0.021), 0.0017),
+      cone(
+        spot(i, -0.0195, 0.0, side * 0.0092),
+        0.0029 + more,
+        spot(i, -0.0238, -0.0015, 0),
+        0.0028 + more,
+      ),
+      cone(
+        spot(i, -0.018, 0.0015, side * 0.0098),
+        0.0024 + more,
+        spot(i, -0.0205, 0.0025 + more, side * 0.021),
+        0.0017 + more,
+      ),
     ])
-    const spine = cone(spot(i, -0.0238, -0.0015, 0), 0.0027, spot(i, -0.0355 * size, -0.0055, 0), 0.0029)
+    const spine = cone(
+      spot(i, -0.0238, -0.0015, 0),
+      0.0027 + more,
+      spot(i, -0.0355 * size, -0.0055, 0),
+      0.0029 + more,
+    )
     const whole = melt(0.0016, front, ...sides, spine)
     return i === BONES - 1 ? both(whole, top) : whole
   }
@@ -270,7 +292,7 @@ export function build(tier: Tier): StudySource {
   }
   const spineBox = new Box3(new Vector3(-0.06, -0.012, -0.032), new Vector3(0.026, 0.186, 0.026))
   body('vertebrae', 'vertebrae', { morphs: JOINTED.slice(1).map(stiff) })(
-    surfaceOf(any(...bones), spineBox, by(0.0016, 0.00105, 0.0008), by(1750, 11500, 48000)),
+    surfaceOf(any(...bones), spineBox, by(0.0013, 0.00105, 0.0008), by(2150, 11500, 48000)),
     'bone',
     COLORS.bone,
     { smooth: true },
@@ -290,10 +312,10 @@ export function build(tier: Tier): StudySource {
   )
   const wings = [-1, 1].map((side) =>
     melt(
-      0.006,
-      egg([-0.002, -0.008, side * 0.049], [0.034, 0.026, 0.0052]),
+      0.012,
+      egg([0.001, -0.01, side * 0.047], [0.029, 0.026, 0.0052]),
       cone([-0.018, -0.014, MIDDLE + side * 0.0225], 0.0058, [-0.014, -0.01, side * 0.046], 0.005),
-      cone([0.004, -0.028, side * 0.047], 0.0085, [0.01, -0.046, side * 0.044], 0.0115),
+      egg([0.004, -0.045, side * 0.045], [0.021, 0.034, 0.0085]),
     ),
   )
   const hips = any(sacrum, both(without(any(...wings), GAP, sacrum), bottom))
@@ -302,7 +324,7 @@ export function build(tier: Tier): StudySource {
       hips,
       new Box3(new Vector3(-0.06, -0.07, -0.075), new Vector3(0.06, 0.03, 0.075)),
       by(0.0026, 0.0017, 0.0012),
-      by(500, 4500, 18000),
+      by(420, 4500, 18000),
     ),
     'bone',
     COLORS.hip,
@@ -346,7 +368,7 @@ export function build(tier: Tier): StudySource {
     { smooth: true },
   )
   body('jelly', 'jelly', { morphs: discMorphs })(
-    surfaceOf(any(...cores), discBox, by(0.001, 0.0006, 0.00045), by(420, 3600, 13000)),
+    surfaceOf(any(...cores), discBox, by(0.001, 0.0006, 0.00045), by(300, 3600, 13000)),
     'plastic',
     COLORS.jelly,
     { smooth: true },
@@ -390,7 +412,7 @@ export function build(tier: Tier): StudySource {
       )
 
   // --- Muscles of the back, and the rest of the trunk ---
-  const inner = trunk(FAT + GAP)
+  const inner = trunk(FAT + by(0.0032, 0.0008, 0.0005))
   const canal: Solid = (x, y, z) => {
     const [, front] = besides(x, y)
     return hypot(front + 0.0143, z - MIDDLE) - 0.0062
@@ -413,7 +435,7 @@ export function build(tier: Tier): StudySource {
       both(inner, behind, without(ends, GAP, room)),
       box,
       by(0.003, 0.002, 0.0015),
-      by(800, 6500, 26000),
+      by(700, 6500, 26000),
     ),
     'muscle',
     COLORS.muscle,
@@ -424,7 +446,7 @@ export function build(tier: Tier): StudySource {
       both(inner, (x, y, z) => GAP - behind(x, y, z), without(ends, GAP, room)),
       box,
       step,
-      by(800, 5400, 18000),
+      by(600, 5400, 18000),
     ),
     'glass',
     COLORS.belly,
@@ -495,7 +517,7 @@ export function build(tier: Tier): StudySource {
   const aid = body('lift', 'lift')
   const HOOK = 0.062
   aid(
-    new CylinderGeometry(0.0055, 0.0055, 0.07, sides).translate(0, HOOK + 0.053, 0),
+    new CylinderGeometry(0.0055, 0.0055, 0.03, sides).translate(0, HOOK + 0.033, 0),
     'machined',
     COLORS.metal,
   )
@@ -540,19 +562,15 @@ export function build(tier: Tier): StudySource {
     for (const name of ['skin', 'vertebrae', 'discs', 'jelly', 'nerves', 'back-muscles', 'belly'])
       made[name] = morph
 
-    const here = loadAt(phase)
     const reach = reachAt(phase)
-    const low = ease(REACH.far, REACH.bent, reach)
     const aidDown = aidAt(phase)
-    // The lift raises the box a little
-    const raised = phase > 0.8 ? 0.05 * ease(0.8, 0.88, phase) : 0
-    const at = new Vector3(reach * ARM, 0.062 - 0.075 * low + raised, 0)
-    made['load'] = { position: at, scale: sized(here) }
+    const at = new Vector3(reach * ARM, heightAt(phase), 0)
+    made['load'] = { position: at }
     const under = at.clone().add(new Vector3(0, -BOX.high / 2, 0))
-    const own = here * (1 - ease(0.75, 0.79, phase))
+    const own = 1 - liftAt(phase)
     const edge = under.clone().add(new Vector3(0, 0, BOX.deep / 2 - 0.004))
-    made['weight'] = { position: edge, scale: sized(here) }
-    made['weight-tip'] = { position: edge, scale: sized(here) }
+    made['weight'] = { position: edge }
+    made['weight-tip'] = { position: edge }
     made['lift'] = {
       position: at.clone().add(new Vector3(0, 0.05 * (1 - aidDown), 0)),
       scale: sized(aidDown),
