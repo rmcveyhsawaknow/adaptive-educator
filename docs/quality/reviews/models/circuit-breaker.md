@@ -3,7 +3,7 @@
 - Verdict: passed
 - Fingerprint: 37073594a36b1211
 - Reviewed: 2026-12-28
-- Reviewer: a second agent that did not make the model, for the pull request #REPLACE-PR
+- Reviewer: a second agent that did not make the model, for the pull request #760
 
 ## Points
 
@@ -31,14 +31,14 @@ All three were compared as text.
 
 ## Found and fixed
 
-| Place                             | What was wrong                                                                       | Level         | Fixed in    |
-| --------------------------------- | ------------------------------------------------------------------------------------ | ------------- | ----------- |
-| `strip`                           | The metals were on the wrong sides, so the strip bent toward the one that grows more | Stops release | #REPLACE-PR |
-| `plunger`                         | A loose piece of steel floated beside the coil                                       | Stops release | #REPLACE-PR |
-| Fact about the times              | It spoke of a test that nobody made, and of minutes that its source does not name    | Stops release | #REPLACE-PR |
-| Fact about shocks                 | Its source did not say that a breaker does not protect people                        | Fix first     | #REPLACE-PR |
-| `panel-bar`                       | It said more than its source about when the bar is live                              | Fix first     | #REPLACE-PR |
-| Steps `warm`, `open` and `magnet` | The fixed contact was faded, although the steps are about the contacts               | Fix first     | #REPLACE-PR |
+| Place                             | What was wrong                                                                       | Level         | Fixed in |
+| --------------------------------- | ------------------------------------------------------------------------------------ | ------------- | -------- |
+| `strip`                           | The metals were on the wrong sides, so the strip bent toward the one that grows more | Stops release | #760     |
+| `plunger`                         | A loose piece of steel floated beside the coil                                       | Stops release | #760     |
+| Fact about the times              | It spoke of a test that nobody made, and of minutes that its source does not name    | Stops release | #760     |
+| Fact about shocks                 | Its source did not say that a breaker does not protect people                        | Fix first     | #760     |
+| `panel-bar`                       | It said more than its source about when the bar is live                              | Fix first     | #760     |
+| Steps `warm`, `open` and `magnet` | The fixed contact was faded, although the steps are about the contacts               | Fix first     | #760     |
 
 ## Not checked
 
