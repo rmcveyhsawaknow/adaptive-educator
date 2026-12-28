@@ -4,8 +4,9 @@ import { NotFoundError } from '../content.ts'
 import type { Route } from '../router.ts'
 import type { Learner, ShowScreen } from '../screen.ts'
 import type { Preferences } from '../storage/schema.ts'
-import { bandOf, loadDashboard } from './dashboard/load.ts'
+import { bandOf, loadDashboard, type Dashboard } from './dashboard/load.ts'
 import { isYoung as isYoungBand } from './onboarding/options.ts'
+import { chooser, chosenLine } from './fields/choose.ts'
 import { ageOf } from './fields/age.ts'
 import type { NeedOptions } from './fields/need.ts'
 import type { Place } from './fields/need-words.ts'
@@ -16,6 +17,7 @@ import {
   findEntry,
   fitOf,
   fitsFor,
+  keyOf,
   progressFor,
   readAddress,
   type Entry,
@@ -61,10 +63,11 @@ export const fields: ShowScreen = async (context, route) => {
     kind === 'fields' ? model?.field(id, place) : model?.industry(id, place)
   let progress: ProgressOf | undefined
   let fits: FitsOf | undefined
+  let dashboard: Dashboard | undefined
   let failed = false
   if (learner && !young)
     try {
-      const dashboard = await loadDashboard(context, learner)
+      dashboard = await loadDashboard(context, learner)
       progress = progressFor(dashboard, now)
       if (!child) fits = fitsFor(dashboard, { now, grownUps })
     } catch (error) {
@@ -82,6 +85,17 @@ export const fields: ShowScreen = async (context, route) => {
       toast('This could not be saved. Try again.')
     }
   }
+
+  // The learner chooses, not a grown-up for them, and from the grade in which fits are shown. A choice made with
+  // another look still leads the plan, so it can always be stopped.
+  if (learner && !dashboard && !grownUps && !failed)
+    try {
+      const { fields = {} } = await store.records(learner.profile.id)
+      if (Object.keys(fields).length) dashboard = await loadDashboard(context, learner)
+    } catch (error) {
+      console.error('The choices of the learner did not load.', error)
+    }
+  const mine = learner && dashboard && !grownUps ? { learner, dashboard } : undefined
 
   if (opened) {
     shown.kind = opened.kind
@@ -104,6 +118,9 @@ export const fields: ShowScreen = async (context, route) => {
     return detail(opened, {
       made: progress?.(opened),
       fit: fitOf(fits, opened),
+      choose: mine
+        ? chooser(context, mine.learner, mine.dashboard, keyOf(opened.kind, opened.place.id), !!fits)
+        : [],
       band: learner && bandOf(learner),
       grownUps,
       need: model && need,
@@ -122,6 +139,7 @@ export const fields: ShowScreen = async (context, route) => {
     content: [
       !young && el('p', {}, 'Where learning leads: what you can study, and where people use it.'),
       failed && note('info', 'Your progress did not load. You can still open every field.'),
+      mine && chosenLine(mine.dashboard),
       ...createMap({
         entries,
         grownUps,

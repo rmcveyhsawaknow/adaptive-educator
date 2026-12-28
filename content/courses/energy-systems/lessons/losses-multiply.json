@@ -1,0 +1,332 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "losses-multiply",
+  "title": "Losses multiply",
+  "summary": "Work out the efficiency of a whole chain, and find where most is lost.",
+  "skills": ["science.energy-systems.chain-efficiency"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-river",
+        "type": "choice",
+        "skills": ["science.energy-systems.sources-to-uses"],
+        "prompt": "A steam power station loses heat with its exhaust gas. Where else does it lose a large part of its heat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in the generator",
+            "feedback": "The generator loses little."
+          },
+          {
+            "id": "b",
+            "text": "in the drum with the steam",
+            "feedback": "The steam carries its energy on to the turbine."
+          },
+          {
+            "id": "c",
+            "text": "in the condenser"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which part meets the river?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The used steam gives its heat to the cooling water.",
+        "difficulty": 2.9,
+        "sources": ["tva-coal"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "100 in, 4 out",
+      "body": "Of 100 units of energy in the fuel, fewer than 4 end up as light in an old light bulb. Yet a station, a line and a bulb all do their job. So where did the rest go?"
+    },
+    {
+      "id": "define",
+      "type": "text",
+      "title": "What you get for what you give",
+      "body": "**Efficiency** compares what you get with what you put in:\n\n*efficiency = useful energy out ÷ energy in*\n\nA station takes in 10,500 Btu of fuel for each kilowatt-hour. A kWh is 3,412 Btu. So its efficiency is 3,412 ÷ 10,500, or about 33%. The rest is not destroyed. It is spread out as heat, where it is no longer useful.",
+      "sources": ["eia-rate", "eia-laws"]
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "A chain that shrinks",
+      "image": {
+        "src": "media/chain.svg",
+        "alt": "Four bars that shrink. Fuel burned: 100. Leaves the station: 40. Reaches the home: 38. Light from an old bulb: 3.8."
+      },
+      "body": "Now follow a chain. The station here has an efficiency of 40%, the line 95%, and the old bulb 10%. Each step takes its share of *what is left*:\n\n- 100 × 0.40 = 40\n- 40 × 0.95 = 38\n- 38 × 0.10 = 3.8\n\nSo you **multiply**: 0.40 × 0.95 × 0.10 = 0.038, or 3.8%. You never add or average them.",
+      "sources": ["doe-led"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A station has an efficiency of 50%, the line 96%, and an electric motor 75%. How much of the fuel’s energy becomes motion? Where is most of it lost? (The numbers are made up.)",
+      "work": [
+        "0.50 × 0.96 × 0.75 = 0.36.",
+        "Start with 100. After the station, 50 are left: 50 lost.",
+        "After the line, 48 are left: 2 lost.",
+        "After the motor, 36 are left: 12 lost.",
+        "Check: 50 + 2 + 12 + 36 = 100."
+      ],
+      "answer": "36%. The station loses most: 50 of the 64 units that are lost."
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "Multiply it",
+      "item": {
+        "id": "chain-heater",
+        "type": "numeric",
+        "skills": ["science.energy-systems.chain-efficiency"],
+        "prompt": "A station has an efficiency of 40%, the line 95%, and a washing machine 80%. What is the efficiency of the whole chain, in percent? (The numbers are made up.)",
+        "answer": 30.4,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Multiply the three numbers.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.40 × 0.95 × 0.80 = 0.304.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 71.7,
+            "feedback": "Do not average. Each step works on what is left."
+          },
+          {
+            "answer": 71.67,
+            "feedback": "Do not average. Each step works on what is left."
+          },
+          {
+            "answer": 215,
+            "feedback": "Do not add. Each step works on what is left."
+          },
+          {
+            "answer": 0.304,
+            "feedback": "Give the answer in percent."
+          },
+          {
+            "answer": 38,
+            "feedback": "You left out the washing machine."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "one-step",
+          "type": "numeric",
+          "skills": ["science.energy-systems.chain-efficiency"],
+          "prompt": "A gas engine takes in 750 MJ and delivers 300 MJ of motion. What is its efficiency, in percent?",
+          "answer": 40,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Useful energy goes on top.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "300 ÷ 750 = 0.40.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 250,
+              "feedback": "Turn the division around."
+            },
+            {
+              "answer": 2.5,
+              "feedback": "Turn the division around."
+            },
+            {
+              "answer": 0.4,
+              "feedback": "Give the answer in percent."
+            },
+            {
+              "answer": 60,
+              "feedback": "This is the part that is lost."
+            }
+          ]
+        },
+        {
+          "id": "fuel-needed",
+          "type": "numeric",
+          "skills": ["science.energy-systems.chain-efficiency"],
+          "prompt": "A whole chain has an efficiency of 30%. How many kWh of fuel does it take to get 90 kWh of useful energy?",
+          "answer": 300,
+          "unit": "kWh",
+          "hints": [
+            {
+              "text": "You need more than you get. So divide by the efficiency.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "90 ÷ 0.30 = 300.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 27,
+              "feedback": "You would need *less* fuel than you get out."
+            },
+            {
+              "answer": 120,
+              "feedback": "Divide by 0.30. Do not add 30."
+            },
+            {
+              "answer": 117,
+              "feedback": "Divide by 0.30. Do not add 30%."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "percent-trap",
+      "type": "text",
+      "title": "Count units, and not percents",
+      "body": "To find the largest loss, do not just look for the lowest percent. Count the units that are lost at each step. A step early in the chain handles more energy. So even a fair efficiency can mean a large loss there."
+    },
+    {
+      "id": "try-largest",
+      "type": "check",
+      "title": "Where is most lost?",
+      "item": {
+        "id": "largest-loss",
+        "type": "choice",
+        "skills": ["science.energy-systems.chain-efficiency"],
+        "prompt": "A chain has three steps: a station with 60%, a line with 90%, and a lamp with 20%. Start with 100 units. Which step loses the most units? (The numbers are made up.)",
+        "options": [
+          {
+            "id": "a",
+            "text": "the station",
+            "feedback": "It loses 40. Work out the other two."
+          },
+          {
+            "id": "b",
+            "text": "the lamp"
+          },
+          {
+            "id": "c",
+            "text": "the line",
+            "feedback": "It loses 6 of 60."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Write down what is left after each step.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Station: 40. Line: 60 − 54 = 6. Lamp: 54 − 10.8 = 43.2.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "smallest-loss",
+          "type": "choice",
+          "skills": ["science.energy-systems.chain-efficiency"],
+          "prompt": "Look at the picture. Between which two bars is the *least* energy lost?",
+          "image": {
+            "src": "media/chain.svg",
+            "alt": "Four bars that shrink. Fuel burned: 100. Leaves the station: 40. Reaches the home: 38. Light from an old bulb: 3.8."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "station and home"
+            },
+            {
+              "id": "b",
+              "text": "fuel and station",
+              "feedback": "60 units are lost there."
+            },
+            {
+              "id": "c",
+              "text": "home and light",
+              "feedback": "34.2 units are lost there."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Subtract each bar from the one before.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only 2 units are lost in the line.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "us-chain",
+          "type": "numeric",
+          "skills": ["science.energy-systems.chain-efficiency"],
+          "prompt": "In 2025, the United States used 34 quads of energy to make electricity. (A quad is a very large unit.) It delivered 14 quads to its customers. What was the efficiency, in percent? Round to a whole number.",
+          "answer": 41,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "What went in, and what came out?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "14 ÷ 34 = 0.41.",
+          "difficulty": 3.4,
+          "sources": ["eia-loss"],
+          "mistakes": [
+            {
+              "answer": 41.2,
+              "feedback": "Round to a whole number."
+            },
+            {
+              "answer": 0.41,
+              "feedback": "Give the answer in percent."
+            },
+            {
+              "answer": 59,
+              "feedback": "This is the part that was lost."
+            },
+            {
+              "answer": 20,
+              "feedback": "This is the loss in quads."
+            },
+            {
+              "answer": 243,
+              "feedback": "Turn the division around."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real",
+      "type": "text",
+      "title": "What the data say",
+      "body": "In real US data for 2025, about 95% of the losses happened in making electricity. Only about 5% happened in the lines.",
+      "sources": ["eia-loss"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Lost for whom?",
+      "body": "An old bulb gives off 90% of its energy as heat. In a cold room, is this heat really lost?",
+      "sources": ["doe-led"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Which loss to attack”. The largest loss is not always the best place to start."
+    }
+  ]
+}

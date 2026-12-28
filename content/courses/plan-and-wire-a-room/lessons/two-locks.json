@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "two-locks",
+  "title": "Two locks, two people",
+  "summary": "Keep a circuit dead while several people work on it, and know what to do after a trip.",
+  "skills": ["practical.safety.lockout"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ladder",
+        "type": "choice",
+        "skills": ["practical.drawings.schematic"],
+        "prompt": "In a room, the light and the outlets are on one circuit. Where does the wall switch for the light belong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in the neutral wire of the light",
+            "feedback": "Then the lamp holder stays live when the light is off."
+          },
+          {
+            "id": "b",
+            "text": "in the hot wire of the light"
+          },
+          {
+            "id": "c",
+            "text": "in the hot wire before the outlets",
+            "feedback": "Then the outlets go off with the light."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What should happen to the outlets when the light is off?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There it cuts the hot wire of the light, and only of the light.",
+        "difficulty": 1.35,
+        "sources": ["inspectapedia"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Whose lock?",
+      "body": "Dalia and Ravi wire the same room. The breaker is off, and Dalia’s lock is on it. At four o’clock, Dalia is done. She takes off her lock, switches the breaker on for the next room, and goes home. Ravi still has both hands in a box. What was missing?"
+    },
+    {
+      "id": "order",
+      "type": "text",
+      "title": "What you know",
+      "body": "You know the order: tell people, switch off, lock and tag, test the meter, test the circuit, and test the meter again. All of this stays. When several people work, one rule is added.",
+      "sources": ["cfr-333", "fluke-isolation"]
+    },
+    {
+      "id": "own-lock",
+      "type": "text",
+      "title": "One lock for each person",
+      "body": "**Each person puts on a lock of their own.** A breaker often has room for only one lock. Then a metal clip with several holes goes on, or the key goes into a box that everybody locks. The power can come back only when the *last* lock is gone. The lead worker takes off the shared lock last, after all the others. Nobody takes off the lock of somebody else.",
+      "sources": ["osha-group", "cfr-333"]
+    },
+    {
+      "id": "two-circuits",
+      "type": "text",
+      "title": "Half a box can be live",
+      "body": "A box can hold wires from *two* circuits. One breaker is off, and half of the box is still live. This is one more reason to test **every wire** in the box, and not only the ones that you want to touch. If you find voltage, stop. Find the second breaker, and lock it as well.\n\nThe panel is a special place. Only the main switch cuts off the metal bars. So when just one breaker is off, they are still live. And even with the main switch off, some parts stay live. So the panel is work for trained people only.",
+      "sources": ["cfr-333", "fhb-panel"]
+    },
+    {
+      "id": "after-trip",
+      "type": "text",
+      "title": "After a click",
+      "body": "A breaker has opened. Before anyone switches it on again:\n\n1. **Find out why.** Was too much plugged in? Then unplug some of it.\n2. Was it a short circuit, or don’t you know? Leave it off, and call an electrician.\n3. Only when the reason is gone: handle all the way to off, then to on.\n4. **It opens again? Stop.** Switching it on again and again can start a fire.\n\nAt home, this is a job for an adult who knows how. They stand to the side of the panel and use one hand. Workplaces also ask for training, safety glasses and long sleeves. Nobody takes the metal cover off.\n\nIs the panel wet, warm or damaged? Can you see wires, or have several breakers opened? Then leave it alone, and call an electrician.",
+      "sources": ["uw-reset", "sce"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Three people work on one circuit. The breaker has a clip with three locks. Kofi is done and wants to test his outlet. May he switch on the breaker?",
+      "work": [
+        "Kofi takes off his own lock.",
+        "Two locks are still on the clip. So two people may still have their hands on a wire.",
+        "He waits, or asks them. When they are done, each one takes off their own lock."
+      ],
+      "answer": "No. Only when the last lock is gone may the power come back."
+    },
+    {
+      "id": "try-lock",
+      "type": "check",
+      "title": "Your own lock",
+      "item": {
+        "id": "leave-early",
+        "type": "choice",
+        "skills": ["practical.safety.lockout"],
+        "prompt": "Two workers share a circuit. One lock is on the breaker, and it belongs to Dalia. Ravi starts to work as well. What does he do first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "He asks Dalia to leave her lock on until he is done.",
+            "feedback": "She may forget it, or go home."
+          },
+          {
+            "id": "b",
+            "text": "He puts on his own lock, and tests the wires himself."
+          },
+          {
+            "id": "c",
+            "text": "He tapes the handle of the breaker.",
+            "feedback": "Tape does not stop anybody."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who decides when Dalia’s lock comes off?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "His life hangs on his own lock, not on what someone else remembers.",
+        "difficulty": 1.7,
+        "sources": ["osha-group", "cfr-333"]
+      },
+      "others": [
+        {
+          "id": "who-removes",
+          "type": "choice",
+          "skills": ["practical.safety.lockout"],
+          "prompt": "Your lock is on a breaker. Who takes it off?",
+          "options": [
+            {
+              "id": "a",
+              "text": "you, when your work is done"
+            },
+            {
+              "id": "b",
+              "text": "the first person who needs power",
+              "feedback": "That person can’t see your hands."
+            },
+            {
+              "id": "c",
+              "text": "the boss, at five o’clock",
+              "feedback": "You may still be at work."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who knows whether your hands are safe?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You alone know when your hands are out of the box.",
+          "difficulty": 1.2,
+          "sources": ["osha-group"]
+        },
+        {
+          "id": "second-circuit",
+          "type": "choice",
+          "skills": ["practical.safety.lockout"],
+          "prompt": "The breaker is off and locked, and your meter works. In the box, the black wires show 0 volts, but a red one shows 120 volts to ground. What now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Work only on the black wires, and keep away from the red one.",
+              "feedback": "Your hand is a few inches from it."
+            },
+            {
+              "id": "b",
+              "text": "Change the battery of the meter.",
+              "feedback": "You have just seen that it works."
+            },
+            {
+              "id": "c",
+              "text": "Stop, find the breaker for the red wire, and lock it, too."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where could this voltage come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A second circuit runs through this box. It has to be dead as well, and then you test again.",
+          "difficulty": 2.2,
+          "sources": ["cfr-333", "fluke-isolation"]
+        }
+      ]
+    },
+    {
+      "id": "try-trip",
+      "type": "check",
+      "title": "After a click",
+      "item": {
+        "id": "reset-again",
+        "type": "choice",
+        "skills": ["practical.safety.lockout"],
+        "prompt": "A breaker has opened. You unplug the heater and switch it on. It opens at once. What is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Try again, a little faster than the first time.",
+            "feedback": "Doing this again and again can start a fire."
+          },
+          {
+            "id": "b",
+            "text": "Leave it off, and call an electrician."
+          },
+          {
+            "id": "c",
+            "text": "Hold the handle at on.",
+            "feedback": "Most breakers open anyway. The fault is still there."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is the reason gone?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The heater was not the reason. There may be a short circuit.",
+        "difficulty": 1.7,
+        "sources": ["uw-reset"]
+      },
+      "others": [
+        {
+          "id": "middle",
+          "type": "choice",
+          "skills": ["practical.safety.lockout"],
+          "prompt": "The handle of one breaker stands in the middle, between on and off. What does it mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is half on.",
+              "feedback": "A breaker has no half."
+            },
+            {
+              "id": "b",
+              "text": "It has opened by itself."
+            },
+            {
+              "id": "c",
+              "text": "Somebody has put a lock on it.",
+              "feedback": "You would see a lock."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of the model.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After a trip, many handles stop in the middle. First find out why.",
+          "difficulty": 1.2,
+          "sources": ["sce"]
+        },
+        {
+          "id": "why-panel",
+          "type": "choice",
+          "skills": ["practical.safety.lockout"],
+          "prompt": "One breaker is off and locked. A helper wants to pull it out of the panel. Why is this work for trained people only?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The metal bar behind the breaker is still live."
+            },
+            {
+              "id": "b",
+              "text": "The breaker could be hot.",
+              "feedback": "There is a worse reason."
+            },
+            {
+              "id": "c",
+              "text": "The lock could get lost.",
+              "feedback": "What is behind the breaker?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does the breaker get its power?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One breaker cuts off the wires that leave it, and not the bar that feeds it.",
+          "difficulty": 2.2,
+          "sources": ["fhb-panel"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Wire it and test it”, the walls are still open, and somebody wants to close them."
+    }
+  ]
+}

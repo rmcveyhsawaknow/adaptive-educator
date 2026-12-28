@@ -1,0 +1,312 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-gate-is-a-matrix",
+  "title": "A gate is a matrix",
+  "summary": "Apply a gate to a state by multiplying, and combine gates in the right order.",
+  "skills": ["science.quantum.gate-matrices", "science.quantum.state-vectors"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ket",
+        "type": "choice",
+        "skills": ["science.quantum.state-vectors"],
+        "prompt": "What does the upper number in the column of a state tell?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the amplitude of 0"
+          },
+          {
+            "id": "b",
+            "text": "the chance of 0",
+            "feedback": "You still have to square its length."
+          },
+          {
+            "id": "c",
+            "text": "the phase of the state",
+            "feedback": "The phase is in the lower number."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which result comes first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Its squared length is the chance of 0.",
+        "difficulty": 2.4,
+        "sources": ["info"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Four numbers for a gate",
+      "body": "You know from grade 12 how a matrix moves the corners of a figure. A gate moves the arrow of a qubit. Could one small table of four numbers hold a whole gate?"
+    },
+    {
+      "id": "four",
+      "type": "math",
+      "title": "Four gates",
+      "tex": "\\begin{gathered}X=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}\\quad Z=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}\\\\[6pt] S=\\begin{pmatrix}1&0\\\\0&i\\end{pmatrix}\\\\[6pt] H=\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}\\end{gathered}",
+      "spoken": "X has the rows 0, 1 and 1, 0. Z has the rows 1, 0 and 0, minus 1. S has the rows 1, 0 and 0, i. H is 1 over root 2 times the rows 1, 1 and 1, minus 1.",
+      "body": "A useful trick: the *first column* is what the gate makes of $|0\\rangle$, and the *second column* is what it makes of $|1\\rangle$. So the first column of X is $|1\\rangle$, because X turns 0 into 1.",
+      "sources": ["info", "qubit-page"]
+    },
+    {
+      "id": "apply",
+      "type": "math",
+      "title": "Row times column",
+      "tex": "\\begin{gathered}H|1\\rangle=\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}\\begin{pmatrix}0\\\\1\\end{pmatrix}\\\\[6pt] =\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1\\\\-1\\end{pmatrix}\\end{gathered}",
+      "spoken": "H times the column with 0 above 1 is 1 over root 2 times the column with 1 above minus 1.",
+      "body": "To apply a gate, multiply the matrix by the column: each *row* times the column. Upper number: $1\\cdot 0+1\\cdot 1=1$. Lower number: $1\\cdot 0+(-1)\\cdot 1=-1$. This is the equator at phase 180, as you know it from the sphere.",
+      "sources": ["info"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Apply S to the state $\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1\\\\1\\end{pmatrix}$.",
+      "work": [
+        "Upper number: $1\\cdot 1+0\\cdot 1=1$.",
+        "Lower number: $0\\cdot 1+i\\cdot 1=i$.",
+        "The factor $\\frac{1}{\\sqrt{2}}$ stays in front."
+      ],
+      "answer": "$\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1\\\\i\\end{pmatrix}$. This is phase 90 on the equator."
+    },
+    {
+      "id": "order",
+      "type": "text",
+      "title": "The first gate stands on the right",
+      "body": "Two gates in a row: first X, then H. The state is multiplied by X first, so X stands *next to the state*: $H\\,X\\,|\\psi\\rangle$. In a circuit you read from left to right. In the formula, the first gate is on the right. It is easy to mix this up.",
+      "sources": ["ibm-circuits"]
+    },
+    {
+      "id": "unitary",
+      "type": "text",
+      "title": "Only some matrices are gates",
+      "body": "A gate must keep the length 1, or the chances would no longer add up. A matrix that does this is called **unitary**. To test it, multiply it by its partner $U^\\dagger$: swap rows and columns, and change each $i$ into $-i$. The result must be the matrix with 1 on the diagonal and 0 elsewhere. The partner is also the gate that undoes $U$.",
+      "sources": ["info", "qubit-page"]
+    },
+    {
+      "id": "try-apply",
+      "type": "check",
+      "title": "Multiply",
+      "item": {
+        "id": "apply-z",
+        "type": "choice",
+        "skills": ["science.quantum.gate-matrices"],
+        "prompt": "What is $Z$ times $\\begin{pmatrix}0.6\\\\0.8i\\end{pmatrix}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\begin{pmatrix}0.8i\\\\0.6\\end{pmatrix}$",
+            "feedback": "This is X. It swaps the two numbers."
+          },
+          {
+            "id": "b",
+            "text": "$\\begin{pmatrix}0.6\\\\0.8i\\end{pmatrix}$",
+            "feedback": "Z does change this state. Look at its lower row."
+          },
+          {
+            "id": "c",
+            "text": "$\\begin{pmatrix}0.6\\\\-0.8i\\end{pmatrix}$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Multiply each row of Z by the column.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The upper row 1, 0 keeps 0.6. The lower row 0, −1 changes the sign of the lower number.",
+        "difficulty": 2.9,
+        "sources": ["info"]
+      },
+      "others": [
+        {
+          "id": "apply-easy",
+          "type": "choice",
+          "skills": ["science.quantum.gate-matrices"],
+          "prompt": "What is $X$ times $\\begin{pmatrix}0.6\\\\0.8\\end{pmatrix}$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\begin{pmatrix}0.8\\\\0.6\\end{pmatrix}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\begin{pmatrix}0.6\\\\0.8\\end{pmatrix}$",
+              "feedback": "X does change this state."
+            },
+            {
+              "id": "c",
+              "text": "$\\begin{pmatrix}0.6\\\\-0.8\\end{pmatrix}$",
+              "feedback": "This is Z."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "The upper row of X is 0, 1. Which number does it pick?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "X swaps the two numbers.",
+          "difficulty": 2.4,
+          "sources": ["info"]
+        },
+        {
+          "id": "apply-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.gate-matrices"],
+          "prompt": "Apply H to the state $\\begin{pmatrix}0.6\\\\0.8\\end{pmatrix}$. How large is the chance of 0 then, in percent?",
+          "answer": 98,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Add the two numbers, divide by $\\sqrt{2}$, and square.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Upper number: $\\frac{0.6+0.8}{\\sqrt{2}}=\\frac{1.4}{\\sqrt{2}}$. Its square is $\\frac{1.96}{2}=0.98$.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "This is the chance of 1."
+            },
+            {
+              "answer": 36,
+              "feedback": "This is the chance before the gate."
+            },
+            {
+              "answer": 50,
+              "feedback": "H makes an even mix only from 0 and from 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Order and length",
+      "item": {
+        "id": "order-right",
+        "type": "choice",
+        "skills": ["science.quantum.gate-matrices"],
+        "prompt": "A circuit shows H first, and then S. Which formula is right?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$H\\,S\\,|\\psi\\rangle$",
+            "feedback": "Here, S works first."
+          },
+          {
+            "id": "b",
+            "text": "$S\\,H\\,|\\psi\\rangle$"
+          },
+          {
+            "id": "c",
+            "text": "$|\\psi\\rangle\\,H\\,S$",
+            "feedback": "The column stands on the right of the matrices."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which gate touches the state first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "H works first, so it stands next to the state.",
+        "difficulty": 2.9,
+        "sources": ["ibm-circuits"]
+      },
+      "others": [
+        {
+          "id": "square-easy",
+          "type": "choice",
+          "skills": ["science.quantum.gate-matrices"],
+          "prompt": "What is X times X?",
+          "options": [
+            {
+              "id": "a",
+              "text": "X again",
+              "feedback": "Swap twice, and see."
+            },
+            {
+              "id": "b",
+              "text": "the matrix with only zeros",
+              "feedback": "Then the state would be gone."
+            },
+            {
+              "id": "c",
+              "text": "the matrix that changes nothing"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens to a state if you swap it twice?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Swapping twice brings everything back. This matrix has 1 on the diagonal.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "square-hard",
+          "type": "choice",
+          "skills": ["science.quantum.gate-matrices"],
+          "prompt": "Which matrix is **not** a gate?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\begin{pmatrix}0&-i\\\\i&0\\end{pmatrix}$",
+              "feedback": "It keeps the length. Its square is the matrix that changes nothing."
+            },
+            {
+              "id": "b",
+              "text": "$\\begin{pmatrix}i&0\\\\0&i\\end{pmatrix}$",
+              "feedback": "It turns both numbers in the same way and keeps the length."
+            },
+            {
+              "id": "c",
+              "text": "$\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look at each column. Is its length 1?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It turns $|1\\rangle$ into the column with 1 above 1. This has the length $\\sqrt{2}$, and not 1.",
+          "difficulty": 3.4,
+          "sources": ["info"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Said backward",
+      "body": "A cookbook says “bake after you have stirred”. The sentence names the second step first. Where else does the order of words not match the order of steps?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Two qubits, four numbers”. The columns grow."
+    }
+  ]
+}

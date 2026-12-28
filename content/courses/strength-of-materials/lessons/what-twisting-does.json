@@ -1,0 +1,301 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-twisting-does",
+  "title": "What twisting does",
+  "summary": "Find the highest stress in a shaft that twists, and check the shaft of a power station.",
+  "skills": ["engineering.core.bending-twisting"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-moment",
+        "type": "numeric",
+        "skills": ["engineering.core.bending-twisting"],
+        "prompt": "A beam spans 2 m and carries 6 kN in its middle. How large is the largest bending moment, in kN·m?",
+        "answer": 3,
+        "unit": "kN·m",
+        "hints": [
+          {
+            "text": "For a load in the middle, the moment is $F \\cdot L \\div 4$.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$6 \\times 2 \\div 4 = 3$ kN·m.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "Divide by 4."
+          },
+          {
+            "answer": 6,
+            "feedback": "Each support takes half, and it is only 1 m away."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A wet towel",
+      "body": "Wring out a wet towel. Your hands turn in opposite ways, and the cloth between them twists. A shaft feels the same, in a drill, a car and a wind turbine. You just don’t see it."
+    },
+    {
+      "id": "twist",
+      "type": "image",
+      "title": "Slices that slide",
+      "image": {
+        "src": "media/shaft.svg",
+        "alt": "The end of a round shaft that is twisted. Arrows show the stress. It is zero in the middle and grows evenly to the edge, at radius r."
+      },
+      "body": "In a twisted shaft, each thin slice wants to slide on the next one. A stress that acts *along* a face like this, and not at a right angle to it, is a **shear stress**. In the middle of the shaft it is zero. At the edge it is largest. So here, too, the material in the middle does little work.",
+      "sources": ["mst"]
+    },
+    {
+      "id": "torsion",
+      "type": "math",
+      "title": "The highest stress",
+      "tex": "\\tau = \\frac{16\\,T}{\\pi\\,d^3}",
+      "spoken": "Shear stress tau equals sixteen times torque T, divided by pi times diameter d cubed.",
+      "body": "This holds for a solid round shaft. $T$ is the torque, and $d$ is the thickness. Books also write $\\tau = T r / J$. It is the same.\n\nThe thickness counts *three* times. A shaft that is twice as thick carries eight times the torque.",
+      "sources": ["mst"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A drill shaft is 10 mm thick and carries a torque of 20 N·m. How large is the shear stress?",
+      "work": [
+        "In millimeters: $T = 20{,}000$ N·mm.",
+        "$16 \\times 20{,}000 = 320{,}000$.",
+        "$\\pi \\times 10^3 = 3142$.",
+        "$320{,}000 \\div 3142 = 102$ MPa."
+      ],
+      "answer": "About 102 MPa. Is that much? The next step tells you what to compare it with."
+    },
+    {
+      "id": "shear-limit",
+      "type": "text",
+      "title": "How much can it take?",
+      "body": "In shear, a metal gives way earlier than when you pull it. A careful rule takes *half* the yield strength. For a steel that yields at 350 MPa, this is 175 MPa. So the drill shaft holds, if it is made of such steel.",
+      "sources": ["iitm"]
+    },
+    {
+      "id": "hollow",
+      "type": "text",
+      "title": "Take out the middle",
+      "body": "The middle does little. So take it out! A tube 60 mm wide with a hole of 30 mm carries 94% of the torque of a solid shaft, and it weighs only 75%. That is why the drive shaft under a truck is a tube."
+    },
+    {
+      "id": "try-twist",
+      "type": "check",
+      "title": "A mixer",
+      "item": {
+        "id": "mixer-shaft",
+        "type": "numeric",
+        "skills": ["engineering.core.bending-twisting"],
+        "prompt": "The shaft of a mixer is 20 mm thick. The torque is 78.5 N·m, or 78,500 N·mm. How large is the shear stress? Use $\\pi = 3.14$.",
+        "answer": 50,
+        "unit": "MPa",
+        "hints": [
+          {
+            "text": "Work in newtons and millimeters. The thickness goes in three times.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$16 \\times 78{,}500 = 1{,}256{,}000$. $3.14 \\times 20^3 = 25{,}120$. The result is 50 MPa.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 400,
+            "feedback": "You used the radius, 10 mm. This formula takes the full thickness."
+          },
+          {
+            "answer": 1000,
+            "feedback": "You squared the thickness. It counts three times."
+          },
+          {
+            "answer": 3.125,
+            "feedback": "You left out the 16."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "twice-thick",
+          "type": "choice",
+          "skills": ["engineering.core.bending-twisting"],
+          "prompt": "You make a shaft twice as thick. The torque stays the same. What happens to the shear stress?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is half as large.",
+              "feedback": "The thickness counts three times."
+            },
+            {
+              "id": "b",
+              "text": "It is a quarter as large.",
+              "feedback": "The thickness counts three times, not twice."
+            },
+            {
+              "id": "c",
+              "text": "It is an eighth as large."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "The formula has $d^3$ below the line.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2 \\times 2 \\times 2 = 8$.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "needed-d",
+          "type": "numeric",
+          "skills": ["engineering.core.bending-twisting"],
+          "prompt": "A shaft must carry 1,000 N·m with at most 40.8 MPa. Use $16 \\div \\pi = 5.1$. How thick must it be, in millimeters?",
+          "answer": 50,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "Turn the formula around to get $d^3$. Then find the number that gives it when you multiply it three times.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$d^3 = 5.1 \\times 1{,}000{,}000 \\div 40.8 = 125{,}000$, and $50^3 = 125{,}000$.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 125000,
+              "feedback": "This is the thickness cubed."
+            },
+            {
+              "answer": 353.6,
+              "feedback": "You took the square root. You need the third root."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "station-hook",
+      "type": "text",
+      "title": "The shaft of your station",
+      "body": "Now the big one. All engineering courses in this app work on the same machine, a **pumped-storage power station**. It is made up. “Design a machine” hands you its shaft: solid steel, 0.60 m thick. The largest torque is 1.40 MN·m. That is 1,400,000,000 N·mm. The steel yields at 350 MPa."
+    },
+    {
+      "id": "station-check",
+      "type": "check",
+      "title": "Does the shaft hold?",
+      "item": {
+        "id": "station-shaft",
+        "type": "numeric",
+        "skills": ["engineering.core.bending-twisting"],
+        "prompt": "How large is the highest shear stress in this shaft? Take $16 \\div \\pi = 5.09$, and $600^3 = 216{,}000{,}000$ mm³.",
+        "answer": 33,
+        "unit": "MPa",
+        "hints": [
+          {
+            "text": "Multiply the torque by 5.09. Then divide by the thickness cubed.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$5.09 \\times 1{,}400{,}000{,}000 \\div 216{,}000{,}000 = 33$ MPa.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 6.5,
+            "feedback": "You left out the 5.09."
+          },
+          {
+            "answer": 264,
+            "feedback": "You used the radius of 300 mm."
+          }
+        ],
+        "tolerance": 0.4
+      },
+      "others": [
+        {
+          "id": "station-ok",
+          "type": "choice",
+          "skills": ["engineering.core.bending-twisting"],
+          "prompt": "The shear stress in the shaft is 33 MPa. By our careful rule, the steel takes half of 350 MPa. Does the shaft hold?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, with a factor of about 5."
+            },
+            {
+              "id": "b",
+              "text": "Yes, but only just.",
+              "feedback": "Compare 33 with 175."
+            },
+            {
+              "id": "c",
+              "text": "No, because 33 is less than 175.",
+              "feedback": "Less stress than allowed is good."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Half of 350 is 175. How many times does 33 fit into it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$175 \\div 33 = 5.3$. So there is a lot of reserve against twisting.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "station-more",
+          "type": "choice",
+          "skills": ["engineering.core.bending-twisting"],
+          "prompt": "The same shaft could be thinner if only this torque counted. Why would a designer still leave it at 0.60 m?",
+          "options": [
+            {
+              "id": "a",
+              "text": "because thick shafts turn faster",
+              "feedback": "The speed comes from the grid, not from the thickness."
+            },
+            {
+              "id": "b",
+              "text": "because it also bends, starts and stops thousands of times, and must not shake"
+            },
+            {
+              "id": "c",
+              "text": "because the formula works only for thick shafts",
+              "feedback": "It works for any solid round shaft."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is twisting the only thing that happens to it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One formula answers one question. “Machines in motion” and “Design a machine” look at the others.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Around you",
+      "body": "Which things around you are twisted while they work? Think of screwdrivers, keys and taps. Which one is thinnest?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “How parts fail”. An airplane loses its roof on a normal flight."
+    }
+  ]
+}
