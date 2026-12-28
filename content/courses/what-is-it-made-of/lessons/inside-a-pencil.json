@@ -1,0 +1,219 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "inside-a-pencil",
+  "title": "Inside a pencil",
+  "summary": "Find five materials in one pencil.",
+  "skills": ["science.matter.describe-materials"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-rain",
+        "type": "choice",
+        "skills": ["science.matter.describe-materials"],
+        "prompt": "Why is plastic good for a rain coat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is as hard as a big gray rock.",
+            "feedback": "Could you put on a rock?"
+          },
+          {
+            "id": "b",
+            "text": "It soaks up the water.",
+            "feedback": "Then you would get wet."
+          },
+          {
+            "id": "c",
+            "text": "It bends and keeps the water out."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What did the drop do on the plastic?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A rain coat must bend, and it must keep you dry.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "whole",
+      "type": "scene",
+      "title": "A pencil",
+      "cue": "show",
+      "target": "pencil",
+      "model": "pencil",
+      "view": "complete",
+      "body": "You use it each day: a pencil. How many materials do you see?",
+      "sources": ["madehow-pencil"]
+    },
+    {
+      "id": "cut",
+      "type": "scene",
+      "title": "Look inside",
+      "cue": "show",
+      "target": "pencil",
+      "model": "pencil",
+      "view": "cutaway",
+      "body": "Now it is cut open. The gray part in the middle is the core. It goes from one end to the other. We call it the lead. It is made of graphite and clay.",
+      "sources": ["madehow-pencil"]
+    },
+    {
+      "id": "parts",
+      "type": "scene",
+      "title": "All the parts",
+      "cue": "show",
+      "target": "pencil",
+      "model": "pencil",
+      "view": "complete",
+      "step": "parts",
+      "body": "Here are all the parts. Wood is hard, but a sharpener can cut it. The gray core rubs off on paper.",
+      "sources": ["madehow-pencil"]
+    },
+    {
+      "id": "end",
+      "type": "scene",
+      "title": "At the end",
+      "cue": "show",
+      "target": "pencil",
+      "model": "pencil",
+      "view": "complete",
+      "step": "end",
+      "body": "The metal is thin. It can be bent around the wood. The eraser is made of rubber. It is soft, and it bends.",
+      "sources": ["madehow-pencil"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Why is the outside made of wood?",
+      "work": ["The core is thin. It breaks fast.", "Wood is hard."],
+      "answer": "The wood keeps the core from breaking."
+    },
+    {
+      "id": "try-pencil",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "core-job",
+        "type": "choice",
+        "skills": ["science.matter.describe-materials"],
+        "prompt": "Which part of the pencil makes the marks on the paper?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the gray core"
+          },
+          {
+            "id": "b",
+            "text": "the paint",
+            "feedback": "The paint stays on the outside."
+          },
+          {
+            "id": "c",
+            "text": "the wood",
+            "feedback": "Wood does not rub off on paper."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which part touches the paper at the point?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The gray core is soft. Bits of it rub off on the paper.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "eraser-stuff",
+          "type": "choice",
+          "skills": ["science.matter.describe-materials"],
+          "prompt": "What is an eraser like?",
+          "options": [
+            {
+              "id": "a",
+              "text": "clear and hard",
+              "feedback": "You can not see through it."
+            },
+            {
+              "id": "b",
+              "text": "soft and bendy"
+            },
+            {
+              "id": "c",
+              "text": "hard and cold",
+              "feedback": "That is more like metal."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Push on it with your finger.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An eraser is made of rubber. It is soft and it bends.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "build-pencil",
+          "type": "order",
+          "skills": ["science.matter.describe-materials"],
+          "prompt": "How is a pencil made? Put it in order.",
+          "entries": [
+            {
+              "id": "groove",
+              "text": "The core goes into a piece of wood."
+            },
+            {
+              "id": "top",
+              "text": "More wood is glued on top."
+            },
+            {
+              "id": "paint",
+              "text": "It gets paint."
+            },
+            {
+              "id": "band",
+              "text": "The band and the eraser go on the end."
+            }
+          ],
+          "hints": [
+            {
+              "text": "The inside comes first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First the core and the wood, then paint, then the metal band with the eraser.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "What would a pencil be like with no wood?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look at a shoe. How many materials can you find?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you take a pencil apart."
+    }
+  ]
+}
