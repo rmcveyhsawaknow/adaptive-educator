@@ -1,5 +1,6 @@
 // Shapes and small steps that many scripts of study models need. Lengths in meters.
 import {
+  BoxGeometry,
   CatmullRomCurve3,
   CylinderGeometry,
   ExtrudeGeometry,
@@ -88,3 +89,56 @@ export function workshop(tier: Tier) {
 
 export const smoothPath = (points: readonly Point[], closed = false) =>
   new CatmullRomCurve3(points.map(vector), closed, 'centripetal')
+
+const STROKES: Record<string, readonly (readonly [number, number])[]> = {
+  N: [
+    [-0.35, -0.5],
+    [-0.35, 0.5],
+    [0.35, -0.5],
+    [0.35, 0.5],
+  ],
+  E: [
+    [0.32, 0.5],
+    [-0.32, 0.5],
+    [-0.32, 0],
+    [0.2, 0],
+    [-0.32, 0],
+    [-0.32, -0.5],
+    [0.32, -0.5],
+  ],
+  S: [
+    [0.32, 0.38],
+    [0.16, 0.5],
+    [-0.16, 0.5],
+    [-0.32, 0.32],
+    [-0.2, 0.08],
+    [0.2, -0.08],
+    [0.32, -0.32],
+    [0.16, -0.5],
+    [-0.16, -0.5],
+    [-0.32, -0.38],
+  ],
+  W: [
+    [-0.48, 0.5],
+    [-0.24, -0.5],
+    [0, 0.3],
+    [0.24, -0.5],
+    [0.48, 0.5],
+  ],
+}
+
+/** The strokes of a letter, flat in x and y and `thick` along z, with its middle at 0. */
+export const letter = (
+  name: keyof typeof STROKES & string,
+  size: number,
+  thick: number,
+): BufferGeometry[] => {
+  const points = STROKES[name]!
+  return points.slice(1).map(([x, y], i) => {
+    const [fromX, fromY] = points[i]!
+    const [across, up] = [(x - fromX) * size, (y - fromY) * size]
+    return new BoxGeometry(Math.hypot(across, up) + size * 0.16, size * 0.17, thick)
+      .rotateZ(Math.atan2(up, across))
+      .translate(((x + fromX) / 2) * size, ((y + fromY) / 2) * size, 0)
+  })
+}
