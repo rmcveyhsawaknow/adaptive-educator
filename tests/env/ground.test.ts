@@ -2,8 +2,8 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { BufferAttribute, Group, Mesh, MeshBasicMaterial, PlaneGeometry, Raycaster, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import { buildSiteForm, clearOf, TALLEST, usualHeight } from '../../src/env/places/forms.ts'
-import { footprint, GRID, levelGround } from '../../src/env/places/ground.ts'
-import type { Journey, Site } from '../../src/env/places/journey.ts'
+import { footprint, GRID, levelGround, SURFACE } from '../../src/env/places/ground.ts'
+import { isOpen, type Journey, type Site } from '../../src/env/places/journey.ts'
 
 /** Builds the ground as a room draws it. */
 function draw(land: ReturnType<typeof levelGround>): Mesh {
@@ -30,9 +30,10 @@ function gaps(site: Site, seed: number) {
     things.map(({ object }) => footprint(object)),
   )
   const mesh = draw(land)
-  // The sea has its own rule: things float there.
-  const dry = things.filter(({ object }) => site.water !== 'sea' || object.position.z > -30)
-  return dry.flatMap(({ form, tall, object }) => {
+  /** What carries a thing: the ground, or the surface of a sea or a lake where that is higher. */
+  const carrier = ({ x, y, z }: Vector3) =>
+    isOpen(site.water) && -z >= SURFACE.near ? Math.max(y, SURFACE.height) : y
+  return things.flatMap(({ form, tall, object }) => {
     const at = footprint(object)
     const bottom = land.under(at)
     const sides = [-0.5, 0, 0.5]
@@ -40,7 +41,7 @@ function gaps(site: Site, seed: number) {
       sides.map((sz) => {
         const from = new Vector3(at.x + sx * at.wide, 200, at.z + sz * at.deep)
         const [hit] = new Raycaster(from, new Vector3(0, -1, 0)).intersectObject(mesh)
-        return { form, tall, above: hit ? bottom - hit.point.y : 0 }
+        return { form, tall, above: hit ? bottom - carrier(hit.point) : 0 }
       }),
     )
   })
@@ -103,6 +104,20 @@ describe('the ground of a site', () => {
       for (const z of [-15, -20]) expect(river!.height(x, z)).toBeLessThan(0.03)
       for (const z of [-46, -50, -80]) expect(sea!.height(x, z)).toBeLessThan(-0.3)
     }
+  })
+
+  it.each([1, 2, 3, 4, 5, 6])('carries homes in the water and at its edge, with hills %i', (seed) => {
+    // One at a time, because neighbors share their level.
+    for (const water of ['sea', 'lake'])
+      for (const x of [-75, -45, -10, 20, 60, 75])
+        for (const z of [28, 34, 38, 42, 60])
+          for (const form of ['stilt-house', 'canoe']) {
+            const points = [{ id: 'a', form, x, z }]
+            for (const { above } of gaps({ land: 'grass', water, points } as unknown as Site, seed)) {
+              expect(above, `${form} at ${x}, ${z} hangs in the air`).toBeLessThan(0.01)
+              expect(above, `${form} at ${x}, ${z} is buried`).toBeGreaterThan(-0.5)
+            }
+          }
   })
 
   it.each([1, 2, 3, 4, 5, 6])('never sinks a canoe near the shore, with hills %i', (seed) => {

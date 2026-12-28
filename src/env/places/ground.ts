@@ -37,7 +37,9 @@ function hills(x: number, z: number, seed: number, water: Site['water']): number
     Math.sin(x * 0.061 + seed) * Math.cos(z * 0.053 - seed * 1.7) +
     0.5 * Math.sin(x * 0.13 + z * 0.11 + seed * 3)
   const height = MathUtils.smoothstep(Math.hypot(x, z), 45, 95) * (wave * 5 + 4)
-  // The land stays low along a river.
+  // The land gets low toward a shore, or a hill there would bury what stands at the edge of the water.
+  if (isOpen(water)) return height * (1 - MathUtils.smoothstep(-z, 5, SURFACE.near))
+  // It stays low along a river too.
   return water === 'river' ? height * MathUtils.smoothstep(Math.abs(z + RIVER.far), 6, 30) : height
 }
 
