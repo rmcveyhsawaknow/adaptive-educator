@@ -1,0 +1,280 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "titration-setup",
+  "name": "Titration set-up",
+  "kind": "machine",
+  "summary": "A base drops from a burette into a beaker with an acid, until the acid is used up. The volume of the base then tells how much acid there was.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the glass, the liquids and the stirrer"
+  },
+  "groups": [
+    {
+      "id": "add",
+      "name": "Adding the base"
+    },
+    {
+      "id": "mix",
+      "name": "Beaker and stirrer"
+    },
+    {
+      "id": "read",
+      "name": "Reading the pH"
+    },
+    {
+      "id": "hold",
+      "name": "Stand"
+    }
+  ],
+  "parts": [
+    {
+      "id": "burette",
+      "name": "Burette",
+      "about": "A long, clear glass tube with dark marks. The marks tell how much liquid has run out.",
+      "layer": "shell",
+      "group": "add",
+      "sources": ["carleton"]
+    },
+    {
+      "id": "base",
+      "name": "Base",
+      "about": "The light blue liquid in the burette. Its concentration is known exactly. Here it is sodium hydroxide.",
+      "layer": "shell",
+      "group": "add",
+      "sources": ["carleton"]
+    },
+    {
+      "id": "tap",
+      "name": "Tap",
+      "about": "A blue tap under the tube, also called a stopcock. With the handle along the tube, the base can run. With the handle across, it is shut.",
+      "layer": "inside",
+      "group": "add"
+    },
+    {
+      "id": "drop",
+      "name": "Drop",
+      "about": "One small blue drop at a time falls from the tip into the beaker.",
+      "layer": "inside",
+      "group": "add"
+    },
+    {
+      "id": "beaker",
+      "name": "Beaker",
+      "about": "A clear glass beaker. It holds the sample.",
+      "layer": "shell",
+      "group": "mix"
+    },
+    {
+      "id": "sample",
+      "name": "Sample",
+      "about": "The liquid in the beaker. It has an unknown amount of acid in it, and a few drops of an indicator. It is clear at first and pink at the end.",
+      "layer": "shell",
+      "group": "mix",
+      "sources": ["carleton"]
+    },
+    {
+      "id": "pink-cloud",
+      "name": "Pink cloud",
+      "about": "A pink spot where a drop goes in. There is too much base there for a moment. The stirring makes it go away.",
+      "layer": "inside",
+      "group": "mix"
+    },
+    {
+      "id": "stir-bar",
+      "name": "Stirring bar",
+      "about": "A small white bar on the floor of the beaker. There is a magnet in it. It turns and mixes the liquid.",
+      "layer": "inside",
+      "group": "mix",
+      "sources": ["carleton"]
+    },
+    {
+      "id": "stirrer",
+      "name": "Stirrer",
+      "about": "A light gray case under the beaker, with a knob at the front. It is hollow, and it has a motor in it.",
+      "layer": "shell",
+      "group": "mix",
+      "sources": ["carleton"]
+    },
+    {
+      "id": "motor",
+      "name": "Motor",
+      "about": "A round metal motor in the case. It turns the red magnet.",
+      "layer": "inside",
+      "group": "mix"
+    },
+    {
+      "id": "magnet",
+      "name": "Magnet",
+      "about": "A red bar in the case. It turns under the beaker and pulls the white bar along, without touching it.",
+      "layer": "inside",
+      "group": "mix"
+    },
+    {
+      "id": "electrode",
+      "name": "pH electrode",
+      "about": "A glass tube with a thin glass bulb at its end. The bulb is in the sample. A voltage forms across its glass, and it depends on the pH.",
+      "layer": "inside",
+      "group": "read",
+      "sources": ["usgs-ph"]
+    },
+    {
+      "id": "silver-wire",
+      "name": "Silver wire",
+      "about": "A thin wire in the glass tube. It passes the voltage on to the meter.",
+      "layer": "inside",
+      "group": "read",
+      "sources": ["usgs-ph"]
+    },
+    {
+      "id": "meter",
+      "name": "pH meter",
+      "about": "A dark box on the left, with a cable to the electrode. It turns the voltage into a pH. In the model its screen is lit, but it stays blank.",
+      "layer": "outside",
+      "group": "read",
+      "sources": ["usgs-ph"]
+    },
+    {
+      "id": "stand",
+      "name": "Stand",
+      "about": "A heavy plate with a tall metal rod.",
+      "layer": "outside",
+      "group": "hold"
+    },
+    {
+      "id": "clamps",
+      "name": "Clamps",
+      "about": "Two arms on the rod. The upper one holds the burette, and the lower one holds the electrode.",
+      "layer": "outside",
+      "group": "hold"
+    }
+  ],
+  "steps": [
+    {
+      "id": "ready",
+      "name": "Ready",
+      "body": "The burette is full, and the tap is shut. The sample is clear. The bar already turns.",
+      "parts": ["burette", "base", "tap", "sample", "stir-bar"],
+      "at": 0.02,
+      "sources": ["carleton"]
+    },
+    {
+      "id": "run",
+      "name": "The base runs in",
+      "body": "The tap is open, and drops fall into the beaker. Each bit of base uses up the same amount of acid. The magnet turns the bar, so that all of it mixes.",
+      "parts": ["base", "tap", "drop", "sample", "stir-bar", "magnet"],
+      "at": 0.293,
+      "sources": ["carleton"]
+    },
+    {
+      "id": "near",
+      "name": "Close to the end",
+      "body": "Each drop leaves a pink cloud, which fades more and more slowly. Now the base has to go in drop by drop. The pH starts to climb fast.",
+      "parts": ["pink-cloud", "sample", "electrode", "meter"],
+      "at": 0.7,
+      "sources": ["carleton", "boston"]
+    },
+    {
+      "id": "turn",
+      "name": "One drop too many",
+      "body": "The acid is used up. One more drop turns the whole sample pink, and the color stays. The tap has to be shut at once.",
+      "parts": ["sample", "tap"],
+      "at": 0.855,
+      "sources": ["carleton"]
+    },
+    {
+      "id": "read",
+      "name": "Read the burette",
+      "body": "The tap is shut. The level in the burette has sunk by half. This volume, times the concentration of the base, tells how much base went in. With an acid that gives one H⁺, there was just as much acid.",
+      "parts": ["burette", "base", "tap"],
+      "at": 0.95,
+      "sources": ["carleton"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "base-added",
+      "name": "base added",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "value": 25,
+      "unit": "mL"
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "readings": [
+    {
+      "property": "base-amount",
+      "name": "amount of base added",
+      "setting": "base-added",
+      "unit": "mmol",
+      "from": 0,
+      "to": 5
+    }
+  ],
+  "facts": [
+    {
+      "text": "The reading is for a base with 0.100 mol in each liter. So each milliliter brings 0.1 mmol.",
+      "sources": ["carleton"]
+    },
+    {
+      "text": "The bar must not hit the electrode. Its glass bulb is thin and breaks easily.",
+      "sources": ["carleton", "boston"]
+    },
+    {
+      "text": "A pH meter has to be set with buffers first. These are liquids whose pH is known and hardly changes.",
+      "sources": ["usgs-ph"]
+    }
+  ],
+  "simplifies": [
+    "The base has no color in real life. Here it is light blue, so that you can see its level.",
+    "The burette is drawn shorter than a real one, which is often longer than half a meter. It also has fewer marks and no numbers.",
+    "The cycle takes seconds. A real titration takes several minutes, and many more drops than the twelve that are shown.",
+    "The picture always runs until half of the base is used. It does not change with the setting.",
+    "The bar turns much faster in real life.",
+    "The electrode has a second part inside, with a liquid and a tiny opening to the sample. It is left out.",
+    "The path of the liquid through the tap is hidden. A hole goes through the plug, and the handle shows where it points.",
+    "The stirrer has no cable and no electronics here. The magnet is drawn as one plain bar.",
+    "The volume that the drops add to the beaker is drawn a little too small.",
+    "The set-up is our own design."
+  ],
+  "sources": [
+    {
+      "id": "carleton",
+      "title": "Acid-Base Titration",
+      "publisher": "Carleton University",
+      "url": "https://carleton.ca/chemistry/wp-content/uploads/sites/138/Acid-Base-Titration.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The equivalence point of a strong acid/strong base titration occurs at pH = 7.",
+        "Add 3 drops of phenolphthalein."
+      ]
+    },
+    {
+      "id": "boston",
+      "title": "Experiment 17: Potentiometric Titration",
+      "publisher": "Boston College",
+      "url": "https://www.bc.edu/content/dam/bc1/schools/mcas/Chemistry/pdf/undergrad/lab-courses/gen/spring/pHtitration.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["the inflection in the titration curve at the equivalence point"]
+    },
+    {
+      "id": "usgs-ph",
+      "title": "Measurement of pH: Techniques and Methods 9-A6.4",
+      "publisher": "US Geological Survey",
+      "url": "https://pubs.usgs.gov/tm/09/a6.4/tm9a6.4.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "A unitless measurement defined as the negative base-10 logarithm of the hydrogen ion activity."
+      ]
+    }
+  ]
+}
