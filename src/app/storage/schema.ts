@@ -21,6 +21,7 @@ import type {
 import { PATHWAY_DOUBTS } from '../../engine/records.ts'
 import { INTERESTS } from '../../engine/interests.ts'
 import type { GradeBand, Modality } from '../../schema/content.ts'
+import type { AgeGroup } from '../screens/fields/age.ts'
 import type { Response } from '../assessment/score.ts'
 
 // The security policy forbids the generated code Zod would otherwise try to use.
@@ -60,6 +61,11 @@ export const preferencesSchema = z.strictObject({
   captions: z._default(z.boolean(), true),
   /** How the page about fields and industries lays them out. */
   fieldsAs: z._default(z.enum(['map', 'list']), 'map'),
+  /** Picked by an adult, for their working years. Null is "not given". docs/privacy.md, P13. */
+  ageGroup: z._default(
+    z.nullable(z.enum(['under-20', '20s', '30s', '40s', '50s', '60-and-up'] satisfies AgeGroup[])),
+    null,
+  ),
   /** In addition to the setting of the device. */
   reducedMotion: z.boolean(),
   /** `auto` follows the device. */

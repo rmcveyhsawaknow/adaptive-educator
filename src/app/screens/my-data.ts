@@ -4,6 +4,7 @@ import { resetStrengths } from '../../engine/learn.ts'
 import { saveProgressFile } from '../save-file.ts'
 import { hrefTo, type Route } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
+import { AGE_GROUPS } from './fields/age.ts'
 import { GRADE_BANDS } from './grade-bands.ts'
 
 /** What the engine keeps besides skills, in the words of the page. */
@@ -30,6 +31,7 @@ export const myData: ShowScreen = async ({ learner, store, go, reloadLearner }) 
     }
   const { profile } = learner
   const { id, nickname } = profile
+  const { ageGroup } = learner.preferences
   const [events, summaries, mastery, records, bookmarks] = await Promise.all([
     store.events(id),
     store.eventSummaries(id),
@@ -87,6 +89,19 @@ export const myData: ShowScreen = async ({ learner, store, go, reloadLearner }) 
       ],
     })
 
+  const removeAge = async () => {
+    try {
+      await store.setPreferences(id, { ageGroup: null })
+    } catch (error) {
+      console.error(error)
+      say('stop', 'Your age group could not be removed. Try again.')
+      return
+    }
+    await reloadLearner()
+    toast('Your age group was removed.')
+    if (stillHere()) go({ name: 'settings', id: 'data' }, { replace: true })
+  }
+
   let closed = false
   /** False from the moment the address changes, which is before the next screen has loaded. */
   const stillHere = () => !closed && location.hash === hrefTo({ name: 'settings', id: 'data' })
@@ -143,6 +158,7 @@ export const myData: ShowScreen = async ({ learner, store, go, reloadLearner }) 
           count(profile.goals.length + profile.interests.length, 'pick', 'picks'),
         ),
         row('Your settings', 'Saved'),
+        ageGroup && row('Your age group', AGE_GROUPS[ageGroup].label),
         row('Answers and activities', count(activity, 'entry', 'entries')),
         row('What the app thinks you know and are good at', count(mastery.length, 'skill', 'skills')),
         ...FINDINGS.filter(([names]) => names.some((name) => records[name])).map(([, label]) =>
@@ -150,6 +166,7 @@ export const myData: ShowScreen = async ({ learner, store, go, reloadLearner }) 
         ),
         row('Places you stopped', count(bookmarks.length, 'activity', 'activities')),
       ),
+      ageGroup && button('Remove my age group', { onPress: () => void removeAge() }),
       button('Save a progress file', { onPress: () => void save() }),
       status,
       el(

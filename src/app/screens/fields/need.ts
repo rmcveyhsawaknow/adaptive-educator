@@ -1,0 +1,300 @@
+// The need for people in one field or industry, each number with its years, its kind and its source.
+import type { Figure, JobNeed, Need } from '../../../engine/need.ts'
+import type { FieldList } from '../../../schema/content-index.ts'
+import { button, choices, el, note, openDialog, type Child } from '../../../ui'
+import { AGE_GROUPS, workingYears, type AgeGroup, type AgeRange } from './age.ts'
+import {
+  directionMark,
+  EDUCATION_LABELS,
+  figureWords,
+  IN_PLACE,
+  KIND_LABELS,
+  PACE_WORDS,
+  percent,
+  PLACES,
+  whenWords,
+  type Mark,
+  type Place,
+} from './need-words.ts'
+
+/** Stands under every view of need. */
+export const CHOOSE = 'Pick what you care about. Need can change, and so can you.'
+
+export const markElement = ({ arrow, word }: Mark) =>
+  el('span', { class: 'need-mark' }, arrow && el('span', { 'aria-hidden': 'true' }, arrow), word)
+
+export interface NeedOptions {
+  needOf: (place: Place) => Need | undefined
+  sources: FieldList['sources']
+  /** Which place was looked at last. Changed here. */
+  shown: { place: Place }
+  age: () => AgeRange | undefined
+  /** For an adult: the group they picked, and how to save another. */
+  adult?: { group: () => AgeGroup | null; save: (group: AgeGroup | null) => Promise<void> }
+  year: number
+}
+
+export function needSection({ needOf, sources, shown, age, adult, year }: NeedOptions): HTMLElement {
+  const link = (key: string) => {
+    const source = sources[key]
+    return (
+      source &&
+      el(
+        'li',
+        {},
+        el(
+          'a',
+          { class: 'need-source', href: source.url, target: '_blank', rel: 'noopener noreferrer' },
+          source.title,
+        ),
+        `, ${source.publisher}. Read on ${source.accessed}.`,
+      )
+    )
+  }
+  /** A number never stands without its place, years, kind and sources. */
+  const figure = (shown: Figure, headline: string, text: string) =>
+    el(
+      'div',
+      { class: 'card need-figure' },
+      el('b', {}, headline),
+      el('p', {}, text),
+      shown.sum && el('small', {}, `Added up by this app from: ${shown.names.join('; ')}.`),
+      ...shown.notes.map((text) => el('small', {}, text)),
+      el(
+        'details',
+        {},
+        el('summary', {}, `${KIND_LABELS[shown.kind]}, ${whenWords(shown.when)}. Source`),
+        el('ul', {}, ...shown.sources.map(link)),
+      ),
+    )
+
+  const growth = ({ growth, small }: Need): Child[] => {
+    if (!growth) return []
+    const { percent: change, allWork, pace } = growth
+    const all = allWork ? ` All jobs: ${percent(allWork.value)}.` : ''
+    const text = `${figureWords(change)} ${whenWords(change.when)}.${all}${small ? ' Few people work in it, so even fast growth means few jobs.' : ''}`
+    return [
+      figure(
+        // The rate of all jobs has a source of its own.
+        { ...change, sources: [...new Set([...change.sources, ...(allWork?.sources ?? [])])] },
+        pace ? PACE_WORDS[pace] : 'Its growth',
+        text,
+      ),
+    ]
+  }
+  const job = ({ title, employed, growth, openings, pay, education }: JobNeed): Child => {
+    const figures = [employed, growth, openings, pay].filter((entry) => entry !== undefined)
+    if (!figures.length && !education) return null
+    return el(
+      'details',
+      {},
+      el('summary', {}, title),
+      education &&
+        el(
+          'div',
+          { class: 'need-figure' },
+          el('p', {}, 'Usual way in: ', el('b', {}, EDUCATION_LABELS[education.value])),
+          el('small', {}, `${KIND_LABELS[education.kind]}, ${whenWords(education.when)}.`),
+          el('ul', {}, ...education.sources.map(link)),
+        ),
+      ...figures.map((entry) => figure(entry, figureWords(entry), JOB_TEXT[entry.measure] ?? '')),
+    )
+  }
+  const later = ({ later }: Need): Child => {
+    const mark = directionMark(later.direction)
+    return el(
+      'div',
+      { class: 'card need-figure' },
+      el('b', {}, 'Later: ', markElement(mark)),
+      later.drivers.length === 0 && el('p', {}, 'We found no source that says where it is heading.'),
+      ...later.drivers.map(({ title, body, until, direction, sources }) =>
+        el(
+          'details',
+          {},
+          el('summary', {}, `${title}: ${directionMark(direction).word.toLowerCase()}`),
+          el('p', {}, body),
+          el('small', {}, `Direction only${until ? `, up to ${until}` : ''}. Sources:`),
+          el('ul', {}, ...sources.map(link)),
+        ),
+      ),
+    )
+  }
+
+  const years = el('div')
+  const drawYears = (need: Need | undefined) => {
+    const when = need?.growth?.percent.when
+    const bar = workingYears(age(), when && ('to' in when ? when.to : when.year), year)
+    const at = (to: number) => `${Math.min(1, (to - bar.start) / (bar.end - bar.start)) * 100}%`
+    years.replaceChildren(
+      el(
+        'div',
+        { class: 'need-years' },
+        el('h3', {}, 'My working years'),
+        el(
+          'div',
+          { class: 'years-bar', 'aria-hidden': 'true' },
+          !!bar.counted && el('span', { class: 'counted', style: `inline-size: ${at(bar.counted)}` }),
+          !!bar.grown && el('span', { class: 'grown', style: `inset-inline-start: ${at(bar.grown)}` }),
+        ),
+        el(
+          'div',
+          { class: 'years-ends', 'aria-hidden': 'true' },
+          el('span', {}, `${bar.start}`),
+          el('span', {}, `${bar.end}`),
+        ),
+        el('p', {}, bar.words),
+        !!(bar.counted || bar.grown) &&
+          el(
+            'small',
+            { 'aria-hidden': 'true' },
+            [bar.counted && 'Dark: official numbers.', bar.grown && 'Line: age 18.']
+              .filter(Boolean)
+              .join(' '),
+          ),
+        askAge(),
+      ),
+    )
+  }
+  let asking = false
+  const askAge = (): Child => {
+    if (!adult) return null
+    const now = adult.group()
+    if (!asking)
+      return button(
+        now ? `Your age group: ${AGE_GROUPS[now].label}. Change it` : 'Show my own working years',
+        {
+          kind: 'quiet',
+          onPress() {
+            asking = true
+            draw()
+            years.querySelector<HTMLElement>('input:checked, input')?.focus()
+          },
+        },
+      )
+    const finish = () => {
+      asking = false
+      draw()
+      years.querySelector<HTMLElement>('button')?.focus()
+    }
+    const names = Object.entries(AGE_GROUPS).map(([value, { label }]) => ({
+      value: value as AgeGroup | 'none',
+      label,
+    }))
+    let picked: AgeGroup | 'none' | undefined = now ?? undefined
+    return el(
+      'div',
+      { class: 'card' },
+      choices<AgeGroup | 'none'>(
+        'Pick your age group',
+        [...names, ...(now ? [{ value: 'none' as const, label: 'Not given' }] : [])],
+        { chosen: now ? [now] : [], columns: 3, onChange: ([value]) => (picked = value) },
+      ),
+      el('small', {}, 'This stays on this device. You can remove it here or in My data.'),
+      button('Show them', {
+        kind: 'main',
+        onPress: () => {
+          if (!picked) return finish()
+          void adult.save(picked === 'none' ? null : picked).then(finish)
+        },
+      }),
+      button('Skip', { kind: 'quiet', onPress: finish }),
+    )
+  }
+
+  const status = el('p', { role: 'status', class: 'only-read' })
+  const body = el('div', { class: 'need-body' })
+  const draw = () => {
+    const need = needOf(shown.place)
+    const { now, openings, more = [], jobs = [] } = need ?? {}
+    const perJob = jobs.map(job).filter(Boolean)
+    const where = IN_PLACE[shown.place]
+    const any = need && (now || need.growth || openings || more.length > 0)
+    body.replaceChildren(
+      ...[
+        !any &&
+          note(
+            'info',
+            `We found no official count of these jobs ${where}. That does not mean the need is low.`,
+          ),
+        ...(need ? growth(need) : []),
+        any && !need.growth && note('info', `No ten-year figure ${where}.`),
+        now && figure(now, figureWords(now), `worked in it ${where} ${whenWords(now.when)}.`),
+        openings &&
+          figure(
+            openings,
+            figureWords(openings),
+            `expected ${where} ${whenWords(openings.when)}. Many are to take the place of people who leave.`,
+          ),
+        ...more.map((entry) =>
+          figure(
+            entry,
+            figureWords(entry),
+            `${entry.names.join('; ')}, ${where} ${whenWords(entry.when)}.`,
+          ),
+        ),
+        need && later(need),
+        perJob.length > 0 && el('h3', {}, 'Each job in numbers'),
+        ...perJob,
+      ].filter((child) => child !== false && child != null),
+    )
+    drawYears(need)
+  }
+  draw()
+
+  return el(
+    'section',
+    { class: 'need' },
+    el('h2', {}, 'Is it needed?'),
+    choices(
+      'Where',
+      Object.entries(PLACES).map(([value, label]) => ({ value: value as Place, label })),
+      {
+        chosen: [shown.place],
+        hideLegend: true,
+        onChange([place]) {
+          shown.place = place
+          draw()
+          status.textContent = `Need ${IN_PLACE[place]}.`
+        },
+      },
+    ),
+    status,
+    body,
+    years,
+    el('p', {}, CHOOSE),
+    howSure(),
+  )
+}
+
+const JOB_TEXT: Partial<Record<Figure['measure'], string>> = {
+  employed: 'People in this job.',
+  'change-percent': 'Growth of this job.',
+  openings: 'Many are to take the place of people who leave.',
+  pay: 'Half earn more, and half earn less.',
+}
+
+const howSure = () => {
+  const open = button('How sure is this?', {
+    onPress: () =>
+      openDialog({
+        title: 'How sure is this?',
+        content: [
+          el(
+            'dl',
+            {},
+            ...[
+              ['Official count', 'A statistics office counted it.'],
+              ['Official projection', 'A statistics office worked it out for about ten years.'],
+              ['Survey', 'What employers say they expect. An opinion.'],
+              ['Industry study', 'Made or paid for by the industry itself.'],
+              ['Direction only', 'A cause we know, such as more older people. No count.'],
+            ].flatMap(([label, text]) => [el('dt', {}, el('b', {}, label)), el('dd', {}, text)]),
+          ),
+          note('info', 'A projection can be wrong. New inventions change jobs.'),
+        ],
+        actions: [{ label: 'Back', kind: 'main' }],
+      }),
+  })
+  open.classList.add('not-on-paper')
+  return open
+}
