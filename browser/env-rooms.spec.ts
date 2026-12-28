@@ -666,6 +666,29 @@ test('a robot follows a program of blocks, and a network shows the way of a mess
   expect((await picture()) === whole).toBe(false)
 })
 
+test('a quantum board runs a circuit and shows what was counted', async ({ page }) => {
+  await openFixture(page, 'room.html?room=classroom&materials=qubits')
+  await page.waitForFunction(() => window.room)
+  const picture = () =>
+    page.evaluate(() => {
+      for (let i = 0; i < 20; i++) window.room.stage.step(100)
+      return document.querySelector<HTMLCanvasElement>('#stage')!.toDataURL()
+    })
+  await page.evaluate(() => {
+    const { world } = window.room
+    for (const id of ['gate-h', 'gate-cnot']) {
+      world.perform(`pick-up:my-${id}`)
+      world.perform('receive:my-quantum-board')
+    }
+    world.setFocus('my-quantum-board')
+  })
+  const before = await picture()
+  await page.getByRole('button', { name: 'Switch on the machine' }).first().click()
+  await expect(page.getByText(/1000 shots gave \d+ for 000 and \d+ for 110/).first()).toBeAttached()
+  expect((await picture()) === before).toBe(false)
+  expect(await page.evaluate(() => window.room.stage.stats.drawCalls)).toBeLessThan(100)
+})
+
 test('a science lab has a table for cards, which stays within the scene budget', async ({ page }) => {
   await openFixture(page, 'room.html?room=science-lab&bay=discovery-table&materials=findings')
   await page.waitForFunction(() => window.room)
