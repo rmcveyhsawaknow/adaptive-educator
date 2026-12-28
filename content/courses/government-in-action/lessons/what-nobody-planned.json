@@ -1,0 +1,291 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-nobody-planned",
+  "title": "What nobody planned",
+  "summary": "Find unintended outcomes, and follow one consequence to the next.",
+  "skills": ["social-studies.civics.policy-outcomes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-trial",
+        "type": "choice",
+        "skills": ["social-studies.civics.policy-outcomes"],
+        "prompt": "Why is a trial, as in Stockholm, so useful for judging a policy?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It makes everyone in the city like the new policy.",
+            "feedback": "Some people were still against it."
+          },
+          {
+            "id": "b",
+            "text": "You see real effects before you decide."
+          },
+          {
+            "id": "c",
+            "text": "It costs nothing at all.",
+            "feedback": "The system had to be built."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did people in Stockholm know at the vote?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People could compare the time before with the time during the trial.",
+        "difficulty": 2.3,
+        "sources": ["itf-sweden"]
+      }
+    },
+    {
+      "id": "paths",
+      "type": "image",
+      "title": "A rule about air",
+      "image": {
+        "src": "media/two-paths.svg",
+        "alt": "Arrows from a box “rule: oxygen in gasoline”. Planned: cleaner exhaust. Not planned: MTBE leaks into the ground, and wells and pipes carry it to homes."
+      },
+      "body": "In 1990, Congress wanted cleaner gasoline for cities with bad air. The law asked for more *oxygen* in it. Most companies added a liquid called MTBE. The exhaust became cleaner. But tanks leak. MTBE dissolves in water easily, breaks down slowly, and travels far under the ground.",
+      "sources": ["epa-mtbe"]
+    },
+    {
+      "id": "panel",
+      "type": "text",
+      "title": "The bill comes later",
+      "body": "In 1999, a group of experts reported to the EPA. Where much of this fuel was used, 5% to 10% of the drinking water supplies had traces of MTBE. Most amounts were small. The experts asked Congress to drop the oxygen rule and to use far less MTBE. But they also wanted to *keep* the gains for the air.",
+      "sources": ["epa-mtbe"]
+    },
+    {
+      "id": "terms",
+      "type": "text",
+      "title": "Four questions",
+      "body": "An **unintended outcome** is one that nobody aimed at. It can be bad or good. Ask four questions to find it:\n\n- How will people try to *get around* the rule?\n- What will they use *instead*?\n- Where does the problem *move*?\n- And *then what*? Each effect can cause the next one."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In Stockholm, one large road past the center was left without a charge. What could follow? Use the four questions.",
+      "work": [
+        "Get around: Some drivers could take the free road to avoid paying.",
+        "Move: Traffic could grow on this road. So count it.",
+        "Then what? In the first years, traffic there stayed about the same. From 2016, drivers had to pay there, too, and rush-hour traffic fell by 5%."
+      ],
+      "answer": "The four questions show where to look. They do not say what you will find. Only counting does.",
+      "sources": ["itf-sweden"]
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "Planned or not?",
+      "item": {
+        "id": "intended-or-not",
+        "type": "match",
+        "skills": ["social-studies.civics.policy-outcomes"],
+        "prompt": "A made-up town makes buses free, so that people leave their cars at home. Match each result with its kind.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Fewer cars drive to the center.",
+            "right": "intended"
+          },
+          {
+            "id": "p2",
+            "left": "Older people visit their friends more often.",
+            "right": "unintended and good"
+          },
+          {
+            "id": "p3",
+            "left": "People who used to walk now fill the buses.",
+            "right": "unintended and bad"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What did the town aim at? Is each surprise a gain or a loss?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The town aimed at fewer cars only. The other two came as a surprise.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "spot-surprise",
+          "type": "choice",
+          "skills": ["social-studies.civics.policy-outcomes"],
+          "prompt": "A school bans phones so that students listen better. Which outcome is *unintended*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Students play more ball games at lunch."
+            },
+            {
+              "id": "b",
+              "text": "Students listen better.",
+              "feedback": "This was the aim."
+            },
+            {
+              "id": "c",
+              "text": "Phones stay in the bags during the whole class.",
+              "feedback": "This is what the rule asks for."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What did the school *not* aim at?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Nobody aimed at it. It is still a good one.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "mtbe-lesson",
+          "type": "choice",
+          "skills": ["social-studies.civics.policy-outcomes"],
+          "prompt": "What is the best lesson from the story of MTBE?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Never make any rules about gasoline again.",
+              "feedback": "The air did get cleaner."
+            },
+            {
+              "id": "b",
+              "text": "Rules about the air can’t work.",
+              "feedback": "The exhaust became cleaner."
+            },
+            {
+              "id": "c",
+              "text": "Ask early where a new substance ends up."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where did the trouble turn up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The aim was good, and part of it was reached. But the risk to the water was not dealt with in time.",
+          "difficulty": 2.8,
+          "sources": ["epa-mtbe"]
+        }
+      ]
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "And then what?",
+      "item": {
+        "id": "consequence-chain",
+        "type": "order",
+        "skills": ["social-studies.civics.policy-outcomes"],
+        "prompt": "Put this chain of effects in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "A law asks for more oxygen in gasoline."
+          },
+          {
+            "id": "b",
+            "text": "Companies add MTBE to the fuel."
+          },
+          {
+            "id": "c",
+            "text": "The new fuel leaks from tanks."
+          },
+          {
+            "id": "d",
+            "text": "Traces of MTBE turn up in wells."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What had to be in the fuel before it could leak?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each step makes the next one possible.",
+        "difficulty": 2.3,
+        "sources": ["epa-mtbe"]
+      },
+      "others": [
+        {
+          "id": "short-chain",
+          "type": "order",
+          "skills": ["social-studies.civics.policy-outcomes"],
+          "prompt": "A city lets people park for free. Put the effects in order. (This example is made up.)",
+          "entries": [
+            {
+              "id": "a",
+              "text": "Parking costs nothing."
+            },
+            {
+              "id": "b",
+              "text": "More people come by car."
+            },
+            {
+              "id": "c",
+              "text": "All spaces are full."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What makes the spaces full?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The low price brings the cars, and the cars fill the spaces.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "judge-whole",
+          "type": "choice",
+          "skills": ["social-studies.civics.policy-outcomes"],
+          "prompt": "Which sentence judges the fuel rule of 1990 the most completely?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It was a success, because the exhaust got cleaner.",
+              "feedback": "What about the water?"
+            },
+            {
+              "id": "b",
+              "text": "It cleaned the air, but it put water at risk."
+            },
+            {
+              "id": "c",
+              "text": "It was a failure, because MTBE was found in water.",
+              "feedback": "What about the air?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one looks at both paths?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It names the intended outcome and the unintended one.",
+          "difficulty": 2.8,
+          "sources": ["epa-mtbe"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Many ways to push”. Laws do not come from nowhere. Someone pushes."
+    }
+  ]
+}
