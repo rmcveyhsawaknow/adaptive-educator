@@ -14,6 +14,7 @@ import {
   type MeshLambertMaterial,
   type Object3D,
 } from 'three'
+import { boundsOf } from './bounds'
 import type { StudyModel } from '../../schema/content'
 import type { Finishes, Surface } from './finish'
 import { look, shellOf, toward, type Shell } from './model'
@@ -101,7 +102,7 @@ export class StudyModelView {
     for (const part of parts)
       if (!objects.has(part.id))
         throw new Error(`The model "${id}" has no object for its part "${part.id}"`)
-    this.bounds.setFromObject(scene)
+    this.bounds.copy(boundsOf(scene))
     this.#undress()
     for (const part of parts) {
       const object = this.parts[part.id].add(...objects.get(part.id)!.children)
