@@ -1,0 +1,320 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "hunt-the-bug",
+  "title": "Hunt the bug",
+  "summary": "Test, find the fault, fix it, and write down what you did.",
+  "skills": ["computing.programming.debug"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-split",
+        "type": "choice",
+        "skills": ["computing.programming.functions"],
+        "prompt": "A function is called `check_and_send_and_delete`. What would you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Split it into three functions."
+          },
+          {
+            "id": "b",
+            "text": "Give it a shorter name and leave it.",
+            "feedback": "It would still have three jobs."
+          },
+          {
+            "id": "c",
+            "text": "Copy it, so there is a spare one.",
+            "feedback": "Then the same lines are there twice."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many jobs does it have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One function, one job. Then you can test each one.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Lost on the way",
+      "body": "In 1999, a spacecraft reached Mars after nine months. Then the radio went silent. The *Mars Climate Orbiter* came too close to the planet and was lost. The reason was not a rock, but numbers: one program gave them in US units, and the other one read them as metric units.",
+      "sources": ["nasa-mars"]
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Three kinds of bugs",
+      "body": "Bugs come in three kinds.\n\n- *It does not start:* the code breaks a rule of the language, such as a missing quotation mark. The computer names a line. The mistake is there, or just before it.\n- *It stops on the way:* for example, it is told to divide by 0.\n- *It runs, but the result is wrong:* there is no message. This is the hardest kind. The numbers for Mars were like this. Only a test finds it.",
+      "sources": ["py-errors"]
+    },
+    {
+      "id": "code",
+      "type": "image",
+      "title": "It runs. Is it right?",
+      "image": {
+        "src": "media/quiz-bug.svg",
+        "alt": "Code (in = indented). 1: answers = [\"yes\", \"no\", \"yes\"]. 2: score = 0. 3: for answer in answers: 4 in: if answer == \"yes\": 5 in in: score = 1. 6: print(score)."
+      },
+      "body": "This program should count how many times someone answered *yes*. It runs without an error message. Is it right?"
+    },
+    {
+      "id": "log",
+      "type": "image",
+      "title": "Look at the log",
+      "image": {
+        "src": "media/log.svg",
+        "alt": "A test log with test, should be, and is. yes, no, yes: 2, 1. no, no: 0, 0. yes: 1, 1."
+      },
+      "body": "Write your tests down in a **test log**. Two of the three tests pass! Only the first one shows the bug. Now trace this one. After the first *yes*, score is 1. After the second *yes*, it is still 1. So line 5 is wrong. It must be `score = score + 1`."
+    },
+    {
+      "id": "method",
+      "type": "text",
+      "title": "Five steps",
+      "body": "A good hunt has a method.\n\n1. **Find a test that fails,** as small as you can.\n2. **Find the place.** Trace, or add a `print` to see a value on the way.\n3. **Change one thing.** With two changes, you do not know which one helped.\n4. **Run all tests again.** A fix can break something else.\n5. **Write down** what was wrong and what you changed."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A step counter shows the *mean* of a week. For 7 days with 8,000 steps each, it shows 9,333. What is wrong?",
+      "work": [
+        "Expected: 8,000. The total is 7 × 8,000 = 56,000.",
+        "How do you get 9,333 from 56,000? 56,000 ÷ 6 = 9,333.",
+        "So it divides by 6, and not by 7. The total is right, but the counter is one too low."
+      ],
+      "answer": "The counter starts too late. A note in the log could be: “The counter missed the first day. It now starts one line earlier.” A mistake by one is so common that it has a name: an *off-by-one error*."
+    },
+    {
+      "id": "try-find",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "fault-line",
+        "type": "choice",
+        "skills": ["computing.programming.debug"],
+        "prompt": "This program should add up three prices and then add \\$3 for shipping, once. It shows 24, but it should show 18. What is the fix?",
+        "image": {
+          "src": "media/t-bug.svg",
+          "alt": "Code (in = indented). 1: total = 0. 2: for price in [4, 6, 5]: 3 in: total = total + price. 4 in: total = total + 3. 5: print(total)."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Change line 1 to `total = 3`.",
+            "feedback": "Then it adds 3 even more often."
+          },
+          {
+            "id": "b",
+            "text": "Do not indent line 4."
+          },
+          {
+            "id": "c",
+            "text": "Take out line 3.",
+            "feedback": "Then no price is added."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many times is line 4 done? How many times should it be?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Line 4 is inside the loop, so \\$3 is added three times. Without the indent, it is done once, after the loop.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "bug-kinds",
+          "type": "match",
+          "skills": ["computing.programming.debug"],
+          "prompt": "Match each bug with its kind.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "A quotation mark is missing.",
+              "right": "It does not start."
+            },
+            {
+              "id": "p2",
+              "left": "It divides by the number of players, and there are 0.",
+              "right": "It stops on the way."
+            },
+            {
+              "id": "p3",
+              "left": "It shows 12 dollars, but 15 would be right.",
+              "right": "It runs, but the result is wrong."
+            }
+          ],
+          "hints": [
+            {
+              "text": "For which one would the computer show no message?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The first one breaks a rule of the language. The second one asks for something impossible. The third one needs a test.",
+          "difficulty": 0.9,
+          "sources": ["py-errors"]
+        },
+        {
+          "id": "two-changes",
+          "type": "choice",
+          "skills": ["computing.programming.debug"],
+          "prompt": "A program fails one test. Lea changes three lines at once. Now this test passes, but two others fail. What should she have done?",
+          "options": [
+            {
+              "id": "a",
+              "text": "changed even more lines",
+              "feedback": "What does she know now about the three changes?"
+            },
+            {
+              "id": "b",
+              "text": "run only the test that failed",
+              "feedback": "Then she would not have seen the two others."
+            },
+            {
+              "id": "c",
+              "text": "changed one line at a time"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which of the three changes broke the two tests?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With one change at a time, you see what each one does. And running all tests shows if something else broke.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "try-method",
+      "type": "check",
+      "title": "In which order?",
+      "item": {
+        "id": "method",
+        "type": "order",
+        "skills": ["computing.programming.debug"],
+        "prompt": "A program shows a wrong total for a long list. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Find a short list that also gives a wrong total."
+          },
+          {
+            "id": "b",
+            "text": "Trace this list and find the line that is wrong."
+          },
+          {
+            "id": "c",
+            "text": "Change this one line."
+          },
+          {
+            "id": "d",
+            "text": "Run all tests again."
+          },
+          {
+            "id": "e",
+            "text": "Write down what you changed, and why."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What makes the hunt easier: a long list or a short one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First make the problem small, then find the place, and only then change something.",
+        "difficulty": 1.3
+      },
+      "others": [
+        {
+          "id": "why-log",
+          "type": "choice",
+          "skills": ["computing.programming.debug"],
+          "prompt": "Why write down what you changed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You may forget it later."
+            },
+            {
+              "id": "b",
+              "text": "The computer reads the notes.",
+              "feedback": "They are for people."
+            },
+            {
+              "id": "c",
+              "text": "Then you need no more tests.",
+              "feedback": "You always need tests."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who will read the code after you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In a month, you may have forgotten. Someone else in your team never knew.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "smaller-test",
+          "type": "choice",
+          "skills": ["computing.programming.debug"],
+          "prompt": "A program goes wrong for the list 5, 3, 8, 0, 2, but it is right for 5, 3, 8. Which test comes next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "9, 9, 9",
+              "feedback": "This tells you nothing about what is new in the long list."
+            },
+            {
+              "id": "b",
+              "text": "5, 3, 8, 0, 2 once more",
+              "feedback": "You know this result already."
+            },
+            {
+              "id": "c",
+              "text": "0"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is in the long list, but not in the short one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The part that makes the difference is 0 or 2. Testing 0 alone may show the bug at once. If not, try 2.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "When something goes wrong, it feels bad. But each bug that you find shows you something about how the program really works. When did a mistake teach you something?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in the lab “Fix two machines”, you repair a ticket machine and a robot."
+    }
+  ]
+}

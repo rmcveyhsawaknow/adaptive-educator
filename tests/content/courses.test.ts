@@ -74,6 +74,10 @@ const PROGRAMS: Record<string, string> = {
   'fix-bug': 'forward left forward',
   'reach-goal': 'repeat:4 forward end left repeat:7 forward end',
   'short-program': 'repeat-until-goal if-wall left end forward end',
+  // The spiral of Start to code. The first one adds to the number too late.
+  'run-spiral': 'set-number:1 repeat:4 repeat-number forward end right end add-number:1',
+  'repair-spiral': 'set-number:1 repeat:4 repeat-number forward end right add-number:1 end',
+  'get-gems': 'set-number:1 repeat:4 repeat-number forward if-gem pick-up end end right add-number:1 end',
 }
 
 /** Clears a program board and lays a program such as "repeat:4 forward end". */

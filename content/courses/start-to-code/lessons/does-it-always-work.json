@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "does-it-always-work",
+  "title": "Does it always work?",
+  "summary": "Pick inputs that show if a set of steps is right.",
+  "skills": ["computing.algorithms.check-algorithm"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-remember",
+        "type": "choice",
+        "skills": ["computing.algorithms.flowcharts"],
+        "prompt": "You plan a game where players have 3 lives. What must the program *remember*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the number of lives left"
+          },
+          {
+            "id": "b",
+            "text": "the color of the screen",
+            "feedback": "It does not change the plan."
+          },
+          {
+            "id": "c",
+            "text": "the word “Game over”",
+            "feedback": "This is what it shows."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What changes during the game?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It changes during the game, and the program needs it for a choice.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Once is not enough",
+      "body": "“It works! I tried it once.” Sam’s ticket machine asked for his age, he typed 12, and it showed \\$4. Is the machine right?"
+    },
+    {
+      "id": "expected",
+      "type": "text",
+      "title": "What should come out?",
+      "body": "To test, you need three things: an **input**, what *should* come out, and what *does* come out. Decide what should come out *before* you run it. If you look first, a wrong answer can easily look right."
+    },
+    {
+      "id": "ticket",
+      "type": "image",
+      "title": "Test on paper",
+      "image": {
+        "src": "media/ticket-chart.svg",
+        "alt": "A flowchart. Start. Ask for the age. Is age less than 6? Yes: price = 0. No: price = 4. Both ways: show price. Stop."
+      },
+      "body": "You can test a plan with no computer. Trace it with your finger. For the age 3, we expect 0. The path is: start, ask, yes, price = 0, show 0. That fits. Now try 12: no, price = 4. That fits, too."
+    },
+    {
+      "id": "edges",
+      "type": "text",
+      "title": "Look at the edges",
+      "body": "Now the important part. Which ages could go wrong? Mistakes like to hide at the **edges**, where one rule ends and the next begins. The rule says “under 6 is free”. So test 5, 6 and 7. Think also about strange input: 0, a very large number, or no number at all."
+    },
+    {
+      "id": "enough",
+      "type": "text",
+      "title": "Try to break it",
+      "body": "Even a hundred good tests do not prove that a program is always right. But one bad result proves that something is wrong. So a good tester tries to *break* the program. Choose few tests, but different ones: a normal one, the edges, and something strange."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A swimming pool in Cairo has a slide for people who are 120 cm (47 in) or taller. The plan says: *if height > 120, show “OK”, else show “Sorry”*. (`>` means *greater than*.) Which test finds the mistake?",
+      "work": [
+        "A normal test: 150. Expected: OK. It shows OK.",
+        "A normal test: 100. Expected: Sorry. It shows Sorry.",
+        "The edge: 120. “120 or taller” means that 120 is allowed. Expected: OK. It shows Sorry!"
+      ],
+      "answer": "The test with 120 finds it. The plan must say *120 or more*. In code, *at least* is `>=`, and *at most* is `<=`."
+    },
+    {
+      "id": "try-edge",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "edge-pick",
+        "type": "choice",
+        "skills": ["computing.algorithms.check-algorithm"],
+        "prompt": "A program should give a discount to groups of *10 or more*. Which three tests are the best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "20, 30 and 40",
+            "feedback": "All three are far away from the edge, on the same side."
+          },
+          {
+            "id": "b",
+            "text": "9, 10 and 11"
+          },
+          {
+            "id": "c",
+            "text": "1, 2 and 3",
+            "feedback": "All three are far away from the edge, on the same side."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Where does the rule change?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9 should pay the full price, 10 and 11 should not. These tests check exactly where the rule changes.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "expected-first",
+          "type": "choice",
+          "skills": ["computing.algorithms.check-algorithm"],
+          "prompt": "Why should you write down what you *expect* before you run a test?",
+          "options": [
+            {
+              "id": "a",
+              "text": "So you notice when the result is wrong."
+            },
+            {
+              "id": "b",
+              "text": "So the program runs faster.",
+              "feedback": "The program does not know what you wrote."
+            },
+            {
+              "id": "c",
+              "text": "So you need only one test.",
+              "feedback": "You still need different ones."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What could happen if you look at the result first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If you see the result first, it is easy to believe it.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "find-gap",
+          "type": "choice",
+          "skills": ["computing.algorithms.check-algorithm"],
+          "prompt": "A plan for grades says: *over 50: pass. Under 50: fail.* Which input shows a gap?",
+          "options": [
+            {
+              "id": "a",
+              "text": "50"
+            },
+            {
+              "id": "b",
+              "text": "49",
+              "feedback": "The plan says “fail”."
+            },
+            {
+              "id": "c",
+              "text": "51",
+              "feedback": "The plan says “pass”."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which number fits neither rule?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "50 is not over 50 and not under 50. The plan has no answer for it.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-run",
+      "type": "check",
+      "title": "Run it on paper",
+      "item": {
+        "id": "run-plan",
+        "type": "numeric",
+        "skills": ["computing.algorithms.check-algorithm"],
+        "prompt": "A plan works out the cost of sending a box: *cost = 5. If the weight is over 10, add 3. If the weight is over 20, add 4 more.* What is the cost for a weight of 25?",
+        "answer": 12,
+        "hints": [
+          {
+            "text": "Check both rules, one after the other.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "25 is over 10, so 5 + 3 = 8. It is also over 20, so 8 + 4 = 12.",
+        "difficulty": 1,
+        "mistakes": [
+          {
+            "answer": 9,
+            "feedback": "25 is over 10, too. Both rules apply."
+          },
+          {
+            "answer": 8,
+            "feedback": "25 is also over 20."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "test-row",
+          "type": "choice",
+          "skills": ["computing.algorithms.check-algorithm"],
+          "prompt": "A test says: input 7, expected 14, result 9. What do you know?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The program is right.",
+              "feedback": "Compare what you expected with the result."
+            },
+            {
+              "id": "b",
+              "text": "Something is wrong somewhere."
+            },
+            {
+              "id": "c",
+              "text": "The input 7 is not allowed.",
+              "feedback": "The test does not say this."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Are the last two numbers the same?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They should be the same. Check first if you expected the right thing, and then look into the program.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "all-pass",
+          "type": "choice",
+          "skills": ["computing.algorithms.check-algorithm"],
+          "prompt": "All ten of your tests have passed. All ten used numbers from 1 to 10. What is the best next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stop. Ten tests prove that it is right.",
+              "feedback": "What about 0, −5 or 1,000?"
+            },
+            {
+              "id": "b",
+              "text": "Test other kinds, such as 0."
+            },
+            {
+              "id": "c",
+              "text": "Run the same ten tests again.",
+              "feedback": "They will pass again."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which inputs have you not tried yet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "New kinds of input can find mistakes that the old ones can’t.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Be a tester",
+      "body": "Think of a form or a game that broke when you typed something strange. Which test was missing?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Choices in Python”, plans turn into code."
+    }
+  ]
+}
