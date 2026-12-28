@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "which-boat-rental",
+  "minutes": 18,
+  "title": "Which boat rental?",
+  "summary": "Compare the prices of boat rentals on a graph, and find the best one.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.functions.linear-functions", "math.algebra.slope", "math.algebra.systems"],
+  "difficulty": 1.4,
+  "goal": "A lake has boat rentals with different prices. You help visitors choose. On both graphs, the hours go across, and the dollars go up.\n\n1. **Sail** charges \\$25 to start and \\$5 for each hour. **Wave** charges nothing to start and \\$10 for each hour. Draw both lines on the graph “Sail and Wave”. After how many hours do they cost the same, and how much is it then? Show the hours on the number line, then the dollars.\n2. A family wants a boat for 6 hours, and Mr. Ito wants one for 2 hours. Put the card with the cheaper rental on the chart for each of them.\n3. **Otter** does not tell its rule. Three visitors paid \\$22 for 2 hours, \\$34 for 4 hours and \\$46 for 6 hours. These dots are on the graph “Otter”. Draw a line through them.\n4. Two more rentals: **Heron** charges \\$8 to start and \\$5 for each hour. **Pike** charges \\$9 to start and \\$7 for each hour. Which one *never* costs the same as Sail? Put its card on the last chart. The other one does cost the same as Sail at some time. After how many hours? Show it on the number line.\n\nThe number line goes from 0 to 60.",
+  "materials": [
+    {
+      "id": "graph",
+      "name": "Sail and Wave",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 10,
+        "y-from": 0,
+        "y-to": 80,
+        "y-step": 5,
+        "lines": 2,
+        "slope-step": 1,
+        "start-start-2": 10
+      }
+    },
+    {
+      "id": "otter",
+      "name": "Otter",
+      "equipment": "graph-board",
+      "values": {
+        "x-from": 0,
+        "x-to": 10,
+        "y-from": 0,
+        "y-to": 80,
+        "y-step": 2,
+        "lines": 1,
+        "slope-step": 1,
+        "dot-1-x": 2,
+        "dot-1-y": 22,
+        "dot-2-x": 4,
+        "dot-2-y": 34,
+        "dot-3-x": 6,
+        "dot-3-y": 46
+      }
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 60,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "family",
+      "name": "Chart “Family, 6 hours”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "ito",
+      "name": "Chart “Mr. Ito, 2 hours”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "never",
+      "name": "Chart “Never the same as Sail”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "sail",
+      "name": "Sail",
+      "equipment": "card"
+    },
+    {
+      "id": "wave",
+      "name": "Wave",
+      "equipment": "card"
+    },
+    {
+      "id": "heron",
+      "name": "Heron",
+      "equipment": "card"
+    },
+    {
+      "id": "pike",
+      "name": "Pike",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "draw",
+      "title": "Sail and Wave",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "sail-start",
+          "instruction": "Line 1 is Sail: \\$25 to start and \\$5 for each hour. Set where line 1 starts.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "start",
+            "value": 25
+          },
+          "hint": "What do you pay for 0 hours?",
+          "feedback": "The start is what you pay before the first hour."
+        },
+        {
+          "id": "sail-slope",
+          "instruction": "Set the slope of line 1.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "slope",
+            "value": 5
+          },
+          "hint": "How much does each hour add?",
+          "feedback": "The slope is the price for one more hour."
+        },
+        {
+          "id": "wave-slope",
+          "instruction": "Line 2 is Wave: nothing to start and \\$10 for each hour. Set the slope of line 2.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "slope-2",
+            "value": 10
+          },
+          "hint": "How much does each hour add?",
+          "feedback": "Each hour at Wave adds \\$10."
+        },
+        {
+          "id": "wave-start",
+          "instruction": "Now set where line 2 starts.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "start-2",
+            "value": 0
+          },
+          "hint": "What do you pay for 0 hours at Wave?",
+          "feedback": "Wave charges nothing to start."
+        },
+        {
+          "id": "same",
+          "instruction": "After how many hours do both cost the same? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 5
+          },
+          "hint": "Where do the lines cross? Read across.",
+          "feedback": "At the crossing point, read the hours, not the dollars."
+        },
+        {
+          "id": "same-price",
+          "instruction": "How many dollars do you pay then? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 50
+          },
+          "hint": "Read the same point again, now up.",
+          "feedback": "Put your hours into one of the rules."
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "title": "Who goes where?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "for-family",
+          "instruction": "A family wants a boat for 6 hours. Put the card of the cheaper one, Sail or Wave, on the chart “Family, 6 hours”.",
+          "action": "place",
+          "target": "sail",
+          "to": "family",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which line is lower at 6 hours?",
+          "feedback": "Lower on the graph means cheaper. Look at 6 hours.",
+          "find": true
+        },
+        {
+          "id": "for-ito",
+          "instruction": "Mr. Ito wants a boat for 2 hours. Put the card of the cheaper one, Sail or Wave, on the chart “Mr. Ito, 2 hours”.",
+          "action": "place",
+          "target": "wave",
+          "to": "ito",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which line is lower at 2 hours?",
+          "feedback": "Lower on the graph means cheaper. Look at 2 hours.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "hidden-rule",
+      "title": "The rule of Otter",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "otter-slope",
+          "instruction": "On the graph “Otter”, the dots show \\$22 for 2 hours, \\$34 for 4 hours and \\$46 for 6 hours. Set the slope of the line.",
+          "action": "set",
+          "target": "otter",
+          "check": {
+            "type": "equals",
+            "property": "slope",
+            "value": 6
+          },
+          "hint": "How much more do 2 more hours cost?",
+          "feedback": "Divide the change in dollars by the change in hours."
+        },
+        {
+          "id": "otter-start",
+          "instruction": "Set where the line starts, so that it goes through all dots.",
+          "action": "set",
+          "target": "otter",
+          "check": {
+            "type": "equals",
+            "property": "start",
+            "value": 10
+          },
+          "hint": "Go back 2 hours from \\$22.",
+          "feedback": "The line must go through all three dots. How much is it for 0 hours?"
+        }
+      ]
+    },
+    {
+      "id": "never-same",
+      "title": "Never the same",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "find-never",
+          "instruction": "Heron charges \\$8 to start and \\$5 for each hour. Pike charges \\$9 to start and \\$7 for each hour. Which one never costs the same as Sail? Put its card on the chart “Never the same as Sail”.",
+          "action": "place",
+          "target": "heron",
+          "to": "never",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "When do two lines never meet?",
+          "feedback": "Compare the slopes with the slope of Sail.",
+          "find": true
+        },
+        {
+          "id": "pike-same",
+          "instruction": "After how many hours does Pike cost the same as Sail? Work it out with an equation. Show the hours on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 8
+          },
+          "hint": "Write both prices for x hours. When are they equal?",
+          "feedback": "Pike costs 9 + 7x, and Sail costs 25 + 5x. Take 5x from both sides first."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 18,
+    "passScore": 0.7
+  }
+}

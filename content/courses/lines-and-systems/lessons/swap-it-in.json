@@ -1,0 +1,196 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "swap-it-in",
+  "title": "Swap it in",
+  "summary": "Solve a system by putting one equation into the other.",
+  "skills": ["math.algebra.systems"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-system",
+        "type": "choice",
+        "skills": ["math.algebra.systems"],
+        "prompt": "Two lines have slopes of 3 and 5. How many solutions does the system have?",
+        "options": [
+          {
+            "id": "a",
+            "text": "exactly one"
+          },
+          {
+            "id": "b",
+            "text": "none",
+            "feedback": "Only lines with the *same* slope never meet."
+          },
+          {
+            "id": "c",
+            "text": "It depends on the starts.",
+            "feedback": "Lines with different slopes always meet, but maybe far away."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Can two lines with different slopes stay apart forever?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Different slopes mean that the lines cross exactly once.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Coins in a jar",
+      "body": "You have 23 coins. All are dimes or quarters. Together, they are worth \\$3.65. A dime is 10 cents, and a quarter is 25 cents. How many dimes are there? You could draw two lines, but it is hard to read the exact point. Here is a way without a drawing."
+    },
+    {
+      "id": "idea",
+      "type": "text",
+      "title": "One variable less",
+      "body": "Start with something easier: $y = 2x + 1$ and $3x + y = 16$. The first one says that y is the same as $2x + 1$. So write $2x + 1$ in place of y in the second one: $3x + (2x + 1) = 16$. Now there is only one variable. This is called **substitution**.",
+      "sources": ["os-systems"]
+    },
+    {
+      "id": "finish",
+      "type": "text",
+      "title": "And go back for y",
+      "body": "$5x + 1 = 16$, so x = 3. Now go back for y: 2 × 3 + 1 = 7. The solution is (3, 7). Test it in the second equation: 3 × 3 + 7 = 16. Do not stop at x. A solution is a *pair*."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Solve the coin puzzle. Let d be the dimes and q the quarters.",
+      "work": [
+        "23 coins: $d + q = 23$, so $d = 23 - q$.",
+        "The value in cents: $10d + 25q = 365$.",
+        "Swap it in: $10(23 - q) + 25q = 365$. So $230 + 15q = 365$, and $q = 9$.",
+        "Then d = 23 − 9 = 14. Check: 140 + 225 = 365."
+      ],
+      "answer": "14 dimes and 9 quarters."
+    },
+    {
+      "id": "try-swap",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "stools-chairs",
+        "type": "numeric",
+        "skills": ["math.algebra.systems"],
+        "prompt": "A café has stools with 3 legs and chairs with 4 legs. There are 20 seats and 72 legs. How many stools are there?",
+        "answer": 8,
+        "unit": "stools",
+        "hints": [
+          {
+            "text": "Write the number of chairs with s. Then count the legs.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With s stools, there are $20 - s$ chairs: $3s + 4(20 - s) = 72$. So $80 - s = 72$, and s = 8.",
+        "difficulty": 1.6,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "That is the number of chairs."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "swap-easy",
+          "type": "numeric",
+          "skills": ["math.algebra.systems"],
+          "prompt": "Solve the system $y = 3x$ and $x + y = 20$. What is x?",
+          "answer": 5,
+          "hints": [
+            {
+              "text": "Write $3x$ in place of y.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$x + 3x = 20$. So $4x = 20$, and x = 5.",
+          "difficulty": 1,
+          "mistakes": [
+            {
+              "answer": 15,
+              "feedback": "That is y."
+            },
+            {
+              "answer": 80,
+              "feedback": "You multiplied by 4. What undoes “times 4”?"
+            }
+          ]
+        },
+        {
+          "id": "swap-hard",
+          "type": "numeric",
+          "skills": ["math.algebra.systems"],
+          "prompt": "Solve the system $x - 2y = 1$ and $3x + y = 17$. What is y?",
+          "answer": 2,
+          "hints": [
+            {
+              "text": "Write the first equation with x alone. Mind the parentheses.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$x = 2y + 1$. Then $3(2y + 1) + y = 17$, so $7y = 14$ and y = 2.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "That is x."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-same",
+      "type": "check",
+      "title": "The same amount",
+      "item": {
+        "id": "two-savers",
+        "type": "numeric",
+        "skills": ["math.algebra.systems"],
+        "prompt": "Lea has \\$30 and saves \\$8 a week. Tom has \\$72 and saves \\$2 a week. How much does each one have when they have the same amount?",
+        "answer": 86,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "Both expressions are the same amount. First find the weeks.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$30 + 8w = 72 + 2w$. So $6w = 42$, and w = 7. Then 30 + 8 × 7 = 86.",
+        "difficulty": 1.4,
+        "mistakes": [
+          {
+            "answer": 7,
+            "feedback": "That is the number of weeks. How much do they have then?"
+          },
+          {
+            "answer": 102,
+            "feedback": "You added 30 and 72."
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it",
+      "body": "In the coin puzzle, we replaced d. You can replace q instead. Solve it again and start with $q = 23 - d$. Is the answer the same?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Make a variable disappear”. You will add whole equations."
+    }
+  ]
+}

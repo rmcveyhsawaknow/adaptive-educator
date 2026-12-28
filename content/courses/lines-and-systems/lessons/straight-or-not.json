@@ -1,0 +1,271 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "straight-or-not",
+  "title": "Straight or not?",
+  "summary": "Read the story of a graph, compare functions, and find those that are not lines.",
+  "skills": ["math.functions.define-functions", "math.functions.linear-functions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-build",
+        "type": "numeric",
+        "skills": ["math.functions.linear-functions"],
+        "prompt": "After 2 hours, a boat is 26 kilometers from the harbor. After 5 hours, it is 50 kilometers away. It moves at a steady speed. How far away was it at the start, in kilometers?",
+        "answer": 10,
+        "unit": "kilometers",
+        "hints": [
+          {
+            "text": "How far does it go in one hour?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "24 kilometers in 3 hours is 8 an hour. 26 − 2 × 8 = 10.",
+        "difficulty": 1.3,
+        "mistakes": [
+          {
+            "answer": 8,
+            "feedback": "That is its speed."
+          },
+          {
+            "answer": 0,
+            "feedback": "Then it would be 16 kilometers away after 2 hours."
+          },
+          {
+            "answer": 18,
+            "feedback": "You went back only one hour. Go back 2 hours from 26."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "Read the trip",
+      "image": {
+        "src": "media/bike-trip.svg",
+        "alt": "A graph with minutes across and kilometers up. It goes up to A at 20 minutes and 6 kilometers, stays level to B at 35, then goes up to 10."
+      },
+      "body": "Zoe rides her bike to see a friend. This graph shows how far she is from home. What did she do between A and B? Was she faster before the break or after it?"
+    },
+    {
+      "id": "story",
+      "type": "text",
+      "title": "What the line tells",
+      "body": "Go from left to right. The line goes up: the distance grows. From A to B, it is level: the distance stays the same, so Zoe rests. After that, it goes up again, but it is not so steep. She rides more slowly. Down would mean that she comes back."
+    },
+    {
+      "id": "squares",
+      "type": "image",
+      "title": "A curve",
+      "image": {
+        "src": "media/squares.svg",
+        "alt": "A straight blue line, and a red curve through (1, 1), (2, 4), (3, 9) and (4, 16)."
+      },
+      "body": "The blue line is $y = 3x + 1$. For each step, it goes up by 3. The red curve is $y = x^2$, the area of a square with the side x. It goes up by 3, then by 5, then by 7. The change is not the same each time, so it is *not* a linear function."
+    },
+    {
+      "id": "test",
+      "type": "text",
+      "title": "A test for tables",
+      "body": "Here is how to test a table. Take equal steps for x. If y changes by the same amount each time, the function is linear. In a rule, look for $y = mx + b$. If x is squared, or if you divide by x, it is not linear."
+    },
+    {
+      "id": "try-linear",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "not-linear",
+        "type": "choice",
+        "skills": ["math.functions.define-functions"],
+        "prompt": "Which table is **not** from a linear function? The x values are 1, 2, 3 and 4 each time.",
+        "options": [
+          {
+            "id": "a",
+            "text": "y: 5, 8, 11, 14",
+            "feedback": "It goes up by 3 each time."
+          },
+          {
+            "id": "b",
+            "text": "y: 9, 7, 5, 3",
+            "feedback": "It goes down by 2 each time. That is steady, too."
+          },
+          {
+            "id": "c",
+            "text": "y: 2, 4, 8, 16"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How much does y change with each step?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It goes up by 2, then by 4, then by 8.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "level-line",
+          "type": "choice",
+          "skills": ["math.functions.define-functions"],
+          "prompt": "Which rule has a graph that is **not** a straight line?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$y = 5 - x$",
+              "feedback": "This is $y = -1x + 5$."
+            },
+            {
+              "id": "b",
+              "text": "$y = x^2 + 1$"
+            },
+            {
+              "id": "c",
+              "text": "$y = \\frac{x}{2}$",
+              "feedback": "This is $y = 0.5x$."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one cannot be written as $y = mx + b$?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For x = 0, 1, 2 and 3, it gives 1, 2, 5 and 10. The change is not steady.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "steady-change",
+          "type": "numeric",
+          "skills": ["math.functions.define-functions"],
+          "prompt": "A linear function has these pairs: (2, 11), (5, 20) and (9, y). What is y?",
+          "answer": 32,
+          "hints": [
+            {
+              "text": "How much does y change for one step of x?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 steps bring 9 more, so 3 for each step. From 5 to 9 it is 4 steps: 20 + 12 = 32.",
+          "difficulty": 1.8,
+          "mistakes": [
+            {
+              "answer": 29,
+              "feedback": "You added 9 again. But this time, it is 4 steps, not 3."
+            },
+            {
+              "answer": 24,
+              "feedback": "You added 4. That is the change in x."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Two gyms charge a fee to join and a price for each month. Which total cost grows faster? Gym A: $y = 25x + 10$, where x is the number of months. Gym B: 2 months cost \\$100 in all, and 5 months cost \\$190 in all.",
+      "work": [
+        "Gym A: the rate of change is \\$25 a month.",
+        "Gym B: 3 months more cost \\$90 more. So the rate is \\$30 a month.",
+        "At the start: A costs \\$10. For B, it is 100 − 2 × 30 = \\$40."
+      ],
+      "answer": "Gym B grows faster. It also costs more at the start."
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "title": "Compare two tanks",
+      "item": {
+        "id": "compare-two",
+        "type": "choice",
+        "skills": ["math.functions.define-functions"],
+        "prompt": "Tank A: $y = -6x + 90$. Tank B holds 80 liters at the start and 60 liters after 5 minutes. Here, x is the minutes and y the liters. Which tank loses water faster?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tank A, by 2 liters a minute"
+          },
+          {
+            "id": "b",
+            "text": "Tank B, by 14 liters a minute",
+            "feedback": "Tank B loses 20 liters in 5 minutes, not in one."
+          },
+          {
+            "id": "c",
+            "text": "Tank A, by 10 liters a minute",
+            "feedback": "10 liters is the difference at the start."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is the rate of change of tank B?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A loses 6 liters a minute. B loses 20 ÷ 5 = 4 liters a minute.",
+        "difficulty": 1.8
+      }
+    },
+    {
+      "id": "try-story",
+      "type": "check",
+      "title": "An elevator",
+      "item": {
+        "id": "which-story",
+        "type": "choice",
+        "skills": ["math.functions.linear-functions"],
+        "prompt": "The graph shows how high an elevator is above the street. What happens between R and S?",
+        "image": {
+          "src": "media/test-trip.svg",
+          "alt": "A graph with seconds across and meters up. It goes up from P to Q, is level from Q to R, and goes down from R to S at 0."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "It goes down to the street."
+          },
+          {
+            "id": "b",
+            "text": "It stands still.",
+            "feedback": "Then the line would be level."
+          },
+          {
+            "id": "c",
+            "text": "It moves forward.",
+            "feedback": "The graph shows the *height*, not a road."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does the up-and-down direction show here?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The line goes down to 0. That is the height of the street.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it",
+      "body": "Draw a graph of your last trip to school or to a store. How far were you from home at each time? Let someone else tell the story."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Where lines cross”. Two rules, one question: when are they equal?"
+    }
+  ]
+}
