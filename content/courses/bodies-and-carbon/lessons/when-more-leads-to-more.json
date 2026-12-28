@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-more-leads-to-more",
+  "title": "When more leads to more",
+  "summary": "Tell negative from positive feedback, and see what plants do in a dry wind.",
+  "skills": ["science.life.homeostasis"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-negative",
+        "type": "choice",
+        "skills": ["science.life.homeostasis"],
+        "prompt": "Why is the work of insulin called *negative* feedback?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It turns a rise in blood sugar around."
+          },
+          {
+            "id": "b",
+            "text": "It is bad for the body if there is any of it.",
+            "feedback": "“Negative” does not mean “bad” here."
+          },
+          {
+            "id": "c",
+            "text": "It is a number that is smaller than zero.",
+            "feedback": "Look at the direction of the change."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Does the response go with the change or against it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Sugar goes up, and the response brings it down.",
+        "difficulty": 1.7,
+        "sources": ["os-homeostasis"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The howl",
+      "body": "Somebody holds a microphone too close to a loudspeaker. A tiny noise becomes a loud one, and then a terrible howl. What is going on?"
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "A change that feeds itself",
+      "image": {
+        "src": "media/two-kinds.svg",
+        "alt": "Left, negative feedback: a line swings around a middle value. Right, positive feedback: a line climbs faster and faster."
+      },
+      "body": "The microphone picks up the noise, the loudspeaker makes it louder, and the microphone picks up *that*. The change makes itself larger. This is **positive feedback**. The body uses it when something must be finished fast.",
+      "sources": ["os-homeostasis"]
+    },
+    {
+      "id": "birth",
+      "type": "text",
+      "title": "Fast, and with an end",
+      "body": "*Birth.* The baby presses on the way out of the womb. This makes the body send out a hormone. The hormone makes the womb push harder, so the baby presses more. It stops when the baby is born.\n\n*A cut.* Small parts of the blood stick to the wound. They send out signals that call more of them. It stops when the cut is closed.\n\nSo positive feedback needs a clear *end*.",
+      "sources": ["os-homeostasis"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A person has been out in the heat for too long. Now the body gets so hot that sweating fails. So it gets even hotter. Which kind of feedback is this?",
+      "work": [
+        "The change: the body gets hotter.",
+        "What it causes: less sweat.",
+        "What that causes: the body gets hotter still. This goes *with* the change."
+      ],
+      "answer": "Positive feedback, and here it is dangerous. *Heat stroke* can kill. Some people with heat stroke still sweat, so do not wait for dry skin. Call 911 or your local emergency number at once, and cool the person while you wait.",
+      "sources": ["cdc-heat", "niosh-heat"]
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "Which kind of loop?",
+      "item": {
+        "id": "kind-thirst",
+        "type": "choice",
+        "skills": ["science.life.homeostasis"],
+        "prompt": "You lose water. You get thirsty, and you drink until you have enough. Which kind of feedback is this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "positive",
+            "feedback": "Does the lack of water get larger?"
+          },
+          {
+            "id": "b",
+            "text": "no feedback at all",
+            "feedback": "You feel the change, and you do something about it."
+          },
+          {
+            "id": "c",
+            "text": "negative"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Does the response go against the change?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The lack of water leads to drinking, and this ends the lack.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "kind-clot",
+          "type": "choice",
+          "skills": ["science.life.homeostasis"],
+          "prompt": "A chemical in a wound calls small parts of the blood. They send out more of the same chemical, and it calls even more parts. Which kind of feedback is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "negative, because a wound is something bad for the body",
+              "feedback": "The word is about the direction, not about good or bad."
+            },
+            {
+              "id": "b",
+              "text": "positive, because the change makes itself larger"
+            },
+            {
+              "id": "c",
+              "text": "none, because it stops when the wound is closed",
+              "feedback": "A loop can have an end. What does it do before that?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does more lead to more, or to less?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More leads to more, until the wound is closed.",
+          "difficulty": 1.25,
+          "sources": ["os-homeostasis"]
+        },
+        {
+          "id": "kind-ice",
+          "type": "choice",
+          "skills": ["science.life.homeostasis"],
+          "prompt": "White ice sends sunlight back. When ice melts, dark water takes in more heat. So more ice melts. Which kind of feedback is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "positive, because melting leads to more melting"
+            },
+            {
+              "id": "b",
+              "text": "negative, because there is less and less ice there",
+              "feedback": "Look at the direction of the change, and not at “less”."
+            },
+            {
+              "id": "c",
+              "text": "negative, because the water gets darker",
+              "feedback": "Does the dark water stop the melting?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the change? Does it lead to more of itself?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The change is “ice melts”. It causes more of the same.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "leaf",
+      "type": "text",
+      "title": "Tiny doors in a leaf",
+      "body": "Plants keep a balance, too. A leaf has tiny openings, the **stomata**. Two *guard cells* form each one. When the opening is wide, carbon dioxide comes in for photosynthesis. But water vapor goes out. Up to 90% of the water that the roots take up can be lost in this way. When a leaf begins to dry out, the guard cells close the opening. So the leaf keeps its water, but it takes in less carbon dioxide.",
+      "sources": ["os-stomata"]
+    },
+    {
+      "id": "try-leaf",
+      "type": "check",
+      "title": "What does it cost?",
+      "item": {
+        "id": "dry-wind",
+        "type": "choice",
+        "skills": ["science.life.homeostasis"],
+        "prompt": "A dry wind blows, and a leaf loses a lot of water. Its guard cells close the openings. What does this cost the plant?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It loses even more water through its roots.",
+            "feedback": "What do closed openings do to the water?"
+          },
+          {
+            "id": "b",
+            "text": "It gets too much carbon dioxide, so its leaves soon turn pale.",
+            "feedback": "How would the gas get in?"
+          },
+          {
+            "id": "c",
+            "text": "It takes in less carbon dioxide, so it makes less sugar."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What else goes through the openings?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The openings let water out *and* carbon dioxide in. You can’t close them for only one of the two.",
+        "difficulty": 1.7,
+        "sources": ["os-stomata"]
+      },
+      "others": [
+        {
+          "id": "stomata-job",
+          "type": "choice",
+          "skills": ["science.life.homeostasis"],
+          "prompt": "What comes into a leaf through its stomata for photosynthesis?",
+          "options": [
+            {
+              "id": "a",
+              "text": "sugar",
+              "feedback": "The leaf makes it."
+            },
+            {
+              "id": "b",
+              "text": "carbon dioxide"
+            },
+            {
+              "id": "c",
+              "text": "soil",
+              "feedback": "This stays on the ground."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which gas does a leaf need to make sugar?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The leaf needs this gas to make sugar.",
+          "difficulty": 1.25,
+          "sources": ["os-stomata"]
+        },
+        {
+          "id": "leaf-kind",
+          "type": "choice",
+          "skills": ["science.life.homeostasis"],
+          "prompt": "A leaf dries out, its openings close, and it gets wetter again. Then they open. Which statement is right?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is negative feedback, because the drying is turned around."
+            },
+            {
+              "id": "b",
+              "text": "It is positive feedback, because openings open and close.",
+              "feedback": "What happens to the *change*, the drying?"
+            },
+            {
+              "id": "c",
+              "text": "It is no feedback, because a plant does not have a brain.",
+              "feedback": "A loop needs a sensor and an effector, but not a brain."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the change, and what happens to it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The guard cells act against the change. So living things without a brain have loops, too.",
+          "difficulty": 2.2,
+          "sources": ["os-stomata"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "More than bodies",
+      "body": "A rumor spreads: each person who hears it tells two more. Which kind of feedback is this? What could end it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Test a loop”. How can you *show* that your heart is part of one?"
+    }
+  ]
+}
