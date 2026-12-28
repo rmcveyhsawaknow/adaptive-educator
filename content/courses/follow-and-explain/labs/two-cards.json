@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["ela.informational.follow-procedures"],
   "difficulty": 0.5,
-  "goal": "The vague card says: “Pour in vinegar. Add baking soda. Measure the pH.” Put on the goggles, and rinse both beakers in the sink. Sam reads the card one way: 50 mL of vinegar and 1 spoon of soda in beaker 1. Ana reads it another way: 100 mL of vinegar and 1 spoon of soda in beaker 2. First mix Sam’s and measure its pH. After that, mix Ana’s and measure its pH. Then follow the clear card. “1. Rinse beaker 1. 2. Pour in 100 mL of vinegar. 3. Measure the pH. 4. If it is below 6, add 1 level spoon of soda and measure again. 5. Repeat step 4 until the pH is 6 or more.”",
+  "goal": "The vague card says: “Pour in vinegar. Add baking soda. Measure the pH.” Put on the goggles, and rinse both beakers in the sink. Sam reads the card one way: 50 mL of vinegar and 1 spoon of soda in the first beaker. Ana reads it another way: 100 mL of vinegar and 1 spoon of soda in the second beaker. First mix Sam’s and measure its pH. After that, mix Ana’s and measure its pH. Then follow the clear card. “1. Rinse the first beaker. 2. Pour in 100 mL of vinegar. 3. Measure the pH. 4. If it is below 6, add 1 level spoon of soda and measure again. 5. Repeat step 4 until the pH is 6 or more.”",
   "materials": [
     {
       "id": "goggles",
@@ -24,12 +24,12 @@
     },
     {
       "id": "beaker-one",
-      "name": "Beaker 1",
+      "name": "First beaker",
       "equipment": "beaker"
     },
     {
       "id": "beaker-two",
-      "name": "Beaker 2",
+      "name": "Second beaker",
       "equipment": "beaker"
     },
     {
@@ -66,27 +66,27 @@
         },
         {
           "id": "rinse-one",
-          "instruction": "Rinse beaker 1 in the sink.",
+          "instruction": "Rinse the first beaker in the sink.",
           "action": "use",
           "target": "sink",
           "with": "beaker-one",
           "check": {
             "type": "done"
           },
-          "hint": "Pick up beaker 1. Then use it on the sink.",
-          "feedback": "Pick up beaker 1, and use it on the sink."
+          "hint": "Pick up the first beaker. Then use it on the sink.",
+          "feedback": "Pick up the first beaker, and use it on the sink."
         },
         {
           "id": "rinse-two",
-          "instruction": "Rinse beaker 2 in the sink.",
+          "instruction": "Rinse the second beaker in the sink.",
           "action": "use",
           "target": "sink",
           "with": "beaker-two",
           "check": {
             "type": "done"
           },
-          "hint": "Pick up beaker 2. Then use it on the sink.",
-          "feedback": "Pick up beaker 2, and use it on the sink."
+          "hint": "Pick up the second beaker. Then use it on the sink.",
+          "feedback": "Pick up the second beaker, and use it on the sink."
         }
       ]
     },
@@ -97,7 +97,7 @@
       "steps": [
         {
           "id": "sam-vinegar",
-          "instruction": "The card says: “Pour in vinegar.” Sam pours 50 mL into beaker 1.",
+          "instruction": "The card says: “Pour in vinegar.” Sam pours 50 mL into the first beaker.",
           "action": "use",
           "target": "beaker-one",
           "with": "vinegar",
@@ -109,7 +109,7 @@
             "unit": "mL"
           },
           "hint": "One pour is 50 mL.",
-          "feedback": "Sam uses 50 mL in beaker 1. Empty it into the sink, and pour once."
+          "feedback": "Sam uses 50 mL in the first beaker. Empty it into the sink, and pour once."
         },
         {
           "id": "sam-soda",
@@ -120,11 +120,11 @@
           "check": {
             "type": "range",
             "property": "ph",
-            "min": 8,
+            "min": 8.35,
             "max": 8.6
           },
-          "hint": "Use the baking soda on beaker 1.",
-          "feedback": "Sam has 50 mL of vinegar and 1 spoon of soda in beaker 1. Something went wrong? Empty the beaker into the sink, and do its steps again.",
+          "hint": "Use the baking soda on the first beaker.",
+          "feedback": "Sam has 50 mL of vinegar and 1 spoon of soda in the first beaker. Something went wrong? Empty the beaker into the sink, and do its steps again.",
           "given": [
             {
               "target": "beaker-one",
@@ -148,11 +148,11 @@
           "check": {
             "type": "range",
             "property": "ph",
-            "min": 8,
+            "min": 8.35,
             "max": 8.6
           },
-          "hint": "Use the pH meter on beaker 1.",
-          "feedback": "Sam has 50 mL of vinegar and 1 spoon of soda in beaker 1. Something went wrong? Empty the beaker into the sink, and do its steps again."
+          "hint": "Use the pH meter on the first beaker.",
+          "feedback": "Sam has 50 mL of vinegar and 1 spoon of soda in the first beaker. Something went wrong? Empty the beaker into the sink, and do its steps again."
         }
       ]
     },
@@ -163,7 +163,7 @@
       "steps": [
         {
           "id": "ana-vinegar",
-          "instruction": "Ana reads the same card, and pours 100 mL of vinegar into beaker 2.",
+          "instruction": "Ana reads the same card, and pours 100 mL of vinegar into the second beaker.",
           "action": "use",
           "target": "beaker-two",
           "with": "vinegar",
@@ -175,7 +175,7 @@
             "unit": "mL"
           },
           "hint": "One pour is 50 mL. How many do you need?",
-          "feedback": "Ana uses 100 mL in beaker 2. Empty it into the sink, and pour two times."
+          "feedback": "Ana uses 100 mL in the second beaker. Empty it into the sink, and pour two times."
         },
         {
           "id": "ana-soda",
@@ -189,8 +189,8 @@
             "min": 4.8,
             "max": 5.1
           },
-          "hint": "Use the baking soda on beaker 2.",
-          "feedback": "Ana has 100 mL of vinegar and only 1 spoon of soda in beaker 2. Something went wrong? Empty the beaker into the sink, and do its steps again.",
+          "hint": "Use the baking soda on the second beaker.",
+          "feedback": "Ana has 100 mL of vinegar and only 1 spoon of soda in the second beaker. Something went wrong? Empty the beaker into the sink, and do its steps again.",
           "given": [
             {
               "target": "beaker-two",
@@ -207,7 +207,7 @@
         },
         {
           "id": "ana-ph",
-          "instruction": "Measure the pH in beaker 2. Is it the same as for Sam? What did the card leave out?",
+          "instruction": "Measure the pH in the second beaker. Is it the same as for Sam? What did the card leave out?",
           "action": "measure",
           "target": "beaker-two",
           "with": "meter",
@@ -217,8 +217,8 @@
             "min": 4.8,
             "max": 5.1
           },
-          "hint": "Use the pH meter on beaker 2.",
-          "feedback": "Ana has 100 mL of vinegar and only 1 spoon of soda in beaker 2. Something went wrong? Empty the beaker into the sink, and do its steps again."
+          "hint": "Use the pH meter on the second beaker.",
+          "feedback": "Ana has 100 mL of vinegar and only 1 spoon of soda in the second beaker. Something went wrong? Empty the beaker into the sink, and do its steps again."
         }
       ]
     },
@@ -229,15 +229,15 @@
       "steps": [
         {
           "id": "clear-rinse",
-          "instruction": "“1. Rinse beaker 1.”",
+          "instruction": "“1. Rinse the first beaker.”",
           "action": "use",
           "target": "sink",
           "with": "beaker-one",
           "check": {
             "type": "done"
           },
-          "hint": "Pick up beaker 1. Then use it on the sink.",
-          "feedback": "Pick up beaker 1, and use it on the sink."
+          "hint": "Pick up the first beaker. Then use it on the sink.",
+          "feedback": "Pick up the first beaker, and use it on the sink."
         },
         {
           "id": "clear-vinegar",
@@ -253,7 +253,7 @@
             "unit": "mL"
           },
           "hint": "One pour is 50 mL. How many do you need?",
-          "feedback": "The card asks for 100 mL. Empty beaker 1 into the sink, and pour two times."
+          "feedback": "The card asks for 100 mL. Empty the first beaker into the sink, and pour two times."
         },
         {
           "id": "clear-first",
@@ -267,7 +267,7 @@
             "min": 2.3,
             "max": 2.6
           },
-          "hint": "Use the pH meter on beaker 1.",
+          "hint": "Use the pH meter on the first beaker.",
           "feedback": "This should be vinegar alone. Something went wrong? Empty the beaker into the sink, and do its steps again."
         },
         {
@@ -310,8 +310,8 @@
             "min": 4.8,
             "max": 5.1
           },
-          "hint": "Use the pH meter on beaker 1.",
-          "feedback": "Beaker 1 should have 100 mL of vinegar and 1 spoon of soda now. Something went wrong? Empty the beaker into the sink, and do its steps again."
+          "hint": "Use the pH meter on the first beaker.",
+          "feedback": "The first beaker should have 100 mL of vinegar and 1 spoon of soda now. Something went wrong? Empty the beaker into the sink, and do its steps again."
         },
         {
           "id": "clear-repeat",
@@ -353,7 +353,7 @@
             "min": 6,
             "max": 8.6
           },
-          "hint": "Use the pH meter on beaker 1.",
+          "hint": "Use the pH meter on the first beaker.",
           "feedback": "The pH has to be 6 or more. If it is not, add one more level spoon and measure again."
         }
       ]
