@@ -5,7 +5,7 @@ import { dayOf, Mastery, MASTERY } from './mastery.ts'
 import { INTERESTS, interestsAt, interestsKnown, type InterestProfile } from './interests.ts'
 import { isFollowed } from './pathways.ts'
 import type { EngineRecords, EngineState, PlanItem, PlanOption, PlanRecord, Track } from './records.ts'
-import { domainOf, isAfterSchool, type SkillGraph, type SkillNode } from './skill-graph.ts'
+import { isAfterSchool, type SkillGraph, type SkillNode } from './skill-graph.ts'
 import { rankStrengths, STRENGTH_LABELS } from './strengths.ts'
 
 /** The numbers of the specification. Change docs/adaptive/model.md first. */
@@ -233,17 +233,24 @@ export class Planner {
   }
 
   /** The safety skills beneath anything in the activity that the learner has not shown yet. */
-  missingSafety({ activity: { skills } }: Offered, mastery: Mastery, time: number): SkillNode[] {
-    const missing = new Set<SkillNode>()
+  missingSafety(offered: Offered, mastery: Mastery, time: number): SkillNode[] {
+    let needs = this.#needs.get(offered)
+    if (!needs) this.#needs.set(offered, (needs = this.#safetyFor(offered)))
+    return needs.filter(({ id }) => !mastery.isShown(id, time))
+  }
+  /** Asked for every activity many times a plan, and the same for all learners. */
+  readonly #needs = new Map<Offered, readonly SkillNode[]>()
+
+  #safetyFor({ activity: { skills } }: Offered): SkillNode[] {
+    const needs = new Set<SkillNode>()
     for (const id of skills) {
       if (!this.#graph.has(id)) continue
       for (const need of this.#safetyBelow(id)) {
         // A safety lesson may teach two safety skills that build on each other. A tool lesson may not.
-        if (isSafety(id) && skills.includes(need.id)) continue
-        if (!mastery.isShown(need.id, time)) missing.add(need)
+        if (!isSafety(id) || !skills.includes(need.id)) needs.add(need)
       }
     }
-    return [...missing]
+    return [...needs]
   }
 
   /** Whether the learner has a skill: secure, and for safety also shown in their own answers. */
@@ -939,7 +946,9 @@ const optionFor = (course: CatalogCourse, activity: CatalogActivity, skill: stri
 const safetyReason = ({ name }: SkillNode) => `Safety comes first. This leads to: ${name}.`
 const fieldReason = ({ kind, title, own }: ChosenField, { id }: SkillNode) =>
   `This ${own.has(id) ? 'is part of' : 'leads to'} ${kind === 'field' ? 'a field' : 'an industry'} you chose: ${title}.`
-const isSafety = (skill: string) => domainOf(skill) === PLAN.safetyDomain
+const IN_SAFETY = `${PLAN.safetyDomain}.`
+/** Asked a great many times for each plan, so it does not take the id apart. */
+const isSafety = (skill: string) => skill.startsWith(IN_SAFETY)
 const sumOf = (items: readonly PlanItem[]) => items.reduce((sum, { minutes }) => sum + minutes, 0)
 const subjectOf = (skill: string) => skill.slice(0, skill.indexOf('.'))
 const fits = (minutes: number, left: number) => left > 0 && minutes * (1 - PLAN.overrun) <= left
