@@ -15,7 +15,7 @@
         "id": "recall-label",
         "type": "choice",
         "skills": ["science.labwork.good-practice"],
-        "prompt": "A bottle says: “Ethanol, 70%, store away from heat, use before June 2027.” Which of the four things is missing?",
+        "prompt": "A bottle says: “Ethanol, 70%, use before June 2027.” Which of the four things is missing?",
         "options": [
           {
             "id": "a",
@@ -24,12 +24,12 @@
           },
           {
             "id": "b",
-            "text": "the storage",
-            "feedback": "It is there: away from heat."
+            "text": "the date when it expires",
+            "feedback": "It is there: June 2027."
           },
           {
             "id": "c",
-            "text": "none of them"
+            "text": "how to store it"
           }
         ],
         "answer": "c",
@@ -39,7 +39,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "Identity, strength, storage and expiration date are all on it.",
+        "explanation": "Identity, strength and expiration date are there. How to store it is not.",
         "difficulty": 2.4,
         "sources": ["glp"]
       }
@@ -58,14 +58,14 @@
         "src": "media/signs.svg",
         "alt": "Three signs in red diamonds. A flame: catches fire. A corrosion sign, drops eating into two surfaces: burns skin. An exclamation mark: irritates."
       },
-      "body": "The label answers first. Signs like these are used in many countries. The flame stands for things that catch fire easily. The corrosion sign stands for things that burn skin, damage eyes or eat metal. The exclamation mark stands for several milder hazards, such as irritated skin. There are nine signs in all. A skull stands for poisons that can kill or badly harm with one small dose.",
+      "body": "The label answers first. Signs like these are used in many countries. The flame stands for things that catch fire easily. The corrosion sign stands for things that burn skin, damage eyes or eat metal. The exclamation mark stands for several less severe hazards: it can irritate skin and eyes, cause an allergy of the skin, make you dizzy, or harm you if you swallow it. There are nine signs in all. A skull stands for poisons that can kill or badly harm you quickly, even in small amounts.",
       "sources": ["pictograms", "labels"]
     },
     {
       "id": "words",
       "type": "text",
       "title": "Danger or warning",
-      "body": "Next to the signs stands one of two **signal words**. *Danger* is for the more severe hazards, and *Warning* for the less severe ones. A label has only one of them. If a product has a hazard of each kind, it says *Danger*. Then come sentences that say what can happen and what to do.",
+      "body": "Next to the signs there is often one of two **signal words**. *Danger* is for the more severe hazards, and *Warning* for the less severe ones. A label has only one of them. If a product has a hazard of each kind, it says *Danger*. Then come sentences that say what can happen and what to do.",
       "sources": ["labels"]
     },
     {
@@ -76,7 +76,7 @@
         "src": "media/sections.svg",
         "alt": "A table of sections. 2 hazards, 4 first aid, 5 fire, 6 spills and leaks, 7 handling and storage, 8 limits and protection, 10 what it reacts with."
       },
-      "body": "A label is short. The full story is in the **safety data sheet**, or SDS. It always has the same 16 sections in the same order, whoever made the product. So you can learn where to look *once*. The table shows the seven that you need most at the bench. Section 1 has the name of the product and a phone number for emergencies. Section 9 has numbers such as the boiling point.",
+      "body": "A label is short. The full story is in the **safety data sheet**, or SDS. It always has the same 16 sections in the same order, whoever made the product. So you can learn where to look *once*. The table shows the seven that you need most at the bench. Section 1 has the name of the product and a phone number for emergencies. Section 9 has numbers such as the boiling point. In the US, sections 12 to 15 may be left out.",
       "sources": ["sds"]
     },
     {
@@ -85,7 +85,7 @@
       "problem": "You will use Cleaner R-7 for the first time. What do you look up *before* you open the bottle?",
       "work": [
         "Section 2: what can it do to me?",
-        "Section 8: what do I wear, and do I need a hood?",
+        "Section 8: what do I wear, and do I need a **fume hood**, a box that sucks vapor away?",
         "Section 7: what must not stand next to it?",
         "Section 4: what do I do if it gets on me? Read this now. With a burning eye, you cannot read."
       ],
@@ -228,7 +228,7 @@
           {
             "id": "a",
             "text": "on the shelf with the bleach, because both are for cleaning",
-            "feedback": "Section 7 says to keep it away from bleach. The two can react and give off a harmful gas."
+            "feedback": "Section 7 says to keep it away from bleach. Together they give off chlorine, a poisonous gas."
           },
           {
             "id": "b",
@@ -249,7 +249,7 @@
         ],
         "explanation": "It is an acid cleaner. The sheet says to keep it away from bleach and other alkalis.",
         "difficulty": 2.9,
-        "sources": ["school-guide"]
+        "sources": ["school-guide", "chlorine"]
       },
       "others": [
         {
@@ -288,7 +288,7 @@
           "id": "small-cup",
           "type": "choice",
           "skills": ["science.labwork.chemical-safety"],
-          "prompt": "You pour some solvent from a bottle with a full label into an empty jar. You will use it up over the next week. What does the jar need?",
+          "prompt": "You pour some solvent from a bottle with a full label into a clean lab bottle that is made for solvents. You will use it up over the next week. What does the small bottle need?",
           "options": [
             {
               "id": "a",
@@ -297,7 +297,7 @@
             {
               "id": "b",
               "text": "nothing, because the big bottle has a label",
-              "feedback": "Tomorrow somebody finds the jar and not the bottle."
+              "feedback": "Tomorrow somebody finds the small bottle and not the big one."
             },
             {
               "id": "c",
@@ -308,7 +308,7 @@
           "answer": "a",
           "hints": [
             {
-              "text": "Who will find the jar tomorrow?",
+              "text": "Who will find the small bottle tomorrow?",
               "cost": 0.25
             }
           ],
@@ -322,7 +322,8 @@
       "id": "why",
       "type": "text",
       "title": "Think about it",
-      "body": "Look at a cleaning product at home, without opening it. Which signs and which signal word does it have? What does it say about mixing? In the US, products for the home follow other label rules, so it may look different."
+      "body": "Look at a cleaning product at home, without opening it. Which signs and which signal word does it have? What does it say about mixing? In the US, products for the home follow other label rules, so it may look different.\n\nNever mix cleaning products. Bleach and an acid cleaner together give off chlorine, a poisonous gas.",
+      "sources": ["bleach", "chlorine"]
     },
     {
       "id": "next",

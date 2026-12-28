@@ -14,7 +14,7 @@
     "science.labwork.research-ethics"
   ],
   "difficulty": 2.8,
-  "goal": "You check a small lab before its customers come. The cases are made up. The cards and charts lie on the work table. The beaker and the bottles stand on the chemistry bench. Do parts 1 to 4 in order.\n\n1. Four entries from the notebook are on cards. Put each on “Can stay as it is” or “Not acceptable”.\n2. A technician will use an acid cleaner. Put three of the four questions on the section of the data sheet that answers them: 4, 7 or 8. One card is left over.\n3. Now get ready yourself. Look at the eyewash, and put on the coat and the goggles. Rinse the beaker in the sink. Then thin some vinegar the way you would thin a strong acid: water first, one pour, and then one pour of vinegar.\n4. Ten samples were tested, and one was odd. Nobody found a reason. Put the one honest sentence on the chart “Report”.",
+  "goal": "You check a small lab before its customers come. The cases are made up. The cards and charts lie on the work table. The beaker and the bottles stand on the chemistry bench. Do parts 1 to 4 in order.\n\n1. Four entries from the notebook are on cards. Put each on “Can stay as it is” or “Not acceptable”.\n2. A technician will use an acid cleaner. Put three of the four questions on the section of the data sheet that answers them: 4, 7 or 8. One card is left over.\n3. Now get ready yourself. Look at the eyewash, and put on the coat and the goggles. Rinse the beaker in the sink. Then practice the order for thinning an acid: water first, one pour, and then one pour of vinegar. Vinegar is weak, so one pour is safe here. A strong acid is different. It goes into plenty of water *slowly*, a little at a time, in a hood, with splash goggles, the right gloves and a trained person beside you.\n4. Ten samples were tested, and one was odd. Nobody found a reason. Put the one honest sentence on the chart “Report”.",
   "materials": [
     {
       "id": "coat",
@@ -89,12 +89,12 @@
     },
     {
       "id": "full",
-      "name": "Card “May 4, 10:15, scale 3: lot 88, 12.050 g. JM”",
+      "name": "Card “May 4, 2026, 10:15, scale 3, method 2: lot 88, 12.050 g. JM”",
       "equipment": "card"
     },
     {
       "id": "struck",
-      "name": "Card “12.500 crossed out with one line, 12.050, misread, JM, May 4”",
+      "name": "Card “8.310 g crossed out with one line, 8.130 g, misread, JM, May 4, 2026, 11:20”",
       "equipment": "card"
     },
     {
@@ -109,17 +109,17 @@
     },
     {
       "id": "hand",
-      "name": "Card “It is on my hand. What now?”",
+      "name": "Card “It splashed in my eye. What now?”",
       "equipment": "card"
     },
     {
       "id": "shelf",
-      "name": "Card “May it stand beside the bleach?”",
+      "name": "Card “Must it be kept cool?”",
       "equipment": "card"
     },
     {
       "id": "glove",
-      "name": "Card “Which gloves do I need?”",
+      "name": "Card “Do I need a face shield?”",
       "equipment": "card"
     },
     {
@@ -151,7 +151,7 @@
       "steps": [
         {
           "id": "put-full",
-          "instruction": "Put the card “May 4, 10:15, scale 3: lot 88, 12.050 g. JM” on “Can stay as it is” or “Not acceptable”.",
+          "instruction": "Put the card “May 4, 2026, 10:15, scale 3, method 2: lot 88, 12.050 g. JM” on “Can stay as it is” or “Not acceptable”.",
           "action": "place",
           "target": "full",
           "to": "stays",
@@ -160,12 +160,12 @@
             "property": "placed",
             "value": 1
           },
-          "hint": "Can a stranger see the first number, and check who, when and why?",
+          "hint": "Can a stranger see what, when, who and with what?",
           "feedback": "Go through what, when, who and with what."
         },
         {
           "id": "put-struck",
-          "instruction": "Put the card “12.500 crossed out with one line, 12.050, misread, JM, May 4” on “Can stay as it is” or “Not acceptable”.",
+          "instruction": "Put the card “8.310 g crossed out with one line, 8.130 g, misread, JM, May 4, 2026, 11:20” on “Can stay as it is” or “Not acceptable”.",
           "action": "place",
           "target": "struck",
           "to": "stays",
@@ -214,7 +214,7 @@
       "steps": [
         {
           "id": "put-hand",
-          "instruction": "Put the card “It is on my hand. What now?” on the section that answers it.",
+          "instruction": "Put the card “It splashed in my eye. What now?” on the section that answers it.",
           "action": "place",
           "target": "hand",
           "to": "four",
@@ -228,7 +228,7 @@
         },
         {
           "id": "put-shelf",
-          "instruction": "Put the card “May it stand beside the bleach?” on the section that answers it.",
+          "instruction": "Put the card “Must it be kept cool?” on the section that answers it.",
           "action": "place",
           "target": "shelf",
           "to": "seven",
@@ -242,7 +242,7 @@
         },
         {
           "id": "put-glove",
-          "instruction": "Put the card “Which gloves do I need?” on the section that answers it.",
+          "instruction": "Put the card “Do I need a face shield?” on the section that answers it.",
           "action": "place",
           "target": "glove",
           "to": "eight",
@@ -329,7 +329,7 @@
         },
         {
           "id": "vinegar-in",
-          "instruction": "Now pour vinegar into the water, one time.",
+          "instruction": "Now pour vinegar into the water, one time. A strong acid would go in slowly, a little at a time.",
           "action": "use",
           "target": "beaker",
           "with": "vinegar",
@@ -384,11 +384,23 @@
       "id": "no-goggles-vinegar",
       "name": "Working without goggles",
       "severity": "caution",
-      "teaching": "Vinegar stings in the eyes, and a strong acid can blind you. Put your goggles on first.",
+      "teaching": "Vinegar stings in the eyes, and a strong acid can burn them badly. Put your goggles on first.",
       "sources": ["school-guide", "hcl"],
       "rule": {
         "type": "require-before",
         "step": "goggles-on",
+        "before": "vinegar-in"
+      }
+    },
+    {
+      "id": "acid-first",
+      "name": "Acid before water",
+      "severity": "caution",
+      "teaching": "Water goes in first. With a strong acid, water poured on top can boil at once and throw acid at you.",
+      "sources": ["school-guide", "sulfuric"],
+      "rule": {
+        "type": "require-before",
+        "step": "water-in",
         "before": "vinegar-in"
       }
     }
@@ -403,5 +415,5 @@
     "targetMinutes": 26,
     "passScore": 0.7
   },
-  "sources": ["glp", "sds", "school-guide", "misconduct"]
+  "sources": ["lab-standard", "glp", "sds", "school-guide", "misconduct"]
 }

@@ -75,29 +75,34 @@
     },
     {
       "id": "check-weight",
-      "type": "numeric",
+      "type": "choice",
       "skills": ["science.labwork.good-practice"],
-      "prompt": "A check weight of 20.000 g may be off by 0.002 g. What is the smallest reading that still passes, in grams?",
-      "answer": 19.998,
-      "unit": "g",
+      "prompt": "Each morning a lab weighs the same steel block. What does this tell the lab?",
+      "options": [
+        {
+          "id": "a",
+          "text": "whether the block has changed",
+          "feedback": "The block is the known thing. What is being tested?"
+        },
+        {
+          "id": "b",
+          "text": "whether the balance is still right"
+        },
+        {
+          "id": "c",
+          "text": "whether the staff write neatly",
+          "feedback": "They may, but the check is about something else."
+        }
+      ],
+      "answer": "b",
       "hints": [
         {
-          "text": "Take the limit away from the known weight.",
+          "text": "Which of the two do you know already?",
           "cost": 0.25
         }
       ],
-      "explanation": "20.000 − 0.002 = 19.998.",
-      "difficulty": 2.4,
-      "mistakes": [
-        {
-          "answer": 20.002,
-          "feedback": "This is the largest reading that passes."
-        },
-        {
-          "answer": 19.98,
-          "feedback": "Watch the place of the 2. It is thousandths."
-        }
-      ]
+      "explanation": "The mass of the block is known. If the reading leaves the limit, the balance is the problem.",
+      "difficulty": 2.4
     },
     {
       "id": "check-since",
@@ -203,21 +208,21 @@
       "id": "check-word",
       "type": "choice",
       "skills": ["science.labwork.chemical-safety"],
-      "prompt": "Bottle A says “Warning”. Bottle B, with the same kind of hazard, says “Danger”. What do you know?",
+      "prompt": "Bottle A can burn skin and says “Warning”. Bottle B can burn skin and says “Danger”. What do you know about this hazard?",
       "options": [
         {
           "id": "a",
-          "text": "Both are equally harmful, because the kind is the same.",
+          "text": "It is equally severe in both.",
           "feedback": "Then they would have the same word."
         },
         {
           "id": "b",
-          "text": "A is more harmful than B.",
+          "text": "It is more severe in A.",
           "feedback": "It is the other way around."
         },
         {
           "id": "c",
-          "text": "B is more harmful than A."
+          "text": "It is more severe in B."
         }
       ],
       "answer": "c",
@@ -227,7 +232,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "“Danger” is for the more severe hazards in a kind.",
+      "explanation": "“Danger” is for the more severe hazards of one kind.",
       "difficulty": 2.4,
       "sources": ["labels"]
     },
@@ -272,7 +277,7 @@
         {
           "id": "a",
           "text": "The bottles for the whole week stand along the back, and the glass is fully up.",
-          "feedback": "Bottles block the air, and the glass is not at its mark."
+          "feedback": "Bottles can get in the way of the air, and the glass is not at its mark."
         },
         {
           "id": "b",
@@ -299,21 +304,21 @@
       "id": "check-skin",
       "type": "choice",
       "skills": ["science.labwork.chemical-safety"],
-      "prompt": "A strong acid runs over your sleeve and onto your arm. What do you do first?",
+      "prompt": "A strong acid runs over the sleeve of your coat and onto your arm. What do you do first?",
       "options": [
         {
           "id": "a",
-          "text": "Take the sleeve off your arm and flush with a lot of water."
+          "text": "Flush with a lot of water, and take the coat off while it runs."
         },
         {
           "id": "b",
-          "text": "Put something alkaline on it to stop the acid.",
+          "text": "Put something alkaline on it to stop the acid, and then rinse it with water.",
           "feedback": "A reaction on your skin can make more heat. Water is the right thing."
         },
         {
           "id": "c",
-          "text": "Wipe it off with a dry cloth, and finish the step.",
-          "feedback": "The acid stays in the cloth and on your skin."
+          "text": "Wipe it off with a dry cloth, finish the step, and rinse your arm afterward.",
+          "feedback": "The acid keeps burning until water takes it away."
         }
       ],
       "answer": "a",
@@ -323,9 +328,9 @@
           "cost": 0.25
         }
       ],
-      "explanation": "Get the wet clothes off, flush at once, and let somebody get help.",
+      "explanation": "Water comes first, and it runs for at least 15 minutes. The wet clothes come off while it runs, and somebody gets medical help.",
       "difficulty": 2.9,
-      "sources": ["hcl"]
+      "sources": ["hcl", "prudent"]
     },
     {
       "id": "check-misconduct",
@@ -344,7 +349,7 @@
         },
         {
           "id": "c",
-          "text": "Bo turns down the light in a photo, so that a band disappears, and says nothing.",
+          "text": "Bo turns down the light in a photo, so that a spot disappears, and says nothing.",
           "feedback": "The photo no longer shows what was there. That is falsification."
         }
       ],
@@ -363,7 +368,7 @@
       "id": "check-exclude",
       "type": "choice",
       "skills": ["science.labwork.research-ethics"],
-      "prompt": "Of 30 plants, 2 died after a pump failed. The pump log shows it. How do you report this?",
+      "prompt": "You test a plant food on 30 plants. A pump that waters only 2 of them fails, as its log shows, and these 2 die. How do you report this?",
       "options": [
         {
           "id": "a",
@@ -451,7 +456,7 @@
           "cost": 0.25
         }
       ],
-      "explanation": "In a small group, a few details are as good as a name. “A few adults in the valley have the illness” would be better.",
+      "explanation": "Only one person fits this description. “A few adults in the valley have the illness” would be better.",
       "difficulty": 3.4,
       "sources": ["common-rule"]
     }
