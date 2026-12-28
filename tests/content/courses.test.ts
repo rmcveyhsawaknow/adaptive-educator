@@ -873,6 +873,28 @@ describe('the lab of Factors, patterns and order', () => {
   })
 })
 
+describe('the lab of Decimals', () => {
+  it('is not fooled by more digits, and takes the exact price only', async () => {
+    const { session, upTo, attempt, act } = await startLab('decimals', 'market-stall')
+    act('heaviest', 'place', 'bag-605')
+    expect(session.feedback?.kind).toBe('miss')
+    act('bag-605', 'pick-up')
+    upTo('pay-bills')
+    for (const id of ['pay-quarters', 'pay-bills']) attempt(id)
+    act('money-mat', 'place', 'dime')
+    expect(session.isDone('pay-nickel')).toBe(false)
+    act('dime', 'pick-up')
+    act('dime', 'place')
+    act('scale-mat', 'place', 'hundredth-6')
+    attempt('pay-nickel')
+    expect(session.isDone('pay-nickel')).toBe(true)
+    // One small cube too many lies on the scale mat, so the lab does not end yet.
+    expect(session.result).toBeFalsy()
+    act('hundredth-6', 'pick-up')
+    expect(session.result).toBeTruthy()
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',
