@@ -1,0 +1,232 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "faster-slower-turn",
+  "title": "Faster, slower, or a turn",
+  "summary": "Find out what a force does to things that move.",
+  "skills": ["science.forces.balanced-forces"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-equal",
+        "type": "choice",
+        "skills": ["science.forces.balanced-forces"],
+        "prompt": "Two pushes on a box point in opposite directions. One is 3 newtons. How strong must the other one be to balance it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2 newtons",
+            "feedback": "Then one push is stronger."
+          },
+          {
+            "id": "b",
+            "text": "6 newtons",
+            "feedback": "Then one push is stronger."
+          },
+          {
+            "id": "c",
+            "text": "3 newtons"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does “balanced” mean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Balanced forces are equally strong, and they point in opposite directions.",
+        "difficulty": -1.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "It keeps going",
+      "body": "A hockey puck slides over the ice. Nobody pushes it any more, and still it goes on and on. Does it need a push to keep going?"
+    },
+    {
+      "id": "keep-on",
+      "type": "text",
+      "title": "No change without a force",
+      "body": "No. A moving thing keeps moving, straight on and at the same speed. A thing at rest stays at rest. Only a force that is not balanced can change that.",
+      "sources": ["nasa-newton"]
+    },
+    {
+      "id": "three-changes",
+      "type": "text",
+      "title": "Three kinds of change",
+      "body": "So what can a force change? Push a swing the way it moves, and it gets *faster*. Push against a ball that rolls to you, and it gets *slower* or stops. Kick a rolling ball from the side, and it *turns*."
+    },
+    {
+      "id": "friction",
+      "type": "text",
+      "title": "A hidden force",
+      "body": "On a rug, a toy car soon stops. No hand touches it, but the rug does. When things rub on each other, there is a force that slows them down. It is called **friction**. Rough things rub more than smooth ones. A wet film on ice makes skates glide.",
+      "sources": ["snexplores-friction"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Yuto tests a toy car. Each time, he gives it the same push. On a smooth floor it rolls 300 cm. On a rug it rolls 90 cm. What did he find out?",
+      "work": [
+        "What did he change? Only the ground.",
+        "What stayed the same? The car and the push. So it is a fair test.",
+        "The car stops sooner on the rug. So there is more friction on the rug."
+      ],
+      "answer": "The rug slows the car down more than the smooth floor does."
+    },
+    {
+      "id": "try-puck",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "slow-puck",
+        "type": "choice",
+        "skills": ["science.forces.balanced-forces"],
+        "prompt": "A puck slides on ice. It gets slower, bit by bit. What does that tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A force acts against it."
+          },
+          {
+            "id": "b",
+            "text": "It has run out of force.",
+            "feedback": "A moving thing does not carry force inside. What acts on it from outside?"
+          },
+          {
+            "id": "c",
+            "text": "No force acts on it.",
+            "feedback": "Then it would keep its speed."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Does its motion change? What does a change need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It changes, so there must be a force that is not balanced. Even ice has a little friction.",
+        "difficulty": -1.1
+      },
+      "others": [
+        {
+          "id": "which-change",
+          "type": "match",
+          "skills": ["science.forces.balanced-forces"],
+          "prompt": "What does each push do?",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "You push a moving swing the way it goes.",
+              "right": "It gets faster."
+            },
+            {
+              "id": "p2",
+              "left": "You put your foot against a rolling ball.",
+              "right": "It gets slower or stops."
+            },
+            {
+              "id": "p3",
+              "left": "You tap a rolling ball from the side.",
+              "right": "It turns."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Is the push along the way, against it, or from the side?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A push along the way makes a thing faster. A push against it makes it slower. A push from the side makes it turn.",
+          "difficulty": -1.4
+        },
+        {
+          "id": "steady-boat",
+          "type": "choice",
+          "skills": ["science.forces.balanced-forces"],
+          "prompt": "A boat goes straight on at a steady speed. The motor pushes it forward. The water pushes back. Which force is stronger?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the push of the motor",
+              "feedback": "Then the boat would get faster and faster."
+            },
+            {
+              "id": "b",
+              "text": "neither: they are equally strong"
+            },
+            {
+              "id": "c",
+              "text": "the push of the water",
+              "feedback": "Then the boat would get slower."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does the boat get faster or slower? What does that tell you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The speed does not change, so the forces are balanced. Balanced does not always mean “still”.",
+          "difficulty": -0.7
+        }
+      ]
+    },
+    {
+      "id": "try-fair",
+      "type": "check",
+      "title": "Plan a test",
+      "item": {
+        "id": "fair-push",
+        "type": "choice",
+        "skills": ["science.forces.balanced-forces"],
+        "prompt": "Ines wants to know if a *stronger push* sends a toy boat farther. What should she do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Push a large boat hard and a small boat softly.",
+            "feedback": "Then two things are different: the push and the boat."
+          },
+          {
+            "id": "b",
+            "text": "Push the same boat softly, then hard."
+          },
+          {
+            "id": "c",
+            "text": "Give the same boat the same push, but in another tub.",
+            "feedback": "Then the push is the same. What does she want to test?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is the one thing that she wants to test?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the push is different. So if the boat goes farther, the push did it.",
+        "difficulty": -1.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You sit in a bus. It stops quickly, and you tip forward. Why?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you meet a force that works without touching."
+    }
+  ]
+}
