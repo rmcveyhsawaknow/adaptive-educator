@@ -15,9 +15,7 @@ import {
   uniqueIdsMessage,
   uniqueValues,
 } from './content.ts'
-
-/** How far a job is from the bench to the open question. About half of technical work needs no bachelor's degree. */
-export const JOB_LEVELS = ['technician', 'professional', 'researcher'] as const
+import { FIELD_GROUPS, JOB_LEVELS, type FieldGroup } from './field-names.ts'
 
 const soc = z
   .string()
@@ -28,6 +26,28 @@ const naics = z
     /^(\d{2,6}|\d{2}-\d{2})$/,
     'Use a NAICS code such as "3254", or a range of sectors such as "31-33"',
   )
+
+/** The icons of src/ui/icons.ts that can stand for a field or an industry. */
+const FIELD_ICONS = [
+  'bolt',
+  'book',
+  'car',
+  'clock',
+  'file',
+  'flask',
+  'gear',
+  'globe',
+  'heart',
+  'leaf',
+  'music',
+  'number',
+  'paint',
+  'path',
+  'people',
+  'star',
+  'sun',
+  'tool',
+] as const
 
 const jobSchema = z.strictObject({
   code: soc.describe('SOC code. The need for people is found by it'),
@@ -44,6 +64,12 @@ const catalogFields = {
   id,
   title: label.max(60),
   summary: plainText(400).describe('Plain words, reading grade 6'),
+  group: z.enum(Object.keys(FIELD_GROUPS) as [FieldGroup, ...FieldGroup[]]).describe(
+    Object.entries(FIELD_GROUPS)
+      .map(([group, title]) => `${group}: ${title}`)
+      .join('. '),
+  ),
+  icon: z.enum(FIELD_ICONS).describe('It never stands without the title, so two may share one'),
   jobs: z
     .array(jobSchema)
     .min(1)
@@ -355,7 +381,6 @@ export const exampleSchema = z
   })
   .describe('A question from an industry that takes about a minute: change one thing and compare two ways')
 
-export type JobLevel = (typeof JOB_LEVELS)[number]
 export type Field = z.infer<typeof fieldSchema>
 export type Industry = z.infer<typeof industrySchema>
 export type NeedFile = z.infer<typeof needSchema>

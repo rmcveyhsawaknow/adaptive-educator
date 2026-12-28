@@ -17,6 +17,7 @@ GitHub reads forms from the default branch only. Until the form is on `main`, th
 | `feedback` | Came from a learner, a parent, a teacher or a playtest. Stays on for good |
 | `needs-triage` | Nobody has looked yet. The form adds it, and triage removes it |
 | `course-request` | Asks for a new course or study field |
+| `contributor` | Offers to help, teach, review, endorse or fund |
 
 After triage a report also has one `domain:*`, one `type:*` or `bug`, and one `priority:*` label.
 
@@ -47,6 +48,16 @@ The [request form](../../.github/ISSUE_TEMPLATE/course-request.yml) adds `course
 2. Read the sources as claims to check, not as facts. Record the license of anything that could be reused ([licensing.md](../licensing.md)).
 3. If it fits the plan, file a course issue with the "Course content" form and link the request. A new study field also needs a pathway and a list of courses, and the owner decides whether to add it.
 4. Say on the request what was decided and why. Close it when its course issues exist, or when it is declined.
+
+## Offers to help
+
+The [contributor form](../../.github/ISSUE_TEMPLATE/contribute.yml) adds `contributor` and `needs-triage`. Steps 1, 3 and 6 above apply. Then:
+
+1. Thank the person and link one or two open issues that fit. Issues for people outside the team carry `help wanted`.
+2. Pass every offer to endorse, fund or sponsor to the owner. Do not accept one, name a price or promise anything in return. The wiki says [what support does not buy](../wiki/For-employers-and-funders.md).
+3. Someone who offers to check safety or medical content advises the owner, who still signs off.
+
+People also write in [Discussions](https://github.com/rmcveyhsawaknow/adaptive-educator/discussions), which the owner answers. When a discussion leads to work, file an issue and link it there.
 
 ## Weekly review
 

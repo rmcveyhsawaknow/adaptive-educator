@@ -6,16 +6,17 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 
 ## By subject and grade band
 
-| Subject | K-2 | 3-5 | 6-8 | 9-12 | All |
-| --- | --- | --- | --- | --- | --- |
-| Arts | 0 of 2 | 0 of 4 | 0 of 8 | 0 of 2 | 0 of 16 |
-| Computing | 0 of 0 | 0 of 3 | 0 of 15 | 0 of 6 | 0 of 24 |
-| English | 15 of 15 | 20 of 20 | 14 of 14 | 12 of 14 | 61 of 63 |
-| Geography | 4 of 4 | 7 of 7 | 7 of 7 | 4 of 5 | 22 of 23 |
-| Math | 21 of 21 | 37 of 37 | 34 of 34 | 16 of 26 | 108 of 118 |
-| Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 9 | 8 of 40 |
-| Science | 10 of 10 | 21 of 21 | 32 of 35 | 16 of 22 | 79 of 88 |
-| Social studies | 8 of 8 | 11 of 11 | 16 of 16 | 10 of 12 | 45 of 47 |
+| Subject | K-2 | 3-5 | 6-8 | 9-12 | 13-16 | All |
+| --- | --- | --- | --- | --- | --- | --- |
+| Arts | 0 of 2 | 0 of 4 | 0 of 8 | 0 of 2 | 0 of 0 | 0 of 16 |
+| Computing | 0 of 0 | 0 of 3 | 0 of 15 | 0 of 6 | 0 of 0 | 0 of 24 |
+| English | 15 of 15 | 20 of 20 | 14 of 14 | 12 of 14 | 0 of 0 | 61 of 63 |
+| Engineering | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 75 | 0 of 75 |
+| Geography | 4 of 4 | 7 of 7 | 7 of 7 | 4 of 5 | 0 of 0 | 22 of 23 |
+| Math | 21 of 21 | 37 of 37 | 34 of 34 | 16 of 26 | 0 of 0 | 108 of 118 |
+| Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 9 | 0 of 0 | 8 of 40 |
+| Science | 10 of 10 | 21 of 21 | 32 of 35 | 16 of 22 | 0 of 0 | 79 of 88 |
+| Social studies | 8 of 8 | 11 of 11 | 16 of 16 | 10 of 12 | 0 of 0 | 45 of 47 |
 
 ## By domain
 
@@ -36,6 +37,14 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | English | writing | 11 of 12 | 1 to 11 |
 | English | language | 4 of 4 | 2 to 9 |
 | English | speaking | 5 of 5 | 1 to 9 |
+| Engineering | core | 0 of 12 | 13 to 14 |
+| Engineering | mechanical | 0 of 12 | 14 to 15 |
+| Engineering | electrical | 0 of 12 | 13 to 15 |
+| Engineering | fluids | 0 of 9 | 13 to 14 |
+| Engineering | civil | 0 of 12 | 13 to 14 |
+| Engineering | computer | 0 of 12 | 13 to 14 |
+| Engineering | systems | 0 of 3 | 15 to 15 |
+| Engineering | capstone | 0 of 3 | 16 to 16 |
 | Geography | maps | 7 of 8 | 1 to 10 |
 | Geography | environment | 6 of 6 | 2 to 10 |
 | Geography | movement | 5 of 5 | 2 to 9 |
@@ -76,6 +85,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 
 | Framework | Cited by a skill | In our code list |
 | --- | --- | --- |
+| abet | 6 | 7 |
 | c3 | 67 | 283 |
 | ccss-ela | 68 | 574 |
 | ccss-math | 177 | 385 |
