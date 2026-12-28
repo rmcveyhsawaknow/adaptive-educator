@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 import { DEV_URL, expect, test } from './helpers'
 
@@ -70,6 +71,34 @@ const facts = (id: string, name: string, over: object = {}) => ({
 })
 const LIST = {
   tx: facts('tx', 'Texas'),
+  ut: facts('ut', 'Utah', {
+    coverage: {
+      compared: '2026-12-28',
+      subjects: {
+        math: [
+          {
+            grades: [3],
+            document: { title: 'Math, 2016', link: 'https://education.example.gov/2016' },
+            older: true,
+            total: 10,
+            covered: 6,
+            part: 1,
+            missing: ['3.OA.1', '3.OA.2'],
+            courses: [{ id: 'fractions', title: 'Fractions' }],
+          },
+          {
+            grades: [6, 7, 8],
+            document: { title: 'Math, 2016', link: 'https://education.example.gov/2016' },
+            total: 2,
+            covered: 0,
+            part: 0,
+            missing: ['6.A', '7.A'],
+            courses: [],
+          },
+        ],
+      },
+    },
+  }),
   vt: facts('vt', 'Vermont', {
     graduation: { status: 'not-found', looked: [read.source], checked: '2026-12-27' },
   }),
@@ -204,4 +233,45 @@ test('on paper every subject is open and links are written out', async ({ page }
     .getByRole('link', { name: /^Read the state standards/ })
     .evaluate((link) => getComputedStyle(link, '::after').content)
   expect(written).toContain('education.example.gov/math')
+})
+
+test('a compared state shows what is covered, what is missing and by which courses', async ({ page }) => {
+  await serve(page)
+  await open(page)
+  await state(page).selectOption('Utah')
+  await expect(heading(page, 'How our courses fit Utah', 2)).toBeVisible()
+  await expect(page.getByText('We have not compared our courses with this state yet.')).toBeHidden()
+  const math = page
+    .locator('.state-opening')
+    .filter({ has: page.getByRole('button', { name: 'Math', exact: true }) })
+  await expect(math.getByText('Partly').first()).toBeVisible()
+  await expect(
+    math.getByText('6 of 12 state standards covered, 1 in part, 4 not covered yet, 1 not checked yet.'),
+  ).toBeVisible()
+  await expect(math.getByText('Not compared yet: grades 4 and 5.')).toBeVisible()
+  await expect(math.getByText('Compared with an older version of the state standards.')).toBeVisible()
+  await math.getByRole('button').click()
+  await expect(math.getByRole('heading', { name: 'Grades 6 to 8' })).toBeVisible()
+  await expect(math.getByText('Not covered yet: 3.OA.1, 3.OA.2')).toBeVisible()
+  await expect(math.getByText('The state has a newer version of this document.')).toBeVisible()
+  await expect(math.getByRole('link', { name: 'Fractions' })).toHaveAttribute('href', '#course=fractions')
+
+  const table = page.getByRole('table')
+  if (page.viewportSize()!.width < 900) await expect(table).toBeHidden()
+  else {
+    const row = table.getByRole('row').filter({ has: page.getByRole('rowheader', { name: 'Math' }) })
+    await expect(row.getByRole('cell')).toHaveText([
+      'No state standards',
+      'Partly',
+      'Not covered yet',
+      'No state standards',
+    ])
+  }
+
+  // The WCAG checks of every screen use the real facts, which have no coverage yet.
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+
+  await page.getByLabel('Grades', { exact: true }).selectOption('6-8')
+  await expect(math.getByText('0 of 2 state standards covered, 2 not covered yet.').first()).toBeVisible()
+  await expect(table).toBeHidden()
 })
