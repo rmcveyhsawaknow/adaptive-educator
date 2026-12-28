@@ -122,7 +122,8 @@ const base = new Map(
 base.set('subjects/math.json', readFileSync('content/subjects/math.json', 'utf8'))
 
 function check(edits: Record<string, Edit | null> = {}) {
-  const documents = structuredClone(FILES)
+  const documents: Record<string, unknown> = structuredClone(FILES)
+  for (const file of Object.keys(edits)) if (base.has(file)) documents[file] = JSON.parse(base.get(file)!)
   const files = new Map(base)
   for (const [file, document] of Object.entries(documents)) {
     const edit = edits[file]
@@ -212,6 +213,22 @@ describe('fields, industries, need and examples', () => {
     expect(
       check({ [EXAMPLE]: (it) => (it.skills = ['math.fractions.divide']) }).problems.length,
     ).toBeGreaterThan(0)
+  })
+
+  it('checks the people of a course and gives them to its page', () => {
+    const baker = { industry: 'energy', who: 'A line worker', does: 'Counts the poles in tens.' }
+    const course = `${COURSE}/course.json`
+    const withPeople = (...people: object[]) => check({ [course]: (it) => (it.people = people) })
+    const { library, problems } = withPeople(baker)
+    expect(problems).toEqual([])
+    expect(buildIndex(library, true).courses[0]!.people).toEqual([baker])
+    expect(withPeople({ ...baker, industry: 'nowhere' }).problems).toEqual([
+      `${course} people[0].industry: There is no industries/nowhere.json`,
+    ])
+    expect(withPeople(baker, baker).problems).toHaveLength(1)
+    expect(withPeople({ ...baker, does: `${'x'.repeat(140)}.` }).problems).toHaveLength(1)
+    expect(withPeople({ ...baker, does: 'Counts the poles' }).problems).toHaveLength(1)
+    expect(withPeople().problems).toHaveLength(1)
   })
 
   describe('tables', () => {
