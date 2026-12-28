@@ -45,6 +45,9 @@ describe('the ball pump', () => {
     expect(flapsAt(at('pull'))).toBe(1)
     expect(valveAt(at('pull'))).toBe(0)
     expect(inPumpAt(0.93)).toBe(DOTS)
+    // The open flaps hang down 8.2 mm. They must not go into the floor
+    for (const phase of moments.filter((moment) => flapsAt(moment) > 0))
+      expect(pistonAt(phase) - 0.0082).toBeGreaterThan(FLOOR)
   })
 
   it('keeps the dots below the piston, and ends the cycle as it began', () => {
