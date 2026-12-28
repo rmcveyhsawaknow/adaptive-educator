@@ -1,0 +1,249 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "meet-the-magnet",
+  "title": "Meet the magnet",
+  "summary": "Find out what a magnet pulls, and how its two ends work.",
+  "skills": ["science.forces.magnets"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-turn",
+        "type": "choice",
+        "skills": ["science.forces.balanced-forces"],
+        "prompt": "A ball rolls straight ahead. Then it turns to the left. What must have happened?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. Balls turn by themselves.",
+            "feedback": "A thing that moves goes straight on until something changes that."
+          },
+          {
+            "id": "b",
+            "text": "A force pushed it from the side."
+          },
+          {
+            "id": "c",
+            "text": "It ran out of force.",
+            "feedback": "Force is not inside the ball."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does each change of motion need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A turn is a change of motion. It needs a force.",
+        "difficulty": -1.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The lost pin",
+      "body": "You drop a steel pin on the rug and cannot find it. You move a magnet over the rug, and click! There it is. Would that work with a lost gold ring?"
+    },
+    {
+      "id": "which",
+      "type": "text",
+      "title": "What does a magnet pull?",
+      "body": "A magnet pulls on iron, nickel and cobalt. Most steel is pulled as well, because it is mostly iron. Some *stainless* steel is not. Aluminum, copper and gold are metals, too, but a magnet does not pick them up. Nor does it pick up wood, glass or plastic.",
+      "sources": ["cmosc-magnets"]
+    },
+    {
+      "id": "ends",
+      "type": "image",
+      "title": "Two ends",
+      "image": {
+        "src": "media/ends.svg",
+        "alt": "Top: two magnets with N facing S, arrows point toward each other. Bottom: two magnets with N facing N, arrows point away from each other."
+      },
+      "body": "A magnet has two ends, or **poles**: north (N) and south (S). Two *different* poles pull each other. Two *same* poles push each other away.",
+      "sources": ["tfk-magnets"]
+    },
+    {
+      "id": "clips",
+      "type": "image",
+      "title": "Near and far",
+      "image": {
+        "src": "media/clips.svg",
+        "alt": "Bars for paper clips that a magnet picks up: from 1 cm 9, 2 cm 4, 3 cm 2, 4 cm 0."
+      },
+      "body": "A magnet pulls without touching. But does it matter how near it is? Here someone held a magnet over a heap of paper clips. The numbers are made up. The nearer the magnet, the stronger its pull."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Two bar magnets lie in a narrow track, so they cannot turn. The left one has its S end on the right side. The right one has its S end on the left side. What happens?",
+      "work": [
+        "Which ends face each other? S and S.",
+        "Those are the *same* poles.",
+        "Same poles push each other away."
+      ],
+      "answer": "The magnets push each other apart."
+    },
+    {
+      "id": "try-unknown",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "unknown-ends",
+        "type": "choice",
+        "skills": ["science.forces.magnets"],
+        "prompt": "The ends of the right magnet are called A and B. Nobody knows which one is north. The magnets pull each other. What is end A?",
+        "image": {
+          "src": "media/unknown-magnet.svg",
+          "alt": "Two magnets. The left one has its N end on the right. Next to it is the A end of the other magnet. Its far end is B."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "a north pole",
+            "feedback": "N and N would push each other away."
+          },
+          {
+            "id": "b",
+            "text": "a south pole"
+          },
+          {
+            "id": "c",
+            "text": "no pole at all",
+            "feedback": "Every magnet has two poles."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which kind of pole does N pull?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The N end pulls on A. Only different poles pull each other. So A is a south pole.",
+        "difficulty": -1.3
+      },
+      "others": [
+        {
+          "id": "which-things",
+          "type": "choice",
+          "skills": ["science.forces.magnets"],
+          "prompt": "Which of these things will a magnet pick up?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a steel nail"
+            },
+            {
+              "id": "b",
+              "text": "a wooden stick",
+              "feedback": "Wood is not pulled by a magnet."
+            },
+            {
+              "id": "c",
+              "text": "a gold ring",
+              "feedback": "Gold is a metal, but not one that a magnet pulls."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of the metals that a magnet pulls.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Steel is mostly iron. A magnet pulls iron.",
+          "difficulty": -1.8
+        },
+        {
+          "id": "can-sort",
+          "type": "choice",
+          "skills": ["science.forces.magnets"],
+          "prompt": "Food cans are made of steel or of aluminum. A recycling plant wants to sort them. How could a large magnet help?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It pulls all the cans off the belt.",
+              "feedback": "It does not pull aluminum."
+            },
+            {
+              "id": "b",
+              "text": "It pulls only the aluminum cans off the belt.",
+              "feedback": "Which metal does a magnet pull?"
+            },
+            {
+              "id": "c",
+              "text": "It pulls only the steel cans off the belt."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which of the two metals is mostly iron?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The steel cans stick to the magnet. The aluminum cans stay on the belt.",
+          "difficulty": -0.8
+        }
+      ]
+    },
+    {
+      "id": "try-far",
+      "type": "check",
+      "title": "Farther away",
+      "item": {
+        "id": "half-way",
+        "type": "choice",
+        "skills": ["science.forces.magnets"],
+        "prompt": "Look at the bars for the paper clips again. Someone holds the magnet 5 cm away. How many clips will it most likely pick up?",
+        "image": {
+          "src": "media/clips.svg",
+          "alt": "Bars for paper clips that a magnet picks up: from 1 cm 9, 2 cm 4, 3 cm 2, 4 cm 0."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "10 clips",
+            "feedback": "Look at what happens when the magnet is farther away."
+          },
+          {
+            "id": "b",
+            "text": "4 clips",
+            "feedback": "That is how many it picks up from 2 cm."
+          },
+          {
+            "id": "c",
+            "text": "no clips"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do the bars do as the magnet moves away?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At 4 cm it already picks up none. Farther away, the pull is even weaker.",
+        "difficulty": -1.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Where are there magnets in your home? Think of doors, bags and toys. Never put a magnet in your mouth. Keep small magnets away from little children. If someone swallows one, tell a grown-up at once.",
+      "sources": ["cpsc-magnets", "aap-magnets"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you meet a second force that works without touching."
+    }
+  ]
+}

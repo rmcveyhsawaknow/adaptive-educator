@@ -1019,6 +1019,44 @@ describe('the lab of The changing Earth', () => {
   })
 })
 
+describe('the lab of Forces and magnets', () => {
+  it('wants a box that stays still, a metal the magnet leaves alone, and a fast blue cart', async () => {
+    const { session, world, upTo, attempt, act } = await startLab('forces-and-magnets', 'push-pull-crash')
+    const settle = (step: string) => {
+      attempt(step)
+      session.check()
+      expect(session.isDone(step)).toBe(true)
+    }
+    settle('push-right')
+    expect(world.value('box', 'moves')).toBe('left')
+    world.set('box', 'from-left', 4)
+    session.check()
+    expect(session.isDone('balance')).toBe(false)
+    settle('balance')
+    expect(world.value('box', 'moves')).toBe('no')
+    settle('to-the-right')
+    expect(world.value('box', 'moves')).toBe('right')
+    act('tester', 'place', 'plastic')
+    expect(session.isDone('not-pulled')).toBe(false)
+    act('plastic', 'pick-up')
+    upTo('pulled')
+    expect(world.value('tester', 'clings')).toBe(false)
+    attempt('pulled')
+    expect(world.value('tester', 'clings')).toBe(true)
+    expect(world.value('magnets', 'pulls')).toBe(true)
+    settle('apart')
+    expect(world.value('magnets', 'pulls')).toBe(false)
+    settle('closer')
+    settle('slow-cart')
+    expect(world.value('carts', 'after-2')).toBe(0.5)
+    settle('fast-cart')
+    expect(world.value('carts', 'after-2')).toBe(2)
+    settle('clay')
+    expect(world.value('carts', 'after-2')).toBe(1)
+    expect(session.result).toBeTruthy()
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',

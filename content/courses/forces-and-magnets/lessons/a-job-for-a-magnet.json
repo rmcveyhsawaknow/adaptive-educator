@@ -1,0 +1,227 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-job-for-a-magnet",
+  "title": "A job for a magnet",
+  "summary": "Name a problem, and design a fix that uses magnets.",
+  "skills": ["science.forces.magnets"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-metal",
+        "type": "choice",
+        "skills": ["science.forces.magnets"],
+        "prompt": "Why does a magnet not stick to an aluminum window frame?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The frame is too smooth.",
+            "feedback": "A smooth steel door works well."
+          },
+          {
+            "id": "b",
+            "text": "Aluminum is not a metal that magnets pull."
+          },
+          {
+            "id": "c",
+            "text": "Magnets do not work near windows.",
+            "feedback": "What is the frame made of?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you know about the metals?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Magnets pull iron, nickel, cobalt and most steel, but not aluminum.",
+        "difficulty": -1.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A train that floats",
+      "body": "Some fast trains in Asia have strong magnets. They hold the train up, so it floats above the track. Why would anyone want that?",
+      "sources": ["tfk-magnets"]
+    },
+    {
+      "id": "why-float",
+      "type": "text",
+      "title": "From problem to idea",
+      "body": "A train that floats does not rub on its track. So there is less friction, and it can go very fast. Someone had a *problem*, and used a magnet to solve it.",
+      "sources": ["tfk-magnets"]
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Three steps",
+      "body": "You can do this, too. First say what the problem is. Then say what a good solution must do, and what it must *not* do. Last, build it and test it."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The door of a rabbit hutch swings open in the wind. Design a fix with magnets.",
+      "work": [
+        "The problem: the door does not stay shut.",
+        "A good fix keeps it shut in wind. But a child must still be able to open it.",
+        "Idea: put a magnet on the frame, and a small steel plate on the door. The magnet pulls the plate when the door is close.",
+        "Test: does it hold in the wind of a fan? Can a child open it?"
+      ],
+      "answer": "A magnet on the frame and a steel plate on the door."
+    },
+    {
+      "id": "try-tools",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "tool-board",
+        "type": "choice",
+        "skills": ["science.forces.magnets"],
+        "prompt": "A mechanic wants to hang steel tools on the wall. She wants to take them off with one hand. Which plan fits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Glue the tools to the wall.",
+            "feedback": "Then she cannot take them off."
+          },
+          {
+            "id": "b",
+            "text": "Fix a strip of aluminum to the wall.",
+            "feedback": "Aluminum is not a magnet. What would hold the tools?"
+          },
+          {
+            "id": "c",
+            "text": "Fix a strong magnet strip to the wall."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What must the plan do? Check each part of the wish.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The magnets pull the steel tools. A small tug with one hand is enough to take one off.",
+        "difficulty": -1.1
+      },
+      "others": [
+        {
+          "id": "what-problem",
+          "type": "choice",
+          "skills": ["science.forces.magnets"],
+          "prompt": "Which of these problems could a magnet solve?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Steel screws roll off a table."
+            },
+            {
+              "id": "b",
+              "text": "There is too much salt in the soup.",
+              "feedback": "Magnets do not pull salt."
+            },
+            {
+              "id": "c",
+              "text": "The room is too dark.",
+              "feedback": "A magnet gives no light."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which things does a magnet pull?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A dish with a magnet under it would hold the steel screws.",
+          "difficulty": -1.6
+        },
+        {
+          "id": "fix-the-fix",
+          "type": "choice",
+          "skills": ["science.forces.magnets"],
+          "prompt": "Ravi puts a magnet on each of two wooden blocks, so that they join. But the blocks push each other apart. What should he do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use blocks made of plastic.",
+              "feedback": "The block does not matter. What do the magnets do?"
+            },
+            {
+              "id": "b",
+              "text": "Turn one of the magnets around."
+            },
+            {
+              "id": "c",
+              "text": "Add more glue under the magnets.",
+              "feedback": "They are not loose. They push each other. Why?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which poles must face each other for a pull?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two same poles face each other. If he turns one magnet, two different poles face each other. Then they pull.",
+          "difficulty": -0.7
+        }
+      ]
+    },
+    {
+      "id": "try-test",
+      "type": "check",
+      "title": "Which one fits best?",
+      "item": {
+        "id": "test-latch",
+        "type": "choice",
+        "skills": ["science.forces.magnets"],
+        "prompt": "For the hutch door, someone tests three magnets. Magnet A holds in a light wind only. Magnet B holds in a strong wind, and a child can open the door. Magnet C is so strong that only a grown-up can open it. Which one fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A",
+            "feedback": "What happens in a strong wind?"
+          },
+          {
+            "id": "b",
+            "text": "B"
+          },
+          {
+            "id": "c",
+            "text": "C",
+            "feedback": "A child must be able to open the door."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What must a good fix do? Look for two things.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Magnet B does both jobs. The strongest magnet is not always the best one.",
+        "difficulty": -0.9
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "What is a small problem at home or at school that a magnet could solve? How would you test your idea?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you think about a force that never lets go of you."
+    }
+  ]
+}
