@@ -8,6 +8,7 @@ import type { GradeBand } from '../../src/schema/content'
 import { JOURNEY } from './journey'
 import {
   BOARDS,
+  QUBITS,
   FINDINGS,
   GLOBE,
   GRAPHS,
@@ -39,6 +40,7 @@ const request = {
       math: MATH,
       graphs: GRAPHS,
       boards: BOARDS,
+      qubits: QUBITS,
       network: NETWORK,
       pictures: PICTURES,
       history: HISTORY,

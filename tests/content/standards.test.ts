@@ -31,6 +31,7 @@ const shapes: Record<string, RegExp> = {
   'earth-science-literacy': /^BI-[1-9]$/,
   'climate-literacy': /^CL-[1-8]$/,
   'energy-literacy': /^EL-[1-7]$/,
+  abet: /^EAC\.3\.[1-7]$/,
   ncas: /^(VA:(Cr|Pr|Re|Cn)\d{1,2}\.\d\.([258]|I)a|MU:(Cr|Pr)\d\.\d\.8[a-c])$/,
 }
 
@@ -41,6 +42,7 @@ const totals: Record<string, number> = {
   ngss: 208,
   c3: 283,
   csta: 148,
+  abet: 7,
   ncas: 73,
   cip: 20,
   onet: 17,

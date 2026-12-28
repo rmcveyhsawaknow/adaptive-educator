@@ -8,6 +8,7 @@ import { MUSEUM_TABLE, simulateMuseumTable } from './museum-table'
 import { simulateTown, TOWN_TABLE } from './town'
 import { NETWORK, simulateNetwork } from './network'
 import { PROGRAM, simulateProgram } from './program'
+import { QUANTUM, simulateQuantum } from './quantum'
 import { midSentence } from './names'
 import { outfit, type Catalog } from './outfit'
 
@@ -86,6 +87,7 @@ export const TABLETOP = {
   ...MATH_TABLE,
   ...PROGRAM,
   ...NETWORK,
+  ...QUANTUM,
   ...ARRANGING,
   ...MUSEUM_TABLE,
   ...TOWN_TABLE,
@@ -138,6 +140,7 @@ export function simulateTable(world: World): void {
   simulateMath(world)
   simulateProgram(world)
   simulateNetwork(world)
+  simulateQuantum(world)
   simulateArranging(world)
   simulateMuseumTable(world)
   simulateTown(world)
