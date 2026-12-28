@@ -1,0 +1,109 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "inside-the-clock",
+  "minutes": 6,
+  "title": "Inside the clock",
+  "summary": "Open a clock. See what makes the hands go.",
+  "skills": ["math.measurement.tell-time"],
+  "goal": "The clock is cut open. You found the part that swings, and the part that you wind up. Then you stopped the clock when a new hour starts.",
+  "difficulty": -2.6,
+  "materials": [
+    {
+      "id": "clock",
+      "name": "Wind-up clock",
+      "equipment": "study-model",
+      "model": "wind-up-clock"
+    }
+  ],
+  "stages": [
+    {
+      "id": "open",
+      "title": "Open the clock",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "The clock is closed. Set the view to cut open.",
+          "action": "set",
+          "target": "clock",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the clock.",
+          "feedback": "The clock is still closed. Set the view to cut open."
+        },
+        {
+          "id": "find-pendulum",
+          "instruction": "Which part swings from side to side at the bottom? Look closely at it.",
+          "action": "inspect",
+          "target": "clock-pendulum",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is a rod with a round weight.",
+          "feedback": "That is another part. Look at the bottom of the clock.",
+          "find": true
+        },
+        {
+          "id": "find-spring",
+          "instruction": "Which part gets tight when you wind up the clock? Look closely at it.",
+          "action": "inspect",
+          "target": "clock-spring",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is a long strip that is rolled up.",
+          "feedback": "That is another part. Look for a strip that is rolled up.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "title": "Read the time",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "stop-at-four",
+          "instruction": "Go through the steps of the clock. Stop when the long hand points to 12 and the short hand points to 4.",
+          "action": "set",
+          "target": "clock",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "The long hand at 12 means: a new hour starts.",
+          "feedback": "Look at both hands. The short one must point to 4."
+        },
+        {
+          "id": "find-hour",
+          "instruction": "Which hand went from 3 to 4 in one hour? Look closely at it.",
+          "action": "inspect",
+          "target": "clock-hour-hand",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is the slow one.",
+          "feedback": "That one is not it. In one hour, it went just from one number to the next.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ahs-clock"]
+}

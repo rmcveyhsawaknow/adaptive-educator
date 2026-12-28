@@ -1,0 +1,190 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-two-hands",
+  "title": "The two hands",
+  "summary": "Read full hours and half hours.",
+  "skills": ["math.measurement.tell-time"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Tick, tock",
+      "transcript": "Tick, tock! A clock has a long hand and a short hand. What do they tell you?"
+    },
+    {
+      "id": "three",
+      "type": "scene",
+      "title": "The short hand and the long hand",
+      "cue": "show",
+      "target": "wind-up-clock",
+      "model": "wind-up-clock",
+      "view": "complete",
+      "step": "three",
+      "body": "The red hand is short. It tells the hour. It points to 3. The blue hand is long. It points to 12. That means: a new hour starts now. It is 3 o’clock.",
+      "sources": ["im-half-past"]
+    },
+    {
+      "id": "half",
+      "type": "scene",
+      "title": "Half past",
+      "cue": "show",
+      "target": "wind-up-clock",
+      "model": "wind-up-clock",
+      "view": "complete",
+      "step": "half-past",
+      "body": "The long hand went half way around. That takes 30 minutes. It is half past three. Look at the short hand: it is between 3 and 4.",
+      "sources": ["im-half-past"]
+    },
+    {
+      "id": "inside",
+      "type": "scene",
+      "title": "Look inside",
+      "cue": "show",
+      "target": "wind-up-clock",
+      "model": "wind-up-clock",
+      "view": "cutaway",
+      "step": "push",
+      "body": "What makes the hands go? This clock has a spring. You wind it up with a key. The spring pushes the wheels, and the wheels turn the hands.",
+      "sources": ["ahs-clock"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The long hand points to 6. The short hand is between 8 and 9. What time is it?",
+      "work": ["The long hand at 6 means half past.", "The short hand is past 8, but not yet at 9."],
+      "answer": "It is half past 8."
+    },
+    {
+      "id": "try-hands",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "clock-half-nine",
+        "type": "choice",
+        "skills": ["math.measurement.tell-time"],
+        "prompt": "What time is it?",
+        "image": {
+          "src": "media/clock-930.svg",
+          "alt": "A clock. The long hand points to 6. The short hand is in the middle, between 9 and 10."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Half past 9"
+          },
+          {
+            "id": "b",
+            "text": "Half past 6",
+            "feedback": "The long hand is at 6. Now look at the short hand."
+          },
+          {
+            "id": "c",
+            "text": "Half past 10",
+            "feedback": "The short hand is not at 10 yet."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Look at the short hand. Which number did it go past?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The long hand is at 6, so it is half past. The short hand is past 9. We write 9:30.",
+        "difficulty": -2.35
+      },
+      "others": [
+        {
+          "id": "clock-seven",
+          "type": "choice",
+          "skills": ["math.measurement.tell-time"],
+          "prompt": "What time is it?",
+          "image": {
+            "src": "media/clock-7.svg",
+            "alt": "A clock. The long hand points to 12. The short hand points to 7."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "12 o’clock",
+              "feedback": "That is the long hand. The short hand tells the hour."
+            },
+            {
+              "id": "b",
+              "text": "7 o’clock"
+            },
+            {
+              "id": "c",
+              "text": "6 o’clock",
+              "feedback": "Look again at the short hand."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Look at the short hand.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The long hand is at 12. The short hand is at 7.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "clock-half-twelve",
+          "type": "choice",
+          "skills": ["math.measurement.tell-time"],
+          "prompt": "What time is it?",
+          "image": {
+            "src": "media/clock-1230.svg",
+            "alt": "A clock. The long hand points to 6. The short hand is in the middle, between 12 and 1."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Half past 1",
+              "feedback": "The short hand is not at 1 yet."
+            },
+            {
+              "id": "b",
+              "text": "Half past 6",
+              "feedback": "The long hand is at 6. Now look at the short hand."
+            },
+            {
+              "id": "c",
+              "text": "Half past 12"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which number did the short hand go past?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The short hand is past 12, but not yet at 1. We write 12:30.",
+          "difficulty": -2.1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "The short hand broke off. The long hand points to 12. What do you still know? What can you not know?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Look at a clock with hands. Say the time at the next full hour."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you count the minutes."
+    }
+  ]
+}

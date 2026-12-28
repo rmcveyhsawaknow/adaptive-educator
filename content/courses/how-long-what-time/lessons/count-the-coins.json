@@ -1,0 +1,208 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "count-the-coins",
+  "title": "Count the coins",
+  "summary": "Start with the coin that is worth the most.",
+  "skills": ["math.measurement.money"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-time",
+        "type": "choice",
+        "skills": ["math.measurement.tell-time"],
+        "prompt": "What time is it?",
+        "image": {
+          "src": "media/clock-1025.svg",
+          "alt": "A clock. The long hand points to 5. The short hand is a bit past 10."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "10:05",
+            "feedback": "The long hand is at 5. Each big number is 5 minutes."
+          },
+          {
+            "id": "b",
+            "text": "10:25"
+          },
+          {
+            "id": "c",
+            "text": "5:50",
+            "feedback": "You mixed up the two hands. The short one tells the hour."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Read the short hand. Then count by fives.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The short hand is past 10. The long hand is at 5. Count: 5, 10, 15, 20, 25.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "A jar of coins",
+      "transcript": "Your jar is full of coins. How much money do you have? Let us count!"
+    },
+    {
+      "id": "four",
+      "type": "image",
+      "title": "Four coins",
+      "image": {
+        "src": "media/four-coins.svg",
+        "alt": "Four coins: a quarter is 25 cents, a dime is 10 cents, a nickel is 5 cents, and a penny is 1 cent."
+      },
+      "body": "These coins are from the United States. Look: the dime is small, but it is worth more than the nickel!",
+      "sources": ["usmint-coins"]
+    },
+    {
+      "id": "count",
+      "type": "image",
+      "title": "Count on",
+      "image": {
+        "src": "media/pay-52.svg",
+        "alt": "A quarter, two dimes, a nickel, and two pennies."
+      },
+      "body": "Start with the coin that is worth the most. Then count on: 25, 35, 45, 50, 51, 52. You have 52 cents. We write 52¢.",
+      "sources": ["ccss-2md"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You have 2 dimes and 3 nickels. How much money is that?",
+      "work": ["The dimes first: 10, 20.", "Now the nickels: 25, 30, 35."],
+      "answer": "You have 35¢."
+    },
+    {
+      "id": "try-coins",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "coins-62",
+        "type": "choice",
+        "skills": ["math.measurement.money"],
+        "prompt": "How much money is this?",
+        "image": {
+          "src": "media/pay-62.svg",
+          "alt": "Two quarters, one dime, and two pennies."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "5¢",
+            "feedback": "That is how many coins there are. Count what each one is worth."
+          },
+          {
+            "id": "b",
+            "text": "57¢",
+            "feedback": "Which coin is the small one in the middle?"
+          },
+          {
+            "id": "c",
+            "text": "62¢"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Start with the two quarters: 25, 50.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "25, 50, 60, 61, 62. That is 62 cents.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "coins-dime",
+          "type": "choice",
+          "skills": ["math.measurement.money"],
+          "prompt": "Which one is worth the most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A nickel",
+              "feedback": "A nickel is 5 cents."
+            },
+            {
+              "id": "b",
+              "text": "A dime"
+            },
+            {
+              "id": "c",
+              "text": "A penny",
+              "feedback": "A penny is 1 cent."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many cents is each one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A dime is 10 cents. It is small, but it is worth more than the two others.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "coins-same",
+          "type": "choice",
+          "skills": ["math.measurement.money"],
+          "prompt": "You have a quarter. Your friend has the same amount in other coins. Which coins can they be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "2 dimes and 1 nickel"
+            },
+            {
+              "id": "b",
+              "text": "2 dimes and 5 nickels",
+              "feedback": "Count: 10, 20. Then go on by fives."
+            },
+            {
+              "id": "c",
+              "text": "5 dimes",
+              "feedback": "Count by tens, five times."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many cents is a quarter?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10, 20, 25. That is just as much as a quarter.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You need 30¢. Find two ways to pay with coins."
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Play shop. Write prices under one dollar. Pay with coins or with paper coins."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next come bills."
+    }
+  ]
+}
