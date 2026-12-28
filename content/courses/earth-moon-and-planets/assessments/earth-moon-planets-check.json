@@ -1,0 +1,781 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "earth-moon-planets-check",
+  "minutes": 30,
+  "title": "Show what you can do",
+  "summary": "Twenty-four questions about the Moon, the seasons and the solar system.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-shine",
+      "type": "choice",
+      "skills": ["science.earth.moon-seasons"],
+      "prompt": "The Moon is a thin crescent tonight. How much of the *whole* Moon does the Sun light?",
+      "options": [
+        {
+          "id": "a",
+          "text": "half of it"
+        },
+        {
+          "id": "b",
+          "text": "only the thin part",
+          "feedback": "That is only what we can see from here."
+        },
+        {
+          "id": "c",
+          "text": "all of it",
+          "feedback": "One side of a ball is always turned away from the light."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Think of a ball in front of a lamp.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The Sun always lights one half. We see only a thin part of this half.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-new",
+      "type": "choice",
+      "skills": ["science.earth.moon-seasons"],
+      "prompt": "In this model, sunlight comes from the *left*. Where is the Moon when we cannot see its bright half?",
+      "image": {
+        "src": "media/letters-left.svg",
+        "alt": "A model from above. Sunlight from the left lights the left half of the Moon. The Moon is at A, right of Earth, B above, C left and D below."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "feedback": "There, the whole bright half faces Earth."
+        },
+        {
+          "id": "b",
+          "text": "B",
+          "feedback": "From Earth, you see half of the face lit."
+        },
+        {
+          "id": "c",
+          "text": "C"
+        },
+        {
+          "id": "d",
+          "text": "D",
+          "feedback": "From Earth, you see half of the face lit."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where does the bright half point away from Earth?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At C, the bright half faces the Sun and points away from Earth.",
+      "difficulty": 0.6
+    },
+    {
+      "id": "check-turn",
+      "type": "choice",
+      "skills": ["science.earth.moon-seasons"],
+      "prompt": "Look at the model. The Moon is at B. About how long does it take to get to D?",
+      "image": {
+        "src": "media/letters-top.svg",
+        "alt": "A model from above. Sunlight from the right lights the right half of the Moon. The Moon is at A, right of Earth, B above, C left and D below."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "one week",
+          "feedback": "It must go half of the way around."
+        },
+        {
+          "id": "b",
+          "text": "two weeks"
+        },
+        {
+          "id": "c",
+          "text": "one month",
+          "feedback": "That is the whole way around."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What part of the whole circle is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From B to D is half of its orbit. Half of 29.5 days is about 15 days.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-shadow",
+      "type": "choice",
+      "skills": ["science.earth.moon-seasons"],
+      "prompt": "Someone says: “The Moon is half dark because Earth’s shadow is on it.” Which fact shows that this is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Moon is much smaller than Earth.",
+          "feedback": "That is true, but it does not test the claim."
+        },
+        {
+          "id": "b",
+          "text": "The Moon has mountains, valleys and dark plains made of old lava.",
+          "feedback": "That is true, but it does not test the claim."
+        },
+        {
+          "id": "c",
+          "text": "We can see a half-bright Moon and the Sun in the sky at once."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Where must Earth be for its shadow to reach the Moon?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If both are in our sky, Earth is not between them. So its shadow cannot be on the Moon.",
+      "difficulty": 0.8
+    },
+    {
+      "id": "check-date",
+      "type": "numeric",
+      "skills": ["science.earth.moon-seasons"],
+      "prompt": "There is a full moon on March 3. About which day in March is the *new* moon?",
+      "answer": 18,
+      "hints": [
+        {
+          "text": "What part of the 29.5 days is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From full to new is about 15 days. 3 + 15 = 18.",
+      "difficulty": 0.7,
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "After one week comes the last quarter."
+        },
+        {
+          "answer": 15,
+          "feedback": "It takes 15 days. But start at March 3."
+        },
+        {
+          "answer": 32,
+          "feedback": "That is nearly the next full moon."
+        }
+      ],
+      "tolerance": 1
+    },
+    {
+      "id": "check-half-left",
+      "type": "choice",
+      "skills": ["science.earth.moon-seasons"],
+      "prompt": "In Boston, the Moon looks half bright, on the *left* side. What will it be in about one week?",
+      "options": [
+        {
+          "id": "a",
+          "text": "full moon",
+          "feedback": "It was full about a week ago. Which side is bright while it is waxing?"
+        },
+        {
+          "id": "b",
+          "text": "new moon"
+        },
+        {
+          "id": "c",
+          "text": "first quarter",
+          "feedback": "That is about two weeks away."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Is it waxing or waning?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Left side bright means that the Moon is waning. After last quarter comes new moon.",
+      "difficulty": 0.4
+    },
+    {
+      "id": "check-lunar",
+      "type": "choice",
+      "skills": ["science.earth.moon-seasons"],
+      "prompt": "In a *lunar* eclipse, in what order are the Sun, Earth and Moon?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sun, Moon, Earth",
+          "feedback": "That is a solar eclipse."
+        },
+        {
+          "id": "b",
+          "text": "Earth, Sun, Moon",
+          "feedback": "The Sun is never in the middle."
+        },
+        {
+          "id": "c",
+          "text": "Sun, Earth, Moon"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Whose shadow falls on what?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Earth is in the middle, and its shadow falls on the Moon.",
+      "difficulty": 0.55
+    },
+    {
+      "id": "check-flat",
+      "type": "choice",
+      "skills": ["science.earth.moon-seasons"],
+      "prompt": "Imagine that the Moon’s path were *not* tilted. What would be different?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There would be eclipses every month."
+        },
+        {
+          "id": "b",
+          "text": "There would be no phases.",
+          "feedback": "Phases come from our view of the bright half."
+        },
+        {
+          "id": "c",
+          "text": "There would be no eclipses of any kind.",
+          "feedback": "Sun, Earth and Moon would line up each time."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Why are eclipses rare today?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At each new moon and each full moon, all three would be in one line.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-closer",
+      "type": "choice",
+      "skills": ["science.earth.moon-seasons"],
+      "prompt": "Which fact shows that distance from the Sun does *not* cause our summers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Sun is very far away, about 93 million miles from here.",
+          "feedback": "That alone does not rule it out."
+        },
+        {
+          "id": "b",
+          "text": "When it is summer in the north, it is winter in the south."
+        },
+        {
+          "id": "c",
+          "text": "Earth takes a year to go around the Sun.",
+          "feedback": "That does not rule it out."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Do all parts of Earth have summer at the same time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The whole Earth is at nearly the same distance. If distance were the cause, it would be summer everywhere at once.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-ray",
+      "type": "choice",
+      "skills": ["science.earth.moon-seasons"],
+      "prompt": "In winter, the noon Sun is low. Why does its light warm the ground less?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The light is older when it arrives.",
+          "feedback": "It takes the same time, about 8 minutes."
+        },
+        {
+          "id": "b",
+          "text": "The Moon blocks part of the light.",
+          "feedback": "That happens only in a solar eclipse."
+        },
+        {
+          "id": "c",
+          "text": "The light spreads over a larger area."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Think of a flashlight that you hold at a slant.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each part of the ground gets less of the light.",
+      "difficulty": 0.75
+    },
+    {
+      "id": "check-axis",
+      "type": "choice",
+      "skills": ["science.earth.moon-seasons"],
+      "prompt": "The picture shows Earth at two places on its way around the Sun. N is the north end of the axis. Where is it *winter* in the United States?",
+      "image": {
+        "src": "media/year-letters.svg",
+        "alt": "Earth at X, left of the Sun, and at Y, right of it. At both places, the north end of the axis leans to the right."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "at X",
+          "feedback": "There, the north leans toward the Sun."
+        },
+        {
+          "id": "b",
+          "text": "at Y"
+        },
+        {
+          "id": "c",
+          "text": "at both",
+          "feedback": "The north cannot lean away from the Sun at both places."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which end leans toward the Sun at each place?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At Y, the north leans away from the Sun. The axis points in the same direction at both places.",
+      "difficulty": 0.85
+    },
+    {
+      "id": "check-south",
+      "type": "match",
+      "skills": ["science.earth.moon-seasons"],
+      "prompt": "You live in South Africa. Match each month with what you see.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "January",
+          "right": "long days, with the Sun high at noon"
+        },
+        {
+          "id": "p2",
+          "left": "July",
+          "right": "short days, with the Sun low at noon"
+        },
+        {
+          "id": "p3",
+          "left": "late March",
+          "right": "day and night about equal"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which end leans toward the Sun in January?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The south leans toward the Sun around December and January.",
+      "difficulty": 0.65
+    },
+    {
+      "id": "check-galaxy-model",
+      "type": "choice",
+      "skills": ["science.earth.solar-system"],
+      "prompt": "You draw a model of the Milky Way to show why its stars stay together. What should your arrows show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each star is pulled by all the other mass in the galaxy."
+        },
+        {
+          "id": "b",
+          "text": "Each star is pulled only by our own Sun in the middle of it.",
+          "feedback": "Our Sun is just one star, and it is not in the middle."
+        },
+        {
+          "id": "c",
+          "text": "Each star is pushed by the light of the other stars.",
+          "feedback": "Light does not hold stars in place."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What holds a galaxy together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Everything with mass attracts everything else. Together, this holds the galaxy.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-string",
+      "type": "choice",
+      "skills": ["science.earth.solar-system"],
+      "prompt": "You swing a ball on a string in a circle. This is a model of a planet and the Sun. What does the string stand for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "gravity"
+        },
+        {
+          "id": "b",
+          "text": "the planet",
+          "feedback": "The ball stands for the planet."
+        },
+        {
+          "id": "c",
+          "text": "the Sun",
+          "feedback": "Your hand stands for the Sun."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the string do to the ball?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The string pulls the ball toward your hand, as gravity pulls a planet toward the Sun.",
+      "difficulty": 0.85
+    },
+    {
+      "id": "check-let-go",
+      "type": "choice",
+      "skills": ["science.earth.solar-system"],
+      "prompt": "In the model with the ball and the string, you let go. How does the ball fly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "around in the same circle",
+          "feedback": "Without the string, nothing bends its path."
+        },
+        {
+          "id": "b",
+          "text": "straight back toward your hand",
+          "feedback": "The string no longer pulls it there."
+        },
+        {
+          "id": "c",
+          "text": "straight on, the way it was moving"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What bent its path before?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without the pull, it keeps the direction that it just had.",
+      "difficulty": 1.05
+    },
+    {
+      "id": "check-slower",
+      "type": "choice",
+      "skills": ["science.earth.solar-system"],
+      "prompt": "Something slows a planet down a little. How does its path change at first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It moves farther away from its star.",
+          "feedback": "The pull now bends its path more, not less."
+        },
+        {
+          "id": "b",
+          "text": "It bends in closer to its star."
+        },
+        {
+          "id": "c",
+          "text": "It does not change.",
+          "feedback": "An orbit depends on both the motion and the pull."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "An orbit needs two things. Which one got smaller?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The pull is as strong as before. But with a slower motion, it bends the path more.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-galaxy",
+      "type": "choice",
+      "skills": ["science.earth.solar-system"],
+      "prompt": "What do a moon, a planet and a star in a galaxy have in common?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gravity keeps them in their orbits."
+        },
+        {
+          "id": "b",
+          "text": "They all make their own light.",
+          "feedback": "Only stars do."
+        },
+        {
+          "id": "c",
+          "text": "They all go around the Sun once a year.",
+          "feedback": "Only things in our solar system do."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What bends the path of each of them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The same force works on all scales, from a moon to a galaxy.",
+      "difficulty": 0.8
+    },
+    {
+      "id": "check-mass",
+      "type": "choice",
+      "skills": ["science.earth.solar-system"],
+      "prompt": "A small moon goes around a planet. Imagine that the planet had twice the mass. What would the moon need to stay in the same orbit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "to move more slowly",
+          "feedback": "Then the stronger pull would bring it closer."
+        },
+        {
+          "id": "b",
+          "text": "to stop moving",
+          "feedback": "Then it would fall."
+        },
+        {
+          "id": "c",
+          "text": "to move faster"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Does the pull get stronger or weaker?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A larger mass pulls more strongly. The moon must be faster to keep falling *around* the planet.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-crust",
+      "type": "choice",
+      "skills": ["science.earth.solar-system"],
+      "prompt": "World S has a radius of 6,000 km and a crust 30 km thick. World T has a radius of 3,000 km and a crust 60 km thick. Which one has the thicker crust *for its size*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S",
+          "feedback": "Its crust is only 1/200 of its radius."
+        },
+        {
+          "id": "b",
+          "text": "T"
+        },
+        {
+          "id": "c",
+          "text": "They are the same.",
+          "feedback": "Divide the crust by the radius for each one."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What fraction of the radius is the crust in each world?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "T: 60 of 3,000 is 1/50. S: 30 of 6,000 is 1/200. So the crust of T is thicker for its size.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-distance",
+      "type": "numeric",
+      "skills": ["science.earth.solar-system"],
+      "prompt": "In a model, the Sun and Mars are 12 meters apart. Mars is 1.5 AU from the Sun. Uranus is 19 AU from the Sun. How many meters from the Sun must Uranus stand?",
+      "answer": 152,
+      "unit": "meters",
+      "hints": [
+        {
+          "text": "First find how many meters stand for 1 AU.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1 AU is 12 ÷ 1.5 = 8 meters. 19 × 8 = 152.",
+      "difficulty": 1.4,
+      "sources": ["nssdc-ratio"],
+      "mistakes": [
+        {
+          "answer": 228,
+          "feedback": "You used 12 meters for each AU. But 12 meters stand for 1.5 AU."
+        },
+        {
+          "answer": 8,
+          "feedback": "That is 1 AU. Uranus is at 19 AU."
+        },
+        {
+          "answer": 342,
+          "feedback": "You multiplied 12 by 1.5. Divide to find 1 AU."
+        }
+      ]
+    },
+    {
+      "id": "check-model-limit",
+      "type": "choice",
+      "skills": ["science.earth.solar-system"],
+      "prompt": "A class hangs a model of the solar system from the ceiling. They want to use the same scale for the sizes of the planets *and* for the distances. What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Jupiter would be too large for the room.",
+          "feedback": "In this scale, Jupiter would be about as big as a grain of sand."
+        },
+        {
+          "id": "b",
+          "text": "Most planets would be too small to see."
+        },
+        {
+          "id": "c",
+          "text": "They would need two different scales for the masses.",
+          "feedback": "The model does not show masses."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is much larger: the planets, or the space between them?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If 30 AU fits into a room, Jupiter is like a grain of sand, and Earth is like a speck of dust.",
+      "difficulty": 1.1
+    },
+    {
+      "id": "check-table",
+      "type": "choice",
+      "skills": ["science.earth.solar-system"],
+      "prompt": "The table compares three worlds with Earth. Which one is most like Jupiter?",
+      "image": {
+        "src": "media/mystery.svg",
+        "alt": "A table with Earth as 1. P: diameter 0.9, mass 0.8, year 0.6. Q: 9.4, 95, 29. R: 0.4, 0.06, 0.2."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "P",
+          "feedback": "It is nearly as large as Earth, and it has less mass."
+        },
+        {
+          "id": "b",
+          "text": "Q"
+        },
+        {
+          "id": "c",
+          "text": "R",
+          "feedback": "It is the smallest of the three."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one is much larger than Earth?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Q is more than 9 times as wide as Earth and has 95 times its mass. So it is a giant planet.",
+      "difficulty": 0.6
+    },
+    {
+      "id": "check-nearest",
+      "type": "choice",
+      "skills": ["science.earth.solar-system"],
+      "prompt": "The table compares three worlds with Earth. All of them go around the Sun. Which one is *closest* to the Sun?",
+      "image": {
+        "src": "media/mystery.svg",
+        "alt": "A table with Earth as 1. P: diameter 0.9, mass 0.8, year 0.6. Q: 9.4, 95, 29. R: 0.4, 0.06, 0.2."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "P",
+          "feedback": "Its year is longer than the year of R."
+        },
+        {
+          "id": "b",
+          "text": "Q",
+          "feedback": "It has the longest year."
+        },
+        {
+          "id": "c",
+          "text": "R"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How does the length of the year change with distance?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The closer a planet is, the shorter its year. R needs only 0.2 Earth years.",
+      "difficulty": 1.05
+    },
+    {
+      "id": "check-jump",
+      "type": "choice",
+      "skills": ["science.earth.solar-system"],
+      "prompt": "Titan is a moon of Saturn. An astronaut can jump much higher there than on Earth. What does this tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Titan has no mass.",
+          "feedback": "Then the astronaut would not come down."
+        },
+        {
+          "id": "b",
+          "text": "Titan’s gravity at the ground is weaker."
+        },
+        {
+          "id": "c",
+          "text": "The astronaut has much less mass there than on Earth.",
+          "feedback": "The mass of the astronaut stays the same."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What pulls you back when you jump?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A weaker pull brings the astronaut down more slowly.",
+      "difficulty": 1.25
+    }
+  ]
+}

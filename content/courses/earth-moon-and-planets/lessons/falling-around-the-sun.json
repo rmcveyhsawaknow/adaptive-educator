@@ -1,0 +1,241 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "falling-around-the-sun",
+  "title": "Falling around the Sun",
+  "summary": "Explain how gravity keeps planets and moons on their paths.",
+  "skills": ["science.earth.solar-system"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-tilt",
+        "type": "choice",
+        "skills": ["science.earth.moon-seasons"],
+        "prompt": "What is the reason for the seasons?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Earth’s distance from the Sun",
+            "feedback": "Earth is closest to the Sun in January."
+          },
+          {
+            "id": "b",
+            "text": "the tilt of Earth’s axis"
+          },
+          {
+            "id": "c",
+            "text": "the spinning of Earth once a day",
+            "feedback": "That gives us day and night."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What leans toward the Sun in June?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The tilt changes how high the Sun is and how long the days are.",
+        "difficulty": 0.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A very hard throw",
+      "body": "Throw a ball, and it falls to the ground in a curve. Throw it harder, and it flies farther. What would happen if you could throw it as fast as a rocket? Isaac Newton asked this more than 300 years ago."
+    },
+    {
+      "id": "gravity",
+      "type": "text",
+      "title": "Everything pulls",
+      "body": "**Gravity** is a pull between *all* things that have mass. **Mass** is how much matter something has. You pull on Earth just as hard as Earth pulls on you. But Earth has so much mass that you cannot see it move. The pull is stronger if the masses are larger. It gets weaker if the distance is larger.",
+      "sources": ["os-gravity"]
+    },
+    {
+      "id": "orbit",
+      "type": "image",
+      "title": "A bent path",
+      "image": {
+        "src": "media/falling-around.svg",
+        "alt": "The Sun and a planet. An arrow shows the pull toward the Sun. Without gravity, the planet would go straight on. The real path is a curve."
+      },
+      "body": "A planet moves fast. Without gravity, it would fly straight on, into space. But the Sun keeps pulling it to the side. So its path bends, again and again, into a nearly round path. This path is called an **orbit**. The planet falls *around* the Sun, and not into it.",
+      "sources": ["os-gravity"]
+    },
+    {
+      "id": "two-things",
+      "type": "text",
+      "title": "It takes two",
+      "body": "So an orbit needs two things: a sideways motion, and a pull toward the middle. With no motion, the planet would fall into the Sun. With no pull, it would fly away."
+    },
+    {
+      "id": "moon",
+      "type": "text",
+      "title": "Why astronauts float",
+      "body": "The same is true for the Moon. Earth’s gravity reaches far out and bends its path. Astronauts in a space station float, but not because there is no gravity up there. They and their station fall around Earth *together*.",
+      "sources": ["os-gravity"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Jupiter has about 318 times the mass of Earth. A small moon goes around each of them, at the same distance. Which moon is pulled more strongly?",
+      "work": ["Same distance. Only the mass is different.", "A larger mass pulls more strongly."],
+      "answer": "The moon of Jupiter. To stay in orbit, it must also move faster.",
+      "sources": ["nssdc-ratio"]
+    },
+    {
+      "id": "try-orbit",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "no-gravity",
+        "type": "choice",
+        "skills": ["science.earth.solar-system"],
+        "prompt": "Imagine that the Sun’s gravity stopped all at once. What would Earth do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "fall straight into the Sun",
+            "feedback": "What would pull it there?"
+          },
+          {
+            "id": "b",
+            "text": "stay in the same place",
+            "feedback": "Earth is moving. What stops it?"
+          },
+          {
+            "id": "c",
+            "text": "move on in a straight line"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does a moving thing do if nothing pulls it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the pull of the Sun bends Earth’s path. Without it, Earth keeps moving straight on.",
+        "difficulty": 0.9
+      },
+      "others": [
+        {
+          "id": "two-needs",
+          "type": "choice",
+          "skills": ["science.earth.solar-system"],
+          "prompt": "What keeps the Moon in its orbit around Earth?",
+          "options": [
+            {
+              "id": "a",
+              "text": "its motion and Earth’s pull"
+            },
+            {
+              "id": "b",
+              "text": "the air around Earth",
+              "feedback": "There is almost no air out there."
+            },
+            {
+              "id": "c",
+              "text": "the bright light of the Sun",
+              "feedback": "Light lets us see the Moon. What pulls on it?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "An orbit needs two things.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The pull bends the path. The motion keeps the Moon from falling to Earth.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "double-distance",
+          "type": "choice",
+          "skills": ["science.earth.solar-system"],
+          "prompt": "Planet X and planet Y have the same mass. X is twice as far from its star as Y, and the stars are alike. What is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The star pulls X more strongly.",
+              "feedback": "What happens to gravity over a larger distance?"
+            },
+            {
+              "id": "b",
+              "text": "The star pulls both equally.",
+              "feedback": "The masses are alike, but not the distances."
+            },
+            {
+              "id": "c",
+              "text": "The star pulls Y more strongly."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What two things decide how strong gravity is?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Gravity gets weaker with distance. So the nearer planet is pulled more strongly.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-float",
+      "type": "check",
+      "title": "Floating",
+      "item": {
+        "id": "why-float",
+        "type": "choice",
+        "skills": ["science.earth.solar-system"],
+        "prompt": "Why do astronauts float in a space station?",
+        "options": [
+          {
+            "id": "a",
+            "text": "There is no gravity up there in space.",
+            "feedback": "Without gravity, the station would fly away from Earth."
+          },
+          {
+            "id": "b",
+            "text": "They fall around Earth with the station."
+          },
+          {
+            "id": "c",
+            "text": "They are too light up there.",
+            "feedback": "Their mass is the same as on Earth."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What keeps the station itself in its orbit?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They and the station fall together, so nothing presses them to the floor.",
+        "difficulty": 1.1,
+        "sources": ["os-gravity"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A **satellite** is a thing that goes around a planet. People have sent up thousands. Which two things must a rocket give a satellite?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “From moons to galaxies”. What does the Sun itself go around?"
+    }
+  ]
+}
