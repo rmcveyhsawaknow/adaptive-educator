@@ -3,7 +3,7 @@
 - Verdict: passed
 - Fingerprint: 666e69aa7301671a
 - Reviewed: 2026-12-28
-- Reviewer: a second agent that did not make the model, for the pull request #REPLACE-PR
+- Reviewer: a second agent that did not make the model, for the pull request #824
 
 ## Points
 
@@ -31,12 +31,12 @@ All three were compared as text.
 
 ## Found and fixed
 
-| Place                       | What was wrong                                                                                       | Level     | Fixed in    |
-| --------------------------- | ---------------------------------------------------------------------------------------------------- | --------- | ----------- |
-| Step `empty`                | Said that the falling water pulls the water along. The course explains it by the pressure of the air | Fix first | #REPLACE-PR |
-| `simplifies`, blocked vents | "Most blocked vents are blocked by other things" had no source                                       | Fix first | #REPLACE-PR |
-| Step `open`, `simplifies`   | Nothing said that gas can come out while the bend is off                                             | Fix first | #REPLACE-PR |
-| `summary`                   | "Always" did not fit the fact that the water can dry up                                              | Can wait  | #REPLACE-PR |
+| Place                       | What was wrong                                                                                       | Level     | Fixed in |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- | --------- | -------- |
+| Step `empty`                | Said that the falling water pulls the water along. The course explains it by the pressure of the air | Fix first | #824     |
+| `simplifies`, blocked vents | "Most blocked vents are blocked by other things" had no source                                       | Fix first | #824     |
+| Step `open`, `simplifies`   | Nothing said that gas can come out while the bend is off                                             | Fix first | #824     |
+| `summary`                   | "Always" did not fit the fact that the water can dry up                                              | Can wait  | #824     |
 
 ## Not checked
 

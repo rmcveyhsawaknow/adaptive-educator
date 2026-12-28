@@ -3,7 +3,7 @@
 - Verdict: passed
 - Fingerprint: 50a698727aea42b1
 - Reviewed: 2026-12-28
-- Reviewer: a second agent that did not make the model, for the pull request #REPLACE-PR
+- Reviewer: a second agent that did not make the model, for the pull request #824
 
 ## Points
 
@@ -31,13 +31,13 @@ All three were compared as text. The reviewer could not see the drawing on the p
 
 ## Found and fixed
 
-| Place                                    | What was wrong                                                                                | Level     | Fixed in    |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------- | --------- | ----------- |
-| `nuts`                                   | The text spoke of slanted ends and holes, but the shape is flat and the source did not say it | Fix first | #REPLACE-PR |
-| `tire`                                   | Its source did not say that grooves lead water away                                           | Fix first | #REPLACE-PR |
-| Quotes of `haynes-brakes` and `aaa-tire` | They ended with a period where the page goes on                                               | Fix first | #REPLACE-PR |
-| `simplifies`, stretch of the studs       | "Less than the thickness of a hair" had no source and was probably too little                 | Fix first | #REPLACE-PR |
-| Step `off`                               | The wheel hides most of the disc at first, and the text did not say to turn the model         | Can wait  | #REPLACE-PR |
+| Place                                    | What was wrong                                                                                | Level     | Fixed in |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------- | --------- | -------- |
+| `nuts`                                   | The text spoke of slanted ends and holes, but the shape is flat and the source did not say it | Fix first | #824     |
+| `tire`                                   | Its source did not say that grooves lead water away                                           | Fix first | #824     |
+| Quotes of `haynes-brakes` and `aaa-tire` | They ended with a period where the page goes on                                               | Fix first | #824     |
+| `simplifies`, stretch of the studs       | "Less than the thickness of a hair" had no source and was probably too little                 | Fix first | #824     |
+| Step `off`                               | The wheel hides most of the disc at first, and the text did not say to turn the model         | Can wait  | #824     |
 
 ## Not checked
 
