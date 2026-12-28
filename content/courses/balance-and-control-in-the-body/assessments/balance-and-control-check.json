@@ -76,39 +76,39 @@
       ],
       "explanation": "More platelets lead to even more platelets. The loop ends only when the cut is closed.",
       "difficulty": 2.4,
-      "sources": ["birth"]
+      "sources": ["platelets"]
     },
     {
       "id": "check-marathon",
       "type": "choice",
       "skills": ["science.biology.body-balance"],
-      "prompt": "At the finish of a race on a hot day, a runner has a temperature of 40 °C. The skin is red and hot. A helper says: “That is a fever, the body wants to be this warm.” What is right?",
+      "prompt": "A baker works next to a hot oven on a summer day. He has a temperature of 39 °C, and he sweats heavily. His coworker says: “That is a fever.” What speaks against it?",
       "options": [
         {
           "id": "a",
-          "text": "The helper is right, as any high temperature is a fever.",
-          "feedback": "In a fever, the *set point* is higher. How would the skin look while the body warms up?"
+          "text": "The temperature is too low for a fever.",
+          "feedback": "39 °C is well above normal, and it could be a fever."
         },
         {
           "id": "b",
-          "text": "The loop for temperature has switched off, so the skin gets hot.",
-          "feedback": "The hot, red skin shows that it is working hard."
+          "text": "He is at work, and people with a fever stay at home.",
+          "feedback": "That is a habit. What does his body *do* with the heat?"
         },
         {
           "id": "c",
-          "text": "The set point is normal, but too much heat stays in."
+          "text": "His body is trying to get rid of heat."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "What is the body trying to do with the blood in the skin?",
+          "text": "What does the sweat tell you about the set point?",
           "cost": 0.25
         }
       ],
-      "explanation": "Red skin means that warm blood is sent there to cool. So the body wants to be *cooler* than it is.",
+      "explanation": "He sweats, so his body aims for less than 39 °C. The set point is normal, and the heat of the oven is too much. He should stop work, cool down and drink. If he gets confused, it is an emergency.",
       "difficulty": 2.9,
-      "sources": ["fever", "heat"]
+      "sources": ["fever", "heat-illness"]
     },
     {
       "id": "check-stroke",
@@ -255,26 +255,26 @@
       "id": "check-half-life",
       "type": "numeric",
       "skills": ["science.biology.nerves-hormones"],
-      "prompt": "After an operation, a patient makes no thyroxine any more. Its half-life is about 7 days. What percentage of the first amount is left after 14 days?",
-      "answer": 25,
-      "unit": "%",
+      "prompt": "The thyroid gland of a patient has been taken out, and tablets have not started yet. The half-life of thyroxine is about 7 days. After how many days is one sixteenth of the first amount left?",
+      "answer": 28,
+      "unit": "days",
       "hints": [
         {
-          "text": "How many half-lives are 14 days?",
+          "text": "How many times must you halve to get to 1/16?",
           "cost": 0.25
         }
       ],
-      "explanation": "14 days are two half-lives: 100% → 50% → 25%.",
+      "explanation": "1 → 1/2 → 1/4 → 1/8 → 1/16 takes four half-lives: 4 × 7 = 28 days.",
       "difficulty": 2.9,
       "sources": ["thyroxine"],
       "mistakes": [
         {
-          "answer": 0,
-          "feedback": "Half of the *rest* goes each time, not half of the start."
+          "answer": 4,
+          "feedback": "This is the number of half-lives. How many days are they?"
         },
         {
-          "answer": 50,
-          "feedback": "This is after 7 days."
+          "answer": 112,
+          "feedback": "Do not multiply by 16. How many times must you halve?"
         }
       ]
     },
@@ -282,33 +282,33 @@
       "id": "check-transplant",
       "type": "choice",
       "skills": ["science.biology.nerves-hormones"],
-      "prompt": "A person with a transplanted heart, without nerves, starts to climb stairs. The heart rate goes up, but only after a while. What brings the message?",
+      "prompt": "A drug blocks the receptors for adrenaline at the heart. Two people take it and start to climb stairs. Mia has a normal heart. Tom got a new heart two months ago, and its nerves are cut. Whose heart rate rises less in the first minutes?",
       "options": [
         {
           "id": "a",
-          "text": "adrenaline in the blood"
+          "text": "Tom’s"
         },
         {
           "id": "b",
-          "text": "the vagus nerve",
-          "feedback": "Its fibers to the heart were cut. And it is the brake."
+          "text": "Mia’s",
+          "feedback": "Her brain can still let go of the brake, along the vagus nerve."
         },
         {
           "id": "c",
-          "text": "feedforward from the brain along the sympathetic nerves",
-          "feedback": "These fibers were cut, too. Which way is left?"
+          "text": "both the same, as both take the same drug",
+          "feedback": "The drug blocks one way. Which other way does each of them have?"
         }
       ],
       "answer": "a",
       "hints": [
         {
-          "text": "Which of the two ways of sending messages is still there?",
+          "text": "Which ways to the heart does each person have left?",
           "cost": 0.25
         }
       ],
-      "explanation": "Without nerves, only a hormone can reach the heart. It has to be released, and to travel with the blood.",
+      "explanation": "Tom’s heart hears only the adrenaline in the blood, and the drug blocks it. In Mia’s heart, the vagus nerve can still ease off the brake.",
       "difficulty": 3.4,
-      "sources": ["transplant"]
+      "sources": ["transplant", "autonomic", "exercise-nerves"]
     },
     {
       "id": "check-massage",
@@ -347,10 +347,10 @@
       "type": "task",
       "skills": ["science.biology.heart-lungs"],
       "prompt": "Show what you know about the heart at the model, with no hints.",
-      "explanation": "In the step “Fill”, the valves between the atria and the ventricles are open, and the ones on the way out are shut. The left atrium gets the blood from the lungs. 5,700 mL ÷ 60 mL = 95 beats a minute.",
+      "explanation": "In the step “Lub”, the ventricles start to squeeze. The valves between the atria and the ventricles shut, so that no blood goes back. The left atrium gets the blood from the lungs. 5,700 mL ÷ 60 mL = 95 beats a minute.",
       "difficulty": 2.9,
       "points": 3,
-      "goal": "Make the heart transparent. Set the first step in which the ventricles relax and take in blood. Look closely at the space into which blood full of oxygen comes from the lungs. A heart pumps 5.7 L in a minute, with 60 mL in each beat. Set its heart rate.",
+      "goal": "Make the heart transparent. Set the step in which the valves between the atria and the ventricles shut, so that no blood goes back. Look closely at the space into which blood full of oxygen comes from the lungs. A heart pumps 5.7 L in a minute, with 60 mL in each beat. Set its heart rate.",
       "materials": [
         {
           "id": "test-heart",
@@ -379,15 +379,15 @@
             },
             {
               "id": "t-step",
-              "instruction": "Set the first step in which the ventricles relax and take in blood.",
+              "instruction": "Set the step in which the valves between the atria and the ventricles shut.",
               "action": "set",
               "target": "test-heart",
               "check": {
                 "type": "equals",
                 "property": "step",
-                "value": 1
+                "value": 3
               },
-              "feedback": "Which valves must be open for this?"
+              "feedback": "It is the moment when the ventricles start to squeeze."
             },
             {
               "id": "t-space",
