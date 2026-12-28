@@ -301,7 +301,9 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
         : pieces
   for (const piece of goes) {
     if (session.isDone(step.id)) return
-    const carried = tool ?? (action === 'connect' || action === 'place' ? piece : undefined)
+    // Gear is taken off where the learner stands, and then hangs at the gear wall again.
+    const takesOff = action === 'place' && world.placeOf(piece).at === 'worn'
+    const carried = tool ?? (action === 'connect' || (action === 'place' && !takesOff) ? piece : undefined)
     if (carried && world.held !== carried) {
       if (world.held) world.perform(`put-back:${world.held}`)
       world.pointAt(carried) // It can lie on another bench than the thing it is used on.

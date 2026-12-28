@@ -1,0 +1,536 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "build-a-planter-box",
+  "minutes": 28,
+  "title": "Build a planter box",
+  "summary": "Check the pieces against the plan, cut two of them, and build a box for plants.",
+  "place": {
+    "bay": "woodworking-bench"
+  },
+  "sources": ["osha-3080", "toh-saw", "fine"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "practical.measuring.long-lengths",
+    "practical.tools.saw-drill",
+    "practical.working.quality-check",
+    "practical.working.follow-instructions"
+  ],
+  "difficulty": 0.6,
+  "goal": "Kofi has started a planter box, and you finish it. Read all of the plan first.\n\n*Plan:* front and back, 1 ft 8 in each. Two ends, 11 inches each. $\\frac{1}{16}$ inch more or less is allowed. The ends fit between the front and the back. All four boards stand on the base.\n\n*Work:*\n1. Look at the big screw joint on its stand. It shows how a screw pulls boards together.\n2. Get ready: glasses, then the saw.\n3. Kofi cut the front and both ends. Measure them. One end does not pass. Cut it to size.\n4. Cut the back from the new board.\n5. Put the four boards on the base. Check the corners. Then nail the box. (This small base takes nails. You will use the drill in the next lab.)",
+  "materials": [
+    {
+      "id": "joint",
+      "name": "Screw joint",
+      "equipment": "study-model",
+      "model": "screw-joint"
+    },
+    {
+      "id": "glasses",
+      "name": "Safety glasses",
+      "equipment": "safety-glasses"
+    },
+    {
+      "id": "saw",
+      "name": "Hand saw",
+      "equipment": "hand-saw"
+    },
+    {
+      "id": "pencil",
+      "name": "Pencil",
+      "equipment": "pencil"
+    },
+    {
+      "id": "tape",
+      "name": "Tape measure",
+      "equipment": "tape-measure"
+    },
+    {
+      "id": "square",
+      "name": "Combination square",
+      "equipment": "combination-square"
+    },
+    {
+      "id": "hammer-tool",
+      "name": "Hammer",
+      "equipment": "hammer"
+    },
+    {
+      "id": "bench-vise",
+      "name": "Vise",
+      "equipment": "vise"
+    },
+    {
+      "id": "front",
+      "name": "Front",
+      "equipment": "pine-board",
+      "values": {
+        "length": 20
+      }
+    },
+    {
+      "id": "left-end",
+      "name": "Left end",
+      "equipment": "pine-board",
+      "values": {
+        "length": 11
+      }
+    },
+    {
+      "id": "right-end",
+      "name": "Right end",
+      "equipment": "pine-board",
+      "values": {
+        "length": 11.75
+      }
+    },
+    {
+      "id": "new-board",
+      "name": "New board",
+      "equipment": "pine-board",
+      "values": {
+        "length": 24
+      }
+    },
+    {
+      "id": "base",
+      "name": "Base of the planter",
+      "equipment": "box-base"
+    }
+  ],
+  "stages": [
+    {
+      "id": "joint-stage",
+      "title": "Look at the joint",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "cut-view",
+          "instruction": "Set the screw joint to cut open.",
+          "action": "set",
+          "target": "joint",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of the settings of the screw joint.",
+          "feedback": "Choose the view “cut open”."
+        },
+        {
+          "id": "tight-step",
+          "instruction": "Set the step in which the gap between the boards is closed.",
+          "action": "set",
+          "target": "joint",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "It is the last thing that happens.",
+          "feedback": "In which step is there no gap?"
+        },
+        {
+          "id": "find-grip",
+          "instruction": "Look closely at the part of the screw that grips the lower board.",
+          "action": "inspect",
+          "target": "joint-threads",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Look at the screw, below its smooth part.",
+          "feedback": "Which part cuts into the wood?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "ready-stage",
+      "title": "Get ready",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "glasses-on",
+          "instruction": "Put on your safety glasses.",
+          "action": "wear",
+          "target": "glasses",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They hang at the gear wall."
+        },
+        {
+          "id": "check-saw",
+          "instruction": "Look closely at the hand saw. Is the handle tight? Is the blade straight and sharp?",
+          "action": "inspect",
+          "target": "saw",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lies on the bench or hangs on the board."
+        }
+      ]
+    },
+    {
+      "id": "measure-stage",
+      "title": "Check Kofi’s pieces",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "measure-front",
+          "instruction": "Measure the front with the tape. The plan says 1 ft 8 in.",
+          "action": "measure",
+          "target": "front",
+          "with": "tape",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 19.93,
+            "max": 20.07,
+            "unit": "in"
+          },
+          "hint": "Hook the tape on one end. 1 ft 8 in is 20 inches.",
+          "feedback": "This is not the front. The front is 20 inches long."
+        },
+        {
+          "id": "measure-left",
+          "instruction": "Measure the left end. The plan says 11 inches.",
+          "action": "measure",
+          "target": "left-end",
+          "with": "tape",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 10.95,
+            "max": 11.05,
+            "unit": "in"
+          },
+          "hint": "Take the tape, and use it on the left end.",
+          "feedback": "This is not the left end. The left end is 11 inches long."
+        },
+        {
+          "id": "measure-right",
+          "instruction": "Measure the right end. The plan says 11 inches.",
+          "action": "measure",
+          "target": "right-end",
+          "with": "tape",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Take the tape, and use it on the right end."
+        }
+      ]
+    },
+    {
+      "id": "fix-stage",
+      "title": "Cut the wrong end to size",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "hold-end",
+          "instruction": "Put the end that is too long in the vise.",
+          "action": "place",
+          "target": "right-end",
+          "to": "bench-vise",
+          "check": {
+            "type": "done"
+          },
+          "hint": "One end is 11 3/4 inches long. Which one?",
+          "feedback": "Use the end that is longer than 11 inches."
+        },
+        {
+          "id": "mark-end",
+          "instruction": "Mark a line on it at the length of the plan.",
+          "action": "mark",
+          "target": "right-end",
+          "with": "pencil",
+          "check": {
+            "type": "range",
+            "property": "mark-at",
+            "min": 10.93,
+            "max": 11.07,
+            "unit": "in"
+          },
+          "hint": "Set the place for the line first. Then use the pencil.",
+          "feedback": "The plan says 11 inches. Set the place again, and draw a new line."
+        },
+        {
+          "id": "saw-end",
+          "instruction": "Saw along the line.",
+          "action": "use",
+          "target": "right-end",
+          "with": "saw",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 10.93,
+            "max": 11.07,
+            "unit": "in"
+          },
+          "hint": "Take the hand saw, and use it on the board in the vise.",
+          "feedback": "The end should be 11 inches long. Check the line before you saw."
+        },
+        {
+          "id": "free-end",
+          "instruction": "Take the end out of the vise.",
+          "action": "pick-up",
+          "target": "right-end",
+          "check": {
+            "type": "done"
+          }
+        }
+      ]
+    },
+    {
+      "id": "back-stage",
+      "title": "Cut the back",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "hold-back",
+          "instruction": "Put the new board in the vise.",
+          "action": "place",
+          "target": "new-board",
+          "to": "bench-vise",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The vise is at the front of the bench. Keep your fingers out of its jaws."
+        },
+        {
+          "id": "mark-back",
+          "instruction": "Mark it for the back. The plan says 1 ft 8 in.",
+          "action": "mark",
+          "target": "new-board",
+          "with": "pencil",
+          "check": {
+            "type": "range",
+            "property": "mark-at",
+            "min": 19.93,
+            "max": 20.07,
+            "unit": "in"
+          },
+          "hint": "How many inches are 1 ft 8 in? Set the place first. Then use the pencil.",
+          "feedback": "1 foot is 12 inches. Add 8, and draw a new line."
+        },
+        {
+          "id": "saw-back",
+          "instruction": "Saw along the line.",
+          "action": "use",
+          "target": "new-board",
+          "with": "saw",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 19.93,
+            "max": 20.07,
+            "unit": "in"
+          },
+          "hint": "Take the hand saw, and use it on the board in the vise.",
+          "feedback": "The back should be as long as the front. Check the line before you saw."
+        },
+        {
+          "id": "check-back",
+          "instruction": "Measure the back before you go on.",
+          "action": "measure",
+          "target": "new-board",
+          "with": "tape",
+          "check": {
+            "type": "range",
+            "property": "length",
+            "min": 19.93,
+            "max": 20.07,
+            "unit": "in"
+          },
+          "hint": "A check now costs less than a check at the end.",
+          "feedback": "The back is not 20 inches long yet. Go back to the line and the cut."
+        },
+        {
+          "id": "free-back",
+          "instruction": "Take the back out of the vise.",
+          "action": "pick-up",
+          "target": "new-board",
+          "check": {
+            "type": "done"
+          }
+        }
+      ]
+    },
+    {
+      "id": "build-stage",
+      "title": "Build the box",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-front",
+          "instruction": "Put the front on the base.",
+          "action": "place",
+          "target": "front",
+          "to": "base",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Pick up the front. Then put it on the base of the planter."
+        },
+        {
+          "id": "set-back",
+          "instruction": "Put the back on the base.",
+          "action": "place",
+          "target": "new-board",
+          "to": "base",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The new board is the back now."
+        },
+        {
+          "id": "set-left",
+          "instruction": "Put the left end on the base.",
+          "action": "place",
+          "target": "left-end",
+          "to": "base",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The ends go between the front and the back."
+        },
+        {
+          "id": "set-right",
+          "instruction": "Put the right end on the base.",
+          "action": "place",
+          "target": "right-end",
+          "to": "base",
+          "check": {
+            "type": "done"
+          },
+          "hint": "This is the end that you cut."
+        },
+        {
+          "id": "check-corners",
+          "instruction": "Check the corners with the square before you nail.",
+          "action": "measure",
+          "target": "base",
+          "with": "square",
+          "check": {
+            "type": "range",
+            "property": "angle",
+            "min": 89.5,
+            "max": 90.5,
+            "unit": "°"
+          },
+          "hint": "Take the combination square, and use it on the base.",
+          "feedback": "The corners are not square. Boards across from each other must have the same length."
+        },
+        {
+          "id": "nail-box",
+          "instruction": "Nail the sides to the base.",
+          "action": "use",
+          "target": "base",
+          "with": "hammer-tool",
+          "check": {
+            "type": "equals",
+            "property": "nailed",
+            "value": true
+          },
+          "hint": "Take the hammer, and use it on the base.",
+          "feedback": "All four boards must stand on the base first."
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "bare-eyes",
+      "name": "Sawing without safety glasses",
+      "severity": "danger",
+      "teaching": "Chips and dust fly when you saw. They can hurt your eyes for good. Put on your glasses before you pick up the saw, and keep them on until the work is done.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "saw-end"
+      },
+      "sources": ["osha-3080"]
+    },
+    {
+      "id": "bare-eyes-again",
+      "name": "Sawing without safety glasses",
+      "severity": "danger",
+      "teaching": "Chips and dust fly when you saw. They can hurt your eyes for good. Put on your glasses before you pick up the saw, and keep them on until the work is done.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "saw-back"
+      },
+      "sources": ["osha-3080"]
+    },
+    {
+      "id": "saw-not-checked",
+      "name": "Using a saw that you did not check",
+      "severity": "caution",
+      "teaching": "A loose handle can slip off, and a dull blade needs force and can jump. Look at the saw before the first cut. Give a damaged one to your teacher.",
+      "rule": {
+        "type": "require-before",
+        "step": "check-saw",
+        "before": "saw-end"
+      },
+      "sources": ["osha-3080"]
+    },
+    {
+      "id": "loose-end",
+      "name": "Sawing a loose board",
+      "severity": "danger",
+      "teaching": "A loose board can slide or turn, and then the saw jumps toward your hand. Let the vise hold the board, and keep your free hand far from the blade.",
+      "rule": {
+        "type": "require-before",
+        "step": "hold-end",
+        "before": "saw-end"
+      },
+      "sources": ["osha-3080", "toh-saw"]
+    },
+    {
+      "id": "loose-back",
+      "name": "Sawing a loose board",
+      "severity": "danger",
+      "teaching": "A loose board can slide or turn, and then the saw jumps toward your hand. Let the vise hold the board, and keep your free hand far from the blade.",
+      "rule": {
+        "type": "require-before",
+        "step": "hold-back",
+        "before": "saw-back"
+      },
+      "sources": ["osha-3080", "toh-saw"]
+    },
+    {
+      "id": "saw-not-checked-again",
+      "name": "Using a saw that you did not check",
+      "severity": "caution",
+      "teaching": "A loose handle can slip off, and a dull blade needs force and can jump. Look at the saw before you cut. Give a damaged one to your teacher.",
+      "rule": {
+        "type": "require-before",
+        "step": "check-saw",
+        "before": "saw-back"
+      },
+      "sources": ["osha-3080"]
+    },
+    {
+      "id": "bare-eyes-nail",
+      "name": "Hammering without safety glasses",
+      "severity": "danger",
+      "teaching": "A nail can jump out from under the hammer. It can hurt your eyes for good. Keep your glasses on until the last nail is in and the chips are cleaned up.",
+      "rule": {
+        "type": "require-before",
+        "step": "glasses-on",
+        "before": "nail-box"
+      },
+      "sources": ["osha-3080"]
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.4,
+      "order": 0.3,
+      "safety": 0.3,
+      "time": 0
+    },
+    "targetMinutes": 28,
+    "passScore": 0.7
+  }
+}
