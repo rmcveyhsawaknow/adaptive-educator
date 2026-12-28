@@ -178,3 +178,32 @@ test('an industry can be chosen too, and one without courses says so', async ({ 
   await expect(page.getByText('You learn toward this.')).toBeVisible()
   expect((await saved(page)).fields).toEqual({ 'industry.construction': { choice: 'followed' } })
 })
+
+test('with a plan for today it says when the plan changes, and a younger look can still stop it', async ({
+  page,
+}) => {
+  await createLearner(page, '6-8', 6)
+  await serveFields(page)
+  await open(page, '#plan')
+  await page.getByRole('button', { name: 'Make my plan' }).click()
+  await expect(page.locator('.plan-item').first()).toBeVisible()
+  await open(page, '#fields=building-trades')
+  await page.getByRole('button', { name: 'Learn toward this', exact: true }).click()
+  await expect(
+    page.getByRole('dialog').getByText(/basics stay in the plan\. (Some of today|Today stays|This week)/),
+  ).toBeVisible()
+  await page.getByRole('button', { name: 'Add it' }).click()
+  await expect(page.getByText('You learn toward this.')).toBeVisible()
+
+  await page.evaluate(async () => {
+    const path = '/src/app/storage/store.ts'
+    const { openStore } = await import(/* @vite-ignore */ path)
+    const store = await openStore()
+    await store.setPreferences((await store.activeProfile()).id, { look: '3-5' })
+    store.close()
+  })
+  await page.reload()
+  await page.getByRole('button', { name: 'Stop learning toward this' }).click()
+  await expect(page.getByRole('button', { name: /earn(ing)? toward this/ })).toHaveCount(0)
+  expect((await saved(page)).fields).toEqual({})
+})

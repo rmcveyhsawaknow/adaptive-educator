@@ -1,6 +1,8 @@
 // "Learn toward this": a field or industry that the learner chose for the plan (docs/design/flows.md, 15).
 import type { FieldProfile } from '../../../engine/fit.ts'
 import { chooseField } from '../../../engine/learn.ts'
+import { Mastery } from '../../../engine/mastery.ts'
+import type { PlanRecord } from '../../../engine/records.ts'
 import { button, el, openDialog, toast, type Child } from '../../../ui'
 import { hrefTo } from '../../router.ts'
 import type { AppContext, Learner } from '../../screen.ts'
@@ -9,6 +11,23 @@ import { couldNotSave } from '../paths/load.ts'
 
 /** Activities named in the question, so that the learner sees where it would start. */
 const STEPS = 3
+
+/** When the plan changes, in words. Its items reach a week ahead. */
+export function effectOf(
+  before: PlanRecord | undefined,
+  after: PlanRecord | undefined,
+): string | undefined {
+  if (!before || !after) return undefined
+  const idsOf = ({ items, day }: PlanRecord, today: boolean) =>
+    items
+      .filter((item) => (item.day === day) === today)
+      .map(({ id }) => id)
+      .join()
+  if (idsOf(before, true) !== idsOf(after, true)) return 'Some of today’s work changes too.'
+  if (idsOf(before, false) !== idsOf(after, false))
+    return 'Today stays as it is, and the days after change.'
+  return 'This week stays as it is.'
+}
 
 const isChosen = ({ state }: Dashboard, { id }: FieldProfile) =>
   state.records.fields?.[id]?.choice === 'followed'
@@ -36,11 +55,13 @@ export function chooser(
   { profile: { id: learner } }: Learner,
   dashboard: Dashboard,
   key: string,
+  /** Whether it may be chosen here. What is chosen can always be stopped. */
+  open: boolean,
 ): Child[] {
   const profile = dashboard.fields.find(({ id }) => id === key)
   if (!profile) return []
   const { title } = profile
-  const { planner, state, activities } = dashboard
+  const { graph, planner, state, activities } = dashboard
 
   const save = async (choice: 'followed' | undefined, done: string) => {
     try {
@@ -62,17 +83,18 @@ export function chooser(
       }),
     ]
 
+  if (!open) return []
   const ask = () => {
     const now = Date.now()
     const steps = planner.towards(state, profile.skills, now, STEPS)
-    const itemsOf = (plan: typeof state.records.plan) => plan?.items.map(({ id }) => id).join()
     // Without a plan for today there is nothing to compare, because the next one will know.
-    const { plan } = chooseField(planner, state, key, 'followed', now).records
-    const effect =
-      plan &&
-      (itemsOf(plan) !== itemsOf(state.records.plan)
-        ? 'Some of today’s work changes too.'
-        : 'Today stays as it is, and the days after change.')
+    const effect = effectOf(
+      state.records.plan,
+      chooseField(planner, state, key, 'followed', now).records.plan,
+    )
+    const mastery = new Mastery(graph, state)
+    const done =
+      profile.skills.length > 0 && profile.skills.every((id) => planner.hasSkill(id, mastery, now))
     openDialog({
       title: `Add ${title} to your plan?`,
       content: [
@@ -92,7 +114,9 @@ export function chooser(
               el(
                 'p',
                 {},
-                'There is no new course for it yet, so your plan stays as it is for now. It changes when one is ready.',
+                done
+                  ? 'You have every skill of it that this app teaches, so your plan stays as it is for now.'
+                  : 'There is no new course for it yet, so your plan stays as it is for now. It changes when one is ready.',
               ),
             ]),
         el('small', {}, 'You can choose more than one, and stop at any time.'),
@@ -101,7 +125,11 @@ export function chooser(
         {
           label: 'Add it',
           kind: 'main',
-          onPress: () => void save('followed', `Your plan now looks at ${title} too.`),
+          onPress: () =>
+            void save(
+              'followed',
+              steps.length ? `Your plan now looks at ${title} too.` : `You learn toward ${title}.`,
+            ),
         },
         { label: 'Not now' },
       ],

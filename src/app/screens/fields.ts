@@ -86,8 +86,16 @@ export const fields: ShowScreen = async (context, route) => {
     }
   }
 
-  // The learner chooses, not a grown-up for them, and from the grade in which fits are shown.
-  const mine = learner && dashboard && fits && !grownUps ? { learner, dashboard } : undefined
+  // The learner chooses, not a grown-up for them, and from the grade in which fits are shown. A choice made with
+  // another look still leads the plan, so it can always be stopped.
+  if (learner && !dashboard && !grownUps && !failed)
+    try {
+      const { fields = {} } = await store.records(learner.profile.id)
+      if (Object.keys(fields).length) dashboard = await loadDashboard(context, learner)
+    } catch (error) {
+      console.error('The choices of the learner did not load.', error)
+    }
+  const mine = learner && dashboard && !grownUps ? { learner, dashboard } : undefined
 
   if (opened) {
     shown.kind = opened.kind
@@ -111,7 +119,7 @@ export const fields: ShowScreen = async (context, route) => {
       made: progress?.(opened),
       fit: fitOf(fits, opened),
       choose: mine
-        ? chooser(context, mine.learner, mine.dashboard, keyOf(opened.kind, opened.place.id))
+        ? chooser(context, mine.learner, mine.dashboard, keyOf(opened.kind, opened.place.id), !!fits)
         : [],
       band: learner && bandOf(learner),
       grownUps,
