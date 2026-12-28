@@ -153,7 +153,7 @@ A check looks at one thing. When a step only means something while another thing
 
 In a lab, a try without it is a wrong try, and the learner reads the `feedback` of the first thing that is missing. In a practical task the step does not pass.
 
-Use a property that the thing keeps, such as `on`, and not one that only a meter shows. With a `quantity`, one piece in that state is enough, unless the step works on that piece itself. `placed` needs a step of its own.
+Use a property that the thing keeps, such as `on`, and not one that only a meter shows. With a `quantity`, one piece in that state is enough, unless the step works on that piece itself. `placed` needs a step of its own. To ask for a loaded cart, use the `load` of the `ramp`: `{ "target": "ramp", "check": { "type": "range", "property": "load", "min": 1, "max": 1 } }`.
 
 ## Hazards
 
