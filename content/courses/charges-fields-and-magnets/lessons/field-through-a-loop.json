@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "field-through-a-loop",
+  "title": "Field through a loop",
+  "summary": "Work out the voltage that appears when the magnetic field through a coil changes.",
+  "skills": ["science.physics.induction"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-five",
+        "type": "numeric",
+        "skills": ["science.physics.capacitor-circuits"],
+        "prompt": "A charger has a time constant of 3 s. After how many seconds do we call the capacitor full?",
+        "answer": 15,
+        "unit": "s",
+        "hints": [
+          {
+            "text": "How many time constants does it take?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Five time constants: 5 × 3 = 15.",
+        "difficulty": 2.4,
+        "sources": ["doe-capacitor"],
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "After one time constant, only 63% is there."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "From “more” to “how much”",
+      "body": "You know that a moving magnet makes a voltage in a coil. But how *much*? Someone who builds a generator cannot just try things out. There is a rule that gives the volts."
+    },
+    {
+      "id": "flux",
+      "type": "image",
+      "title": "How much goes through",
+      "image": {
+        "src": "media/tilted-loop.svg",
+        "alt": "A loop seen from the edge, in even field arrows. Upright at 0 degrees: all of the field goes through. At 60 degrees: half. At 90 degrees: none."
+      },
+      "body": "**Magnetic flux** Φ (say “fie”) tells how much field goes through a loop. For a flat loop in an even field, it is $\\Phi = B \\times A \\times \\cos\\theta$. B is the strength of the field in tesla, and A is the area. The angle θ is how far you turn the loop from the position where the most field goes through. The unit of flux is the weber, Wb. One weber is one tesla times one square meter.",
+      "sources": ["mit-faraday", "nist-units", "nasa-flux"]
+    },
+    {
+      "id": "faraday",
+      "type": "math",
+      "title": "Faraday’s law",
+      "tex": "V = N \\times \\frac{\\Delta \\Phi}{\\Delta t}",
+      "spoken": "The voltage is the number of turns times the change in flux divided by the time.",
+      "body": "**Faraday’s law:** only a *change* in flux makes a voltage. The faster the change, the larger the voltage. And each turn of the coil adds its share. This is the size of the average voltage. Its direction comes in the next lesson. One weber per second gives one volt in each turn.",
+      "sources": ["doe-induction", "nasa-flux", "nist-units"]
+    },
+    {
+      "id": "see-across",
+      "type": "scene",
+      "title": "Most flux, no voltage",
+      "cue": "show",
+      "target": "crank-generator",
+      "model": "crank-generator",
+      "view": "cutaway",
+      "step": "across",
+      "body": "The magnet points straight at the coils. So the flux is *as large as it gets*. The lamp is dark all the same. At the top of a hill, the ground is flat. In the same way, the flux does not change for a moment here.",
+      "sources": ["doe-induction"]
+    },
+    {
+      "id": "see-upright",
+      "type": "scene",
+      "title": "No flux, most voltage",
+      "cue": "show",
+      "target": "crank-generator",
+      "model": "crank-generator",
+      "view": "cutaway",
+      "step": "upright",
+      "body": "A quarter turn later, the flux through the coils is *zero*. But it is on its way from one direction to the other, and it changes the fastest. So the voltage is highest.",
+      "sources": ["doe-induction"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A coil has 200 turns, each with an area of 0.010 m². It faces a field of 0.30 T. The field is switched off in 0.10 s. What is the average voltage?",
+      "work": [
+        "Flux at the start: 0.30 T × 0.010 m² = 0.0030 Wb. At the end: 0.",
+        "Change per second: 0.0030 Wb ÷ 0.10 s = 0.030 V in each turn.",
+        "All turns: 200 × 0.030 V = 6.0 V."
+      ],
+      "answer": "6.0 V, but only during that tenth of a second. After that, the flux stays at zero, and so does the voltage.",
+      "sources": ["doe-induction"]
+    },
+    {
+      "id": "try-flip",
+      "type": "check",
+      "title": "Flip the coil",
+      "item": {
+        "id": "flip-coil",
+        "type": "numeric",
+        "skills": ["science.physics.induction"],
+        "prompt": "A coil has 100 turns. The flux through it is 0.002 Wb. You flip the coil over in 0.1 s, so that the same flux goes through it from the other side. How many volts is the average voltage?",
+        "answer": 4,
+        "unit": "V",
+        "hints": [
+          {
+            "text": "What is the flux before and after? Mind the sign.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The flux goes from +0.002 to −0.002 Wb. That is a change of 0.004 Wb: 100 × 0.004 ÷ 0.1 = 4 V.",
+        "difficulty": 3.4,
+        "sources": ["doe-induction"],
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "The flux does not end at zero. It ends at the opposite value."
+          },
+          {
+            "answer": 0,
+            "feedback": "The flux has the same size, but the other direction. That is a change."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "read-flux",
+          "type": "choice",
+          "skills": ["science.physics.induction"],
+          "prompt": "The graph shows the flux through a coil. In which part is the voltage largest?",
+          "image": {
+            "src": "media/flux-steps.svg",
+            "alt": "Flux in milliwebers over time. A: rises from 0 to 40 in seconds 0 to 2. B: stays at 40 until 5. C: falls to 0 from 5 to 6. D: stays at 0."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "A",
+              "feedback": "Here the flux rises by 40 in 2 seconds. Is there a steeper part?"
+            },
+            {
+              "id": "b",
+              "text": "B",
+              "feedback": "Here the flux is largest, but it does not change."
+            },
+            {
+              "id": "c",
+              "text": "C"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look for the steepest part, not for the highest.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In C, the flux falls by 40 in a single second. In A, it needs two seconds. In B and D it does not change.",
+          "difficulty": 2.9,
+          "sources": ["doe-induction"]
+        },
+        {
+          "id": "slide-loop",
+          "type": "choice",
+          "skills": ["science.physics.induction"],
+          "prompt": "A large, even magnetic field points straight up. A flat loop slides sideways through it, fast. It never tilts, and it never leaves the field. What voltage drives a current around the loop?",
+          "options": [
+            {
+              "id": "a",
+              "text": "none"
+            },
+            {
+              "id": "b",
+              "text": "a large one, because the loop moves fast",
+              "feedback": "Motion alone is not enough. Does the *flux* change?"
+            },
+            {
+              "id": "c",
+              "text": "a small one, because the loop is flat",
+              "feedback": "It is flat, so the flux is large. But does it change?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Check B, A and the angle. Does one of them change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Field, area and angle all stay the same. So the flux stays the same, and there is no voltage around the loop.",
+          "difficulty": 3.9,
+          "sources": ["mit-faraday"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "In the generator, the lamp is dark when the most field runs through the coils. Explain this to a friend with the words “flux” and “change”."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The field pushes back”. Which way does the voltage push?"
+    }
+  ]
+}

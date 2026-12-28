@@ -51,6 +51,7 @@ export async function detail(
   {
     made,
     fit,
+    choose,
     band,
     grownUps,
     need,
@@ -58,6 +59,8 @@ export async function detail(
     made: Progress | undefined
     /** Only when it is marked with a star on the map too. */
     fit: Fit | undefined
+    /** "Learn toward this". Empty where it is not for this reader. */
+    choose: Child[]
     band: GradeBand | undefined
     grownUps: boolean
     /** Left out for young learners. */
@@ -107,6 +110,7 @@ export async function detail(
           text: skillWords(made),
         }),
       fit && fitCard(fit, grownUps),
+      ...choose,
       ...(industry && examples.length ? [heading('Try an example'), exampleLinks(examples)] : []),
       heading('Ways to work in it'),
       el(

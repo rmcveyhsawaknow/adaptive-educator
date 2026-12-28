@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "thin-layer",
+  "title": "How thin may the insulator be?",
+  "industry": "semiconductors",
+  "skills": ["science.physics.field-potential"],
+  "scenario": "A chip maker in Malaysia plans smaller switches. In each switch, a thin layer of glass keeps 5 volts away from the silicon. Smaller switches need a thinner layer. In this example, the glass breaks down at a field of 1,000 volts per micrometer.",
+  "input": {
+    "ask": "How thick is the layer?",
+    "options": [
+      {
+        "label": "100 nanometers",
+        "result": 5,
+        "familiar": 5,
+        "says": "This is the old chip, for which the rule of thumb was made. Both ways agree, and there is a lot of room."
+      },
+      {
+        "label": "50 nanometers",
+        "result": 10,
+        "familiar": 5,
+        "says": "Half the thickness gives twice the field. The voltage is the same, so the rule of thumb sees no change."
+      },
+      {
+        "label": "10 nanometers",
+        "result": 50,
+        "familiar": 5,
+        "says": "The layer already carries half of what it can stand. The rule of thumb still says that all is well."
+      },
+      {
+        "label": "5 nanometers",
+        "result": 100,
+        "familiar": 5,
+        "says": "Now the glass breaks down. The chip needs a lower voltage or a better insulator."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Load on the layer, as a share of its limit",
+    "unit": "%",
+    "better": "less"
+  },
+  "method": {
+    "name": "Work out the field",
+    "about": "Divide the voltage by the thickness, and compare the field with what the glass can stand."
+  },
+  "familiar": {
+    "name": "Look only at the voltage",
+    "about": "The old chip was safe at 5 volts, with 5% of the limit. So every chip with 5 volts is taken as just as safe."
+  },
+  "leavesOut": [
+    "Current that leaks through very thin layers, long before they break down.",
+    "Weak spots, where the layer is thinner than planned.",
+    "Age and heat, which make the glass weaker."
+  ],
+  "numbers": "made-up"
+}

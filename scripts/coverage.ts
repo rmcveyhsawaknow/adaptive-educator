@@ -26,3 +26,27 @@ export function coverageOf({ skills, courses }: ContentLibrary): CoveredSkill[] 
     })),
   )
 }
+
+/**
+ * For each code list, how many of its standards a skill cites. This is not in docs/content/coverage.md, because nearly
+ * every course changes it and pull requests would conflict there.
+ */
+export function standardsCited({ skills }: ContentLibrary, content: ReadonlyMap<string, string>) {
+  // A standard counts once, whichever of its lettered parts is cited.
+  const whole = (code: string) => code.replace(/\.[a-j]$/, '')
+  const cited = [...skills.values()].flatMap((file) => file.skills.flatMap(({ standards }) => standards))
+  return Object.fromEntries(
+    [...content]
+      .filter(([path]) => /^standards\/(?!sources|states|coverage)/.test(path))
+      .map(([, text]) => JSON.parse(text) as { source: string; sets: { codes: string[] }[] })
+      .map(({ source, sets }) => [
+        source,
+        {
+          cited: new Set(
+            cited.filter(({ framework }) => framework === source).map(({ code }) => whole(code)),
+          ).size,
+          listed: new Set(sets.flatMap(({ codes }) => codes.map(whole))).size,
+        },
+      ]),
+  )
+}
