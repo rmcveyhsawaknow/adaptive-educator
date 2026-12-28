@@ -1,0 +1,278 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-fast-right-now",
+  "title": "How fast right now?",
+  "summary": "Get from an average speed to the speed at one moment.",
+  "skills": ["math.functions.derivatives", "math.functions.limits"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-far",
+        "type": "numeric",
+        "skills": ["math.functions.limits"],
+        "prompt": "What is the limit of $\\frac{10x + 1}{5x}$, as x grows without end?",
+        "answer": 2,
+        "hints": [
+          {
+            "text": "Which terms count for large x?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10 ÷ 5 = 2. The 1 hardly matters.",
+        "difficulty": 2.6,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "The 1 does not count like that. Try x = 1,000."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The fastest man",
+      "body": "In 2009, Usain Bolt ran 100 meters in 9.58 seconds. That is 10.4 meters per second on average. But at the start, he stood still. And a study found that he ran at about 12.3 meters per second a bit after halfway. What does “his speed at *one moment*” mean? In one moment, he does not move at all!",
+      "sources": ["bolt-paper"]
+    },
+    {
+      "id": "fall",
+      "type": "image",
+      "title": "A falling stone",
+      "image": {
+        "src": "media/fall.svg",
+        "alt": "A stone falls: 20 meters after 2 seconds (P), 45 after 3 (Q). A dashed line goes through P and Q. A less steep line only touches the curve at P."
+      },
+      "body": "A stone falls about 5t² meters in t seconds. How fast is it after exactly 2 seconds? Start with an average: from 2 to 3 seconds, it falls 45 − 20 = 25 meters. That is 25 meters per second. On the graph, it is the slope of the line through P and Q. A line through two points of a curve is a **secant**.",
+      "sources": ["os-preview"]
+    },
+    {
+      "id": "table-rate",
+      "type": "text",
+      "title": "Not only for speed",
+      "body": "The **average rate of change** of a function is the change in the values, divided by the change in x. You can find it from a table. A plant is 4 inches tall on day 2, 7 inches on day 5 and 18 inches on day 9. From day 2 to day 9, that is (18 − 4) ÷ (9 − 2) = 2 inches per day. With a graph, read two points and do the same. Then it is an estimate."
+    },
+    {
+      "id": "table",
+      "type": "text",
+      "title": "Less and less time",
+      "body": "But the stone gets faster during this second. So take less time:\n\n- From 2 to 2.5 seconds: 11.25 ÷ 0.5 = 22.5 meters per second.\n- From 2 to 2.1 seconds: 2.05 ÷ 0.1 = 20.5.\n- From 2 to 2.01 seconds: 0.2005 ÷ 0.01 = 20.05.\n\nNow come from the other side. From 1.9 to 2 seconds: 1.95 ÷ 0.1 = 19.5. From 1.99 to 2 seconds: 0.1995 ÷ 0.01 = 19.95.\n\nFrom both sides, the averages come closer and closer to 20. This limit is the speed at 2 seconds: 20 meters per second.",
+      "sources": ["os-preview"]
+    },
+    {
+      "id": "tangent",
+      "type": "text",
+      "title": "The line that touches",
+      "body": "Look at the picture again. Imagine that Q slides along the curve toward P. The secant turns, and it comes closer to a line that only touches the curve at P. This is the **tangent line**. Its slope is the speed at that moment. A slope that tells how fast something changes *at one point* is an **instantaneous rate of change**. A speedometer shows it to you.",
+      "sources": ["os-preview"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The numbers are made up. A train in Japan is s(t) = 0.2t² meters from the station after t seconds. How fast is it after 10 seconds?",
+      "work": [
+        "After 10 seconds: 0.2 × 100 = 20 meters.",
+        "From 10 to 11: 24.2 − 20 = 4.2 meters in 1 second. So 4.2.",
+        "From 10 to 10.1: 20.402 − 20 = 0.402 meters in 0.1 seconds. So 4.02.",
+        "From 10 to 10.01: 4.002. And from 9.9 to 10: 3.98. The averages come close to 4."
+      ],
+      "answer": "About 4 meters per second."
+    },
+    {
+      "id": "try-average",
+      "type": "check",
+      "title": "Average or moment",
+      "item": {
+        "id": "average-rate",
+        "type": "numeric",
+        "skills": ["math.functions.derivatives"],
+        "prompt": "A stone falls 5t² meters in t seconds. What is its *average* speed from 2 to 4 seconds, in meters per second?",
+        "answer": 30,
+        "unit": "m/s",
+        "hints": [
+          {
+            "text": "How far does it fall in this time? How long does it take?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 × 16 = 80 and 5 × 4 = 20. 60 meters in 2 seconds is 30.",
+        "difficulty": 2.6,
+        "mistakes": [
+          {
+            "answer": 60,
+            "feedback": "This is the distance. Divide it by the 2 seconds."
+          },
+          {
+            "answer": 20,
+            "feedback": "You divided 80 by 4. It starts at 2 seconds."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "drive-average",
+          "type": "numeric",
+          "skills": ["math.functions.derivatives"],
+          "prompt": "A car is 30 miles from home at 1 p.m. and 150 miles at 3 p.m. What is its average speed, in miles per hour?",
+          "answer": 60,
+          "unit": "mph",
+          "hints": [
+            {
+              "text": "How many miles in how many hours?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "120 miles in 2 hours.",
+          "difficulty": 2.15,
+          "mistakes": [
+            {
+              "answer": 75,
+              "feedback": "Subtract the first 30 miles."
+            },
+            {
+              "answer": 120,
+              "feedback": "This is the distance. Divide it by the 2 hours."
+            }
+          ]
+        },
+        {
+          "id": "estimate-instant",
+          "type": "numeric",
+          "skills": ["math.functions.derivatives"],
+          "prompt": "A ball rolls 3t² feet in t seconds. Make a table from t = 4. What is its speed at exactly 4 seconds, in feet per second?",
+          "answer": 24,
+          "unit": "ft/s",
+          "hints": [
+            {
+              "text": "Work out the average from 4 to 4.1, and then from 4 to 4.01.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "From 4 to 4.1: (50.43 − 48) ÷ 0.1 = 24.3. From 4 to 4.01: 24.03. The limit is 24.",
+          "difficulty": 3.1,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "This is the average from 0 to 4."
+            },
+            {
+              "answer": 27,
+              "feedback": "This is the average from 4 to 5. Take less time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-line",
+      "type": "check",
+      "title": "The touching line",
+      "item": {
+        "id": "tangent-or-secant",
+        "type": "choice",
+        "skills": ["math.functions.derivatives"],
+        "prompt": "What does the slope of the *tangent line* at a point tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the average change over the whole graph",
+            "feedback": "This is a secant through the first and the last point."
+          },
+          {
+            "id": "b",
+            "text": "how fast the values change right there"
+          },
+          {
+            "id": "c",
+            "text": "how high the graph is there",
+            "feedback": "This is the value, and not the slope."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did it tell us about the stone at 2 seconds?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is the instantaneous rate of change.",
+        "difficulty": 2.6
+      },
+      "others": [
+        {
+          "id": "which-interval",
+          "type": "choice",
+          "skills": ["math.functions.derivatives"],
+          "prompt": "You want to know the speed at 8 seconds. Which average is the best estimate?",
+          "options": [
+            {
+              "id": "a",
+              "text": "from 0 to 8 seconds",
+              "feedback": "Much can happen in 8 seconds."
+            },
+            {
+              "id": "b",
+              "text": "from 8 to 10 seconds",
+              "feedback": "In 2 seconds, the speed can still change a lot. Take less time."
+            },
+            {
+              "id": "c",
+              "text": "from 8 to 8.1 seconds"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "In which one can the speed change the least?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The shorter the time, the less the speed can change in it.",
+          "difficulty": 2.15
+        },
+        {
+          "id": "read-tangent",
+          "type": "numeric",
+          "skills": ["math.functions.derivatives"],
+          "prompt": "The tangent line to a graph at x = 3 goes through (3, 5) and (7, 3). What is the instantaneous rate of change at x = 3? Type a decimal.",
+          "answer": -0.5,
+          "hints": [
+            {
+              "text": "It is the slope of this line: rise over run.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "(3 − 5) ÷ (7 − 3) = −2 ÷ 4 = −0.5.",
+          "difficulty": 3.1,
+          "mistakes": [
+            {
+              "answer": 0.5,
+              "feedback": "The line goes down."
+            },
+            {
+              "answer": -2,
+              "feedback": "Divide by the run as well: 7 − 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Two pictures of a car",
+      "body": "Suppose a camera takes two pictures of a car, a tiny part of a second apart. A computer works out the speed from them. Is it an average speed or the speed at one moment? What is the difference for the driver?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “One slope at a time”. Now you find the exact answer, without a table."
+    }
+  ]
+}
