@@ -27,7 +27,7 @@ export const pistonAt = (phase: number) =>
 /** The valve to the hose, from 0 (shut) to 1 (open). Only air that is squeezed can open it. */
 export const valveAt = (phase: number) => smooth(phase, 0.41, 0.44) - smooth(phase, 0.655, 0.68)
 /** The flaps in the piston. They hang open only while it goes up. */
-export const flapsAt = (phase: number) => smooth(phase, 0.735, 0.76) - smooth(phase, 0.9, 0.92)
+export const flapsAt = (phase: number) => smooth(phase, 0.72, 0.737) - smooth(phase, 0.9, 0.92)
 /** How flat the ball is, from 1 to 0. At the end of the cycle it goes flat again, for a new start. */
 export const flatAt = (phase: number) => 1 - smooth(phase, 0.48, 0.66) + smooth(phase, 0.94, 0.985)
 
@@ -44,6 +44,18 @@ export const heightAt = (i: number, phase: number) => {
   // The last bit of space below the piston holds none, so all dots get out
   const out = ((HALF - piston) / (HALF - DOWN)) * (top + gap / 2)
   return FLOOR + (i + 0.5) * gap - out
+}
+/**
+ * How high new dot i is. It falls in from the top while the piston is low. The lowest dot waits a bit
+ * higher until the piston is past it, and the highest one a bit lower until the flaps are shut.
+ */
+export const freshAt = (i: number, phase: number, top: number) => {
+  const start = PUSH[1] - 0.05 - 0.036 * i
+  const fall = smooth(phase, start, start + 0.08)
+  let place = restAt(i)
+  if (i === 0) place += 0.0135 * (1 - smooth(phase, PULL[0] + 0.05, PULL[0] + 0.09))
+  if (i === DOTS - 1) place -= 0.004 * (1 - smooth(phase, 0.922, 0.95))
+  return top - (top - place) * fall
 }
 /** The moment when dot i leaves the pump. */
 export const leavesAt = (i: number) => {

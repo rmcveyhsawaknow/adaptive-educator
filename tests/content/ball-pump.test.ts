@@ -6,6 +6,7 @@ import {
   flapsAt,
   flatAt,
   FLOOR,
+  freshAt,
   HALF,
   heightAt,
   inBallAt,
@@ -48,6 +49,23 @@ describe('the ball pump', () => {
     // The open flaps hang down 8.2 mm. They must not go into the floor
     for (const phase of moments.filter((moment) => flapsAt(moment) > 0))
       expect(pistonAt(phase) - 0.0082).toBeGreaterThan(FLOOR)
+  })
+
+  it('lets new dots pass beside the open flaps, never through one', () => {
+    // A flap is 8.2 mm long and hangs from a point 11.7 mm from the middle. A dot has a radius of 3 mm, and
+    // its way is 7.5 mm from the middle
+    const [long, hinge, way, dot] = [0.0082, 0.0117, 0.0075, 0.003]
+    for (const phase of Array.from({ length: 1200 }, (_, i) => 0.7 + i / 4000)) {
+      const turn = flapsAt(phase) * 1.5
+      const [x, y] = [-Math.cos(turn), -Math.sin(turn)]
+      for (let i = 0; i < DOTS; i++) {
+        const [dx, dy] = [way - hinge, freshAt(i, phase, 0.2) - (pistonAt(phase) - 0.0005)]
+        const along = Math.min(Math.max(dx * x + dy * y, 0), long)
+        const far = Math.hypot(dx - along * x, dy - along * y)
+        expect(far, `dot ${i} at ${phase}`).toBeGreaterThan(dot)
+      }
+    }
+    for (let i = 0; i < DOTS; i++) expect(freshAt(i, 1, 0.2)).toBeCloseTo(heightAt(i, 0), 9)
   })
 
   it('keeps the dots below the piston, and ends the cycle as it began', () => {
