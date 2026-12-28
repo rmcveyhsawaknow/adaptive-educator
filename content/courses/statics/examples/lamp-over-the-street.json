@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "lamp-over-the-street",
+  "title": "How tight should the wire over the street be?",
+  "industry": "energy-utilities",
+  "skills": ["engineering.core.free-body"],
+  "scenario": "A town hangs a lamp of 100 N from the middle of a wire, 20 m from pole to pole. People ask for a wire that looks straight. The crew has to choose how much it may sag.",
+  "input": {
+    "ask": "How far does the wire sag in the middle?",
+    "options": [
+      {
+        "label": "10 cm",
+        "result": 5000,
+        "familiar": 50,
+        "says": "It looks straight, and it pulls with fifty times the weight of the lamp."
+      },
+      {
+        "label": "25 cm",
+        "result": 2001,
+        "familiar": 50,
+        "says": "A little more sag takes away more than half of the pull."
+      },
+      {
+        "label": "50 cm",
+        "result": 1001,
+        "familiar": 50,
+        "says": "Ten times the lamp, on each pole. The sag can be seen now."
+      },
+      {
+        "label": "100 cm",
+        "result": 502,
+        "familiar": 50,
+        "says": "Twice the sag, half the pull. The poles can be thinner."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Pull to plan for, in the wire",
+    "unit": "N"
+  },
+  "method": {
+    "name": "Free-body diagram",
+    "about": "Cut out the point where the lamp hangs. Only a small part of each pull points up."
+  },
+  "familiar": {
+    "name": "Half for each side",
+    "about": "Two halves of wire share the lamp, so each one gets half of its weight."
+  },
+  "leavesOut": [
+    "The wire has a weight of its own.",
+    "Cold makes the wire shorter, and ice makes it heavier.",
+    "A truck must still fit under the lamp."
+  ],
+  "numbers": "made-up"
+}

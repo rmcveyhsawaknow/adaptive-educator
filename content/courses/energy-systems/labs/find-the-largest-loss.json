@@ -1,0 +1,421 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "find-the-largest-loss",
+  "minutes": 28,
+  "title": "Find the largest loss",
+  "summary": "Open a power station, count what it delivers, and test three improvements to a chain.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.energy-systems.chain-efficiency",
+    "science.energy-systems.sources-to-uses",
+    "science.energy-systems.power-and-units"
+  ],
+  "difficulty": 2.9,
+  "sources": ["eia-how", "tva-coal", "eia-sources"],
+  "goal": "The numbers of the station and the chain are made up. The station is on its own stand. Do parts 1 to 3 in order.\n\n1. *The station.* Cut it open. Look closely at the part that the steam pushes. Set the step in which the used steam becomes water. Then set the heat from the fuel to 900 megajoules a second, and read how much electricity it makes. On the line “Energy in a day”, set how many gigawatt-hours of electricity this is in 24 hours.\n2. *The chain.* Start with 100 units of fuel. The station has an efficiency of 40%, the line 90%, and the lamp 25%. On the chart “What is left”, set bar 1 to the fuel, and bars 2 to 4 to what is left after the station, the line and the lamp. On the line “Largest loss”, set the units that are lost in the worst step. Then test three improvements, one at a time: a station with 60%, a line with 100%, or a lamp with 50%. On the chart “Light after the change”, set bars 1 to 3 to the light that each one gives. On the line “Best change”, set the number of the improvement that helps most.\n3. *Source or carrier?* Put each of the six cards on the chart where it belongs.",
+  "materials": [
+    {
+      "id": "station",
+      "name": "Power station",
+      "equipment": "study-model",
+      "model": "power-station"
+    },
+    {
+      "id": "day",
+      "name": "Line “Energy in a day”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 10,
+        "step": 0.2,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "left",
+      "name": "Chart “What is left”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 4,
+        "most": 100,
+        "step": 1
+      }
+    },
+    {
+      "id": "worst",
+      "name": "Line “Largest loss”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 5,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "after",
+      "name": "Chart “Light after the change”",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 20,
+        "step": 0.5
+      }
+    },
+    {
+      "id": "best",
+      "name": "Line “Best change”",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 3,
+        "step": 1,
+        "start": 0,
+        "label-every": 1
+      }
+    },
+    {
+      "id": "nature",
+      "name": "Chart “Found in nature”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "made",
+      "name": "Chart “Must be made first”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "gas",
+      "name": "Card “Natural gas deep in the rock”",
+      "equipment": "card"
+    },
+    {
+      "id": "wind",
+      "name": "Card “Wind over a hill”",
+      "equipment": "card"
+    },
+    {
+      "id": "ore",
+      "name": "Card “Uranium in the ground”",
+      "equipment": "card"
+    },
+    {
+      "id": "power",
+      "name": "Card “Electricity in a cable”",
+      "equipment": "card"
+    },
+    {
+      "id": "hydro",
+      "name": "Card “Hydrogen in a steel tank”",
+      "equipment": "card"
+    },
+    {
+      "id": "hot",
+      "name": "Card “Hot water from a boiler”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "station-stage",
+      "title": "The station",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Go to the stand, and cut the station open.",
+          "action": "set",
+          "target": "station",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "find-blades",
+          "instruction": "Which part does the steam push? Look closely at it.",
+          "action": "inspect",
+          "target": "station-blades",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It sits on the long shaft.",
+          "feedback": "The steam gives its energy to a part that turns.",
+          "find": true
+        },
+        {
+          "id": "see-cool",
+          "instruction": "Set the step in which the used steam becomes water.",
+          "action": "set",
+          "target": "station",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "Go through the steps, and read what each one says.",
+          "feedback": "Where does the steam meet something cold?"
+        },
+        {
+          "id": "set-heat",
+          "instruction": "Set the heat from the fuel to 900 megajoules a second.",
+          "action": "set",
+          "target": "station",
+          "check": {
+            "type": "equals",
+            "property": "fuel-heat",
+            "value": 900
+          },
+          "hint": "This is the other setting of the station.",
+          "feedback": "Set the heat to 900."
+        },
+        {
+          "id": "day-energy",
+          "instruction": "Read the electricity that the station makes each second. Set the line “Energy in a day” to the gigawatt-hours in 24 hours.",
+          "action": "set",
+          "target": "day",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 7.2
+          },
+          "hint": "Megajoules each second are megawatts. Multiply by the hours. Then go from mega to giga.",
+          "feedback": "Take the electricity, and not the heat. 1 GWh is 1,000 MWh."
+        }
+      ]
+    },
+    {
+      "id": "chain-stage",
+      "title": "The chain",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "fuel",
+          "instruction": "On “What is left”, set bar 1 to the fuel: 100 units.",
+          "action": "set",
+          "target": "left",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 100
+          },
+          "hint": "You start with all of it.",
+          "feedback": "Nothing is lost yet."
+        },
+        {
+          "id": "after-station",
+          "instruction": "The station has an efficiency of 40%. Set bar 2 to what is left after it.",
+          "action": "set",
+          "target": "left",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 40
+          },
+          "hint": "Take 40% of what goes in.",
+          "feedback": "Take 40% of 100."
+        },
+        {
+          "id": "after-line",
+          "instruction": "The line has 90%. Set bar 3 to what is left after it.",
+          "action": "set",
+          "target": "left",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 36
+          },
+          "hint": "Take 90% of what leaves the station.",
+          "feedback": "Do not start again from 100."
+        },
+        {
+          "id": "after-lamp",
+          "instruction": "The lamp has 25%. Set bar 4 to the light.",
+          "action": "set",
+          "target": "left",
+          "check": {
+            "type": "equals",
+            "property": "bar-4",
+            "value": 9
+          },
+          "hint": "Take 25% of what reaches the home.",
+          "feedback": "Take 25% of bar 3."
+        },
+        {
+          "id": "worst-loss",
+          "instruction": "Which step loses the most units? Set “Largest loss” to this number of units.",
+          "action": "set",
+          "target": "worst",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 60
+          },
+          "hint": "Subtract each bar from the one before.",
+          "feedback": "Compare all three steps: station, line and lamp."
+        },
+        {
+          "id": "better-station",
+          "instruction": "Change only the station, to 60%. On “Light after the change”, set bar 1 to the light.",
+          "action": "set",
+          "target": "after",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 13.5
+          },
+          "hint": "Work through the chain again from 100, or use new ÷ old.",
+          "feedback": "Line and lamp stay as they were: 90% and 25%."
+        },
+        {
+          "id": "better-line",
+          "instruction": "Now change only the line, to 100%. The station has 40% again. Set bar 2 to the light.",
+          "action": "set",
+          "target": "after",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 10
+          },
+          "hint": "The line loses nothing now.",
+          "feedback": "Station and lamp stay as they were: 40% and 25%."
+        },
+        {
+          "id": "better-lamp",
+          "instruction": "Now change only the lamp, to 50%. Set bar 3 to the light.",
+          "action": "set",
+          "target": "after",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 18
+          },
+          "hint": "The line has 90% again.",
+          "feedback": "Station and line stay as they were: 40% and 90%."
+        },
+        {
+          "id": "best-change",
+          "instruction": "Compare the three bars. Set “Best change” to the number of the improvement that helps most: 1 station, 2 line, 3 lamp.",
+          "action": "set",
+          "target": "best",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 3
+          },
+          "hint": "Which bar on “Light after the change” is the highest?",
+          "feedback": "The step with the largest loss is not always the best one to improve."
+        }
+      ]
+    },
+    {
+      "id": "sort-stage",
+      "title": "Source or carrier?",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-gas",
+          "instruction": "“Natural gas deep in the rock”: found in nature, or made first? Put the card on its chart.",
+          "action": "place",
+          "target": "gas",
+          "to": "nature",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could you find it outdoors, with no machine at work?",
+          "feedback": "Did somebody have to use energy to make it? Then it is a carrier."
+        },
+        {
+          "id": "put-wind",
+          "instruction": "“Wind over a hill”: found in nature, or made first? Put the card on its chart.",
+          "action": "place",
+          "target": "wind",
+          "to": "nature",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could you find it outdoors, with no machine at work?",
+          "feedback": "Did somebody have to use energy to make it? Then it is a carrier."
+        },
+        {
+          "id": "put-ore",
+          "instruction": "“Uranium in the ground”: found in nature, or made first? Put the card on its chart.",
+          "action": "place",
+          "target": "ore",
+          "to": "nature",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could you find it outdoors, with no machine at work?",
+          "feedback": "Did somebody have to use energy to make it? Then it is a carrier."
+        },
+        {
+          "id": "put-power",
+          "instruction": "“Electricity in a cable”: found in nature, or made first? Put the card on its chart.",
+          "action": "place",
+          "target": "power",
+          "to": "made",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could you find it outdoors, with no machine at work?",
+          "feedback": "Did somebody have to use energy to make it? Then it is a carrier."
+        },
+        {
+          "id": "put-hydro",
+          "instruction": "“Hydrogen in a steel tank”: found in nature, or made first? Put the card on its chart.",
+          "action": "place",
+          "target": "hydro",
+          "to": "made",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could you find it outdoors, with no machine at work?",
+          "feedback": "Did somebody have to use energy to make it? Then it is a carrier."
+        },
+        {
+          "id": "put-hot",
+          "instruction": "“Hot water from a boiler”: found in nature, or made first? Put the card on its chart.",
+          "action": "place",
+          "target": "hot",
+          "to": "made",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could you find it outdoors, with no machine at work?",
+          "feedback": "Did somebody have to use energy to make it? Then it is a carrier."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 28,
+    "passScore": 0.7
+  }
+}

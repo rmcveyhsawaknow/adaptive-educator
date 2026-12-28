@@ -160,17 +160,6 @@ function report(): string {
       return [title, domain, cell(list), `${name(Math.min(...grades))} to ${name(Math.max(...grades))}`]
     })
   })
-  // A standard counts once, whichever of its lettered parts is cited.
-  const whole = (code: string) => code.replace(/\.[a-j]$/, '')
-  const byStandard = [...lists].map(([framework, codes]) => {
-    const cited = new Set(
-      skills.flatMap(({ standards }) =>
-        standards.filter((standard) => standard.framework === framework).map(({ code }) => whole(code)),
-      ),
-    )
-    return [framework, cited.size, new Set([...codes].map(whole)).size]
-  })
-
   return [
     '# Skill coverage',
     '',
@@ -180,8 +169,7 @@ function report(): string {
     '',
     table('By subject and grade band', bySubject, ['Subject', ...bands, 'All']),
     table('By domain', byDomain, ['Subject', 'Domain', 'Skills', 'Grades']),
-    table('Standards cited', byStandard, ['Framework', 'Cited by a skill', 'In our code list']),
-    'The code lists for computing and the arts are not complete yet, and a skill may cover only part of a standard it cites. [Standards](standards.md) says what is missing.',
+    '`npm run content:coverage` counts the standards that the skills cite. The code lists for computing and the arts are not complete yet, and a skill may cover only part of a standard it cites. [Standards](standards.md) says what is missing.',
     '',
   ].join('\n')
 }

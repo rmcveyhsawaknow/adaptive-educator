@@ -25,8 +25,7 @@ export interface Logged {
 export const DATA_LOGGER = {
   'data-logger': {
     name: 'data logger',
-    about:
-      'A small tablet with a plug. Every rig and instrument in this room has a socket for it. It writes down what they show.',
+    about: 'A small tablet with a plug. It writes down what the rigs and instruments in this room show.',
     movable: true,
   },
 } satisfies Record<string, Equipment>
