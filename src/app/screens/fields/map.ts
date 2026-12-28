@@ -83,6 +83,8 @@ export function createMap({
         },
         icon(place.icon),
         el('span', { class: 'field-name' }, place.title),
+        // The space keeps the words apart for whoever compares them with the label.
+        fit && ' ',
         fit && el('span', { class: 'field-words fit' }, icon('star'), fit),
         inList && !mark && words && el('span', { class: 'field-words' }, words),
         mark && el('span', { class: 'field-words' }, markElement(mark)),
