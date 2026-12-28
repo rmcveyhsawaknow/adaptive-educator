@@ -539,6 +539,14 @@ describe('the hand bath of Energy moves', () => {
 })
 
 describe('the two cards of Follow and explain', () => {
+  it('does not take two spoons in 50 mL for what Sam does', async () => {
+    const { session, upTo, act } = await startLab('follow-and-explain', 'two-cards')
+    upTo('sam-ph')
+    act('beaker-one', 'use', 'soda')
+    act('beaker-one', 'measure', 'meter')
+    expect(session.isDone('sam-ph')).toBe(false)
+  })
+
   it('does not take 100 mL and two spoons for what Sam does', async () => {
     const { session, upTo, act, attempt } = await startLab('follow-and-explain', 'two-cards')
     upTo('sam-soda')
