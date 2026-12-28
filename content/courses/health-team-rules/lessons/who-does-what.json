@@ -224,32 +224,33 @@
         },
         {
           "id": "which-wrong",
-          "type": "multi",
+          "type": "choice",
           "skills": ["health.team.roles-limits"],
-          "prompt": "A nurse tells a new assistant: “Feed Mrs. Roy, please.” Mrs. Roy had a stroke yesterday and coughs when she swallows. The assistant has no special training for this. Which of the five are *not* right? Choose two.",
+          "prompt": "A nurse is in the next room and calls to a new assistant: “Feed Mrs. Roy, please.” Mrs. Roy had a stroke yesterday and coughs when she swallows. The assistant has no training for this. Which *one* of the five is right here?",
           "options": [
             {
               "id": "a",
-              "text": "the circumstances"
+              "text": "the task",
+              "feedback": "Feeding somebody right after a stroke is not a task for an assistant."
             },
             {
               "id": "b",
-              "text": "the supervision",
-              "feedback": "The nurse is there, and nothing here says that they are out of reach."
+              "text": "the supervision"
             },
             {
               "id": "c",
-              "text": "the person"
+              "text": "the circumstances",
+              "feedback": "Her state is not stable yet."
             }
           ],
-          "answers": ["a", "c"],
+          "answer": "b",
           "hints": [
             {
-              "text": "Look at the state of Mrs. Roy, and at what the assistant has learned.",
+              "text": "Look at the task, at the state of Mrs. Roy, and at what the assistant has learned.",
               "cost": 0.25
             }
           ],
-          "explanation": "Her state is not stable, and the assistant has not learned to help someone who has trouble swallowing. Do not feed her. Tell the nurse at once that she coughs when she swallows.",
+          "explanation": "Only the supervision is right, because the nurse is close by. Do not feed her, even if you have done it with others. Tell the nurse at once that she coughs when she swallows.",
           "difficulty": 3.4,
           "sources": ["delegation"]
         }
