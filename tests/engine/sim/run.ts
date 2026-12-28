@@ -70,6 +70,8 @@ export interface Conditions extends Options {
    * 3 adds one easier and one harder. Learners then also get hints and a second try, as in a lesson.
    */
   itemsPerCheck?: number
+  /** Share of the practice that nobody reads aloud. 0.3 unless given. */
+  silent?: number
 }
 
 export function simulate(traits: LearnerTraits, seed: number, weeks: number, options: Conditions = {}) {
@@ -87,7 +89,7 @@ export function simulate(traits: LearnerTraits, seed: number, weeks: number, opt
   const bias = SUBJECTS.map(() => rng.normal(0, options.subjectBias ?? 0))
   const make = (skill: Skill, level: (guess: number) => number) => {
     const guess = makeFormat(skill, rng)
-    const item = makeItem(skill, level(guess), guess, rng)
+    const item = makeItem(skill, level(guess), guess, rng, options.silent)
     item.trueLevel += bias[skill.subject]
     return item
   }

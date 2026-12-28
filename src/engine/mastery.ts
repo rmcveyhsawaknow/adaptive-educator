@@ -1,5 +1,5 @@
 // What the learner knows, skill by skill, and when to review it. See docs/adaptive/model.md, section 4.
-import { normalCdf, weigh } from './evidence.ts'
+import { logistic, normalCdf, weigh } from './evidence.ts'
 import type { LearningEvent } from './events.ts'
 import type { EngineState, MasteryRecord } from './records.ts'
 import { GRADE_LEVEL } from './scale.ts'
@@ -31,7 +31,10 @@ export const MASTERY = {
   readingSkill: 0.6,
   /** Skills with less verbal weight than this must not be judged through text that may block the learner. */
   readingProtected: 0.3,
-  readingMargin: 1,
+  /** A reader this far below the grade of a skill can read its text half the time. */
+  readingReach: 1,
+  /** Below this chance of reading the text, an answer is not evidence. */
+  readingLikely: 0.5,
 } as const
 
 const DAY = 86_400_000
@@ -140,10 +143,10 @@ export class Mastery {
     return record
   }
 
-  /** The skills an answer is evidence for: those in the graph, unless the text may have been in the way. */
+  /** The skills an answer is evidence for: those in the graph whose text the learner could likely read. */
   countedSkills(event: ScoredTry, readingLevel = this.readingLevel()): string[] {
     return event.skills.filter(
-      (id) => this.#graph.has(id) && !this.#blockedByReading(id, event, readingLevel),
+      (id) => this.#graph.has(id) && this.#readingChance(id, event, readingLevel) >= MASTERY.readingLikely,
     )
   }
 
@@ -184,18 +187,19 @@ export class Mastery {
   notePlacement(event: ScoredEvent, ability: number): void {
     const counted = this.#count(event)
     if (!counted) return
-    const { skills, score, guess, share } = counted
-    for (const id of skills) addEvidence(this.#edit(id), event.difficulty, guess, score, share, ability)
+    const { skills, score, guess } = counted
+    for (const { id, share } of skills)
+      addEvidence(this.#edit(id), event.difficulty, guess, score, share, ability)
   }
 
   /** Counts one answer or lab step. Skills that are no longer in the graph are ignored. */
   answer(event: ScoredEvent): void {
     const counted = this.#count(event)
     if (!counted) return
-    const { skills, score, guess, share } = counted
-    const gains = skills.map((id) => this.#practice(id, event, score, guess, share))
+    const { skills, score, guess } = counted
+    const gains = skills.map(({ id, share }) => this.#practice(id, event, score, guess, share))
     // After all of them, so a skill with evidence from this answer is not moved a second time.
-    skills.forEach((id, i) => this.#spread(id, gains[i]!))
+    skills.forEach(({ id }, i) => this.#spread(id, gains[i]!))
   }
 
   /** Which skills an answer counts for, and how. Undefined when it is not evidence. */
@@ -204,8 +208,13 @@ export class Mastery {
     if (score === undefined) return undefined
     const guess = event.verb === 'answered' && !event.notLearned ? event.guess : 0
     // Several skills share the evidence of one item, because we cannot tell which one decided it.
-    const skills = this.countedSkills(event)
-    return { skills, score, guess, share: 1 / event.skills.length }
+    // Where text may have been in the way, right and wrong weigh less alike. If only one did, estimates would lean.
+    const reading = this.readingLevel()
+    const skills = this.countedSkills(event, reading).map((id) => ({
+      id,
+      share: this.#readingChance(id, event, reading) / event.skills.length,
+    }))
+    return { skills, score, guess }
   }
 
   /** Updates one skill and returns how far its estimate moved. */
@@ -249,12 +258,14 @@ export class Mastery {
       if (this.get(other).attempts === 0) this.#edit(other).ability += MASTERY.spread * change
   }
 
-  /** True when a wrong answer could be about reading instead of the skill itself. */
-  #blockedByReading(id: string, event: ScoredTry, readingLevel: number): boolean {
-    if (event.readAloud) return false
-    const skill = this.#graph.get(id)
-    if ((skill.aptitudes.verbal ?? 0) >= MASTERY.readingProtected) return false
-    return readingLevel < GRADE_LEVEL[skill.grade]! + MASTERY.readingMargin
+  /**
+   * Chance that text about a skill was no obstacle. 1 when it was read aloud, and for skills that are about
+   * language, because there reading is part of what is measured.
+   */
+  #readingChance(id: string, { readAloud }: ScoredTry, readingLevel: number): number {
+    const { aptitudes, grade } = this.#graph.get(id)
+    if (readAloud || (aptitudes.verbal ?? 0) >= MASTERY.readingProtected) return 1
+    return logistic(readingLevel - GRADE_LEVEL[grade]! + MASTERY.readingReach)
   }
 
   /** Today's estimate over the reading skills with answers. Unlimited until there are any. */

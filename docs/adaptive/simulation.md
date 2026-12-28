@@ -26,7 +26,7 @@ Every run uses fixed seeds, so a result changes only when the code or the thresh
 
 ## Comparing an alternative
 
-`population(count, weeks, conditions)` takes switches for the options we rejected (`plainRasch`, `naiveAptitude`, `ignoreReading`) and for a harsher world (`subjectBias`, `weightError`, `learning`, `randomInventory`), and for fixed items as in lessons (`itemsPerCheck`). To propose a change to the specification, add a switch, run both on at least 400 learners, and put both results in the pull request.
+`population(count, weeks, conditions)` takes switches for the options we rejected (`plainRasch`, `naiveAptitude`, `ignoreReading`) and for a harsher world (`subjectBias`, `weightError`, `learning`, `randomInventory`, `silent`), and for fixed items as in lessons (`itemsPerCheck`). To propose a change to the specification, add a switch, run both on at least 400 learners, and put both results in the pull request.
 
 ## What it cannot tell us
 
