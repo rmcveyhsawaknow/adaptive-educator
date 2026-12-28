@@ -1,0 +1,291 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "plan-to-pieces",
+  "title": "From plan to pieces",
+  "summary": "Read building instructions with care, and make a list of pieces from them.",
+  "skills": ["practical.working.follow-instructions", "practical.measuring.long-lengths"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ft",
+        "type": "numeric",
+        "skills": ["practical.measuring.long-lengths"],
+        "prompt": "A door is 6 ft 8 in high. How many inches is that?",
+        "answer": 80,
+        "unit": "inches",
+        "hints": [
+          {
+            "text": "How many inches are in 6 feet?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 × 12 = 72, and 72 + 8 = 80.",
+        "difficulty": -0.6,
+        "sources": ["nist-units"],
+        "mistakes": [
+          {
+            "answer": 68,
+            "feedback": "This is 60 + 8. One foot has 12 inches."
+          },
+          {
+            "answer": 72,
+            "feedback": "Add the 8 inches, too."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Straight to step 4",
+      "body": "Mei wants to build a shoe rack. The picture is clear, so she starts with step 4. Two hours later, the screws are in, and the glue is still in the bottle. What went wrong?"
+    },
+    {
+      "id": "body",
+      "type": "text",
+      "title": "Read it all first",
+      "body": "Good builders read instructions in this order:\n\n1. **All of it, once.** What will I make? What comes when?\n2. **The list.** Do I have each tool and each part?\n3. **One step at a time.** Read it, do it, check it. Then read the next one."
+    },
+    {
+      "id": "list",
+      "type": "image",
+      "title": "The drawing",
+      "image": {
+        "src": "media/rack.svg",
+        "alt": "A shoe rack from the front. Two sides, 1 ft 2 in high, stand at the ends. Two shelves, 2 ft 6 in long, fit between them."
+      },
+      "body": "Here is Mei’s shoe rack. The drawing shows how the parts meet: the shelves fit *between* the sides."
+    },
+    {
+      "id": "cuts",
+      "type": "image",
+      "title": "The cut list",
+      "image": {
+        "src": "media/rack-list.svg",
+        "alt": "A cut list. Shelf: 2 pieces, 2 ft 6 in long. Side: 2 pieces, 1 ft 2 in long. Boards: 1 by 6 pine."
+      },
+      "body": "The **cut list** says what to cut, how many pieces, and how long. Be careful with names: a “1 by 6” is only its name in the store. The board is really $\\frac{3}{4}$ inch thick and $5\\frac{1}{2}$ inches wide.",
+      "sources": ["lumber"]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Small words matter",
+      "body": "These are the steps for the rack.\n\n1. Cut the pieces. Sand them.\n2. Drill the holes in the sides *before* you glue.\n3. Put glue on the ends of the shelves.\n4. Drive the screws *within five minutes*, while the glue is wet.\n5. Do not use the rack *until* the next day.\n\nSmall words such as *before*, *within* and *until* tell you when."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Can Mei cut all four pieces from one board of 8 feet? Each cut turns $\\frac{1}{8}$ inch of wood into dust.",
+      "work": [
+        "Shelves: 2 ft 6 in is 30 inches. Two of them are 60 inches.",
+        "Sides: 1 ft 2 in is 14 inches. Two of them are 28 inches.",
+        "Together: 60 + 28 = 88 inches. Four cuts take $\\frac{1}{2}$ inch more.",
+        "The board has 8 × 12 = 96 inches."
+      ],
+      "answer": "Yes. She needs $88\\frac{1}{2}$ inches, and $7\\frac{1}{2}$ inches are left."
+    },
+    {
+      "id": "try-steps",
+      "type": "check",
+      "title": "What does the text say?",
+      "item": {
+        "id": "screws-ready",
+        "type": "choice",
+        "skills": ["practical.working.follow-instructions"],
+        "prompt": "Look at the steps for the rack again. When should Mei put the screws and the screwdriver within reach?",
+        "options": [
+          {
+            "id": "a",
+            "text": "before step 3"
+          },
+          {
+            "id": "b",
+            "text": "after step 3",
+            "feedback": "Then the glue dries while she looks for them."
+          },
+          {
+            "id": "c",
+            "text": "after step 5",
+            "feedback": "The rack is already done then."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What happens after the glue is on?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Once the glue is on, she has only five minutes. So all must be ready before that.",
+        "difficulty": 0.5
+      },
+      "others": [
+        {
+          "id": "when-drill",
+          "type": "choice",
+          "skills": ["practical.working.follow-instructions"],
+          "prompt": "Step 2 of the rack says: “Drill the holes in the sides before you glue.” When do you glue?",
+          "options": [
+            {
+              "id": "a",
+              "text": "first",
+              "feedback": "“Before you glue” means that the holes come first."
+            },
+            {
+              "id": "b",
+              "text": "after the holes are drilled"
+            },
+            {
+              "id": "c",
+              "text": "at the same time as you glue",
+              "feedback": "“Before” tells you that one thing comes first."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which of the two things comes first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Before” puts drilling first and glue second.",
+          "difficulty": 0.04
+        },
+        {
+          "id": "no-match",
+          "type": "choice",
+          "skills": ["practical.working.follow-instructions"],
+          "prompt": "The text of a plan says: “Put the lower shelf 3 inches above the floor.” The drawing shows 5 inches. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Follow the drawing, because a picture is always clearer than words.",
+              "feedback": "Either one can be wrong."
+            },
+            {
+              "id": "b",
+              "text": "Take the middle, 4 inches.",
+              "feedback": "Then it matches neither of them."
+            },
+            {
+              "id": "c",
+              "text": "Stop, and find out which one is right before you drill."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can you still change before you drill, and what not?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A hole is hard to undo. A question costs one minute.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "try-list",
+      "type": "check",
+      "title": "Read the cut list",
+      "item": {
+        "id": "one-board",
+        "type": "numeric",
+        "skills": ["practical.working.follow-instructions"],
+        "prompt": "A cut list says: “leg, 4 pieces, 1 ft 5 in”. How many inches of wood do the legs need in all? Leave out the width of the cuts.",
+        "answer": 68,
+        "unit": "inches",
+        "hints": [
+          {
+            "text": "First change one leg to inches.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 ft 5 in is 17 inches. Four of them are 4 × 17 = 68 inches.",
+        "difficulty": 0.5,
+        "mistakes": [
+          {
+            "answer": 17,
+            "feedback": "This is one leg. The list asks for four."
+          },
+          {
+            "answer": 60,
+            "feedback": "One foot has 12 inches, not 10."
+          },
+          {
+            "answer": 48,
+            "feedback": "You left out the 5 inches of each leg."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "count-pieces",
+          "type": "numeric",
+          "skills": ["practical.working.follow-instructions"],
+          "prompt": "A cut list says: top, 1 piece. Leg, 4 pieces. Rail, 2 pieces. How many pieces do you cut in all?",
+          "answer": 7,
+          "unit": "pieces",
+          "hints": [
+            {
+              "text": "Look at the numbers of pieces, not at the names.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 + 4 + 2 = 7 pieces.",
+          "difficulty": 0.04,
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "This is how many *kinds* of pieces there are."
+            }
+          ]
+        },
+        {
+          "id": "fit-board",
+          "type": "numeric",
+          "skills": ["practical.working.follow-instructions"],
+          "prompt": "You need pieces of 1 ft 7 in. Your board is 8 ft long. Each cut takes 1/8 inch. How many full pieces can you get?",
+          "answer": 5,
+          "unit": "pieces",
+          "hints": [
+            {
+              "text": "Change to inches. Then try 4, 5 and 6 pieces.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One piece is 19 inches, and with its cut 19 1/8 inches. Five of them need 95 5/8 inches. The board has 96.",
+          "difficulty": 1,
+          "mistakes": [
+            {
+              "answer": 6,
+              "feedback": "Six pieces of 19 inches need 114 inches."
+            },
+            {
+              "answer": 4,
+              "feedback": "There is room for one more. Four pieces need only 76 1/2 inches."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Look for small words",
+      "body": "Find the instructions of a game or a kitchen tool. Circle words such as *before*, *until* and *only*. What happens if you miss one?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Saw to the line”. You cut the pieces from the list."
+    }
+  ]
+}
