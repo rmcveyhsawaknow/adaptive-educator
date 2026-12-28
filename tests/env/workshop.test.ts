@@ -234,7 +234,8 @@ describe('the equipment list', () => {
     }
     // A box takes four boards, which only a lab brings.
     const usual = known.filter((id) => id !== 'box-base')
-    expect(world.things.map(({ equipment }) => equipment).sort()).toEqual(usual.sort())
+    const there = new Set(world.things.map(({ equipment }) => equipment))
+    expect([...there].sort()).toEqual(usual.sort())
   })
 
   it('is in the guide for course authors', () => {

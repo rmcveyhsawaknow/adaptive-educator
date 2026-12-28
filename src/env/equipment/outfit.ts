@@ -103,7 +103,20 @@ export function outfit(plan: OutfitPlan): World {
   if (plan.materials) items.push(...open.map((piece) => ({ ...piece, station: plan.materialsAt ?? start })))
   else {
     for (const [station, kinds] of Object.entries(tools))
-      items.push(...kinds.map((equipment) => ({ id: equipment, equipment, station })))
+      items.push(
+        ...kinds.map((equipment, i) => {
+          // A kind can be listed more than once, such as the studs of a wall.
+          const [many, nth] = [kinds, kinds.slice(0, i + 1)].map(
+            (list) => list.filter((kind) => kind === equipment).length,
+          )
+          return {
+            id: nth === 1 ? equipment : `${equipment}-${nth}`,
+            equipment,
+            station,
+            ...(many! > 1 ? { name: `${catalog[equipment]!.name} ${nth}` } : {}),
+          }
+        }),
+      )
   }
 
   const nameOf = ({ equipment, name }: (typeof items)[number]) =>
