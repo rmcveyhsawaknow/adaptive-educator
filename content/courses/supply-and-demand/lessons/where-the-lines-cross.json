@@ -1,0 +1,297 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-the-lines-cross",
+  "title": "Where the lines cross",
+  "summary": "Find the price where buyers and sellers agree.",
+  "skills": ["social-studies.economics.supply-demand"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-supply",
+        "type": "choice",
+        "skills": ["social-studies.economics.supply-demand"],
+        "prompt": "The price of honey goes up. What do beekeepers want to do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "sell less honey",
+            "feedback": "They now get more for each jar."
+          },
+          {
+            "id": "b",
+            "text": "sell more honey"
+          },
+          {
+            "id": "c",
+            "text": "eat all the honey themselves",
+            "feedback": "They would lose the chance to earn more."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What would you do if each jar brought in more?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A higher price makes selling more worth it.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who sets the price?",
+      "body": "No one at the beach is in charge of the price. No office sets it. And still, after a while, most stands ask for about the same. How does that happen?"
+    },
+    {
+      "id": "graph",
+      "type": "image",
+      "title": "Where the lines cross",
+      "image": {
+        "src": "media/balance.svg",
+        "alt": "A graph. A line called demand goes down as the price rises, and a line called supply goes up. They cross at 4 dollars and 20 cups."
+      },
+      "body": "This graph shows the numbers from the beach. Prices go across, and cups go up. Look at the point where the lines cross. At \\$4, people want 20 cups, and the stands offer 20. This price is called the **equilibrium**. The word means balance. (Many books turn this graph around and put the price on the side.)",
+      "sources": ["lumen-equilibrium"]
+    },
+    {
+      "id": "shortage",
+      "type": "text",
+      "title": "Too cheap",
+      "body": "What if all stands ask for only \\$2? People want 40 cups, but there are only 10. This is a **shortage**. Many people wait, and the lemonade is gone by noon. Then sellers notice that they can ask for more. The price goes up.",
+      "sources": ["lumen-equilibrium"]
+    },
+    {
+      "id": "surplus",
+      "type": "text",
+      "title": "Too expensive",
+      "body": "What if they ask for \\$5? The stands offer 25 cups, but people want only 10. This is a **surplus**. Cups are left over. To get rid of them, sellers lower the price.",
+      "sources": ["lumen-equilibrium"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A made-up market has 90 baskets of tomatoes. At today’s price, people want 60. Is there a shortage or a surplus? How large is it? What will the price do?",
+      "work": [
+        "More is offered than people want, so it is a surplus.",
+        "90 − 60 = 30 baskets.",
+        "Sellers do not want to take them home. So they lower the price."
+      ],
+      "answer": "A surplus of 30 baskets. The price will go down."
+    },
+    {
+      "id": "try-gap",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "gap",
+        "type": "numeric",
+        "skills": ["social-studies.economics.supply-demand"],
+        "prompt": "A bakery’s bread rolls cost \\$1. People want 140 rolls, and the bakery has 95. How many rolls are missing?",
+        "answer": 45,
+        "hints": [
+          {
+            "text": "Take the smaller number from the larger one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "140 − 95 = 45. It is a shortage of 45 rolls.",
+        "difficulty": 0.95,
+        "mistakes": [
+          {
+            "answer": 235,
+            "feedback": "You added. How much is missing?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "short-or-over",
+          "type": "choice",
+          "skills": ["social-studies.economics.supply-demand"],
+          "prompt": "At closing time, a stand has 40 sandwiches left. What is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a surplus"
+            },
+            {
+              "id": "b",
+              "text": "a shortage",
+              "feedback": "In a shortage, people want more than there is."
+            },
+            {
+              "id": "c",
+              "text": "an equilibrium",
+              "feedback": "Then there would be nothing left over."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is there too much, or too little?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More was offered than people wanted at this price.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "concert",
+          "type": "choice",
+          "skills": ["social-studies.economics.supply-demand"],
+          "prompt": "A band sells 500 tickets for \\$20. They are gone in one minute, and 3,000 people get none. Later, some people sell their ticket for \\$90. What does this tell you about the \\$20?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It was above the equilibrium.",
+              "feedback": "Then some tickets would have been left over."
+            },
+            {
+              "id": "b",
+              "text": "It was the equilibrium.",
+              "feedback": "Then all who wanted to pay \\$20 would have a ticket."
+            },
+            {
+              "id": "c",
+              "text": "It was below the equilibrium."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Was there a shortage or a surplus?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Many more people wanted a ticket than there were. That is a shortage, and it shows that the price was low. A band may do this on purpose, so that not only rich fans can come.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-graph",
+      "type": "check",
+      "title": "Read the graph",
+      "item": {
+        "id": "read-graph",
+        "type": "choice",
+        "skills": ["social-studies.economics.supply-demand"],
+        "prompt": "Look at the graph. All stands ask for \\$3. What will happen?",
+        "image": {
+          "src": "media/balance.svg",
+          "alt": "A graph. A line called demand goes down as the price rises, and a line called supply goes up. They cross at 4 dollars and 20 cups."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Cups are left over, and the price goes down.",
+            "feedback": "Which line is higher at \\$3?"
+          },
+          {
+            "id": "b",
+            "text": "People want more than there is, and the price goes up."
+          },
+          {
+            "id": "c",
+            "text": "Nothing changes, because \\$3 is a fair price.",
+            "feedback": "Do people want as many cups as there are?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare the two lines above \\$3.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "At \\$3, people want 30 cups, and there are 15. The price moves up toward \\$4.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "price-steps",
+          "type": "order",
+          "skills": ["social-studies.economics.supply-demand"],
+          "prompt": "Boots are too expensive in October. Put the steps in order.",
+          "entries": [
+            {
+              "id": "a",
+              "text": "Stores ask for a high price."
+            },
+            {
+              "id": "b",
+              "text": "Many boots stay on the shelf."
+            },
+            {
+              "id": "c",
+              "text": "Stores lower the price."
+            },
+            {
+              "id": "d",
+              "text": "More people buy boots."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What do stores see before they change the price?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A surplus pushes the price down, until the boots sell.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "price-cap",
+          "type": "choice",
+          "skills": ["social-studies.economics.supply-demand"],
+          "prompt": "A city sets a highest price for bread, far below the equilibrium. What is likely?",
+          "options": [
+            {
+              "id": "a",
+              "text": "There is more bread than people want.",
+              "feedback": "This happens when the price is too high."
+            },
+            {
+              "id": "b",
+              "text": "Bread sells out, and bakers bake less."
+            },
+            {
+              "id": "c",
+              "text": "There is no change, because people need bread.",
+              "feedback": "What do bakers do when they earn less on each loaf?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does a low price do to buyers? What does it do to sellers?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Those who get bread pay less. But the low price causes a shortage. Leaders have to weigh one against the other.",
+          "difficulty": 1.5,
+          "sources": ["lumen-equilibrium"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Look around",
+      "body": "No one tells the stands what to ask for. They see it from the people who wait, and from the cups that are left over. When did you last see a store lower a price? What may have been left over?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “What moves a price”, something happens to the hens."
+    }
+  ]
+}

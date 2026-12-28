@@ -1,0 +1,334 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-moves-a-price",
+  "title": "What moves a price",
+  "summary": "Predict what an event does to a price.",
+  "skills": ["social-studies.economics.supply-demand"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-short",
+        "type": "choice",
+        "skills": ["social-studies.economics.supply-demand"],
+        "prompt": "At today’s price, people want 80 pumpkins, and there are 50. What will the price do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "go up"
+          },
+          {
+            "id": "b",
+            "text": "go down",
+            "feedback": "It goes down when some are left over."
+          },
+          {
+            "id": "c",
+            "text": "stay the same",
+            "feedback": "30 people get no pumpkin. What will the sellers do?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Is it a shortage or a surplus?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is a shortage, so sellers can ask for more.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The price of eggs",
+      "body": "In April 2024, a dozen large eggs cost \\$2.86 on average in the United States. In March 2025, the price was \\$6.23. Did people suddenly love eggs? Or did something else happen?",
+      "sources": ["npr-eggs"]
+    },
+    {
+      "id": "eggs",
+      "type": "text",
+      "title": "Fewer hens",
+      "body": "It was a sickness. Bird flu had reached many farms, and millions of hens that lay eggs were lost. So there were fewer eggs at *every* price. The supply had gone down.",
+      "sources": ["npr-eggs"]
+    },
+    {
+      "id": "shift",
+      "type": "image",
+      "title": "The line moves",
+      "image": {
+        "src": "media/shift.svg",
+        "alt": "A graph with price across and eggs up. Demand stays. Supply is now a lower line. The lines cross at a higher price and with fewer eggs than before."
+      },
+      "body": "The dashed line is the supply before. After the bird flu, the whole line is lower: there are fewer eggs at each price. The new crossing is at a higher price, and fewer eggs are sold. Then fewer farms were hit. After Easter, people wanted fewer eggs, too. By April 2025, the price was down to \\$5.12.",
+      "sources": ["npr-eggs"]
+    },
+    {
+      "id": "rules",
+      "type": "text",
+      "title": "Four rules",
+      "body": "Many things can move demand: the weather, a fashion, what people earn, how many people there are, and the price of similar things. Many things can move supply: a harvest, a new machine, or what it costs to make a thing.\n\n- Demand up: price up, more is sold.\n- Demand down: price down, less is sold.\n- Supply up: price down, more is sold.\n- Supply down: price up, less is sold.\n\nThis works when only one line moves. And be careful: a new price alone does not move a line. It only takes you to another point on the *same* line.",
+      "sources": ["openstax-shift"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In a made-up town, a study says that blueberries are very healthy. What happens to the price, and to the number of berries sold?",
+      "work": [
+        "Who is affected first: buyers or sellers? Buyers. More people want berries.",
+        "So demand goes up.",
+        "Demand up: price up, more is sold."
+      ],
+      "answer": "The price goes up, and more berries are sold."
+    },
+    {
+      "id": "try-events",
+      "type": "check",
+      "title": "What has moved?",
+      "item": {
+        "id": "events",
+        "type": "match",
+        "skills": ["social-studies.economics.supply-demand"],
+        "prompt": "Match each event with what it moves first.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "A new machine picks apples twice as fast.",
+            "right": "supply of apples goes up"
+          },
+          {
+            "id": "p2",
+            "left": "A frost kills the apple flowers.",
+            "right": "supply of apples goes down"
+          },
+          {
+            "id": "p3",
+            "left": "Apple pie is suddenly in fashion.",
+            "right": "demand for apples goes up"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it about growing apples or about buying them?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Machines and frost affect the growers. Fashion affects the buyers.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "umbrella",
+          "type": "choice",
+          "skills": ["social-studies.economics.supply-demand"],
+          "prompt": "It rains all week in a city. What happens to the demand for umbrellas?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It goes up."
+            },
+            {
+              "id": "b",
+              "text": "It goes down.",
+              "feedback": "When do you need an umbrella?"
+            },
+            {
+              "id": "c",
+              "text": "It stays the same.",
+              "feedback": "More people need one now."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who needs an umbrella?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More people want an umbrella at every price.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "quantity-clue",
+          "type": "choice",
+          "skills": ["social-studies.economics.supply-demand"],
+          "prompt": "The price of coffee went up, and *less* coffee was sold. What happened?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Demand went up.",
+              "feedback": "Then more would have been sold."
+            },
+            {
+              "id": "b",
+              "text": "Supply went down."
+            },
+            {
+              "id": "c",
+              "text": "Supply went up.",
+              "feedback": "Then the price would have gone down."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Check all four rules. Which one has price up *and* less sold?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Price up and less sold: only a smaller supply does this.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try-predict",
+      "type": "check",
+      "title": "Predict it",
+      "item": {
+        "id": "ev",
+        "type": "choice",
+        "skills": ["social-studies.economics.supply-demand"],
+        "prompt": "Batteries for electric bikes become much cheaper to make. What happens to these bikes?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The price goes up, and more are sold.",
+            "feedback": "Cheaper to make: is this about buyers or sellers?"
+          },
+          {
+            "id": "b",
+            "text": "The price goes down, and fewer are sold.",
+            "feedback": "What do buyers do when the price falls?"
+          },
+          {
+            "id": "c",
+            "text": "The price goes down, and more are sold."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who is affected first: buyers or sellers?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It costs less to make them, so supply goes up.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "instead",
+          "type": "choice",
+          "skills": ["social-studies.economics.supply-demand"],
+          "prompt": "Butter becomes very expensive. Many people cook with margarine instead. What happens to the price of margarine?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It goes up, because demand goes up."
+            },
+            {
+              "id": "b",
+              "text": "It goes down, because butter went up.",
+              "feedback": "What do people who gave up butter buy now?"
+            },
+            {
+              "id": "c",
+              "text": "It stays the same, because it is not butter.",
+              "feedback": "People can use one in place of the other."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do people who stop buying butter buy?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When a similar thing gets expensive, people switch. So demand for the other one goes up.",
+          "difficulty": 1.5,
+          "sources": ["openstax-shift"]
+        },
+        {
+          "id": "fashion-over",
+          "type": "choice",
+          "skills": ["social-studies.economics.supply-demand"],
+          "prompt": "A toy was in fashion last year. Now no one talks about it. What do stores do with the price?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They raise it.",
+              "feedback": "Would people pay more now?"
+            },
+            {
+              "id": "b",
+              "text": "They lower it."
+            },
+            {
+              "id": "c",
+              "text": "They keep it, and sell more.",
+              "feedback": "Fewer people want the toy."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Do more or fewer people want the toy?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Demand has gone down, so the price goes down, too.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "along",
+          "type": "choice",
+          "skills": ["social-studies.economics.supply-demand"],
+          "prompt": "Only the price of apples goes up. Nothing else changes. What happens to the *demand line*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It moves down.",
+              "feedback": "At each price, people want as many apples as before."
+            },
+            {
+              "id": "b",
+              "text": "It stays, and people buy fewer apples."
+            },
+            {
+              "id": "c",
+              "text": "It moves up.",
+              "feedback": "What besides the price has changed?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is there anything new, apart from the price?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The price takes you to another point on the same line. The line itself moves only when something else changes, such as a fashion.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Be a detective",
+      "body": "Find a price that has changed lately: gas, fruit, a game. Was it the buyers or the sellers? How could you check?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “The price of work”, the thing for sale is your time."
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-price-of-other-money",
+  "title": "The price of other money",
+  "summary": "Find out why a dollar buys more yen on some days than on others.",
+  "skills": ["social-studies.economics.supply-demand"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-labor",
+        "type": "choice",
+        "skills": ["social-studies.economics.supply-demand"],
+        "prompt": "More hotels open, and all of them look for cooks. What happens to the wages of cooks?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They go up."
+          },
+          {
+            "id": "b",
+            "text": "They go down.",
+            "feedback": "The hotels are buyers of labor. Do they want more or less?"
+          },
+          {
+            "id": "c",
+            "text": "They stay the same.",
+            "feedback": "What happens when demand goes up?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Who buys the work of cooks?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Demand for cooks has gone up.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Hungry in Tokyo",
+      "body": "You land in Tokyo with 50 US dollars, and you are hungry. The noodle shop takes only Japanese yen. What now?"
+    },
+    {
+      "id": "swap",
+      "type": "image",
+      "title": "Money for money",
+      "image": {
+        "src": "media/swap-money.svg",
+        "alt": "Two travelers. One gives dollars and gets yen. The other gives yen and gets dollars."
+      },
+      "body": "The money of a country is its **currency**. You can trade one for another. The price is the **exchange rate**. It says how much of one currency you get for one unit of the other. If you want yen, you have to offer dollars. So demand for one currency is always supply of another.",
+      "sources": ["openstax-fx"]
+    },
+    {
+      "id": "who",
+      "type": "text",
+      "title": "Who wants dollars?",
+      "body": "Who needs dollars? People abroad who visit the United States, who buy American goods, or who want to put money into American companies. If more of them want dollars, the price of the dollar goes up. Then a dollar buys more yen. We say that it gets *stronger*. If fewer want dollars, it gets *weaker*.",
+      "sources": ["openstax-fx"]
+    },
+    {
+      "id": "winners",
+      "type": "text",
+      "title": "Good for whom?",
+      "body": "A strong dollar is good for you if you travel abroad or buy things from abroad. But it is hard for American companies that sell to other countries. For their buyers, the goods are now more expensive. So “strong” does not mean good for everyone.",
+      "sources": ["openstax-fx"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A T-shirt in Osaka, Japan, costs 3,000 yen. What does it cost in dollars if \\$1 buys 100 yen? And what if \\$1 buys 150 yen?",
+      "work": [
+        "3,000 ÷ 100 = 30, so it costs \\$30.",
+        "3,000 ÷ 150 = 20, so it costs \\$20.",
+        "The price tag is the same. The dollar has become stronger."
+      ],
+      "answer": "It costs \\$30, and then \\$20. (The rates are made up.)"
+    },
+    {
+      "id": "try-rate",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "rate-calc",
+        "type": "numeric",
+        "skills": ["social-studies.economics.supply-demand"],
+        "prompt": "A train ticket in Mexico costs 360 pesos. One US dollar buys 18 pesos. How many dollars is the ticket?",
+        "answer": 20,
+        "hints": [
+          {
+            "text": "How many times does 18 fit into 360?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "360 ÷ 18 = 20.",
+        "difficulty": 1,
+        "mistakes": [
+          {
+            "answer": 6480,
+            "feedback": "You multiplied. Each dollar buys 18 pesos, so you need far fewer dollars."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "rate-word",
+          "type": "choice",
+          "skills": ["social-studies.economics.supply-demand"],
+          "prompt": "What is an *exchange rate*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the fee for changing money",
+              "feedback": "A fee can come on top. What is the price itself?"
+            },
+            {
+              "id": "b",
+              "text": "the wage for work in another country",
+              "feedback": "It is the price of something else."
+            },
+            {
+              "id": "c",
+              "text": "the price of one currency in another one"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do you trade when you travel?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It tells you how much of one currency you get for another.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "exporter",
+          "type": "choice",
+          "skills": ["social-studies.economics.supply-demand"],
+          "prompt": "A farmer in Kansas sells wheat to Egypt. The dollar gets much *stronger*. What does the farmer notice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "More orders, because the dollar is strong.",
+              "feedback": "What does the wheat cost for a buyer in Egypt now?"
+            },
+            {
+              "id": "b",
+              "text": "Fewer orders, because the wheat costs more in Egypt."
+            },
+            {
+              "id": "c",
+              "text": "No change, because the price in dollars is the same.",
+              "feedback": "The buyer has to pay with Egyptian pounds. How many are needed?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of the buyer. Which money do they have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The buyer needs more Egyptian pounds for each dollar. So the wheat is more expensive for them.",
+          "difficulty": 1.45,
+          "sources": ["openstax-fx"]
+        }
+      ]
+    },
+    {
+      "id": "try-move",
+      "type": "check",
+      "title": "Which way does it move?",
+      "item": {
+        "id": "games",
+        "type": "choice",
+        "skills": ["social-studies.economics.supply-demand"],
+        "prompt": "Brazil holds a large sports event, and a million fans fly in. What happens to the *real*, the currency of Brazil?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Demand goes up, and it gets stronger."
+          },
+          {
+            "id": "b",
+            "text": "Demand goes down, and it gets weaker.",
+            "feedback": "What do the fans need to pay for food and hotels?"
+          },
+          {
+            "id": "c",
+            "text": "Supply goes up, and it gets weaker.",
+            "feedback": "The fans do not bring reais. They want to get them."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do the visitors have to buy first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The fans need reais (this is the plural), so they buy them.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "stronger-who",
+          "type": "choice",
+          "skills": ["social-studies.economics.supply-demand"],
+          "prompt": "The dollar gets stronger. Who gains from this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a hotel in Texas with guests from Mexico",
+              "feedback": "The guests now have to pay more pesos."
+            },
+            {
+              "id": "b",
+              "text": "a family from Ohio on a trip to Italy"
+            },
+            {
+              "id": "c",
+              "text": "a company in Iowa that sells tractors to Peru",
+              "feedback": "The tractors are now more expensive in Peru."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Who pays with dollars in another country?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each dollar buys more euros, so the trip costs less.",
+          "difficulty": 0.5
+        },
+        {
+          "id": "both-move",
+          "type": "choice",
+          "skills": ["social-studies.economics.supply-demand"],
+          "prompt": "People around the world buy *fewer* American cars and movies. What does this do to the dollar, if nothing else changes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It gets stronger, because more dollars stay at home.",
+              "feedback": "Who would have needed dollars to pay for the cars?"
+            },
+            {
+              "id": "b",
+              "text": "Nothing, because cars are not money.",
+              "feedback": "How do buyers abroad pay for American cars?"
+            },
+            {
+              "id": "c",
+              "text": "It gets weaker, because fewer dollars are wanted."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do buyers abroad need before they can pay?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Buyers abroad need dollars for American goods. Fewer goods, less demand for dollars.",
+          "difficulty": 1.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "One idea, many markets",
+      "body": "Goods, work and even money have a price that moves with supply and demand. In a later lesson, you meet one more: borrowed money."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Who owns it?”, you look at the sellers. Who are they?"
+    }
+  ]
+}
