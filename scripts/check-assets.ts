@@ -28,7 +28,7 @@ export interface ManifestEntry {
 }
 
 /** docs/licensing.md allows these. NC, ND and share-alike licenses are not allowed. */
-const LICENSES = new Set(['CC0-1.0', 'CC-BY-3.0', 'CC-BY-4.0', 'MIT', 'public-domain'])
+const LICENSES = new Set(['CC0-1.0', 'CC-BY-3.0', 'CC-BY-4.0', 'MIT', 'Apache-2.0', 'public-domain'])
 
 export function measure(document: Document, bytes: number): Cost {
   const root = document.getRoot()

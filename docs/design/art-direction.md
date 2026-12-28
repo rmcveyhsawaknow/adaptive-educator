@@ -67,6 +67,65 @@ Use one `Kit` for everything in a room that never moves, and a separate one for 
 
 Classmates are simulated, simple and calm: a rounded head, two dots for eyes, no expression to read. Mix skin, hair, head coverings, body sizes and mobility aids in every group. They work quietly. They never look at, react to or judge the learner. No figure is modeled on a real person. Historical figures appear as artifacts, statues or names, not as characters.
 
+## Study models
+
+A **study model** is the main subject of a course, standing in its room: an engine, a heart, a flower. It is the one thing that looks real. The owner chose this on 2026-12-28. Rooms, furniture, tools and classmates keep the look described above, so the realistic thing is also the thing to learn. How models work is in [study models](../environments/study-models.md).
+
+| | | |
+| --- | --- | --- |
+| ![Complete](../environments/reference/study-model/images/complete.jpg) | ![Transparent](../environments/reference/study-model/images/transparent.jpg) | ![Cut open](../environments/reference/study-model/images/cutaway.jpg) |
+| Complete | Transparent | Cut open |
+| ![A picked part](../environments/reference/study-model/images/pick.jpg) | ![A step](../environments/reference/study-model/images/step.jpg) | ![On a phone](../environments/reference/study-model/images/phone.jpg) |
+| A picked part | A step of the process | On a phone |
+
+### Views
+
+| View | What it looks like |
+| --- | --- |
+| Complete | Every part is solid, as the real thing looks from outside |
+| Transparent | The outer parts are clear like glass, at about 14%, and never hide what is behind them |
+| Cut open | A flat cut takes away one side of the outer parts. Inside parts stay whole. The cut faces have one flat color |
+
+- The cut face of a **machine** is `COLOR.coral`, as cutaway engines in museums are painted. The cut face of a **living thing** is the plain color of the tissue inside. It never shows blood.
+- A picked part stays solid and bright, and all others go pale. In a step, the inside parts that the step is not about go pale.
+- A change of view takes under a second. With reduced motion it is there at once. Nothing flashes, and a spark or a flame is a steady glow.
+- Color is never the only signal. Every view, step and part also has its name in the page, and a picked part has its label.
+
+### Words
+
+- Names stand beside the model with a thin line to the part. On a canvas narrower than 480 px only the picked part, or the parts of the open step, are named.
+- Everything longer than a name is in the panel: what a part does, the text of a step, what the model simplifies, and the sources.
+
+### Surfaces and light
+
+- Study models may use physical materials with fine grain and baked shading. They are lit by the lamps of the room and by an environment light that is made on the device.
+- The environment light is set on the materials of the model only. The rule against tone mapping stays, because it would change the colors of the room.
+- On the low tier a model has flat materials like the room, with the same parts, views and steps.
+- Real shadows, clear coats and light that passes through tissue are for the high tier.
+
+### Limits
+
+| One study model | Low | Medium | High |
+| --- | --- | --- | --- |
+| Download | 150 KB | 1,500 KB | 6,000 KB |
+| Triangles | 10,000 | 60,000 | 250,000 |
+| Draw calls | 40 | 60 | 60 |
+
+Each part has materials of its own, because it fades by itself. That is why a study model may use more draw calls than a tool. A lab or lesson shows one study model at a time. The room around it stays within the limits for a scene. These are starting values that have not been measured on a phone.
+
+### Bodies and people
+
+- Classmates do not change. A realistic human appears only as a study model. It is an invented adult, never a real person, and wears close-fitting sportswear.
+- Bodies are calm and healthy. No wounds, no blood outside its vessels, and no faces in pain.
+
+| Grade band | What is shown |
+| --- | --- |
+| K to 2 | The outside of the body, and single organs that are closed or clear |
+| 3 to 5 | The same, with bones and organs cut open |
+| 6 and up, and adults | Also muscles, and layers of the whole body |
+
+Reproductive anatomy is not part of a whole-body model. A course whose standards ask for it needs the owner's decision first.
+
 ## Signs and words
 
 - Words to be read belong in the page, not in the scene, so they can be resized, read aloud and translated.
@@ -89,7 +148,7 @@ Classmates are simulated, simple and calm: a rounded head, two dots for eyes, no
 | Texture size | 1,024 px | |
 | Texture memory | | 32 MB |
 
-The numbers live in `scripts/asset-budgets.json`. The download limit is about four seconds on a 3 Mbps connection. The drawing limits are starting values for a mid-range phone and have not been measured on one. See [performance budgets](../quality/performance.md).
+[Study models](#study-models) have limits of their own. The numbers live in `scripts/asset-budgets.json`. The download limit is about four seconds on a 3 Mbps connection. The drawing limits are starting values for a mid-range phone and have not been measured on one. See [performance budgets](../quality/performance.md).
 
 For comparison, the reference rooms use at most 8,624 triangles and 8 draw calls, or 17,192 and 12 with shadows on.
 
@@ -105,7 +164,7 @@ Build from code first. Use a model file only when the shape is hard to make with
 4. If someone else made it, add a row to [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md) and follow the [licensing policy](../licensing.md).
 5. Run `npm run check:assets`, and commit the source, the result and the manifest.
 
-Allowed licenses are CC0, public domain, CC BY and MIT. Load models with three.js `GLTFLoader`. No decoder is needed.
+Allowed licenses are CC0, public domain, CC BY, MIT and Apache 2.0. Load models with three.js `GLTFLoader`. No decoder is needed.
 
 The tape measure is the sample. `art/tape-measure.ts` makes a 37 KB source, and the pipeline ships 26 KB.
 
@@ -145,6 +204,14 @@ Each was made on the owner's standing instruction to proceed with the best choic
 1. **Painted contact shadows everywhere, real shadows on the high tier.** Objects sit on the floor on every device at the cost of one draw call.
 2. Real shadows everywhere. They look better, but draw the scene twice, which phones pay for in frame rate.
 3. Lighting baked into textures. It is the best-looking option for still rooms, but adds a download per room and breaks when objects move.
+
+### 5. Study models
+
+1. **A realistic study model in a low-poly room.** Chosen by the owner. The subject stands out, and phones keep their frame rate.
+2. Everything realistic. Every room would need new models and a larger download.
+3. Everything low-poly. It does not show living things or machines well enough to study them.
+
+The smaller choices, such as cut faces, light and limits, are ranked on issue #480.
 
 ## Redrawing the pictures
 

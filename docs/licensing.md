@@ -13,7 +13,8 @@ This project is for anyone who wants to learn or teach, so both the code and the
 2. **Public domain or CC0** material, for example US federal government works and CC0 asset libraries.
 3. **CC BY** material, with the credit recorded.
 4. **Code packages** under MIT, BSD, ISC, Apache-2.0 or a similar permissive license.
-5. **Fonts** under the SIL Open Font License 1.1. It allows bundling and leaves the license of the app and content alone. Ship the font unmodified, with its license text in `public/licenses/`.
+5. **3D models, textures and motion** under Apache-2.0, as well as the licenses above. Keep the license text and any NOTICE file in `public/licenses/`, and say what was changed.
+6. **Fonts** under the SIL Open Font License 1.1. It allows bundling and leaves the license of the app and content alone. Ship the font unmodified, with its license text in `public/licenses/`.
 
 Do not add material that is "all rights reserved", non-commercial (NC), no-derivatives (ND) or share-alike (SA), or whose license you cannot confirm at its source. Share-alike material would force its license onto the content built from it.
 
