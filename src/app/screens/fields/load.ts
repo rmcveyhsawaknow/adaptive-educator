@@ -1,4 +1,5 @@
 // What the pages about fields and industries share (docs/design/flows.md, 15).
+import { industryKey, suggestFields, type Fit } from '../../../engine/fit.ts'
 import { Mastery } from '../../../engine/mastery.ts'
 import type { ContentIndex, FieldList } from '../../../schema/content-index.ts'
 import { FIELD_GROUPS, type FieldGroup } from '../../../schema/field-names.ts'
@@ -132,3 +133,32 @@ export function progressFor({ graph, planner, state }: Dashboard, now: number): 
 }
 
 export const skillWords = ({ have, of }: Progress) => `${have} of ${of} ${of === 1 ? 'skill' : 'skills'}`
+
+export interface FitsOf {
+  /** Strengths or interests are not known yet, so nothing can be named. */
+  tooEarly: boolean
+  /** The ones to mark with a star, best first. Nothing ever says that one does not fit. */
+  marked: Record<Kind, Fit[]>
+}
+export const fitOf = (fits: FitsOf | undefined, { kind, place }: Entry): Fit | undefined =>
+  fits?.marked[kind].find(({ profile }) => profile.id === keyOf(kind, place.id))
+/** Where the engine keeps its profile of a field or an industry. */
+const keyOf = (kind: Kind, id: string) => (kind === 'industries' ? industryKey(id) : id)
+
+/** Undefined for a learner who is too young to be told, below grade 6. Their grown-ups are. */
+export function fitsFor(
+  { graph, state, fields }: Dashboard,
+  { now, grownUps }: { now: number; grownUps: boolean },
+): FitsOf | undefined {
+  // Without the need for people, which may settle a tie in the engine but is never a reason for a star here.
+  const suggest = (kind: Kind) =>
+    suggestFields(graph, state, fields, now, { kind: kind === 'fields' ? 'field' : 'industry' })
+  const found = { fields: suggest('fields'), industries: suggest('industries') }
+  if (found.fields.audience === 'grown-up' && !grownUps) return undefined
+  // One that the learner chose can be in the list without a fit.
+  const marked = (kind: Kind) => found[kind].fits.filter(({ fits }) => fits)
+  return {
+    tooEarly: found.fields.missing.length > 0,
+    marked: { fields: marked('fields'), industries: marked('industries') },
+  }
+}
