@@ -63,11 +63,11 @@
     "goal": { "$ref": "#/definitions/__schema3" },
     "materials": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema8" } },
     "stages": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema11" } },
-    "hazards": { "type": "array", "items": { "$ref": "#/definitions/__schema25" } },
+    "hazards": { "type": "array", "items": { "$ref": "#/definitions/__schema26" } },
     "guidance": {
       "minItems": 1,
       "type": "array",
-      "items": { "$ref": "#/definitions/__schema30" },
+      "items": { "$ref": "#/definitions/__schema31" },
       "description": "Levels the learner can work through, easiest first"
     },
     "rubric": {
@@ -76,10 +76,10 @@
         "weights": {
           "type": "object",
           "properties": {
-            "accuracy": { "$ref": "#/definitions/__schema31" },
-            "order": { "$ref": "#/definitions/__schema31" },
-            "safety": { "$ref": "#/definitions/__schema31" },
-            "time": { "$ref": "#/definitions/__schema31" }
+            "accuracy": { "$ref": "#/definitions/__schema32" },
+            "order": { "$ref": "#/definitions/__schema32" },
+            "safety": { "$ref": "#/definitions/__schema32" },
+            "time": { "$ref": "#/definitions/__schema32" }
           },
           "required": ["accuracy", "order", "safety", "time"],
           "additionalProperties": false
@@ -88,7 +88,7 @@
           "description": "Time a careful learner needs. Slower work only loses the time share",
           "allOf": [{ "$ref": "#/definitions/__schema7" }]
         },
-        "passScore": { "$ref": "#/definitions/__schema31" }
+        "passScore": { "$ref": "#/definitions/__schema32" }
       },
       "required": ["weights", "targetMinutes", "passScore"],
       "additionalProperties": false
@@ -202,6 +202,10 @@
         "feedback": {
           "description": "Shown when the check fails. Explain, do not only say wrong",
           "allOf": [{ "$ref": "#/definitions/__schema3" }]
+        },
+        "find": {
+          "description": "Finding the right thing is the task, so the room never points at the target",
+          "allOf": [{ "$ref": "#/definitions/__schema25" }]
         }
       },
       "required": ["id", "instruction", "action", "target", "check"],
@@ -271,7 +275,8 @@
       "required": ["target", "check", "feedback"],
       "additionalProperties": false
     },
-    "__schema25": {
+    "__schema25": { "type": "boolean" },
+    "__schema26": {
       "type": "object",
       "properties": {
         "id": { "$ref": "#/definitions/__schema1" },
@@ -287,7 +292,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema26" },
+                "type": { "$ref": "#/definitions/__schema27" },
                 "step": { "$ref": "#/definitions/__schema1" },
                 "before": { "$ref": "#/definitions/__schema1" }
               },
@@ -298,7 +303,7 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema27" },
+                "type": { "$ref": "#/definitions/__schema28" },
                 "action": { "$ref": "#/definitions/__schema13" },
                 "target": { "$ref": "#/definitions/__schema1" }
               },
@@ -309,10 +314,10 @@
             {
               "type": "object",
               "properties": {
-                "type": { "$ref": "#/definitions/__schema28" },
+                "type": { "$ref": "#/definitions/__schema29" },
                 "target": { "$ref": "#/definitions/__schema1" },
                 "property": { "$ref": "#/definitions/__schema1" },
-                "max": { "$ref": "#/definitions/__schema29" }
+                "max": { "$ref": "#/definitions/__schema30" }
               },
               "required": ["type", "target", "property", "max"],
               "additionalProperties": false,
@@ -324,11 +329,11 @@
       "required": ["id", "name", "severity", "teaching", "rule"],
       "additionalProperties": false
     },
-    "__schema26": { "type": "string", "const": "require-before" },
-    "__schema27": { "type": "string", "const": "forbid" },
-    "__schema28": { "type": "string", "const": "limit" },
-    "__schema29": { "type": "number" },
-    "__schema30": { "type": "string", "enum": ["guided", "hinted", "independent"] },
-    "__schema31": { "type": "number", "minimum": 0, "maximum": 1 }
+    "__schema27": { "type": "string", "const": "require-before" },
+    "__schema28": { "type": "string", "const": "forbid" },
+    "__schema29": { "type": "string", "const": "limit" },
+    "__schema30": { "type": "number" },
+    "__schema31": { "type": "string", "enum": ["guided", "hinted", "independent"] },
+    "__schema32": { "type": "number", "minimum": 0, "maximum": 1 }
   }
 }

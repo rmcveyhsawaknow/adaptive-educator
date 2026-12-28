@@ -49,11 +49,17 @@ export function addWorkTable(scene: Scene, world: World, setup: Setup, [x, y, z]
                 : TABLETOP_MODELS.build(equipment),
             }
       const box = new Box3().setFromObject(object)
+      // Shown once the learner marks the card
+      const mark =
+        equipment === 'card'
+          ? new Kit().box([0.15, 0.002, 0.014], COLOR.brass, { at: [0, 0.0055, -0.001] }).build()
+          : undefined
+      if (mark) object.add(mark)
       follow?.((property) => (property === 'fold' ? 100 : 0))
       // A net is laid out with room to unfold, and goes on a mat as the closed solid.
       const closed = follow ? new Box3().setFromObject(object) : box
       const math = follow !== undefined || isMath(equipment)
-      return { id, equipment, object, box, closed, math, follow, seen: '' }
+      return { id, equipment, object, box, closed, math, follow, mark, seen: '' }
     })
   // When there is too much for the table, everything becomes a little smaller.
   let scale = 1
@@ -124,6 +130,7 @@ export function addWorkTable(scene: Scene, world: World, setup: Setup, [x, y, z]
 
   return () => {
     for (const item of items) {
+      if (item.mark) item.mark.visible = world.value(item.id, 'marked') === true
       if (!item.follow) continue
       const { controls = [] } = world.thing(item.id)
       const seen = controls.map(({ property }) => world.value(item.id, property)).join()

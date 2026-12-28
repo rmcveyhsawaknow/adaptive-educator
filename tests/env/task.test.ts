@@ -45,6 +45,25 @@ const put = (world: World, id: string, on: string) => {
 }
 
 describe('a practical task', () => {
+  it('takes the marks at the end as the answer', () => {
+    const materials = [
+      { id: 'fact', name: 'Fact', equipment: 'card' },
+      { id: 'opinion', name: 'Opinion', equipment: 'card' },
+      { id: 'yellow', name: 'Highlighter', equipment: 'highlighter' },
+    ]
+    const world = nook({ materials })
+    const { session } = task(world, materials, [step('f', 'mark', 'fact', { with: 'yellow' })])
+    world.perform('pick-up:yellow')
+    const after = (id: string) => {
+      world.perform(`mark:${id}`)
+      return session.passed
+    }
+    expect(after('fact')).toEqual(['f'])
+    expect(after('opinion')).toEqual([]) // every card marked
+    expect(after('opinion')).toEqual(['f'])
+    expect(after('fact')).toEqual([])
+  })
+
   it('is scored from what the learner did, and the last try counts', () => {
     const world = nook({ materials: TASK.materials })
     const session = new TaskSession(world, { procedure: TASK })

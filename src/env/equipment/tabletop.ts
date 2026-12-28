@@ -68,8 +68,8 @@ export const TABLETOP = {
     about: 'A paper card with a few lines of writing.',
     movable: true,
     accepts: [
-      { with: 'pencil', action: 'mark' },
-      { with: 'highlighter', action: 'mark' },
+      { with: 'pencil', action: 'mark', undoes: true },
+      { with: 'highlighter', action: 'mark', undoes: true },
     ],
   },
   chart: {
@@ -156,9 +156,13 @@ function simulate(world: World) {
       ? `There is not enough room left on the ${world.thing(to).name}.`
       : null
   })
-  world.addEffect(({ action, target, with: tool }) => {
+  world.addEffect(({ action, target, with: tool, value }) => {
     cover()
-    if (action === 'mark') world.setValue(target, 'marked', true)
+    if (action === 'mark') {
+      world.setValue(target, 'marked', value !== false)
+      world.setValue(target, 'marked-with', value === false ? 'none' : tool!)
+      world.setNote(target, value === false ? '' : `marked with the ${world.thing(tool!).name}`)
+    }
     if (action !== 'measure' || !tool) return
     const { name, equipment } = world.thing(target)
     const reading = (property: string, value: number, text: string): Reading => ({

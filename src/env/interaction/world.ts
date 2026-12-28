@@ -67,7 +67,13 @@ export interface Thing {
   movable?: boolean
   wearable?: boolean
   /** Held things that work on this one, and the wording, such as "Tighten the screw with the screwdriver". */
-  accepts?: { with: string; action: 'use' | 'measure' | 'mark'; label?: string }[]
+  accepts?: {
+    with: string
+    action: 'use' | 'measure' | 'mark'
+    label?: string
+    /** Doing it again with the same tool takes the mark off. */
+    undoes?: boolean
+  }[]
   /** Held things can be placed on, or connected to, this one. */
   holds?: { action: 'place' | 'connect'; only?: string[]; capacity?: number }
   controls?: Control[]
@@ -325,8 +331,12 @@ export class World {
     if (at === 'worn') add('take-off', `Take off ${the}`, { action: 'place', target: subject })
     if (held && held !== subject && at !== 'worn') {
       const tool = this.thing(held).name
-      for (const { with: needed, action, label } of thing.accepts ?? []) {
+      for (const { with: needed, action, label, undoes } of thing.accepts ?? []) {
         if (needed !== held) continue
+        if (undoes && this.value(subject, 'marked-with') === held) {
+          add(action, `Take the mark off ${the}`, { action, target: subject, with: held, value: false })
+          continue
+        }
         const wording = { use: `Use the ${tool} on`, measure: `Measure with the ${tool}:`, mark: 'Mark' }[
           action
         ]
@@ -591,6 +601,9 @@ export class World {
         }
         return `${sentence(control.name)}: ${shown(control, value as number)}.`
       }
+      case 'mark':
+        if (value === false) return `You took the mark off the ${thing.name}.`
+        return `You used the ${this.thing(tool!).name} on the ${thing.name}.`
       default:
         return `You used the ${this.thing(tool!).name} on the ${thing.name}.`
     }

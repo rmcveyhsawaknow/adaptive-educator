@@ -219,6 +219,10 @@ const procedureStepSchema = z.strictObject({
     ),
   hint: markdown.optional(),
   feedback: markdown.optional().describe('Shown when the check fails. Explain, do not only say wrong'),
+  find: z
+    .boolean()
+    .optional()
+    .describe('Finding the right thing is the task, so the room never points at the target'),
 })
 
 const hazardSchema = z.strictObject({

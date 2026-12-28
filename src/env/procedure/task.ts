@@ -250,6 +250,12 @@ export class TaskSession {
   /** Something put in place or switched on can be undone, and taking one too many away puts a step right. */
   #lookAgain() {
     for (const step of this.#steps) {
+      // What is marked at the end is the answer, and marking every card is none.
+      if (this.#checks.isErasable(step)) {
+        if (this.#checks.holds(step) && !this.#checks.hasStrayMark(step)) this.#passed.add(step.id)
+        else this.#passed.delete(step.id)
+        continue
+      }
       const isPut = (step.action === 'place' || step.action === 'connect') && !!step.to
       if (!isPut && !SWITCHES.has(step.action) && step.action !== 'wear') continue
       if (this.#checks.holds(step)) {
