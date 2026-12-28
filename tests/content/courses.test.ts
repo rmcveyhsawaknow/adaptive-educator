@@ -68,6 +68,34 @@ function rightAnswer(item: Item): Response {
  */
 const NOT_SIMULATED: Record<string, string[]> = {}
 
+/** A program for each step that asks for one. The check looks at what the robot does, so others are right as well. */
+const PROGRAMS: Record<string, string> = {
+  'see-bug': 'forward right forward',
+  'fix-bug': 'forward left forward',
+  'reach-goal': 'repeat:4 forward end left repeat:7 forward end',
+  'short-program': 'repeat-until-goal if-wall left end forward end',
+}
+
+/** Clears a program board and lays a program such as "repeat:4 forward end". */
+function layProgram(world: World, board: string, program: string) {
+  if (world.held) world.perform(`put-back:${world.held}`)
+  const isOn = (id: string) => {
+    const place = world.placeOf(id)
+    return place.at === 'on' && place.id === board
+  }
+  for (const { id } of world.things.filter(({ id }) => isOn(id))) {
+    world.perform(`pick-up:${id}`)
+    world.perform(`put-back:${id}`)
+  }
+  for (const part of program.split(' ')) {
+    const [block, amount] = part.split(':')
+    const { id } = world.things.find((thing) => thing.equipment === `block-${block}` && !isOn(thing.id))!
+    world.perform(`pick-up:${id}`)
+    world.perform(`receive:${board}`)
+    if (amount) world.set(id, 'amount', Number(amount))
+  }
+}
+
 /** Clears a row and lays what the check asks for: letters that spell a word, materials in order, or so many pieces. */
 function layRow(world: World, row: string, check: ProcedureStep['check']) {
   const take = (id: string) => {
@@ -110,6 +138,8 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
   world.pointAt(to ?? target)
   const inRange = (value: unknown) =>
     check.type === 'range' && Number(value) >= check.min && Number(value) <= check.max
+  if (PROGRAMS[step.id] && world.thing(target).equipment === 'program-board')
+    layProgram(world, target, PROGRAMS[step.id]!)
   if (action === 'set' && world.thing(target).equipment === 'row') {
     layRow(world, target, check)
     if (session.step?.id === step.id) session.check()
@@ -1386,6 +1416,33 @@ describe('the music desk of Make art and music', () => {
     session.check()
     expect(session.isDone('own-tune')).toBe(false)
     attempt('own-tune')
+    expect(session.result).toBeTruthy()
+  })
+})
+
+describe('the robot of How computers follow orders', () => {
+  it('stops at the edge, and wants a short program at the end', async () => {
+    const { session, world, upTo, attempt, act } = await startLab(
+      'how-computers-follow-orders',
+      'robot-grid',
+    )
+    // The fixed program does not show the bug.
+    layProgram(world, 'robot-board', PROGRAMS['fix-bug']!)
+    act('robot-board', 'switch-on')
+    expect(session.isDone('see-bug')).toBe(false)
+    attempt('see-bug')
+    expect(session.isDone('see-bug')).toBe(true)
+    // The short program is for the last task.
+    upTo('reach-goal')
+    layProgram(world, 'robot-board', PROGRAMS['short-program']!)
+    act('robot-board', 'switch-on')
+    expect(session.isDone('reach-goal')).toBe(false)
+    attempt('reach-goal')
+    // Seven blocks reach the goal as well, but that is one too many.
+    layProgram(world, 'robot-board', PROGRAMS['reach-goal']!)
+    act('robot-board', 'switch-on')
+    expect(session.isDone('short-program')).toBe(false)
+    attempt('short-program')
     expect(session.result).toBeTruthy()
   })
 })
