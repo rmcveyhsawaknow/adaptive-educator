@@ -1220,3 +1220,49 @@ describe('unsafe moves in the trades labs', () => {
     expect(session.isDone('holder-dead')).toBe(true)
   })
 })
+
+describe('the lab of Light and waves', () => {
+  it('brings the crests closer without a change of height, and bounces light off at the same slant', async () => {
+    const { session, world, upTo, attempt } = await startLab('light-and-waves', 'signal-in-the-dark')
+    upTo('closer')
+    const before = world.value('spring', 'wavelength')
+    attempt('closer')
+    expect(session.isDone('closer')).toBe(true)
+    expect(before).toBeGreaterThan(0.5)
+    expect(world.value('spring', 'wavelength')).toBeCloseTo(0.5)
+    expect(world.value('spring', 'amplitude')).toBe(10)
+    const turn = (thing: string, value: string) => {
+      world.pointAt(thing)
+      world.perform(world.actionsFor(thing).find(({ deed }) => deed.value === value)!.id)
+    }
+    // With a tight spring or another surface, the numbers do not count.
+    turn('spring', 'tight')
+    attempt('look-spring')
+    expect(session.isDone('look-spring')).toBe(false)
+    turn('spring', 'loose')
+    attempt('look-spring')
+    attempt('bounce')
+    turn('light', 'glass')
+    attempt('look-ray')
+    expect(session.isDone('look-ray')).toBe(false)
+    turn('light', 'mirror')
+    attempt('look-ray')
+    expect(session.isDone('look-ray')).toBe(true)
+  })
+
+  it('takes the ideas in any order, and explains an idea on the wrong chart', async () => {
+    const { session, upTo, attempt, act } = await startLab('light-and-waves', 'signal-in-the-dark')
+    upTo('sort-sign')
+    act('fits', 'place', 'sign')
+    expect(session.feedback).toMatchObject({ kind: 'miss', text: expect.stringMatching(/seen at night/) })
+    for (const idea of ['bell', 'lantern', 'sign', 'spotlight', 'flashlight']) {
+      attempt(`sort-${idea}`)
+      expect(session.isDone(`sort-${idea}`), idea).toBe(true)
+    }
+    act('build', 'place', 'flashlight')
+    expect(session.isDone('choose')).toBe(false)
+    act('fits', 'place', 'flashlight')
+    attempt('choose')
+    expect(session.result).toBeTruthy()
+  })
+})

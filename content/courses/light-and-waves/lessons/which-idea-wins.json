@@ -1,0 +1,246 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "which-idea-wins",
+  "title": "Which idea wins?",
+  "summary": "Compare ideas with your list, and not with your feelings.",
+  "skills": ["science.practices.design-solution"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-limits",
+        "type": "choice",
+        "skills": ["science.practices.design-solution"],
+        "prompt": "A team may use only ten straws for a tower. What is that?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a criterion: what the tower must do",
+            "feedback": "It does not say what the tower must do."
+          },
+          {
+            "id": "b",
+            "text": "a constraint: a limit"
+          },
+          {
+            "id": "c",
+            "text": "the problem that they want to solve",
+            "feedback": "It only says what they may use."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Does it tell what the tower must do, or what the team may use?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "“Only ten” is a limit for the materials.",
+        "difficulty": -0.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "My idea is best!",
+      "body": "Three friends have three ideas for the signal lamp. Each one likes their own idea best. How can they choose without a fight?"
+    },
+    {
+      "id": "your-ideas",
+      "type": "text",
+      "title": "Your turn first",
+      "body": "Take a sheet of paper. Think of *three* ways to signal for help at night. Draw or write each one. Do not choose yet."
+    },
+    {
+      "id": "many-ideas",
+      "type": "text",
+      "title": "Many ideas, one table",
+      "body": "First, collect many ideas. Do not laugh at any of them. Then make a table. Each idea gets a row. Each criterion and each limit gets a column. Now you can compare."
+    },
+    {
+      "id": "lamps",
+      "type": "image",
+      "title": "Check each column",
+      "image": {
+        "src": "media/lamp-limits.svg",
+        "alt": "A table. Mirror: not at night, 1 kg, 5 dollars. Flashlight: yes, 1 kg, 15 dollars. Car light: yes, 9 kg, 60 dollars."
+      },
+      "body": "Here is the table for the two villages. People can see all three across the valley. The signal must work at night. It may weigh 2 kg or less, and cost $20 or less. The numbers are made up. Which ideas are out?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Go through the table for the signal lamp.",
+      "work": [
+        "Mirror: it does not work at night. Out.",
+        "Flashlight: it works at night, weighs 1 kg and costs $15. All three are fine.",
+        "Car light: it works at night, but it is too heavy and costs too much. Out."
+      ],
+      "answer": "The flashlight fits. It is the only one that meets the goal and both limits."
+    },
+    {
+      "id": "try-shades",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "pick-shade",
+        "type": "choice",
+        "skills": ["science.practices.design-solution"],
+        "prompt": "A class wants to keep the Sun off the board. The shade must keep out 80% of the light or more. It may cost $20 or less. Which one fits?",
+        "image": {
+          "src": "media/three-shades.svg",
+          "alt": "A table. Shade A: keeps out 60 percent, 8 dollars, 5 minutes to put up. B: 90 percent, 14 dollars, 10 minutes. C: 95 percent, 25 dollars, 40 minutes."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "shade A",
+            "feedback": "Look at how much light it keeps out."
+          },
+          {
+            "id": "b",
+            "text": "shade B"
+          },
+          {
+            "id": "c",
+            "text": "shade C",
+            "feedback": "Look at the cost."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Check the first column for each shade. Then check the cost.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Shade B keeps out 90% and costs $14. A lets in too much light, and C costs too much.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "why-not-best",
+          "type": "choice",
+          "skills": ["science.practices.design-solution"],
+          "prompt": "Shade C keeps out the most light. Why did the class not choose it?",
+          "image": {
+            "src": "media/three-shades.svg",
+            "alt": "A table. Shade A: keeps out 60 percent, 8 dollars, 5 minutes to put up. B: 90 percent, 14 dollars, 10 minutes. C: 95 percent, 25 dollars, 40 minutes."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "It costs more than they may spend."
+            },
+            {
+              "id": "b",
+              "text": "It lets in too much light.",
+              "feedback": "It keeps out 95%, the most of all."
+            },
+            {
+              "id": "c",
+              "text": "It takes 40 minutes to put up.",
+              "feedback": "That is long, but the class set no limit for time."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Check each column for shade C against the limits.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The best idea is not the one with one great number. It has to meet *all* the needs and limits.",
+          "difficulty": -0.4
+        },
+        {
+          "id": "both-fit",
+          "type": "choice",
+          "skills": ["science.practices.design-solution"],
+          "prompt": "Two bike lamps meet all criteria and all limits. Lamp 1 shines for 6 hours, and lamp 2 for 9 hours. All else is the same. The rider goes on long trips at night. Which one is the better choice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "lamp 1, since it passes the whole list",
+              "feedback": "Lamp 2 passes, too. What is different?"
+            },
+            {
+              "id": "b",
+              "text": "neither, since two ideas cannot both be good",
+              "feedback": "More than one idea can fit."
+            },
+            {
+              "id": "c",
+              "text": "lamp 2, since it shines longer on a long trip"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Both pass the list. What does this rider need most?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both fit. On long trips, more hours matter. So lamp 2 is the better choice.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-stool",
+      "type": "check",
+      "title": "A stool for the trip",
+      "item": {
+        "id": "camp-stool",
+        "type": "choice",
+        "skills": ["science.practices.design-solution"],
+        "prompt": "A stool for camping must hold 50 kg and fold. You may use 4 boards or fewer. Which one fits?",
+        "image": {
+          "src": "media/stool-tests.svg",
+          "alt": "A table. Stool A: holds 50 kilograms, 5 boards, does not fold. B: holds it, 3 boards, folds. C: does not hold it, 2 boards, folds."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "stool A",
+            "feedback": "Count its boards. And does it fold?"
+          },
+          {
+            "id": "b",
+            "text": "stool C",
+            "feedback": "Does it hold 50 kg?"
+          },
+          {
+            "id": "c",
+            "text": "stool B"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Go through the three needs for each stool.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Stool B holds 50 kg, uses 3 boards and folds. Each of the others breaks one need or more.",
+        "difficulty": 0.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Think of the last thing that your family bought. What did it have to do? What were the limits? Would a table have helped?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next comes the lab. You make waves, aim light and choose a signal for the villages."
+    }
+  ]
+}
