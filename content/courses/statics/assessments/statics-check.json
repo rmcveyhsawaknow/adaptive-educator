@@ -1,0 +1,373 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "statics-check",
+  "minutes": 28,
+  "title": "Show what you can do",
+  "summary": "Nine questions about free bodies, moments, supports and trusses, and one task at the roof truss.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-body",
+      "type": "choice",
+      "skills": ["engineering.core.free-body"],
+      "prompt": "A ladder leans on a smooth wall. You draw the free-body diagram of the *ladder*. Which force does *not* belong on it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the push of the wall on the ladder",
+          "feedback": "The wall touches the ladder, so it does."
+        },
+        {
+          "id": "b",
+          "text": "the push of the ladder on the ground"
+        },
+        {
+          "id": "c",
+          "text": "the weight of the ladder",
+          "feedback": "The Earth pulls on the ladder, so it does."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which force does not act *on* the ladder?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "This force acts on the ground. On the ladder, the ground pushes up and keeps its foot from sliding.",
+      "difficulty": 2.4,
+      "sources": ["fbd"]
+    },
+    {
+      "id": "check-tow",
+      "type": "numeric",
+      "skills": ["engineering.core.free-body"],
+      "prompt": "A boat is held in a river by two ropes, one to each bank. Seen from above, each rope is 5 m long and goes 4 m upstream and 3 m to the side. The water pushes the boat with 960 N. How hard does each rope pull?",
+      "answer": 600,
+      "unit": "N",
+      "hints": [
+        {
+          "text": "Which part of each pull points upstream? Two ropes share the push.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$2 \\times \\frac{4}{5} \\times F = 960$, so $F = 600$ N.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 480,
+          "feedback": "This is only the part that points upstream."
+        },
+        {
+          "answer": 1200,
+          "feedback": "Two ropes hold the boat."
+        },
+        {
+          "answer": 800,
+          "feedback": "You used 3/5, which is the part to the side."
+        }
+      ]
+    },
+    {
+      "id": "check-angle",
+      "type": "choice",
+      "skills": ["engineering.core.free-body"],
+      "prompt": "Two cranes lift one long pipe of 60 kN, each with one straight rope at an angle. Which plan has the *largest* pull in the ropes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "both ropes at 30° above the flat"
+        },
+        {
+          "id": "b",
+          "text": "both ropes at 60° above the flat",
+          "feedback": "The steeper the rope, the more of its pull points up."
+        },
+        {
+          "id": "c",
+          "text": "both ropes straight up",
+          "feedback": "Then each rope pulls with only 30 kN, the least that is possible."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "In which plan does the smallest part of the pull point up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At 30°, half of each pull points up. So each rope pulls with $30 \\div 0.5 = 60$ kN. That is as much as the whole pipe.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-moment",
+      "type": "numeric",
+      "skills": ["engineering.core.moments-supports"],
+      "prompt": "A sign of 150 N hangs at the end of a bar that sticks out 2 m from a wall. How large is the moment at the wall? The weight of the bar is left out.",
+      "answer": 300,
+      "unit": "N·m",
+      "hints": [
+        {
+          "text": "Force times distance.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$150 \\times 2 = 300$ N·m.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 75,
+          "feedback": "You divided. A longer bar turns more."
+        },
+        {
+          "answer": 152,
+          "feedback": "Multiply, and do not add."
+        }
+      ]
+    },
+    {
+      "id": "check-beam",
+      "type": "numeric",
+      "skills": ["engineering.core.moments-supports"],
+      "prompt": "How hard does support A push? The weight of the beam is left out.",
+      "image": {
+        "src": "media/t-beam.svg",
+        "alt": "A beam on two supports, A on the left and B on the right. A load of 20 kN presses down 8 m from A and 2 m from B."
+      },
+      "answer": 4,
+      "unit": "kN",
+      "hints": [
+        {
+          "text": "Take the moments around B. How far is A from B?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Around B: $20 \\times 2 = A \\times 10$, so $A = 4$ kN. B carries the other 16 kN.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 16,
+          "feedback": "This is B, the nearer support."
+        },
+        {
+          "answer": 5,
+          "feedback": "A is 10 m from B, not 8 m."
+        },
+        {
+          "answer": 10,
+          "feedback": "This would be right with the load in the middle."
+        }
+      ]
+    },
+    {
+      "id": "check-tip",
+      "type": "choice",
+      "skills": ["engineering.core.moments-supports"],
+      "prompt": "A mobile crane holds a load without moving. The driver wants to swing the same load farther out. The rear wheels then carry less and less. What does it mean when they carry *zero*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The crane has found its best balance.",
+          "feedback": "It is the last moment before it tips."
+        },
+        {
+          "id": "b",
+          "text": "The rear tires are too soft.",
+          "feedback": "The numbers say that no force is left on them."
+        },
+        {
+          "id": "c",
+          "text": "The next bit farther out, it tips over."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would the force have to be after zero?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rear wheels can push up, but they can’t pull down. After zero comes tipping. So cranes work far away from this point, by their load chart.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-idle",
+      "type": "choice",
+      "skills": ["engineering.core.trusses"],
+      "prompt": "30 kN press on C, and on no other joint. Which member of this truss carries *nothing*?",
+      "image": {
+        "src": "media/t-truss.svg",
+        "alt": "A roof truss. A left, B right, C the peak, D the middle of the bottom. AC and BC are 5 m, AD and DB 4 m, CD 3 m. 30 kN press down on C."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "AC",
+          "feedback": "This rafter carries the load down to the wall."
+        },
+        {
+          "id": "b",
+          "text": "AD",
+          "feedback": "It holds the feet of the rafters together."
+        },
+        {
+          "id": "c",
+          "text": "CD"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look at joint D. Who could pull down on CD?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At D, two members lie in one line and no load hangs there. So the upright member CD has nothing to pull against.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-rafter",
+      "type": "numeric",
+      "skills": ["engineering.core.trusses"],
+      "prompt": "30 kN press on the peak of this truss. How hard does the *rafter* AC push?",
+      "image": {
+        "src": "media/t-truss.svg",
+        "alt": "A roof truss. A left, B right, C the peak, D the middle of the bottom. AC and BC are 5 m, AD and DB 4 m, CD 3 m. 30 kN press down on C."
+      },
+      "answer": 25,
+      "unit": "kN",
+      "hints": [
+        {
+          "text": "Look at joint A. Which part of the rafter’s push points down?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The wall pushes with 15 kN. $\\frac{3}{5}F = 15$, so $F = 25$ kN.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 15,
+          "feedback": "This is the push of the wall."
+        },
+        {
+          "answer": 20,
+          "feedback": "This is the tie beam."
+        },
+        {
+          "answer": 50,
+          "feedback": "You used the whole load for one side."
+        }
+      ]
+    },
+    {
+      "id": "check-truss",
+      "type": "task",
+      "skills": ["engineering.core.trusses"],
+      "prompt": "Show what you know about the roof truss, with no hints.",
+      "explanation": "The tie beam holds the feet of the rafters together, so it is pulled. In step 5, the walls push straight up, because the tie beam takes all of the sideways push. With 21 kN on the peak, each rafter pushes with 17.5 kN, and the tie beam pulls with 14 kN.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "Set the view to transparent. Look closely at the timber that keeps the feet of the rafters from sliding apart. Stop at the step that shows how hard the walls push while no crate hangs there. Set the load on the peak so that each rafter pushes with 17.5 kN.",
+      "materials": [
+        {
+          "id": "test-truss",
+          "name": "Roof truss",
+          "equipment": "study-model",
+          "model": "roof-truss"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Set the view to transparent.",
+              "action": "set",
+              "target": "test-truss",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings of the model."
+            },
+            {
+              "id": "t-tie",
+              "instruction": "Look closely at the timber that keeps the feet of the rafters from sliding apart.",
+              "action": "inspect",
+              "target": "test-truss-tie-beam",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which timber is joined to both feet?",
+              "find": true
+            },
+            {
+              "id": "t-walls",
+              "instruction": "Stop at the step that shows how hard the walls push while no crate hangs there.",
+              "action": "set",
+              "target": "test-truss",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "The crate comes in the last step."
+            },
+            {
+              "id": "t-load",
+              "instruction": "Set the load on the peak so that each rafter pushes with 17.5 kN.",
+              "action": "set",
+              "target": "test-truss",
+              "check": {
+                "type": "equals",
+                "property": "rafter-push",
+                "value": 17.5
+              },
+              "feedback": "Half of the load, times 5, divided by 3."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-gusset",
+      "type": "choice",
+      "skills": ["engineering.core.trusses"],
+      "prompt": "You check an old truss bridge. All members are strong enough. Your colleague wants to sign the report. What is still missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing. A truss is always just as strong as its members are.",
+          "feedback": "Each force also has to pass through a joint."
+        },
+        {
+          "id": "b",
+          "text": "a check of the plates and bolts in the joints"
+        },
+        {
+          "id": "c",
+          "text": "a new coat of paint for the members",
+          "feedback": "Paint helps against rust. But is the bridge strong enough?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where does the force go when it leaves a member?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each force goes through a joint on its way. In Minneapolis, the plates in the joints were the weak point, and earlier calculations had left them out.",
+      "difficulty": 3.4,
+      "sources": ["ntsb"]
+    }
+  ]
+}

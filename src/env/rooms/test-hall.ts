@@ -7,12 +7,16 @@ import { WING } from '../rigs/fluids'
 import { COLOR, Kit, SAFETY } from '../look'
 import type { HALL_EQUIPMENT } from './test-hall.world'
 import {
+  AC,
+  AMP,
   BEAM,
+  BRAIN,
   BRING,
   COLUMN,
   DYE,
   EXCHANGER,
   FRAME,
+  LOGIC_BOARD,
   ROTOR,
   SOIL_BOX,
   TANK,
@@ -371,16 +375,44 @@ function control(): Bay {
       })
   }
   casing(tank, TANK.screen.at, TANK.screen.size)
+  // The microcontroller with its pins, below a rack for the lines of its program
+  const brain = new Kit()
+    .box([BRAIN.width, 1.2, 0.06], COLOR.slate, { at: [0, BRAIN.top - 0.5, 0] })
+    .box([0.08, 0.9, 0.08], COLOR.slate, { at: [0, 0.45, -0.02] })
+    .box([0.5, 0.03, 0.4], COLOR.slate, { at: [0, 0.015, 0] })
+    .box([0.4, 0.26, 0.02], 0x1f6b52, { at: [0, 0.72, 0.045] })
+    .box([0.1, 0.1, 0.02], COLOR.rubber, { at: [0.03, 0.72, 0.06] })
+    .box([0.07, 0.05, 0.03], COLOR.steel, { at: [-0.17, 0.72, 0.06], finish: 'metal' })
+  for (const y of [0.61, 0.83])
+    for (let i = 0; i < 10; i++)
+      brain.box([0.016, 0.02, 0.03], COLOR.brass, { at: [-0.14 + i * 0.032, y, 0.062] })
   return {
     wall: COLOR.mint,
     build(kit) {
       lines(kit, 0, 5)
       table(kit, [0.1, 0.62, -0.85], 1.5, 0.45)
+      // The cable from the board to the rack
+      kit.tube(
+        [
+          [2.1, 0.62, BACK - 0.2],
+          [1.75, 0.3, BACK - 0.1],
+          [1.4, 0.35, BACK - 0.2],
+        ],
+        0.012,
+        COLOR.coral,
+      )
     },
-    fixed: { 'tank-rig': placed(tank, [0, 0, BACK - 0.2]) },
+    fixed: {
+      'tank-rig': placed(tank, [0, 0, BACK - 0.2]),
+      microcontroller: placed(brain, [2.15, 0, BACK - 0.2]),
+    },
     slots: {
       'tank-rig': Array.from({ length: 6 }, (_, i) => ({
         at: [TANK.rack, 1.86 - i * 0.17, 0.115] as const,
+        turn: [PI / 2, 0, 0] as const,
+      })),
+      microcontroller: Array.from({ length: 8 }, (_, i) => ({
+        at: [0, BRAIN.top - i * BRAIN.step, 0.03] as const,
         turn: [PI / 2, 0, 0] as const,
       })),
     },
@@ -391,9 +423,88 @@ function control(): Bay {
   }
 }
 
+function electronics(): Bay {
+  const ac = new Kit()
+  table(ac, [0, 0.85, 0], 1.3, 0.6)
+  ac.box([0.26, 0.18, 0.26], COLOR.denim, { at: [-0.48, 0.94, 0.05] })
+    .cylinder(0.03, 0.02, COLOR.cream, { at: [-0.44, 0.97, 0.185], turn: [PI / 2, 0, 0] })
+    .box([0.92, 0.02, 0.24], COLOR.paper, { at: [0.12, 0.86, 0.1] })
+    // The resistor, and the wires that close the ring
+    .cylinder(0.022, 0.12, COLOR.oak, { at: [-0.22, 0.94, 0.1], turn: [0, 0, PI / 2] })
+    .box([0.1, 0.012, 0.012], COLOR.copper, { at: [-0.33, 0.94, 0.1] })
+    .box([0.06, 0.012, 0.012], COLOR.copper, { at: [-0.14, 0.94, 0.1] })
+    .box([0.14, 0.012, 0.012], COLOR.copper, { at: [0.23, 0.94, 0.1] })
+    .box([0.012, 0.012, 0.16], COLOR.copper, { at: [0.5, 0.94, 0.03] })
+    .box([0.9, 0.012, 0.012], COLOR.copper, { at: [0.06, 0.94, -0.05] })
+    .box([0.06, 0.55, 0.05], COLOR.slate, { at: [0, 1.1, -0.24] })
+  casing(ac, AC.screen.at, AC.screen.size)
+
+  const board = new Kit()
+  const [wide, high] = LOGIC_BOARD.size
+  board.box([wide + 0.06, high + 0.06, 0.04], COLOR.slate, { at: [0, LOGIC_BOARD.y, -0.015] })
+  for (const s of [-1, 1])
+    board
+      .box([0.07, LOGIC_BOARD.y, 0.07], COLOR.slate, { at: [s * 0.6, LOGIC_BOARD.y / 2, -0.08] })
+      .box([0.07, 0.04, 0.5], COLOR.slate, { at: [s * 0.6, 0.02, 0] })
+
+  const amp = new Kit()
+  table(amp, [0, 0.85, 0], 1.3, 0.6)
+  amp
+    .box([0.6, 0.02, 0.34], 0x1f6b52, { at: [0.1, 0.862, 0.08] })
+    .box([0.16, 0.03, 0.12], COLOR.rubber, { at: [0.1, 0.885, 0.08] })
+    .box([0.24, 0.16, 0.24], COLOR.denim, { at: [-0.46, 0.93, 0.05] })
+    .cylinder(0.02, 0.02, COLOR.brass, { at: [0.36, 0.88, 0.16] })
+    .tube(
+      [
+        [-0.36, 0.9, 0.17],
+        [-0.26, 0.93, 0.2],
+        [-0.16, 0.88, 0.16],
+      ],
+      0.007,
+      COLOR.coral,
+    )
+    .box([0.06, 0.55, 0.05], COLOR.slate, { at: [0, 1.1, -0.24] })
+  casing(amp, AMP.screen.at, AMP.screen.size)
+  return {
+    wall: COLOR.sky,
+    build(kit) {
+      lines(kit, 0, 5.4)
+      table(kit, [0, 0.62, -0.85], 2.2, 0.45)
+    },
+    fixed: {
+      'ac-bench': placed(ac, [-1.85, 0, BACK - 0.2]),
+      'logic-board': placed(board, [0, 0, BACK - 0.2]),
+      'amplifier-board': placed(amp, [1.85, 0, BACK - 0.2]),
+    },
+    slots: {
+      'logic-board': LOGIC_BOARD.places.map(([x, y]) => ({
+        at: [x, LOGIC_BOARD.y + y, 0.014] as const,
+        turn: [PI / 2, 0, 0] as const,
+      })),
+      'amplifier-board': [{ at: [0.1, 0.9, 0.08] }],
+    },
+    bench: { at: [0, 0.62, -0.85], width: 2.1, depth: 0.38 },
+    shadows: [
+      { at: [-1.85, 0.01, BACK - 0.2], size: [1.5, 0.8] },
+      { at: [1.85, 0.01, BACK - 0.2], size: [1.5, 0.8] },
+    ],
+    lamp: [0, 2.3, -1],
+    view: { eye: [0, 1.65, 2.4], target: [0, 1.15, -2] },
+  }
+}
+
 // --- Tools ---
 
 const standing = (draw: Model['draw']): Model => ({ pose: 'standing', draw })
+const chip = (): Model =>
+  standing((kit) => {
+    kit.box([0.16, 0.024, 0.08], COLOR.rubber, { at: [0, 0.014, 0] })
+    for (let i = 0; i < 4; i++)
+      for (const s of [-1, 1])
+        kit.box([0.014, 0.012, 0.022], COLOR.steel, { at: [-0.054 + i * 0.036, 0.006, s * 0.048] })
+    return kit
+  })
+
 /** Tools that stay in their place are built by their bay. */
 const MODELS: Partial<Record<keyof typeof HALL_EQUIPMENT, Model>> = {
   'safety-goggles': standing((kit) =>
@@ -432,12 +543,34 @@ const MODELS: Partial<Record<keyof typeof HALL_EQUIPMENT, Model>> = {
     return kit
   }),
   'test-body': standing((kit) => kit.box([0.31, 0.012, 0.31], COLOR.slate, { at: [0, 0.006, 0] })),
+  'program-line': standing((kit) => kit.box([0.56, 0.008, 0.115], COLOR.leaf, { at: [0, 0.004, 0] })),
+  transistor: standing((kit) =>
+    kit
+      .box([0.12, 0.01, 0.09], COLOR.cream, { at: [0, 0.005, 0] })
+      .cylinder(0.022, 0.05, COLOR.rubber, { at: [-0.02, 0.05, 0] })
+      .box([0.03, 0.02, 0.012], COLOR.steel, { at: [-0.02, 0.018, 0] })
+      .cylinder(0.008, 0.045, COLOR.oak, { at: [0.035, 0.02, 0], turn: [PI / 2, 0, 0] }),
+  ),
+  'op-amp': standing((kit) =>
+    kit
+      .box([0.12, 0.01, 0.09], COLOR.cream, { at: [0, 0.005, 0] })
+      .box([0.05, 0.02, 0.04], COLOR.rubber, { at: [-0.02, 0.022, 0] })
+      .cylinder(0.008, 0.045, COLOR.oak, { at: [0.03, 0.02, 0], turn: [PI / 2, 0, 0] })
+      .cylinder(0.008, 0.045, COLOR.denim, { at: [0.048, 0.02, 0], turn: [PI / 2, 0, 0] }),
+  ),
+  'chip-and': chip(),
+  'chip-or': chip(),
+  'chip-not': chip(),
+  'chip-nand': chip(),
+  'chip-nor': chip(),
+  'chip-xor': chip(),
+  'chip-flip-flop': chip(),
   'rule-card': standing((kit) => kit.box([0.4, 0.008, 0.14], COLOR.oak, { at: [0, 0.004, 0] })),
 }
 const MODEL_SET = new ModelSet(MODELS)
 
 export const create = siteScene({
-  bays: { materials, structures, fluids, entrance, wind, machines, drives, control },
+  bays: { materials, structures, fluids, entrance, wind, machines, drives, control, electronics },
   models: MODEL_SET,
   bring: BRING,
   indicators: {

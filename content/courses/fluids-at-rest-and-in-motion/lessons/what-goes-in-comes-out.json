@@ -1,0 +1,314 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-goes-in-comes-out",
+  "title": "What goes in must come out",
+  "summary": "Work out how fast a fluid moves when its pipe gets wider or narrower.",
+  "skills": ["engineering.fluids.flow-energy"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-push",
+        "type": "numeric",
+        "skills": ["engineering.fluids.pressure-buoyancy"],
+        "prompt": "A closed box has a volume of 0.5 m³. It is held fully under water. How large is the push up? Take $g = 10$ m/s² here.",
+        "answer": 5000,
+        "unit": "N",
+        "hints": [
+          {
+            "text": "It is the weight of the water that the box pushes away.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$1000 \\times 10 \\times 0.5 = 5000$ N.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 500,
+            "feedback": "This is the mass of the water in kilograms."
+          },
+          {
+            "answer": 5,
+            "feedback": "This is in kilonewtons."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A thumb on the hose",
+      "body": "Put your thumb over half of the end of a garden hose. The water shoots much farther. You did not turn the tap. Where does the speed come from?"
+    },
+    {
+      "id": "flow",
+      "type": "text",
+      "title": "How much each second",
+      "body": "The **flow** says how much passes a place in each second. We give it in cubic meters a second, or in liters a second. *1 m³ is 1,000 L.*\n\nThink of a pipe with a cross section of 0.02 m², in which water runs at 3 m/s. In one second, a piece of water 3 m long passes. Its volume is $0.02 \\times 3 = 0.06$ m³. So the flow is 0.06 m³/s, or 60 L/s."
+    },
+    {
+      "id": "pieces",
+      "type": "image",
+      "title": "Nothing gets lost",
+      "image": {
+        "src": "media/narrow.svg",
+        "alt": "Water flows through a pipe with a narrow part. A short wide piece of water and a long thin piece hold the same amount. In the narrow part it is faster."
+      },
+      "body": "Water hardly lets itself be squeezed together. So what enters a full pipe each second must also leave it each second. Where the pipe is narrow, the same amount has to pass through a smaller opening. So it must go faster.",
+      "sources": ["cont"]
+    },
+    {
+      "id": "slices",
+      "type": "scene",
+      "title": "See it happen",
+      "cue": "show",
+      "target": "venturi-meter",
+      "model": "venturi-meter",
+      "view": "cutaway",
+      "step": "speeds-up",
+      "body": "This is a **venturi meter**, cut open. Follow one blue slice. In the narrow **throat**, it gets long and thin. The throat is half as wide as the pipe. So its cross section is a quarter, and the water is four times as fast.",
+      "sources": ["bern"]
+    },
+    {
+      "id": "continuity",
+      "type": "math",
+      "title": "The continuity equation",
+      "tex": "Q = A_1 \\, v_1 = A_2 \\, v_2",
+      "spoken": "Flow Q equals area one times speed one, and also area two times speed two.",
+      "body": "$A$ is the cross section and $v$ is the average speed. This is the **continuity equation**. It holds for a full pipe, and for a fluid whose density does not change. Air also follows it well, as long as it is much slower than sound.",
+      "sources": ["cont"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A hose is 20 mm wide inside. Water runs in it at 1.5 m/s. Its nozzle is 10 mm wide. How large is the flow, and how fast does the water leave?",
+      "work": [
+        "Cross section: $\\pi \\times 0.01^2 = 0.000314$ m².",
+        "Flow: $0.000314 \\times 1.5 = 0.00047$ m³/s, or 0.47 L/s.",
+        "Half the width is a quarter of the cross section. So the speed is $4 \\times 1.5 = 6$ m/s."
+      ],
+      "answer": "0.47 L/s, at 6 m/s. For round pipes, the width counts twice."
+    },
+    {
+      "id": "try-duct",
+      "type": "check",
+      "title": "Flow and speed",
+      "item": {
+        "id": "pipe-speed",
+        "type": "numeric",
+        "skills": ["engineering.fluids.flow-energy"],
+        "prompt": "A pipe has a cross section of 0.04 m². It carries 100 L/s. How fast does the water move?",
+        "answer": 2.5,
+        "unit": "m/s",
+        "hints": [
+          {
+            "text": "First turn the liters into cubic meters.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "100 L/s are 0.1 m³/s. $0.1 \\div 0.04 = 2.5$ m/s.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 2500,
+            "feedback": "You did not turn liters into cubic meters."
+          },
+          {
+            "answer": 0.004,
+            "feedback": "You multiplied. The speed is flow divided by area."
+          },
+          {
+            "answer": 0.4,
+            "feedback": "You divided the wrong way around."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "half-width",
+          "type": "choice",
+          "skills": ["engineering.fluids.flow-energy"],
+          "prompt": "A round pipe gets half as wide. How does the speed of the water change?",
+          "image": {
+            "src": "media/narrow.svg",
+            "alt": "Water flows through a pipe with a narrow part. A short wide piece of water and a long thin piece hold the same amount. In the narrow part it is faster."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "It doubles.",
+              "feedback": "The width counts twice for a round pipe."
+            },
+            {
+              "id": "b",
+              "text": "It gets four times as large."
+            },
+            {
+              "id": "c",
+              "text": "It gets half as large.",
+              "feedback": "The same flow must pass a smaller opening."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens to the cross section?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The cross section is a quarter. So the speed is four times as large.",
+          "difficulty": 2.4,
+          "sources": ["cont"]
+        },
+        {
+          "id": "two-branches",
+          "type": "numeric",
+          "skills": ["engineering.fluids.flow-energy"],
+          "prompt": "Water runs at 3 m/s in a round pipe. The pipe splits into two equal round pipes. Each is *half* as wide as the first one. How fast is the water in them?",
+          "answer": 6,
+          "unit": "m/s",
+          "hints": [
+            {
+              "text": "Add up the cross sections of both branches.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each branch has a quarter of the cross section. Both together have half of it. So the speed doubles, to 6 m/s.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "This would be right for one branch alone."
+            },
+            {
+              "answer": 3,
+              "feedback": "Both branches together do not have the cross section of the first pipe."
+            },
+            {
+              "answer": 1.5,
+              "feedback": "The opening gets smaller, not larger."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "station-hook",
+      "type": "text",
+      "title": "The pipe of your station",
+      "body": "Now the big pipe of your station, the **penstock**. It leads from the upper lake down to the machine. To make 50 MW, 30 m³ of water run through it each second. That fills a swimming pool of 25 m in under half a minute. The pipe is 3.0 m wide inside."
+    },
+    {
+      "id": "station-check",
+      "type": "check",
+      "title": "How fast?",
+      "item": {
+        "id": "penstock-speed",
+        "type": "numeric",
+        "skills": ["engineering.fluids.flow-energy"],
+        "prompt": "How fast does the water run in the penstock? Use $\\pi = 3.14$.",
+        "answer": 4.24,
+        "unit": "m/s",
+        "hints": [
+          {
+            "text": "The cross section uses the radius, 1.5 m.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$A = 3.14 \\times 1.5^2 = 7.07$ m². $30 \\div 7.07 = 4.24$ m/s.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 1.06,
+            "feedback": "You used 3.0 m as the radius."
+          },
+          {
+            "answer": 10,
+            "feedback": "You divided by the width, not by the cross section."
+          },
+          {
+            "answer": 0.24,
+            "feedback": "You divided the wrong way around."
+          }
+        ],
+        "tolerance": 0.03
+      },
+      "others": [
+        {
+          "id": "less-flow",
+          "type": "choice",
+          "skills": ["engineering.fluids.flow-energy"],
+          "prompt": "At night, the station pumps water back up through the same pipe, but only 24 m³ each second instead of 30. How does the speed compare?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is lower."
+            },
+            {
+              "id": "b",
+              "text": "It is the same, because it is the same pipe.",
+              "feedback": "The cross section is the same, but less water passes each second."
+            },
+            {
+              "id": "c",
+              "text": "It is higher, because the water goes up.",
+              "feedback": "The height is not in the continuity equation."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which of the numbers $Q$, $A$ and $v$ stays the same?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Same cross section, less flow. The speed falls from 4.24 to 3.4 m/s.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "thin-penstock",
+          "type": "numeric",
+          "skills": ["engineering.fluids.flow-energy"],
+          "prompt": "Someone wants to save steel, and suggests a pipe 1.5 m wide for the same 30 m³/s. How fast would the water be?",
+          "answer": 17,
+          "unit": "m/s",
+          "hints": [
+            {
+              "text": "The wide pipe has 4.24 m/s. What does half the width do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Half the width gives four times the speed. $4 \\times 4.24 = 17$ m/s. Such fast water would lose a lot of its energy to friction.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 8.49,
+              "feedback": "The width counts twice."
+            },
+            {
+              "answer": 4.24,
+              "feedback": "This is the speed in the wide pipe."
+            }
+          ],
+          "tolerance": 0.1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Look at a river",
+      "body": "Look at a river where it gets narrow between two banks, and where it gets wide. Where is it faster? Think of the depth, too. Look from a bridge or a path with a railing. Stay away from the edge, and never step into the water to test it."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Speed has a price”. Something has to push the water faster."
+    }
+  ]
+}

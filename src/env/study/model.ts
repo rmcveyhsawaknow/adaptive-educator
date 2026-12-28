@@ -49,19 +49,22 @@ export function controls(model: StudyModel): Control[] {
         value: 0,
         show: (value) => (value ? `${value}, ${model.steps![value - 1]!.name}` : 'none'),
       },
-      { type: 'switch', property: 'running', name: `motion of the ${midSentence(model.name)}`, on: false },
+      { type: 'switch', property: 'running', name: `motion of the ${nounOf(model.name)}`, on: false },
     )
   }
   for (const setting of model.settings ?? []) list.push({ type: 'number', ...setting })
   return list
 }
 
+/** "The Sun" reads as "Sun", because the app says "the" in front of every thing. Nothing else changes in it. */
+const nounOf = (name: string) => (/^The /.test(name) ? name.slice('The '.length) : midSentence(name))
+
 /** The model and its parts as things of a room, at one station. Each part can be inspected and found. */
 export function things(model: StudyModel, id: string, station: string, name = model.name): Thing[] {
   return [
     {
       id,
-      name: midSentence(name),
+      name: nounOf(name),
       label: name,
       station,
       equipment: STUDY_MODEL,
@@ -71,7 +74,7 @@ export function things(model: StudyModel, id: string, station: string, name = mo
     },
     ...model.parts.map((part): Thing => ({
       id: `${id}-${part.id}`,
-      name: midSentence(part.name),
+      name: nounOf(part.name),
       station,
       equipment: 'study-model-part',
       about: part.about,

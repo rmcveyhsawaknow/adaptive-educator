@@ -1,0 +1,335 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "speed-has-a-price",
+  "title": "Speed has a price",
+  "summary": "Use Bernoulli’s equation to trade pressure, speed and height.",
+  "skills": ["engineering.fluids.flow-energy"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 24,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-continuity",
+        "type": "numeric",
+        "skills": ["engineering.fluids.flow-energy"],
+        "prompt": "Water runs at 2 m/s in a round pipe. The pipe gets a third as wide. How fast is the water there?",
+        "answer": 18,
+        "unit": "m/s",
+        "hints": [
+          {
+            "text": "For a round pipe, the width counts twice.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The cross section is a ninth. So the speed is $9 \\times 2 = 18$ m/s.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "You took the width once. It counts twice."
+          },
+          {
+            "answer": 0.67,
+            "feedback": "It gets faster, not slower."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who pushes?",
+      "body": "In a narrow pipe, water gets faster. But nothing gets faster by itself. A force has to push it. Where can a push come from, in the middle of a pipe?"
+    },
+    {
+      "id": "because",
+      "type": "text",
+      "title": "Think it through",
+      "body": "It can only come from the water behind. To push a slice *forward*, the pressure behind it must be larger than the pressure ahead of it. So on the way into the narrow part, the pressure must fall.\n\nMany people guess that water is squeezed in a narrow part, and that the pressure is high there. It is the other way around."
+    },
+    {
+      "id": "lower",
+      "type": "scene",
+      "title": "Pressure that you can see",
+      "cue": "show",
+      "target": "venturi-meter",
+      "model": "venturi-meter",
+      "view": "cutaway",
+      "step": "pressure-falls",
+      "body": "Three glass tubes show the pressure. The higher the water stands in a tube, the higher the pressure below it. Here 0.25 m/s in the pipe become 1 m/s in the throat. The tube on the throat stands about 48 mm lower than the first.",
+      "sources": ["bern", "usbr"]
+    },
+    {
+      "id": "bernoulli",
+      "type": "math",
+      "title": "Three kinds of energy",
+      "tex": "p + \\frac{\\rho \\, v^2}{2} + \\rho \\, g \\, z = \\text{constant}",
+      "spoken": "Pressure p, plus density times speed squared divided by two, plus density times gravity times height z, stays constant.",
+      "body": "This is **Bernoulli’s equation**. Each part is energy in one cubic meter of fluid: from pressure, from speed and from height $z$. You can trade one for the other, but the sum stays the same.\n\nIt holds along a steady flow, when the density does not change, when friction is small, and when no pump or turbine lies in between.",
+      "sources": ["bern"]
+    },
+    {
+      "id": "head",
+      "type": "text",
+      "title": "The same in meters",
+      "body": "Divide the whole equation by $\\rho \\, g$, and each part becomes a height in meters. Engineers call it **head**. The part for speed is $v^2 \\div (2g)$. So “200 m of head” means: as much energy as water has that stands 200 m higher.",
+      "sources": ["bern"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Check the glass tubes. The water runs at 0.25 m/s in the pipe and at 1 m/s in the throat. The meter lies level. How much does the pressure fall?",
+      "work": [
+        "The height is the same, so it drops out.",
+        "Speed part in the pipe: $1000 \\times 0.25^2 \\div 2 = 31$ Pa.",
+        "Speed part in the throat: $1000 \\times 1^2 \\div 2 = 500$ Pa.",
+        "The pressure falls by $500 - 31 = 469$ Pa."
+      ],
+      "answer": "469 Pa. Divided by $1000 \\times 9.81$, this is 0.048 m, or 48 mm of water. That is what the tubes show."
+    },
+    {
+      "id": "thumb",
+      "type": "text",
+      "title": "Back to the hose",
+      "body": "Now the thumb on the garden hose. With your thumb there, *less* water flows. So less pressure is lost to friction in the pipes on the way. More of it is left at the end, and it makes the water fast."
+    },
+    {
+      "id": "returns",
+      "type": "scene",
+      "title": "Most of it comes back",
+      "cue": "show",
+      "target": "venturi-meter",
+      "model": "venturi-meter",
+      "view": "cutaway",
+      "step": "comes-back",
+      "body": "Behind the throat, the pipe slowly gets wide again. The water slows down, and most of the pressure comes back. A little is lost to swirls and friction. That is why the third tube stands a bit lower than the first. The model assumes how much.",
+      "sources": ["usbr"]
+    },
+    {
+      "id": "try-level",
+      "type": "check",
+      "title": "Pay with pressure",
+      "item": {
+        "id": "pressure-drop",
+        "type": "numeric",
+        "skills": ["engineering.fluids.flow-energy"],
+        "prompt": "Water runs through a level pipe. It gets faster, from 1 m/s to 3 m/s. By how much does its pressure fall, in kilopascals?",
+        "answer": 4,
+        "unit": "kPa",
+        "hints": [
+          {
+            "text": "Square each speed first. Then take the difference.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$1000 \\times (3^2 - 1^2) \\div 2 = 4000$ Pa, or 4 kPa.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "You squared the difference of the speeds. Square each speed first."
+          },
+          {
+            "answer": 4.5,
+            "feedback": "You left out the speed at the start."
+          },
+          {
+            "answer": 4000,
+            "feedback": "This is in pascals."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "lowest",
+          "type": "choice",
+          "skills": ["engineering.fluids.flow-energy"],
+          "prompt": "Water flows through a level pipe with a narrow part. Where is the pressure the lowest?",
+          "image": {
+            "src": "media/narrow.svg",
+            "alt": "Water flows through a pipe with a narrow part. A short wide piece of water and a long thin piece hold the same amount. In the narrow part it is faster."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "in the wide part before it",
+              "feedback": "There the water is slow, and the pressure is high."
+            },
+            {
+              "id": "b",
+              "text": "in the narrow part"
+            },
+            {
+              "id": "c",
+              "text": "nowhere, because it is the same water",
+              "feedback": "The water is the same, but its speed changes."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where is the water fastest?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There the water is fastest. It paid for this speed with pressure.",
+          "difficulty": 2.4,
+          "sources": ["bern"]
+        },
+        {
+          "id": "falling-pipe",
+          "type": "numeric",
+          "skills": ["engineering.fluids.flow-energy"],
+          "prompt": "Water runs *down* through a pipe that is equally wide everywhere. Leave out friction. By how much does its pressure rise over 10 m of height, in kilopascals?",
+          "answer": 98.1,
+          "unit": "kPa",
+          "hints": [
+            {
+              "text": "Does the speed change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Same width, so same speed. Only height is traded for pressure: $1000 \\times 9.81 \\times 10 = 98{,}100$ Pa.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 0,
+              "feedback": "The speed stays the same, but the height does not."
+            },
+            {
+              "answer": 10,
+              "feedback": "This is the height in meters."
+            }
+          ],
+          "tolerance": 1.95
+        }
+      ]
+    },
+    {
+      "id": "hole",
+      "type": "image",
+      "title": "A hole in a tank",
+      "image": {
+        "src": "media/tank-hole.svg",
+        "alt": "An open tank with a hole in its side wall. The middle of the hole is 5 m below the surface. Water shoots out of the hole to the side."
+      },
+      "body": "Here height is traded for speed. At the surface, the water is almost at rest. At the hole, it is out in the air again. So the pressure is the same at both places. What is left: $v^2 \\div 2 = g \\, h$, or $v = \\sqrt{2\\,g\\,h}$. It is as fast as a stone that has fallen from the surface."
+    },
+    {
+      "id": "try-hole",
+      "type": "check",
+      "title": "Out of the hole",
+      "item": {
+        "id": "hole-speed",
+        "type": "numeric",
+        "skills": ["engineering.fluids.flow-energy"],
+        "prompt": "The hole is 5 m below the surface. How fast does the water leave? Leave out friction.",
+        "image": {
+          "src": "media/tank-hole.svg",
+          "alt": "An open tank with a hole in its side wall. The middle of the hole is 5 m below the surface. Water shoots out of the hole to the side."
+        },
+        "answer": 9.9,
+        "unit": "m/s",
+        "hints": [
+          {
+            "text": "Multiply first. Then take the square root.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$v = \\sqrt{2 \\times 9.81 \\times 5} = \\sqrt{98.1} = 9.9$ m/s.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 98.1,
+            "feedback": "Now take the square root."
+          },
+          {
+            "answer": 7,
+            "feedback": "You left out the 2."
+          }
+        ],
+        "tolerance": 0.06
+      },
+      "others": [
+        {
+          "id": "speed-part",
+          "type": "choice",
+          "skills": ["engineering.fluids.flow-energy"],
+          "prompt": "The speed of a flow doubles. What happens to the part $\\rho \\, v^2 \\div 2$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It doubles.",
+              "feedback": "The speed is squared."
+            },
+            {
+              "id": "b",
+              "text": "It stays the same.",
+              "feedback": "The speed is in this part."
+            },
+            {
+              "id": "c",
+              "text": "It gets four times as large."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "The speed is squared.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2^2 = 4$.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "not-allowed",
+          "type": "choice",
+          "skills": ["engineering.fluids.flow-energy"],
+          "prompt": "Between which two points may you *not* set the two sums of Bernoulli’s equation equal?",
+          "options": [
+            {
+              "id": "a",
+              "text": "before and behind a running pump"
+            },
+            {
+              "id": "b",
+              "text": "in the lake, and at a hole in its dam",
+              "feedback": "This is the tank with a hole."
+            },
+            {
+              "id": "c",
+              "text": "in the wide part and in the throat of a short, smooth meter",
+              "feedback": "Friction is small there, so it works well."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does energy come in or go out?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A pump adds energy to the water. So the sum behind it is larger.",
+          "difficulty": 3.4,
+          "sources": ["bern"]
+        }
+      ]
+    },
+    {
+      "id": "careful",
+      "type": "text",
+      "title": "Where the rule ends",
+      "body": "Be careful with the short form “fast means low pressure”. It compares two places *in the same flow*. It does not say that every fast stream has a lower pressure than every slow one. A jet from a hose has the same pressure as the still air around it."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Smooth or rough”. A thread of dye shows what water really does."
+    }
+  ]
+}
