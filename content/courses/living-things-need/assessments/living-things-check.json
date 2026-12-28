@@ -1,0 +1,270 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "living-things-check",
+  "minutes": 9,
+  "title": "Show what you know about living things",
+  "summary": "Seven questions, and one of them is with a plant.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "a-hamster",
+      "type": "choice",
+      "skills": ["science.life.needs"],
+      "prompt": "You get a hamster. What must you give it each day?",
+      "options": [
+        {
+          "id": "a",
+          "text": "food and water"
+        },
+        {
+          "id": "b",
+          "text": "a hat and a toy",
+          "feedback": "That is fun. But what must it have to live?"
+        },
+        {
+          "id": "c",
+          "text": "light and soil",
+          "feedback": "That is what a plant needs. What must an animal have?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do you need each day?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All animals need food and water.",
+      "difficulty": -4.8
+    },
+    {
+      "id": "a-two-pots-water",
+      "type": "choice",
+      "skills": ["science.life.needs"],
+      "prompt": "Both plants stand in the sun. What did plant 2 not get?",
+      "image": {
+        "src": "media/a-two-pots.svg",
+        "alt": "Two plants in the sun. Plant 1, on the left, has a drop of water and is green. Plant 2, on the right, has no drop. It is brown and hangs down."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "light",
+          "feedback": "Look for the sun. Both have it."
+        },
+        {
+          "id": "b",
+          "text": "water"
+        },
+        {
+          "id": "c",
+          "text": "a pot",
+          "feedback": "Look again. Both have a pot."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is next to plant 1, but not next to plant 2?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Plant 2 is brown and hangs down. It got no water.",
+      "difficulty": -4.3
+    },
+    {
+      "id": "a-animal-or-plant",
+      "type": "choice",
+      "skills": ["science.life.needs"],
+      "prompt": "What must a goat do that a bush does not?",
+      "options": [
+        {
+          "id": "a",
+          "text": "take in water",
+          "feedback": "All living things need water."
+        },
+        {
+          "id": "b",
+          "text": "get air",
+          "feedback": "A goat and a bush both need air."
+        },
+        {
+          "id": "c",
+          "text": "eat food"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Think of the light. Who can make food with it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A goat is an animal, so it must eat. A bush makes its own food.",
+      "difficulty": -3.8
+    },
+    {
+      "id": "a-plant-task",
+      "type": "task",
+      "skills": ["science.life.needs"],
+      "prompt": "Now show it on the bean plant.",
+      "explanation": "The water goes up in the stem. The stem holds up the leaves, too.",
+      "difficulty": -3.8,
+      "points": 2,
+      "goal": "Stop the water on its way up. Then look closely at the thin tubes that carry the water.",
+      "materials": [
+        {
+          "id": "test-bean",
+          "name": "Bean plant",
+          "equipment": "study-model",
+          "model": "bean-plant"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-stem",
+              "instruction": "Go through the steps. Stop when the water goes up the stem.",
+              "action": "set",
+              "target": "test-bean",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "Look at the blue drops. Are they on the way up?"
+            },
+            {
+              "id": "t-view",
+              "instruction": "Make the plant see-through.",
+              "action": "set",
+              "target": "test-bean",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is a setting of the plant."
+            },
+            {
+              "id": "t-tubes",
+              "instruction": "What carries the water up? Look closely at it.",
+              "action": "inspect",
+              "target": "test-bean-water-tubes",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That is another part. Look for thin tubes.",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "a-sheep-lamb",
+      "type": "choice",
+      "skills": ["science.life.parents-offspring"],
+      "prompt": "A sheep has a young one. What is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a chick",
+          "feedback": "A chick comes out of an egg of a hen."
+        },
+        {
+          "id": "b",
+          "text": "a foal",
+          "feedback": "A foal is a young horse."
+        },
+        {
+          "id": "c",
+          "text": "a lamb"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "It has wool like its parent.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A young sheep is a lamb.",
+      "difficulty": -3.6
+    },
+    {
+      "id": "a-puppy-find",
+      "type": "choice",
+      "skills": ["science.life.parents-offspring"],
+      "prompt": "Look at the father. Which one is his young one?",
+      "image": {
+        "src": "media/a-puppies.svg",
+        "alt": "On the left is a father dog. 1 is a puppy. 2 is a duck. 3 is a frog."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "2",
+          "feedback": "That is a duck."
+        },
+        {
+          "id": "c",
+          "text": "3",
+          "feedback": "That is a frog."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look at the ears and the nose.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Number 1 is a puppy. It has ears and a nose like its father.",
+      "difficulty": -3.1
+    },
+    {
+      "id": "a-flowers-differ",
+      "type": "choice",
+      "skills": ["science.life.parents-offspring"],
+      "prompt": "You plant ten seeds from one sunflower. What will the new plants be like?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All will be the very same size.",
+          "feedback": "Think of the leaves from one tree."
+        },
+        {
+          "id": "b",
+          "text": "All will be sunflowers, but some will be taller."
+        },
+        {
+          "id": "c",
+          "text": "Some will be sunflowers, and some will be roses.",
+          "feedback": "What kind of plant did the seeds come from?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Think of the kittens: the same kind, but not the same.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They are the same kind as their parent. But they are not exactly the same.",
+      "difficulty": -2.6
+    }
+  ]
+}
