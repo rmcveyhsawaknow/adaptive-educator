@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "storm-roof",
+  "title": "What does the storm cost?",
+  "industry": "insurance",
+  "skills": ["science.quantum.average-risk"],
+  "scenario": "A storm does \\$25,000 of damage to a roof. A stronger roof costs \\$500 a year and prevents the damage. An adviser compares the two.",
+  "input": {
+    "ask": "How likely is such a storm in a year?",
+    "options": [
+      {
+        "label": "0.5%",
+        "result": 125,
+        "familiar": 500,
+        "says": "The loss is so rare that it is cheaper to bear it yourself."
+      },
+      {
+        "label": "1%",
+        "result": 250,
+        "familiar": 500,
+        "says": "The loss is so rare that it is cheaper to bear it yourself."
+      },
+      {
+        "label": "2%",
+        "result": 500,
+        "familiar": 500,
+        "says": "At this point, it makes no difference."
+      },
+      {
+        "label": "5%",
+        "result": 500,
+        "familiar": 500,
+        "says": "The loss is common enough that the protection pays."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Cost a year, on average",
+    "unit": "$",
+    "better": "less"
+  },
+  "method": {
+    "name": "Compare with the expected loss",
+    "about": "Multiply the chance by the cost, and take the cheaper way."
+  },
+  "familiar": {
+    "name": "Always build the stronger roof",
+    "about": "The owner pays for it each year."
+  },
+  "leavesOut": [
+    "One multiplication is enough here. Sampling or a quantum method is needed only when many losses depend on each other.",
+    "One storm hits many houses at once.",
+    "A family may not be able to pay for the damage."
+  ],
+  "numbers": "made-up"
+}

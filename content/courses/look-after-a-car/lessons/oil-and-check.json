@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "oil-and-check",
+  "title": "Oil, and a job that is checked",
+  "summary": "Follow the steps of an oil change, and compare the finished work with the plan.",
+  "skills": ["practical.working.quality-check", "practical.working.sequence-steps"],
+  "modalities": ["read", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-one",
+        "type": "choice",
+        "skills": ["practical.tools.troubleshoot"],
+        "prompt": "A car shakes at 60 miles an hour, but not when it brakes at low speed. Two tips: “Change the discs” and “Check the wheels”. Which test comes first, and why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The wheels. It shakes without the brake."
+          },
+          {
+            "id": "b",
+            "text": "The discs, because brakes matter most.",
+            "feedback": "When does it shake?"
+          },
+          {
+            "id": "c",
+            "text": "Both at once, because that saves a lot of time.",
+            "feedback": "Then you don’t know what helped."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Does the brake have to be on for the shaking?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It shakes without the brake. So the discs are not the first suspect.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two rings",
+      "body": "The oil is new. The filter is new. The car runs. Ten minutes later, there is a black puddle under it. The new filter sits on *two* rubber rings: its own, and the old one that stuck to the engine. Nobody looked. How many seconds would a look have taken?"
+    },
+    {
+      "id": "oil-steps",
+      "type": "text",
+      "title": "Seven steps, two looks",
+      "body": "Oil makes the parts of an engine slide. With time it gets dirty, and the filter fills up. A college in Canada teaches the change like this:\n\n1. Lift the car with a ramp or stands made for it. Put the pan under the plug.\n2. Take out the plug, and let the old oil run out. *It can be hot.*\n3. Put the plug back. Tighten it to the number in the manual.\n4. Take the filter off. *Look:* did its old rubber ring come off with it?\n5. Put a little oil on the new ring. Turn the new filter on by hand. Follow the text on the filter.\n6. Fill in the new oil. Let the engine run for 30 seconds, and look for leaks. Nobody is under the car now. If you see a leak, stop the engine at once.\n7. Switch off, and wait. Lower the car to level ground, and check the level.\n\nRun the engine *outdoors* only. Its exhaust holds carbon monoxide, a gas that you can’t smell and that can kill.",
+      "sources": ["tru", "cdc-co"]
+    },
+    {
+      "id": "oil-care",
+      "type": "text",
+      "title": "Where the old oil goes",
+      "body": "Used oil is bad for skin. Contact with it, often and for a long time, can cause skin disease, even cancer. So wear nitrile gloves, wash your hands, and don’t put oily rags into your pocket. Let a hot engine cool down first.\n\nAnd never pour oil on the ground or into a drain. The oil of *one* oil change can spoil a million gallons of fresh water. Collect it in a can that does not leak. Many shops take it back, and the filter, too. Used oil can be cleaned and used again.",
+      "sources": ["hse-oil", "epa-oil"]
+    },
+    {
+      "id": "dip-step",
+      "type": "image",
+      "title": "Read it twice",
+      "image": {
+        "src": "media/dipstick.svg",
+        "alt": "The end of a dipstick with two marks, MIN and MAX. The oil on it ends a little before MIN."
+      },
+      "body": "Now the level. The car stands on level ground. The engine has been off for some minutes, so that the oil can run down. Pull out the **dipstick**, wipe it, push it all the way in, and pull it out again. *Now* read it.\n\nBetween MIN and MAX is good. Here, the oil ends below MIN: add a little, wait, and read again. Don’t go over MAX. Too much oil can damage the engine.",
+      "sources": ["mazda"]
+    },
+    {
+      "id": "try-oil",
+      "type": "check",
+      "title": "A look at the oil",
+      "item": {
+        "id": "why-wipe",
+        "type": "choice",
+        "skills": ["practical.working.quality-check"],
+        "prompt": "Why do you wipe the dipstick and push it in again before you read it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "So that it does not rust.",
+            "feedback": "This is about the reading."
+          },
+          {
+            "id": "b",
+            "text": "Oil has splashed up on it."
+          },
+          {
+            "id": "c",
+            "text": "So that the oil on it gets warm.",
+            "feedback": "A dipstick does not warm the oil."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What did the engine do to the oil just before?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "While the engine ran, oil splashed around. Only a clean stick shows the true level.",
+        "difficulty": 0.9,
+        "sources": ["mazda"]
+      },
+      "others": [
+        {
+          "id": "old-ring",
+          "type": "choice",
+          "skills": ["practical.working.quality-check"],
+          "prompt": "You take the old filter off. What do you look for at once?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the old rubber ring"
+            },
+            {
+              "id": "b",
+              "text": "the name of the maker",
+              "feedback": "This does not keep oil in."
+            },
+            {
+              "id": "c",
+              "text": "the price of the filter",
+              "feedback": "This can wait."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What caused the puddle?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If it still sticks to the engine, the new filter sits on two rings, and leaks.",
+          "difficulty": 0.4,
+          "sources": ["tru"]
+        },
+        {
+          "id": "too-much-oil",
+          "type": "choice",
+          "skills": ["practical.working.quality-check"],
+          "prompt": "You filled in all the oil from the manual. The stick shows a little above MIN. What do you do next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Fill in the same amount again.",
+              "feedback": "Then it is far too full."
+            },
+            {
+              "id": "b",
+              "text": "Write “oil is low” and stop.",
+              "feedback": "Between the marks is no fault."
+            },
+            {
+              "id": "c",
+              "text": "Wait, and read it again."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where is part of the oil just after you filled it in?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Oil needs time to run down. A second reading costs nothing. Too much oil can damage the engine.",
+          "difficulty": 1.4,
+          "sources": ["mazda", "tru"]
+        }
+      ]
+    },
+    {
+      "id": "card-step",
+      "type": "image",
+      "title": "Plan and result, side by side",
+      "image": {
+        "src": "media/card.svg",
+        "alt": "Job card with plan and result. Lug nuts 110 and 110 N·m. Tire, cold: 33 and 27 psi. Oil level: MIN to MAX, at MAX. Filter seal: dry, dry."
+      },
+      "body": "A good mechanic does not trust a feeling. The plan has a number for each point. After the work, you write down *what you found* beside it. Then you compare line by line.\n\nOne line does not fit here. The tire has 6 psi less than planned. So the job is not done yet, even if all the other lines are perfect."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A card says: lug nuts 100 N·m. The helper writes: “tight”. Is this line done?",
+      "work": [
+        "The plan has a number. “Tight” is a feeling.",
+        "Nobody can compare the two.",
+        "So set the wrench to 100, go around in a star once more, and write down what you did."
+      ],
+      "answer": "No. A line is done when plan and result can be compared: “100 N·m, all five clicked”."
+    },
+    {
+      "id": "try-card",
+      "type": "check",
+      "title": "Plan and result",
+      "item": {
+        "id": "which-line",
+        "type": "choice",
+        "skills": ["practical.working.quality-check"],
+        "prompt": "Look at the job card. What do you do before you give back the key?",
+        "image": {
+          "src": "media/card.svg",
+          "alt": "Job card with plan and result. Lug nuts 110 and 110 N·m. Tire, cold: 33 and 27 psi. Oil level: MIN to MAX, at MAX. Filter seal: dry, dry."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing, because three of four lines are right.",
+            "feedback": "One wrong line is enough."
+          },
+          {
+            "id": "b",
+            "text": "Fill the tire to 33 psi, and measure again."
+          },
+          {
+            "id": "c",
+            "text": "Change the plan to 27 psi.",
+            "feedback": "The plan comes from the maker of the car."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which two numbers in one line differ?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The work has to fit the plan, and not the other way around.",
+        "difficulty": 0.9
+      },
+      "others": [
+        {
+          "id": "who-checks",
+          "type": "choice",
+          "skills": ["practical.working.quality-check"],
+          "prompt": "Why does a second person sometimes check the work?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They see what you no longer see."
+            },
+            {
+              "id": "b",
+              "text": "You are not to blame then.",
+              "feedback": "It is about the car, not about blame."
+            },
+            {
+              "id": "c",
+              "text": "Then you need not check it yourself.",
+              "feedback": "Your own check comes first."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do fresh eyes do better?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After an hour of work, you see what you *meant* to do. Fresh eyes see what is there.",
+          "difficulty": 0.4
+        },
+        {
+          "id": "check-late",
+          "type": "choice",
+          "skills": ["practical.working.quality-check"],
+          "prompt": "The nuts were at 110 N·m yesterday. After 60 miles, one of them turns a bit before the wrench clicks. What does this tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The wrench is broken.",
+              "feedback": "The other four clicked at once."
+            },
+            {
+              "id": "b",
+              "text": "Somebody forgot this nut yesterday.",
+              "feedback": "Yesterday, it clicked."
+            },
+            {
+              "id": "c",
+              "text": "Something has settled under this nut."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can change while a wheel is driven?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Dirt or paint between the parts gets pressed flat. Then the squeeze gets less. This is why the check after some miles is part of the job.",
+          "difficulty": 1.4,
+          "sources": ["tirerack", "tirereview"]
+        }
+      ]
+    },
+    {
+      "id": "last-look",
+      "type": "text",
+      "title": "Before the car leaves",
+      "body": "Before the car goes down, count your tools. A wrench that lies in the engine can fall into a belt. Then lower the car, tighten the nuts to the number, and write down the date and the miles."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you are ready for the lab. Look into a brake, and then change the nuts and the filter by the card."
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-hidden-resistance",
+  "minutes": 35,
+  "title": "The hidden resistance",
+  "summary": "Predict a circuit, measure it, and explain the difference. Then tune it.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "engineering.electrical.dc-circuits",
+    "engineering.electrical.ac-phasors",
+    "engineering.electrical.power-resonance"
+  ],
+  "difficulty": 2.9,
+  "sources": ["dc", "rlc", "doe"],
+  "goal": "Predict first, then measure. The bench for alternating current is in the electronics bay. It joins a resistor, a coil and a capacitor in one loop. Do parts 1 to 4 in order. The bench is built so that it stays safe. A real loop in resonance can make a much higher voltage than its source.\n\n1. *On paper.* A source of 24 V feeds point A through 60 Ω. From A, 120 Ω lead to 0 V. Set on the lines the open voltage at A, in V, the resistance of the Thevenin circuit, in Ω, and the load that takes the most power, in Ω.\n2. *Predict and measure.* The bench gets 12 V, 80 Hz, a resistor of 50 Ω, a coil of 100 mH and no capacitor. Set on the line the current for a perfect coil, in mA, to the nearest 5 mA. Then set the bench to these values and read it with the data logger. The current is smaller, because the wire of the coil has a resistance. Set it on the line, in Ω.\n3. *Tune by frequency.* Set the capacitor to 10 µF. Set the frequency with the largest current, in steps of 10 Hz, and read the bench. Compare the voltage on the coil with the 12 V of the source.\n4. *Tune by capacitor.* Go back to 80 Hz. Choose the capacitor that brings the current into step with the voltage, to within 1 degree, and read the bench.",
+  "materials": [
+    {
+      "id": "logger",
+      "name": "Data logger",
+      "equipment": "data-logger"
+    },
+    {
+      "id": "bench",
+      "name": "Alternating current bench",
+      "equipment": "ac-bench"
+    },
+    {
+      "id": "open-line",
+      "name": "Line for the open voltage, in V",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 24,
+        "step": 1,
+        "start": 0,
+        "label-every": 4
+      }
+    },
+    {
+      "id": "inner-line",
+      "name": "Line for the Thevenin resistance, in Ω",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 200,
+        "step": 10,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "load-line",
+      "name": "Line for the load, in Ω",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 200,
+        "step": 10,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "current-line",
+      "name": "Line for the current, in mA",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 300,
+        "step": 5,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "wire-line",
+      "name": "Line for the resistance of the wire, in Ω",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 30,
+        "step": 1,
+        "start": 0,
+        "label-every": 5
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "paper",
+      "title": "On paper",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "say-open",
+          "instruction": "A source of 24 V feeds point A through 60 Ω. From A, 120 Ω lead to 0 V. Set on the line the open voltage at A, in V.",
+          "action": "set",
+          "target": "open-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 16,
+            "max": 16
+          },
+          "hint": "The 120 Ω get 120 of 180 parts.",
+          "feedback": "24 × 120 ÷ 180."
+        },
+        {
+          "id": "say-inner",
+          "instruction": "Set on the line the resistance of the Thevenin circuit, for 60 Ω and 120 Ω, in Ω.",
+          "action": "set",
+          "target": "inner-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 40,
+            "max": 40
+          },
+          "hint": "Replace the source by a wire. Then the two resistors lie side by side.",
+          "feedback": "60 × 120 ÷ 180."
+        },
+        {
+          "id": "say-load",
+          "instruction": "Set on the line the load at A that takes the most power, in Ω.",
+          "action": "set",
+          "target": "load-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 40,
+            "max": 40
+          },
+          "hint": "It is as large as the resistance of the Thevenin circuit.",
+          "feedback": "Compare it with the number before."
+        }
+      ]
+    },
+    {
+      "id": "predict",
+      "title": "Predict and measure",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "say-current",
+          "instruction": "A source of 12 V at 80 Hz feeds 50 Ω and a perfect coil of 100 mH in line. Set on the line the current, in mA, to the nearest 5 mA.",
+          "action": "set",
+          "target": "current-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 169.99,
+            "max": 170.01
+          },
+          "hint": "The coil has 2 × 3.14 × 80 × 0.1 Ω. Add it to 50 Ω as an arrow.",
+          "feedback": "The coil has 50.2 Ω, and the impedance is 70.9 Ω."
+        },
+        {
+          "id": "set-hertz",
+          "instruction": "Set the frequency of the bench to 80 Hz.",
+          "action": "set",
+          "target": "bench",
+          "check": {
+            "type": "range",
+            "property": "hertz",
+            "min": 80,
+            "max": 80
+          },
+          "feedback": "The frequency must be 80 Hz."
+        },
+        {
+          "id": "set-r",
+          "instruction": "Set its resistor to 50 Ω.",
+          "action": "set",
+          "target": "bench",
+          "check": {
+            "type": "range",
+            "property": "resistor",
+            "min": 50,
+            "max": 50
+          },
+          "feedback": "The resistor must be 50 Ω."
+        },
+        {
+          "id": "set-coil",
+          "instruction": "Set its coil to 100 mH.",
+          "action": "set",
+          "target": "bench",
+          "check": {
+            "type": "range",
+            "property": "coil",
+            "min": 100,
+            "max": 100
+          },
+          "feedback": "The coil must be 100 mH."
+        },
+        {
+          "id": "set-volts",
+          "instruction": "Now turn up the voltage to 12 V.",
+          "action": "set",
+          "target": "bench",
+          "check": {
+            "type": "range",
+            "property": "volts",
+            "min": 12,
+            "max": 12
+          },
+          "hint": "Set the parts first, and the voltage last.",
+          "feedback": "The voltage must be 12 V."
+        },
+        {
+          "id": "read-one",
+          "instruction": "Read the bench with the data logger. Compare the current with your number, and note the angle.",
+          "action": "measure",
+          "target": "bench",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "current",
+            "min": 155.7,
+            "max": 156.9
+          },
+          "hint": "Take the data logger to the bench.",
+          "feedback": "Check: 12 V, 80 Hz, 50 Ω, 100 mH, no capacitor."
+        },
+        {
+          "id": "say-wire",
+          "instruction": "Something hides in the coil: the resistance of its wire. Work it out from your reading, and set it on the line, in Ω.",
+          "action": "set",
+          "target": "wire-line",
+          "check": {
+            "type": "range",
+            "property": "at",
+            "min": 7,
+            "max": 9
+          },
+          "hint": "All resistance together is the reactance of the coil, 50.3 Ω, divided by the tangent of the angle. Take the 50 Ω away.",
+          "feedback": "50.3 divided by the tangent of 40.9 degrees is about 58 Ω."
+        }
+      ]
+    },
+    {
+      "id": "tune",
+      "title": "Tune by frequency",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "add-cap",
+          "instruction": "Set the capacitor of the bench to 10 µF.",
+          "action": "set",
+          "target": "bench",
+          "check": {
+            "type": "range",
+            "property": "capacitor",
+            "min": 10,
+            "max": 10
+          },
+          "feedback": "The capacitor must be 10 µF."
+        },
+        {
+          "id": "find-peak",
+          "instruction": "Set the frequency at which the current is the largest, in steps of 10 Hz.",
+          "action": "set",
+          "target": "bench",
+          "check": {
+            "type": "range",
+            "property": "hertz",
+            "min": 160,
+            "max": 160
+          },
+          "hint": "Work it out first, for 0.1 H and 0.00001 F. Then try the steps beside it.",
+          "feedback": "Try 10 Hz more and 10 Hz less. The current must fall on both sides."
+        },
+        {
+          "id": "read-two",
+          "instruction": "Read the bench. Compare the voltage on the coil with the 12 V of the source.",
+          "action": "measure",
+          "target": "bench",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "current",
+            "min": 206.3,
+            "max": 207.5
+          },
+          "hint": "Take the data logger to the bench.",
+          "feedback": "Check: 12 V, 160 Hz, 50 Ω, 100 mH, 10 µF."
+        }
+      ]
+    },
+    {
+      "id": "step-in",
+      "title": "Tune by capacitor",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "back-80",
+          "instruction": "Set the frequency back to 80 Hz.",
+          "action": "set",
+          "target": "bench",
+          "check": {
+            "type": "range",
+            "property": "hertz",
+            "min": 80,
+            "max": 80
+          },
+          "feedback": "The frequency must be 80 Hz."
+        },
+        {
+          "id": "find-cap",
+          "instruction": "At 80 Hz, set the capacitor so that the current is in step with the voltage, to within 1 degree.",
+          "action": "set",
+          "target": "bench",
+          "check": {
+            "type": "range",
+            "property": "capacitor",
+            "min": 39,
+            "max": 40
+          },
+          "hint": "The capacitor needs the same reactance as the coil, 50.3 Ω. Turn X = 1 ÷ (2πfC) around.",
+          "feedback": "At a lower frequency, you need a larger capacitor than 10 µF."
+        },
+        {
+          "id": "read-three",
+          "instruction": "Read the bench. The current is large again, now at 80 Hz.",
+          "action": "measure",
+          "target": "bench",
+          "with": "logger",
+          "check": {
+            "type": "range",
+            "property": "phase",
+            "min": -1,
+            "max": 1
+          },
+          "hint": "Take the data logger to the bench.",
+          "feedback": "The angle must lie between −1 and 1 degree."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 35,
+    "passScore": 0.7
+  }
+}

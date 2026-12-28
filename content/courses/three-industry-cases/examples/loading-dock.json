@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "loading-dock",
+  "title": "Two docks, five trucks",
+  "industry": "logistics",
+  "skills": ["science.quantum.plan-schedules"],
+  "scenario": "A warehouse has two docks. Five trucks wait in the yard, and drivers are paid until the last one is loaded. On the list, the red truck comes last. The other four take 40, 20, 20 and 40 minutes, in this order.",
+  "input": {
+    "ask": "How long does the red truck take?",
+    "options": [
+      {
+        "label": "20 minutes",
+        "result": 80,
+        "familiar": 80,
+        "says": "The red truck fits into a gap, so the order costs nothing."
+      },
+      {
+        "label": "40 minutes",
+        "result": 80,
+        "familiar": 80,
+        "says": "Even now, the red truck can wait its turn without any loss."
+      },
+      {
+        "label": "60 minutes",
+        "result": 100,
+        "familiar": 100,
+        "says": "Even now, the red truck can wait its turn without any loss."
+      },
+      {
+        "label": "120 minutes",
+        "result": 120,
+        "familiar": 160,
+        "says": "In order, the red truck starts last and runs on while the rest stands still."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Time until all is done",
+    "unit": "minutes",
+    "better": "less"
+  },
+  "method": {
+    "name": "Compare all plans",
+    "about": "Try every way to share out the jobs, and keep the one that ends first. For a quantum method, this end time takes the place of the clashes."
+  },
+  "familiar": {
+    "name": "Follow the list",
+    "about": "Each job goes to whoever is free first."
+  },
+  "leavesOut": [
+    "A laptop compares all plans of this size at once. Taking the longest job first finds the best plan here, too.",
+    "Trucks do not all arrive at the same time."
+  ],
+  "numbers": "made-up"
+}

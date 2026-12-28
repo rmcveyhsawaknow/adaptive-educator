@@ -75,6 +75,22 @@ export const CIRCUITS: Record<string, string> = {
   'run-no-repair': 'ry:1@60 h:2 cnot:2,3 cnot:1,2 h:1',
   'run-repair': 'ry:1@60 h:2 cnot:2,3 cnot:1,2 h:1 cnot:2,3 cz:1,3',
   'run-singlet': 'h:1 z:1 x:2 cnot:1,2',
+  // Quantum algorithms
+  'run-box': 'h:1 h:2 z:1 z:2 h:1 h:2',
+  'run-one': 'h:1 h:2 h:3 mark spread',
+  'run-two': 'h:1 h:2 h:3 mark spread mark spread',
+  'run-too-far': 'h:1 h:2 h:3 mark spread mark spread mark spread',
+  'run-best': 'h:1 h:2 h:3 h:4 mark spread mark spread mark spread',
+  // Noise and repair
+  'run-wait': 'x:1 wait:1',
+  'run-waits': 'x:1 wait:1 wait:1 wait:1 wait:1',
+  'run-code': 'x:1 cnot:1,2 cnot:1,3 wait:1 wait:2 wait:3 cnot:1,2 cnot:1,3 toffoli:2,3,1',
+  'run-protect': 'x:3 cnot:3,1 cnot:3,2 wait:1 wait:2 wait:3 cnot:3,1 cnot:3,2 toffoli:1,2,3',
+  // Quantum in industry: three cases
+  'run-no-cost': 'h:1 h:2 cnot:1,2 phase:2@0 cnot:1,2 h:1 phase:1@-45 h:1 h:2 phase:2@-45 h:2',
+  'run-cost': 'h:1 h:2 cnot:1,2 phase:2@90 cnot:1,2 h:1 phase:1@-45 h:1 h:2 phase:2@-45 h:2',
+  'run-angle': 'ry:1@60',
+  'run-lowest': 'ry:1@-30',
 }
 
 /** Clears a quantum board and lays a circuit such as "h:1 cnot:1,2 ry:1@45 mark@5 spread". */

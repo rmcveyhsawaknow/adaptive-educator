@@ -1,0 +1,317 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "push-of-a-liquid",
+  "title": "The push of a liquid",
+  "summary": "Explain with pressure how a small push on a pedal becomes a big squeeze on a disc.",
+  "skills": ["science.forces.pressure"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-torque",
+        "type": "numeric",
+        "skills": ["practical.tools.fasteners"],
+        "prompt": "You pull with 250 N at the end of a wrench of 0.4 m. How large is the torque, in N·m?",
+        "answer": 100,
+        "unit": "N·m",
+        "hints": [
+          {
+            "text": "Multiply the force by the length.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "250 × 0.4 = 100 N·m.",
+        "difficulty": 0.9,
+        "mistakes": [
+          {
+            "answer": 625,
+            "feedback": "You divided. Multiply."
+          },
+          {
+            "answer": 250.4,
+            "feedback": "You added the numbers."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Only a liquid in between",
+      "body": "A car weighs more than a ton. A foot can stop it. No rope and no rod goes all the way to the wheel. The last part is only a thin pipe with a liquid in it. How does the push get through?"
+    },
+    {
+      "id": "look-brake",
+      "type": "scene",
+      "title": "From foot to disc",
+      "cue": "show",
+      "target": "wheel-and-brake",
+      "model": "wheel-and-brake",
+      "view": "cutaway",
+      "step": "braking",
+      "body": "The pedal pushes on **brake fluid**. The fluid pushes on the *piston*. The piston presses one pad against the disc. Then the whole caliper slides, and presses the other pad against the back of it.\n\nThe disc is caught between two pads. The rubbing slows the wheel down, and the disc gets hot.",
+      "sources": ["haynes-brakes", "haynes-calipers"]
+    },
+    {
+      "id": "pressure",
+      "type": "math",
+      "title": "The same pressure everywhere",
+      "tex": "p = \\frac{F}{A}",
+      "spoken": "p equals F divided by A.",
+      "body": "You know this one from “Forces at work”. The **pressure** $p$ tells how much force acts on each bit of area.\n\nPush on a liquid in a closed pipe, and the pressure rises *everywhere* in it by the same amount. Each square centimeter of the wall gets the same push. So a piston with more area gets more force.",
+      "sources": ["illinois", "brake-math"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The pedal is a lever, and in most cars a helper called a booster adds to the push of the foot. Together they push with 400 N on a small piston of 4 cm². The piston in the caliper has 20 cm². How hard does it press?",
+      "work": [
+        "Pressure in the fluid: 400 ÷ 4 = 100 N on each cm².",
+        "The same pressure acts on the large piston.",
+        "Its force: 100 × 20 = 2,000 N."
+      ],
+      "answer": "2,000 N. That is five times as much, because the area is five times as large.",
+      "sources": ["illinois", "brake-math", "haynes-brakes"]
+    },
+    {
+      "id": "pistons-step",
+      "type": "image",
+      "title": "More force, a shorter way",
+      "image": {
+        "src": "media/two-pistons.svg",
+        "alt": "Fluid joins two pistons. A push of 400 newtons goes down on the small one, 4 square centimeters. The large one has 20. Its push up has a question mark."
+      },
+      "body": "Do you get this for nothing? No. The small piston has to move *five times as far* as the large one. The fluid that leaves one side is just as much as the fluid that comes in on the other.\n\nThis works for a brake, because the pads only have a tiny way to go.",
+      "sources": ["illinois"]
+    },
+    {
+      "id": "try-pressure",
+      "type": "check",
+      "title": "How hard does it press?",
+      "item": {
+        "id": "caliper-force",
+        "type": "numeric",
+        "skills": ["science.forces.pressure"],
+        "prompt": "The pedal pushes with 300 N on a piston of 3 cm². The piston in the caliper has 18 cm². With how many newtons does it press?",
+        "answer": 1800,
+        "unit": "N",
+        "hints": [
+          {
+            "text": "First find the pressure in the fluid.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "300 ÷ 3 = 100 N on each cm². 100 × 18 = 1,800 N.",
+        "difficulty": 0.9,
+        "sources": ["illinois", "brake-math"],
+        "mistakes": [
+          {
+            "answer": 300,
+            "feedback": "The pressure is the same on both sides, not the force."
+          },
+          {
+            "answer": 100,
+            "feedback": "This is the push on each cm²."
+          },
+          {
+            "answer": 50,
+            "feedback": "You divided by the large area."
+          },
+          {
+            "answer": 5400,
+            "feedback": "You multiplied 300 by 18. Divide by 3 first."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "same-what",
+          "type": "choice",
+          "skills": ["science.forces.pressure"],
+          "prompt": "A closed pipe with fluid joins a small piston and a large one. What is the same at both?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the pressure"
+            },
+            {
+              "id": "b",
+              "text": "the force",
+              "feedback": "The larger piston gets more."
+            },
+            {
+              "id": "c",
+              "text": "the way they move",
+              "feedback": "The small one moves farther."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What spreads evenly through a liquid?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each square centimeter gets the same push.",
+          "difficulty": 0.4,
+          "sources": ["illinois"]
+        },
+        {
+          "id": "how-far",
+          "type": "numeric",
+          "skills": ["science.forces.pressure"],
+          "prompt": "The large piston has 6 times the area of the small one. It has to move 2 mm. How far does the small one have to move, in millimeters?",
+          "answer": 12,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "The same amount of fluid has to go through a thinner pipe.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It moves 6 times as far: 6 × 2 = 12 mm.",
+          "difficulty": 1.4,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "Then only one sixth of the fluid would come."
+            },
+            {
+              "answer": 3,
+              "feedback": "You divided 6 by 2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "difference",
+      "type": "text",
+      "title": "It is always the difference",
+      "body": "Why does the piston move at all? The fluid pushes from one side, and the air from the other. A thing moves when the pressure on one side is *higher*. Let go of the pedal, and the fluid stops pushing. The pads no longer squeeze the disc.\n\nAir in a tire is the same story. It is pushed out through a hole because the pressure inside is higher than outside. When both are equal, the flow stops. Then the gauge shows 0. There is still air inside, but it presses no harder than the air around it. A tire gauge shows only the *difference*."
+    },
+    {
+      "id": "air",
+      "type": "text",
+      "title": "A bubble in the pipe",
+      "body": "Now let a bubble of air get into the brake fluid. A liquid can hardly be squeezed smaller, but a gas can. The foot first squeezes the bubble, and the pads get little of the push. The pedal feels soft, like a sponge. Such a car must not be driven. It belongs in a workshop at once.",
+      "sources": ["illinois", "aaa-brakes"]
+    },
+    {
+      "id": "try-difference",
+      "type": "check",
+      "title": "Air and fluid",
+      "item": {
+        "id": "soft-pedal",
+        "type": "choice",
+        "skills": ["science.forces.pressure"],
+        "prompt": "Why does a bubble of air in the fluid make a brake weak?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Air is lighter, so the fluid flows back.",
+            "feedback": "Weight is not the point here."
+          },
+          {
+            "id": "b",
+            "text": "Air makes the pads slippery.",
+            "feedback": "The bubble is in the pipe, not on the pads."
+          },
+          {
+            "id": "c",
+            "text": "The push goes into squeezing the bubble."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What happens to a gas when you press on it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A gas gets smaller when you press it. So the pressure rises late, and the pedal goes down far.",
+        "difficulty": 0.9,
+        "sources": ["illinois"]
+      },
+      "others": [
+        {
+          "id": "flat-zero",
+          "type": "choice",
+          "skills": ["science.forces.pressure"],
+          "prompt": "A tire has a large hole. The gauge shows 0. What is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "There is no air in the tire.",
+              "feedback": "Air from outside is in there."
+            },
+            {
+              "id": "b",
+              "text": "It presses the same inside and outside."
+            },
+            {
+              "id": "c",
+              "text": "The air that is left pulls the rubber together.",
+              "feedback": "Air pushes, it never pulls."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "When does air stop flowing through a hole?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Air flowed out until both sides were equal. The gauge shows only the difference.",
+          "difficulty": 0.4
+        },
+        {
+          "id": "why-larger",
+          "type": "choice",
+          "skills": ["science.forces.pressure"],
+          "prompt": "A designer gives a caliper a piston with twice the area. The pedal is pushed just as hard. What is the price for the double force?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The fluid gets twice the pressure.",
+              "feedback": "The pressure stays the same."
+            },
+            {
+              "id": "b",
+              "text": "The disc has to be twice as thick.",
+              "feedback": "This has nothing to do with the fluid."
+            },
+            {
+              "id": "c",
+              "text": "The pedal goes down twice as far."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where does the extra fluid come from?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Twice the area needs twice as much fluid for the same way. So the small piston moves twice as far.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "do",
+      "type": "text",
+      "title": "Try it for real",
+      "body": "Fill a small plastic bottle to the top with water, and close it. Squeeze it. Then pour out a third, close it, and squeeze again. Which bottle gives way? This is what a foot feels with a bubble in the pipe."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “What the car tells you”, you listen before you unscrew."
+    }
+  ]
+}
