@@ -210,6 +210,8 @@ export class Mastery {
     const counted = this.#count(event)
     if (!counted) return
     const { skills, score, guess } = counted
+    // Records first, because some start from others in the same answer.
+    for (const { id } of skills) this.#edit(id)
     const gains = skills.map(({ id, share }) => this.#practice(id, event, score, guess, share))
     // After all of them, so a skill with evidence from this answer is not moved a second time.
     skills.forEach(({ id }, i) => this.#spread(id, gains[i]!))
@@ -268,9 +270,21 @@ export class Mastery {
   #spread(id: string, change: number): void {
     const related = change > 0 ? this.#graph.prerequisites(id) : this.#graph.unlocks(id)
     for (const { id: other } of related) {
-      // Without a record of its own, it already follows what it builds on.
-      if (change < 0 && isAfterSchool(this.#graph.get(other)) && !this.#records.has(other)) continue
+      // Skills after grade 12 follow what they build on, see below.
+      if (change < 0 && isAfterSchool(this.#graph.get(other))) continue
       if (this.get(other).attempts === 0) this.#edit(other).ability += MASTERY.spread * change
+    }
+    this.#follow(id, change)
+  }
+
+  /** Skills after grade 12 without answers move with the average of what they build on, all the way up. */
+  #follow(id: string, change: number): void {
+    for (const next of this.#graph.unlocks(id)) {
+      if (!isAfterSchool(next) || this.get(next.id).attempts > 0) continue
+      const share = change / next.prerequisites.length
+      // Without a record it has moved already.
+      if (this.#records.has(next.id)) this.#edit(next.id).ability += share
+      this.#follow(next.id, share)
     }
   }
 
