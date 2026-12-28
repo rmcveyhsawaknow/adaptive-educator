@@ -66,7 +66,7 @@ export const fields: ShowScreen = async (context, route) => {
     try {
       const dashboard = await loadDashboard(context, learner)
       progress = progressFor(dashboard, now)
-      fits = fitsFor(dashboard, entries, model && ((entry) => needOf(entry, 'us')), { now, grownUps })
+      if (!child) fits = fitsFor(dashboard, { now, grownUps })
     } catch (error) {
       console.error('The progress did not load, so the page shows names only.', error)
       failed = true

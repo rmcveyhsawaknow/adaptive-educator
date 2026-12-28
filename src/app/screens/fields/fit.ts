@@ -6,9 +6,9 @@ import { fitOf, routeOf, type Entry, type FitsOf } from './load.ts'
 
 export const fitName = (grownUps: boolean) => (grownUps ? 'Fits them' : 'Fits you')
 
-/** The engine speaks to the learner, so a grown-up reads it as a quote. */
+/** The engine speaks to the learner, so a grown-up is told who is meant. */
 const reasonOf = ({ reason }: Fit, grownUps: boolean) =>
-  grownUps ? `What the app tells them: “${reason}”` : reason
+  grownUps ? `Why, in words written to the learner: “${reason}”` : reason
 
 /** On the page of a field or industry. */
 export const fitCard = (fit: Fit, grownUps: boolean) =>
@@ -48,8 +48,6 @@ export function fitLine(entries: readonly Entry[], fits: FitsOf, grownUps: boole
           {},
           el('a', { href: hrefTo(routeOf(kind, place.id, grownUps)) }, place.title),
           el('p', {}, reasonOf(fit, grownUps)),
-          // Need is never part of the reason.
-          fit.need && el('p', {}, el('small', {}, `About need: ${fit.need}`)),
         ),
       ),
     ),

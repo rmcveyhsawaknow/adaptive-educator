@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
-import { serveFields } from './fixtures/fields'
+import { FIELDS, serveFields } from './fixtures/fields'
 import { handsOn, likesTools } from './fixtures/hands-on'
 import { DEV_URL, expect, test } from './helpers'
 
@@ -27,6 +27,27 @@ async function createLearner(page: Page, ageBand: string, grade: number, known =
     },
   )
 }
+
+test('an industry has a star of its own, also when a field has the same id', async ({ page }) => {
+  await createLearner(page, '6-8', 6)
+  // Energy is a field and an industry. The path that fits belongs to building trades, which leads to construction.
+  const energy = { ...FIELDS.fields.find(({ id }) => id === 'chemistry')!, id: 'energy', title: 'Energy' }
+  await serveFields(page, { ...FIELDS, fields: [...FIELDS.fields, energy] })
+  await open(page, '#fields')
+  await expect(star(page)).toHaveCount(1)
+  await page.getByRole('radio', { name: 'Industries' }).check()
+  await expect(page.getByRole('link', { name: /^Construction, Fits you/ })).toBeVisible()
+  await expect(star(page)).toHaveCount(1)
+  await page.getByText('Fits you: Construction. Why?').click()
+  await expect(why(page).getByText(/^Building trades leads here\. You are strong in/)).toBeVisible()
+  await open(page, '#fields=industry.construction')
+  await expect(page.locator('.card.fit')).toContainText('Building trades leads here.')
+  for (const id of ['energy', 'industry.energy']) {
+    await open(page, `#fields=${id}`)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Energy')
+    await expect(page.locator('.fit')).toHaveCount(0)
+  }
+})
 
 test('a star marks what fits, with its reason one tap away', async ({ page }) => {
   await createLearner(page, '6-8', 6)
@@ -84,5 +105,7 @@ test('below grade 6 only the grown-ups see the star', async ({ page }) => {
   await open(page, '#fields=grown.ups')
   await expect(star(page)).toHaveText(['Fits them'])
   await page.getByText('Fits them: Building trades. Why?').click()
-  await expect(why(page).getByText(/^What the app tells them: “You are strong in/)).toBeVisible()
+  await expect(
+    why(page).getByText(/^Why, in words written to the learner: “You are strong in/),
+  ).toBeVisible()
 })

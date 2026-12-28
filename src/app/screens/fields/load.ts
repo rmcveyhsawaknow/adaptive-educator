@@ -1,7 +1,6 @@
 // What the pages about fields and industries share (docs/design/flows.md, 15).
-import { industryKey, suggestFields, type FieldProfile, type Fit } from '../../../engine/fit.ts'
+import { industryKey, suggestFields, type Fit } from '../../../engine/fit.ts'
 import { Mastery } from '../../../engine/mastery.ts'
-import type { Need } from '../../../engine/need.ts'
 import type { ContentIndex, FieldList } from '../../../schema/content-index.ts'
 import { FIELD_GROUPS, type FieldGroup } from '../../../schema/field-names.ts'
 import type { Route } from '../../router.ts'
@@ -149,21 +148,11 @@ const keyOf = (kind: Kind, id: string) => (kind === 'industries' ? industryKey(i
 /** Undefined for a learner who is too young to be told, below grade 6. Their grown-ups are. */
 export function fitsFor(
   { graph, state, fields }: Dashboard,
-  entries: Record<Kind, Entry[]>,
-  needOf: ((entry: Entry) => Need | undefined) | undefined,
   { now, grownUps }: { now: number; grownUps: boolean },
 ): FitsOf | undefined {
-  const suggest = (kind: Kind) => {
-    const byKey = new Map(entries[kind].map((entry) => [keyOf(kind, entry.place.id), entry]))
-    const need = ({ id }: FieldProfile) => {
-      const entry = byKey.get(id)
-      return entry && needOf?.(entry)
-    }
-    return suggestFields(graph, state, fields, now, {
-      kind: kind === 'fields' ? 'field' : 'industry',
-      ...(needOf && { needOf: need }),
-    })
-  }
+  // Without the need for people, which may settle a tie in the engine but is never a reason for a star here.
+  const suggest = (kind: Kind) =>
+    suggestFields(graph, state, fields, now, { kind: kind === 'fields' ? 'field' : 'industry' })
   const found = { fields: suggest('fields'), industries: suggest('industries') }
   if (found.fields.audience === 'grown-up' && !grownUps) return undefined
   // One that the learner chose can be in the list without a fit.
