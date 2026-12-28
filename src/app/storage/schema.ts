@@ -58,6 +58,8 @@ export const preferencesSchema = z.strictObject({
   sound: z._default(z.enum(['off', 'quiet', 'normal', 'loud']), 'off'),
   /** Shows what a voice says, and names sounds. */
   captions: z._default(z.boolean(), true),
+  /** How the page about fields and industries lays them out. */
+  fieldsAs: z._default(z.enum(['map', 'list']), 'map'),
   /** In addition to the setting of the device. */
   reducedMotion: z.boolean(),
   /** `auto` follows the device. */
