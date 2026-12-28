@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "who-is-in-the-table",
+  "title": "Could someone find a patient in our table?",
+  "industry": "healthcare",
+  "skills": ["science.labwork.research-ethics"],
+  "scenario": "A hospital in India wants to share a table with other teams. It has 1,000 patients and no names. Before it goes out, the team asks how many of them have a row that fits nobody else.",
+  "input": {
+    "ask": "What does the table tell about each patient?",
+    "options": [
+      {
+        "label": "age",
+        "result": 0,
+        "familiar": 0,
+        "says": "Age alone points to nobody in a group this large. Here the exact age does no harm."
+      },
+      {
+        "label": "age and sex",
+        "result": 0,
+        "familiar": 1,
+        "says": "With the exact age, about one patient already stands alone."
+      },
+      {
+        "label": "also the district",
+        "result": 1,
+        "familiar": 490,
+        "says": "Three harmless details together act like a name. With the exact age, about half of the patients stand alone."
+      },
+      {
+        "label": "also the job",
+        "result": 410,
+        "familiar": 915,
+        "says": "Now even groups of ten years do not protect people. The team should leave out the job, unless its question needs it."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Patients whose row fits nobody else",
+    "better": "less"
+  },
+  "method": {
+    "name": "Age in groups of ten years",
+    "about": "The table says “60 to 69”. It has seven age groups for ages 18 to 87."
+  },
+  "familiar": {
+    "name": "Exact age",
+    "about": "The table says “65”. It has 70 different ages."
+  },
+  "leavesOut": [
+    "Real groups are uneven. There are few very old patients, and they stand alone sooner.",
+    "What a stranger already knows, from a newspaper or a neighbor.",
+    "The board that looks at such plans, and what the patients agreed to."
+  ],
+  "numbers": "made-up"
+}
