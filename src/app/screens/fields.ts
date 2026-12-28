@@ -5,6 +5,7 @@ import type { Route } from '../router.ts'
 import type { Learner, ShowScreen } from '../screen.ts'
 import type { Preferences } from '../storage/schema.ts'
 import { bandOf, loadDashboard } from './dashboard/load.ts'
+import { isYoung as isYoungBand } from './onboarding/options.ts'
 import { ageOf } from './fields/age.ts'
 import type { NeedOptions } from './fields/need.ts'
 import type { Place } from './fields/need-words.ts'
@@ -59,7 +60,9 @@ export const fields: ShowScreen = async (context, route) => {
     }
 
   const today = new Date()
-  const model = young ? undefined : new NeedModel(list, today.getFullYear())
+  // A child who picks the look of older learners still gets no numbers about jobs.
+  const child = !!learner && isYoungBand(learner.profile.ageBand) && !grownUps
+  const model = young || child ? undefined : new NeedModel(list, today.getFullYear())
   const needOf = ({ kind, place: { id } }: Entry, place: Place) =>
     kind === 'fields' ? model?.field(id, place) : model?.industry(id, place)
   const saveSetting = async (changes: Partial<Preferences>) => {

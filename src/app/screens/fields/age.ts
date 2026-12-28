@@ -23,6 +23,8 @@ const JULY = 6
 const schoolYearOf = (date: Date) => date.getFullYear() - (date.getMonth() < JULY ? 1 : 0)
 
 export interface AgeRange {
+  /** The year they hold for. For a learner in school, the one in which the school year started. */
+  year: number
   from: number
   to: number
 }
@@ -40,12 +42,12 @@ export function ageOf(
   const { profile, preferences } = learner
   if (profile.ageBand === 'adult') {
     const group = preferences.ageGroup && AGE_GROUPS[preferences.ageGroup]
-    return group ? { from: group.from, to: group.to } : undefined
+    return group ? { year: now.getFullYear(), from: group.from, to: group.to } : undefined
   }
   if (grade === undefined) return undefined
   const years = Math.max(0, schoolYearOf(now) - schoolYearOf(new Date(profile.created)))
   const from = STARTS_SCHOOL + grade + years
-  return { from, to: from + 1 }
+  return { year: schoolYearOf(now), from, to: from + 1 }
 }
 
 export interface WorkingYears {
@@ -74,7 +76,7 @@ export function workingYears(
 ): WorkingYears {
   const reach = counted
     ? `The official numbers reach ${counted}.`
-    : 'No official numbers look ahead for this one.'
+    : 'No official numbers for all of it look ahead.'
   const after = 'Nobody has counted the years after that, so there is only a direction.'
   const ahead = counted ? { counted } : {}
   if (!age) {
@@ -86,8 +88,8 @@ export function workingYears(
       words: `A working life is often 40 years or more. ${reach}${counted ? ` ${after}` : ''}`,
     }
   }
-  const last = [age.to, age.from].map((years) => Math.max(year, year + RETIRES - years))
-  const grown = [age.to, age.from].map((years) => year + GROWN - years)
+  const last = [age.to, age.from].map((years) => Math.max(year, age.year + RETIRES - years))
+  const grown = [age.to, age.from].map((years) => age.year + GROWN - years)
   const young = age.to < GROWN
   const end = Math.max(...last, counted ?? 0, year + 1)
   const range =

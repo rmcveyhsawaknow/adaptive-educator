@@ -55,9 +55,7 @@ test('a teenager sees need now, in ten years and later, with the source of each 
   await open(page, '#fields')
   await expect(page.getByText('Pick what you care about.')).toBeHidden()
   await page.getByRole('radio', { name: 'Need' }).check()
-  await expect(
-    page.getByText('Growth over about ten years, compared with all jobs in the US.').last(),
-  ).toBeVisible()
+  await expect(page.getByText('Growth over about ten years in the US.').last()).toBeVisible()
   await expect(tile(page, 'Physics')).toContainText('Faster')
   await expect(page.getByRole('link', { name: 'Physics, Faster', exact: true })).toBeVisible()
   await page.getByRole('radio', { name: 'Now' }).check()
@@ -81,7 +79,10 @@ test('a teenager sees need now, in ten years and later, with the source of each 
   // One tap.
   const source = need(page).getByRole('link', { name: 'The totals page' }).first()
   await expect(source).toBeHidden()
-  await need(page).getByText('Official projection, from 2025 to 2035. Source').first().click()
+  await need(page)
+    .getByText('All jobs: Official projection, in the US, from 2025 to 2035. Source')
+    .first()
+    .click()
   await expect(source).toBeVisible()
   await expect(source).toHaveAttribute('href', 'https://example.org/totals')
 
@@ -90,7 +91,7 @@ test('a teenager sees need now, in ten years and later, with the source of each 
   await expect(page.getByRole('button', { name: /working years/ })).toHaveCount(0)
 
   await need(page).getByRole('radio', { name: 'World' }).check()
-  await expect(need(page).getByText('We found no official count of these jobs worldwide.')).toBeVisible()
+  await expect(need(page).getByText('We found no number for all of it worldwide.')).toBeVisible()
   await need(page).getByRole('button', { name: 'How sure is this?' }).click()
   await expect(page.getByRole('dialog').getByText('A projection can be wrong.')).toBeVisible()
 })
@@ -104,6 +105,18 @@ test('a child sees no job numbers, and grown-ups see them with the years of the 
   await expect(heading(page)).toHaveText('Physics')
   await expect(need(page)).toHaveCount(0)
   await open(page, '#fields')
+  await expect(page.getByRole('radio', { name: 'Need' })).toHaveCount(0)
+
+  // Also with the look of older learners.
+  await page.evaluate(async () => {
+    const path = '/src/app/storage/store.ts'
+    const { openStore } = await import(/* @vite-ignore */ path)
+    const store = await openStore()
+    await store.setPreferences((await store.activeProfile()).id, { look: '6-8' })
+    store.close()
+  })
+  await page.reload()
+  await expect(page.getByRole('radio', { name: 'Industries' })).toBeVisible()
   await expect(page.getByRole('radio', { name: 'Need' })).toHaveCount(0)
 
   await open(page, '#fields=grown.physics')
@@ -133,6 +146,7 @@ test('an adult may give an age group, and take it back', async ({ page }) => {
   expect(page.url()).toMatch(/#fields=industry\.energy$/)
 
   await page.getByRole('button', { name: 'Your age group: 30s. Change it' }).click()
+  await expect(page.getByRole('radio', { name: '30s' })).toBeFocused()
   await page.getByRole('radio', { name: 'Not given' }).check()
   await page.getByRole('button', { name: 'Show them' }).click()
   await expect(ask).toBeVisible()

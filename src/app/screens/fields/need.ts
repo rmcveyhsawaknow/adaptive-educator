@@ -6,11 +6,11 @@ import { AGE_GROUPS, workingYears, type AgeGroup, type AgeRange } from './age.ts
 import {
   directionMark,
   EDUCATION_LABELS,
+  countedUntil,
   figureWords,
+  growthHeadline,
   IN_PLACE,
   KIND_LABELS,
-  PACE_WORDS,
-  percent,
   PLACES,
   whenWords,
   type Mark,
@@ -54,33 +54,48 @@ export function needSection({ needOf, sources, shown, age, adult, year, about }:
     )
   }
   /** A number never stands without its place, years, kind and sources. */
-  const figure = (shown: Figure, headline: string, text: string) =>
+  const sourceOf = (entry: Figure, name = '') =>
+    el(
+      'details',
+      {},
+      el(
+        'summary',
+        {},
+        `${name}${KIND_LABELS[entry.kind]}, ${IN_PLACE[entry.place]}, ${whenWords(entry.when)}. Source`,
+      ),
+      el('ul', {}, ...entry.sources.map(link)),
+    )
+  const figure = (shown: Figure, headline: string, text: string, ...more: Child[]) =>
     el(
       'div',
       { class: 'card need-figure' },
       el('b', {}, headline),
       el('p', {}, text),
-      shown.sum && el('small', {}, `Added up by this app from: ${shown.names.join('; ')}.`),
+      shown.sum &&
+        el(
+          'small',
+          {},
+          `${shown.measure === 'change-percent' ? 'Worked out by this app from the people in' : 'Added up by this app from'}: ${shown.names.join('; ')}.`,
+        ),
       ...shown.notes.map((text) => el('small', {}, text)),
-      el(
-        'details',
-        {},
-        el('summary', {}, `${KIND_LABELS[shown.kind]}, ${whenWords(shown.when)}. Source`),
-        el('ul', {}, ...shown.sources.map(link)),
-      ),
+      sourceOf(shown),
+      ...more,
     )
 
   const growth = ({ growth, small }: Need): Child[] => {
     if (!growth) return []
-    const { percent: change, allWork, pace } = growth
-    const all = allWork ? ` All jobs: ${percent(allWork.value)}.` : ''
-    const text = `${figureWords(change)} ${whenWords(change.when)}.${all}${small ? ' Few people work in it, so even fast growth means few jobs.' : ''}`
+    const { percent: change, allWork } = growth
+    const all = allWork ? ` All jobs: ${figureWords(allWork)}.` : ''
+    const few =
+      small && change.value > 0 ? ' Few people work in it, so even fast growth means few jobs.' : ''
     return [
       figure(
-        // The rate of all jobs has a source of its own.
-        { ...change, sources: [...new Set([...change.sources, ...(allWork?.sources ?? [])])] },
-        pace ? PACE_WORDS[pace] : 'Its growth',
-        text,
+        change,
+        growthHeadline(growth),
+        `${figureWords(change)} ${whenWords(change.when)}.${all}${few}`,
+        ...(allWork?.notes ?? []).map((text) => el('small', {}, text)),
+        // The rate of all jobs has a kind and sources of its own.
+        allWork && sourceOf(allWork, 'All jobs: '),
       ),
     ]
   }
@@ -96,7 +111,11 @@ export function needSection({ needOf, sources, shown, age, adult, year, about }:
           'div',
           { class: 'need-figure' },
           el('p', {}, 'Usual way in: ', el('b', {}, EDUCATION_LABELS[education.value])),
-          el('small', {}, `${KIND_LABELS[education.kind]}, ${whenWords(education.when)}.`),
+          el(
+            'small',
+            {},
+            `${KIND_LABELS[education.kind]}, ${IN_PLACE[shown.place]}, ${whenWords(education.when)}.`,
+          ),
           el('ul', {}, ...education.sources.map(link)),
         ),
       ...figures.map((entry) => figure(entry, figureWords(entry), JOB_TEXT[entry.measure] ?? '')),
@@ -124,8 +143,7 @@ export function needSection({ needOf, sources, shown, age, adult, year, about }:
 
   const years = el('div')
   const drawYears = (need: Need | undefined) => {
-    const when = need?.growth?.percent.when
-    const bar = workingYears(age(), when && ('to' in when ? when.to : when.year), year, about)
+    const bar = workingYears(age(), countedUntil(need), year, about)
     const at = (to: number) => `${Math.min(1, (to - bar.start) / (bar.end - bar.start)) * 100}%`
     years.replaceChildren(
       el(
@@ -149,7 +167,7 @@ export function needSection({ needOf, sources, shown, age, adult, year, about }:
           el(
             'small',
             { 'aria-hidden': 'true' },
-            [bar.counted && 'Dark: official numbers.', bar.grown && 'Line: age 18.']
+            [bar.counted && 'Filled: official numbers.', bar.grown && 'Line: age 18.']
               .filter(Boolean)
               .join(' '),
           ),
@@ -169,7 +187,8 @@ export function needSection({ needOf, sources, shown, age, adult, year, about }:
           onPress() {
             asking = true
             draw()
-            years.querySelector<HTMLElement>('input:checked, input')?.focus()
+            const input = (chosen: string) => years.querySelector<HTMLElement>(`input${chosen}`)
+            ;(input(':checked') ?? input(''))?.focus()
           },
         },
       )
@@ -214,12 +233,9 @@ export function needSection({ needOf, sources, shown, age, adult, year, about }:
     body.replaceChildren(
       ...[
         !any &&
-          note(
-            'info',
-            `We found no official count of these jobs ${where}. That does not mean the need is low.`,
-          ),
+          note('info', `We found no number for all of it ${where}. That does not mean the need is low.`),
         ...(need ? growth(need) : []),
-        any && !need.growth && note('info', `No ten-year figure ${where}.`),
+        any && !need.growth && note('info', `We found no figure for its growth ${where}.`),
         now && figure(now, figureWords(now), `worked in it ${where} ${whenWords(now.when)}.`),
         openings &&
           figure(

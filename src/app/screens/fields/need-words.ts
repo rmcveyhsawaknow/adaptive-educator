@@ -34,8 +34,25 @@ export const EDUCATION_LABELS: Record<Education, string> = {
   doctorate: 'Doctorate',
 }
 
-const FULL = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 })
-const SHORT = new Intl.NumberFormat('en-US', { notation: 'compact', maximumSignificantDigits: 3 })
+type Exactness = Figure['exactness']
+/** "At least 368,900" stays true only when it is rounded down, and "up to" only when it is rounded up. */
+const roundingOf = (exactness: Exactness) =>
+  exactness === 'at-least' || exactness === 'more-than'
+    ? 'floor'
+    : exactness === 'less-than' || exactness === 'up-to'
+      ? 'ceil'
+      : 'halfExpand'
+const full = (value: number, exactness?: Exactness) =>
+  new Intl.NumberFormat('en-US', {
+    maximumFractionDigits: 1,
+    roundingMode: roundingOf(exactness),
+  }).format(value)
+const short = (value: number, exactness?: Exactness) =>
+  new Intl.NumberFormat('en-US', {
+    notation: 'compact',
+    maximumSignificantDigits: 3,
+    roundingMode: roundingOf(exactness),
+  }).format(value)
 const EXACTNESS = {
   about: 'About ',
   'at-least': 'At least ',
@@ -45,30 +62,30 @@ const EXACTNESS = {
 } as const
 
 /** A true minus sign, and a plus for growth. */
-const signed = (value: number) => `${value > 0 ? '+' : value < 0 ? '−' : ''}${FULL.format(Math.abs(value))}`
+const signed = (value: number) => `${value > 0 ? '+' : value < 0 ? '−' : ''}${full(Math.abs(value))}`
 export const percent = (value: number) => `${signed(value)}%`
 /** Small numbers in full, and big ones such as 78.2 million. */
-const people = (value: number) =>
-  value >= 1_000_000 ? `${FULL.format(value / 1_000_000)} million` : FULL.format(value)
+const people = (value: number, exactness?: Exactness) =>
+  value >= 1_000_000 ? `${full(value / 1_000_000, exactness)} million` : full(value, exactness)
 
-function amount({ measure, value }: Figure): string {
+function amount({ measure, value, exactness }: Figure): string {
   switch (measure) {
     case 'employed':
-      return `${people(value)} people`
+      return `${people(value, exactness)} people`
     case 'openings':
-      return `${people(value)} openings a year`
+      return `${people(value, exactness)} openings a year`
     case 'hires':
-      return `${people(value)} people to be hired`
+      return `${people(value, exactness)} people to be hired`
     case 'shortfall':
-      return `${people(value)} people missing`
+      return `${people(value, exactness)} people missing`
     case 'change-count':
-      return `${value < 0 ? `${people(-value)} fewer` : `${people(value)} more`} people`
+      return `${value < 0 ? `${people(-value)} fewer` : `${people(value, exactness)} more`} people`
     case 'change-percent':
       return percent(value)
     case 'share-percent':
-      return `${FULL.format(value)}%`
+      return `${full(value)}%`
     case 'pay':
-      return `$${FULL.format(value)} a year`
+      return `$${full(value, exactness)} a year`
   }
 }
 export function figureWords(figure: Figure): string {
@@ -98,20 +115,34 @@ export function markOf(need: Need | undefined, when: When): Mark {
   if (when === 'now') {
     if (!need.now) return NO_FIGURE
     const { value, exactness } = need.now
-    return { arrow: '', word: `${exactness ? EXACTNESS[exactness] : ''}${SHORT.format(value)} people` }
+    return { arrow: '', word: `${exactness ? EXACTNESS[exactness] : ''}${short(value, exactness)} people` }
   }
   const { growth } = need
   if (!growth) return NO_FIGURE
   if (growth.pace) return { arrow: PACE_ARROWS[growth.pace], word: PACE_LABELS[growth.pace] }
-  return { arrow: '', word: percent(growth.percent.value) }
+  return { arrow: '', word: figureWords(growth.percent) }
 }
 
-/** The headline over the growth of a field. */
-export const PACE_WORDS: Record<Pace, string> = {
+const PACE_WORDS: Record<Pace, string> = {
   faster: 'Growing faster than average',
   average: 'Growing about as fast as average',
   slower: 'Growing slower than average',
   fewer: 'Fewer jobs than now',
+}
+
+/** The headline over the growth of a field. Below the average is not always growth. */
+export function growthHeadline({ percent: { value }, pace }: NonNullable<Need['growth']>): string {
+  if (value === 0) return 'As many jobs as now'
+  if (value < 0) return PACE_WORDS.fewer
+  return pace ? PACE_WORDS[pace] : 'Growing'
+}
+
+/** The last year of the official numbers. What employers expect is not one of them. */
+export function countedUntil(need: Need | undefined): number | undefined {
+  const years = [need?.growth?.percent, need?.openings].flatMap((figure) =>
+    figure?.kind === 'projection' ? ['year' in figure.when ? figure.when.year : figure.when.to] : [],
+  )
+  return years.length ? Math.max(...years) : undefined
 }
 
 /** Said over the map, because a word like Faster means nothing without what it is compared with. */
@@ -119,5 +150,5 @@ export function captionOf(place: Place, when: When): string {
   if (when === 'now') return `How many people work in it ${IN_PLACE[place]}.`
   if (when === 'later')
     return `Where it is heading ${IN_PLACE[place]} after the official numbers end. A direction, not a count.`
-  return `Growth over about ten years, compared with all jobs ${IN_PLACE[place]}.`
+  return `Growth over about ten years ${IN_PLACE[place]}. A word such as Faster compares it with all jobs.`
 }

@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { FIELDS } from '../../browser/fixtures/fields.ts'
-import { figureWords, markOf, percent } from '../../src/app/screens/fields/need-words.ts'
-import { NeedModel, type Figure } from '../../src/engine/need.ts'
+import {
+  countedUntil,
+  figureWords,
+  growthHeadline,
+  markOf,
+  percent,
+} from '../../src/app/screens/fields/need-words.ts'
+import { NeedModel, type Figure, type Need } from '../../src/engine/need.ts'
 
 const model = new NeedModel(FIELDS, 2026)
 const figure = (measure: Figure['measure'], value: number, exactness?: Figure['exactness']): Figure => ({
@@ -38,5 +44,35 @@ describe('need in words', () => {
     expect(figureWords(figure('change-count', -7800))).toBe('7,800 fewer people')
     expect(figureWords(figure('pay', 92_560))).toBe('$92,560 a year')
     expect([5, -4.2, 0].map(percent)).toEqual(['+5%', '−4.2%', '0%'])
+  })
+
+  it('rounds so that the words stay true', () => {
+    const now = (value: number, exactness: Figure['exactness']) =>
+      markOf({ now: figure('employed', value, exactness) } as Need, 'now').word
+    expect(now(368_900, 'at-least')).toBe('At least 368K people')
+    expect(now(368_100, 'up-to')).toBe('Up to 369K people')
+    expect(figureWords(figure('employed', 3_460_000, 'more-than'))).toBe('More than 3.4 million people')
+  })
+
+  it('does not call it growth when there are fewer jobs, or the same', () => {
+    const growth = (value: number) => ({
+      percent: figure('change-percent', value),
+      pace: 'slower' as const,
+    })
+    expect([1, 0, -0.5].map((value) => growthHeadline(growth(value)))).toEqual([
+      'Growing slower than average',
+      'As many jobs as now',
+      'Fewer jobs than now',
+    ])
+  })
+
+  it('counts only official projections as official', () => {
+    const need = model.field('physics', 'us')!
+    expect(countedUntil(need)).toBe(2035)
+    const { growth, openings, ...rest } = need
+    expect(countedUntil({ ...rest, openings: openings! })).toBe(2035)
+    expect(
+      countedUntil({ ...rest, growth: { percent: { ...growth!.percent, kind: 'survey' } } }),
+    ).toBeUndefined()
   })
 })
