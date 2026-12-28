@@ -300,7 +300,7 @@ export function build(tier: Tier): StudySource {
   const wing =
     (side: 1 | -1, open: number): Skin =>
     (s, t) => {
-      const h = 2.5 + 25 * widen(s, 0.4) * sqrt(max(0, 1 - max(0, (s - 0.55) / 0.45) ** 2.2))
+      const h = 2.5 + 25 * widen(s, 0.52) * sqrt(max(0, 1 - max(0, (s - 0.55) / 0.45) ** 2.2))
       const v = t * 2 - 1
       const x = 5 + 107 * s
       const y = 2 + 22 * s * s + v * h - open * 10 * s

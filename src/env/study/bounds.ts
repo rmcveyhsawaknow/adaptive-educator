@@ -3,7 +3,7 @@ import { Box3, Mesh, Vector3, type Object3D } from 'three'
 /**
  * The box around an object in all shapes that its meshes can take. `Box3.setFromObject` adds the largest changes to the
  * largest shape, which is far too much for a part that moves a long way, such as a petal that opens.
- * It takes the shapes of a mesh one by one, so their weights may add up to 1 at most.
+ * It takes the shapes of a mesh one by one, so shapes that add up may reach a little further.
  */
 export function boundsOf(object: Object3D): Box3 {
   const bounds = new Box3()
