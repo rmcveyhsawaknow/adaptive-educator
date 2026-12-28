@@ -100,6 +100,27 @@ Ratings are not repeated for 51 places. A script joins the coverage of each code
 
 A practical course often names few coded standards. Compare it with the state's career and technical education standards where they exist. A state without a matching standard is a fact about the state, and no fault of the course.
 
+### Where the links come from
+
+`docs/quality/state-alignment/crosswalk/<state>.json` holds the links for math, English, science and social studies. `scripts/build-crosswalk.ts` builds all 51 files from the open knowledge graph of [Learning Commons](https://docs.learningcommons.org/knowledge-graph/datasets/standards-crosswalks.md) (version 1.18.0, December 2026, CC BY 4.0). It compares the texts of the standards and stores only their codes.
+
+| Level       | Rule                                                                                                                                                                                               |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Same        | The grades overlap, and either nine tenths of the wording agree with nothing added, or Learning Commons lists the same small skills for both. When a standard has coded parts, they must agree too |
+| Partly      | The grades are at most one apart, and six tenths of the wording or a fifth of the skills agree                                                                                                     |
+| Not checked | Everything else. The script never says "no match", because two texts can ask for the same in other words. Only a reader can say that                                                               |
+
+- Every link rests on the document named under `documents` and on that rule. Learning Commons lists skills for math in 48 places and for English in kindergarten to grade 2 in 12 places. All other links rest on the wording alone.
+- Many English, science and social studies standards of states with their own wording are still "not checked". The reviewer of curriculum reads those that a course names, together with the course.
+- Computer science, arts and practical skills have no open data, so they are "not checked" everywhere until a reviewer reads them.
+- `standards` counts what the state asks for in each grade. `total` is higher than the number of codes where a state uses one code for several standards, as Maine does in social studies.
+- Two reviewers who did not write the script judged 566 links from all 51 places in December 2026. 12 claimed too much and 158 claimed too little. The script was corrected for the patterns they found, and links after the correction have not been judged again. Five of the 12 are still there: three "same" that should be "partly", because Learning Commons lists the same skills for both (Arkansas HSN.CN.A.1, Oklahoma HSN.CN.A.2, West Virginia 7.SP.C.8.c), and two "partly" that name a standard with little in common (Mississippi WHST.11-12.1.a, Wyoming 4.NF.C.7).
+- They found 84 of 88 standards in the official documents of 40 places. Arizona, Kentucky, Maine, Michigan, New York, Virginia and Nevada could not be compared, because their sites could not be read.
+
+For some subjects the linked document is not the newest one in our [state facts](../content/states.md), because a new one has been adopted since or takes effect later: Idaho and Indiana social studies, Indiana, Louisiana, North Carolina, South Dakota and Utah math, Louisiana, Montana, North Carolina, Ohio, Oregon and Tennessee English, Oklahoma, Ohio and Tennessee social studies, and Florida, Virginia and Washington science. Washington math and English still link to the Common Core. In the other direction, Maryland and Minnesota math, Kentucky English and Oklahoma science already link to the new document. Say in the report which document was used.
+
+To add a new version, download `nodes.jsonl` and `relationships.jsonl` from Learning Commons and run `node scripts/build-crosswalk.ts <folder>`.
+
 ## When roles disagree
 
 1. Every role finishes its ratings before anyone compares them.
