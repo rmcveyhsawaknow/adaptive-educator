@@ -1,6 +1,8 @@
 import type { Page } from '@playwright/test'
 import engineLab from '../content/courses/energy-moves/labs/inside-an-engine.json' with { type: 'json' }
 import heartLab from '../content/courses/from-cells-to-bodies/labs/inside-the-heart.json' with { type: 'json' }
+import beanLab from '../content/courses/living-things-work/labs/inside-a-bean-plant.json' with { type: 'json' }
+import helmetLab from '../content/courses/forces-at-work/labs/a-longer-stop.json' with { type: 'json' }
 import engineLesson from '../content/courses/energy-moves/lessons/follow-the-energy.json' with { type: 'json' }
 import heartLesson from '../content/courses/from-cells-to-bodies/lessons/systems-at-work.json' with { type: 'json' }
 import { DEV_URL, disableWebGL, expect, test } from './helpers'
@@ -45,6 +47,32 @@ const LABS = [
       await press(page, 'Check')
       await act(page, 'inspect:engine-crankshaft')
       await slide(page, 'Throttle', 60)
+      await press(page, 'Check')
+    },
+  },
+  {
+    lab: beanLab,
+    course: 'living-things-work',
+    work: async (page: Page) => {
+      await act(page, 'choose.view.cutaway:plant')
+      await act(page, 'inspect:plant-water-tubes')
+      await slide(page, 'Step', 4)
+      await press(page, 'Check')
+      await act(page, 'inspect:plant-leaf-holes')
+      await slide(page, 'Temperature of the air', 30)
+      await press(page, 'Check')
+    },
+  },
+  {
+    lab: helmetLab,
+    course: 'forces-at-work',
+    work: async (page: Page) => {
+      await act(page, 'choose.view.cutaway:helmet')
+      await act(page, 'inspect:helmet-foam')
+      await slide(page, 'Step', 2)
+      await press(page, 'Check')
+      await act(page, 'inspect:helmet-anvil')
+      await slide(page, 'Speed when it hits', 4)
       await press(page, 'Check')
     },
   },

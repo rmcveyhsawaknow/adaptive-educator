@@ -53,7 +53,8 @@ async function open(id: string) {
   scene.add(sun.target)
   const reach = Math.max(size.x, size.y, size.z)
   Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, far: 4 })
-  return (which: string, step: number): string => {
+  return (which: string, step: number, turn = 0): string => {
+    view.object.rotation.y = -0.3 + (turn * Math.PI) / 180
     view.set(which)
     view.step(step)
     view.update(1, true, step ? model.steps![step - 1].at : 0)
@@ -65,7 +66,8 @@ async function open(id: string) {
 declare global {
   interface Window {
     openModel: typeof open
-    drawModel?: (view: string, step: number) => string
+    /** `turn` is in degrees, to look at a model from behind. */
+    drawModel?: (view: string, step: number, turn?: number) => string
   }
 }
 window.openModel = open

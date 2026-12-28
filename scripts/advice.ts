@@ -184,6 +184,15 @@ export function adviseOn(id: string, content: CourseContent, library: ContentLib
 
   function adviseOnCourse() {
     const file = 'course.json'
+    if (course.model === undefined)
+      require(file, 'Name the study model of the main subject. If there is nothing to open, write "none" and a modelReason')
+    else if (course.model !== 'none') {
+      const shows = (part: unknown) => JSON.stringify(part).includes(`"model":"${course.model}"`)
+      if (![...lessons.values()].some(shows)) suggest(file, 'No lesson shows the study model')
+      if (![...labs.values()].some(shows)) suggest(file, 'No lab uses the study model')
+      if (![...assessments.values()].some(shows))
+        suggest(file, 'No task of an assessment uses the study model')
+    }
     const cited = new Set(
       parts
         .flatMap(([, part]) => [...stringsIn(part)])

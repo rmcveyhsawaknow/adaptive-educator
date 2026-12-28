@@ -16,6 +16,8 @@ How to write lessons, labs and assessments so that many authors sound like one g
    ```
 
    It fills in what the skill graph knows: subject, grade band, prerequisites, standards and difficulty. There is one lesson for each skill, a lab, and three assessment items for each skill. Add `--band adult` or `--kind trade` to choose those yourself. A history course needs `--wing` with the id of a museum wing. Most trade skills meet no school standard of their own, so there you choose the code of one that the course supports, such as a measurement standard.
+   Add `--model human-heart` to start with a [study model](#study-model) in the first lesson and the lab. Without it, the course asks you to write why it has none.
+
 3. Read the sources before writing. Note each one in `course.json`.
 4. Write the assessment first, then the lab, then the lessons that prepare for both.
 5. Replace every text that starts with `REPLACE`, the `example.org` link, the `replace-tool` and `replace-object` equipment ids, the ruler picture, and every number and answer. A test fails while a `REPLACE` text, link or id is left in a course.
@@ -44,14 +46,14 @@ Write like a patient person at the next bench who is good at this.
 
 These limits are our own targets, set below the grade so that reading does not hide what a learner can do in math or a workshop. Grade level means the Flesch-Kincaid grade of the text without formulas and required technical words.
 
-| | K-2 | 3-5 | 6-8 | 9-12 | Adult |
-| --- | --- | --- | --- | --- | --- |
-| Reading grade, at most | 1 | 3 | 6 | 8 | 8 |
-| Words in a sentence, usually under | 8 | 12 | 16 | 20 | 20 |
-| Text in one step | One sentence | Two or three sentences | A short paragraph | One or two paragraphs | One or two paragraphs |
-| New words in a lesson, at most | 2 | 4 | 6 | 8 | 8 |
-| Minutes in a lesson | 5 | 5 to 10 | 10 to 15 | 10 to 20 | 10 to 20 |
-| Starts from | Things they can see or touch | Home, play and school | How things work, and why | Real tasks and decisions | A job to get done |
+|                                    | K-2                          | 3-5                    | 6-8                      | 9-12                     | Adult                 |
+| ---------------------------------- | ---------------------------- | ---------------------- | ------------------------ | ------------------------ | --------------------- |
+| Reading grade, at most             | 1                            | 3                      | 6                        | 8                        | 8                     |
+| Words in a sentence, usually under | 8                            | 12                     | 16                       | 20                       | 20                    |
+| Text in one step                   | One sentence                 | Two or three sentences | A short paragraph        | One or two paragraphs    | One or two paragraphs |
+| New words in a lesson, at most     | 2                            | 4                      | 6                        | 8                        | 8                     |
+| Minutes in a lesson                | 5                            | 5 to 10                | 10 to 15                 | 10 to 20                 | 10 to 20              |
+| Starts from                        | Things they can see or touch | Home, play and school  | How things work, and why | Real tasks and decisions | A job to get done     |
 
 - **K-2:** everything works by listening. Use `narrated` steps, pictures, and item types without typing: `choice`, `match`, `order` and `hotspot`.
 - **Adults** may need early skills. Give them adult situations and pictures, whatever the skill's grade.
@@ -61,13 +63,13 @@ These limits are our own targets, set below the grade so that reading does not h
 
 Every lesson has five parts in this order. A part can take more than one step.
 
-| Part | What it does | Step types |
-| --- | --- | --- |
-| **Hook** | A real question or problem that needs today's idea. No definitions yet | `text`, `image`, `scene` |
-| **Teach** | One idea, in words and a picture together, then a worked example that shows the thinking | `text`, `image`, `math`, `narrated`, `example` |
-| **Try** | The learner does it, close to the example, with feedback for the usual mistakes | `widget`, `check` |
-| **Lab** | Uses the idea on something real. The lesson ends by saying what the lab is for | `scene` or `text` as a bridge. The lab is its own file |
-| **Check** | Shows what stayed, with less help and new examples | The assessment, and a short `check` from an earlier lesson |
+| Part      | What it does                                                                             | Step types                                                 |
+| --------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| **Hook**  | A real question or problem that needs today's idea. No definitions yet                   | `text`, `image`, `scene`                                   |
+| **Teach** | One idea, in words and a picture together, then a worked example that shows the thinking | `text`, `image`, `math`, `narrated`, `example`             |
+| **Try**   | The learner does it, close to the example, with feedback for the usual mistakes          | `widget`, `check`                                          |
+| **Lab**   | Uses the idea on something real. The lesson ends by saying what the lab is for           | `scene` or `text` as a bridge. The lab is its own file     |
+| **Check** | Shows what stayed, with less help and new examples                                       | The assessment, and a short `check` from an earlier lesson |
 
 Why this order: the US Department of Education's practice guide [Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/20072004.pdf) recommends mixing worked examples with problems, joining pictures with words, linking concrete and abstract forms, spacing practice, using quizzes to bring content back, and asking questions that need an explanation. It rates the evidence for quizzes and for deep questions as strong, and for the first four as moderate.
 
@@ -99,6 +101,31 @@ A lab is done, not read about. It must give the learner something to decide, mea
 - The first lesson of each trade course says: "This simulation teaches ideas, steps and safety. It does not replace hands-on training with a qualified teacher."
 - Give safety a rubric weight of at least 0.3 in a trades lab.
 - List every tool skill that an activity uses in its `skills`. The planner reads that list to hold tool work back until the safety skills beneath it are shown (#122).
+
+## Study model
+
+Every course with a physical focus point shows it as a [study model](../environments/study-models.md): the learner sees it complete, transparent and cut open, in the room of the course. The skill in `.claude/skills/course-study-model/` leads an agent through the work step by step, for a new course and for one that is already written.
+
+**Choose the subject.** Ask what the learner should understand from the inside. It is a body, a plant, an animal, a machine, a tool, a material, a place or an object that the skills are about, and not one that is only mentioned. When there is none, as in reading, writing or pure number work, write `"model": "none"` and the reason in `modelReason`.
+
+**Use one model for several courses** when its parts and steps teach what each of them teaches, at a reading level that fits the youngest. Its words are shared, so a change for one course changes all of them, and the model needs a new review. A second model is better than one that says too much for one course and too little for another.
+
+**Write the text of a part** for someone who cannot see it. Say what it looks like, then what it does. One to three short sentences are enough.
+
+- Good: "Fine white hairs near the ends of the side roots. They help the roots to take in more water."
+- Too little: "Root hairs."
+- Needs the picture: "The thin things on the left."
+
+**Say what is different** from the real thing in `simplifies`: sizes, colors, speed and what was left out.
+
+**Use it three times**: in a `scene` step of the lesson that explains the subject, in steps of a lab, and in a `task` of the assessment.
+
+- What the task asks for is taught in a lesson or lab, but it is not the same part, step or number.
+- Only one part may fit the question. When "stem" and "tubes in the stem" are both parts, say which kind of thing you mean, also in the goal. At the level `independent`, the goal is all that a learner reads.
+- The task tests the skill it is counted for. Finding a part and moving a slider is not enough by itself.
+- Do not ask for a value that is set at the start.
+
+[Labs](../environments/labs.md#study-models) lists every control and value that a check can use.
 
 ## Facts and sources
 
@@ -147,15 +174,15 @@ Rules 1 to 7 follow the [review of item-writing guidelines by Haladyna, Downing 
 
 Difficulty is a number on one scale for all subjects. Start from the skill's grade:
 
-| Grade | K | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| On grade | -4.3 | -3.1 | -2.1 | -1.3 | -0.6 | 0 | 0.5 | 0.95 | 1.35 | 1.7 | 2.0 | 2.3 | 2.6 |
+| Grade    | K    | 1    | 2    | 3    | 4    | 5   | 6   | 7    | 8    | 9   | 10  | 11  | 12  |
+| -------- | ---- | ---- | ---- | ---- | ---- | --- | --- | ---- | ---- | --- | --- | --- | --- |
+| On grade | -4.3 | -3.1 | -2.1 | -1.3 | -0.6 | 0   | 0.5 | 0.95 | 1.35 | 1.7 | 2.0 | 2.3 | 2.6 |
 
-| Level | Number | Choose it when |
-| --- | --- | --- |
-| Easier | Subtract 0.5 | One step, close to the worked example, or with a picture that helps |
-| On grade | As in the table | What a learner should do alone after the lesson |
-| Harder | Add 0.5 | Several steps, a new situation, or choosing which idea to use |
+| Level    | Number          | Choose it when                                                      |
+| -------- | --------------- | ------------------------------------------------------------------- |
+| Easier   | Subtract 0.5    | One step, close to the worked example, or with a picture that helps |
+| On grade | As in the table | What a learner should do alone after the lesson                     |
+| Harder   | Add 0.5         | Several steps, a new situation, or choosing which idea to use       |
 
 The grade is where the skill is usually taught, not the learner's age. The table is copied from the [learning model](../adaptive/model.md#1-the-common-scale), which wins if the two ever differ.
 

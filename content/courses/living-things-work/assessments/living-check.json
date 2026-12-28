@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "living-check",
-  "minutes": 20,
+  "minutes": 23,
   "title": "Show what you can do",
-  "summary": "Sixteen questions about life cycles, habitats, body parts and food webs.",
+  "summary": "Seventeen questions about life cycles, habitats, body parts and food webs.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -385,6 +385,69 @@
       ],
       "explanation": "Roots take in water. With few roots, too little water gets to the leaves.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-bean",
+      "type": "task",
+      "skills": ["science.life.body-structures"],
+      "prompt": "Show what you know about the bean plant, with no hints.",
+      "explanation": "Root hairs are fine, and there are many of them. So the roots touch more soil and can take in more water. After that, the water goes through the roots to the stem.",
+      "difficulty": -0.1,
+      "points": 3,
+      "sources": ["os-roots", "os-water"],
+      "goal": "Cut the plant open. Look closely at the part that helps the roots to take in more water. Then set the step in which the water is in the roots, on its way to the stem.",
+      "materials": [
+        {
+          "id": "test-plant",
+          "name": "Bean plant",
+          "equipment": "study-model",
+          "model": "bean-plant"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-cut",
+              "instruction": "Cut the plant open.",
+              "action": "set",
+              "target": "test-plant",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-hairs",
+              "instruction": "Look closely at the part that helps the roots to take in more water.",
+              "action": "inspect",
+              "target": "test-plant-root-hairs",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is very fine, and it grows on the roots."
+            },
+            {
+              "id": "t-roots",
+              "instruction": "Set the step in which the water is in the roots, on its way to the stem.",
+              "action": "set",
+              "target": "test-plant",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "The water has left the soil. But it is not in the stem yet."
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-web-hawk",

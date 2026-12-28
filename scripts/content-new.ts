@@ -1,4 +1,4 @@
-// Starts a course: npm run content:new -- <course id> --skills <skill,skill> [--band 3-5] [--kind trade] [--wing <wing>]
+// Starts a course: npm run content:new -- <course id> --skills <skill,skill> [--band 3-5] [--kind trade] [--wing <wing>] [--model <study model>]
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { parseArgs } from 'node:util'
@@ -18,6 +18,7 @@ async function main() {
       band: { type: 'string' },
       kind: { type: 'string' },
       wing: { type: 'string' },
+      model: { type: 'string' },
     },
   })
   const [id] = positionals
@@ -46,6 +47,7 @@ async function main() {
           ? undefined
           : oneOf('kind', values.kind, courseSchema.shape.environment.shape.kind.options),
       wing: values.wing,
+      model: values.model,
       today: new Date().toLocaleDateString('sv'),
     },
     library,

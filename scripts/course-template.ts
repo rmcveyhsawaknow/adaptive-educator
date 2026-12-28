@@ -2,7 +2,16 @@
 import { bandOf } from '../src/engine/skill-graph.ts'
 import { difficultyOf } from '../src/engine/scale.ts'
 import type { CourseKind } from '../src/engine/environment.ts'
-import type { Assessment, Course, GradeBand, Item, Lab, Lesson, SkillFile } from '../src/schema/content.ts'
+import type {
+  Assessment,
+  Course,
+  GradeBand,
+  Item,
+  Lab,
+  Lesson,
+  SkillFile,
+  StudyModel,
+} from '../src/schema/content.ts'
 import type { ContentLibrary } from '../src/schema/validate.ts'
 
 export interface NewCourse {
@@ -13,6 +22,8 @@ export interface NewCourse {
   kind?: CourseKind
   /** The museum wing of a history course. */
   wing?: string
+  /** The study model of its main subject. Without one, the author has to write why there is none. */
+  model?: string
   /** For the date the source was read, as in 2026-12-27. */
   today: string
 }
@@ -27,7 +38,7 @@ const MINUTES: Record<GradeBand, number> = { 'k-2': 5, '3-5': 10, '6-8': 12, '9-
 
 /** Every file by its path in the course folder. `templates` is that folder's content, by path. */
 export function newCourse(
-  { id, skills, gradeBand, kind, wing, today }: NewCourse,
+  { id, skills, gradeBand, kind, wing, model, today }: NewCourse,
   library: ContentLibrary,
   templates: ReadonlyMap<string, string>,
 ): Map<string, string> {
@@ -41,6 +52,11 @@ export function newCourse(
   if (library.courses.has(id)) throw new Error(`content/courses/${id}/ is already there`)
   if (wing !== undefined && !library.wings.has(wing))
     throw new Error(`There is no content/wings/${wing}.json`)
+  const shown = model === undefined ? undefined : library.models.get(model)
+  if (model !== undefined && !shown)
+    throw new Error(
+      `There is no content/models/${model}.json. There is ${[...library.models.keys()].join(', ')}.`,
+    )
   const [subject] = skills[0].split('.')
   const place = kind ?? (wing === undefined ? (KINDS[subject] ?? 'book') : 'history')
   if (place === 'history' && wing === undefined) throw new Error('A history course needs --wing')
@@ -78,13 +94,15 @@ export function newCourse(
       id: name,
       skills: [skills[i]],
       minutes,
-      steps: lesson.steps.map((step) =>
+      steps: lesson.steps.flatMap((step) => [
         step.type === 'check' ? { ...step, item: own(step.item, i, `${name}-try`) } : step,
-      ),
+        ...(shown && i === 0 && step.id === 'teach' ? [sceneOf(shown)] : []),
+      ]),
     } satisfies Lesson),
   )
   files.set('labs/first-lab.json', {
     ...lab,
+    ...(shown && withModel(lab, shown)),
     skills: [...skills],
     minutes,
     difficulty: Math.max(...known.map(levelOf)),
@@ -114,6 +132,7 @@ export function newCourse(
     ),
     standards: standards.length > 0 ? standards : [CHOOSE_STANDARD],
     minutes: minutes * (names.length + 2),
+    ...(shown ? { model: shown.id } : { model: 'none', modelReason: NO_MODEL_YET }),
     sources: course.sources.map((source) => ({ ...source, accessed: today })),
     units: course.units.map((unit) => ({
       ...unit,
@@ -125,6 +144,62 @@ export function newCourse(
     })),
   } satisfies Course)
   return new Map([...files].map(([path, file]) => [path, JSON.stringify(file)]))
+}
+
+/** Stops the course from passing its checks until the author has decided (docs/content/authoring.md). */
+const NO_MODEL_YET =
+  'REPLACE: why nothing in this course can be opened and looked into. If something can, give it a study model.'
+
+/** Shows the model cut open in the first lesson. */
+const sceneOf = ({ id }: StudyModel): Lesson['steps'][number] => ({
+  id: 'look-inside',
+  type: 'scene',
+  title: 'REPLACE: what the learner sees',
+  cue: 'focus',
+  target: id,
+  model: id,
+  view: 'cutaway',
+  body: 'REPLACE: what is inside and what it does. It has to make sense without the picture.',
+  sources: ['main-source'],
+})
+
+/** Puts the model into the lab, with the two steps that most labs start with. */
+function withModel(
+  { materials, stages }: Lab,
+  { id, name, parts }: StudyModel,
+): Pick<Lab, 'materials' | 'stages'> {
+  const inside = parts.find(({ layer }) => layer === 'inside')!
+  return {
+    materials: [...materials, { id: 'model', name, equipment: 'study-model', model: id }],
+    stages: [
+      ...stages,
+      {
+        id: 'look-inside',
+        title: 'REPLACE: look inside',
+        ordered: true,
+        steps: [
+          {
+            id: 'cut-open',
+            instruction: 'REPLACE: ask for the view that shows the inside.',
+            action: 'set',
+            target: 'model',
+            check: { type: 'equals', property: 'view', value: 'cutaway' },
+            feedback: 'REPLACE: where to change the view.',
+          },
+          {
+            id: 'find-part',
+            instruction: `REPLACE: describe the ${inside.name} by its job, without its name, so that only one part fits.`,
+            action: 'inspect',
+            target: `model-${inside.id}`,
+            find: true,
+            check: { type: 'done' },
+            hint: 'REPLACE: where to look.',
+            feedback: 'REPLACE: what tells this part from the others.',
+          },
+        ],
+      },
+    ],
+  }
 }
 
 const levelOf = ({ grade, challenge }: SkillFile['skills'][number]) => difficultyOf(grade, challenge)
