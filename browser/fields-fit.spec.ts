@@ -102,10 +102,79 @@ test('below grade 6 only the grown-ups see the star', async ({ page }) => {
   await expect(page.locator('.fit')).toHaveCount(0)
   await expect(page.getByText(/a star marks/)).toHaveCount(0)
 
+  for (const id of ['building-trades', 'grown.building-trades']) {
+    await open(page, `#fields=${id}`)
+    await expect(page.getByRole('heading', { name: 'Ways to work in it' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Learn toward this' })).toHaveCount(0)
+  }
   await open(page, '#fields=grown.ups')
   await expect(star(page)).toHaveText(['Fits them'])
   await page.getByText('Fits them: Building trades. Why?').click()
   await expect(
     why(page).getByText(/^Why, in words written to the learner: “You are strong in/),
   ).toBeVisible()
+})
+
+const saved = (page: Page) =>
+  page.evaluate(async () => {
+    const path = '/src/app/storage/store.ts'
+    const { openStore } = await import(/* @vite-ignore */ path)
+    const store = await openStore()
+    const { fields, plan } = await store.records((await store.activeProfile()).id)
+    store.close()
+    const items = (plan?.items ?? []) as { field?: string; reason: string }[]
+    return { fields, reasons: items.filter(({ field }) => field).map(({ reason }) => reason) }
+  })
+
+test('a learner can learn toward a field, sees it in the plan and can stop', async ({ page }) => {
+  await createLearner(page, '6-8', 6)
+  await serveFields(page)
+  await open(page, '#fields=building-trades')
+  const choose = page.getByRole('button', { name: 'Learn toward this', exact: true })
+  const dialog = page.getByRole('dialog', { name: 'Add Building trades to your plan?' })
+  await choose.click()
+  await expect(dialog.getByText('You start with work at your level:')).toBeVisible()
+  await expect(dialog.getByRole('listitem').first()).toHaveText(/, \d+ min$/)
+  await expect(dialog.getByText('Your basics stay in the plan.')).toBeVisible()
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  // Looking changes nothing.
+  await dialog.getByRole('button', { name: 'Not now' }).click()
+  expect((await saved(page)).fields ?? {}).toEqual({})
+
+  await choose.click()
+  await dialog.getByRole('button', { name: 'Add it' }).click()
+  await expect(page.getByText('You learn toward this.')).toBeVisible()
+  expect((await saved(page)).fields).toEqual({ 'building-trades': { choice: 'followed' } })
+
+  await open(page, '#plan')
+  await page.getByRole('button', { name: 'Make my plan' }).click()
+  await expect.poll(async () => (await saved(page)).reasons.join()).toContain('Building trades')
+  const [reason] = (await saved(page)).reasons
+  await expect(page.getByText(reason!).first()).toBeVisible()
+
+  for (const hash of ['#fields', '#pathway']) {
+    await open(page, hash)
+    await expect(page.getByText('You learn toward: Building trades.')).toBeVisible()
+  }
+  await page.getByText('You learn toward:').getByRole('link', { name: 'Building trades' }).click()
+  await page.getByRole('button', { name: 'Stop learning toward this' }).click()
+  await expect(choose).toBeVisible()
+  expect(await saved(page)).toEqual({ fields: {}, reasons: [] })
+  await open(page, '#fields')
+  await expect(star(page)).toHaveCount(1)
+  await expect(page.getByText('You learn toward:')).toHaveCount(0)
+})
+
+test('an industry can be chosen too, and one without courses says so', async ({ page }) => {
+  await createLearner(page, '6-8', 6)
+  await serveFields(page)
+  await open(page, '#fields=chemistry')
+  await page.getByRole('button', { name: 'Learn toward this', exact: true }).click()
+  await expect(page.getByRole('dialog').getByText(/There is no new course for it yet/)).toBeVisible()
+  await page.keyboard.press('Escape')
+  await open(page, '#fields=industry.construction')
+  await page.getByRole('button', { name: 'Learn toward this', exact: true }).click()
+  await page.getByRole('button', { name: 'Add it' }).click()
+  await expect(page.getByText('You learn toward this.')).toBeVisible()
+  expect((await saved(page)).fields).toEqual({ 'industry.construction': { choice: 'followed' } })
 })
