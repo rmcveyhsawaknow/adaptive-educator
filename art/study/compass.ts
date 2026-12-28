@@ -3,7 +3,7 @@
 import { ConeGeometry, Path, Shape, Vector3, type BufferGeometry } from 'three'
 import type { Pose, StudySource, Tier } from './kit.ts'
 import { arrowsAt, magnetAt, needleAt, turnAt } from './compass-motion.ts'
-import { HIDDEN, letter, turned, workshop } from './shapes.ts'
+import { HIDDEN, letter, turned, workshop } from './parts.ts'
 
 const { PI, cos, sin } = Math
 

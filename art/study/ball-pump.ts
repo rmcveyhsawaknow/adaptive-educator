@@ -26,7 +26,7 @@ import {
   UP,
   valveAt,
 } from './ball-pump-motion.ts'
-import { between, HIDDEN, smoothPath, turned, workshop, type Point } from './shapes.ts'
+import { between, HIDDEN, smoothPath, turned, workshop, type Point } from './parts.ts'
 
 const { PI, cos, sin } = Math
 

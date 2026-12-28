@@ -1,144 +1,119 @@
-// Shapes and small steps that many scripts of study models need. Lengths in meters.
-import {
-  BoxGeometry,
-  CatmullRomCurve3,
-  CylinderGeometry,
-  ExtrudeGeometry,
-  LatheGeometry,
-  Quaternion,
-  Shape,
-  TubeGeometry,
-  Vector2,
-  Vector3,
-  type BufferGeometry,
-} from 'three'
-import type { Surface } from '../../src/env/study/finish.ts'
-import type { Body, Piece, Pose, Tier } from './kit.ts'
+// Shapes that several study models share: closed limbs along a line, sheets with an uneven top and bottom, and balls.
+import { BufferAttribute, BufferGeometry, SphereGeometry, Vector3 } from 'three'
+import type { Place } from './bean-plant-motion.ts'
 
-const { PI } = Math
+export { along, smooth, type Place } from './bean-plant-motion.ts'
 
-export type Point = readonly [number, number, number]
-export const vector = ([x, y, z]: Point) => new Vector3(x, y, z)
+const { PI, cos, sin, max, min } = Math
 
-/** From 0 to 1 between two moments, slow at both ends. */
-export const between = (phase: number, from: number, to: number) => {
-  const t = Math.min(Math.max((phase - from) / (to - from), 0), 1)
-  return t * t * (3 - 2 * t)
+export function solidOf(places: readonly number[], index: readonly number[]): BufferGeometry {
+  const made = new BufferGeometry()
+  made.setAttribute('position', new BufferAttribute(new Float32Array(places), 3))
+  made.setIndex([...index])
+  made.computeVertexNormals()
+  return made
 }
 
-/** As small as a thing can be drawn. A size of 0 would lose its direction. */
-export const HIDDEN: Pose = { scale: new Vector3(1e-5, 1e-5, 1e-5) }
-
-export const turned = (axis: 'x' | 'y' | 'z', angle: number) =>
-  new Quaternion().setFromAxisAngle(
-    new Vector3(Number(axis === 'x'), Number(axis === 'y'), Number(axis === 'z')),
-    angle,
-  )
-
-/** Collects the bodies of a model and gives shapes their detail by tier. */
-export function workshop(tier: Tier) {
-  const by = (low: number, medium: number, high: number) => ({ low, medium, high })[tier]
-  const bodies: Body[] = []
-  const body = (part: string, name = part, unshaded = false) => {
-    const made: Body = { part, name, pieces: [], unshaded }
-    bodies.push(made)
-    return (geometry: BufferGeometry, surface: Surface, color: number, more: Partial<Piece> = {}) =>
-      void made.pieces.push({ geometry, surface, color, ...more })
+/** The same numbers each time, so that the files do not change without a reason. */
+export function dice(seed: number) {
+  let state = seed
+  return () => {
+    state = (state * 16807) % 2147483647
+    return state / 2147483647
   }
-  /** A flat shape in x and y, made thick along z, with its middle at 0. */
-  const extruded = (shape: Shape, depth: number, bevel = 0, curve = by(6, 14, 24)) =>
-    new ExtrudeGeometry(shape, {
-      depth: depth - 2 * bevel,
-      bevelEnabled: bevel > 0,
-      bevelSize: bevel,
-      bevelThickness: bevel,
-      bevelOffset: -bevel,
-      bevelSegments: by(1, 2, 3),
-      curveSegments: curve,
-    }).translate(0, 0, -depth / 2 + bevel)
-  /** A shape turned around y. Its outline is a list of radius and height. */
-  const lathe = (outline: readonly (readonly [number, number])[], sides = by(18, 48, 80)) =>
-    new LatheGeometry(
-      outline.map(([r, y]) => new Vector2(Math.max(r, 0), y)),
-      sides,
-    )
-  /** A round bar from one point to another. */
-  const bar = (from: Point, to: Point, radius: number, end = radius, sides = by(7, 16, 28)) => {
-    const [a, b] = [vector(from), vector(to)]
-    const way = b.clone().sub(a)
-    return new CylinderGeometry(end, radius, way.length(), sides)
-      .applyQuaternion(new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), way.clone().normalize()))
-      .translate(...a.add(b).multiplyScalar(0.5).toArray())
-  }
-  const tube = (path: CatmullRomCurve3, radius: number, along = by(16, 48, 90), sides = by(5, 9, 14)) =>
-    new TubeGeometry(path, along, radius, sides, path.closed)
-  /** A box with round corners. */
-  const block = (x: number, y: number, z: number, round = 0.001) => {
-    const [w, h] = [x / 2, y / 2]
-    const r = Math.min(round, w, h)
-    const shape = new Shape()
-    shape.moveTo(-w + r, -h)
-    shape.absarc(w - r, -h + r, r, -PI / 2, 0)
-    shape.absarc(w - r, h - r, r, 0, PI / 2)
-    shape.absarc(-w + r, h - r, r, PI / 2, PI)
-    shape.absarc(-w + r, -h + r, r, PI, 1.5 * PI)
-    return extruded(shape, z, Math.min(round, z / 2) * 0.5, by(2, 4, 6))
-  }
-  return { by, bodies, body, extruded, lathe, bar, tube, block }
 }
 
-export const smoothPath = (points: readonly Point[], closed = false) =>
-  new CatmullRomCurve3(points.map(vector), closed, 'centripetal')
-
-const STROKES: Record<string, readonly (readonly [number, number])[]> = {
-  N: [
-    [-0.35, -0.5],
-    [-0.35, 0.5],
-    [0.35, -0.5],
-    [0.35, 0.5],
-  ],
-  E: [
-    [0.32, 0.5],
-    [-0.32, 0.5],
-    [-0.32, 0],
-    [0.2, 0],
-    [-0.32, 0],
-    [-0.32, -0.5],
-    [0.32, -0.5],
-  ],
-  S: [
-    [0.32, 0.38],
-    [0.16, 0.5],
-    [-0.16, 0.5],
-    [-0.32, 0.32],
-    [-0.2, 0.08],
-    [0.2, -0.08],
-    [0.32, -0.32],
-    [0.16, -0.5],
-    [-0.16, -0.5],
-    [-0.32, -0.38],
-  ],
-  W: [
-    [-0.48, 0.5],
-    [-0.24, -0.5],
-    [0, 0.3],
-    [0.24, -0.5],
-    [0.48, 0.5],
-  ],
+/** Keeps about `count` places of a line, with both ends. */
+export function thin(line: readonly Place[], count: number): Place[] {
+  if (line.length <= count) return [...line]
+  return Array.from({ length: count }, (_, i) => line[Math.round((i / (count - 1)) * (line.length - 1))]!)
 }
 
-/** The strokes of a letter, flat in x and y and `thick` along z, with its middle at 0. */
-export const letter = (
-  name: keyof typeof STROKES & string,
-  size: number,
-  thick: number,
-): BufferGeometry[] => {
-  const points = STROKES[name]!
-  return points.slice(1).map(([x, y], i) => {
-    const [fromX, fromY] = points[i]!
-    const [across, up] = [(x - fromX) * size, (y - fromY) * size]
-    return new BoxGeometry(Math.hypot(across, up) + size * 0.16, size * 0.17, thick)
-      .rotateZ(Math.atan2(up, across))
-      .translate(((x + fromX) / 2) * size, ((y + fromY) / 2) * size, 0)
+/** A closed limb along a line, round or flat at its ends. It does not twist where the line bends. */
+export function limb(
+  line: readonly Place[],
+  radius: number | ((share: number) => number),
+  sides: number,
+): BufferGeometry {
+  const points = line.map((p) => new Vector3(...p))
+  const last = points.length - 1
+  const radiusAt = typeof radius === 'number' ? () => radius : radius
+  const places: number[] = []
+  const index: number[] = []
+  const aside = new Vector3()
+  points.forEach((point, i) => {
+    const ahead = points[min(i + 1, last)]!.clone()
+      .sub(points[max(i - 1, 0)]!)
+      .normalize()
+    if (i === 0) aside.set(Math.abs(ahead.z) < 0.8 ? 0 : 1, 0, Math.abs(ahead.z) < 0.8 ? 1 : 0)
+    // The direction to the side is carried along the line
+    aside.addScaledVector(ahead, -aside.dot(ahead)).normalize()
+    const over = ahead.clone().cross(aside)
+    const r = radiusAt(i / last)
+    for (let k = 0; k < sides; k++) {
+      const turn = (k / sides) * 2 * PI
+      places.push(
+        ...point
+          .clone()
+          .addScaledVector(aside, r * cos(turn))
+          .addScaledVector(over, r * sin(turn))
+          .toArray(),
+      )
+    }
   })
+  for (let i = 0; i < last; i++)
+    for (let k = 0; k < sides; k++) {
+      const [a, b] = [i * sides + k, i * sides + ((k + 1) % sides)]
+      index.push(a, b, a + sides, b, b + sides, a + sides)
+    }
+  for (let k = 1; k < sides - 1; k++) {
+    index.push(0, k + 1, k)
+    index.push(last * sides, last * sides + k, last * sides + k + 1)
+  }
+  return solidOf(places, index)
 }
+
+/** A closed sheet over a rectangle, with a height for each place at its top and its bottom. */
+export function sheet(
+  [x0, x1, nx]: readonly [number, number, number],
+  [z0, z1, nz]: readonly [number, number, number],
+  top: (x: number, z: number) => number,
+  bottom: (x: number, z: number) => number,
+): BufferGeometry {
+  const places: number[] = []
+  const index: number[] = []
+  for (const height of [top, bottom])
+    for (let i = 0; i <= nx; i++)
+      for (let k = 0; k <= nz; k++) {
+        const [x, z] = [x0 + ((x1 - x0) * i) / nx, z0 + ((z1 - z0) * k) / nz]
+        places.push(x, height(x, z), z)
+      }
+  const row = nz + 1
+  const low = (nx + 1) * row
+  for (let i = 0; i < nx; i++)
+    for (let k = 0; k < nz; k++) {
+      const a = i * row + k
+      index.push(a, a + 1, a + row, a + 1, a + row + 1, a + row)
+      index.push(low + a, low + a + row, low + a + 1, low + a + 1, low + a + row, low + a + row + 1)
+    }
+  const side = (a: number, b: number) => index.push(a, low + a, b, b, low + a, low + b)
+  for (let i = 0; i < nx; i++) {
+    side((i + 1) * row, i * row)
+    side(i * row + nz, (i + 1) * row + nz)
+  }
+  for (let k = 0; k < nz; k++) {
+    side(k, k + 1)
+    side(nx * row + k + 1, nx * row + k)
+  }
+  return solidOf(places, index)
+}
+
+/** The same shape with its inside out: the wall of a hollow space. */
+export function insideOut(geometry: BufferGeometry): BufferGeometry {
+  geometry.setIndex([...geometry.index!.array].reverse())
+  geometry.computeVertexNormals()
+  return geometry
+}
+
+export const ballAt = (at: Place, radius: number, around: number, up: number) =>
+  new SphereGeometry(radius, around, up).translate(at[0], at[1], at[2])
