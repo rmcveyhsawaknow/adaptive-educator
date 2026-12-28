@@ -6,6 +6,7 @@ import {
 } from '../engine/environment'
 import type { Course, GradeBand, Lab, Lesson } from '../schema/content'
 import type { EnvironmentContext } from './core/stage'
+import type { Site } from './equipment/site'
 import type { InteractiveEnvironment, InteractiveLoader } from './interaction/interactive'
 import type { World } from './interaction/world'
 import type { Wing } from './museum/wing'
@@ -91,6 +92,16 @@ export type Rooms = Partial<Record<EnvironmentId, Room>> & Record<'study-nook', 
 
 const table = () => import('./equipment/work-table')
 
+/** A room with rigs and instruments, whose measurements go into a notebook */
+const rigs = (world: () => Promise<Site>, scene: Room['scene']): Room => ({
+  world,
+  scene,
+  // Most labs here need none.
+  table: async (materials) => (await world()).needsTable(materials) && table(),
+  words: () => import('./lab/notebook'),
+  follows: ['materials'],
+})
+
 /** Every room that is built. A kind without a room yet uses the study nook. */
 export const ROOMS: Rooms = {
   classroom: {
@@ -120,6 +131,14 @@ export const ROOMS: Rooms = {
     words: () => import('./lab/notebook'),
     follows: ['materials'],
   },
+  'field-station': rigs(
+    () => import('./rooms/field-station.world'),
+    () => import('./rooms/field-station'),
+  ),
+  'test-hall': rigs(
+    () => import('./rooms/test-hall.world'),
+    () => import('./rooms/test-hall'),
+  ),
   museum: {
     world: () => import('./rooms/museum.world'),
     scene: () => import('./rooms/museum'),
@@ -169,9 +188,12 @@ export function placeFor(
   { course, place, materials, wing, journey, media, study }: Setting,
   preference: LearnerSpacePreference,
 ): Place {
-  const { kind, variant, bay } = { ...course.environment, ...place }
+  const { kind, room: usual } = course.environment
+  const room = place?.room ?? usual
+  // Another room has bays of its own.
+  const { variant, bay } = room === usual ? { ...course.environment, ...place } : place!
   return {
-    environment: journey ? 'world-location' : pickEnvironment(kind as CourseKind, preference),
+    environment: journey ? 'world-location' : (room ?? pickEnvironment(kind as CourseKind, preference)),
     variant,
     bay,
     gradeBand: course.gradeBand,

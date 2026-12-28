@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "count-the-votes",
+  "title": "How many votes does the new rule need?",
+  "industry": "government",
+  "skills": ["social-studies.civics.branches"],
+  "scenario": "A city clerk explains how a rule can still pass after the mayor says no. The council has several seats. Then two out of three votes are needed, not just more than half.",
+  "input": {
+    "ask": "How many seats does the council have?",
+    "options": [
+      {
+        "label": "3 seats",
+        "result": 2,
+        "familiar": 2,
+        "says": "In a tiny council, both counts come out the same."
+      },
+      {
+        "label": "9 seats",
+        "result": 6,
+        "familiar": 5,
+        "says": "One more vote is needed than for a normal rule."
+      },
+      {
+        "label": "15 seats",
+        "result": 10,
+        "familiar": 8,
+        "says": "The higher bar makes people talk to those who disagree."
+      },
+      {
+        "label": "45 seats",
+        "result": 30,
+        "familiar": 23,
+        "says": "In a large council, the gap is big. The clerk has to know which count applies."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Votes needed",
+    "unit": "votes"
+  },
+  "method": {
+    "name": "Know the rule",
+    "about": "Look up which share is needed, and work it out for all seats."
+  },
+  "familiar": {
+    "name": "More than half",
+    "about": "Count half of the seats and one more."
+  },
+  "leavesOut": ["Cities have different rules.", "Some count only the members who are there."],
+  "numbers": "made-up"
+}

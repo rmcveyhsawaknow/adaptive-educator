@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "speed-at-the-camera",
+  "title": "How fast was the train at the signal?",
+  "industry": "logistics",
+  "skills": ["math.functions.limits"],
+  "scenario": "A train starts and gets faster and faster. After t seconds it has gone t × t meters. The rail company wants its speed at exactly 10 seconds, and measures over shorter and shorter times.",
+  "input": {
+    "ask": "How long is the time that is measured?",
+    "options": [
+      {
+        "label": "10 seconds",
+        "result": 30,
+        "familiar": 10,
+        "says": "Over so long a time, the train changes its speed a lot."
+      },
+      {
+        "label": "4 seconds",
+        "result": 24,
+        "familiar": 10,
+        "says": "The value comes down toward the truth."
+      },
+      {
+        "label": "1 second",
+        "result": 21,
+        "familiar": 10,
+        "says": "Close, and still not there."
+      },
+      {
+        "label": "0.1 seconds",
+        "result": 20.1,
+        "familiar": 10,
+        "says": "The values head for one number. That number is the limit, and it is the speed at this moment."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Speed at 10 seconds",
+    "unit": "m/s"
+  },
+  "method": {
+    "name": "Shrink the time",
+    "about": "Divide the distance by the time, and let the time go toward zero."
+  },
+  "familiar": {
+    "name": "Distance by time",
+    "about": "Divide the whole way by the whole time since the start."
+  },
+  "leavesOut": [
+    "Real trains do not speed up so evenly.",
+    "Every device has a smallest time that it can measure."
+  ],
+  "numbers": "made-up"
+}

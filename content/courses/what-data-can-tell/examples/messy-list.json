@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "messy-list",
+  "title": "How many patients does the hospital really have?",
+  "industry": "healthcare",
+  "skills": ["computing.data.clean-data"],
+  "scenario": "A hospital joins two lists of patients. There are 500 people. Some are written twice, once as \"Ann Lee\" and once as \"LEE, ANN\".",
+  "input": {
+    "ask": "How many are written twice?",
+    "options": [
+      {
+        "label": "0 people",
+        "result": 500,
+        "familiar": 500,
+        "says": "With a clean list, counting the rows is enough."
+      },
+      {
+        "label": "20 people",
+        "result": 500,
+        "familiar": 520,
+        "says": "The count is a little too high. Nobody would notice without a check."
+      },
+      {
+        "label": "60 people",
+        "result": 500,
+        "familiar": 560,
+        "says": "The hospital would order too much. Half of a person's notes could also sit in the wrong row."
+      },
+      {
+        "label": "150 people",
+        "result": 500,
+        "familiar": 650,
+        "says": "The list now looks like a much bigger hospital. Clean first, and count then."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Patients counted"
+  },
+  "method": {
+    "name": "Clean the data",
+    "about": "Write all names the same way, compare birthdays, and join double rows."
+  },
+  "familiar": {
+    "name": "Count the rows",
+    "about": "Count every row in the joined list."
+  },
+  "leavesOut": [
+    "Two people can share a name and a birthday.",
+    "Joining the wrong rows is dangerous, so a person checks them."
+  ],
+  "numbers": "made-up"
+}

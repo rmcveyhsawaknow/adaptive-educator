@@ -1,0 +1,418 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "engineer-check",
+  "minutes": 26,
+  "title": "Show what you can do",
+  "summary": "Thirteen questions about requirements, estimates, safety factors and duty.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-testable",
+      "type": "choice",
+      "skills": ["engineering.core.requirements"],
+      "prompt": "A school bag “shall last a long time also with daily use, please most children, and hold 8 kg for one hour without a tear”. Which part can be tested as it stands?",
+      "options": [
+        {
+          "id": "a",
+          "text": "that it lasts a long time also with daily use",
+          "feedback": "How long is that?"
+        },
+        {
+          "id": "b",
+          "text": "that it pleases most children",
+          "feedback": "How would you measure this?"
+        },
+        {
+          "id": "c",
+          "text": "that it holds 8 kg for one hour without a tear"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one gives you numbers for a test?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has a load, a time and a clear sign of failure.",
+      "difficulty": 2.4,
+      "sources": ["nasa-req"]
+    },
+    {
+      "id": "check-need",
+      "type": "choice",
+      "skills": ["engineering.core.requirements"],
+      "prompt": "A client writes: “The roof shall have solar panels.” You ask why. The answer is: “The clinic must run through a power cut.” What is the better requirement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The clinic shall have 3 kW for 12 hours without the grid."
+        },
+        {
+          "id": "b",
+          "text": "The clinic shall have the largest solar panels that fit on it.",
+          "feedback": "This is still a solution, and “largest” is not the need."
+        },
+        {
+          "id": "c",
+          "text": "The clinic shall never have any problem with electricity.",
+          "feedback": "No one can test “never any problem”."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the clinic need, with a number?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says what is needed and how much. Panels, batteries or a generator can then compete.",
+      "difficulty": 2.9,
+      "sources": ["nasa-req"]
+    },
+    {
+      "id": "check-matrix",
+      "type": "numeric",
+      "skills": ["engineering.core.requirements"],
+      "prompt": "A clinic compares two pumps. Both meet every must. What is the total of pump Q?",
+      "image": {
+        "src": "media/t-matrix.svg",
+        "alt": "Table. Quiet, weight 1: pump P 5 points, Q 2. Low price, weight 2: P 3, Q 4. Easy to repair, weight 4: P 2, Q 3."
+      },
+      "answer": 22,
+      "unit": "points",
+      "hints": [
+        {
+          "text": "Multiply each number of points by its weight.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$1 \\times 2 + 2 \\times 4 + 4 \\times 3 = 2 + 8 + 12 = 22$. Pump P gets 19.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 9,
+          "feedback": "You added the points without the weights."
+        },
+        {
+          "answer": 19,
+          "feedback": "This is pump P."
+        }
+      ]
+    },
+    {
+      "id": "check-must",
+      "type": "choice",
+      "skills": ["engineering.core.requirements"],
+      "prompt": "A stretcher must fit an elevator 2.1 m long. Design X is 2.0 m long and gets 24 points. Design Y is 2.2 m long and gets 31 points. Design Z is 1.9 m long and gets 22 points. Which one do you recommend?",
+      "options": [
+        {
+          "id": "a",
+          "text": "X"
+        },
+        {
+          "id": "b",
+          "text": "Y",
+          "feedback": "It is longer than the elevator."
+        },
+        {
+          "id": "c",
+          "text": "Z",
+          "feedback": "It fits. But is it the best of those that fit?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which designs meet the must?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Y fails the must. Of the two that are left, X has more points.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-units",
+      "type": "choice",
+      "skills": ["engineering.core.estimates"],
+      "prompt": "You multiply a force in newtons by a distance in meters. Which unit does the result have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "newtons per meter",
+          "feedback": "This comes from dividing."
+        },
+        {
+          "id": "b",
+          "text": "newton-meters"
+        },
+        {
+          "id": "c",
+          "text": "meters per newton",
+          "feedback": "This comes from dividing as well."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What do you do with the units when you multiply?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Units multiply as numbers do. A newton-meter of work is also called a joule.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-flow",
+      "type": "numeric",
+      "skills": ["engineering.core.estimates"],
+      "prompt": "A pipe delivers 5 liters of water each second. How many cubic meters is that in one hour?",
+      "answer": 18,
+      "unit": "m³",
+      "hints": [
+        {
+          "text": "Find the liters in one hour first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 L/s × 3,600 s = 18,000 L, and this is 18 m³.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 18000,
+          "feedback": "These are liters."
+        },
+        {
+          "answer": 0.3,
+          "feedback": "This is for one minute."
+        },
+        {
+          "answer": 300,
+          "feedback": "These are the liters in one minute."
+        }
+      ]
+    },
+    {
+      "id": "check-factor",
+      "type": "numeric",
+      "skills": ["engineering.core.estimates"],
+      "prompt": "A lifting strap breaks at 42 kN. The rule asks for a safety factor of 7. What is the largest load that it may carry?",
+      "answer": 6,
+      "unit": "kN",
+      "hints": [
+        {
+          "text": "Is the load larger or smaller than the strength?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$42 \\div 7 = 6$ kN.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 294,
+          "feedback": "You multiplied. The load must be smaller than the strength."
+        },
+        {
+          "answer": 35,
+          "feedback": "Divide, and do not subtract."
+        }
+      ]
+    },
+    {
+      "id": "check-choose",
+      "type": "choice",
+      "skills": ["engineering.core.estimates"],
+      "prompt": "A gym orders a frame from which people hang by their hands. Nobody knows how hard they will swing, and the gym cannot test it often. Three safety factors are proposed. Which choice can you defend?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.2, because it saves the most steel and money",
+          "feedback": "A swing can add far more than 20% to the load."
+        },
+        {
+          "id": "b",
+          "text": "30, because more is always better",
+          "feedback": "It would be heavy and costly. A factor is a trade-off too."
+        },
+        {
+          "id": "c",
+          "text": "6, because the loads are poorly known"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens if it fails? How well are the loads known?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People hang on it, the loads are uncertain, and checks are rare. All three ask for a large reserve, but not for one without any limit.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-estimate",
+      "type": "choice",
+      "skills": ["engineering.core.estimates"],
+      "prompt": "About how many bricks does a garden wall need? It is 20 m long and 2 m high. Seen from the front, one brick with its joint is about 25 cm by 8 cm. The wall has a single row of bricks from front to back.",
+      "options": [
+        {
+          "id": "a",
+          "text": "about 200",
+          "feedback": "One brick covers 0.02 m², not 0.2 m²."
+        },
+        {
+          "id": "b",
+          "text": "about 2,000"
+        },
+        {
+          "id": "c",
+          "text": "about 20,000",
+          "feedback": "One brick covers 0.02 m², not 0.002 m²."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Find the area of the wall and of one brick, both in square meters.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The wall is 40 m². One brick covers 0.25 m × 0.08 m = 0.02 m². $40 \\div 0.02 = 2000$.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-risk",
+      "type": "choice",
+      "skills": ["engineering.core.ethics"],
+      "prompt": "A factory wants to skip the yearly check of its boiler. The owner would save money. Who gains, and who carries the risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The owner gains, and the maker of the boiler carries the risk.",
+          "feedback": "The boiler has left the maker. Who stands beside it?"
+        },
+        {
+          "id": "b",
+          "text": "The owner gains, and the workers near it carry the risk."
+        },
+        {
+          "id": "c",
+          "text": "The workers gain, and the customers far away carry the risk.",
+          "feedback": "The saving goes to the owner. And the customers are far away if it fails."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Who stands near the boiler?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They are there if it fails, and they gain little from the saving.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-written",
+      "type": "choice",
+      "skills": ["engineering.core.ethics"],
+      "prompt": "You test a child seat, and 2 of 200 break. The sales team asks you to write “all seats passed”. What fits the code of ethics?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Report 2 of 200, and ask to stop sales until the cause is known."
+        },
+        {
+          "id": "b",
+          "text": "Write “99% passed” and say nothing about the danger to anyone.",
+          "feedback": "The number is right, but the reader does not learn about the danger."
+        },
+        {
+          "id": "c",
+          "text": "Write what sales wants, because they know the customers better.",
+          "feedback": "Then parents trust a seat that can break."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do parents need to know?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The safety of the public comes first. The readers must learn about the danger.",
+      "difficulty": 2.9,
+      "sources": ["nspe"]
+    },
+    {
+      "id": "check-built",
+      "type": "choice",
+      "skills": ["engineering.core.ethics"],
+      "prompt": "A plan shows three lamps, each on its own hook in the ceiling. You visit the hall. The builder has hung lamp 2 from lamp 1, and lamp 3 from lamp 2. The builder says: “It looks better.” The hall opens tonight. What is your duty?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accept it, because the total weight of the lamps is still the same.",
+          "feedback": "The total is the same. But the top hook now carries all three lamps."
+        },
+        {
+          "id": "b",
+          "text": "Keep people away until the top hook is checked for all three."
+        },
+        {
+          "id": "c",
+          "text": "Make a note of it, and check the hook at the yearly visit next spring.",
+          "feedback": "Until then, people stand below a hook that nobody has checked."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which hook carries more now? Who stands below it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The top hook now carries three lamps in place of one. A change needs the same check as the plan, and people come before the opening.",
+      "difficulty": 3.4,
+      "sources": ["nist-hyatt", "nspe"]
+    },
+    {
+      "id": "check-act",
+      "type": "multi",
+      "skills": ["engineering.core.ethics"],
+      "prompt": "You choose a pump for a town. Your brother owns one of the three firms that offer pumps. You also have to design the electrical supply, and you have never done that. Choose *two* steps that fit an engineer’s duty.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell the town about your brother’s firm before you compare the pumps."
+        },
+        {
+          "id": "b",
+          "text": "Compare the pumps, and mention your brother only if his firm wins.",
+          "feedback": "Then the town cannot judge whether the comparison was fair."
+        },
+        {
+          "id": "c",
+          "text": "Ask an engineer who knows electrical supply to do that part."
+        },
+        {
+          "id": "d",
+          "text": "Copy the supply of another town, and sign it.",
+          "feedback": "You would sign something that you cannot judge."
+        }
+      ],
+      "answers": ["a", "c"],
+      "hints": [
+        {
+          "text": "What should the town know? What can you truly judge?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The town must know what could bend your judgment. And engineers work only in fields that they know.",
+      "difficulty": 3.4,
+      "sources": ["nspe"]
+    }
+  ]
+}

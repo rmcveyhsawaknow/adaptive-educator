@@ -18,6 +18,18 @@ This project is for anyone who wants to learn or teach, so both the code and the
 
 Do not add material that is "all rights reserved", non-commercial (NC), no-derivatives (ND) or share-alike (SA), or whose license you cannot confirm at its source. Share-alike material would force its license onto the content built from it.
 
+## Sources that agents may read
+
+Agents write and review the content, so the terms for AI use count as well as the license.
+
+- **Do not open, paste, quote or cite a page whose terms forbid use with AI.** OpenStax is the main case. Its books are CC BY-NC-SA 4.0 and may not be fed into large language models or AI offerings without written permission. Use a public agency or an openly licensed page that says the same.
+- **Links from before this rule** stay until the course, item bank or model is changed for another reason. Then replace them, and check the fact with the new source. A link copies nothing, so a course that has passed its review stays passed.
+- **A fact is free to use, and its wording is not.** Write it in our own words, also when the license of the page is open.
+
+This was decided on [issue #701](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/701).
+
+## Third-party files
+
 Every third-party file gets a row in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) in the same pull request: file, author, license, source link and changes made.
 
 ## Education standards and trade references

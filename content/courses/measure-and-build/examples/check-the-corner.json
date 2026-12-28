@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "check-the-corner",
+  "title": "Will the cabinet door close?",
+  "industry": "manufacturing",
+  "skills": ["practical.measuring.square-level"],
+  "scenario": "A shop builds cabinets that are 36 inches tall. If a corner is not square, the top ends up to one side. The door then rubs on the frame.",
+  "input": {
+    "ask": "How much is the corner off over 6 inches?",
+    "options": [
+      {
+        "label": "0 inches",
+        "result": 0,
+        "familiar": 0,
+        "says": "The corner is square. The check took a few seconds."
+      },
+      {
+        "label": "1/16 inch",
+        "result": 0,
+        "familiar": 6,
+        "says": "It looks fine to the eye. Over the whole height it is six times as much."
+      },
+      {
+        "label": "1/8 inch",
+        "result": 0,
+        "familiar": 12,
+        "says": "The door will rub. Fixing it before the glue dries is easy."
+      },
+      {
+        "label": "3/16 inch",
+        "result": 0,
+        "familiar": 18,
+        "says": "The top is now more than an inch to one side. The door cannot close, and the wood may be wasted."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Lean at the top, in sixteenths",
+    "better": "less"
+  },
+  "method": {
+    "name": "Check with a square",
+    "about": "Hold a square in the corner, and correct it before fastening."
+  },
+  "familiar": {
+    "name": "Trust the eye",
+    "about": "Fasten it if it looks right."
+  },
+  "leavesOut": [
+    "A square that was dropped may be wrong itself.",
+    "Floors and walls in old houses are often not level."
+  ],
+  "numbers": "made-up"
+}

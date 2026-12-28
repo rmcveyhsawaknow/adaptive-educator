@@ -30,14 +30,18 @@ export const FAMILIES = ['trade', 'technical', 'advanced'] as const
 export type PathwayFamily = (typeof FAMILIES)[number]
 
 /** What the engine needs to know about a path. The cards of the content index have it. */
-export interface PathwayProfile {
-  id: string
+export interface PathwayProfile extends FitProfile {
   family: PathwayFamily
+}
+
+/** What matters somewhere, on a path or in a field. */
+export interface FitProfile {
+  id: string
   aptitudes: Partial<Record<Dimension, number>>
   interests: InterestProfile
 }
 
-export interface Suggestion<P extends PathwayProfile> {
+export interface Suggestion<P extends FitProfile> {
   pathway: P
   /** From -1 to 1. Only for ordering. Do not show it, because it is not a chance of success. */
   match: number
@@ -53,7 +57,7 @@ export interface Suggestion<P extends PathwayProfile> {
   reason: string
 }
 
-type Missing = 'strengths' | 'interests'
+export type Missing = 'strengths' | 'interests'
 
 export interface Suggestions<P extends PathwayProfile> {
   /** What is still missing. Empty when there is enough to suggest from. */
@@ -80,7 +84,7 @@ const averageOf = <T extends string>(names: readonly T[], profile: Partial<Recor
   names.reduce((sum, name) => sum + (profile[name] ?? 0), 0) / names.length
 
 /** All paths, best match first. It does not ask whether there is enough evidence. */
-export function rankPathways<P extends PathwayProfile>(
+export function rankPathways<P extends FitProfile>(
   strengths: Partial<Record<Dimension, number>>,
   interests: InterestValues,
   pathways: readonly P[],
@@ -98,15 +102,15 @@ export function rankPathways<P extends PathwayProfile>(
     .sort((a, b) => b.match - a.match)
 }
 
-/** Everything about the learner that says something about paths. */
-interface Evidence {
+/** Everything about the learner that says something about paths, fields and industries. */
+export interface Evidence {
   missing: Missing[]
   strengths: Strength[]
   scores: Partial<Record<Dimension, number>>
   interests: InterestValues
 }
 
-function evidenceOf(
+export function evidenceOf(
   graph: SkillGraph,
   { mastery, records }: EngineState,
   time: number,
@@ -161,7 +165,7 @@ export function explainPathway<P extends PathwayProfile>(
   return explain(rankPathways(evidence.scores, evidence.interests, [pathway])[0]!, evidence)
 }
 
-function explain<P extends PathwayProfile>(
+export function explain<P extends FitProfile>(
   { pathway, match }: { pathway: P; match: number },
   { strengths, interests }: Evidence,
 ): Suggestion<P> {

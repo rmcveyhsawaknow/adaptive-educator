@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "check-the-first-part",
+  "title": "How many chair legs go to waste?",
+  "industry": "wholesale-distribution",
+  "skills": ["practical.working.quality-check", "practical.working.follow-instructions"],
+  "scenario": "A company orders chair legs from a small shop. The stop on the saw has moved, so each leg is too short. The shop can check the first leg against the plan or check at the end.",
+  "input": {
+    "ask": "How many legs are cut before the end check?",
+    "options": [
+      {
+        "label": "1 leg",
+        "result": 1,
+        "familiar": 1,
+        "says": "With one leg, the check comes at the same time."
+      },
+      {
+        "label": "10 legs",
+        "result": 1,
+        "familiar": 10,
+        "says": "A look at the first leg would have saved nine."
+      },
+      {
+        "label": "40 legs",
+        "result": 1,
+        "familiar": 40,
+        "says": "The wood for ten chairs is gone."
+      },
+      {
+        "label": "200 legs",
+        "result": 1,
+        "familiar": 200,
+        "says": "The same mistake was made again and again, very neatly."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Legs that are too short",
+    "better": "less"
+  },
+  "method": {
+    "name": "Check the first one",
+    "about": "Measure the first leg against the plan, and set the stop again if it is off."
+  },
+  "familiar": {
+    "name": "Check at the end",
+    "about": "Cut all legs, then measure."
+  },
+  "leavesOut": [
+    "The stop can also move later, so the shop checks again now and then.",
+    "Too short is lost. Too long can be fixed."
+  ],
+  "numbers": "made-up"
+}

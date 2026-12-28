@@ -1,12 +1,13 @@
 // One field or industry: what it is, how the learner is doing, ways to work in it, and where to start.
 import { JOB_LEVELS, type JobLevel } from '../../../schema/field-names.ts'
 import type { GradeBand } from '../../../schema/content.ts'
-import { el, icon, progress, type Child, type IconName } from '../../../ui'
+import { button, el, icon, progress, type Child, type IconName } from '../../../ui'
 import { Narrator } from '../../narrator.ts'
 import { hrefTo, type Route } from '../../router.ts'
 import type { Screen } from '../../screen.ts'
 import { findSpeaker } from '../../speech.ts'
 import { speakable } from '../../text/speakable.ts'
+import { needSection, type NeedOptions } from './need.ts'
 import { GRADE_BANDS } from '../grade-bands.ts'
 import { mapRoute, routeOf, skillWords, type Entry, type Progress } from './load.ts'
 
@@ -15,6 +16,7 @@ const LEVELS: Record<JobLevel, { title: string; icon: IconName }> = {
   professional: { title: 'Professional', icon: 'people' },
   researcher: { title: 'Researcher', icon: 'flask' },
 }
+const TODAY = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' })
 /** Courses listed before the rest are folded away. */
 const FIRST = 5
 
@@ -44,7 +46,18 @@ const links = (rows: readonly Row[]) =>
 
 export async function detail(
   { kind, place, joined, pathways, courses, examples }: Entry,
-  { made, band, grownUps }: { made: Progress | undefined; band: GradeBand | undefined; grownUps: boolean },
+  {
+    made,
+    band,
+    grownUps,
+    need,
+  }: {
+    made: Progress | undefined
+    band: GradeBand | undefined
+    grownUps: boolean
+    /** Left out for young learners. */
+    need: NeedOptions | undefined
+  },
 ): Promise<Screen> {
   const ways = JOB_LEVELS.flatMap((level) => {
     const day = place.days[level]
@@ -60,6 +73,13 @@ export async function detail(
         ].join(' '),
       }))
     : undefined
+
+  const print = button('Print or save as PDF', { onPress: () => window.print() })
+  print.classList.add('not-on-paper')
+  // On paper nothing can be opened, and every number has to stand with its source.
+  const unfold = () => {
+    for (const part of document.querySelectorAll<HTMLDetailsElement>('.need details')) part.open = true
+  }
 
   // Those for the learner's own grades come first. Every other one is still here.
   const rows = [...courses]
@@ -96,6 +116,7 @@ export async function detail(
           ),
         ),
       ),
+      need && needSection(need),
       ...(joined.length
         ? [
             heading(industry ? 'Fields that lead here' : 'Industries that use it'),
@@ -150,10 +171,14 @@ export async function detail(
               : [el('p', {}, 'The courses for this field are still being written.')]),
           ]),
       ...(!industry && examples.length ? [heading('Examples from work'), exampleLinks(examples)] : []),
+      need && print,
+      el('small', { class: 'only-on-paper' }, `From Adaptive Educator, ${TODAY.format()}.`),
     ],
     tab: 'paths',
     back: mapRoute(grownUps),
+    enter: () => window.addEventListener('beforeprint', unfold),
     destroy() {
+      window.removeEventListener('beforeprint', unfold)
       narrator.stop()
       listen?.release()
     },

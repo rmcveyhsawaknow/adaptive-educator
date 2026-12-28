@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "robot-bug",
+  "title": "How early should the robot's bug be found?",
+  "industry": "manufacturing",
+  "skills": ["computing.programming.debug", "computing.algorithms.check-algorithm"],
+  "scenario": "A robot puts lids on jars. Its program has a bug, and every tenth lid sits wrong. The team can check the program with test jars or start right away.",
+  "input": {
+    "ask": "How many jars run before someone looks?",
+    "options": [
+      {
+        "label": "0 jars",
+        "result": 0,
+        "familiar": 0,
+        "says": "Nothing has been made yet, so nothing is lost."
+      },
+      {
+        "label": "50 jars",
+        "result": 0,
+        "familiar": 5,
+        "says": "A few jars go in the trash. A short test with a row of jars would have shown the bug."
+      },
+      {
+        "label": "200 jars",
+        "result": 0,
+        "familiar": 20,
+        "says": "The loss grows while nobody looks."
+      },
+      {
+        "label": "1,000 jars",
+        "result": 0,
+        "familiar": 100,
+        "says": "Now a whole shelf has to be opened again. Ten minutes of testing would have saved it."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Bad jars",
+    "better": "less"
+  },
+  "method": {
+    "name": "Test first",
+    "about": "Walk through the program, try it with test jars, and fix the step that goes wrong."
+  },
+  "familiar": {
+    "name": "Start and see",
+    "about": "Run the robot and fix it when someone complains."
+  },
+  "leavesOut": ["Tests cannot find every bug.", "A stopped line costs money too."],
+  "numbers": "made-up"
+}
