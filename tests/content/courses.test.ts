@@ -687,6 +687,26 @@ describe('the lab of Read with ease', () => {
   })
 })
 
+describe('the lab of Write to tell and to explain', () => {
+  it('refuses weak, broken and stray cards, and takes the good ones in any order', async () => {
+    const { session, act, attempt } = await startLab('write-to-tell', 'mend-the-report')
+    for (const [chart, card] of [
+      ['chart-start', 'hello'],
+      ['chart-leaks', 'because'],
+      ['chart-leaks', 'bike'],
+      ['chart-end', 'the-end'],
+      ['chart-rain', 'taps'],
+    ]) {
+      act(chart!, 'place', card)
+      expect(session.feedback?.kind, card).toBe('miss')
+    }
+    for (const id of ['put-ending', 'put-taps', 'put-storm', 'put-topic', 'put-ring', 'put-barrels']) {
+      attempt(id)
+      expect(session.isDone(id), id).toBe(true)
+    }
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',
