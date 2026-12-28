@@ -502,11 +502,24 @@ describe('the hand bath of Energy moves', () => {
     upTo('pour-one')
     for (let i = 0; i < 3; i++) act('beaker', 'use', 'water')
     act('sink', 'use', 'beaker')
-    attempt('beaker-on')
-    attempt('pour-one')
-    attempt('heat-one')
-    attempt('read-one')
+    for (const id of ['pour-one', 'beaker-on-one', 'start-one', 'heat-one', 'read-one']) attempt(id)
     expect(session.isDone('read-one')).toBe(true)
+  })
+
+  it('asks for the water before the plate goes on', async () => {
+    const { session, upTo, attempt } = await startLab('energy-moves', 'hand-bath')
+    upTo('pour-one')
+    attempt('start-one')
+    expect(session.isDone('start-one')).toBe(false)
+    expect(session.feedback?.kind).toBe('order')
+  })
+
+  it('goes on when the plate was switched on too early in try 2', async () => {
+    const { session, upTo, attempt, act } = await startLab('energy-moves', 'hand-bath')
+    upTo('pour-two')
+    act('plate', 'switch-on')
+    for (const id of ['pour-two', 'beaker-on-two', 'start-two', 'heat-two', 'read-two']) attempt(id)
+    expect(session.isDone('read-two')).toBe(true)
   })
 
   it.each([
@@ -514,13 +527,14 @@ describe('the hand bath of Energy moves', () => {
     ['200 mL', 4, 2],
     ['250 mL for 3 minutes', 5, 3],
   ])('does not accept %s as a design', async (_, pours, minutes) => {
-    const { session, upTo, act } = await startLab('energy-moves', 'hand-bath')
-    upTo('read-three')
+    const { session, upTo, act, attempt } = await startLab('energy-moves', 'hand-bath')
+    upTo('pour-three')
     for (let i = 0; i < pours; i++) act('beaker', 'use', 'water')
+    for (const id of ['pour-three', 'beaker-on-three', 'start-three']) attempt(id)
     for (let i = 0; i < minutes; i++) act('beaker', 'use', 'timer')
     act('beaker', 'measure', 'thermometer')
     expect(session.isDone('read-three')).toBe(false)
-    expect(session.feedback?.text).toMatch(/Empty the beaker into the sink/)
+    expect(session.feedback?.text).toMatch(/empty the beaker into the sink/i)
   })
 })
 

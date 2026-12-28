@@ -10,7 +10,7 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.practices.prototype", "science.practices.read-data", "science.energy.heat-transfer"],
   "difficulty": 1.2,
-  "goal": "Design a small hand bath. After 2 minutes on the hot plate, the water should be 36 to 40 °C warm. You can only change how much water you use. First put on the goggles. Rinse the beaker, put it on the hot plate and switch the plate on. Try 1: pour in 100 mL, let 2 minutes pass and measure. Empty the beaker into the sink, and put it back on the plate. Try 2: do the same with 200 mL. Then choose your own amount for try 3, and show that it works. Switch the plate off at the end.",
+  "goal": "Design a small hand bath. After 2 minutes on the hot plate, the water should be 36 to 40 °C warm. You can only change how much water you use. First put on the goggles, and rinse the beaker. Try 1: pour in 100 mL, and put the beaker on the hot plate. Then switch the plate on, let 2 minutes pass and measure. Switch the plate off, and empty the beaker into the sink. Try 2: do the same with 200 mL. Then choose your own amount for try 3, and show that it works. Switch the plate off at the end. Never heat the empty beaker. If cold water hits hot glass, the glass can crack.",
   "materials": [
     {
       "id": "goggles",
@@ -75,10 +75,33 @@
           },
           "hint": "Pick up the beaker. Then use it on the sink.",
           "feedback": "Pick up the beaker, and use it on the sink."
+        }
+      ]
+    },
+    {
+      "id": "try-one",
+      "title": "Try 1: a little water",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "pour-one",
+          "instruction": "Pour 100 mL of water into the beaker. The water always goes in first. Cold water can crack a hot, empty glass.",
+          "action": "use",
+          "target": "beaker",
+          "with": "water",
+          "check": {
+            "type": "range",
+            "property": "volume",
+            "min": 100,
+            "max": 100,
+            "unit": "mL"
+          },
+          "hint": "One pour is 50 mL. How many do you need?",
+          "feedback": "For try 1, the beaker should hold 100 mL. Empty it into the sink, and pour again."
         },
         {
-          "id": "beaker-on",
-          "instruction": "Put the empty beaker on the hot plate.",
+          "id": "beaker-on-one",
+          "instruction": "Put the beaker on the hot plate.",
           "action": "place",
           "target": "beaker",
           "to": "plate",
@@ -92,37 +115,14 @@
           "feedback": "The beaker goes on the hot plate."
         },
         {
-          "id": "plate-on",
-          "instruction": "Switch the hot plate on.",
+          "id": "start-one",
+          "instruction": "Now switch the hot plate on.",
           "action": "switch-on",
           "target": "plate",
           "check": {
             "type": "done"
           },
           "hint": "Go to the hot plate and use its switch."
-        }
-      ]
-    },
-    {
-      "id": "try-one",
-      "title": "Try 1: a little water",
-      "ordered": true,
-      "steps": [
-        {
-          "id": "pour-one",
-          "instruction": "Pour in 100 mL of water.",
-          "action": "use",
-          "target": "beaker",
-          "with": "water",
-          "check": {
-            "type": "range",
-            "property": "volume",
-            "min": 100,
-            "max": 100,
-            "unit": "mL"
-          },
-          "hint": "One pour is 50 mL. How many do you need?",
-          "feedback": "For try 1, the beaker should hold 100 mL. Empty it into the sink, put it back on the plate, and pour again."
         },
         {
           "id": "heat-one",
@@ -138,7 +138,7 @@
             "unit": "°C"
           },
           "hint": "Use the timer on the beaker two times. Each time, one minute passes.",
-          "feedback": "Try 1 needs 100 mL on the plate, with the plate on, for 2 minutes. If it went wrong, empty the beaker into the sink and start this try again."
+          "feedback": "Try 1 needs 100 mL on the plate, with the plate on, for 2 minutes. If it went wrong, switch the plate off, and empty the beaker into the sink. Pour in the water again, put the beaker on the plate, and switch it on."
         },
         {
           "id": "read-one",
@@ -154,11 +154,21 @@
             "unit": "°C"
           },
           "hint": "Use the thermometer on the beaker.",
-          "feedback": "Try 1 is 100 mL after 2 minutes. If it went wrong, empty the beaker into the sink and start this try again."
+          "feedback": "Try 1 is 100 mL after 2 minutes. If it went wrong, switch the plate off, and empty the beaker into the sink. Pour in the water again, put the beaker on the plate, and switch it on."
+        },
+        {
+          "id": "stop-one",
+          "instruction": "Too hot for a hand bath. Switch the hot plate off before you lift the beaker.",
+          "action": "switch-off",
+          "target": "plate",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Go to the hot plate and use its switch."
         },
         {
           "id": "empty-one",
-          "instruction": "Too hot. Empty the beaker into the sink.",
+          "instruction": "Empty the beaker into the sink. In a real lab, use tongs or heat-proof gloves for a beaker that comes off a hot plate.",
           "action": "use",
           "target": "sink",
           "with": "beaker",
@@ -176,21 +186,6 @@
       "ordered": true,
       "steps": [
         {
-          "id": "back-two",
-          "instruction": "Put the beaker back on the hot plate.",
-          "action": "place",
-          "target": "beaker",
-          "to": "plate",
-          "check": {
-            "type": "range",
-            "property": "placed",
-            "min": 1,
-            "max": 1
-          },
-          "hint": "Use the beaker on the hot plate.",
-          "feedback": "The beaker goes on the hot plate."
-        },
-        {
           "id": "pour-two",
           "instruction": "Change one thing: the amount. Pour in 200 mL.",
           "action": "use",
@@ -204,7 +199,32 @@
             "unit": "mL"
           },
           "hint": "One pour is 50 mL. How many do you need?",
-          "feedback": "For try 2, the beaker should hold 200 mL. Empty it into the sink, put it back on the plate, and pour again."
+          "feedback": "For try 2, the beaker should hold 200 mL. Empty it into the sink, and pour again."
+        },
+        {
+          "id": "beaker-on-two",
+          "instruction": "Put the beaker back on the hot plate.",
+          "action": "place",
+          "target": "beaker",
+          "to": "plate",
+          "check": {
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
+          },
+          "hint": "Pick up the beaker. Then use it on the hot plate.",
+          "feedback": "The beaker goes on the hot plate."
+        },
+        {
+          "id": "start-two",
+          "instruction": "Switch the hot plate on.",
+          "action": "switch-on",
+          "target": "plate",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Go to the hot plate and use its switch."
         },
         {
           "id": "heat-two",
@@ -220,7 +240,7 @@
             "unit": "°C"
           },
           "hint": "Use the timer on the beaker two times. Each time, one minute passes.",
-          "feedback": "Try 2 needs 200 mL on the plate for 2 minutes. If it went wrong, empty the beaker into the sink and start this try again."
+          "feedback": "Try 2 needs 200 mL on the plate, with the plate on, for 2 minutes. If it went wrong, switch the plate off, and empty the beaker into the sink. Pour in the water again, put the beaker on the plate, and switch it on."
         },
         {
           "id": "read-two",
@@ -236,11 +256,21 @@
             "unit": "°C"
           },
           "hint": "Use the thermometer on the beaker.",
-          "feedback": "Try 2 is 200 mL after 2 minutes. If it went wrong, empty the beaker into the sink and start this try again."
+          "feedback": "Try 2 is 200 mL after 2 minutes. If it went wrong, switch the plate off, and empty the beaker into the sink. Pour in the water again, put the beaker on the plate, and switch it on."
+        },
+        {
+          "id": "stop-two",
+          "instruction": "Not warm enough. Switch the hot plate off.",
+          "action": "switch-off",
+          "target": "plate",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Go to the hot plate and use its switch."
         },
         {
           "id": "empty-two",
-          "instruction": "Not warm enough. Empty the beaker into the sink.",
+          "instruction": "Empty the beaker into the sink.",
           "action": "use",
           "target": "sink",
           "with": "beaker",
@@ -258,8 +288,24 @@
       "ordered": true,
       "steps": [
         {
-          "id": "back-three",
-          "instruction": "Put the beaker back on the hot plate.",
+          "id": "pour-three",
+          "instruction": "Look at your two results. Which amount should end between 36 and 40 °C? Pour all of it in now.",
+          "action": "use",
+          "target": "beaker",
+          "with": "water",
+          "check": {
+            "type": "range",
+            "property": "volume",
+            "min": 100,
+            "max": 200,
+            "unit": "mL"
+          },
+          "hint": "One try was too hot, and one was not warm enough. Try an amount between the two.",
+          "feedback": "With this amount, 2 minutes on the plate cannot end between 36 and 40 °C. Choose an amount between 100 and 200 mL. If there is too much in the beaker, empty it into the sink first."
+        },
+        {
+          "id": "beaker-on-three",
+          "instruction": "Put the beaker on the hot plate.",
           "action": "place",
           "target": "beaker",
           "to": "plate",
@@ -269,12 +315,22 @@
             "min": 1,
             "max": 1
           },
-          "hint": "Use the beaker on the hot plate.",
+          "hint": "Pick up the beaker. Then use it on the hot plate.",
           "feedback": "The beaker goes on the hot plate."
         },
         {
+          "id": "start-three",
+          "instruction": "Switch the hot plate on.",
+          "action": "switch-on",
+          "target": "plate",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Go to the hot plate and use its switch."
+        },
+        {
           "id": "read-three",
-          "instruction": "Look at your two results. Which amount should end between 36 and 40 °C? Pour it in, let 2 minutes pass, and measure.",
+          "instruction": "Let 2 minutes pass, and measure. Does your design work?",
           "action": "measure",
           "target": "beaker",
           "with": "thermometer",
@@ -285,8 +341,8 @@
             "max": 40,
             "unit": "°C"
           },
-          "hint": "One try was too hot, and one was not warm enough. Try an amount between the two.",
-          "feedback": "Not between 36 and 40 °C. Too hot? Use more water. Not warm enough? Use less. Empty the beaker into the sink, put it back on the plate, and try again with 2 minutes.",
+          "hint": "Use the timer two times. Then use the thermometer.",
+          "feedback": "Not between 36 and 40 °C. Too hot? Use more water. Not warm enough? Use less. Switch the plate off, and empty the beaker into the sink. Pour in the new amount, put the beaker on the plate, and switch it on. Then try again with 2 minutes.",
           "given": [
             {
               "target": "beaker",
@@ -297,7 +353,7 @@
                 "max": 200,
                 "unit": "mL"
               },
-              "feedback": "With this amount, 2 minutes on the plate cannot end between 36 and 40 °C. Empty the beaker into the sink, and choose an amount between 100 and 200 mL."
+              "feedback": "With this amount, 2 minutes on the plate cannot end between 36 and 40 °C. Switch the plate off. Empty the beaker into the sink, and choose an amount between 100 and 200 mL."
             }
           ]
         },
@@ -325,5 +381,5 @@
     "targetMinutes": 18,
     "passScore": 0.7
   },
-  "sources": ["flinn-hot", "openstax-11-2"]
+  "sources": ["flinn-hot", "fisher-glass", "openstax-11-2"]
 }
