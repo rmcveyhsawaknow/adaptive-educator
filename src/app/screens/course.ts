@@ -3,7 +3,10 @@ import { el, icon, note, type IconName } from '../../ui'
 import { NotFoundError } from '../content.ts'
 import { hrefTo, type Route } from '../router.ts'
 import type { Screen, ShowScreen } from '../screen.ts'
-import { industryNames } from '../example/industries.ts'
+import { industriesOf } from '../example/industries.ts'
+import { Narrator } from '../narrator.ts'
+import { findSpeaker } from '../speech.ts'
+import { routeOf } from './fields/load.ts'
 import { markdown } from '../text/markdown.ts'
 import { GRADE_BANDS } from './grade-bands.ts'
 
@@ -24,6 +27,7 @@ const ROOMS: Record<NonNullable<CourseCard['environment']['room']>, string> = {
   workshop: 'Workshop',
   'science-lab': 'Science lab',
   'field-station': 'Field station outdoors',
+  'test-hall': 'Engineering test hall',
 }
 const placeOf = ({ room, kind }: CourseCard['environment']) => (room ? ROOMS[room] : PLACES[kind])
 
@@ -45,7 +49,26 @@ export const course: ShowScreen<{ name: 'course'; course?: string }> = async ({ 
   if (!route.course) return list(courses, new Map(subjects.map(({ id, title }) => [id, title])))
   const card = courses.find(({ id }) => id === route.course)
   if (!card) throw new NotFoundError(route.course)
-  const names = card.examples ? await industryNames(content) : new Map<string, string>()
+  const { people = [], examples = [] } = card
+  const atWork = people.length + examples.length > 0
+  const industries = atWork ? await industriesOf(content) : undefined
+  const narrator = new Narrator(people.length ? await findSpeaker() : undefined)
+  const listen = narrator.can()
+    ? narrator.button(() => ({ words: people.map(({ who, does }) => `${who}. ${does}`).join(' ') }))
+    : undefined
+  const person = ({ industry: id, who, does }: (typeof people)[number]) => {
+    const industry = industries?.get(id)
+    return el(
+      'li',
+      { class: 'card' },
+      el('b', {}, icon(industry?.icon ?? 'people'), ' ', who),
+      el('p', {}, does),
+      // The youngest stay inside the course.
+      industry &&
+        card.gradeBand !== 'k-2' &&
+        el('a', { href: hrefTo(routeOf('industries', id)) }, industry.title),
+    )
+  }
   return {
     title: card.title,
     content: [
@@ -68,28 +91,31 @@ export const course: ShowScreen<{ name: 'course'; course?: string }> = async ({ 
         ),
       ),
       el('p', {}, 'Already know this? Take the assessment first.'),
-      ...(card.examples
-        ? [
-            el('h2', {}, 'Where people use this'),
-            el(
-              'ul',
-              { class: 'link-list' },
-              ...card.examples.map(({ id, title, industry }) =>
-                row(
-                  { name: 'example', course: card.id, id },
-                  'globe',
-                  title,
-                  names.get(industry) ?? 'At work',
-                ),
-              ),
+      atWork && el('h2', {}, 'Where people use this'),
+      listen && el('div', {}, listen.element),
+      people.length > 0 && el('ul', { class: 'people-list' }, ...people.map(person)),
+      examples.length > 0 &&
+        el(
+          'ul',
+          { class: 'link-list' },
+          ...examples.map(({ id, title, industry }) =>
+            row(
+              { name: 'example', course: card.id, id },
+              'globe',
+              title,
+              industries?.get(industry)?.title ?? 'At work',
             ),
-          ]
-        : []),
+          ),
+        ),
       card.environment.kind === 'trade' &&
         note('stop', 'Practice here teaches steps and safety. It does not replace hands-on training.'),
     ],
     tab: 'courses',
     back: { name: 'course' },
+    destroy() {
+      narrator.stop()
+      listen?.release()
+    },
   }
 }
 

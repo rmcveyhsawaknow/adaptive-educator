@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "medicine-tracer",
+  "title": "How early must the hospital order?",
+  "industry": "healthcare",
+  "skills": ["science.matter.nuclear"],
+  "scenario": "A hospital uses a material whose rays a special camera can see. It fades away on its own. Its half-life is 6 hours. The doctors need 100 units when the patient is on the table.",
+  "input": {
+    "ask": "How many hours does the delivery take?",
+    "options": [
+      {
+        "label": "0 hours",
+        "result": 100,
+        "familiar": 100,
+        "says": "Made in the house, nothing is lost on the way."
+      },
+      {
+        "label": "6 hours",
+        "result": 200,
+        "familiar": 100,
+        "says": "Half of it is gone after one half-life. The hospital has to order twice as much."
+      },
+      {
+        "label": "12 hours",
+        "result": 400,
+        "familiar": 100,
+        "says": "Two half-lives need four times the amount, not three times."
+      },
+      {
+        "label": "24 hours",
+        "result": 1600,
+        "familiar": 100,
+        "says": "After a day, only a small part is left. A closer supplier would be better."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Units to order"
+  },
+  "method": {
+    "name": "Count the half-lives",
+    "about": "Double the order for each half-life on the way."
+  },
+  "familiar": {
+    "name": "Order what you need",
+    "about": "Order 100 units."
+  },
+  "leavesOut": [
+    "More material on the road means more care for the driver.",
+    "The hospital has to keep every dose as low as it can."
+  ],
+  "numbers": "made-up"
+}

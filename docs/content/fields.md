@@ -102,6 +102,16 @@ For a single number, such as one about the whole world or from a survey:
 
 A driver is a reason why the need moves beyond the official ten years. It has a `title`, a `body`, a `direction` (`rising`, `steady`, `falling`, `unknown`), a `place`, the `fields` or `industries` it moves, `sources`, and optionally `until`, the year its source looks ahead to. It has no number, because nobody counts jobs that far ahead.
 
+## People
+
+`people` in `course.json` names one to three people who use what the course teaches. Learners up to grade 5 get them in place of an example, because comparing two methods is too much for them. The page of the course shows them under "Where people use this" and reads them aloud. From grade 3 the industry is a link.
+
+```json
+"people": [{ "industry": "food-beverage", "who": "A baker", "does": "Counts eggs in tens to fill the boxes." }]
+```
+
+`who` has up to 40 characters, and `does` is one sentence with up to 140. Say what the person does with the skills of this course, in words a learner of that grade reads. No pay, no need and no "you could become". Vary who does the work, and do not name a real person or company. Like every change to a course, it asks for a review of the new part.
+
 ## Example
 
 `content/courses/<course>/examples/<id>.json`. An example stands beside the units. A course is complete without it, and it does not count toward progress. It is part of the course for its [review](../quality/content-review.md), so adding one to a reviewed course asks for a review of the example.

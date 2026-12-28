@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "sources-that-agree",
+  "title": "How sure can the paper be?",
+  "industry": "media-entertainment",
+  "skills": ["ela.writing.research-project"],
+  "scenario": "A newspaper hears that a factory will close. Printing it wrongly would scare 500 families. The reporter looks for sources that do not know of each other.",
+  "input": {
+    "ask": "How many separate sources say the same?",
+    "options": [
+      {
+        "label": "1 source",
+        "result": 60,
+        "familiar": 60,
+        "says": "One voice is no more than a rumor."
+      },
+      {
+        "label": "2 sources",
+        "result": 69,
+        "familiar": 60,
+        "says": "It is less likely that both are wrong."
+      },
+      {
+        "label": "3 sources",
+        "result": 77,
+        "familiar": 60,
+        "says": "The story is now much more likely than not. The paper can name what it knows and what it does not."
+      },
+      {
+        "label": "4 sources",
+        "result": 84,
+        "familiar": 60,
+        "says": "Some doubt is left. The reporter also asks the factory for its side."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Chance that the story is true",
+    "unit": "%",
+    "better": "more"
+  },
+  "method": {
+    "name": "Ask separate sources",
+    "about": "Check that they do not all repeat the same person."
+  },
+  "familiar": {
+    "name": "Be the first",
+    "about": "Print it at once with one source."
+  },
+  "leavesOut": ["Ten websites can all copy one mistake.", "Real life does not give such exact chances."],
+  "numbers": "made-up"
+}
