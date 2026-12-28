@@ -105,6 +105,15 @@ describe('the ground of a site', () => {
     }
   })
 
+  it.each([1, 2, 3, 4, 5, 6])('never sinks a canoe near the shore, with hills %i', (seed) => {
+    for (const water of ['sea', 'lake'] as const)
+      for (let z = 30; z <= 60; z++)
+        for (const x of [-30, 5, 20]) {
+          const canoe = { x, z: -z, wide: 5.6, deep: 0.9 }
+          expect(levelGround(seed, water, [canoe]).under(canoe)).toBeGreaterThanOrEqual(-0.3)
+        }
+  })
+
   it('lets a boat float on the sea', () => {
     const boat = { x: 55, z: -50, wide: 4, deep: 2 }
     expect(levelGround(1, 'sea', [boat, { x: 55, z: -30, wide: 6, deep: 5 }]).under(boat)).toBe(-0.3)

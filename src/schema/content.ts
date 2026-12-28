@@ -698,7 +698,7 @@ const meters = (min: number, max: number) => z.number().min(min).max(max)
 /** Matches Site in src/env/places/journey.ts, which draws it. */
 const siteSchema = z.strictObject({
   land: z.enum(['desert', 'grass', 'forest', 'rock', 'snow']),
-  water: z.enum(['river', 'sea']).optional(),
+  water: z.enum(['river', 'sea', 'lake']).optional(),
   time: z.enum(['day', 'evening']).optional(),
   period: label.optional().describe('When it is, for example "About 2500 BCE"'),
   scenery: z

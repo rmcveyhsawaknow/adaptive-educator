@@ -29,7 +29,7 @@ export type Land = 'desert' | 'grass' | 'forest' | 'rock' | 'snow'
  */
 export interface Site {
   land: Land
-  water?: 'river' | 'sea'
+  water?: 'river' | 'sea' | 'lake'
   time?: 'day' | 'evening'
   /** When it is, as a label puts it, such as "About 2500 BCE". */
   period?: string
@@ -56,14 +56,18 @@ const LAND_WORDS: Record<Land, string> = {
 const WATER_WORDS = {
   river: ', and a river crosses in front of you',
   sea: ', and beyond the shore lies the sea',
+  lake: ', and beyond the shore lies a wide lake',
 }
+
+/** Water that ends the land, which a sea and a lake do in the same way. */
+export const isOpen = (water: Site['water']): boolean => water === 'sea' || water === 'lake'
 
 /** What the site looks like besides its points, for anyone who cannot see it. */
 export function siteWords({ land, water, time = 'day', scenery = [] }: Site): string {
   const around = [...new Set(scenery.map(({ form }) => form.replace('-', ' ')))]
   return [
     time === 'evening' ? 'It is evening, and the sky is orange.' : 'It is day, and the sky is light blue.',
-    `${water === 'sea' ? LAND_WORDS[land].replace('stretches to low hills', 'covers the ground') : LAND_WORDS[land]}${water ? WATER_WORDS[water] : ''}.`,
+    `${isOpen(water) ? LAND_WORDS[land].replace('stretches to low hills', 'covers the ground') : LAND_WORDS[land]}${water ? WATER_WORDS[water] : ''}.`,
     around.length > 0 && `Also in view: ${around.join(', ')}.`,
   ]
     .filter(Boolean)

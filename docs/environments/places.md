@@ -56,20 +56,20 @@ Pins that are close together fan out, on the globe and on both maps. Each needle
 | Field     | Values                                                                       |
 | --------- | ---------------------------------------------------------------------------- |
 | `land`    | `desert`, `grass`, `forest`, `rock`, `snow`                                  |
-| `water`   | `river` crosses the view from `z` 13 to 23. `sea` begins at about `z` 35 and ends the land there |
+| `water`   | `river` crosses the view from `z` 13 to 23. `sea` begins at about `z` 35 and ends the land there. `lake` looks the same, and the words call it a wide lake |
 | `time`    | `day` or `evening`                                                           |
 | `period`  | When it is. Labels of its points show it, unless a point has its own `date`  |
 | `scenery` | Things without words of their own. Up to about 30                                         |
 | `points`  | Things to look at closely. Up to 8                                           |
 
-`x` is meters to the right and `z` meters away, from a point 8 meters in front of the learner. `height` is in meters too. A large thing moves back by itself until it no longer blocks the view. The ground is level under each thing, and things that stand close together share one level. Nothing is drawn taller than 45 meters or farther out than `z` 80, so give the real size of a taller building in its story. A thing in the sea stands in the water, which suits a boat or an iceberg.
+`x` is meters to the right and `z` meters away, from a point 8 meters in front of the learner. `height` is in meters too. A large thing moves back by itself until it no longer blocks the view. The ground is level under each thing, and things that stand close together share one level. Nothing is drawn taller than 45 meters or farther out than `z` 80, so give the real size of a taller building in its story. A thing in the sea or in a lake stands in the water, which suits a `boat`, a `canoe`, an `iceberg` or a `stilt-house`.
 
 | For            | `form`, with its usual height                                                        |
 | -------------- | ------------------------------------------------------------------------------------ |
 | Monuments      | `pyramid` (30), `temple` (8), `gate` (9), `obelisk` (12), `statue` (6), `column` (5) |
-| Buildings      | `wall` (3), `tower` (15), `house` (4), `mud-house` (3), `tent` (2.5)                 |
+| Buildings      | `wall` (3), `tower` (15), `house` (4), `mud-house` (3), `tent` as a cone (2.5), `ger` as Mongolian herders live in, round, with a low sloping roof (2.5), `stilt-house` on posts, with a ladder (5) |
 | Plants         | `palm` (7), `tree` (7), `pine` (9), `cactus` (3), `bush` with few leaves (1), `grass` as a tuft (0.6)                                     |
-| Land and water | `rock` (1.5), `mountain` (40), `iceberg` (6), `boat` (4)                             |
+| Land and water | `rock` (1.5), `mountain` (40), `iceberg` (6), `boat` with a sail (4), `canoe` (1)                             |
 | Anything else  | `sign` (1.5)                                                                         |
 
 A site is a simple picture of a place, not a reconstruction. Say in the story what is known, what is guessed and how the real place differs. Do not show graves, sacred ceremonies or places that people ask others not to picture. Tell of them in words.
