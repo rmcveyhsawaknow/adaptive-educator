@@ -1,0 +1,650 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "statistics-check",
+  "minutes": 36,
+  "title": "Show what you can do",
+  "summary": "Twenty-one questions about comparing data, causes, studies and conditional probability.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-sd",
+      "type": "numeric",
+      "skills": ["math.data.compare-distributions"],
+      "prompt": "Find the standard deviation of 42, 48, 52 and 58. Divide by n. Round to one decimal place.",
+      "answer": 5.8,
+      "hints": [
+        {
+          "text": "Mean, distances, squares, mean of the squares, root.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The mean is 50. The squares are 64, 4, 4 and 64. 136 ÷ 4 = 34, and the root of 34 is about 5.8.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": 34,
+          "feedback": "Take the square root at the end."
+        },
+        {
+          "answer": 5,
+          "feedback": "This is the MAD. Square the distances first."
+        }
+      ]
+    },
+    {
+      "id": "check-spread",
+      "type": "choice",
+      "skills": ["math.data.compare-distributions"],
+      "prompt": "The dots show how many hours of sport the students in two classes do each week. What is true?",
+      "image": {
+        "src": "media/t-dots.svg",
+        "alt": "Dot plots of sport in hours. Class A: 5, 6, 6, 7, 7, 7, 8, 8, 9. Class B: 3, 4, 5, 7, 7, 7, 9, 10, 11."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Class B does more sport on average.",
+          "feedback": "Both are balanced around 7 hours."
+        },
+        {
+          "id": "b",
+          "text": "Both have the same median."
+        },
+        {
+          "id": "c",
+          "text": "Class A has the larger spread.",
+          "feedback": "Its dots lie closer together."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Find the middle dot of each class. Then look at how far the dots reach.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The median is 7 hours in both. But the hours in class B are more spread out.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "check-choose",
+      "type": "choice",
+      "skills": ["math.data.compare-distributions"],
+      "prompt": "You compare how long people waited in two clinics. In one of them, three people waited for more than five hours. Most others waited less than one. What do you compare?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the means",
+          "feedback": "The three long waits pull one of them up."
+        },
+        {
+          "id": "b",
+          "text": "the longest waits in each clinic",
+          "feedback": "They say nothing about a typical wait."
+        },
+        {
+          "id": "c",
+          "text": "the medians and the IQRs"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do outliers do to the mean?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One group has outliers. The median and the IQR hardly change because of them.",
+      "difficulty": 1.75
+    },
+    {
+      "id": "check-iqr",
+      "type": "numeric",
+      "skills": ["math.data.compare-distributions"],
+      "prompt": "Farm A picks 20, 22, 23, 25, 26, 28 and 30 boxes a day. Farm B picks 11, 15, 18, 24, 29, 35 and 60. How much larger is the IQR of farm B?",
+      "answer": 14,
+      "hints": [
+        {
+          "text": "Leave out the median. Find the middle of each half.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Farm A: 28 − 22 = 6. Farm B: 35 − 15 = 20. 20 − 6 = 14.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 20,
+          "feedback": "This is the IQR of farm B. Compare it with that of farm A."
+        },
+        {
+          "answer": 39,
+          "feedback": "You used the ranges."
+        }
+      ]
+    },
+    {
+      "id": "check-shape",
+      "type": "choice",
+      "skills": ["math.data.compare-distributions"],
+      "prompt": "The times of two groups of runners have the same median. Group A is symmetric. Group B is skewed right. What does this tell you about group B?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Most of its runners were much slower than group A.",
+          "feedback": "The medians are the same, so half of each group is at or below the same time."
+        },
+        {
+          "id": "b",
+          "text": "A few of its runners were much slower than the rest."
+        },
+        {
+          "id": "c",
+          "text": "A few of its runners were much faster than the rest.",
+          "feedback": "Then the long tail would go to the left, to the short times."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which times are in the long tail?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Skewed right means a long tail toward the large numbers. Here, these are long times.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-outlier",
+      "type": "choice",
+      "skills": ["math.data.compare-distributions"],
+      "prompt": "One runner’s time is far slower than all others. She had stopped to help someone. What should the report do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep it, and explain it."
+        },
+        {
+          "id": "b",
+          "text": "Delete it, and say nothing.",
+          "feedback": "Readers would not know about it."
+        },
+        {
+          "id": "c",
+          "text": "Change it to the mean.",
+          "feedback": "This would make up data."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is it a typing error, or did it really happen?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The time is real. The median hardly changes because of it.",
+      "difficulty": 2.25
+    },
+    {
+      "id": "check-stork-type",
+      "type": "choice",
+      "skills": ["math.data.correlation"],
+      "prompt": "Cities with more parks have more dogs. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Parks bring dogs.",
+          "feedback": "It could be something else, such as the size of the city."
+        },
+        {
+          "id": "b",
+          "text": "Dogs bring parks.",
+          "feedback": "It could be something else, such as the size of the city."
+        },
+        {
+          "id": "c",
+          "text": "The two go together."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do the data really show?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a correlation. The reason is still open.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "check-lurking",
+      "type": "choice",
+      "skills": ["math.data.correlation"],
+      "prompt": "The data are made up. Homes with more smoke alarms have more bathrooms. Which one could be a *lurking variable*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the number of smoke alarms",
+          "feedback": "This is one of the two variables."
+        },
+        {
+          "id": "b",
+          "text": "the size of the home"
+        },
+        {
+          "id": "c",
+          "text": "the number of bathrooms",
+          "feedback": "This is one of the two variables."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one is a third thing that could drive both?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A larger home needs more alarms, and it often has more bathrooms.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-cause",
+      "type": "choice",
+      "skills": ["math.data.correlation"],
+      "prompt": "Streets with more police have more crime. A mayor says: “Then fewer police means less crime.” What did the mayor overlook?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Crime may bring the police."
+        },
+        {
+          "id": "b",
+          "text": "Police and crime have no correlation.",
+          "feedback": "The first sentence says that they have one."
+        },
+        {
+          "id": "c",
+          "text": "The streets were chosen at random.",
+          "feedback": "This would not be a problem."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one could come first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The cause may go the other way: police are sent to streets with more crime.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-three-kinds",
+      "type": "choice",
+      "skills": ["math.data.study-design"],
+      "prompt": "A team records how long 300 babies sleep and how much their parents talk to them. It changes nothing. What kind of study is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "an experiment",
+          "feedback": "Nobody hands out a treatment."
+        },
+        {
+          "id": "b",
+          "text": "a sample survey",
+          "feedback": "Nobody is asked for an answer."
+        },
+        {
+          "id": "c",
+          "text": "an observational study"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Does the team change something? Does it ask for opinions?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The team only watches and measures.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "check-randomness",
+      "type": "match",
+      "skills": ["math.data.study-design"],
+      "prompt": "Match each use of chance with what it makes possible.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "A computer draws 800 of all phone numbers.",
+          "right": "You can speak about everyone who has a phone."
+        },
+        {
+          "id": "p2",
+          "left": "A coin decides which patients get the new pill.",
+          "right": "You can say whether the pill had an effect."
+        },
+        {
+          "id": "p3",
+          "left": "No chance is used: people sign up and choose.",
+          "right": "You can speak only about what these people did."
+        }
+      ],
+      "hints": [
+        {
+          "text": "In which one does chance choose the people? In which one does it hand out something?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Random sampling speaks for a population. Random assignment lets you see a cause.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-pick-study",
+      "type": "choice",
+      "skills": ["math.data.study-design"],
+      "prompt": "You want to know whether a new app *causes* people to save more money. Which plan is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Draw lots for who gets the app."
+        },
+        {
+          "id": "b",
+          "text": "Ask 200 users whether they save more.",
+          "feedback": "Users chose the app. And what they say may be wrong."
+        },
+        {
+          "id": "c",
+          "text": "Compare 200 users with 200 other people.",
+          "feedback": "The users may be more careful with money anyway."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "In which plan are the groups alike at the start?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Drawing lots makes the groups alike. Then a difference points to the app.",
+      "difficulty": 2.35
+    },
+    {
+      "id": "check-control",
+      "type": "choice",
+      "skills": ["math.data.study-design"],
+      "prompt": "A gym tests a drink: “All 40 members got stronger in 8 weeks!” They all trained and had the drink. What is missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the exact age of each member",
+          "feedback": "Ages do not tell you what made them stronger."
+        },
+        {
+          "id": "b",
+          "text": "a group that trains without the drink"
+        },
+        {
+          "id": "c",
+          "text": "a group that does not train",
+          "feedback": "Then you would test the training, and not the drink."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What else could have made them stronger?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The training may have done it all. A control group would show this.",
+      "difficulty": 2.25
+    },
+    {
+      "id": "check-report",
+      "type": "choice",
+      "skills": ["math.data.study-design"],
+      "prompt": "“New tea cuts colds by half!” Report: 10 volunteers drank the tea, and 1 got a cold. 10 others did not, and 2 got a cold. What is the best judgment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is proven, because half is a lot.",
+          "feedback": "One person makes the whole difference."
+        },
+        {
+          "id": "b",
+          "text": "It is wrong, because one still got a cold.",
+          "feedback": "A drink can help without being perfect."
+        },
+        {
+          "id": "c",
+          "text": "The groups are too small to tell."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many people make the difference?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The difference is one person. This can easily be luck. And the drinkers had chosen the tea.",
+      "difficulty": 2.8
+    },
+    {
+      "id": "check-real-risk",
+      "type": "numeric",
+      "skills": ["math.data.study-design"],
+      "prompt": "“Living here raises your risk by 25%!” In other places, 12 in 10,000 people get the illness. How many *more* people in 10,000 get it here?",
+      "answer": 3,
+      "hints": [
+        {
+          "text": "25% of what?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "25% of 12 is 3. So it is 15 instead of 12.",
+      "difficulty": 2.8,
+      "mistakes": [
+        {
+          "answer": 25,
+          "feedback": "25 is the percent. Take 25% of 12."
+        },
+        {
+          "answer": 15,
+          "feedback": "This is how many get it here. How many more is that?"
+        },
+        {
+          "answer": 2500,
+          "feedback": "25% is of the 12, and not of the 10,000."
+        }
+      ]
+    },
+    {
+      "id": "check-given",
+      "type": "numeric",
+      "skills": ["math.data.conditional-probability"],
+      "prompt": "A student studied in a group. What is the probability that this student passed? Type a decimal.",
+      "image": {
+        "src": "media/t-table.svg",
+        "alt": "A table of 120 students. Studied in a group: pass 36, fail 4, all 40. Studied alone: pass 54, fail 26, all 80. All: pass 90, fail 30."
+      },
+      "answer": 0.9,
+      "hints": [
+        {
+          "text": "Which row do you need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the 40 in the group count: 36 ÷ 40 = 0.9.",
+      "difficulty": 1.85,
+      "mistakes": [
+        {
+          "answer": 0.4,
+          "feedback": "This is the other direction: 36 of the 90 who passed."
+        },
+        {
+          "answer": 0.3,
+          "feedback": "You divided by all 120."
+        },
+        {
+          "answer": 0.75,
+          "feedback": "This is for all students."
+        }
+      ]
+    },
+    {
+      "id": "check-formula",
+      "type": "numeric",
+      "skills": ["math.data.conditional-probability"],
+      "prompt": "30% of the customers buy coffee. 12% buy coffee and a cookie. What is the probability that a customer who buys coffee also buys a cookie? Type a decimal.",
+      "answer": 0.4,
+      "tolerance": 0.001,
+      "hints": [
+        {
+          "text": "You know that the customer buys coffee.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.12 ÷ 0.3 = 0.4.",
+      "difficulty": 2.3,
+      "mistakes": [
+        {
+          "answer": 0.036,
+          "feedback": "Divide by 0.3. Do not multiply."
+        },
+        {
+          "answer": 0.12,
+          "feedback": "This is for all customers. You know that this one buys coffee."
+        },
+        {
+          "answer": 2.5,
+          "feedback": "You turned the division around. A probability is never more than 1."
+        }
+      ]
+    },
+    {
+      "id": "check-both-ways",
+      "type": "choice",
+      "skills": ["math.data.conditional-probability"],
+      "prompt": "A and B are independent. P(A) = 0.2 and P(B) = 0.7. What are P(A | B) and P(B | A)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.2 and 0.7"
+        },
+        {
+          "id": "b",
+          "text": "0.7 and 0.2",
+          "feedback": "You mixed up the two events."
+        },
+        {
+          "id": "c",
+          "text": "0.14 and 0.14",
+          "feedback": "This is P(A and B)."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does independent mean for P(A | B)?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Knowing one tells you nothing new about the other.",
+      "difficulty": 2.35
+    },
+    {
+      "id": "check-everyday",
+      "type": "choice",
+      "skills": ["math.data.conditional-probability"],
+      "prompt": "Of 200 shoppers, 80 pay by phone. Of the 50 shoppers who bring their own bag, 20 pay by phone. What does this tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shoppers with a bag pay by phone less often.",
+          "feedback": "20 is less than 80, but compare the parts: 20 of 50 and 80 of 200."
+        },
+        {
+          "id": "b",
+          "text": "Everyone who pays by phone brings a bag from home.",
+          "feedback": "80 pay by phone, but only 20 of them bring a bag."
+        },
+        {
+          "id": "c",
+          "text": "The bag tells you nothing about how they pay."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Find P(phone | bag) and P(phone).",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 ÷ 50 = 0.4, and 80 ÷ 200 = 0.4. The two are independent.",
+      "difficulty": 2.3
+    },
+    {
+      "id": "check-not-independent",
+      "type": "numeric",
+      "skills": ["math.data.conditional-probability"],
+      "prompt": "P(A) = 0.6 and P(B) = 0.5. P(A | B) is 0.9. What is P(A and B)?",
+      "answer": 0.45,
+      "tolerance": 0.001,
+      "hints": [
+        {
+          "text": "P(A | B) is P(A and B) ÷ P(B). Put in what you know.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "P(A and B) = P(A | B) × P(B) = 0.9 × 0.5 = 0.45.",
+      "difficulty": 2.8,
+      "mistakes": [
+        {
+          "answer": 0.3,
+          "feedback": "You may multiply 0.6 by 0.5 only if A and B are independent. Here, P(A | B) is not P(A)."
+        },
+        {
+          "answer": 0.54,
+          "feedback": "You multiplied by P(A). What stands after the bar?"
+        }
+      ]
+    },
+    {
+      "id": "check-words",
+      "type": "choice",
+      "skills": ["math.data.conditional-probability"],
+      "prompt": "Most people with a rare illness have a fever. You have a fever. What follows?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You probably have the illness.",
+          "feedback": "You turned the condition around."
+        },
+        {
+          "id": "b",
+          "text": "You probably do not have it."
+        },
+        {
+          "id": "c",
+          "text": "You certainly do not have it.",
+          "feedback": "It is not likely, but it is possible."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How many people have a fever for other reasons?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The illness is rare, and a fever has many other reasons. So P(illness | fever) is small.",
+      "difficulty": 2.75
+    }
+  ]
+}

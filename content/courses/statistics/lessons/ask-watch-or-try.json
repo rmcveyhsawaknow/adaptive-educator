@@ -1,0 +1,308 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "ask-watch-or-try",
+  "title": "Ask, watch or try?",
+  "summary": "Tell surveys, observational studies and experiments apart, and see what chance does in each.",
+  "skills": ["math.data.study-design"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-lurking",
+        "type": "choice",
+        "skills": ["math.data.correlation"],
+        "prompt": "Students who own more books have better grades. What is a *lurking variable* here?",
+        "options": [
+          {
+            "id": "a",
+            "text": "time at home to study"
+          },
+          {
+            "id": "b",
+            "text": "the number of books they own",
+            "feedback": "This is one of the two variables."
+          },
+          {
+            "id": "c",
+            "text": "a mistake in the data",
+            "feedback": "A lurking variable is real."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Is it one of the two variables, or a third one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is a third variable that may drive both.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One question, three ways",
+      "body": "“Do energy drinks make it hard to sleep?” You could ask people. You could watch who drinks them, and who sleeps badly. Or you could *give* the drinks to some people. Which way gets you the truth?"
+    },
+    {
+      "id": "kinds",
+      "type": "image",
+      "title": "Three kinds of studies",
+      "image": {
+        "src": "media/studies.svg",
+        "alt": "Survey: ask a sample, good for what people think. Observational: watch, for what goes together. Experiment: change one thing, for what causes what."
+      },
+      "body": "In a **sample survey**, you ask some people to learn about all of them. In an **observational study**, you watch or measure, but you change nothing. In an **experiment**, *you* decide who gets what. This is called the **treatment**. Then you compare."
+    },
+    {
+      "id": "random",
+      "type": "text",
+      "title": "Two jobs for chance",
+      "body": "Chance helps in two different ways.\n\n- **Random sampling** decides *who is in the study*. Then the sample stands for the population. A good survey needs it. A good observational study uses it when it can.\n- **Random assignment** decides *who gets which treatment*. A coin or a computer puts people into groups. Then the groups are alike on average, in age, habits and everything else. An experiment needs it.",
+      "sources": ["os-experiments", "os-sampling"]
+    },
+    {
+      "id": "cause",
+      "type": "text",
+      "title": "Why experiments are strong",
+      "body": "Now you see why an experiment can show a cause. The groups were alike at the start. Only the treatment was different. So if they differ clearly in the end, the treatment is the likely reason. In an observational study, people choose for themselves. Then other differences come along, and they may be lurking.",
+      "sources": ["os-experiments"]
+    },
+    {
+      "id": "limits",
+      "type": "text",
+      "title": "When you can’t",
+      "body": "Then why not always do an experiment? Sometimes it would be wrong. Nobody may make people smoke for 20 years. Sometimes it can’t be done: you can’t choose where someone is born. Then many careful observational studies must do the work."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A farm group in India wants to know if a new kind of rice gives a larger harvest. It has 40 fields. Plan the study.",
+      "work": [
+        "The question is about a cause. So choose an experiment.",
+        "Treatment: the new rice. The other fields get the old rice.",
+        "Random assignment: write the 40 fields on slips. The first 20 slips that you draw get the new rice.",
+        "Treat all fields the same in every other way. Then compare the harvests."
+      ],
+      "answer": "Without the slips, someone might put the new rice on the best soil. Then you would not know what helped."
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "Which kind?",
+      "item": {
+        "id": "kinds-of-study",
+        "type": "match",
+        "skills": ["math.data.study-design"],
+        "prompt": "Match each plan with its kind of study.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Call 900 random voters and ask for their opinion.",
+            "right": "sample survey"
+          },
+          {
+            "id": "p2",
+            "left": "Compare the health records of people who bike to work and people who drive.",
+            "right": "observational study"
+          },
+          {
+            "id": "p3",
+            "left": "A computer picks which 50 of 100 runners get new shoes.",
+            "right": "experiment"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Does anybody *change* something? Does anybody ask for opinions?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In an experiment, someone hands out the treatment. In the other two, nobody does.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "spot-experiment",
+          "type": "choice",
+          "skills": ["math.data.study-design"],
+          "prompt": "Which one is an *experiment*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You count the birds in your yard each day.",
+              "feedback": "You only watch."
+            },
+            {
+              "id": "b",
+              "text": "You give half of your plants more water."
+            },
+            {
+              "id": "c",
+              "text": "You ask 30 friends about their favorite plant.",
+              "feedback": "You only ask."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does someone change something?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You decide who gets what.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "sampling-or-assignment",
+          "type": "choice",
+          "skills": ["math.data.study-design"],
+          "prompt": "All 80 students in a study volunteered. A computer put them into two groups at random. What can the study show well?",
+          "options": [
+            {
+              "id": "a",
+              "text": "what is true for all students in the country",
+              "feedback": "Volunteers are not a random sample."
+            },
+            {
+              "id": "b",
+              "text": "nothing at all",
+              "feedback": "Half of the job was done well. Which half?"
+            },
+            {
+              "id": "c",
+              "text": "whether the treatment worked on them"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which of the two jobs did chance do here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Random assignment lets you see a cause. Without random sampling, you can’t be sure about other people.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-random",
+      "type": "check",
+      "title": "What does chance do?",
+      "item": {
+        "id": "why-random-assignment",
+        "type": "choice",
+        "skills": ["math.data.study-design"],
+        "prompt": "Why do you put people into groups *at random*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The groups are then alike on average."
+          },
+          {
+            "id": "b",
+            "text": "The groups then stand for the population.",
+            "feedback": "This is the job of random sampling."
+          },
+          {
+            "id": "c",
+            "text": "The groups then have the same results.",
+            "feedback": "You want to see a difference if there is one."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What could go wrong if people choose their own group?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Then age, habits and other things are spread over both groups.",
+        "difficulty": 2.35,
+        "sources": ["os-experiments"]
+      },
+      "others": [
+        {
+          "id": "best-kind",
+          "type": "choice",
+          "skills": ["math.data.study-design"],
+          "prompt": "A town wants to know what percent of its people want a new pool. What fits best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "an experiment",
+              "feedback": "You do not want to change anything."
+            },
+            {
+              "id": "b",
+              "text": "a survey of a random sample"
+            },
+            {
+              "id": "c",
+              "text": "a count of the people at the old pool",
+              "feedback": "They are not typical of the town."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is it about an opinion or about a cause?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It wants an opinion, from a sample that stands for all.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "no-experiment",
+          "type": "choice",
+          "skills": ["math.data.study-design"],
+          "prompt": "Researchers want to know if lead in water harms children. Why do they use an observational study?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It shows causes better than an experiment.",
+              "feedback": "It is the other way around."
+            },
+            {
+              "id": "b",
+              "text": "It needs no data.",
+              "feedback": "Every study needs data."
+            },
+            {
+              "id": "c",
+              "text": "It would be wrong to give children lead."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What would they have to do in an experiment?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If a treatment could harm people, you must not hand it out.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your question",
+      "body": "Think of a question about your school. Is it about an opinion, about two things that go together, or about a cause? Which kind of study would you choose?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A fair test”. In 1954, hundreds of thousands of children took part in one of the largest experiments ever."
+    }
+  ]
+}

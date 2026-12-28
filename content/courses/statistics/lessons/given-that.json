@@ -1,0 +1,295 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "given-that",
+  "title": "Given that …",
+  "summary": "Find a probability when you already know something.",
+  "skills": ["math.data.conditional-probability"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-headline",
+        "type": "choice",
+        "skills": ["math.data.study-design"],
+        "prompt": "“Our survey shows: 95% love the new menu!” What should you ask first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Which menu do I like best?",
+            "feedback": "This tells you nothing about the survey."
+          },
+          {
+            "id": "b",
+            "text": "Who was asked, and how?"
+          },
+          {
+            "id": "c",
+            "text": "Why is it not 100%?",
+            "feedback": "No fair survey needs 100%."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Think of the seven questions.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If only fans of the restaurant were asked, 95% says little.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "A cloudy morning",
+      "image": {
+        "src": "media/weather.svg",
+        "alt": "A table of 100 mornings. Cloudy: rain later 24, dry 16, all 40. Clear: rain later 6, dry 54, all 60. All: rain 30, dry 70, all 100."
+      },
+      "body": "Do you take an umbrella? You wrote down 100 mornings, and whether it rained later. It rained on 30 of the 100 days. So the chance of rain is 30%. But wait: this morning is cloudy. Does it change anything?"
+    },
+    {
+      "id": "given",
+      "type": "text",
+      "title": "Only the cloudy ones",
+      "body": "Now only the 40 cloudy mornings matter. Forget the clear ones. It rained after 24 of the 40. So the chance is 24 ÷ 40 = 0.6, or 60%.\n\nThis is a **conditional probability**: the probability of one thing, *given that* you know another one. We write P(rain | cloudy) = 0.6. The bar means “given that”. What stands after the bar is what you know. It is called the **condition**.",
+      "sources": ["os-probability"]
+    },
+    {
+      "id": "formula",
+      "type": "text",
+      "title": "With probabilities",
+      "body": "What if you only have probabilities, and no counts? “Cloudy *and* rain” has the probability 0.24, and “cloudy” has 0.4. Divide: 0.24 ÷ 0.4 = 0.6. It works because both were divided by the same 100. So:\n\n$P(A \\mid B) = \\frac{P(A \\text{ and } B)}{P(B)}$\n\nThe part that you *know* goes to the bottom. You can also turn this into a product: P(A and B) = P(A | B) × P(B).",
+      "sources": ["os-prob-formula"]
+    },
+    {
+      "id": "direction",
+      "type": "text",
+      "title": "Do not turn it around",
+      "body": "Take care with the direction! P(rain | cloudy) is 24 of the 40 cloudy mornings: 0.6. P(cloudy | rain) is 24 of the 30 *rainy* days: 0.8. The same 24, but another group at the bottom.\n\nIn everyday words: “Most basketball pros are tall” is true. “Most tall people are basketball pros” is not."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The numbers are made up. In a school in Mexico City, 50% of the students take the subway. 30% take the subway and arrive before 7. A student takes the subway. How likely is it that this student arrives before 7?",
+      "work": [
+        "What do you know? The student takes the subway. This goes to the bottom: 0.5.",
+        "Both things together: 0.3.",
+        "0.3 ÷ 0.5 = 0.6."
+      ],
+      "answer": "P(before 7 | subway) = 0.6, or 60%."
+    },
+    {
+      "id": "try-table",
+      "type": "check",
+      "title": "Use what you know",
+      "item": {
+        "id": "dry-given-clear",
+        "type": "numeric",
+        "skills": ["math.data.conditional-probability"],
+        "prompt": "Use the table of 100 mornings. This morning is *clear*. What is the probability that the day stays dry? Type a decimal.",
+        "image": {
+          "src": "media/weather.svg",
+          "alt": "A table of 100 mornings. Cloudy: rain later 24, dry 16, all 40. Clear: rain later 6, dry 54, all 60. All: rain 30, dry 70, all 100."
+        },
+        "answer": 0.9,
+        "hints": [
+          {
+            "text": "Which row do you need? What is its total?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the 60 clear mornings count. 54 ÷ 60 = 0.9.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 0.54,
+            "feedback": "You divided by all 100. You know that the morning is clear."
+          },
+          {
+            "answer": 0.77,
+            "feedback": "This is the other direction: 54 of the 70 dry days."
+          },
+          {
+            "answer": 0.7,
+            "feedback": "This is for all days. You know more than that."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "simple-given",
+          "type": "numeric",
+          "skills": ["math.data.conditional-probability"],
+          "prompt": "20 of 50 students in a club are seniors. 5 of these 20 seniors play chess. What is P(chess | senior)? Type a decimal.",
+          "answer": 0.25,
+          "hints": [
+            {
+              "text": "What do you know? Then which group counts?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the seniors count: 5 ÷ 20 = 0.25.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 0.1,
+              "feedback": "You divided by all 50. Only the seniors count."
+            },
+            {
+              "answer": 0.4,
+              "feedback": "This is the part of the club members who are seniors."
+            }
+          ]
+        },
+        {
+          "id": "formula-given",
+          "type": "numeric",
+          "skills": ["math.data.conditional-probability"],
+          "prompt": "P(A) = 0.6, P(B) = 0.25 and P(A and B) = 0.12. What is P(B | A)?",
+          "answer": 0.2,
+          "tolerance": 0.001,
+          "hints": [
+            {
+              "text": "What stands after the bar? It goes to the bottom.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.12 ÷ 0.6 = 0.2.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 0.48,
+              "feedback": "This is P(A | B). Here, A is after the bar."
+            },
+            {
+              "answer": 0.072,
+              "feedback": "Divide 0.12 by P(A). Do not multiply."
+            },
+            {
+              "answer": 0.25,
+              "feedback": "This is P(B). You know more: A has happened."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-words",
+      "type": "check",
+      "title": "Say it in words",
+      "item": {
+        "id": "in-words",
+        "type": "choice",
+        "skills": ["math.data.conditional-probability"],
+        "prompt": "What does P(late | snow) mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the chance of snow when a train is late",
+            "feedback": "You turned it around."
+          },
+          {
+            "id": "b",
+            "text": "the chance that it snows and a train is late",
+            "feedback": "This is “and”. Here, you *know* that it snows."
+          },
+          {
+            "id": "c",
+            "text": "the chance of a late train when it snows"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is known here?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "After the bar stands what you know: it snows.",
+        "difficulty": 2.35
+      },
+      "others": [
+        {
+          "id": "which-known",
+          "type": "choice",
+          "skills": ["math.data.conditional-probability"],
+          "prompt": "“Of the people who ordered soup, how many also ordered bread?” What is known here?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They ordered soup."
+            },
+            {
+              "id": "b",
+              "text": "They ordered bread.",
+              "feedback": "This is what you want to find out."
+            },
+            {
+              "id": "c",
+              "text": "They ordered both.",
+              "feedback": "For some, this is not true."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which group do you look at?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "So the question is about P(bread | soup).",
+          "difficulty": 1.85
+        },
+        {
+          "id": "direction-words",
+          "type": "choice",
+          "skills": ["math.data.conditional-probability"],
+          "prompt": "90% of the students who failed had not slept enough. A friend says: “So if I do not sleep enough, I will fail with a chance of 90%.” What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "90% is too large to be true.",
+              "feedback": "It can be true. Read the sentence again."
+            },
+            {
+              "id": "b",
+              "text": "The friend turned the condition around."
+            },
+            {
+              "id": "c",
+              "text": "Sleep has nothing to do with tests.",
+              "feedback": "This is not the point here."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is known in the first sentence? And in the friend’s sentence?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "P(little sleep | failed) is 90%. P(failed | little sleep) can be much smaller.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Close to home",
+      "body": "“Most accidents happen close to home.” Is it more dangerous there? Which conditional probability would you need to know?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Does it change the chance?” Sometimes new facts change nothing at all."
+    }
+  ]
+}
