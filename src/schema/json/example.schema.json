@@ -1,0 +1,180 @@
+{
+  "title": "Adaptive Educator example",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": { "$ref": "#/definitions/__schema0" },
+    "id": { "$ref": "#/definitions/__schema2" },
+    "title": { "$ref": "#/definitions/__schema3" },
+    "industry": { "$ref": "#/definitions/__schema5" },
+    "skills": { "$ref": "#/definitions/__schema6" },
+    "scenario": { "$ref": "#/definitions/__schema8" },
+    "input": { "$ref": "#/definitions/__schema9" },
+    "outcome": { "$ref": "#/definitions/__schema11" },
+    "method": { "$ref": "#/definitions/__schema14" },
+    "familiar": { "$ref": "#/definitions/__schema18" },
+    "leavesOut": { "$ref": "#/definitions/__schema19" },
+    "numbers": { "$ref": "#/definitions/__schema21" },
+    "sources": { "$ref": "#/definitions/__schema22" }
+  },
+  "required": [
+    "id",
+    "title",
+    "industry",
+    "skills",
+    "scenario",
+    "input",
+    "outcome",
+    "method",
+    "familiar",
+    "leavesOut",
+    "numbers"
+  ],
+  "additionalProperties": false,
+  "description": "A question from an industry that takes about a minute: change one thing and compare two ways",
+  "definitions": {
+    "__schema0": {
+      "description": "Path to the JSON Schema, for editor help",
+      "allOf": [{ "$ref": "#/definitions/__schema1" }]
+    },
+    "__schema1": { "type": "string" },
+    "__schema2": { "type": "string", "maxLength": 64, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "__schema3": {
+      "description": "The question somebody at work has. One sentence",
+      "allOf": [{ "$ref": "#/definitions/__schema4" }]
+    },
+    "__schema4": { "type": "string", "maxLength": 160, "pattern": "^[^\\r\\n]*$" },
+    "__schema5": {
+      "description": "Id of a file in industries/",
+      "allOf": [{ "$ref": "#/definitions/__schema2" }]
+    },
+    "__schema6": {
+      "minItems": 1,
+      "type": "array",
+      "items": { "$ref": "#/definitions/__schema7" },
+      "description": "Skills of the course that it uses"
+    },
+    "__schema7": {
+      "type": "string",
+      "maxLength": 120,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$"
+    },
+    "__schema8": {
+      "type": "string",
+      "maxLength": 6000,
+      "description": "Who has the question, and why it matters to them. Two or three sentences"
+    },
+    "__schema9": {
+      "type": "object",
+      "properties": {
+        "ask": {
+          "description": "What the learner changes, for example \"How many patients come in an hour?\"",
+          "allOf": [{ "$ref": "#/definitions/__schema4" }]
+        },
+        "options": {
+          "minItems": 3,
+          "maxItems": 9,
+          "type": "array",
+          "items": { "$ref": "#/definitions/__schema10" },
+          "description": "In order, from low to high when they are amounts"
+        }
+      },
+      "required": ["ask", "options"],
+      "additionalProperties": false
+    },
+    "__schema10": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[^\\r\\n]*$",
+          "description": "What the learner picks, with its unit, for example \"20 patients\"",
+          "allOf": [{ "$ref": "#/definitions/__schema4" }]
+        },
+        "result": { "type": "number", "minimum": 0 },
+        "familiar": { "type": "number", "minimum": 0 },
+        "says": {
+          "type": "string",
+          "maxLength": 400,
+          "pattern": "^[^\\r\\n]*$",
+          "description": "What this shows, in words. It is read aloud"
+        }
+      },
+      "required": ["label", "result", "familiar", "says"],
+      "additionalProperties": false
+    },
+    "__schema11": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 60,
+          "pattern": "^[^\\r\\n]*$",
+          "description": "What both numbers count, for example \"Minutes of waiting\"",
+          "allOf": [{ "$ref": "#/definitions/__schema4" }]
+        },
+        "unit": {
+          "description": "Written after the number, for example \"min\"",
+          "allOf": [{ "$ref": "#/definitions/__schema12" }]
+        },
+        "better": {
+          "description": "Left out when neither is better",
+          "allOf": [{ "$ref": "#/definitions/__schema13" }]
+        }
+      },
+      "required": ["name"],
+      "additionalProperties": false
+    },
+    "__schema12": { "maxLength": 20, "allOf": [{ "$ref": "#/definitions/__schema4" }] },
+    "__schema13": { "type": "string", "enum": ["more", "less"] },
+    "__schema14": {
+      "description": "The way this course teaches",
+      "allOf": [{ "$ref": "#/definitions/__schema17" }]
+    },
+    "__schema15": {
+      "type": "string",
+      "maxLength": 60,
+      "pattern": "^[^\\r\\n]*$",
+      "description": "Short, because it labels a bar",
+      "allOf": [{ "$ref": "#/definitions/__schema4" }]
+    },
+    "__schema16": {
+      "type": "string",
+      "maxLength": 400,
+      "pattern": "^[^\\r\\n]*$",
+      "description": "How it works, in one or two sentences"
+    },
+    "__schema17": {
+      "type": "object",
+      "properties": {
+        "name": { "$ref": "#/definitions/__schema15" },
+        "about": { "$ref": "#/definitions/__schema16" }
+      },
+      "required": ["name", "about"],
+      "additionalProperties": false
+    },
+    "__schema18": {
+      "description": "What people do without it",
+      "allOf": [{ "$ref": "#/definitions/__schema17" }]
+    },
+    "__schema19": {
+      "minItems": 1,
+      "maxItems": 5,
+      "type": "array",
+      "items": { "$ref": "#/definitions/__schema20" },
+      "description": "What a real case has and this does not, so nobody takes it for the whole truth"
+    },
+    "__schema20": { "type": "string", "maxLength": 300, "pattern": "^[^\\r\\n]*$" },
+    "__schema21": {
+      "type": "string",
+      "enum": ["made-up", "measured"],
+      "description": "The app says it when they are made up. Measured numbers need sources"
+    },
+    "__schema22": {
+      "description": "Ids of the sources that back this",
+      "allOf": [{ "$ref": "#/definitions/__schema23" }]
+    },
+    "__schema23": { "minItems": 1, "type": "array", "items": { "$ref": "#/definitions/__schema2" } }
+  }
+}

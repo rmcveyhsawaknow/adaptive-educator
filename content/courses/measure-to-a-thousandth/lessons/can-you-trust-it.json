@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "can-you-trust-it",
+  "title": "Can you trust it?",
+  "summary": "Avoid the usual mistakes, and choose a tool that is fine enough.",
+  "skills": ["practical.measuring.calipers"],
+  "modalities": ["read", "interact", "hands-on"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-read",
+        "type": "numeric",
+        "skills": ["practical.measuring.calipers"],
+        "prompt": "The slider has passed the first mark after 0. The needle stands at 87. How wide is the part, in inches?",
+        "answer": 0.187,
+        "unit": "in",
+        "hints": [
+          {
+            "text": "Beam first, then dial.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.100 + 0.087 = 0.187 inch.",
+        "difficulty": 1.35,
+        "sources": ["nd-dial"],
+        "mistakes": [
+          {
+            "answer": 0.87,
+            "feedback": "The needle shows thousandths: 87 of them are 0.087."
+          },
+          {
+            "answer": 1.87,
+            "feedback": "One mark on the beam is a tenth of an inch."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One pin, two numbers",
+      "body": "Ximena measures a pin and says: “0.624.” Kofi measures the same pin: “0.629.” Both use the same caliper. Has the pin changed? Probably not. Something in the way they measured was different."
+    },
+    {
+      "id": "mistakes",
+      "type": "text",
+      "title": "Clean, zero, straight, gentle",
+      "body": "Four things to do each time:\n\n1. *Clean.* Wipe the part and the jaws. A chip or a thread of cloth counts as part of the size.\n2. *Check zero.* Close the jaws. If the needle is not at 0, do not trust the tool. In a shop, a trained person sets it again.\n3. *Hold it straight.* Tilted jaws read too large.\n4. *Push gently.* Close the jaws until they just touch. The thumb wheel makes it easy to push too hard.\n\nDo you have to move the caliper before you can read it? Then tighten the **clamp screw** on top. It keeps the slider in its place.",
+      "sources": ["wa-direct"]
+    },
+    {
+      "id": "repeat",
+      "type": "text",
+      "title": "Once is not enough",
+      "body": "Then measure again, two or three times. Do the numbers agree? Good. Do they jump around? Then find out why before you write one down.",
+      "sources": ["mms-errors"]
+    },
+    {
+      "id": "fine",
+      "type": "text",
+      "title": "One tenth of the range",
+      "body": "How fine must the tool be? A common rule looks at the *smallest step* that the tool shows. This step should be about a **tenth** of the range that the part may have. A part may be anywhere from 0.620 to 0.630 inch. The range is 0.010. A tenth of it is 0.001, and a caliper shows that.",
+      "sources": ["mahr"]
+    },
+    {
+      "id": "honest",
+      "type": "text",
+      "title": "A caliper can be wrong, too",
+      "body": "But the smallest step is not the whole story. A good caliper in a good hand can still be off by one or two thousandths. So a reading close to the edge is not certain. For a range of less than 0.020 inch, many machinists take the finer tool below. In our lab, you use the caliper on a range of 0.010 for practice. Then you check the last pin with the finer tool.",
+      "sources": ["mms-errors"]
+    },
+    {
+      "id": "micrometer",
+      "type": "text",
+      "title": "When a caliper is not enough",
+      "body": "A **micrometer** is finer. It has a frame like a C and a screw that closes on the part. The one in our shop shows 0.0001 inch, a tenth of a thousandth. Use it when a caliper is not fine enough.",
+      "sources": ["wa-direct", "mms-errors"]
+    },
+    {
+      "id": "report",
+      "type": "text",
+      "title": "Write only what the tool shows",
+      "body": "And do not write down more than you know. A tape that shows sixteenths can’t give 0.6247 inch, even if a calculator does. A caliper can give 0.625, but not 0.62471. Your last digit should be one that the tool really shows."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A shaft may be from 0.7490 to 0.7510 inch wide. Is a caliper that shows 0.001 fine enough by the rule of ten?",
+      "work": [
+        "Range: 0.7510 − 0.7490 = 0.0020 inch.",
+        "A tenth of it: 0.0002 inch.",
+        "The caliper shows only 0.001. That is five times too coarse."
+      ],
+      "answer": "No. Use a micrometer that shows 0.0001 inch."
+    },
+    {
+      "id": "try-tool",
+      "type": "check",
+      "title": "Choose the tool",
+      "item": {
+        "id": "choose-tool",
+        "type": "choice",
+        "skills": ["practical.measuring.calipers"],
+        "prompt": "A hinge pin may be from 0.490 to 0.510 inch wide. Which tool has a small enough step by the rule of ten, and is no finer than needed?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a tape that shows sixteenths",
+            "feedback": "A sixteenth is 0.0625 inch, wider than the whole range."
+          },
+          {
+            "id": "b",
+            "text": "a caliper that shows 0.001 inch"
+          },
+          {
+            "id": "c",
+            "text": "a micrometer that shows 0.0001 inch",
+            "feedback": "It would work. But it is finer than this job needs."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "First find the range. Then take a tenth of it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The range is 0.020 inch, and a tenth of it is 0.002. The caliper shows even less than that.",
+        "difficulty": 1.35,
+        "sources": ["mahr"]
+      },
+      "others": [
+        {
+          "id": "tilt",
+          "type": "choice",
+          "skills": ["practical.measuring.calipers"],
+          "prompt": "You hold the caliper at a slant across a round bar. What happens to the reading?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It gets too large."
+            },
+            {
+              "id": "b",
+              "text": "It gets too small.",
+              "feedback": "Think of a slanted path across a street. Is it shorter?"
+            },
+            {
+              "id": "c",
+              "text": "It stays the same.",
+              "feedback": "The jaws no longer sit square on the bar."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is a slanted path across a street longer or shorter?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The jaws have to open wider when they stand at a slant.",
+          "difficulty": 0.9,
+          "sources": ["wa-direct"]
+        },
+        {
+          "id": "range-tool",
+          "type": "choice",
+          "skills": ["practical.measuring.calipers"],
+          "prompt": "A micrometer shows 0.0001 inch. By the rule of ten, what is the smallest range that it is fine enough for?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0.0001 inch",
+              "feedback": "Then the range would be one single mark."
+            },
+            {
+              "id": "b",
+              "text": "0.0100 inch",
+              "feedback": "This is a hundred marks. Ten are enough."
+            },
+            {
+              "id": "c",
+              "text": "0.0010 inch"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many marks must fit into the range?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Ten times 0.0001 is 0.0010 inch.",
+          "difficulty": 1.85,
+          "sources": ["mahr"]
+        }
+      ]
+    },
+    {
+      "id": "try-report",
+      "type": "check",
+      "title": "How sure are you?",
+      "item": {
+        "id": "how-exact",
+        "type": "choice",
+        "skills": ["practical.measuring.calipers"],
+        "prompt": "Yuki measures a board with a tape that shows sixteenths of an inch. A calculator turns $\\frac{11}{16}$ into 0.6875. What should the note say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.6875 inch, because more digits are more exact",
+            "feedback": "The tape can’t show a ten-thousandth of an inch."
+          },
+          {
+            "id": "b",
+            "text": "0.688 inch, because three digits are always right",
+            "feedback": "The tape can’t show a thousandth, either."
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{11}{16}$ inch, to the nearest sixteenth"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is the smallest step that the tape shows?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The note then says what was read, and how fine the tool was.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "zero-off",
+          "type": "choice",
+          "skills": ["practical.measuring.calipers"],
+          "prompt": "You close the clean jaws. The needle stands at 3, not at 0. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Take 3 thousandths off each reading, and tell nobody.",
+              "feedback": "The next person will not know."
+            },
+            {
+              "id": "b",
+              "text": "Stop, and have the tool set again."
+            },
+            {
+              "id": "c",
+              "text": "Push the jaws harder until the needle is at 0.",
+              "feedback": "Force makes the reading wrong, and it can hurt the tool."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Can you trust a scale that shows weight when it is empty?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A caliper that is wrong at zero can be wrong everywhere.",
+          "difficulty": 0.9,
+          "sources": ["wa-direct"]
+        },
+        {
+          "id": "spread",
+          "type": "numeric",
+          "skills": ["practical.measuring.calipers"],
+          "prompt": "You measure one pin five times: 0.624, 0.626, 0.625, 0.624 and 0.627 inch. How far apart are the largest and the smallest reading, in inches?",
+          "answer": 0.003,
+          "unit": "in",
+          "hints": [
+            {
+              "text": "Find the largest and the smallest number first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.627 − 0.624 = 0.003 inch.",
+          "difficulty": 1.85,
+          "sources": ["mms-errors"],
+          "mistakes": [
+            {
+              "answer": 0.3,
+              "feedback": "Look at the place of the 3. It stands for thousandths."
+            },
+            {
+              "answer": 0.002,
+              "feedback": "Is 0.627 in your list?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "do",
+      "type": "text",
+      "title": "Try it at home",
+      "body": "Find a coin and a ruler. Measure how wide the coin is, five times, each time from a new side. Write down only what the ruler shows. How far apart are your numbers?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Good, or not?” No part is perfect. You find out how wrong it may be."
+    }
+  ]
+}
