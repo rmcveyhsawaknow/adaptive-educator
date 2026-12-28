@@ -45,7 +45,7 @@ Trades courses also get `needs-owner` while they wait for the sign-off.
 
 The template has the list of points. This is how to check them.
 
-- **Facts.** Open every source. Find the sentence or number that backs each statement. A source that only covers the topic is not enough. If a page cannot be opened, say so in the review and do not tick the point.
+- **Facts.** Open every source. Find the sentence or number that backs each statement. A source that only covers the topic is not enough. If a page cannot be opened, say so in the review and do not tick the point. Do not open an OpenStax page or another page that forbids use with AI ([the rule](../licensing.md#sources-that-agents-may-read)). Check the fact with another source, name that source in the review, and then tick the point.
 - **Answers.** Answer every item before looking at the key. Work out every number again, also in the wrong options and the lab ranges.
 - **Standards.** Read the standard at its source, and ask whether the course teaches and tests what it says. A code that is only near the topic comes off the list.
 - **Reading level.** Measure it, and then read the text aloud. The limits are in the [authoring guide](../content/authoring.md#reading-level-by-age-band).

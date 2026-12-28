@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { AssessmentSession } from '../../src/app/assessment/session'
 import { parseNumber, scoreItem, type Response } from '../../src/app/assessment/score'
 import { LessonSession } from '../../src/app/lesson/session'
+import type { Site } from '../../src/env/equipment/site'
 import { TABLETOP } from '../../src/env/equipment/tabletop'
 import { PIN, ROUTE } from '../../src/env/places/layers'
 import { ProcedureSession } from '../../src/env/procedure/session'
@@ -165,7 +166,8 @@ describe.each(courses)('course %s', (id, content) => {
       for (const { id: activity, place, materials } of [...labs.values(), ...tasks]) {
         const journey = library.journeys.get(place?.journey ?? course.environment.journey ?? '')
         const { environment, ...request } = placeFor({ course, place, journey }, { space })
-        const { things } = (await roomFor(environment).room.world()).createWorld(request)
+        const module = await roomFor(environment).room.world()
+        const { things } = module.createWorld(request)
         const known = new Set([
           // It has a stand in every room.
           STUDY_MODEL,
@@ -175,7 +177,9 @@ describe.each(courses)('course %s', (id, content) => {
               ? WORKSHOP_EQUIPMENT
               : environment === 'science-lab'
                 ? { ...LAB_EQUIPMENT, ...LAB_TABLE }
-                : TABLETOP,
+                : 'equipment' in module
+                  ? (module as Site).equipment
+                  : TABLETOP,
           ),
           // Pins and routes belong to the globe, not to the table.
           ...(environment === 'world-location' ? [PIN, ROUTE] : []),
@@ -1343,5 +1347,32 @@ describe('the car of Find the fault', () => {
     upTo('mend')
     act('battery', 'use', 'charger')
     expect(session.isDone('mend')).toBe(false)
+  })
+})
+
+describe('the shed of Frame a wall', () => {
+  const lab = () => startLab('frame-a-wall', 'a-wall-for-the-shed')
+
+  it('does not take the closer spacing for the largest one', async () => {
+    const { session, world, upTo, act } = await lab()
+    upTo('spacing')
+    act('frame', 'inspect')
+    world.set('frame', 'spacing', 16)
+    session.check()
+    expect(session.isDone('spacing')).toBe(false)
+    world.set('frame', 'spacing', 24)
+    session.check()
+    expect(session.isDone('spacing')).toBe(true)
+  })
+
+  it('stops a drill without glasses, or one that nobody has looked at', async () => {
+    const { session, world, upTo, act } = await lab()
+    upTo('glasses-on')
+    if (world.held) world.perform(`put-back:${world.held}`)
+    expect(world.perform('pick-up:drill')).toMatchObject({ done: false, unsafe: true })
+    act('glasses', 'wear')
+    act('frame', 'use', 'drill')
+    expect(session.alarm?.name).toBe('Using a drill that you did not check')
+    expect(world.value('frame', 'fastened')).not.toBe(true)
   })
 })

@@ -3,7 +3,7 @@
 One backlog, sorted for different readers. `scripts/board-rules.ts` decides where each issue belongs. Two things use it:
 
 - **The wiki**: [Community board](wiki/Community-board.md) and a page for each audience. `scripts/build-wiki.ts` fills in the numbers and lists.
-- **A GitHub project** with a tab for each audience. `scripts/project-board.ts` makes it and keeps it current, run by `.github/workflows/board.yml` after each merge into `develop` and, from the first release on, once a day.
+- **A GitHub project** ([the board](https://github.com/users/rmcveyhsawaknow/projects/13)) with a tab for each audience. `scripts/project-board.ts` makes it and keeps it current, run by `.github/workflows/board.yml` after each merge into `develop` and, from the first release on, once a day.
 
 ## One-time setup by the owner
 

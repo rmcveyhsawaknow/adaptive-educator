@@ -15,7 +15,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Geography | 4 of 4 | 7 of 7 | 7 of 7 | 4 of 5 | 0 of 0 | 22 of 23 |
 | Math | 21 of 21 | 37 of 37 | 34 of 34 | 16 of 26 | 0 of 3 | 108 of 121 |
 | Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 9 | 0 of 9 | 8 of 49 |
-| Science | 10 of 10 | 21 of 21 | 32 of 35 | 16 of 22 | 0 of 108 | 79 of 196 |
+| Science | 10 of 10 | 21 of 21 | 32 of 35 | 16 of 22 | 0 of 144 | 79 of 232 |
 | Social studies | 8 of 8 | 11 of 11 | 16 of 16 | 10 of 12 | 0 of 18 | 45 of 65 |
 
 ## By domain
@@ -86,6 +86,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Science | astronomy | 0 of 3 | 13 to 13 |
 | Science | fieldwork | 0 of 3 | 13 to 13 |
 | Science | labwork | 0 of 3 | 13 to 13 |
+| Science | quantum | 0 of 36 | 13 to 15 |
 | Science | energy-systems | 0 of 21 | 13 to 14 |
 | Science | pharma | 0 of 12 | 13 to 14 |
 | Science | ecology | 0 of 18 | 13 to 14 |
@@ -110,5 +111,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | ncas | 15 | 73 |
 | ngss | 109 | 208 |
 | onet | 17 | 17 |
+| qis-key-concepts | 9 | 9 |
+| qt-competence | 23 | 42 |
 
 The code lists for computing and the arts are not complete yet, and a skill may cover only part of a standard it cites. [Standards](standards.md) says what is missing.

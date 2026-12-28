@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "who-is-it",
+  "title": "Will the crew know who has the key?",
+  "industry": "oil-gas",
+  "skills": ["ela.language.pronouns"],
+  "scenario": "A worker writes a note for the next shift: \"Lee met Kim. They have the key.\" The note has several sentences like that. Each unclear one costs a phone call of 5 minutes.",
+  "input": {
+    "ask": "How many sentences are unclear?",
+    "options": [
+      {
+        "label": "0 sentences",
+        "result": 0,
+        "familiar": 0,
+        "says": "The note is clear already. A second look changes nothing."
+      },
+      {
+        "label": "1 sentence",
+        "result": 0,
+        "familiar": 5,
+        "says": "\"They\" could be Lee, Kim or both. One call sorts it out."
+      },
+      {
+        "label": "4 sentences",
+        "result": 0,
+        "familiar": 20,
+        "says": "The new shift is on the phone and not at work."
+      },
+      {
+        "label": "8 sentences",
+        "result": 0,
+        "familiar": 40,
+        "says": "So many calls start the shift late. Writing \"Kim has the key\" is quicker for all."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Minutes of phone calls",
+    "unit": "min",
+    "better": "less"
+  },
+  "method": {
+    "name": "Name the person",
+    "about": "Read the note again, and use a name where a pronoun could mean two people."
+  },
+  "familiar": {
+    "name": "Send it as it is",
+    "about": "Trust that the reader will know who is meant."
+  },
+  "leavesOut": ["Reading the note again takes a minute too.", "A wrong guess can cost more than a call."],
+  "numbers": "made-up"
+}

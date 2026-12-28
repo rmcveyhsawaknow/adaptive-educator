@@ -76,6 +76,31 @@ const PLACES: Record<EnvironmentId, { wall: number; shapes: Shape[] }> = {
       ...room(COLOR.concrete, COLOR.slate),
     ],
   },
+  'field-station': {
+    wall: COLOR.sky,
+    shapes: [
+      [COLOR.leaf, `M0 150c60-50 120-46 190-14s140 20 210-18v74H0z`],
+      [COLOR.spruce, `M312 62l24 44h-12l18 36h-60l18-36h-12z`],
+      [COLOR.oak, rect(52, 70, 8, 80) + rect(170, 70, 8, 80)],
+      [COLOR.brick, `M36 72l79-38 79 38z`],
+      [COLOR.lamplight, circle(262, 40, 16)],
+      ...room(COLOR.leaf, COLOR.oak),
+    ],
+  },
+  'test-hall': {
+    wall: COLOR.concrete,
+    shapes: [
+      [
+        COLOR.slate,
+        rect(0, 0, 400, 14) + rect(40, 14, 6, 100) + rect(200, 14, 6, 100) + rect(354, 14, 6, 100),
+      ],
+      [COLOR.teal, rect(66, 40, 12, 110) + rect(118, 40, 12, 110) + rect(60, 34, 76, 12)],
+      [COLOR.steel, rect(92, 46, 12, 34) + rect(92, 104, 12, 46) + rect(96, 80, 4, 24)],
+      [COLOR.daylight, rect(230, 76, 110, 36)],
+      [COLOR.denim, `M222 70h126v8h-126zM222 110h126v8h-126zM240 118h8v32h-8zM322 118h8v32h-8z`],
+      ...room(COLOR.slate, COLOR.concrete),
+    ],
+  },
   museum: {
     wall: COLOR.aubergine,
     shapes: [
