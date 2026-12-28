@@ -138,11 +138,11 @@ export function build(tier: Tier): StudySource {
       (x: number, i: number): Point => {
         // -1 at the edge in front, 0 in the middle, 1 at the edge behind
         const along = side === 'both' ? i / half - 1 : side === 'front' ? i / half - 1 : i / half
-        const [far, sign] = [abs(along), along > 0 ? -1 : 1]
+        const [far, sign] = [abs(along), side === 'back' || along > 0 ? -1 : 1]
         const floor = bottomAt(x)
         // The first part of the way goes along the flat bottom, the rest up the side
         const flat = low > 0 ? 0 : 0.35
-        const up = far <= flat ? 0 : low + ((far - flat) / (1 - flat)) * (high - low)
+        const up = flat > 0 && far <= flat ? 0 : low + ((far - flat) / (1 - flat)) * (high - low)
         const width = max(halfAt(x, up) - inset, 0.0003)
         const y = floor + up * (DECK - floor)
         const edge = far < flat ? width * (far / flat) : width
