@@ -69,6 +69,11 @@ export const CIRCUITS: Record<string, string> = {
   // The math behind the qubit
   'run-hsh': 'h:1 s:1 h:1',
   'run-hth': 'h:1 t:1 h:1',
+  // Linked qubits
+  'run-pair': 'h:1 cnot:1,2',
+  'run-no-repair': 'ry:1@60 h:2 cnot:2,3 cnot:1,2 h:1',
+  'run-repair': 'ry:1@60 h:2 cnot:2,3 cnot:1,2 h:1 cnot:2,3 cz:1,3',
+  'run-singlet': 'h:1 z:1 x:2 cnot:1,2',
 }
 
 /** Clears a quantum board and lays a circuit such as "h:1 cnot:1,2 ry:1@45 mark@5 spread". */
