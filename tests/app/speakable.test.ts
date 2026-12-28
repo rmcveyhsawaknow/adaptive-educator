@@ -46,6 +46,11 @@ it.each([
   ['\\cos^2 x', 'the cosine squared of x'],
   ['\\vec{v}', 'vector v'],
   ["f'(a)", 'f prime (a)'],
+  ["f''(a)", 'f double prime (a)'],
+  ['\\frac{3}{4} = \\frac{?}{8}', '3 over 4 equals ? over 8'],
+  ['\\frac{35}{?}', '35 over ?'],
+  ['\\frac{5^{-1}}{5^2}', '5 to the power of minus 1, all over 5 squared'],
+  ['6\\,\\mathrm{H_2O} \\xrightarrow{\\text{light}} x', '6 H 2 O, with light, gives x'],
   ['P(A \\mid B)', 'P(A given B)'],
   [
     'CH_4 + 2\\,O_2 \\rightarrow CO_2 + {?}\\,H_2O',
@@ -62,6 +67,9 @@ it('knows which formulas it cannot say', () => {
   expect(canSay('\\left\\lfloor x \\right\\rfloor')).toBe(false)
   expect(canSay('\\sin^3 x')).toBe(false)
   expect(canSay('\\sinh x')).toBe(false)
+  expect(canSay('\\lim_{x \\to \\frac{1}{2}} f(x)')).toBe(false)
+  expect(canSay('\\log_{\\frac{1}{2}} x')).toBe(false)
+  expect(canSay('\\log_{10}^2 x')).toBe(false)
   expect(canSay('\\begin{cases} 1 \\\\ 2 \\end{cases}')).toBe(false)
 })
 

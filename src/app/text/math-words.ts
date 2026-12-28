@@ -17,7 +17,7 @@ const FUNCTIONS: Record<string, string> = {
 }
 const NAMES = Object.keys(FUNCTIONS).join('|')
 const FUNCTION = new RegExp(
-  `\\\\(${NAMES})(?![a-zA-Z])(?:\\^\\{?(-1|2)\\}?|_(?:\\{([^{}]*)\\}|(\\w)))?(?!\\s*[\\^_])\\s*(?=(.?))`,
+  `\\\\(${NAMES})(?![a-zA-Z])(?:\\^\\{(-1|2)\\}|_(?:\\{([^{}]*)\\}|(\\w)))?(?!\\s*[\\^_])\\s*(?=(.?))`,
   'gs',
 )
 
@@ -32,7 +32,7 @@ function functionInWords(...[, name, power, base, digit, next]: (string | undefi
 /** "matrix with row 1: 12, 8; row 2: 7, 10;" */
 function matrixInWords(_: string, kind: string, cells: string): string {
   const rows = cells
-    .split('\\\\')
+    .split(/\\\\(?:\[[^\]]*\])?/)
     .filter((row) => row.trim())
     .map((row, index) => `row ${index + 1}: ${row.split('&').join(', ')}`)
   return ` ${kind === 'v' ? 'the determinant of the matrix' : 'matrix'} with ${rows.join('; ')}; `
@@ -54,30 +54,33 @@ function fractionInWords(_: string, top: string, bottom: string): string {
   return ` ${top}${terms ? ', all' : ''} over ${bottom} `
 }
 
-/** A formula in words. Covers school arithmetic. For anything harder, a math step carries its own words. */
-export function mathInWords(tex: string): string {
+/** Puts what it knows into words. A command that is still there afterwards is one it cannot say. */
+function translate(tex: string): string {
   let text = tex
     .replace(/\\(?:left|right)(?![a-zA-Z])/g, '')
     .replaceAll('{,}', ',')
+    .replace(/\^2(?!\d)/g, '^{2}')
     .replace(/\\begin\{([bpv]?)matrix\}(.*?)\\end\{\1matrix\}/gs, matrixInWords)
     // Thin and wide spaces.
     .replace(/\\[,;:! ]/g, ' ')
     .replace(/\\lim_\{((?:[^{}]|\{[-+]\})*)\}/g, limitInWords)
     .replace(FUNCTION, functionInWords)
-    .replaceAll('{?}', ' an unknown number of ')
+    // The number to find in front of a molecule. Elsewhere, as in a fraction, it stays a question mark.
+    .replace(/(?<=(?:\\rightarrow|\+)\s*)\{\?\}(?=\s*[A-Z])/g, ' an unknown number of ')
+    .replace(/(?<![a-zA-Z])([a-zA-Z])''(?!['\w])/g, '$1 double prime ')
     .replace(/(?<![a-zA-Z])([a-zA-Z])'(?!\w)/g, '$1 prime ')
     .replace(/\\([dt]?frac)\s*(\d)\s*(\d)/g, '\\$1{$2}{$3}')
     .replace(/(\d)\s*(?=\\[dt]?frac)/g, '$1 and ')
     .replace(/\^\{?\\circ\}?/g, ' degrees ')
-    // A hyphen in a word is not a minus.
-    .replace(
-      /\\(?:text|mathrm|mathbf)\{([^{}]*)\}/g,
-      (_, words: string) => ` ${words.replace(/(?<=\w)-/g, HYPHEN)} `,
-    )
   // From the inside out, because a fraction may hold another.
   for (let before = ''; before !== text;) {
     before = text
     text = text
+      // A hyphen in a word is not a minus.
+      .replace(
+        /\\(?:text|mathrm|mathbf)\{([^{}]*)\}/g,
+        (_, words: string) => ` ${words.replace(/(?<=\w)-/g, HYPHEN)} `,
+      )
       .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, fractionInWords)
       .replace(
         /\\sqrt\[(\w)\]\{([^{}]*)\}/g,
@@ -86,7 +89,7 @@ export function mathInWords(tex: string): string {
       .replace(/\\vec\s*(?:\{([^{}]*)\}|([a-zA-Z]))/g, ' vector $1$2 ')
       .replace(/\\xrightarrow\{([^{}]*)\}/g, ', with $1, gives ')
       .replace(/\\sqrt\{([^{}]*)\}/g, ' the square root of $1 ')
-      .replace(/\^\{?2\}?(?!\d)/g, ' squared ')
+      .replace(/\^\{2\}/g, ' squared ')
       .replace(/\^\{([^{}]*)\}|\^(\w)/g, ' to the power of $1$2 ')
       .replace(/_\{([^{}]*)\}|_(\w)/g, ' $1$2 ')
   }
@@ -103,6 +106,7 @@ export function mathInWords(tex: string): string {
     [/\\mid(?![a-z])/g, ' given '],
     [/\\infty/g, ' infinity '],
     [/\\langle/g, ' the vector '],
+    [/\\rangle/g, ' '],
     [/\\(pi|lambda|theta)(?![a-z])/g, ' $1 '],
     [/\\%/g, ' percent '],
     [/\\\$/g, ' dollars '],
@@ -112,11 +116,16 @@ export function mathInWords(tex: string): string {
     [/>|\\gt(?![a-z])/g, ' is greater than '],
     // Also in front of a number: without its sign, -3/4 would sound like 3/4.
     [/[-−]/g, ' minus '],
-    [/\\[a-zA-Z]+|[\\{}]/g, ' '],
   ]
   for (const [pattern, word] of words) text = text.replace(pattern, word)
+  return text
+}
+
+/** A formula in words. Covers school math. For anything harder, a math step carries its own words. */
+export function mathInWords(tex: string): string {
   return (
-    text
+    translate(tex)
+      .replace(/\\[a-zA-Z]+|[\\{}]/g, ' ')
       .replaceAll(HYPHEN, '-')
       .replace(/\s+/g, ' ')
       .replaceAll('( ', '(')
@@ -128,10 +137,5 @@ export function mathInWords(tex: string): string {
   )
 }
 
-/** What `mathInWords` can say. It leaves out every other command, so its words would be wrong without them. */
-const SAYABLE = new RegExp(
-  `\\\\(?:(?:begin|end)\\{[bpv]?matrix\\}|lim(?=_\\{)|(?:${NAMES})(?![a-zA-Z])(?=\\^\\{?(?:-1|2)\\b|\\s*(?:[^\\s^]|$))|(?:left|right|[dt]?frac|circ|text|mathrm|mathbf|sqrt|times|cdot|div|leq?|geq?|neq?|approx|pi|lt|gt|pm|to|rightarrow|xrightarrow|mid|infty|langle|rangle|lambda|theta|vec)(?![a-zA-Z]))`,
-  'g',
-)
-
-export const canSay = (tex: string): boolean => !/\\[a-zA-Z]/.test(tex.replace(SAYABLE, ''))
+/** Whether `mathInWords` says all of a formula. If not, its words would be wrong. */
+export const canSay = (tex: string): boolean => !/\\[a-zA-Z]|[\^_]/.test(translate(tex))
