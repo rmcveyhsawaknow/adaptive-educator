@@ -3,7 +3,7 @@
 - Verdict: passed
 - Fingerprint: bd80367aaecf9e9c
 - Reviewed: 2026-12-28
-- Reviewer: a second agent that did not make the model, for the pull request #REPLACE-PR
+- Reviewer: a second agent that did not make the model, for the pull request #741
 
 ## Points
 
