@@ -116,6 +116,8 @@ The steps must never ask for something a hazard rule forbids. Labs and hazards c
 
 An assessment has `minutes`, `passScore` from 0 to 1, `items`, and a `delivery` of `{ "mode": "fixed" }` or `{ "mode": "adaptive", "minItems": 5, "maxItems": 12, "standardError": 0.4 }`.
 
+An assessment across several disciplines, such as the engineering capstone, also has `parts`. Each is `{ "id": "fluids", "title": "Fluids", "domains": ["engineering.fluids"], "floor": 0.6 }`. An item counts for a part when its skills need that part and no other. To pass, the learner needs `passScore` in all and the `floor` in each part. Parts need `fixed` delivery and at least 4 points each that are about them alone. See [how it is scored](../adaptive/parts.md).
+
 Every item has an `id`, `skills`, `prompt`, `explanation` and `difficulty`. Difficulty is the author's estimate on the scale in the [learning model](../adaptive/model.md#1-the-common-scale). Take the value for the grade, for example -1.3 for grade 3, then subtract 0.5 for an easier item or add 0.5 for a harder one. Optional fields are `standards`, `sources`, `narration` (audio), `image`, `points` (1 unless set) and `hints`, each with a `cost` as a share of the points.
 
 | Item type | Fields |

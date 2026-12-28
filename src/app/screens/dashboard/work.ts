@@ -5,7 +5,7 @@ import type { AppContext } from '../../screen.ts'
 
 type Activity = CourseCard['activities'][number]
 
-/** The best score of each lab and assessment, by "course.activity". */
+/** The best score of each lab and assessment, by "course.activity". Leaves out tries that missed a floor. */
 export type Results = ReadonlyMap<string, number>
 
 /** Every activity in the app by "course.activity". */
@@ -22,7 +22,7 @@ export async function resultsOf(store: AppContext['store'], learner: string): Pr
   const best = new Map<string, number>()
   const add = (key: string, score: number) => best.set(key, Math.max(score, best.get(key) ?? 0))
   for (const event of events)
-    if (event.verb === 'completed' && event.course && event.score !== undefined)
+    if (event.verb === 'completed' && event.course && event.score !== undefined && !event.floorMissed)
       add(`${event.course}.${event.activity}`, event.score)
   for (const { verb, course, object, best: score } of totals)
     if (verb === 'completed' && course && score !== undefined)
