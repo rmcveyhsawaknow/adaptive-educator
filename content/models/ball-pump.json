@@ -1,0 +1,209 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "ball-pump",
+  "name": "Ball pump",
+  "kind": "machine",
+  "summary": "A small hand pump that fills a ball. The pump is about 36 centimeters (14 inches) high with its handle up. Cut it open to see what happens to the air. The dots stand for particles of air.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the pump, the hose and the ball"
+  },
+  "groups": [
+    {
+      "id": "moves",
+      "name": "What moves up and down"
+    },
+    {
+      "id": "doors",
+      "name": "Doors for the air"
+    },
+    {
+      "id": "walls",
+      "name": "What keeps the air in"
+    },
+    {
+      "id": "air",
+      "name": "Air"
+    },
+    {
+      "id": "rest",
+      "name": "Below"
+    }
+  ],
+  "parts": [
+    {
+      "id": "handle",
+      "name": "Handle and rod",
+      "about": "Your hand pushes the black handle down and pulls it up. A metal rod joins it to the piston.",
+      "layer": "outside",
+      "group": "moves"
+    },
+    {
+      "id": "piston",
+      "name": "Piston",
+      "about": "A thick, dark disk at the end of the rod. It fits closely in the pump. It has two holes.",
+      "layer": "inside",
+      "group": "moves",
+      "sources": ["sciencing-pumps"]
+    },
+    {
+      "id": "flaps",
+      "name": "Flaps",
+      "about": "Two small orange flaps under the piston. They shut its holes when it goes down. When it goes up, they hang open and let new air in.",
+      "layer": "inside",
+      "group": "doors",
+      "sources": ["sciencing-pumps"]
+    },
+    {
+      "id": "valve",
+      "name": "Valve",
+      "about": "A small red door at the start of the hose. It opens only toward the ball. So air can go into the ball, but it cannot come back.",
+      "layer": "inside",
+      "group": "doors",
+      "sources": ["sciencing-pumps"]
+    },
+    {
+      "id": "barrel",
+      "name": "Pump tube",
+      "about": "A gray metal tube, closed at the bottom. The air in it cannot get out at the sides.",
+      "layer": "shell",
+      "group": "walls"
+    },
+    {
+      "id": "cap",
+      "name": "Cap",
+      "about": "The black lid of the tube. The rod goes through it. Two more holes let air in from outside.",
+      "layer": "shell",
+      "group": "walls"
+    },
+    {
+      "id": "hose",
+      "name": "Hose",
+      "about": "A gray rubber hose. It leads from the pump into the ball.",
+      "layer": "shell",
+      "group": "walls"
+    },
+    {
+      "id": "ball",
+      "name": "Ball",
+      "about": "An orange rubber ball. Its top is pushed in while there is too little air inside.",
+      "layer": "shell",
+      "group": "walls"
+    },
+    {
+      "id": "pump-air",
+      "name": "Air in the pump",
+      "about": "Blue dots. Each push sends 10 of them into the ball. Then 10 new ones come in.",
+      "layer": "inside",
+      "group": "air",
+      "sources": ["hew-air"]
+    },
+    {
+      "id": "ball-air",
+      "name": "Air in the ball",
+      "about": "Pale dots. They show the air that is in the ball at the start.",
+      "layer": "inside",
+      "group": "air",
+      "sources": ["hew-air"]
+    },
+    {
+      "id": "foot",
+      "name": "Foot and board",
+      "about": "The pump stands on a black foot, and the ball lies on a ring. Both are on a wooden board.",
+      "layer": "outside",
+      "group": "rest"
+    }
+  ],
+  "steps": [
+    {
+      "id": "up",
+      "name": "Handle up",
+      "body": "The tube looks empty, but it is full of air. Count the blue dots below the piston: there are 10. They are far apart.",
+      "parts": ["pump-air", "piston", "flaps", "valve", "handle"],
+      "at": 0.06,
+      "sources": ["hew-air"]
+    },
+    {
+      "id": "squeeze",
+      "name": "Squeezed",
+      "body": "The piston has gone down half of the way, and both doors are shut. There are still 10 dots below it, and none got smaller. They only have half the space. The air pushes back harder now.",
+      "parts": ["pump-air", "piston", "flaps", "valve", "handle"],
+      "at": 0.39,
+      "closeUp": "piston",
+      "sources": ["sciencing-pumps", "hew-air"]
+    },
+    {
+      "id": "out",
+      "name": "Through the valve",
+      "body": "The squeezed air pushes the valve open. Dot after dot goes through the hose and into the ball. New air comes in through the cap, above the piston.",
+      "parts": ["pump-air", "ball-air", "valve", "piston", "flaps", "handle"],
+      "at": 0.53,
+      "closeUp": "valve",
+      "sources": ["sciencing-pumps"]
+    },
+    {
+      "id": "firm",
+      "name": "A firm ball",
+      "body": "The ball holds 20 dots now, and it had 10 before. More particles hit the rubber from inside. So they push the dent out, and the ball is round and firm.",
+      "parts": ["pump-air", "ball-air", "valve", "piston", "flaps", "handle"],
+      "at": 0.685,
+      "sources": ["hew-air"]
+    },
+    {
+      "id": "pull",
+      "name": "Pull up",
+      "body": "The handle goes up, and the flaps hang open. The new air above the piston gets below it. The valve is shut, so the air in the ball stays there.",
+      "parts": ["pump-air", "ball-air", "piston", "flaps", "valve", "handle"],
+      "at": 0.81,
+      "closeUp": "flaps",
+      "sources": ["sciencing-pumps"]
+    }
+  ],
+  "speed": {
+    "from": 0.08,
+    "to": 0.08
+  },
+  "facts": [
+    {
+      "text": "Most hand pumps for bike tires work this way, with a piston and two valves.",
+      "sources": ["sciencing-pumps"]
+    }
+  ],
+  "simplifies": [
+    "Real particles of air are far too small to see, and there are far too many to count. The 10 dots stand for all of them.",
+    "Real particles never stand still. They fly around fast and hit the walls. The dots here only show how much space they have.",
+    "The dots show the air in the pump and in the ball. There is air all around them, too, also above the piston.",
+    "Here, one push fills the ball. A real ball needs many pushes.",
+    "The hose of a real pump holds air all the time, not only when the dots go through.",
+    "At the end, the ball goes flat again, so that the model can start over. A good ball does not do that.",
+    "The flaps, the valve and the holes are drawn larger than in a real pump. Many pumps have a soft ring instead of flaps.",
+    "The pump is our own design."
+  ],
+  "sources": [
+    {
+      "id": "sciencing-pumps",
+      "title": "How Do Air Pumps Work?",
+      "publisher": "Sciencing",
+      "url": "https://sciencing.com/how-do-air-pumps-work-13403095.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "They have a piston inside and two one-way valves: one going to the bike tire and one to the outside air.",
+        "When the piston is pushed down again, it compresses the air inside."
+      ]
+    },
+    {
+      "id": "hew-air",
+      "title": "How does an air pump work and how does the air pocket in a Nike Air or Reebok pump shoe keep its form?",
+      "publisher": "How Everything Works, Lou Bloomfield",
+      "url": "https://howeverythingworks.org/?p=979",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The more molecules there are inside the pocket, the more often they collide with the surfaces"
+      ]
+    }
+  ]
+}
