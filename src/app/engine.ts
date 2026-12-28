@@ -69,7 +69,7 @@ export async function openEngine(content: Content): Promise<Engine> {
     content.fields().catch(() => undefined),
   ])
   const fields = list ? fieldProfiles(graph, list, index) : []
-  const catalog = catalogOf(index)
+  const catalog = { ...catalogOf(index), fields }
   return {
     graph,
     catalog,

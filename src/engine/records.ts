@@ -58,6 +58,8 @@ export interface PlanItem {
   skill?: string
   /** The followed path it was chosen for. */
   path?: string
+  /** The chosen field or industry it was chosen for. */
+  field?: string
   /** For exploration: everything on offer. The item itself is the suggestion. */
   offer?: PlanOption[]
   minutes: number
@@ -178,7 +180,7 @@ export interface PathwayNote {
 
 /** What the learner decided about a field of study or an industry. One without it is open like any other. */
 export interface FieldNote {
-  /** Chosen ones always come first. Dismissed ones are not suggested. */
+  /** Chosen ones always come first and lead the harder work in the plan. Dismissed ones are not suggested. */
   choice: 'followed' | 'dismissed'
 }
 
