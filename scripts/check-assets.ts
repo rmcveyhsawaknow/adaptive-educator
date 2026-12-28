@@ -23,12 +23,14 @@ export interface ManifestEntry {
   license: string
   source: string
   changes: string
+  /** The license text in public/licenses/, for a license that asks to pass it on. */
+  notice?: string
   /** The environments that load this model. Their totals are checked too. */
   scenes: string[]
 }
 
 /** docs/licensing.md allows these. NC, ND and share-alike licenses are not allowed. */
-const LICENSES = new Set(['CC0-1.0', 'CC-BY-3.0', 'CC-BY-4.0', 'MIT', 'public-domain'])
+const LICENSES = new Set(['CC0-1.0', 'CC-BY-3.0', 'CC-BY-4.0', 'MIT', 'Apache-2.0', 'public-domain'])
 
 export function measure(document: Document, bytes: number): Cost {
   const root = document.getRoot()
@@ -64,6 +66,10 @@ export function checkEntry(name: string, entry: ManifestEntry | undefined): stri
   if (entry.license && !LICENSES.has(entry.license)) {
     problems.push(`${name}: the license ${entry.license} is not allowed by docs/licensing.md`)
   }
+  if (entry.license === 'Apache-2.0' && !entry.notice)
+    problems.push(`${name}: Apache-2.0 asks for its license text, so name the file in "notice"`)
+  if (entry.notice && !existsSync(join(import.meta.dirname, '../public/licenses', entry.notice)))
+    problems.push(`${name}: public/licenses/${entry.notice} does not exist`)
   if (!entry.scenes?.length) problems.push(`${name}: the manifest entry names no scenes`)
   return problems
 }

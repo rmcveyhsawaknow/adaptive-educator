@@ -1,0 +1,111 @@
+:root {
+  font-family: Andika, system-ui, sans-serif;
+  color: #1d2327;
+}
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr minmax(18rem, 24rem);
+  height: 100vh;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  touch-action: none;
+  cursor: grab;
+}
+#labels {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#labels span {
+  position: absolute;
+  transform: translate(-50%, -140%);
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.3rem;
+  background: #fffdf6;
+  border: 1px solid #1d2327;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+#panel {
+  overflow: auto;
+  padding: 1rem 1.1rem 2rem;
+  background: #fffdf6;
+  border-left: 1px solid #d9cfba;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+h1 {
+  font-size: 1.35rem;
+  margin: 0 0 0.3rem;
+}
+h2 {
+  font-size: 1rem;
+  margin: 1.1rem 0 0.35rem;
+}
+p {
+  margin: 0.3rem 0;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+button {
+  font: inherit;
+  padding: 0.35rem 0.7rem;
+  min-height: 2.5rem;
+  border: 1.5px solid #1d2327;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+}
+button[aria-pressed='true'] {
+  background: #2f5d62;
+  color: #fff;
+}
+button:focus-visible {
+  outline: 3px solid #e0694f;
+  outline-offset: 2px;
+}
+.say {
+  min-height: 3.2em;
+  padding: 0.5rem 0.6rem;
+  background: #f1e3c4;
+  border-radius: 0.5rem;
+}
+input[type='range'] {
+  width: 100%;
+}
+ul {
+  margin: 0.3rem 0;
+  padding-left: 1.1rem;
+}
+blockquote {
+  margin: 0.2rem 0 0.5rem;
+  padding-left: 0.6rem;
+  border-left: 3px solid #d9cfba;
+}
+@media (max-width: 700px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: 48vh 1fr;
+  }
+  #panel {
+    border-left: 0;
+    border-top: 1px solid #d9cfba;
+  }
+}
