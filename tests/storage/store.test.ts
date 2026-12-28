@@ -438,6 +438,7 @@ it('reads preferences from before the rooms had sound', () => {
     sound: 'off',
     captions: true,
     fieldsAs: 'map',
+    ageGroup: null,
   })
   expect([sound, captions]).toEqual(['off', true])
 })
@@ -461,6 +462,7 @@ it('has no personal data fields', () => {
     'sound',
     'captions',
     'fieldsAs',
+    'ageGroup',
     'reducedMotion',
     'theme',
     'contrast',

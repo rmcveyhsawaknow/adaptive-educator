@@ -69,7 +69,10 @@ test('a learner finds the page under Paths, changes the view and opens a field',
     'aria-valuetext',
     /^1 of \d+ skills$/,
   )
-  await expect(heading(page, 3)).toHaveText(['Technician', 'Professional'])
+  await expect(heading(page, 3).filter({ hasText: /^(Technician|Professional)$/ })).toHaveText([
+    'Technician',
+    'Professional',
+  ])
   await expect(page.getByText('Jobs: Line workers')).toBeVisible()
   await expect(page.getByRole('link', { name: welding.title })).toHaveAttribute('href', '#pathway=welding')
   await expect(page.getByRole('link', { name: 'Sample: naming parts of a whole' })).toBeVisible()

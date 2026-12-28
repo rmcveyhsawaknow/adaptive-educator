@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "bike-rental",
+  "title": "How many hours can the visitor keep the bike?",
+  "industry": "hospitality-travel",
+  "skills": ["math.algebra.two-step-equations"],
+  "scenario": "A shop rents out bikes for $4 an hour. Most shops also charge a start price. A visitor has $24 and asks how long the ride can be.",
+  "input": {
+    "ask": "What is the start price?",
+    "options": [
+      {
+        "label": "$0",
+        "result": 6,
+        "familiar": 6,
+        "says": "With no start price, one division is enough. Both ways agree."
+      },
+      {
+        "label": "$4",
+        "result": 5,
+        "familiar": 6,
+        "says": "The start price takes away one hour. The quick guess forgets that."
+      },
+      {
+        "label": "$8",
+        "result": 4,
+        "familiar": 6,
+        "says": "Take away the start price first. Then divide what is left."
+      },
+      {
+        "label": "$12",
+        "result": 3,
+        "familiar": 6,
+        "says": "Half of the money is gone before the ride starts. The guess would end in an argument at the desk."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Hours promised",
+    "unit": "h"
+  },
+  "method": {
+    "name": "Solve the equation",
+    "about": "Write start price + 4h = 24. Take away the start price, then divide by 4."
+  },
+  "familiar": {
+    "name": "Divide by the hour price",
+    "about": "Divide the money by $4."
+  },
+  "leavesOut": ["Many shops only rent for full hours.", "A late return can cost extra."],
+  "numbers": "made-up"
+}

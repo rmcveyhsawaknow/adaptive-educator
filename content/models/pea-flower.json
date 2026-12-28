@@ -1,0 +1,342 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "pea-flower",
+  "name": "Pea flower",
+  "kind": "living",
+  "summary": "The flower of a garden pea on a wooden foot, about 6 times as large as a real one. Cut it open to follow the pollen, and see how six peas get their genes.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the right half"
+  },
+  "groups": [
+    {
+      "id": "petals",
+      "name": "Around the flower"
+    },
+    {
+      "id": "male",
+      "name": "Male parts"
+    },
+    {
+      "id": "female",
+      "name": "Female parts"
+    },
+    {
+      "id": "pod",
+      "name": "In the pod"
+    }
+  ],
+  "parts": [
+    {
+      "id": "stalk",
+      "name": "Stalk",
+      "about": "A green stalk on a wooden foot. It holds the flower, and later the pod.",
+      "layer": "outside",
+      "group": "petals"
+    },
+    {
+      "id": "sepals",
+      "name": "Sepals",
+      "about": "A green cup with five points, at the base of the flower. It covers the base of the young flower.",
+      "layer": "shell",
+      "group": "petals",
+      "sources": ["umich", "mendelweb"]
+    },
+    {
+      "id": "banner",
+      "name": "Banner",
+      "about": "The largest petal, pale pink. At first it is folded over the others. Later it stands up behind them.",
+      "layer": "shell",
+      "group": "petals",
+      "sources": ["ubc"]
+    },
+    {
+      "id": "wings",
+      "name": "Wings",
+      "about": "Two darker pink petals, one on each side.",
+      "layer": "shell",
+      "group": "petals",
+      "sources": ["ubc"]
+    },
+    {
+      "id": "keel",
+      "name": "Keel",
+      "about": "Two pale petals that form a small boat. It is closed around the stamens, the style and the ovary.",
+      "layer": "shell",
+      "group": "petals",
+      "sources": ["ubc"]
+    },
+    {
+      "id": "stamens",
+      "name": "Stamens",
+      "about": "Ten thin stalks around the ovary. Nine have grown together below, and one is free. Each one holds up an anther.",
+      "layer": "shell",
+      "group": "male",
+      "sources": ["umich", "mendelweb"]
+    },
+    {
+      "id": "anthers",
+      "name": "Anthers",
+      "about": "Ten small yellow bags at the tips of the stamens. They make the pollen.",
+      "layer": "inside",
+      "group": "male",
+      "sources": ["mendelweb"],
+      "cut": true
+    },
+    {
+      "id": "pollen",
+      "name": "Pollen grains",
+      "about": "Six tiny balls. Each one carries one allele of the plant. Here, orange means R (round) and purple means r (wrinkled).",
+      "layer": "inside",
+      "group": "male",
+      "sources": ["mendel"]
+    },
+    {
+      "id": "pollen-tubes",
+      "name": "Pollen tubes",
+      "about": "Thin white tubes. They grow from the pollen grains down to the ovules.",
+      "layer": "inside",
+      "group": "male",
+      "sources": ["illinois"]
+    },
+    {
+      "id": "pollen-cells",
+      "name": "Pollen cells",
+      "about": "One small ball in each tube, in the color of its grain. It is the male cell, and it brings one allele. To the ovules, from the stalk on, they bring r, R, R, r, R, R.",
+      "layer": "inside",
+      "group": "male",
+      "sources": ["ufl", "ubc-ovule", "mendel"]
+    },
+    {
+      "id": "stigma",
+      "name": "Stigma",
+      "about": "The sticky tip of the style. It holds the pollen that lands on it.",
+      "layer": "inside",
+      "group": "female",
+      "sources": ["mendelweb"]
+    },
+    {
+      "id": "style",
+      "name": "Style",
+      "about": "A curved stem between the stigma and the ovary, green on the outside. The tubes grow down in it.",
+      "layer": "shell",
+      "group": "female",
+      "sources": ["umich", "illinois"]
+    },
+    {
+      "id": "ovary",
+      "name": "Ovary and pod",
+      "about": "A long green case with the ovules. After the cells have met, it grows and becomes the pod.",
+      "layer": "shell",
+      "group": "female",
+      "sources": ["illinois", "umich"]
+    },
+    {
+      "id": "ovules",
+      "name": "Ovules",
+      "about": "Six small, pale, hollow balls in a row. Each one has an egg cell in it, and can become a seed.",
+      "layer": "shell",
+      "group": "female",
+      "sources": ["ubc-ovule", "illinois"]
+    },
+    {
+      "id": "egg-cells",
+      "name": "Egg cells",
+      "about": "One ball in each ovule. It is the female cell. It brings one allele too. From the stalk on: R, r, R, r, R, r.",
+      "layer": "inside",
+      "group": "female",
+      "sources": ["ubc-ovule", "mendel"]
+    },
+    {
+      "id": "round-peas",
+      "name": "Round peas",
+      "about": "Five smooth green peas. Each one got at least one R.",
+      "layer": "inside",
+      "group": "pod",
+      "sources": ["mendel"]
+    },
+    {
+      "id": "wrinkled-pea",
+      "name": "Wrinkled pea",
+      "about": "One pea with folds and dents. It got an r from the pollen and an r from the egg cell. The folds come when it dries.",
+      "layer": "inside",
+      "group": "pod",
+      "sources": ["mendel", "jic"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "closed",
+      "name": "Still closed",
+      "body": "The flower is still shut. The keel is closed around the anthers and the stigma. So no pollen from another plant can get in.",
+      "parts": ["banner", "wings", "keel", "stamens", "anthers", "stigma", "style"],
+      "at": 0.05,
+      "sources": ["mendel", "ubc"]
+    },
+    {
+      "id": "pollen",
+      "name": "Pollen lands",
+      "body": "The anthers set their pollen free. It drops on the sticky stigma of the same flower. So this plant is mother and father at once.",
+      "parts": ["anthers", "pollen", "stigma", "stamens", "style"],
+      "at": 0.185,
+      "closeUp": "stigma",
+      "sources": ["mendel", "illinois"]
+    },
+    {
+      "id": "tubes",
+      "name": "Tubes grow",
+      "body": "Each grain grows a thin tube down through the style. A male cell moves along in it. Now the petals open too.",
+      "parts": ["pollen-tubes", "pollen-cells", "style", "ovules"],
+      "at": 0.33,
+      "sources": ["illinois", "ufl", "ubc-ovule", "mendel"]
+    },
+    {
+      "id": "meet",
+      "name": "Two cells meet",
+      "body": "In each ovule, a male cell meets an egg cell. Each brings one allele, and which one is a matter of chance. The new pair decides if the pea will be round or wrinkled.",
+      "parts": ["pollen-cells", "egg-cells", "ovules"],
+      "at": 0.5,
+      "closeUp": "ovules",
+      "sources": ["ubc-ovule", "mendel"]
+    },
+    {
+      "id": "pod",
+      "name": "The pod grows",
+      "body": "The petals have dried up and fallen. The ovary grows and becomes a pod. The ovules grow into seeds: the peas. So far, all six look round.",
+      "parts": ["ovary", "round-peas", "wrinkled-pea"],
+      "at": 0.75,
+      "sources": ["illinois"]
+    },
+    {
+      "id": "peas",
+      "name": "Ripe peas",
+      "body": "Five peas are round, because one R is enough. The fourth pea got two r, so it is wrinkled. All six have the same parent.",
+      "parts": ["round-peas", "wrinkled-pea"],
+      "at": 0.93,
+      "sources": ["mendel", "jic"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "facts": [
+    {
+      "text": "A pea flower opens only after its pollen has landed. To cross two plants, Mendel took out the anthers of one flower early. Then he brought pollen from another plant by hand.",
+      "sources": ["mendel"]
+    },
+    {
+      "text": "A real pea pod holds 2 to 10 seeds.",
+      "sources": ["umich"]
+    },
+    {
+      "text": "Young wrinkled peas have more sugar and less starch. So they take in more water and swell up. When they dry, they shrink and get folds.",
+      "sources": ["jic"]
+    },
+    {
+      "text": "Real pea flowers are 1.5 to 3.5 centimeters long, and can be white, pink or purple.",
+      "sources": ["umich"]
+    }
+  ],
+  "simplifies": [
+    "Pollen grains, cells and tubes are far too large here. You need a microscope to see real ones.",
+    "Real cells do not have these colors. Orange and purple only show which allele a cell carries.",
+    "A real flower has a great many pollen grains. You see only the six that make a seed.",
+    "In real life, a pollen tube brings two male cells. The second one helps to make food for the young seed. It is left out here.",
+    "The pod grows much longer in real life, and it hangs down. Here it stays small, so that it fits on the stand.",
+    "It takes weeks from the pollen to the ripe peas. Here it takes some seconds.",
+    "With six peas, you will not always get one wrinkled pea. It could be none, or three. This is only one example.",
+    "Each cell carries thousands of genes. The colors show just one of them.",
+    "Real anthers split open to let the pollen out. Here they stay as they are.",
+    "In a real bud, the banner covers the other petals more. A real style is flat and has fine hairs.",
+    "Real peas hang on short stalks. Peas dry in a brown pod, not in a green one as here.",
+    "The petals of a real flower dry up one by one. Here they all sink and shrink together."
+  ],
+  "sources": [
+    {
+      "id": "mendel",
+      "title": "Experiments in Plant Hybridization (1865)",
+      "publisher": "Gregor Mendel, on MendelWeb, Brown University",
+      "url": "https://cs.brown.edu/people/rblumber/MendelWeb/Mendel.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "the anthers burst within the bud, so that the stigma becomes covered with pollen even before the flower opens.",
+        "It remains, therefore, purely a matter of chance which of the two sorts of pollen will become united with each separate egg cell."
+      ]
+    },
+    {
+      "id": "illinois",
+      "title": "The Great Plant Escape: Pollination",
+      "publisher": "University of Illinois Extension",
+      "url": "https://web.extension.illinois.edu/gpe/case4/c4facts1b.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Pollen grains land on the stigma and a tiny tube grows from it and down the style into the ovary.",
+        "The fertilized ovule becomes the seed and the ovary becomes the fruit."
+      ]
+    },
+    {
+      "id": "ubc-ovule",
+      "title": "Development of Ovule and Seed",
+      "publisher": "University of British Columbia, Biology 210",
+      "url": "https://blogs.ubc.ca/biology210/?p=814",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Each ovule houses an egg."]
+    },
+    {
+      "id": "ufl",
+      "title": "Seed Development: Fertilization",
+      "publisher": "University of Florida, IFAS",
+      "url": "https://propg.ifas.ufl.edu/04-seeds/01-development/06-seedsdevelopment-fertilization.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Male gametes move along the pollen tube."]
+    },
+    {
+      "id": "ubc",
+      "title": "Fabaceae",
+      "publisher": "University of British Columbia, Biology 343",
+      "url": "https://blogs.ubc.ca/biol343/fabaceae/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "the male and female reproductive structures are usually concealed within the two petals of the keel."
+      ]
+    },
+    {
+      "id": "umich",
+      "title": "Pisum sativum",
+      "publisher": "University of Michigan, Climbers",
+      "url": "https://climbers.lsa.umich.edu/pisum-sativum",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "10 stamens in two groups (9 fused + 1 free) and a single superior carpel",
+        "with each pod containing 2-10 seeds"
+      ]
+    },
+    {
+      "id": "mendelweb",
+      "title": "Drawing of a Flower",
+      "publisher": "MendelWeb, Brown University",
+      "url": "https://cs.brown.edu/people/rblumber/MendelWeb/MWflower.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["the stickiness makes the stigma suitable for receiving and retaining pollen grains."]
+    },
+    {
+      "id": "jic",
+      "title": "Unravelling the riddle of round and wrinkled pea seeds",
+      "publisher": "John Innes Centre",
+      "url": "https://www.jic.ac.uk/research-impact/molecules-from-nature/impact/peas/the-history-of-pea-research-at-the-john-innes-centre/unravelling-the-riddle-of-round-and-wrinkled-pea-seeds-2/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["The seeds then lose volume as they mature and dry out to give a wrinkled appearance."]
+    }
+  ]
+}

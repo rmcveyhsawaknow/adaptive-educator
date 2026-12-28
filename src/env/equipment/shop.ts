@@ -27,7 +27,10 @@ const { PI } = Math
 type Spot = { at: Vec3; turn?: Vec3 }
 
 export interface Bay {
-  wall: number
+  /** Its wall, unless the place is outdoors */
+  wall?: number
+  /** Its floor or ground, unless it is that of the whole place */
+  ground?: number
   /** Parts that never move. */
   build(kit: Kit): void
   /** Machines and gear that stay here, by equipment id. */
@@ -139,6 +142,8 @@ export interface ShopPlan {
   floor: number
   /** The posts between bays. */
   post: number
+  /** For a place without walls: draws what lies behind and around all bays, which are `length` meters long. */
+  outdoors?(kit: Kit, length: number): void
   /** The bay in front of which the table for cards and charts stands, or a study model. */
   tableBay: string
 }
@@ -158,7 +163,7 @@ export interface Shop {
 /** Builds the bays, sets out what the world has in them, and lights them. */
 export function buildShop(
   world: World,
-  { bays: plans, models, shape, indicators, ends, floor, post, tableBay }: ShopPlan,
+  { bays: plans, models, shape, indicators, ends, floor, post, outdoors, tableBay }: ShopPlan,
 ): Shop {
   const stations = Object.keys(plans)
   const bayX = (station: string) =>
@@ -178,19 +183,28 @@ export function buildShop(
 
   const building = new Kit()
   const length = BAY_WIDTH * stations.length
-  for (const x of [-length / 2, length / 2])
-    building.box([0.12, SIZE.wallHeight, 5.4], ends, { at: [x, SIZE.wallHeight / 2, 0] })
+  if (outdoors) {
+    building.box([length + 60, 0.1, 60], floor, { at: [0, -0.07, -12] })
+    outdoors(building, length)
+  } else
+    for (const x of [-length / 2, length / 2])
+      building.box([0.12, SIZE.wallHeight, 5.4], ends, { at: [x, SIZE.wallHeight / 2, 0] })
   scene.add(building.build())
 
   for (const [station, make] of Object.entries(plans)) {
     const x = bayX(station)
     const bay = make()
     const kit = new Kit()
-      .box([BAY_WIDTH, 0.1, 5.4], floor, { at: [0, -0.05, 0] })
-      .box([BAY_WIDTH, SIZE.wallHeight, 0.12], bay.wall, { at: [0, SIZE.wallHeight / 2, WALL - 0.06] })
-      .box([0.14, SIZE.wallHeight, 0.1], post, {
-        at: [-BAY_WIDTH / 2, SIZE.wallHeight / 2, WALL + 0.05],
-      })
+    if (!outdoors || bay.ground !== undefined)
+      kit.box([BAY_WIDTH, 0.1, 5.4], bay.ground ?? floor, { at: [0, -0.05, 0] })
+    if (!outdoors)
+      kit
+        .box([BAY_WIDTH, SIZE.wallHeight, 0.12], bay.wall ?? ends, {
+          at: [0, SIZE.wallHeight / 2, WALL - 0.06],
+        })
+        .box([0.14, SIZE.wallHeight, 0.1], post, {
+          at: [-BAY_WIDTH / 2, SIZE.wallHeight / 2, WALL + 0.05],
+        })
     if (bay.board) {
       const [boardX, boardY, boardZ] = bay.board
       kit.box([1.36, 0.92, 0.04], COLOR.pine, { at: [boardX, boardY, boardZ - 0.01] })
@@ -254,9 +268,10 @@ export function buildShop(
   const {
     key,
     lamps: [lamp],
-  } = lightRoom(scene, 'workshop', {
+  } = lightRoom(scene, outdoors ? 'day' : 'workshop', {
     shadows: true,
-    lamps: [{ at: [0, 2.3, -1], strength: 4 }],
+    // Outdoors the sun is enough.
+    lamps: [{ at: [0, 2.3, -1], strength: outdoors ? 0 : 4 }],
   })
   const keyFrom = key.position.clone()
 
