@@ -895,6 +895,27 @@ describe('the lab of Decimals', () => {
   })
 })
 
+describe('the lab of Area, perimeter and volume', () => {
+  it('wants the rug with the most room, and the volume of both boxes', async () => {
+    const { session, upTo, attempt, act } = await startLab('measure-the-room', 'plan-the-room')
+    upTo('strip-length')
+    act('strip', 'place', 'm12')
+    expect(session.feedback?.kind).toBe('miss')
+    act('m12', 'pick-up')
+    upTo('rug-columns')
+    expect(session.isDone('strip-length')).toBe(true)
+    expect(session.isDone('rug-columns')).toBe(false)
+    attempt('rug-columns')
+    session.check()
+    upTo('both-boxes')
+    act('both', 'place', 'c32')
+    expect(session.feedback?.kind).toBe('miss')
+    act('c32', 'pick-up')
+    attempt('both-boxes')
+    expect(session.result).toBeTruthy()
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',

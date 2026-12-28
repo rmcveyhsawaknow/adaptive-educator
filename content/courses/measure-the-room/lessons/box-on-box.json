@@ -1,0 +1,260 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "box-on-box",
+  "title": "Box on box",
+  "summary": "Add the volumes of boxes, and find a height that is missing.",
+  "skills": ["math.measurement.volume"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-drawer",
+        "type": "numeric",
+        "skills": ["math.measurement.volume"],
+        "prompt": "A box is 7 inches long, 4 inches wide and 2 inches high. What is its volume in cubic inches?",
+        "answer": 56,
+        "hints": [
+          {
+            "text": "How many cubes are in one layer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7 × 4 = 28 cubes in a layer. 2 × 28 = 56.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 13,
+            "feedback": "You added the sides. Think of layers of cubes."
+          },
+          {
+            "answer": 28,
+            "feedback": "That is one layer. There are two."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A step stool",
+      "body": "A step stool looks like two boxes, one on top of the other. How much space does it fill?"
+    },
+    {
+      "id": "two-steps",
+      "type": "image",
+      "title": "Cut it into boxes",
+      "image": {
+        "src": "media/two-steps.svg",
+        "alt": "Two steps made of cubes. The lower box is 6 long, 3 wide and 2 high. The upper box is 3 long, 3 wide and 2 high."
+      },
+      "body": "Cut the shape into two boxes. Below: 6 × 3 × 2 = 36 cubes. On top: 3 × 3 × 2 = 18 cubes. No cube is in both boxes. So add them: 36 + 18 = 54 cubes."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Two stone steps lie on top of each other. The lower one is 5 feet long, 4 feet wide and 1 foot high. The upper one is 5 feet long, 2 feet wide and 1 foot high. How much stone is that?",
+      "work": ["Lower step: 5 × 4 × 1 = 20.", "Upper step: 5 × 2 × 1 = 10.", "Add them: 20 + 10 = 30."],
+      "answer": "It is 30 cubic feet of stone."
+    },
+    {
+      "id": "try-together",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "tower",
+        "type": "numeric",
+        "skills": ["math.measurement.volume"],
+        "prompt": "A tower is made of two boxes. The lower one is 5 inches long, 5 inches wide and 2 inches high. The upper one is 3 inches long, 3 inches wide and 4 inches high. What is the volume of the tower in cubic inches?",
+        "answer": 86,
+        "hints": [
+          {
+            "text": "Find the volume of each box first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 × 5 × 2 = 50 and 3 × 3 × 4 = 36. 50 + 36 = 86.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 50,
+            "feedback": "That is only the lower box."
+          },
+          {
+            "answer": 1800,
+            "feedback": "You multiplied the two volumes. The boxes stand on each other, so add them."
+          },
+          {
+            "answer": 22,
+            "feedback": "You added all the sides. Multiply in each box first."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "two-same",
+          "type": "numeric",
+          "skills": ["math.measurement.volume"],
+          "prompt": "Two boxes stand side by side. Each one is 3 feet long, 2 feet wide and 2 feet high. What is their volume together, in cubic feet?",
+          "answer": 24,
+          "hints": [
+            {
+              "text": "What is the volume of one box?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One box: 3 × 2 × 2 = 12. Two boxes: 12 + 12 = 24.",
+          "difficulty": -0.5,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "That is one box. There are two."
+            },
+            {
+              "answer": 6,
+              "feedback": "That is the bottom of one box."
+            },
+            {
+              "answer": 14,
+              "feedback": "You added all the sides. Multiply in each box first."
+            }
+          ]
+        },
+        {
+          "id": "room-left",
+          "type": "numeric",
+          "skills": ["math.measurement.volume"],
+          "prompt": "A crate is 8 feet long, 5 feet wide and 4 feet high inside. Hay covers the whole bottom, 1 foot deep. How many cubic feet are still empty?",
+          "answer": 120,
+          "hints": [
+            {
+              "text": "How much does the whole crate hold? How much does the hay take?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The crate holds 8 × 5 × 4 = 160. The hay takes 8 × 5 × 1 = 40. 160 − 40 = 120.",
+          "difficulty": 0.5,
+          "mistakes": [
+            {
+              "answer": 160,
+              "feedback": "That is the whole crate. Some of it is full of hay."
+            },
+            {
+              "answer": 40,
+              "feedback": "That is the hay. How much is still *empty*?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "type": "example",
+      "title": "The height is missing",
+      "problem": "A box has a volume of 140 cubic inches. It is 7 inches long and 5 inches wide. How high is it?",
+      "work": ["One layer has 7 × 5 = 35 cubes.", "How many layers make 140? 140 ÷ 35 = 4."],
+      "answer": "It is 4 inches high."
+    },
+    {
+      "id": "try-height",
+      "type": "check",
+      "title": "One more",
+      "item": {
+        "id": "soap-box",
+        "type": "numeric",
+        "skills": ["math.measurement.volume"],
+        "prompt": "A box holds 90 cubic centimeters. It is 9 centimeters long and 2 centimeters wide. How many centimeters high is it?",
+        "answer": 5,
+        "hints": [
+          {
+            "text": "How many cubes are in one layer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One layer has 9 × 2 = 18 cubes. 90 ÷ 18 = 5.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": 79,
+            "feedback": "You took the sides away from 90. Ask how many layers make 90."
+          },
+          {
+            "answer": 18,
+            "feedback": "That is one layer. How many layers make 90?"
+          },
+          {
+            "answer": 10,
+            "feedback": "You divided by 9 only. The box is also 2 wide."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "bottom-ten",
+          "type": "numeric",
+          "skills": ["math.measurement.volume"],
+          "prompt": "The bottom of a box has an area of 10 square inches. The volume is 80 cubic inches. How many inches high is the box?",
+          "answer": 8,
+          "hints": [
+            {
+              "text": "10 times what is 80?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10 × 8 = 80.",
+          "difficulty": -0.5,
+          "mistakes": [
+            {
+              "answer": 70,
+              "feedback": "You took away 10. Ask: 10 *times* what is 80?"
+            },
+            {
+              "answer": 800,
+              "feedback": "You multiplied. 80 is already the volume."
+            }
+          ]
+        },
+        {
+          "id": "truck",
+          "type": "numeric",
+          "skills": ["math.measurement.volume"],
+          "prompt": "The inside of a truck is 5 meters long, 2 meters wide and 2 meters high. Each crate is 1 meter long, 1 meter wide and 2 meters high. How many crates fit in?",
+          "answer": 10,
+          "hints": [
+            {
+              "text": "What is the volume of the truck? What is the volume of one crate?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The truck holds 5 × 2 × 2 = 20 cubic meters. One crate takes 2. 20 ÷ 2 = 10. They do fit: 2 rows of 5, one layer high.",
+          "difficulty": 0.5,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "That is the volume of the truck. One crate takes 2 cubic meters."
+            },
+            {
+              "answer": 40,
+              "feedback": "You multiplied by 2. A crate is *larger* than one cube, so fewer fit in."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Area is counted in squares, and volume in cubes. What do you count when you measure a perimeter?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in the lab, you plan a floor, a rug and a box."
+    }
+  ]
+}
