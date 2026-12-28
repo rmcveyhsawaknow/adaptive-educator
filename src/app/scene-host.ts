@@ -6,7 +6,9 @@ import type { EnvironmentGuide, GuidePreference, RoomChoices } from '../env/regi
 import { button, el, sceneLayout } from '../ui'
 import { captions } from './captions.ts'
 import type { Cue } from './lesson/cues.ts'
+import { Narrator } from './narrator.ts'
 import type { Screen } from './screen.ts'
+import { findSpeaker } from './speech.ts'
 import type { Preferences } from './storage/schema.ts'
 
 /** How loud each choice is, from 0 to 1. */
@@ -61,6 +63,8 @@ export class SceneHost {
   #arrival: Promise<void> = Promise.resolve()
   /** The last thing a lesson asked for. */
   #cues: readonly Cue[] = []
+  /** Reads the labels of exhibits and places. Only there when the device has a voice. */
+  #narrator: Narrator | undefined
   /** What a lesson has hidden in the room. */
   readonly #hidden = new Set<string>()
 
@@ -110,6 +114,7 @@ export class SceneHost {
 
   async #show(setting: Screen['scene'], decoration: boolean): Promise<void> {
     const turn = ++this.#turn
+    if (this.#narrator?.playing) this.#narrator.stop()
     if (!setting) return this.#hide()
     this.element.classList.remove('without-scene')
     this.element.dataset.scene = 'loading'
@@ -196,6 +201,18 @@ export class SceneHost {
     this.#engine?.then(({ view }) => this.#box.hidden && view.pause()).catch(() => {})
   }
 
+  /** Asks again for each place, because some devices list their voices late. */
+  async #findVoice() {
+    if (this.#narrator) return
+    const speaker = await findSpeaker()
+    if (speaker) this.#narrator ??= new Narrator(speaker)
+  }
+
+  readonly #listen = async (words: () => string) => {
+    await this.#findVoice()
+    return this.#narrator?.button(() => ({ words: words() }), undefined, 'Read this label aloud')
+  }
+
   async #start() {
     try {
       const [{ PlaceView }, { EnvironmentGuide }] = await Promise.all([
@@ -213,7 +230,16 @@ export class SceneHost {
       )
       updateSwitch(view.state)
       view.setSound(this.#level)
-      return { view, guide: new EnvironmentGuide(view, this.#options.choice, this.#options.onRoom) }
+      return {
+        view,
+        guide: new EnvironmentGuide(
+          view,
+          this.#options.choice,
+          this.#options.onRoom,
+          undefined,
+          this.#listen,
+        ),
+      }
     } catch (error) {
       this.#engine = undefined // the next screen may have more luck, for example back online
       throw error

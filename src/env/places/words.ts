@@ -20,7 +20,7 @@ function svg(name: string, attributes: Record<string, string | number>): SVGElem
 export function mountWords(
   root: HTMLElement,
   world: World,
-  { bay, journey = EMPTY_JOURNEY, media }: RoomRequest,
+  { bay, journey = EMPTY_JOURNEY, media, listen }: RoomRequest,
 ): () => void {
   const at = (latitude: number, longitude: number) => ({
     cx: ((longitude + 180) / 360) * MAP.width,
@@ -76,6 +76,7 @@ export function mountWords(
       // Going to a site opens the label of its place.
       ids: [location.id, siteId(location.id)],
       title: location.name,
+      say: location.story,
       build: () =>
         storyWords(
           { ...location, origin: coordinates(location.latitude, location.longitude) },
@@ -86,6 +87,7 @@ export function mountWords(
     ...(location.site?.points ?? []).map((point) => ({
       ids: [point.id],
       title: point.name,
+      say: point.story,
       build: () =>
         storyWords(
           { ...point, origin: location.name, date: point.date ?? location.site?.period },
@@ -99,6 +101,7 @@ export function mountWords(
     title: journey.title,
     summary: journey.summary,
     stops,
+    listen,
   })
   return () => {
     unsubscribe()

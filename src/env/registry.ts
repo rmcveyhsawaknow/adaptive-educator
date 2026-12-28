@@ -30,7 +30,16 @@ export interface RoomRequest {
   journey?: Journey
   /** Turns the `src` of a picture in the wing or the journey into an address. */
   media?: (src: string) => string
+  /** Makes a button that reads words aloud, when the device has a voice. The room never waits for it. */
+  listen?: Listen
 }
+
+export interface Voice {
+  element: HTMLElement
+  stop(): void
+  release(): void
+}
+export type Listen = (words: () => string) => Promise<Voice | undefined>
 
 export interface Place extends RoomRequest {
   environment: EnvironmentId
@@ -182,6 +191,7 @@ export class EnvironmentGuide {
   readonly #preference: () => GuidePreference
   readonly #rooms: Rooms
   readonly #onChoice: (change: RoomChoices, learner?: string) => void
+  readonly #listen: Listen | undefined
   /** The one on screen, then the one still loading. */
   #visits: Visit[] = []
 
@@ -192,11 +202,13 @@ export class EnvironmentGuide {
     /** The learner changed something in their room. Gets only the change, and who made it. */
     onChoice: (change: RoomChoices, learner?: string) => void = () => {},
     rooms: Rooms = ROOMS,
+    listen?: Listen,
   ) {
     this.#view = view
     this.#preference = preference
     this.#rooms = rooms
     this.#onChoice = onChoice
+    this.#listen = listen
   }
 
   /**
@@ -259,7 +271,7 @@ export class EnvironmentGuide {
         environment,
         world,
         calm: visit.calm,
-        words: words && ((root) => words.mountWords(root, world, request)),
+        words: words && ((root) => words.mountWords(root, world, { ...request, listen: this.#listen })),
         load: async () => {
           const { create } = await room.scene()
           return (context) => create(context, request, world)
