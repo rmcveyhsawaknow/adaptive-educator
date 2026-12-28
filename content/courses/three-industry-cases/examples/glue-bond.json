@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "glue-bond",
+  "title": "Does the glue hold?",
+  "industry": "chemicals-materials",
+  "skills": ["science.quantum.model-molecules"],
+  "scenario": "A chemist studies a bond in a new glue. The model has one electron between two spots. The further the energy falls, the stronger the bond. In this model, the energy falls by 0.3 · z + 0.9 · x.",
+  "input": {
+    "ask": "Which angle has the trial state?",
+    "options": [
+      {
+        "label": "0 degrees",
+        "result": 0.3,
+        "familiar": 0.3,
+        "says": "Without any sharing, both ways agree."
+      },
+      {
+        "label": "45 degrees",
+        "result": 0.85,
+        "familiar": 0.21,
+        "says": "Sharing lowers the energy a lot. Looking only at the place misses this."
+      },
+      {
+        "label": "75 degrees",
+        "result": 0.95,
+        "familiar": 0.08,
+        "says": "This is close to the best angle."
+      },
+      {
+        "label": "90 degrees",
+        "result": 0.9,
+        "familiar": 0.0,
+        "says": "A little too far: now both spots count the same."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "How far the energy falls, in made-up units"
+  },
+  "method": {
+    "name": "Measure in Z and in X",
+    "about": "Add the part from the place of the electron and the part from sharing it."
+  },
+  "familiar": {
+    "name": "Look at the place only",
+    "about": "Measure only in Z, and leave the sharing out."
+  },
+  "leavesOut": [
+    "This is one electron with two spots, and a pocket calculator finds the lowest point at once. A real case has many electrons that push each other away.",
+    "Heat and water change how a glue holds."
+  ],
+  "numbers": "made-up"
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "late-truck",
+  "title": "Pay for the fast delivery?",
+  "industry": "wholesale-distribution",
+  "skills": ["science.quantum.average-risk"],
+  "scenario": "A late delivery costs a wholesaler \\$600 in penalties. The fast service costs \\$30 more and always arrives on time.",
+  "input": {
+    "ask": "How likely is a delay?",
+    "options": [
+      {
+        "label": "2%",
+        "result": 12,
+        "familiar": 30,
+        "says": "The loss is so rare that it is cheaper to bear it yourself."
+      },
+      {
+        "label": "5%",
+        "result": 30,
+        "familiar": 30,
+        "says": "At this point, it makes no difference."
+      },
+      {
+        "label": "10%",
+        "result": 30,
+        "familiar": 30,
+        "says": "The loss is common enough that the protection pays."
+      },
+      {
+        "label": "15%",
+        "result": 30,
+        "familiar": 30,
+        "says": "The loss is common enough that the protection pays."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Cost for each delivery, on average",
+    "unit": "$",
+    "better": "less"
+  },
+  "method": {
+    "name": "Compare with the expected loss",
+    "about": "Multiply the chance by the cost, and take the cheaper way."
+  },
+  "familiar": {
+    "name": "Always pay for the fast service",
+    "about": "The wholesaler pays more each time."
+  },
+  "leavesOut": [
+    "One multiplication is enough here. Sampling or a quantum method is needed only when many losses depend on each other.",
+    "Some customers do not come back after a delay."
+  ],
+  "numbers": "made-up"
+}
