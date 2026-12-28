@@ -648,9 +648,9 @@ function checkCourse(
       }
       item.skills.forEach((skill) => assessed.add(skill))
     })
+    if (assessment.parts && assessment.delivery.mode === 'adaptive')
+      report(file, ['parts'], 'Parts need fixed delivery, so that every learner is asked about each')
     assessment.parts?.forEach((part, i) => {
-      if (assessment.delivery.mode === 'adaptive')
-        report(file, ['parts', i], 'Parts need fixed delivery, so that every learner is asked about each')
       const items = assessment.items.filter(({ skills }) => skills.some((skill) => covers(part, skill)))
       const points = items.reduce((sum, item) => sum + (item.points ?? 1), 0)
       if (points < PARTS.minPoints)

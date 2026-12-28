@@ -15,6 +15,12 @@ const courseFile = `${root}/course.json`
 const lessonFile = `${root}/lessons/one-part.json`
 const labFile = `${root}/labs/fraction-strips.json`
 const assessmentFile = `${root}/assessments/unit-check.json`
+const part = (domain: string) => ({
+  id: domain.split('.')[1]!,
+  title: domain,
+  domains: [domain],
+  floor: 0.6,
+})
 
 /** The sample course alone, so other content cannot change these results. */
 function sample(): Map<string, string> {
@@ -334,6 +340,21 @@ describe('rules across files', () => {
           (a.delivery = { mode: 'adaptive', minItems: 3, maxItems: 20, standardError: 0.4 }),
       },
       'There are only 7 items',
+    ],
+    [
+      'a discipline with too few points to have a result',
+      { [assessmentFile]: (a) => (a.parts = [part('math.fractions'), part('math.geometry')]) },
+      'Only 0 points are about this',
+    ],
+    [
+      'an adaptive assessment by discipline',
+      {
+        [assessmentFile]: (a) => {
+          a.parts = [part('math.fractions'), { ...part('math.fractions'), id: 'again' }]
+          a.delivery = { mode: 'adaptive', minItems: 3, maxItems: 6, standardError: 0.4 }
+        },
+      },
+      'Parts need fixed delivery',
     ],
   ]
   it.each(cases)('refuses %s', (_, edits, expected) => {
