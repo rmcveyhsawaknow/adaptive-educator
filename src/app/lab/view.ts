@@ -294,7 +294,11 @@ export function createLabView(options: LabViewOptions): LabView {
     else {
       const { feedback, step } = session
       const alone = session.guidance === 'independent'
-      const said = feedback?.kind === 'miss' || (alone && feedback?.kind === 'good')
+      const said =
+        feedback?.kind === 'miss' ||
+        (alone && feedback?.kind === 'good') ||
+        // After Show me where, the focus goes to these words.
+        (!wasHere && feedback?.kind === 'find')
       const miss = said ? speakable(feedback.text) : ''
       const next = changed && !alone && step ? `Next: ${speakable(step.instruction)}` : ''
       if (miss || next) news.textContent = [miss, next].filter(Boolean).join(' ')
