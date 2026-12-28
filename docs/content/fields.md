@@ -23,6 +23,8 @@ The app reads all fields, industries and numbers from one file, `content/fields.
 | Field | Meaning |
 | --- | --- |
 | `id`, `title`, `summary` | Plain words, reading grade 6. Say what people do, for any kind of person |
+| `group` | Where its tile stands on the page: `science`, `health`, `build` (Build and power), `computing`, `land` (Food, land and sea), `people` (People and money) or `arts` (Arts and ideas) |
+| `icon` | One of the icons in the list of the schema. The title always stands beside it, so two fields may share one |
 | `jobs` | `{ "code": "17-2051", "title": "Civil Engineers", "level": "professional" }`. `level` is `technician`, `professional` or `researcher`. The code is the six-digit SOC code, without the `.00` of O*NET |
 | `days` | One typical working day for each level that has a job, and for no other |
 | `industries` | Fields only. Industries it leads to, the main one first |
@@ -88,7 +90,7 @@ For a single number, such as one about the whole world or from a survey:
 | `id` | Used once for a record in all need files |
 | `name` | What or who is counted, as a reader sees it |
 | `about` | Exactly one of `occupation` (SOC), `naics`, `field`, `industry` or `group`. Use a code when one fits. `field` and `industry` are for numbers without a code, such as quantum computing. `group` is a total that is none of these, such as `all-work` or `stem` |
-| `measure` | `employed`, `change-percent`, `change-count`, `openings` (a year), `hires` (over the whole period), `pay` (median a year in US dollars), `shortfall`, `share-percent`, or `education` |
+| `measure` | `employed`, `change-percent`, `change-count`, `openings` (a year), `hires` (over the whole period), `pay` (median a year in US dollars), `shortfall`, `needed` (by that year, also in place of those who leave), `share-percent`, or `education` |
 | `value` | The full number: `368900`, not 368.9 thousand. For `education`: `none`, `high-school`, `some-college`, `certificate`, `associate`, `bachelor`, `master` or `doctorate` |
 | `exactness` | Optional: `about`, `at-least`, `more-than`, `less-than` or `up-to`, when the source says so |
 | `place` | `us` or `world`. For a part of the world, write `world` and name the part in `name` |
@@ -110,7 +112,7 @@ A driver is a reason why the need moves beyond the official ten years. It has a 
 | `industry`, `skills` | An industry, and skills of the course that the example uses |
 | `scenario` | Markdown. Who asks, and why it matters to them |
 | `input` | `ask` is what the learner changes. `options` are 3 to 9 settings in order, each with a `label`, the `result` of the course's method, the number for the `familiar` way, and `says`, what this shows in words |
-| `outcome` | What both numbers count: `name`, and optionally `unit` and which is `better`, `more` or `less` |
+| `outcome` | What both numbers count: `name`, and optionally `unit` (`$` and `%` are written the usual way) and which is `better`, `more` or `less` |
 | `method`, `familiar` | The way this course teaches, and what people do without it. Each has a `name` and an `about` |
 | `leavesOut` | 1 to 5 things a real case has and this does not |
 | `numbers` | `made-up` or `measured`. The app says when they are made up. Measured numbers need `sources` from the course |

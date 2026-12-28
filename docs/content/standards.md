@@ -43,6 +43,15 @@ The 14 cluster names are Advanced Manufacturing; Agriculture; Arts, Entertainmen
 
 The 10-hour construction outreach topics are a useful checklist for our safety lessons. Required: Introduction to OSHA; falls; electrocution; struck-by; caught-in or between; personal protective equipment; health hazards in construction. Our lessons are not OSHA outreach training and must not suggest that they lead to an OSHA card.
 
+## After grade 12: engineering
+
+| Source                                                                                                                                                                | Current version | Code format          | Reuse terms found                                                                                                                     | Rule           |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| [ABET](https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2026-2027/), student outcomes for engineering programs | 2026-2027       | `EAC.3.1`            | [Terms](https://www.abet.org/terms-of-use/): no use of ABET content without written consent. We cite outcome numbers and copy no text | codes-only     |
+| [NCEES](https://ncees.org/wp-content/uploads/FE-Mechanical-CBT-specs.pdf), Fundamentals of Engineering exam specifications                                            | July 2020       | Exam and area number | [Terms](https://ncees.org/terms-and-conditions/): no copying, display or other use                                                    | reference-only |
+
+Which course answers which outcome and area is in [Engineering courses](engineering-courses.md).
+
 ## Worldwide
 
 | Source                                                                           | Current version                                                                                                                | Code format                     | Reuse terms found                                                                                                                                                                                      | Rule           |
@@ -54,6 +63,17 @@ The 10-hour construction outreach topics are a useful checklist for our safety l
 | [CEFR](https://www.coe.int/lang-cefr), languages                                 | [Companion Volume](https://rm.coe.int/16809ea0d4), 2020                                                                        | A1 to C2                        | The volume is all rights reserved. The Council of Europe [allows excerpts](https://www.coe.int/en/web/portal/copyright-licensing-permissions) under 500 words with credit                              | codes-only     |
 
 ISCED levels: 0 early childhood, 1 primary, 2 lower secondary, 3 upper secondary, 4 post-secondary non-tertiary, 5 short-cycle tertiary, 6 bachelor's, 7 master's, 8 doctoral. As a planning approximation of ours, grades K-5 sit at level 1 (kindergarten at 0), 6-8 at level 2 and 9-12 at level 3.
+
+## Quantum computing
+
+These two lists are for courses after grade 12, so their codes name no grade.
+
+| Source                                                                                                                      | Current version                                                                                      | Code format                                                     | Reuse terms found           | Rule       |
+| --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------- | ---------- |
+| [Key Concepts for Future Quantum Information Science Learners](https://qis-learners.research.illinois.edu/about/)           | 2020                                                                                                 | `KC-1` to `KC-9`, our short form for the nine numbered concepts | None stated                 | codes-only |
+| [European Competence Framework for Quantum Technologies](https://qt.eu/media/pdf/Competence_Framework_for_QT_v2_5_2024.pdf) | 2.5, 2024. Version 3.0 is [on Zenodo](https://zenodo.org/records/15209861), but we could not read it | `5.1`                                                           | © European Union, CC BY 4.0 | codes-only |
+
+The lists are [`qis-key-concepts.json`](../../content/standards/qis-key-concepts.json), all nine, and [`qt-competence.json`](../../content/standards/qt-competence.json), the 42 subdomains of the eight domains.
 
 ## Code lists
 
@@ -67,6 +87,7 @@ Lists hold codes only, never statement text, and only for sources marked codes-o
 | [`c3.json`](../../content/standards/c3.json)               | All 283 codes: dimensions 1 to 4 for every grade band. Some history and dimension 3 indicators start in a later band, such as `D2.His.7` in grades 9-12, and are listed from there. Read from the framework and the grade guides hosted by the Los Angeles County Office of Education and from "C3 at a Glance" at Eastern Illinois University | None                                                              |
 | [`csta.json`](../../content/standards/csta.json)           | The 148 foundational codes for grades 3 to 5, middle school and high school, from the 2026 edition                                                                                                                                                                                                                                             | Kindergarten to grade 2, and the specialty standards              |
 | [`ncas.json`](../../content/standards/ncas.json)           | 60 visual arts codes: grades 2, 5 and 8, and the first high school level. 13 music codes: creating and performing in grade 8                                                                                                                                                                                                                   | Other visual arts and music grades, dance, theatre and media arts |
+| [`abet.json`](../../content/standards/abet.json)           | The 7 student outcomes for engineering programs, 2026-2027 edition                                                                                                                                                                                                                                                                             | None                                                              |
 
 Common Core pages print some placeholder codes with no standard behind them. `RL.*.8` does not apply to literature, and in writing `W.K.4`, `W.K.9`, `W.K.10` (the same in grades 1 and 2) and `W.3.9` only start in a later grade, as do `L.K.3` and `L.1.3`. The page marks `WHST.*.3` as not a separate requirement, so it is left out too. These are left out, so do not cite them.
 

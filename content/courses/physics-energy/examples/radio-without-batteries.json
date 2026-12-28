@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "radio-without-batteries",
+  "title": "Is a hand crank enough for the radio?",
+  "industry": "defense-security",
+  "skills": ["science.electricity.generate-electricity", "science.energy.energy-conversion"],
+  "scenario": "A rescue team wants a radio that works without batteries. A small generator turns motion into electricity. The team compares turning a crank by hand with a little solar panel.",
+  "input": {
+    "ask": "How strong is the sun?",
+    "options": [
+      {
+        "label": "Night",
+        "result": 5,
+        "familiar": 0,
+        "says": "The panel gives nothing. The crank works at any hour."
+      },
+      {
+        "label": "Cloudy",
+        "result": 5,
+        "familiar": 2,
+        "says": "A cloudy sky still beats nothing, but the arm is stronger."
+      },
+      {
+        "label": "Hazy",
+        "result": 5,
+        "familiar": 5,
+        "says": "Now both give the same."
+      },
+      {
+        "label": "Bright sun",
+        "result": 5,
+        "familiar": 10,
+        "says": "The panel does the work, and the team has its hands free."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Power for the radio",
+    "unit": "watts",
+    "better": "more"
+  },
+  "method": {
+    "name": "Turn a generator",
+    "about": "Move a coil in a magnetic field by hand."
+  },
+  "familiar": {
+    "name": "Solar panel",
+    "about": "Lay a small panel in the light."
+  },
+  "leavesOut": ["Arms get tired.", "A good kit has both, and a battery between them."],
+  "numbers": "made-up"
+}

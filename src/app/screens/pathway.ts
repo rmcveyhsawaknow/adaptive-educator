@@ -13,6 +13,7 @@ import { hrefTo } from '../router.ts'
 import type { AppContext, Learner, Screen, ShowScreen } from '../screen.ts'
 import { speakable } from '../text/speakable.ts'
 import { bandOf, greeting, loadDashboard, type Dashboard } from './dashboard/load.ts'
+import { fieldsLink } from './fields/link.ts'
 import { compare } from './paths/compare.ts'
 import { detail } from './paths/detail.ts'
 import { likes } from './paths/likes.ts'
@@ -60,11 +61,12 @@ const summaryOf = ({ summary }: PathwayCard) => speakable(summary)
 
 /** Up to grade 5: things to try, without matching. What the learner has not tried comes first. */
 async function tryOuts(
-  { record }: AppContext,
+  context: AppContext,
   learner: Learner,
   cards: readonly PathwayCard[],
   notes: Notes | undefined,
 ): Promise<Screen> {
+  const { record } = context
   const little = bandOf(learner) === 'k-2'
   const title = little ? 'What do you want to try?' : 'Try a job for 10 minutes'
   const tried = ({ id }: PathwayCard) => notes?.of(id).tried ?? 0
@@ -76,6 +78,7 @@ async function tryOuts(
       hello.element,
       el('h2', {}, title),
       pathLinks(shown, (card) => (tried(card) ? 'You tried this' : summaryOf(card)), { record, notes }),
+      await fieldsLink(context, 'What do people do with it?'),
       el('p', {}, 'Try as many as you like. You are not choosing for good.'),
     ],
     tab: 'paths',
@@ -85,12 +88,13 @@ async function tryOuts(
 
 /** From grade 6: what fits so far, and why. */
 async function suggested(
-  { record, go }: AppContext,
+  context: AppContext,
   learner: Learner,
   cards: readonly PathwayCard[],
   data: Dashboard | undefined,
   notes: Notes | undefined,
 ): Promise<Screen> {
+  const { record, go } = context
   const now = Date.now()
   const followed = cards.filter(({ id }) => isFollowed(notes?.of(id)))
   let found: ReturnType<typeof suggestPathways<PathwayCard>> | undefined
@@ -169,6 +173,7 @@ async function suggested(
     title: 'Paths',
     content: [
       hello.element,
+      await fieldsLink(context),
       ...(followed.length
         ? [
             el('h2', {}, followed.length > 1 ? 'Paths you follow' : 'The path you follow'),
@@ -185,11 +190,12 @@ async function suggested(
   }
 }
 
-function everyPath(
-  { record, learner }: AppContext,
+async function everyPath(
+  context: AppContext,
   cards: readonly PathwayCard[],
   notes: Notes | undefined,
-): Screen {
+): Promise<Screen> {
+  const { record, learner } = context
   const status = (card: PathwayCard) => {
     const note = notes?.of(card.id)
     if (isFollowed(note)) return 'You follow this'
@@ -207,6 +213,7 @@ function everyPath(
           el('p', {}, 'Set up a learner to see which paths fit, and why.'),
           el('a', { class: 'button plain', href: '#onboarding' }, 'Set up'),
         ),
+      !learner && (await fieldsLink(context)),
       ...groups.flatMap(({ family, group }) => [
         el('h2', {}, FAMILIES[family].title),
         pathLinks(group, status, { record, notes }),

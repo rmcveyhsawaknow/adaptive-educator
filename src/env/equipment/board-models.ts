@@ -7,6 +7,7 @@ import { DEVICES, LINKS, NETWORK, type DeviceId } from './network'
 import { buildMuseumPiece, isMuseumPiece } from './museum-table-models'
 import { buildTown, isTown } from './town-models'
 import { hex, plate } from './plate'
+import { buildQuantum, isQuantum } from './quantum-models'
 import { boardOf, layout, MOST_BLOCKS, PROGRAM, run, squaresOf, blocksOn, type BlockKind } from './program'
 
 // How the program board, its blocks and the network board look.
@@ -423,6 +424,7 @@ export const isBoard = (equipment = ''): boolean =>
   Object.hasOwn(NETWORK, equipment) ||
   isArranged(equipment) ||
   isMuseumPiece(equipment) ||
+  isQuantum(equipment) ||
   isTown(equipment)
 
 export function buildBoard(world: World, id: string, equipment: string): BoardModel {
@@ -430,13 +432,15 @@ export function buildBoard(world: World, id: string, equipment: string): BoardMo
     ? buildBlock(world, id, equipment)
     : equipment === 'program-board'
       ? buildProgram(world, id)
-      : isArranged(equipment)
-        ? buildArranged(world, id, equipment)
-        : isTown(equipment)
-          ? buildTown(world, id, equipment)
-          : isMuseumPiece(equipment)
-            ? buildMuseumPiece(world, id, equipment)
-            : buildNetwork(world, id)
+      : isQuantum(equipment)
+        ? buildQuantum(world, id, equipment)
+        : isArranged(equipment)
+          ? buildArranged(world, id, equipment)
+          : isTown(equipment)
+            ? buildTown(world, id, equipment)
+            : isMuseumPiece(equipment)
+              ? buildMuseumPiece(world, id, equipment)
+              : buildNetwork(world, id)
   model.object.name = equipment
   return model
 }

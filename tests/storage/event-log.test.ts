@@ -162,6 +162,7 @@ describe('weekly totals', () => {
         { ...at, verb: 'completed', type: 'lesson', activity: 'safety', seconds: 60 },
         { ...at, verb: 'endangered', object: 'no-helmet' },
         { ...at, verb: 'explored', model: 'engine', what: 'part', object: 'piston' },
+        { time: 1, verb: 'tried', course: 'c', example: 'two-crews', industry: 'energy' },
         { time: 1, verb: 'chose', among: 'pathway', object: 'welding', offered: ['welding'] },
       ],
       [],
@@ -171,6 +172,7 @@ describe('weekly totals', () => {
       ['lesson.safety', 0],
       ['bead.no-helmet', 0],
       ['engine.part', 0],
+      ['energy.two-crews', 0],
       ['pathway.welding', 0],
     ])
   })
@@ -304,6 +306,7 @@ it('has no event field that could hold free text', () => {
       what: 'part',
       object: 'p',
     },
+    { time: 1, verb: 'tried', course: 'c', example: 'e', industry: 'i' },
     { time: 1, verb: 'chose', among: 'course', object: 'c', offered: ['c'] },
   ].map((sample) => JSON.parse(JSON.stringify(sample)))
   // One sample for every verb, so a new verb has to be added here.

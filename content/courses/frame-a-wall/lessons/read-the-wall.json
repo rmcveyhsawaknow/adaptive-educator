@@ -1,0 +1,426 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-the-wall",
+  "title": "Read the wall",
+  "summary": "Read a framing drawing, and see how a wall carries a roof over a doorway.",
+  "skills": ["practical.drawings.read-plan"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The door that sticks",
+      "body": "The door of the old shed sticks more each year. Marisol looks up. Over the door, the roof sags by an inch. Someone once sawed three studs out of the wall to make room for the door. What did they forget?"
+    },
+    {
+      "id": "simulation",
+      "type": "text",
+      "title": "Before you start",
+      "body": "In this course you plan a wall with a doorway, from the drawing to the last screw. This simulation teaches ideas, steps and safety. It does not replace hands-on training with a qualified teacher."
+    },
+    {
+      "id": "plan-step",
+      "type": "image",
+      "title": "From above",
+      "image": {
+        "src": "media/plan.svg",
+        "alt": "Floor plan of a shed. Wall 1 at the top is closed. Wall 2 on the right has a window. Wall 3 at the bottom has a door. Wall 4 on the left is closed."
+      },
+      "body": "Start with the floor plan. It shows the shed from above, as if the roof were gone. Thick lines are walls. A gap with a line and an arc is a door: the arc shows how it swings. Thin lines in a wall are a window. So wall 3 is the one with the doorway.",
+      "sources": ["sweethome-symbols"]
+    },
+    {
+      "id": "drawing-step",
+      "type": "image",
+      "title": "A drawing without skin",
+      "image": {
+        "src": "media/drawing.svg",
+        "alt": "Framing drawing. A beam over the doorway. B short stud under it. C full stud beside B. D very short stud above A. E board on the floor. F full stud."
+      },
+      "body": "A floor plan shows a wall only from above. To build it, you need a **framing drawing**. It shows the bare wood from the front, as if the wall had no skin. Each line is the edge of a board. Look at the doorway: there are more boards around it, not fewer.",
+      "sources": ["fhb-anatomy", "carpentry"]
+    },
+    {
+      "id": "load",
+      "type": "scene",
+      "title": "Follow the load",
+      "cue": "show",
+      "target": "wall-section",
+      "model": "wall-section",
+      "view": "cutaway",
+      "step": "carry",
+      "body": "Here is such a wall. The front panels are gone, and red arrows show where the load goes. Beside the doorway, a **stud** takes it straight down to the **bottom plate**. Over the doorway, a beam takes over: the **header**. It hands the load to the **trimmers**, the short studs at its two ends.",
+      "sources": ["fhb-anatomy"]
+    },
+    {
+      "id": "names",
+      "type": "text",
+      "title": "Who is who?",
+      "body": "The other names on the drawing:\n\n- *King stud:* full height. It stands beside the trimmer, and the two are nailed together.\n- *Cripple stud:* very short. It fills the space over the header.\n- *Top plates:* two boards on top. They tie the wall together.\n\nMany crews say *jack stud* for the trimmer. If a word on a drawing is new to you, look in its list of terms.",
+      "sources": ["fhb-anatomy", "fhb-how", "jlc-openings", "hd-door"]
+    },
+    {
+      "id": "rough",
+      "type": "text",
+      "title": "The hole is larger than the door",
+      "body": "A note at the door says: *RO 38 × 82 1/2*. **RO** means **rough opening**. It is the hole in the bare wood, width first. The door is smaller, because it brings its own frame, and needs some room to be set straight. A common rule is: door width plus 2 inches. So a door of 36 inches gets a hole of 38 inches. The maker of the door gives the exact size. Use that one.",
+      "sources": ["bc-h3", "jlc-openings"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A drawing says: RO 34 × 82 1/2. How wide is the door? And which boards are there on each side of the hole?",
+      "work": [
+        "The width comes first: 34 inches.",
+        "The hole is 2 inches wider than the door: 34 − 2 = 32.",
+        "On each side: a trimmer at the hole, and a king stud behind it."
+      ],
+      "answer": "The door is 32 inches wide. There is one trimmer and one king stud on each side."
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Find the wall",
+      "item": {
+        "id": "which-wall",
+        "type": "choice",
+        "skills": ["practical.drawings.read-plan"],
+        "prompt": "The framing drawing in this lesson shows one doorway and no window. Which wall of the shed is it?",
+        "image": {
+          "src": "media/plan.svg",
+          "alt": "Floor plan of a shed. Wall 1 at the top is closed. Wall 2 on the right has a window. Wall 3 at the bottom has a door. Wall 4 on the left is closed."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "wall 1",
+            "feedback": "Wall 1 is closed."
+          },
+          {
+            "id": "b",
+            "text": "wall 2",
+            "feedback": "The thin lines are a window. There is no arc."
+          },
+          {
+            "id": "c",
+            "text": "wall 3"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look for the arc.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Wall 3 has a gap with an arc. This is the sign for a door.",
+        "difficulty": 1.35,
+        "sources": ["sweethome-symbols"]
+      },
+      "others": [
+        {
+          "id": "door-sign",
+          "type": "choice",
+          "skills": ["practical.drawings.read-plan"],
+          "prompt": "How does this plan show a door?",
+          "image": {
+            "src": "media/plan.svg",
+            "alt": "Floor plan of a shed. Wall 1 at the top is closed. Wall 2 on the right has a window. Wall 3 at the bottom has a door. Wall 4 on the left is closed."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "with a line and an arc"
+            },
+            {
+              "id": "b",
+              "text": "with thin lines in the wall",
+              "feedback": "This is the sign for a window."
+            },
+            {
+              "id": "c",
+              "text": "with a number",
+              "feedback": "The numbers name the walls."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which sign shows something that moves?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The line is the open door. The arc is the way that it swings.",
+          "difficulty": 0.85,
+          "sources": ["sweethome-symbols"]
+        },
+        {
+          "id": "window-wall",
+          "type": "choice",
+          "skills": ["practical.drawings.read-plan"],
+          "prompt": "You draw the bare wood of wall 2. What do you have to show?",
+          "image": {
+            "src": "media/plan.svg",
+            "alt": "Floor plan of a shed. Wall 1 at the top is closed. Wall 2 on the right has a window. Wall 3 at the bottom has a door. Wall 4 on the left is closed."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "a door, with a header and two trimmers",
+              "feedback": "Wall 2 has no arc."
+            },
+            {
+              "id": "b",
+              "text": "a hole with a header, but no way to walk through"
+            },
+            {
+              "id": "c",
+              "text": "only a row of studs",
+              "feedback": "Then the window has no place."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is in wall 2? What does the wall need over a hole?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Wall 2 has a window. Its hole needs a header as well, and there is wood below it.",
+          "difficulty": 1.85,
+          "sources": ["sweethome-symbols", "fhb-anatomy"]
+        }
+      ]
+    },
+    {
+      "id": "try-letter",
+      "type": "check",
+      "title": "Read the drawing",
+      "item": {
+        "id": "which-letter",
+        "type": "choice",
+        "skills": ["practical.drawings.read-plan"],
+        "prompt": "In the drawing, which letter marks the board that holds up one end of the header?",
+        "image": {
+          "src": "media/drawing.svg",
+          "alt": "Framing drawing. A beam over the doorway. B short stud under it. C full stud beside B. D very short stud above A. E board on the floor. F full stud."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "F",
+            "feedback": "F is a normal stud. The header does not touch it."
+          },
+          {
+            "id": "b",
+            "text": "B"
+          },
+          {
+            "id": "c",
+            "text": "D",
+            "feedback": "D stands on top of the header."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Find the header first. What stands under its end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "B is a trimmer. It ends right under the header and carries it.",
+        "difficulty": 1.35,
+        "sources": ["fhb-anatomy"]
+      },
+      "others": [
+        {
+          "id": "letter-header",
+          "type": "choice",
+          "skills": ["practical.drawings.read-plan"],
+          "prompt": "Which letter marks the header?",
+          "image": {
+            "src": "media/drawing.svg",
+            "alt": "Framing drawing. A beam over the doorway. B short stud under it. C full stud beside B. D very short stud above A. E board on the floor. F full stud."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "A"
+            },
+            {
+              "id": "b",
+              "text": "C",
+              "feedback": "C is a king stud. It runs all the way up."
+            },
+            {
+              "id": "c",
+              "text": "E",
+              "feedback": "E is the bottom plate."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which part lies over the hole?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The header is the beam over the doorway.",
+          "difficulty": 0.85,
+          "sources": ["fhb-anatomy"]
+        },
+        {
+          "id": "why-king",
+          "type": "choice",
+          "skills": ["practical.drawings.read-plan"],
+          "prompt": "Why does C reach higher than B?",
+          "image": {
+            "src": "media/drawing.svg",
+            "alt": "Framing drawing. A beam over the doorway. B short stud under it. C full stud beside B. D very short stud above A. E board on the floor. F full stud."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "C is a wrong cut that must be sawn off later.",
+              "feedback": "It belongs there. Look at what it touches on top."
+            },
+            {
+              "id": "b",
+              "text": "C carries the door.",
+              "feedback": "The door hangs in its own frame, inside the hole."
+            },
+            {
+              "id": "c",
+              "text": "C ends at the top plate, and B ends under the header."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does each of them touch at its upper end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The king stud goes from plate to plate. The trimmer has to leave room for the header.",
+          "difficulty": 1.85,
+          "sources": ["fhb-anatomy", "jlc-openings"]
+        }
+      ]
+    },
+    {
+      "id": "try-load",
+      "type": "check",
+      "title": "Follow the load",
+      "item": {
+        "id": "load-order",
+        "type": "order",
+        "skills": ["practical.drawings.read-plan"],
+        "prompt": "The roof presses on the wall over the middle of the doorway. Put the way of the load in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "top plates"
+          },
+          {
+            "id": "b",
+            "text": "cripple stud"
+          },
+          {
+            "id": "c",
+            "text": "header"
+          },
+          {
+            "id": "d",
+            "text": "trimmer"
+          },
+          {
+            "id": "e",
+            "text": "bottom plate"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Start at the top. What does each part stand on?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The load goes down where there is wood, and around the hole along the header.",
+        "difficulty": 1.35,
+        "sources": ["fhb-anatomy", "fhb-how", "hd-door"]
+      },
+      "others": [
+        {
+          "id": "no-header",
+          "type": "choice",
+          "skills": ["practical.drawings.read-plan"],
+          "prompt": "The shed in the story has no header. Why does the door stick?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The roof sags into the opening."
+            },
+            {
+              "id": "b",
+              "text": "The door has grown over the years.",
+              "feedback": "Look up: what hangs lower than before?"
+            },
+            {
+              "id": "c",
+              "text": "The floor has been painted too often.",
+              "feedback": "Paint does not bend a roof."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is missing over the hole?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "No beam carries the load to the sides. So the top plates bend down over the hole.",
+          "difficulty": 0.85,
+          "sources": ["fhb-anatomy"]
+        },
+        {
+          "id": "ro-window",
+          "type": "choice",
+          "skills": ["practical.drawings.read-plan"],
+          "prompt": "A drawing says: RO 50 × 38. What do you know?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A window or door that is 50 inches wide fits into it exactly.",
+              "feedback": "It needs room for its frame and for setting it straight."
+            },
+            {
+              "id": "b",
+              "text": "The hole in the wood is 50 inches wide."
+            },
+            {
+              "id": "c",
+              "text": "The hole is 50 inches high.",
+              "feedback": "The width comes first."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does RO mean? Which number comes first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "RO is the hole in the bare wood, and the width comes first. What goes in is a little smaller.",
+          "difficulty": 1.85,
+          "sources": ["bc-h3", "jlc-openings"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Mark the plates”, one pencil line in the wrong place moves a whole wall."
+    }
+  ]
+}

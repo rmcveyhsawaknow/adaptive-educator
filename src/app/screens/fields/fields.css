@@ -1,0 +1,144 @@
+.field-groups {
+  display: grid;
+  gap: var(--gap);
+}
+.field-groups > ul,
+.field-links,
+.job-levels {
+  display: grid;
+  gap: var(--gap-small);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.field-groups > ul {
+  /* Three on a phone, and fewer when large text would break a word. */
+  grid-template-columns: repeat(auto-fill, minmax(max(6.5em, 24%), 1fr));
+}
+.field-groups a {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  height: 100%;
+  min-height: var(--target);
+  text-align: center;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+/* Room for "Pharmaceutical" on a phone, which browsers do not hyphenate because of its capital. */
+.field-groups:not(.as-list) a {
+  padding-inline: 0.2rem;
+  font-size: var(--text-small);
+}
+.field-groups .track {
+  width: 100%;
+}
+.field-groups.as-list > ul {
+  grid-template-columns: minmax(0, 1fr);
+}
+.field-groups.as-list a {
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-items: start;
+  text-align: start;
+}
+.as-list .field-name {
+  font-weight: 700;
+}
+.as-list .field-words {
+  grid-column: 2;
+  color: var(--ink-soft);
+}
+.field-links {
+  display: flex;
+  flex-wrap: wrap;
+}
+.job-levels {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+.job-levels h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-small);
+}
+.need,
+.need-body,
+.need-years,
+.need-figure {
+  display: grid;
+  gap: var(--gap);
+}
+.need-figure {
+  gap: var(--gap-small);
+}
+.need summary {
+  min-height: var(--target);
+  align-content: center;
+  cursor: pointer;
+}
+.need-switches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--gap);
+}
+.need-switches[hidden] {
+  display: none;
+}
+.need-mark {
+  hyphens: none;
+}
+.years-bar {
+  position: relative;
+  height: 1.5rem;
+  border: 2px dashed var(--edge);
+  border-radius: var(--radius-small);
+}
+.years-bar > .counted {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background: var(--primary);
+}
+.years-bar > .grown {
+  position: absolute;
+  inset-block: -0.4rem;
+  border-inline-start: 4px solid var(--focus);
+}
+.years-ends {
+  display: flex;
+  justify-content: space-between;
+}
+@media screen {
+  .only-on-paper {
+    display: none;
+  }
+}
+@media print {
+  /* A grid that breaks over two pages can overlap what follows. */
+  .need,
+  .need-body,
+  .need-years,
+  .need-body details {
+    display: block;
+  }
+  .need .card,
+  .need h3 {
+    margin-block: var(--gap);
+  }
+  .need-source::after {
+    content: ' (' attr(href) ')';
+    overflow-wrap: anywhere;
+  }
+  .need-figure {
+    break-inside: avoid;
+  }
+  .years-bar > .counted {
+    print-color-adjust: exact;
+  }
+}
+/* High contrast mode drops backgrounds, and here the length is the message. */
+@media (forced-colors: active) {
+  .years-bar > .counted {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}
