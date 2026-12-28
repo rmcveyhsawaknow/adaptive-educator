@@ -55,6 +55,17 @@ The 10-hour construction outreach topics are a useful checklist for our safety l
 
 ISCED levels: 0 early childhood, 1 primary, 2 lower secondary, 3 upper secondary, 4 post-secondary non-tertiary, 5 short-cycle tertiary, 6 bachelor's, 7 master's, 8 doctoral. As a planning approximation of ours, grades K-5 sit at level 1 (kindergarten at 0), 6-8 at level 2 and 9-12 at level 3.
 
+## Quantum computing
+
+These two lists are for courses after grade 12, so their codes name no grade.
+
+| Source                                                                                                                      | Current version                                                                                      | Code format                                                     | Reuse terms found           | Rule       |
+| --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------- | ---------- |
+| [Key Concepts for Future Quantum Information Science Learners](https://qis-learners.research.illinois.edu/about/)           | 2020                                                                                                 | `KC-1` to `KC-9`, our short form for the nine numbered concepts | None stated                 | codes-only |
+| [European Competence Framework for Quantum Technologies](https://qt.eu/media/pdf/Competence_Framework_for_QT_v2_5_2024.pdf) | 2.5, 2024. Version 3.0 is [on Zenodo](https://zenodo.org/records/15209861), but we could not read it | `5.1`                                                           | © European Union, CC BY 4.0 | codes-only |
+
+The lists are [`qis-key-concepts.json`](../../content/standards/qis-key-concepts.json), all nine, and [`qt-competence.json`](../../content/standards/qt-competence.json), the 42 subdomains of the eight domains.
+
 ## Code lists
 
 Lists hold codes only, never statement text, and only for sources marked codes-only or text-with-credit. A code is added only after reading it on the page linked in its `url`. Groups not yet read are named under `pending`, so a missing code is not proof that the code is wrong.
