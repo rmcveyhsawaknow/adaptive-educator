@@ -119,16 +119,34 @@
         }
       ],
       "answer": "a",
-      "explanation": "Added heat favors the direction that takes heat in. Here that is the reverse reaction.",
+      "explanation": "Heat speeds up both directions, but the one that takes heat in gains more. Here that is the reverse reaction.",
       "difficulty": 2.9
     },
     {
       "id": "chemistry-acids-buffers-1",
-      "type": "numeric",
+      "type": "choice",
       "skills": ["science.chemistry.acids-buffers"],
-      "prompt": "The pH of a sample falls from 6 to 4. How many times larger is the concentration of hydrogen ions?",
-      "answer": 100,
-      "explanation": "Each step of 1 on the pH scale is a factor of 10. Two steps give 10 times 10, which is 100.",
+      "prompt": "A drop of strong acid is added to a buffer made of a weak acid and its salt. The pH hardly changes. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The base part of the buffer takes up the added hydrogen ions"
+        },
+        {
+          "id": "b",
+          "text": "The weak acid gives off more hydrogen ions to balance the drop"
+        },
+        {
+          "id": "c",
+          "text": "The buffer is neutral, so an acid cannot react in it"
+        },
+        {
+          "id": "d",
+          "text": "The added acid stays whole and gives off no hydrogen ions"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The salt supplies the base partner of the weak acid. It binds most of the added hydrogen ions, so few stay free.",
       "difficulty": 3.4
     },
     {
@@ -139,11 +157,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Only when the temperature is high enough"
+          "text": "Only when the temperature is low enough to save heat"
         },
         {
           "id": "b",
-          "text": "Only when the temperature is low enough to save heat"
+          "text": "Only when the temperature is high enough"
         },
         {
           "id": "c",
@@ -154,7 +172,7 @@
           "text": "At no temperature"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanation": "Free energy is the heat term minus temperature times entropy change. A large temperature lets the entropy term win.",
       "difficulty": 2.9
     },
@@ -175,22 +193,22 @@
       "options": [
         {
           "id": "a",
-          "text": "It coats the iron with a layer of paint"
+          "text": "It covers the iron with a layer that keeps all water out"
         },
         {
           "id": "b",
-          "text": "It corrodes in place of the iron"
-        },
-        {
-          "id": "c",
           "text": "It takes electrons from the iron"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "It stops all corrosion, including its own"
+        },
+        {
+          "id": "d",
+          "text": "It corrodes in place of the iron"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanation": "Zinc is the metal that gives up its electrons, so it is used up first and the iron is spared.",
       "difficulty": 3.4
     },
@@ -210,14 +228,14 @@
         },
         {
           "id": "c",
-          "text": "An ether with two chains"
+          "text": "A carboxylic acid"
         },
         {
           "id": "d",
-          "text": "A carboxylic acid"
+          "text": "An ether with two chains"
         }
       ],
-      "answer": "d",
+      "answer": "c",
       "explanation": "The double-bonded oxygen and the OH sit on the same carbon. That group makes a carboxylic acid.",
       "difficulty": 2.9
     },
@@ -229,22 +247,22 @@
       "options": [
         {
           "id": "a",
-          "text": "An amide and water"
+          "text": "An ester and water"
         },
         {
           "id": "b",
-          "text": "A ketone and hydrogen"
+          "text": "An amide and water"
         },
         {
           "id": "c",
-          "text": "An ester and water"
+          "text": "A ketone and hydrogen"
         },
         {
           "id": "d",
           "text": "A salt and carbon dioxide"
         }
       ],
-      "answer": "c",
+      "answer": "a",
       "explanation": "The two molecules join and split off a water molecule. The new link is an ester.",
       "difficulty": 3.2
     },
@@ -252,26 +270,26 @@
       "id": "chemistry-polymers-1",
       "type": "choice",
       "skills": ["science.chemistry.polymers"],
-      "prompt": "Links are added between the chains of a soft plastic. How does it change?",
+      "prompt": "Permanent chemical links are added between the chains of a soft plastic. How does it change?",
       "options": [
         {
           "id": "a",
-          "text": "It becomes stiffer and no longer melts when heated"
-        },
-        {
-          "id": "b",
           "text": "It becomes softer and stretches, because the chains get shorter"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "It melts at a lower temperature"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "It turns back into its single units"
+        },
+        {
+          "id": "d",
+          "text": "It becomes stiffer and no longer melts when heated"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanation": "Cross-links tie the chains together, so they cannot slide past each other.",
       "difficulty": 3.4
     },
@@ -279,9 +297,9 @@
       "id": "chemistry-calibration-1",
       "type": "numeric",
       "skills": ["science.chemistry.calibration"],
-      "prompt": "A calibration line is: absorbance = 0.040 × concentration in mg/L. A sample reads 0.30. What is its concentration in mg/L?",
+      "prompt": "A calibration line is: absorbance = 0.040 × concentration in mg/L + 0.020. A sample reads 0.32. What is its concentration in mg/L?",
       "answer": 7.5,
-      "explanation": "Divide the reading by the slope: 0.30 divided by 0.040 is 7.5 mg/L.",
+      "explanation": "Take off the reading at zero first: 0.32 − 0.020 = 0.30. Then divide by the slope: 0.30 / 0.040 = 7.5 mg/L.",
       "difficulty": 2.9
     },
     {
@@ -296,18 +314,18 @@
         },
         {
           "id": "b",
-          "text": "The most colorful one"
+          "text": "The one with the lowest density"
         },
         {
           "id": "c",
-          "text": "The one with the largest amount"
+          "text": "The least polar one"
         },
         {
           "id": "d",
-          "text": "The least polar one"
+          "text": "The one with the largest amount"
         }
       ],
-      "answer": "d",
+      "answer": "c",
       "explanation": "The least polar substance is held the least, so it travels with the flow and leaves first.",
       "difficulty": 3.4
     },
@@ -323,19 +341,19 @@
         },
         {
           "id": "b",
-          "text": "Delete the eight values and start a new chart"
+          "text": "Look for a cause of the shift before reporting more results"
         },
         {
           "id": "c",
-          "text": "Look for a cause of the shift before reporting more results"
+          "text": "Delete the eight values and start a new chart"
         },
         {
           "id": "d",
           "text": "Widen the limits so that the values sit in the middle"
         }
       ],
-      "answer": "c",
-      "explanation": "Chance would put about half of the values below the target. A long run on one side points to a drift.",
+      "answer": "b",
+      "explanation": "Chance would put about half of the values below the target. A long run on one side points to a shift, such as a new reagent or a changed calibration.",
       "difficulty": 2.9
     },
     {
@@ -368,18 +386,18 @@
         },
         {
           "id": "b",
-          "text": "The spin speeds up, and angular momentum stays the same"
+          "text": "The spin slows down, and some angular momentum is lost"
         },
         {
           "id": "c",
-          "text": "The spin slows down, and some angular momentum is lost"
+          "text": "The spin speeds up, and angular momentum stays the same"
         },
         {
           "id": "d",
           "text": "The spin stays the same, because no force acts"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanation": "With the arms in, the mass is closer to the axis. Angular momentum cannot change without a torque, so the spin must be faster.",
       "difficulty": 3.4
     },
@@ -413,18 +431,18 @@
         },
         {
           "id": "b",
-          "text": "One that grows slowly with time"
+          "text": "None, because the field through the coil does not change"
         },
         {
           "id": "c",
-          "text": "None, because the field through the coil does not change"
+          "text": "One that grows slowly with time"
         },
         {
           "id": "d",
           "text": "One that switches back and forth"
         }
       ],
-      "answer": "c",
+      "answer": "b",
       "explanation": "A voltage appears only while the field through the coil changes. A magnet at rest changes nothing.",
       "difficulty": 3.4
     },
@@ -432,7 +450,7 @@
       "id": "physics-gas-laws-1",
       "type": "numeric",
       "skills": ["science.physics.gas-laws"],
-      "prompt": "A closed steel tank of gas is warmed from 300 K to 360 K. The pressure was 5.0 bar. What is it now, in bar?",
+      "prompt": "A closed steel tank of gas is warmed from 300 K to 360 K. The absolute pressure was 5.0 bar. What is it now, in bar?",
       "answer": 6.0,
       "explanation": "At fixed volume, pressure follows the absolute temperature: 5.0 × 360 / 300 = 6.0 bar.",
       "difficulty": 2.4
@@ -459,15 +477,15 @@
       "id": "physics-interference-1",
       "type": "choice",
       "skills": ["science.physics.interference"],
-      "prompt": "Red light replaces blue light in a grating experiment. What happens to the bright lines?",
+      "prompt": "Red light replaces blue light in a grating experiment. What happens to the bright lines on either side of the center?",
       "options": [
         {
           "id": "a",
-          "text": "They move closer to the center"
+          "text": "They move farther from the center"
         },
         {
           "id": "b",
-          "text": "They move farther from the center"
+          "text": "They move closer to the center"
         },
         {
           "id": "c",
@@ -478,7 +496,7 @@
           "text": "They disappear, because red light does not bend"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanation": "Red light has a longer wavelength, so a larger angle is needed for the waves to arrive in step.",
       "difficulty": 2.9
     },
@@ -490,22 +508,22 @@
       "options": [
         {
           "id": "a",
-          "text": "Each blue photon carries more energy than each red one"
-        },
-        {
-          "id": "b",
           "text": "Blue light brings more photons each second"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "Red light needs more time to warm the metal enough"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "Red photons are too large to enter the metal"
+        },
+        {
+          "id": "d",
+          "text": "Each blue photon carries more energy than each red one"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanation": "One photon frees one electron. A red photon has too little energy, however many arrive.",
       "difficulty": 2.9
     },
@@ -566,18 +584,18 @@
         },
         {
           "id": "b",
-          "text": "The instrument was read by two different people"
+          "text": "The measurements hold a lot of random noise"
         },
         {
           "id": "c",
-          "text": "The slope has the wrong sign"
+          "text": "The model misses a curve that is in the data"
         },
         {
           "id": "d",
-          "text": "The model misses a curve that is in the data"
+          "text": "The slope has the wrong sign"
         }
       ],
-      "answer": "d",
+      "answer": "c",
       "explanation": "Leftovers from a good model scatter without a pattern. A pattern shows something the model leaves out.",
       "difficulty": 3.4
     },
@@ -585,27 +603,27 @@
       "id": "biology-membrane-transport-1",
       "type": "choice",
       "skills": ["science.biology.membrane-transport"],
-      "prompt": "A cell takes in a substance until there is more of it inside than outside. What must be true?",
+      "prompt": "A cell takes in sugar, which has no charge, until there is more of it inside than outside. What must be true?",
       "options": [
         {
           "id": "a",
-          "text": "The substance moves in by diffusion alone"
+          "text": "The cell spends energy to move it"
         },
         {
           "id": "b",
-          "text": "The membrane has dissolved"
+          "text": "The sugar moves in by diffusion alone"
         },
         {
           "id": "c",
-          "text": "The cell spends energy to move it"
+          "text": "The membrane has dissolved"
         },
         {
           "id": "d",
           "text": "Water carries it in for free"
         }
       ],
-      "answer": "c",
-      "explanation": "Diffusion runs from more to less. Moving a substance the other way costs energy.",
+      "answer": "a",
+      "explanation": "A substance without a charge diffuses from more to less. Moving it the other way costs energy.",
       "difficulty": 2.4
     },
     {
@@ -616,11 +634,11 @@
       "options": [
         {
           "id": "a",
-          "text": "All the enzyme molecules are already busy"
+          "text": "The enzyme has been used up"
         },
         {
           "id": "b",
-          "text": "The enzyme has been used up"
+          "text": "All the enzyme molecules are already busy"
         },
         {
           "id": "c",
@@ -631,7 +649,7 @@
           "text": "The starting substance has stopped moving"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanation": "Each enzyme molecule handles one piece at a time. When all are occupied, only more enzyme can raise the rate.",
       "difficulty": 2.9
     },
@@ -655,11 +673,29 @@
     },
     {
       "id": "biology-copy-read-dna-1",
-      "type": "numeric",
+      "type": "choice",
       "skills": ["science.biology.copy-read-dna"],
-      "prompt": "A copying method doubles a piece of DNA in each cycle. You start with 1 piece. How many are there after 10 perfect cycles?",
-      "answer": 1024,
-      "explanation": "Ten doublings give 2¹⁰ = 1024 pieces.",
+      "prompt": "Three copied pieces of DNA with 200, 600 and 1,500 base pairs run through a gel together. Which one ends up farthest from the start?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The piece with 600 base pairs"
+        },
+        {
+          "id": "b",
+          "text": "The piece with 200 base pairs"
+        },
+        {
+          "id": "c",
+          "text": "The piece with 1,500 base pairs"
+        },
+        {
+          "id": "d",
+          "text": "None, because all DNA has the same charge"
+        }
+      ],
+      "answer": "b",
+      "explanation": "All pieces are pulled the same way. The shortest one slips through the pores of the gel most easily.",
       "difficulty": 2.9
     },
     {
@@ -670,11 +706,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Only the edit in the blood changes DNA"
+          "text": "Only the edit in the egg can pass to later generations"
         },
         {
           "id": "b",
-          "text": "Only the edit in the egg can pass to later generations"
+          "text": "Only the edit in the blood changes DNA"
         },
         {
           "id": "c",
@@ -685,7 +721,7 @@
           "text": "The edit in the blood spreads to every cell of the body"
         }
       ],
-      "answer": "b",
+      "answer": "a",
       "explanation": "Blood cells do not make children. A change in a fertilized egg is copied into every cell, including those that form eggs or sperm.",
       "difficulty": 3.4
     },
@@ -701,18 +737,18 @@
         },
         {
           "id": "b",
-          "text": "Negative feedback"
+          "text": "Diffusion"
         },
         {
           "id": "c",
-          "text": "Diffusion"
+          "text": "Negative feedback"
         },
         {
           "id": "d",
           "text": "A reflex arc"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanation": "The response works against the change that started it, so the value returns toward its set point.",
       "difficulty": 2.4
     },
@@ -733,22 +769,22 @@
       "options": [
         {
           "id": "a",
-          "text": "It stays in the blood until it is broken down"
-        },
-        {
-          "id": "b",
           "text": "It moves along the same nerve again and again"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "It is stronger than electricity"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "It reaches one single cell only"
+        },
+        {
+          "id": "d",
+          "text": "It stays in the blood until it is broken down"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanation": "A nerve signal ends within a fraction of a second. A hormone keeps circulating and acting for a while.",
       "difficulty": 2.9
     },
@@ -768,14 +804,14 @@
         },
         {
           "id": "c",
-          "text": "Viruses"
+          "text": "Molds"
         },
         {
           "id": "d",
-          "text": "Molds"
+          "text": "Viruses"
         }
       ],
-      "answer": "c",
+      "answer": "d",
       "explanation": "Bacteria, yeasts and molds are cells that can grow by themselves. A virus needs a host cell.",
       "difficulty": 2.4
     },
@@ -800,18 +836,18 @@
         },
         {
           "id": "b",
-          "text": "The incubator was too cold"
+          "text": "The medium or the handling was contaminated"
         },
         {
           "id": "c",
-          "text": "The medium has run out of food"
+          "text": "The incubator was too cold"
         },
         {
           "id": "d",
-          "text": "The medium or the handling was contaminated"
+          "text": "The medium has run out of food"
         }
       ],
-      "answer": "d",
+      "answer": "b",
       "explanation": "Nothing was added, so nothing should grow. Whatever grew came with the medium, the tools or the handling.",
       "difficulty": 2.9
     },
@@ -823,22 +859,22 @@
       "options": [
         {
           "id": "a",
-          "text": "Lava cooled within a few hours at the surface"
+          "text": "Melted rock cooled slowly deep underground"
         },
         {
           "id": "b",
-          "text": "Sand settled in a river and was cemented"
+          "text": "Lava cooled within a few hours at the surface"
         },
         {
           "id": "c",
-          "text": "Shells piled up on a sea floor"
+          "text": "Sand settled in a river and was cemented"
         },
         {
           "id": "d",
-          "text": "Melted rock cooled slowly deep underground"
+          "text": "Shells piled up on a sea floor"
         }
       ],
-      "answer": "d",
+      "answer": "a",
       "explanation": "Slow cooling gives crystals time to grow. Fast cooling gives tiny crystals or glass.",
       "difficulty": 2.4
     },
@@ -854,18 +890,18 @@
         },
         {
           "id": "b",
-          "text": "After layer 4 was laid down and before layer 5"
+          "text": "Before layer 1 was laid down"
         },
         {
           "id": "c",
-          "text": "Before layer 1 was laid down"
+          "text": "After layer 4 was laid down and before layer 5"
         },
         {
           "id": "d",
           "text": "At the same time as layer 1 was laid down"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanation": "A fault is younger than everything it cuts. The unbroken layer came after it.",
       "difficulty": 2.9
     },
@@ -877,22 +913,22 @@
       "options": [
         {
           "id": "a",
-          "text": "A steep slope where loose soil lies on clay"
-        },
-        {
-          "id": "b",
           "text": "A flat field of loose sand"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "A steep cliff of solid and unbroken granite"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "A gentle slope with deep tree roots"
+        },
+        {
+          "id": "d",
+          "text": "A steep slope where loose soil lies on clay"
         }
       ],
-      "answer": "a",
+      "answer": "d",
       "explanation": "Water adds weight and collects on top of the clay, which it cannot pass. On a steep slope the soil can then slip.",
       "difficulty": 2.9
     },
@@ -904,22 +940,22 @@
       "options": [
         {
           "id": "a",
-          "text": "It warms faster and faster without any end to it"
+          "text": "It warms until it gives off as much as it takes in"
         },
         {
           "id": "b",
-          "text": "It cools until the two are equal"
+          "text": "It warms faster and faster without any end to it"
         },
         {
           "id": "c",
-          "text": "It warms until it gives off as much as it takes in"
+          "text": "It cools until the two are equal"
         },
         {
           "id": "d",
           "text": "Its temperature stays the same"
         }
       ],
-      "answer": "c",
+      "answer": "a",
       "explanation": "A warmer body gives off more energy. The warming ends when both flows are equal again.",
       "difficulty": 2.9
     },
@@ -939,14 +975,14 @@
         },
         {
           "id": "c",
-          "text": "Ice pushes the sea floor down"
+          "text": "Cold, salty water is denser and sinks"
         },
         {
           "id": "d",
-          "text": "Cold, salty water is denser and sinks"
+          "text": "Ice pushes the sea floor down"
         }
       ],
-      "answer": "d",
+      "answer": "c",
       "explanation": "Cooling and salt both make water denser. Dense water sinks and flows along the bottom.",
       "difficulty": 2.9
     },
@@ -958,11 +994,11 @@
       "options": [
         {
           "id": "a",
-          "text": "To see how well it does on a known period before using it for the future"
+          "text": "To replace the measurements with better ones"
         },
         {
           "id": "b",
-          "text": "To replace the measurements with better ones"
+          "text": "To see how well it does on a known period before using it for the future"
         },
         {
           "id": "c",
@@ -973,7 +1009,7 @@
           "text": "To find out tomorrow's weather"
         }
       ],
-      "answer": "a",
+      "answer": "b",
       "explanation": "A model that cannot reproduce the known past should not be trusted with the future. A good match still leaves some uncertainty.",
       "difficulty": 3.4
     },
@@ -981,7 +1017,7 @@
       "id": "astronomy-light-distance-1",
       "type": "numeric",
       "skills": ["science.astronomy.light-distance"],
-      "prompt": "A star shifts by a parallax angle of 0.1 arcsecond. How far away is it, in parsecs?",
+      "prompt": "A star has a parallax of 0.1 arcsecond. How far away is it, in parsecs?",
       "answer": 10,
       "explanation": "Distance in parsecs is 1 divided by the parallax in arcseconds: 1 / 0.1 = 10.",
       "difficulty": 2.9
@@ -998,19 +1034,19 @@
         },
         {
           "id": "b",
-          "text": "It loses its fuel to nearby planets"
+          "text": "It uses its fuel far faster than the extra mass can make up for"
         },
         {
           "id": "c",
-          "text": "It uses its fuel far faster than the extra mass can make up for"
+          "text": "It loses its fuel to nearby planets"
         },
         {
           "id": "d",
           "text": "It is made of heavier elements from the start, which burn faster than hydrogen"
         }
       ],
-      "answer": "c",
-      "explanation": "A massive star is hotter and denser inside. It shines thousands of times brighter, so its larger supply runs out sooner.",
+      "answer": "b",
+      "explanation": "A massive star is hotter inside, so it burns its fuel much faster. It shines thousands of times brighter, so its larger supply runs out sooner.",
       "difficulty": 2.9
     },
     {
@@ -1025,18 +1061,18 @@
         },
         {
           "id": "b",
-          "text": "About one tenth as wide"
+          "text": "About half as wide"
         },
         {
           "id": "c",
-          "text": "About half as wide"
+          "text": "About one tenth as wide"
         },
         {
           "id": "d",
           "text": "Just as wide"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanation": "The blocked light follows the area. An area of 1/100 belongs to a width of 1/10.",
       "difficulty": 3.4
     },
@@ -1052,18 +1088,18 @@
         },
         {
           "id": "b",
-          "text": "At places picked at random from a grid of the whole meadow"
-        },
-        {
-          "id": "c",
           "text": "Where the plants look the most typical"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "Where most plants grow, so that you count as many of them as possible"
+        },
+        {
+          "id": "d",
+          "text": "At places picked at random from a grid of the whole meadow"
         }
       ],
-      "answer": "b",
+      "answer": "d",
       "explanation": "Each spot must have the same chance. Any choice by eye or by ease favors some kinds of ground.",
       "difficulty": 2.9
     },
@@ -1084,22 +1120,22 @@
       "options": [
         {
           "id": "a",
-          "text": "Erase it and write the right number"
+          "text": "Cross it out once, write the right one, and add the date and your initials"
         },
         {
           "id": "b",
-          "text": "Tear out the page and copy all of it again without the wrong number"
+          "text": "Erase it and write the right number"
         },
         {
           "id": "c",
-          "text": "Cross it out once, write the right one, and add the date and your initials"
+          "text": "Tear out the page and copy all of it again without the wrong number"
         },
         {
           "id": "d",
           "text": "Leave it, and remember to fix it in the report"
         }
       ],
-      "answer": "c",
+      "answer": "a",
       "explanation": "The old value must stay readable, so that others can see what was changed, when and by whom.",
       "difficulty": 2.4
     },
@@ -1115,19 +1151,19 @@
         },
         {
           "id": "b",
-          "text": "It shows only the results that came out as expected"
+          "text": "Another person could repeat the work from it alone"
         },
         {
           "id": "c",
-          "text": "It is short enough to read in a minute"
+          "text": "It shows only the results that came out as expected"
         },
         {
           "id": "d",
-          "text": "Another person could repeat the work from it alone"
+          "text": "It is short enough to read in a minute"
         }
       ],
-      "answer": "d",
-      "explanation": "A record is there so that others can check and repeat the work. That needs every step, also the ones that failed.",
+      "answer": "b",
+      "explanation": "A record is there so that others can check and repeat the work. That needs every step, including the ones that failed.",
       "difficulty": 2.4
     },
     {
@@ -1146,7 +1182,7 @@
         },
         {
           "id": "c",
-          "text": "In the periodic table"
+          "text": "On the label, below the flame symbol"
         },
         {
           "id": "d",
@@ -1169,18 +1205,18 @@
         },
         {
           "id": "b",
-          "text": "Show all twelve and say that one does not fit"
+          "text": "Change it to the average of the others"
         },
         {
           "id": "c",
-          "text": "Change it to the average of the others"
+          "text": "Show all twelve and say that one does not fit"
         },
         {
           "id": "d",
           "text": "Repeat the other eleven until they agree with it"
         }
       ],
-      "answer": "b",
+      "answer": "c",
       "explanation": "Readers can only judge the result if they see all the data. Leaving out a value needs a reason that was not chosen after the fact.",
       "difficulty": 2.9
     }

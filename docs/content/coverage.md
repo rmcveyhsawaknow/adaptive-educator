@@ -96,10 +96,10 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | openstax-anatomy-physiology-2e | 6 | 45 |
 | openstax-astronomy-2e | 8 | 21 |
 | openstax-biology-2e | 13 | 46 |
-| openstax-chemistry-2e | 26 | 62 |
+| openstax-chemistry-2e | 28 | 62 |
 | openstax-microbiology | 5 | 13 |
 | openstax-statistics-2e | 8 | 19 |
-| openstax-university-physics-1 | 11 | 60 |
+| openstax-university-physics-1 | 12 | 60 |
 | openstax-university-physics-2 | 18 | 61 |
 | openstax-university-physics-3 | 5 | 24 |
 
