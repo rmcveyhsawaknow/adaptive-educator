@@ -1,0 +1,290 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-change-that-feeds-itself",
+  "title": "A change that feeds itself",
+  "summary": "Find feedback loops in Earth’s systems, and check them with data.",
+  "skills": ["science.earth.earth-systems"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-chain",
+        "type": "choice",
+        "skills": ["science.earth.earth-systems"],
+        "prompt": "A volcano covers a glacier with dark ash. The ice melts faster, and the river below rises. Which chain is this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "biosphere → geosphere → atmosphere",
+            "feedback": "No living thing starts it."
+          },
+          {
+            "id": "b",
+            "text": "hydrosphere → atmosphere → geosphere",
+            "feedback": "Where does the ash come from?"
+          },
+          {
+            "id": "c",
+            "text": "geosphere → hydrosphere"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Sort ash, ice and river.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Ash comes from rock. Ice and river are both water.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Black road, white line",
+      "body": "On a sunny summer day, a black road gets much hotter than the white line on it. It can even burn bare feet. The Arctic Ocean has the same problem, but in giant size."
+    },
+    {
+      "id": "ice-table",
+      "type": "image",
+      "title": "White and dark",
+      "image": {
+        "src": "media/ice-table.svg",
+        "alt": "Table: sunlight sent back. Ice with fresh snow: up to 90%. Bare sea ice: 50% to 70%. Pond of melted ice: as low as 15%. Open sea: about 6%."
+      },
+      "body": "Sunlight falls on ice and on the sea. A part is sent back at once. The rest is taken in as heat.",
+      "sources": ["serc"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "100 units of sunlight fall on bare ice that sends back 60%. Then the ice melts, and open sea is left. How much more is taken in?",
+      "work": [
+        "Ice: 100 − 60 = 40 units taken in.",
+        "Open sea: 100 − 6 = 94 units taken in.",
+        "94 ÷ 40 = 2.35"
+      ],
+      "answer": "The open sea takes in more than twice as much heat as the ice did.",
+      "sources": ["serc"]
+    },
+    {
+      "id": "loop",
+      "type": "image",
+      "title": "The loop",
+      "image": {
+        "src": "media/ice-loop.svg",
+        "alt": "A loop of four boxes: the sea gets warmer, more ice melts, more dark water is open, more sunlight is taken in, and back to the start."
+      },
+      "body": "Now the chain bends around. A warmer sea melts more ice, and this warms the sea even more. This is a **feedback loop**: the effect acts back on its own cause.\n\nIf the loop makes the first change *larger*, it is a **reinforcing** loop. In biology, it is called *positive feedback*. If it works *against* the first change, it is a **balancing** loop, or *negative feedback*.",
+      "sources": ["epa-ice", "serc"]
+    },
+    {
+      "id": "try-pond",
+      "type": "check",
+      "title": "Work with the numbers",
+      "item": {
+        "id": "pond-times",
+        "type": "numeric",
+        "skills": ["science.earth.earth-systems"],
+        "prompt": "Snowy ice sends back 90% of the sunlight. A pond of melted ice on top sends back 15%. How many times as much heat does the pond take in?",
+        "answer": 8.5,
+        "unit": "times",
+        "hints": [
+          {
+            "text": "How much does each one *take in*?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "100 − 15 = 85, and 100 − 90 = 10. And 85 ÷ 10 = 8.5.",
+        "difficulty": 1.7,
+        "sources": ["serc"],
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "You compared what is sent back."
+          },
+          {
+            "answer": 75,
+            "feedback": "This is the difference. How many *times* as much is it?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "taken-in",
+          "type": "numeric",
+          "skills": ["science.earth.earth-systems"],
+          "prompt": "Fresh snow sends back 90 of 100 units of sunlight. How many units does it take in?",
+          "answer": 10,
+          "unit": "units",
+          "hints": [
+            {
+              "text": "What is not sent back is taken in.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "100 − 90 = 10.",
+          "difficulty": 1.25,
+          "mistakes": [
+            {
+              "answer": 90,
+              "feedback": "This part is sent back."
+            }
+          ]
+        },
+        {
+          "id": "more-ice",
+          "type": "choice",
+          "skills": ["science.earth.earth-systems"],
+          "prompt": "Run the ice loop the other way: Earth gets a bit *cooler*. What does the loop do?",
+          "image": {
+            "src": "media/ice-loop.svg",
+            "alt": "A loop of four boxes: the sea gets warmer, more ice melts, more dark water is open, more sunlight is taken in, and back to the start."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "It stops the cooling, because it always leads to warming.",
+              "feedback": "Go around the loop with “more ice”."
+            },
+            {
+              "id": "b",
+              "text": "It adds to the cooling: more ice, less heat."
+            },
+            {
+              "id": "c",
+              "text": "It does nothing, because it needs open water to run.",
+              "feedback": "There is always some of each."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Go around the loop once, and start with “more ice”.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A reinforcing loop makes *any* change larger, up or down.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "type": "text",
+      "title": "What satellites see",
+      "body": "Is the ice really shrinking? Satellites watch it all year. It is smallest in September. The mean minimum of 1981 to 2010 was about 6.2 million square kilometers. In 2012, the lowest year, 3.4 were left, and in 2024, 4.3. On average, the September ice shrank by about 12% of its 1979 to 2000 mean each decade. The melt season is now about 40 days longer than in 1979.",
+      "sources": ["climate-gov", "climate-2024", "epa-ice"]
+    },
+    {
+      "id": "try-claim",
+      "type": "check",
+      "title": "Trend or jump?",
+      "item": {
+        "id": "ice-recovers",
+        "type": "choice",
+        "skills": ["science.earth.earth-systems"],
+        "prompt": "“2024 had more ice than 2012. So the ice is coming back.” What is the best answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Two single years do not show a trend."
+          },
+          {
+            "id": "b",
+            "text": "That is right, because 4.3 is more than 3.4.",
+            "feedback": "Compare 2024 with the mean, too."
+          },
+          {
+            "id": "c",
+            "text": "That is wrong, because ice can never grow from one year to the next.",
+            "feedback": "It can. Single years go up and down."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do the numbers of all the years say?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Weather makes single years jump. A trend needs many years.",
+        "difficulty": 1.7,
+        "sources": ["climate-gov", "climate-2024"]
+      },
+      "others": [
+        {
+          "id": "ice-lost",
+          "type": "numeric",
+          "skills": ["science.earth.earth-systems"],
+          "prompt": "The mean was 6.2 million square kilometers. In 2024, 4.3 were left. How many million square kilometers are missing?",
+          "answer": 1.9,
+          "unit": "million km²",
+          "hints": [
+            {
+              "text": "Subtract.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6.2 − 4.3 = 1.9.",
+          "difficulty": 1.25,
+          "mistakes": [
+            {
+              "answer": 4.3,
+              "feedback": "This is what was left."
+            }
+          ]
+        },
+        {
+          "id": "loop-evidence",
+          "type": "choice",
+          "skills": ["science.earth.earth-systems"],
+          "prompt": "Which data would best support the claim that open water *speeds up* the melting?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the area of the ice in one single September",
+              "feedback": "One number shows no link."
+            },
+            {
+              "id": "b",
+              "text": "the number of ships that cross the Arctic Ocean each year",
+              "feedback": "This says little about heat."
+            },
+            {
+              "id": "c",
+              "text": "faster melting in July after a June with more open water"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which data link two boxes of the loop?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The open water comes first, and faster melting follows. This fits the loop.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "type": "text",
+      "title": "What holds it back",
+      "body": "Does Earth then heat up without end? No. There are balancing loops, too. The strongest is simple: a warmer Earth sends out more heat to space. This works against any warming. But it does not bring back the old temperature. It leads to a new balance, and this can be warmer than before.",
+      "sources": ["nasa-budget"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A forest that makes rain”. You build a claim from data."
+    }
+  ]
+}

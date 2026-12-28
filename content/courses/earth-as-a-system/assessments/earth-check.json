@@ -1,0 +1,747 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "earth-check",
+  "minutes": 45,
+  "title": "Show what you can do",
+  "summary": "Twenty-two questions about loops, resources, plans and stars, and one task at the Sun.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-sphere",
+      "type": "choice",
+      "skills": ["science.earth.earth-systems"],
+      "prompt": "Tree roots split a rock. Which system acts on which?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the hydrosphere on the biosphere",
+          "feedback": "No water is named here."
+        },
+        {
+          "id": "b",
+          "text": "the biosphere on the geosphere"
+        },
+        {
+          "id": "c",
+          "text": "the atmosphere on the geosphere",
+          "feedback": "Roots are not air."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Sort “roots” and “rock”.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Roots are living, and rock belongs to the geosphere.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "check-heat",
+      "type": "numeric",
+      "skills": ["science.earth.earth-systems"],
+      "prompt": "A white roof sends back 80% of the sunlight, and a black one 5%. How many times as much heat does the black roof take in? (The numbers are made up.)",
+      "answer": 4.75,
+      "unit": "times",
+      "hints": [
+        {
+          "text": "How much does each one *take in*?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "100 − 5 = 95, and 100 − 80 = 20. And 95 ÷ 20 = 4.75.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": 16,
+          "feedback": "You compared what is sent back."
+        },
+        {
+          "answer": 75,
+          "feedback": "This is the difference."
+        }
+      ]
+    },
+    {
+      "id": "check-loop",
+      "type": "choice",
+      "skills": ["science.earth.earth-systems"],
+      "prompt": "A lake cools the air around it. Hotter air takes more water out of the lake. Year 1: 100 km² of lake, hottest day 34 °C. Year 2: 90 km², 35 °C. Year 3: 76 km², 37 °C. (The data are made up.) Which claim fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a balancing loop: the heat fills the lake again.",
+          "feedback": "Does the lake grow or shrink in the data?"
+        },
+        {
+          "id": "b",
+          "text": "There is no loop: the lake and the air do not affect each other.",
+          "feedback": "Read the first two sentences again."
+        },
+        {
+          "id": "c",
+          "text": "It is a reinforcing loop: a smaller lake makes hotter air."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Go around once. Does the end add to the start?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The lake lost 10 km², and then 14 km², while the air got hotter. Hotter air shrinks the lake even more.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-claim",
+      "type": "choice",
+      "skills": ["science.earth.earth-systems"],
+      "prompt": "Four lakes: 10% of the shore cleared, water 2 °C warmer than before. 30%: 3 °C. 50%: 5 °C. No shore cleared: 0 °C. (The data are made up.) Which claim goes *too far*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clearing the shore of any lake warms it by 5 °C."
+        },
+        {
+          "id": "b",
+          "text": "In these lakes, more clearing goes with warmer water.",
+          "feedback": "The four lakes show this."
+        },
+        {
+          "id": "c",
+          "text": "Less shade may be the reason for the warmer water.",
+          "feedback": "The word “may” makes this a fair idea to test."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which claim says more than four lakes can show?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Four lakes can’t speak for all lakes, and 5 °C fits only one of them.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-ratio",
+      "type": "numeric",
+      "skills": ["science.earth.resource-tradeoffs"],
+      "prompt": "A plan brings 90 million dollars and costs 60 million in all. What is its benefit-cost ratio?",
+      "answer": 1.5,
+      "hints": [
+        {
+          "text": "Benefit ÷ cost.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "90 ÷ 60 = 1.5.",
+      "difficulty": 1.25,
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "This is the difference. Divide instead."
+        },
+        {
+          "answer": 0.7,
+          "feedback": "You divided the other way around."
+        },
+        {
+          "answer": 0.67,
+          "feedback": "You divided the other way around."
+        },
+        {
+          "answer": 0.667,
+          "feedback": "You divided the other way around."
+        }
+      ]
+    },
+    {
+      "id": "check-hidden",
+      "type": "choice",
+      "skills": ["science.earth.resource-tradeoffs"],
+      "prompt": "A city needs sand. Plan A digs at the coast. It brings 240 million dollars, costs 60 million to run, and does 40 million of damage to the coast. Plan B crushes old concrete. It brings 150 million and costs 60 million in all. Which plan has the better ratio with *all* costs? (The numbers are made up.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Plan A, with 4 against 2.5",
+          "feedback": "You left out the damage to the coast."
+        },
+        {
+          "id": "b",
+          "text": "Plan B, with 2.5 against 2.4"
+        },
+        {
+          "id": "c",
+          "text": "Plan A, with 140 against 90",
+          "feedback": "These are the differences. Divide instead."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Add up all costs of plan A first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A: 240 ÷ (60 + 40) = 2.4. B: 150 ÷ 60 = 2.5.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-capacity",
+      "type": "numeric",
+      "skills": ["science.earth.resource-tradeoffs"],
+      "prompt": "A town needs 240 MWh a day. Wind farms there give 40% of their full power on average. How many megawatts of full power does the town need?",
+      "answer": 25,
+      "unit": "MW",
+      "hints": [
+        {
+          "text": "First the average power that the town needs.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "240 ÷ 24 = 10 MW on average, and 10 ÷ 0.4 = 25.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "This is the average power. The farms give only 40% of their full power."
+        },
+        {
+          "answer": 4,
+          "feedback": "Divide by 0.4, and do not multiply."
+        }
+      ]
+    },
+    {
+      "id": "check-place",
+      "type": "choice",
+      "skills": ["science.earth.resource-tradeoffs"],
+      "prompt": "A town in a sunny desert has no river. Its people work in shops during the day, and at night the town is quiet. Which plan fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a dam, because it has no fuel costs",
+          "feedback": "Where would the water come from?"
+        },
+        {
+          "id": "b",
+          "text": "solar fields and some batteries"
+        },
+        {
+          "id": "c",
+          "text": "a coal plant, because it runs at night",
+          "feedback": "It would run, but it gives off far more greenhouse gas. What does the desert offer?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "When does the town need power? What does the place offer?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Most power is used when the sun shines, and the batteries cover the night.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-cut",
+      "type": "choice",
+      "skills": ["science.practices.break-down-problems"],
+      "prompt": "“Make the park nicer.” Which one is a small problem that can be solved and tested?",
+      "options": [
+        {
+          "id": "a",
+          "text": "What makes a park beautiful?",
+          "feedback": "People will never agree on “done”."
+        },
+        {
+          "id": "b",
+          "text": "How can we make everyone in our town happy, day and night?",
+          "feedback": "This is larger than the first problem."
+        },
+        {
+          "id": "c",
+          "text": "How can we add 20 seats in the shade for under 800 dollars?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one has a number to reach, and a limit?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It has a criterion, a constraint and a test: count the seats.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-parts",
+      "type": "choice",
+      "skills": ["science.practices.break-down-problems"],
+      "prompt": "A school plans a garden with a rain tank. Which small problem must be solved first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How large must the tank be?",
+          "feedback": "For this, you must know how much water is needed."
+        },
+        {
+          "id": "b",
+          "text": "Where can the tank stand?",
+          "feedback": "For this, you must know how large it is."
+        },
+        {
+          "id": "c",
+          "text": "Which plants will grow there?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which answer do the other two need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The plants set how much water is needed. This sets the size of the tank, and the size sets the place.",
+      "difficulty": 2
+    },
+    {
+      "id": "check-steps",
+      "type": "numeric",
+      "skills": ["science.practices.break-down-problems"],
+      "prompt": "A village has 200 people. Each needs 20 liters of water a day. A solar pump brings 500 liters an hour, and it runs 4 hours a day. How many pumps are needed? (The numbers are made up.)",
+      "answer": 2,
+      "unit": "pumps",
+      "hints": [
+        {
+          "text": "How much water is needed in a day? How much does *one* pump bring in a day?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "200 × 20 = 4,000 liters a day. One pump brings 500 × 4 = 2,000 liters, and 4,000 ÷ 2,000 = 2.",
+      "difficulty": 2.45,
+      "mistakes": [
+        {
+          "answer": 8,
+          "feedback": "This is for one hour of pumping. The pump runs 4 hours a day."
+        },
+        {
+          "answer": 0.5,
+          "feedback": "You divided the other way around."
+        }
+      ]
+    },
+    {
+      "id": "check-fit",
+      "type": "choice",
+      "skills": ["science.practices.break-down-problems"],
+      "prompt": "Three teams plan a bridge. One plans the road, one the pillars, and one the ramps. Each part passes its own test, but the ramps end 50 cm below the road. What was missed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how the parts fit together"
+        },
+        {
+          "id": "b",
+          "text": "how strong the pillars are",
+          "feedback": "Their test was passed."
+        },
+        {
+          "id": "c",
+          "text": "how to cut the problem into parts",
+          "feedback": "The parts are clear. What about their edges?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Each part works alone. What about all of them together?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each part must also say what it needs from the others, such as a height.",
+      "difficulty": 2
+    },
+    {
+      "id": "check-weigh",
+      "type": "numeric",
+      "skills": ["science.practices.evaluate-solutions"],
+      "prompt": "Weights: fun for all ages 4, low cost 3. A playground plan gets 5 points for fun and 1 for cost. How many weighted points is this?",
+      "answer": 23,
+      "unit": "points",
+      "hints": [
+        {
+          "text": "Points × weight, and then add.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 × 4 + 1 × 3 = 20 + 3 = 23.",
+      "difficulty": 1.55,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "Use the weights, too."
+        },
+        {
+          "answer": 19,
+          "feedback": "You switched the weights."
+        }
+      ]
+    },
+    {
+      "id": "check-flip",
+      "type": "numeric",
+      "skills": ["science.practices.evaluate-solutions"],
+      "prompt": "Plan P: cost 5, nature 2. Plan Q: cost 2, nature 4. The weight of cost is 2. What is the *smallest* whole weight of nature with which Q wins?",
+      "answer": 4,
+      "hints": [
+        {
+          "text": "Try the weights 1, 2, 3 and so on for nature. Score both plans each time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "P gets 10 + 2w, and Q gets 4 + 4w. With w = 3, both have 16. With w = 4, Q wins: 20 against 18.",
+      "difficulty": 2.45,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "With 3, both have 16 points."
+        }
+      ]
+    },
+    {
+      "id": "check-must",
+      "type": "choice",
+      "skills": ["science.practices.evaluate-solutions"],
+      "prompt": "A bus must carry wheelchairs. Bus 1 has 30 points and no ramp. Bus 2 has 24 points and a ramp. Bus 3 has 21 points and a ramp. Which one should the town buy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bus 1, because it has the most points",
+          "feedback": "It fails the must-have."
+        },
+        {
+          "id": "b",
+          "text": "Bus 2"
+        },
+        {
+          "id": "c",
+          "text": "Bus 3",
+          "feedback": "Another bus that passes has more points."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "First cross out what fails the must-have.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It passes the must-have, and it has more points than bus 3.",
+      "difficulty": 2
+    },
+    {
+      "id": "check-effects",
+      "type": "choice",
+      "skills": ["science.practices.evaluate-solutions"],
+      "prompt": "A plan for a new road names its price, its safety and the trees that must be cut. What is missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the noise of the machines on the first day of work",
+          "feedback": "This is small, and it ends soon."
+        },
+        {
+          "id": "b",
+          "text": "the name of the road",
+          "feedback": "This changes nothing about the plan."
+        },
+        {
+          "id": "c",
+          "text": "what it does to people nearby"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Money, safety and nature are there. Who else is touched?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A full judgment looks at people and their way of life, too.",
+      "difficulty": 2
+    },
+    {
+      "id": "check-source",
+      "type": "choice",
+      "skills": ["science.earth.stars"],
+      "prompt": "What is the source of the energy in sunlight?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hydrogen nuclei join in the core."
+        },
+        {
+          "id": "b",
+          "text": "Hydrogen burns in oxygen at the surface.",
+          "feedback": "There is no such fire. Look deeper."
+        },
+        {
+          "id": "c",
+          "text": "Heavy nuclei split in the core.",
+          "feedback": "This is how reactors on Earth work."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is it fire, splitting or joining?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The lost mass becomes energy.",
+      "difficulty": 1.85,
+      "sources": ["nasa-interior"]
+    },
+    {
+      "id": "check-old-star",
+      "type": "choice",
+      "skills": ["science.earth.stars"],
+      "prompt": "A star just like the Sun is 9.5 billion years old. What comes next for it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It goes on as before for about 5 billion years.",
+          "feedback": "This is true for our Sun, which is about half as old."
+        },
+        {
+          "id": "b",
+          "text": "Its core runs out of hydrogen, and it swells."
+        },
+        {
+          "id": "c",
+          "text": "It makes iron in its core, and then it blows up.",
+          "feedback": "Only stars with far more mass do this."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "For how long does such a star have hydrogen in its core?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A star like the Sun has hydrogen in its core for about 10 billion years. Then it becomes a red giant.",
+      "difficulty": 2.3,
+      "sources": ["os-life"]
+    },
+    {
+      "id": "check-lives",
+      "type": "choice",
+      "skills": ["science.earth.stars"],
+      "prompt": "Star P has 10 times the mass of the Sun, and star Q has half of it. Both form today. Which one runs out of hydrogen in its core first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Q, because it has less hydrogen",
+          "feedback": "How fast does each one use it?"
+        },
+        {
+          "id": "b",
+          "text": "P, because its hot core uses up hydrogen far faster"
+        },
+        {
+          "id": "c",
+          "text": "Both at the same time, because all stars live for 10 billion years",
+          "feedback": "Only stars like the Sun do."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a large mass do to the core?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More mass presses the core harder and makes it hotter.",
+      "difficulty": 2.3,
+      "sources": ["os-life"]
+    },
+    {
+      "id": "check-model",
+      "type": "choice",
+      "skills": ["science.earth.stars"],
+      "prompt": "Which finding would **not** fit our model of the Sun?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Neutrinos from the Sun reach detectors under the ground.",
+          "feedback": "The model predicts them."
+        },
+        {
+          "id": "b",
+          "text": "The Sun has slowly more helium in its core.",
+          "feedback": "Fusion makes helium."
+        },
+        {
+          "id": "c",
+          "text": "The Sun’s core is cooler than its surface."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does each one say about fusion in the core?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Fusion needs the core to be the hottest place.",
+      "difficulty": 2.8,
+      "sources": ["nasa-interior", "os-neutrino"]
+    },
+    {
+      "id": "check-iron",
+      "type": "choice",
+      "skills": ["science.earth.stars"],
+      "prompt": "A very large star fuses heavier and heavier elements. Why does this end?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fusing the last of them takes in energy."
+        },
+        {
+          "id": "b",
+          "text": "They get so heavy that they break through the core.",
+          "feedback": "Gravity was strong before, too. What is missing now?"
+        },
+        {
+          "id": "c",
+          "text": "They rust in the hot gas and fall apart.",
+          "feedback": "There is no rust in a star."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What kept the star in balance until then?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The last one is iron. Without new heat, the pressure falls, and gravity wins.",
+      "difficulty": 2.3,
+      "sources": ["nasa-stars"]
+    },
+    {
+      "id": "check-origin",
+      "type": "match",
+      "skills": ["science.earth.stars"],
+      "prompt": "Match each star with the heaviest element that it makes in its core.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "a young star like the Sun",
+          "right": "helium"
+        },
+        {
+          "id": "p2",
+          "left": "an old star like the Sun",
+          "right": "oxygen"
+        },
+        {
+          "id": "p3",
+          "left": "a very large star just before its end",
+          "right": "iron"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which star gets the hottest core? Which one has only begun?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The hotter the core, the heavier the elements that a star can make.",
+      "difficulty": 2.3,
+      "sources": ["nasa-stars"]
+    },
+    {
+      "id": "check-the-sun",
+      "type": "task",
+      "skills": ["science.earth.stars"],
+      "prompt": "Show what you know about the Sun, with no hints.",
+      "explanation": "In the outer zone, gas itself carries the energy: it is the convective zone. Neutrinos fly straight out. In step 1, two protons join, and one becomes a neutron. In 5 seconds, the Sun fuses 3,000 million tons of hydrogen.",
+      "difficulty": 2.3,
+      "points": 3,
+      "goal": "Cut the Sun open. Look closely at the *zone* in which hot gas rises and sinks. Set the step in which protons first join in pairs. Last, set the seconds so that the Sun has fused 3,000 million tons of hydrogen.",
+      "materials": [
+        {
+          "id": "test-sun",
+          "name": "Sun",
+          "equipment": "study-model",
+          "model": "the-sun"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Cut the Sun open.",
+              "action": "set",
+              "target": "test-sun",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-zone",
+              "instruction": "Look closely at the zone in which hot gas rises and sinks.",
+              "action": "inspect",
+              "target": "test-sun-convective",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It lies just under the surface."
+            },
+            {
+              "id": "t-step",
+              "instruction": "Set the step in which protons first join in pairs.",
+              "action": "set",
+              "target": "test-sun",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 1
+              },
+              "feedback": "This is how fusion begins."
+            },
+            {
+              "id": "t-seconds",
+              "instruction": "Set the seconds so that the Sun has fused 3,000 million tons of hydrogen.",
+              "action": "set",
+              "target": "test-sun",
+              "check": {
+                "type": "equals",
+                "property": "seconds",
+                "value": 5
+              },
+              "feedback": "It fuses 600 million tons each second."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
