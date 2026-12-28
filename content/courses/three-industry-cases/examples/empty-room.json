@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "empty-room",
+  "title": "A deposit for the hotel room",
+  "industry": "hospitality-travel",
+  "skills": ["science.quantum.average-risk"],
+  "scenario": "A hotel loses \\$180 when a guest does not come. A booking service would fill such rooms for a fee of \\$18 a booking.",
+  "input": {
+    "ask": "How many guests do not come?",
+    "options": [
+      {
+        "label": "4%",
+        "result": 7.2,
+        "familiar": 7.2,
+        "says": "The loss is so rare that it is cheaper to bear it yourself."
+      },
+      {
+        "label": "10%",
+        "result": 18,
+        "familiar": 18,
+        "says": "At this point, it makes no difference."
+      },
+      {
+        "label": "15%",
+        "result": 18,
+        "familiar": 27,
+        "says": "The loss is common enough that the protection pays."
+      },
+      {
+        "label": "25%",
+        "result": 18,
+        "familiar": 45,
+        "says": "The loss is common enough that the protection pays."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Cost for each booking, on average",
+    "unit": "$",
+    "better": "less"
+  },
+  "method": {
+    "name": "Compare with the expected loss",
+    "about": "Multiply the chance by the cost, and take the cheaper way."
+  },
+  "familiar": {
+    "name": "Never use the service",
+    "about": "The hotel takes each loss as it comes."
+  },
+  "leavesOut": [
+    "One multiplication is enough here. Sampling or a quantum method is needed only when many losses depend on each other.",
+    "Asking for a fee can scare guests away."
+  ],
+  "numbers": "made-up"
+}
