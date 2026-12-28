@@ -3,7 +3,7 @@ import type { World } from '../../env/interaction/world.ts'
 import type { Setting } from '../../env/registry.ts'
 import { createLabView } from '../lab/view.ts'
 import { Narrator } from '../narrator.ts'
-import { settingOf } from '../place.ts'
+import { settingOf, studyOf } from '../place.ts'
 import { hrefTo, type ActivityRoute } from '../router.ts'
 import type { ShowScreen } from '../screen.ts'
 import { findSpeaker } from '../speech.ts'
@@ -73,11 +73,13 @@ export const lab: ShowScreen<ActivityRoute> = async (context, { course: courseId
     hideTitle: true,
     content: [view.element],
     back,
-    scene: settingOf(content, course, lab.place).then((place) => ({
-      ...place,
-      materials: lab.materials,
-      visit,
-    })),
+    scene: Promise.all([settingOf(content, course, lab.place), studyOf(content, lab.materials)]).then(
+      ([place, study]) => ({ ...place, materials: lab.materials, study, visit }),
+      (error: unknown) => {
+        view.failed()
+        throw error
+      },
+    ),
     step: view.step,
     focus: view.focus,
     destroy: view.destroy,

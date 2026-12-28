@@ -1,7 +1,7 @@
 import { bookmarkSaver, readBookmark } from '../bookmark.ts'
 import { LessonSession } from '../lesson/session.ts'
 import { createLessonView } from '../lesson/view.ts'
-import { settingOf } from '../place.ts'
+import { modelOf, settingOf, studyOf } from '../place.ts'
 import { Narrator } from '../narrator.ts'
 import { hrefTo, type ActivityRoute } from '../router.ts'
 import type { AppContext, ScreenScene, ShowScreen } from '../screen.ts'
@@ -52,7 +52,9 @@ export const lesson: ShowScreen<ActivityRoute> = async (context, { course: cours
     hideTitle: true,
     content: [view.element],
     back,
-    scene: settingOf(content, course, lesson.place),
+    scene: Promise.all([settingOf(content, course, lesson.place), studyOf(content, modelOf(lesson))]).then(
+      ([place, study]) => ({ ...place, study }),
+    ),
     step: () => (session.open ? `step ${session.step.id}` : undefined),
     focus: view.focus,
     enter(beside) {

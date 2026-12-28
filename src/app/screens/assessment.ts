@@ -2,7 +2,7 @@ import { AssessmentSession } from '../assessment/session.ts'
 import { createAssessmentView } from '../assessment/view.ts'
 import { createTaskView, type OpenRoom } from '../assessment/task-view.ts'
 import { bookmarkSaver, readBookmark } from '../bookmark.ts'
-import { settingOf } from '../place.ts'
+import { settingOf, studyOf } from '../place.ts'
 import { Narrator } from '../narrator.ts'
 import type { ActivityRoute } from '../router.ts'
 import type { ScreenScene, ShowScreen } from '../screen.ts'
@@ -31,7 +31,15 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
   let scene: ScreenScene | undefined
   const openRoom: OpenRoom = ({ materials }, { arrived, shown, failed }) => {
     const visit = { id: `${courseId}/${id}/${++sittings}`, arrived, failed }
-    void scene?.show(room.then((usual) => ({ ...usual, materials, visit }))).then(shown)
+    const study = studyOf(content, materials)
+    const place = Promise.all([room, study]).then(
+      ([usual, study]) => ({ ...usual, materials, study, visit }),
+      (error: unknown) => {
+        failed()
+        throw error
+      },
+    )
+    void scene?.show(place).then(shown)
     return () => void scene?.show(room)
   }
   const view = createAssessmentView({

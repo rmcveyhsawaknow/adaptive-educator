@@ -33,7 +33,7 @@ import { fanOutOnGlobe } from '../places/globe-pins'
 import { fanOut } from '../places/pins'
 import { mapShapes, mapState, pinsIn, ROUTE, ROUTE_LOOKS, routePlaces, type Shape } from '../places/layers'
 import { setTableIn } from '../equipment/set-table'
-import { WORK_TABLE } from '../equipment/order'
+import { isOpenFloor } from '../equipment/order'
 import type { InteractionSetup } from '../interaction/view'
 import type { SceneModule } from '../registry'
 
@@ -331,13 +331,14 @@ export const create: SceneModule['create'] = async (
   const interaction: InteractionSetup = { world, objects, views }
   // The table for a lab stands where the course happens: at a site, or beside the globe.
   const start = sites.has(siteId(bay ?? '')) ? siteId(bay!) : GLOBE_ROOM
-  const setTable = await setTableIn(scene, world, interaction, [-0.4, 0, start === GLOBE_ROOM ? 0.8 : 5])
+  const tableAt = [-0.4, 0, start === GLOBE_ROOM ? 0.8 : 5] as const
+  const setTable = await setTableIn(scene, world, interaction, tableAt)
   const camera = new PerspectiveCamera(46, 1, 0.1, 200)
   let station = ''
   /** The rooms trade places while the learner blinks, so nobody flies through the wall. */
   const arrive = () => {
     station = world.station
-    const here = sites.get(station === WORK_TABLE ? start : station)
+    const here = sites.get(isOpenFloor(station) ? start : station)
     room.visible = !here
     for (const { group } of sites.values()) group.visible = group === here?.group
     for (const lamp of lamps) lamp.visible = !here
@@ -378,6 +379,7 @@ export const create: SceneModule['create'] = async (
       face(spin.rotation.y + away * k, globe.rotation.x + (tilt - globe.rotation.x) * k)
     },
     dispose: () => texture.dispose(),
+    studyAt: tableAt,
     interaction,
   }
 }

@@ -8,7 +8,9 @@ import { TABLETOP } from '../../src/env/equipment/tabletop'
 import type { World } from '../../src/env/interaction/world'
 import { PIN, ROUTE } from '../../src/env/places/layers'
 import { ProcedureSession } from '../../src/env/procedure/session'
-import { placeFor, roomFor } from '../../src/env/registry'
+import { openWorld, placeFor, roomFor } from '../../src/env/registry'
+import { STUDY_MODEL } from '../../src/env/study/model'
+import type { StudyRequest } from '../../src/env/study/world'
 import { LAB_EQUIPMENT, LAB_TABLE } from '../../src/env/rooms/science-lab.world'
 import { WORKSHOP_EQUIPMENT } from '../../src/env/rooms/workshop.world'
 import type { Course, Item, Lab, ProcedureStep } from '../../src/schema/content'
@@ -301,6 +303,13 @@ const piecesOf = (materials: Lab['materials'], target: string) =>
     i ? `${target}-${i + 1}` : target,
   )
 
+/** The study model that a lab brings, as the app gives it to the room. */
+function studyIn(materials: Lab['materials']): StudyRequest | undefined {
+  const shown = materials.find(({ equipment }) => equipment === STUDY_MODEL)
+  const model = library.models.get(shown?.model ?? '')
+  return shown && model && { id: shown.id, name: shown.name, model, media: (file) => file }
+}
+
 /** Plays a lab or a practical task from start to end, by its steps. Returns everything that went wrong. */
 async function play(
   course: Course,
@@ -310,10 +319,10 @@ async function play(
 ) {
   const journey = library.journeys.get(place?.journey ?? course.environment.journey ?? '')
   const { environment, ...request } = placeFor(
-    { course, place, journey, materials: lab.materials },
+    { course, place, journey, materials: lab.materials, study: studyIn(lab.materials) },
     { space },
   )
-  const world = (await roomFor(environment).room.world()).createWorld(request)
+  const world = await openWorld(roomFor(environment).room, request)
   const notYet = NOT_SIMULATED[course.id] ?? []
   const missing = new Set<string>()
   const problems: string[] = []
@@ -445,6 +454,8 @@ describe.each(courses)('course %s', (id, content) => {
         const { environment, ...request } = placeFor({ course, place, journey }, { space })
         const { things } = (await roomFor(environment).room.world()).createWorld(request)
         const known = new Set([
+          // It has a stand in every room.
+          STUDY_MODEL,
           ...things.map(({ equipment }) => equipment),
           ...Object.keys(
             environment === 'workshop'
@@ -488,7 +499,8 @@ describe.each(courses)('course %s', (id, content) => {
       const inside = [...lessons.values()].filter(({ place }) => !place?.journey)
       for (const lesson of inside)
         for (const step of lesson.steps)
-          if (step.type === 'scene') expect(exhibits, lesson.id).toContain(step.target)
+          if (step.type === 'scene' && step.model === undefined)
+            expect(exhibits, lesson.id).toContain(step.target)
       const activities = [...inside, ...labs.values(), ...assessments.values()]
       expect(new Set(activities.map(({ place }) => place?.bay))).toEqual(
         new Set(wing.rooms.map(({ id }) => id)),
@@ -509,7 +521,8 @@ describe.each(courses)('course %s', (id, content) => {
           ...(site?.points ?? []).map(({ id }) => id),
         ])
         for (const step of lesson.steps)
-          if (step.type === 'scene') expect(places, lesson.id).toContain(step.target)
+          if (step.type === 'scene' && step.model === undefined)
+            expect(places, lesson.id).toContain(step.target)
       }
     })
 
@@ -579,10 +592,10 @@ async function startLab(courseId: string, labId: string) {
   const { course, labs } = library.courses.get(courseId)!
   const lab = labs.get(labId)!
   const { environment, ...request } = placeFor(
-    { course, place: lab.place, materials: lab.materials },
+    { course, place: lab.place, materials: lab.materials, study: studyIn(lab.materials) },
     { space: 'private' },
   )
-  const world = (await roomFor(environment).room.world()).createWorld(request)
+  const world = await openWorld(roomFor(environment).room, request)
   const session = new ProcedureSession({
     procedure: lab,
     place: { course: courseId, type: 'lab', activity: labId },

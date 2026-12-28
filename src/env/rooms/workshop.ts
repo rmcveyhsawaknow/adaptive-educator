@@ -294,7 +294,7 @@ const BAYS: Record<string, () => Bay> = {
   'automotive-bay': automotiveBay,
 }
 
-export const create: SceneModule['create'] = (_context, _request, world) => {
+export const create: SceneModule['create'] = (_context, { bay = '' }, world) => {
   const work = viewWork(world)
   const shop = buildShop(world, {
     bays: BAYS,
@@ -304,6 +304,7 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
     ends: COLOR.slate,
     floor: COLOR.concrete,
     post: COLOR.iron,
+    tableBay: Object.hasOwn(BAYS, bay) ? bay : 'gear-wall',
   })
   const { scene, camera, objects, views } = shop
   const slots = work.slots(objects, shop.slots)
@@ -354,7 +355,8 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
       if (reducedMotion) particles.object.visible = false
     },
     dispose: unsubscribe,
-    interaction: { world, objects, views, slots, closeUps: true },
+    studyAt: shop.tableAt,
+    interaction: { world, objects, views, slots, closeUps: Object.keys(BAYS) },
   }
 }
 

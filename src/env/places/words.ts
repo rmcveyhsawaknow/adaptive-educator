@@ -1,5 +1,5 @@
 import { el } from '../../ui'
-import { WORK_TABLE } from '../equipment/order'
+import { isOpenFloor } from '../equipment/order'
 import type { World } from '../interaction/world'
 import type { RoomRequest } from '../registry'
 import { mountTour, storyWords } from '../tour'
@@ -93,7 +93,7 @@ export function mountWords(
   const render = () => {
     renderMap()
     // At a site, the map shows where that is. A table for a lab stands at the site where the visit began.
-    const station = world.station === WORK_TABLE ? siteId(bay ?? '') : world.station
+    const station = isOpenFloor(world.station) ? siteId(bay ?? '') : world.station
     const visited = journey.locations.find(({ id, site }) => site && siteId(id) === station)
     const [latitude, longitude] = ['latitude', 'longitude'].map((key) => world.value(globe, key) as number)
     // Looking closely at a marker turns the globe to it. The ring is then around its pin, which may stand aside.

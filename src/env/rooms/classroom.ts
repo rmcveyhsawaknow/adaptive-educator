@@ -26,6 +26,8 @@ const AGES: Record<GradeBand, Age> = {
 }
 
 /** Chair positions. The learner has the one at the back, so classmates are seen from behind. */
+/** Where the table with a lab's materials stands, or a study model. */
+const TABLE_AT = [0.2, 0, 1.6] as const
 const LEARNER = { x: 0.15, z: 0.75 }
 const CLASSMATES: { x: number; z: number; look: Parameters<typeof person>[0] }[] = [
   { x: -1.1, z: -0.85, look: { skin: 3, hair: 0, shirt: COLOR.brass, style: 'bun' } },
@@ -151,7 +153,7 @@ export const create: SceneModule['create'] = async (_context, { gradeBand = '3-5
       library: { eye: new Vector3(-1.7, 1.55, 0.45), target: new Vector3(-2.95, 0.8, -1.35) },
     },
   }
-  const setTable = await setTableIn(scene, world, interaction, [0.2, 0, 1.6])
+  const setTable = await setTableIn(scene, world, interaction, TABLE_AT)
 
   return {
     scene,
@@ -168,6 +170,8 @@ export const create: SceneModule['create'] = async (_context, { gradeBand = '3-5
       }
     },
     surfaces: { wall, desk: page },
+    studyAt: TABLE_AT,
+    stand: 'table',
     interaction,
   }
 }

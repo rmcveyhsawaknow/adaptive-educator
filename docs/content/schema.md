@@ -76,7 +76,7 @@ A lesson has `skills`, `modalities`, `minutes`, an optional `place` (`variant`, 
 | `narrated` | `transcript`. Optional `audio` recording and `image` |
 | `example` | A worked example: `problem`, `work` (revealed one step at a time) and `answer` |
 | `widget` | `widget` id, `settings`, and a `fallback` that teaches the same idea in text. Available: `fraction-bar` (`parts`, `max-parts` up to 24) |
-| `scene` | `cue` (`focus`, `highlight`, `show`, `hide`, `play`), `target` object id, and a `body` that also makes sense in 2D mode. Optional `model` with `view` and `step`, to show a [study model](#study-model). The target is then the model or one of its parts |
+| `scene` | `cue` (`focus`, `highlight`, `show`, `hide`, `play`), `target` object id, and a `body` that also makes sense in 2D mode. Optional `model` with `view` and `step`, to show a [study model](#study-model). The target is then the model or one of its parts. The view stays for later steps with the model until one names another. The step does not. `play` without a `step` sets the model in motion |
 | `check` | A quick check holding one `item`, and optional `others` the app may use in its place. See [Lessons that adapt](../adaptive/lessons.md#writing-quick-checks) |
 
 ## Lab
