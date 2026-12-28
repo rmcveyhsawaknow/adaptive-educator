@@ -54,14 +54,28 @@
       "body": "Fill the box with cubes of one size, and leave no gaps. The number of cubes is the **volume**. A cube with sides of 1 centimeter is one **cubic centimeter**. There are cubic inches, feet and meters, too."
     },
     {
-      "id": "layers",
-      "type": "image",
-      "title": "Layer by layer",
-      "image": {
-        "src": "media/two-layers.svg",
-        "alt": "A block of cubes, 4 cubes long, 3 cubes wide and 2 cubes high."
-      },
-      "body": "Start with one layer. It has 3 rows of 4, so 12 cubes. Two layers have 2 × 12 = 24 cubes. The way to count is the same for every box: multiply the three sides."
+      "id": "one-layer",
+      "type": "scene",
+      "title": "One layer first",
+      "cue": "focus",
+      "target": "packed-box",
+      "model": "packed-box",
+      "view": "cutaway",
+      "step": "layer",
+      "body": "This box is 5 inches long, 4 inches wide and 3 inches high inside. Each cube is 1 cubic inch. A row has 5 cubes. The box is 4 inches wide, so 4 rows fit side by side. One layer is 4 × 5 = 20 cubes.",
+      "sources": ["ck12-volume"]
+    },
+    {
+      "id": "all-layers",
+      "type": "scene",
+      "title": "Layer on layer",
+      "cue": "focus",
+      "target": "packed-box",
+      "model": "packed-box",
+      "view": "cutaway",
+      "step": "full",
+      "body": "The box is 3 inches high, so 3 layers fit. That is 3 × 20 = 60 cubes. From outside, you cannot see most of them. You also get 60 when you multiply the three sides: 5 × 4 × 3. This works for every box.",
+      "sources": ["ck12-volume"]
     },
     {
       "id": "rule",
@@ -220,7 +234,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next, you put boxes together."
+      "body": "Next, you open this box and count its cubes in layers. Then you put boxes together."
     }
   ]
 }

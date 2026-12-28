@@ -20,6 +20,13 @@ const PLACES: Record<CourseCard['environment']['kind'], string> = {
   geography: 'Places around the world',
 }
 
+const ROOMS: Record<NonNullable<CourseCard['environment']['room']>, string> = {
+  workshop: 'Workshop',
+  'science-lab': 'Science lab',
+  'field-station': 'Field station outdoors',
+}
+const placeOf = ({ room, kind }: CourseCard['environment']) => (room ? ROOMS[room] : PLACES[kind])
+
 const row = (route: Route, name: IconName, title: string, detail: string) =>
   el(
     'li',
@@ -45,7 +52,7 @@ export const course: ShowScreen<{ name: 'course'; course?: string }> = async ({ 
       el(
         'small',
         {},
-        `${PLACES[card.environment.kind]}. ${GRADE_BANDS[card.gradeBand]}. About ${card.minutes} minutes.`,
+        `${placeOf(card.environment)}. ${GRADE_BANDS[card.gradeBand]}. About ${card.minutes} minutes.`,
       ),
       ...markdown(card.summary),
       el(
