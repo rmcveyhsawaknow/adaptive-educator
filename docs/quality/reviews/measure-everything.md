@@ -1,7 +1,7 @@
 # Review of Time, mass and units
 
 - Verdict: passed
-- Fingerprint: 47880f81595e0600
+- Fingerprint: 7f5577448c495f78
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -35,4 +35,5 @@
 
 ## Later changes
 
-None. Verdict after the recheck in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/216#issuecomment-8134360789).
+- None. Verdict after the recheck in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/216#issuecomment-8134360789).
+- 2026-12-28: `course.json` now names two people who use what the course teaches. Both fit the course, and nothing else has changed.

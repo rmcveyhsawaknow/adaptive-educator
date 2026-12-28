@@ -1,0 +1,220 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "felt-tent",
+  "name": "Ger, a home that moves",
+  "kind": "other",
+  "summary": "A small model of a ger, the round felt home of herders in Mongolia. Cut it open to see the frame below the felt, and see how it is packed up and moved.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the felt, the wall and the roof"
+  },
+  "groups": [
+    {
+      "id": "frame",
+      "name": "The frame"
+    },
+    {
+      "id": "cover",
+      "name": "The cover"
+    },
+    {
+      "id": "home",
+      "name": "The home"
+    },
+    {
+      "id": "around",
+      "name": "Around it"
+    }
+  ],
+  "parts": [
+    {
+      "id": "felt",
+      "name": "Felt",
+      "about": "A thick, pale cover around the wall and over the roof. Felt is made of pressed wool. Many gers have a cover of strong cloth on top of it.",
+      "layer": "shell",
+      "group": "cover",
+      "sources": ["uw-dwellings", "af-ger"]
+    },
+    {
+      "id": "ropes",
+      "name": "Ropes",
+      "about": "Two brown ropes around the wall. They hold the felt in place.",
+      "layer": "shell",
+      "group": "cover",
+      "sources": ["af-ger"]
+    },
+    {
+      "id": "wall",
+      "name": "Folding wall",
+      "about": "A round wall of thin, crossed sticks. You can push it together and pull it apart.",
+      "layer": "shell",
+      "group": "frame",
+      "sources": ["uw-dwellings"]
+    },
+    {
+      "id": "poles",
+      "name": "Roof poles",
+      "about": "Many straight, orange poles. Each one goes from the wall up to the crown.",
+      "layer": "shell",
+      "group": "frame",
+      "sources": ["uw-dwellings"]
+    },
+    {
+      "id": "crown",
+      "name": "Crown",
+      "about": "A wooden ring at the top of the roof. All the roof poles end in it. Light comes in through it.",
+      "layer": "inside",
+      "group": "frame",
+      "sources": ["uw-dwellings"]
+    },
+    {
+      "id": "posts",
+      "name": "Posts",
+      "about": "Two posts in the middle. In many gers, they hold up the crown.",
+      "layer": "inside",
+      "group": "frame",
+      "sources": ["af-ger"]
+    },
+    {
+      "id": "door",
+      "name": "Door",
+      "about": "A small, painted wooden door. In Mongolia it is on the south side.",
+      "layer": "outside",
+      "group": "frame",
+      "sources": ["af-ger"]
+    },
+    {
+      "id": "stove",
+      "name": "Stove",
+      "about": "An iron stove in the middle, with a long pipe that goes out through the crown. It keeps the home warm.",
+      "layer": "inside",
+      "group": "home",
+      "sources": ["uw-dwellings"]
+    },
+    {
+      "id": "beds",
+      "name": "Beds and chest",
+      "about": "Two beds with blue blankets, and a painted chest between them.",
+      "layer": "inside",
+      "group": "home"
+    },
+    {
+      "id": "floor",
+      "name": "Floor",
+      "about": "A round wooden floor below the home.",
+      "layer": "inside",
+      "group": "home",
+      "sources": ["af-ger"]
+    },
+    {
+      "id": "smoke",
+      "name": "Smoke",
+      "about": "Gray puffs that come out of the pipe while the stove is on.",
+      "layer": "outside",
+      "group": "home",
+      "sources": ["uw-dwellings"]
+    },
+    {
+      "id": "grass",
+      "name": "Grass",
+      "about": "The grassland where the ger stands.",
+      "layer": "outside",
+      "group": "around"
+    }
+  ],
+  "steps": [
+    {
+      "id": "home",
+      "name": "A warm home",
+      "body": "A fire burns in the stove, and smoke goes out at the top. The thick felt keeps the cold wind out.",
+      "parts": ["stove", "smoke", "felt", "ropes", "crown", "beds", "door", "wall", "poles", "posts"],
+      "at": 0.07,
+      "sources": ["uw-dwellings", "af-ger"]
+    },
+    {
+      "id": "felt-off",
+      "name": "The felt comes off",
+      "body": "The family wants to move on. They take off the ropes and the felt and roll the felt up. Now you see the frame.",
+      "parts": ["felt", "wall", "poles", "crown", "posts", "door", "stove"],
+      "at": 0.33,
+      "sources": ["uw-dwellings"]
+    },
+    {
+      "id": "roof-down",
+      "name": "The roof comes down",
+      "body": "They pull the roof poles out of the crown and tie them together. Then the crown comes down. The round wall still stands.",
+      "parts": ["poles", "crown", "wall", "door", "felt", "stove"],
+      "at": 0.515,
+      "sources": ["uw-dwellings"]
+    },
+    {
+      "id": "packed",
+      "name": "Ready to go",
+      "body": "The wall is pushed together, and all the pieces lie side by side. The home is small now. Camels can carry it. Today, more and more families use a car or a truck.",
+      "parts": ["wall", "poles", "crown", "felt", "door", "stove"],
+      "at": 0.68,
+      "sources": ["uw-dwellings", "af-ger"]
+    },
+    {
+      "id": "up-again",
+      "name": "Up again",
+      "body": "At the new place, the frame is put up first: the wall, the crown and the poles. The felt comes after that.",
+      "parts": ["wall", "crown", "posts", "poles", "door", "felt", "stove"],
+      "at": 0.895,
+      "sources": ["uw-dwellings", "af-ger"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "facts": [
+    {
+      "text": "It usually takes only about half an hour to take a ger down.",
+      "sources": ["uw-dwellings"]
+    },
+    {
+      "text": "The home has more than one name. In Mongolia it is a ger. In some other countries people say yurt.",
+      "sources": ["uw-dwellings"]
+    }
+  ],
+  "simplifies": [
+    "This is a small model. A real ger is big enough for a whole family.",
+    "No people are shown. In real life, several people work on it together.",
+    "The pieces shrink here when they are packed. Real felt and poles keep their size, and they make a much bigger pile.",
+    "The felt is rolled up inside the frame here, so that you can see it. In real life, there is more room outside.",
+    "A real wall is made of several pieces, and each of them folds on its own. Here the wall shrinks, and a folded one takes its place.",
+    "The stove stays in its place here, and the beds and the two posts are just gone. In real life, all of them are packed, too.",
+    "Many gers have a cover of strong cloth over the felt. Here you see only the felt.",
+    "Not all people in Mongolia are herders. Many live in towns, some in houses and some in gers.",
+    "Where the felt is cut, it is red here. Real felt is white or gray inside, too."
+  ],
+  "sources": [
+    {
+      "id": "uw-dwellings",
+      "title": "Dwellings",
+      "publisher": "Silk Road Seattle, University of Washington",
+      "url": "https://depts.washington.edu/silkroad/culture/dwellings/dwellings.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "It is very easy to dismantle a yurt; the process usually takes about half an hour.",
+        "Stoves are commonly used by today’s nomads, for they are quite practical for cooking meals and warming the yurt."
+      ]
+    },
+    {
+      "id": "af-ger",
+      "title": "Building and transporting a Yurt",
+      "publisher": "Austria-Forum",
+      "url": "https://austria-forum.org/af/Geography/Asia/Mongolia/Special_Information/Building_and_transporting_a_Yurt",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "a thick layer of felt that provides pleasant inside temperatures both in summer and winter",
+        "motorized vehicles for transport are starting to be more and more common."
+      ]
+    }
+  ]
+}
