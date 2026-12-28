@@ -45,6 +45,13 @@
       "sources": ["openrn"]
     },
     {
+      "id": "round",
+      "type": "text",
+      "title": "When it does not come out even",
+      "body": "Often the answer is not even. Keep all digits until the end, and round *once*. Follow the rule of your workplace. A common one for liquids: over 1 mL, round to one decimal place. Under 1 mL, round to two. For children, be as exact as the tool allows. After rounding, check again that the dose is not above the range.\n\nIn this course, round amounts over 1 mL to one decimal place.",
+      "sources": ["openrn"]
+    },
+    {
       "id": "try-liquid",
       "type": "check",
       "title": "Work out the amount",
@@ -120,6 +127,41 @@
           ]
         },
         {
+          "id": "uneven-ml",
+          "type": "numeric",
+          "skills": ["health.dosage.by-weight-and-time"],
+          "prompt": "The order is 100 mg. The label says 150 mg in 5 mL. How many milliliters is that? Round to one decimal place.",
+          "answer": 3.3,
+          "unit": "mL",
+          "hints": [
+            {
+              "text": "Keep all digits until the end.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "100 ÷ 150 × 5 = 3.33, so 3.3 mL.",
+          "difficulty": 2.9,
+          "sources": ["openrn"],
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "You rounded to a whole milliliter. Keep one decimal place."
+            },
+            {
+              "answer": 3.33,
+              "feedback": "Round to one decimal place."
+            },
+            {
+              "answer": 3.5,
+              "feedback": "You rounded 0.667 to 0.7 too early. Round only at the end."
+            },
+            {
+              "answer": 7.5,
+              "feedback": "Turn the division around."
+            }
+          ]
+        },
+        {
           "id": "mixed-units",
           "type": "numeric",
           "skills": ["health.dosage.by-weight-and-time"],
@@ -152,7 +194,7 @@
       "id": "measure",
       "type": "text",
       "title": "Measure in milliliters",
-      "body": "The best arithmetic is lost if the liquid is measured badly. The US National Library of Medicine warns about spoons from the table: one may hold 2.5 mL and another 10 mL. An oral syringe or a dosing cup with marks in mL is made for it. Check that the marks show the same unit as the order.",
+      "body": "The best arithmetic is lost if the liquid is measured badly. The US National Library of Medicine warns about spoons for eating: one may hold 2.5 mL and another 10 mL. An oral syringe or a dosing cup with marks in mL is made for it. Check that the marks show the same unit as the order. Take the small cap off the syringe and throw it away, because children can choke on it.",
       "sources": ["nlm-liquid"]
     },
     {
@@ -172,7 +214,7 @@
           },
           {
             "id": "b",
-            "text": "half the dose, or twice the dose"
+            "text": "anything from half to twice the dose"
           },
           {
             "id": "c",
@@ -204,7 +246,7 @@
             },
             {
               "id": "b",
-              "text": "a teaspoon from the kitchen drawer",
+              "text": "a teaspoon that you eat with",
               "feedback": "Its size is not known."
             },
             {
