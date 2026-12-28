@@ -1,0 +1,378 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "ask-before-you-touch",
+  "title": "Ask before you touch",
+  "summary": "Tell a real yes from a signature, and respect a no.",
+  "skills": ["health.team.privacy-consent"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The blanket",
+      "body": "You come in with a washcloth. “Time for our wash!” Mrs. Haddad pulls the blanket up to her chin. You have ten more people to wash before nine. What does the blanket tell you?"
+    },
+    {
+      "id": "start",
+      "type": "text",
+      "title": "The first half-minute",
+      "body": "A good start takes half a minute:\n\n1. Knock, and close the door or the curtain.\n2. Say your name and what you do here.\n3. Ask for the person’s name and birthday, and compare them with the wristband or the chart. Let them *say* it. Many people answer yes to a wrong name.\n4. Ask how they would like to be called.\n5. Say what you would like to do and how long it takes. Then ask if that is all right.",
+      "sources": ["first-meeting"]
+    },
+    {
+      "id": "try-start",
+      "type": "check",
+      "title": "The right person?",
+      "item": {
+        "id": "right-check",
+        "type": "choice",
+        "skills": ["health.team.privacy-consent"],
+        "prompt": "You want to be sure that this is Mr. Peter Novak. What do you say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“You are Mr. Novak, aren’t you?”",
+            "feedback": "Someone who hears badly or is half asleep may just nod."
+          },
+          {
+            "id": "b",
+            "text": "“What is your name, and your birthday?”"
+          },
+          {
+            "id": "c",
+            "text": "“Good morning! Is Mr. Peter Novak in this room?”",
+            "feedback": "Another patient could answer. And two people can share a name."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which question can’t be answered with a nod?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He says both himself, and you compare it with the wristband.",
+        "difficulty": 2.9,
+        "sources": ["first-meeting"]
+      },
+      "others": [
+        {
+          "id": "call-you",
+          "type": "choice",
+          "skills": ["health.team.privacy-consent"],
+          "prompt": "How do you find out how to address an old woman?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ask her what she would like to be called."
+            },
+            {
+              "id": "b",
+              "text": "Call her “dear”, because it sounds kind.",
+              "feedback": "To many people, it sounds as if they were a child."
+            },
+            {
+              "id": "c",
+              "text": "Use her first name, because all of them do.",
+              "feedback": "Some like it, and some do not."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who knows best?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is her name. One question settles it.",
+          "difficulty": 2.4,
+          "sources": ["first-meeting"]
+        },
+        {
+          "id": "first-steps",
+          "type": "order",
+          "skills": ["health.team.privacy-consent"],
+          "prompt": "You enter the room of a person whom you have never met. Put the steps in order.",
+          "entries": [
+            {
+              "id": "knock",
+              "text": "Knock, and close the curtain"
+            },
+            {
+              "id": "who-am-i",
+              "text": "Say who you are"
+            },
+            {
+              "id": "who-are-you",
+              "text": "Have the person say their name and birthday"
+            },
+            {
+              "id": "explain",
+              "text": "Explain what you would like to do"
+            },
+            {
+              "id": "ask",
+              "text": "Ask if that is all right"
+            }
+          ],
+          "hints": [
+            {
+              "text": "What does a person have to know before they can say yes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You can only ask for a yes when the person knows who you are and what will happen.",
+          "difficulty": 3.4,
+          "sources": ["first-meeting"]
+        }
+      ]
+    },
+    {
+      "id": "consent",
+      "type": "text",
+      "title": "More than a signature",
+      "body": "Before a treatment, the person has to agree. This is called **informed consent**, and it needs more than a signature. The doctor or another provider explains:\n\n- what the problem is and what the treatment does,\n- what can go wrong, and how likely that is,\n- what else could be done, and what happens without it.\n\nThe person has to understand it and be free to say no. A paper that somebody signed without understanding it is not consent.",
+      "sources": ["consent", "choice"]
+    },
+    {
+      "id": "teach-back",
+      "type": "text",
+      "title": "Teach-back",
+      "body": "How do you find out if someone understood? “Do you understand?” does not help, because most people say yes. Ask them to explain it in their own words: “I want to be sure that I was clear. What will you do at home tonight?” This is called **teach-back**. It is no test of the patient. It tests how well *you* explained.\n\nIf the person speaks another language, bring in a trained interpreter, and not a family member. Relatives may leave out bad news or not know the words.",
+      "sources": ["choice"]
+    },
+    {
+      "id": "try-understood",
+      "type": "check",
+      "title": "Did it arrive?",
+      "item": {
+        "id": "nod",
+        "type": "choice",
+        "skills": ["health.team.privacy-consent"],
+        "prompt": "Mr. Alvarez nodded while the doctor explained an operation. Now he asks you: “What are they going to do to me tomorrow?” The form is signed. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Explain the operation to him yourself, as well as you can.",
+            "feedback": "Explaining it is the task of the provider. A mistake here could mislead him."
+          },
+          {
+            "id": "b",
+            "text": "Nothing, because the form is signed.",
+            "feedback": "The question shows that he did not understand. So is it consent?"
+          },
+          {
+            "id": "c",
+            "text": "Tell the nurse or the doctor that he is not clear."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does his question show?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A signature does not replace understanding. The doctor has to talk with him again before the operation.",
+        "difficulty": 2.9,
+        "sources": ["choice", "consent"]
+      },
+      "others": [
+        {
+          "id": "teach-back-q",
+          "type": "choice",
+          "skills": ["health.team.privacy-consent"],
+          "prompt": "Which question is a teach-back?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Do you have any questions about it?”",
+              "feedback": "Most people say no, even if they are lost."
+            },
+            {
+              "id": "b",
+              "text": "“How will you take this at home?”"
+            },
+            {
+              "id": "c",
+              "text": "“Did you understand that?”",
+              "feedback": "Most people say yes, even if they did not."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one can’t be answered with yes or no?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The answer shows what has arrived.",
+          "difficulty": 2.4,
+          "sources": ["choice"]
+        },
+        {
+          "id": "nephew",
+          "type": "choice",
+          "skills": ["health.team.privacy-consent"],
+          "prompt": "A patient speaks only Arabic. Her nephew, who is 12, offers to translate the talk about the operation. What is best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a trained interpreter, in person or by phone"
+            },
+            {
+              "id": "b",
+              "text": "the nephew, because she knows and trusts him",
+              "feedback": "She may, but he may not know the words, and it is a heavy load for a child."
+            },
+            {
+              "id": "c",
+              "text": "a form in Arabic to sign, without a talk",
+              "feedback": "A form can’t answer questions."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What could go missing on the way?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "She needs to understand every risk and to be able to ask. That is no job for a relative.",
+          "difficulty": 3.4,
+          "sources": ["choice"]
+        }
+      ]
+    },
+    {
+      "id": "no",
+      "type": "text",
+      "title": "What to do with a no",
+      "body": "An adult who understands their situation may say no, also to something that would help them, and even if it is dangerous. You don’t have to like it. You must not force, trick or shame anybody.\n\nSo what do you do with a no? Ask for the reason, because it is often something you can change: the water is too cold, the time is bad, they would prefer a woman. Then tell the nurse. In an emergency, when a person can’t answer, the team may act without asking. For someone who can’t decide, another person speaks for them.",
+      "sources": ["consent", "choice"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Mr. Osei should walk down the corridor twice a day. This afternoon he says: “Leave me alone.” What does the assistant do, step by step?",
+      "work": [
+        "Stop, and take the no seriously: “All right. We won’t walk now.”",
+        "Ask, without pushing: “May I ask what makes it hard today?” He says that his new slippers rub.",
+        "Offer what can be changed: “Shall I get your old shoes, and we try after dinner?”",
+        "Tell the nurse about the no, the reason and the sore feet."
+      ],
+      "answer": "He decides. And the nurse learns about sore feet that nobody had seen.",
+      "sources": ["consent", "na-report"]
+    },
+    {
+      "id": "try-no",
+      "type": "check",
+      "title": "A no is an answer",
+      "item": {
+        "id": "no-wash",
+        "type": "choice",
+        "skills": ["health.team.privacy-consent"],
+        "prompt": "Mrs. Haddad says: “No wash today.” What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ask why, offer another time, and tell the nurse."
+          },
+          {
+            "id": "b",
+            "text": "Wash her quickly, because it has to be done.",
+            "feedback": "That is force. She said no."
+          },
+          {
+            "id": "c",
+            "text": "Go on to the next room, and say nothing about it to anyone.",
+            "feedback": "There may be a reason that the nurse should know, such as pain."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What might be behind the no?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Perhaps something hurts, or yesterday was unpleasant. You keep her trust, and the nurse knows about it.",
+        "difficulty": 2.9,
+        "sources": ["consent", "na-duties"]
+      },
+      "others": [
+        {
+          "id": "blanket",
+          "type": "choice",
+          "skills": ["health.team.privacy-consent"],
+          "prompt": "A person says nothing, but pulls the arm away when you reach for it. What does that mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, because they did not say no.",
+              "feedback": "Look at the arm."
+            },
+            {
+              "id": "b",
+              "text": "It is a no, so stop and ask."
+            },
+            {
+              "id": "c",
+              "text": "It is a habit, so just go on.",
+              "feedback": "You don’t know that until you ask."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is the arm telling you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A body can say no as well. Stop, look at the person, and ask.",
+          "difficulty": 2.4,
+          "sources": ["choice"]
+        },
+        {
+          "id": "emergency",
+          "type": "choice",
+          "skills": ["health.team.privacy-consent"],
+          "prompt": "A man lies on the street, does not react, and is bleeding badly. Nobody knows him. Why may an ambulance crew treat him?",
+          "options": [
+            {
+              "id": "a",
+              "text": "because he can’t say no",
+              "feedback": "That alone would be no reason. What would happen if they waited?"
+            },
+            {
+              "id": "b",
+              "text": "because it happened on the street, where other rules hold",
+              "feedback": "The place doesn’t matter."
+            },
+            {
+              "id": "c",
+              "text": "because waiting for a yes could cost his life"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What if they waited until he wakes up?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In an emergency, consent is not needed if a delay would be dangerous.",
+          "difficulty": 3.4,
+          "sources": ["consent"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "Sometimes the danger does not come from the illness, but from a mistake in the team. Then it takes someone who says it."
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "say-it-out-loud",
+  "title": "Say it out loud",
+  "summary": "Pass on a worry so clearly that somebody acts.",
+  "skills": ["health.team.speak-up"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Twenty years against two weeks",
+      "body": "Tariq, an assistant in his second week, sees a nurse walk toward room 8 with a tray. The food card says “no nuts”. On the tray is a bowl with nut sauce. The nurse has worked here for 20 years. She will surely have checked. Won’t she?"
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Ten seconds",
+      "body": "Everybody makes mistakes, also those with 20 years behind them. This is why teams check each other. The person who notices something is often the youngest, the newest or the one with the mop. It must not matter.\n\nIf you turn out to be wrong, it cost ten seconds. If you were right and said nothing, someone else pays."
+    },
+    {
+      "id": "sbar",
+      "type": "image",
+      "title": "Four letters",
+      "image": {
+        "src": "media/sbar.svg",
+        "alt": "S, situation: what is happening now? B, background: what led up to it? A, assessment: what do I think it is? R, request: what do I ask for?"
+      },
+      "body": "“Something is wrong with Mr. Bauer” makes people ask back, and time runs. **SBAR** is an order that many hospitals use for such reports: short, complete, and always the same.\n\nWhat if you are not trained to judge what it is? Then say what worries you: “I don’t know what it is, but he is not like this morning.”",
+      "sources": ["pocket"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Mr. Bauer is 71. He had a knee operation yesterday. He ate breakfast well. Now, at 14:00, he does not know where he is, and he breathes 26 times a minute. How do you tell the nurse?",
+      "work": [
+        "S: “Mr. Bauer in room 4 is confused and breathes 26 times a minute.”",
+        "B: “His knee was operated on yesterday. This morning he was clear.”",
+        "A: “I don’t know what it is, but it is new, and it worries me.”",
+        "R: “Please come and look at him now. I’ll stay with him.”"
+      ],
+      "answer": "Four sentences, about fifteen seconds. The nurse knows what, who, since when, and what to do.",
+      "sources": ["pocket"]
+    },
+    {
+      "id": "try-sbar",
+      "type": "check",
+      "title": "Which letter?",
+      "item": {
+        "id": "which-letter",
+        "type": "choice",
+        "skills": ["health.team.speak-up"],
+        "prompt": "“She slept badly, and she had a new medicine last night.” Which part of SBAR is this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "S, the situation",
+            "feedback": "The situation is what is happening *now*."
+          },
+          {
+            "id": "b",
+            "text": "B, the background"
+          },
+          {
+            "id": "c",
+            "text": "A, the assessment",
+            "feedback": "An assessment would say what you think it is."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is this now, or before?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It tells what led up to the situation.",
+        "difficulty": 2.9,
+        "sources": ["pocket"]
+      },
+      "others": [
+        {
+          "id": "sbar-order",
+          "type": "order",
+          "skills": ["health.team.speak-up"],
+          "prompt": "Put the four sentences in the order of SBAR.",
+          "entries": [
+            {
+              "id": "s",
+              "text": "“Mrs. Dahl in room 9 almost fell just now.”"
+            },
+            {
+              "id": "b",
+              "text": "“She got a new sleeping tablet last night.”"
+            },
+            {
+              "id": "a",
+              "text": "“I think she is too dizzy to walk alone.”"
+            },
+            {
+              "id": "r",
+              "text": "“Can you check her before she gets up again?”"
+            }
+          ],
+          "hints": [
+            {
+              "text": "What is happening? What came before? What do I think? What do I ask for?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Situation, background, assessment, request.",
+          "difficulty": 2.4,
+          "sources": ["pocket"]
+        },
+        {
+          "id": "weak-r",
+          "type": "choice",
+          "skills": ["health.team.speak-up"],
+          "prompt": "Someone reports: “Mr. Bauer is confused and breathes fast. He had an operation yesterday. It worries me. I just wanted to say it.” What is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a clear request"
+            },
+            {
+              "id": "b",
+              "text": "the background",
+              "feedback": "The operation is the background."
+            },
+            {
+              "id": "c",
+              "text": "the situation",
+              "feedback": "Confused and breathing fast is the situation."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What should the nurse do now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“I just wanted to say it” leaves open if anything should happen, and how soon.",
+          "difficulty": 3.4,
+          "sources": ["pocket"]
+        }
+      ]
+    },
+    {
+      "id": "check-back",
+      "type": "text",
+      "title": "Say it back",
+      "body": "A message has arrived only when it comes back. The person who gets it repeats it, and the sender confirms:\n\n- “Please weigh Mrs. Dahl *before* breakfast.”\n- “Weigh Mrs. Dahl before breakfast.”\n- “Right.”\n\nThis is called a **check-back**. It takes five seconds and finds the mistake while it is still only a word.",
+      "sources": ["pocket"]
+    },
+    {
+      "id": "try-back",
+      "type": "check",
+      "title": "Say it back",
+      "item": {
+        "id": "fifteen-fifty",
+        "type": "choice",
+        "skills": ["health.team.speak-up"],
+        "prompt": "On the phone, a nurse says: “Give him fifteen milliliters of water an hour.” The noise is loud. What is the best answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Okay, I’ll do that.”",
+            "feedback": "What did you understand, 15 or 50?"
+          },
+          {
+            "id": "b",
+            "text": "“Pardon?”",
+            "feedback": "Good, but after the second time you still may have heard it wrong."
+          },
+          {
+            "id": "c",
+            "text": "“One, five: 15 milliliters an hour?”"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How will the nurse notice if you heard 50?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You say what you understood, digit by digit, and the nurse can confirm or correct it.",
+        "difficulty": 2.9,
+        "sources": ["pocket"]
+      },
+      "others": [
+        {
+          "id": "who-confirms",
+          "type": "choice",
+          "skills": ["health.team.speak-up"],
+          "prompt": "You repeated an instruction. What is still missing to complete the check-back?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The sender says that it is right."
+            },
+            {
+              "id": "b",
+              "text": "You write it down at the end of the shift.",
+              "feedback": "That may be useful, but it finds no mistake now."
+            },
+            {
+              "id": "c",
+              "text": "You repeat it to a colleague.",
+              "feedback": "They don’t know what was meant."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who can tell if it is right?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the sender knows what was meant.",
+          "difficulty": 2.4,
+          "sources": ["pocket"]
+        },
+        {
+          "id": "back-wrong",
+          "type": "choice",
+          "skills": ["health.team.speak-up"],
+          "prompt": "“Mr. Lee stays in bed today.” You reply: “Mr. Li stays in bed today, room 6.” There are a Mr. Lee and a Mr. Li on the ward. Why was the room number a good idea?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It shows how well you know the ward.",
+              "feedback": "That does not help the patients. What could go wrong here?"
+            },
+            {
+              "id": "b",
+              "text": "It lets the sender notice a mix-up of the two."
+            },
+            {
+              "id": "c",
+              "text": "It makes the message shorter.",
+              "feedback": "It makes it longer, and for a good reason."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do the two names sound like?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The two names sound the same. The room number is a second mark, just like the birthday on the wristband.",
+          "difficulty": 3.4,
+          "sources": ["pocket", "first-meeting"]
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "type": "image",
+      "title": "When nobody listens",
+      "image": {
+        "src": "media/steps.svg",
+        "alt": "Three steps, each one higher: Say it. Nobody reacts? Say it again. Still nothing? Go one person up."
+      },
+      "body": "What if nobody listens? Say it a second time, and more clearly. Three sentences help, each one stronger than the last. They are called **CUS**:\n\n- *C*: “I am **concerned** about the sauce on this tray.”\n- *U*: “I am **uncomfortable** with it, because the card says no nuts.”\n- *S*: “This is a **safety** issue. Please stop.”\n\nIf that does not work either, go to the person above. You accuse nobody. You protect the patient, and the colleague, too.",
+      "sources": ["cus", "pocket"]
+    },
+    {
+      "id": "try-cus",
+      "type": "check",
+      "title": "And now?",
+      "item": {
+        "id": "second-time",
+        "type": "choice",
+        "skills": ["health.team.speak-up"],
+        "prompt": "Tariq says: “I’m concerned about that tray.” The nurse says: “It’s fine, I’m in a hurry,” and walks on. What does he say now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. She has heard it, she has 20 years behind her, and it is her decision.",
+            "feedback": "She did not hear *what* is wrong. And the patient knows nothing about it."
+          },
+          {
+            "id": "b",
+            "text": "“The card says no nuts, and there is nut sauce on it. Please stop.”"
+          },
+          {
+            "id": "c",
+            "text": "“You always do it like this!”",
+            "feedback": "That attacks her. She will defend herself and not look at the tray."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which sentence makes her look at the tray?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He says it again, with the fact and a clear request. If she still goes on, he tells the nurse in charge at once.",
+        "difficulty": 2.9,
+        "sources": ["cus", "pocket"]
+      },
+      "others": [
+        {
+          "id": "cus-order",
+          "type": "order",
+          "skills": ["health.team.speak-up"],
+          "prompt": "Put the sentences in order, from the first hint to the strongest.",
+          "entries": [
+            {
+              "id": "c",
+              "text": "“I am concerned about this.”"
+            },
+            {
+              "id": "u",
+              "text": "“I am uncomfortable with it, because the names do not match.”"
+            },
+            {
+              "id": "s",
+              "text": "“This is a safety issue. Please stop.”"
+            },
+            {
+              "id": "up",
+              "text": "“I will get the nurse in charge now.”"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Think of the three letters C, U and S.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Concerned, uncomfortable, safety. Then you go one person up.",
+          "difficulty": 2.4,
+          "sources": ["cus"]
+        },
+        {
+          "id": "was-wrong",
+          "type": "choice",
+          "skills": ["health.team.speak-up"],
+          "prompt": "You stopped a colleague, and it turned out that all was right. The colleague is annoyed. What is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You should only speak up when you are sure.",
+              "feedback": "Until you are sure, it can be too late."
+            },
+            {
+              "id": "b",
+              "text": "You should say sorry and stay quiet next time.",
+              "feedback": "Next time, you may be right."
+            },
+            {
+              "id": "c",
+              "text": "It was still right to speak up."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did you know at that moment?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You could not know it before. A team in which people ask too often is safer than one in which they are silent.",
+          "difficulty": 3.4,
+          "sources": ["pocket"]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "type": "check",
+      "item": {
+        "id": "back-privacy",
+        "type": "choice",
+        "skills": ["health.team.privacy-consent"],
+        "prompt": "From an earlier lesson: you want to give the nurse an SBAR about Mr. Bauer. Where do you do it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "in the corridor, next to the visitors",
+            "feedback": "Others can listen."
+          },
+          {
+            "id": "b",
+            "text": "where no visitor can hear it"
+          },
+          {
+            "id": "c",
+            "text": "nowhere, because it is private",
+            "feedback": "The nurse needs it to care for him."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who needs it, and who else can hear it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The nurse needs to know it. The visitors do not. If it is urgent, speak quietly and leave out the name.",
+        "difficulty": 2.4,
+        "sources": ["hhs-incidental"]
+      }
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next, the lab",
+      "body": "In the lab, all of this comes together in one made-up evening on a ward."
+    }
+  ]
+}
