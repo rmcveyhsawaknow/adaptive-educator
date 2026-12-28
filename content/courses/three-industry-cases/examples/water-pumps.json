@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "water-pumps",
+  "title": "Which field gets water first?",
+  "industry": "agriculture-forestry",
+  "skills": ["science.quantum.plan-schedules"],
+  "scenario": "A farm has two pumps and five fields. All fields need water before the sun is high. On the list, the apple field comes last. The other four take 1, 2, 1 and 2 hours, in this order.",
+  "input": {
+    "ask": "How long does the apple field take?",
+    "options": [
+      {
+        "label": "1 hour",
+        "result": 4,
+        "familiar": 4,
+        "says": "The apple field fits into a gap, so the order costs nothing."
+      },
+      {
+        "label": "2 hours",
+        "result": 4,
+        "familiar": 4,
+        "says": "Even now, the apple field can wait its turn without any loss."
+      },
+      {
+        "label": "4 hours",
+        "result": 5,
+        "familiar": 6,
+        "says": "In order, the apple field starts last and runs on while the rest stands still."
+      },
+      {
+        "label": "5 hours",
+        "result": 6,
+        "familiar": 7,
+        "says": "In a best plan, the apple field starts right away and has a pump of its own."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Time until all is done",
+    "unit": "hours",
+    "better": "less"
+  },
+  "method": {
+    "name": "Compare all plans",
+    "about": "Try every way to share out the jobs, and keep the one that ends first. For a quantum method, this end time takes the place of the clashes."
+  },
+  "familiar": {
+    "name": "Follow the list",
+    "about": "Each job goes to whoever is free first."
+  },
+  "leavesOut": [
+    "A laptop compares all plans of this size at once. Taking the longest job first finds the best plan here, too.",
+    "The power for both pumps may cost more at some hours."
+  ],
+  "numbers": "made-up"
+}

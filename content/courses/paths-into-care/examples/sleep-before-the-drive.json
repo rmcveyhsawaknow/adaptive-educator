@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "sleep-before-the-drive",
+  "title": "Is the driver fit for the next trip?",
+  "industry": "logistics",
+  "skills": ["health.careers.shifts-and-self-care"],
+  "scenario": "A truck driver has 11 hours between two trips. The way home, a meal and a shower take 3 hours. Then there are things to do in town.",
+  "input": {
+    "ask": "How long do the things in town take?",
+    "options": [
+      {
+        "label": "no time",
+        "result": 8,
+        "familiar": 8,
+        "says": "Nothing was planned today, so sleep comes first either way."
+      },
+      {
+        "label": "1 hour",
+        "result": 8,
+        "familiar": 7,
+        "says": "One hour less seems small. After a week, it is a whole night."
+      },
+      {
+        "label": "3 hours",
+        "result": 8,
+        "familiar": 5,
+        "says": "Now the driver sleeps far too little, and may not notice it."
+      },
+      {
+        "label": "5 hours",
+        "result": 8,
+        "familiar": 3,
+        "says": "After so little sleep, a person reacts slowly, as if they had been drinking."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Hours left for sleep",
+    "unit": "hours",
+    "better": "more"
+  },
+  "method": {
+    "name": "Sleep first",
+    "about": "Go to bed right after the meal. Do things in town after sleeping, or on a free day."
+  },
+  "familiar": {
+    "name": "Get things done first",
+    "about": "Sleep in the time that is left."
+  },
+  "leavesOut": ["Noise and light can wake you during the day.", "Some people need more than 8 hours."],
+  "numbers": "made-up"
+}

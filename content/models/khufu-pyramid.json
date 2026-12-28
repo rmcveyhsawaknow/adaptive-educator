@@ -1,0 +1,271 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "khufu-pyramid",
+  "name": "Pyramid of Khufu",
+  "kind": "other",
+  "summary": "The Great Pyramid at Giza, built for King Khufu, as it looked when it was new. This one is 700 times smaller. Watch it grow, and look for traces of the people who built it.",
+  "cut": {
+    "axis": "z",
+    "at": 0.010429,
+    "keeps": -1,
+    "removes": "the east side"
+  },
+  "groups": [
+    {
+      "id": "outside",
+      "name": "What you see from outside"
+    },
+    {
+      "id": "ways",
+      "name": "Passages"
+    },
+    {
+      "id": "rooms",
+      "name": "Rooms"
+    },
+    {
+      "id": "traces",
+      "name": "Traces of people"
+    }
+  ],
+  "parts": [
+    {
+      "id": "casing",
+      "name": "White casing",
+      "about": "Smooth blocks of white limestone. They covered the steps. Most of them are gone today.",
+      "layer": "shell",
+      "group": "outside",
+      "sources": ["smart-khufu"]
+    },
+    {
+      "id": "stones",
+      "name": "Blocks of the core",
+      "about": "Rough blocks of limestone from nearby, laid in layers. The real pyramid has about 2,300,000. When it is finished, the casing hides them.",
+      "layer": "shell",
+      "group": "outside",
+      "sources": ["smart-khufu"]
+    },
+    {
+      "id": "rock",
+      "name": "Rock of the desert",
+      "about": "The pyramid stands on solid rock. One room lies deep inside it.",
+      "layer": "shell",
+      "group": "outside",
+      "sources": ["nova-inside"]
+    },
+    {
+      "id": "way-down",
+      "name": "Way down",
+      "about": "A narrow, steep passage. It starts on the north side and leads into the rock.",
+      "layer": "inside",
+      "group": "ways",
+      "sources": ["nova-inside"]
+    },
+    {
+      "id": "way-up",
+      "name": "Way up",
+      "about": "A passage so low that a person has to bend down. From its upper end, a level one leads to the middle room.",
+      "layer": "inside",
+      "group": "ways",
+      "sources": ["nova-inside"]
+    },
+    {
+      "id": "gallery",
+      "name": "Grand Gallery",
+      "about": "A tall, narrow hall that climbs to the room of the king.",
+      "layer": "inside",
+      "group": "ways",
+      "sources": ["nova-inside"]
+    },
+    {
+      "id": "rock-chamber",
+      "name": "Room in the rock",
+      "about": "It was never finished. Nobody knows for sure what it was for.",
+      "layer": "inside",
+      "group": "rooms",
+      "sources": ["smart-khufu", "nova-inside"]
+    },
+    {
+      "id": "queens-chamber",
+      "name": "Middle room",
+      "about": "People call it the Queen’s Chamber. But probably no queen was ever buried here.",
+      "layer": "inside",
+      "group": "rooms",
+      "sources": ["nova-inside"]
+    },
+    {
+      "id": "kings-chamber",
+      "name": "King’s Chamber",
+      "about": "A room of red granite. The stone came from Aswan, far in the south of Egypt.",
+      "layer": "inside",
+      "group": "rooms",
+      "sources": ["smart-khufu"]
+    },
+    {
+      "id": "spaces-above",
+      "name": "Five low spaces",
+      "about": "They lie above the King’s Chamber, under huge blocks of granite. They take weight off its ceiling.",
+      "layer": "inside",
+      "group": "rooms",
+      "sources": ["smart-khufu"]
+    },
+    {
+      "id": "coffer",
+      "name": "Stone coffin",
+      "about": "It is made of red granite, and it is empty.",
+      "layer": "inside",
+      "group": "traces",
+      "sources": ["smart-khufu", "nova-inside"]
+    },
+    {
+      "id": "crew-names",
+      "name": "Names of the crews",
+      "about": "Red signs on the blocks of the low spaces. Crews of workers painted them. One crew called itself “Friends of Khufu”.",
+      "layer": "inside",
+      "group": "traces",
+      "sources": ["nova-builders"]
+    },
+    {
+      "id": "closing-stones",
+      "name": "Closing stones",
+      "about": "Blocks of granite that shut the way to the king’s room.",
+      "layer": "inside",
+      "group": "ways",
+      "sources": ["cheops", "smart-khufu"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "rock",
+      "name": "Cut into the rock",
+      "body": "The first room lies deep in the rock. A steep passage leads down to it. The room was never finished.",
+      "parts": ["rock", "way-down", "rock-chamber"],
+      "at": 0.09,
+      "sources": ["smart-khufu", "nova-inside"]
+    },
+    {
+      "id": "layers",
+      "name": "Lay stone on stone",
+      "body": "Crews lay the blocks in level layers. They leave the passages and the middle room open as they go. How they lifted the blocks is still an open question. Most people who study it think of ramps.",
+      "parts": ["stones", "way-up", "gallery", "queens-chamber"],
+      "at": 0.29,
+      "sources": ["smart-khufu", "natgeo-ramps"]
+    },
+    {
+      "id": "names",
+      "name": "Build the king’s room",
+      "body": "The room of the king is ready. Above it are five low spaces. Blocks in their walls carry the names of crews in red, such as “Friends of Khufu”. No visitor was meant to see them.",
+      "parts": ["kings-chamber", "spaces-above", "crew-names", "coffer"],
+      "at": 0.48,
+      "sources": ["smart-khufu", "nova-builders"]
+    },
+    {
+      "id": "case",
+      "name": "Make it white and smooth",
+      "body": "The pyramid gets its cover of white limestone. Here you see it become smooth from the top down.",
+      "parts": ["casing", "stones"],
+      "at": 0.725,
+      "sources": ["smart-khufu"]
+    },
+    {
+      "id": "close",
+      "name": "Close the way in",
+      "body": "The king is buried. Blocks of granite now shut the way up and the way to his room. Even so, robbers got in long ago.",
+      "parts": ["closing-stones", "way-up", "kings-chamber", "coffer"],
+      "at": 0.94,
+      "sources": ["cheops", "nova-inside"]
+    }
+  ],
+  "speed": {
+    "from": 0.045,
+    "to": 0.045
+  },
+  "facts": [
+    {
+      "text": "The names of crews are also found at other pyramids. One crew of King Menkaure called itself “Drunkards of Menkaure”.",
+      "sources": ["harvard", "nova-builders"]
+    }
+  ],
+  "simplifies": [
+    "The real pyramid was about 146 meters (481 feet) high. This one is 700 times smaller.",
+    "Passages are drawn about three times as high as they are. Rooms are about twice as wide and high. Otherwise you could hardly see them.",
+    "Each layer of blocks stands for several real ones, and each block for many.",
+    "You see how it grows in a few seconds. The real work took many years. Ramps, tools, boats and people are left out.",
+    "Nobody watched the work and wrote down each step. The order here is a likely one.",
+    "The white blocks were probably laid from the bottom up, along with the rest. Only their faces were smoothed at the end. Here the cover appears all at once, from the top down.",
+    "The red marks are not real signs. They are much too large, and only show where the names are. Not all five spaces have to look alike.",
+    "The narrow shafts that lead out from the two upper rooms are left out. So are smaller tunnels.",
+    "The five spaces are drawn less deep, so that you can see the marks. The colors of the stones are stronger than in real life. The real rock is not as flat as here.",
+    "You look at the pyramid from the east. North is on the right."
+  ],
+  "sources": [
+    {
+      "id": "smart-khufu",
+      "title": "Pyramid of Khufu",
+      "publisher": "Smarthistory",
+      "url": "https://smarthistory.org/pyramid-of-khufu",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "five stress-relieving chambers of massive granite blocks",
+        "constructed entirely from red granite brought from the southern quarries at Aswan",
+        "an unfinished subterranean chamber whose function is mysterious",
+        "a series of blocking stones have obscured the passages"
+      ]
+    },
+    {
+      "id": "nova-inside",
+      "title": "Explore Ancient Egypt: Inside the Great Pyramid",
+      "publisher": "NOVA, PBS",
+      "url": "https://www.pbs.org/wgbh/nova/interactive/explore-ancient-egypt/app/media/popupcontent/360view/khufu_inside_1.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Although it is called the Queen's Chamber",
+        "his earthly possessions were looted long before archeologists arrived"
+      ]
+    },
+    {
+      "id": "nova-builders",
+      "title": "Who Built the Pyramids?",
+      "publisher": "NOVA, PBS",
+      "url": "https://www.pbs.org/wgbh/nova/article/who-built-the-pyramids/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "the relieving chambers above the King's chamber in the Great Pyramid",
+        "in places that they didn't mean to be shown"
+      ]
+    },
+    {
+      "id": "harvard",
+      "title": "Who Built the Pyramids?",
+      "publisher": "Harvard Magazine",
+      "url": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids-html?page=all",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["organized into labor units with names like"]
+    },
+    {
+      "id": "cheops",
+      "title": "Pyramid of Khufu",
+      "publisher": "Franz Löhner and Teresa Zuberbühler",
+      "url": "https://www.cheops-pyramide.ch/khufu-pyramid/print/cheops-great-pyramid.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["lies on 43.03m"]
+    },
+    {
+      "id": "natgeo-ramps",
+      "title": "How were the Pyramids of Giza built?",
+      "publisher": "National Geographic",
+      "url": "https://nationalgeographic.com/history/article/giza-pyramids",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "moved massive stone blocks to the heights along large ramps",
+        "exactly how the pyramids were built."
+      ]
+    }
+  ]
+}

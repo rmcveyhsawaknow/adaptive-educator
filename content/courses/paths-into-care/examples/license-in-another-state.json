@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "license-in-another-state",
+  "title": "May I work in the next state?",
+  "industry": "defense-security",
+  "skills": ["health.careers.licenses"],
+  "scenario": "Families of soldiers move often. A nurse in this made-up case needs to work after the move. Asking the board of the new state takes a day. Without asking, the nurse finds out on the first day of work.",
+  "input": {
+    "ask": "How long does the new state take to check the papers?",
+    "options": [
+      {
+        "label": "no time, the license counts there",
+        "result": 0,
+        "familiar": 0,
+        "says": "This license counts in both states. Asking showed it at once."
+      },
+      {
+        "label": "3 weeks",
+        "result": 0,
+        "familiar": 3,
+        "says": "The new job could have begun on time with an early question."
+      },
+      {
+        "label": "6 weeks",
+        "result": 0,
+        "familiar": 6,
+        "says": "That is a month and a half without pay."
+      },
+      {
+        "label": "10 weeks",
+        "result": 2,
+        "familiar": 10,
+        "says": "Some papers have to come from the school. An early start helps."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Weeks without work after the move",
+    "unit": "weeks",
+    "better": "less"
+  },
+  "method": {
+    "name": "Ask the board early",
+    "about": "Ask 8 weeks before the move, and send in the papers."
+  },
+  "familiar": {
+    "name": "Find out on the spot",
+    "about": "Move first, and look at the rules later."
+  },
+  "leavesOut": [
+    "The rules differ, and they change.",
+    "Some states have special rules for families of soldiers."
+  ],
+  "numbers": "made-up"
+}

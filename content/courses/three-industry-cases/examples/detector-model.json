@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "detector-model",
+  "title": "Before the experiment",
+  "industry": "research-photonics",
+  "skills": ["science.quantum.average-risk"],
+  "scenario": "A lab wants to know how much light its detector will miss. It simulates photons one by one before it builds the device.",
+  "input": {
+    "ask": "How exact must the answer be?",
+    "options": [
+      {
+        "label": "10 points",
+        "result": 30,
+        "familiar": 100,
+        "says": "A few photons are enough."
+      },
+      {
+        "label": "2 points",
+        "result": 150,
+        "familiar": 2500,
+        "says": "A usual aim for a first design."
+      },
+      {
+        "label": "1 point",
+        "result": 300,
+        "familiar": 10000,
+        "says": "A finer check of the design."
+      },
+      {
+        "label": "0.2 points",
+        "result": 1500,
+        "familiar": 250000,
+        "says": "The gap is large now, but only if the quantum steps are fast enough."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Steps or samples",
+    "better": "less"
+  },
+  "method": {
+    "name": "Amplitude estimation",
+    "about": "About 3 divided by the margin."
+  },
+  "familiar": {
+    "name": "Random samples",
+    "about": "1 divided by the square of the margin."
+  },
+  "leavesOut": [
+    "A quantum step takes far longer than an ordinary sample.",
+    "Both rules are for chances near one half. For rare events, fewer of both are enough for the same margin, and the gain is smaller.",
+    "The real detector must still be measured."
+  ],
+  "numbers": "made-up"
+}

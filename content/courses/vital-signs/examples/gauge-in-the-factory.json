@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "gauge-in-the-factory",
+  "title": "Can we trust this pressure gauge?",
+  "industry": "manufacturing",
+  "skills": ["health.vital-signs.repeat-report"],
+  "scenario": "A worker writes down the pressure of an air tank. Something may have spoiled the reading. The next shift sets the machine by this number.",
+  "input": {
+    "ask": "What happened during the reading?",
+    "options": [
+      {
+        "label": "nothing",
+        "result": 1,
+        "familiar": 1,
+        "says": "The first number was fine. A second look only cost a minute."
+      },
+      {
+        "label": "the worker read it from the side",
+        "result": 1,
+        "familiar": 8,
+        "says": "From the side, the needle seems to stand somewhere else."
+      },
+      {
+        "label": "the pump had just started",
+        "result": 1,
+        "familiar": 12,
+        "says": "The pressure was still rising. A short wait puts it right."
+      },
+      {
+        "label": "a valve was open",
+        "result": 1,
+        "familiar": 20,
+        "says": "Now the number says nothing about the tank."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Mistake in the number",
+    "unit": "psi",
+    "better": "less"
+  },
+  "method": {
+    "name": "Put it right, and read again",
+    "about": "Find what spoiled the reading, change it, and write down both numbers."
+  },
+  "familiar": {
+    "name": "Write down the first number",
+    "about": "Pass on what the gauge showed at once."
+  },
+  "leavesOut": [
+    "If the pressure is near the red mark, tell the boss at once and do not repeat first.",
+    "A gauge can also be broken."
+  ],
+  "numbers": "made-up"
+}

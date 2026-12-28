@@ -4,14 +4,15 @@ import { parseArgs } from 'node:util'
 import type { GradeBandId } from '../src/engine/skill-graph.ts'
 import { validateContent } from '../src/schema/validate.ts'
 import { readContentFolder } from './content-files.ts'
-import { coverageOf, type CoveredSkill } from './coverage.ts'
+import { coverageOf, standardsCited, type CoveredSkill } from './coverage.ts'
 
 const BANDS: readonly GradeBandId[] = ['k-2', '3-5', '6-8', '9-12', 'college-career']
 
 const { values } = parseArgs({
   options: { subject: { type: 'string' }, band: { type: 'string' }, pathway: { type: 'string' } },
 })
-const { library, problems } = validateContent(readContentFolder('content'))
+const content = readContentFolder('content')
+const { library, problems } = validateContent(content)
 const fail = (message: string): never => {
   console.error(message)
   process.exit(1)
@@ -49,6 +50,8 @@ if (Object.keys(values).length === 0) {
     ),
     all: row(all),
   })
+  console.log('Standards that a skill cites')
+  console.table(standardsCited(library, content))
   console.log('To list the skills without one, add -- --subject, --band or --pathway.')
 } else {
   const route =

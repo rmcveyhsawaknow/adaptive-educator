@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "who-may-do-it",
+  "title": "Who may do this task?",
+  "industry": "healthcare",
+  "skills": ["health.team.roles-limits"],
+  "scenario": "A new nursing assistant gets ten requests in one shift. Some are tasks that only a nurse may do, such as giving a medicine.",
+  "input": {
+    "ask": "How many of the ten requests are for a nurse?",
+    "options": [
+      {
+        "label": "none",
+        "result": 10,
+        "familiar": 10,
+        "says": "Every task fits the job, so both ways end well."
+      },
+      {
+        "label": "2 requests",
+        "result": 10,
+        "familiar": 8,
+        "says": "Two people would get care from somebody who has not learned it."
+      },
+      {
+        "label": "4 requests",
+        "result": 10,
+        "familiar": 6,
+        "says": "A quick question to the nurse sorts this out."
+      },
+      {
+        "label": "6 requests",
+        "result": 10,
+        "familiar": 4,
+        "says": "More than half goes to the nurse. That is no failure, but good care."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Tasks done by someone who may do them",
+    "unit": "of 10",
+    "better": "more"
+  },
+  "method": {
+    "name": "Check your role",
+    "about": "Ask if you have learned the task, and if you are allowed to do it. If not, pass it on."
+  },
+  "familiar": {
+    "name": "Say yes to all",
+    "about": "Do whatever somebody asks for."
+  },
+  "leavesOut": [
+    "A nurse may have no time at once, so some tasks wait.",
+    "Each state has its own rules for what an assistant may do."
+  ],
+  "numbers": "made-up"
+}

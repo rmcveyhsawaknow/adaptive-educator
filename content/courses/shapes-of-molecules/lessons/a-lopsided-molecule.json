@@ -1,0 +1,223 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-lopsided-molecule",
+  "title": "A lopsided molecule",
+  "summary": "Use shape and electronegativity to tell if a molecule is polar.",
+  "skills": ["science.chemistry.molecular-shape"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-shape",
+        "type": "choice",
+        "skills": ["science.chemistry.molecular-shape"],
+        "prompt": "Why is water bent, although it has four electron groups?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Two groups are lone pairs, without an atom."
+          },
+          {
+            "id": "b",
+            "text": "The hydrogens attract each other and move together.",
+            "feedback": "Both are a little positive. Do they attract each other?"
+          },
+          {
+            "id": "c",
+            "text": "Oxygen has only two valence electrons.",
+            "feedback": "It has six. Two are used for the bonds. Where are the other four?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What is at the other two corners?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The four groups form a tetrahedron. You see only the two corners with atoms.",
+        "difficulty": 2.9,
+        "sources": ["vsepr"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three atoms, two answers",
+      "body": "Water and carbon dioxide both have three atoms, and both contain oxygen. On a mild day, one is a liquid and the other is a gas. One reason is that water molecules have a positive side and a negative side. Why does carbon dioxide have none?"
+    },
+    {
+      "id": "bond",
+      "type": "text",
+      "title": "A polar bond",
+      "body": "A bond between two atoms that pull differently is a **polar bond**. The atom that pulls harder gets a little negative charge, written δ−. The other one gets a little positive charge, δ+. These are parts of a charge, and not full charges as in an ion. O–H, N–H, C–O, C–F and C–Cl are polar bonds. C–H is so weakly polar that you can leave it out.",
+      "sources": ["cell"]
+    },
+    {
+      "id": "pulls",
+      "type": "image",
+      "title": "Add up the pulls",
+      "image": {
+        "src": "media/pulls.svg",
+        "alt": "Left: O, C, O in a line. Two arrows point outward and cancel: not polar. Right: bent water. The pulls add up to one arrow toward the oxygen: polar."
+      },
+      "body": "Think of each polar bond as an arrow toward the atom that pulls harder. In CO₂, the two arrows are equal and opposite, so they cancel. In water, both point partly the same way, so they add up. A molecule with a negative and a positive side is **polar**. So you need *both*: polar bonds, and a shape that does not cancel them.",
+      "sources": ["nist-dipole"]
+    },
+    {
+      "id": "see-charge",
+      "type": "scene",
+      "title": "Red side, blue side",
+      "cue": "show",
+      "target": "water-and-ice",
+      "model": "water-and-ice",
+      "view": "complete",
+      "step": "uneven-charge",
+      "body": "Now you see the clouds of electrons around the molecules. The red side of a cloud is a little negative. It is the side of the oxygen. The blue side is a little positive, around the hydrogens. Turn the model, and find a place where blue points at red.",
+      "sources": ["cell"]
+    },
+    {
+      "id": "dipole",
+      "type": "text",
+      "title": "A number for it",
+      "body": "How polar a molecule is can be measured. The number is its **dipole moment**, in units called debye. CO₂, BF₃, CH₄ and CCl₄ have 0. Water has 1.86, ammonia 1.48, and chloromethane, CH₃Cl, has 1.87. Look at CCl₄ and CH₃Cl. Both are tetrahedral, and both have polar C–Cl bonds. In CCl₄ four equal arrows cancel. In CH₃Cl nothing cancels the one arrow.",
+      "sources": ["nist-dipole"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Is chloroform, CHCl₃, polar?",
+      "work": [
+        "Groups: four bonds and no lone pair, so it is tetrahedral.",
+        "Bonds: three C–Cl arrows point at the chlorines. C–H has almost none.",
+        "Sum: in CCl₄ a fourth arrow would cancel the other three. Here it is missing."
+      ],
+      "answer": "Yes, it is polar. The chlorine side is negative. The measured dipole moment is 1.04 debye.",
+      "sources": ["nist-dipole"]
+    },
+    {
+      "id": "try-polar",
+      "type": "check",
+      "title": "Polar or not?",
+      "item": {
+        "id": "which-polar",
+        "type": "multi",
+        "skills": ["science.chemistry.molecular-shape"],
+        "prompt": "Which of these molecules are polar? Choose two.",
+        "options": [
+          {
+            "id": "a",
+            "text": "CF₄",
+            "feedback": "Four equal bonds in a tetrahedron cancel."
+          },
+          {
+            "id": "b",
+            "text": "SO₂"
+          },
+          {
+            "id": "c",
+            "text": "BF₃",
+            "feedback": "Three equal bonds in a flat triangle cancel."
+          },
+          {
+            "id": "d",
+            "text": "NH₃"
+          }
+        ],
+        "answers": ["b", "d"],
+        "hints": [
+          {
+            "text": "Find the shape of each one first. Which shapes have a lone pair?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "SO₂ is bent, and NH₃ is a pyramid. Both have a lone pair on the middle atom, and the arrows do not cancel. The dipole moments are 1.63 and 1.48 debye.",
+        "difficulty": 2.9,
+        "sources": ["nist-dipole"]
+      },
+      "others": [
+        {
+          "id": "one-sulfur",
+          "type": "choice",
+          "skills": ["science.chemistry.molecular-shape"],
+          "prompt": "CO₂ is linear. If one oxygen is replaced by sulfur, you get OCS, which is also linear. Is it polar?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No, because all linear molecules are not polar.",
+              "feedback": "That is true if both ends are the same. Are they?"
+            },
+            {
+              "id": "b",
+              "text": "Yes, because the two ends pull differently."
+            },
+            {
+              "id": "c",
+              "text": "No, because it has no lone pair on the carbon.",
+              "feedback": "That gives the shape. Now compare the two arrows."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Are the two arrows equally long?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The arrows are opposite, but not equal. The dipole moment is 0.72 debye.",
+          "difficulty": 2.4,
+          "sources": ["nist-dipole"]
+        },
+        {
+          "id": "dichloro",
+          "type": "choice",
+          "skills": ["science.chemistry.molecular-shape"],
+          "prompt": "CH₂Cl₂ is often drawn flat, as a cross, with the chlorines opposite each other. Then it would look not polar. But its dipole moment is 1.62 debye. What does this tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The bonds between carbon and chlorine are not polar.",
+              "feedback": "Then the dipole moment would be near 0."
+            },
+            {
+              "id": "b",
+              "text": "The measured number must be wrong.",
+              "feedback": "Look again at the drawing. How many groups are there?"
+            },
+            {
+              "id": "c",
+              "text": "The molecule is not flat."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What shape do four groups make?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Four groups form a tetrahedron. There the chlorines are never opposite each other, so their arrows add up.",
+          "difficulty": 3.4,
+          "sources": ["nist-dipole", "vsepr"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "A riddle",
+      "body": "Nitrogen fluoride, NF₃, is a pyramid like ammonia, and it has polar bonds. Yet its dipole moment is only 0.24 debye. Fluorine pulls harder than nitrogen, so the three arrows point *away* from nitrogen. What could the lone pair on the other side do to the sum? Think first, and then read on. The lone pair makes a pull of its own, opposite to the three bonds. So it cancels most of their sum.",
+      "sources": ["nist-dipole"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What holds a drop together?” Polar molecules pull on each other, and even others do."
+    }
+  ]
+}

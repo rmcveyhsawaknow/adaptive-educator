@@ -1,0 +1,387 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "water-pushes-back",
+  "title": "Water pushes back",
+  "summary": "Find the pressure at any depth, and the force that it makes.",
+  "skills": ["engineering.fluids.pressure-buoyancy"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A pond and a lake",
+      "body": "Two dams hold back water that is equally deep. Behind the first lies a small pond. Behind the second lies a lake 50 km long. Which dam must be stronger?"
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course can do",
+      "body": "This course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs."
+    },
+    {
+      "id": "pressure",
+      "type": "text",
+      "title": "Push on each square meter",
+      "body": "A **fluid** is anything that flows, such as water, oil or air. A fluid at rest pushes on every wall that it touches. The push on each square meter is the **pressure**. Its unit is the pascal: 1 Pa is 1 newton on a square meter. That is tiny, so we use the kilopascal. *1 kPa is 1,000 Pa.*\n\nAt one point, the pressure is equal in all directions. And it always pushes straight at a wall, never along it.",
+      "sources": ["cont"]
+    },
+    {
+      "id": "dam-picture",
+      "type": "image",
+      "title": "Why a dam is thick at its foot",
+      "image": {
+        "src": "media/dam.svg",
+        "alt": "Water 27 m deep stands behind a dam. Three arrows push on the dam. The arrow near the surface is short, and the one near the ground is the longest."
+      },
+      "body": "The deeper you go, the more water rests on the layer below. So the pressure grows with the depth.",
+      "sources": ["nasa"]
+    },
+    {
+      "id": "depth",
+      "type": "math",
+      "title": "Pressure at a depth",
+      "tex": "p = \\rho \\, g \\, h",
+      "spoken": "Pressure p equals density rho times gravity g times depth h.",
+      "body": "$\\rho$ is the **density**, the mass of one cubic meter. For water it is about 1,000 kg/m³. With $g = 9.81$ m/s², water adds *9.81 kPa for each meter of depth*.\n\nThis is the pressure above that of the air. The air pushes with about another 100 kPa on top, on both sides of most walls. So engineers often leave it out.",
+      "sources": ["cont", "nasa"]
+    },
+    {
+      "id": "shape",
+      "type": "image",
+      "title": "The shape does not count",
+      "image": {
+        "src": "media/vessels.svg",
+        "alt": "Three open vessels with water of the same height. P has straight walls. Q gets wide toward the top. R is narrow at the top and wide at the bottom."
+      },
+      "body": "Look for the length or the width of the lake in this formula. They are not there. So at the bottoms of P, Q and R, the pressure is the same. The dam at the pond and the dam at the lake need the same strength, meter for meter."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A round window of an aquarium lies 4 m below the surface. Its area is 0.5 m². With which force does the water push on it?",
+      "work": [
+        "Pressure: $9.81 \\times 4 = 39.2$ kPa. This is 39,200 N on each square meter.",
+        "Force: $39{,}200 \\times 0.5 = 19{,}600$ N."
+      ],
+      "answer": "About 19.6 kN. This is the weight of a mass of 2,000 kg, like a large car. We took the pressure at the middle of the window, which is right for a flat one."
+    },
+    {
+      "id": "try-depth",
+      "type": "check",
+      "title": "Down in a lake",
+      "item": {
+        "id": "diver-pressure",
+        "type": "numeric",
+        "skills": ["engineering.fluids.pressure-buoyancy"],
+        "prompt": "A diver is 12 m below the surface of a lake. How large is the pressure of the water there, in kilopascals? Leave out the air.",
+        "answer": 117.7,
+        "unit": "kPa",
+        "hints": [
+          {
+            "text": "Water adds 9.81 kPa for each meter.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$9.81 \\times 12 = 117.7$ kPa.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "This is the depth in meters."
+          },
+          {
+            "answer": 117720,
+            "feedback": "This is in pascals."
+          },
+          {
+            "answer": 217.7,
+            "feedback": "Here the air is added. Leave it out."
+          }
+        ],
+        "tolerance": 0.5
+      },
+      "others": [
+        {
+          "id": "same-bottom",
+          "type": "choice",
+          "skills": ["engineering.fluids.pressure-buoyancy"],
+          "prompt": "The three vessels hold water of the same height. In which one is the pressure at the bottom the largest?",
+          "image": {
+            "src": "media/vessels.svg",
+            "alt": "Three open vessels with water of the same height. P has straight walls. Q gets wide toward the top. R is narrow at the top and wide at the bottom."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "in P, because its walls are straight",
+              "feedback": "The shape is not in the formula."
+            },
+            {
+              "id": "b",
+              "text": "in R, because its bottom is the widest",
+              "feedback": "A wide bottom feels more *force*, but not more pressure."
+            },
+            {
+              "id": "c",
+              "text": "It is the same in all three."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What stands in the formula?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only density, gravity and depth count.",
+          "difficulty": 2.4,
+          "sources": ["cont"]
+        },
+        {
+          "id": "oil-on-water",
+          "type": "numeric",
+          "skills": ["engineering.fluids.pressure-buoyancy"],
+          "prompt": "A tank holds 1 m of water. On it floats a layer of oil, 2 m thick, with a density of 800 kg/m³. How large is the pressure at the bottom, in kilopascals?",
+          "answer": 25.5,
+          "unit": "kPa",
+          "hints": [
+            {
+              "text": "Work out each layer by itself. Then add.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Oil: $800 \\times 9.81 \\times 2 = 15.7$ kPa. Water: 9.8 kPa. Together 25.5 kPa.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 29.4,
+              "feedback": "You took both layers as water."
+            },
+            {
+              "answer": 15.7,
+              "feedback": "This is only the oil."
+            },
+            {
+              "answer": 23.5,
+              "feedback": "You took both layers as oil."
+            }
+          ],
+          "tolerance": 0.15
+        }
+      ]
+    },
+    {
+      "id": "press",
+      "type": "image",
+      "title": "A small push moves a car",
+      "image": {
+        "src": "media/press.svg",
+        "alt": "Oil connects two pistons. The small one, 10 square centimeters, is pushed with 200 N. The large one has 300 square centimeters. Its push up is unknown."
+      },
+      "body": "If you push on a liquid that is shut in, the pressure rises by the same amount *everywhere* in it. This is **Pascal’s law**. A small push on a small piston makes a large push on a large piston. This is how a car jack and the brakes of a car work. (Never go under a car that only a jack holds up.)",
+      "sources": ["cont"]
+    },
+    {
+      "id": "try-press",
+      "type": "check",
+      "title": "A press",
+      "item": {
+        "id": "press-force",
+        "type": "numeric",
+        "skills": ["engineering.fluids.pressure-buoyancy"],
+        "prompt": "Look at the press. Both pistons are at the same height. How large is the push up on the large piston?",
+        "image": {
+          "src": "media/press.svg",
+          "alt": "Oil connects two pistons. The small one, 10 square centimeters, is pushed with 200 N. The large one has 300 square centimeters. Its push up is unknown."
+        },
+        "answer": 6000,
+        "unit": "N",
+        "hints": [
+          {
+            "text": "Which number is the same at both pistons?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Its area is 30 times as large. The pressure is the same. So $30 \\times 200 = 6000$ N.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 200,
+            "feedback": "The pressure is the same, not the force."
+          },
+          {
+            "answer": 6.67,
+            "feedback": "You divided. A larger area feels a larger force."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "press-same",
+          "type": "choice",
+          "skills": ["engineering.fluids.pressure-buoyancy"],
+          "prompt": "You push on the small piston of the press. What is the same at both pistons?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the added pressure in the oil"
+            },
+            {
+              "id": "b",
+              "text": "the force",
+              "feedback": "The larger piston has more square centimeters that feel the pressure."
+            },
+            {
+              "id": "c",
+              "text": "the distance that they move",
+              "feedback": "The large piston moves less."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does Pascal’s law say?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The pressure rises by the same amount everywhere in the oil.",
+          "difficulty": 2.4,
+          "sources": ["cont"]
+        },
+        {
+          "id": "press-way",
+          "type": "numeric",
+          "skills": ["engineering.fluids.pressure-buoyancy"],
+          "prompt": "You push the small piston down by 60 cm. How far does the large piston rise, in centimeters?",
+          "image": {
+            "src": "media/press.svg",
+            "alt": "Oil connects two pistons. The small one, 10 square centimeters, is pushed with 200 N. The large one has 300 square centimeters. Its push up is unknown."
+          },
+          "answer": 2,
+          "unit": "cm",
+          "hints": [
+            {
+              "text": "How much oil moves? It is area times distance.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The oil that leaves the small side arrives at the large side. $60 \\times 10 \\div 300 = 2$ cm. You gain force and lose distance.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "Then much more oil would arrive than left."
+            },
+            {
+              "answer": 1800,
+              "feedback": "You multiplied by 30. The larger side moves less."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "station-check",
+      "type": "check",
+      "title": "The dam of your station",
+      "item": {
+        "id": "dam-pressure",
+        "type": "numeric",
+        "skills": ["engineering.fluids.pressure-buoyancy"],
+        "prompt": "All engineering courses here work on one made-up machine, a **pumped-storage power station**. Its upper lake lies behind a dam. The water is 27 m deep. How large is the water pressure at the foot of the dam?",
+        "answer": 265,
+        "unit": "kPa",
+        "hints": [
+          {
+            "text": "Water adds 9.81 kPa for each meter.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$9.81 \\times 27 = 265$ kPa.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 27,
+            "feedback": "This is the depth."
+          },
+          {
+            "answer": 132,
+            "feedback": "This is the pressure at half the depth."
+          }
+        ],
+        "tolerance": 1
+      },
+      "others": [
+        {
+          "id": "dam-half",
+          "type": "choice",
+          "skills": ["engineering.fluids.pressure-buoyancy"],
+          "prompt": "At the foot of the dam, the water pressure is 265 kPa. How large is it halfway down?",
+          "image": {
+            "src": "media/dam.svg",
+            "alt": "Water 27 m deep stands behind a dam. Three arrows push on the dam. The arrow near the surface is short, and the one near the ground is the longest."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "the same, because it is the same lake",
+              "feedback": "Pressure grows with the depth."
+            },
+            {
+              "id": "b",
+              "text": "half as large"
+            },
+            {
+              "id": "c",
+              "text": "a quarter as large",
+              "feedback": "The depth counts once, not squared."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How does the pressure grow with depth?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Half the depth of water rests on this layer.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "dam-force",
+          "type": "numeric",
+          "skills": ["engineering.fluids.pressure-buoyancy"],
+          "prompt": "The pressure on the dam grows evenly from 0 to 265 kPa, over 27 m. How large is the force on a strip of the dam that is 1 m wide, in kilonewtons? Take the dam as a straight wall.",
+          "answer": 3578,
+          "unit": "kN",
+          "hints": [
+            {
+              "text": "Use the average pressure.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The average pressure is $265 \\div 2 = 132.5$ kPa. The strip has 27 m². $132.5 \\times 27 = 3578$ kN.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 7155,
+              "feedback": "You used the largest pressure for the whole height."
+            },
+            {
+              "answer": 132.5,
+              "feedback": "This is the average pressure. Multiply it by the area."
+            }
+          ],
+          "tolerance": 6
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What floats, and why”. The same pressure can lift a ship."
+    }
+  ]
+}

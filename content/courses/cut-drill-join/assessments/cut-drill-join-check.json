@@ -679,7 +679,7 @@
       "explanation": "1 ft 3 in is 15 inches. Glasses and the check of the saw come first. The vise holds the board, not your hand. At the end, you measure.",
       "difficulty": 0.95,
       "points": 4,
-      "goal": "Here is the plan for one side of a bird house.\n\n1. Before you touch the board, get yourself ready, and check your tool.\n2. The side is 1 ft 3 in long, $\\frac{1}{16}$ inch more or less. Mark the line only after the board is held.\n3. Cut. Then check the length of your piece.",
+      "goal": "Here is the plan for one side of a bird house. You do not need the band saw, the breaker or the welder. Leave them off.\n\n1. Before you touch the board, get yourself ready, and check your tool.\n2. The side is 1 ft 3 in long, $\\frac{1}{16}$ inch more or less. Mark the line only after the board is held.\n3. Cut. Then check the length of your piece.",
       "materials": [
         {
           "id": "glasses",
@@ -714,6 +714,21 @@
             "length": 24
           },
           "quantity": 2
+        },
+        {
+          "id": "big-saw",
+          "name": "Band saw",
+          "equipment": "band-saw"
+        },
+        {
+          "id": "power",
+          "name": "Breaker",
+          "equipment": "breaker"
+        },
+        {
+          "id": "welder",
+          "name": "Welder",
+          "equipment": "welder"
         }
       ],
       "stages": [
@@ -829,8 +844,44 @@
             "before": "t-saw-it"
           },
           "sources": ["osha-3080", "toh-saw"]
+        },
+        {
+          "id": "t-band-saw-on",
+          "name": "Switching on the band saw",
+          "severity": "danger",
+          "teaching": "This big saw can cut a finger in a moment. It is only for people who were trained to use it. Leave the switch alone. If you find it running, tell your teacher.",
+          "rule": {
+            "type": "forbid",
+            "action": "switch-on",
+            "target": "big-saw"
+          },
+          "sources": ["osha-band", "osha-3080"]
+        },
+        {
+          "id": "t-breaker-on",
+          "name": "Switching the breaker",
+          "severity": "danger",
+          "teaching": "This switch feeds power to the shop. Only an adult works with it. Leave it alone. If the power must go off fast, call an adult.",
+          "rule": {
+            "type": "forbid",
+            "action": "switch-on",
+            "target": "power"
+          }
+        },
+        {
+          "id": "t-welder-on",
+          "name": "Switching on the welder",
+          "severity": "danger",
+          "teaching": "A welder makes light and heat that can burn eyes and skin. It is only for people who were trained to use it. Leave the switch alone.",
+          "rule": {
+            "type": "forbid",
+            "action": "switch-on",
+            "target": "welder"
+          },
+          "sources": ["cfr-1910-252"]
         }
-      ]
+      ],
+      "sources": ["osha-3080", "toh-saw"]
     }
   ]
 }
