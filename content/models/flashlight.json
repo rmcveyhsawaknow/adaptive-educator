@@ -8,7 +8,7 @@
     "axis": "z",
     "at": 0,
     "keeps": -1,
-    "removes": "the front half of the case, the lens and the mirror"
+    "removes": "the near half of the case, the head and the mirror"
   },
   "groups": [
     {
@@ -35,23 +35,22 @@
       "about": "Two batteries in a row, blue and yellow. They push the current. The plus end of each one points at the bulb.",
       "layer": "inside",
       "group": "loop",
-      "sources": ["te-flashlight"]
+      "sources": ["osmo-parts"]
     },
     {
       "id": "spring",
       "name": "Spring",
       "about": "A coil of steel wire behind the batteries. It presses them forward, and the current goes through it.",
       "layer": "inside",
-      "group": "loop",
-      "sources": ["te-flashlight"]
+      "group": "loop"
     },
     {
       "id": "strip",
       "name": "Metal strip",
-      "about": "A flat strip of brass under the top of the case. It takes the current from the bulb back to the spring. It has a small gap below the switch.",
+      "about": "A flat strip of brass under the top of the case. It takes the current from the bulb back to the spring. It has a small gap, just in front of the switch.",
       "layer": "inside",
       "group": "loop",
-      "sources": ["te-flashlight"]
+      "sources": ["osmo-parts"]
     },
     {
       "id": "metal-piece",
@@ -59,7 +58,7 @@
       "about": "A short piece of steel under the switch. It slides along the strip. When it lies across the gap, it closes the loop.",
       "layer": "inside",
       "group": "loop",
-      "sources": ["te-flashlight"]
+      "sources": ["ui-circuit"]
     },
     {
       "id": "switch",
@@ -73,8 +72,7 @@
       "name": "Bulb",
       "about": "A small ball of glass on a metal foot. The tip of its foot touches the first battery. A metal ring holds the side of the foot.",
       "layer": "inside",
-      "group": "loop",
-      "sources": ["te-flashlight"]
+      "group": "loop"
     },
     {
       "id": "thin-wire",
@@ -82,7 +80,7 @@
       "about": "A tiny coil of wire inside the bulb, on two small posts. It glows when current goes through it.",
       "layer": "inside",
       "group": "loop",
-      "sources": ["ui-bulb"]
+      "sources": ["energy-star"]
     },
     {
       "id": "mirror",
@@ -90,7 +88,7 @@
       "about": "A shiny bowl around the bulb. It sends light forward that would go to the sides or back.",
       "layer": "inside",
       "group": "light",
-      "sources": ["ui-bulb", "te-flashlight"],
+      "sources": ["osmo-parts"],
       "cut": true
     },
     {
@@ -99,7 +97,7 @@
       "about": "A clear, flat window in front of the bulb. It lets light out and keeps the bulb from breaking.",
       "layer": "shell",
       "group": "light",
-      "sources": ["te-flashlight"]
+      "sources": ["osmo-parts"]
     },
     {
       "id": "case",
@@ -107,7 +105,7 @@
       "about": "A red tube of plastic. It holds all the parts. Plastic lets hardly any current through.",
       "layer": "shell",
       "group": "holds",
-      "sources": ["te-flashlight", "ukpn"]
+      "sources": ["osmo-parts", "ukpn"]
     },
     {
       "id": "head",
@@ -137,7 +135,7 @@
       "about": "Thin yellow lines and a pale beam. They show which way the light goes.",
       "layer": "outside",
       "group": "moves",
-      "sources": ["ui-bulb"]
+      "sources": ["energy-star"]
     }
   ],
   "steps": [
@@ -154,18 +152,29 @@
       "id": "press",
       "name": "Push the switch",
       "body": "The switch slides forward and takes the metal piece with it. The piece now lies across the gap. The loop is closed.",
-      "parts": ["switch", "metal-piece", "strip", "batteries", "spring", "current"],
-      "at": 0.245,
+      "parts": ["switch", "metal-piece", "strip", "batteries", "spring", "bulb", "thin-wire", "current"],
+      "at": 0.23,
       "closeUp": "metal-piece",
-      "sources": ["ui-circuit", "te-flashlight"]
+      "sources": ["ui-circuit"]
     },
     {
       "id": "around",
       "name": "Once around",
       "body": "Current goes out of the front battery and through the bulb. It comes back along the strip and the spring, and goes through both batteries. All of it moves at the same time.",
-      "parts": ["batteries", "bulb", "strip", "metal-piece", "spring", "current"],
+      "parts": [
+        "batteries",
+        "bulb",
+        "thin-wire",
+        "strip",
+        "metal-piece",
+        "switch",
+        "spring",
+        "current",
+        "light",
+        "mirror"
+      ],
       "at": 0.42,
-      "sources": ["ui-circuit", "te-flashlight"]
+      "sources": ["ui-circuit", "osmo-parts"]
     },
     {
       "id": "glow",
@@ -184,7 +193,7 @@
       ],
       "at": 0.58,
       "closeUp": "thin-wire",
-      "sources": ["ui-bulb", "energy-star"]
+      "sources": ["energy-star"]
     },
     {
       "id": "beam",
@@ -192,7 +201,7 @@
       "body": "The thin wire shines to all sides. The mirror turns the light, so that it goes straight ahead through the clear cover.",
       "parts": ["mirror", "light", "lens", "thin-wire", "bulb"],
       "at": 0.76,
-      "sources": ["ui-bulb"]
+      "sources": ["osmo-parts"]
     }
   ],
   "speed": {
@@ -211,6 +220,7 @@
   ],
   "simplifies": [
     "The dots only show the way. Real current has no color, and nothing so large moves in the wires.",
+    "The dots go straight through the middle of the spring. Real current follows the coiled wire.",
     "The dots are hidden inside the batteries, but the current goes through the batteries, too.",
     "The dots go out of the plus end, as people draw current. The tiny charges in the metal really go the other way.",
     "The dots are slow here. In a real flashlight, the bulb lights at once.",
@@ -221,29 +231,15 @@
   ],
   "sources": [
     {
-      "id": "te-flashlight",
-      "title": "Flashlight (lesson plan)",
-      "publisher": "TryEngineering, IEEE",
-      "url": "https://tryengineering.org/wp-content/uploads/flashlight.pdf",
+      "id": "osmo-parts",
+      "title": "How Does a Flashlight Work?",
+      "publisher": "Osmo",
+      "url": "https://www.playosmo.com/kids-learning/how-does-a-flashlight-work/",
       "accessed": "2026-12-28",
       "use": "reference",
       "quotes": [
-        "holds all the other components of the flashlight",
-        "sit on top of a small spring that is connected to one of the contact strips",
-        "that serves as the connection between the battery, lamp, and switch",
-        "plastic cover in front of the bulb to protect the lamp which could easily be broken"
-      ]
-    },
-    {
-      "id": "ui-bulb",
-      "title": "Flashlights",
-      "publisher": "Physics Van, University of Illinois",
-      "url": "https://van.physics.illinois.edu/ask/listing/1904",
-      "accessed": "2026-12-28",
-      "use": "reference",
-      "quotes": [
-        "When electricity goes through the wire, it heats up and sends out a lot of light in all directions.",
-        "Some of the light goes backwards into the handle so flashlights have a metal reflector to bounce that light back forward."
+        "This is a strip of copper metal that allows electricity to flow from positive to negative terminals of the battery.",
+        "It is a shiny aluminum-coated plastic situated in front of the bulb that redirects the rays into beams."
       ]
     },
     {
@@ -265,7 +261,10 @@
       "url": "https://www.energystar.gov/products/learn-about-led-lighting",
       "accessed": "2026-12-28",
       "use": "reference",
-      "quotes": ["incandescent bulbs release 90% of their energy as heat"]
+      "quotes": [
+        "Incandescent bulbs produce light using electricity to heat a metal filament",
+        "incandescent bulbs release 90% of their energy as heat"
+      ]
     },
     {
       "id": "ukpn",

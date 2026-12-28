@@ -116,8 +116,8 @@ export function build(tier: Tier): StudySource {
     alongX(
       lathe([
         [0, 0.1025],
-        [0.0287, 0.1025],
-        [0.0287, 0.1045],
+        [0.0289, 0.1025],
+        [0.0289, 0.1045],
         [0, 0.1045],
       ]),
     ),
@@ -269,7 +269,7 @@ export function build(tier: Tier): StudySource {
   body('light', 'glow', true)(new SphereGeometry(0.0046, by(12, 24, 36), by(8, 16, 24)), 'gas', COLORS.glow)
 
   // --- Mirror. A bowl whose shape sends the light of the wire straight ahead ---
-  const RIM = 0.0275
+  const RIM = 0.0288
   const REACH = 0.0998 - WIRE
   const FOCUS = (-REACH + sqrt(REACH * REACH + RIM * RIM)) / 2
   const bowl = (r: number) => WIRE - FOCUS + (r * r) / (4 * FOCUS)

@@ -7,11 +7,11 @@
   "place": {
     "bay": "circuit-bench"
   },
-  "sources": ["te-flashlight", "ui-circuit", "ui-bulb"],
+  "sources": ["osmo-parts", "ui-circuit", "energy-star"],
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["science.electricity.simple-circuit"],
   "difficulty": -0.6,
-  "goal": "You have a model of a flashlight. Work from 1 to 3.\n\n1. Cut the flashlight open. Find the part that slides across the gap and closes the loop.\n2. Go through the steps. Stop when the current goes all the way around the loop.\n3. Stop at the step in which the energy changes into light and heat. Then find the small part that gets so hot that it glows.",
+  "goal": "You have a model of a flashlight. Work from 1 to 3.\n\n1. Cut the flashlight open. Find the part that slides across the gap and closes the loop.\n2. Go through the steps. Stop when the current goes all the way around the loop.\n3. Stop at the step that shows where the light is made. Then find the small part in the bulb that makes it.",
   "materials": [
     {
       "id": "flashlight",
@@ -80,7 +80,7 @@
       "steps": [
         {
           "id": "energy-changes",
-          "instruction": "Now stop at the step in which the energy changes into light and heat.",
+          "instruction": "Now stop at the step that shows where the light is made.",
           "action": "set",
           "target": "flashlight",
           "check": {
@@ -88,12 +88,12 @@
             "property": "step",
             "value": 4
           },
-          "hint": "Where does something get hot?",
-          "feedback": "Not this step. Where does the energy from the batteries change?"
+          "hint": "Look for the step that is about the inside of the bulb.",
+          "feedback": "Not this step. Where in the flashlight does light begin?"
         },
         {
           "id": "find-wire",
-          "instruction": "Which small part gets so hot that it glows? Look closely at that part, and not at the whole bulb.",
+          "instruction": "Which small part in the bulb makes the light? Look closely at that part, and not at the whole bulb.",
           "action": "inspect",
           "target": "flashlight-thin-wire",
           "check": {
