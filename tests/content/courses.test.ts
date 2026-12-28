@@ -3,6 +3,7 @@ import { readContentFolder } from '../../scripts/content-files'
 import { AssessmentSession } from '../../src/app/assessment/session'
 import { parseNumber, scoreItem, type Response } from '../../src/app/assessment/score'
 import { LessonSession } from '../../src/app/lesson/session'
+import { letterOf } from '../../src/env/equipment/arranging'
 import { TABLETOP } from '../../src/env/equipment/tabletop'
 import type { World } from '../../src/env/interaction/world'
 import { PIN, ROUTE } from '../../src/env/places/layers'
@@ -67,12 +68,53 @@ function rightAnswer(item: Item): Response {
  */
 const NOT_SIMULATED: Record<string, string[]> = {}
 
+/** Clears a row and lays what the check asks for: letters that spell a word, materials in order, or so many pieces. */
+function layRow(world: World, row: string, check: ProcedureStep['check']) {
+  const take = (id: string) => {
+    if (world.held && world.held !== id) world.perform(`put-back:${world.held}`)
+    if (world.held !== id) world.perform(`pick-up:${id}`)
+  }
+  const onRow = (id: string) => {
+    const place = world.placeOf(id)
+    return place.at === 'on' && place.id === row
+  }
+  for (const { id } of world.things.filter(({ id }) => onRow(id))) {
+    take(id)
+    world.perform(`put-back:${id}`)
+  }
+  if (!('property' in check) || !('value' in check)) return
+  const { property, value } = check
+  const fits = world.things.filter(({ equipment = '' }) => ['letter-tile', 'word-card'].includes(equipment))
+  const wanted =
+    property === 'pieces'
+      ? Array<string>(Number(value)).fill('')
+      : `${value}`.split(property === 'spells' ? '' : '-')
+  for (const part of wanted) {
+    const next = fits.find(
+      ({ id, equipment, values, material }) =>
+        !onRow(id) &&
+        (part === '' ||
+          (property === 'spells'
+            ? equipment === 'letter-tile' && letterOf(values).toLowerCase() === part
+            : (material ?? id) === part)),
+    )
+    if (!next) return
+    take(next.id)
+    world.perform(`receive:${row}`)
+  }
+}
+
 /** Does one step the way a learner would, by the actions on offer. Returns why it could not be done. */
 function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pieces: string[]) {
   const { action, target, with: tool, to, check } = step
   world.pointAt(to ?? target)
   const inRange = (value: unknown) =>
     check.type === 'range' && Number(value) >= check.min && Number(value) <= check.max
+  if (action === 'set' && world.thing(target).equipment === 'row') {
+    layRow(world, target, check)
+    if (session.step?.id === step.id) session.check()
+    return
+  }
   if (action === 'set') {
     const value = check.type === 'range' ? (check.min + check.max) / 2 : 'value' in check ? check.value : ''
     if (typeof value === 'number' && 'property' in check) world.set(target, check.property, value)
@@ -1322,6 +1364,28 @@ describe('the lab of Places and people', () => {
     act('europe', 'place', 'star')
     expect(session.isDone('put-star')).toBe(false)
     attempt('put-star')
+    expect(session.result).toBeTruthy()
+  })
+})
+
+describe('the music desk of Make art and music', () => {
+  it('takes the rhythm that was asked for, and wants five letters for an own tune', async () => {
+    const { session, world, upTo, attempt } = await startLab('art-and-music', 'music-desk')
+    const lay = (row: string, ...ids: string[]) =>
+      ids.forEach((id) => {
+        world.perform(`pick-up:${id}`)
+        world.perform(`receive:${row}`)
+      })
+    // As many beats, but in another order.
+    lay('rhythm-row', 'ta', 'titi', 'too')
+    session.check()
+    expect(session.feedback?.kind).toBe('miss')
+    expect(session.isDone('first-rhythm')).toBe(false)
+    upTo('own-tune')
+    // The seven letters of the last tune still lie there.
+    session.check()
+    expect(session.isDone('own-tune')).toBe(false)
+    attempt('own-tune')
     expect(session.result).toBeTruthy()
   })
 })

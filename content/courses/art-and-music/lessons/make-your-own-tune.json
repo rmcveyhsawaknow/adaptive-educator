@@ -1,0 +1,262 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "make-your-own-tune",
+  "title": "Make your own tune",
+  "summary": "Build a short melody that feels finished, and write it down.",
+  "skills": ["arts.music.melody", "arts.music.read-rhythm"],
+  "modalities": ["read", "watch", "listen", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-step",
+        "type": "choice",
+        "skills": ["arts.music.melody"],
+        "prompt": "Which one is a *step*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "from C to E",
+            "feedback": "That jumps over D."
+          },
+          {
+            "id": "b",
+            "text": "from G to G",
+            "feedback": "That is the same note again."
+          },
+          {
+            "id": "c",
+            "text": "from F to G"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which two letters are next to each other?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "G comes right after F.",
+        "difficulty": -0.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Your own tune",
+      "body": "Nobody can tell you the right tune. There are more tunes than you could sing in your whole life. But some feel finished, and some leave you hanging. Why?"
+    },
+    {
+      "id": "question",
+      "type": "narrated",
+      "title": "A question",
+      "transcript": "Listen: C, D, E, G, and a long G. On the staff, it climbs up and stays far from where it began. It feels like a question. Your ear waits for more.",
+      "audio": {
+        "src": "media/question.mp3"
+      }
+    },
+    {
+      "id": "answer",
+      "type": "narrated",
+      "title": "An answer",
+      "transcript": "Now you hear it again, with an answer: G, E, D, D, and a long C. It comes home. Many tunes end on the note that feels like *home*. With our five notes, home is C.",
+      "audio": {
+        "src": "media/answer.mp3"
+      },
+      "sources": ["oak-melody"]
+    },
+    {
+      "id": "repeat",
+      "type": "text",
+      "title": "The same, but not quite",
+      "body": "Many good tunes also repeat something. Then your ear says: “I know this!” But if a tune only repeats, it gets boring. So change a little: the end, one note, or the rhythm.",
+      "sources": ["oak-melody"]
+    },
+    {
+      "id": "moon",
+      "type": "image",
+      "title": "Three notes are enough",
+      "image": {
+        "src": "media/tune-moon.svg",
+        "alt": "A staff with eleven notes and their names: C, C, C, D, E, D, C, E, D, D, C."
+      },
+      "body": "This is the start of a very old song from France, “Au clair de la lune”. That means “by the light of the moon”. It uses only three notes! The staff here shows high and low, but not how long each note is. In 1860, someone sang it for one of the first recordings ever made.",
+      "sources": ["loc-voice"]
+    },
+    {
+      "id": "moon-hear",
+      "type": "narrated",
+      "title": "By the light of the moon",
+      "transcript": "Listen to it: C, C, C, D, a long E and a long D. Then C, E, D, D, and a long C. It comes home at the end.",
+      "audio": {
+        "src": "media/tune-moon.mp3"
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Zuri makes up a tune of two measures. How does she do it?",
+      "work": [
+        "She claps a rhythm first: ta, ta, ti-ti, ta. She uses it for both measures.",
+        "She sings notes to it, mostly steps. Measure 1 goes up: C, D, E-E, G. It is a question.",
+        "Measure 2 comes home: G, E, D-D, C. She writes each letter under its note, so that she does not forget it."
+      ],
+      "answer": "Rhythm first, then pitches, then write it down. Then sing it again, and change what you do not like."
+    },
+    {
+      "id": "try-end",
+      "type": "check",
+      "title": "Come home",
+      "item": {
+        "id": "best-home",
+        "type": "choice",
+        "skills": ["arts.music.melody"],
+        "prompt": "A tune with the notes C to G should feel finished. Home is C. Which ending fits best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "E, D, C"
+          },
+          {
+            "id": "b",
+            "text": "C, E, G",
+            "feedback": "It goes up, away from home."
+          },
+          {
+            "id": "c",
+            "text": "D, C, D",
+            "feedback": "It passes home, but then it leaves again."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which one stops at home?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It goes down by steps and stops on C, the home note.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "why-write",
+          "type": "choice",
+          "skills": ["arts.music.melody"],
+          "prompt": "Why do people write a tune down?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A tune sounds louder on paper.",
+              "feedback": "Paper makes no sound."
+            },
+            {
+              "id": "b",
+              "text": "So that others can play it."
+            },
+            {
+              "id": "c",
+              "text": "So that nobody can change it.",
+              "feedback": "You can still change a tune."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens to a tune that nobody writes down?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You forget a tune fast. On paper, it can also travel to others.",
+          "difficulty": -0.6
+        },
+        {
+          "id": "boring-tune",
+          "type": "choice",
+          "skills": ["arts.music.melody"],
+          "prompt": "Luca’s tune is C, C, C, C, C, C, C, C. “It is boring,” he says. Which change keeps some of it *and* makes it more fun?",
+          "options": [
+            {
+              "id": "a",
+              "text": "play it louder",
+              "feedback": "Then it is a loud boring tune."
+            },
+            {
+              "id": "b",
+              "text": "throw it away and take eight new notes",
+              "feedback": "Then nothing of it is left."
+            },
+            {
+              "id": "c",
+              "text": "keep C, C and add E, D: C, C, E, D, C, C, E, C"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look for something that is the same and something that changes.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It repeats “C, C”, so your ear knows it. And there is something new each time. It also ends at home.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-write",
+      "type": "check",
+      "title": "Write it down",
+      "item": {
+        "id": "write-letters",
+        "type": "choice",
+        "skills": ["arts.music.melody"],
+        "prompt": "Someone sings this tune. Which letters do you write down?",
+        "image": {
+          "src": "media/tune-read.svg",
+          "alt": "A staff with five notes: two below the staff with a short line of their own, two on the second line, and one on the lowest line."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "C, C, E, E, G",
+            "feedback": "Look at the third and the last note again."
+          },
+          {
+            "id": "b",
+            "text": "C, C, G, G, E"
+          },
+          {
+            "id": "c",
+            "text": "E, E, G, G, C",
+            "feedback": "E sits on the lowest line. Where does the first note sit?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "E sits on the lowest line. Count up or down from there.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first two notes have a line of their own, below the staff: C. Then come two notes on the second line, G. The last one is on the lowest line, E.",
+        "difficulty": 0.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your turn, composer",
+      "body": "Now make your own. Clap a rhythm of four beats. Sing it with the notes C, D, E, F and G. Go back to “Climb with me” if you want to hear them. End at home. Write the letters down, and play it for someone."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next comes the lab. You lay rhythms and tunes with cards and letters."
+    }
+  ]
+}
