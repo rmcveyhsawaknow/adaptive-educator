@@ -992,6 +992,33 @@ describe('the lab of How living things work', () => {
   })
 })
 
+describe('the lab of The changing Earth', () => {
+  it('washes less sand away with plants, and turns Earth halfway around the Sun', async () => {
+    const { session, world, upTo, attempt } = await startLab('changing-earth', 'rain-sand-and-stars')
+    const settle = (step: string) => {
+      attempt(step)
+      session.check()
+      expect(session.isDone(step)).toBe(true)
+    }
+    upTo('wet-air')
+    expect(world.value('air', 'sky')).toBe('clear')
+    settle('wet-air')
+    expect(world.value('air', 'fallen')).toBeGreaterThan(0)
+    settle('bare-run')
+    const bare = world.value('stream', 'eroded') as number
+    settle('hold-sand')
+    expect(world.value('stream', 'eroded')).toBeLessThan(bare / 2)
+    settle('storm')
+    expect(world.value('stream', 'eroded')).toBeLessThan(bare)
+    expect(world.value('sky', 'season')).toBe('winter')
+    settle('half-year')
+    expect(world.value('sky', 'season')).toBe('summer')
+    settle('full-year')
+    expect(world.value('sky', 'season')).toBe('winter')
+    expect(session.result).toBeTruthy()
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',

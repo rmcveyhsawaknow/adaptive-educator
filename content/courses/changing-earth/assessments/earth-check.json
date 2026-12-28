@@ -1,0 +1,553 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "earth-check",
+  "minutes": 20,
+  "title": "Show what you can do",
+  "summary": "Seventeen questions about climate, storms, erosion, the sky and far-away disasters.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-kind",
+      "type": "choice",
+      "skills": ["science.earth.climates"],
+      "prompt": "Which one tells you about *weather*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Summers here are usually dry.",
+          "feedback": "“Usually” is about many years. That is climate."
+        },
+        {
+          "id": "b",
+          "text": "It snowed here this morning."
+        },
+        {
+          "id": "c",
+          "text": "In most years, the first frost comes in October.",
+          "feedback": "“In most years” is about climate."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one is about a short time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One morning is a short time. That is weather.",
+      "difficulty": -1.8
+    },
+    {
+      "id": "check-hill-town",
+      "type": "choice",
+      "skills": ["science.earth.climates"],
+      "prompt": "Hill Town is a made-up place. The table shows its climate. When should a farmer there plant seeds that need a lot of rain?",
+      "image": {
+        "src": "media/hill-town.svg",
+        "alt": "A table for Hill Town. Temperature: 18 degrees in January, 17 in July. Rain: 0 millimeters in January, 300 in July."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "just before July"
+        },
+        {
+          "id": "b",
+          "text": "in January",
+          "feedback": "Look at the rain in January."
+        },
+        {
+          "id": "c",
+          "text": "It does not matter.",
+          "feedback": "Compare the rain in the two months."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which row tells you about rain?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is mild in both months. But rain falls in July, and not in January.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-which-place",
+      "type": "choice",
+      "skills": ["science.earth.climates"],
+      "prompt": "In a town, it is about 27 °C in every month. More than 2,000 mm of rain falls in a year. Which place is it most like?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Aswan, in a desert in Egypt",
+          "feedback": "It is hot there, but almost no rain falls."
+        },
+        {
+          "id": "b",
+          "text": "Ulaanbaatar, in Mongolia",
+          "feedback": "Its winters are far below freezing."
+        },
+        {
+          "id": "c",
+          "text": "Colombo, close to the equator"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Compare both: the temperature and the rain.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is warm all year in Colombo, and there is a lot of rain.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-solution",
+      "type": "choice",
+      "skills": ["science.earth.severe-weather"],
+      "prompt": "In a storm, the wind breaks the windows of a school. Which idea reduces *this* damage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a higher wall by the river",
+          "feedback": "That helps against floods. What broke the windows?"
+        },
+        {
+          "id": "b",
+          "text": "strong covers that close over the windows"
+        },
+        {
+          "id": "c",
+          "text": "a warning on the radio",
+          "feedback": "That helps people. Does it protect the windows?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What did the damage? What was damaged?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The covers take the hits from the wind and from things that it blows around.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-two-designs",
+      "type": "choice",
+      "skills": ["science.earth.severe-weather"],
+      "prompt": "People tested two flood walls in a tank. Wall A held in 9 of 10 tests, and Wall B in 4 of 10. Wall B is prettier and just as expensive. Which one should the town build?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wall A, because it held more often."
+        },
+        {
+          "id": "b",
+          "text": "Wall B, because it looks nicer.",
+          "feedback": "What is a flood wall for?"
+        },
+        {
+          "id": "c",
+          "text": "Either one, because they cost the same.",
+          "feedback": "The cost is the same. What about the tests?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What is the wall for? Which one does that better?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both cost the same, and Wall A works much better.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-warning",
+      "type": "choice",
+      "skills": ["science.earth.severe-weather"],
+      "prompt": "Why do towns practice what to do in a tornado *before* one comes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Practice keeps tornadoes away.",
+          "feedback": "Nobody can stop a tornado."
+        },
+        {
+          "id": "b",
+          "text": "It makes the wind weaker.",
+          "feedback": "Nothing that people do makes the wind weaker."
+        },
+        {
+          "id": "c",
+          "text": "Then people know where to go, and they go fast."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How much time is there when a tornado comes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A tornado leaves little time. People who have practiced lose no time.",
+      "difficulty": -1.9
+    },
+    {
+      "id": "check-pothole",
+      "type": "choice",
+      "skills": ["science.earth.erosion"],
+      "prompt": "Rain fills a small crack in a road. At night it freezes. After some weeks, there is a hole. What broke the road?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the rain, which made the road soft",
+          "feedback": "Rain alone does not do that. What happened at night?"
+        },
+        {
+          "id": "b",
+          "text": "ice that pushed the crack open"
+        },
+        {
+          "id": "c",
+          "text": "the cold air alone",
+          "feedback": "What was in the crack when it got cold?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does water do when it freezes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Water takes up more room when it freezes. Again and again it pushes the crack wider.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-carried",
+      "type": "choice",
+      "skills": ["science.earth.erosion"],
+      "prompt": "Which one is *erosion*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A flood carries soil from a field into a river."
+        },
+        {
+          "id": "b",
+          "text": "A root splits a rock, and the pieces stay there.",
+          "feedback": "The rock breaks, but nothing is carried away. That is weathering."
+        },
+        {
+          "id": "c",
+          "text": "A new house is built on a rock.",
+          "feedback": "People build here. Nothing wears down the land."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "In which one does something move away?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Erosion carries soil, sand or rock to another place.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-fair-test",
+      "type": "choice",
+      "skills": ["science.earth.erosion"],
+      "prompt": "Ana wants to find out which is carried away faster: sand or clay. She has two trays. What must be *different* between them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the kind of soil and the slope",
+          "feedback": "Then two things change, and she cannot tell which one did it."
+        },
+        {
+          "id": "b",
+          "text": "only the slope",
+          "feedback": "Then she tests the slope. What does she want to know?"
+        },
+        {
+          "id": "c",
+          "text": "only the kind of soil"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does she want to find out?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In a fair test, one thing changes. So she can tell what made the difference.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-soil",
+      "type": "choice",
+      "skills": ["science.earth.erosion"],
+      "prompt": "Two hills have the same slope, and the same rain falls on them. The bare hill loses 24 buckets of soil. The hill with bushes loses 6. What is the best explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Less rain fell on the hill with bushes.",
+          "feedback": "Read again: the same rain fell on both."
+        },
+        {
+          "id": "b",
+          "text": "The roots of the bushes hold the soil."
+        },
+        {
+          "id": "c",
+          "text": "Bushes turn soil into rock.",
+          "feedback": "The soil is still soil. What is under a bush?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is different between the hills?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only the bushes are different. Their roots kept 18 buckets of soil in place.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-night",
+      "type": "choice",
+      "skills": ["science.earth.earth-orbit"],
+      "prompt": "It is night where you are. What does that tell you about your side of Earth?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is hidden by the Moon.",
+          "feedback": "The Moon does not make the night."
+        },
+        {
+          "id": "b",
+          "text": "It faces away from the Sun."
+        },
+        {
+          "id": "c",
+          "text": "It is farther from the stars.",
+          "feedback": "The stars are very far away, by day and by night."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where is the Sun when it is night?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Earth spins. When your side faces away from the Sun, it is dark.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-shadow",
+      "type": "choice",
+      "skills": ["science.earth.earth-orbit"],
+      "prompt": "You measure the shadow of a flagpole at 9 am, at noon and at 3 pm. Which graph fits?",
+      "image": {
+        "src": "media/three-graphs.svg",
+        "alt": "Three bar graphs for 9, 12 and 3 o’clock. A: short, middle, long. B: long, short, long. C: short, long, short."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "graph A",
+          "feedback": "It gets longer all day. But the Sun is highest near noon."
+        },
+        {
+          "id": "b",
+          "text": "graph B"
+        },
+        {
+          "id": "c",
+          "text": "graph C",
+          "feedback": "It is longest at noon. What does a high Sun do to a shadow?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "When is the Sun high? What does that do to a shadow?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The Sun is highest near noon, so the shadow is short then. In the morning and in the afternoon it is longer.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-direction",
+      "type": "choice",
+      "skills": ["science.earth.earth-orbit"],
+      "prompt": "At 8 am, a shadow points west. At 5 pm, it points east. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Earth has turned, so the Sun is on the other side."
+        },
+        {
+          "id": "b",
+          "text": "The Sun has gone around Earth.",
+          "feedback": "It looks like that. What really moves?"
+        },
+        {
+          "id": "c",
+          "text": "Shadows point where the wind blows.",
+          "feedback": "A shadow points away from the light."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "A shadow points away from the Sun. What makes the Sun seem to move?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In the morning the Sun is in the east, and in the evening it is in the west. That is because Earth spins.",
+      "difficulty": 0.1
+    },
+    {
+      "id": "check-stars",
+      "type": "choice",
+      "skills": ["science.earth.earth-orbit"],
+      "prompt": "Kofi looks for a star group on one evening in each season. The table shows when he sees it. What do you expect next January, and why?",
+      "image": {
+        "src": "media/star-months.svg",
+        "alt": "A table: does he see the star group? January yes, April yes, July no, October no, next January a question mark."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "He will not see it. It is gone for good.",
+          "feedback": "Where will Earth be after a full year?"
+        },
+        {
+          "id": "b",
+          "text": "He will not see it. It comes back every second year.",
+          "feedback": "How long does Earth take to go around the Sun?"
+        },
+        {
+          "id": "c",
+          "text": "He will see it. Earth is back at the same place."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How far does Earth travel from one January to the next?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "After one year, Earth has gone around the Sun once. The night side looks at the same stars again.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-coffee",
+      "type": "choice",
+      "skills": ["geography.environment.disasters"],
+      "prompt": "A ship leaks oil into a bay, and the fish there cannot be eaten. A city far inland buys its fish from that bay. What will people in the city most likely notice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "oil on their streets",
+          "feedback": "The oil is in the bay, far away."
+        },
+        {
+          "id": "b",
+          "text": "There is less fish to buy."
+        },
+        {
+          "id": "c",
+          "text": "Nothing, since the city is far away.",
+          "feedback": "What does the city get from the bay?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What comes to the city from the bay?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "People caused this disaster by accident. It reaches the city, since its fish came from the bay.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-chain",
+      "type": "order",
+      "skills": ["geography.environment.disasters"],
+      "prompt": "A storm hits a town. Put the steps in order.",
+      "entries": [
+        {
+          "id": "q1",
+          "text": "A storm tears the roof off a button factory."
+        },
+        {
+          "id": "q2",
+          "text": "The factory cannot make or send buttons."
+        },
+        {
+          "id": "q3",
+          "text": "A shirt maker in another country runs out of buttons."
+        },
+        {
+          "id": "q4",
+          "text": "Stores there wait for new shirts."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What did the factory make? Who needs that?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The storm hits only one place. But the missing buttons reach people far away.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-move",
+      "type": "choice",
+      "skills": ["geography.environment.disasters"],
+      "prompt": "There is a long drought in one land. Many families move to a city in the next land. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A disaster changes only the place where it happens.",
+          "feedback": "The city is in another land. Did anything change there?"
+        },
+        {
+          "id": "b",
+          "text": "The drought moved to the city.",
+          "feedback": "The families moved, not the dry weather."
+        },
+        {
+          "id": "c",
+          "text": "A disaster in one place reaches people in another."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What changes in the city?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The city gets new people. They need homes, schools and work. So the drought has effects there, too.",
+      "difficulty": 0.5
+    }
+  ]
+}
