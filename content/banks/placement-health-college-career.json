@@ -1,0 +1,635 @@
+{
+  "$schema": "../../src/schema/json/bank.schema.json",
+  "id": "placement-health-college-career",
+  "title": "Health and care placement, college and career",
+  "subject": "health",
+  "gradeBand": "college-career",
+  "sources": [
+    {
+      "id": "cdc-ppe",
+      "title": "Sequence for Putting on Personal Protective Equipment",
+      "publisher": "US Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/healthcare-associated-infections/media/pdfs/ppe-sequence-p.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference"
+    },
+    {
+      "id": "epa-contact",
+      "title": "Selected EPA-Registered Disinfectants",
+      "publisher": "US Environmental Protection Agency",
+      "url": "https://www.epa.gov/pesticide-registration/selected-epa-registered-disinfectants",
+      "accessed": "2026-12-28",
+      "use": "reference"
+    },
+    {
+      "id": "fda-oximeter",
+      "title": "Pulse Oximeter Basics",
+      "publisher": "US Food and Drug Administration",
+      "url": "https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics",
+      "accessed": "2026-12-28",
+      "use": "reference"
+    },
+    {
+      "id": "nlm-pressure",
+      "title": "Measuring Blood Pressure",
+      "publisher": "MedlinePlus, US National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/measuring-blood-pressure/",
+      "accessed": "2026-12-28",
+      "use": "reference"
+    },
+    {
+      "id": "nlm-vital",
+      "title": "Vital signs",
+      "publisher": "MedlinePlus, US National Library of Medicine",
+      "url": "https://medlineplus.gov/ency/article/002341.htm",
+      "accessed": "2026-12-28",
+      "use": "reference"
+    },
+    {
+      "id": "osha-lift",
+      "title": "Safe Patient Handling: Busting the Myths",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/sites/default/files/publications/OSHA3708.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference"
+    },
+    {
+      "id": "ahrq-team",
+      "title": "Implement Teamwork and Communication",
+      "publisher": "US Agency for Healthcare Research and Quality",
+      "url": "https://www.ahrq.gov/hai/cusp/modules/implement/teamwork-notes.html",
+      "accessed": "2026-12-28",
+      "use": "reference"
+    },
+    {
+      "id": "hhs-callers",
+      "title": "Does the HIPAA Privacy Rule permit hospitals to inform visitors or callers about a patient?",
+      "publisher": "US Department of Health and Human Services",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/faq/483/does-hipaa-permit-hospitals-to-inform-visitors-about-a-patients-location/index.html",
+      "accessed": "2026-12-28",
+      "use": "reference"
+    },
+    {
+      "id": "niosh-sleep",
+      "title": "Coping with the Night and Evening Shifts",
+      "publisher": "US National Institute for Occupational Safety and Health",
+      "url": "https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod9/06.html",
+      "accessed": "2026-12-28",
+      "use": "reference"
+    },
+    {
+      "id": "niosh-driving",
+      "title": "Driving, Preventing Crashes",
+      "publisher": "US National Institute for Occupational Safety and Health",
+      "url": "https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod11/05.html",
+      "accessed": "2026-12-28",
+      "use": "reference"
+    },
+    {
+      "id": "ooh-lpn",
+      "title": "Licensed Practical and Licensed Vocational Nurses, Occupational Outlook Handbook",
+      "publisher": "US Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/ooh/healthcare/licensed-practical-and-licensed-vocational-nurses.htm",
+      "accessed": "2026-12-28",
+      "use": "reference"
+    },
+    {
+      "id": "ahrq-falls",
+      "title": "The Falls Management Program, Chapter 2. Fall Response",
+      "publisher": "US Agency for Healthcare Research and Quality",
+      "url": "https://www.ahrq.gov/patient-safety/settings/long-term-care/resource/injuries/fallspx/man2.html",
+      "accessed": "2026-12-28",
+      "use": "reference"
+    }
+  ],
+  "items": [
+    {
+      "id": "team-roles-limits-1",
+      "type": "choice",
+      "skills": ["health.team.roles-limits"],
+      "prompt": "A nursing assistant is asked by a patient’s son to change the dose of a pain medicine. What should the assistant do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change it, because the family knows the patient best"
+        },
+        {
+          "id": "b",
+          "text": "Say that this is outside their role, and tell the nurse"
+        },
+        {
+          "id": "c",
+          "text": "Change it a little, write it down and tell the nurse later"
+        },
+        {
+          "id": "d",
+          "text": "Tell the son which dose is usual for this medicine"
+        }
+      ],
+      "answer": "b",
+      "explanation": "An assistant works within a role set by the state and the employer. A request about medicine goes to the nurse.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "team-privacy-consent-1",
+      "type": "choice",
+      "skills": ["health.team.privacy-consent"],
+      "prompt": "A neighbor asks a nurse: “Is my friend on your ward? How is she?” The nurse does not know if the friend agrees. What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She is here, but I can’t say why."
+        },
+        {
+          "id": "b",
+          "text": "She is doing fine, but please don’t tell anyone that I said so."
+        },
+        {
+          "id": "c",
+          "text": "I can’t say who is here. You could ask her yourself."
+        },
+        {
+          "id": "d",
+          "text": "I will ask her doctor to call you about it."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Even the fact that someone is a patient can be private. The person decides who hears it.",
+      "difficulty": 2.9,
+      "sources": ["hhs-callers"]
+    },
+    {
+      "id": "team-speak-up-1",
+      "type": "choice",
+      "skills": ["health.team.speak-up"],
+      "prompt": "A colleague is about to enter an isolation room without a gown. Which sentence helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop, please. This room needs a gown, and you have none on."
+        },
+        {
+          "id": "b",
+          "text": "Some people on this ward should really be more careful."
+        },
+        {
+          "id": "c",
+          "text": "Are you sure that you have everything you need?"
+        },
+        {
+          "id": "d",
+          "text": "I will write a note about this for the team meeting next week."
+        }
+      ],
+      "answer": "a",
+      "explanation": "It stops the act, names the problem and says what is needed, all before harm is done.",
+      "difficulty": 2.9,
+      "sources": ["ahrq-team"]
+    },
+    {
+      "id": "vital-signs-temperature-pulse-breathing-1",
+      "type": "numeric",
+      "skills": ["health.vital-signs.temperature-pulse-breathing"],
+      "prompt": "You count 19 pulse beats in 15 seconds, and the rhythm is regular. What is the pulse in beats per minute?",
+      "answer": 76,
+      "unit": "beats per minute",
+      "explanation": "A minute has four times 15 seconds. 19 × 4 = 76.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "vital-signs-blood-pressure-1",
+      "type": "choice",
+      "skills": ["health.vital-signs.blood-pressure"],
+      "prompt": "A blood pressure is written as 118/76 mmHg. What does 76 stand for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The pressure while the heart squeezes blood out"
+        },
+        {
+          "id": "b",
+          "text": "The pressure while the heart rests between beats"
+        },
+        {
+          "id": "c",
+          "text": "The number of heartbeats in one minute"
+        },
+        {
+          "id": "d",
+          "text": "The pressure left in the cuff at the end"
+        }
+      ],
+      "answer": "b",
+      "explanation": "The lower number is the diastolic pressure, between beats.",
+      "difficulty": 2.9,
+      "sources": ["nlm-pressure"]
+    },
+    {
+      "id": "vital-signs-repeat-report-1",
+      "type": "choice",
+      "skills": ["health.vital-signs.repeat-report"],
+      "prompt": "A person who talks and jokes with you has a pulse of 78, but the finger sensor shows 71% oxygen. Their hand is cold. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write down 71% and carry on, because machines are not wrong"
+        },
+        {
+          "id": "b",
+          "text": "Leave out the reading, because it must be wrong"
+        },
+        {
+          "id": "c",
+          "text": "Warm the hand, check the sensor and measure again at once"
+        },
+        {
+          "id": "d",
+          "text": "Write 97%, because the person looks well"
+        }
+      ],
+      "answer": "c",
+      "explanation": "A cold hand can spoil the reading, so warm it and repeat at once. Stay with the person and watch their breathing. If it is still low, tell the nurse right away, even if the person looks well.",
+      "difficulty": 3.4,
+      "sources": ["fda-oximeter"]
+    },
+    {
+      "id": "infection-control-break-the-chain-1",
+      "type": "choice",
+      "skills": ["health.infection-control.break-the-chain"],
+      "prompt": "Germs from a sick person’s hand reach a door handle. The next person touches the handle and then their eye. Which part of the chain is the door handle?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The way the germs travel"
+        },
+        {
+          "id": "b",
+          "text": "The place where the germs enter the body"
+        },
+        {
+          "id": "c",
+          "text": "The person who can fall ill"
+        },
+        {
+          "id": "d",
+          "text": "The germ itself"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The handle carries the germs from one person to the next. The eye is the way in.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "infection-control-hands-and-gear-1",
+      "type": "choice",
+      "skills": ["health.infection-control.hands-and-gear"],
+      "prompt": "Why are gloves among the first things to come off after caring for a patient with an infection?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They would tear when the gown is pulled over the hands"
+        },
+        {
+          "id": "b",
+          "text": "They cost the most and can be used again"
+        },
+        {
+          "id": "c",
+          "text": "They become too warm to wear"
+        },
+        {
+          "id": "d",
+          "text": "They carry the most germs, which would reach the face"
+        }
+      ],
+      "answer": "d",
+      "explanation": "Used gloves are the dirtiest part. Taking them off first keeps germs away from the mask, eyes and face.",
+      "difficulty": 2.9,
+      "sources": ["cdc-ppe"]
+    },
+    {
+      "id": "infection-control-clean-and-sharps-1",
+      "type": "choice",
+      "skills": ["health.infection-control.clean-and-sharps"],
+      "prompt": "A label says that a disinfectant needs a contact time of 3 minutes. What does this mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You must scrub the surface for 3 minutes without a break"
+        },
+        {
+          "id": "b",
+          "text": "The surface must stay wet with it for 3 minutes"
+        },
+        {
+          "id": "c",
+          "text": "It must be used up within 3 minutes"
+        },
+        {
+          "id": "d",
+          "text": "People must stay out of the room for 3 minutes"
+        }
+      ],
+      "answer": "b",
+      "explanation": "The product needs that time on a wet surface to kill the germs named on its label.",
+      "difficulty": 2.9,
+      "sources": ["epa-contact"]
+    },
+    {
+      "id": "moving-protect-your-back-1",
+      "type": "choice",
+      "skills": ["health.moving.protect-your-back"],
+      "prompt": "You hold a 10 kg box close to your body, and then at arm’s length. The weight is the same. Why does your lower back work much harder the second time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The box becomes heavier when it is farther away from the ground"
+        },
+        {
+          "id": "b",
+          "text": "Your arms stop carrying their share"
+        },
+        {
+          "id": "c",
+          "text": "The box is farther from your spine, so its turning effect grows"
+        },
+        {
+          "id": "d",
+          "text": "The floor pushes back less"
+        }
+      ],
+      "answer": "c",
+      "explanation": "The turning effect is force times distance. Your back muscles have to balance it.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "moving-choose-the-aid-1",
+      "type": "choice",
+      "skills": ["health.moving.choose-the-aid"],
+      "prompt": "A person cannot put weight on either leg and has to go from bed to chair. Which plan is safest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A mechanical lift, with the helpers that the care plan names"
+        },
+        {
+          "id": "b",
+          "text": "One strong helper who lifts them with both hands under the arms"
+        },
+        {
+          "id": "c",
+          "text": "A walking frame, with one helper behind it"
+        },
+        {
+          "id": "d",
+          "text": "Two helpers who pull them up by the hands"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Someone who cannot bear weight cannot help with standing. A lift carries the load instead of people’s backs.",
+      "difficulty": 2.9,
+      "sources": ["osha-lift"]
+    },
+    {
+      "id": "moving-prevent-falls-1",
+      "type": "choice",
+      "skills": ["health.moving.prevent-falls"],
+      "prompt": "You find a person on the floor beside their bed. They are awake. What comes first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pull them up quickly, before they feel cold"
+        },
+        {
+          "id": "b",
+          "text": "Leave the room to write the report while you still remember it"
+        },
+        {
+          "id": "c",
+          "text": "Ask them to climb back into bed alone"
+        },
+        {
+          "id": "d",
+          "text": "Stay with them, call for help, and don’t lift them yet"
+        }
+      ],
+      "answer": "d",
+      "explanation": "Moving someone too early can make an injury worse. A nurse has to look at them first.",
+      "difficulty": 2.9,
+      "sources": ["ahrq-falls"]
+    },
+    {
+      "id": "dosage-care-units-1",
+      "type": "numeric",
+      "skills": ["health.dosage.care-units"],
+      "prompt": "How many micrograms are 0.075 milligrams?",
+      "answer": 75,
+      "unit": "micrograms",
+      "explanation": "1 mg = 1,000 micrograms, so 0.075 mg = 75 micrograms.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "dosage-by-weight-and-time-1",
+      "type": "numeric",
+      "skills": ["health.dosage.by-weight-and-time"],
+      "prompt": "In an exercise, an order says 5 mg for each kilogram. It runs in evenly over 2 hours. The person weighs 18 kg. How many milligrams run in each hour?",
+      "answer": 45,
+      "unit": "mg per hour",
+      "explanation": "5 × 18 = 90 mg. 90 ÷ 2 = 45 mg each hour.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "dosage-catch-errors-1",
+      "type": "choice",
+      "skills": ["health.dosage.catch-errors"],
+      "prompt": "In an exercise, tablets hold 25 mg each. The order is for 50 mg. A worksheet says: “Give 20 tablets.” What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A decimal place slipped, so the count is ten times too big"
+        },
+        {
+          "id": "b",
+          "text": "The tablets were counted twice, so the count is twice too big"
+        },
+        {
+          "id": "c",
+          "text": "The numbers were multiplied, though they should be divided"
+        },
+        {
+          "id": "d",
+          "text": "Nothing, because a small tablet means that you need many"
+        }
+      ],
+      "answer": "a",
+      "explanation": "50 ÷ 25 = 2. The worksheet is ten times too big. Needing many tablets for one dose is a reason to stop and check.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "records-read-chart-1",
+      "type": "choice",
+      "skills": ["health.records.read-chart"],
+      "prompt": "A chart says: “14:10. Patient says: ‘My left knee hurts, 6 out of 10.’” Why is this a good entry?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It says what is wrong with the knee, so nobody has to look"
+        },
+        {
+          "id": "b",
+          "text": "It is short, and short entries are always better"
+        },
+        {
+          "id": "c",
+          "text": "It tells the doctor which medicine to give"
+        },
+        {
+          "id": "d",
+          "text": "It gives a time and what the patient said, without a guess"
+        }
+      ],
+      "answer": "d",
+      "explanation": "A chart holds what was seen, measured or said, and when. A guess about the cause does not belong in it.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "records-see-trends-1",
+      "type": "choice",
+      "skills": ["health.records.see-trends"],
+      "prompt": "A pulse is written down every two hours: 74, 79, 85, 92. Each value lies in the usual range for adults at rest. What should you notice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because each single value is in the usual range"
+        },
+        {
+          "id": "b",
+          "text": "It rises each time, so tell the nurse about the pattern"
+        },
+        {
+          "id": "c",
+          "text": "It is falling, so the patient is resting well"
+        },
+        {
+          "id": "d",
+          "text": "The first value must be a mistake"
+        }
+      ],
+      "answer": "b",
+      "explanation": "A steady change can matter before any single value is unusual.",
+      "difficulty": 2.9,
+      "sources": ["nlm-vital"]
+    },
+    {
+      "id": "records-hand-over-1",
+      "type": "choice",
+      "skills": ["health.records.hand-over"],
+      "prompt": "In a handover by the SBAR method, you have said who the patient is, what is happening now and what led up to it. What comes next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The names of all the other patients who are on the ward today"
+        },
+        {
+          "id": "b",
+          "text": "What you ask for, and nothing about what you think"
+        },
+        {
+          "id": "c",
+          "text": "What you think is going on, and then what you ask for"
+        },
+        {
+          "id": "d",
+          "text": "The full list of every reading from the past week"
+        }
+      ],
+      "answer": "c",
+      "explanation": "SBAR stands for situation, background, assessment and recommendation or request.",
+      "difficulty": 2.9,
+      "sources": ["ahrq-team"]
+    },
+    {
+      "id": "careers-compare-training-1",
+      "type": "choice",
+      "skills": ["health.careers.compare-training"],
+      "prompt": "In a made-up region, job A has 400 openings a year and 200 people finish its training. Job B has 900 openings and 1,800 people finish. Where is it easier to find a job?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Job A, with two openings for each person"
+        },
+        {
+          "id": "b",
+          "text": "Job B, because it has more openings"
+        },
+        {
+          "id": "c",
+          "text": "Both the same, because both have openings"
+        },
+        {
+          "id": "d",
+          "text": "Job B, because more people choose it"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Compare openings with people: 400 ÷ 200 = 2, and 900 ÷ 1,800 = 0.5.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "careers-licenses-1",
+      "type": "choice",
+      "skills": ["health.careers.licenses"],
+      "prompt": "A practical nurse moves to another US state. What should they check before they start work there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the new hospital is larger"
+        },
+        {
+          "id": "b",
+          "text": "Whether their school still offers the program"
+        },
+        {
+          "id": "c",
+          "text": "Nothing, because one license is valid for every job in the world"
+        },
+        {
+          "id": "d",
+          "text": "Whether that state accepts their license, and what it allows"
+        }
+      ],
+      "answer": "d",
+      "explanation": "Each US state decides who may work as a nurse there and what they may do. Some states accept each other’s licenses.",
+      "difficulty": 2.9,
+      "sources": ["ooh-lpn"]
+    },
+    {
+      "id": "careers-shifts-and-self-care-1",
+      "type": "choice",
+      "skills": ["health.careers.shifts-and-self-care"],
+      "prompt": "You finish a night shift at 7:00 and feel very sleepy. Your next shift starts at 19:00. Which plan protects you best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Drive home with the window open, and sleep there"
+        },
+        {
+          "id": "b",
+          "text": "Get a ride home, and sleep there as soon as you can"
+        },
+        {
+          "id": "c",
+          "text": "Do the shopping first, and sleep in the last hours before work"
+        },
+        {
+          "id": "d",
+          "text": "Stay awake all day, so that you sleep better tomorrow"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Driving while sleepy is dangerous, and an open window does not help. Sleep as soon as you are home, for as long as you can.",
+      "difficulty": 2.9,
+      "sources": ["niosh-sleep", "niosh-driving"]
+    }
+  ]
+}

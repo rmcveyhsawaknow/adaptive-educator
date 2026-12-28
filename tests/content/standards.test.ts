@@ -49,7 +49,7 @@ const totals: Record<string, number> = {
   'openstax-anatomy-physiology-2e': 45,
   'openstax-astronomy-2e': 21,
   'openstax-statistics-2e': 19,
-  onet: 5,
+  onet: 9,
   'earth-science-literacy': 9,
   'climate-literacy': 8,
 }

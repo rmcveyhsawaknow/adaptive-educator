@@ -12,6 +12,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Computing | 0 of 0 | 0 of 3 | 0 of 15 | 0 of 6 | 0 of 0 | 0 of 24 |
 | English | 15 of 15 | 20 of 20 | 14 of 14 | 12 of 14 | 0 of 0 | 61 of 63 |
 | Geography | 4 of 4 | 7 of 7 | 7 of 7 | 4 of 5 | 0 of 0 | 22 of 23 |
+| Health and care | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 21 | 0 of 21 |
 | Math | 21 of 21 | 37 of 37 | 34 of 34 | 16 of 26 | 0 of 3 | 108 of 121 |
 | Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 9 | 0 of 0 | 8 of 40 |
 | Science | 10 of 10 | 21 of 21 | 32 of 35 | 16 of 22 | 0 of 57 | 79 of 145 |
@@ -40,6 +41,13 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Geography | environment | 6 of 6 | 2 to 10 |
 | Geography | movement | 5 of 5 | 2 to 9 |
 | Geography | regions | 4 of 4 | 3 to 10 |
+| Health and care | team | 0 of 3 | 13 to 13 |
+| Health and care | vital-signs | 0 of 3 | 13 to 13 |
+| Health and care | infection-control | 0 of 3 | 13 to 13 |
+| Health and care | moving | 0 of 3 | 13 to 13 |
+| Health and care | dosage | 0 of 3 | 13 to 13 |
+| Health and care | records | 0 of 3 | 13 to 13 |
+| Health and care | careers | 0 of 3 | 13 to 13 |
 | Math | counting | 4 of 4 | K to K |
 | Math | operations | 13 of 13 | K to 5 |
 | Math | place-value | 10 of 10 | 1 to 5 |
@@ -92,7 +100,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | earth-science-literacy | 7 | 9 |
 | ncas | 15 | 73 |
 | ngss | 98 | 208 |
-| onet | 5 | 5 |
+| onet | 9 | 9 |
 | openstax-anatomy-physiology-2e | 6 | 45 |
 | openstax-astronomy-2e | 8 | 21 |
 | openstax-biology-2e | 13 | 46 |
