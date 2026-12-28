@@ -1,7 +1,7 @@
 # Review of Chemistry: amounts and nuclei
 
 - Verdict: passed
-- Fingerprint: 94aa0a963fa4023f
+- Fingerprint: 7582f0cadfda6684
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed. This is not a trades course
@@ -32,4 +32,4 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-None.
+- 2026-12-28: three industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.

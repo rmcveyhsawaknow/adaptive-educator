@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-new-floor-beam",
+  "title": "Which beam carries the new floor?",
+  "industry": "construction",
+  "skills": ["engineering.core.bending-twisting"],
+  "scenario": "A family opens up a wall. A steel beam, 100 mm wide, has to carry the floor above it. Everyone wants a low beam, so that nobody bumps their head.",
+  "input": {
+    "ask": "How high is the beam?",
+    "options": [
+      {
+        "label": "60 mm",
+        "result": 250,
+        "familiar": 250,
+        "says": "The steel would start to stay bent. It is low, but it does not do the job."
+      },
+      {
+        "label": "90 mm",
+        "result": 111,
+        "familiar": 167,
+        "says": "Half as high again, and less than half of the stress."
+      },
+      {
+        "label": "120 mm",
+        "result": 62.5,
+        "familiar": 125,
+        "says": "Twice the height of the first beam, and a quarter of its stress."
+      },
+      {
+        "label": "180 mm",
+        "result": 27.8,
+        "familiar": 83,
+        "says": "Very safe. But it is heavy, and it hangs low into the room."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Highest stress to plan for",
+    "unit": "MPa"
+  },
+  "method": {
+    "name": "Section modulus",
+    "about": "Work out the stress from the load and the shape. The height counts twice."
+  },
+  "familiar": {
+    "name": "Count the steel",
+    "about": "Twice the steel, half the stress. This is right for a pull, but not for bending."
+  },
+  "leavesOut": [
+    "Beams for houses are I-beams, which need less steel.",
+    "How far a beam sags often decides before its stress does.",
+    "A qualified engineer has to plan the opening of a wall that carries a floor."
+  ],
+  "numbers": "made-up"
+}
