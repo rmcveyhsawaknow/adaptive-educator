@@ -158,6 +158,7 @@ The lab refuses an unsafe action, says why, and says what to do instead.
 | --- | --- |
 | `vinegar`, `baking-soda`, `white-powder`, `cabbage-juice`, `hot-plate` | Needs `safety-goggles` |
 | `beaker` hotter than 50 °C | Needs `heat-gloves` to pick it up or to put a lid or wrap on or off, and they stay on while it is held |
+| `beaker` with no liquid in it | Does not go on a `hot-plate` that is on, and a hot plate with it on top cannot be switched on. Cold water can crack a hot, empty beaker |
 | `beaker` with a lid or a wrap | Does not go on the `hot-plate`, and is not emptied into the `sink` |
 | `circuit-board` | Parts are connected and removed only with the `power-supply` off |
 

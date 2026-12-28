@@ -203,6 +203,16 @@ export function simulate(world: World): void {
     }
     if (action === 'place' && beaker && to && kind(to) === 'hot-plate' && coversOn(target).length)
       return 'Take off the lid and the wraps first. They could melt or burn on the hot plate.'
+    // Who has no goggles on hears about those first.
+    const heated =
+      action === 'switch-on' && kind(target) === 'hot-plate' && !noGoggles()
+        ? on(target).map(({ id }) => id)
+        : action === 'place' && to && kind(to) === 'hot-plate' && world.value(to, 'on') === true
+          ? [target]
+          : []
+    const empty = heated.find((id) => beakers.get(id)?.mixture.volume === 0)
+    if (empty)
+      return `Pour some water into the ${world.thing(empty).name} first. Cold water can crack a hot, empty beaker.`
     if (action === 'use' && kind(target) === 'sink' && tool && beakers.has(tool) && coversOn(tool).length)
       return `Put the ${world.thing(tool).name} down and take off the lid and the wraps first.`
     if (action === 'use' && beaker && kind(tool) !== 'timer' && coversOn(target).includes('beaker-lid'))
@@ -228,7 +238,9 @@ export function simulate(world: World): void {
     }
     return null
   })
-  const glovesOn = () => all('heat-gloves').some(({ id }) => world.placeOf(id).at === 'worn')
+  const worn = ({ id }: { id: string }) => world.placeOf(id).at === 'worn'
+  const glovesOn = () => all('heat-gloves').some(worn)
+  const noGoggles = () => all('safety-goggles').length > 0 && !all('safety-goggles').some(worn)
 
   // --- Mass, length and volume ---
 

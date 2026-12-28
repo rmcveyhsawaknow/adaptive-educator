@@ -115,8 +115,8 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
         )
       }
       work(find('sink'), 'use', target)
-      work(find('hot-plate'), 'place', target)
       for (let i = 0; i < pours; i++) work(target, 'use', find('water'))
+      work(find('hot-plate'), 'place', target)
       for (let i = 0; i < 2; i++) work(target, 'use', find('timer'))
     }
   // Covering something can take many pieces of one material, and filling or heating can take many goes.
@@ -502,7 +502,8 @@ describe('the hand bath of Energy moves', () => {
     upTo('pour-one')
     for (let i = 0; i < 3; i++) act('beaker', 'use', 'water')
     act('sink', 'use', 'beaker')
-    for (const id of ['pour-one', 'beaker-on-one', 'start-one', 'heat-one', 'read-one']) attempt(id)
+    for (let i = 0; i < 2; i++) act('beaker', 'use', 'water')
+    for (const id of ['beaker-on-one', 'start-one', 'heat-one', 'read-one']) attempt(id)
     expect(session.isDone('read-one')).toBe(true)
   })
 
