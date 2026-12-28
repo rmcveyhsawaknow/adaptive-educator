@@ -1,0 +1,523 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "living-check",
+  "minutes": 20,
+  "title": "Show what you can do",
+  "summary": "Sixteen questions about life cycles, habitats, body parts and food webs.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-mouse",
+      "type": "order",
+      "skills": ["science.life.life-cycles"],
+      "prompt": "Put the life of a mouse in order.",
+      "entries": [
+        {
+          "id": "m1",
+          "text": "It is born with no fur, and its eyes are closed."
+        },
+        {
+          "id": "m2",
+          "text": "It drinks milk and grows fur."
+        },
+        {
+          "id": "m3",
+          "text": "It has babies of its own."
+        },
+        {
+          "id": "m4",
+          "text": "It gets old and dies."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What can only a grown mouse do?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The four parts are birth, growth, having young and death. Young mice are not ready to have babies.",
+      "difficulty": -1.8
+    },
+    {
+      "id": "check-arrow",
+      "type": "choice",
+      "skills": ["science.life.life-cycles"],
+      "prompt": "In a picture of a life cycle, an arrow goes from the grown dragonfly back to the egg. What does it show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The grown dragonfly turns into an egg again.",
+          "feedback": "A grown animal does not get young again. What can it do?"
+        },
+        {
+          "id": "b",
+          "text": "It lays eggs, and new lives begin."
+        },
+        {
+          "id": "c",
+          "text": "The egg grows into a dragonfly.",
+          "feedback": "That is true. But this arrow goes the other way."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where do new eggs come from?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The circle closes, because grown animals have young.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-salmon",
+      "type": "choice",
+      "skills": ["science.life.life-cycles"],
+      "prompt": "Nets catch all the grown salmon before they get back to their home river. What will be missing in the river after that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "new eggs"
+        },
+        {
+          "id": "b",
+          "text": "young salmon that hatched last year",
+          "feedback": "They were in the river before. What can the grown salmon no longer do?"
+        },
+        {
+          "id": "c",
+          "text": "water plants",
+          "feedback": "Salmon do not make water plants."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Why do the grown salmon swim back?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Grown salmon come back to lay eggs. If none gets there, the cycle breaks at that point.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-both",
+      "type": "choice",
+      "skills": ["science.life.life-cycles"],
+      "prompt": "A baby deer is born. It drinks milk and gets large. In the end, it gets old and dies. Which part of the life cycle of deer is missing in this story?",
+      "options": [
+        {
+          "id": "a",
+          "text": "birth",
+          "feedback": "The baby deer is born. That is in the story."
+        },
+        {
+          "id": "b",
+          "text": "growth",
+          "feedback": "It gets large. That is in the story."
+        },
+        {
+          "id": "c",
+          "text": "having young"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Name the four parts, and look for each one in the story.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The story tells about birth, growth and death. It leaves out that grown deer have young.",
+      "difficulty": -1.3
+    },
+    {
+      "id": "check-worms",
+      "type": "choice",
+      "skills": ["science.life.habitats"],
+      "prompt": "Earthworms need damp soil, and the sun dries them out. Where will you find the most earthworms?",
+      "options": [
+        {
+          "id": "a",
+          "text": "on a hot, dry beach with a lot of sand",
+          "feedback": "The sand is dry, and the sun is strong."
+        },
+        {
+          "id": "b",
+          "text": "under wet leaves in the shade"
+        },
+        {
+          "id": "c",
+          "text": "on a dry stone wall",
+          "feedback": "There is no damp soil."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Compare each place with what the worms need.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Under wet leaves it is damp, and the sun does not reach them. That fits what they need.",
+      "difficulty": -1.8
+    },
+    {
+      "id": "check-flood",
+      "type": "choice",
+      "skills": ["science.life.habitats"],
+      "prompt": "Here is a test with made-up numbers. Water stands on a field for some time, up to your ankles. Someone counts how many of 20 plants of each kind are still alive. What does the evidence show?",
+      "image": {
+        "src": "media/wet-field.svg",
+        "alt": "Bars for plants that are still alive, out of 20 of each kind: rice 19, corn 6, beans 0."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Rice does well here, and corn does less well."
+        },
+        {
+          "id": "b",
+          "text": "All three kinds of plants do well in a wet field.",
+          "feedback": "Look at the beans."
+        },
+        {
+          "id": "c",
+          "text": "Corn does better than rice.",
+          "feedback": "Which bar is longer?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Compare the bars.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "19 of 20 rice plants are alive, 6 of 20 corn plants, and no beans.",
+      "difficulty": -1.2
+    },
+    {
+      "id": "check-frost",
+      "type": "choice",
+      "skills": ["science.life.habitats"],
+      "prompt": "A gardener plants a cactus from a hot desert on a high mountain. It dies in the first frost. What explains it best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The mountain has fewer visitors.",
+          "feedback": "A cactus does not need visitors."
+        },
+        {
+          "id": "b",
+          "text": "The cactus did not try to get used to it.",
+          "feedback": "A plant cannot choose to change its body."
+        },
+        {
+          "id": "c",
+          "text": "The water in its stem froze."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is different on the mountain? What could that do to a stem full of water?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A thick stem full of water fits a hot, dry place. In frost, the water turns to ice and harms the plant.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-claim",
+      "type": "choice",
+      "skills": ["science.life.habitats"],
+      "prompt": "Omar says: “Frogs do better in Pond A than in Pond B.” What is the best evidence for that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pond A is prettier.",
+          "feedback": "That does not tell you about frogs."
+        },
+        {
+          "id": "b",
+          "text": "He counts 40 frogs at A and 6 at B."
+        },
+        {
+          "id": "c",
+          "text": "He once saw a very large frog at Pond A.",
+          "feedback": "One frog does not let you compare the ponds."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What lets you compare the two ponds?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "He counted at both ponds. So he can compare them.",
+      "difficulty": -0.8
+    },
+    {
+      "id": "check-jobs",
+      "type": "match",
+      "skills": ["science.life.body-structures"],
+      "prompt": "Match each structure to the way it helps.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "the long, sticky tongue of an anteater",
+          "right": "gets food"
+        },
+        {
+          "id": "p2",
+          "left": "the hard shell of a turtle",
+          "right": "keeps hunters out"
+        },
+        {
+          "id": "p3",
+          "left": "the wide tail fin of a whale",
+          "right": "pushes it through water"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Think of what the animal does with it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each structure has a job that fits the way the animal lives.",
+      "difficulty": -1.1
+    },
+    {
+      "id": "check-hummingbird",
+      "type": "choice",
+      "skills": ["science.life.body-structures"],
+      "prompt": "A hummingbird drinks nectar from deep, narrow flowers. Which structure helps it the most to do that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "its small feet",
+          "feedback": "It uses them to sit on a branch."
+        },
+        {
+          "id": "b",
+          "text": "its short neck",
+          "feedback": "A short neck does not help it to reach far into a flower."
+        },
+        {
+          "id": "c",
+          "text": "its long, thin beak"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What must reach the bottom of the flower?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The beak fits into the narrow flower and gets to the nectar at the bottom.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-bones",
+      "type": "choice",
+      "skills": ["science.life.body-structures"],
+      "prompt": "You fall off a swing and bump your head hard on soft grass. Which structure helps to protect your brain?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the hard bones of the skull"
+        },
+        {
+          "id": "b",
+          "text": "the lungs",
+          "feedback": "They take in oxygen."
+        },
+        {
+          "id": "c",
+          "text": "the muscles of your arms",
+          "feedback": "They can move your arms. But what is around your brain?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do you feel when you knock on your head gently?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The skull is a case of bone around the soft brain. Bones hold you up, and some also protect what is inside.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-root-cut",
+      "type": "choice",
+      "skills": ["science.life.body-structures"],
+      "prompt": "Someone moves a small tree and cuts off most of its roots. The soil is wet. Why do the leaves hang down soon?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The leaves can no longer catch light.",
+          "feedback": "They still can. What do they get from below?"
+        },
+        {
+          "id": "b",
+          "text": "The tree cannot take in enough water."
+        },
+        {
+          "id": "c",
+          "text": "The flowers cannot make seeds.",
+          "feedback": "That does not make the leaves hang down."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What job do roots have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Roots take in water. With few roots, too little water gets to the leaves.",
+      "difficulty": -0.1
+    },
+    {
+      "id": "check-web-hawk",
+      "type": "choice",
+      "skills": ["science.life.food-webs"],
+      "prompt": "Look at the web. Which two animals does the hawk eat?",
+      "image": {
+        "src": "media/oak-wood.svg",
+        "alt": "Arrows: acorns to mouse, mouse to owl and hawk, oak leaves to caterpillar, caterpillar to robin, robin to hawk."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "the owl and the mouse",
+          "feedback": "No arrow goes from the owl to the hawk."
+        },
+        {
+          "id": "b",
+          "text": "the robin and the caterpillar",
+          "feedback": "The caterpillar’s arrow goes to the robin."
+        },
+        {
+          "id": "c",
+          "text": "the robin and the mouse"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Find the arrows that end at the hawk.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two arrows go to the hawk. They start at the robin and at the mouse.",
+      "difficulty": -0.5
+    },
+    {
+      "id": "check-path",
+      "type": "order",
+      "skills": ["science.life.food-webs"],
+      "prompt": "Follow the matter. Put the steps in order, and start with what a plant takes in.",
+      "entries": [
+        {
+          "id": "p1",
+          "text": "air and water"
+        },
+        {
+          "id": "p2",
+          "text": "clover"
+        },
+        {
+          "id": "p3",
+          "text": "rabbit"
+        },
+        {
+          "id": "p4",
+          "text": "fox"
+        },
+        {
+          "id": "p5",
+          "text": "fungi and bacteria that break down the dead fox"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which one makes its own food? Who eats that?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The clover makes its food from air and water. Then the matter goes to the rabbit, the fox and the decomposers.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-compost",
+      "type": "choice",
+      "skills": ["science.life.food-webs"],
+      "prompt": "You put apple peels and dead leaves on a heap in the garden. After some months, there is dark soil. What happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Decomposers broke them down."
+        },
+        {
+          "id": "b",
+          "text": "They melted in the sun.",
+          "feedback": "Leaves do not melt."
+        },
+        {
+          "id": "c",
+          "text": "They dried up, and nothing is left of them.",
+          "feedback": "There is something left: the dark soil."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who feeds on dead leaves?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Bacteria, fungi and small animals fed on the peels and leaves. The nutrients are in the soil now, and plants can use them.",
+      "difficulty": 0
+    },
+    {
+      "id": "check-pot",
+      "type": "choice",
+      "skills": ["science.life.food-webs"],
+      "prompt": "Someone weighs dry soil and plants a tiny tree in it. For five years, the tree gets only water. It is now 70 kilograms heavier, but the dry soil has almost the same mass as before. What does that show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The tree is made of the soil in the pot.",
+          "feedback": "Then a lot of soil would be missing."
+        },
+        {
+          "id": "b",
+          "text": "Most of its matter is not from soil."
+        },
+        {
+          "id": "c",
+          "text": "The tree did not take in any matter.",
+          "feedback": "It got much heavier. That is new matter."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "How much soil is missing? How much heavier is the tree?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If the tree were built from soil, the soil would be gone. Its matter came from water and from the air around it.",
+      "difficulty": 0.5
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-can-live-there",
+  "title": "Who can live there?",
+  "summary": "Use evidence to tell who will do well in a place.",
+  "skills": ["science.life.habitats"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-pollen",
+        "type": "choice",
+        "skills": ["science.life.life-cycles"],
+        "prompt": "Bees visit the flowers of a plant. How does that help its life cycle?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They bring water to the roots.",
+            "feedback": "Bees do not carry water to plants."
+          },
+          {
+            "id": "b",
+            "text": "They bring pollen to the flowers."
+          },
+          {
+            "id": "c",
+            "text": "They keep the flowers warm at night.",
+            "feedback": "They stay for a moment only. What do they carry?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What sticks to a bee when it visits a flower?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Bees carry pollen from flower to flower. Then the flowers can make seeds.",
+        "difficulty": -1.2
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Trees in the sea",
+      "body": "Mangrove trees grow along warm coasts. At high tide, salt water floods the ground there, and they live. But in a place where it freezes, they die. Why is one place fine, and the other is not?",
+      "sources": ["mangroves"]
+    },
+    {
+      "id": "habitat",
+      "type": "text",
+      "title": "A place to live",
+      "body": "The place where a living thing finds food, water and room to live is its **habitat**. Each habitat is different: hot or cold, wet or dry, with a lot of food or a little."
+    },
+    {
+      "id": "hill",
+      "type": "image",
+      "title": "Same hill, three kinds of plants",
+      "image": {
+        "src": "media/dry-hill.svg",
+        "alt": "Bars for plants that are still alive, out of 10 of each kind: thick leaves 9, grass 5, fern 0."
+      },
+      "body": "Here is a test on a dry hill, with made-up numbers. Someone plants 10 of each kind and counts them after a summer. Some kinds do well, some do *less well*, and some cannot live there at all."
+    },
+    {
+      "id": "evidence",
+      "type": "text",
+      "title": "Do they fit?",
+      "body": "How do you explain that? Use **evidence**: what you see, count or measure. Say what the place is like. Say what the living thing has and needs. Then tell if the two fit. Mangroves fit a warm coast with salt water. They do not fit frost."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A sandy desert is dry and windy, and food is hard to find. Will a camel do well there? Give evidence.",
+      "work": [
+        "The place: blowing sand, soft ground, little food.",
+        "The camel can close its nostrils, so sand stays out. Its large, round feet do not sink in. The fat in its hump is a store of food.",
+        "Each problem of the place has something that fits it."
+      ],
+      "answer": "Yes. Its body fits the desert.",
+      "sources": ["camel-body"]
+    },
+    {
+      "id": "try-salamander",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "salamander",
+        "type": "choice",
+        "skills": ["science.life.habitats"],
+        "prompt": "A salamander has thin skin that must stay wet. Someone asks if it could live on a hot, dry hill without water. What do you say?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. It would like the warm sun.",
+            "feedback": "Think of its skin. What does the sun do to it?"
+          },
+          {
+            "id": "b",
+            "text": "Yes. It would soon grow thick skin.",
+            "feedback": "One animal cannot change its body because it needs to."
+          },
+          {
+            "id": "c",
+            "text": "No. Its skin would dry out."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the salamander need? Does the hill have it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The place is hot and dry, and the salamander must stay wet. The two do not fit.",
+        "difficulty": -1.3
+      },
+      "others": [
+        {
+          "id": "marsh-seeds",
+          "type": "choice",
+          "skills": ["science.life.habitats"],
+          "prompt": "In a made-up test, someone plants 20 seeds of each kind in a wet marsh. 18 reeds grow, 7 clover plants and no cactus. Which kind can live there, but does *less well*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the reeds",
+              "feedback": "18 of 20 is almost all of them."
+            },
+            {
+              "id": "b",
+              "text": "the clover"
+            },
+            {
+              "id": "c",
+              "text": "the cactus",
+              "feedback": "None of them grew. It cannot live there."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compare each number with 20.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Some of the clover grew, but fewer than half of the seeds.",
+          "difficulty": -1.7
+        },
+        {
+          "id": "moss-evidence",
+          "type": "choice",
+          "skills": ["science.life.habitats"],
+          "prompt": "Lena says: “More moss grows on the shady side of trees.” What would be the best evidence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She measures the moss on both sides of 20 trees."
+            },
+            {
+              "id": "b",
+              "text": "She finds one tree with moss on the shady side.",
+              "feedback": "One tree could be an exception. What about the sunny side?"
+            },
+            {
+              "id": "c",
+              "text": "She asks a friend, and the friend agrees.",
+              "feedback": "A friend can be wrong, too. What could Lena measure?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What lets her compare the shady side and the sunny side?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "She looks at many trees, and she can compare the two sides of each one.",
+          "difficulty": -0.8
+        }
+      ]
+    },
+    {
+      "id": "try-pond",
+      "type": "check",
+      "title": "One pond, two animals",
+      "item": {
+        "id": "ice-pond",
+        "type": "choice",
+        "skills": ["science.life.habitats"],
+        "prompt": "In winter, ice covers a pond. The turtles rest in the mud at the bottom until spring. The herons, which catch fish in open water, have to fly away. What does that show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Herons are weaker than turtles.",
+            "feedback": "A heron is strong. But what does it need to find food?"
+          },
+          {
+            "id": "b",
+            "text": "No animal can live at a pond that freezes over.",
+            "feedback": "The turtles stay there all winter."
+          },
+          {
+            "id": "c",
+            "text": "One place can suit one animal and not another."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who can stay? Who cannot? Why?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The turtles can wait in the mud. The herons need open water to catch food.",
+        "difficulty": -1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Which habitat would be hard for *you* without tools and clothes? What does your body need that the place does not have?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you look at body parts and the jobs they do."
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "leaf-and-meadow",
+  "minutes": 14,
+  "title": "A leaf, a body and a meadow",
+  "summary": "Look into a leaf and a body, grow a plant in two places, and change a food web.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.life.body-structures", "science.life.habitats", "science.life.food-webs"],
+  "difficulty": -0.5,
+  "goal": "First, put the slide with the leaf on the microscope. Set the magnification to 400 and the focus wheel to 70. Look for the tiny openings that let air in. Next, find out where a bean plant does well. Give it no light, as in a cave, and let 28 days pass. Then give it 12 hours of light a day, and compare. After that, use the body model. Show the system that takes in oxygen, and set the effort to 8. Then show the system that pumps the oxygen to the muscles. Last, use the food web. Take out one animal, so that the frogs have nothing to eat. Put it back. Then take out the one animal that eats frogs.",
+  "materials": [
+    {
+      "id": "scope",
+      "name": "Microscope",
+      "equipment": "microscope"
+    },
+    {
+      "id": "onion-slide",
+      "name": "Slide: onion skin",
+      "equipment": "slide",
+      "values": {
+        "specimen": 1
+      }
+    },
+    {
+      "id": "leaf-slide",
+      "name": "Slide: underside of a leaf",
+      "equipment": "slide",
+      "values": {
+        "specimen": 5
+      }
+    },
+    {
+      "id": "bean",
+      "name": "Bean plant",
+      "equipment": "plant"
+    },
+    {
+      "id": "body",
+      "name": "Body model",
+      "equipment": "body-model"
+    },
+    {
+      "id": "meadow",
+      "name": "Food web",
+      "equipment": "food-web"
+    }
+  ],
+  "stages": [
+    {
+      "id": "inside-leaf",
+      "title": "Look into a leaf",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "put-slide",
+          "instruction": "Put the slide with the leaf on the microscope.",
+          "action": "place",
+          "target": "leaf-slide",
+          "to": "scope",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Read the names of the two slides.",
+          "feedback": "That is the other slide. Take it off, and put the slide with the leaf there."
+        },
+        {
+          "id": "set-power",
+          "instruction": "Set the magnification to 400.",
+          "action": "set",
+          "target": "scope",
+          "check": {
+            "type": "equals",
+            "property": "magnification",
+            "value": "400"
+          },
+          "hint": "Choose the largest number.",
+          "feedback": "The magnification should be 400."
+        },
+        {
+          "id": "set-focus",
+          "instruction": "Turn the focus wheel to 70. Now the picture is sharp. Can you find the tiny openings that let air in?",
+          "action": "set",
+          "target": "scope",
+          "check": {
+            "type": "range",
+            "property": "focus",
+            "min": 70,
+            "max": 70
+          },
+          "hint": "Set the focus wheel to 70.",
+          "feedback": "The focus wheel should be at 70."
+        }
+      ]
+    },
+    {
+      "id": "two-places",
+      "title": "One plant, two places",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cave-light",
+          "instruction": "How would a bean plant do in a dark cave? Set its light to 0 hours a day.",
+          "action": "set",
+          "target": "bean",
+          "check": {
+            "type": "range",
+            "property": "light",
+            "min": 0,
+            "max": 0
+          },
+          "hint": "Set the light to 0.",
+          "feedback": "In a cave there is no light. Set the light to 0."
+        },
+        {
+          "id": "cave-days",
+          "instruction": "Let 28 days pass. Read how tall the plant is, and how its leaves look.",
+          "action": "set",
+          "target": "bean",
+          "check": {
+            "type": "range",
+            "property": "days",
+            "min": 28,
+            "max": 28
+          },
+          "hint": "Set the days to 28.",
+          "feedback": "The days should be 28."
+        },
+        {
+          "id": "sun-light",
+          "instruction": "Now a sunny field. Set the light to 12 hours a day, and compare. In which place does it do well? This is a model. A real bean plant would soon die in the dark.",
+          "action": "set",
+          "target": "bean",
+          "check": {
+            "type": "range",
+            "property": "light",
+            "min": 12,
+            "max": 12
+          },
+          "hint": "Set the light to 12.",
+          "feedback": "The light should be 12 hours a day."
+        }
+      ]
+    },
+    {
+      "id": "inside-body",
+      "title": "Look into a body",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "show-lungs",
+          "instruction": "Which system of the body takes in oxygen from the air? Show it on the body model.",
+          "action": "set",
+          "target": "body",
+          "check": {
+            "type": "equals",
+            "property": "system",
+            "value": "breathing"
+          },
+          "hint": "What do you do with air?",
+          "feedback": "Look for the system with the lungs.",
+          "find": true
+        },
+        {
+          "id": "work-hard",
+          "instruction": "Let the body work hard. Set the effort to 8, and read how fast the lungs fill.",
+          "action": "set",
+          "target": "body",
+          "check": {
+            "type": "range",
+            "property": "effort",
+            "min": 8,
+            "max": 8
+          },
+          "hint": "Set the effort to 8.",
+          "feedback": "The effort should be 8."
+        },
+        {
+          "id": "show-heart",
+          "instruction": "Which system pumps the oxygen to the muscles? Show it on the body model.",
+          "action": "set",
+          "target": "body",
+          "check": {
+            "type": "equals",
+            "property": "system",
+            "value": "heart-and-blood"
+          },
+          "hint": "What carries the oxygen? What pumps it?",
+          "feedback": "Look for the system with the pump.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "change-web",
+      "title": "Change the food web",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "hungry-frogs",
+          "instruction": "Look at the food web. Take out one animal, so that the frogs have nothing to eat.",
+          "action": "set",
+          "target": "meadow",
+          "check": {
+            "type": "equals",
+            "property": "grasshoppers",
+            "value": "gone"
+          },
+          "hint": "What do the frogs eat?",
+          "feedback": "First, make sure that all the animals are there. Then take out the one that frogs eat.",
+          "find": true
+        },
+        {
+          "id": "back-again",
+          "instruction": "See what happened to the frogs and the snakes. Then put that animal back.",
+          "action": "set",
+          "target": "meadow",
+          "check": {
+            "type": "equals",
+            "property": "grasshoppers",
+            "value": "there"
+          },
+          "hint": "The animal that you took out should be there again.",
+          "feedback": "The frogs need their food again. Put it back."
+        },
+        {
+          "id": "no-hunter",
+          "instruction": "Now take out the one animal that eats frogs. What happens to the frogs this time?",
+          "action": "set",
+          "target": "meadow",
+          "check": {
+            "type": "equals",
+            "property": "snakes",
+            "value": "gone"
+          },
+          "hint": "Read what the food web says about each animal.",
+          "feedback": "First, make sure that all the animals are there. Then take out the one that eats frogs.",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 14,
+    "passScore": 0.7
+  }
+}
