@@ -5,6 +5,7 @@ import { buildArranged, isArranged } from './arranging-models'
 import { COLOR, Kit } from '../look'
 import { DEVICES, LINKS, NETWORK, type DeviceId } from './network'
 import { buildMuseumPiece, isMuseumPiece } from './museum-table-models'
+import { buildTown, isTown } from './town-models'
 import { hex, plate } from './plate'
 import { boardOf, layout, MOST_BLOCKS, PROGRAM, run, squaresOf, blocksOn, type BlockKind } from './program'
 
@@ -421,7 +422,8 @@ export const isBoard = (equipment = ''): boolean =>
   Object.hasOwn(PROGRAM, equipment) ||
   Object.hasOwn(NETWORK, equipment) ||
   isArranged(equipment) ||
-  isMuseumPiece(equipment)
+  isMuseumPiece(equipment) ||
+  isTown(equipment)
 
 export function buildBoard(world: World, id: string, equipment: string): BoardModel {
   const model = isBlock(equipment)
@@ -430,9 +432,11 @@ export function buildBoard(world: World, id: string, equipment: string): BoardMo
       ? buildProgram(world, id)
       : isArranged(equipment)
         ? buildArranged(world, id, equipment)
-        : isMuseumPiece(equipment)
-          ? buildMuseumPiece(world, id, equipment)
-          : buildNetwork(world, id)
+        : isTown(equipment)
+          ? buildTown(world, id, equipment)
+          : isMuseumPiece(equipment)
+            ? buildMuseumPiece(world, id, equipment)
+            : buildNetwork(world, id)
   model.object.name = equipment
   return model
 }

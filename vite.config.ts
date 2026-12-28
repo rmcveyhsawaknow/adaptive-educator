@@ -46,6 +46,12 @@ const packageLicenses: Plugin = {
       fileName: 'licenses/adaptive-educator.txt',
       source: readFileSync('LICENSE'),
     })
+    // Data and pictures by others, with their credits
+    this.emitFile({
+      type: 'asset',
+      fileName: 'licenses/THIRD-PARTY-NOTICES.md',
+      source: readFileSync('THIRD-PARTY-NOTICES.md'),
+    })
   },
 }
 

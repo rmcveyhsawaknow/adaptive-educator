@@ -1,4 +1,5 @@
 import { tableRoom } from '../equipment/tabletop'
+import { midSentence } from '../equipment/outfit'
 import type { Thing } from '../interaction/world'
 import {
   angleBetween,
@@ -11,6 +12,17 @@ import {
   siteWords,
   WORLD_MAP,
 } from '../places/journey'
+import {
+  hasLayers,
+  layerControl,
+  PIN,
+  pinsIn,
+  ROUTE,
+  routeControls,
+  ROUTE_LOOKS,
+  routePlaces,
+  simulateLayers,
+} from '../places/layers'
 import type { WorldModule } from '../registry'
 
 const STEP = 5
@@ -19,10 +31,16 @@ const NEAR = 10
 
 /** The room with the globe, and a station for each site. Everything comes from the journey's content file. */
 export const createWorld: WorldModule['createWorld'] = ({ bay, journey = EMPTY_JOURNEY, materials }) => {
-  const { locations } = journey
+  const pins = pinsIn(materials)
+  const locations = journey.locations
+  /** What can be found on the globe: the places of the journey and the pins of the lab. */
+  const places = [...locations, ...pins]
+  const goals = routePlaces(journey, materials)
+  const routes = materials?.filter(({ equipment }) => equipment === ROUTE) ?? []
   const sites = locations.flatMap(({ site, ...location }) => (site ? [{ ...location, site }] : []))
   const world = tableRoom({
-    materials,
+    // Pins and routes belong to the globe, and everything else has its own place.
+    materials: materials?.filter(({ equipment }) => equipment !== PIN && equipment !== ROUTE),
     // A course names the location. Without a site, it is found on the globe.
     start: sites.some(({ id }) => id === bay) ? siteId(bay!) : GLOBE_ROOM,
     stations: [
@@ -62,6 +80,7 @@ export const createWorld: WorldModule['createWorld'] = ({ bay, journey = EMPTY_J
             value: 0,
             unit: 'degrees',
           },
+          ...(hasLayers(materials) ? [layerControl] : []),
         ],
       },
       {
@@ -69,7 +88,7 @@ export const createWorld: WorldModule['createWorld'] = ({ bay, journey = EMPTY_J
         name: 'world map',
         station: GLOBE_ROOM,
         about: `A flat map of the world on the wall. It shows every place at once, but it makes land near the poles look too wide.${
-          locations.length ? ` Marked on it: ${locations.map(({ name }) => name).join(', ')}.` : ''
+          places.length ? ` Marked on it: ${places.map(({ name }) => name).join(', ')}.` : ''
         }`,
       },
       ...locations.map(({ id, name, about, site }): Thing => ({
@@ -78,6 +97,25 @@ export const createWorld: WorldModule['createWorld'] = ({ bay, journey = EMPTY_J
         about,
         station: GLOBE_ROOM,
         leadsTo: site && siteId(id),
+      })),
+      ...pins.map(({ id, name, material, latitude, longitude }): Thing => ({
+        id,
+        name: `pin for ${name}`,
+        label: name,
+        equipment: PIN,
+        material,
+        about: `A blue pin on the globe at ${coordinates(latitude, longitude)}.`,
+        station: GLOBE_ROOM,
+      })),
+      ...routes.map(({ id, name }, i): Thing => ({
+        id,
+        name: midSentence(name),
+        label: name,
+        equipment: ROUTE,
+        material: id,
+        about: `A spool on the cabinet with a ${ROUTE_LOOKS[i % ROUTE_LOOKS.length]!.name} thread. The thread shows the shortest way between places, on the globe and on the map.`,
+        station: GLOBE_ROOM,
+        controls: routeControls(goals),
       })),
       ...sites.flatMap(({ id: location, site }) =>
         site.points.map(({ id, name, about }): Thing => ({ id, name, about, station: siteId(location) })),
@@ -91,20 +129,20 @@ export const createWorld: WorldModule['createWorld'] = ({ bay, journey = EMPTY_J
     longitude: world.value(globe, 'longitude') as number,
   })
   const turnTo = (id: string | null) => {
-    const location = locations.find((other) => other.id === id)
+    const location = places.find((other) => other.id === id)
     if (!location) return
     world.setValue(globe, 'latitude', Math.round(location.latitude))
     world.setValue(globe, 'longitude', Math.round(location.longitude))
     return location
   }
-  world.addEffect(({ action, target }) => {
+  world.addEffect(({ action, target, property }) => {
     if (action === 'inspect') {
       const location = turnTo(target)
       return location && { message: `It is at ${coordinates(location.latitude, location.longitude)}.` }
     }
-    if (action !== 'set' || target !== globe) return
+    if (action !== 'set' || target !== globe || property === 'layer') return
     const at = middle()
-    const [nearest] = locations
+    const [nearest] = places
       .map((location) => ({ name: location.name, distance: angleBetween(at, location) }))
       .sort((a, b) => a.distance - b.distance)
     const near = nearest && nearest.distance <= NEAR ? ` ${nearest.name} is near it.` : ''
@@ -117,5 +155,7 @@ export const createWorld: WorldModule['createWorld'] = ({ bay, journey = EMPTY_J
     pointed = world.pointed
     turnTo(world.focus)
   })
+  // After that, so that it reads where the globe has turned to.
+  simulateLayers(world, globe, places, middle)
   return world
 }

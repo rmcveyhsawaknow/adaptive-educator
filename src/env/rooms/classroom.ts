@@ -1,5 +1,5 @@
 import { Group, PerspectiveCamera, Scene, Vector3 } from 'three'
-import { addWorkTable } from '../equipment/work-table'
+import { setTableIn } from '../equipment/set-table'
 import type { GradeBand } from '../../schema/content'
 import { COLOR, contactShadows, Kit, lightRoom, SIZE } from '../look'
 import type { InteractionSetup } from '../interaction/view'
@@ -122,7 +122,7 @@ function buildThings({ desk }: Age) {
   return { notebook, seating: chart, globe, plant: pot }
 }
 
-export const create: SceneModule['create'] = (_context, { gradeBand = '3-5' }, world) => {
+export const create: SceneModule['create'] = async (_context, { gradeBand = '3-5' }, world) => {
   const age = AGES[gradeBand]
   const scene = new Scene()
   const things = buildThings(age)
@@ -151,7 +151,7 @@ export const create: SceneModule['create'] = (_context, { gradeBand = '3-5' }, w
       library: { eye: new Vector3(-1.7, 1.55, 0.45), target: new Vector3(-2.95, 0.8, -1.35) },
     },
   }
-  const setTable = addWorkTable(scene, world, interaction, [0.2, 0, 1.6])
+  const setTable = await setTableIn(scene, world, interaction, [0.2, 0, 1.6])
 
   return {
     scene,

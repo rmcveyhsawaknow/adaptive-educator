@@ -92,3 +92,31 @@ export const HISTORY: Lab['materials'] = [
   material('art-city'),
   material('art-waves', 1, { warm: 1 }),
 ]
+
+/** A globe with layers, and a route between three pins. */
+export const LANDS_AND_ROUTES: Lab['materials'] = [
+  material('globe', 1, { layers: 1 }),
+  { ...material('map-pin', 1, { latitude: 41.9, longitude: 12.5 }), id: 'rome', name: 'Rome' },
+  { ...material('map-pin', 1, { latitude: 39.7, longitude: 67 }), id: 'samarkand', name: 'Samarkand' },
+  { ...material('map-pin', 1, { latitude: 34.3, longitude: 108.9 }), id: 'xian', name: "Xi'an" },
+  { ...material('route'), id: 'road', name: 'Silk road' },
+]
+
+/** A town to lay out. */
+export const TOWN: Lab['materials'] = [
+  material('town-map', 1, { river: 3 }),
+  material('town-house', 3),
+  ...[
+    'apartments',
+    'school',
+    'shop',
+    'park',
+    'forest',
+    'farm',
+    'factory',
+    'hospital',
+    'library',
+    'fire-station',
+    'station',
+  ].map((kind) => material(`town-${kind}`)),
+]

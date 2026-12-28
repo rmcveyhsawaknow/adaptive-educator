@@ -1,7 +1,7 @@
 import { Group, Light, PerspectiveCamera, Scene, Vector3, type Object3D } from 'three'
 import { disposeTree } from '../core/resources'
-import { WORK_TABLE } from '../equipment/tabletop'
-import { addWorkTable } from '../equipment/work-table'
+import { WORK_TABLE } from '../equipment/order'
+import { setTableIn } from '../equipment/set-table'
 import type { World } from '../interaction/world'
 import type { InteractionSetup } from '../interaction/view'
 import { COLOR, contactShadows, Kit, lightRoom, SIZE } from '../look'
@@ -157,7 +157,7 @@ function buildSmallThings() {
   return { book, globe, paint: cards }
 }
 
-export const create: SceneModule['create'] = (_context, _request, world) => {
+export const create: SceneModule['create'] = async (_context, _request, world) => {
   const scene = new Scene()
   const small = buildSmallThings()
   const wall = new Surface(1.16, 0.76)
@@ -217,7 +217,7 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
       chair: { eye: new Vector3(0.75, 1.55, 1.35), target: new Vector3(1.0, 0.7, -1.2) },
     },
   }
-  const setTable = addWorkTable(scene, world, interaction, TABLE_AT)
+  const setTable = await setTableIn(scene, world, interaction, TABLE_AT)
   return {
     scene,
     camera: new PerspectiveCamera(42, 1, 0.1, 40),

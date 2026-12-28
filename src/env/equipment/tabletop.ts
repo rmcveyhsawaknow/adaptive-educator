@@ -3,7 +3,9 @@ import { World, type Reading, type Station, type Thing } from '../interaction/wo
 import { ARRANGING, simulateArranging } from './arranging'
 import { inches } from './inches'
 import { MATH_TABLE, simulateMath } from './math-table'
+import { WORK_TABLE } from './order'
 import { MUSEUM_TABLE, simulateMuseumTable } from './museum-table'
+import { simulateTown, TOWN_TABLE } from './town'
 import { NETWORK, simulateNetwork } from './network'
 import { PROGRAM, simulateProgram } from './program'
 import { midSentence, outfit, type Catalog } from './outfit'
@@ -12,7 +14,6 @@ import { midSentence, outfit, type Catalog } from './outfit'
 // No three.js here. `tabletop-models.ts` has a model for each equipment id.
 
 /** The station that such a room gets when a lab brings materials. */
-export const WORK_TABLE = 'work-table'
 
 /** The whole fraction strip, in inches. */
 const WHOLE_INCHES = 12
@@ -86,6 +87,7 @@ export const TABLETOP = {
   ...NETWORK,
   ...ARRANGING,
   ...MUSEUM_TABLE,
+  ...TOWN_TABLE,
   pencil: { name: 'pencil', about: 'A sharp pencil.', movable: true },
   highlighter: {
     name: 'highlighter',
@@ -131,6 +133,7 @@ export function tableRoom({ stations, things, start, materials }: TableRoom): Wo
   simulateNetwork(world)
   simulateArranging(world)
   simulateMuseumTable(world)
+  simulateTown(world)
   return world
 }
 

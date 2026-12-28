@@ -687,3 +687,51 @@ test('objects go on a timeline and pictures on a wall, and the dates can be show
     }),
   ).toEqual([true, 0, true])
 })
+
+test('the globe shows layers and a route, and both maps follow', async ({ page }) => {
+  await openFixture(page, 'room.html?room=world-location&materials=layers')
+  await page.waitForFunction(() => window.room)
+  const act = (id: string) => page.locator(`.env-actions [data-action="${id}"]`)
+  const look = () =>
+    page.evaluate(() => {
+      window.room.stage.step(16)
+      return document.querySelector('canvas')!.toDataURL()
+    })
+  const plain = await look()
+  await act('choose.layer.climate:my-globe').press('Enter')
+  await expect(page.locator('.map-key')).toContainText('cold winters')
+  const climates = await look()
+  expect(climates).not.toBe(plain)
+  await act('choose.from.rome:road').press('Enter')
+  await act('choose.to.xian:road').press('Enter')
+  await expect(page.getByText(/It goes from Rome to Xi'an, about 8,\d+ kilometers/).first()).toBeAttached()
+  expect(await look()).not.toBe(climates)
+  // Five climates, and the route on a white line
+  await expect(page.locator('.world-map svg > g path')).toHaveCount(7)
+  await act('choose.layer.map:my-globe').press('Enter')
+  await expect(page.locator('.map-key')).toBeHidden()
+  await expect(page.locator('.world-map svg > g path')).toHaveCount(2)
+})
+
+test('a town is laid out with the keyboard', async ({ page }) => {
+  await openFixture(page, 'room.html?room=classroom&materials=town')
+  await page.waitForFunction(() => window.room)
+  const act = (id: string) => page.locator(`.env-actions [data-action="${id}"]`)
+  for (const id of ['town-house', 'town-park']) {
+    await act(`pick-up:my-${id}`).press('Enter')
+    await act('receive:my-town-map').press('Enter')
+  }
+  const across = act('slider.across:my-town-park').locator('input')
+  await across.press('ArrowRight') // over the river
+  await expect(across).toHaveAttribute('aria-valuetext', 'column D')
+  await expect(page.getByText(/The lab town park is on D1/).first()).toBeAttached()
+  expect(
+    await page.evaluate(() => {
+      window.room.stage.step(16)
+      return [
+        window.room.world.value('my-town-map', 'farthest-park'),
+        window.room.stage.stats.drawCalls < 100,
+      ]
+    }),
+  ).toEqual([3, true])
+})

@@ -39,6 +39,38 @@ In the room with the [globe](places.md), a material with `"equipment": "globe"` 
 - A place of the journey is named when it is near the middle, and looking closely at its marker turns the globe to it. When finding a place is the task, use a journey without it.
 - The globe must not have the id of a place in the journey.
 
+### Layers, pins and routes
+
+```json
+"materials": [
+  { "id": "globe", "name": "Globe", "equipment": "globe", "values": { "layers": 1 } },
+  { "id": "rome", "name": "Rome", "equipment": "map-pin", "values": { "latitude": 41.9, "longitude": 12.5 } },
+  { "id": "xian", "name": "Xi'an", "equipment": "map-pin", "values": { "latitude": 34.3, "longitude": 108.9 } },
+  { "id": "road", "name": "Silk road", "equipment": "route" }
+]
+```
+
+**Layers.** With `"layers": 1` the learner chooses what the globe and both flat maps show, with the setting `layer`. After each turn they read what the layer shows in the middle. These values are there with any layer, so a check does not depend on the choice.
+
+| `layer` | What it shows | Value of the globe for checks |
+| --- | --- | --- |
+| `map` | Land and sea | `latitude`, `longitude` |
+| `climate` | Five main climates | `climate`: `tropical`, `dry`, `mild`, `cold-winters`, `polar`, `sea`, or `unknown` on a small island |
+| `population` | Cities with a million people or more, larger dots for more people | `cities`: how many are within 1,000 kilometers of the middle |
+| `plates` | 15 plates and their edges | `plate`, such as `pacific`, `north-american` or `juan-de-fuca`. `near-edge`: true within about 500 kilometers of another plate |
+
+- The climates are those of 1986 to 2010, in cells of 2 degrees, so a mountain range or a narrow coast can have the climate beside it. The globe turns to a pin in whole degrees. Tasks work best in the middle of a large area, and not close to the edge of a climate or a plate.
+- The cities show where many people live close together. People in villages and smaller towns are not on it, so say "large cities" and not "population" in the text.
+- Small plates are part of the large plate beside them, as on the map of the US Geological Survey.
+
+**Pins.** A `map-pin` marks a place for this lab, without a journey. Each has an entry of its own and needs `latitude` and `longitude`. A pin works like a marker of the journey: it is named when it is near the middle, and looking closely at it turns the globe to it. A pin must not have the id of a place in the journey, or the lab can't open.
+
+**Routes.** A `route` is a colored thread. The learner sets its start `from`, a stop on the way `via` and its end `to`. Each is the id of a pin, or of a place in the journey when the lab has no pins. `none` stands for no place. Two to six places are enough, because each is an action of its own. Up to three routes have their own colors.
+
+- It follows the shortest way over the ground, which looks curved on the flat map. A real road or sea route is longer. Say so.
+- `kilometers` is its length, rounded to 10, or 0 without a start and an end. `direction` is the way it sets off, one of eight from `north` to `northwest`.
+- Check each of the settings in a `set` step with `target` the route, such as `{ "type": "equals", "property": "from", "value": "rome" }`.
+
 ## Things for the work table
 
 | `equipment` | What it is, and what checks can use |
@@ -172,6 +204,26 @@ A check can read these:
 Use one `set` step on the timeline or the wall, as for a row: the learner arranges freely, and it counts when they press Check. Don't split it into two steps, because a step that is done is not looked at again.
 
 To compare things, use a `tray` for each side with a name such as "Only in 1900" and "Then and now". Four to six objects or cards lie side by side on a tray, or two framed pictures.
+
+### A town map
+
+The learner lays out a town on a map with 6 columns, A to F, and 4 rows, 1 at the top. North is at the top. A new piece takes the first free square, and its settings `across`, 1 to 6, and `down`, 1 to 4, move it. On a taken square the two swap. After each move the learner reads where the piece is, what is beside it and how far it is from a home.
+
+| `equipment` | What it is |
+| --- | --- |
+| `town-map` | `values`: `river`, a column from 2 to 5 that a river fills. Nothing can go there, and a piece moves on to the other side. Bridges cross it, so distances do not change |
+| `town-house`, `town-apartments` | Homes |
+| `town-school`, `town-shop`, `town-library`, `town-hospital`, `town-fire-station`, `town-station` | Services. The last one is a train station |
+| `town-park`, `town-forest`, `town-farm`, `town-factory` | Other uses of land |
+
+| Value of the map | What it is |
+| --- | --- |
+| `pieces` | How many pieces are on it |
+| `farthest-<kind>`, such as `farthest-park` | Blocks from the home that is farthest from one to its nearest one, or 99 while there is no home or none of this kind. For "every home is at most 2 blocks from a park", use a `range` with `"min": 1, "max": 2` |
+| `nearest-<kind>`, such as `nearest-factory` | Blocks from a factory to the nearest home, or 0 while one is missing. For "no home is closer than 3 blocks to the factory", use a `range` with `"min": 3, "max": 90`. Never let 0 pass, or an empty map does too |
+| `<kind>-from-<other>`, such as `school-from-park` | The way from the park to the school: `north`, `northeast` and so on, or `none` while there is not exactly one of each. North is straight up, and northeast is anywhere up and to the right |
+
+`<kind>` is the id without `town-`, such as `fire-station`. Distances count along the streets. A step checks one value, so give a plan with two rules two steps, and add a last step on `pieces` that says to look at the whole map again. A step that is done is not looked at again.
 
 ### Programs
 

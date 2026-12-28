@@ -63,6 +63,8 @@ export interface SceneModule {
 export interface Room {
   world(): Promise<WorldModule>
   scene(): Promise<SceneModule>
+  /** What the scene downloads only for a lab: the table with its materials. */
+  table?(): Promise<unknown>
   /** What else the room is built from, apart from the variant and bay. It is built again when one changes. */
   follows?: ('gradeBand' | 'materials' | 'wing' | 'journey')[]
   /** Words that stand beside the room in 3D and in 2D. */
@@ -84,17 +86,21 @@ export interface GuidePreference extends LearnerSpacePreference {
 
 export type Rooms = Partial<Record<EnvironmentId, Room>> & Record<'study-nook', Room>
 
+const table = () => import('./equipment/work-table')
+
 /** Every room that is built. A kind without a room yet uses the study nook. */
 export const ROOMS: Rooms = {
   classroom: {
     world: () => import('./rooms/classroom.world'),
     scene: () => import('./rooms/classroom'),
+    table,
     follows: ['gradeBand'],
     choices: { company: ['seating', 'company'] },
   },
   'study-nook': {
     world: () => import('./rooms/study-nook.world'),
     scene: () => import('./rooms/study-nook'),
+    table,
     choices: { theme: ['paint', 'theme'], time: ['window', 'time'], lamp: ['lamp', 'on'] },
   },
   workshop: {
@@ -111,12 +117,14 @@ export const ROOMS: Rooms = {
   museum: {
     world: () => import('./rooms/museum.world'),
     scene: () => import('./rooms/museum'),
+    table,
     words: () => import('./museum/label'),
     follows: ['wing'],
   },
   'world-location': {
     world: () => import('./rooms/world-location.world'),
     scene: () => import('./rooms/world-location'),
+    table,
     words: () => import('./places/words'),
     follows: ['journey'],
   },
@@ -304,7 +312,9 @@ export class EnvironmentGuide {
     if (!navigator.onLine) return
     const { room } = roomFor(placeFor(setting, this.#preference()).environment, this.#rooms)
     // The scene is not needed in 2D, and it brings three.js with it.
-    const parts = this.#view.state.flat ? [room.world()] : [room.world(), room.scene()]
+    const flat = this.#view.state.flat
+    const parts: (Promise<unknown> | undefined)[] = [room.world()]
+    if (!flat) parts.push(room.scene(), setting.materials && room.table?.())
     Promise.all(parts).catch(() => {})
   }
 }

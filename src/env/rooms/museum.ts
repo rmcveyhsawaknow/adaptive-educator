@@ -2,7 +2,7 @@ import { Group, PerspectiveCamera, Scene, Vector3, type Object3D } from 'three'
 import { COLOR, contactShadows, Kit, lightRoom, SIZE } from '../look'
 import { buildForm } from '../museum/forms'
 import { EMPTY_WING, wallIds, type WingRoom } from '../museum/wing'
-import { addWorkTable } from '../equipment/work-table'
+import { setTableIn } from '../equipment/set-table'
 import type { InteractionSetup } from '../interaction/view'
 import type { SceneModule } from '../registry'
 import { Surface } from '../surface'
@@ -94,7 +94,11 @@ async function loadPicture(src: string, signal: AbortSignal): Promise<HTMLImageE
   }
 }
 
-export const create: SceneModule['create'] = ({ signal }, { bay, wing = EMPTY_WING, media }, world) => {
+export const create: SceneModule['create'] = async (
+  { signal },
+  { bay, wing = EMPTY_WING, media },
+  world,
+) => {
   const scene = new Scene()
   const objects: Record<string, Object3D> = {}
   const views: Record<string, { eye: Vector3; target: Vector3 }> = {}
@@ -147,7 +151,7 @@ export const create: SceneModule['create'] = ({ signal }, { bay, wing = EMPTY_WI
   const interaction: InteractionSetup = { world, objects, views }
   // The table for a lab stands in the room that the course names.
   const start = galleries.get(bay ?? '')?.x ?? 0
-  const setTable = addWorkTable(scene, world, interaction, [start, 0, 1])
+  const setTable = await setTableIn(scene, world, interaction, [start, 0, 1])
   const xOf = (id: string) => galleries.get(id)?.x ?? start
   let station = ''
   const camera = new PerspectiveCamera(46, 1, 0.1, 40)

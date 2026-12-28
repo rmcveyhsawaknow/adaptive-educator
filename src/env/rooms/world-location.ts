@@ -31,8 +31,9 @@ import {
 import { LAND, MAP } from '../places/land'
 import { fanOutOnGlobe } from '../places/globe-pins'
 import { fanOut } from '../places/pins'
-import { addWorkTable } from '../equipment/work-table'
-import { WORK_TABLE } from '../equipment/tabletop'
+import { mapShapes, mapState, pinsIn, ROUTE, ROUTE_LOOKS, routePlaces, type Shape } from '../places/layers'
+import { setTableIn } from '../equipment/set-table'
+import { WORK_TABLE } from '../equipment/order'
 import type { InteractionSetup } from '../interaction/view'
 import type { SceneModule } from '../registry'
 
@@ -48,34 +49,56 @@ const FLAT_MAP = { x: -1.1, y: 1.7, width: 1.9 }
 
 const hex = (color: number) => `#${color.toString(16).padStart(6, '0')}`
 
-/** The world map for the globe and the wall. North is up and the middle is where 0° and 0° meet. */
-function drawMap(): CanvasTexture {
+/**
+ * The world map for the globe and the wall. North is up and the middle is where 0° and 0° meet. Call `draw` again
+ * when what lies on the map changes.
+ */
+function drawMap(): { texture: CanvasTexture; draw(shapes: Shape[]): void } {
   const canvas = document.createElement('canvas')
   canvas.width = 1024
   canvas.height = 512
   const context = canvas.getContext('2d')!
   context.scale(canvas.width / MAP.width, canvas.height / MAP.height)
-  context.fillStyle = hex(COLOR.denim)
-  context.fillRect(0, 0, MAP.width, MAP.height)
-  context.fillStyle = '#a9c08a'
-  context.fill(new Path2D(LAND))
-  context.strokeStyle = 'rgba(247, 241, 227, 0.45)'
-  for (let degrees = 0; degrees <= 360; degrees += 30) {
-    context.lineWidth = degrees === 180 ? 5 : 2
-    context.beginPath()
-    context.moveTo(degrees * 5, 0)
-    context.lineTo(degrees * 5, MAP.height)
-    context.stroke()
-    if (degrees > 180) continue
-    context.lineWidth = degrees === 90 ? 5 : 2
-    context.beginPath()
-    context.moveTo(0, degrees * 5)
-    context.lineTo(MAP.width, degrees * 5)
-    context.stroke()
-  }
   const texture = new CanvasTexture(canvas)
   texture.colorSpace = SRGBColorSpace
-  return texture
+  const draw = (shapes: Shape[]) => {
+    context.fillStyle = hex(COLOR.denim)
+    context.fillRect(0, 0, MAP.width, MAP.height)
+    context.fillStyle = '#a9c08a'
+    const land = new Path2D(LAND)
+    context.fill(land)
+    const put = ({ d, fill, line, width = 1, onLand }: Shape) => {
+      context.save()
+      if (onLand) context.clip(land)
+      const path = new Path2D(d)
+      if (fill) context.fillStyle = fill
+      if (fill) context.fill(path)
+      if (line) context.strokeStyle = line
+      context.lineWidth = width
+      context.lineJoin = 'round'
+      if (line) context.stroke(path)
+      context.restore()
+    }
+    shapes.forEach(put)
+    // Where another map covers the sea too, the coast is drawn again.
+    if (shapes.length) put({ d: LAND, line: 'rgba(32, 40, 52, 0.55)', width: 2 })
+    context.strokeStyle = 'rgba(247, 241, 227, 0.45)'
+    for (let degrees = 0; degrees <= 360; degrees += 30) {
+      context.lineWidth = degrees === 180 ? 5 : 2
+      context.beginPath()
+      context.moveTo(degrees * 5, 0)
+      context.lineTo(degrees * 5, MAP.height)
+      context.stroke()
+      if (degrees > 180) continue
+      context.lineWidth = degrees === 90 ? 5 : 2
+      context.beginPath()
+      context.moveTo(0, degrees * 5)
+      context.lineTo(MAP.width, degrees * 5)
+      context.stroke()
+    }
+    texture.needsUpdate = true
+  }
+  return { texture, draw }
 }
 
 /** A point on the globe before it is turned, as three.js wraps the map around a sphere. */
@@ -200,31 +223,64 @@ function buildGlobeRoom(texture: CanvasTexture) {
   return { group, globe, ball, spin, map }
 }
 
-export const create: SceneModule['create'] = (_context, { bay, journey = EMPTY_JOURNEY }, world) => {
+export const create: SceneModule['create'] = async (
+  _context,
+  { bay, journey = EMPTY_JOURNEY, materials },
+  world,
+) => {
   const scene = new Scene()
   const objects: Record<string, Object3D> = {}
   const views: Record<string, { eye: Vector3; target: Vector3 }> = {}
-  const texture = drawMap()
+  const { texture, draw } = drawMap()
   const { group: room, globe, ball, spin, map } = buildGlobeRoom(texture)
   scene.add(room)
   // The markers are things of their own, so the globe is only the ball.
   const globeId = globeIn(world)
   objects[globeId] = ball
   objects[WORLD_MAP] = map
+  const pins = pinsIn(materials)
+  const places = routePlaces(journey, materials)
+  let drawn: string | undefined
+  const drawAgain = () => {
+    const now = mapState(world, globeId)
+    if (now === drawn) return
+    drawn = now
+    draw(mapShapes(world, globeId, places))
+  }
+  drawAgain()
+  for (const [i, { id }] of world.things.filter(({ equipment }) => equipment === ROUTE).entries()) {
+    const spool = new Kit()
+      .cylinder(0.075, 0.02, COLOR.oak, { at: [0, 0.01, 0] }, 16)
+      .cylinder(
+        0.055,
+        0.09,
+        new Color(ROUTE_LOOKS[i % ROUTE_LOOKS.length]!.color).getHex(),
+        { at: [0, 0.065, 0] },
+        16,
+      )
+      .cylinder(0.075, 0.02, COLOR.oak, { at: [0, 0.12, 0] }, 16)
+      .build()
+    spool.position.set(FLAT_MAP.x - 0.6 + i * 0.3, 0.64, WALL + 0.3)
+    room.add(spool)
+    objects[id] = spool
+  }
   views[GLOBE_ROOM] = { eye: EYE.clone(), target: new Vector3(-0.05, 1.35, -1.9) }
 
   const flatMarks = new Kit()
+  const markers = [
+    ...journey.locations.map((one) => ({ ...one, color: one.site ? COLOR.coral : COLOR.brass })),
+    ...pins.map((one) => ({ ...one, color: COLOR.denim })),
+  ]
   const heads = fanOutOnGlobe(
-    journey.locations.map(({ latitude, longitude }) => onGlobe(latitude, longitude, 1)),
+    markers.map(({ latitude, longitude }) => onGlobe(latitude, longitude, 1)),
     PIN.gap / (RADIUS + PIN.height),
   )
-  const marks = journey.locations.map(({ latitude, longitude }) => ({
+  const marks = markers.map(({ latitude, longitude }) => ({
     x: (longitude / 360) * FLAT_MAP.width,
     y: (latitude / 180) * (FLAT_MAP.width / 2),
   }))
   const flatHeads = fanOut(marks, 0.042)
-  for (const [i, { id, latitude, longitude, site }] of journey.locations.entries()) {
-    const color = site ? COLOR.coral : COLOR.brass
+  for (const [i, { id, latitude, longitude, color }] of markers.entries()) {
     const base = onGlobe(latitude, longitude, RADIUS)
     const head = heads[i]
       .clone()
@@ -248,11 +304,11 @@ export const create: SceneModule['create'] = (_context, { bay, journey = EMPTY_J
         turn: [0, 0, Math.atan2(to.y - from.y, to.x - from.x)],
       })
   }
-  if (journey.locations.length) {
-    const pins = flatMarks.build()
-    pins.traverse((node) => (node.raycast = () => {})) // a tap there is meant for the map
-    pins.position.copy(map.position)
-    room.add(pins)
+  if (markers.length) {
+    const dots = flatMarks.build()
+    dots.traverse((node) => (node.raycast = () => {})) // a tap there is meant for the map
+    dots.position.copy(map.position)
+    room.add(dots)
   }
 
   const sites = new Map<string, { group: Group; site: Site }>()
@@ -275,7 +331,7 @@ export const create: SceneModule['create'] = (_context, { bay, journey = EMPTY_J
   const interaction: InteractionSetup = { world, objects, views }
   // The table for a lab stands where the course happens: at a site, or beside the globe.
   const start = sites.has(siteId(bay ?? '')) ? siteId(bay!) : GLOBE_ROOM
-  const setTable = addWorkTable(scene, world, interaction, [-0.4, 0, start === GLOBE_ROOM ? 0.8 : 5])
+  const setTable = await setTableIn(scene, world, interaction, [-0.4, 0, start === GLOBE_ROOM ? 0.8 : 5])
   const camera = new PerspectiveCamera(46, 1, 0.1, 200)
   let station = ''
   /** The rooms trade places while the learner blinks, so nobody flies through the wall. */
@@ -314,6 +370,7 @@ export const create: SceneModule['create'] = (_context, { bay, journey = EMPTY_J
       if (station !== world.station) arrive()
       setTable({ delta, reducedMotion })
       if (!room.visible) return
+      drawAgain()
       const { turn, tilt } = goal()
       const k = reducedMotion ? 1 : 1 - Math.exp(-delta * 5)
       // The short way around

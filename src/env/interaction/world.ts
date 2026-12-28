@@ -31,6 +31,8 @@ export interface NumberControl {
   among?: boolean
   /** What going up and down is called, when it is a move, such as "Move it to the right". */
   moves?: readonly [up: string, down: string]
+  /** The model of the thing says where it went, because it can go on past the value. */
+  toldByModel?: boolean
 }
 
 /** The value with its unit, as every view shows it. */
@@ -411,9 +413,11 @@ export class World {
       const next = this.#clamp(thing.id, control, (value as number) + change)
       if (next === value) continue
       const move = control.moves?.[change > 0 ? 0 : 1]
-      const label = move
-        ? `${move}, to ${control.show ? '' : 'place '}${shown(control, next)}`
-        : `${word} the ${control.name} to ${shown(control, next)}`
+      const label = control.toldByModel
+        ? move!
+        : move
+          ? `${move}, to ${control.show ? '' : 'place '}${shown(control, next)}`
+          : `${word} the ${control.name} to ${shown(control, next)}`
       add(`${key}.${property}`, label, { action: 'set', target: thing.id, property, value: next }, property)
     }
   }
@@ -577,7 +581,7 @@ export class World {
       if (consequence?.message) messages.push(consequence.message)
       readings.push(...(consequence?.readings ?? []))
     }
-    const outcome: Outcome = { deed, done: true, message: messages.join(' ') }
+    const outcome: Outcome = { deed, done: true, message: messages.filter(Boolean).join(' ') }
     if (readings.length) {
       outcome.readings = readings
       this.#readings = [...this.#readings, ...readings]
@@ -631,7 +635,7 @@ export class World {
           const { label } = control.options.find((option) => option.value === value)!
           return `${sentence(control.name)}: ${label}.`
         }
-        return `${sentence(control.name)}: ${shown(control, value as number)}.`
+        return control.toldByModel ? '' : `${sentence(control.name)}: ${shown(control, value as number)}.`
       }
       case 'mark':
         if (value === false) return `You took the mark off the ${thing.name}.`
