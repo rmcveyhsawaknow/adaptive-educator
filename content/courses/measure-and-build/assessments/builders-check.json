@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "builders-check",
-  "minutes": 20,
+  "minutes": 23,
   "title": "Builder’s check",
-  "summary": "Twelve questions and one joint that you mark and nail at the bench.",
+  "summary": "Twelve questions, one task with a model, and one joint that you mark and nail at the bench.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -325,6 +325,69 @@
       ],
       "explanation": "Together the boards are $\\frac{6}{8}$ + $\\frac{7}{8}$ = $\\frac{13}{8}$ inches thick. Take away $\\frac{1}{8}$: $\\frac{12}{8}$ = $1\\frac{1}{2}$ inches.",
       "difficulty": 1.45
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["practical.tools.fasteners"],
+      "prompt": "Show how a screw pulls two boards together, with no hints.",
+      "explanation": "The head pushes on the upper board while the thread pulls on the lower one. In step 4 the screw is still turning, and the boards are not yet pressed together.",
+      "difficulty": 0.7,
+      "points": 1,
+      "sources": ["fine"],
+      "goal": "Make the boards transparent. Look closely at the part of the screw that pushes on the upper board. Then stop at the step in which the screw turns in, but the gap between the boards is still open.",
+      "materials": [
+        {
+          "id": "test-joint",
+          "name": "Screw joint",
+          "equipment": "study-model",
+          "model": "screw-joint"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-clear",
+              "instruction": "Make the boards transparent.",
+              "action": "set",
+              "target": "test-joint",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-head",
+              "instruction": "Look closely at the part of the screw that pushes on the upper board.",
+              "action": "inspect",
+              "target": "test-joint-screw-head",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The thread slides through the upper board. Which part of the screw is too wide to slide through?"
+            },
+            {
+              "id": "t-bite",
+              "instruction": "Stop at the step in which the screw turns in, but the gap is still open.",
+              "action": "set",
+              "target": "test-joint",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "In this step the screw is there, but the boards do not touch yet."
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "nail-a-joint",
