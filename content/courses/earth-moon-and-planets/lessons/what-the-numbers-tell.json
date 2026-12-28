@@ -5,7 +5,7 @@
   "summary": "Read data about the planets, and find patterns.",
   "skills": ["science.earth.solar-system"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 12,
+  "minutes": 14,
   "steps": [
     {
       "id": "recall",
@@ -15,7 +15,7 @@
         "id": "recall-scale",
         "type": "choice",
         "skills": ["science.earth.solar-system"],
-        "prompt": "In a scale model, Earth is a grape. Why is Neptune 30 blocks away?",
+        "prompt": "In a scale model, Earth is a pea, 80 yards from the Sun. Why does Neptune stand more than a mile away?",
         "options": [
           {
             "id": "a",
@@ -39,9 +39,9 @@
             "cost": 0.25
           }
         ],
-        "explanation": "Earth is one block away. Neptune is 30 times as far from the Sun as Earth.",
+        "explanation": "Neptune is 30 times as far from the Sun as Earth. In the model it is 30 times as far, too.",
         "difficulty": 0.8,
-        "sources": ["os-planets"]
+        "sources": ["nssdc-facts"]
       }
     },
     {
@@ -59,15 +59,15 @@
       "id": "two-groups",
       "type": "text",
       "title": "Rocky or giant",
-      "body": "The planets form two groups. Mercury, Venus, Earth and Mars are small. They are made mostly of rock and metal. Jupiter, Saturn, Uranus and Neptune are huge. They are made mostly of gas, liquid and ice, and you could not stand on them. All four have rings.",
-      "sources": ["os-planets"]
+      "body": "The planets form two groups. Mercury, Venus, Earth and Mars are small. They are made mostly of rock and metal. Jupiter, Saturn, Uranus and Neptune are huge. They are made mostly of gas, liquid and ice, and Jupiter has no real ground to stand on. All four have rings.",
+      "sources": ["nasa-system", "nasa-jupiter"]
     },
     {
       "id": "year",
       "type": "text",
       "title": "Longer years",
       "body": "There is another pattern. The farther a planet is from the Sun, the longer its year. It has farther to go. The pull of the Sun is also weaker out there, so the planet moves more slowly.",
-      "sources": ["nssdc-ratio", "os-gravity"]
+      "sources": ["nssdc-facts", "sp-gravity"]
     },
     {
       "id": "surface",
@@ -93,6 +93,30 @@
       },
       "body": "Data also show what a world is like inside and outside. The **crust** is its hard outer layer of rock. The **atmosphere** is the layer of gas around it. Earth has a thick one, Mars a thin one, and the Moon almost none. The **radius** goes from the center to the surface. Now compare: which world has the thickest crust *for its size*?",
       "sources": ["nasa-earth", "nasa-mars", "nasa-moon", "nasa-moon-in"]
+    },
+    {
+      "id": "inside",
+      "type": "scene",
+      "title": "Into the Moon",
+      "cue": "focus",
+      "target": "the-moon",
+      "model": "the-moon",
+      "view": "cutaway",
+      "step": "today",
+      "body": "For its size, the Moon has the thickest crust of the three. Here it is, cut open. Most of it is the **mantle**, a thick layer of solid rock. In the middle is the **core**. It has a lot of iron. Its outer part is melted, and its inner part is solid.\n\nLook at the edge. On the right is the side that faces Earth. There the crust is about 40 km thick. On the far side, on the left, it is about 60 km.",
+      "sources": ["nasa-moon", "nasa-moon-in"]
+    },
+    {
+      "id": "plains",
+      "type": "scene",
+      "title": "Why is it dark there?",
+      "cue": "focus",
+      "target": "the-moon",
+      "model": "the-moon",
+      "view": "complete",
+      "step": "lava-rises",
+      "body": "When you look at the Moon, you see dark patches. Here you see how they began. Long ago, huge rocks hit the Moon and left wide, round basins. Later, glowing lava came up from below and filled many of them. Then it cooled and turned into dark rock. So a look at the ground can tell you what happened billions of years ago.",
+      "sources": ["nasa-form", "asu-moon"]
     },
     {
       "id": "worked",
@@ -168,7 +192,7 @@
           ],
           "explanation": "Mercury, Venus, Earth and Mars are the rocky planets.",
           "difficulty": 0.5,
-          "sources": ["os-planets"]
+          "sources": ["nasa-system"]
         },
         {
           "id": "ceres",
@@ -250,7 +274,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "Next: “Moon, seasons and a long road”. You will move the Moon and Earth yourself."
+      "body": "Next: “A cut through the Moon”. You will look for the layers yourself. After that, you move the Moon and Earth."
     }
   ]
 }
