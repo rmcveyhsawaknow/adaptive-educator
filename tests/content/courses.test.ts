@@ -1651,3 +1651,30 @@ describe('the lathe of Measure to a thousandth', () => {
     expect(session.isDone('check-bar')).toBe(false)
   })
 })
+
+describe('the car of Find the fault', () => {
+  const lab = () => startLab('find-the-fault', 'it-only-clicks')
+
+  it('stops hands on the battery without glasses, gloves or with the key on', async () => {
+    const { session, world, upTo, act } = await lab()
+    upTo('key-off')
+    world.perform(`put-back:${world.held}`)
+    // The brush stays on the board until the glasses are on
+    expect(world.perform('pick-up:brush')).toMatchObject({ done: false, unsafe: true })
+    act('glasses', 'wear')
+    act('battery', 'use', 'brush')
+    expect(session.alarm?.name).toBe('Working on the battery with the key on')
+    session.goOn()
+    act('key', 'switch-off')
+    act('battery', 'use', 'brush')
+    expect(session.alarm?.name).toBe('Brushing the battery posts without gloves')
+    expect(world.value('battery', 'corroded')).toBe(1)
+  })
+
+  it('does not take the charger for the brush', async () => {
+    const { session, upTo, act } = await lab()
+    upTo('mend')
+    act('battery', 'use', 'charger')
+    expect(session.isDone('mend')).toBe(false)
+  })
+})
