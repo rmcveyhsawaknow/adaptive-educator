@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "interest-and-errors",
+  "title": "Interest and errors",
+  "summary": "Measure how far off a guess is, and find what a loan costs.",
+  "skills": ["math.ratios.percent-change"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-tax",
+        "type": "numeric",
+        "skills": ["math.ratios.percent-change"],
+        "prompt": "A book costs \\$25. 6% sales tax is added. How much do you pay in all, in dollars?",
+        "answer": 26.5,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "How much is 6% of \\$25?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1.06 × 25 = 26.50.",
+        "difficulty": 0.7,
+        "mistakes": [
+          {
+            "answer": 1.5,
+            "feedback": "That is only the tax."
+          },
+          {
+            "answer": 31,
+            "feedback": "You added \\$6. But 6% of 25 is less than that."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Off by ten",
+      "body": "Rosa guesses how many beans are in a big jar. There are 500, and Rosa is off by 10. Omar guesses the beans in a cup. There are 50, and Omar is off by 10, too. Are both guesses equally good?"
+    },
+    {
+      "id": "error",
+      "type": "text",
+      "title": "How far off?",
+      "body": "Compare the mistake with the *true* number. This is the **percent error**. For the jar: 10 ÷ 500 = 2%. For the cup: 10 ÷ 50 = 20%. Rosa’s guess is much better.",
+      "sources": ["im-error"]
+    },
+    {
+      "id": "worked-error",
+      "type": "example",
+      "problem": "Lin guesses that a walk takes 34 minutes. It really takes 40. What is the percent error?",
+      "work": ["Lin is off by 40 − 34 = 6 minutes.", "Compare with the true time: 6 ÷ 40 = 0.15."],
+      "answer": "The percent error is 15%."
+    },
+    {
+      "id": "try-error",
+      "type": "check",
+      "title": "How far off?",
+      "item": {
+        "id": "guess-length",
+        "type": "numeric",
+        "skills": ["math.ratios.percent-change"],
+        "prompt": "Ben guesses that a board is 75 cm long. It is really 60 cm long. What is his percent error?",
+        "answer": 25,
+        "unit": "percent",
+        "hints": [
+          {
+            "text": "How far off is he? Compare that with the *true* length.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He is off by 15 cm. 15 ÷ 60 = 0.25, and that is 25%.",
+        "difficulty": 0.9,
+        "mistakes": [
+          {
+            "answer": 15,
+            "feedback": "That is how many centimeters he is off."
+          },
+          {
+            "answer": 20,
+            "feedback": "You compared with his guess, 75. Compare with the true length."
+          },
+          {
+            "answer": 125,
+            "feedback": "His guess is 125% of the true length. How far *off* is it?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "interest",
+      "type": "text",
+      "title": "What a loan costs",
+      "body": "If you borrow money, you pay **interest**. That is a percent of the amount, for each year. For *simple* interest, multiply the amount, the rate and the years. \\$400 at 5% for 3 years: 400 × 0.05 × 3 = \\$60. If you save money at a bank, the bank pays you.",
+      "sources": ["os-interest"]
+    },
+    {
+      "id": "commission",
+      "type": "text",
+      "title": "A part of the sale",
+      "body": "Some workers get a **commission**. That is a percent of what they sell. With 4% commission, someone who sells a \\$9,000 boat gets 0.04 × 9,000 = \\$360.",
+      "sources": ["os-commission"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Samira wants to borrow \\$600 for a used laptop. Bank A asks for 6% simple interest a year, for 2 years. Bank B asks for no interest, but for a **fee** of \\$75. That is a fixed price for the loan. Which loan costs less?",
+      "work": ["Bank A: 600 × 0.06 × 2 = \\$72.", "Bank B: \\$75."],
+      "answer": "Bank A costs \\$3 less. Samira pays back 600 + 72 = \\$672 in all."
+    },
+    {
+      "id": "try-interest",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "scooter-loan",
+        "type": "numeric",
+        "skills": ["math.ratios.percent-change"],
+        "prompt": "Leo borrows \\$250 at 8% simple interest a year. He pays it back after 3 years. How many dollars of interest does he pay?",
+        "answer": 60,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "How much interest is it for one year?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8% of 250 is 20 for each year. 3 × 20 = 60.",
+        "difficulty": 0.8,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "That is one year. He borrows for 3 years."
+          },
+          {
+            "answer": 310,
+            "feedback": "That is all he pays back. How much of it is interest?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "commission-house",
+          "type": "numeric",
+          "skills": ["math.ratios.percent-change"],
+          "prompt": "A person who sells furniture gets 3% commission. They sell a sofa for \\$1,200. How many dollars do they get?",
+          "answer": 36,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "How much is 1% of \\$1,200?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.03 × 1,200 = 36.",
+          "difficulty": 0.5,
+          "mistakes": [
+            {
+              "answer": 360,
+              "feedback": "That is 30%."
+            },
+            {
+              "answer": 400,
+              "feedback": "You divided by 3. How much is 1%?"
+            }
+          ]
+        },
+        {
+          "id": "years-needed",
+          "type": "numeric",
+          "skills": ["math.ratios.percent-change"],
+          "prompt": "Ivy saves \\$500 at 4% simple interest a year. After how many years has she earned \\$70 of interest?",
+          "answer": 3.5,
+          "unit": "years",
+          "hints": [
+            {
+              "text": "How much interest does she get in one year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One year gives 0.04 × 500 = \\$20. 70 ÷ 20 = 3.5 years.",
+          "difficulty": 1.3,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "That is the interest for one year, in dollars."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A scale is off by 5 grams. When does that matter, and when does it not? Think of a letter, a cake and medicine."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Draw it to scale”. You will make a whole room fit on a sheet of paper."
+    }
+  ]
+}

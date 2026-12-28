@@ -1,0 +1,212 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "rates-with-fractions",
+  "title": "Rates with fractions",
+  "summary": "Find a unit rate when the numbers are fractions.",
+  "skills": ["math.ratios.proportions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Who is faster?",
+      "body": "Jonas walks $\\frac{1}{2}$ kilometer in $\\frac{1}{8}$ of an hour. Mia walks $\\frac{3}{4}$ kilometer in $\\frac{1}{6}$ of an hour. Mia got farther, but she also walked longer. Who is faster?"
+    },
+    {
+      "id": "same-idea",
+      "type": "text",
+      "title": "How far in one hour?",
+      "body": "To compare, find out how far each one gets in *one* hour. That is the unit rate. The idea does not change when the numbers are fractions: divide the kilometers by the hours."
+    },
+    {
+      "id": "line",
+      "type": "image",
+      "title": "Step by step",
+      "image": {
+        "src": "media/walk-line.svg",
+        "alt": "Two number lines. Above: 0 to four eighths of an hour. Below: 0 to 2 kilometers, in steps of one half."
+      },
+      "body": "Every $\\frac{1}{8}$ of an hour, Jonas gets $\\frac{1}{2}$ kilometer farther. One hour has 8 eighths. So he gets 8 × $\\frac{1}{2}$ = 4 kilometers in an hour."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How fast is Mia? She walks $\\frac{3}{4}$ kilometer in $\\frac{1}{6}$ hour.",
+      "work": [
+        "Divide the distance by the time: $\\frac{3}{4}$ ÷ $\\frac{1}{6}$.",
+        "Dividing by $\\frac{1}{6}$ is the same as multiplying by 6, because an hour has 6 sixths.",
+        "$\\frac{3}{4}$ × 6 = $\\frac{18}{4}$ = 4.5"
+      ],
+      "answer": "Mia walks 4.5 kilometers per hour. Jonas walks 4. So Mia is faster."
+    },
+    {
+      "id": "try-rate",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "tub",
+        "type": "numeric",
+        "skills": ["math.ratios.proportions"],
+        "prompt": "A hose fills $\\frac{3}{4}$ of a pool in $\\frac{1}{2}$ hour. At this speed, how many pools does it fill in one hour?",
+        "answer": 1.5,
+        "unit": "pools",
+        "hints": [
+          {
+            "text": "How many half hours are in one hour?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{3}{4}$ ÷ $\\frac{1}{2}$ = $\\frac{3}{4}$ × 2 = 1.5. In the second half hour, it fills $\\frac{3}{4}$ again.",
+        "difficulty": 0.65,
+        "mistakes": [
+          {
+            "answer": 0.375,
+            "feedback": "You multiplied by one half. In a whole hour, the hose fills *more* than in half an hour."
+          },
+          {
+            "answer": 0.75,
+            "feedback": "That is in half an hour."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "snail",
+          "type": "numeric",
+          "skills": ["math.ratios.proportions"],
+          "prompt": "A snail crawls $\\frac{1}{3}$ meter in $\\frac{1}{6}$ hour. How many meters does it crawl in one hour?",
+          "answer": 2,
+          "unit": "meters",
+          "hints": [
+            {
+              "text": "How many sixths of an hour make one hour?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One hour has 6 sixths. 6 × $\\frac{1}{3}$ = 2.",
+          "difficulty": 0.4,
+          "mistakes": [
+            {
+              "answer": 0.5,
+              "feedback": "You divided the other way around. Divide the meters by the hours."
+            }
+          ]
+        },
+        {
+          "id": "which-divide",
+          "type": "choice",
+          "skills": ["math.ratios.proportions"],
+          "prompt": "A dough uses $\\frac{2}{3}$ cup of sugar for $\\frac{1}{2}$ cup of butter. How much sugar goes with *one* cup of butter?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\frac{1}{3}$ cup",
+              "feedback": "You multiplied by $\\frac{1}{2}$. One cup is more than half a cup, so you need more sugar."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{4}{3}$ cups"
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{3}{4}$ cup",
+              "feedback": "That is the butter for one cup of sugar."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What must you do to half a cup to get one cup?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\frac{2}{3}$ ÷ $\\frac{1}{2}$ = $\\frac{2}{3}$ × 2 = $\\frac{4}{3}$. For twice the butter, you need twice the sugar.",
+          "difficulty": 0.9
+        }
+      ]
+    },
+    {
+      "id": "worked-part",
+      "type": "example",
+      "problem": "A team builds $\\frac{3}{5}$ kilometer of a bike path in $\\frac{3}{4}$ of a week. How much do they build in one week?",
+      "work": [
+        "Go to one fourth of a week first: $\\frac{3}{5}$ ÷ 3 = $\\frac{1}{5}$ kilometer.",
+        "A week has 4 fourths. 4 × $\\frac{1}{5}$ = $\\frac{4}{5}$.",
+        "That is the same as $\\frac{3}{5}$ ÷ $\\frac{3}{4}$ = $\\frac{3}{5}$ × $\\frac{4}{3}$ = $\\frac{4}{5}$."
+      ],
+      "answer": "They build $\\frac{4}{5}$ kilometer in a week. That is 0.8 kilometers."
+    },
+    {
+      "id": "try-part",
+      "type": "check",
+      "title": "Part of an hour",
+      "item": {
+        "id": "pump",
+        "type": "numeric",
+        "skills": ["math.ratios.proportions"],
+        "prompt": "A pump empties $\\frac{1}{2}$ of a tank in $\\frac{2}{3}$ of an hour. What part of the tank does it empty in one hour? Type a decimal.",
+        "answer": 0.75,
+        "hints": [
+          {
+            "text": "How much does it empty in one third of an hour?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In $\\frac{1}{3}$ hour, it empties $\\frac{1}{4}$ of the tank. In 3 thirds, that is $\\frac{3}{4}$, or 0.75.",
+        "difficulty": 1,
+        "mistakes": [
+          {
+            "answer": 1.5,
+            "feedback": "You multiplied by 3. But $\\frac{2}{3}$ hour times 3 makes 2 hours, not one."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "two-printers",
+          "type": "choice",
+          "skills": ["math.ratios.proportions"],
+          "prompt": "Printer A prints $\\frac{2}{5}$ of a poster in $\\frac{1}{10}$ hour. Printer B prints $\\frac{1}{2}$ of the same poster in $\\frac{1}{6}$ hour. Which one is faster?",
+          "options": [
+            {
+              "id": "a",
+              "text": "printer A"
+            },
+            {
+              "id": "b",
+              "text": "printer B",
+              "feedback": "It prints more of the poster, but it also takes longer. How much is it in one hour?"
+            },
+            {
+              "id": "c",
+              "text": "They are equally fast.",
+              "feedback": "Find the posters in one hour for each."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many posters does each printer finish in one hour?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A: $\\frac{2}{5}$ × 10 = 4 posters in an hour. B: $\\frac{1}{2}$ × 6 = 3 posters in an hour.",
+          "difficulty": 0.9
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Explain it",
+      "body": "Why does dividing by $\\frac{1}{8}$ give a bigger number? Explain it with a walk or a cake."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Proportional or not?” Does twice as much always cost twice as much?"
+    }
+  ]
+}
