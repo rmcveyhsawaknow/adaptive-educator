@@ -1,4 +1,5 @@
-import { AssessmentSession } from '../assessment/session.ts'
+import { partsResult } from '../assessment/parts-view.ts'
+import { AssessmentSession, type AssessmentResult } from '../assessment/session.ts'
 import { createAssessmentView } from '../assessment/view.ts'
 import { createTaskView, type OpenRoom } from '../assessment/task-view.ts'
 import { bookmarkSaver, readBookmark } from '../bookmark.ts'
@@ -42,6 +43,19 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
     void scene?.show(place).then(shown)
     return () => void scene?.show(room)
   }
+  /** For an assessment across disciplines, with the names of the skills to review. */
+  const renderResult = async (result: AssessmentResult) => {
+    const parts = result.parts ?? []
+    const subjects = new Set(parts.flatMap(({ review }) => review.map((skill) => skill.split('.')[0]!)))
+    // Without the names, the result by discipline still helps.
+    const files = await Promise.allSettled([...subjects].map(content.skills))
+    const names = new Map(
+      files.flatMap((file) =>
+        file.status === 'fulfilled' ? file.value.skills.map(({ id, name }) => [id, name] as const) : [],
+      ),
+    )
+    return partsResult(result, parts, (skill) => names.get(skill))
+  }
   const view = createAssessmentView({
     session,
     media,
@@ -62,6 +76,7 @@ export const assessment: ShowScreen<ActivityRoute> = async (context, { course: c
       save(now.done ? undefined : { kind: 'assessment', ...now })
     },
     onExit: () => go(back),
+    ...(assessment.parts && { renderResult }),
   })
   return {
     title: assessment.title,

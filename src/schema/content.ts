@@ -664,6 +664,29 @@ export const assessmentSchema = z.strictObject({
       })
       .describe('Each next item is picked by information gain'),
   ]),
+  parts: z
+    .array(
+      z.strictObject({
+        id,
+        title: label,
+        domains: z
+          .array(
+            z
+              .string()
+              .regex(
+                /^[a-z0-9-]+\.[a-z0-9-]+$/,
+                'Use a subject and a domain, such as "engineering.fluids"',
+              ),
+          )
+          .min(1)
+          .refine(uniqueValues, 'The same domain is listed twice'),
+        floor: share.describe('The least share of its points, from 0 to 1'),
+      }),
+    )
+    .min(2)
+    .refine(uniqueIds, uniqueIdsMessage)
+    .optional()
+    .describe('Disciplines with a result of their own. To pass, the learner reaches the floor of each'),
   items: z.array(itemSchema).min(1).refine(uniqueIds, uniqueIdsMessage),
 })
 

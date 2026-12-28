@@ -41,6 +41,7 @@ import {
   needRecords,
 } from './fields.ts'
 import { stateSchema, type StateFacts, type StateSubject } from './states.ts'
+import { covers, PARTS } from '../engine/parts.ts'
 import { checkSkills } from '../engine/skill-graph.ts'
 
 export interface ContentProblem {
@@ -646,6 +647,18 @@ function checkCourse(
         checkPowders(item.materials, file, ['items', i], report)
       }
       item.skills.forEach((skill) => assessed.add(skill))
+    })
+    assessment.parts?.forEach((part, i) => {
+      if (assessment.delivery.mode === 'adaptive')
+        report(file, ['parts', i], 'Parts need fixed delivery, so that every learner is asked about each')
+      const items = assessment.items.filter(({ skills }) => skills.some((skill) => covers(part, skill)))
+      const points = items.reduce((sum, item) => sum + (item.points ?? 1), 0)
+      if (points < PARTS.minPoints)
+        report(
+          file,
+          ['parts', i],
+          `Only ${points} points are about this. Ask for at least ${PARTS.minPoints}`,
+        )
     })
     if (assessment.delivery.mode === 'adaptive' && assessment.delivery.maxItems > assessment.items.length)
       report(file, ['delivery', 'maxItems'], `There are only ${assessment.items.length} items`)

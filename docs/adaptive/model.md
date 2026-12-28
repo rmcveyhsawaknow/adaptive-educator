@@ -450,6 +450,22 @@ own work = Σ trust × (estimate - own average) / (Σ trust + 1 / 0.8²), over t
 - **No bad news.** The match is never shown. There is no word for a poor fit, only a mark on good ones.
 - **Age.** Suggestions are for the learner from grade 6. Below that they belong on the page for grown-ups.
 
+## 15. A test across disciplines (#671)
+
+| | |
+| --- | --- |
+| Inputs | The points of each task or question, the skills it is about, and the disciplines of the test, each with a floor |
+| Cold start | None. It rests on this test alone |
+| Outputs | Passed or not, a result for each discipline, and what to review in it |
+
+- **Evidence.** Each answer counts as evidence for all its skills, as in every assessment (section 2). So a capstone moves the estimates in all disciplines, and through them strengths, fields and the plan.
+- **Result of a discipline.** The share of points of every task with a skill in it. A task that needs two disciplines counts in both.
+- **Passing.** The whole test must reach its pass score and every discipline its floor. A strong discipline never makes up for a weak one. With at least 4 points each, one slip does not decide.
+- **What to strengthen.** The disciplines below their floor, the weakest first, each with up to three skills that went least well.
+- **Limits.** A discipline has few tasks, so its result is a rough one. The text says what to strengthen and never that a learner is unable. A learner can take the test again.
+
+A floor of 0.6 with a pass score of 0.7 is a good start (*assumed*). In the simulation, with 8 tasks for each of five disciplines, a learner who is strong in one of them is told to strengthen each of the other four at least 9 times in 10, and a learner who is strong in all passes at least 9 times in 10.
+
 ## Sources
 
 1. Scammacca, Fall and Roberts, 2015, [Benchmarks for Expected Annual Academic Growth](https://pmc.ncbi.nlm.nih.gov/articles/PMC4696502).
