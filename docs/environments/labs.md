@@ -51,6 +51,68 @@ In the room with the [globe](places.md), a material with `"equipment": "globe"` 
 | `card`, `chart` | Up to 12 cards go on a chart |
 | `pencil`, `highlighter` | Mark a card. `marked` is then true |
 
+### For counting, measuring and algebra
+
+Each of these has a value that a check can read. The learner reads what a setting does in words too, such as "3 rows of 4", so a task also works without the picture.
+
+| `equipment` | What it is, and what checks can use |
+| --- | --- |
+| `base-ten` | `values`: `cubes`, which is 1, 10, 100 or 1000, for a small cube, a rod, a flat or a large cube. Add `value` when a block stands for something else, such as 0.1 for a rod when the flat is one whole |
+| `coin`, `bill` | `values`: `cents`, such as 25 or 500. Coins of 1, 5, 10, 25 and 50 cents have their true sizes next to each other. Name each one, such as "Dime". Nothing is written on them |
+| `mat` | Up to 24 pieces go on it. `total` is what its blocks are worth together, and `cents` is the money on it. A `tray` has both too |
+| `shape-piece` | `values`: `sides`, from 3 to 12, or 0 for a circle, and 4 unless set. All sides are equal. With 4 sides, `width` makes it longer than it is high, such as 2 |
+| `tile-grid` | The learner sets `rows` and `columns`, from 1 to 12. It gives `area` and `perimeter`. With `layers` in its `values`, from 2 to 6, it has cubes in place of tiles, the learner also sets `high`, and it gives `volume` |
+| `number-line` | `values`: `from`, `to` and `step`, which are 0, 10 and 1 unless set. For thirds or sixths use `parts` in place of `step`, such as 3, and the numbers are written as fractions. `start` for where the marker is first, and `label-every` for which numbers are written. At most 11 are. The learner sets `at`. For a fraction, check a small range, such as 0.33 to 0.34 |
+| `clock` | The learner sets `hour`, from 1 to 12, and `minute`, in fives. `values`: `minute-step` 1 for single minutes, and `start-hour` |
+| `pan-balance` | The learner sets `left-bags`, `left-ones`, `right-bags` and `right-ones`, from 0 to 12. `values`: `bag`, the weight of each bag, 3 unless set, and `start-left-bags` and so on for what is in the pans first, also at most 12. `balanced` is true when both sides weigh the same |
+| `cube`, `square-pyramid`, `triangular-prism` | The learner sets `fold`, from 0 for flat to 100 for closed, in steps of 25. The learner reads how the faces lie when it is flat and how the edges run when it is closed |
+| `cylinder`, `cone`, `sphere` | To look at, pick up and sort |
+
+- **Make a number**: a `place` step with the blocks as `target`, the mat as `to` and a range on `total`. Give a step for each kind of block, with a range that goes up: 200, then 230, then 234. The stage must be `"ordered": true`, because 200 cannot be read any more once the rods are on. For a stage in any order, check `placed` for each kind of block. Set out more blocks than are needed.
+- **Set a time**: two steps, one for `hour` and one for `minute`. The hour hand moves on with the minutes, as on a real clock.
+- **Solve an equation**: for 2 bags and 3 = 9, take 3 from each side in two steps, and then set each side to one bag and what it weighs. One bag is not named anywhere, so ask for the answer in the reflection or on a number line.
+- A balance that is level at the start says so. Ask for a change on both sides, not only for `balanced`.
+- The numbers of faces, edges and corners are never told, so a question about them can follow the lab. A step cannot ask for them.
+- Other starting values are not read. A tile grid always starts with 1 row of 1.
+
+### Graphs
+
+A `graph-board` is a sheet with two axes. What the learner can move on it comes from its `values`. It has one point unless they name something.
+
+| `values` | What the learner sets, and what checks can use |
+| --- | --- |
+| `x-from`, `x-to`, `x-step`, and the same for `y` | The axes, from -10 to 10 in steps of 1 unless set. Everything on the graph moves by these steps |
+| `points`: 0 to 4 | Points A to D. `x1` and `y1`, `x2` and `y2`, and so on |
+| `join`: 1 | With 2 points, a line through both. It gives `join-slope`, `join-start`, which is its height at 0, and `length`, the distance from A to B |
+| `join`: 2 | With 3 or 4 points, a shape. It gives `area` and `perimeter`. When two sides cross, `area` is `none` and no check on it passes |
+| `lines`: 1 or 2 | `slope` and `start`, and `slope-2` and `start-2`. Two lines give `cross-x` and `cross-y`. `slope-step` is 0.5 unless set. Slopes go from -10 to 10, and further when the axes need it, such as 0 to 600 miles over 10 hours |
+| `curve`: 1 | A parabola: `vertex-x`, `vertex-y` and `stretch`, from -5 to 5. `stretch-step` is 0.25 unless set |
+| `curve`: 2 | Growth or decay: `first`, the height at 0, and `factor`, which it is multiplied by for each 1 across, up to 4. `factor-step` is 0.1 unless set. Growth of 5% needs 0.05. Count years from 0, not from 1900 |
+| `curve`: 3 | A wave: `height`, `period` and `middle`, with angles in full turns, not degrees |
+| `tangent`: 1 | With a curve, a line that touches it. The learner sets `at`, and `steepness` is the slope there |
+| `dot-1-x`, `dot-1-y`, up to 20 | Dots that are drawn already. They have to be on the grid. With a line or a curve, `miss` is how far they are above or below it on average. With two lines, it is about the first |
+| `given-slope`, `given-start` | A dashed line that is drawn already. With a point, `on-line` is true when point A is on it. The page also says whether the point is above or below |
+| `given-stretch`, `given-vertex-x`, `given-vertex-y` | A dashed parabola that is drawn already, also with `on-line` |
+
+Any setting can start somewhere else with `start-` and its name, such as `start-x1` or `start-slope`.
+
+```json
+{
+  "id": "graph",
+  "name": "Graph of the taxi fare",
+  "equipment": "graph-board",
+  "values": { "x-from": 0, "x-to": 10, "y-from": 0, "y-to": 30, "lines": 1, "slope-step": 1 }
+}
+```
+
+- Each setting is a step of its own. To place a point, ask for how far across first and then how far up.
+- To read a line, give it with `given-slope` and `given-start`, and ask for `on-line`, or for the height at 0. Someone who cannot see the graph is told up to five places it goes through, with the height at 0 and the turning point among them. Use lines that go through whole steps.
+- To fit a line to data, check a range on `slope`, then on `start`. The page says how many dots are above and below.
+- The learner reads where two lines cross, as others see it. Ask for the lines, or for what the crossing means.
+- Name the graph after what it shows. The axes have no names of their own, so say in the instruction what goes across and what goes up.
+
+A `bar-chart` has `bars` in its `values`, from 1 to 8 and 4 unless set, `most` for the highest number and `step`. The learner sets `bar-1`, `bar-2` and so on. It gives `total` and `mean`. The bars have numbers, so say in the instruction what each one is.
+
 `placed` works everywhere. It is how many pieces of the `target` are on the material in `to`.
 
 ## How steps are checked

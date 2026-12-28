@@ -562,3 +562,34 @@ test('a lab turns the globe under the name that it gave it, in 3D and on the sma
   expect(after.picture).not.toBe(before.picture)
   expect(after.marker).not.toBe(before.marker)
 })
+
+test('a graph with many settings shows one of them at a time below it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openFixture(page, 'room.html?room=study-nook&materials=graphs')
+  await page.waitForFunction(() => window.room)
+  await page.locator('#stage').focus()
+  await page.evaluate(() => {
+    window.room.world.setFocus('my-line-graph')
+    window.room.stage.step(16)
+  })
+  const bubble = page.locator('.env-bubble')
+  const buttons = bubble.locator('button')
+  await expect(bubble.locator('strong')).toContainText('slope of the first line 1')
+  await expect(buttons).toHaveText([
+    'Raise to 1.5',
+    'Lower to 0.5',
+    /^Look closely/,
+    'Next: height of the first line at 0',
+  ])
+  // It stays with the chosen setting, with the buttons and with the keys, also after a closer look.
+  await buttons.filter({ hasText: 'Next' }).click()
+  await buttons.filter({ hasText: 'Raise to 1' }).click()
+  await buttons.filter({ hasText: 'Look closely' }).click()
+  await page.keyboard.press('ArrowUp')
+  const read = () =>
+    page.evaluate(() =>
+      ['slope', 'start', 'slope-2'].map((property) => window.room.world.value('my-line-graph', property)),
+    )
+  expect(await read()).toEqual([1, 2, 0])
+  await expect(buttons.first()).toHaveText('Raise to 3')
+})

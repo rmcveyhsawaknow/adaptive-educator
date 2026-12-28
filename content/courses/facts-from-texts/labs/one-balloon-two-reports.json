@@ -10,82 +10,82 @@
   "guidance": ["guided", "hinted", "independent"],
   "skills": ["ela.informational.two-accounts", "ela.speaking.present-topic"],
   "difficulty": -0.3,
-  "goal": "A balloon came down at Hill School. Mina was there. A newspaper wrote about it too. First, find the two cards that tell the same fact. Put them on the chart for both. Next, put what only one report tells on its own chart. Leave the two crowd numbers on the table. Mark the number that you trust more. At the end, plan a talk with a start, a key fact and an end.",
+  "goal": "A balloon came down at Hill School. Mina was there. A newspaper wrote about it too. First, find the two cards that tell the same fact. Put them on the chart for both. Next, put what only one report tells on its own chart. Two cards give a number for the crowd. Put the one that you trust more on the chart for the better number. At the end, plan a talk on the chart for my talk. Use only talk cards. It needs a start, a key fact and an end.",
   "materials": [
     {
       "id": "chart-both",
-      "name": "Both reports say this",
+      "name": "Chart for both reports",
       "equipment": "chart"
     },
     {
       "id": "chart-mina",
-      "name": "Only Mina says this",
+      "name": "Chart for Mina only",
       "equipment": "chart"
     },
     {
       "id": "chart-paper",
-      "name": "Only the newspaper says this",
+      "name": "Chart for the newspaper only",
+      "equipment": "chart"
+    },
+    {
+      "id": "chart-number",
+      "name": "Chart for the better number",
       "equipment": "chart"
     },
     {
       "id": "chart-talk",
-      "name": "My talk: how a balloon came to Hill School",
+      "name": "Chart for my talk",
       "equipment": "chart"
     },
     {
       "id": "mina-land",
-      "name": "Mina: “A balloon came down on our field!”",
+      "name": "Card from Mina: “A balloon came down on our field!”",
       "equipment": "card"
     },
     {
       "id": "mina-rope",
-      "name": "Mina: “My hands shook when I held the rope.”",
+      "name": "Card from Mina: “My hands shook when I held the rope.”",
       "equipment": "card"
     },
     {
       "id": "mina-crowd",
-      "name": "Mina: “I think 500 people came to look.”",
+      "name": "Card from Mina: “I think 500 people came to look.”",
       "equipment": "card"
     },
     {
       "id": "paper-land",
-      "name": "Newspaper: “A balloon landed at Hill School.”",
+      "name": "Newspaper card: “A balloon landed at Hill School.”",
       "equipment": "card"
     },
     {
       "id": "paper-pilot",
-      "name": "Newspaper: “The wind dropped, so the pilot had to land.”",
+      "name": "Newspaper card: “The wind dropped, so the pilot had to land.”",
       "equipment": "card"
     },
     {
       "id": "paper-crowd",
-      "name": "Newspaper: “Teachers counted 120 people.”",
+      "name": "Newspaper card: “Teachers counted 120 people.”",
       "equipment": "card"
     },
     {
       "id": "talk-start",
-      "name": "Talk: “I will tell you how a balloon came to our school.”",
+      "name": "Talk card: “I will tell you how a balloon came to our school.”",
       "equipment": "card"
     },
     {
       "id": "talk-fact",
-      "name": "Talk: “The wind dropped, so the pilot had to land.”",
+      "name": "Talk card: “The wind dropped, so the pilot had to land.”",
       "equipment": "card"
     },
     {
       "id": "talk-extra",
-      "name": "Talk: “I had soup for lunch that day.”",
+      "name": "Talk card: “I had soup for lunch that day.”",
       "equipment": "card"
     },
     {
       "id": "talk-end",
-      "name": "Talk: “So that is how we got a balloon in our field.”",
+      "name": "Talk card: “So that is how we got a balloon in our field.”",
       "equipment": "card"
-    },
-    {
-      "id": "marker",
-      "name": "Highlighter",
-      "equipment": "highlighter"
     }
   ],
   "stages": [
@@ -96,7 +96,7 @@
       "steps": [
         {
           "id": "both-mina",
-          "instruction": "Find the card where Mina tells what the balloon did. Put it on the chart “Both reports say this”.",
+          "instruction": "Find the card where Mina tells what the balloon did. Put it on the chart for both reports.",
           "action": "place",
           "target": "mina-land",
           "to": "chart-both",
@@ -133,7 +133,7 @@
       "steps": [
         {
           "id": "only-mina",
-          "instruction": "Find the card that tells how Mina felt. Put it on the chart “Only Mina says this”.",
+          "instruction": "Find the card that tells how Mina felt. Put it on the chart for Mina only.",
           "action": "place",
           "target": "mina-rope",
           "to": "chart-mina",
@@ -148,7 +148,7 @@
         },
         {
           "id": "only-paper",
-          "instruction": "Find the card that tells why the pilot had to land. Put it on the chart “Only the newspaper says this”.",
+          "instruction": "Find the card that tells why the pilot had to land. Put it on the chart for the newspaper only.",
           "action": "place",
           "target": "paper-pilot",
           "to": "chart-paper",
@@ -169,18 +169,19 @@
       "ordered": true,
       "steps": [
         {
-          "id": "mark-count",
-          "instruction": "The reports give two numbers for the crowd. Mark the one that you trust more with the highlighter.",
-          "action": "mark",
+          "id": "put-count",
+          "instruction": "The reports give two numbers for the crowd. Put the one that you trust more on the chart for the better number.",
+          "action": "place",
           "target": "paper-crowd",
-          "with": "marker",
+          "to": "chart-number",
           "check": {
-            "type": "equals",
-            "property": "marked",
-            "value": true
+            "type": "range",
+            "property": "placed",
+            "min": 1,
+            "max": 1
           },
           "hint": "One number is a guess. The other was counted.",
-          "feedback": "Ask how the writer knows. Did someone count, or did someone guess?"
+          "feedback": "Ask how the writer knows. Did someone count, or did someone guess? Take this card off, and choose again."
         }
       ]
     },
@@ -191,7 +192,7 @@
       "steps": [
         {
           "id": "talk-first",
-          "instruction": "Now plan a talk. Use the cards that begin with “Talk”. Find the one that names the topic. Put it on the chart “My talk”.",
+          "instruction": "Now plan a talk. Use only the talk cards. Find the one that names the topic. Put it on the chart for my talk.",
           "action": "place",
           "target": "talk-start",
           "to": "chart-talk",
@@ -202,7 +203,7 @@
             "max": 1
           },
           "hint": "Which card says what the talk will be about?",
-          "feedback": "Your listeners need the topic first. Which card names it?"
+          "feedback": "Your listeners need the topic first. Which talk card names it?"
         },
         {
           "id": "talk-next",
@@ -217,7 +218,7 @@
             "max": 1
           },
           "hint": "Look for a card that gives a reason.",
-          "feedback": "Does that card tell why the balloon came down? Look for a reason."
+          "feedback": "Use only the talk cards here. Which talk card tells why the balloon came down?"
         },
         {
           "id": "talk-last",
@@ -232,7 +233,7 @@
             "max": 1
           },
           "hint": "Look for the word “So”.",
-          "feedback": "The end says the main point again. Which card is left that does this?"
+          "feedback": "The end says the main point again. Which talk card does this?"
         }
       ]
     }

@@ -42,6 +42,9 @@ export function keyCommand({ key, shiftKey }: { key: string; shiftKey: boolean }
     case 'Enter':
     case ' ':
       return { type: 'act' }
+    case 'c':
+    case 'C':
+      return { type: 'choose' }
     case 'Escape':
       return { type: 'cancel' }
     default:
