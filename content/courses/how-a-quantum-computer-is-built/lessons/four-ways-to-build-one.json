@@ -1,0 +1,291 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "four-ways-to-build-one",
+  "title": "Four ways to build one",
+  "summary": "Meet four kinds of quantum hardware, and what each one uses as a qubit.",
+  "skills": ["science.quantum.hardware-kinds"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 17,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "No winner yet",
+      "body": "Your phone, your laptop and a supercomputer all use the same kind of part: the transistor. Quantum computers are not there yet. One company cools a chip. The next one holds atoms with light. Why has nobody picked a winner?"
+    },
+    {
+      "id": "kinds",
+      "type": "image",
+      "title": "Four kinds of qubit",
+      "image": {
+        "src": "media/four-kinds.svg",
+        "alt": "Four kinds of qubit. Superconducting: a tiny circuit. Ion: a charged atom between metal bars. Neutral atom: an atom in a laser beam. Photon: a bit of light."
+      },
+      "body": "Every qubit needs two states that can be told apart, and a way to mix them. Nature offers many such pairs.",
+      "sources": ["nist-qc"]
+    },
+    {
+      "id": "circuit",
+      "type": "text",
+      "title": "A circuit on a chip",
+      "body": "A **superconducting** qubit is a tiny circuit on a chip. Some metals lose all their electrical resistance when they are very cold. Then current can run in the circuit without heating it. The two states are two amounts of energy in the circuit.\n\n*Good:* steps are fast, and the chip can be made with the tools of chip factories. *Hard:* it must be extremely cold, and no two circuits come out quite the same.",
+      "sources": ["nist-qc", "ions"]
+    },
+    {
+      "id": "ion",
+      "type": "text",
+      "title": "An atom with a charge",
+      "body": "An **ion** is an atom with an electric charge. Metal parts with a voltage hold it in empty space, and lasers or microwaves work on it. The two states are two energies of one electron.\n\n*Good:* all ions of one kind are exactly alike, and they keep their state for a long time. *Hard:* steps are slow, and long rows of ions are hard to control.",
+      "sources": ["nist-qc", "ions"]
+    },
+    {
+      "id": "atom",
+      "type": "text",
+      "title": "An atom in a beam",
+      "body": "A **neutral atom** has no charge, so a voltage cannot hold it. A tightly focused laser beam can. In 2025, a team held 6,100 cesium atoms this way, in a grid.\n\n*Good:* many qubits, all alike, that can be moved around. *Hard:* moving and reading atoms is slow, and atoms get lost and have to be replaced.",
+      "sources": ["caltech", "gaps", "nist-qc"]
+    },
+    {
+      "id": "photon",
+      "type": "text",
+      "title": "A particle of light",
+      "body": "A **photon** is a single particle of light. Its two states can be two directions in which the light swings.\n\n*Good:* it travels far through glass fiber, and it does not have to be cold. *Hard:* photons hardly notice each other, so a step with two of them is difficult. Parts swallow some photons, and the best detectors still need a refrigerator.",
+      "sources": ["nist-qc", "light", "detect"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A bank wants to link two quantum computers in two buildings, 5 km apart. Which kind of qubit suits the *link*? Why not the other kinds?",
+      "work": [
+        "The state has to travel 5 km.",
+        "A circuit sits on its chip. Ions and atoms sit in their traps.",
+        "A photon can run through a glass fiber."
+      ],
+      "answer": "Photons. The computers at both ends can still use another kind.",
+      "sources": ["light"]
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "Name the hardware",
+      "item": {
+        "id": "which-kind",
+        "type": "choice",
+        "skills": ["science.quantum.hardware-kinds"],
+        "prompt": "A lab says: “Our qubits are made in a chip factory. We have to measure each one, because no two are quite alike.” Which kind is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "superconducting circuits"
+          },
+          {
+            "id": "b",
+            "text": "ions",
+            "feedback": "Ions of one kind are all exactly alike."
+          },
+          {
+            "id": "c",
+            "text": "neutral atoms",
+            "feedback": "Atoms of one kind are all exactly alike."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which kind is made and which is found?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A circuit is made by people, so small differences creep in. Atoms are made by nature.",
+        "difficulty": 3.2,
+        "sources": ["ions"]
+      },
+      "others": [
+        {
+          "id": "kind-easy",
+          "type": "choice",
+          "skills": ["science.quantum.hardware-kinds"],
+          "prompt": "Why can a voltage hold an ion, but not a neutral atom?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The ion is much heavier than the atom.",
+              "feedback": "The mass is nearly the same."
+            },
+            {
+              "id": "b",
+              "text": "The ion has an electric charge."
+            },
+            {
+              "id": "c",
+              "text": "The ion is colder.",
+              "feedback": "The temperature is not the reason."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the word “neutral” mean here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Electric forces act on charges. A neutral atom has none in total, so labs use light instead.",
+          "difficulty": 2.7,
+          "sources": ["nist-qc"]
+        },
+        {
+          "id": "kind-hard",
+          "type": "choice",
+          "skills": ["science.quantum.hardware-kinds"],
+          "prompt": "A step between two qubits works only when they affect each other. For which kind is this the largest problem, and why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "ions, because they all have the same electric charge",
+              "feedback": "The charge makes them push each other. That helps."
+            },
+            {
+              "id": "b",
+              "text": "circuits, because they sit on one chip",
+              "feedback": "On a chip, they can be wired to their neighbors."
+            },
+            {
+              "id": "c",
+              "text": "photons, because they hardly affect each other"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens when the beams of two flashlights cross?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two beams of light pass through each other. That is fine for a link and bad for a step with two qubits.",
+          "difficulty": 3.7,
+          "sources": ["light"]
+        }
+      ]
+    },
+    {
+      "id": "try-match",
+      "type": "check",
+      "title": "What does it need?",
+      "item": {
+        "id": "match-need",
+        "type": "match",
+        "skills": ["science.quantum.hardware-kinds"],
+        "prompt": "Match each kind of qubit with what it needs most.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "superconducting circuit",
+            "right": "a refrigerator near absolute zero"
+          },
+          {
+            "id": "p2",
+            "left": "ion",
+            "right": "metal parts with a voltage, in a vacuum"
+          },
+          {
+            "id": "p3",
+            "left": "neutral atom",
+            "right": "focused laser beams, in a vacuum"
+          },
+          {
+            "id": "p4",
+            "left": "photon",
+            "right": "glass fiber or other parts that lose little light"
+          }
+        ],
+        "hints": [
+          {
+            "text": "How is each one kept in its place?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What holds the qubit decides what the machine looks like.",
+        "difficulty": 3.2,
+        "sources": ["nist-qc", "light"]
+      },
+      "others": [
+        {
+          "id": "need-easy",
+          "type": "choice",
+          "skills": ["science.quantum.hardware-kinds"],
+          "prompt": "Which of these qubits is a part of a chip that people made?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a single cesium atom in a beam",
+              "feedback": "People hold it, but did not make it."
+            },
+            {
+              "id": "b",
+              "text": "a photon",
+              "feedback": "It is a particle of light."
+            },
+            {
+              "id": "c",
+              "text": "a superconducting circuit"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one could you design on a screen?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is drawn and made much like other chips.",
+          "difficulty": 2.7,
+          "sources": ["nist-qc"]
+        },
+        {
+          "id": "need-hard",
+          "type": "choice",
+          "skills": ["science.quantum.hardware-kinds"],
+          "prompt": "“Photon machines need no cooling at all.” What is the best answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The photons need none, but the best detectors do."
+            },
+            {
+              "id": "b",
+              "text": "This is right, because light has no temperature at all.",
+              "feedback": "Look at the whole machine and not only at the qubit."
+            },
+            {
+              "id": "c",
+              "text": "This is wrong, because photons must be frozen.",
+              "feedback": "A photon cannot be frozen. It flies."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What stands at the end of the fiber?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Good detectors for single photons use superconducting wires, usually below 2.5 kelvin (about −271 °C).",
+          "difficulty": 3.7,
+          "sources": ["detect"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Did one kind win?",
+      "body": "Think of another tool that exists in very different kinds, such as a clock, a boat or a lamp. Did one kind win? Or does each have its own job?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Fast or patient”. You compare machines by numbers."
+    }
+  ]
+}
