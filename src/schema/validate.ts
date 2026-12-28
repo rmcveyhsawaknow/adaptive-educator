@@ -29,6 +29,17 @@ import {
   type Wing,
 } from './content.ts'
 import { coverageSchema, type Coverage } from './coverage.ts'
+import {
+  exampleSchema,
+  fieldSchema,
+  industrySchema,
+  needSchema,
+  type Example,
+  type Field,
+  type Industry,
+  type NeedFile,
+  needRecords,
+} from './fields.ts'
 import { stateSchema, type StateFacts, type StateSubject } from './states.ts'
 import { checkSkills } from '../engine/skill-graph.ts'
 
@@ -44,6 +55,8 @@ export interface CourseContent {
   lessons: Map<string, Lesson>
   labs: Map<string, Lab>
   assessments: Map<string, Assessment>
+  /** Questions from an industry. They stand beside the units, so a course is complete without them. */
+  examples: Map<string, Example>
 }
 
 export interface ContentLibrary {
@@ -59,6 +72,11 @@ export interface ContentLibrary {
   pathways: Map<string, Pathway>
   /** Study models, which labs, tasks, lessons and courses name. */
   models: Map<string, StudyModel>
+  /** Fields of study, and the industries they lead to. */
+  fields: Map<string, Field>
+  industries: Map<string, Industry>
+  /** Numbers about the need for people. */
+  need: Map<string, NeedFile>
   /** What each US state asks for, by postal code. */
   states: Map<string, StateFacts>
   /** How much of it the courses cover, by postal code. */
@@ -74,7 +92,7 @@ type Path = readonly PropertyKey[]
 type Report = (file: string, path: Path, message: string) => void
 
 const layout =
-  'Files belong in subjects/<id>.json, skills/<subject>.json, banks/<id>.json, wings/<id>.json, journeys/<id>.json, pathways/<id>.json, models/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments}/<id>.json or a media/ folder beside them'
+  'Files belong in subjects/<id>.json, skills/<subject>.json, banks/<id>.json, wings/<id>.json, journeys/<id>.json, pathways/<id>.json, models/<id>.json, fields/<id>.json, industries/<id>.json, need/<id>.json, courses/<id>/course.json, courses/<id>/{lessons,labs,assessments,examples}/<id>.json or a media/ folder beside them'
 
 const mediaFile = /^(banks|wings|journeys|models|courses\/[^/]+)\/media\/.+$/
 
@@ -109,6 +127,9 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     journeys: new Map(),
     pathways: new Map(),
     models: new Map(),
+    fields: new Map(),
+    industries: new Map(),
+    need: new Map(),
     states: new Map(),
     coverage: new Map(),
   }
@@ -144,7 +165,15 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
   const partsOf = (courseId: string) => {
     let entry = parts.get(courseId)
     if (!entry)
-      parts.set(courseId, (entry = { lessons: new Map(), labs: new Map(), assessments: new Map() }))
+      parts.set(
+        courseId,
+        (entry = {
+          lessons: new Map(),
+          labs: new Map(),
+          assessments: new Map(),
+          examples: new Map(),
+        }),
+      )
     return entry
   }
   const courses = new Map<string, Course>()
@@ -169,8 +198,13 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
       if (courseId) partsOf(courseId)
       continue
     }
-    const top = /^(subjects|skills|banks|wings|journeys|pathways|models)\/([^/]+)\.json$/.exec(file)
-    const part = /^courses\/([^/]+)\/(?:(course)|(lessons|labs|assessments)\/([^/]+))\.json$/.exec(file)
+    const top =
+      /^(subjects|skills|banks|wings|journeys|pathways|models|fields|industries|need)\/([^/]+)\.json$/.exec(
+        file,
+      )
+    const part = /^courses\/([^/]+)\/(?:(course)|(lessons|labs|assessments|examples)\/([^/]+))\.json$/.exec(
+      file,
+    )
     if (top?.[1] === 'subjects') {
       const subject = read(file, subjectSchema, top[2])
       if (subject) library.subjects.set(top[2], subject)
@@ -190,6 +224,15 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     } else if (top?.[1] === 'models') {
       const model = read(file, modelSchema, top[2])
       if (model) library.models.set(top[2], model)
+    } else if (top?.[1] === 'fields') {
+      const field = read(file, fieldSchema, top[2])
+      if (field) library.fields.set(top[2], field)
+    } else if (top?.[1] === 'industries') {
+      const industry = read(file, industrySchema, top[2])
+      if (industry) library.industries.set(top[2], industry)
+    } else if (top?.[1] === 'need') {
+      const need = read(file, needSchema, top[2])
+      if (need) library.need.set(top[2], need)
     } else if (top) {
       const bank = read(file, bankSchema, top[2])
       if (bank) library.banks.set(top[2], bank)
@@ -209,6 +252,10 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
         const lab = read(file, labSchema, id)
         if (lab) entry.labs.set(id, lab)
         found = lab
+      } else if (folder === 'examples') {
+        const example = read(file, exampleSchema, id)
+        if (example) entry.examples.set(id, example)
+        found = example
       } else {
         const assessment = read(file, assessmentSchema, id)
         if (assessment) entry.assessments.set(id, assessment)
@@ -250,7 +297,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     checkJourneys(courseId, content, library.journeys, files, report)
     checkModels(courseId, content, library.models, files, report)
     checkSkillIds(file, course)
-    for (const folder of Object.values(folders))
+    for (const folder of [...Object.values(folders), 'examples'] as const)
       for (const [id, document] of entry[folder])
         checkSkillIds(`courses/${courseId}/${folder}/${id}.json`, document)
   }
@@ -298,8 +345,64 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
       report(file, ['taster', 'activity'], `Course "${course}" has no ${activity.type} "${activity.id}"`)
   }
 
+  checkFields(library, files, report)
   checkCoverage(library, report)
   return { library, problems }
+}
+
+/** Fields, industries, need and examples name each other by id. A file that did not parse still counts as there. */
+function checkFields(library: ContentLibrary, files: ReadonlyMap<string, string>, report: Report) {
+  const checkIds = (folder: string, ids: readonly string[] = [], file: string, path: Path) =>
+    ids.forEach((id, i) => {
+      if (!files.has(`${folder}/${id}.json`)) report(file, [...path, i], `There is no ${folder}/${id}.json`)
+    })
+  const checkLinks = (links: { fields?: string[]; industries?: string[] }, file: string, path: Path) => {
+    checkIds('fields', links.fields, file, [...path, 'fields'])
+    checkIds('industries', links.industries, file, [...path, 'industries'])
+  }
+  for (const [id, field] of library.fields) {
+    checkLinks(field, `fields/${id}.json`, [])
+    checkIds('pathways', field.pathways, `fields/${id}.json`, ['pathways'])
+    field.courses?.forEach((course, i) => {
+      if (!files.has(`courses/${course}/course.json`))
+        report(`fields/${id}.json`, ['courses', i], `There is no course "${course}"`)
+    })
+  }
+  const allRead =
+    [...files.keys()].filter((file) => file.startsWith('fields/')).length === library.fields.size
+  for (const id of library.industries.keys()) {
+    const from = [...library.fields.values()].filter(({ industries }) => industries.includes(id))
+    if (from.length < 2 && allRead)
+      report(`industries/${id}.json`, [], 'At least two fields have to name it in their industries')
+  }
+  for (const [id, { examples }] of library.courses)
+    for (const [name, { industry }] of examples)
+      if (!files.has(`industries/${industry}.json`))
+        report(
+          `courses/${id}/examples/${name}.json`,
+          ['industry'],
+          `There is no industries/${industry}.json`,
+        )
+  /** A number is found by its id, so one id stands for one number in all files. */
+  const seen = new Map<string, string>()
+  for (const [id, need] of library.need) {
+    const file = `need/${id}.json`
+    checkReferences(need, file, 'need', need.sources, files, report)
+    need.records?.forEach((record, i) => {
+      const { field, industry } = record.about
+      const at = ['records', i, 'about']
+      if (field && !files.has(`fields/${field}.json`))
+        report(file, [...at, 'field'], `There is no fields/${field}.json`)
+      if (industry && !files.has(`industries/${industry}.json`))
+        report(file, [...at, 'industry'], `There is no industries/${industry}.json`)
+    })
+    for (const { id: number } of needRecords(need)) {
+      const other = seen.get(number)
+      if (other) report(file, [], `The number "${number}" is already in ${other}`)
+      seen.set(number, file)
+    }
+    need.drivers?.forEach((driver, i) => checkLinks(driver, file, ['drivers', i]))
+  }
 }
 
 /** A pathway starts from the fundamentals, and never lists a skill before one that it needs. */
@@ -547,6 +650,11 @@ function checkCourse(
     if (assessment.delivery.mode === 'adaptive' && assessment.delivery.maxItems > assessment.items.length)
       report(file, ['delivery', 'maxItems'], `There are only ${assessment.items.length} items`)
     checkReferences(assessment, file, root, course.sources, files, report)
+  }
+  for (const [id, example] of content.examples) {
+    const file = `${root}/examples/${id}.json`
+    checkSkills(file, [], example.skills, new Set(course.skills))
+    checkReferences(example, file, root, course.sources, files, report)
   }
   course.skills.forEach((skill, i) => {
     if (!taught.has(skill)) report(courseFile, ['skills', i], `No lesson or lab teaches "${skill}"`)

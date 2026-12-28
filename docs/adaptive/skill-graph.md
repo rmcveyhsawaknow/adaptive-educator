@@ -28,7 +28,7 @@ One JSON file per subject, `content/skills/<subject>.json`. The subject needs a 
 | --- | --- |
 | `id` | Subject, domain and skill joined by dots. It starts with the file's subject. Do not change it once published, because saved progress refers to it |
 | `name` | What the learner can do, starting with a verb |
-| `grade` | The school year it is usually learned, 0 for kindergarten to 12. For a skill schools do not teach, the year a learner could first manage it |
+| `grade` | The school year it is usually learned, 0 for kindergarten to 12. 13 to 16 are the years after school, in college or in a trade or technician program. Use 13 when unsure. For a skill schools do not teach, the year a learner could first manage it |
 | `challenge` | Optional. `easier`, `on-grade` or `harder` within the grade. Difficulty comes from the grade and this field. See [the scale](model.md#1-the-common-scale) |
 | `prerequisites` | Skills to have first. List the direct ones only |
 | `standards` | Framework and code, never the text of the standard |
@@ -46,6 +46,7 @@ One JSON file per subject, `content/skills/<subject>.json`. The subject needs a 
 - a prerequisite from a later grade
 - a baseline skill with a prerequisite outside the baseline, because the plan could never reach it
 - a baseline skill with no standard
+- a skill after grade 12 that is in the baseline or has no prerequisite
 - aptitude weights that do not add up to 1
 - a course, lesson, lab, item or bank that names a skill not in the graph
 

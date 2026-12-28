@@ -146,6 +146,26 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
   }
 }
 
+/** Lays as many counters on a number card as the check asks for. Those on other cards stay there. */
+function layCounters(world: World, card: string, check: ProcedureStep['check']) {
+  if (!('property' in check) || !('value' in check)) return
+  const wanted =
+    check.property === 'matches' ? (world.thing(card).values?.number ?? 1) : Number(check.value)
+  const pieces = () => Number(world.value(card, 'pieces'))
+  for (const { id } of world.things) {
+    const place = world.placeOf(id)
+    if (pieces() <= wanted || place.at !== 'on' || place.id !== card) continue
+    world.perform(`pick-up:${id}`)
+    world.perform(`put-back:${id}`)
+  }
+  for (const { id, equipment } of world.things) {
+    if (pieces() >= wanted) break
+    if (equipment !== 'counter' || world.placeOf(id).at === 'on') continue
+    world.perform(`pick-up:${id}`)
+    world.perform(`receive:${card}`)
+  }
+}
+
 /** Hangs all pictures one after the other, in an order that gives both halves of the wall the same weight. */
 function hangBalanced(world: World, wall: string) {
   const pictures = world.things.filter(({ equipment = '' }) => equipment.startsWith('art-'))
@@ -197,6 +217,11 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
     check.type === 'range' && Number(value) >= check.min && Number(value) <= check.max
   if (PROGRAMS[step.id] && world.thing(target).equipment === 'program-board')
     layProgram(world, target, PROGRAMS[step.id]!)
+  if (action === 'set' && world.thing(target).equipment === 'number-card') {
+    layCounters(world, target, check)
+    if (session.step?.id === step.id) session.check()
+    return
+  }
   if (action === 'set' && world.thing(target).equipment === 'gallery-wall') {
     if ('property' in check && check.property === 'order') layRow(world, target, check)
     else hangBalanced(world, target)
@@ -301,7 +326,9 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
         : pieces
   for (const piece of goes) {
     if (session.isDone(step.id)) return
-    const carried = tool ?? (action === 'connect' || action === 'place' ? piece : undefined)
+    // Gear is taken off where the learner stands, and then hangs at the gear wall again.
+    const takesOff = action === 'place' && world.placeOf(piece).at === 'worn'
+    const carried = tool ?? (action === 'connect' || (action === 'place' && !takesOff) ? piece : undefined)
     if (carried && world.held !== carried) {
       if (world.held) world.perform(`put-back:${world.held}`)
       world.pointAt(carried) // It can lie on another bench than the thing it is used on.
@@ -1598,5 +1625,56 @@ describe('the robot of How computers follow orders', () => {
     expect(session.isDone('short-program')).toBe(false)
     attempt('short-program')
     expect(session.result).toBeTruthy()
+  })
+})
+
+describe('the lathe of Measure to a thousandth', () => {
+  const lab = () => startLab('measure-to-a-thousandth', 'from-bar-to-pin')
+
+  it('does not start without glasses or with the guard up', async () => {
+    const { session, world, upTo, act } = await lab()
+    upTo('glasses-on')
+    act('machine', 'switch-on')
+    expect(session.alarm?.name).toBe('Switching on the lathe without safety glasses')
+    session.goOn()
+    act('glasses', 'wear')
+    act('machine', 'switch-on')
+    expect(session.alarm?.name).toBe('Switching on the lathe with the guard up')
+    expect(world.value('machine', 'on')).toBe(false)
+  })
+
+  it('stops a hand that measures the bar while it spins', async () => {
+    const { session, upTo, attempt } = await lab()
+    upTo('lathe-off')
+    attempt('check-bar')
+    expect(session.alarm?.name).toBe('Measuring a bar that may still turn')
+    expect(session.isDone('check-bar')).toBe(false)
+  })
+})
+
+describe('the car of Find the fault', () => {
+  const lab = () => startLab('find-the-fault', 'it-only-clicks')
+
+  it('stops hands on the battery without glasses, gloves or with the key on', async () => {
+    const { session, world, upTo, act } = await lab()
+    upTo('key-off')
+    world.perform(`put-back:${world.held}`)
+    // The brush stays on the board until the glasses are on
+    expect(world.perform('pick-up:brush')).toMatchObject({ done: false, unsafe: true })
+    act('glasses', 'wear')
+    act('battery', 'use', 'brush')
+    expect(session.alarm?.name).toBe('Working on the battery with the key on')
+    session.goOn()
+    act('key', 'switch-off')
+    act('battery', 'use', 'brush')
+    expect(session.alarm?.name).toBe('Brushing the battery posts without gloves')
+    expect(world.value('battery', 'corroded')).toBe(1)
+  })
+
+  it('does not take the charger for the brush', async () => {
+    const { session, upTo, act } = await lab()
+    upTo('mend')
+    act('battery', 'use', 'charger')
+    expect(session.isDone('mend')).toBe(false)
   })
 })

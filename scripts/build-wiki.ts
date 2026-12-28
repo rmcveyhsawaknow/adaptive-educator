@@ -4,6 +4,7 @@
 // It uses only Node, because .github/workflows/wiki.yml runs it without installing packages.
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { FIELDS, sortIssue, type FieldName, type Sorted } from './board-rules.ts'
 import {
   loadIssues,
   readStatus,
@@ -28,7 +29,7 @@ const FAMILIES: Record<Field['family'], string> = {
   technical: 'Technical fields',
   advanced: 'Advanced study',
 }
-const BANDS = ['k-2', '3-5', '6-8', '9-12', 'adult']
+const BANDS = ['k-2', '3-5', '6-8', '9-12', 'adult', 'college-career']
 /** The address that shows a picture of the wiki on every page, also on the home page. */
 const PICTURES = `https://raw.githubusercontent.com/wiki/${REPOSITORY}/images/`
 
@@ -138,10 +139,110 @@ function modelGallery({ models }: Status): string {
   return `<table>\n${rows.map((row) => `<tr>\n${row.join('\n')}\n</tr>`).join('\n')}\n</table>`
 }
 
+/** An issue with its place on the community board. */
+interface Placed extends Sorted {
+  number: number
+  title: string
+  labels: string[]
+  open: boolean
+  written: boolean
+}
+
+function placed(issues: readonly Issue[], { courses }: Status): Placed[] {
+  const known = new Map(courses.map((course) => [course.issue, course]))
+  // Issues by other people come without a title.
+  return issues
+    .filter(({ title }) => title)
+    .sort((a, b) => a.number - b.number)
+    .map((issue) => {
+      const course = known.get(issue.number)
+      return {
+        ...sortIssue(issue, course),
+        number: issue.number,
+        title: course?.title ?? issue.title.replace(/^Epic: /, ''),
+        labels: issue.labels,
+        open: issue.state === 'open',
+        written: !!course?.id,
+      }
+    })
+}
+
+const optionsOf = (field: FieldName) => Object.keys(FIELDS[field])
+const written = (courses: Placed[]) =>
+  courses.length ? `${courses.filter((course) => course.written).length} of ${courses.length}` : ''
+
+/** Courses written, of all planned: a row for each subject and a column for each level. */
+function coursesBySubject(courses: Placed[], levels: string[]): string {
+  const rows = optionsOf('Subject')
+    .map((subject) => courses.filter((course) => course.Subject === subject))
+    .map((group) => group.filter(({ Level }) => levels.includes(Level ?? '')))
+    .filter((group) => group.length > 0)
+  return table(
+    ['Subject', ...levels],
+    rows.map((group) => [
+      group[0]!.Subject!,
+      ...levels.map((level) => written(group.filter(({ Level }) => Level === level))),
+    ]),
+  )
+}
+
+function coursesByHorizon(courses: Placed[]): string {
+  return table(
+    ['Horizon', 'Who learns now', 'Courses written', 'Subjects'],
+    optionsOf('Horizon').map((horizon) => {
+      const group = courses.filter((course) => course.Horizon === horizon)
+      const levels = optionsOf('Level').filter((level) => group.some(({ Level }) => Level === level))
+      const subjects = optionsOf('Subject').filter((subject) =>
+        group.some(({ Subject }) => Subject === subject),
+      )
+      return [horizon, levels.join(', '), written(group), subjects.join(', ')]
+    }),
+  )
+}
+
+function coursesByIndustry(courses: Placed[]): string {
+  return optionsOf('Industry')
+    .map((industry) => {
+      const group = courses.filter((course) => course.Industry === industry)
+      if (group.length === 0) return ''
+      const list = group.map(({ title, number }) => `${title} (${issueLink(number)})`).join(', ')
+      return `### ${industry}\n\nCourses written: ${written(group)}.\n\n<details><summary>All courses</summary>\n\n${list}\n\n</details>`
+    })
+    .filter(Boolean)
+    .join('\n\n')
+}
+
+const issueList = (issues: Placed[], none: string) =>
+  issues.map(({ title, number }) => `- ${title} (${issueLink(number)})`).join('\n') || none
+
+/** The open goals in the order of the work. */
+const goalList = (issues: Placed[]) =>
+  optionsOf('When')
+    .map((when) => [when, issues.filter((i) => i.open && i.Kind === 'Goal' && i.When === when)] as const)
+    .filter(([, goals]) => goals.length > 0)
+    .map(([when, goals]) => `**${when}**\n\n${issueList(goals, '')}`)
+    .join('\n\n')
+
 /** Every page of the wiki, by file name. */
 export function wikiPages(issues: readonly Issue[], today: string): Map<string, string> {
   const status = readStatus(issues)
+  const board = placed(issues, status)
+  const boardCourses = board.filter(({ Kind }) => Kind === 'Course')
+  const levels = optionsOf('Level')
   const lists: Record<string, string> = {
+    goals: goalList(board),
+    subjects: coursesBySubject(boardCourses, levels),
+    foundations: coursesBySubject(boardCourses, levels.slice(0, 3)),
+    horizons: coursesByHorizon(boardCourses),
+    industries: coursesByIndustry(boardCourses),
+    trust: issueList(
+      board.filter(({ open, Kind }) => open && Kind === 'Checks and trust'),
+      'Nothing is open.',
+    ),
+    help: issueList(
+      board.filter(({ open, labels }) => open && labels.includes('help wanted')),
+      'Nothing is marked at the moment. Your own idea is welcome.',
+    ),
     today,
     fields: fieldList(),
     courses: courseList(status),

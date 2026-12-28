@@ -1,6 +1,6 @@
 // What setup asks and offers. Only words and rules, so tests can read them without a browser.
 // The saved ids may never change their meaning. The order is the order on screen.
-import type { GradeBand } from '../../../schema/content.ts'
+import type { LearnerBand } from '../../../schema/content.ts'
 import type { AvatarId, IconName } from '../../../ui'
 
 export type Grade = 'k' | `${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12}` | 'adult'
@@ -10,7 +10,7 @@ export const GRADES: readonly Grade[] = ['k', '1', '2', '3', '4', '5', '6', '7',
 export const schoolYear = (grade: Grade): number =>
   grade === 'adult' ? 8 : grade === 'k' ? 0 : Number(grade)
 
-export function bandOf(grade: Grade): GradeBand {
+export function bandOf(grade: Grade): LearnerBand {
   if (grade === 'adult') return 'adult'
   const year = schoolYear(grade)
   return year <= 2 ? 'k-2' : year <= 5 ? '3-5' : year <= 8 ? '6-8' : '9-12'
@@ -19,10 +19,10 @@ export function bandOf(grade: Grade): GradeBand {
 export type Step = 'grade' | 'nickname' | 'goals' | 'interests' | 'space'
 export const STEPS: readonly Step[] = ['grade', 'nickname', 'goals', 'interests', 'space']
 
-export const isYoung = (band: GradeBand) => band === 'k-2' || band === '3-5'
+export const isYoung = (band: LearnerBand) => band === 'k-2' || band === '3-5'
 
 /** Learners up to grade 5 are not asked for a goal. */
-export const stepsFor = (band: GradeBand | undefined): readonly Step[] =>
+export const stepsFor = (band: LearnerBand | undefined): readonly Step[] =>
   band && isYoung(band) ? STEPS.filter((step) => step !== 'goals') : STEPS
 
 export interface Option {
@@ -37,7 +37,7 @@ export interface Question {
 }
 
 /** The words of each step. Grades K-2 get one short sentence that a second grader can read. */
-export function questionFor(step: Step, band: GradeBand): Question {
+export function questionFor(step: Step, band: LearnerBand): Question {
   const small = band === 'k-2'
   switch (step) {
     case 'grade':
@@ -168,10 +168,11 @@ const OLDER: readonly Option[] = [
   { value: 'sort', label: 'Plan a budget', icon: 'number' },
 ]
 
-export const interestsFor = (band: GradeBand) => (band === 'k-2' ? YOUNG : band === '3-5' ? MIDDLE : OLDER)
+export const interestsFor = (band: LearnerBand) =>
+  band === 'k-2' ? YOUNG : band === '3-5' ? MIDDLE : OLDER
 
 /** How many interests a learner can pick. */
-export const mostInterests = (band: GradeBand) => (band === 'k-2' ? 3 : 5)
+export const mostInterests = (band: LearnerBand) => (band === 'k-2' ? 3 : 5)
 
 /** What adults already do, so that existing skill counts. Saved with the interests. */
 export const EXPERIENCE: readonly Option[] = [
@@ -184,7 +185,9 @@ export const EXPERIENCE: readonly Option[] = [
 ]
 
 export type Space = 'shared' | 'private'
-export const spacesFor = (band: GradeBand): readonly { value: Space; label: string; detail?: string }[] => {
+export const spacesFor = (
+  band: LearnerBand,
+): readonly { value: Space; label: string; detail?: string }[] => {
   if (band === 'k-2')
     return [
       { value: 'shared', label: 'With a class' },

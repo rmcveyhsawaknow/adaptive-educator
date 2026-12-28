@@ -5,7 +5,7 @@ import { dayOf, Mastery, MASTERY } from './mastery.ts'
 import { INTERESTS, interestsAt, interestsKnown, type InterestProfile } from './interests.ts'
 import { isFollowed } from './pathways.ts'
 import type { EngineRecords, EngineState, PlanItem, PlanOption, PlanRecord, Track } from './records.ts'
-import { domainOf, type SkillGraph, type SkillNode } from './skill-graph.ts'
+import { domainOf, isAfterSchool, type SkillGraph, type SkillNode } from './skill-graph.ts'
 import { rankStrengths, STRENGTH_LABELS } from './strengths.ts'
 
 /** The numbers of the specification. Change docs/adaptive/model.md first. */
@@ -179,6 +179,25 @@ export class Planner {
       time,
       new Mastery(this.#graph, state),
     ).towards(skills, count)
+  }
+
+  /** Whether to offer the check of a subject now. One that starts after grade 12 waits until the learner is ready. */
+  offersCheck(
+    state: EngineState,
+    subject: string,
+    time: number,
+    mastery = new Mastery(this.#graph, state),
+  ): boolean {
+    return new Draft(
+      this.#graph,
+      this.#catalog,
+      this.#bySkill,
+      this.#byKey,
+      this,
+      state,
+      time,
+      mastery,
+    ).isForLearner(subject)
   }
 
   readonly #safety = new Map<string, readonly SkillNode[]>()
@@ -546,8 +565,14 @@ class Draft {
   #unchecked() {
     const results = this.#records.placement?.results ?? {}
     return this.#catalog.subjects.filter(
-      ({ id, placement }) => placement && !results[id] && !this.#checked.has(id),
+      ({ id, placement }) => placement && !results[id] && !this.#checked.has(id) && this.isForLearner(id),
     )
+  }
+
+  /** A subject that only starts after grade 12 is checked once the learner is ready for some of it. */
+  isForLearner(subject: string): boolean {
+    const skills = this.#graph.skills.filter(({ id }) => subjectOf(id) === subject)
+    return !skills.length || skills.some((skill) => !isAfterSchool(skill) || this.#isInReach(skill))
   }
 
   #placedOn(day: number): boolean {
@@ -662,6 +687,23 @@ class Draft {
     return this.#graph.difficulty(id) - this.#mastery.get(id).ability
   }
 
+  /**
+   * Work after grade 12 is offered once the learner more likely than not has what it builds on. Nothing keeps
+   * them from opening it before that.
+   */
+  #isInReach(skill: SkillNode): boolean {
+    if (!isAfterSchool(skill)) return true
+    return (
+      this.#above(skill.id) < PLAN.stretchReach &&
+      skill.prerequisites.every(
+        (id) =>
+          this.#isDone(id) ||
+          !this.#planner.teaches(id) ||
+          this.#mastery.confidence(id, MASTERY.proficient, this.#now) >= 0.5,
+      )
+    )
+  }
+
   /** There is something to do for it today that the plan does not have yet. */
   #available({ id }: SkillNode): boolean {
     return !this.#today.has(id) && !this.#skipped.has(id) && !!this.#activityFor(id)
@@ -711,7 +753,7 @@ class Draft {
     const pathOf = ({ id }: SkillNode) => followed.find(({ skills }) => skills.includes(id))
     const worth = (skill: SkillNode) => value(skill) + (pathOf(skill) ? PLAN.followed : 0)
     const grade = this.#grade ?? 0
-    const available = this.#graph.skills.filter((skill) => this.#wayTo(skill))
+    const available = this.#graph.skills.filter((skill) => this.#isInReach(skill) && this.#wayTo(skill))
     const reachable = available.filter(
       (skill) =>
         !this.#isDone(skill.id) &&
@@ -806,7 +848,8 @@ class Draft {
             !this.#used.has(key) &&
             !this.#skipped.has(key) &&
             !this.#today.has(skill) &&
-            !this.#isDone(skill),
+            !this.#isDone(skill) &&
+            this.#isInReach(this.#graph.get(skill)),
         )
       let offered = left.find((entry) => this.#isSafe(entry))
       for (let i = 0; !offered && i < left.length; i++) {
