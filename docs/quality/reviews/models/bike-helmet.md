@@ -4,6 +4,7 @@
 - Fingerprint: 034102bfa2272d5c
 - Reviewed: 2026-12-28
 - Reviewer: a second agent that did not make the model, for the pull request 537
+- Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/218#issuecomment-8159861928
 
 ## Points
 
@@ -42,7 +43,6 @@ All three were compared as text.
 
 ## Not checked
 
-- **Open: the sign-off of the owner.** "Replace a helmet after any crash" is a safety rule. The source supports it, but the owner has to sign it off on each course that shows this model, `forces-at-work` and `physics-motion`, before that course is published. This review does not replace it.
 - Nobody who tests helmets and no physics teacher has looked at it.
 - It was not compared with a photo or a drawing of a test rig or a test head.
 - The reviewer saw still pictures. The close-ups, the keyboard and a screen reader were not tried.
@@ -50,4 +50,4 @@ All three were compared as text.
 
 ## Later changes
 
-None yet.
+- 2026-12-28: the owner signed off the safety sentences on replacing and wearing a helmet, for `forces-at-work` and `physics-motion`. The model did not change.
