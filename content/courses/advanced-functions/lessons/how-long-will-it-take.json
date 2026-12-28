@@ -1,0 +1,277 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-long-will-it-take",
+  "title": "How long will it take?",
+  "summary": "Solve for an unknown exponent with logarithms.",
+  "skills": ["math.functions.logarithms"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-log",
+        "type": "numeric",
+        "skills": ["math.functions.logarithms"],
+        "prompt": "What is $\\log_5 125$?",
+        "answer": 3,
+        "hints": [
+          {
+            "text": "5 to which power is 125?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 × 5 × 5 = 125.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 25,
+            "feedback": "You divided by 5. Ask for the power."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "How old is the wood?",
+      "image": {
+        "src": "media/carbon.svg",
+        "alt": "A falling curve that gets flatter. At 0, 100 percent. At 5.73 thousand years, 50 percent. At 11.46 thousand years, 25 percent."
+      },
+      "body": "Every living thing takes in a little carbon-14. When it dies, this stops. After about 5,730 years, half of the carbon-14 is left, and after 5,730 more, a quarter. A wooden spoon in this made-up story still has 30%. How old is the wood? It must be between the two dots.",
+      "sources": ["uchicago-carbon"]
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "title": "Bring the exponent down",
+      "body": "The model is $0.5^{\\frac{t}{5730}} = 0.3$. The unknown is up in the exponent. To get it down, ask: 0.5 to which power is 0.3? This is a logarithm:\n\n$\\frac{t}{5730} = \\log_{0.5} 0.3$.\n\nMany calculators only have the base 10. This helps: divide the logarithm of the number by the logarithm of the base.\n\n$\\log_{b} d = \\frac{\\log d}{\\log b}$\n\nSo $\\frac{\\log 0.3}{\\log 0.5} \\approx 1.737$, and t is 5,730 × 1.737, or about 9,950 years.",
+      "sources": ["os-logs"]
+    },
+    {
+      "id": "plan",
+      "type": "text",
+      "title": "Three steps",
+      "body": "So this is the plan for an equation such as $a \\times b^{ct} = d$:\n\n1. Divide by a, so that the power stands alone.\n2. Ask “which power?”, and write the logarithm.\n3. Divide by c.\n\nTake care with step 1. In $3 \\times 2^t = 48$, you must not multiply 3 and 2. First divide by 3: $2^t = 16$. So t = 4."
+    },
+    {
+      "id": "e",
+      "type": "text",
+      "title": "The number e",
+      "body": "One base comes up again and again. Put \\$1 in a bank with 100% interest a year. You get \\$2. If the bank pays in 12 small parts, each part earns more: about \\$2.61. With more and more parts, the sum comes closer and closer to 2.718… dollars. This number is called **e**. It fits things that grow at every moment. The logarithm with base e is the **natural logarithm**, written *ln*. So $e^x = 5$ means x = ln 5, or about 1.61. On a calculator, the key *ln* finds it, and the key *log* uses base 10.",
+      "sources": ["os-calc-terms"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The numbers are made up. A lake in Uganda has 400 square meters of water plants. They cover $400 \\times e^{0.2t}$ square meters after t weeks. When do they cover 2,000? Write the exact answer, and then a decimal.",
+      "work": [
+        "Divide by 400: $e^{0.2t} = 5$.",
+        "Which power of e is 5? $0.2t = \\ln 5$.",
+        "Divide by 0.2: $t = \\frac{\\ln 5}{0.2}$.",
+        "ln 5 is about 1.609. 1.609 ÷ 0.2 is about 8.0."
+      ],
+      "answer": "After about 8 weeks."
+    },
+    {
+      "id": "try-solve",
+      "type": "check",
+      "title": "Solve for t",
+      "item": {
+        "id": "solve-doubling",
+        "type": "numeric",
+        "skills": ["math.functions.logarithms"],
+        "prompt": "A video has 50 views. The views double each day: $50 \\times 2^t = 1600$. After how many days does it have 1,600 views?",
+        "answer": 5,
+        "unit": "days",
+        "hints": [
+          {
+            "text": "Divide by 50 first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Divide by 50: $2^t = 32$. So t = 5.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 32,
+            "feedback": "This is 1,600 ÷ 50. Which power of 2 is it?"
+          },
+          {
+            "answer": 16,
+            "feedback": "You divided 32 by 2. Ask: 2 to which power is 32?"
+          },
+          {
+            "answer": 31,
+            "feedback": "Doubling is not adding 50 each day."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "solve-ten",
+          "type": "numeric",
+          "skills": ["math.functions.logarithms"],
+          "prompt": "Solve $10^x = 100{,}000$.",
+          "answer": 5,
+          "hints": [
+            {
+              "text": "10 to which power is 100,000?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The logarithm of 100,000 with base 10 is 5.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 10000,
+              "feedback": "You divided by 10. Ask for the power."
+            }
+          ]
+        },
+        {
+          "id": "exact-ln",
+          "type": "choice",
+          "skills": ["math.functions.logarithms"],
+          "prompt": "Which one is the exact solution of $5 \\times e^{3t} = 40$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$t = \\ln 24$",
+              "feedback": "You multiplied 8 by 3. Take ln 8 first, and then divide by 3."
+            },
+            {
+              "id": "b",
+              "text": "$t = 3 \\times \\ln 8$",
+              "feedback": "Divide by 3 in the last step."
+            },
+            {
+              "id": "c",
+              "text": "$t = \\frac{\\ln 8}{3}$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Divide by 5. Take the natural logarithm. Then divide by 3.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$e^{3t} = 8$, so 3t = ln 8. Then divide by 3.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-base",
+      "type": "check",
+      "title": "Any base",
+      "item": {
+        "id": "tripling-time",
+        "type": "numeric",
+        "skills": ["math.functions.logarithms"],
+        "prompt": "A rumor spreads so that three times as many people know it each hour. One person starts. After how many hours do 500 people know it? Use log 500 ≈ 2.699 and log 3 ≈ 0.477. Round to one decimal place.",
+        "answer": 5.7,
+        "tolerance": 0.06,
+        "unit": "h",
+        "hints": [
+          {
+            "text": "Divide the logarithm of the number by the logarithm of the base.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$3^t = 500$. 2.699 ÷ 0.477 ≈ 5.66.",
+        "difficulty": 2.35,
+        "mistakes": [
+          {
+            "answer": 166.7,
+            "feedback": "You divided 500 by 3. Ask for the power."
+          },
+          {
+            "answer": 2.2,
+            "feedback": "Divide the logarithms. Do not subtract them."
+          },
+          {
+            "answer": 0.2,
+            "feedback": "You divided the wrong way around."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "first-step",
+          "type": "choice",
+          "skills": ["math.functions.logarithms"],
+          "prompt": "What is the best first step for $6 \\times 10^t = 4200$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Divide both sides by 6."
+            },
+            {
+              "id": "b",
+              "text": "Multiply 6 by 10.",
+              "feedback": "The exponent belongs only to the 10."
+            },
+            {
+              "id": "c",
+              "text": "Subtract 6 from both sides.",
+              "feedback": "The 6 is multiplied, and not added."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is in the way of the power?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Then the power stands alone: $10^t = 700$.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "cooling-time",
+          "type": "numeric",
+          "skills": ["math.functions.logarithms"],
+          "prompt": "A battery keeps 90% of its charge each day. After how many days is half of it left? Use log 0.5 ≈ −0.301 and log 0.9 ≈ −0.0458. Round to one decimal place.",
+          "answer": 6.6,
+          "tolerance": 0.06,
+          "unit": "days",
+          "hints": [
+            {
+              "text": "0.9 to which power is 0.5?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$0.9^t = 0.5$. −0.301 ÷ (−0.0458) ≈ 6.57.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "It does not lose the same amount each day. It loses 10% of what is *left*."
+            },
+            {
+              "answer": 0.2,
+              "feedback": "You divided the wrong way around."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "A thick sheet",
+      "body": "You fold a sheet of paper in half, again and again. It is 0.1 millimeters thick. After how many folds would it be thicker than 1 kilometer? Guess first, and then solve."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Fractions with letters”. You know all the rules already, from fractions with numbers."
+    }
+  ]
+}
