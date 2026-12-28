@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 import { DEV_URL, expect, test } from './helpers'
 
@@ -266,6 +267,9 @@ test('a compared state shows what is covered, what is missing and by which cours
       'No state standards',
     ])
   }
+
+  // The WCAG checks of every screen use the real facts, which have no coverage yet.
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 
   await page.getByLabel('Grades', { exact: true }).selectOption('6-8')
   await expect(math.getByText('0 of 2 state standards covered, 2 not covered yet.').first()).toBeVisible()
