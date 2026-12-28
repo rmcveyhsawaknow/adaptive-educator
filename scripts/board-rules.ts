@@ -35,7 +35,7 @@ export const FIELDS = {
     Arts: '',
     'Practical skills': 'Trades, tools and technical work',
     Energy: '',
-    'Pharma and health': '',
+    'Health and pharma': '',
     Ecology: '',
     Economics: '',
     Engineering: '',
@@ -83,6 +83,8 @@ const MILESTONES: Record<string, Pick<Sorted, 'When' | 'Subject' | 'Industry'>> 
   M11: { When: 'Next' },
   M12: { When: 'Next', Subject: 'Engineering', Industry: 'Manufacturing, engineering and repair' },
   M13: { When: 'Next', Subject: 'Quantum', Industry: 'Computing, data and quantum' },
+  M14: { When: 'Next', Subject: 'Practical skills', Industry: 'Construction and infrastructure' },
+  M15: { When: 'Next', Subject: 'Health and pharma', Industry: 'Health and life sciences' },
 }
 
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i)
@@ -98,15 +100,15 @@ const SUBJECTS = byNumber<Sorted['Subject']>([
   ['Social studies', [237, 238]],
   ['Practical skills', range(312, 322)],
   ['Energy', [612, ...range(614, 621)]],
-  ['Pharma and health', [613, ...range(622, 627)]],
+  ['Health and pharma', [613, ...range(622, 627)]],
   ['Ecology', range(628, 633)],
   ['Economics', range(634, 639)],
 ])
 /** Only courses and places that lead to work in one industry. Fundamentals serve all of them and stay empty. */
 const INDUSTRIES = byNumber<Sorted['Industry']>([
   ['Construction and infrastructure', [53, 55, 212, 286, 313, 317, 318, 321, 322, 660, 661, 663, 664]],
-  ['Manufacturing, engineering and repair', [54, 312, 314, 315, 316, 319, 320]],
-  ['Energy and utilities', [612, ...range(614, 621), 670, 672]],
+  ['Manufacturing, engineering and repair', [54, 312, 314, 315, 316, 319, 320, 711, 714]],
+  ['Energy and utilities', [612, ...range(614, 621), 670, 672, 715]],
   ['Health and life sciences', [...range(600, 603), 613, ...range(622, 627)]],
   ['Environment, land and water', [588, 604, 605, 607, ...range(628, 633)]],
   ['Computing, data and quantum', [...range(280, 283), 309, 310, 608, ...range(665, 668)]],

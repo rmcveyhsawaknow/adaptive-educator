@@ -22,6 +22,6 @@ Every number and its source is in the [workforce research](https://github.com/rm
 - **Fundamentals come first at every level**, because they hold their value on every horizon.
 - **Need informs and never decides.** A field that shrinks stays open to a learner who loves it.
 - **The picture is kept current.** A data set with sources ([#567](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/567)) and a page in the app ([#562](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/562)) are planned.
-- **Gaps are named.** Skilled trades and health come next. Data and AI, manufacturing with semiconductors, and logistics are known needs without a plan yet ([#586](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/586)).
+- **Gaps are named.** Skilled trades ([#707](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/707)) and health ([#718](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/718)) after grade 12 were added for this reason. Data and AI, manufacturing with semiconductors, and logistics are known needs without a plan yet ([#586](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/586)).
 
 Do you see a need that is missing? [Request a course or field](Request-a-course-or-study-field) or [talk to the developer](https://github.com/rmcveyhsawaknow/adaptive-educator/discussions).

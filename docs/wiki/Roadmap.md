@@ -41,6 +41,8 @@ The **first public release, v0.1**, publishes the app to GitHub Pages ([#72](htt
 | M11 Energy, pharma, ecology and economics | Applied fields, each with a technician course | [#564](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/564) |
 | M12 Engineering | Mechanical, electrical, fluids, civil and computer engineering, joined in one capstone | [#565](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/565) |
 | M13 Quantum computing | From the qubit to hardware, industry and work | [#566](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/566) |
+| M14 Skilled trades after grade 12 | Trades for the grid, buildings and machines | [#707](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/707) |
+| M15 Health and care | First courses for work in care, nursing support and the lab | [#718](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/718) |
 
 ## Not planned
 
