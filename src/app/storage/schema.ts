@@ -301,6 +301,7 @@ export const eventSchema = z.discriminatedUnion('verb', [
     what: z.enum(['view', 'step', 'part', 'setting'] satisfies Exploration['what'][]),
     object: id,
   }),
+  z.strictObject({ time, verb: z.literal('tried'), course: id, example: id, industry: id }),
   z.strictObject({
     time,
     verb: z.literal('chose'),
@@ -321,6 +322,7 @@ const verbs = [
   'adapted',
   'endangered',
   'explored',
+  'tried',
   'chose',
 ] as const
 export const summarySchema = z.strictObject({

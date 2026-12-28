@@ -1,0 +1,39 @@
+name: Update the community board
+
+# Makes the GitHub project with the views for learners, parents, educators, employers and funders, and sorts every issue
+# into it: after every merge into develop, and once a day. GitHub starts scheduled and manual runs only when this file
+# is on the default branch, main, so those begin with the first release. Setup: docs/community-board.md.
+on:
+  push:
+    branches: [develop]
+  schedule:
+    - cron: '47 10 * * *'
+  workflow_dispatch:
+
+# A run that waits is replaced by a newer one. A run that has started finishes.
+concurrency:
+  group: board
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: read
+
+jobs:
+  sort:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: develop
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node scripts/project-board.ts
+        env:
+          # Reads the issues.
+          GH_TOKEN: ${{ github.token }}
+          # Changes the project. The token of a workflow cannot reach projects of a person.
+          BOARD_TOKEN: ${{ secrets.BOARD_TOKEN }}

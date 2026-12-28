@@ -80,6 +80,8 @@ export type LearningEvent = { time: number } & (
   | ({ verb: 'endangered'; object: string } & EventPlace)
   /** Looked at something on the study model of the activity. Recorded once each time the activity is opened. */
   | ({ verb: 'explored' } & EventPlace & Exploration)
+  /** Changed the input of an industry example. Recorded once each time the example is opened. */
+  | { verb: 'tried'; course: string; example: string; industry: string }
   /** Made a free choice, which shows interest against what else was on offer. */
   | {
       verb: 'chose'
@@ -104,7 +106,7 @@ export interface EventSummary {
   course: string
   /** Skill id, or empty. An event with several skills counts once for each. */
   skill: string
-  /** For completed: type and activity, such as "lesson.one-part". For chose: the choice. For adapted: the change. For explored: the study model and the kind of thing. Otherwise empty. */
+  /** For completed: type and activity, such as "lesson.one-part". For chose: the choice. For adapted: the change. For explored: the study model and the kind of thing. For tried: the industry and the example. Otherwise empty. */
   object: string
   count: number
   /** How many of them had a score. */
@@ -132,6 +134,8 @@ function objectOf(event: LearningEvent): string {
       return event.change
     case 'explored':
       return `${event.model}.${event.what}`
+    case 'tried':
+      return `${event.industry}.${event.example}`
     case 'endangered':
       return `${event.activity}.${event.object}`
     default:
