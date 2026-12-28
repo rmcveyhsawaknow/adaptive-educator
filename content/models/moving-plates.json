@@ -43,18 +43,18 @@
     {
       "id": "volcano",
       "name": "Volcano",
-      "about": "A mountain made of lava and ash. A pipe leads up through its middle.",
+      "about": "A mountain made of layers of lava and ash. A pipe leads up through its middle.",
       "layer": "shell",
       "group": "top",
-      "sources": ["usgs-sub"]
+      "sources": ["usgs-types"]
     },
     {
       "id": "mud",
       "name": "Mud",
-      "about": "Fine mud that sinks down through the sea. The older the sea floor is, the more mud lies on it.",
+      "about": "Tiny bits that have sunk down through the sea. The older the sea floor is, the more mud lies on it.",
       "layer": "shell",
       "group": "top",
-      "sources": ["noaa-mud"]
+      "sources": ["noaa-mud", "whoi-rain"]
     },
     {
       "id": "sea-plate",
@@ -66,8 +66,8 @@
     },
     {
       "id": "sea-floor-rock",
-      "name": "Pieces of the plate",
-      "about": "The plate is one slab. It is drawn in pieces, so that you can see how it moves.",
+      "name": "Sea-floor rock",
+      "about": "The rock inside the plates. It is drawn in pieces, so that you can see how it moves.",
       "layer": "inside",
       "group": "plates",
       "sources": ["usgs-dev"]
@@ -91,7 +91,7 @@
     {
       "id": "flow",
       "name": "Slow flow",
-      "about": "Arrows that show how the hot rock of the mantle moves. It moves only a few centimeters a year.",
+      "about": "Arrows that show how the hot rock of the mantle moves. It moves very slowly.",
       "layer": "inside",
       "group": "below",
       "sources": ["usgs-move"]
@@ -110,7 +110,7 @@
       "about": "Water that was locked in the rock and mud of the plate. Heat and pressure press it out.",
       "layer": "inside",
       "group": "below",
-      "sources": ["nps-sub"]
+      "sources": ["nps-sub", "usgs-sub"]
     },
     {
       "id": "earthquake",
@@ -126,7 +126,7 @@
       "about": "Magma that has come out. When it cools, it turns into new rock.",
       "layer": "outside",
       "group": "top",
-      "sources": ["usgs-sub"],
+      "sources": ["usgs-types"],
       "cut": true
     },
     {
@@ -134,7 +134,8 @@
       "name": "Ash",
       "about": "A cloud of tiny bits of rock that the volcano blows out.",
       "layer": "outside",
-      "group": "top"
+      "group": "top",
+      "sources": ["usgs-types"]
     }
   ],
   "steps": [
@@ -143,16 +144,16 @@
       "name": "New floor at the ridge",
       "body": "Hot rock rises below the ridge, and a part of it melts. The magma fills the gap between the two plates and gets hard. The marked piece has just formed.",
       "parts": ["magma", "sea-plate", "marked-rock", "sea-floor-rock", "flow", "mantle"],
-      "at": 0.05,
+      "at": 0.09,
       "sources": ["usgs-dev", "noaa-ridge"]
     },
     {
       "id": "ride",
       "name": "A long ride",
-      "body": "The plate carries the marked piece away from the ridge. The piece gets older. Mud sinks down through the sea, and a layer grows on the plate.",
+      "body": "The plate carries the marked piece away from the ridge. The piece gets older. Mud sinks down through the sea. So the layer on top gets thicker on the way.",
       "parts": ["sea-plate", "marked-rock", "sea-floor-rock", "mud", "sea", "mantle"],
       "at": 0.3,
-      "sources": ["usgs-dev", "noaa-mud"]
+      "sources": ["usgs-dev", "noaa-mud", "whoi-rain"]
     },
     {
       "id": "trench",
@@ -167,7 +168,7 @@
       "name": "Water makes rock melt",
       "body": "Heat and pressure press water out of the sinking plate. The water rises into the hot rock above it. It helps this rock to melt.",
       "parts": ["water", "marked-rock", "sea-floor-rock", "sea-plate", "mantle", "land", "magma"],
-      "at": 0.76,
+      "at": 0.77,
       "sources": ["nps-sub"]
     },
     {
@@ -185,8 +186,8 @@
         "land",
         "sea-floor-rock"
       ],
-      "at": 0.93,
-      "sources": ["usgs-sub", "nps-sub"]
+      "at": 0.92,
+      "sources": ["usgs-sub", "usgs-types"]
     }
   ],
   "speed": {
@@ -195,11 +196,11 @@
   },
   "facts": [
     {
-      "text": "In the middle of the Atlantic, two plates move apart by about 2.5 cm a year.",
+      "text": "In the middle of the Atlantic, two plates move apart. They do it by about 2.5 cm a year.",
       "sources": ["usgs-under"]
     },
     {
-      "text": "Trenches are the deepest parts of the sea floor. Some are about 11 km deep.",
+      "text": "Trenches are the deepest parts of the sea floor. The deepest is about 11 km deep.",
       "sources": ["usgs-under", "usgs-sub"]
     },
     {
@@ -207,7 +208,7 @@
       "sources": ["usgs-under"]
     },
     {
-      "text": "Many scientists think that the weight of the sinking plate pulls the rest of the plate along.",
+      "text": "The sinking part of a plate is heavy. Many scientists think that it pulls the rest along.",
       "sources": ["usgs-move"]
     }
   ],
@@ -219,6 +220,9 @@
     "The colors only help to tell the parts apart. Magma does not lie in one big room, but in many small and larger spaces.",
     "The mantle is drawn all in one. Its cool upper part is really a part of the plates.",
     "The sinking plate ends inside the block. A real one goes on, much deeper.",
+    "The plate moves evenly here. A real one is stuck for a long time, and then it jumps.",
+    "The arrows show the slow flow only in a few places.",
+    "Cut edges are drawn in red. Red does not mean hot here.",
     "One earthquake and one eruption stand for a great many.",
     "Not all plates meet like this. Some slide past each other, and some push up mountains."
   ],
@@ -301,6 +305,29 @@
       "use": "reference",
       "quotes": [
         "As you move away from the source onto older ocean floor, the amount of sediment on the surfaces increases."
+      ]
+    },
+    {
+      "id": "whoi-rain",
+      "title": "The Rain of Ocean Particles and Earth's Carbon Cycle",
+      "publisher": "Woods Hole Oceanographic Institution",
+      "url": "https://www.whoi.edu/oceanus/feature/the-rain-of-ocean-particles-and-earths-carbon-cycle/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "the majority of ocean sediment is delivered to the deep seafloor by large, rapidly settling aggregates."
+      ]
+    },
+    {
+      "id": "usgs-types",
+      "title": "Volcanoes: Principal Types of Volcanoes",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://pubs.usgs.gov/gip/volc/types.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "alternating layers of lava flows, volcanic ash, cinders, blocks, and bombs",
+        "a conduit system through which magma from a reservoir deep in the Earth's crust rises to the surface."
       ]
     },
     {

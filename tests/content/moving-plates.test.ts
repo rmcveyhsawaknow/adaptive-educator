@@ -2,27 +2,31 @@ import { describe, expect, it } from 'vitest'
 import model from '../../content/models/moving-plates.json'
 import {
   ashAt,
+  ashUp,
+  coldAt,
   DROPS,
   dropAt,
   FLOOR,
   halfAt,
   lavaAt,
+  otherAt,
+  OTHERS,
   PATH,
+  pieceAt,
   PIECES,
-  placeAt,
   quakeAt,
   RIDGE,
-  shareOf,
-  sizeOf,
   TRENCH,
   VOLCANO,
+  WALL,
   waterAt,
+  WATERS,
   WIDE,
 } from '../../art/study/moving-plates-motion'
 
 const at = (id: string) => model.steps.find((step) => step.id === id)!.at
 const phases = Array.from({ length: 101 }, (_, i) => i / 100)
-const spot = (phase: number) => placeAt(shareOf(0, phase)).at
+const spot = (phase: number) => pieceAt(0, phase).at
 
 describe('the block with moving plates', () => {
   it('has a plate that always goes away from the ridge, and never up', () => {
@@ -48,32 +52,75 @@ describe('the block with moving plates', () => {
     expect(Math.abs(spot(at('trench'))[0] - TRENCH)).toBeLessThan(12)
     expect(spot(at('melt'))[1]).toBeLessThan(-40)
     expect(spot(at('erupt'))[1]).toBeLessThan(spot(at('melt'))[1])
-    for (const { at: now } of model.steps) expect(sizeOf(shareOf(0, now))).toBeGreaterThan(0.95)
+    for (const { at: now } of model.steps) expect(pieceAt(0, now).long).toBeGreaterThan(12)
   })
 
-  it('makes a piece appear at the ridge and vanish deep down, so that nothing jumps', () => {
-    expect(sizeOf(0)).toBe(0)
-    expect(sizeOf(0.99)).toBe(0)
-    const seen = (phase: number) =>
-      Array.from({ length: PIECES }, (_, i) => sizeOf(shareOf(i, phase))).filter((size) => size > 0.5)
-        .length
-    for (const phase of phases) expect(seen(phase)).toBeGreaterThanOrEqual(PIECES - 2)
+  it('moves both plates away from the ridge at the same speed', () => {
+    const way = (of: typeof pieceAt, phase: number) => of(1, phase + 0.02).at[0] - of(1, phase).at[0]
+    expect(way(otherAt, 0.02)).toBeCloseTo(way(pieceAt, 0.02))
+    expect(way(pieceAt, 0.02)).toBeGreaterThan(2)
+  })
+
+  it('lets no piece jump, appear or vanish at once', () => {
+    for (const [of, count] of [
+      [pieceAt, PIECES],
+      [otherAt, OTHERS],
+    ] as const)
+      for (let piece = 0; piece < count; piece++)
+        for (let i = 0; i < 1000; i++) {
+          const [now, next] = [of(piece, i / 1000), of(piece, ((i + 1) % 1000) / 1000)]
+          expect(Math.abs(next.long - now.long)).toBeLessThan(0.5)
+          const way = Math.hypot(next.at[0] - now.at[0], next.at[1] - now.at[1])
+          expect(Math.min(way, now.long, next.long)).toBeLessThan(0.5)
+        }
+  })
+
+  it('keeps every piece inside the plate', () => {
+    for (const phase of phases)
+      for (let i = 0; i < PIECES; i++) {
+        const piece = pieceAt(i, phase)
+        if (piece.long < 1) continue
+        expect(piece.half).toBeGreaterThan(0.4)
+        for (const side of [-1, 1])
+          for (const end of [-0.5, 0, 0.5]) {
+            const [c, s] = [Math.cos(piece.turn), Math.sin(piece.turn)]
+            const x = piece.at[0] + end * piece.long * c - side * piece.half * s
+            const y = piece.at[1] + end * piece.long * s + side * piece.half * c
+            const far = PATH.map(([a, b], j) => [Math.hypot(a - x, b - y), j] as const)
+            const [distance, j] = far.reduce((a, b) => (b[0] < a[0] ? b : a))
+            expect(distance).toBeLessThan(halfAt(j / (PATH.length - 1)) - WALL + 0.05)
+          }
+      }
   })
 
   it('shakes only in the step at the trench', () => {
     for (const { id, at: now } of model.steps) expect(quakeAt(now) > 0.5).toBe(id === 'trench')
   })
 
-  it('melts rock only after water has come out of the plate, and erupts only after that', () => {
-    const first = (of: (phase: number) => unknown) => phases.find((phase) => of(phase))!
+  it('melts rock where and when water has arrived, and erupts only after that', () => {
+    const first = (of: (phase: number) => unknown) =>
+      Array.from({ length: 1001 }, (_, i) => i / 1000).find((phase) => of(phase))!
     const drops = Array.from({ length: DROPS }, (_, i) => first((phase) => dropAt(i, phase)))
-    expect(first(waterAt)).toBeLessThan(drops[0]!)
-    expect(drops[0]).toBeLessThan(first(lavaAt))
-    expect(waterAt(at('melt'))).toBeGreaterThan(0)
-    expect(dropAt(0, at('melt'))).toBeGreaterThan(0)
+    // The first group of water is at the end of its way when the first drop appears there
+    expect(waterAt(0, drops[0]!)).toBeGreaterThan(0.85)
+    const groups = Array.from({ length: WATERS }, (_, i) => waterAt(i, at('melt')) ?? 1)
+    expect(Math.min(...groups)).toBeLessThan(0.45)
+    expect(dropAt(0, at('melt'))).toBeGreaterThan(0.3)
+    expect(first((phase) => (dropAt(0, phase) ?? 0) > 0.98)).toBeLessThan(first(lavaAt))
     expect(lavaAt(at('erupt'))).toBe(1)
+    expect(coldAt(at('erupt'))).toBe(0)
     expect(ashAt(at('erupt'))).toBeGreaterThan(0.8)
     expect(lavaAt(at('melt')) + ashAt(at('melt'))).toBe(0)
+  })
+
+  it('never lets lava run back or ash sink into the crater', () => {
+    for (const [i, phase] of phases.entries()) {
+      if (!i) continue
+      expect(lavaAt(phase)).toBeGreaterThanOrEqual(lavaAt(phases[i - 1]!))
+      expect(ashUp(phase)).toBeGreaterThanOrEqual(ashUp(phases[i - 1]!))
+    }
+    expect(coldAt(1)).toBe(1)
+    expect(ashAt(1)).toBe(0)
   })
 
   it('has its volcano above the sinking plate, not beside it', () => {

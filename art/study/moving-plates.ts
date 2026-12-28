@@ -1,6 +1,7 @@
 // A block of the Earth with a ridge, a trench and a volcano. Its layers are hollow, so the cut shows their edges and the
 // wall behind them, and what moves in them stays whole. Where things are, and when, is in moving-plates-motion.ts.
 import {
+  BoxGeometry,
   type BufferGeometry,
   type Color,
   Color as Shade,
@@ -18,27 +19,28 @@ import type { Surface } from '../../src/env/study/finish.ts'
 import type { Body, Piece, Pose, StudySource, Tier } from './kit.ts'
 import {
   ashAt,
+  ashUp,
+  coldAt,
   DEEP,
   DROPS,
   dropAt,
   faceAt,
   FLOOR,
-  halfAt,
   lavaAt,
-  LENGTH,
   mix,
   otherAt,
   OTHERS,
+  pieceAt,
   PIECES,
+  RISE,
   placeAt,
   quakeAt,
   RIDGE,
-  shareOf,
-  sizeOf,
   type Spot,
   TRENCH,
   VOLCANO,
   waterAt,
+  WATERS,
   WIDE,
 } from './moving-plates-motion.ts'
 import { dice, insideOut, turned } from './shapes.ts'
@@ -122,8 +124,9 @@ export function build(tier: Tier): StudySource {
   const top = shares(0, 1, fine).map((s) => faceAt(s, 1))
   const under = shares(0, 1, fine).map((s) => faceAt(s, -1))
   hollow(body('sea-plate', 'sea-plate'), [...under, ...[...top].reverse()], 0.7, 'bone', COLORS.plate)
-  // The other plate is the mirror image, up to the end of the block
-  const left = (spot: Spot): Spot => [2 * RIDGE - 0.6 - spot[0], spot[1]]
+  // The other plate is the mirror image, with a gap for the magma,, up to the end of the block
+  const GAP = 1.6
+  const left = (spot: Spot): Spot => [2 * RIDGE - GAP - spot[0], spot[1]]
   const cutOff = shares(0, 0.3, by(6, 14, 28)).filter((s) => left(faceAt(s, 1))[0] > -WIDE + 1)
   const end = faceAt(cutOff.at(-1)!, 1)
   const low = faceAt(cutOff.at(-1)!, -1)
@@ -248,40 +251,34 @@ export function build(tier: Tier): StudySource {
     COLORS.hot,
   )
   // Below the ridge, hot rock rises and a part of it melts
+  const swell: readonly Spot[] = [
+    [0, -38],
+    [4, -37],
+    [7, -34],
+    [7.4, -31],
+    [6, -26],
+    [3.4, -21],
+    [1.2, -17],
+    [0.6, -15],
+    [0.6, -11.6],
+  ]
   body('magma', 'magma-ridge', { unshaded: true })(
-    turned(
-      [
-        [0, -14],
-        [4, -13],
-        [7, -10],
-        [7.4, -7],
-        [6, -3],
-        [3.4, 1],
-        [1.6, 4],
-        [0.9, 8.5],
-        [0, 8.6],
-      ].map(([r, y]) => [r! * MM, y! * MM] as const),
-      by(14, 28, 48),
-    ).translate((RIDGE - 0.3) * MM, -23 * MM, -4 * MM),
+    prism(
+      [...swell, ...[...swell.slice(1)].reverse().map(([x, y]): Spot => [-x, y])].map(([x, y]): Spot => [
+        x + RIDGE - GAP / 2,
+        y,
+      ]),
+      -DEEP + 3,
+      0.4,
+    ),
     'spark',
     COLORS.hot,
-    { smooth: true },
   )
 
-  // --- Pieces of the plate, drawn at the middle of the block and as long as their share of the way ---
-  const long = (LENGTH / PIECES) * 0.9
+  // --- Pieces of the plate: boxes of 1 by 1, made as long and thick as they fit ---
   const block = (part: string, name: string, color: number) =>
     body(part, name)(
-      prism(
-        [
-          [-long / 2, -1],
-          [long / 2, -1],
-          [long / 2, 1],
-          [-long / 2, 1],
-        ],
-        -DEEP + 3,
-        -1,
-      ),
+      new BoxGeometry(MM, MM, (DEEP - 4) * MM).translate(0, 0, (-(DEEP - 4) / 2 - 1) * MM),
       'bone',
       color,
     )
@@ -303,19 +300,24 @@ export function build(tier: Tier): StudySource {
 
   const roll = dice(7)
   const wet = shares(0, 1, 400).find((s) => placeAt(s).at[0] > VOLCANO - 9)!
-  const source = faceAt(wet, 1, 1)
-  const water = body('water', 'water')
-  for (let i = 0; i < 9; i++)
-    water(
-      new SphereGeometry((0.9 + 0.5 * roll()) * MM, by(6, 10, 16), by(4, 8, 12)).translate(
-        (roll() * 14 - 7) * MM,
-        (roll() * 8 - 2) * MM,
-        (-3 - roll() * 9) * MM,
-      ),
-      'ceramic',
-      COLORS.water,
-      { smooth: true },
-    )
+  const source = faceAt(wet, 1, 0.6)
+  const steep = placeAt(wet).turn
+  for (let group = 0; group < WATERS; group++) {
+    const water = body('water', `water-${group}`)
+    for (let i = 0; i < 5; i++) {
+      const along = i * 3 - 6 + roll()
+      water(
+        new SphereGeometry((0.9 + 0.5 * roll()) * MM, by(6, 10, 16), by(4, 8, 12)).translate(
+          along * cos(steep) * MM,
+          (along * sin(steep) + roll() * 1.5) * MM,
+          (-1 - roll() * 10) * MM,
+        ),
+        'ceramic',
+        COLORS.water,
+        { smooth: true },
+      )
+    }
+  }
   for (let i = 0; i < DROPS; i++)
     body('magma', `drop-${i}`, { unshaded: true })(
       new SphereGeometry(2.6 * MM, by(8, 14, 22), by(6, 10, 16)).scale(1, 1.4, 1),
@@ -362,10 +364,9 @@ export function build(tier: Tier): StudySource {
   }
 
   // --- Slow flow of the hot rock, as arrows ---
-  const arrow = (name: string, [x, y]: Spot, turn: number, size: number) => {
+  const arrow = (name: string, turn: number, size: number) => {
     const add = body('flow', name)
-    const set = (geometry: BufferGeometry) =>
-      geometry.rotateZ(turn - PI / 2).translate(x * MM, y * MM, -6 * MM)
+    const set = (geometry: BufferGeometry) => geometry.rotateZ(turn - PI / 2)
     add(set(new CylinderGeometry(1.1 * MM, 1.1 * MM, size * MM, by(6, 12, 20))), 'paint', COLORS.flow)
     add(
       set(new ConeGeometry(2.8 * MM, 5.5 * MM, by(8, 16, 28)).translate(0, (size / 2 + 2.5) * MM, 0)),
@@ -379,56 +380,63 @@ export function build(tier: Tier): StudySource {
     [[RIDGE - 19, -47], PI + 0.06, 9],
     [[18, -66], -0.95, 18],
   ]
-  FLOWS.forEach(([at, turn, size], i) => arrow(`flow-${i}`, at, turn, size))
+  FLOWS.forEach(([, turn, size], i) => arrow(`flow-${i}`, turn, size))
 
   const none = new Vector3(1e-5, 1e-5, 1e-5)
   const all = (share: number) => (share > 0 ? new Vector3(share, share, share) : none)
   const at = ([x, y]: Spot, z = 0) => new Vector3(x * MM, y * MM, z * MM)
   const Z = new Vector3(0, 0, 1)
-  const piecePose = (s: number, mirror = false): Pose => {
-    const { at: spot, turn } = placeAt(s)
-    const size = sizeOf(s)
-    const angle = mirror ? -turn : turn
-    return {
-      position: at(mirror ? left(spot) : spot),
-      rotation: new Quaternion().setFromAxisAngle(Z, angle),
-      scale: size > 0 ? new Vector3(size, (halfAt(s) - 0.9) * Math.min(1, size + 0.2), 1) : none,
-    }
-  }
+  const piecePose = ({ at: spot, turn, long, half }: ReturnType<typeof otherAt>, mirror = false): Pose => ({
+    position: at(mirror ? left(spot) : spot),
+    rotation: new Quaternion().setFromAxisAngle(Z, mirror ? -turn : turn),
+    scale: long > 0 ? new Vector3(long, half * 2, 1) : none,
+  })
   const pose = (phase: number): Record<string, Pose> => {
     const made: Record<string, Pose> = {}
-    for (let i = 0; i < PIECES; i++) made[`piece-${i}`] = piecePose(shareOf(i, phase))
-    for (let i = 0; i < OTHERS; i++) {
-      const way = otherAt(i, phase)
-      const one = piecePose((way * OTHERS) / PIECES, true)
-      const room = (one.position!.x / MM + WIDE - 1) / (long / 2)
-      made[`other-${i}`] = room < 1 ? { ...one, scale: none } : one
-    }
+    for (let i = 0; i < PIECES; i++) made[`piece-${i}`] = piecePose(pieceAt(i, phase))
+    for (let i = 0; i < OTHERS; i++) made[`other-${i}`] = piecePose(otherAt(i, phase), true)
     const quake = quakeAt(phase)
     made.earthquake = { position: at(quakeSpot, -1), scale: all(quake) }
-    const wetWay = waterAt(phase)
-    made.water = {
-      position: at([source[0] + 2 * (wetWay ?? 0), source[1] + 16 * (wetWay ?? 0)]),
-      scale: wetWay === undefined ? none : all(Math.min(1, wetWay * 8, (1 - wetWay) * 8)),
+    const fade = (way: number | undefined) =>
+      way === undefined ? none : all(Math.min(1, way * 6, (1 - way) * 6))
+    for (let i = 0; i < WATERS; i++) {
+      const way = waterAt(i, phase)
+      made[`water-${i}`] = {
+        position: at([source[0] + (way ?? 0), source[1] + RISE * (way ?? 0)]),
+        scale: fade(way),
+      }
     }
     for (let i = 0; i < DROPS; i++) {
       const way = dropAt(i, phase)
+      const start = source[0] + 1 + 3 * sin(i * 2)
       made[`drop-${i}`] = {
-        position: at(
-          [mix(source[0] + 4, VOLCANO, way ?? 0) + 3 * sin(i * 2), mix(source[1] + 17, ROOM - 2, way ?? 0)],
-          -3,
-        ),
-        scale: way === undefined ? none : all(Math.min(1, way * 6, (1 - way) * 6)),
+        position: at([mix(start, VOLCANO, way ?? 0), mix(source[1] + RISE, ROOM - 2, way ?? 0)], -3),
+        scale: fade(way),
       }
     }
-    const out = lavaAt(phase)
-    made.lava = { position: at([VOLCANO, FOOT]), scale: out > 0 ? undefined : none, morphs: [1 - out] }
-    const cloud = ashAt(phase)
-    made.ash = { position: at([VOLCANO, TIP - 1]), scale: all(cloud) }
-    const beat = 1 + 0.12 * sin(phase * 6 * PI)
-    FLOWS.forEach(([, turn], i) => {
+    // Cold lava becomes a part of the mountain: it sinks into the slope
+    const [out, cold] = [lavaAt(phase), coldAt(phase)]
+    const thin = 1 - 0.4 * cold
+    made.lava = {
+      position: at([VOLCANO, FOOT]),
+      scale: out > 0 && cold < 1 ? new Vector3(thin, 1 - 0.08 * cold, thin) : none,
+      morphs: [1 - out],
+    }
+    // The cloud grows out of the crater. Later it rises, and shrinks around a place high above
+    const size = ashAt(phase)
+    const up = ashUp(phase)
+    made.ash = {
+      position: at([VOLCANO, TIP - 1 + 9 * up + (up > 0.2 ? 20 * (1 - size) : 0)]),
+      scale: all(size),
+    }
+    // The arrows fade in, drift forward and fade out again
+    const drift = (phase * 3) % 1
+    FLOWS.forEach(([spot, turn], i) => {
+      const grown = Math.min(1, drift * 6, (1 - drift) * 6)
+      const way = 10 * (drift - 0.5)
       made[`flow-${i}`] = {
-        position: new Vector3(cos(turn), sin(turn), 0).multiplyScalar((beat - 1) * 14 * MM),
+        position: at([spot[0] + way * cos(turn), spot[1] + way * sin(turn)], -6),
+        scale: all(grown),
       }
     })
     return made
