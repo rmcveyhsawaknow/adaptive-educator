@@ -1,5 +1,6 @@
-import type { Course, Pathway, Subject } from './content.ts'
+import type { Course, Pathway, Source, Subject } from './content.ts'
 import type { Coverage } from './coverage.ts'
+import type { Example, Field, Industry, NeedDriver, NeedRecord } from './fields.ts'
 import type { StateCode, StateSubject } from './state-names.ts'
 import type { StateFacts } from './states.ts'
 
@@ -27,6 +28,10 @@ export interface CourseCard extends Pick<
     /** From 0 to 1. A lesson has none. */
     passScore?: number
   }[]
+  /** Fields of study that list it. */
+  fields?: string[]
+  /** Questions from an industry. */
+  examples?: Pick<Example, 'id' | 'title' | 'industry'>[]
 }
 
 /** What the app knows about every pathway before it opens one. */
@@ -34,6 +39,8 @@ export interface PathwayCard extends Pick<
   Pathway,
   'id' | 'title' | 'summary' | 'family' | 'aptitudes' | 'interests'
 > {
+  /** Fields of study that list it. */
+  fields?: string[]
   /** Skills of all stages, in learning order. */
   skills: string[]
   /** The parts are labs, each as "course.lab". */
@@ -71,3 +78,14 @@ export interface StateCoverage {
 
 /** The facts about each state, by postal code, with the shared standards by name. */
 export type StateList = Partial<Record<StateCode, StateFacts & { coverage?: StateCoverage }>>
+
+/** All fields, industries and numbers in one file, which the page about them and the engine read. */
+export interface FieldList {
+  /** Their courses and pathways are in the index, where each card names its fields. */
+  fields: Omit<Field, '$schema' | 'courses' | 'pathways'>[]
+  industries: Omit<Industry, '$schema'>[]
+  /** The sources of a number or a driver are keys of `sources`. */
+  need: NeedRecord[]
+  drivers: NeedDriver[]
+  sources: Record<string, Source>
+}

@@ -107,10 +107,17 @@ The pilots are linked on purpose. Fractions feeds tape-measure reading in the wo
 | M6 Quality and release | Accessibility, performance, offline edition, review and v0.1 | #79 |
 | M7 State alignment | Every course evaluated against the standards and tests of each US state, with a report and an insights page | #344 |
 | M8 Study models and realism | The main subject of each course as a realistic model that can be shown whole, transparent or cut open | #479 |
+| M9 Fields and industries | A page of fields of study and industries with the learner's progress and the present and future need for people, and industry examples in every course | #562 |
+| M10 Sciences and field studies | Chemistry, physics, life science, Earth and space after grade 12, academic and applied | #563 |
+| M11 Energy, pharma, ecology and economics | Applied fields, each with a technician course | #564 |
+| M12 Engineering | Mechanical, electrical, fluids, civil and computer engineering, joined in one capstone | #565 |
+| M13 Quantum computing | From the qubit to hardware, industry and work | #566 |
 
 M1, M2, M3 and the research parts of M4 can run in parallel once M0 is merged. Each issue lists what it depends on and what it unblocks.
 
 The first issues with no dependencies are #7, #8, #12, #20, and after the scaffold merges #6, #13, #28 and #31.
+
+M9 to M13 start from public data on where people are needed. Within M9, the need data (#567), the schema (#569) and the catalog (#568) come first, because the page, the engine and every new course build on them.
 
 ## Teams
 

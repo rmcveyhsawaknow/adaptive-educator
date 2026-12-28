@@ -1,0 +1,199 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "take-apart-a-ten",
+  "title": "Take a ten apart",
+  "summary": "Take away when there are not enough ones.",
+  "skills": ["math.place-value.add-sub-100"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-add-37-26",
+        "type": "choice",
+        "skills": ["math.place-value.add-sub-100"],
+        "prompt": "What is $37 + 26$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "53",
+            "feedback": "You forgot the new ten. 7 and 6 is 13."
+          },
+          {
+            "id": "b",
+            "text": "513",
+            "feedback": "You wrote 5 tens and 13 ones side by side. Trade ten ones."
+          },
+          {
+            "id": "c",
+            "text": "63"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Add the tens. Add the ones. Then join them.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$30 + 20 = 50$. $7 + 6 = 13$. Together that is 63.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Not enough ones",
+      "transcript": "A baker has 52 rolls. She sells 27. How many are left? But look: 2 ones, and she has to take 7!"
+    },
+    {
+      "id": "open",
+      "type": "image",
+      "title": "Open a ten",
+      "image": {
+        "src": "media/sub-52-27.svg",
+        "alt": "Five tens and two ones. After the arrow: four tens and twelve ones."
+      },
+      "body": "Take one ten apart. Now there are 4 tens and 12 ones. It is still 52.",
+      "sources": ["ccss-2nbt"]
+    },
+    {
+      "id": "then",
+      "type": "text",
+      "title": "Now take away",
+      "body": "Now it works. $12 - 7 = 5$. And 4 tens take away 2 tens is 2 tens. So 25 rolls are left.",
+      "sources": ["ccss-2nbt"]
+    },
+    {
+      "id": "check",
+      "type": "text",
+      "title": "Check it",
+      "body": "You can check it with plus: $25 + 27 = 52$. It fits!"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is $60 - 24$?",
+      "work": [
+        "There are no ones. Open a ten: 5 tens and 10 ones.",
+        "Ones: $10 - 4 = 6$. Tens: $50 - 20 = 30$."
+      ],
+      "answer": "$60 - 24 = 36$"
+    },
+    {
+      "id": "try-sub",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "sub-72-48",
+        "type": "choice",
+        "skills": ["math.place-value.add-sub-100"],
+        "prompt": "What is $72 - 48$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "24"
+          },
+          {
+            "id": "b",
+            "text": "34",
+            "feedback": "You opened a ten. Now there are just 6 tens."
+          },
+          {
+            "id": "c",
+            "text": "36",
+            "feedback": "You took 2 from 8. Take 8 ones from 12 ones."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Can you take 8 ones from 2 ones? Open a ten.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Open a ten: 6 tens and 12 ones. $12 - 8 = 4$. $60 - 40 = 20$. That makes 24.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "sub-68-30",
+          "type": "choice",
+          "skills": ["math.place-value.add-sub-100"],
+          "prompt": "What is $68 - 30$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "65",
+              "feedback": "That is 68 take away three ones. 30 is three tens."
+            },
+            {
+              "id": "b",
+              "text": "38"
+            },
+            {
+              "id": "c",
+              "text": "98",
+              "feedback": "That is plus. Minus means take away."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which digit changes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Jump back three tens: 58, 48, 38.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "sub-81-79",
+          "type": "choice",
+          "skills": ["math.place-value.add-sub-100"],
+          "prompt": "What is the fast way to work out $81 - 79$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Count back 79 steps from 81.",
+              "feedback": "That works, but it is slow. Are the numbers close?"
+            },
+            {
+              "id": "b",
+              "text": "Add 81 and 79.",
+              "feedback": "That is plus. How far apart are they?"
+            },
+            {
+              "id": "c",
+              "text": "Count up from 79 to 81."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Are the two numbers close together?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They are close: 80, 81. That is two steps. So $81 - 79 = 2$.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "You take a ten apart. Why is it still the same number?"
+    },
+    {
+      "id": "lab",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you build numbers. Say the answer first. Then build it."
+    }
+  ]
+}

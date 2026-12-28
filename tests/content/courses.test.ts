@@ -326,7 +326,9 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
         : pieces
   for (const piece of goes) {
     if (session.isDone(step.id)) return
-    const carried = tool ?? (action === 'connect' || action === 'place' ? piece : undefined)
+    // Gear is taken off where the learner stands, and then hangs at the gear wall again.
+    const takesOff = action === 'place' && world.placeOf(piece).at === 'worn'
+    const carried = tool ?? (action === 'connect' || (action === 'place' && !takesOff) ? piece : undefined)
     if (carried && world.held !== carried) {
       if (world.held) world.perform(`put-back:${world.held}`)
       world.pointAt(carried) // It can lie on another bench than the thing it is used on.
@@ -1623,5 +1625,29 @@ describe('the robot of How computers follow orders', () => {
     expect(session.isDone('short-program')).toBe(false)
     attempt('short-program')
     expect(session.result).toBeTruthy()
+  })
+})
+
+describe('the lathe of Measure to a thousandth', () => {
+  const lab = () => startLab('measure-to-a-thousandth', 'from-bar-to-pin')
+
+  it('does not start without glasses or with the guard up', async () => {
+    const { session, world, upTo, act } = await lab()
+    upTo('glasses-on')
+    act('machine', 'switch-on')
+    expect(session.alarm?.name).toBe('Switching on the lathe without safety glasses')
+    session.goOn()
+    act('glasses', 'wear')
+    act('machine', 'switch-on')
+    expect(session.alarm?.name).toBe('Switching on the lathe with the guard up')
+    expect(world.value('machine', 'on')).toBe(false)
+  })
+
+  it('stops a hand that measures the bar while it spins', async () => {
+    const { session, upTo, attempt } = await lab()
+    upTo('lathe-off')
+    attempt('check-bar')
+    expect(session.alarm?.name).toBe('Measuring a bar that may still turn')
+    expect(session.isDone('check-bar')).toBe(false)
   })
 })
