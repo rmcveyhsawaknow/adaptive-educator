@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "box-from-a-sheet",
+  "title": "Where should the folds go to make the largest box?",
+  "industry": "manufacturing",
+  "skills": ["math.functions.derivatives"],
+  "scenario": "A company folds open boxes from square sheets of several sizes. It cuts a square out of each corner and folds up the sides. The size of the cut decides how much fits in.",
+  "input": {
+    "ask": "How long is each side of the sheet?",
+    "options": [
+      {
+        "label": "12 cm",
+        "result": 128,
+        "familiar": 64,
+        "says": "On a small sheet, the usual cut takes away too much."
+      },
+      {
+        "label": "24 cm",
+        "result": 1024,
+        "familiar": 1024,
+        "says": "Here the usual cut happens to be the best one."
+      },
+      {
+        "label": "30 cm",
+        "result": 2000,
+        "familiar": 1936,
+        "says": "The usual cut is a little too small now."
+      },
+      {
+        "label": "60 cm",
+        "result": 16000,
+        "familiar": 10816,
+        "says": "On a large sheet, the usual cut makes a flat box that wastes a lot of room."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "What the box holds",
+    "unit": "cubic cm",
+    "better": "more"
+  },
+  "method": {
+    "name": "Find where the slope is zero",
+    "about": "Write the volume as a function of the cut, and set its derivative to 0. The best cut is a sixth of the side."
+  },
+  "familiar": {
+    "name": "The usual cut",
+    "about": "Always cut 4 cm, because the tool is set that way."
+  },
+  "leavesOut": [
+    "Cardboard has a thickness, and lids need more of it.",
+    "The best box for a truck may have another shape."
+  ],
+  "numbers": "made-up"
+}

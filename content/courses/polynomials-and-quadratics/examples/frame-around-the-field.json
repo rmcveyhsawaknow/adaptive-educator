@@ -1,0 +1,57 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "frame-around-the-field",
+  "title": "How much turf does the larger field need?",
+  "industry": "sports-recreation",
+  "skills": ["math.algebra.polynomials"],
+  "scenario": "A club has a square field of 50 by 50 meters. It wants to add a strip on all four sides. Someone has to order the turf for the strip.",
+  "input": {
+    "ask": "How wide is the strip?",
+    "options": [
+      {
+        "label": "No strip",
+        "result": 0,
+        "familiar": 0,
+        "says": "The field stays as it is, and there is nothing to order."
+      },
+      {
+        "label": "1 meter",
+        "result": 204,
+        "familiar": 200,
+        "says": "The corners are tiny. Leaving them out hardly matters."
+      },
+      {
+        "label": "5 meters",
+        "result": 1100,
+        "familiar": 1000,
+        "says": "Four corners are missing in the quick count."
+      },
+      {
+        "label": "10 meters",
+        "result": 2400,
+        "familiar": 2000,
+        "says": "The bare corners are now as large as a house each."
+      },
+      {
+        "label": "15 meters",
+        "result": 3900,
+        "familiar": 3000,
+        "says": "Multiplying out shows where they come from: it is the part with x squared."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Turf to order",
+    "unit": "sq m"
+  },
+  "method": {
+    "name": "Multiply out",
+    "about": "Work out (50 + 2x) squared, and take away the old field."
+  },
+  "familiar": {
+    "name": "Four sides",
+    "about": "Multiply the four sides by the width of the strip."
+  },
+  "leavesOut": ["Turf comes in rolls, so some is left over.", "The club may want paths at the corners."],
+  "numbers": "made-up"
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "close-the-doors",
+  "title": "How many devices can a thief reach?",
+  "industry": "manufacturing",
+  "skills": ["computing.systems.network-map"],
+  "scenario": "A factory has 200 devices on its network, from printers to robots. A thief gets in through one weak printer. The question is how far the thief can go from there.",
+  "input": {
+    "ask": "Into how many separate zones is the network cut?",
+    "options": [
+      {
+        "label": "1 zone",
+        "result": 200,
+        "familiar": 200,
+        "says": "All devices can talk to each other, and so can the thief."
+      },
+      {
+        "label": "2 zones",
+        "result": 100,
+        "familiar": 200,
+        "says": "One wall in the middle already keeps half of them safe."
+      },
+      {
+        "label": "5 zones",
+        "result": 40,
+        "familiar": 200,
+        "says": "The robots stand behind their own door now."
+      },
+      {
+        "label": "20 zones",
+        "result": 10,
+        "familiar": 200,
+        "says": "Very little is open. The staff now needs help with many small zones."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Devices in reach of the thief",
+    "better": "less"
+  },
+  "method": {
+    "name": "Cut it into zones",
+    "about": "Put devices that must work together in one zone, and close the doors between zones."
+  },
+  "familiar": {
+    "name": "One wall outside",
+    "about": "Trust the wall between the factory and the internet."
+  },
+  "leavesOut": ["A badly set door helps nobody.", "Updates and strong passwords matter as much."],
+  "numbers": "made-up"
+}
