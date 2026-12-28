@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "small-and-uncertain",
+  "title": "Small and uncertain",
+  "summary": "Read numbers about the field with care, and see what they cannot tell you.",
+  "skills": ["science.quantum.plan-a-path"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-carry",
+        "type": "choice",
+        "skills": ["science.quantum.support-skills"],
+        "prompt": "Which work is closest to the control signals of a qubit?",
+        "options": [
+          {
+            "id": "a",
+            "text": "refrigerator repair",
+            "feedback": "That helps with the cold."
+          },
+          {
+            "id": "b",
+            "text": "lens making",
+            "feedback": "That helps with optics."
+          },
+          {
+            "id": "c",
+            "text": "radio electronics"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do phones send?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Many qubits are controlled with microwave pulses.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two headlines",
+      "body": "A headline says: “Quantum jobs up fivefold!” Another says: “Quantum is all hype.” Both can point to a number. Which one should you plan your life by?"
+    },
+    {
+      "id": "growth",
+      "type": "text",
+      "title": "What grew fivefold?",
+      "body": "Here is the number behind the first headline. The *share* of US job ads that ask for quantum skills grew more than five times from 2011 to early 2026. In 2025 alone, it rose by 16%. But in 2022, it fell by about 9.5%.",
+      "sources": ["qir"]
+    },
+    {
+      "id": "small",
+      "type": "text",
+      "title": "Fivefold of what?",
+      "body": "A large growth can start from very little. If a town has 2 bakers and later 10, the number grew fivefold, and there are still only 10. The report gives no count of quantum jobs in the United States. For Australia, one projection says about 8,700 by 2030 and 19,400 by 2045.",
+      "sources": ["qir"]
+    },
+    {
+      "id": "unsure",
+      "type": "text",
+      "title": "What nobody knows",
+      "body": "There is more that nobody knows. Today’s machines still make many errors, and some first successes were matched by ordinary computers. The US institute NIST says that a large machine without errors is probably still far away. Nobody can name the year. So a **projection**, a careful guess about the future, is not a promise.",
+      "sources": ["nist-qc"]
+    },
+    {
+      "id": "compare",
+      "type": "image",
+      "title": "A second door",
+      "image": {
+        "src": "media/two-fields.svg",
+        "alt": "Expected growth of US jobs from 2025 to 2035: cooling and heating mechanics 11 percent, electronics technicians 2 percent, all jobs 3 percent."
+      },
+      "body": "Now compare the trades from the last lesson. These are official projections for the United States. Mechanics for heating, air conditioning and refrigeration have about 40,600 openings each year. Electronics technicians have about 8,100. Many openings are not new jobs: they replace people who leave or retire. Such skills are wanted with quantum and without it.",
+      "sources": ["bls-hvac", "bls-eet"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A job site lists 4 quantum jobs in your region this year. Last year, it listed 2. A friend says: “They doubled. In five years there will be more than 60.” Check the claim.",
+      "work": [
+        "It is true that 4 is twice 2.",
+        "To get above 60, it would have to double four more times: 8, 16, 32, 64.",
+        "One step from 2 to 4 is only two more ads. That can be chance."
+      ],
+      "answer": "The start is right, but the forecast is not supported. Two more ads are no trend."
+    },
+    {
+      "id": "try-claim",
+      "type": "check",
+      "title": "What does the number say?",
+      "item": {
+        "id": "fivefold",
+        "type": "choice",
+        "skills": ["science.quantum.plan-a-path"],
+        "prompt": "The share of ads that ask for quantum skills grew more than five times. What *can* you say from this alone?",
+        "options": [
+          {
+            "id": "a",
+            "text": "There are many jobs now.",
+            "feedback": "The number does not say how many there were at the start."
+          },
+          {
+            "id": "b",
+            "text": "More of the ads ask for these skills than before."
+          },
+          {
+            "id": "c",
+            "text": "The share will grow fivefold again in the next years.",
+            "feedback": "The past does not promise the future."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Does the number tell you how many there are?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is a share, and it grew. How large it is, and what comes next, needs other numbers.",
+        "difficulty": 2.9,
+        "sources": ["qir"]
+      },
+      "others": [
+        {
+          "id": "bakers",
+          "type": "numeric",
+          "skills": ["science.quantum.plan-a-path"],
+          "prompt": "A company had 6 quantum technicians. The number grew fivefold. How many are there now?",
+          "answer": 30,
+          "unit": "technicians",
+          "hints": [
+            {
+              "text": "Fivefold means five times as many.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 × 6 = 30.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 11,
+              "feedback": "You added 5. Fivefold means times 5."
+            },
+            {
+              "answer": 36,
+              "feedback": "This is five times as many *more*. Fivefold is 5 × 6."
+            }
+          ]
+        },
+        {
+          "id": "which-number",
+          "type": "choice",
+          "skills": ["science.quantum.plan-a-path"],
+          "prompt": "You compare two fields. Field A grew 40% to 1,400 jobs. Field B grew 2% to 102,000 jobs. In which field were more jobs added?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Field A, because 40% is so much more than 2%",
+              "feedback": "Work out the jobs. A had 1,000 at the start."
+            },
+            {
+              "id": "b",
+              "text": "the same in both",
+              "feedback": "A added 400. Work out B."
+            },
+            {
+              "id": "c",
+              "text": "Field B, because 2% of many is more here"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Find how many jobs each field had at the start.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A went from 1,000 to 1,400, so it added 400. B went from 100,000 to 102,000, so it added 2,000.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "try-door",
+      "type": "check",
+      "title": "Two doors",
+      "item": {
+        "id": "second-door",
+        "type": "choice",
+        "skills": ["science.quantum.plan-a-path"],
+        "prompt": "Rosa could study “quantum technology” for one year at a school that opened last month, or refrigeration with a course on vacuum. She wants to work in quantum, but she also needs a job in two years. Which is the *best* reason for the second choice?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Its skills are wanted in other industries, too."
+          },
+          {
+            "id": "b",
+            "text": "Refrigeration has nothing at all to do with quantum machines.",
+            "feedback": "Many quantum machines have to be cooled."
+          },
+          {
+            "id": "c",
+            "text": "It is sure to lead to a quantum job.",
+            "feedback": "No training can promise that."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What happens to each plan when there are no quantum jobs in her town?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If quantum hiring slows down, she still has a trade that many employers need.",
+        "difficulty": 2.9,
+        "sources": ["bls-hvac", "equip"]
+      },
+      "others": [
+        {
+          "id": "door-easy",
+          "type": "choice",
+          "skills": ["science.quantum.plan-a-path"],
+          "prompt": "What is a “plan B”?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the better one of two plans that you could follow",
+              "feedback": "It is not about which one is better."
+            },
+            {
+              "id": "b",
+              "text": "what you do if the first plan does not work"
+            },
+            {
+              "id": "c",
+              "text": "a plan for next week",
+              "feedback": "It has nothing to do with the time."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "When would you use it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In a small field, a plan B lets you try without risking too much.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "door-hard",
+          "type": "choice",
+          "skills": ["science.quantum.plan-a-path"],
+          "prompt": "Which piece of news would be the *strongest* reason to raise your hopes for quantum jobs in your region?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A film about quantum computers wins a prize.",
+              "feedback": "That shows interest, but no jobs."
+            },
+            {
+              "id": "b",
+              "text": "A well-known professor says that the field is very exciting.",
+              "feedback": "That is an opinion."
+            },
+            {
+              "id": "c",
+              "text": "Three employers there hire technicians in the same year."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one shows that people are being paid for this work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Several employers that hire now are direct evidence. A film or an opinion is not.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Who is speaking?",
+      "body": "Who writes that a field will grow? A company that wants investors, a school that wants students, and a statistics office have different reasons. How would you check each one?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Choose a next step”. You turn all this into a plan of your own."
+    }
+  ]
+}

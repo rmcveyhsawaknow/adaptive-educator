@@ -30,6 +30,8 @@ export interface CourseCard extends Pick<
   }[]
   /** Fields of study that list it. */
   fields?: string[]
+  /** People who use what it teaches, each with an industry. */
+  people?: Course['people']
   /** Questions from an industry. */
   examples?: Pick<Example, 'id' | 'title' | 'industry'>[]
 }
