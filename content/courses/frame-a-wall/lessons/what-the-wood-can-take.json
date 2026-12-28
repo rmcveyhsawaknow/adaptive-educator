@@ -1,0 +1,326 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-the-wood-can-take",
+  "title": "What the wood can take",
+  "summary": "Look up how far apart studs may stand, and how large a hole may be.",
+  "skills": ["practical.working.building-codes"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-row",
+        "type": "numeric",
+        "skills": ["practical.estimating.materials-list"],
+        "prompt": "A wall is 10 feet long. Its studs stand 24 inches apart on center. How many studs are in the row?",
+        "answer": 6,
+        "hints": [
+          {
+            "text": "Spaces plus one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "120 ÷ 24 = 5 spaces, plus one: 6 studs.",
+        "difficulty": 0.5,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "This is the number of spaces."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The pipe or the wall?",
+      "body": "Everything stands. Then someone comes to lay a drain, and saws a deep notch into five studs in a row. The pipe fits well. Does the wall still carry the roof?"
+    },
+    {
+      "id": "rules",
+      "type": "image",
+      "title": "What does it carry?",
+      "image": {
+        "src": "media/rules.svg",
+        "alt": "1.1 roof only: studs 24 in. apart at most. 1.2 floor and roof: 16. 2.1 notch 25%. 2.2 hole 40%. 2.3 hole 5/8 in. from edge. 2.4 no load: notch 40%, hole 60%."
+      },
+      "body": "These rules follow what US cities write for homes, for studs of 2 by 4 inches. The section numbers are made up. Ask first: does this wall carry a load? A wall that holds up a roof or a floor is a **load-bearing wall**. Then look at what rests on it: only a roof, or a floor as well?",
+      "sources": ["mound", "jlc-guide", "minneapolis"]
+    },
+    {
+      "id": "holes-step",
+      "type": "image",
+      "title": "A share of the width",
+      "image": {
+        "src": "media/holes.svg",
+        "alt": "Three pieces of a stud, 3 1/2 inches wide. One is whole. One has a hole of 40 percent, 1.4 inches. One has a notch of 25 percent, 7/8 inch."
+      },
+      "body": "A **notch** is cut into the edge. A **hole** goes through the middle. The same amount of wood does more work at the edge, so a notch must stay smaller. Both are a share of the *real* width:\n\n- hole: 40% of 3.5 = 0.4 × 3.5 = 1.4 inches\n- notch: 25% of 3.5 = 0.25 × 3.5 = 0.875 inch, which is 7/8",
+      "sources": ["minneapolis", "spib"]
+    },
+    {
+      "id": "edge",
+      "type": "text",
+      "title": "Stay in the middle",
+      "body": "And 2.3 says: a hole has to stay 5/8 inch or more away from the edge. Never put a hole and a notch at the same height. One reason is simple. The panels are nailed to that edge. A cable or a pipe too close to it can meet a nail or a screw.",
+      "sources": ["jlc-guide"]
+    },
+    {
+      "id": "exception",
+      "type": "text",
+      "title": "Only if it carries nothing",
+      "body": "Section 2.4 is an exception. A wall that only divides two rooms may have larger notches and holes. A real code has more exceptions, for example for two studs that are nailed together. So read the whole section, and be careful: you can’t always see what a wall carries. Before you cut into a wall of a real house, ask the building office or a professional.",
+      "sources": ["minneapolis"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A 2 by 4 stud stands in a load-bearing wall. A pipe needs a hole of 1 1/2 inches. Is this allowed?",
+      "work": [
+        "2.2: at most 40% of 3.5 inches, which is 1.4 inches.",
+        "1 1/2 is 1.5 inches. That is more than 1.4.",
+        "2.4 does not count, because the wall carries a load."
+      ],
+      "answer": "No, not in a single 2 by 4 stud. The pipe can take another way, or the wall gets wider studs. In a stud 5 1/2 inches wide, 40% is 2.2 inches."
+    },
+    {
+      "id": "try-hole",
+      "type": "check",
+      "title": "Hole or no hole?",
+      "item": {
+        "id": "hole-one",
+        "type": "choice",
+        "skills": ["practical.working.building-codes"],
+        "prompt": "A 2 by 4 stud in a load-bearing wall gets a hole of 1 1/4 inches. It starts 1/2 inch from the edge. What do you report?",
+        "image": {
+          "src": "media/rules.svg",
+          "alt": "1.1 roof only: studs 24 in. apart at most. 1.2 floor and roof: 16. 2.1 notch 25%. 2.2 hole 40%. 2.3 hole 5/8 in. from edge. 2.4 no load: notch 40%, hole 60%."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Everything is fine.",
+            "feedback": "Look at 2.3 as well."
+          },
+          {
+            "id": "b",
+            "text": "It breaks 2.2.",
+            "feedback": "1.25 is less than 1.4 inches."
+          },
+          {
+            "id": "c",
+            "text": "It breaks 2.3."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Check the size first. Then check the place.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The hole is small enough. But it is only 1/2 inch from the edge, and 5/8 is the least.",
+        "difficulty": 1.7,
+        "sources": ["minneapolis", "jlc-guide"]
+      },
+      "others": [
+        {
+          "id": "notch-one",
+          "type": "choice",
+          "skills": ["practical.working.building-codes"],
+          "prompt": "A 2 by 4 stud in a load-bearing wall gets a notch of 1 inch. Is this allowed?",
+          "image": {
+            "src": "media/rules.svg",
+            "alt": "1.1 roof only: studs 24 in. apart at most. 1.2 floor and roof: 16. 2.1 notch 25%. 2.2 hole 40%. 2.3 hole 5/8 in. from edge. 2.4 no load: notch 40%, hole 60%."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, by 2.2.",
+              "feedback": "2.2 is for holes."
+            },
+            {
+              "id": "b",
+              "text": "No, by 2.1."
+            },
+            {
+              "id": "c",
+              "text": "Yes, by 2.4.",
+              "feedback": "This wall carries a load."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which section is about a notch?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "25% of 3.5 inches is 0.875 inch. One inch is more.",
+          "difficulty": 1.2,
+          "sources": ["minneapolis"]
+        },
+        {
+          "id": "divide-wall",
+          "type": "choice",
+          "skills": ["practical.working.building-codes"],
+          "prompt": "A wall only divides two rooms and carries nothing. Which hole is the largest that a 2 by 4 stud may have?",
+          "image": {
+            "src": "media/rules.svg",
+            "alt": "1.1 roof only: studs 24 in. apart at most. 1.2 floor and roof: 16. 2.1 notch 25%. 2.2 hole 40%. 2.3 hole 5/8 in. from edge. 2.4 no load: notch 40%, hole 60%."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "1.4 inches",
+              "feedback": "This is 40%. Does the wall carry a load?"
+            },
+            {
+              "id": "b",
+              "text": "2.1 inches"
+            },
+            {
+              "id": "c",
+              "text": "0.875 inch",
+              "feedback": "This is for a notch, and for a wall with load."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which section is for a wall without load?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2.4 allows a hole of 60%: 0.6 × 3.5 = 2.1 inches.",
+          "difficulty": 2.2,
+          "sources": ["minneapolis"]
+        }
+      ]
+    },
+    {
+      "id": "try-spacing",
+      "type": "check",
+      "title": "How far apart?",
+      "item": {
+        "id": "space-shed",
+        "type": "choice",
+        "skills": ["practical.working.building-codes"],
+        "prompt": "A garage has a room on top. The walls below carry this room and the roof. How far apart may 2 by 4 studs stand?",
+        "image": {
+          "src": "media/rules.svg",
+          "alt": "1.1 roof only: studs 24 in. apart at most. 1.2 floor and roof: 16. 2.1 notch 25%. 2.2 hole 40%. 2.3 hole 5/8 in. from edge. 2.4 no load: notch 40%, hole 60%."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "24 inches, by 1.1",
+            "feedback": "1.1 is for a wall that carries only a roof."
+          },
+          {
+            "id": "b",
+            "text": "any distance, if the panels fit",
+            "feedback": "The panels are only one reason."
+          },
+          {
+            "id": "c",
+            "text": "16 inches, by 1.2"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What rests on this wall?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The wall carries a floor and a roof. So 1.2 counts.",
+        "difficulty": 1.7,
+        "sources": ["mound", "jlc-guide"]
+      },
+      "others": [
+        {
+          "id": "space-roof",
+          "type": "choice",
+          "skills": ["practical.working.building-codes"],
+          "prompt": "A shed wall carries only a roof. The studs stand 16 inches apart. Do they pass?",
+          "image": {
+            "src": "media/rules.svg",
+            "alt": "1.1 roof only: studs 24 in. apart at most. 1.2 floor and roof: 16. 2.1 notch 25%. 2.2 hole 40%. 2.3 hole 5/8 in. from edge. 2.4 no load: notch 40%, hole 60%."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes. Closer is always allowed."
+            },
+            {
+              "id": "b",
+              "text": "No. They have to stand 24 inches apart.",
+              "feedback": "The rule says *up to* 24."
+            },
+            {
+              "id": "c",
+              "text": "No. 16 is only for a floor and a roof.",
+              "feedback": "You may do better than the least."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do the words “up to” mean?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Section 1.1 gives the largest distance. A smaller one is stronger.",
+          "difficulty": 1.2,
+          "sources": ["mound"]
+        },
+        {
+          "id": "space-19",
+          "type": "choice",
+          "skills": ["practical.working.building-codes"],
+          "prompt": "A shed wall carries only a roof. The studs stand 19.5 inches apart. The builder uses panels 48 inches wide. What is true?",
+          "image": {
+            "src": "media/rules.svg",
+            "alt": "1.1 roof only: studs 24 in. apart at most. 1.2 floor and roof: 16. 2.1 notch 25%. 2.2 hole 40%. 2.3 hole 5/8 in. from edge. 2.4 no load: notch 40%, hole 60%."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "It breaks 1.1.",
+              "feedback": "19.5 is less than 24."
+            },
+            {
+              "id": "b",
+              "text": "It passes 1.1, but the panel edges miss the studs."
+            },
+            {
+              "id": "c",
+              "text": "It passes, and all is well.",
+              "feedback": "Where does the edge of the first panel land?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Check the rule. Then check the panel.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "48 ÷ 19.5 is not a whole number. So the edge of the panel hangs between two studs.",
+          "difficulty": 2.2,
+          "sources": ["mound", "jlc-basic"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Square, level, plumb”, all boards are right, and the wall can still be wrong."
+    }
+  ]
+}

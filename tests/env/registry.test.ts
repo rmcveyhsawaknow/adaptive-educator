@@ -36,6 +36,25 @@ describe('placeFor', () => {
     expect(placeFor({ course }, { space: 'shared' })).toMatchObject({ gradeBand: '9-12' })
   })
 
+  it('goes to a room that is asked for by name', () => {
+    const outdoors = inside({ kind: 'science', room: 'field-station', bay: 'meadow' })
+    expect(placeFor(outdoors, { space: 'shared' })).toMatchObject({
+      environment: 'field-station',
+      bay: 'meadow',
+    })
+    const lab = { ...outdoors, place: { room: 'science-lab' as const } }
+    // The meadow is not in the science lab.
+    expect(placeFor(lab, { space: 'shared' })).toMatchObject({ environment: 'science-lab', bay: undefined })
+    const trip = inside(
+      { kind: 'science', bay: 'circuit-bench' },
+      { room: 'field-station', bay: 'outcrop' },
+    )
+    expect(placeFor(trip, { space: 'shared' })).toMatchObject({
+      environment: 'field-station',
+      bay: 'outcrop',
+    })
+  })
+
   it('sends an unknown kind to the study nook', () => {
     expect(placeFor(inside({ kind: 'space-station' }), { space: 'shared' }).environment).toBe('study-nook')
   })
