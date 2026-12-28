@@ -42,7 +42,7 @@ A file in `content/models/` describes a model: its parts with a `layer` each, st
 
 ### It stands in every room
 
-An activity gives its room a `study`: the id, the model and where its files are. `openWorld` and `openScene` in `src/env/registry.ts` open the room and then add the model, so no room has code for it.
+An activity gives its room a `study`: the id, the model and where its files are. `openWorld` and `loadScene` in `src/env/registry.ts` open the room and then add the model, so no room has code for it.
 
 - The world gets one more station, the stand, with the model and its parts. The learner starts there, unless a lab has other materials.
 - A room says where its open floor is (`studyAt`) and what the stand looks like (`stand`: a workbench, a table or a plinth). The stand shows only while the learner is at it, in the same spot as the table of a lab.

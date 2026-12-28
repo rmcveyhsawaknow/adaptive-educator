@@ -6,7 +6,7 @@ import {
 } from '../engine/environment'
 import type { Course, GradeBand, Lab, Lesson } from '../schema/content'
 import type { EnvironmentContext } from './core/stage'
-import type { InteractiveEnvironment } from './interaction/interactive'
+import type { InteractiveEnvironment, InteractiveLoader } from './interaction/interactive'
 import type { World } from './interaction/world'
 import type { Wing } from './museum/wing'
 import type { Journey } from './places/journey'
@@ -209,20 +209,21 @@ export async function openWorld(room: Room, request: RoomRequest): Promise<World
   return world
 }
 
-/** Draws a room, with its study model. */
-export async function openScene(
+/** Downloads what draws a room and its study model. Returns the function that does it. */
+export async function loadScene(
   room: Room,
-  context: EnvironmentContext,
   request: RoomRequest,
   world: World,
-): Promise<InteractiveEnvironment> {
-  if (!request.study) return (await room.scene()).create(context, request, world)
-  const [{ create }, { addStudyModel }, { withoutModel }] = await Promise.all([
+): Promise<InteractiveLoader> {
+  const { study } = request
+  const [{ create }, model] = await Promise.all([
     room.scene(),
-    import('./study/place'),
-    import('./study/world'),
+    study && Promise.all([import('./study/place'), import('./study/world')]),
   ])
-  return addStudyModel(await create(context, withoutModel(request), world), context, request.study, world)
+  if (!study || !model) return (context) => create(context, request, world)
+  const [{ addStudyModel }, { withoutModel }] = model
+  return async (context) =>
+    addStudyModel(await create(context, withoutModel(request), world), context, study, world)
 }
 
 /** One call of `enter` that goes to another room. */
@@ -322,11 +323,8 @@ export class EnvironmentGuide {
         calm: visit.calm,
         words: words && ((root) => words.mountWords(root, world, { ...request, listen: this.#listen })),
         study: request.study,
-        load: async () => {
-          // Downloaded before the old room makes way.
-          await Promise.all([room.scene(), request.study && import('./study/place')])
-          return (context) => openScene(room, context, request, world)
-        },
+        // Downloaded before the old room makes way.
+        load: () => loadScene(room, request, world),
       }
       return await this.#view.show(visit.place)
     } catch (error) {
