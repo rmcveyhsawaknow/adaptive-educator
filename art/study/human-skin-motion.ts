@@ -37,43 +37,47 @@ export const BUMP = 0.02
 export const LOOPS = [-3, -2, -1, 0, 1, 2, 3].map((k) => k * BUMP)
 export const ARTERY = { x: -0.012, y: -0.034, z: -0.017, deep: -0.087 }
 export const VEIN = { x: 0.001, y: -0.0275, z: -0.026, deep: -0.0965 }
-export const loopOf = (x: number): Place[] =>
-  smooth(
+/** Loops stand close to the cut, where they can be seen, but not where a nerve or the hair is in the way. */
+export const loopOf = (x: number): Place[] => {
+  const near = x < -0.05 || Math.abs(x - 0.04) < 0.001 ? -0.013 : -0.0055
+  return smooth(
     [
       [x - 0.0036, ARTERY.y, ARTERY.z],
-      [x - 0.0034, -0.022, -0.016],
-      [x - 0.0018, -0.0142, -0.015],
-      [x + 0.0018, -0.0142, -0.015],
-      [x + 0.0034, -0.022, -0.019],
+      [x - 0.0035, -0.024, (near + ARTERY.z) / 2],
+      [x - 0.0019, -0.0166, near],
+      [x + 0.0019, -0.0166, near],
+      [x + 0.0035, -0.022, (near + VEIN.z) / 2],
       [x + 0.0036, VEIN.y, VEIN.z],
     ],
     6,
   )
+}
 
 // --- Sweat gland ---
 
 export const PORE: Place = [-0.03, 0.0004, 0]
-const coil = Array.from({ length: 90 }, (_, i): Place => {
-  const t = (i / 89) * 2 * PI * 0.97
-  // A knotted ring: the tube of a real gland is wound up like this, too
+/** Four turns around the straight end, wide in the middle and narrower at the top and the bottom. */
+const coil = Array.from({ length: 121 }, (_, i): Place => {
+  const t = i / 120
+  const turn = 2 * PI * 4 * (t - 1)
+  const far = 0.0045 + 0.0068 * sin(PI * min(1, 0.12 + 0.8 * t))
   return [
-    PORE[0] + 0.0105 * cos(3 * t + 0.6) * (1 + 0.12 * cos(5 * t)),
-    -0.062 + 0.0088 * cos(4 * t),
-    0.0085 * sin(5 * t + 0.4),
+    PORE[0] + far * cos(turn),
+    -0.0735 + 0.0205 * t + 0.0011 * sin(3 * turn + 1),
+    far * 0.85 * sin(turn),
   ]
 })
-const [endX, endY, endZ] = coil.at(-1)!
 /** The tube of the gland, from its closed end in the coil up to the pore. */
 export const DUCT_START = coil.length
 export const GLAND: Place[] = [
   ...coil,
   ...smooth(
     [
-      [endX + (PORE[0] - endX) * 0.5, endY + 0.008, endZ * 0.6],
-      [PORE[0] + 0.0015, -0.044, 0],
-      [PORE[0] - 0.0012, -0.032, 0],
-      [PORE[0] + 0.001, -0.021, 0],
-      [PORE[0], -0.012, 0],
+      [PORE[0] + 0.0052, -0.0495, 0.0035],
+      [PORE[0] + 0.0018, -0.042, 0.002],
+      [PORE[0] - 0.0012, -0.029, 0],
+      [PORE[0] + 0.001, -0.02, 0],
+      [PORE[0], -0.011, 0],
       PORE,
     ],
     8,
@@ -106,10 +110,10 @@ export function puffAt(index: number, phase: number): { at: Place; size: number 
 // --- Hair and its muscle ---
 
 /** The hair turns around the place where it leaves the skin. Angles are from upright, in radians. */
-export const HAIR = { x: 0.045, lean: 0.66, up: 0.1, deep: 0.056, high: 0.05, pulled: 0.035 }
+export const HAIR = { x: 0.045, lean: 0.66, up: 0.1, deep: 0.056, high: 0.05, pulled: 0.041 }
 export const leanAt = (phase: number) => HAIR.lean + (HAIR.up - HAIR.lean) * pullAt(phase)
 /** The upper end of the muscle, just below the epidermis. It does not move. */
-export const HOLD: Place = [0.0775, -0.0195, 0]
+export const HOLD: Place = [0.0775, -0.0138, 0]
 /** Where the muscle holds the root of the hair. */
 export const gripAt = (phase: number): Place => {
   const lean = leanAt(phase)

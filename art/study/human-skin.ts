@@ -15,7 +15,6 @@ import {
   ARTERY,
   BUMP,
   GLAND,
-  DUCT_START,
   HAIR,
   heatAt,
   HOLD,
@@ -220,9 +219,13 @@ export function build(tier: Tier): StudySource {
 
   // --- Sweat gland, with the sweat ---
   const gland = body('sweat-gland', 'sweat-gland')
-  const coil = GLAND.slice(0, DUCT_START + 1)
-  gland(limb(thin(coil, by(44, 90, 91)), 0.0025, by(5, 12, 18)), 'vessel', COLORS.gland)
-  gland(limb(thin(GLAND.slice(DUCT_START), by(14, 41, 41)), 0.0018, by(6, 12, 18)), 'vessel', COLORS.gland)
+  // One tube, a little thinner in its straight end
+  const tube = thin(GLAND, by(62, 162, 162))
+  gland(
+    limb(tube, (t) => 0.0021 - 0.0005 * Math.max(0, Math.min(1, (t - 0.72) / 0.06)), by(5, 12, 18)),
+    'vessel',
+    COLORS.gland,
+  )
   gland(
     new TorusGeometry(0.0024, 0.0008, by(4, 8, 12), by(10, 24, 36)).rotateX(PI / 2).translate(...PORE),
     'vessel',
@@ -289,15 +292,15 @@ export function build(tier: Tier): StudySource {
   )
   const oil = body('oil-gland', 'oil-gland')
   for (const [x, y, r] of [
-    [0.0072, -0.0245, 0.0045],
-    [0.0098, -0.0205, 0.0036],
-    [0.0065, -0.0185, 0.0036],
+    [0.007, -0.0185, 0.0037],
+    [0.0098, -0.0155, 0.003],
+    [0.0062, -0.0138, 0.003],
   ] as const)
     oil(ballAt([x, y, 0.001], r, by(7, 16, 26), by(5, 12, 18)), 'fat', COLORS.oil)
 
   // One meter long along y. The pose gives it its length
   body('hair-muscle', 'hair-muscle')(
-    new CylinderGeometry(0.0024, 0.0024, 1, by(8, 18, 28), 1).translate(0, 0.5, 0),
+    new CylinderGeometry(0.0033, 0.0022, 1, by(8, 18, 28), 1).translate(0, 0.5, 0),
     'muscle',
     COLORS.muscle,
   )
