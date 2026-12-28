@@ -87,20 +87,12 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | c3 | 67 | 283 |
 | ccss-ela | 68 | 574 |
 | ccss-math | 176 | 385 |
+| cip | 20 | 20 |
 | climate-literacy | 3 | 8 |
 | csta | 26 | 148 |
 | earth-science-literacy | 7 | 9 |
 | ncas | 15 | 73 |
 | ngss | 98 | 208 |
 | onet | 5 | 5 |
-| openstax-anatomy-physiology-2e | 6 | 45 |
-| openstax-astronomy-2e | 8 | 21 |
-| openstax-biology-2e | 13 | 46 |
-| openstax-chemistry-2e | 28 | 62 |
-| openstax-microbiology | 5 | 13 |
-| openstax-statistics-2e | 8 | 19 |
-| openstax-university-physics-1 | 12 | 60 |
-| openstax-university-physics-2 | 18 | 61 |
-| openstax-university-physics-3 | 5 | 24 |
 
 The code lists for computing and the arts are not complete yet, and a skill may cover only part of a standard it cites. [Standards](standards.md) says what is missing.
