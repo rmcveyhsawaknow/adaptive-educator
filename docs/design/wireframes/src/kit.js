@@ -28,6 +28,11 @@ const ICONS = {
   heart: 'M12 20Q3 14 3 8.5 3 5 6.5 5 10 5 12 8q2-3 5.5-3Q21 5 21 8.5 21 14 12 20',
   list: 'M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1',
   car: 'M3 16v-4l3-1 2-4h8l2 4 3 1v4zM7 16a2 2 0 104 0M14 16a2 2 0 104 0',
+  down: 'M6 9l6 6 6-6',
+  out: 'M14 4h6v6M20 4l-9 9M10 5H5v14h14v-5',
+  full: 'M12 3a9 9 0 100 18 9 9 0 000-18M8 12.5l3 3 5.5-6',
+  half: 'M12 3a9 9 0 100 18 9 9 0 000-18M12 3v18M9 5v14M6 7.5v9',
+  none: 'M12 3a9 9 0 100 18 9 9 0 000-18M8 12h8',
   clock: 'M12 3a9 9 0 100 18 9 9 0 000-18M12 7v5l3.5 2',
 }
 export const icon = (name) => `<svg class="icon" viewBox="0 0 24 24"><path d="${ICONS[name]}"/></svg>`

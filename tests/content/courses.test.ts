@@ -71,6 +71,30 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
   // Where the pencil draws is set on the board first.
   if (action === 'mark' && check.type === 'range')
     world.set(target, check.property, (check.min + check.max) / 2)
+  // A beaker that has to weigh more is filled before it goes on the balance.
+  const water = world.things.find(({ equipment }) => equipment === 'water')?.id
+  if (action === 'place' && water && check.type === 'range' && check.property === 'mass')
+    while ((world.value(target, 'mass') as number) < check.min) {
+      if (world.held !== water) {
+        if (world.held) world.perform(`put-back:${world.held}`)
+        world.perform(`pick-up:${water}`)
+      }
+      world.pointAt(target)
+      const pour = world.actionsFor(target).find(({ deed }) => deed.with === water)
+      if (!pour) return `nobody can fill ${target} now`
+      world.perform(pour.id)
+    }
+  // The balance holds one thing, so what was weighed before comes off first.
+  if (action === 'place' && to && world.thing(to).equipment === 'balance') {
+    const last = world.things.find(({ id }) => {
+      const place = world.placeOf(id)
+      return id !== target && place.at === 'on' && place.id === to
+    })
+    if (last) {
+      if (world.held) world.perform(`put-back:${world.held}`)
+      world.perform(`pick-up:${last.id}`)
+    }
+  }
   // Covering something can take many pieces of one material.
   for (const piece of pieces) {
     if (session.isDone(step.id)) return
@@ -377,6 +401,58 @@ async function startLab(courseId: string, labId: string) {
     },
   }
 }
+
+describe('the labs of Matter in tiny pieces', () => {
+  it('warns about the goggles without telling what the mystery powder does', async () => {
+    const { session, act } = await startLab('matter-in-pieces', 'mystery-powder')
+    act('powder', 'pick-up')
+    expect(session.alarm?.name).toBe('Working without goggles')
+    expect(session.alarm?.teaching).not.toMatch(/foam|vinegar|soda/i)
+  })
+
+  it('asks for a new look once the powder is in the water', async () => {
+    const { session, attempt, act } = await startLab('matter-in-pieces', 'mystery-powder')
+    act('beaker-1', 'inspect')
+    for (const id of ['goggles-on', 'water-one', 'take-powder', 'powder-one']) attempt(id)
+    expect(session.isDone('powder-one')).toBe(true)
+    expect(session.isDone('look-one')).toBe(false)
+    attempt('look-one')
+    expect(session.isDone('look-one')).toBe(true)
+  })
+
+  it('can be saved after one pour too many', async () => {
+    const { session, upTo, attempt, act } = await startLab('matter-in-pieces', 'weigh-and-mix')
+    upTo('add-soda')
+    act('beaker-1', 'use', 'water')
+    attempt('add-soda')
+    expect(session.isDone('add-soda')).toBe(false)
+    act('sink', 'use', 'beaker-1')
+    attempt('weigh-one')
+    act('beaker-1', 'use', 'water')
+    attempt('add-soda')
+    expect(session.isDone('add-soda')).toBe(true)
+  })
+})
+
+describe('the labs of Time, mass and units', () => {
+  it('lets the learner weigh the rods in any order', async () => {
+    const { session, attempt } = await startLab('measure-everything', 'weigh-and-pour')
+    attempt('measure-rod')
+    attempt('light-rod')
+    expect(session.isDone('light-rod')).toBe(true)
+    attempt('heavy-rod')
+    expect(session.isDone('heavy-rod')).toBe(true)
+  })
+
+  it('counts a look at the cylinder only when the pebble is in it', async () => {
+    const { session, upTo, attempt, act } = await startLab('measure-everything', 'weigh-and-pour')
+    act('cylinder', 'inspect')
+    upTo('read-cylinder')
+    expect(session.isDone('read-cylinder')).toBe(false)
+    attempt('read-cylinder')
+    expect(session.isDone('read-cylinder')).toBe(true)
+  })
+})
 
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(

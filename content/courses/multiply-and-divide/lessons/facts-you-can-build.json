@@ -1,0 +1,288 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "facts-you-can-build",
+  "title": "Facts you can build",
+  "summary": "Use facts you know to find the ones you do not know yet.",
+  "skills": ["math.operations.times-tables"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Build a hard fact from easy ones",
+      "body": "Do you know 6 × 7? If not, that is fine. You may know 6 × 5 and 6 × 2. With those two you can build it."
+    },
+    {
+      "id": "easy",
+      "type": "text",
+      "title": "Easy facts first",
+      "body": "Start with the easy ones.\n\n- **2 times** a number is the number plus itself. 2 × 8 = 8 + 8 = 16.\n\n- **10 times** a number: 10 × 8 = 80.\n\n- **5 times** is half of 10 times. 5 × 8 = 40."
+    },
+    {
+      "id": "split",
+      "type": "image",
+      "title": "Split it",
+      "image": {
+        "src": "media/seven-by-six-split.svg",
+        "alt": "6 rows of 7 dots. In each row, 5 dots are orange and 2 are blue. Below are the words 6 × 5 and 6 × 2."
+      },
+      "body": "Here are 6 rows of 7. Split each row into 5 and 2. The orange part is 6 × 5 = 30. The blue part is 6 × 2 = 12. Put them together: 30 + 12 = 42. So 6 × 7 = 42.",
+      "sources": ["ccss-3-oa"]
+    },
+    {
+      "id": "double",
+      "type": "text",
+      "title": "Double it, and double again",
+      "body": "You can also double. 4 times a number is 2 times, and then 2 times again. For 4 × 7: 2 × 7 = 14, and 14 + 14 = 28."
+    },
+    {
+      "id": "nine",
+      "type": "text",
+      "title": "Nine is one less than ten",
+      "body": "For 9 times, start with 10 times. Then take one group away. For 9 × 6: 10 × 6 = 60, and 60 − 6 = 54."
+    },
+    {
+      "id": "old-table",
+      "type": "text",
+      "title": "A very old times table",
+      "body": "People have used times tables for a very long time. One from China is about 2,300 years old. It was written in ink on strips of bamboo.",
+      "sources": ["sciam-bamboo"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is 8 × 6?",
+      "work": [
+        "Turn it around. 8 × 6 is the same as 6 × 8. That is 6 groups of 8.",
+        "I know 5 × 8 = 40.",
+        "One more 8 makes 48."
+      ],
+      "answer": "8 × 6 = 48"
+    },
+    {
+      "id": "try-fact",
+      "type": "check",
+      "item": {
+        "id": "seven-times-eight",
+        "type": "numeric",
+        "skills": ["math.operations.times-tables"],
+        "prompt": "What is 7 × 8?",
+        "answer": 56,
+        "hints": [
+          {
+            "text": "Split the 8 into 5 and 3.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7 × 5 = 35 and 7 × 3 = 21. Together that is 56.",
+        "difficulty": -1.3,
+        "mistakes": [
+          {
+            "answer": 54,
+            "feedback": "That is 6 × 9. Start with 7 × 5 = 35 and add 7 × 3."
+          },
+          {
+            "answer": 15,
+            "feedback": "You added 7 and 8. Here are 7 groups of 8."
+          },
+          {
+            "answer": 48,
+            "feedback": "That is 6 × 8. You need one more 8."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "five-times-seven",
+          "type": "numeric",
+          "skills": ["math.operations.times-tables"],
+          "prompt": "What is 5 × 7?",
+          "answer": 35,
+          "hints": [
+            {
+              "text": "Count by fives: 5, 10, 15, and on.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10 × 7 is 70, and half of it is 35.",
+          "difficulty": -1.8,
+          "mistakes": [
+            {
+              "answer": 12,
+              "feedback": "You added 5 and 7. Here are 5 groups of 7."
+            },
+            {
+              "answer": 30,
+              "feedback": "That is 5 × 6. You need one more 5."
+            }
+          ]
+        },
+        {
+          "id": "missing-number",
+          "type": "numeric",
+          "skills": ["math.operations.times-tables"],
+          "prompt": "What number goes in the box? 6 × □ = 54",
+          "answer": 9,
+          "hints": [
+            {
+              "text": "6 × 10 is 60. How far is 54 from 60?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 × 10 = 60. One group of 6 less is 54. So it is 9.",
+          "difficulty": -0.8,
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "6 × 8 is 48. You need one more 6."
+            },
+            {
+              "answer": 48,
+              "feedback": "You took 6 away from 54. Ask: 6 times what is 54?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-divide",
+      "type": "check",
+      "item": {
+        "id": "forty-two-by-six",
+        "type": "numeric",
+        "skills": ["math.operations.times-tables"],
+        "prompt": "What is 42 ÷ 6?",
+        "answer": 7,
+        "hints": [
+          {
+            "text": "6 times what is 42?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 × 7 = 42. So 42 ÷ 6 = 7.",
+        "difficulty": -1.3,
+        "mistakes": [
+          {
+            "answer": 36,
+            "feedback": "You took 6 away. Ask: 6 times what is 42?"
+          },
+          {
+            "answer": 8,
+            "feedback": "6 × 8 is 48. That is too many."
+          },
+          {
+            "answer": 6,
+            "feedback": "6 × 6 is 36. You need one more 6."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "thirty-by-five",
+          "type": "numeric",
+          "skills": ["math.operations.times-tables"],
+          "prompt": "What is 30 ÷ 5?",
+          "answer": 6,
+          "hints": [
+            {
+              "text": "Count by fives up to 30. How many fives do you say?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 × 6 = 30. So 30 ÷ 5 = 6.",
+          "difficulty": -1.8,
+          "mistakes": [
+            {
+              "answer": 25,
+              "feedback": "You took 5 away. Ask: 5 times what is 30?"
+            },
+            {
+              "answer": 5,
+              "feedback": "5 × 5 is 25. You need one more 5."
+            }
+          ]
+        },
+        {
+          "id": "seventy-two",
+          "type": "numeric",
+          "skills": ["math.operations.times-tables"],
+          "prompt": "What is 72 ÷ 8?",
+          "answer": 9,
+          "hints": [
+            {
+              "text": "8 times what is 72? Start from 8 × 10.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8 × 10 = 80. One 8 less is 72. So 72 ÷ 8 = 9.",
+          "difficulty": -0.8,
+          "mistakes": [
+            {
+              "answer": 8,
+              "feedback": "8 × 8 is 64. You need one more 8."
+            },
+            {
+              "answer": 64,
+              "feedback": "You took 8 away. Ask: 8 times what is 72?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-back",
+      "type": "check",
+      "title": "From a lesson before",
+      "item": {
+        "id": "same-family",
+        "type": "choice",
+        "skills": ["math.operations.multiply-meaning"],
+        "prompt": "You know that 4 × 7 = 28. Which one do you know now too?",
+        "options": [
+          {
+            "id": "a",
+            "text": "7 ÷ 4 = 28",
+            "feedback": "28 is the total. When you divide, start from the total."
+          },
+          {
+            "id": "b",
+            "text": "4 + 7 = 28",
+            "feedback": "4 and 7 are 11 together."
+          },
+          {
+            "id": "c",
+            "text": "28 ÷ 4 = 7"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What undoes “times 4”?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Dividing undoes multiplying. 28 shared into 4 groups gives 7 in each.",
+        "difficulty": -1.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why is 9 × 6 just 6 less than 10 × 6? What is 9 × 8, then?"
+    },
+    {
+      "id": "practice",
+      "type": "text",
+      "title": "Make your own cards",
+      "body": "Make cards for five facts that you find hard. Write the fact on one side and the product on the other. Try them once a day. Put a card away when you know it three days in a row."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next you will use these facts in stories."
+    }
+  ]
+}

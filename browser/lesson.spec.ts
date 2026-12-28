@@ -184,9 +184,11 @@ test('the board of the room shows the open step', async ({ page }) => {
   await page.goto(LESSON)
   await expect(page.locator('[data-scene=ready]')).toBeVisible()
   const scene = page.locator('.scene-box canvas')
-  // Nothing moves by itself, so two pictures only differ by what is on the board.
+  // Nothing moves by itself, so two pictures only differ by what is on the board. One picture can take more than
+  // a second on a busy machine.
+  const pictures = expect.configure({ timeout: 20_000 })
   let last = ''
-  await expect
+  await pictures
     .poll(async () => {
       const [before, now] = [last, (await scene.screenshot()).toString('base64')]
       last = now
@@ -194,10 +196,10 @@ test('the board of the room shows the open step', async ({ page }) => {
     })
     .toBe(true)
   await page.getByRole('button', { name: 'Next' }).click()
-  await expect.poll(async () => (await scene.screenshot()).toString('base64') === last).toBe(false)
+  await pictures.poll(async () => (await scene.screenshot()).toString('base64') === last).toBe(false)
   // Back at the first step, the board is as it was.
   await page.locator('.lesson-actions').getByRole('button', { name: 'Back', exact: true }).click()
-  await expect.poll(async () => (await scene.screenshot()).toString('base64') === last).toBe(true)
+  await pictures.poll(async () => (await scene.screenshot()).toString('base64') === last).toBe(true)
 })
 
 test('reads aloud only with a voice on the device, at the chosen speed', async ({ page }) => {
@@ -222,6 +224,33 @@ test('reads by itself for the youngest learners', async ({ page }) => {
   const texts = (await said(page)).map(({ text }) => text).filter((text) => text !== '(stop)')
   expect(texts).toHaveLength(2)
   expect(texts[1]).toContain('A bar split into four equal parts.')
+})
+
+test('reads the label of a place aloud, and never together with the lesson', async ({ page }) => {
+  await withVoices(page)
+  await withLearner(page)
+  await page.goto(`${DEV_URL}/#course=ancient-egypt&lesson=visit-giza`)
+  const words = page.getByRole('region', { name: 'Tour of the places' })
+  await words.getByRole('button', { name: 'Start the tour' }).click()
+  await words.getByRole('button', { name: 'Read this label aloud' }).click()
+  const label = await words.getByRole('heading').textContent()
+  expect((await said(page)).at(-1)!.text).toMatch(new RegExp(`^${label}\\. .{20}`))
+  const lesson = page.locator('.screen').getByRole('button', { name: 'Read aloud' }).first()
+  await lesson.click()
+  await expect(words.getByRole('button', { name: 'Read this label aloud' })).toBeVisible()
+  expect((await said(page)).at(-1)!.text).toContain('Why is the diary of Merer such good evidence?')
+  // The next label stops only the voice of the label before it.
+  const count = (await said(page)).length
+  await words.getByRole('button', { name: 'Next' }).click()
+  expect(await said(page)).toHaveLength(count)
+  await words.getByRole('button', { name: 'Read this label aloud' }).click()
+  await words.getByRole('button', { name: 'Next' }).click()
+  expect((await said(page)).at(-1)!.text).toBe('(stop)')
+  // Leaving the place ends it.
+  await words.getByRole('button', { name: 'Read this label aloud' }).click()
+  await page.goto(`${DEV_URL}/#home`)
+  await expect(words).toHaveCount(0)
+  expect((await said(page)).at(-1)!.text).toBe('(stop)')
 })
 
 test('has no listen button without a voice on the device', async ({ page }) => {

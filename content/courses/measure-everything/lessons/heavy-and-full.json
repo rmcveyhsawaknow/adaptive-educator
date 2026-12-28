@@ -1,0 +1,214 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "heavy-and-full",
+  "title": "How heavy, how full",
+  "summary": "Read a scale and a jug, and pick the right unit.",
+  "skills": ["math.measurement.liquid-mass"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A soup to cook",
+      "body": "Grandma’s soup needs 300 milliliters of milk and 500 grams of potatoes. Yuki has a jug and a scale. What do these words mean, and where does Yuki look?"
+    },
+    {
+      "id": "mass",
+      "type": "text",
+      "title": "How heavy?",
+      "body": "**Grams** (g) and **kilograms** (kg) tell how heavy something is. This is also called its mass. A gram is a little more than a paper clip weighs. A phone weighs about 135 g. For heavy things we use kilograms. 1 kg is 1,000 g.",
+      "sources": ["nist-bookmark", "nist-game", "nist-hb44"]
+    },
+    {
+      "id": "volume",
+      "type": "text",
+      "title": "How much liquid?",
+      "body": "**Milliliters** (mL) and **liters** (L) tell how much space a liquid fills. A small juice box holds about 200 mL. For large amounts we use liters. 1 L is 1,000 mL.",
+      "sources": ["nist-game", "nist-hb44"]
+    },
+    {
+      "id": "jug",
+      "type": "image",
+      "title": "Read between the numbers",
+      "image": {
+        "src": "media/jug-600.svg",
+        "alt": "A jug with marks. Two are labeled: 500 mL and 1000 mL. There are 5 equal steps between them. The water is at the first mark above 500 mL."
+      },
+      "body": "Not every mark has a number. From 500 to 1000 there are 5 steps, and that is 500 mL. So each step is 100 mL. The water is one step above 500. It is at 600 mL."
+    },
+    {
+      "id": "scale",
+      "type": "image",
+      "title": "Read a scale",
+      "image": {
+        "src": "media/scale-700.svg",
+        "alt": "A scale from 0 to 1 kg with 10 equal steps. 500 g is in the middle. The arrow points two marks after 500 g."
+      },
+      "body": "A scale works the same way. There are 10 steps from 0 to 1 kg. 1 kg is 1,000 g, so each step is 100 g. The arrow is 2 steps after 500 g. It shows 700 g."
+    },
+    {
+      "id": "worked-jug",
+      "type": "image",
+      "title": "Milk in the jug",
+      "image": {
+        "src": "media/jug-300.svg",
+        "alt": "A jug with marks. Two are labeled: 500 mL and 1000 mL. The water is two marks below 500 mL."
+      }
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Yuki has 300 mL of milk in the jug. She pours in 250 mL more. How much is in the jug now?",
+      "work": ["Both amounts are in milliliters, so we can add them.", "300 + 250 = 550"],
+      "answer": "There are 550 mL in the jug. It holds 1,000 mL, so nothing spills."
+    },
+    {
+      "id": "try-jug",
+      "type": "check",
+      "item": {
+        "id": "jug-reading",
+        "type": "numeric",
+        "skills": ["math.measurement.liquid-mass"],
+        "prompt": "How much water is in the jug, in milliliters?",
+        "image": {
+          "src": "media/jug-800.svg",
+          "alt": "A jug with marks. Two are labeled: 500 mL and 1000 mL. There are 4 small marks between them. The water is at the third one."
+        },
+        "answer": 800,
+        "unit": "mL",
+        "hints": [
+          {
+            "text": "How much is one step?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each step is 100 mL. The water is 3 steps above 500 mL. That is 800 mL.",
+        "difficulty": -1.3,
+        "mistakes": [
+          {
+            "answer": 503,
+            "feedback": "You counted 3 steps. But each step is 100 mL."
+          },
+          {
+            "answer": 530,
+            "feedback": "You counted 10 mL for each step. There are 5 steps from 500 to 1000."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "unit-for-apple",
+          "type": "choice",
+          "skills": ["math.measurement.liquid-mass"],
+          "prompt": "You want to know how heavy an apple is. Which unit fits best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Grams"
+            },
+            {
+              "id": "b",
+              "text": "Milliliters",
+              "feedback": "They tell how much space a liquid fills."
+            },
+            {
+              "id": "c",
+              "text": "Centimeters",
+              "feedback": "They tell how long something is."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Do you want to know how long, how heavy or how much liquid?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Grams tell how heavy small things are.",
+          "difficulty": -1.8
+        },
+        {
+          "id": "flour-left",
+          "type": "numeric",
+          "skills": ["math.measurement.liquid-mass"],
+          "prompt": "A bag holds 1 kg of flour. Bilal uses 350 g for bread and 200 g for a cake. How many grams of flour are left?",
+          "answer": 450,
+          "unit": "g",
+          "hints": [
+            {
+              "text": "How many grams are in 1 kg?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 kg is 1,000 g. He uses 350 + 200 = 550 g. 1,000 − 550 = 450.",
+          "difficulty": -0.8,
+          "mistakes": [
+            {
+              "answer": 550,
+              "feedback": "That is how much he uses. How much is left?"
+            },
+            {
+              "answer": 650,
+              "feedback": "You took away only the bread flour."
+            },
+            {
+              "answer": 800,
+              "feedback": "You took away only the cake flour."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-back",
+      "type": "check",
+      "title": "From the lesson before",
+      "item": {
+        "id": "pencil-mm",
+        "type": "numeric",
+        "skills": ["practical.measuring.metric-ruler"],
+        "prompt": "A pencil is 17 cm and 6 mm long. How many millimeters is that?",
+        "answer": 176,
+        "unit": "mm",
+        "hints": [
+          {
+            "text": "How many millimeters are in 1 cm?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "17 cm are 170 mm. 170 + 6 = 176.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 23,
+            "feedback": "You added 17 and 6. But 17 cm are 170 mm."
+          },
+          {
+            "answer": 1706,
+            "feedback": "17 cm are 170 mm, not 1,700 mm."
+          }
+        ]
+      }
+    },
+    {
+      "id": "water",
+      "type": "text",
+      "title": "Water helps you",
+      "body": "Water makes a nice link. 1 liter of water weighs about 1 kilogram. So 1 milliliter of water weighs about 1 gram. You will use this in the lab. It is not true for all liquids.",
+      "sources": ["ee-liter"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A big bag of popcorn and a small stone are on two scales. Can the stone be heavier? What does that tell you about size and weight?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next is a lab. You will measure, weigh and pour. Guess each time before you look."
+    }
+  ]
+}

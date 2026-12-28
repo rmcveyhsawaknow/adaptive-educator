@@ -245,6 +245,37 @@ Route: `settings`. Comfort settings first, then data. It opens from the avatar o
 
 ![Settings states: empty, loading, error and others](wireframes/13-settings-states.png)
 
+### 14. State standards
+
+Route: `settings`, page `states`. For parents and teachers. It shows how the courses fit the standards of one state, what is missing, and what the state tests. It covers issue #357, and #358 builds it.
+
+- **The way in** is a button on the page for grown-ups and a line in Settings, which also works before anyone is set up. Nothing on Today, Courses or Paths leads here.
+- **Two lists** at the top: the state, and the grades. Both are native `select` elements with a visible label. The state starts empty and the grades start at All. They are not filled in from the learner.
+- **The order below them** is coverage by subject, what the state tests, what it asks to graduate, the links to its department of education, and how we checked.
+- **Four words** say how well something is covered: Covered, Partly, Not covered yet, Not checked. Each has its own icon shape. Not checked is never shown as zero.
+- **A subject opens in place.** It lists the grades, then what is missing, then the courses that cover the rest.
+- **Counts** are state standards that published courses teach and test, out of all state standards in that subject and grade. If the total is not known, the page gives no count and no word other than Not checked.
+- **Every fact** has its official link and the day it was read. A fact that was not found says so. One read more than a year ago says that it may have changed. A test or rule that is about to change names the school year.
+- **Words to keep:** no state has approved or endorsed this app, AI reviewers are not licensed teachers, and a result does not show that a child is ready for a state test. The line about teachers changes only once real teachers have checked the results (#359).
+- **Screen readers:** choosing a state keeps the focus on the list, and a status line says that the results are ready. Subjects, tests and graduation are headings. On a wide screen the subjects are a table with row and column headings.
+- **Printing** gives the chosen state with every subject open, the links written out and the dates.
+
+The choice of a state says where a child may live, so it stays inside the open page (P2, P3):
+
+- It is not in the profile, in progress files, or in any browser storage. Leaving the page forgets it.
+- It is not in the address. An address stays in the browser history, and Report a problem copies the page name into a public form (P8, P9). The address is always `#settings=states`.
+- All states come in one file. A file for each state would show the choice to the web host in its request (P5).
+- The page never asks for the location (P7), and it does not suggest a state.
+- Links go only to official pages and open when pressed. They name the state, as any link to it must, and carry nothing about the learner (P8).
+
+![State standards wireframes](wireframes/15-state-standards.png)
+
+![State standards: the way in, empty, missing fact, loading and error](wireframes/15-state-standards-states.png)
+
+![State standards on a wide screen](wireframes/15-state-standards-wide.png)
+
+The counts in the pictures are samples. The Texas tests and credits come from the [Texas Education Agency](https://tea.texas.gov/student-readiness-and-high-school/high-school-graduation-requirements), read on 27 December 2026, and so does the [change in 2027-28](https://tea.texas.gov/data-reports/student-assessment-overview/house-bill-8-student-assessment).
+
 ### Wide screens
 
 From 900 px the panel moves beside the scene, in the same reading order. Main tabs move from the bottom to the top.
@@ -258,13 +289,13 @@ Checked against the rules in [privacy.md](../privacy.md).
 | Rule | How the screens meet it |
 | --- | --- |
 | P1 No accounts | No sign-in anywhere. Setup asks for a grade, not an age or birth date |
-| P2 Data stays on the device | Welcome and My data both say so. My data saves a progress file and erases the learner. Welcome opens a file |
+| P2 Data stays on the device | Welcome and My data both say so. My data saves a progress file and erases the learner. Welcome opens a file. The state on State standards is never stored |
 | P3 No personal data fields | Setup stores a nickname, an avatar from a set, an age band and preferences. The grade is saved only as the level where the engine starts. It suggests made-up names and says not to use a real one |
 | P4 Free text is never sent | The nickname, course search and typed answers are the only text fields. None is added to a link |
 | P5 Only this site is contacted | No screen needs another host. Narration needs care, see below |
 | P6 No contact between users | No messages, other users or leaderboards. The classroom says its classmates are computer characters |
 | P7 No device sensors | No screen asks for one. Answers are never spoken |
-| P8 Links out are deliberate | Only the real next steps on a pathway link out, and only when pressed |
+| P8 Links out are deliberate | Only the real next steps on a pathway and the official pages on State standards link out, and only when pressed |
 | P9 Feedback warns first | Report a problem is in the header of every screen, so the report can name the place. It opens a warning first (`src/app/feedback.ts`) |
 | P10 No persuasion tricks | No streaks, points or countdowns. Finishing the plan offers Stop here first |
 | P11 Strengths are the learner's own | Each shows its evidence. My data has Reset my strengths. On a shared device the learner list warns that anyone can open a profile |
@@ -350,6 +381,30 @@ This changes the first version of this page, which said the grade would not be k
 2. An estimated score with a line for the baseline, as the wireframe shows. It needs an explanation, and the line moves with the grade.
 3. A grade level for each subject. It is familiar, but it sounds more certain than it is and invites comparison.
 
+### 13. How to choose a state
+
+1. **A list.** It works with a keyboard, a screen reader and a small phone, and the browser already knows how to show it.
+2. A list and a map. A map is attractive, but small states are hard to press and it adds a download. It could come later as an extra.
+3. Find the state from the location. It is quick, but the privacy baseline rules it out.
+
+### 14. Whether the page remembers the state
+
+1. **No, it is forgotten when the page closes, and it is not in the address.** Choosing it again takes one step.
+2. Keep it in the address. A teacher could share a link to one state, but it would stay in the browser history and could end up in a public problem report.
+3. Save it with the learner. It is handy, but it records where a child lives.
+
+### 15. How coverage is shown
+
+1. **One of four words, with a count of standards.** It can be checked, and gaps stay visible.
+2. A percentage or a grade for each state. It is easy to compare, but it looks like an official score and hides which parts are missing.
+3. Only a list of matching standards. It is exact, but a parent would have to do the counting.
+
+### 16. Where the page lives
+
+1. **In Settings, with a button on the page for grown-ups.** Parents of any learner can reach it, also before setup, and it stays out of a child's path.
+2. Only on the page for grown-ups. That page is linked for kindergarten to grade 5, so parents of older learners would not find it.
+3. A page of its own outside the app, like the privacy page. It is easy to link to, but it would repeat the app's look and code.
+
 ## Notes for other teams
 
 - **Platform (#10):** `course` without an id is the course list. The current tab and learner must survive a refresh. Setup is one route with steps.
@@ -358,6 +413,8 @@ This changes the first version of this page, which said the grade would not be k
 - **Adaptive (#23, #27):** return a confidence with every estimate and a clear "not enough evidence" answer. The first pathway list includes a trade, a technical field and advanced study.
 - **Environments (#33, #40, #41):** tool then target must work without dragging. The action list is always available. Keep time out of the lab score.
 - **Content:** lab steps need a one-line instruction that can be read aloud, and a real-life consequence for each hazard.
+- **State facts (#345, #350):** the page needs the total number of state standards for each subject and grade, not only the ones our courses match. Without it, nothing can be called covered or missing. A test or rule also needs the school year when it starts or ends.
+- **Platform (#358):** build one file with all states for the page to load, and keep the state out of the route.
 
 ## Changing the wireframes
 
