@@ -1,16 +1,19 @@
 import type { Consequence, Deed, Reading, Thing, World } from '../interaction/world'
 import {
   addSoda,
+  COVERS,
   contentsMass,
   displacement,
   EMPTY,
   gasReleased,
+  heatLoss,
   ph,
   pour,
   slideTime,
   solveCircuit,
   swingTime,
   warm,
+  type Cover,
   type Layout,
   type Mixture,
 } from './physics'
@@ -19,7 +22,8 @@ import {
 // two beakers or name them as it likes. No three.js here, so every experiment also runs in flat view.
 //
 // The values below are kept up to date on each thing, for lab checks and for the 3D view:
-//   beaker: volume (mL), temperature (°C), ph, mass (g), color, fizz (how often it has foamed)
+//   beaker: volume (mL), temperature (°C), ph, mass (g, with what is on it), color, cloudy, fizz (how often it
+//     has foamed), foaming (whether the last thing added made it foam), cover-mass (g), heat-loss (W for each degree)
 //   rods and pebble: mass (g); rods: length, diameter (cm)
 //   measuring-cylinder: volume (mL)      balance: mass (g)
 //   circuit-board and its parts: voltage (V), current (mA)
@@ -38,6 +42,14 @@ const OHMS: Record<string, number> = { 'resistor-100': 100, 'resistor-200': 200,
 const GLASS = 100
 const BEAKER_ROOM = 250
 const SPOON = 4.2
+/** A level spoon of each white powder, in grams, by its `powder` value. */
+const POWDERS: Record<number, { of: 'soda' | 'salt' | 'starch'; grams: number }> = {
+  1: { of: 'soda', grams: SPOON },
+  2: { of: 'salt', grams: 6 },
+  3: { of: 'starch', grams: 2.6 },
+}
+const powderOf = (thing: Thing) => POWDERS[thing.values?.powder ?? 1] ?? POWDERS[1]!
+const isCover = (equipment = ''): equipment is Cover => Object.hasOwn(COVERS, equipment)
 const CYLINDER_FILL = 50
 const TRACK = 1
 /** Hotter than this, glass burns bare hands. */
@@ -69,7 +81,7 @@ export function simulate(world: World): void {
     text,
     setup,
   })
-  const show = (id: string, values: Record<string, number | string>) => {
+  const show = (id: string, values: Record<string, number | string | boolean>) => {
     for (const [property, value] of Object.entries(values)) world.setValue(id, property, value)
   }
 
@@ -82,14 +94,25 @@ export function simulate(world: World): void {
   }
   const clean = (): Contents => ({ mixture: EMPTY, juice: false, fizz: 0 })
   const beakers = new Map(all('beaker').map(({ id }) => [id, clean()]))
+  /** Also those that a lesson hides for a moment, which are still there. */
+  const coversOn = (id: string) =>
+    world.things.flatMap(({ id: cover, equipment }) => {
+      const place = world.placeOf(cover)
+      return isCover(equipment) && place.at === 'on' && place.id === id ? [equipment] : []
+    })
   const showBeaker = (id: string) => {
     const { mixture, juice, fizz } = beakers.get(id)!
     const filled = mixture.volume > 0
+    const covers = coversOn(id)
+    const extra = covers.reduce((sum, cover) => sum + COVERS[cover].mass, 0)
     show(id, {
       volume: mixture.volume,
       temperature: mixture.temperature,
       ph: filled ? ph(mixture) : 7,
-      mass: GLASS + contentsMass(mixture),
+      mass: GLASS + contentsMass(mixture) + extra,
+      'cover-mass': extra,
+      'heat-loss': Number(heatLoss(covers).toFixed(3)),
+      cloudy: mixture.starch > 0,
       color: juice && filled ? juiceColor(ph(mixture)) : 'clear',
       fizz,
     })
@@ -97,7 +120,9 @@ export function simulate(world: World): void {
   const describe = (id: string) => {
     const { mixture, juice } = beakers.get(id)!
     if (!mixture.volume) return 'It is empty.'
-    const color = juice ? `${world.value(id, 'color')}` : 'clear'
+    const color = juice ? `${world.value(id, 'color')}` : mixture.starch ? 'white' : 'clear'
+    if (mixture.starch)
+      return `It holds ${mixture.volume} mL of cloudy ${color} liquid. You cannot see through it.`
     return `It holds ${mixture.volume} mL of ${color} liquid.`
   }
 
@@ -128,7 +153,10 @@ export function simulate(world: World): void {
         const place = world.placeOf(id)
         const heated =
           place.at === 'on' && kind(place.id) === 'hot-plate' && world.value(place.id, 'on') === true
-        other.mixture = { ...other.mixture, temperature: warm(other.mixture, 60, heated) }
+        other.mixture = {
+          ...other.mixture,
+          temperature: warm(other.mixture, 60, heated, heatLoss(coversOn(id))),
+        }
         showBeaker(id)
       }
       const { temperature } = beaker.mixture
@@ -142,15 +170,43 @@ export function simulate(world: World): void {
     if (kind(tool) === 'water') beaker.mixture = pour(beaker.mixture, 50)
     if (kind(tool) === 'vinegar') beaker.mixture = pour(beaker.mixture, 50, { vinegar: true })
     if (kind(tool) === 'baking-soda') beaker.mixture = addSoda(beaker.mixture, SPOON)
+    if (kind(tool) === 'white-powder') {
+      const { of, grams } = powderOf(world.thing(tool!))
+      if (of === 'soda') beaker.mixture = addSoda(beaker.mixture, grams)
+      else beaker.mixture = { ...beaker.mixture, [of]: beaker.mixture[of] + grams }
+    }
     if (kind(tool) === 'cabbage-juice') beaker.juice = true
     const foams = gasReleased(beaker.mixture) - gas > 0.01
     if (foams) beaker.fizz++
+    world.setValue(target, 'foaming', foams)
     showBeaker(target)
     return { message: `${foams ? 'It foams up as gas bubbles away. ' : ''}${describe(target)}` }
   }
 
   world.addGuard(({ action, target, with: tool, to }) => {
     const beaker = beakers.get(target)
+    // Covers go on glass that can be hot, and must not meet the hot plate.
+    if (action !== 'travel' && isCover(kind(target))) {
+      const place = world.placeOf(target)
+      const under =
+        action === 'place' ? to : action === 'pick-up' && place.at === 'on' ? place.id : undefined
+      const { name } = world.thing(target)
+      if (under && beakers.has(under)) {
+        if (beakers.get(under)!.mixture.temperature > HOT && !glovesOn())
+          return `The ${world.thing(under).name} is hot enough to burn you. Put on the heat gloves from the safety station first.`
+        const stand = world.placeOf(under)
+        if (action === 'place' && stand.at === 'on' && kind(stand.id) === 'hot-plate')
+          return `Take the ${world.thing(under).name} off the hot plate first. The ${name} could melt or burn there.`
+        if (action === 'place' && coversOn(under).includes(kind(target) as Cover))
+          return `There is already one like it on the ${world.thing(under).name}.`
+      }
+    }
+    if (action === 'place' && beaker && to && kind(to) === 'hot-plate' && coversOn(target).length)
+      return 'Take off the lid and the wraps first. They could melt or burn on the hot plate.'
+    if (action === 'use' && kind(target) === 'sink' && tool && beakers.has(tool) && coversOn(tool).length)
+      return `Put the ${world.thing(tool).name} down and take off the lid and the wraps first.`
+    if (action === 'use' && beaker && kind(tool) !== 'timer' && coversOn(target).includes('beaker-lid'))
+      return 'Take off the lid first.'
     if (beaker) {
       const { name } = world.thing(target)
       const { volume, temperature } = beaker.mixture
@@ -317,6 +373,8 @@ export function simulate(world: World): void {
       show(id, { mass, ...(rod && { length: volume / Math.PI, diameter: 2 }) })
     }
   }
+  for (const [equipment, { mass }] of Object.entries(COVERS))
+    for (const { id } of all(equipment)) world.setValue(id, 'mass', mass)
   for (const { id } of all('balance')) world.setValue(id, 'mass', 0)
   for (const { id } of all('measuring-cylinder')) world.setValue(id, 'volume', CYLINDER_FILL)
   for (const { id } of [...all('ramp'), ...all('pendulum')]) world.setValue(id, 'runs', 0)
@@ -329,11 +387,15 @@ export function simulate(world: World): void {
     if (outcome) return
     wire()
     loads()
+    for (const id of beakers.keys()) showBeaker(id)
   })
   world.addEffect((deed) => {
     if (deed.action === 'travel') return
     loads()
-    const parts = [mix(deed), measureSample(deed), probe(deed), run(deed), weigh()]
+    const mixed = mix(deed)
+    // A lid or a wrap can have come or gone.
+    for (const id of beakers.keys()) showBeaker(id)
+    const parts = [mixed, measureSample(deed), probe(deed), run(deed), weigh()]
     const said = parts.filter((part) => part !== undefined)
     return {
       message: said.map(({ message }) => message).join(' '),

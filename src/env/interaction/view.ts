@@ -46,6 +46,8 @@ export interface InteractionSetup {
   slots?: Record<string, Object3D[]>
   /** Steps up to what the learner looks at closely or works on. For rooms where the work is small and far away. */
   closeUps?: boolean | readonly string[]
+  /** Things that wrap around what they are placed on. With a tool in hand, a click on one means what is inside. */
+  covers?: readonly string[]
 }
 
 interface Pose {
@@ -357,6 +359,16 @@ export class InteractionView {
     return null
   }
 
+  /** What a click on this thing is meant for: the thing inside a cover, when the tool in hand works on it. */
+  #inside(id: string): string {
+    if (!this.#setup.covers?.includes(id)) return id
+    const place = this.#world.placeOf(id)
+    if (place.at !== 'on') return id
+    const { held } = this.#world
+    const works = this.#world.actionsFor(place.id).some(({ deed }) => held && deed.with === held)
+    return works ? place.id : id
+  }
+
   #pickExact(x: number, y: number): string | null {
     const { clientWidth, clientHeight } = this.#canvas
     this.#raycaster.setFromCamera(
@@ -365,8 +377,9 @@ export class InteractionView {
     )
     const hit = this.#raycaster.intersectObject(this.#scene).find(({ object }) => shown(object))
     for (let node = hit?.object ?? null; node; node = node.parent) {
-      const id = this.#subjects.get(node)
-      if (id === undefined) continue
+      const hitId = this.#subjects.get(node)
+      if (hitId === undefined) continue
+      const id = this.#inside(hitId)
       if (this.#world.actionsFor(id).length) return id
       return this.#world.stationOf(id)
     }

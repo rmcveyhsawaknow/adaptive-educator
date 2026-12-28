@@ -28,7 +28,7 @@ The learner picks up an instrument and uses it on a thing. Each result goes into
 
 | Property | How | On |
 | --- | --- | --- |
-| `mass` (g) | Place it on the `balance` | `beaker`, the rods, `pebble` |
+| `mass` (g) | Place it on the `balance` | `beaker`, the lid and the wraps, the rods, `pebble` |
 | `length`, `diameter` (cm) | `ruler` | the rods |
 | `volume` (mL) | Place a sample in the `measuring-cylinder`, which starts at 50 mL | `measuring-cylinder` |
 | `temperature` (°C) | `thermometer` | `beaker` |
@@ -43,7 +43,34 @@ The properties always hold the true value, also before the learner measures. To 
 - Volume: `place` with the measuring cylinder as `to`. The volume belongs to the cylinder and not to the sample, so check it in a next step that has the learner `inspect` the cylinder.
 - Everything else: `measure`, with the instrument as `with`.
 
-A beaker also has `volume` (mL) and `color` (`clear`, `red`, `pink`, `purple`, `blue`, `green` or `yellow`).
+A beaker also has `volume` (mL), `color` (`clear`, `red`, `pink`, `purple`, `blue`, `green` or `yellow`), `cloudy` (true with cornstarch in it) and `fizz`, how often it has foamed. Cornstarch does not change `color`, so check `cloudy` for it.
+
+### An unknown powder
+
+`white-powder` is a jar without a label. `"values": { "powder": 1 }` makes it baking soda, 2 salt and 3 cornstarch. The content check wants one of the three. Nothing in the room says which. Give it a name such as "Mystery powder" or "Powder A".
+
+| Powder | In water | In vinegar | With cabbage juice in water |
+| --- | --- | --- | --- |
+| 1, baking soda | Clear | Foams | Blue |
+| 2, salt | Clear | Nothing happens | Stays purple |
+| 3, cornstarch | Cloudy | Cloudy, no foam | Purple and cloudy |
+
+### Keeping heat in
+
+A lid and three wraps go on a `beaker`, each once. The learner puts them on at the bench, not on the hot plate, and wears `heat-gloves` when the beaker is hotter than 50 °C. The `thermometer` and the `ph-meter` go through a hole in the lid. Nothing can be poured in until the lid is off.
+
+| `equipment` | `mass` (g) | A beaker with only this loses, in W for each degree |
+| --- | --- | --- |
+| None | | 0.50 |
+| `beaker-lid` | 15 | 0.33 |
+| `foam-wrap` | 4 | 0.36 |
+| `wool-wrap` | 12 | 0.40 |
+| `foil-wrap` | 3 | 0.42 |
+
+- The beaker has `heat-loss`, the number in the last column, and `cover-mass`, the grams of everything on it. A design with a limit can ask for `cover-mass` of at most 20 in one step and a `temperature` in another. After ten minutes, 100 mL that started at 80 °C is at 49.3 °C without covers, 52.8 with foil, 53.8 with wool, 55.8 with foam, 57.4 with the lid and 65.6 with lid and foam. More water cools more slowly, so say how much to use.
+- All four together lose 0.17 W for each degree. `mass` of the beaker includes what is on it, as the `balance` shows it.
+- Time passes for all beakers at once, so a bare one beside it makes a fair test.
+- These four and the powder are there only when a lab lists them.
 
 The `ramp` has `load`, how many weights lie on the cart that is on it: 0 or 1. The `cart` has it too. A loaded cart takes as long as an empty one, so a step that asks for a run with the weight needs this in [`given`](labs.md#what-must-be-true-first).
 
@@ -102,6 +129,8 @@ These work like the models above, on the `physics-table`. All but the `collision
 | Density | Rods of 20 mL: aluminum 54 g, brass 170 g, oak 14 g. Pebble: 18 mL, 47.7 g. Oak floats and pushes aside its own weight | Water that clings to a sample |
 | Mixing | Vinegar is 5 % acetic acid, 50 mL at a time. A level spoon of baking soda is 4.2 g. One mole of each makes one mole of carbon dioxide, which leaves the beaker. The pH comes from the balance of charges, with pKa 4.76, 6.35 and 10.33 | Gas that stays dissolved, heat of the reaction, and the volume of the powder |
 | Heating | The hot plate gives 100 W. The beaker loses 0.5 W for each degree above the room at 20 °C. The `timer` lets one minute pass at once | Water that evaporates, and the heat the glass takes |
+| Keeping heat in | Of the 0.5 W, 0.25 leaves at the top, 0.05 at the bottom and 0.2 by the side. A lid brings the top down to 0.08. The side is a resistance of 5 degrees for each watt, and wraps add to it: foam 11.4, wool 5 and foil 3.3 | Air that gets in at the edges. The numbers are estimates for sleeves of 8 mm foam, 4 mm wool and one layer of foil, and were not measured |
+| White powders | A level spoon is 4.2 g of baking soda, 6 g of salt or 2.6 g of cornstarch. Salt and cornstarch leave the pH as it is | Cornstarch that sinks after a while or gets thick when it is hot, and salt that no longer dissolves |
 | Circuits | Ohm's law, with 100, 200 and 150 ohms (`bulb`). In series, the board bridges the places between the parts. A board with no parts is an open circuit, and so is an empty place in parallel | A real bulb's resistance changes as it warms, and wires and meters have a little resistance |
 | Microscope | The width of the view is 180 mm divided by the magnification. Cells have typical sizes | The picture is not turned around as in a real one, the samples are stained, and pond life stands still |
 | Weather | The most water that air can hold, from the Magnus formula. Rain above 0 °C and snow below | Wind, pressure, and the heat that is freed when vapor turns into drops |
@@ -127,8 +156,9 @@ The lab refuses an unsafe action, says why, and says what to do instead.
 
 | Equipment | Rule |
 | --- | --- |
-| `vinegar`, `baking-soda`, `cabbage-juice`, `hot-plate` | Needs `safety-goggles` |
-| `beaker` hotter than 50 °C | Needs `heat-gloves` to pick it up, and they stay on while it is held |
+| `vinegar`, `baking-soda`, `white-powder`, `cabbage-juice`, `hot-plate` | Needs `safety-goggles` |
+| `beaker` hotter than 50 °C | Needs `heat-gloves` to pick it up or to put a lid or wrap on or off, and they stay on while it is held |
+| `beaker` with a lid or a wrap | Does not go on the `hot-plate`, and is not emptied into the `sink` |
 | `circuit-board` | Parts are connected and removed only with the `power-supply` off |
 
 The rules follow the US workplace rules in 29 CFR 1910: 133 (eyes and face), 138 (hands) and 151 (eyewash). The lab is practice. It does not replace a teacher in a real one.

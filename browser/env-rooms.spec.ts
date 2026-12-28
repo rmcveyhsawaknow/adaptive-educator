@@ -430,6 +430,40 @@ test('the cart rolls down the ramp when it is timed, and stays still with less m
   expect(await travelled('less')).toBeLessThan(0.01)
 })
 
+test('a click on a wrap means the beaker when the tool in hand works on it', async ({ page }) => {
+  await openFixture(page, 'room.html?room=science-lab&bay=chemistry-bench&materials=warmth')
+  await page.waitForFunction(() => window.room)
+  await page.evaluate(() => {
+    const { stage, world } = window.room
+    stage.pause()
+    for (const id of ['foam-wrap', 'beaker-lid']) {
+      world.perform(`pick-up:my-${id}`)
+      world.perform('receive:my-beaker')
+    }
+    world.perform('pick-up:my-thermometer')
+    for (let i = 0; i < 40; i++) stage.step(100)
+  })
+  const click = async () => {
+    const at = await page.evaluate(() => {
+      const { environment } = window.room
+      const { camera } = environment
+      const wrap = environment.interaction.objects['my-foam-wrap']
+      const point = wrap.getWorldPosition(camera.position.clone())
+      point.y += 0.045
+      point.project(camera)
+      return { x: (point.x + 1) / 2, y: (1 - point.y) / 2 }
+    })
+    const box = (await page.locator('#stage').boundingBox())!
+    await page.mouse.click(box.x + at.x * box.width, box.y + at.y * box.height)
+  }
+  await click()
+  const focus = () => page.evaluate(() => window.room.world.focus)
+  expect(await focus()).toBe('my-beaker')
+  await page.evaluate(() => window.room.world.perform('put-back:my-thermometer'))
+  await click()
+  expect(await page.evaluate(() => window.room.world.held)).toBe('my-foam-wrap')
+})
+
 test('the highlight stays around the beaker while it is filled', async ({ page }) => {
   await openFixture(page, 'room.html?room=science-lab&bay=chemistry-bench')
   await page.waitForFunction(() => window.room)

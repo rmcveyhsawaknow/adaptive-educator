@@ -2,6 +2,7 @@ import { outfit, type Catalog } from '../equipment/outfit'
 import { simulate } from '../lab/experiments'
 import { FORCES, simulateForces } from '../lab/forces'
 import { NATURE, simulateNature } from '../lab/nature'
+import { COVERS } from '../lab/physics'
 import type { WorldModule } from '../registry'
 
 // The safety rules follow the US rules for eyes and face (29 CFR 1910.133), hands (1910.138) and eyewash
@@ -92,11 +93,13 @@ export const LAB_EQUIPMENT = {
       pours('water'),
       pours('vinegar'),
       { with: 'baking-soda', action: 'use', label: 'Add one level spoon of {tool} to the {thing}' },
+      { with: 'white-powder', action: 'use', label: 'Add one level spoon of {tool} to the {thing}' },
       { with: 'cabbage-juice', action: 'use', label: 'Add a few drops of {tool} to the {thing}' },
       { with: 'thermometer', action: 'measure', label: 'Measure the temperature in the {thing}' },
       { with: 'ph-meter', action: 'measure', label: 'Measure the pH in the {thing}' },
       { with: 'timer', action: 'use', label: 'Let one minute pass for the {thing}' },
     ],
+    holds: { action: 'place', only: Object.keys(COVERS), capacity: 4 },
   },
   water: {
     name: 'water',
@@ -115,6 +118,32 @@ export const LAB_EQUIPMENT = {
     about: 'A blue box of white powder with a spoon. One level spoon is 4.2 g.',
     movable: true,
     needs: { gear: ['safety-goggles'], why: 'It foams with vinegar. ' + SPLASH },
+  },
+  'white-powder': {
+    name: 'white powder',
+    about: 'A glass jar of fine white powder with a spoon. It has no label.',
+    movable: true,
+    needs: { gear: ['safety-goggles'], why: 'Powder can get into your eyes.' },
+  },
+  'beaker-lid': {
+    name: 'lid',
+    about: 'A thick cork lid for a beaker, with a small hole for a thermometer or a probe. It weighs 15 g.',
+    movable: true,
+  },
+  'foam-wrap': {
+    name: 'foam wrap',
+    about: 'A thick sleeve of soft blue foam that goes around a beaker. It weighs 4 g.',
+    movable: true,
+  },
+  'wool-wrap': {
+    name: 'wool wrap',
+    about: 'A knitted red sleeve that goes around a beaker. It weighs 12 g.',
+    movable: true,
+  },
+  'foil-wrap': {
+    name: 'foil wrap',
+    about: 'A thin, shiny sleeve of aluminum foil that goes around a beaker. It weighs 3 g.',
+    movable: true,
   },
   'cabbage-juice': {
     name: 'red cabbage juice',
@@ -145,7 +174,7 @@ export const LAB_EQUIPMENT = {
     about: 'A flat steel pan on a white base with a screen. It shows the mass of what is on it.',
     holds: {
       action: 'place',
-      only: ['beaker', 'aluminum-rod', 'brass-rod', 'oak-rod', 'pebble'],
+      only: ['beaker', 'aluminum-rod', 'brass-rod', 'oak-rod', 'pebble', ...Object.keys(COVERS)],
     },
   },
   'measuring-cylinder': {

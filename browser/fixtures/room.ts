@@ -17,6 +17,7 @@ import {
   NETWORK,
   PICTURES,
   TOWN,
+  WARMTH,
   WOODWORK,
 } from './materials'
 import { media, WING } from './wing'
@@ -42,6 +43,7 @@ const request = {
       history: HISTORY,
       layers: LANDS_AND_ROUTES,
       town: TOWN,
+      warmth: WARMTH,
     }[query.get('materials')!] ?? (query.has('materials') ? MATERIALS : undefined),
   gradeBand: (query.get('band') ?? undefined) as GradeBand | undefined,
 }

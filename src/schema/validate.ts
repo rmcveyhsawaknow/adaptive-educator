@@ -470,6 +470,7 @@ function checkCourse(
     lab.skills.forEach((skill) => taught.add(skill))
     checkProcedure(lab, file, [], report)
     checkGlobe(course, lab.place, lab.materials, file, [], report)
+    checkPowders(lab.materials, file, [], report)
     checkReferences(lab, file, root, course.sources, files, report)
     if (course.environment.kind === 'trade' && lab.hazards.length === 0)
       report(file, ['hazards'], 'Trade labs must teach at least one hazard')
@@ -478,8 +479,10 @@ function checkCourse(
     const file = `${root}/assessments/${id}.json`
     assessment.items.forEach((item, i) => {
       courseItem(item, file, ['items', i])
-      if (item.type === 'task')
+      if (item.type === 'task') {
         checkGlobe(course, assessment.place, item.materials, file, ['items', i], report)
+        checkPowders(item.materials, file, ['items', i], report)
+      }
       item.skills.forEach((skill) => assessed.add(skill))
     })
     if (assessment.delivery.mode === 'adaptive' && assessment.delivery.maxItems > assessment.items.length)
@@ -572,6 +575,17 @@ function checkJourneys(
   for (const folder of Object.values(folders))
     for (const [id, { place }] of parts[folder])
       if (place) check(`courses/${courseId}/${folder}/${id}.json`, ['place'], place)
+}
+
+/** What the unknown powder of the science lab is. */
+function checkPowders(materials: Lab['materials'], file: string, path: Path, report: Report) {
+  for (const [i, { equipment, values }] of materials.entries())
+    if (equipment === 'white-powder' && ![1, 2, 3].includes(values?.powder ?? NaN))
+      report(
+        file,
+        [...path, 'materials', i, 'values', 'powder'],
+        'Say which powder it is: 1 for baking soda, 2 for salt, 3 for cornstarch',
+      )
 }
 
 /** The globe is in one room only, there is one of it, and pins and routes belong to it. */
