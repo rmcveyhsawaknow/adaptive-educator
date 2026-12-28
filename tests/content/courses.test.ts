@@ -607,6 +607,25 @@ describe('the lab of Atoms and reactions', () => {
   })
 })
 
+describe('the lab of Inside a story', () => {
+  it('lets the learner sort the cards in any order', async () => {
+    const { session, attempt } = await startLab('inside-a-story', 'who-is-bo')
+    for (const id of ['put-metaphor', 'put-soup', 'put-tired', 'put-maps', 'put-blanket', 'put-knots']) {
+      attempt(id)
+      expect(session.isDone(id)).toBe(true)
+    }
+  })
+
+  it('says why a card does not fit, and lets the learner go on', async () => {
+    const { session, act, attempt } = await startLab('inside-a-story', 'who-is-bo')
+    act('chart-kind', 'place', 'wolf')
+    expect(session.feedback?.kind).toBe('miss')
+    expect(session.feedback?.text).toMatch(/kind person/)
+    attempt('put-metaphor')
+    expect(session.isDone('put-metaphor')).toBe(true)
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',
