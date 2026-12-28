@@ -69,7 +69,14 @@ const SCREENS: Record<string, [string, ((page: Page) => Promise<void>)?]> = {
   paths: ['#pathway'],
   'fields and industries': ['#fields=grown.ups'],
   'fields as a list': ['#fields=grown.ups', (page) => press(page, 'Show as a list')],
+  'need for people': ['#fields=grown.ups', (page) => page.getByRole('radio', { name: 'Need' }).check()],
   'one field': ['#fields=building-trades'],
+  'one field with its need': [
+    '#fields=grown.building-trades',
+    async (page) => {
+      await page.locator('.need summary').first().click()
+    },
+  ],
   'one industry': ['#fields=industry.energy'],
   settings: ['#settings'],
   'my data': ['#settings=data'],

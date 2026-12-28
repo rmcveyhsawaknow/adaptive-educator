@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "frost-warning",
+  "title": "When does the fruit farm have to act against frost?",
+  "industry": "agriculture-forestry",
+  "skills": ["science.earth.weather-fronts"],
+  "scenario": "A cold front reaches a fruit farm at night. It was 12 °C in the evening, and each hour behind the front is 3 °C colder. Frost would harm the blossoms.",
+  "input": {
+    "ask": "How long ago did the front pass?",
+    "options": [
+      {
+        "label": "0 hours",
+        "result": 12,
+        "familiar": 12,
+        "says": "The front is just here. The evening reading still fits."
+      },
+      {
+        "label": "1 hour",
+        "result": 9,
+        "familiar": 12,
+        "says": "The air already feels different. A thermometer read before the front no longer helps."
+      },
+      {
+        "label": "2 hours",
+        "result": 6,
+        "familiar": 12,
+        "says": "It gets cold fast behind a cold front. The farm should get its sprinklers ready now, because water that freezes on the blossoms can protect them."
+      },
+      {
+        "label": "4 hours",
+        "result": 0,
+        "familiar": 12,
+        "says": "Now water starts to freeze. Without the weather map, the farmer would wake up to brown blossoms."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Temperature in the orchard",
+    "unit": "°C"
+  },
+  "method": {
+    "name": "Read the front",
+    "about": "Use the weather map to tell when the cold air comes and how fast it cools."
+  },
+  "familiar": {
+    "name": "Evening reading",
+    "about": "Look at the thermometer once, in the evening."
+  },
+  "leavesOut": ["Wind and clouds change how fast it cools.", "Low spots in the orchard freeze first."],
+  "numbers": "made-up"
+}
