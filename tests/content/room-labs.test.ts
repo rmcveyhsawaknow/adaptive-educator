@@ -303,6 +303,80 @@ Object.assign(LABS, {
   },
 } satisfies typeof LABS)
 
+Object.assign(LABS, {
+  'a half adder, a resonance and an amplifier': {
+    ...hall('electronics'),
+    lab: lab(
+      [
+        logger,
+        material('board', 'logic-board'),
+        material('xor', 'chip-xor'),
+        material('and', 'chip-and'),
+        material('ring', 'ac-bench'),
+        material('amplifier', 'amplifier-board'),
+        material('transistor'),
+      ],
+      [
+        step('sum-chip', 'connect', 'xor', { to: 'board' }),
+        step('sum-a', 'set', 'xor', { check: equals('in-1', 1) }),
+        step('sum-b', 'set', 'xor', { check: equals('in-2', 2) }),
+        step('carry-chip', 'connect', 'and', { to: 'board' }),
+        step('carry-a', 'set', 'and', { check: equals('in-1', 1) }),
+        step('carry-b', 'set', 'and', { check: equals('in-2', 2) }),
+        step('sum-lamp', 'set', 'board', { check: equals('x', 1) }),
+        step('carry-lamp', 'set', 'board', { check: equals('y', 2) }),
+        step('sum', 'inspect', 'board', { check: equals('x-table', '0110') }),
+        step('carry', 'inspect', 'board', { check: equals('y-table', '0001') }),
+        step('volts', 'set', 'ring', { check: equals('volts', 12) }),
+        step('coil', 'set', 'ring', { check: equals('coil', 100) }),
+        step('capacitor', 'set', 'ring', { check: equals('capacitor', 10) }),
+        step('tune', 'set', 'ring', { check: equals('hertz', 160) }),
+        read('in-step', 'ring', { check: range('phase', -2, 2) }),
+        step('plug', 'connect', 'transistor', { to: 'amplifier' }),
+        step('bias', 'set', 'transistor', { check: equals('bias', 20) }),
+        step('load', 'set', 'transistor', { check: equals('load', 2) }),
+        read('gain', 'amplifier', {
+          check: range('gain', 220, 240),
+          given: [
+            { target: 'amplifier', feedback: 'Its tips are cut off.', check: equals('clips', false) },
+          ],
+        }),
+      ],
+    ),
+  },
+  'a program that stops the pump when a wire breaks': {
+    ...hall('control'),
+    lab: lab(
+      [
+        logger,
+        material('tank', 'tank-rig', { values: { 'wire-breaks-at': 300 } }),
+        material('brain', 'microcontroller'),
+        ...['fill', 'full', 'broken', 'alarm'].map((id) => material(id, 'program-line')),
+      ],
+      [
+        step('fill-at', 'set', 'fill', { check: equals('reading', 650) }),
+        step('fill-power', 'set', 'fill', { check: equals('value', 255) }),
+        step('fill-line', 'place', 'fill', { to: 'brain' }),
+        step('full-side', 'set', 'full', { check: equals('when', 'above') }),
+        step('full-at', 'set', 'full', { check: equals('reading', 750) }),
+        step('full-line', 'place', 'full', { to: 'brain' }),
+        step('broken-at', 'set', 'broken', { check: equals('reading', 100) }),
+        step('broken-line', 'place', 'broken', { to: 'brain' }),
+        step('alarm-at', 'set', 'alarm', { check: equals('reading', 100) }),
+        step('alarm-pin', 'set', 'alarm', { check: equals('output', 'lamp') }),
+        step('alarm-on', 'set', 'alarm', { check: equals('value', 255) }),
+        step('alarm-line', 'place', 'alarm', { to: 'brain' }),
+        step('hand-over', 'set', 'tank', { check: equals('controlled-by', 'microcontroller') }),
+        step('run', 'switch-on', 'tank'),
+        read('note', 'tank', { check: range('starts', 1, 30) }),
+        step('safe', 'inspect', 'tank', { check: equals('pump-at-end', 0) }),
+        step('lit', 'inspect', 'tank', { check: equals('lamp-at-end', true) }),
+        step('dry', 'inspect', 'tank', { check: equals('overflows', false) }),
+      ],
+    ),
+  },
+} satisfies typeof LABS)
+
 const research = (bay: string) => ({
   environment: { kind: 'science' as const, room: 'research-lab' as const, bay },
 })
