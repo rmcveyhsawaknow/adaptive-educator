@@ -1,0 +1,277 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-record-you-can-trust",
+  "title": "A record you can trust",
+  "summary": "Write down what happened so that a stranger could check it.",
+  "skills": ["science.labwork.good-practice"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two years later",
+      "body": "A lab sold a steel test to a bridge builder. Two years later one beam cracks, and an engineer asks: “Which machine did you use, and who read the number?” The person who did the test has left. Only the notebook can answer now."
+    },
+    {
+      "id": "weak",
+      "type": "image",
+      "title": "A page that says too little",
+      "image": {
+        "src": "media/weak-page.svg",
+        "alt": "A notebook page: “weighed the salt, about 2.5 g. reading 0.43. second reading looks better: 0.41. all fine!” It has no date, name or units for the readings."
+      },
+      "body": "Here is a made-up page. What can you still find out from it? You cannot tell when it was written, who wrote it, which balance was used, or what 0.43 is. “Looks better” is an opinion. A page like this is worth little, even if the work was good."
+    },
+    {
+      "id": "raw",
+      "type": "text",
+      "title": "Write it now, write it here",
+      "body": "The first writing-down of what you see is called **raw data**. In US rules for safety studies of medicines and other products, raw data must be written *directly, promptly and legibly, in ink*. Each entry has a date and a signature or initials. “Directly” means into the record itself, and not on a paper towel first. “Promptly” means now, and not on Friday from memory.",
+      "sources": ["glp"]
+    },
+    {
+      "id": "what",
+      "type": "text",
+      "title": "Four things in every entry",
+      "body": "Good labs in every field do much the same. For each measurement they write:\n\n- **what** was measured, with its unit and all its digits\n- **when**, and **who** did it\n- **with what**: the number of the instrument, and the lot, or batch number, of the material\n- **how**: the method, and anything that was different this time\n\nAll its digits means 2.500 g if the balance shows 2.500. The zeros say how fine the balance reads."
+    },
+    {
+      "id": "try-entry",
+      "type": "check",
+      "title": "Which entry is best?",
+      "item": {
+        "id": "best-entry",
+        "type": "choice",
+        "skills": ["science.labwork.good-practice"],
+        "prompt": "Which entry could a stranger check?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Weighed the sample again this morning. It was fine, about the same as yesterday.”",
+            "feedback": "There is no number, and nobody knows what “fine” means."
+          },
+          {
+            "id": "b",
+            "text": "“Dec 3, 2026, 9:40, balance 2, method 7: sample 14, 2.500 g. RK”"
+          },
+          {
+            "id": "c",
+            "text": "“Sample 14, 2.5 (I think it was the small balance, but Ana will know that)”",
+            "feedback": "A digit, the unit and the date are missing. And will Ana still be here in two years?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look for what, when, who and with what.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what, when, who, with what and how, and it keeps every digit.",
+        "difficulty": 2.4,
+        "sources": ["glp"]
+      },
+      "others": [
+        {
+          "id": "paper-towel",
+          "type": "choice",
+          "skills": ["science.labwork.good-practice"],
+          "prompt": "You have no notebook at the bench, so you write a reading on your glove. What is the problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ink can go through the glove.",
+              "feedback": "That may be, but think about the record."
+            },
+            {
+              "id": "b",
+              "text": "Nothing, if you copy it neatly at the end of the day.",
+              "feedback": "Copying is a second chance for a mistake, and the first record is thrown away."
+            },
+            {
+              "id": "c",
+              "text": "The first record gets lost, and a copy can go wrong."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What happens to the glove?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Raw data belong directly in the record. Take the notebook to the bench.",
+          "difficulty": 1.9,
+          "sources": ["glp"]
+        },
+        {
+          "id": "digits",
+          "type": "choice",
+          "skills": ["science.labwork.good-practice"],
+          "prompt": "The display shows 7.300 V. A colleague writes 7.3 V. Why does it matter?",
+          "options": [
+            {
+              "id": "a",
+              "text": "7.300 shows that the meter reads to a thousandth."
+            },
+            {
+              "id": "b",
+              "text": "7.300 V is a slightly larger voltage than 7.3 V.",
+              "feedback": "The value is the same. What else do the zeros tell you?"
+            },
+            {
+              "id": "c",
+              "text": "It does not matter, because zeros at the end say nothing.",
+              "feedback": "They say how finely the meter reads."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do the zeros say about the meter?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With 7.3 a reader would think that the meter reads only to a tenth.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "type": "image",
+      "title": "How to correct a mistake",
+      "image": {
+        "src": "media/correction.svg",
+        "alt": "A notebook entry of Dec 3, 2026, 9:40, balance 2. 2.541 g is crossed out with one line. Beside it: 2.514 g, a reason, a name, the date, 9:52."
+      },
+      "body": "People make mistakes, and that is allowed. Hiding them is not. A change must not cover the first entry. It must give the reason, the date and the name of the person. So draw *one* line through the wrong number, and write the new one beside it. No eraser and no correction fluid. In a computer system the old value must stay readable, too.",
+      "sources": ["glp"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "At 14:10 you write “temperature 73.0 °C”. At 14:25 you see that you read the wrong display. The log file of the right one says 37.0 °C for 14:10. What do you write?",
+      "work": [
+        "Draw one line through 73.0, so that it can still be read.",
+        "Write 37.0 °C beside it.",
+        "Add the reason and the proof: “read display of oven 2 by mistake, see log file of oven 1”.",
+        "Add your initials, the date and the time of the *change*: 14:25."
+      ],
+      "answer": "Now everybody can see both numbers, and judge if the change was right.",
+      "sources": ["glp"]
+    },
+    {
+      "id": "try-fix",
+      "type": "check",
+      "title": "Correct a number",
+      "item": {
+        "id": "fix-digit",
+        "type": "choice",
+        "skills": ["science.labwork.good-practice"],
+        "prompt": "You wrote 0.86, but the printout says 0.68. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Turn the 86 into 68 with a thick pen.",
+            "feedback": "Then nobody can read what was there first."
+          },
+          {
+            "id": "b",
+            "text": "Tear out the page and write a new one, with all numbers correct.",
+            "feedback": "A missing page looks as if something was hidden."
+          },
+          {
+            "id": "c",
+            "text": "One line through 0.86, then 0.68, why, your name and the date."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What must a stranger still be able to see?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The first entry stays readable, and the reader learns why it was changed.",
+        "difficulty": 2.4,
+        "sources": ["glp"]
+      },
+      "others": [
+        {
+          "id": "order-fix",
+          "type": "order",
+          "skills": ["science.labwork.good-practice"],
+          "prompt": "Put the steps of a correction in order.",
+          "entries": [
+            {
+              "id": "line",
+              "text": "Draw one line through the wrong number"
+            },
+            {
+              "id": "new",
+              "text": "Write the right number and the reason beside it"
+            },
+            {
+              "id": "sign",
+              "text": "Sign and date the change"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Start with the wrong number.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First the old entry is marked, and then the new one is added. The signature comes last, because it covers all of it.",
+          "difficulty": 1.9,
+          "sources": ["glp"]
+        },
+        {
+          "id": "no-proof",
+          "type": "choice",
+          "skills": ["science.labwork.good-practice"],
+          "prompt": "A reading of 0.91 looks too high to you. There is no printout, and you remember nothing odd. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave it. Add a dated note that it looks high."
+            },
+            {
+              "id": "b",
+              "text": "Change it to 0.61, which fits the other readings.",
+              "feedback": "You have no proof that it was 0.61."
+            },
+            {
+              "id": "c",
+              "text": "Cross it out and write “wrong”.",
+              "feedback": "Do you know that it is wrong?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What proof do you have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A correction needs a reason that you can show. A doubt is a note, and not a correction.",
+          "difficulty": 2.9
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A record also protects *you*. Think of a time when somebody doubted your work, at school or in a job. Which note would have helped?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “The same work, the same way”. Records are only half of it. The work itself must be steady, too."
+    }
+  ]
+}

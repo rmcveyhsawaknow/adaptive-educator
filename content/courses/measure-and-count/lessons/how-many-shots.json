@@ -1,0 +1,289 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-many-shots",
+  "title": "How many shots are enough?",
+  "summary": "Say how far off an estimate can be, and plan the number of shots.",
+  "skills": ["science.quantum.enough-shots"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-share",
+        "type": "numeric",
+        "skills": ["science.quantum.estimate-chances"],
+        "prompt": "400 shots give 1 in 100 cases. What is the best estimate for the chance of 1, in percent?",
+        "answer": 25,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Divide the count by all shots.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "100 ÷ 400 = 0.25.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 100,
+            "feedback": "This is the count. Divide it by 400."
+          },
+          {
+            "answer": 4,
+            "feedback": "You divided the wrong way around."
+          },
+          {
+            "answer": 75,
+            "feedback": "This is the chance of 0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Time is money",
+      "body": "Each shot costs time, and on a rented machine it costs money. Too few shots, and the answer is a guess. Too many, and you waste both. Where is the middle?"
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "title": "One divided by the root",
+      "body": "Here is a rule of thumb. With *n* shots, the estimate is usually less than **1 ÷ √n** away from the true chance. This number is called the **margin**. “Usually” means in about 19 of 20 runs.\n\n- 100 shots: 1 ÷ 10 = 0.10, so 10 points up or down.\n- 400 shots: 1 ÷ 20 = 0.05, so 5 points.\n- 10,000 shots: 1 ÷ 100 = 0.01, so 1 point.",
+      "sources": ["proportion"]
+    },
+    {
+      "id": "margin-pic",
+      "type": "image",
+      "title": "Points, up and down",
+      "image": {
+        "src": "media/margins.svg",
+        "alt": "Three ranges around 50 percent. 100 shots: from 40 to 60. 400 shots: from 45 to 55. 1,600 shots: from 47.5 to 52.5."
+      },
+      "body": "A “point” here is one percent of all shots: from 50% to 53% is 3 points. The rule fits best for chances near 50%. Near 0% or 100%, the true margin is smaller, so the rule is on the safe side.",
+      "sources": ["proportion"]
+    },
+    {
+      "id": "four",
+      "type": "text",
+      "title": "Four times the work for half the margin",
+      "body": "Look at the pattern. From 100 to 400 shots, the margin halves. For *half* the margin you need *four* times as many shots, and for a tenth you need a hundred times as many. The first shots teach you a lot. The later ones teach you less and less.",
+      "sources": ["proportion"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You want to know a chance to within 2 points. How many shots do you plan?",
+      "work": [
+        "The margin should be 0.02, so 1 ÷ √n = 0.02.",
+        "√n = 1 ÷ 0.02 = 50.",
+        "n = 50 × 50 = 2,500."
+      ],
+      "answer": "About 2,500 shots."
+    },
+    {
+      "id": "try-margin",
+      "type": "check",
+      "title": "Work out the margin",
+      "item": {
+        "id": "margin-40000",
+        "type": "numeric",
+        "skills": ["science.quantum.enough-shots"],
+        "prompt": "You take 40,000 shots. How large is the margin, in points?",
+        "answer": 0.5,
+        "unit": "points",
+        "hints": [
+          {
+            "text": "First take the square root of the number of shots.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "√40,000 = 200, and 1 ÷ 200 = 0.005. This is half a point.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 200,
+            "feedback": "This is the square root. Now divide 1 by it."
+          },
+          {
+            "answer": 0.005,
+            "feedback": "Right as a part of 1. In points, it is 100 times as much."
+          },
+          {
+            "answer": 5,
+            "feedback": "Move the decimal point: 0.005 is 0.5 points."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "margin-easy",
+          "type": "numeric",
+          "skills": ["science.quantum.enough-shots"],
+          "prompt": "You take only 25 shots. How large is the margin, in points?",
+          "answer": 20,
+          "unit": "points",
+          "hints": [
+            {
+              "text": "Take the square root of 25. Then divide 1 by it.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "√25 = 5, and 1 ÷ 5 = 0.20. This is 20 points.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "This is the square root. Now divide 1 by it."
+            },
+            {
+              "answer": 0.2,
+              "feedback": "Right as a part of 1. In points, it is 100 times as much."
+            },
+            {
+              "answer": 4,
+              "feedback": "Take the square root first, and then divide 1 by it."
+            }
+          ]
+        },
+        {
+          "id": "margin-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.enough-shots"],
+          "prompt": "500 shots gave you a margin that is three times too large. How many shots do you need in all?",
+          "answer": 4500,
+          "unit": "shots",
+          "hints": [
+            {
+              "text": "For half the margin, you needed four times as many. What about a third?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A third of the margin needs 3 × 3 = 9 times as many shots. And 9 × 500 = 4,500.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 1500,
+              "feedback": "Three times as many shots make the margin only 1.7 times smaller."
+            },
+            {
+              "answer": 4000,
+              "feedback": "This is how many you still have to take. The question is about all."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Plan the shots",
+      "item": {
+        "id": "plan-shots",
+        "type": "numeric",
+        "skills": ["science.quantum.enough-shots"],
+        "prompt": "You want a margin of 4 points. How many shots do you need?",
+        "answer": 625,
+        "unit": "shots",
+        "hints": [
+          {
+            "text": "Which number gives 0.04 when you divide 1 by it? Then square it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 ÷ √n = 0.04, so √n = 25, and n = 625.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 25,
+            "feedback": "This is the square root. Square it."
+          },
+          {
+            "answer": 2500,
+            "feedback": "Check: √2,500 is 50, so the margin is 2 points."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "plan-easy",
+          "type": "choice",
+          "skills": ["science.quantum.enough-shots"],
+          "prompt": "You take four times as many shots as before. What happens to the margin?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is half as large."
+            },
+            {
+              "id": "b",
+              "text": "It is a quarter as large.",
+              "feedback": "For this you need 16 times as many shots."
+            },
+            {
+              "id": "c",
+              "text": "It stays the same.",
+              "feedback": "More shots always bring a better estimate."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the square root of 4?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The margin goes with the square root, and the square root of 4 is 2.",
+          "difficulty": 2.4,
+          "sources": ["proportion"]
+        },
+        {
+          "id": "plan-hard",
+          "type": "choice",
+          "skills": ["science.quantum.enough-shots"],
+          "prompt": "A machine reads 0 as 1 in 5% of all cases. You take a million shots. What happens to this error?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It nearly disappears, because the margin is only 0.1 points.",
+              "feedback": "The margin is about chance. This error is always the same."
+            },
+            {
+              "id": "b",
+              "text": "It grows, because there are more shots.",
+              "feedback": "The share stays the same."
+            },
+            {
+              "id": "c",
+              "text": "It stays, because more shots only reduce the jumping around."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Does this error change from run to run?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "More shots reduce the part that comes from chance. An error that always goes in the same direction needs another cure, such as testing the detector with known states.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Polls and shots",
+      "body": "A news site asks 1,000 people about an election. A second one asks 4,000. How much better is the second one? And what if both ask only people who have a landline phone?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Chance or a real difference?” You compare two counts."
+    }
+  ]
+}
