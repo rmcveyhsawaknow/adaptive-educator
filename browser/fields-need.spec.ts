@@ -107,7 +107,7 @@ test('a child sees no job numbers, and grown-ups see them with the years of the 
   await expect(page.getByRole('radio', { name: 'Need' })).toHaveCount(0)
 
   await open(page, '#fields=grown.physics')
-  await expect(need(page).getByText('You turn 18 in about 2036 or 2037.')).toBeVisible()
+  await expect(need(page).getByText('They turn 18 in about 2036 or 2037.')).toBeVisible()
   await expectSources(page)
 })
 

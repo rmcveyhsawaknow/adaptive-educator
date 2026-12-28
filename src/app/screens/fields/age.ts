@@ -62,11 +62,15 @@ export interface WorkingYears {
 
 const span = (from: number, to: number) => (from === to ? `${from}` : `${from} or ${to}`)
 
-/** @param counted The last year of the official numbers about this field, when there are some. */
+/**
+ * @param counted The last year of the official numbers about this field, when there are some.
+ * @param about Who is meant: the reader, or the child of a grown-up who reads this.
+ */
 export function workingYears(
   age: AgeRange | undefined,
   counted: number | undefined,
   year: number,
+  about: 'you' | 'them' = 'you',
 ): WorkingYears {
   const reach = counted
     ? `The official numbers reach ${counted}.`
@@ -91,10 +95,10 @@ export function workingYears(
       ? `between ${last[0]} and ${last[1]}`
       : span(last[0]!, last[1]!)
   const words = [
-    young ? `You turn 18 in about ${span(grown[0]!, grown[1]!)}.` : '',
+    young ? `${about === 'you' ? 'You' : 'They'} turn 18 in about ${span(grown[0]!, grown[1]!)}.` : '',
     last[1]! <= year
       ? 'Many people your age choose how long they go on working.'
-      : `Many people work until about ${RETIRES}. For you that is ${last[0]! <= year ? `up to ${last[1]}` : range}.`,
+      : `Many people work until about ${RETIRES}. For ${about} that is ${last[0]! <= year ? `up to ${last[1]}` : range}.`,
     reach,
     counted ? after : '',
   ]

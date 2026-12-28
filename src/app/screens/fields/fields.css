@@ -110,6 +110,17 @@
   }
 }
 @media print {
+  /* A grid that breaks over two pages can overlap what follows. */
+  .need,
+  .need-body,
+  .need-years,
+  .need-body details {
+    display: block;
+  }
+  .need .card,
+  .need h3 {
+    margin-block: var(--gap);
+  }
   .need-source::after {
     content: ' (' attr(href) ')';
     overflow-wrap: anywhere;

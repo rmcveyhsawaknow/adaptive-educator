@@ -88,6 +88,7 @@ export const fields: ShowScreen = async (context, route) => {
         },
       }),
       year: today.getFullYear(),
+      about: grownUps ? 'them' : 'you',
     }
     return detail(opened, {
       made: progress?.(opened),

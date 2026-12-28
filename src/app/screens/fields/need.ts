@@ -32,9 +32,11 @@ export interface NeedOptions {
   /** For an adult: the group they picked, and how to save another. */
   adult?: { group: () => AgeGroup | null; save: (group: AgeGroup | null) => Promise<void> }
   year: number
+  /** The reader, or the child of a grown-up who reads this. */
+  about: 'you' | 'them'
 }
 
-export function needSection({ needOf, sources, shown, age, adult, year }: NeedOptions): HTMLElement {
+export function needSection({ needOf, sources, shown, age, adult, year, about }: NeedOptions): HTMLElement {
   const link = (key: string) => {
     const source = sources[key]
     return (
@@ -123,13 +125,13 @@ export function needSection({ needOf, sources, shown, age, adult, year }: NeedOp
   const years = el('div')
   const drawYears = (need: Need | undefined) => {
     const when = need?.growth?.percent.when
-    const bar = workingYears(age(), when && ('to' in when ? when.to : when.year), year)
+    const bar = workingYears(age(), when && ('to' in when ? when.to : when.year), year, about)
     const at = (to: number) => `${Math.min(1, (to - bar.start) / (bar.end - bar.start)) * 100}%`
     years.replaceChildren(
       el(
         'div',
         { class: 'need-years' },
-        el('h3', {}, 'My working years'),
+        el('h3', {}, about === 'you' ? 'My working years' : 'Their working years'),
         el(
           'div',
           { class: 'years-bar', 'aria-hidden': 'true' },
