@@ -29,6 +29,40 @@ const naics = z
     'Use a NAICS code such as "3254", or a range of sectors such as "31-33"',
   )
 
+/** Groups of tiles on the page about fields, in the order they are shown, with their titles. */
+export const FIELD_GROUPS = {
+  science: 'Science',
+  health: 'Health and care',
+  build: 'Build and power',
+  computing: 'Computers and data',
+  land: 'Food, land and sea',
+  people: 'People and money',
+  arts: 'Arts and ideas',
+} as const
+export type FieldGroup = keyof typeof FIELD_GROUPS
+
+/** The icons of src/ui/icons.ts that can stand for a field or an industry. */
+const FIELD_ICONS = [
+  'bolt',
+  'book',
+  'car',
+  'clock',
+  'file',
+  'flask',
+  'gear',
+  'globe',
+  'heart',
+  'leaf',
+  'music',
+  'number',
+  'paint',
+  'path',
+  'people',
+  'star',
+  'sun',
+  'tool',
+] as const
+
 const jobSchema = z.strictObject({
   code: soc.describe('SOC code. The need for people is found by it'),
   title: label.describe('The title in the SOC list'),
@@ -44,6 +78,12 @@ const catalogFields = {
   id,
   title: label.max(60),
   summary: plainText(400).describe('Plain words, reading grade 6'),
+  group: z.enum(Object.keys(FIELD_GROUPS) as [FieldGroup, ...FieldGroup[]]).describe(
+    Object.entries(FIELD_GROUPS)
+      .map(([group, title]) => `${group}: ${title}`)
+      .join('. '),
+  ),
+  icon: z.enum(FIELD_ICONS).describe('It never stands without the title, so two may share one'),
   jobs: z
     .array(jobSchema)
     .min(1)

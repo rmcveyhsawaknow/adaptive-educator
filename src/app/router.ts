@@ -2,10 +2,13 @@
 // A route is one name, or a name with an id, such as #plan, #settings=look or #course=fractions&lesson=parts.
 
 export type ActivityRoute = { name: 'lesson' | 'lab' | 'assessment'; course: string; id: string }
+/** A question from an industry. It is not an activity, because it never counts toward progress. */
+export type ExampleRoute = { name: 'example'; course: string; id: string }
 export type Route =
   /** Without a course, the list of courses. */
   | { name: 'course'; course?: string }
   | ActivityRoute
+  | ExampleRoute
   | {
       name: 'home' | 'onboarding' | 'placement' | 'plan' | 'strengths' | 'pathway' | 'settings'
       /** A step of setup, a subject to check, a pathway, or a page of the settings. */
@@ -13,7 +16,7 @@ export type Route =
     }
 
 const NAMES = ['home', 'onboarding', 'placement', 'plan', 'strengths', 'pathway', 'settings'] as const
-const ACTIVITIES = ['lesson', 'lab', 'assessment'] as const
+const IN_COURSE = ['lesson', 'lab', 'assessment', 'example'] as const
 const ID = /^[a-zA-Z0-9]+([-._][a-zA-Z0-9]+)*$/
 
 const isOneOf = <T extends string>(list: readonly T[], value: string): value is T =>
@@ -30,7 +33,7 @@ export function parseRoute(hash: string): Route | undefined {
   const id = parts.get(name) || undefined
   if (name === 'course') {
     if (!id) return { name }
-    const activity = ACTIVITIES.find((type) => parts.has(type))
+    const activity = IN_COURSE.find((type) => parts.has(type))
     if (!activity) return { name, course: id }
     const activityId = parts.get(activity)
     return activityId ? { name: activity, course: id, id: activityId } : undefined
@@ -40,7 +43,7 @@ export function parseRoute(hash: string): Route | undefined {
 
 /** The address of a screen, ready for a link. */
 export function hrefTo(route: Route): string {
-  if (route.name === 'lesson' || route.name === 'lab' || route.name === 'assessment')
+  if (route.name !== 'course' && 'course' in route)
     return `#course=${route.course}&${route.name}=${route.id}`
   const id = route.name === 'course' ? route.course : route.id
   return id ? `#${route.name}=${id}` : `#${route.name}`
