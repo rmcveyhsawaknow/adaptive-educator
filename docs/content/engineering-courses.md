@@ -8,7 +8,7 @@ Engineering is a subject of its own, `engineering`, with the skills in `content/
 
 ## Order of writing
 
-Courses in one wave do not wait for each other. A course waits for the place it needs.
+Waves are for writing: courses in one wave can be written at the same time, and a course waits for the place it needs. Learners follow the prerequisites of the skills, also inside a wave. Where a place here differs from the one in the course issue, this table counts.
 
 | Wave | Course                                                                  | Id                             | Place                   | Study model                           |
 | ---- | ----------------------------------------------------------------------- | ------------------------------ | ----------------------- | ------------------------------------- |
@@ -42,13 +42,13 @@ The test hall is #643, the logic and circuit board #644, the field station #588,
 
 ## What the skills answer
 
-- **ABET**: the student outcomes 1 to 7 of the Engineering Accreditation Commission, cited in the skills as `EAC.3.1` to `EAC.3.7` ([code list](../../content/standards/abet.json)). ABET accredits college programs. This app is not one, and no course may suggest it.
-- **Fundamentals of Engineering exam (NCEES)**: the knowledge areas of the exam specifications in force since July 2020, by number only. NCEES allows no reuse, so this page points to the areas and copies nothing. In a course, say at most "covers topics also found in the FE exam". M is [Mechanical](https://ncees.org/wp-content/uploads/FE-Mechanical-CBT-specs.pdf), E is [Electrical and Computer](https://ncees.org/wp-content/uploads/2022/09/FE-Electrical-and-Computer-CBT-specs.pdf), C is [Civil](https://ncees.org/wp-content/uploads/2022/09/FE-Civil-CBT-specs-1.pdf).
+- **ABET**: the student outcomes of the Engineering Accreditation Commission, cited in the skills as `EAC.3.1` to `EAC.3.6` ([code list](../../content/standards/abet.json)). ABET accredits college programs. This app is not one, and no course may suggest it. Outcome 7, learning new things on your own, has no skill, because no item here could test it.
+- **Fundamentals of Engineering exam (NCEES)**: the knowledge areas of the exam specifications in force since July 2020. NCEES allows no reuse, so this page gives the numbers of the areas and not their titles, and copies nothing. The specifications are on the website of NCEES. In a course, say at most "covers topics also found in the FE exam". M is Mechanical, E is Electrical and Computer, C is Civil.
 - **O\*NET**: the codes of occupations that use the skills. Check code and title on [O\*NET OnLine](https://www.onetonline.org/) when a course cites one.
 
 | Course | Skills                                                                                       | ABET outcomes | FE areas         | O\*NET                 |
 | ------ | -------------------------------------------------------------------------------------------- | ------------- | ---------------- | ---------------------- |
-| #645   | `core.requirements`, `core.estimates`, `core.ethics`                                         | 1, 2, 4       | M3, M4; C2, C3   | 17-2199.00             |
+| #645   | `core.requirements`, `core.estimates`, `core.ethics`                                         | 1, 2, 4       | M3; C2           | 17-2199.00             |
 | #646   | `core.views-dimensions`, `core.fits-tolerances`, `core.model-to-part`                        | 2, 3          | M14              | 17-3013.00             |
 | #647   | `core.free-body`, `core.moments-supports`, `core.trusses`                                    | 1             | M6; C4           | 17-2141.00, 17-2051.00 |
 | #648   | `core.stress-strain`, `core.bending-twisting`, `core.failure-modes`                          | 1, 2, 6       | M8, M9; C6, C7   | 17-2131.00             |
@@ -69,7 +69,7 @@ The test hall is #643, the logic and circuit board #644, the field station #588,
 | #664   | `civil.levels-angles`, `civil.setting-out`, `civil.schedule-cost-safety`                     | 3, 5, 6       | C9, C14          | 17-1022.00, 11-9021.00 |
 | #665   | `computer.logic-numbers`, `computer.memory-state`, `computer.processor`                      | 1             | E15, E16         | 17-2061.00             |
 | #666   | `computer.pins-timers`, `computer.sensors-loads`, `computer.real-time`                       | 1, 2, 6       | E15, E16, E17    | 17-2061.00             |
-| #667   | `computer.software-design`, `computer.testing-review`, `computer.reliability-security`       | 2, 6          | E17, E3          | 15-1252.00             |
+| #667   | `computer.software-design`, `computer.testing-review`, `computer.reliability-security`       | 2, 6          | E17              | 15-1252.00             |
 | #668   | `computer.machine-networks`, `computer.plant-supervision`, `computer.plant-security`         | 1, 2, 4       | E14, E13         | 15-1212.00, 17-3024.00 |
 | #669   | `systems.flow-down`, `systems.interfaces`, `systems.reliability-risk`                        | 1, 2, 4, 5    | M3, M4; C3, C14  | 17-2199.00             |
 | #672   | `capstone.dam-pipe`, `capstone.machine-grid`, `capstone.control-protect`                     | 2, 6          | All of the above | 17-2199.00             |
@@ -78,9 +78,13 @@ The skills leave out the `engineering.` in front.
 
 ## Sources
 
-**May be reused, with credit** (public domain or CC BY): works of US agencies such as NIST, NASA, OSHA, the Department of Energy, the Bureau of Reclamation, the Army Corps of Engineers, USGS, EPA and the Federal Highway Administration, and O\*NET. Check each page for pictures that belong to others.
+**May be reused, with credit**: works written by employees of US federal agencies, such as NIST, NASA, OSHA, the Department of Energy, the Bureau of Reclamation, the Army Corps of Engineers, USGS, EPA and the Federal Highway Administration, and O\*NET (CC BY 4.0). An agency's website also holds works of contractors, universities and companies, which can have an owner. So check each page and each picture, and read the terms of the website before you copy anything.
 
-**May be read to check a fact, never copied**: OpenStax, whose pages say CC BY-NC-SA 4.0, LibreTexts and other open textbooks with NC, ND or SA in their license, university course pages, NCEES and ABET pages, and the standards of ASME, ASTM, ISO, IEEE, IEC and ACI.
+**May be read to check a fact, never copied**: open textbooks with NC, ND or SA in their license, university course pages, NCEES and ABET pages, and the standards of ASME, ASTM, ISO, IEEE, IEC and ACI.
+
+**Not used at all**: OpenStax. Its books forbid use in generative AI offerings without written permission ([why](../research/fields-and-workforce.md)).
+
+How to cite: list the page in `sources` of the course with its title, publisher, address and the day you read it, `"use": "reference"` when only the fact is used. Name the source in the step that states the fact. A course that shows words from O\*NET adds the notice in `content/standards/sources.json`.
 
 - Write every explanation, drawing and problem yourself. Formulas and measured facts are free to use, and still need a source.
 - Material properties and code limits come from a source on the page where they are used, never from memory.
