@@ -181,6 +181,25 @@ export class Planner {
     ).towards(skills, count)
   }
 
+  /** Whether to offer the check of a subject now. One that starts after grade 12 waits until the learner is ready. */
+  offersCheck(
+    state: EngineState,
+    subject: string,
+    time: number,
+    mastery = new Mastery(this.#graph, state),
+  ): boolean {
+    return new Draft(
+      this.#graph,
+      this.#catalog,
+      this.#bySkill,
+      this.#byKey,
+      this,
+      state,
+      time,
+      mastery,
+    ).isForLearner(subject)
+  }
+
   readonly #safety = new Map<string, readonly SkillNode[]>()
 
   /** Every safety skill beneath a skill, the first to learn first. */
@@ -546,12 +565,12 @@ class Draft {
   #unchecked() {
     const results = this.#records.placement?.results ?? {}
     return this.#catalog.subjects.filter(
-      ({ id, placement }) => placement && !results[id] && !this.#checked.has(id) && this.#isForLearner(id),
+      ({ id, placement }) => placement && !results[id] && !this.#checked.has(id) && this.isForLearner(id),
     )
   }
 
   /** A subject that only starts after grade 12 is checked once the learner is ready for some of it. */
-  #isForLearner(subject: string): boolean {
+  isForLearner(subject: string): boolean {
     const skills = this.#graph.skills.filter(({ id }) => subjectOf(id) === subject)
     return !skills.length || skills.some((skill) => !isAfterSchool(skill) || this.#isInReach(skill))
   }

@@ -14,7 +14,8 @@ import type {
 } from '../schema/content.ts'
 import { CHANGED_STATUS } from '../offline/files.ts'
 import { portableAddress as findPortable } from './portable.ts'
-import type { ContentIndex, StateList } from '../schema/content-index.ts'
+import type { ContentIndex, FieldList, StateList } from '../schema/content-index.ts'
+import type { Example } from '../schema/fields.ts'
 
 /** In the portable edition, pictures are inside a script (src/app/portable.ts). */
 const portableAddress = (url: string) => (import.meta.env.MODE === 'portable' ? findPortable(url) : url)
@@ -34,6 +35,10 @@ export class Content {
   }
 
   index = () => this.#read<ContentIndex>('index.json')
+  /** Fields of study, industries and the need for people in them, each number with its sources. */
+  fields = () => this.#read<FieldList>('fields.json')
+  /** An industry example of a course. */
+  example = (course: string, id: string) => this.#read<Example>(`courses/${course}/examples/${id}.json`)
   /** What each state asks for, all states at once. A state that was not read yet is not in it. */
   states = () => this.#read<StateList>('states.json')
   subject = (id: string) => this.#read<Subject>(`subjects/${id}.json`)
