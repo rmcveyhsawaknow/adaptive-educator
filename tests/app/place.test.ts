@@ -43,6 +43,17 @@ it('starts at the globe when only the course names a bay, even one with the same
   expect((await at(geography)).bay).toBe('giza')
 })
 
+it('leaves the wing and the journey behind for a room by name', async () => {
+  const meadow = { room: 'field-station', bay: 'meadow' } as const
+  for (const environment of [history, { kind: 'geography', journey: 'nile', bay: 'giza' }])
+    expect(await at(environment, meadow)).toEqual({
+      room: 'field-station',
+      bay: 'meadow',
+      shows: undefined,
+      picture: undefined,
+    })
+})
+
 it('still gives a place when its file does not load', async () => {
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
   expect(await at({ kind: 'geography', journey: 'broken' })).toMatchObject({ room: 'world-location' })
