@@ -34,6 +34,13 @@ describe.each([5, 8, 11])('a new grade %i learner', (grade) => {
     expect(Math.min(...coreGrades(items))).toBeGreaterThanOrEqual(grade - PLAN.nearGrades)
   })
 
+  it('gets the English check on day 1 and the math check on day 2', () => {
+    const { day, items } = planner.plan(startAt(grade), NOW)
+    const checks = items.filter(({ kind }) => kind === 'check')
+    const on = (n: number) => checks.filter((item) => item.day === day + n).map(({ activity }) => activity)
+    expect([on(0), on(1)]).toEqual([['placement-ela'], ['placement-math']])
+  })
+
   it('sees first steps on every path', () => {
     for (const { id, skills } of catalog.pathways!)
       expect(planner.towards(startAt(grade), skills, NOW, 3), id).not.toEqual([])
