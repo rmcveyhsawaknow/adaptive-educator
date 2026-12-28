@@ -1,0 +1,223 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "squares-and-their-sides",
+  "title": "Squares and their sides",
+  "summary": "Use square roots and cube roots.",
+  "skills": ["math.numbers.square-roots"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-build",
+        "type": "choice",
+        "skills": ["math.geometry.angle-relationships"],
+        "prompt": "Can sides of 2, 5 and 9 inches make a triangle?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No, 2 and 5 are too short to meet."
+          },
+          {
+            "id": "b",
+            "text": "Yes, in one way.",
+            "feedback": "Add the two shortest sides."
+          },
+          {
+            "id": "c",
+            "text": "Yes, in many ways.",
+            "feedback": "Three sides never give many triangles."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Add the two shortest sides.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 + 5 = 7, and that is less than 9.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "Backward from the area",
+      "image": {
+        "src": "media/square-side.svg",
+        "alt": "Two squares. One has the area 49 and sides of 7. The other has the area 20, and its sides have question marks."
+      },
+      "body": "A square with sides of 7 has the area 7 × 7 = 49. Now go back. A square has the area 20. How long are its sides? Is there such a number at all?"
+    },
+    {
+      "id": "root",
+      "type": "text",
+      "title": "The square root",
+      "body": "The side of a square with the area 49 is the **square root** of 49. We write √49 = 7. Numbers such as 49, with a whole number as the root, are **perfect squares**. The square with the area 20 has a side, too, and its length is √20. It lies between 4 and 5, because 4 × 4 = 16 and 5 × 5 = 25.",
+      "sources": ["os-roots"]
+    },
+    {
+      "id": "two",
+      "type": "text",
+      "title": "Two solutions",
+      "body": "Take care with the equation $x^2 = 49$. It has *two* solutions: 7 and −7, because −7 × (−7) is 49, too. The sign √ means only the one that is not negative. For the side of a square, −7 makes no sense."
+    },
+    {
+      "id": "cube",
+      "type": "text",
+      "title": "The cube root",
+      "body": "A cube with edges of 4 has the volume 4 × 4 × 4 = 64. So 4 is the **cube root** of 64. We write it as ∛64 = 4. The equation $x^3 = 64$ has only one solution, because −4 × (−4) × (−4) is −64."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Solve $x^2 = 0.36$ and $x^3 = 125$.",
+      "work": ["0.6 × 0.6 = 0.36. And −0.6 × (−0.6) = 0.36 as well.", "5 × 5 × 5 = 125."],
+      "answer": "First equation: x = 0.6 or x = −0.6. Second equation: x = 5."
+    },
+    {
+      "id": "try-root",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "fence-square",
+        "type": "numeric",
+        "skills": ["math.numbers.square-roots"],
+        "prompt": "A square garden has an area of 225 square meters. How many meters of fence go all the way around it?",
+        "answer": 60,
+        "unit": "meters",
+        "hints": [
+          {
+            "text": "How long is one side?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "√225 = 15, and 4 × 15 = 60.",
+        "difficulty": 1.3,
+        "mistakes": [
+          {
+            "answer": 15,
+            "feedback": "That is only one side."
+          },
+          {
+            "answer": 225,
+            "feedback": "That is the area."
+          },
+          {
+            "answer": 56.25,
+            "feedback": "You divided the area by 4."
+          },
+          {
+            "answer": 900,
+            "feedback": "You multiplied the area by 4. First find one side."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "root-81",
+          "type": "numeric",
+          "skills": ["math.numbers.square-roots"],
+          "prompt": "What is √81?",
+          "answer": 9,
+          "hints": [
+            {
+              "text": "Which number times itself is 81?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "9 × 9 = 81.",
+          "difficulty": 0.9,
+          "mistakes": [
+            {
+              "answer": 40.5,
+              "feedback": "You took half. Which number times *itself* is 81?"
+            },
+            {
+              "answer": 6561,
+              "feedback": "You squared 81. Go the other way."
+            }
+          ]
+        },
+        {
+          "id": "tank-edge",
+          "type": "numeric",
+          "skills": ["math.numbers.square-roots"],
+          "prompt": "A water tank has the shape of a cube. It holds 0.125 cubic meters. How many meters long is one edge?",
+          "answer": 0.5,
+          "unit": "meters",
+          "hints": [
+            {
+              "text": "Which number, taken three times as a factor, gives 0.125?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.5 × 0.5 × 0.5 = 0.125.",
+          "difficulty": 1.6,
+          "mistakes": [
+            {
+              "answer": 0.05,
+              "feedback": "0.05 × 0.05 × 0.05 is far smaller. Count the places."
+            },
+            {
+              "answer": 5,
+              "feedback": "5 × 5 × 5 = 125. Where does the point go?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-both",
+      "type": "check",
+      "title": "All solutions",
+      "item": {
+        "id": "both-solutions",
+        "type": "choice",
+        "skills": ["math.numbers.square-roots"],
+        "prompt": "What are all solutions of $x^2 = 121$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "only 11",
+            "feedback": "Is there a negative number that works?"
+          },
+          {
+            "id": "b",
+            "text": "60.5 and −60.5",
+            "feedback": "You took half. Which number times itself is 121?"
+          },
+          {
+            "id": "c",
+            "text": "11 and −11"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which numbers times themselves give 121?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "11 × 11 = 121, and −11 × (−11) = 121.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Can a number times itself be −9? Try a positive number, a negative number and zero. What does that tell you about √−9?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Numbers in between”. What kind of number is √20?"
+    }
+  ]
+}

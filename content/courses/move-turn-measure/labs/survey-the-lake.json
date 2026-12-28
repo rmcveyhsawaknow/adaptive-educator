@@ -1,0 +1,375 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "survey-the-lake",
+  "minutes": 20,
+  "title": "Survey the lake",
+  "summary": "Find lengths and angles that nobody can measure on foot, and draw a sign.",
+  "place": {
+    "bay": "desk"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "math.geometry.pythagoras",
+    "math.geometry.transformations",
+    "math.geometry.angle-relationships",
+    "math.numbers.square-roots",
+    "math.numbers.scientific-notation"
+  ],
+  "difficulty": 1.4,
+  "goal": "You help to plan a new boat trip across a lake. Work from 1 to 6. A number line from 0 to 200 lies on the desk for your answers.\n\n1. On the graph “Lake map”, one dot is the landing at (−6, −6). The other is the lighthouse at (6, 3). The path on land goes straight east from the landing to a corner. Then it goes straight north to the lighthouse. Put the point on that corner. Each step on the map is 5 meters. How many meters long is the path? How many meters long is the straight boat trip? How many meters does the boat save?\n2. The three points make a triangle. At the landing, the angle measures about 37°. About how many degrees does the angle at the lighthouse measure?\n3. The graph “Sign” shows three dots. They are the corners of an arrow on a sign: (1, 1), (3, 1) and (3, 2). For the way back, flip the arrow over the y-axis: put A, B and C on the images of the corners, in this order.\n4. The large sign is a dilation of the flipped arrow. Its center is (0, 0), and its scale factor is 3. On the graph “Large sign”, put the point on the image of corner C.\n5. The boat needs a rope longer than 7 meters and shorter than 8 meters. Put all cards with a fitting length on the chart “Between 7 and 8”.\n6. On foggy days, a horn sounds at the sea. Its sound travels about 3 × 10² meters each second. A ship is 4.5 × 10³ meters away. After how many seconds does it hear the horn?",
+  "materials": [
+    {
+      "id": "graph",
+      "name": "Lake map",
+      "equipment": "graph-board",
+      "values": {
+        "points": 1,
+        "dot-1-x": -6,
+        "dot-1-y": -6,
+        "dot-2-x": 6,
+        "dot-2-y": 3
+      }
+    },
+    {
+      "id": "sign",
+      "name": "Sign",
+      "equipment": "graph-board",
+      "values": {
+        "points": 3,
+        "join": 2,
+        "dot-1-x": 1,
+        "dot-1-y": 1,
+        "dot-2-x": 3,
+        "dot-2-y": 1,
+        "dot-3-x": 3,
+        "dot-3-y": 2
+      }
+    },
+    {
+      "id": "large",
+      "name": "Large sign",
+      "equipment": "graph-board",
+      "values": {
+        "points": 1
+      }
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 200,
+        "step": 1,
+        "start": 0,
+        "label-every": 20
+      }
+    },
+    {
+      "id": "between",
+      "name": "Chart “Between 7 and 8”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "r45",
+      "name": "√45",
+      "equipment": "card"
+    },
+    {
+      "id": "r52",
+      "name": "√52",
+      "equipment": "card"
+    },
+    {
+      "id": "r63",
+      "name": "√63",
+      "equipment": "card"
+    },
+    {
+      "id": "r70",
+      "name": "√70",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "across-lake",
+      "title": "Across the lake",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "corner-x",
+          "instruction": "On the graph “Lake map”, one dot is the landing at (−6, −6). The other is the lighthouse at (6, 3). The path goes straight east from the landing to a corner. Then it goes straight north to the lighthouse. Put the point on that corner. First set how far across it is.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": 6
+          },
+          "hint": "The corner lies straight below the lighthouse.",
+          "feedback": "From the corner, the path goes straight north to the lighthouse. So both have the same first number."
+        },
+        {
+          "id": "corner-y",
+          "instruction": "Now set how far up or down the corner is.",
+          "action": "set",
+          "target": "graph",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": -6
+          },
+          "hint": "The corner lies straight to the right of the landing.",
+          "feedback": "The first part of the path is level. So the landing and the corner have the same second number."
+        },
+        {
+          "id": "path",
+          "instruction": "Each step on the map is 5 meters. How many meters long is the path on land? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 105
+          },
+          "hint": "Count the steps east and the steps north.",
+          "feedback": "It is 12 steps east and 9 steps north. Each step is 5 meters."
+        },
+        {
+          "id": "boat",
+          "instruction": "How many meters long is the straight boat trip? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 75
+          },
+          "hint": "The two parts of the path are the legs of a right triangle.",
+          "feedback": "Square both parts of the path, add, and take the square root."
+        },
+        {
+          "id": "saved",
+          "instruction": "How many meters does the boat save? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 30
+          },
+          "hint": "Compare the two ways.",
+          "feedback": "Subtract the boat trip from the path."
+        }
+      ]
+    },
+    {
+      "id": "at-lighthouse",
+      "title": "The angle at the lighthouse",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "angle",
+          "instruction": "The landing, the corner and the lighthouse make a triangle. At the landing, the angle measures about 37°. About how many degrees does the angle at the lighthouse measure? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 53
+          },
+          "hint": "How large is the angle at the corner? What do all three make?",
+          "feedback": "The corner is a right angle. All three angles make 180°."
+        }
+      ]
+    },
+    {
+      "id": "flip-sign",
+      "title": "The sign for the way back",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "a-x",
+          "instruction": "The dots on the graph “Sign” are the corners of an arrow: (1, 1), (3, 1) and (3, 2). Flip it over the y-axis. Put point A on the image of (1, 1). First set how far across.",
+          "action": "set",
+          "target": "sign",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": -1
+          },
+          "hint": "Which number changes in a flip over the y-axis?",
+          "feedback": "The y-axis goes up and down. A flip over it trades left and right."
+        },
+        {
+          "id": "a-y",
+          "instruction": "Set how far up point A is.",
+          "action": "set",
+          "target": "sign",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 1
+          },
+          "hint": "Does a flip over the y-axis change the height?",
+          "feedback": "A flip over the y-axis keeps the height."
+        },
+        {
+          "id": "b-x",
+          "instruction": "Put point B on the image of (3, 1). First set how far across.",
+          "action": "set",
+          "target": "sign",
+          "check": {
+            "type": "equals",
+            "property": "x2",
+            "value": -3
+          },
+          "hint": "Point B is as far from the y-axis as (3, 1), on the other side.",
+          "feedback": "The image is just as far from the y-axis, on the other side."
+        },
+        {
+          "id": "b-y",
+          "instruction": "Set how far up point B is.",
+          "action": "set",
+          "target": "sign",
+          "check": {
+            "type": "equals",
+            "property": "y2",
+            "value": 1
+          },
+          "hint": "Compare it with (3, 1).",
+          "feedback": "A flip over the y-axis keeps the height."
+        },
+        {
+          "id": "c-x",
+          "instruction": "Put point C on the image of (3, 2). First set how far across.",
+          "action": "set",
+          "target": "sign",
+          "check": {
+            "type": "equals",
+            "property": "x3",
+            "value": -3
+          },
+          "hint": "Point C is as far from the y-axis as (3, 2), on the other side.",
+          "feedback": "The image is just as far from the y-axis, on the other side."
+        },
+        {
+          "id": "c-y",
+          "instruction": "Set how far up point C is.",
+          "action": "set",
+          "target": "sign",
+          "check": {
+            "type": "equals",
+            "property": "y3",
+            "value": 2
+          },
+          "hint": "Compare it with (3, 2).",
+          "feedback": "A flip over the y-axis keeps the height."
+        }
+      ]
+    },
+    {
+      "id": "enlarge",
+      "title": "The large sign",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "big-x",
+          "instruction": "The large sign is a dilation of the flipped arrow. Its center is (0, 0), and its scale factor is 3. On the graph “Large sign”, put the point on the image of corner C. First set how far across.",
+          "action": "set",
+          "target": "large",
+          "check": {
+            "type": "equals",
+            "property": "x1",
+            "value": -9
+          },
+          "hint": "What does a dilation do with both numbers?",
+          "feedback": "Multiply the first number of your point C by 3."
+        },
+        {
+          "id": "big-y",
+          "instruction": "Now set how far up it is.",
+          "action": "set",
+          "target": "large",
+          "check": {
+            "type": "equals",
+            "property": "y1",
+            "value": 6
+          },
+          "hint": "Do the same with the second number.",
+          "feedback": "Multiply the second number of your point C by 3."
+        }
+      ]
+    },
+    {
+      "id": "ropes",
+      "title": "The right rope",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "rope-one",
+          "instruction": "The boat needs a rope longer than 7 meters and shorter than 8 meters. The cards show the lengths of four ropes in meters. Two of them fit. Put one of them on the chart “Between 7 and 8”.",
+          "action": "place",
+          "target": "r52",
+          "to": "between",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What are 7 × 7 and 8 × 8?",
+          "feedback": "A length fits if the number under the root lies between 49 and 64.",
+          "find": true
+        },
+        {
+          "id": "rope-two",
+          "instruction": "Put the second fitting card on the chart, too.",
+          "action": "place",
+          "target": "r63",
+          "to": "between",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What are 7 × 7 and 8 × 8?",
+          "feedback": "A length fits if the number under the root lies between 49 and 64.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "fog",
+      "title": "The horn",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "horn",
+          "instruction": "On foggy days, a horn sounds at the sea. Its sound travels about 3 × 10² meters each second. A ship is 4.5 × 10³ meters away. After how many seconds does it hear the horn? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 15
+          },
+          "hint": "Time is distance divided by speed.",
+          "feedback": "Divide 4.5 by 3, and subtract the exponents. What is 1.5 × 10¹?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 20,
+    "passScore": 0.7
+  }
+}

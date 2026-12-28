@@ -1,0 +1,229 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "very-large-very-small",
+  "title": "Very large, very small",
+  "summary": "Write and compare numbers in scientific notation.",
+  "skills": ["math.numbers.scientific-notation"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-power",
+        "type": "choice",
+        "skills": ["math.numbers.scientific-notation"],
+        "prompt": "Which one is equal to $\\frac{7^8}{7^2}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$7^6$"
+          },
+          {
+            "id": "b",
+            "text": "$7^4$",
+            "feedback": "You divided the exponents. Subtract them."
+          },
+          {
+            "id": "c",
+            "text": "$1^6$",
+            "feedback": "The base stays 7."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do you do with the exponents when you divide?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 − 2 = 6.",
+        "difficulty": 1.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "So many zeros",
+      "body": "The Sun is about 150,000,000 kilometers away from us. A human hair is about 0.00008 meters thick. Copy these numbers ten times. How often would you get the zeros wrong?",
+      "sources": ["nasa-sun", "uw-nano"]
+    },
+    {
+      "id": "large",
+      "type": "text",
+      "title": "For large numbers",
+      "body": "150,000,000 is 1.5 × 100,000,000. And 100,000,000 is $10^8$. So we write $1.5 \\times  10^8$. This is **scientific notation**: a number from 1 up to, but not including, 10, times a power of 10. Count how many places the decimal point moves: 8.",
+      "sources": ["os-exponents"]
+    },
+    {
+      "id": "small",
+      "type": "text",
+      "title": "For small numbers",
+      "body": "For small numbers, the exponent is negative. In 0.00008, the decimal point moves 5 places to the right until it stands after the 8. So it is $8 \\times  10^{-5}$. A calculator may write that as 8E−5."
+    },
+    {
+      "id": "compare",
+      "type": "text",
+      "title": "Exponent first",
+      "body": "To compare, look at the exponents first. $9 \\times  10^4$ is less than $2 \\times  10^6$: 90,000 and 2,000,000. Only when the exponents are equal do you compare the numbers in front."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "title": "Sun and Earth",
+      "problem": "The Sun is about $1.4 \\times  10^6$ kilometers wide. Earth is about $1.3 \\times  10^4$ kilometers wide. About how many Earths fit side by side across the Sun?",
+      "work": [
+        "Divide the powers: $10^6 \\div  10^4 = 10^2$, and that is 100.",
+        "Divide the numbers in front: 1.4 ÷ 1.3 is about 1.1.",
+        "1.1 × 100 = 110."
+      ],
+      "answer": "About 110.",
+      "sources": ["nasa-sun", "nasa-earth"]
+    },
+    {
+      "id": "try-times",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "how-many-times",
+        "type": "numeric",
+        "skills": ["math.numbers.scientific-notation"],
+        "prompt": "A hall is $6 \\times  10^1$ meters long. A grain of dust is $3 \\times  10^{-5}$ meters wide. How many grains in a row are as long as the hall? Type the number without a power.",
+        "answer": 2000000,
+        "hints": [
+          {
+            "text": "Divide the numbers in front. Then subtract the exponents. Mind the sign.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 ÷ 3 = 2. And 1 − (−5) = 6. So $2 \\times  10^6$ = 2,000,000.",
+        "difficulty": 1.4,
+        "mistakes": [
+          {
+            "answer": 0.0002,
+            "feedback": "1 − (−5) is 6, not −4."
+          },
+          {
+            "answer": 20000,
+            "feedback": "1 − (−5) is 6, not 4."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "write-large",
+          "type": "choice",
+          "skills": ["math.numbers.scientific-notation"],
+          "prompt": "How do you write 6,200,000 in scientific notation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$62 \\times  10^5$",
+              "feedback": "It has the right value. But the number in front must be less than 10."
+            },
+            {
+              "id": "b",
+              "text": "$6.2 \\times  10^6$"
+            },
+            {
+              "id": "c",
+              "text": "$6.2 \\times  10^5$",
+              "feedback": "Count the places again, from 6.2 to 6,200,000."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where must the decimal point stand? How many places does it move?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The decimal point moves 6 places.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "order-small",
+          "type": "choice",
+          "skills": ["math.numbers.scientific-notation"],
+          "prompt": "Which number is the greatest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$9.9 \\times  10^{-4}$",
+              "feedback": "The exponent −4 is less than −2."
+            },
+            {
+              "id": "b",
+              "text": "$1.2 \\times  10^{-2}$"
+            },
+            {
+              "id": "c",
+              "text": "$7 \\times  10^{-3}$",
+              "feedback": "The exponent −3 is less than −2."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compare the exponents. Which one is farthest to the right on the number line?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.012 is greater than 0.007 and 0.00099.",
+          "difficulty": 1.7
+        }
+      ]
+    },
+    {
+      "id": "try-write",
+      "type": "check",
+      "title": "A tiny cell",
+      "item": {
+        "id": "write-small",
+        "type": "choice",
+        "skills": ["math.numbers.scientific-notation"],
+        "prompt": "A red blood cell is about 0.000008 meters wide. How do you write that?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$8 \\times  10^6$",
+            "feedback": "That is 8 million meters."
+          },
+          {
+            "id": "b",
+            "text": "$8 \\times  10^{-5}$",
+            "feedback": "Count the places again."
+          },
+          {
+            "id": "c",
+            "text": "$8 \\times  10^{-6}$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many places until the decimal point stands after the 8?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The decimal point moves 6 places to the right.",
+        "difficulty": 1.2,
+        "sources": ["uw-nano"]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Which is easier to read: $3 \\times  10^2$ meters or 300 meters? When is scientific notation useful, and when not?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Calculate with powers of ten”. You will find out how long light takes from the Sun."
+    }
+  ]
+}
