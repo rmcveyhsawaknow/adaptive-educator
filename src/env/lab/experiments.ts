@@ -64,6 +64,14 @@ function juiceColor(value: number): string {
   return value < 11 ? 'green' : 'yellow'
 }
 
+/** How a bulb looks with this voltage across it. The power supply gives 12 V at most. */
+function brightness(volts: number): string | undefined {
+  if (volts <= 0) return undefined
+  if (volts < 3) return 'glows faintly'
+  if (volts < 6) return 'glows dimly'
+  return volts < 9 ? 'shines brightly' : 'shines very brightly'
+}
+
 export function simulate(world: World): void {
   const all = (equipment: string) => world.things.filter((thing) => thing.equipment === equipment)
   const kind = (id: string | undefined) => (id === undefined ? undefined : world.thing(id).equipment)
@@ -298,6 +306,8 @@ export function simulate(world: World): void {
       )
       show(board.id, { voltage, current: circuit.current * 1000 })
       for (const id of Object.keys(OHMS).flatMap((name) => all(name).map((thing) => thing.id))) {
+        const place = world.placeOf(id)
+        if (place.at === 'on' && place.id !== board.id) continue // It belongs to another board.
         const { voltage = 0, current = 0 } =
           circuit.parts[parts.findIndex((other) => other.id === id)] ?? {}
         show(id, { voltage, current: current * 1000 })
@@ -305,11 +315,33 @@ export function simulate(world: World): void {
     }
   }
 
-  const probe = ({ action, target, with: tool }: Deed): Consequence | undefined => {
+  /** How bright each bulb is now, and how bright it was when it was last lit. In volts, at the bulb. */
+  const glows = new Map(all('bulb').map(({ id }) => [id, { now: 0, lit: 0 }]))
+  /** Says in words what the 3D view shows as a color, and returns what changed. */
+  const glow = (): string[] =>
+    [...glows].flatMap(([id, bulb]) => {
+      const { name } = world.thing(id)
+      const { now: before, lit } = bulb
+      const now = world.value(id, 'voltage') as number
+      const isSame = (volts: number) => Math.abs(now - volts) < 0.01
+      const words = brightness(now)
+      world.setNote(id, words ? `it ${words}` : 'it is dark')
+      if (isSame(before)) return []
+      bulb.now = now
+      if (!words) return [`The ${name} goes dark.`]
+      bulb.lit = now
+      const than = isSame(lit) ? 'as bright as before' : `${now > lit ? 'brighter' : 'dimmer'} than before`
+      return [`The ${name} ${words}${lit ? `, ${than}` : ''}.`]
+    })
+
+  const light = (): Consequence | undefined => {
     wire()
+    const changes = glow()
+    return changes.length ? { message: changes.join(' ') } : undefined
+  }
+
+  const probe = ({ action, target, with: tool }: Deed): Consequence | undefined => {
     const thing = world.thing(target)
-    if (kind(target) === 'bulb' && action === 'inspect')
-      return { message: (world.value(target, 'current') as number) > 0 ? 'It is lit.' : 'It is dark.' }
     if (action !== 'measure' || (kind(tool) !== 'voltmeter' && kind(tool) !== 'ammeter')) return
     const place = world.placeOf(target)
     const board = place.at === 'on' ? world.thing(place.id) : thing
@@ -392,12 +424,14 @@ export function simulate(world: World): void {
   for (const { id } of [...all('ramp'), ...all('pendulum')]) world.setValue(id, 'runs', 0)
   loads()
   wire()
+  glow()
   time()
 
   // A lesson can hide or show a part without a deed.
   world.subscribe((outcome) => {
     if (outcome) return
     wire()
+    glow()
     loads()
     for (const id of beakers.keys()) showBeaker(id)
   })
@@ -407,7 +441,7 @@ export function simulate(world: World): void {
     const mixed = mix(deed)
     // A lid or a wrap can have come or gone.
     for (const id of beakers.keys()) showBeaker(id)
-    const parts = [mixed, measureSample(deed), probe(deed), run(deed), weigh()]
+    const parts = [mixed, measureSample(deed), light(), probe(deed), run(deed), weigh()]
     const said = parts.filter((part) => part !== undefined)
     return {
       message: said.map(({ message }) => message).join(' '),

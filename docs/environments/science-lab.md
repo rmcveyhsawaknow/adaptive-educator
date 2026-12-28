@@ -47,6 +47,8 @@ The properties always hold the true value, also before the learner measures. To 
 
 A beaker also has `volume` (mL), `color` (`clear`, `red`, `pink`, `purple`, `blue`, `green` or `yellow`), `cloudy` (true with cornstarch in it) and `fizz`, how often it has foamed. Cornstarch does not change `color`, so check `cloudy` for it.
 
+A `bulb` tells in words how bright it is, for every view: it glows faintly below 3 V across it, glows dimly below 6 V, shines brightly below 9 V, and shines very brightly from there. When it changes, the learner also hears whether it is brighter or dimmer than when it was last lit. To check it, use `voltage` or `current` on the bulb.
+
 ### An unknown powder
 
 `white-powder` is a jar without a label. `"values": { "powder": 1 }` makes it baking soda, 2 salt and 3 cornstarch. The content check wants one of the three. Nothing in the room says which. Give it a name such as "Mystery powder" or "Powder A".

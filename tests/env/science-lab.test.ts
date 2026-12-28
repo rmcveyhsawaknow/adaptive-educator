@@ -276,6 +276,42 @@ describe('experiments', () => {
     run(world, 'switch.on:power-supply', 'receive:circuit-board')
   })
 
+  it('says how bright each bulb is, and what changed', () => {
+    const world = createWorld({
+      bay: 'circuit-bench',
+      materials: [material('one', 'bulb'), material('two', 'bulb')],
+    })
+    expect(world.noteOf('one')).toBe('it is dark')
+    run(world, 'pick-up:one', 'receive:circuit-board')
+    expect(run(world, 'switch.on:power-supply').message).toBe(
+      'The power supply is on. The one shines brightly.',
+    )
+    expect(world.set('power-supply', 'voltage', 12).message).toBe(
+      'Voltage: 12 V. The one shines very brightly, brighter than before.',
+    )
+    expect(run(world, 'inspect:one').message).toMatch(/Now: it shines very brightly\.$/)
+    world.set('power-supply', 'voltage', 7)
+    expect(run(world, 'switch.on:power-supply').message).toBe('The power supply is off. The one goes dark.')
+    run(world, 'pick-up:two', 'receive:circuit-board')
+    expect(run(world, 'switch.on:power-supply').message).toBe(
+      'The power supply is on. The one glows dimly, dimmer than before. The two glows dimly.',
+    )
+    expect(run(world, 'inspect:two').message).toMatch(/Now: it glows dimly\.$/)
+    run(world, 'switch.on:power-supply')
+    expect(run(world, 'switch.on:power-supply').message).toContain(
+      'The one glows dimly, as bright as before.',
+    )
+  })
+
+  it('keeps the bulb of the first of two boards lit', () => {
+    const world = createWorld({
+      bay: 'circuit-bench',
+      materials: [material('a', 'circuit-board'), material('b', 'circuit-board'), material('one', 'bulb')],
+    })
+    run(world, 'pick-up:one', 'receive:a', 'switch.on:power-supply')
+    expect(world.noteOf('one')).toBe('it shines brightly')
+  })
+
   it('shows that mass does not change how fast a cart rolls, and length sets the pendulum', () => {
     const world = createWorld({ bay: 'demonstration-table' })
     run(world, 'pick-up:cart', 'receive:ramp', 'pick-up:stopwatch', 'measure:ramp')
