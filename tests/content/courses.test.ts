@@ -5,6 +5,7 @@ import { parseNumber, scoreItem, type Response } from '../../src/app/assessment/
 import { LessonSession } from '../../src/app/lesson/session'
 import { TABLETOP } from '../../src/env/equipment/tabletop'
 import type { World } from '../../src/env/interaction/world'
+import { PIN, ROUTE } from '../../src/env/places/layers'
 import { ProcedureSession } from '../../src/env/procedure/session'
 import { placeFor, roomFor } from '../../src/env/registry'
 import { LAB_EQUIPMENT, LAB_TABLE } from '../../src/env/rooms/science-lab.world'
@@ -323,6 +324,8 @@ describe.each(courses)('course %s', (id, content) => {
                 ? { ...LAB_EQUIPMENT, ...LAB_TABLE }
                 : TABLETOP,
           ),
+          // Pins and routes belong to the globe, not to the table.
+          ...(environment === 'world-location' ? [PIN, ROUTE] : []),
         ])
         const unknown = materials.filter(({ equipment }) => equipment && !known.has(equipment))
         expect(
@@ -1283,6 +1286,42 @@ describe('the market day of Money, choices and trade', () => {
     expect(session.isDone('choose-loan')).toBe(true)
     expect(session.result).toBeFalsy()
     act(wrong, 'pick-up')
+    expect(session.result).toBeTruthy()
+  })
+})
+
+describe('the lab of Places and people', () => {
+  it('has pins on five climates, and by far the most large cities around the one in Asia', async () => {
+    const { world, act } = await startLab('places-and-people', 'secret-places')
+    const read = (pin: string) => {
+      act(pin, 'inspect')
+      return [world.value('globe', 'climate'), world.value('globe', 'cities')]
+    }
+    const readings = ['a', 'b', 'c', 'd', 'e', 'f'].map((pin) => read(`pin-${pin}`))
+    expect(readings.map(([climate]) => climate)).toEqual([
+      'tropical',
+      'dry',
+      'mild',
+      'cold-winters',
+      'polar',
+      'sea',
+    ])
+    const cities = readings.map(([, near]) => Number(near))
+    expect(cities[2]).toBeGreaterThan(10 * Math.max(...cities.filter((_, i) => i !== 2)))
+  })
+
+  it('explains a card on the wrong chart, and takes the cards in any order', async () => {
+    const { session, upTo, attempt, act } = await startLab('places-and-people', 'secret-places')
+    act('africa', 'place', 'card-a')
+    expect(session.feedback).toMatchObject({
+      kind: 'miss',
+      text: expect.stringMatching(/Only the card of the pin/),
+    })
+    for (const pin of ['f', 'e', 'd', 'c', 'b', 'a']) attempt(`place-${pin}`)
+    upTo('put-star')
+    act('europe', 'place', 'star')
+    expect(session.isDone('put-star')).toBe(false)
+    attempt('put-star')
     expect(session.result).toBeTruthy()
   })
 })
