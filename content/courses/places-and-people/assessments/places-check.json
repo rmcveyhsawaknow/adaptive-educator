@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "places-check",
-  "minutes": 20,
+  "minutes": 22,
   "title": "Show what you can do",
-  "summary": "Fifteen questions about continents, homes, changes and towns.",
+  "summary": "Fifteen questions and a task about continents, homes, changes and towns.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -171,6 +171,67 @@
       ],
       "explanation": "People in both cities do something about the temperature inside. One city heats, and the other one cools.",
       "difficulty": -1.2
+    },
+    {
+      "id": "check-ger",
+      "type": "task",
+      "skills": ["geography.regions.compare-places"],
+      "prompt": "Show how a home can fit the place where it stands, with no hints.",
+      "explanation": "The felt keeps the cold wind out. The roof and the wall come apart, so that the family can take the home along.",
+      "difficulty": -0.9,
+      "points": 3,
+      "sources": ["ger", "uw-dwellings", "af-ger"],
+      "goal": "First, look closely at the part of the ger that keeps the cold wind out. Next, set the step in which the roof is down, but the round wall still stands. Then look closely at the many sticks that went from the wall up to the ring.",
+      "materials": [
+        {
+          "id": "test-ger",
+          "name": "Ger",
+          "equipment": "study-model",
+          "model": "felt-tent"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-felt",
+              "instruction": "Look closely at the part that keeps the cold wind out.",
+              "action": "inspect",
+              "target": "test-ger-felt",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That is another part. What lies around the wall and over the roof?"
+            },
+            {
+              "id": "t-off",
+              "instruction": "Set the step in which the roof is down, but the round wall still stands.",
+              "action": "set",
+              "target": "test-ger",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "Look at the roof. Then look at the wall. Which of them is still in its place?"
+            },
+            {
+              "id": "t-poles",
+              "instruction": "Look closely at the many sticks that went from the wall up to the ring.",
+              "action": "inspect",
+              "target": "test-ger-poles",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That is another part. These sticks are straight, and there are many of them."
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-compare-table",

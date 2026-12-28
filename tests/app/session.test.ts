@@ -29,6 +29,46 @@ function start(options: Partial<SessionOptions> = {}) {
   return { session, events, wait: (seconds: number) => (time += seconds * 1000) }
 }
 
+describe('an assessment across disciplines', () => {
+  const part = (id: string, floor: number) => ({ id, title: id, domains: [`math.${id}`], floor })
+  const [first, second] = assessment.items
+  const twoParts: Assessment = {
+    ...assessment,
+    passScore: 0.5,
+    parts: [part('fluids', 0.6), part('civil', 0.6)],
+    items: [
+      { ...first!, points: 3, skills: ['math.fluids.pipe'] },
+      { ...second!, skills: ['math.civil.dam'] },
+    ],
+  }
+  const finish = (options: Partial<SessionOptions>) => {
+    const { session, events } = start(options)
+    session.respond({ type: 'choice', picked: 'b' })
+    return { ...session.handIn(), completed: events.at(-1) }
+  }
+
+  it('is not passed on one strength, and says what to review', () => {
+    const result = finish({ assessment: twoParts })
+    expect(result.score).toBe(0.75)
+    expect(result.passed).toBe(false)
+    expect(result.parts).toMatchObject([
+      { reached: true, review: [] },
+      { reached: false, review: ['math.civil.dam'] },
+    ])
+    // So the portfolio does not list it as passed.
+    expect(result.completed).toMatchObject({ verb: 'completed', score: 0.75, floorMissed: true })
+    expect(eventSchema.safeParse({ ...result.completed, time: 1 }).error).toBeUndefined()
+  })
+
+  it('is passed with enough points in all when there are no parts', () => {
+    const { parts: _, ...whole } = twoParts
+    const result = finish({ assessment: whole })
+    expect(result.passed).toBe(true)
+    expect(result.parts).toBeUndefined()
+    expect(result.completed).not.toHaveProperty('floorMissed')
+  })
+})
+
 describe('a fixed assessment', () => {
   it('leaves practical tasks out unless they can be done here', () => {
     expect(start().session.total).toBe(6)

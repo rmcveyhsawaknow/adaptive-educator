@@ -1,0 +1,238 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "reach-the-target",
+  "minutes": 26,
+  "title": "Reach the target",
+  "summary": "Predict where short circuits end, and build three circuits that reach a given state.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "sources": ["info", "ibm-circuits", "azure-circuits", "ibm-multi"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.quantum.one-qubit-gates",
+    "science.quantum.two-qubit-gates",
+    "science.quantum.build-circuits"
+  ],
+  "difficulty": 2.9,
+  "goal": "Everything is on the work table. Each board shows its circuit, the chances and the arrows. On the board, the target of a CNOT is a tile marked CX, another name for the same gate. Every qubit starts as 0. You may use a tile again on the next board: a step that is done stays done.\n\n1. Put each card with a short circuit on “Ends in 0” or “Ends in 1”.\n2. On board A, with one qubit, reach the equator at phase 90. Use two tiles, and switch the machine on.\n3. On board B, with two qubits, reach an even mix of 01 and 10. Use three tiles, and switch the machine on.\n4. On board C, with three qubits, reach an even mix of 000 and 111. Use three tiles, and switch the machine on.",
+  "materials": [
+    {
+      "id": "to-0",
+      "name": "Chart “Ends in 0”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "to-1",
+      "name": "Chart “Ends in 1”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-hxh",
+      "name": "Card “H, X, H”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-htth",
+      "name": "Card “H, T, T, T, T, H”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-sss",
+      "name": "Card “S, S, S”",
+      "equipment": "card"
+    },
+    {
+      "id": "c-xzz",
+      "name": "Card “X, Z, Z”",
+      "equipment": "card"
+    },
+    {
+      "id": "board-a",
+      "name": "Quantum board A",
+      "equipment": "quantum-board",
+      "values": {
+        "qubits": 1,
+        "seed": 3,
+        "target-0": 1,
+        "target-1": 1,
+        "target-1-phase": 90
+      }
+    },
+    {
+      "id": "board-b",
+      "name": "Quantum board B",
+      "equipment": "quantum-board",
+      "values": {
+        "qubits": 2,
+        "seed": 4,
+        "target-01": 1,
+        "target-10": 1
+      }
+    },
+    {
+      "id": "board-c",
+      "name": "Quantum board C",
+      "equipment": "quantum-board",
+      "values": {
+        "qubits": 3,
+        "seed": 5,
+        "target-000": 1,
+        "target-111": 1
+      }
+    },
+    {
+      "id": "tile-h",
+      "name": "H tile",
+      "equipment": "gate-h"
+    },
+    {
+      "id": "tile-x",
+      "name": "X tile",
+      "equipment": "gate-x"
+    },
+    {
+      "id": "tile-z",
+      "name": "Z tile",
+      "equipment": "gate-z"
+    },
+    {
+      "id": "tile-s",
+      "name": "S tile",
+      "equipment": "gate-s"
+    },
+    {
+      "id": "tile-cnot",
+      "name": "CNOT tile",
+      "equipment": "gate-cnot",
+      "quantity": 2
+    }
+  ],
+  "stages": [
+    {
+      "id": "predict-stage",
+      "title": "Predict first",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-c-hxh",
+          "instruction": "The qubit starts as 0. Put the card “H, X, H” on the chart where it ends.",
+          "action": "place",
+          "target": "c-hxh",
+          "to": "to-0",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Follow the arrow gate by gate, from left to right. How far do several small turns take it?",
+          "feedback": "This card does not end here. Start at the top, and follow the arrow gate by gate."
+        },
+        {
+          "id": "put-c-htth",
+          "instruction": "The qubit starts as 0. Put the card “H, T, T, T, T, H” on the chart where it ends.",
+          "action": "place",
+          "target": "c-htth",
+          "to": "to-1",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Follow the arrow gate by gate, from left to right. How far do several small turns take it?",
+          "feedback": "This card does not end here. Start at the top, and follow the arrow gate by gate."
+        },
+        {
+          "id": "put-c-sss",
+          "instruction": "The qubit starts as 0. Put the card “S, S, S” on the chart where it ends.",
+          "action": "place",
+          "target": "c-sss",
+          "to": "to-0",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Follow the arrow gate by gate, from left to right. How far do several small turns take it?",
+          "feedback": "This card does not end here. Start at the top, and follow the arrow gate by gate."
+        },
+        {
+          "id": "put-c-xzz",
+          "instruction": "The qubit starts as 0. Put the card “X, Z, Z” on the chart where it ends.",
+          "action": "place",
+          "target": "c-xzz",
+          "to": "to-1",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Follow the arrow gate by gate, from left to right. How far do several small turns take it?",
+          "feedback": "This card does not end here. Start at the top, and follow the arrow gate by gate."
+        }
+      ]
+    },
+    {
+      "id": "build-stage",
+      "title": "Build the circuits",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "run-quarter-phase",
+          "instruction": "On board A, reach the equator at phase 90. Then switch board A on.",
+          "action": "switch-on",
+          "target": "board-a",
+          "check": {
+            "type": "range",
+            "property": "match",
+            "min": 0.999,
+            "max": 1
+          },
+          "hint": "First take the arrow to the equator. Then turn the phase by a quarter.",
+          "feedback": "Board A is not there yet. Is the arrow on the equator? Is the phase 90?"
+        },
+        {
+          "id": "run-opposite",
+          "instruction": "On board B, reach an even mix of 01 and 10. Then switch board B on.",
+          "action": "switch-on",
+          "target": "board-b",
+          "check": {
+            "type": "range",
+            "property": "match",
+            "min": 0.999,
+            "max": 1
+          },
+          "hint": "H and CNOT give 00 and 11. What must be different at the start, so that the two qubits always differ?",
+          "feedback": "Board B is not there yet. Which results come up now? Which gate would swap one of the two qubits?"
+        },
+        {
+          "id": "run-three",
+          "instruction": "On board C, reach an even mix of 000 and 111. Then switch board C on.",
+          "action": "switch-on",
+          "target": "board-c",
+          "check": {
+            "type": "range",
+            "property": "match",
+            "min": 0.999,
+            "max": 1
+          },
+          "hint": "Start as for two qubits. Then let a qubit that is already linked decide for the third.",
+          "feedback": "Board C is not there yet. Which qubit does not follow the others? Look at the control and the target of each CNOT."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.9,
+      "order": 0.1,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 26,
+    "passScore": 0.7
+  }
+}

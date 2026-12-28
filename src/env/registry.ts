@@ -139,6 +139,10 @@ export const ROOMS: Rooms = {
     () => import('./rooms/test-hall.world'),
     () => import('./rooms/test-hall'),
   ),
+  'research-lab': rigs(
+    () => import('./rooms/research-lab.world'),
+    () => import('./rooms/research-lab'),
+  ),
   museum: {
     world: () => import('./rooms/museum.world'),
     scene: () => import('./rooms/museum'),

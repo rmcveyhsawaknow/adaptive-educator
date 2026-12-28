@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-state-is-a-vector",
+  "title": "A state is a vector",
+  "summary": "Write a state as a column of two amplitudes, and check that it is allowed.",
+  "skills": ["science.quantum.state-vectors", "science.quantum.amplitudes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-amp",
+        "type": "numeric",
+        "skills": ["science.quantum.amplitudes"],
+        "prompt": "The amplitude of 1 is $0.1i$. How large is the chance of 1, in percent?",
+        "answer": 1,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Square the length.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$0.1^2=0.01$, so 1%.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 10,
+            "feedback": "This is the length. Square it."
+          },
+          {
+            "answer": -1,
+            "feedback": "Take the length first. It is never negative."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What goes where?",
+      "body": "A shopping list says: 2 apples, 3 pears. Change the order, and the cook is lost. A column of numbers works only if everybody knows which place means what."
+    },
+    {
+      "id": "column",
+      "type": "math",
+      "title": "A column of two amplitudes",
+      "tex": "|\\psi\\rangle=\\begin{pmatrix}a\\\\b\\end{pmatrix}=a\\,|0\\rangle+b\\,|1\\rangle",
+      "spoken": "The state psi is a column with a above b. This is a times the state 0 plus b times the state 1.",
+      "body": "The upper number is the amplitude of 0, and the lower one is the amplitude of 1. The sign $|\\ \\rangle$ is called a **ket**. It only says: this is a state. So $|0\\rangle$ is the column with 1 above 0, and $|1\\rangle$ is the column with 0 above 1.",
+      "sources": ["info", "qubit-page"]
+    },
+    {
+      "id": "norm",
+      "type": "text",
+      "title": "The length is 1",
+      "body": "Not every column is a state. Some result always comes up, so the two chances must add up to 1: $|a|^2+|b|^2=1$. The column then has the length 1. If a column has another length, divide both numbers by it. This is called **normalizing**.",
+      "sources": ["info", "qubit-page"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Normalize the column with 1 above $i$. What are the chances?",
+      "work": [
+        "$|1|^2+|i|^2=1+1=2$, so the length is $\\sqrt{2}$.",
+        "Divide both numbers by $\\sqrt{2}$.",
+        "Each chance is $\\left(\\frac{1}{\\sqrt{2}}\\right)^2=\\frac{1}{2}$."
+      ],
+      "answer": "The state is $\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1\\\\i\\end{pmatrix}$. Both chances are 50%."
+    },
+    {
+      "id": "sphere",
+      "type": "math",
+      "title": "From the sphere to the column",
+      "tex": "|\\psi\\rangle=\\begin{pmatrix}\\cos\\frac{\\theta}{2}\\\\[2pt] e^{i\\varphi}\\sin\\frac{\\theta}{2}\\end{pmatrix}",
+      "spoken": "The upper number is the cosine of half of theta. The lower number is e to the i phi times the sine of half of theta.",
+      "body": "This is the link to the qubit sphere. The angle $\\theta$ is the lean from the top, and $\\varphi$ is the phase. The factor $e^{i\\varphi}$ has the length 1 and only turns the lower number in the complex plane. For $\\varphi=90^\\circ$ it is $i$, and for $180^\\circ$ it is $-1$.",
+      "sources": ["bloch"]
+    },
+    {
+      "id": "global",
+      "type": "text",
+      "title": "Turn both, or turn one",
+      "body": "Multiply *both* numbers by $-1$, by $i$ or by any other number of length 1, and nothing changes that anybody could measure. It is the same state. This is a **global phase**. But if only *one* of the two numbers is turned, and neither is 0, it is another state, with another place on the sphere. At the top and at the bottom one number is 0, so there the phase means nothing.",
+      "sources": ["qubit-page"]
+    },
+    {
+      "id": "try-valid",
+      "type": "check",
+      "title": "Is it a state?",
+      "item": {
+        "id": "valid-state",
+        "type": "choice",
+        "skills": ["science.quantum.state-vectors"],
+        "prompt": "Which column is a state?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\begin{pmatrix}0.5\\\\0.5\\end{pmatrix}$",
+            "feedback": "$0.25+0.25$ is only 0.5."
+          },
+          {
+            "id": "b",
+            "text": "$\\begin{pmatrix}0.6i\\\\-0.8\\end{pmatrix}$"
+          },
+          {
+            "id": "c",
+            "text": "$\\begin{pmatrix}0.4\\\\0.6\\end{pmatrix}$",
+            "feedback": "The amplitudes add up to 1, but the squares must."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Square the length of each number. What must the sum be?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$|0.6i|^2+|-0.8|^2=0.36+0.64=1$.",
+        "difficulty": 2.9,
+        "sources": ["info"]
+      },
+      "others": [
+        {
+          "id": "valid-easy",
+          "type": "choice",
+          "skills": ["science.quantum.state-vectors"],
+          "prompt": "Which state is the column with 0 above 1?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$|1\\rangle$"
+            },
+            {
+              "id": "b",
+              "text": "$|0\\rangle$",
+              "feedback": "For this, the 1 has to be above."
+            },
+            {
+              "id": "c",
+              "text": "an even mix",
+              "feedback": "Then both numbers would have the same length."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which result does the lower number belong to?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The lower number is the amplitude of 1. It is 1, so a measurement always gives 1.",
+          "difficulty": 2.4,
+          "sources": ["info"]
+        },
+        {
+          "id": "norm-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.state-vectors"],
+          "prompt": "You normalize the column with $1$ above $2i$. How large is the chance of 1 then, in percent?",
+          "answer": 80,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Square the length of each number. Which part of the sum belongs to the lower one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$|1|^2+|2i|^2=1+4=5$. The part of the lower number is $\\frac{4}{5}$.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "This is the chance of 0."
+            },
+            {
+              "answer": 67,
+              "feedback": "Square the lengths first: 1 and 4."
+            },
+            {
+              "answer": 44,
+              "feedback": "The length is $\\sqrt{5}$. Do not divide by 1 + 2."
+            },
+            {
+              "answer": 89,
+              "feedback": "This is the amplitude. Square it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-global",
+      "type": "check",
+      "title": "The same state?",
+      "item": {
+        "id": "same-state",
+        "type": "choice",
+        "skills": ["science.quantum.state-vectors"],
+        "prompt": "Which column is the same state as $\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1\\\\1\\end{pmatrix}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1\\\\-1\\end{pmatrix}$",
+            "feedback": "Only one number has changed its sign. This is phase 180."
+          },
+          {
+            "id": "b",
+            "text": "$\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1\\\\i\\end{pmatrix}$",
+            "feedback": "Only one number was turned. This is phase 90."
+          },
+          {
+            "id": "c",
+            "text": "$\\frac{1}{\\sqrt{2}}\\begin{pmatrix}-1\\\\-1\\end{pmatrix}$"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "In which column were both numbers changed in the same way?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both numbers were multiplied by $-1$. This is a global phase, and nobody can measure it.",
+        "difficulty": 2.9,
+        "sources": ["qubit-page"]
+      },
+      "others": [
+        {
+          "id": "phase-of",
+          "type": "choice",
+          "skills": ["science.quantum.state-vectors"],
+          "prompt": "Where on the sphere is $\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1\\\\-1\\end{pmatrix}$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at the bottom",
+              "feedback": "Then the upper number would be 0."
+            },
+            {
+              "id": "b",
+              "text": "on the equator, at phase 180"
+            },
+            {
+              "id": "c",
+              "text": "on the equator, at phase 0",
+              "feedback": "Then both numbers would have the same sign."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which angle belongs to the factor $-1$?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both lengths are the same, so it is on the equator. The factor $-1$ belongs to 180 degrees.",
+          "difficulty": 2.4,
+          "sources": ["bloch"]
+        },
+        {
+          "id": "theta-hard",
+          "type": "numeric",
+          "skills": ["science.quantum.state-vectors"],
+          "prompt": "The column has $0.5$ above, and the lower number is real and positive. How far does the arrow lean from the top, in degrees?",
+          "answer": 120,
+          "unit": "degrees",
+          "hints": [
+            {
+              "text": "The upper number is the cosine of *half* the angle.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\cos\\frac{\\theta}{2}=0.5$, so $\\frac{\\theta}{2}=60^\\circ$ and $\\theta=120^\\circ$.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "This is half of the angle."
+            },
+            {
+              "answer": 30,
+              "feedback": "This angle has the sine 0.5. The upper number is a cosine."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Four numbers, or two?",
+      "body": "A map uses two numbers for each place. A qubit column has two complex numbers, so four real ones. Which rules leave only two free numbers at the end?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A gate is a matrix”. You multiply."
+    }
+  ]
+}

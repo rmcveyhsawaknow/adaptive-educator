@@ -27,6 +27,7 @@ const KIND = {
   'world-location': 'geography',
   'field-station': 'science',
   'test-hall': 'science',
+  'research-lab': 'science',
 } as const
 const NAMED: readonly string[] = NAMED_ROOMS
 const guide = new EnvironmentGuide(

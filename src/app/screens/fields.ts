@@ -14,9 +14,12 @@ import './fields/fields.css'
 import {
   entriesOf,
   findEntry,
+  fitOf,
+  fitsFor,
   progressFor,
   readAddress,
   type Entry,
+  type FitsOf,
   type ProgressOf,
 } from './fields/load.ts'
 import { createMap, type Shown } from './fields/map.ts'
@@ -49,22 +52,26 @@ export const fields: ShowScreen = async (context, route) => {
   }
 
   const young = isYoung(learner) && !grownUps
-  let progress: ProgressOf | undefined
-  let failed = false
-  if (learner && !young)
-    try {
-      progress = progressFor(await loadDashboard(context, learner), Date.now())
-    } catch (error) {
-      console.error('The progress did not load, so the page shows names only.', error)
-      failed = true
-    }
-
   const today = new Date()
+  const now = today.getTime()
   // A child who picks the look of older learners still gets no numbers about jobs.
   const child = !!learner && isYoungBand(learner.profile.ageBand) && !grownUps
   const model = young || child ? undefined : new NeedModel(list, today.getFullYear())
   const needOf = ({ kind, place: { id } }: Entry, place: Place) =>
     kind === 'fields' ? model?.field(id, place) : model?.industry(id, place)
+  let progress: ProgressOf | undefined
+  let fits: FitsOf | undefined
+  let failed = false
+  if (learner && !young)
+    try {
+      const dashboard = await loadDashboard(context, learner)
+      progress = progressFor(dashboard, now)
+      if (!child) fits = fitsFor(dashboard, { now, grownUps })
+    } catch (error) {
+      console.error('The progress did not load, so the page shows names only.', error)
+      failed = true
+    }
+
   const saveSetting = async (changes: Partial<Preferences>) => {
     if (!learner) return
     try {
@@ -96,6 +103,7 @@ export const fields: ShowScreen = async (context, route) => {
     }
     return detail(opened, {
       made: progress?.(opened),
+      fit: fitOf(fits, opened),
       band: learner && bandOf(learner),
       grownUps,
       need: model && need,
@@ -118,6 +126,7 @@ export const fields: ShowScreen = async (context, route) => {
         entries,
         grownUps,
         ...(progress && { progress }),
+        ...(fits && { fits }),
         shown,
         ...(model && { needOf }),
         onLayout: (fieldsAs) => void saveSetting({ fieldsAs }),

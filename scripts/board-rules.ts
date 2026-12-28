@@ -210,7 +210,7 @@ export interface View {
   layout: 'table' | 'board'
   filter: string
   /** Rows of a table, or columns of a board. */
-  group?: FieldName
+  group: FieldName
   /** Columns of a table, or what a card shows. */
   show: (FieldName | 'Title' | 'Sub-issues progress' | 'Labels')[]
 }

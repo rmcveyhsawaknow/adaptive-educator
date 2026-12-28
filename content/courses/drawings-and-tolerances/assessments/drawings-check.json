@@ -1,0 +1,432 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "drawings-check",
+  "minutes": 28,
+  "title": "Show what you can do",
+  "summary": "Eleven questions about sections, sizes, fits, files and checks, and one task at the bearing.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-section",
+      "type": "choice",
+      "skills": ["engineering.core.views-dimensions"],
+      "prompt": "Which part in this section was *not* cut?",
+      "image": {
+        "src": "media/t-section.svg",
+        "alt": "Section with three parts. Part 1, outside, has slanted lines. Part 2, inside it, has lines the other way. Part 3, a long bar in the middle, has no lines."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "part 1",
+          "feedback": "It has section lines, so it was cut."
+        },
+        {
+          "id": "b",
+          "text": "part 2",
+          "feedback": "It has section lines, too. They only slant the other way."
+        },
+        {
+          "id": "c",
+          "text": "part 3"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Look for the part without slanted lines.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Part 3 has no section lines. It is a shaft, and shafts stay whole.",
+      "difficulty": 2.4,
+      "sources": ["tud-section"]
+    },
+    {
+      "id": "check-chain",
+      "type": "numeric",
+      "skills": ["engineering.core.views-dimensions"],
+      "prompt": "A rail is built from five pieces, end to end. Each piece is 200 ± 0.3 mm long. By how many millimeters can the whole rail be off, in the worst case?",
+      "answer": 1.5,
+      "unit": "mm",
+      "hints": [
+        {
+          "text": "All five can be too long.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "5 × 0.3 = 1.5 mm.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 0.3,
+          "feedback": "This is one piece."
+        },
+        {
+          "answer": 1000,
+          "feedback": "This is the length. How far can it be off?"
+        },
+        {
+          "answer": 3,
+          "feedback": "This is the whole width of the range. The rail is off by half of it, up or down."
+        }
+      ]
+    },
+    {
+      "id": "check-datum",
+      "type": "choice",
+      "skills": ["engineering.core.views-dimensions"],
+      "prompt": "A lamp hangs on two screws, 120 mm apart. The base plate has both screw holes and a hole for the cable. The cable has plenty of room. Which way of giving the sizes is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "every hole from the left edge, all with ±0.1 mm",
+          "feedback": "Then the distance between the screws can be off by 0.2 mm, and the cable hole costs more than it must."
+        },
+        {
+          "id": "b",
+          "text": "120 ± 0.1 between the screw holes, and a wide size for the cable hole"
+        },
+        {
+          "id": "c",
+          "text": "a chain: left edge, screw hole, cable hole, screw hole, all with ±0.1",
+          "feedback": "Then two errors add up between the screws."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which distance does the lamp care about?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The distance between the screws must fit the lamp, so it gets its own size. The cable hole may be less exact.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-view",
+      "type": "choice",
+      "skills": ["engineering.core.views-dimensions"],
+      "prompt": "You want to show three holes that do not lie in one line, all in one section. What do you draw?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a half section",
+          "feedback": "It shows the inside of one half only."
+        },
+        {
+          "id": "b",
+          "text": "an offset section"
+        },
+        {
+          "id": "c",
+          "text": "a full section with a straight cut",
+          "feedback": "A straight cut misses some of the holes."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which cut can jump?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The cut jumps from hole to hole. The cutting line on another view shows where.",
+      "difficulty": 2.9,
+      "sources": ["mcgill-section"]
+    },
+    {
+      "id": "check-least",
+      "type": "numeric",
+      "skills": ["engineering.core.fits-tolerances"],
+      "prompt": "A hole may be 30.000 to 30.052 mm wide. Its shaft may be 29.883 to 29.935 mm. What is the *least* clearance, in micrometers?",
+      "answer": 65,
+      "unit": "μm",
+      "hints": [
+        {
+          "text": "Narrow hole, thick shaft.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "30.000 − 29.935 = 0.065 mm, and that is 65 μm.",
+      "difficulty": 2.4,
+      "sources": ["fits"],
+      "mistakes": [
+        {
+          "answer": 169,
+          "feedback": "This is the most clearance."
+        },
+        {
+          "answer": 0.065,
+          "feedback": "This is in millimeters."
+        },
+        {
+          "answer": 117,
+          "feedback": "You took the thinnest shaft, or the widest hole."
+        }
+      ]
+    },
+    {
+      "id": "check-kind",
+      "type": "choice",
+      "skills": ["engineering.core.fits-tolerances"],
+      "prompt": "A hole may be 40.000 to 40.025 mm wide. A pin may be 40.002 to 40.018 mm. Which kind of fit is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a clearance fit",
+          "feedback": "A pin of 40.018 mm in a hole of 40.000 mm has no gap."
+        },
+        {
+          "id": "b",
+          "text": "a transition fit"
+        },
+        {
+          "id": "c",
+          "text": "an interference fit",
+          "feedback": "A pin of 40.002 mm in a hole of 40.025 mm has a gap."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Work out both ends.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The most is 23 μm of clearance, and the least is 18 μm of interference. It depends on the pair.",
+      "difficulty": 2.9,
+      "sources": ["fits"]
+    },
+    {
+      "id": "check-choose",
+      "type": "choice",
+      "skills": ["engineering.core.fits-tolerances"],
+      "prompt": "A shaft runs in oil. The clearance must stay between 15 and 100 μm. Two fits are offered: X with 7 to 41 μm and narrow zones, and Y with 20 to 74 μm and wider zones. Which one do you take?",
+      "options": [
+        {
+          "id": "a",
+          "text": "X, because narrow zones are always better",
+          "feedback": "Its least clearance is 7 μm, which is too little."
+        },
+        {
+          "id": "b",
+          "text": "either one, because both turn",
+          "feedback": "X can go down to 7 μm. Then the oil film is in danger."
+        },
+        {
+          "id": "c",
+          "text": "Y, which meets both limits and costs less"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Check the least and the most of each fit.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 and 74 lie between 15 and 100. Wider zones are cheaper to make.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-bearing",
+      "type": "task",
+      "skills": ["engineering.core.fits-tolerances"],
+      "prompt": "Show what you know about the bearing, with no hints.",
+      "explanation": "The bushing is larger than the hole in the housing, so it is the part with the tight fit. In step 5, “Let it turn”, a film of oil carries the shaft. With a hole of 25.010 mm, a shaft 40 μm smaller than 25 mm has 50 μm of clearance.",
+      "difficulty": 2.9,
+      "points": 3,
+      "goal": "Set the view to transparent. Look closely at the part that is larger than its hole and holds without a screw. Stop at the step in which a film of oil carries the shaft. The hole measures 25.010 mm: set the shaft so that the clearance is 50 μm.",
+      "materials": [
+        {
+          "id": "test-bearing",
+          "name": "Shaft in a bearing",
+          "equipment": "study-model",
+          "model": "shaft-bearing"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-view",
+              "instruction": "Set the view to transparent.",
+              "action": "set",
+              "target": "test-bearing",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings of the model."
+            },
+            {
+              "id": "t-tight",
+              "instruction": "Look closely at the part that is larger than its hole and holds without a screw.",
+              "action": "inspect",
+              "target": "test-bearing-bushing",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which part was pressed in?",
+              "find": true
+            },
+            {
+              "id": "t-film",
+              "instruction": "Stop at the step in which a film of oil carries the shaft.",
+              "action": "set",
+              "target": "test-bearing",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "The film carries the shaft only while it turns."
+            },
+            {
+              "id": "t-gap",
+              "instruction": "The hole measures 25.010 mm. Set the shaft so that the clearance is 50 μm.",
+              "action": "set",
+              "target": "test-bearing",
+              "check": {
+                "type": "equals",
+                "property": "clearance",
+                "value": 50
+              },
+              "feedback": "The clearance is the hole minus the shaft."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-corner",
+      "type": "choice",
+      "skills": ["engineering.core.model-to-part"],
+      "prompt": "A 3D model shows a milled pocket with sharp inside corners. What will the workshop tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“We need a sharper cutter.”",
+          "feedback": "No cutter is sharp enough. It spins, so it is always round."
+        },
+        {
+          "id": "b",
+          "text": "“The corners will be round.”"
+        },
+        {
+          "id": "c",
+          "text": "“Send it as an STL file, then it works.”",
+          "feedback": "Another file does not change the cutter."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What shape does the cutter have?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A spinning cutter leaves its own radius in each inside corner.",
+      "difficulty": 2.4,
+      "sources": ["corner"]
+    },
+    {
+      "id": "check-file",
+      "type": "choice",
+      "skills": ["engineering.core.model-to-part"],
+      "prompt": "A partner opens your STL file. The hole has flat sides, and the fit is missing. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell them to file the hole round by hand.",
+          "feedback": "The next part would have the same problem."
+        },
+        {
+          "id": "b",
+          "text": "Send the same STL file once more.",
+          "feedback": "It holds only triangles, each time."
+        },
+        {
+          "id": "c",
+          "text": "Send a STEP file, and the fit on a drawing."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which file keeps true circles?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "STEP keeps the circle. The drawing, or an AP242 file, holds the fit.",
+      "difficulty": 2.9,
+      "sources": ["loc-stl", "nist-step"]
+    },
+    {
+      "id": "check-gauge",
+      "type": "numeric",
+      "skills": ["engineering.core.model-to-part"],
+      "prompt": "A shaft may be 29.959 to 29.980 mm thick. How wide is the *go* ring for it, in millimeters?",
+      "answer": 29.98,
+      "unit": "mm",
+      "hints": [
+        {
+          "text": "Which good shaft has the most metal?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Go” stands for the most metal: the thickest good shaft, 29.980 mm.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 29.959,
+          "feedback": "This is the no-go ring."
+        },
+        {
+          "answer": 0.021,
+          "feedback": "This is the width of the zone."
+        }
+      ]
+    },
+    {
+      "id": "check-plan",
+      "type": "choice",
+      "skills": ["engineering.core.model-to-part"],
+      "prompt": "A first part passes all checks. After 400 more parts, the holes are too narrow. Which change to the inspection plan would have shown it early?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Check the first part twice.",
+          "feedback": "The first part was good. The change came later."
+        },
+        {
+          "id": "b",
+          "text": "Check one part in every 20 with a go gauge."
+        },
+        {
+          "id": "c",
+          "text": "Use a finer tool for the first part.",
+          "feedback": "The first part was good. The change came later."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "When did the fault start?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Tools wear slowly. A quick check now and then shows the change after a few parts, not after 400.",
+      "difficulty": 3.4
+    }
+  ]
+}
