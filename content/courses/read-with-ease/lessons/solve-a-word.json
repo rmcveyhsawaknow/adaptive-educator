@@ -1,0 +1,213 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "solve-a-word",
+  "title": "Solve a new word",
+  "summary": "Use the parts, the sentence and a dictionary.",
+  "skills": ["ela.vocabulary.word-parts"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-roots",
+        "type": "match",
+        "skills": ["ela.vocabulary.word-parts"],
+        "prompt": "Match each old part with what it means.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "photo",
+            "right": "light"
+          },
+          {
+            "id": "p2",
+            "left": "bio",
+            "right": "life"
+          },
+          {
+            "id": "p3",
+            "left": "auto",
+            "right": "self"
+          },
+          {
+            "id": "p4",
+            "left": "micro",
+            "right": "small"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Think of a word that you know with each part.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A photograph is made with light. Biology is about life. An autograph is written by the person’s own self. A microscope shows small things.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A new word",
+      "body": "“The pipe *ruptured*, and water ran down the stairs.” Maybe you have never seen this word. Can you find out what it means, without asking anyone?"
+    },
+    {
+      "id": "three",
+      "type": "text",
+      "title": "Three questions",
+      "body": "Ask three questions:\n\n1. *The parts:* what do I know in this word?\n\n2. *The sentence:* what would fit here?\n\n3. *The dictionary:* was I right?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What does *ruptured* mean?",
+      "work": [
+        "The parts: *rupt* means break. You know it from the last lesson. The ending *-ed* says that it is over.",
+        "The sentence: water ran down the stairs. So the pipe was not whole.",
+        "A dictionary gives the words “break” and “burst”."
+      ],
+      "answer": "The pipe broke open.",
+      "sources": ["rr-roots", "mw-rupture"]
+    },
+    {
+      "id": "entry",
+      "type": "image",
+      "title": "How to say it, and what it means",
+      "image": {
+        "src": "media/entry.svg",
+        "alt": "A dictionary entry. Pitch, said PICH. Noun. 1: how high or low a sound is. 2: a field for a ball game. 3: a throw in baseball."
+      },
+      "body": "An entry in a dictionary can look like this. After the word, you see how to say it: PICH. Then come the meanings. Read them all, and try each one in your sentence. “She sang at a high pitch” is about sound. So number 1 fits."
+    },
+    {
+      "id": "trick",
+      "type": "text",
+      "title": "False friends",
+      "body": "Be careful. Not every *un* is a prefix. In *uncle*, take off *un*, and *cle* is left. That is not a word. So the un in uncle does not mean not."
+    },
+    {
+      "id": "try-solve",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "spectators",
+        "type": "choice",
+        "skills": ["ela.vocabulary.word-parts"],
+        "prompt": "“The *spectators* clapped when the last runner came in.” Who are the spectators?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The runners in the race",
+            "feedback": "They run. Which people clap for them?"
+          },
+          {
+            "id": "b",
+            "text": "The people who watch the race"
+          },
+          {
+            "id": "c",
+            "text": "The people who measure the time",
+            "feedback": "Which root would mean measure?"
+          },
+          {
+            "id": "d",
+            "text": "The people who fix the track",
+            "feedback": "Look at the root. What do these people do?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which people at a race only look?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "*Spect* means look, and the people clap for a runner. So they are the people who watch.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "say-quay",
+          "type": "choice",
+          "skills": ["ela.vocabulary.word-parts"],
+          "prompt": "A dictionary might say:\n\n*quay* (KEE) noun: a place where ships are loaded.\n\nWhich word sounds just like *quay*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "way",
+              "feedback": "It looks alike. But look at what stands in the parentheses."
+            },
+            {
+              "id": "b",
+              "text": "key"
+            },
+            {
+              "id": "c",
+              "text": "quick",
+              "feedback": "Look at what stands in the parentheses."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "The part in parentheses shows how to say the word.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "(KEE) shows how to say it. That is the same sound as in *key*.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "which-pitch",
+          "type": "choice",
+          "skills": ["ela.vocabulary.word-parts"],
+          "prompt": "Look at the dictionary entry for *pitch*. “After the rain, the pitch was too muddy to play on.” Which meaning fits?",
+          "image": {
+            "src": "media/entry.svg",
+            "alt": "A dictionary entry. Pitch, said PICH. Noun. 1: how high or low a sound is. 2: a field for a ball game. 3: a throw in baseball."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Meaning 1: a sound",
+              "feedback": "Can a sound be muddy?"
+            },
+            {
+              "id": "b",
+              "text": "Meaning 3: a throw",
+              "feedback": "Can you play on a throw?"
+            },
+            {
+              "id": "c",
+              "text": "Meaning 2: a field"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can be muddy?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Something you play on, and that can be muddy, is a field.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "The parts of a word help you. Why should you look at the sentence too?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in the lab: build words from cards."
+    }
+  ]
+}

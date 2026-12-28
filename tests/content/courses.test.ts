@@ -669,6 +669,24 @@ describe('the lab of Multiply and share fractions', () => {
   })
 })
 
+describe('the lab of Read with ease', () => {
+  it('lets the learner build the words in any order, and says why a part does not fit', async () => {
+    const { session, act, attempt } = await startLab('read-with-ease', 'build-the-word')
+    attempt('graph-card')
+    expect(session.isDone('graph-card')).toBe(true)
+    act('chart-heat', 'place', 're')
+    expect(session.feedback?.kind).toBe('miss')
+    // A card that belongs to another chart gets the same true answer as a card that is left over.
+    act('chart-fear', 'place', 'read')
+    expect(session.feedback?.kind).toBe('miss')
+    expect(session.feedback?.text).toMatch(/not part of the word for this chart/)
+    attempt('read-card')
+    expect(session.isDone('read-card')).toBe(true)
+    attempt('pre-card')
+    expect(session.isDone('pre-card')).toBe(true)
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',
