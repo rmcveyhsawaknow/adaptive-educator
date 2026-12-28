@@ -53,23 +53,23 @@ const GAP = 0.05
  * Finds places for boxes in rows, so that none overlap and all stay inside the area. Returns the middle of each
  * one, measured from the middle of the area, or null for one that does not fit any more.
  */
-export function pack(sizes: { w: number; h: number }[], width: number, height: number) {
+export function pack(sizes: { w: number; h: number }[], width: number, height: number, gap = GAP) {
   const rows: { w: number; h: number; items: number[] }[] = []
   sizes.forEach(({ w, h }, i) => {
     let row = rows.at(-1)
-    if (!row || row.w + GAP + w > width) {
-      row = { w: -GAP, h: 0, items: [] }
+    if (!row || row.w + gap + w > width) {
+      row = { w: -gap, h: 0, items: [] }
       rows.push(row)
     }
-    row.w += GAP + w
+    row.w += gap + w
     row.h = Math.max(row.h, h)
     row.items.push(i)
   })
   const places: ({ x: number; y: number } | null)[] = sizes.map(() => null)
-  let used = -GAP
+  let used = -gap
   const fitting = rows.filter(({ w, h }) => {
-    if (w > width || used + GAP + h > height) return false
-    used += GAP + h
+    if (w > width || used + gap + h > height) return false
+    used += gap + h
     return true
   })
   let y = -used / 2
@@ -79,9 +79,9 @@ export function pack(sizes: { w: number; h: number }[], width: number, height: n
     let x = -(w + spare * (items.length - 1)) / 2
     for (const i of items) {
       places[i] = { x: x + sizes[i].w / 2, y: y + h / 2 }
-      x += sizes[i].w + GAP + spare
+      x += sizes[i].w + gap + spare
     }
-    y += h + GAP
+    y += h + gap
   }
   return places
 }

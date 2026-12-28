@@ -1,11 +1,24 @@
 import type { Lab } from '../../schema/content'
-import { World, type Deed, type Refusal, type Station, type Thing } from '../interaction/world'
+import {
+  World,
+  type Control,
+  type Deed,
+  type Refusal,
+  type Station,
+  type Thing,
+} from '../interaction/world'
 
 // Equipment is described as data, so a course can ask for it by id and no room needs code for a course.
 // No three.js here. The room's scene file has a model for each equipment id.
 
+/** What a lab says about one of its materials, such as its length. */
+export type Values = NonNullable<Thing['values']>
+
 /** One kind of tool, machine or safety gear. Where it names other equipment, it uses equipment ids. */
-export interface Equipment extends Pick<Thing, 'name' | 'about' | 'movable' | 'wearable' | 'controls'> {
+export interface Equipment extends Pick<Thing, 'name' | 'movable' | 'wearable'> {
+  /** It can depend on the `values` a lab gives, such as the number of sides of a shape. */
+  about: string | ((values?: Values) => string)
+  controls?: Thing['controls'] | ((values?: Values) => Control[])
   /** In a label, {thing} and {tool} stand for the names, which a lab can change. */
   accepts?: Thing['accepts']
   holds?: Thing['holds']
@@ -110,10 +123,10 @@ export function outfit(plan: OutfitPlan): World {
       values,
       station,
       name,
-      about: kind.about,
+      about: typeof kind.about === 'function' ? kind.about(values) : kind.about,
       movable: kind.movable,
       wearable: kind.wearable,
-      controls: kind.controls,
+      controls: typeof kind.controls === 'function' ? kind.controls(values) : kind.controls,
       accepts: kind.accepts?.flatMap(({ with: needed, action, label }) =>
         allOf(needed).map((tool) => ({
           with: tool.id,
