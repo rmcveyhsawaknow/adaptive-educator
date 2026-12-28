@@ -1,0 +1,270 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "lost-on-the-way",
+  "title": "Lost on the way",
+  "summary": "Explain why power lines use high voltage, with P = I² × R.",
+  "skills": ["science.electricity.electric-power"],
+  "modalities": ["read", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-power",
+        "type": "numeric",
+        "skills": ["science.electricity.electric-power"],
+        "prompt": "A microwave oven uses 1,200 W for a quarter of an hour. How many kilowatt-hours is this?",
+        "answer": 0.3,
+        "unit": "kWh",
+        "hints": [
+          {
+            "text": "Write the power in kilowatts and the time in hours.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1.2 × 0.25 = 0.3.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 300,
+            "feedback": "This is in watt-hours. Divide by 1,000."
+          },
+          {
+            "answer": 4.8,
+            "feedback": "Multiply by the time, and do not divide."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Warm cord, cool cord",
+      "body": "The cord of a heater feels warm after an hour, but the cord of a lamp does not. Both cords are made of the same copper. What is the difference?"
+    },
+    {
+      "id": "loss",
+      "type": "text",
+      "title": "What the wire takes",
+      "body": "Every wire has some resistance. When current flows through it, the wire gets warm. How much power turns into heat in it?\n\nTake P = V × I, and put I × R in place of V. You get:\n\n**power lost in the wire = current × current × resistance**, or P = I² × R\n\nSo twice the current gives *four* times the heat.",
+      "sources": ["os-power"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A cord has 0.1 Ω. How much power does it lose with a lamp (0.5 A), and how much with a heater (12 A)?",
+      "work": ["Lamp: 0.5 × 0.5 × 0.1 = 0.025 W.", "Heater: 12 × 12 × 0.1 = 14.4 W."],
+      "answer": "The current is 24 times as large, and the heat is 24 × 24 = 576 times as large.",
+      "sources": ["os-power"]
+    },
+    {
+      "id": "try-loss",
+      "type": "check",
+      "title": "Heat in the wire",
+      "item": {
+        "id": "line-loss",
+        "type": "numeric",
+        "skills": ["science.electricity.electric-power"],
+        "prompt": "A current of 6 A flows through a cable with 0.5 Ω. How many watts turn into heat in it?",
+        "answer": 18,
+        "unit": "W",
+        "hints": [
+          {
+            "text": "Current times current times resistance.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 × 6 × 0.5 = 18.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "Use the current *twice*."
+          },
+          {
+            "answer": 1.5,
+            "feedback": "Take 0.5 only once, and the current twice."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "double-current",
+          "type": "choice",
+          "skills": ["science.electricity.electric-power"],
+          "prompt": "The current in a wire is doubled. What happens to the heat in it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is doubled, too.",
+              "feedback": "The current counts twice in the formula."
+            },
+            {
+              "id": "b",
+              "text": "It gets four times as large."
+            },
+            {
+              "id": "c",
+              "text": "It is cut in half.",
+              "feedback": "More current gives more heat."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "P = I × I × R.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2 × 2 = 4.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "percent-loss",
+          "type": "numeric",
+          "skills": ["science.electricity.electric-power"],
+          "prompt": "A small village gets 2,300 W at 230 V. The wires to it have 2 Ω in all. How many watts are lost in the wires?",
+          "answer": 200,
+          "unit": "W",
+          "hints": [
+            {
+              "text": "First find the current. Then use the resistance of the wires.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The current is 2,300 ÷ 230 = 10 A. And 10 × 10 × 2 = 200.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "Use the current twice."
+            },
+            {
+              "answer": 10,
+              "feedback": "This is the current."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "high-voltage",
+      "type": "text",
+      "title": "Why the lines are so high up",
+      "body": "A power plant must send a certain power, P = V × I. It can use a low voltage and a large current, or a high voltage and a small current. The *small current* loses far less in the wires. That is why long lines run on hundreds of thousands of volts. A **transformer** raises the voltage for the trip, and others lower it again near your home.\n\n*Stay at least 10 feet (3 meters) away from power lines, and stay out of fenced areas with transformers.* Keep ladders, poles, kites and drones away, too. If a line has fallen, stay far away from it and from all that it touches, because the ground around it can be dangerous, too. Never touch a person who is in contact with it. Call the emergency number, which is 911 in the United States.",
+      "sources": ["os-generators", "esfi", "osha"]
+    },
+    {
+      "id": "try-line",
+      "type": "check",
+      "title": "High and low",
+      "item": {
+        "id": "ten-times-volts",
+        "type": "choice",
+        "skills": ["science.electricity.electric-power"],
+        "prompt": "The same power is sent with 10 times the voltage. What happens to the current and to the heat in the wires?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The current falls to a tenth, and the heat to a hundredth."
+          },
+          {
+            "id": "b",
+            "text": "The current falls to a tenth, and the heat to a tenth, too.",
+            "feedback": "In the formula, the current counts twice."
+          },
+          {
+            "id": "c",
+            "text": "The current gets ten times as large, and the heat a hundred times.",
+            "feedback": "The power is the same. If V goes up, what must I do?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "First I = P ÷ V. Then P = I² × R.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "I = P ÷ V, and a tenth times a tenth is a hundredth.",
+        "difficulty": 1.7,
+        "sources": ["os-generators"]
+      },
+      "others": [
+        {
+          "id": "what-transformer",
+          "type": "choice",
+          "skills": ["science.electricity.electric-power"],
+          "prompt": "What does a transformer near your home do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes energy for the homes around it.",
+              "feedback": "It only passes the energy on."
+            },
+            {
+              "id": "b",
+              "text": "It stores energy for the night.",
+              "feedback": "It can’t store it."
+            },
+            {
+              "id": "c",
+              "text": "It lowers the high voltage of the line."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is good for the long trip, but too much for a home?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Homes need a much lower voltage than long lines.",
+          "difficulty": 1.25,
+          "sources": ["os-generators"]
+        },
+        {
+          "id": "line-high",
+          "type": "numeric",
+          "skills": ["science.electricity.electric-power"],
+          "prompt": "A line with 5 Ω sends 1,000,000 W. The voltage is 100,000 V. How many watts are lost in the line?",
+          "answer": 500,
+          "unit": "W",
+          "hints": [
+            {
+              "text": "First the current, then the heat.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The current is 1,000,000 ÷ 100,000 = 10 A. And 10 × 10 × 5 = 500.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 50,
+              "feedback": "Use the current twice."
+            },
+            {
+              "answer": 10,
+              "feedback": "This is the current."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Far from the line",
+      "body": "655 million people in the world still have no electricity, most of them in Africa south of the Sahara. For a village far from any line, small solar panels nearby are often built instead of a long line. Use what you know about wires to give one reason for this.",
+      "sources": ["iea"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Current makes a magnet”. A wire does more than get warm."
+    }
+  ]
+}

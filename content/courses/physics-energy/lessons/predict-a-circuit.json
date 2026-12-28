@@ -1,0 +1,281 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "predict-a-circuit",
+  "title": "Predict a circuit",
+  "summary": "Work out the current and the voltages in a circuit before you measure.",
+  "skills": ["science.electricity.ohms-law"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ohm",
+        "type": "numeric",
+        "skills": ["science.electricity.ohms-law"],
+        "prompt": "A heater wire has 48 ohms. It is connected to 120 V. How many amps flow?",
+        "answer": 2.5,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "I = V ÷ R.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "120 ÷ 48 = 2.5.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 0.4,
+            "feedback": "You divided the other way around."
+          },
+          {
+            "answer": 5760,
+            "feedback": "Divide, and do not multiply."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Save the LED",
+      "body": "A small LED burns out at once on a 9-volt battery. Put one cheap resistor in the same loop, and it shines for years. How do you know *which* resistor to buy?"
+    },
+    {
+      "id": "loop",
+      "type": "image",
+      "title": "One path",
+      "image": {
+        "src": "media/loop.svg",
+        "alt": "A loop with a 12 V battery and two resistors in series: 8 ohms and 16 ohms."
+      },
+      "body": "In a *series* circuit, there is only one path.\n\n- The current is the same everywhere.\n- The resistances add up.\n- The voltages of the parts add up to the voltage of the battery.",
+      "sources": ["os-series"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What current flows in the circuit in the picture? What is the voltage across each resistor?",
+      "work": [
+        "Total resistance: 8 + 16 = 24 Ω.",
+        "Current: 12 ÷ 24 = 0.5 A.",
+        "Voltages: 0.5 × 8 = 4 V, and 0.5 × 16 = 8 V. Check: 4 + 8 = 12."
+      ],
+      "answer": "0.5 A flow. There are 4 V across the small resistor, and 8 V across the large one.",
+      "sources": ["os-series"]
+    },
+    {
+      "id": "try-series",
+      "type": "check",
+      "title": "Plan before you switch on",
+      "item": {
+        "id": "series-current",
+        "type": "numeric",
+        "skills": ["science.electricity.ohms-law"],
+        "prompt": "A 9 V battery is joined in series to a 6 Ω resistor and a 12 Ω resistor. How many amps flow?",
+        "answer": 0.5,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "First find the total resistance.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 + 12 = 18 Ω, and 9 ÷ 18 = 0.5.",
+        "difficulty": 1.7,
+        "sources": ["os-series"],
+        "mistakes": [
+          {
+            "answer": 1.5,
+            "feedback": "You used only the 6 Ω. In one loop, both hold the current back."
+          },
+          {
+            "answer": 0.75,
+            "feedback": "You used only the 12 Ω. In one loop, both hold the current back."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "series-total",
+          "type": "numeric",
+          "skills": ["science.electricity.ohms-law"],
+          "prompt": "Three lamps with 5 Ω each are in series. What is the total resistance, in ohms?",
+          "answer": 15,
+          "unit": "ohms",
+          "hints": [
+            {
+              "text": "In series, resistances add up.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 + 5 + 5 = 15.",
+          "difficulty": 1.25,
+          "mistakes": [
+            {
+              "answer": 5,
+              "feedback": "This is one lamp alone."
+            }
+          ]
+        },
+        {
+          "id": "led-resistor",
+          "type": "numeric",
+          "skills": ["science.electricity.ohms-law"],
+          "prompt": "An LED needs 2 V and 0.02 A. The battery has 9 V. Which resistor goes in series with it, in ohms?",
+          "answer": 350,
+          "unit": "ohms",
+          "hints": [
+            {
+              "text": "How many volts are left for the resistor? The current is the same.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The resistor must take 9 − 2 = 7 V. And 7 ÷ 0.02 = 350.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 450,
+              "feedback": "The LED takes 2 of the 9 volts."
+            },
+            {
+              "answer": 100,
+              "feedback": "This uses the 2 V of the LED. What is left for the resistor?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parallel",
+      "type": "text",
+      "title": "Many paths",
+      "body": "In a *parallel* circuit, each part has its own path. So each one gets the full voltage. Work out each current by itself, and add them. That is how a home is wired. It is also why too many appliances on one power strip are a problem: every one adds its current to the same cord.",
+      "sources": ["os-parallel"]
+    },
+    {
+      "id": "try-parallel",
+      "type": "check",
+      "title": "Add the currents",
+      "item": {
+        "id": "parallel-total",
+        "type": "numeric",
+        "skills": ["science.electricity.ohms-law"],
+        "prompt": "A 6 Ω lamp and a 12 Ω lamp are in parallel on a 12 V battery. How many amps does the battery give in all?",
+        "answer": 3,
+        "unit": "A",
+        "hints": [
+          {
+            "text": "Each lamp gets 12 V. Work out both currents.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 ÷ 6 = 2 A, and 12 ÷ 12 = 1 A. Together 3 A.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 0.7,
+            "feedback": "This would be right in series. Here each lamp has its own path."
+          },
+          {
+            "answer": 0.67,
+            "feedback": "This would be right in series. Here each lamp has its own path."
+          },
+          {
+            "answer": 0.667,
+            "feedback": "This would be right in series. Here each lamp has its own path."
+          },
+          {
+            "answer": 0.6667,
+            "feedback": "This would be right in series. Here each lamp has its own path."
+          },
+          {
+            "answer": 2,
+            "feedback": "This is one lamp. Add the other one."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "unplug-one",
+          "type": "choice",
+          "skills": ["science.electricity.ohms-law"],
+          "prompt": "Two lamps are in *parallel*. One burns out. What does the other one do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It goes out, because the loop is broken.",
+              "feedback": "It has a path of its own."
+            },
+            {
+              "id": "b",
+              "text": "It shines as before."
+            },
+            {
+              "id": "c",
+              "text": "It gets much brighter, because it gets all the current.",
+              "feedback": "It still gets the same voltage."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does the other lamp still have a full path?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It still gets the same voltage on its own path.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "strip-total",
+          "type": "numeric",
+          "skills": ["science.electricity.ohms-law"],
+          "prompt": "A power strip has 120 V. A 10 Ω heater and a 30 Ω cooking pot are plugged in. How many amps run through the cord of the strip?",
+          "answer": 16,
+          "unit": "A",
+          "hints": [
+            {
+              "text": "They are in parallel. Add both currents.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "120 ÷ 10 = 12 A, and 120 ÷ 30 = 4 A. Together 16 A.",
+          "difficulty": 2.2,
+          "mistakes": [
+            {
+              "answer": 3,
+              "feedback": "This would be right in series."
+            },
+            {
+              "answer": 12,
+              "feedback": "This is the heater alone."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "type": "text",
+      "title": "When cords get hot",
+      "body": "Each cord and each power strip has a limit. Look for the number of watts or amps on its tag. Above the limit, the cord can get so hot that it starts a fire. If a cord feels hot, switch off and unplug it. *Plug a heater straight into the wall, and never into a strip or an extension cord.*",
+      "sources": ["cpsc", "cpsc-cords"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "One out, all out",
+      "body": "Think of the string of holiday lights in which one broken bulb puts out the whole string. How are the bulbs joined? How would you wire them instead?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What does it cost?” Volts and amps are not on your bill. So what do you pay for?"
+    }
+  ]
+}
