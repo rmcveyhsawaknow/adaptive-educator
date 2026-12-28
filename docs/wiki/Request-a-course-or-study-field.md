@@ -15,7 +15,7 @@ Everything else is optional, and helps the request move faster:
 | Part | What you can add |
 | --- | --- |
 | Who it is for | Grade band, subject, learners and their needs, region |
-| What it could contain | Outcomes, topics, what to learn first, lab and assessment ideas, the 3D place, tools, the object to look inside, careers |
+| What it could contain | Outcomes, topics, what to learn first, lab and assessment ideas, the 3D place, tools, the object to look inside, field of study, industry, careers |
 | Sources and rules | Design references, content sources, standards, requirements, laws and codes, safety, licenses |
 | Anything else | Whether you want to help, your connection to the topic, files and pictures |
 

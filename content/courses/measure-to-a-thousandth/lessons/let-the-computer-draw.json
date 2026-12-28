@@ -1,0 +1,323 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "let-the-computer-draw",
+  "title": "Let the computer draw",
+  "summary": "See how design software turns a rough sketch into an exact drawing.",
+  "skills": ["computing.design.cad-drawing"],
+  "modalities": ["read", "watch", "hands-on"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-block",
+        "type": "choice",
+        "skills": ["practical.drawings.shop-drawing"],
+        "prompt": "A size says 4.20. The title block says .XX ±.03 and .XXX ±.010. What are its limits?",
+        "options": [
+          {
+            "id": "a",
+            "text": "4.190 and 4.210",
+            "feedback": "This is the tolerance for three digits."
+          },
+          {
+            "id": "b",
+            "text": "4.17 and 4.23"
+          },
+          {
+            "id": "c",
+            "text": "4.20 and 4.23",
+            "feedback": "The sign ± goes both ways."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many digits stand after the point?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two digits after the point: ±.03. So 4.17 to 4.23.",
+        "difficulty": 1.7,
+        "sources": ["wtcs-tol"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One change, 14 sizes",
+      "body": "You have drawn a cover plate by hand, with 14 sizes. Then the customer calls: “Make it a quarter inch wider.” How much do you have to draw again?"
+    },
+    {
+      "id": "what",
+      "type": "text",
+      "title": "A drawing that follows",
+      "body": "With **CAD** (computer-aided design), you do not draw lines on paper. You build a model from sizes and rules. When a size changes, all that depends on it follows. FreeCAD is one such program, and it is free. Others work in much the same way.",
+      "sources": ["freecad"]
+    },
+    {
+      "id": "three",
+      "type": "image",
+      "title": "Rough first, then exact",
+      "image": {
+        "src": "media/sketch.svg",
+        "alt": "1: a crooked shape with four sides. 2: the same with straight sides, one marked H and one marked V. 3: a small exact rectangle, 3.00 wide and 2.00 high."
+      },
+      "body": "It starts with a flat **sketch**, in three stages:\n\n1. Draw the shape roughly. It may be crooked.\n2. Add rules, called **geometric constraints**: this line is level (H), that one is upright (V), these two are equal.\n3. Add sizes, called **dimensional constraints**: 3.00 wide, 2.00 high.",
+      "sources": ["fc-sketch"]
+    },
+    {
+      "id": "free",
+      "type": "text",
+      "title": "Can anything still move?",
+      "body": "How do you know when you are done? Try to drag a corner. If something still moves, a rule or a size is missing. When nothing can move, the sketch is **fully constrained**. A plate with a hole needs more than you may think:\n\n- its width and its height\n- the place of one corner, or else the whole plate can slide\n- how wide the hole is\n- how far its center is from *two* edges",
+      "sources": ["fc-sketch"]
+    },
+    {
+      "id": "solid",
+      "type": "text",
+      "title": "From sketch to shop drawing",
+      "body": "Now give the sketch a thickness, and it becomes a solid. From it, the program makes the shop drawing: you choose the front, the top and the side view. You add the sizes, the tolerances and the title block. The views come from the model, so they agree with each other.",
+      "sources": ["fc-draw"]
+    },
+    {
+      "id": "mind",
+      "type": "text",
+      "title": "You still have to think",
+      "body": "The program does what you say, not what you mean. It will gladly draw a hole that lies outside the plate, or a wall too thin to make. Before you send a drawing, ask: could I make this? Could I measure it?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A plate is 3.00 inches wide. Its hole must always sit in the middle. How do you set the center of the hole, so that this stays true when the width changes?",
+      "work": [
+        "With a fixed size of 1.50 from the left edge, the hole stays at 1.50. If the plate grows to 3.50, it is no longer in the middle.",
+        "With the rule “the same distance from the left and from the right edge”, the hole moves along."
+      ],
+      "answer": "Use a rule and not a fixed size. The rule says what you mean."
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "In which order?",
+      "item": {
+        "id": "cad-order",
+        "type": "order",
+        "skills": ["computing.design.cad-drawing"],
+        "prompt": "You make a drawing of a cover plate in CAD. Put the steps in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Sketch the outline roughly."
+          },
+          {
+            "id": "b",
+            "text": "Add rules and sizes until nothing can move."
+          },
+          {
+            "id": "c",
+            "text": "Give the sketch a thickness."
+          },
+          {
+            "id": "d",
+            "text": "Make the views, and add tolerances and a title block."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What is each step made from?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The drawing comes last, because its views are made from the solid. The solid needs a finished sketch.",
+        "difficulty": 1.7,
+        "sources": ["fc-sketch", "fc-draw"]
+      },
+      "others": [
+        {
+          "id": "missing-rule",
+          "type": "choice",
+          "skills": ["computing.design.cad-drawing"],
+          "prompt": "You drag a corner of your sketch, and it moves. What does this tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A rule or a size is missing."
+            },
+            {
+              "id": "b",
+              "text": "The program is broken.",
+              "feedback": "It does what it can. Nobody told it where the corner belongs."
+            },
+            {
+              "id": "c",
+              "text": "The sketch is finished.",
+              "feedback": "In a finished sketch, nothing can move."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What holds a corner in place?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "As long as something can move, its place is not fixed.",
+          "difficulty": 1.2,
+          "sources": ["fc-sketch"]
+        },
+        {
+          "id": "mean-it",
+          "type": "choice",
+          "skills": ["computing.design.cad-drawing"],
+          "prompt": "A bracket must always be twice as wide as it is high. Now it is 2.00 high and 4.00 wide. Which way of drawing keeps this true when the height changes to 2.50?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Set the width to 4.00.",
+              "feedback": "Then the width stays at 4.00, and the shape is wrong."
+            },
+            {
+              "id": "b",
+              "text": "Set the width to 5.00.",
+              "feedback": "It is right this time. But the next change breaks it again."
+            },
+            {
+              "id": "c",
+              "text": "Set the width to “height times 2”."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which way still works after the next change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A rule carries the idea. A number carries only today’s size.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "try-hole",
+      "type": "check",
+      "title": "Fix the hole",
+      "item": {
+        "id": "hole-needs",
+        "type": "multi",
+        "skills": ["computing.design.cad-drawing"],
+        "prompt": "A round hole goes through a plate. Which sizes fix it in the sketch? Choose all that you need.",
+        "options": [
+          {
+            "id": "a",
+            "text": "its diameter"
+          },
+          {
+            "id": "b",
+            "text": "how far its edge is from the center of the plate",
+            "feedback": "This says neither how wide the hole is nor where it sits."
+          },
+          {
+            "id": "c",
+            "text": "from its center to the left edge"
+          },
+          {
+            "id": "d",
+            "text": "from its center to the bottom edge"
+          }
+        ],
+        "answers": ["a", "c", "d"],
+        "hints": [
+          {
+            "text": "How do you say where a point is on a sheet?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One size says how wide the hole is. Two more say where its center lies: across and up.",
+        "difficulty": 1.7,
+        "sources": ["fc-sketch"]
+      },
+      "others": [
+        {
+          "id": "hole-one",
+          "type": "choice",
+          "skills": ["computing.design.cad-drawing"],
+          "prompt": "The center of a hole is 1.00 inch from the left edge. No other place is given. Where can the hole still go?",
+          "options": [
+            {
+              "id": "a",
+              "text": "nowhere",
+              "feedback": "What about up and down?"
+            },
+            {
+              "id": "b",
+              "text": "up and down"
+            },
+            {
+              "id": "c",
+              "text": "left and right",
+              "feedback": "That is fixed by the 1.00 inch."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which direction has no size yet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One size holds it across. It can still slide up and down.",
+          "difficulty": 1.2,
+          "sources": ["fc-sketch"]
+        },
+        {
+          "id": "drawing-follows",
+          "type": "choice",
+          "skills": ["computing.design.cad-drawing"],
+          "prompt": "You change the model from 3.00 to 3.25 wide. The views were made from the model. What do you still have to do before you send the drawing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Give it a new revision."
+            },
+            {
+              "id": "b",
+              "text": "Draw all the views again.",
+              "feedback": "The views come from the model."
+            },
+            {
+              "id": "c",
+              "text": "Nothing. The program has done it all.",
+              "feedback": "How will the shop know that this is not the old sheet?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How does the shop tell the new sheet from the old one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The shapes follow. But people must see that this is a new version. And look over the whole sheet once more.",
+          "difficulty": 2.2,
+          "sources": ["fc-draw", "wtcs-title"]
+        }
+      ]
+    },
+    {
+      "id": "do",
+      "type": "text",
+      "title": "Your turn",
+      "body": "Can you use a computer where you may install programs? Try FreeCAD, or another CAD program. Draw a plate, 3 inches wide and 2 inches high, with a hole in the middle. Put its lower left corner on the zero point. Fix the rest until nothing moves. Then change the width. No computer? Draw the plate on squared paper, and write each rule beside it."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Take off a little”, a bar is too thick. You learn how to bring it to its size, safely."
+    }
+  ]
+}
