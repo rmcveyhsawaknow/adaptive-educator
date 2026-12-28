@@ -754,6 +754,24 @@ describe('the lab of How stories are made', () => {
   })
 })
 
+describe('the mail room of How we govern ourselves', () => {
+  it('takes letters and steps in any order, and says what is wrong with a card in the wrong place', async () => {
+    const { session, act, attempt } = await startLab('how-we-govern', 'the-mail-room')
+    act('chart-town', 'place', 'coins')
+    expect(session.feedback).toMatchObject({ kind: 'miss' })
+    act('coins', 'pick-up')
+    for (const id of ['put-coins', 'put-swing', 'put-doctor', 'put-whales', 'put-books', 'put-license']) {
+      attempt(id)
+      expect(session.isDone(id), id).toBe(true)
+    }
+    act('chart-first', 'place', 'hearing')
+    expect(session.feedback?.text).toMatch(/think of the ladybug/)
+    act('hearing', 'pick-up')
+    for (const id of ['put-vote', 'put-petition', 'put-signs', 'put-hearing']) attempt(id)
+    expect(session.result).toBeDefined()
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',
