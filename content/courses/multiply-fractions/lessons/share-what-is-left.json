@@ -1,0 +1,193 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "share-what-is-left",
+  "title": "Share it all",
+  "summary": "A fraction is a division.",
+  "skills": ["math.fractions.as-division"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ribbons",
+        "type": "numeric",
+        "skills": ["math.data.line-plots"],
+        "prompt": "Look at the ribbons. How many feet long are the two ribbons of $2\\frac{1}{4}$ feet, end to end? Type a number such as 3.5.",
+        "image": {
+          "src": "media/ribbons.svg",
+          "alt": "A line plot of ribbon length in feet. 2: 1 mark. 2 and 1 fourth: 2 marks. 2 and 1 half: 3 marks. 2 and 3 fourths: 1 mark. 3: none."
+        },
+        "answer": 4.5,
+        "hints": [
+          {
+            "text": "Add the whole feet first. Then add the fourths.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 + 2 = 4, and $\\frac{1}{4}$ + $\\frac{1}{4}$ = $\\frac{1}{2}$. So it is $4\\frac{1}{2}$ feet.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 4.25,
+            "feedback": "You added only one of the fourths."
+          },
+          {
+            "answer": 2.25,
+            "feedback": "That is one ribbon. There are two."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two bars, three friends",
+      "body": "Three friends have 2 granola bars. They want to share them fairly, with nothing left. 2 ÷ 3 does not give a whole number. What now?"
+    },
+    {
+      "id": "cut",
+      "type": "image",
+      "title": "Cut each one",
+      "image": {
+        "src": "media/two-for-three.svg",
+        "alt": "Two bars. Each one is cut into 3 equal parts, marked A, B and C."
+      },
+      "body": "Cut **each** bar into 3 equal parts. Friend A takes one part of each bar. So A gets 2 parts, and each part is $\\frac{1}{3}$ of a bar. That is $\\frac{2}{3}$ of a bar."
+    },
+    {
+      "id": "rule",
+      "type": "math",
+      "title": "A fraction is a division",
+      "tex": "2 \\div 3 = \\frac{2}{3}",
+      "spoken": "Two divided by three equals two thirds.",
+      "body": "So a fraction is a division. The top number is what you share. The bottom number is how many get a share. Check it with times: 3 × $\\frac{2}{3}$ = $\\frac{6}{3}$ = 2."
+    },
+    {
+      "id": "egypt",
+      "type": "text",
+      "title": "Loaves for ten",
+      "body": "People have thought about this for a very long time. A papyrus from Egypt is more than 3,500 years old. In it, a scribe works out how to share loaves of bread among 10 men.",
+      "sources": ["mactutor-egypt"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "5 pounds of rice go into 3 bags, the same in each. How much is in one bag?",
+      "work": [
+        "5 ÷ 3 = $\\frac{5}{3}$.",
+        "3 thirds make a whole. $\\frac{5}{3}$ is 1 whole and $\\frac{2}{3}$ more.",
+        "Check: is that between 1 and 2 pounds? Yes. 3 bags of 1 pound are 3, and 3 bags of 2 pounds are 6. 5 is in between."
+      ],
+      "answer": "Each bag holds $1\\frac{2}{3}$ pounds."
+    },
+    {
+      "id": "try-clay",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "clay-share",
+        "type": "numeric",
+        "skills": ["math.fractions.as-division"],
+        "prompt": "6 children share 5 blocks of clay equally. How much clay does each child get, in blocks? Type a fraction.",
+        "answer": "5/6",
+        "hints": [
+          {
+            "text": "What is shared? How many get a share?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 ÷ 6 = $\\frac{5}{6}$. Each block gives $\\frac{1}{6}$ to each child, and there are 5 blocks.",
+        "difficulty": 0,
+        "mistakes": [
+          {
+            "answer": "6/5",
+            "feedback": "You turned it around. Could each child get more than one block?"
+          },
+          {
+            "answer": "1/6",
+            "feedback": "That is the share from one block. There are 5 blocks."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "which-division",
+          "type": "choice",
+          "skills": ["math.fractions.as-division"],
+          "prompt": "Which division is the same as $\\frac{3}{8}$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3 ÷ 8"
+            },
+            {
+              "id": "b",
+              "text": "8 ÷ 3",
+              "feedback": "That is $\\frac{8}{3}$. It is more than 2."
+            },
+            {
+              "id": "c",
+              "text": "8 − 3",
+              "feedback": "This is not a division. What does the line in a fraction mean?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which number is shared?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The top number is shared, and the bottom number tells into how many parts.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "rope-between",
+          "type": "choice",
+          "skills": ["math.fractions.as-division"],
+          "prompt": "A rope of 23 feet is cut into 4 equal pieces. How long is each piece?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Between 4 and 5 feet",
+              "feedback": "4 pieces of 5 feet are only 20 feet."
+            },
+            {
+              "id": "b",
+              "text": "Between 6 and 7 feet",
+              "feedback": "4 pieces of 6 feet are 24 feet. That is too much."
+            },
+            {
+              "id": "c",
+              "text": "Between 5 and 6 feet"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What are 4 pieces of 5 feet? And 4 pieces of 6 feet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "23 ÷ 4 = $\\frac{23}{4}$ = $5\\frac{3}{4}$. That is between 5 and 6 feet.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "7 people share 3 pies. 7 other people share 4 pies. Who gets more? How can you tell without any drawing?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: a part of a part."
+    }
+  ]
+}

@@ -626,6 +626,49 @@ describe('the lab of Inside a story', () => {
   })
 })
 
+describe('the lab of Multiply and share fractions', () => {
+  /** Lays the first strips of one kind on another strip. */
+  const lay = (
+    act: (...deed: [string, string, string]) => void,
+    count: number,
+    strip: string,
+    on: string,
+  ) => {
+    for (let i = 1; i <= count; i++) act(on, 'place', i > 1 ? `${strip}-${i}` : strip)
+  }
+
+  it('has one strip that is half of the milk, and one that is a fourth of the honey', () => {
+    const { materials } = library.courses.get('multiply-fractions')!.labs.get('change-the-recipe')!
+    const share = (id: string) => materials.find((material) => material.id === id)!.values!.share as number
+    const strips = ['fourths', 'halves', 'five-twelfths', 'sixths', 'twelfths']
+    const fits = (on: string, times: number) =>
+      strips.filter((id) => Math.abs(share(id) * times - share(on)) < 0.001)
+    expect(fits('milk', 2)).toEqual(['five-twelfths'])
+    expect(fits('honey', 4)).toEqual(['twelfths'])
+  })
+
+  it('lets the learner do the three jobs in any order', async () => {
+    const { session, act } = await startLab('multiply-fractions', 'change-the-recipe')
+    lay(act, 4, 'twelfths', 'honey')
+    expect(session.isDone('honey-share')).toBe(true)
+    lay(act, 2, 'five-twelfths', 'milk')
+    expect(session.isDone('milk-half')).toBe(true)
+    lay(act, 3, 'fourths', 'cup')
+    expect(session.isDone('oats-three')).toBe(true)
+  })
+
+  it('speaks about the job the strip was laid on, and lets the learner go on', async () => {
+    const { session, act } = await startLab('multiply-fractions', 'change-the-recipe')
+    act('milk', 'place', 'halves')
+    expect(session.feedback?.text).toMatch(/half of the milk/)
+    act('honey', 'place', 'sixths')
+    expect(session.feedback?.text).toMatch(/honey strip/)
+    act('sixths', 'pick-up')
+    lay(act, 4, 'twelfths', 'honey')
+    expect(session.isDone('honey-share')).toBe(true)
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',
