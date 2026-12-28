@@ -146,6 +146,26 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
   }
 }
 
+/** Lays as many counters on a number card as the check asks for. Those on other cards stay there. */
+function layCounters(world: World, card: string, check: ProcedureStep['check']) {
+  if (!('property' in check) || !('value' in check)) return
+  const wanted =
+    check.property === 'matches' ? (world.thing(card).values?.number ?? 1) : Number(check.value)
+  const pieces = () => Number(world.value(card, 'pieces'))
+  for (const { id } of world.things) {
+    const place = world.placeOf(id)
+    if (pieces() <= wanted || place.at !== 'on' || place.id !== card) continue
+    world.perform(`pick-up:${id}`)
+    world.perform(`put-back:${id}`)
+  }
+  for (const { id, equipment } of world.things) {
+    if (pieces() >= wanted) break
+    if (equipment !== 'counter' || world.placeOf(id).at === 'on') continue
+    world.perform(`pick-up:${id}`)
+    world.perform(`receive:${card}`)
+  }
+}
+
 /** Hangs all pictures one after the other, in an order that gives both halves of the wall the same weight. */
 function hangBalanced(world: World, wall: string) {
   const pictures = world.things.filter(({ equipment = '' }) => equipment.startsWith('art-'))
@@ -197,6 +217,11 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
     check.type === 'range' && Number(value) >= check.min && Number(value) <= check.max
   if (PROGRAMS[step.id] && world.thing(target).equipment === 'program-board')
     layProgram(world, target, PROGRAMS[step.id]!)
+  if (action === 'set' && world.thing(target).equipment === 'number-card') {
+    layCounters(world, target, check)
+    if (session.step?.id === step.id) session.check()
+    return
+  }
   if (action === 'set' && world.thing(target).equipment === 'gallery-wall') {
     if ('property' in check && check.property === 'order') layRow(world, target, check)
     else hangBalanced(world, target)
@@ -301,7 +326,9 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
         : pieces
   for (const piece of goes) {
     if (session.isDone(step.id)) return
-    const carried = tool ?? (action === 'connect' || action === 'place' ? piece : undefined)
+    // Gear is taken off where the learner stands, and then hangs at the gear wall again.
+    const takesOff = action === 'place' && world.placeOf(piece).at === 'worn'
+    const carried = tool ?? (action === 'connect' || (action === 'place' && !takesOff) ? piece : undefined)
     if (carried && world.held !== carried) {
       if (world.held) world.perform(`put-back:${world.held}`)
       world.pointAt(carried) // It can lie on another bench than the thing it is used on.
