@@ -53,3 +53,10 @@ export const MATH: Lab['materials'] = [
   material('shape-piece', 1, { sides: 6 }),
   ...['cube', 'square-pyramid', 'triangular-prism', 'cylinder', 'cone', 'sphere'].map((id) => material(id)),
 ]
+
+/** Three kinds of graph at once. */
+export const GRAPHS: Lab['materials'] = [
+  material('graph-board', 1, { points: 3, join: 2 }, 'shape-graph'),
+  material('graph-board', 1, { lines: 2, 'dot-1-x': 1, 'dot-1-y': 4 }, 'line-graph'),
+  material('bar-chart'),
+]
