@@ -276,70 +276,6 @@ The choice of a state says where a child may live, so it stays inside the open p
 
 The counts in the pictures are samples. The Texas tests and credits come from the [Texas Education Agency](https://tea.texas.gov/student-readiness-and-high-school/high-school-graduation-requirements), read on 27 December 2026, and so does the [change in 2027-28](https://tea.texas.gov/data-reports/student-assessment-overview/house-bill-8-student-assessment).
 
-### 15. Fields and industries
-
-Route: `fields`, in the Paths tab. `#fields=<field>` and `#fields=industry.<industry>` open one. It shows where learning leads: fields of study, the industries they are used in, how far the learner has come, and where people are needed. It covers issue #574. Platform builds it in #576 and #577.
-
-**The map**
-
-- **Tiles in groups**, such as Science or Build and power. A switch at the top changes between fields and industries. The order never changes, so a learner can find a field again under any overlay.
-- **The list holds the same buttons in the same order**, with the reasons in words. The map is a layout of that list and not a drawing, so a keyboard and a screen reader get everything from either one. The choice of map or list is remembered.
-- **Three views:** Names, My progress and Need. It opens on My progress, or on Names before anyone is set up. The view is not in the address.
-- **Every field is always open.** Nothing is grayed out, locked or sorted to the bottom, in any view.
-
-**Overlay 1: my progress**
-
-- A bar shows the skills secured so far, out of the skills of the field's paths. The count is in the list and on the page of the field.
-- **Fits you**, with a star, marks the strongest areas from the engine (#573). It appears only when there is enough evidence, and always with its reason one tap away. There is no mark for a poor fit.
-- The fields that fit are also named in one line above the map, always with a trade, a technical field and advanced study when each has one that fits.
-
-**Overlay 2: need**
-
-- Two switches: US or World, and Now, 10 years or Later.
-- **Now** shows how many people work in it. **10 years** compares its growth with all jobs: Faster, Average, Slower or Fewer jobs. **Later** gives only a direction: Rising, Steady, Falling or Not known. Each word has its own arrow.
-- **No figure** is said in words. It never looks like low need.
-- The star of Fits you stays on under Need, so both can be read together. There is no combined score.
-- Growth and openings are different things, so the page of a field gives both. A small field can grow fast and still have few jobs.
-- **Every number** has its source, its years and one of four labels: official projection, survey, industry study, or direction only. One tap explains the labels.
-
-**My working years**
-
-- A bar runs from this year to age 67. A solid part shows how far the official numbers reach, a line marks age 18, and the rest is an outline, because nobody has counted that far ahead. For most children the outline is nearly the whole bar, and that is the point.
-- For a learner in school the age comes from the saved grade and says "about". An adult's saved grade is only where the work starts, so it never stands for an age.
-- An adult may pick a ten-year age group on this page. It is asked only when Need is open, and Skip works. Without an age, the page shows the years without ages.
-
-**One field or industry**
-
-- The order is: what it is, how the learner is doing, three ways to work in it (technician, professional, researcher), the need, and then courses and industry examples. The three ways stand side by side with their usual training, and none is called higher.
-- An industry has a one-minute example (#578), the fields that lead to it, and the same need card.
-- **Learn toward this** says what will change in the plan before it changes. The basics stay, more than one can be followed, and it can be stopped at any time (#579).
-
-**By age**
-
-| | K-2 | 3-5 | 6 and up, and after grade 12 |
-| --- | --- | --- | --- |
-| On the learner's page | Pictures of places people work, inside Try | Names and things to try | Names, My progress and Need |
-| On the page for grown-ups | Both overlays | Both overlays | Not needed |
-
-**Words to keep**
-
-- Say what a field is and what people do in it. Never "you should", "best job" or "do not miss".
-- Say "faster than average", with the numbers. Never "guaranteed", "safe" or "in demand" alone.
-- Need is never a reason given for a star, and pay is never shown without its year and source.
-- One line stands under every need view: pick what you care about, because need can change and so can you.
-
-**Screen readers and print:** each tile is one link whose name has every mark in words, for example "Civil engineering, 14 of 40 skills, fits you". Changing a view keeps the focus and a status line says what is shown. The working-years bar has the same facts as a sentence. Printing gives one field with its need, its sources written out and the dates, for a family or a counselor.
-
-![Fields and industries by age band](wireframes/16-fields.png)
-
-![One field, its need, how sure it is, one industry, and adding it to the plan](wireframes/16-fields-detail.png)
-
-![Fields and industries: age for adults, empty, no figure, loading and error](wireframes/16-fields-states.png)
-
-![Fields and industries on a wide screen](wireframes/16-fields-wide.png)
-
-The figures for civil engineers come from the [US Bureau of Labor Statistics](https://www.bls.gov/opub/ted/2026/force-mass-mechanisms-and-vectors-employment-projections-and-wages-in-engineering.htm), and the number of energy workers from the [International Energy Agency](https://www.iea.org/reports/world-energy-employment-2026/executive-summary), both read on 28 December 2026. Every other word, bar and count in the pictures is a sample.
-
 ### Wide screens
 
 From 900 px the panel moves beside the scene, in the same reading order. Main tabs move from the bottom to the top.
@@ -352,17 +288,17 @@ Checked against the rules in [privacy.md](../privacy.md).
 
 | Rule | How the screens meet it |
 | --- | --- |
-| P1 No accounts | No sign-in anywhere. Setup asks for a grade, not an age or birth date. Fields and industries offers adults ten-year age groups, not a birth date |
-| P2 Data stays on the device | Welcome and My data both say so. My data saves a progress file and erases the learner. Welcome opens a file. The state on State standards is never stored. The age group and followed fields stay on the device and are in My data |
+| P1 No accounts | No sign-in anywhere. Setup asks for a grade, not an age or birth date |
+| P2 Data stays on the device | Welcome and My data both say so. My data saves a progress file and erases the learner. Welcome opens a file. The state on State standards is never stored |
 | P3 No personal data fields | Setup stores a nickname, an avatar from a set, an age band and preferences. The grade is saved only as the level where the engine starts. It suggests made-up names and says not to use a real one |
 | P4 Free text is never sent | The nickname, course search and typed answers are the only text fields. None is added to a link |
 | P5 Only this site is contacted | No screen needs another host. Narration needs care, see below |
 | P6 No contact between users | No messages, other users or leaderboards. The classroom says its classmates are computer characters |
 | P7 No device sensors | No screen asks for one. Answers are never spoken |
-| P8 Links out are deliberate | Only the real next steps on a pathway and the official pages on State standards link out, and only when pressed. Sources on Fields and industries do the same, and no age, view or strength is in an address |
+| P8 Links out are deliberate | Only the real next steps on a pathway and the official pages on State standards link out, and only when pressed |
 | P9 Feedback warns first | Report a problem is in the header of every screen, so the report can name the place. It opens a warning first (`src/app/feedback.ts`) |
-| P10 No persuasion tricks | No streaks, points or countdowns. Finishing the plan offers Stop here first. Fields and industries never says a job is safe, best or running out |
-| P11 Strengths are the learner's own | Each shows its evidence. My data has Reset my strengths. On a shared device the learner list warns that anyone can open a profile. Fits you gives its reason, and there is no mark for a poor fit |
+| P10 No persuasion tricks | No streaks, points or countdowns. Finishing the plan offers Stop here first |
+| P11 Strengths are the learner's own | Each shows its evidence. My data has Reset my strengths. On a shared device the learner list warns that anyone can open a profile |
 | P12 The privacy page stays true | The issue that builds each screen updates `privacy.html`. Setup (#18) added what it saves and how reading aloud works |
 
 One point for the improvements team: some browsers offer speech voices that run on a server, which would send lesson text off the device. The security policy may not stop that. Use only voices the browser marks as local, or bundled audio. `findSpeaker()` in `src/app/speech.ts` does this, so use it for all reading aloud.
@@ -469,38 +405,6 @@ This changes the first version of this page, which said the grade would not be k
 2. Only on the page for grown-ups. That page is linked for kindergarten to grade 5, so parents of older learners would not find it.
 3. A page of its own outside the app, like the privacy page. It is easy to link to, but it would repeat the app's look and code.
 
-### 17. What the map of fields looks like
-
-1. **Tiles in groups that never move.** It fits a small phone, and the list is the same thing in another layout.
-2. A network with lines between fields and industries. It shows the links at a glance, but about 25 fields and 32 industries make a tangle on a phone, and lines are hard to give to a screen reader. The links are on each field's page instead.
-3. A 3D city or hallway of industries. It is appealing, but slow to load and slow to search. It could come later as an extra.
-
-### 18. How the two overlays work together
-
-1. **One overlay at a time, and the star for Fits you stays on under Need.** Each reads clearly, and a learner can still see where both meet.
-2. Everything on every tile. Nothing to switch, but it is too much for a tile on a phone.
-3. One combined score. It is the easiest to rank by, but it hides its reasons and tells a child what to become.
-
-### 19. How need is shown
-
-1. **A word and an arrow, compared with all jobs, with the numbers one tap away.** It can be read without knowing what a normal rate is.
-2. The percentage on every tile. It is exact, but +5% means little alone, and a fast rate can hide a very small field.
-3. A heat map in color. It is quick to scan, but color would carry the meaning.
-
-### 20. How the page knows the working years
-
-This differs from the plan in #562, which lets the learner type a birth year. Quality decides the rule in #575.
-
-1. **The saved grade for learners in school, and a ten-year age group that an adult may pick.** The projections cover ten years, so an exact year adds nothing.
-2. A birth year that the learner may type. It is a little more exact, but it is close to the birth date that P1 and P3 rule out.
-3. No age. It is the most private, but the owner asked to see need against the learner's own working years.
-
-### 21. Where the page lives
-
-1. **In the Paths tab, with a link at the top of Paths.** A path is the way to a job, and this page is the view over all of them. The bar keeps its four tabs.
-2. A fifth tab. It is easier to find, but five tabs are cramped on a small phone.
-3. In place of Paths. One page fewer, but it would lose the short list of suggestions that a learner sees first.
-
 ## Notes for other teams
 
 - **Platform (#10):** `course` without an id is the course list. The current tab and learner must survive a refresh. Setup is one route with steps.
@@ -511,10 +415,6 @@ This differs from the plan in #562, which lets the learner type a birth year. Qu
 - **Content:** lab steps need a one-line instruction that can be read aloud, and a real-life consequence for each hazard.
 - **State facts (#345, #350):** the page needs the total number of state standards for each subject and grade, not only the ones our courses match. Without it, nothing can be called covered or missing. A test or rule also needs the school year when it starts or ends.
 - **Platform (#358):** build one file with all states for the page to load, and keep the state out of the route.
-- **Platform (#569, #576, #577):** a new route `fields`. The need data loads apart from the names, so the map works without it. Each field needs a group and an icon.
-- **Content (#567, #568):** each need record needs its region, period, source and label, and the figure for all jobs over the same period. Without that figure there is no Faster or Slower. Each field needs three job examples with their usual training.
-- **Adaptive (#571, #573):** return the word, the numbers and the label together. The limits between Faster, Average and Slower should follow the wording of the source. No answer for a poor fit is needed.
-- **Quality (#575):** the ten-year age group for adults, and the page without any age, are decision 20 above.
 
 ## Changing the wireframes
 
