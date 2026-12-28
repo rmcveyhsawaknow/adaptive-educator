@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "welding-check",
-  "minutes": 22,
+  "minutes": 25,
   "title": "First weld check",
-  "summary": "Nine questions and one bead that you plan and run by yourself.",
+  "summary": "Nine questions, one task with a model of the gun, and one bead that you plan and run by yourself.",
   "passScore": 0.75,
   "delivery": {
     "mode": "fixed"
@@ -290,13 +290,76 @@
       "sources": ["miller-101", "miller-tips"]
     },
     {
+      "id": "check-gun",
+      "type": "task",
+      "skills": ["practical.welding.bead"],
+      "prompt": "Show how the arc and the current work, with no hints.",
+      "explanation": "The clamp takes the current from the steel back to the machine, so the circuit is complete. In step 3, the wire and the edges of both plates melt into one puddle.",
+      "difficulty": 2.0,
+      "points": 3,
+      "sources": ["wa-glossary", "lincoln-ac235"],
+      "goal": "Make the gun transparent. Look closely at the part that takes the current from the steel back to the machine. Then stop at the step in which the edges of the plates melt, before the gun moves on.",
+      "materials": [
+        {
+          "id": "test-gun",
+          "name": "MIG gun",
+          "equipment": "study-model",
+          "model": "mig-gun"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-clear",
+              "instruction": "Make the gun transparent.",
+              "action": "set",
+              "target": "test-gun",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-back",
+              "instruction": "Look closely at the part that takes the current from the steel back to the machine.",
+              "action": "inspect",
+              "target": "test-gun-work-clamp",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The current has to leave the steel somewhere. What holds on to the plates? If it is pale, leave the step first."
+            },
+            {
+              "id": "t-melt",
+              "instruction": "Stop at the step in which the edges of the plates melt, before the gun moves on.",
+              "action": "set",
+              "target": "test-gun",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "At this moment there is a puddle, but no bead yet."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
       "id": "weld-to-plan",
       "type": "task",
       "skills": ["practical.welding.bead", "practical.welding.safety"],
       "prompt": "Get ready and set the machine for steel that is 0.100 inch thick. Then run one good bead at 15 inches a minute, with the gun leaning 10 to 15 degrees and $\\frac{3}{8}$ inch of wire showing.",
       "explanation": "At 1 amp for each thousandth of an inch, 0.100 inch steel starts at 100 amps. The gear and the extractor come before the arc. A steady 15 inches a minute gives an even bead.",
       "difficulty": 2.4,
-      "points": 4,
+      "points": 6,
       "goal": "One even bead on 0.100 inch steel, made at the right current and with no unsafe step.",
       "materials": [
         {
