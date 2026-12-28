@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-careful-guess",
+  "title": "A careful guess",
+  "summary": "Check with a rough guess, plan for surprises, and compare offers.",
+  "skills": ["practical.estimating.cost-estimate"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-tax",
+        "type": "numeric",
+        "skills": ["practical.estimating.cost-estimate"],
+        "prompt": "Lamps cost 120 dollars. Tax is 5 percent. How much do you pay, in dollars?",
+        "answer": 126,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "What is 10 percent of 120? Half of it is 5 percent.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 percent of 120 is 6. 120 + 6 = 126.",
+        "difficulty": 0.95,
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "This is only the tax."
+          },
+          {
+            "answer": 125,
+            "feedback": "5 percent is not 5 dollars."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "\\$4,320?",
+      "body": "You type numbers into a calculator, and it says \\$4,320. You wanted to paint one small room. You must have hit a key twice. But would you notice it?"
+    },
+    {
+      "id": "rough",
+      "type": "text",
+      "title": "First in your head",
+      "body": "Always make a **rough guess** first. Round all numbers, and work it out in your head. 19 boards at \\$5.85: this is about 20 × 6 = \\$120. The exact answer is \\$111.15. That fits. If it said \\$1,111.50, you would know that something is wrong."
+    },
+    {
+      "id": "cushion",
+      "type": "text",
+      "title": "What if …?",
+      "body": "An **estimate** is a careful guess of what a job will cost. It is almost never exact. Under an old floor there may be rotten wood. So add a **cushion** for surprises. For work on a house, take at least 10 percent. Some experts say 20 percent. If you do not need it, all the better.",
+      "sources": ["cr-renovation"]
+    },
+    {
+      "id": "bids-table",
+      "type": "image",
+      "title": "Three bids",
+      "image": {
+        "src": "media/bids.svg",
+        "alt": "A table of three bids. Team 1: $900, trash stays, no written list, starts in 1 week. Team 2: $1,150, yes, yes, 2 weeks. Team 3: $1,200, yes, no, 8 weeks."
+      },
+      "body": "If others do the work, ask at least three of them for an offer, also called a **bid**. Look at these three. Which one would you take? Do not only look at the price.",
+      "sources": ["cr-renovation"]
+    },
+    {
+      "id": "compare",
+      "type": "text",
+      "title": "The same job?",
+      "body": "Bids are only fair to compare if they are for the *same* job. Team 1 is the cheapest. But who takes the trash away, and what does this cost? A written list says what is in the price: which material, how many hours, and when it is done. Without it, you may pay more at the end. The lowest bid may not be the best. The highest one is not always the best, either.",
+      "sources": ["cr-renovation"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A club has \\$1,400 for a new floor. Team 2 wants \\$1,150. The club plans a cushion of 20 percent. Is there enough money?",
+      "work": [
+        "Rough guess: 20 percent of about 1,200 is 240. Together this is about 1,440. That is close!",
+        "Exactly: 20 percent of 1,150 is 230.",
+        "1,150 + 230 = 1,380."
+      ],
+      "answer": "Yes, just enough. 1,400 − 1,380 = \\$20 are left."
+    },
+    {
+      "id": "try-cushion",
+      "type": "check",
+      "title": "Set some aside",
+      "item": {
+        "id": "cushion-20",
+        "type": "numeric",
+        "skills": ["practical.estimating.cost-estimate"],
+        "prompt": "You expect a repair to cost 350 dollars. You add a cushion of 20 percent. How much money do you set aside, in dollars?",
+        "answer": 420,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "What is 10 percent of 350? Take it twice.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "20 percent of 350 is 70. 350 + 70 = 420.",
+        "difficulty": 0.95,
+        "mistakes": [
+          {
+            "answer": 70,
+            "feedback": "This is only the cushion."
+          },
+          {
+            "answer": 370,
+            "feedback": "20 percent is not 20 dollars."
+          },
+          {
+            "answer": 385,
+            "feedback": "This is a cushion of 10 percent."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "rough-guess",
+          "type": "choice",
+          "skills": ["practical.estimating.cost-estimate"],
+          "prompt": "You buy 31 tiles at \\$4.90. Which rough guess fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "about \\$15",
+              "feedback": "30 × 5 is more than this."
+            },
+            {
+              "id": "b",
+              "text": "about \\$150"
+            },
+            {
+              "id": "c",
+              "text": "about \\$1,500",
+              "feedback": "30 × 5 is less than this."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Round both numbers. Then multiply.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "30 × 5 = 150. The exact price is \\$151.90.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "percent-off",
+          "type": "numeric",
+          "skills": ["practical.estimating.cost-estimate"],
+          "prompt": "You guessed that a job costs 500 dollars. In the end, it cost 560 dollars. What percent of your guess was the extra cost?",
+          "answer": 12,
+          "unit": "percent",
+          "hints": [
+            {
+              "text": "How many dollars more was it? Compare this with your guess.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "560 − 500 = 60. 60 ÷ 500 = 0.12, and this is 12 percent.",
+          "difficulty": 1.45,
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "These are the dollars. Compare them with 500."
+            },
+            {
+              "answer": 10.7,
+              "feedback": "Compare with your guess of 500, and not with 560."
+            },
+            {
+              "answer": 112,
+              "feedback": "This is the whole cost in percent of the guess."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-bids",
+      "type": "check",
+      "title": "Compare the bids",
+      "item": {
+        "id": "best-bid",
+        "type": "choice",
+        "skills": ["practical.estimating.cost-estimate"],
+        "prompt": "Two bids are for painting the same room. Dana: \\$400, paint included. Eli: \\$310, and you buy the paint for \\$75. Which one costs less, and by how much?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Dana’s, by \\$15",
+            "feedback": "Eli’s bid and the paint: 310 + 75."
+          },
+          {
+            "id": "b",
+            "text": "Eli’s, by \\$15"
+          },
+          {
+            "id": "c",
+            "text": "Eli’s, by \\$90",
+            "feedback": "You have to buy the paint, too."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do you pay in total with Eli?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "310 + 75 = 385, and 400 − 385 = 15. Now ask who does it better, and when.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "how-many-bids",
+          "type": "choice",
+          "skills": ["practical.estimating.cost-estimate"],
+          "prompt": "Why do you ask for *more than one* bid?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to see what is a normal price"
+            },
+            {
+              "id": "b",
+              "text": "to make the teams wait",
+              "feedback": "This helps no one."
+            },
+            {
+              "id": "c",
+              "text": "to pay all of them",
+              "feedback": "You choose one."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do you know about the price after only one bid?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If one bid is far from the others, ask why.",
+          "difficulty": 0.5,
+          "sources": ["cr-renovation"]
+        },
+        {
+          "id": "low-bid",
+          "type": "choice",
+          "skills": ["practical.estimating.cost-estimate"],
+          "prompt": "Two bids are about \\$2,000. The third one is \\$900. It says only: “New roof, cheap and fast.” What is the best next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sign at once, before they change it.",
+              "feedback": "What is in the price?"
+            },
+            {
+              "id": "b",
+              "text": "Take the highest one, to be safe.",
+              "feedback": "A high price does not show good work either."
+            },
+            {
+              "id": "c",
+              "text": "Ask for a list of what is included."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do you not know about the third bid?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Perhaps something is missing, such as the material. A written list shows it.",
+          "difficulty": 1.4,
+          "sources": ["cr-renovation"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "How good is your guess?",
+      "body": "Before you go shopping the next time, guess the total. Then look at the receipt. By what percent were you off?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in the lab “A floor for the bike shed”, you plan a whole job."
+    }
+  ]
+}

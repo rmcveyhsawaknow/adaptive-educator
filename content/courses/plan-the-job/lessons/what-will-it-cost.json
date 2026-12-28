@@ -1,0 +1,283 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-will-it-cost",
+  "title": "What will it cost?",
+  "summary": "Add prices, tax and work time to a materials list.",
+  "skills": ["practical.estimating.cost-estimate"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-round",
+        "type": "choice",
+        "skills": ["practical.estimating.materials-list"],
+        "prompt": "You need 41 screws. A pack has 20. How many packs do you buy?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2",
+            "feedback": "Two packs have 40 screws."
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "2.05",
+            "feedback": "No store sells a part of a pack."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Are two packs enough?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two packs are one screw short. So you round up.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "price-list",
+      "type": "image",
+      "title": "Line by line",
+      "image": {
+        "src": "media/list.svg",
+        "alt": "A list. Box of tiles: 5 at $32, total $160. Can of paint: 2 at $28, total $56. Strip of trim: 6 at $4, total $24."
+      },
+      "body": "Now each line gets a price. Multiply the number by the price for one. Then add up all lines. This sum is called the **subtotal**. Here it is 160 + 56 + 24. How much is it?"
+    },
+    {
+      "id": "tax",
+      "type": "text",
+      "title": "What the sign does not say",
+      "body": "The subtotal is \\$240. In most US states, **sales tax** comes on top. The rate depends on the place. With 5 percent, it is 0.05 × 240 = \\$12, so you pay \\$252. There is a shortcut: 1.05 × 240 does it in one step. In many other countries, the tax is already in the price on the shelf. If you get a discount, take it off first.",
+      "sources": ["os-tax"]
+    },
+    {
+      "id": "unit-price",
+      "type": "text",
+      "title": "The price for one",
+      "body": "Which one is cheaper: 6 boards for \\$33, or 10 boards for \\$52? Work out the **unit price**, the price for one: 33 ÷ 6 = \\$5.50, and 52 ÷ 10 = \\$5.20. The large pack is cheaper for each board. But if you need only 6, you still pay more. Buy what the job needs."
+    },
+    {
+      "id": "labor",
+      "type": "text",
+      "title": "Time is money",
+      "body": "If someone does the work for you, their time costs money, too. This is called **labor**. Multiply the hours by the pay for each hour. Sometimes labor costs more than the material. And when you build something yourself, your time is worth something as well. Write it down. Next time, you will guess better."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The Kowalski family in Poland wants a new fence. The list has 12 panels at 60 zł, 13 posts at 25 zł and 13 bags of concrete at 15 zł. Tax is already in the prices. A helper works 10 hours at 40 zł. The store takes 10 percent off the material. What does it all cost?",
+      "work": [
+        "Panels: 12 × 60 = 720. Posts: 13 × 25 = 325. Concrete: 13 × 15 = 195.",
+        "Material: 720 + 325 + 195 = 1,240 zł.",
+        "10 percent off: 1,240 − 124 = 1,116 zł.",
+        "Labor: 10 × 40 = 400 zł."
+      ],
+      "answer": "1,116 + 400 = 1,516 zł. The złoty (zł) is the money of Poland. Why 13 posts for 12 panels? A row of panels has a post at both ends."
+    },
+    {
+      "id": "try-total",
+      "type": "check",
+      "title": "With tax",
+      "item": {
+        "id": "tax-total",
+        "type": "numeric",
+        "skills": ["practical.estimating.cost-estimate"],
+        "prompt": "The material for a bench costs 80 dollars. Sales tax is 6 percent. How much do you pay, in dollars?",
+        "answer": 84.8,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "What is 1 percent of 80? Take it 6 times, and add it to the price.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 percent of 80 is 4.80. 80 + 4.80 = 84.80.",
+        "difficulty": 0.95,
+        "mistakes": [
+          {
+            "answer": 4.8,
+            "feedback": "This is only the tax."
+          },
+          {
+            "answer": 86,
+            "feedback": "6 percent is not 6 dollars."
+          },
+          {
+            "answer": 75.2,
+            "feedback": "Tax comes on top."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "line-total",
+          "type": "numeric",
+          "skills": ["practical.estimating.cost-estimate"],
+          "prompt": "A list says: 7 bags of soil at 8 dollars each, and one shovel for 19 dollars. What is the subtotal, in dollars?",
+          "answer": 75,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Work out the line for the soil first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "7 × 8 = 56, and 56 + 19 = 75.",
+          "difficulty": 0.45,
+          "mistakes": [
+            {
+              "answer": 27,
+              "feedback": "You need 7 bags, and not one."
+            },
+            {
+              "answer": 189,
+              "feedback": "You buy only one shovel."
+            }
+          ]
+        },
+        {
+          "id": "discount-tax",
+          "type": "numeric",
+          "skills": ["practical.estimating.cost-estimate"],
+          "prompt": "Wood costs 200 dollars. The store takes 15 percent off. Then 10 percent tax is added. How much do you pay, in dollars?",
+          "answer": 187,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Take the discount off first. Then work out the tax on the new price.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "15 percent of 200 is 30, so 170. 10 percent of 170 is 17. 170 + 17 = 187.",
+          "difficulty": 1.45,
+          "mistakes": [
+            {
+              "answer": 190,
+              "feedback": "You took away 5 percent of 200. The tax is on the lower price."
+            },
+            {
+              "answer": 170,
+              "feedback": "The tax is still missing."
+            },
+            {
+              "answer": 153,
+              "feedback": "Tax comes on top."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-unit",
+      "type": "check",
+      "title": "Which one costs less?",
+      "item": {
+        "id": "cheaper-pack",
+        "type": "choice",
+        "skills": ["practical.estimating.cost-estimate"],
+        "prompt": "You need 24 hooks. Which plan costs the least?",
+        "options": [
+          {
+            "id": "a",
+            "text": "24 single hooks at \\$1.10 each",
+            "feedback": "24 × 1.10 = 26.40."
+          },
+          {
+            "id": "b",
+            "text": "2 packs of 12 at \\$11.40 each"
+          },
+          {
+            "id": "c",
+            "text": "1 pack of 50 at \\$28.50",
+            "feedback": "For each hook, this is the cheapest. But what do you pay in total?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Work out what you pay in total for each plan.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 × 11.40 = 22.80. The big pack has the lowest unit price. But you would pay for 26 hooks that you do not need.",
+        "difficulty": 1
+      },
+      "others": [
+        {
+          "id": "unit-price",
+          "type": "numeric",
+          "skills": ["practical.estimating.cost-estimate"],
+          "prompt": "A roll of 50 ft of wire costs 20 dollars. How much is 1 foot, in dollars?",
+          "answer": 0.4,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Divide the price by the number of feet.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "20 ÷ 50 = 0.40.",
+          "difficulty": 0.5,
+          "mistakes": [
+            {
+              "answer": 2.5,
+              "feedback": "You divided the feet by the dollars."
+            }
+          ]
+        },
+        {
+          "id": "labor-hours",
+          "type": "numeric",
+          "skills": ["practical.estimating.cost-estimate"],
+          "prompt": "A plumber charges 45 dollars for the visit, and 70 dollars for each hour. The job takes 2.5 hours, and the parts cost 60 dollars. What is the total, in dollars?",
+          "answer": 280,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "What is paid once? What is paid for each hour?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "2.5 × 70 = 175. 45 + 175 + 60 = 280.",
+          "difficulty": 1.4,
+          "mistakes": [
+            {
+              "answer": 235,
+              "feedback": "The 45 dollars for the visit are missing."
+            },
+            {
+              "answer": 347.5,
+              "feedback": "The 45 dollars for the visit are paid only once."
+            },
+            {
+              "answer": 220,
+              "feedback": "The parts are missing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Ask at home",
+      "body": "Ask someone at home about the last repair. What cost more: the material or the work?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “A careful guess”, you plan for surprises and compare offers."
+    }
+  ]
+}

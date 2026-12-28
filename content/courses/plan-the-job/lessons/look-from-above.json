@@ -1,0 +1,289 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "look-from-above",
+  "title": "Look from above",
+  "summary": "Find rooms, walls, doors and windows on a floor plan.",
+  "skills": ["practical.drawings.read-plan"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Ten houses in ten heads",
+      "body": "You want to build a clubhouse with nine friends. You see it in your head. But so do the others, and each one sees another house. How do you get all ten to build the same one?"
+    },
+    {
+      "id": "plan",
+      "type": "image",
+      "title": "A house without a roof",
+      "image": {
+        "src": "media/club-plan.svg",
+        "alt": "A plan. Left: meeting room. Right: kitchen with sink, storage below. Windows: top left, top center, kitchen right. Doors: outside to meeting room, then to both."
+      },
+      "body": "You draw a **floor plan**. Think of a house whose roof and upper half have been cut off. You look straight down. Thick lines are walls. Where a wall has a gap, there is something to go through or to look through. Walk through this house with your finger. Start at the bottom, outside.",
+      "sources": ["sweethome-symbols"]
+    },
+    {
+      "id": "symbols",
+      "type": "image",
+      "title": "Signs for things",
+      "image": {
+        "src": "media/symbols.svg",
+        "alt": "Six numbered signs. 1: gap with line and arc. 2: thin lines in a wall. 3: striped box with arrow. 4: box with oval. 5: two bars in a gap. 6: line, 12 ft."
+      },
+      "body": "Small signs stand for real things. A sign like this is called a **symbol**.\n\n1. *Door:* the line is the open door, and the arc shows the way it swings.\n2. *Window:* thin lines in a wall.\n3. *Stairs:* each stripe is a step. The arrow shows the way.\n4. *Sink:* a box with a bowl in it.\n5. *Sliding door:* two panels, side by side.\n6. *Size:* a line with a number.",
+      "sources": ["sweethome-symbols", "noble-symbols"]
+    },
+    {
+      "id": "legend",
+      "type": "text",
+      "title": "The key to the plan",
+      "body": "Not everyone draws in the same way. So look for the **legend**, also called the key. It is a small list on the plan that explains the symbols. When in doubt, trust the legend and not your memory.",
+      "sources": ["sweethome-symbols"]
+    },
+    {
+      "id": "swing",
+      "type": "text",
+      "title": "Room to swing",
+      "body": "Why does the arc of a door matter? The door needs this space. A table that stands in the arc will get hit. Two doors with arcs that cross can bang into each other. It is far cheaper to find this on paper than in the house."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Look at the plan of the clubhouse again. You carry a box of juice from outside to the kitchen. Which way do you go, and how many doors do you pass?",
+      "work": [
+        "The only door to the outside is at the bottom. It leads into the meeting room.",
+        "The kitchen is at the upper right. You know it by the sink.",
+        "There is a door between the meeting room and the kitchen."
+      ],
+      "answer": "Outside, meeting room, kitchen: two doors."
+    },
+    {
+      "id": "try-symbols",
+      "type": "check",
+      "title": "Read the signs",
+      "item": {
+        "id": "which-symbol",
+        "type": "match",
+        "skills": ["practical.drawings.read-plan"],
+        "prompt": "Match each symbol with what it shows.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "a short line with a quarter circle",
+            "right": "door"
+          },
+          {
+            "id": "p2",
+            "left": "thin lines inside a thick wall",
+            "right": "window"
+          },
+          {
+            "id": "p3",
+            "left": "a row of stripes with an arrow",
+            "right": "stairs"
+          },
+          {
+            "id": "p4",
+            "left": "a box with an oval in it",
+            "right": "sink"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one swings? Which one do you climb?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The quarter circle is the way that the door swings.",
+        "difficulty": 1.35,
+        "sources": ["sweethome-symbols"]
+      },
+      "others": [
+        {
+          "id": "from-where",
+          "type": "choice",
+          "skills": ["practical.drawings.read-plan"],
+          "prompt": "From where do you look at a house on a *floor plan*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "from the street",
+              "feedback": "Then you would see the front."
+            },
+            {
+              "id": "b",
+              "text": "from above"
+            },
+            {
+              "id": "c",
+              "text": "from the garden",
+              "feedback": "Then you would see the back."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Can you see all rooms at once from the street?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is as if the roof were off, and you looked straight down.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "odd-sign",
+          "type": "choice",
+          "skills": ["practical.drawings.read-plan"],
+          "prompt": "On a plan from an office in Quito, you see a triangle in a circle. You have never seen it. What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Look for it in the legend."
+            },
+            {
+              "id": "b",
+              "text": "Leave it out. It can’t be important.",
+              "feedback": "It could be a gas pipe."
+            },
+            {
+              "id": "c",
+              "text": "Treat it as a window, because it is near one.",
+              "feedback": "A guess can cost a lot."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which part of the plan explains the symbols?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The legend explains the symbols on this plan. If it is not there, ask the person who drew it.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "try-walk",
+      "type": "check",
+      "title": "Walk with your finger",
+      "item": {
+        "id": "walk-plan",
+        "type": "choice",
+        "skills": ["practical.drawings.read-plan"],
+        "prompt": "Look at the plan. How do you get from the kitchen to the storage room?",
+        "image": {
+          "src": "media/club-plan.svg",
+          "alt": "A plan. Left: meeting room. Right: kitchen with sink, storage below. Windows: top left, top center, kitchen right. Doors: outside to meeting room, then to both."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "through a door between them",
+            "feedback": "Look at the wall between the two. Is there a gap?"
+          },
+          {
+            "id": "b",
+            "text": "through the window",
+            "feedback": "Which rooms does the window join?"
+          },
+          {
+            "id": "c",
+            "text": "through the meeting room"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Follow the gaps in the walls with your finger.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both have a door to the meeting room, but none to each other.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "count-windows",
+          "type": "choice",
+          "skills": ["practical.drawings.read-plan"],
+          "prompt": "How many windows does the meeting room have?",
+          "image": {
+            "src": "media/club-plan.svg",
+            "alt": "A plan. Left: meeting room. Right: kitchen with sink, storage below. Windows: top left, top center, kitchen right. Doors: outside to meeting room, then to both."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "none",
+              "feedback": "Look at the upper wall."
+            },
+            {
+              "id": "b",
+              "text": "one",
+              "feedback": "Look along the whole upper wall."
+            },
+            {
+              "id": "c",
+              "text": "two"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look for thin lines in the walls of this room.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both are in the upper wall. The third window belongs to the kitchen.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "door-hit",
+          "type": "choice",
+          "skills": ["practical.drawings.read-plan"],
+          "prompt": "A plan shows a hall that is 3 feet wide. A door that is 3 feet wide swings into it. What is the problem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The door is too small for the hall.",
+              "feedback": "It is as wide as the hall."
+            },
+            {
+              "id": "b",
+              "text": "The open door blocks the hall."
+            },
+            {
+              "id": "c",
+              "text": "The hall needs a window first.",
+              "feedback": "This has nothing to do with the door."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How far does the arc reach?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A sliding door, or one that swings into the room, would help.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your room from above",
+      "body": "Draw a plan of the room where you are now. Use the symbols for doors and windows. Where does a door hit something?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Numbers on the plan”, you find out how large everything is."
+    }
+  ]
+}
