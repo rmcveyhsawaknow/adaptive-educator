@@ -1,0 +1,286 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "does-it-change-the-chance",
+  "title": "Does it change the chance?",
+  "summary": "Tell when two events are independent, and explain a surprising test.",
+  "skills": ["math.data.conditional-probability"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-given",
+        "type": "numeric",
+        "skills": ["math.data.conditional-probability"],
+        "prompt": "P(A and B) = 0.12 and P(B) = 0.4. What is P(A | B)?",
+        "answer": 0.3,
+        "hints": [
+          {
+            "text": "What stands after the bar goes to the bottom.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.12 ÷ 0.4 = 0.3.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": 0.048,
+            "feedback": "Divide. Do not multiply."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "Left hand, right hand",
+      "image": {
+        "src": "media/music.svg",
+        "alt": "A table of 200 people. Left-handed: 6 play music, 14 do not, 20 in all. Right-handed: 54 play, 126 do not, 180 in all. All: 60 play, 140 do not."
+      },
+      "body": "Are left-handed people more musical? In these made-up data, 60 of 200 people play music. That is 0.3. Of the 20 left-handed people, 6 play. That is 0.3 as well! Knowing that someone is left-handed tells you *nothing* new about the music."
+    },
+    {
+      "id": "independent",
+      "type": "text",
+      "title": "Nothing new",
+      "body": "Then the two events are **independent**: P(A | B) = P(A). It always works in both directions. Of the 60 who play music, 6 are left-handed: 0.1. Of all 200, 20 are left-handed: 0.1 again. So P(B | A) = P(B).\n\nThe rain and the clouds were *not* independent. P(rain) was 0.3, but P(rain | cloudy) was 0.6.",
+      "sources": ["os-probability"]
+    },
+    {
+      "id": "multiply",
+      "type": "text",
+      "title": "When you may multiply",
+      "body": "If two events are independent, you may multiply: P(A and B) = P(A) × P(B). For the music, it is 0.3 × 0.1 = 0.03, and 6 of 200 is 0.03. If they are not independent, this gives a wrong answer.\n\nThings that work alone, such as two machines in two towns, are often independent.",
+      "sources": ["os-probability"]
+    },
+    {
+      "id": "screening",
+      "type": "image",
+      "title": "The test says yes",
+      "image": {
+        "src": "media/test-1000.svg",
+        "alt": "A table of 1,000 people. Ill: test yes 9, test no 1, all 10. Not ill: test yes 99, test no 891, all 990. All: test yes 108, test no 892."
+      },
+      "body": "Now a surprise. The numbers are made up. A disease is rare: 10 of 1,000 people have it. All 1,000 take a test, also those who feel well. The test is right for 90% of the ill people, and for 90% of the healthy ones. Your test says yes. How likely is it that you are ill?\n\nLook at the column “test: yes”. 108 people are in it, but only 9 of them are ill. 9 ÷ 108 is about 0.08. So it is only about 8%!",
+      "sources": ["nih-screening"]
+    },
+    {
+      "id": "explain",
+      "type": "text",
+      "title": "Many false alarms",
+      "body": "How can this be? There are so many healthy people that even 10% of them make 99 false alarms. P(test yes | ill) is 0.9. P(ill | test yes) is 0.08. These are two different questions. This is why a positive result is often followed by another test. And the first test still told you something: before it, your chance was only 1%.",
+      "sources": ["nih-screening"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The numbers are made up. In a city in Japan, 40% of the people have a dog or a cat. 25% live near a park, and 10% do both. Are the two independent?",
+      "work": [
+        "Take the condition “near a park”: 0.1 ÷ 0.25 = 0.4.",
+        "Compare: P(pet | near a park) = 0.4, and P(pet) = 0.4.",
+        "They are equal."
+      ],
+      "answer": "Yes, they are independent. Knowing that someone lives near a park does not change the chance of a pet."
+    },
+    {
+      "id": "try-independent",
+      "type": "check",
+      "title": "Independent or not?",
+      "item": {
+        "id": "check-independent",
+        "type": "choice",
+        "skills": ["math.data.conditional-probability"],
+        "prompt": "P(A) = 0.5, P(B) = 0.4 and P(A and B) = 0.3. Are A and B independent?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, because 0.3 is not 0.",
+            "feedback": "This only says that both can happen together."
+          },
+          {
+            "id": "b",
+            "text": "No, because P(A | B) = 0.75."
+          },
+          {
+            "id": "c",
+            "text": "Yes, because 0.5 and 0.4 are close.",
+            "feedback": "You must compare P(A | B) with P(A)."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Find P(A | B). Is it the same as P(A)?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.3 ÷ 0.4 = 0.75. This is not 0.5.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "everyday-independent",
+          "type": "choice",
+          "skills": ["math.data.conditional-probability"],
+          "prompt": "Which two events are probably *independent*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is icy. Someone falls on the sidewalk.",
+              "feedback": "Ice makes a fall more likely."
+            },
+            {
+              "id": "b",
+              "text": "You study a lot. You pass the test.",
+              "feedback": "One makes the other more likely."
+            },
+            {
+              "id": "c",
+              "text": "A coin shows heads. It rains tomorrow."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where does one event tell you nothing about the other?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The coin tells you nothing about the weather.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "expected-count",
+          "type": "numeric",
+          "skills": ["math.data.conditional-probability"],
+          "prompt": "In a group of 300 people, 120 wear glasses, and 50 are tall. The two are independent. How many people are tall *and* wear glasses?",
+          "answer": 20,
+          "hints": [
+            {
+              "text": "What part of *all* people wear glasses? It is the same for the tall ones.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "P(glasses) = 0.4. It must be the same for the tall ones: 0.4 of 50 is 20.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 50,
+              "feedback": "Then all tall people would wear glasses."
+            },
+            {
+              "answer": 170,
+              "feedback": "You added. Some people are in both groups."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-test",
+      "type": "check",
+      "title": "What does the alarm mean?",
+      "item": {
+        "id": "false-alarms",
+        "type": "numeric",
+        "skills": ["math.data.conditional-probability"],
+        "prompt": "An alarm goes off in 95% of all break-ins. But last year, it went off 200 times, and only 4 times was it a break-in. The alarm rings. What is P(break-in | alarm), from these data? Type a decimal.",
+        "answer": 0.02,
+        "tolerance": 0.0001,
+        "hints": [
+          {
+            "text": "What do you know? The alarm rings. How many such cases were there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 ÷ 200 = 0.02. Only 2% of the alarms were real.",
+        "difficulty": 2.4,
+        "mistakes": [
+          {
+            "answer": 0.95,
+            "feedback": "This is P(alarm | break-in), the other direction."
+          },
+          {
+            "answer": 0.98,
+            "feedback": "This is the part of the alarms that were false."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "two-machines",
+          "type": "choice",
+          "skills": ["math.data.conditional-probability"],
+          "prompt": "Two machines work independently. Each one stops on 10% of all days. Today, machine 1 has stopped. What is the chance that machine 2 stops today?",
+          "options": [
+            {
+              "id": "a",
+              "text": "exactly 10%"
+            },
+            {
+              "id": "b",
+              "text": "more than 10%",
+              "feedback": "Independent means that machine 1 tells you nothing about machine 2."
+            },
+            {
+              "id": "c",
+              "text": "less than 10%",
+              "feedback": "Machine 2 does not make up for machine 1."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does “independent” tell you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "They are independent. So the chance stays the same.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "spam",
+          "type": "numeric",
+          "skills": ["math.data.conditional-probability"],
+          "prompt": "Of 1,000 emails, 200 are spam. A filter catches 180 of the spam emails. By mistake, it also catches 20 good ones. An email was caught. What is the probability that it is spam? Type a decimal.",
+          "answer": 0.9,
+          "tolerance": 0.001,
+          "hints": [
+            {
+              "text": "How many emails were caught in all?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "180 + 20 = 200 emails were caught. 180 ÷ 200 = 0.9.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 0.18,
+              "feedback": "You divided by all 1,000. You know that it was caught."
+            },
+            {
+              "answer": 0.2,
+              "feedback": "This is the part of all emails that are spam."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "A warning on your phone",
+      "body": "Your phone warns you of a “strange login”. Think of all the logins in the world each day. Is a warning more often right or wrong? Which numbers would you need?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab “Plan a fair test”. You will plan a study, find its weak points and read its results."
+    }
+  ]
+}

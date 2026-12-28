@@ -1,0 +1,295 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-the-small-print",
+  "title": "Read the small print",
+  "summary": "Judge a report that is based on data.",
+  "skills": ["math.data.study-design"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-blind",
+        "type": "choice",
+        "skills": ["math.data.study-design"],
+        "prompt": "Why should the person who judges the results not know who got the treatment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Hopes could change the judgment."
+          },
+          {
+            "id": "b",
+            "text": "It would take too much time.",
+            "feedback": "Time is not the point."
+          },
+          {
+            "id": "c",
+            "text": "The groups would get too large.",
+            "feedback": "Blinding does not change how many people there are."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of the doctors in 1954.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "This is blinding.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "Far ahead?",
+      "image": {
+        "src": "media/cut-axis.svg",
+        "alt": "Two bars without a scale. Brand A has 51%, and Brand B has 53%. The bar of Brand B is about three times as tall."
+      },
+      "body": "“Brand B is far ahead!” The picture looks clear. But read the numbers: 51% and 53%. The bars do not start at 0. They start at 50. A true picture would show two bars of almost the same height."
+    },
+    {
+      "id": "questions",
+      "type": "text",
+      "title": "Seven questions",
+      "body": "You can’t repeat every study. But you can ask seven questions:\n\n1. Who paid for it, and what did they hope for?\n2. Who was in it, and how were they chosen?\n3. How many were there?\n4. What exactly was asked or measured?\n5. Compared with what?\n6. Do the pictures tell the truth?\n7. Does the headline say more than the data?"
+    },
+    {
+      "id": "wording",
+      "type": "text",
+      "title": "The same topic, asked twice",
+      "body": "Question 4 matters more than you may think. In 2008, a survey group asked Americans which issue mattered most for their vote for president. Some got a list to choose from. Of these, 58% chose the economy. Others had to answer in their own words. Only 35% of them named the economy. It was the same topic and the same year!",
+      "sources": ["pew-questions"]
+    },
+    {
+      "id": "risk",
+      "type": "text",
+      "title": "Double of what?",
+      "body": "“This food doubles your risk!” Ask: from what to what? If the risk goes from 1 in 10,000 to 2 in 10,000, it has doubled. That is up by 100%. But it means only one more case in 10,000 people. Always look for the real numbers behind a percent."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A made-up report from Australia: “Chocolate makes you smart! A candy company asked 60 people on its website. Those who eat chocolate each day rate their memory higher.” Judge it.",
+      "work": [
+        "Who paid? A candy company. This does not prove an error, but look twice.",
+        "Who was in it? 60 people who visit a candy website. This is not a random sample.",
+        "What was measured? How people *rate* their memory, and not how good it is.",
+        "What kind of study? Nobody handed out chocolate. So it is not an experiment.",
+        "The headline says “makes”. The data can’t show a cause."
+      ],
+      "answer": "The headline is not supported. At most, it says something about 60 visitors to one website."
+    },
+    {
+      "id": "try-report",
+      "type": "check",
+      "title": "Find the weak point",
+      "item": {
+        "id": "weakest-point",
+        "type": "choice",
+        "skills": ["math.data.study-design"],
+        "prompt": "“Four of five dentists like our toothpaste!” The small print says: “We asked five dentists at our company party.” What is the *worst* problem?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Dentists know nothing about toothpaste.",
+            "feedback": "They know more than most people."
+          },
+          {
+            "id": "b",
+            "text": "Four of five is less than 100%.",
+            "feedback": "No honest survey needs 100%."
+          },
+          {
+            "id": "c",
+            "text": "The five were not chosen fairly."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Who was asked, and where?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "People at the company’s party are likely to be on its side. And there are only five.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "leading-question",
+          "type": "choice",
+          "skills": ["math.data.study-design"],
+          "prompt": "Which question is fair?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Don’t you agree that our great park needs help?”",
+              "feedback": "It tells you what to say."
+            },
+            {
+              "id": "b",
+              "text": "“Should the town spend more, less or the same on parks?”"
+            },
+            {
+              "id": "c",
+              "text": "“Why is the park so dirty?”",
+              "feedback": "It takes for granted that it is dirty."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one does not push you to an answer?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It gives all sides and does not push.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "risk-count",
+          "type": "numeric",
+          "skills": ["math.data.study-design"],
+          "prompt": "A headline says: “Medicine cuts the risk by 50%!” Without it, 4 in 1,000 people got sick. How many *fewer* people in 1,000 got sick with the medicine?",
+          "answer": 2,
+          "hints": [
+            {
+              "text": "What is 50% of 4?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Half of 4 is 2. So 2 got sick instead of 4: 2 fewer in 1,000.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 500,
+              "feedback": "50% is of the 4, and not of the 1,000."
+            },
+            {
+              "answer": 50,
+              "feedback": "The 50 is a percent. Take 50% of 4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-headline",
+      "type": "check",
+      "title": "Judge it",
+      "item": {
+        "id": "fair-headline",
+        "type": "choice",
+        "skills": ["math.data.study-design"],
+        "prompt": "A study watched 5,000 adults for ten years. Those who walked more had fewer heart problems. Which headline is fair?",
+        "options": [
+          {
+            "id": "a",
+            "text": "“Walkers have fewer heart problems”"
+          },
+          {
+            "id": "b",
+            "text": "“Walking stops heart disease”",
+            "feedback": "This claims a cause, and it says “stops”."
+          },
+          {
+            "id": "c",
+            "text": "“Everyone should walk 10,000 steps”",
+            "feedback": "The study did not test this number."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What kind of study was it? What can it show?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The study watched people. So it shows that two things go together.",
+        "difficulty": 2.35
+      },
+      "others": [
+        {
+          "id": "true-picture",
+          "type": "choice",
+          "skills": ["math.data.study-design"],
+          "prompt": "A bar graph shows sales of 98 and 100. The second bar is twice as tall as the first one. What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The second bar should be shorter.",
+              "feedback": "100 is more than 98."
+            },
+            {
+              "id": "b",
+              "text": "Bars can’t show sales.",
+              "feedback": "They can."
+            },
+            {
+              "id": "c",
+              "text": "The scale does not start at 0."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How tall should 98 be, compared with 100?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With a scale from 0, the two bars would look almost equal.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "missing-comparison",
+          "type": "choice",
+          "skills": ["math.data.study-design"],
+          "prompt": "“80% of our patients felt better after a week.” What do you need to know most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how old the clinic is",
+              "feedback": "This does not tell you if the treatment works."
+            },
+            {
+              "id": "b",
+              "text": "how many feel better without treatment"
+            },
+            {
+              "id": "c",
+              "text": "what the patients paid",
+              "feedback": "This does not tell you if the treatment works."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Compared with what?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Many people get better by themselves within a week. Without a comparison, 80% says little.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "An ad with a number",
+      "body": "Choose an ad with a number in it. Go through the seven questions. Which ones can you answer? Which ones does the ad leave open?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Given that …” Now you look at chances that change when you learn something new."
+    }
+  ]
+}

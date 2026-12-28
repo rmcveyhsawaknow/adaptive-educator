@@ -1,0 +1,293 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "look-at-the-shape-first",
+  "title": "Look at the shape first",
+  "summary": "Choose fitting numbers for the shape, and compare two groups.",
+  "skills": ["math.data.compare-distributions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sd",
+        "type": "numeric",
+        "skills": ["math.data.compare-distributions"],
+        "prompt": "Find the standard deviation of 12, 14, 14, 14, 15, 15, 17 and 19. Divide by n.",
+        "answer": 2,
+        "hints": [
+          {
+            "text": "Mean, distances, squares, mean of the squares, root.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The mean is 15. The squares are 9, 1, 1, 1, 0, 0, 4 and 16. 32 ÷ 8 = 4, and the root is 2.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 4,
+            "feedback": "Take the square root at the end."
+          },
+          {
+            "answer": 1.5,
+            "feedback": "This is the MAD."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "Same mean, other story",
+      "image": {
+        "src": "media/two-lines.svg",
+        "alt": "Dot plots of nine waits each, in minutes. Line 1: 4, 5, 5, 6, 6, 6, 7, 7, 8. Line 2: 2, 2, 3, 3, 4, 5, 6, 9, 20."
+      },
+      "body": "Two bus lines go to your job. Both have a mean wait of 6 minutes. So they are equally good? Look at the dots. On most days, line 2 is faster. But on one day, you waited for 20 minutes."
+    },
+    {
+      "id": "shapes",
+      "type": "image",
+      "title": "Three shapes",
+      "image": {
+        "src": "media/shapes.svg",
+        "alt": "Three bar shapes. A is a hill with two equal sides. B is high on the left, with a long tail to the right. C is high on the right, with a long left tail."
+      },
+      "body": "So look at the shape before you calculate. A is about **symmetric**. B is **skewed right**: its long tail goes to the right. C is **skewed left**.\n\nThe tail pulls the mean toward it. The median hardly moves. So for B, the mean is usually larger than the median. For C, it is usually smaller.",
+      "sources": ["os-skew"]
+    },
+    {
+      "id": "choose",
+      "type": "text",
+      "title": "Which numbers fit?",
+      "body": "This tells you which numbers fit:\n\n- About symmetric, no outliers: take the *mean* and the *standard deviation*.\n- Skewed, or with outliers: take the *median* and the *interquartile range* (IQR).\n\nIf you compare two groups, use the same two numbers for both. If one group is skewed, use the median and the IQR for both.",
+      "sources": ["os-spread"]
+    },
+    {
+      "id": "outlier",
+      "type": "text",
+      "title": "What to do with an outlier",
+      "body": "What about the 20? Without it, the mean of line 2 falls from 6 to 4.25. The median only falls from 4 to 3.5. One day moved the mean by almost 2 minutes!\n\nNever just delete an outlier. Ask first where it comes from. If it is a typing error, correct it. If a bus really broke down, it is part of the truth. Then say so in your report."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The numbers are made up. A traveler in Nairobi, Kenya, writes down the waits for two buses, in minutes. Line 1: 4, 5, 5, 6, 6, 6, 7, 7, 8. Line 2: 2, 2, 3, 3, 4, 5, 6, 9, 20. Compare them.",
+      "work": [
+        "Line 2 is skewed right. So use the median and the IQR for both.",
+        "Medians: 6 minutes for line 1, and 4 minutes for line 2.",
+        "Line 1: the middle of the lower half is 5, and that of the upper half is 7. IQR: 2.",
+        "Line 2: these are 2.5 and 7.5. IQR: 5."
+      ],
+      "answer": "The typical wait for line 2 is 2 minutes shorter. But its waits vary much more. If you must be on time, line 1 is the safer choice."
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Which numbers?",
+      "item": {
+        "id": "typical-song",
+        "type": "choice",
+        "skills": ["math.data.compare-distributions"],
+        "prompt": "Most songs on a website are played about 200 times a day. A few are played over 3 million times. You want to say how often a typical song is played. What do you use?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the mean",
+            "feedback": "The few very popular songs pull it up."
+          },
+          {
+            "id": "b",
+            "text": "the standard deviation",
+            "feedback": "It measures spread, and not what is typical."
+          },
+          {
+            "id": "c",
+            "text": "the median"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the long tail do to the mean?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The numbers are skewed right. The median hardly moves because of a few very high ones.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "tail-side",
+          "type": "choice",
+          "skills": ["math.data.compare-distributions"],
+          "prompt": "A test was easy. Most students have 17 to 20 of 20 points. A few have 5 to 8. What shape is this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "symmetric",
+              "feedback": "Are both sides alike?"
+            },
+            {
+              "id": "b",
+              "text": "skewed left"
+            },
+            {
+              "id": "c",
+              "text": "skewed right",
+              "feedback": "The name comes from the side of the long *tail*."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "On which side is the tail?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The long tail goes to the low scores, on the left.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "mean-median",
+          "type": "choice",
+          "skills": ["math.data.compare-distributions"],
+          "prompt": "A report gives a mean of 52 and a median of 38 for how long calls last, in seconds. What does this tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A few calls are probably very long."
+            },
+            {
+              "id": "b",
+              "text": "Most calls last about 52 seconds.",
+              "feedback": "Half of them last 38 seconds or less."
+            },
+            {
+              "id": "c",
+              "text": "There must be a mistake in the report.",
+              "feedback": "The two can be far apart."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What pulls a mean above the median?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The mean is much larger than the median. So the data are probably skewed right.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "try-compare",
+      "type": "check",
+      "title": "Compare",
+      "item": {
+        "id": "without-outlier",
+        "type": "numeric",
+        "skills": ["math.data.compare-distributions"],
+        "prompt": "The scores are 8, 9, 10, 11 and 42. The 42 is a typing error. It should be 12. By how much does the *mean* fall when you correct it?",
+        "answer": 6,
+        "hints": [
+          {
+            "text": "Find both means.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The sum falls from 80 to 50. The mean falls from 16 to 10.",
+        "difficulty": 1.8,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "This is how much the sum falls."
+          },
+          {
+            "answer": 0,
+            "feedback": "This is true for the median, and not for the mean."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "steady-choice",
+          "type": "choice",
+          "skills": ["math.data.compare-distributions"],
+          "prompt": "Two delivery services have the same median time of 3 days. Service A has an IQR of 1 day, and service B has one of 4 days. What is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A is typically faster.",
+              "feedback": "The medians are equal."
+            },
+            {
+              "id": "b",
+              "text": "B is typically faster.",
+              "feedback": "The medians are equal."
+            },
+            {
+              "id": "c",
+              "text": "A is easier to predict."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the IQR tell you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A smaller IQR means that the middle half lies closer together.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "fair-compare",
+          "type": "choice",
+          "skills": ["math.data.compare-distributions"],
+          "prompt": "Group A is symmetric. Group B has two large outliers. A report gives the mean for A and the median for B. What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A needs the median, and B needs the mean.",
+              "feedback": "For B, the outliers pull the mean away."
+            },
+            {
+              "id": "b",
+              "text": "It should use the median for both."
+            },
+            {
+              "id": "c",
+              "text": "Nothing. Each one fits its group.",
+              "feedback": "You can’t compare two different kinds of middle."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Are the two numbers of the same kind?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "To compare, you need the same measure. The median fits both groups.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Whose income?",
+      "body": "A politician says: “Mean income went up.” Could most people have the same income as before? Make up five incomes to show it."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Do storks bring babies?” Two things go together. Does one cause the other?"
+    }
+  ]
+}
