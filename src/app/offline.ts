@@ -105,11 +105,13 @@ export class SavedCourses {
     // One question for the whole list is much quicker than one for each file.
     const kept = new Set((await this.#cache.keys()).map(({ url }) => url))
     const isKept = (file: string) => kept.has(fileKey(this.#scope, this.#manifest, file))
+    const own = (courses[course] ?? []).filter((file) => file.startsWith(`content/courses/${course}/`))
     const all = new Set([...core, ...filesOf(this.#manifest, course)])
     return {
       saved: kept.has(markOf(this.#scope, course)),
       missing: [...all].reduce((sum, file) => sum + (isKept(file) ? 0 : files[file][1]), 0),
-      some: (courses[course] ?? []).some(isKept),
+      // A study model can be here because of another course.
+      some: own.some(isKept),
     }
   }
 
@@ -127,7 +129,15 @@ export class SavedCourses {
   /** Removes the files of the course. What the learner did there is not touched. */
   async remove(course: string): Promise<void> {
     await this.#cache.delete(markOf(this.#scope, course))
-    for (const file of this.#manifest.courses[course] ?? [])
-      await this.#cache.delete(fileKey(this.#scope, this.#manifest, file))
+    const { courses } = this.#manifest
+    const kept = new Set((await this.#cache.keys()).map(({ url }) => url))
+    // Courses can share a study model.
+    const needed = new Set(
+      Object.keys(courses)
+        .filter((other) => kept.has(markOf(this.#scope, other)))
+        .flatMap((other) => courses[other]),
+    )
+    for (const file of courses[course] ?? [])
+      if (!needed.has(file)) await this.#cache.delete(fileKey(this.#scope, this.#manifest, file))
   }
 }

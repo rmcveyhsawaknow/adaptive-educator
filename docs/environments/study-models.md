@@ -77,9 +77,9 @@ The petrol engine, against the [limits for a study model](../design/art-directio
 
 |        | Download | Triangles | Draw calls | Limits                   |
 | ------ | -------- | --------- | ---------- | ------------------------ |
-| Low    | 104 KB   | 9,932     | 31         | 150 KB, 10,000 and 40    |
-| Medium | 597 KB   | 57,884    | 36         | 1,500 KB, 60,000 and 60  |
-| High   | 1,665 KB | 163,440   | 36         | 6,000 KB, 250,000 and 60 |
+| Low    | 105 KB   | 9,796     | 31         | 150 KB, 10,000 and 40    |
+| Medium | 599 KB   | 57,528    | 36         | 1,500 KB, 60,000 and 60  |
+| High   | 1,619 KB | 158,436   | 36         | 6,000 KB, 250,000 and 60 |
 
 The faces of a cut add up to one draw call for each mesh of the shell.
 

@@ -13,7 +13,7 @@ After one visit the app opens without a connection. Courses the learner saves un
 
 These files are in the browser's cache storage. Learner data is somewhere else, in IndexedDB, and nothing described here reads or changes it.
 
-`scripts/offline.ts` runs at the end of a build. It writes `offline.json`, a list of every file with its hash, and bundles `src/offline/worker.ts` as `sw.js`. A new file in the build is included by itself. Courses go by the name of their folder, and models of tools by `assets/models/`. A study model belongs to each course whose files name it.
+`scripts/offline.ts` runs at the end of a build. It writes `offline.json`, a list of every file with its hash, and bundles `src/offline/worker.ts` as `sw.js`. A new file in the build is included by itself. Courses go by the name of their folder, and models of tools by `assets/models/`. A study model belongs to each course whose files name it. When a saved course is removed, a model stays as long as another saved course shows it.
 
 ## Updates
 

@@ -24,9 +24,12 @@ import { CRANK, pose as motion, ROD } from './petrol-engine-motion.ts'
 
 const { PI, cos, sin } = Math
 const BORE = 0.04
-const DECK = 0.2
+const DECK = 0.22
+/** From the piston's pin to its top. At the top of a stroke it almost touches the head. */
+const CROWN = 0.048
 const VALVE = { x: 0.024, y: 0.232, radius: 0.0125, top: 0.312 }
-const CAM_Y = 0.33
+/** The round side of a cam rests on the top of its valve, and the tip pushes the valve down by its lift. */
+const CAM_Y = VALVE.top + 0.0015 + 0.0085
 const PORT_Y = 0.25
 const BACK = -0.074
 const WHEEL = 0.0108
@@ -135,7 +138,7 @@ export function build(tier: Tier): StudySource {
     [BORE + 0.0006, 0.082],
     [0.0525, 0.082],
   ]
-  const fins = by(6, 9, 10)
+  const fins = by(5, 10, 11)
   const pitch = (DECK - 0.082 - 0.012) / fins
   for (let i = 0; i < fins; i++) {
     const y = 0.09 + i * pitch
@@ -157,11 +160,10 @@ export function build(tier: Tier): StudySource {
   const [top, wide, deep] = [0.274, 0.07, 0.066]
   const [low, high] = [PORT_Y - 0.0115, PORT_Y + 0.0115]
   const seat = [VALVE.x - VALVE.radius + 0.0012, VALVE.x + VALVE.radius - 0.0012] as const
+  /** The floor of a passage, from the seat of its valve to the side of the head. */
   const under = (side: number) => {
     const shape = new Shape()
-    shape.moveTo(side * wide, DECK)
-    shape.lineTo(side * (BORE + 0.0006), DECK)
-    shape.lineTo(side * (seat[1] + 0.002), VALVE.y)
+    shape.moveTo(side * wide, VALVE.y)
     shape.lineTo(side * seat[1], VALVE.y)
     shape.quadraticCurveTo(side * (seat[1] + 0.001), low, side * (seat[1] + 0.013), low)
     shape.lineTo(side * wide, low)
@@ -174,20 +176,37 @@ export function build(tier: Tier): StudySource {
   middle.lineTo(seat[0], VALVE.y)
   middle.quadraticCurveTo(seat[0], high, 0.034, high)
   middle.lineTo(wide, high).lineTo(wide, top).lineTo(-wide, top).closePath()
-  const slice = 0.0115
-  // The slices stand a hair apart, so that no two faces lie in the same place.
+  // Wider than a valve, so that its disc has room
+  const slice = 0.0128
+  // The solids stand a hair apart, so that no two faces lie in the same place.
   const gap = 0.0002
   for (const shape of [under(-1), under(1), middle])
     head(plate(shape, gap - slice, slice - gap), 'cast', COLORS.cast)
   const block = polygon([
-    [-wide, DECK],
-    [wide, DECK],
+    [-wide, VALVE.y],
+    [wide, VALVE.y],
     [wide, top],
     [-wide, top],
   ])
   head(plate(block, slice, deep), 'cast', COLORS.cast)
   head(plate(block, -deep, -slice), 'cast', COLORS.cast)
-  for (const y of fine ? [0.206, 0.2145, 0.223, 0.2675] : [0.21, 0.225])
+  // Below them lies the space above the piston, as wide as the cylinder.
+  const floor = polygon([
+    [-wide, -deep],
+    [wide, -deep],
+    [wide, deep],
+    [-wide, deep],
+  ])
+  floor.holes.push(
+    new Path(
+      Array.from({ length: round }, (_, i) => {
+        const a = (-i / round) * 2 * PI
+        return new Vector2((BORE + 0.0006) * cos(a), (BORE + 0.0006) * sin(a))
+      }),
+    ),
+  )
+  head(layer(floor, DECK, VALVE.y - gap), 'cast', COLORS.cast)
+  for (const y of fine ? [0.2222, 0.2675] : [0.2222])
     head(
       layer(ring(0.084, 0.078, 0.012, [wide - 0.0005, deep - 0.0005, 0.001]), y, y + 0.0032, 0.0008),
       'cast',
@@ -231,29 +250,53 @@ export function build(tier: Tier): StudySource {
 
   // A can around the crank, lying along z, with a neck up to the cylinder
   const crankcase = body('crankcase', 'crankcase')
+  const [outer, bore, end] = [0.088, 0.0795, 0.045]
+  crankcase(
+    latheZ([
+      [0, 0.062],
+      [0.026, 0.062],
+      [0.028, 0.057],
+      [0.08, 0.056],
+      [outer, 0.048],
+      [outer, end],
+      [bore, end],
+      [0.079, 0.047],
+      [0.022, 0.048],
+      [0.018, 0.052],
+      [0, 0.054],
+    ]),
+    'cast',
+    COLORS.castDark,
+  )
   crankcase(
     latheZ([
       [0.0135, -0.062],
       [0.026, -0.062],
       [0.028, -0.057],
       [0.08, -0.056],
-      [0.088, -0.048],
-      [0.088, 0.048],
-      [0.08, 0.056],
-      [0.028, 0.057],
-      [0.026, 0.062],
-      [0, 0.062],
-      [0, 0.054],
-      [0.018, 0.052],
-      [0.022, 0.048],
-      [0.079, 0.047],
-      [0.0795, 0.044],
-      [0.0795, -0.044],
+      [outer, -0.048],
+      [outer, -end],
+      [bore, -end],
       [0.079, -0.047],
       [0.022, -0.048],
       [0.0135, -0.05],
       [0.0135, -0.062],
     ]),
+    'cast',
+    COLORS.castDark,
+  )
+  // Between its two ends the can is open at the top, where the rod and the piston come down.
+  const opening = BORE + 0.004
+  const arc = (radius: number): [number, number][] => {
+    const from = PI / 2 + Math.asin(opening / radius)
+    const turn = 2 * PI - 2 * Math.asin(opening / radius)
+    return Array.from({ length: round + 1 }, (_, i) => {
+      const a = from + (i / round) * turn
+      return [radius * cos(a), radius * sin(a)]
+    })
+  }
+  crankcase(
+    plate(polygon([...arc(outer), ...arc(bore).reverse()]), 0.0002 - end, end - 0.0002),
     'cast',
     COLORS.castDark,
   )
@@ -297,12 +340,13 @@ export function build(tier: Tier): StudySource {
 
   // --- Turns the wheel ---
   const piston = body('piston', 'piston')
+  const rings = [CROWN - 0.0065, CROWN - 0.0135, CROWN - 0.0205]
   const skirt: [number, number][] = [
-    [0, 0.03],
-    [BORE - 0.003, 0.03],
-    [BORE - 0.0005, 0.0285],
+    [0, CROWN],
+    [BORE - 0.003, CROWN],
+    [BORE - 0.0005, CROWN - 0.0015],
   ]
-  for (const y of [0.0235, 0.0165, 0.0095])
+  for (const y of rings)
     if (fine)
       skirt.push(
         [BORE - 0.0005, y + 0.0016],
@@ -313,12 +357,12 @@ export function build(tier: Tier): StudySource {
   skirt.push(
     [BORE - 0.0005, -0.03],
     [BORE - 0.004, -0.03],
-    [BORE - 0.0045, 0.004],
-    [BORE - 0.012, 0.02],
-    [0, 0.021],
+    [BORE - 0.0045, 0.018],
+    [BORE - 0.012, 0.036],
+    [0, 0.037],
   )
   piston(lathe(skirt), 'machined', COLORS.piston)
-  for (const y of [0.0235, 0.0165, 0.0095])
+  for (const y of rings)
     piston(
       fine
         ? lathe([
@@ -764,7 +808,7 @@ export function build(tier: Tier): StudySource {
   const turned = (angle: number) => new Quaternion().setFromAxisAngle(FRONT, angle)
   const pose = (phase: number): Record<string, Pose> => {
     const now = motion(phase)
-    const crown = now.pin + 0.03
+    const crown = now.pin + CROWN
     const gone = new Vector3(1e-5, 1e-5, 1e-5)
     const room = new Vector3(1, VALVE.y - 0.0025 - crown, 1)
     const gas = (kind: number) => ({
@@ -801,7 +845,7 @@ export function build(tier: Tier): StudySource {
       },
     }
   }
-  return { bodies, pose, frames: by(48, 144, 144) }
+  return { bodies, pose, frames: by(48, 144, 144), jumps: [0.5, 0.75] }
 }
 
 class Helix extends Curve<Vector3> {

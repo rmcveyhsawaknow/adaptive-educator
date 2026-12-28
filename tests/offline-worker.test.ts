@@ -294,3 +294,26 @@ it('answers a request for a piece of a sound', async () => {
   expect(await text(get('bytes=7-'))).toBe('789')
   expect((await get('bytes=10-')).status).toBe(416)
 })
+
+it('keeps a study model for the other saved course when one is removed', async () => {
+  const beat = '{"model":"heart"}'
+  const manifest = publish({
+    'index.html': 'page 1',
+    'content/models/heart.json': '{}',
+    'content/models/media/heart/low.glbz': 'light',
+    'content/courses/a/labs/beat.json': beat,
+    'content/courses/b/labs/beat.json': `${beat} `,
+  })
+  vi.stubGlobal('document', { baseURI: SCOPE })
+  const { SavedCourses } = await import('../src/app/offline')
+  const saved = await SavedCourses.open()
+  await saved.save('a')
+  expect(await saved.check('b')).toMatchObject({ saved: false, some: false })
+  await saved.save('b')
+  await saved.remove('a')
+  expect(await saved.check('a')).toMatchObject({ saved: false, some: false })
+  expect(await saved.check('b')).toMatchObject({ saved: true, missing: 0 })
+  await saved.remove('b')
+  expect([...cache.kept.keys()].join()).not.toContain('heart')
+  expect(manifest.courses.a).toContain('content/models/heart.json')
+})

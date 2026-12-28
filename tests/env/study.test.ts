@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { gunzipSync } from 'node:zlib'
 import { readFileSync } from 'node:fs'
-import { Raycaster, Vector3, type Object3D } from 'three'
+import { Box3, Raycaster, Vector3, type Object3D } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { World } from '../../src/env/interaction/world'
 import {
@@ -165,7 +165,7 @@ describe('the petrol engine', () => {
   it('holds still at a step and moves on when it runs', () => {
     const at = (step: number, running: boolean) =>
       advance(PETROL_ENGINE, 0.9, { step, running, speed: 0.5, delta: 0.5 })
-    expect(at(2, false)).toBe(0.4)
+    expect(at(2, false)).toBe(0.46)
     expect(at(0, false)).toBe(0.9)
     expect(at(0, true)).toBeCloseTo(0.15)
   })
@@ -227,6 +227,34 @@ describe('the drawn petrol engine', async () => {
     const top = height(0)
     expect(top - height(0.25)).toBeCloseTo(2 * CRANK, 3)
     expect(height(0.5)).toBeCloseTo(top, 3)
+  })
+
+  it('pushes each valve open with the tip of its cam', () => {
+    const [cam, valve] = [
+      scene.getObjectByName('inlet-cam-body')!,
+      scene.getObjectByName('inlet-valve-body')!,
+    ]
+    for (const phase of [0, 0.125, 0.5]) {
+      at(phase)
+      const top = new Box3().setFromObject(valve, true).max.y
+      // Straight up from the valve, the first thing is the lobe.
+      const above = valve.getWorldPosition(new Vector3()).setY(top - 0.002)
+      const [hit] = new Raycaster(above, new Vector3(0, 1, 0)).intersectObject(cam, true)
+      expect(hit!.point.y - top, `at ${phase}`).toBeCloseTo(0, 3)
+    }
+  })
+
+  it('leaves room for the piston and the rod', () => {
+    for (const phase of [0, 0.25]) {
+      at(phase)
+      const [piston, head] = ['piston', 'head'].map((id) =>
+        new Box3().setFromObject(scene.getObjectByName(id)!, true),
+      )
+      expect(piston!.max.y).toBeLessThanOrEqual(head!.min.y)
+    }
+    // Nothing of the case is in the way below the cylinder.
+    const down = new Raycaster(new Vector3(0, 0.1, 0.01), new Vector3(0, -1, 0), 0, 0.1)
+    expect(down.intersectObject(scene.getObjectByName('crankcase')!, true)).toEqual([])
   })
 
   it('turns clockwise, seen from the front', () => {

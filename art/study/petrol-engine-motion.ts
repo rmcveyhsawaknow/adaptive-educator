@@ -2,7 +2,7 @@
 // content/models/petrol-engine.json.
 
 export const CRANK = 0.035
-export const ROD = 0.12
+export const ROD = 0.136
 export const VALVE_LIFT = 0.008
 const { PI, cos, sin, sqrt, abs, max } = Math
 

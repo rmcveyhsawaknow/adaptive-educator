@@ -46,6 +46,8 @@ export interface StudySource {
   pose?(phase: number): Record<string, Pose>
   /** How many moments of one cycle are stored. Between them the motion is a straight line. */
   frames?: number
+  /** Moments, each on a frame, when something changes at once, such as one color of gas to the next. */
+  jumps?: readonly number[]
 }
 
 /** The places of one body's points, joined for each surface. */
@@ -184,11 +186,15 @@ const same = (a: readonly number[], b: readonly number[]) => a.every((n, i) => M
 
 /** Writes a model as a glTF document: one node for each part, and under it one for each body. */
 export async function write(source: StudySource): Promise<Document> {
-  const { bodies, pose = (): Record<string, Pose> => ({}), frames = 96 } = source
+  const { bodies, pose = (): Record<string, Pose> => ({}), frames = 96, jumps = [] } = source
   const document = new Document()
   const buffer = document.createBuffer()
   const scene = document.createScene()
-  const samples = Array.from({ length: frames + 1 }, (_, i) => pose(Math.min(i / frames, 1 - 1e-9)))
+  const moments = [
+    ...Array.from({ length: frames + 1 }, (_, i) => i / frames),
+    ...jumps.map((at) => at - 1e-4),
+  ].sort((a, b) => a - b)
+  const samples = moments.map((at) => pose(Math.min(at, 1 - 1e-9)))
   const rest = samples[0]
   const full = (at: Pose = {}) => ({
     translation: (at.position ?? new Vector3()).toArray(),
@@ -282,14 +288,11 @@ export async function write(source: StudySource): Promise<Document> {
   }
 
   const animation = document.createAnimation('cycle')
-  const times = accessor(
-    'SCALAR',
-    Float32Array.from(samples, (_, i) => i / frames),
-  )
+  const times = accessor('SCALAR', Float32Array.from(moments))
   for (const { name, laps = 0 } of bodies)
     for (const path of tracks.get(name)!) {
       // A lap ends just before the next one starts, so the chain never runs back.
-      const moments = laps
+      const input = laps
         ? accessor(
             'SCALAR',
             Float32Array.from({ length: laps * 2 }, (_, i) => ((i + 1) >> 1) / laps - (i % 2) * 1e-5),
@@ -299,7 +302,7 @@ export async function write(source: StudySource): Promise<Document> {
         ? Float32Array.from({ length: laps * 2 }, (_, i) => i % 2)
         : Float32Array.from(samples.flatMap((sample) => full(sample[name])[path]))
       const type = path === 'weights' ? 'SCALAR' : path === 'rotation' ? 'VEC4' : 'VEC3'
-      const sampler = document.createAnimationSampler().setInput(moments).setOutput(accessor(type, values))
+      const sampler = document.createAnimationSampler().setInput(input).setOutput(accessor(type, values))
       animation.addSampler(sampler)
       animation.addChannel(
         document
