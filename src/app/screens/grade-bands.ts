@@ -6,4 +6,5 @@ export const GRADE_BANDS: Record<GradeBand, string> = {
   '6-8': 'Grades 6-8',
   '9-12': 'Grades 9-12',
   adult: 'Adults',
+  'college-career': 'College and career',
 }

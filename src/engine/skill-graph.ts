@@ -1,5 +1,5 @@
 // Skills, how they build on each other, and the public standards they match.
-import { difficultyOf, type Challenge } from './scale.ts'
+import { difficultyOf, LAST_GRADE, type Challenge } from './scale.ts'
 
 /** The eight kinds of strength. See docs/adaptive/model.md, section 5. */
 export const DIMENSIONS = [
@@ -18,7 +18,7 @@ export interface SkillNode {
   /** Subject, domain and skill joined by dots, for example "math.fractions.equivalence". */
   id: string
   name: string
-  /** The school year it is usually learned, from kindergarten (0) to 12. */
+  /** The school year it is usually learned, from kindergarten (0) to 12. 13 to 16 are the years after school. */
   grade: number
   /** "on-grade" unless set. */
   challenge?: Challenge | undefined
@@ -31,16 +31,27 @@ export interface SkillNode {
   baseline: boolean
 }
 
-export type GradeBandId = 'k-2' | '3-5' | '6-8' | '9-12'
+export type GradeBandId = 'k-2' | '3-5' | '6-8' | '9-12' | 'college-career'
 
 export interface SkillProblem {
   skill: string
-  field: 'id' | 'prerequisites' | 'standards' | 'aptitudes'
+  field: 'id' | 'prerequisites' | 'standards' | 'aptitudes' | 'baseline'
   message: string
 }
 
 export const bandOf = (grade: number): GradeBandId =>
-  grade <= 2 ? 'k-2' : grade <= 5 ? '3-5' : grade <= 8 ? '6-8' : '9-12'
+  grade <= 2
+    ? 'k-2'
+    : grade <= 5
+      ? '3-5'
+      : grade <= 8
+        ? '6-8'
+        : grade <= LAST_GRADE
+          ? '9-12'
+          : 'college-career'
+
+/** Learned after grade 12, in college or in training for a career. */
+export const isAfterSchool = ({ grade }: Pick<SkillNode, 'grade'>): boolean => grade > LAST_GRADE
 
 export const subjectOf = (id: string): string => id.split('.')[0]!
 
@@ -66,6 +77,14 @@ export function checkSkills(skills: readonly SkillNode[]): SkillProblem[] {
         report('prerequisites', `"${id}" is taught in a later grade than "${skill.id}"`)
       else if (skill.baseline && !needed.baseline)
         report('prerequisites', `"${skill.id}" is baseline, so its prerequisite "${id}" must be too`)
+    }
+    if (isAfterSchool(skill)) {
+      if (skill.baseline) report('baseline', 'A skill after grade 12 cannot be baseline')
+      if (!skill.prerequisites.length)
+        report(
+          'prerequisites',
+          'A skill after grade 12 needs a prerequisite, so learners can find the way to it',
+        )
     }
     const total = Object.values(skill.aptitudes).reduce<number>((sum, weight) => sum + (weight ?? 0), 0)
     if (Math.abs(total - 1) > 1e-6) report('aptitudes', 'The aptitude weights must add up to 1')

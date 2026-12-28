@@ -28,7 +28,7 @@ const FAMILIES: Record<Field['family'], string> = {
   technical: 'Technical fields',
   advanced: 'Advanced study',
 }
-const BANDS = ['k-2', '3-5', '6-8', '9-12', 'adult']
+const BANDS = ['k-2', '3-5', '6-8', '9-12', 'adult', 'college-career']
 /** The address that shows a picture of the wiki on every page, also on the home page. */
 const PICTURES = `https://raw.githubusercontent.com/wiki/${REPOSITORY}/images/`
 

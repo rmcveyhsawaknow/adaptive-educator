@@ -1,6 +1,6 @@
 // The interest inventory: what each statement asks, for each age. All wording is original. Do not copy
 // statements from the O*NET Interest Profiler or other instruments (docs/adaptive/model.md, section 6).
-import type { GradeBand } from '../schema/content.ts'
+import type { LearnerBand } from '../schema/content.ts'
 import { INTERESTS, type Interest } from './interests.ts'
 
 export interface Statement {
@@ -172,7 +172,7 @@ const THREE = [
 const older = inventory('older', OLDER, FIVE)
 
 /** Statements for kindergarten to grade 2 are read aloud and shown with a picture. */
-export const INVENTORIES: Record<GradeBand, Inventory> = {
+export const INVENTORIES: Record<LearnerBand, Inventory> = {
   'k-2': { ...inventory('young', YOUNG, THREE), question: 'Would you like to do this?' },
   '3-5': inventory('child', CHILD, FIVE),
   '6-8': inventory('teen', TEEN, FIVE),
