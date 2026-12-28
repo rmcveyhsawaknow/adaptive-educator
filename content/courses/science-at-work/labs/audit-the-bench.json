@@ -1,0 +1,419 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "audit-the-bench",
+  "minutes": 26,
+  "title": "Audit the bench",
+  "summary": "Check a notebook, use a data sheet, get ready safely and write an honest report.",
+  "place": {
+    "bay": "chemistry-bench"
+  },
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.labwork.good-practice",
+    "science.labwork.chemical-safety",
+    "science.labwork.research-ethics"
+  ],
+  "difficulty": 2.8,
+  "goal": "You check a small lab before its customers come. The cases are made up. The cards and charts lie on the work table. The beaker and the bottles stand on the chemistry bench. Do parts 1 to 4 in order.\n\n1. Four entries from the notebook are on cards. Put each on “Can stay as it is” or “Not acceptable”.\n2. A technician will use an acid cleaner. Put three of the four questions on the section of the data sheet that answers them: 4, 7 or 8. One card is left over.\n3. Now get ready yourself. Look at the eyewash, and put on the coat and the goggles. Rinse the beaker in the sink. Then practice the order for thinning an acid: water first, one pour, and then one pour of vinegar. Vinegar is weak, so one pour is safe here. A strong acid is different. It goes into plenty of water *slowly*, a little at a time, in a hood, with splash goggles, the right gloves and a trained person beside you.\n4. Ten samples were tested, and one was odd. Nobody found a reason. Put the one honest sentence on the chart “Report”.",
+  "materials": [
+    {
+      "id": "coat",
+      "name": "Lab coat",
+      "equipment": "lab-coat"
+    },
+    {
+      "id": "goggles",
+      "name": "Safety goggles",
+      "equipment": "safety-goggles"
+    },
+    {
+      "id": "eyewash",
+      "name": "Eyewash",
+      "equipment": "eyewash"
+    },
+    {
+      "id": "sink",
+      "name": "Sink",
+      "equipment": "sink"
+    },
+    {
+      "id": "beaker",
+      "name": "Beaker",
+      "equipment": "beaker"
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "equipment": "water"
+    },
+    {
+      "id": "vinegar",
+      "name": "Vinegar",
+      "equipment": "vinegar"
+    },
+    {
+      "id": "stays",
+      "name": "Chart “Can stay as it is”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "fault",
+      "name": "Chart “Not acceptable”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "four",
+      "name": "Chart “Section 4: first aid”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "seven",
+      "name": "Chart “Section 7: handling and storage”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "eight",
+      "name": "Chart “Section 8: protection”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "report",
+      "name": "Chart “Report”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "full",
+      "name": "Card “May 4, 2026, 10:15, scale 3, method 2: lot 88, 12.050 g. JM”",
+      "equipment": "card"
+    },
+    {
+      "id": "struck",
+      "name": "Card “8.310 g crossed out with one line, 8.130 g, misread, JM, May 4, 2026, 11:20”",
+      "equipment": "card"
+    },
+    {
+      "id": "fluid",
+      "name": "Card “Correction fluid under the number 0.52”",
+      "equipment": "card"
+    },
+    {
+      "id": "later",
+      "name": "Card “Friday: wrote down the readings of Monday from memory”",
+      "equipment": "card"
+    },
+    {
+      "id": "hand",
+      "name": "Card “It splashed in my eye. What now?”",
+      "equipment": "card"
+    },
+    {
+      "id": "shelf",
+      "name": "Card “Must it be kept cool?”",
+      "equipment": "card"
+    },
+    {
+      "id": "glove",
+      "name": "Card “Do I need a face shield?”",
+      "equipment": "card"
+    },
+    {
+      "id": "boil",
+      "name": "Card “At what temperature does it boil?”",
+      "equipment": "card"
+    },
+    {
+      "id": "all-ten",
+      "name": "Card “10 tested. 9 were 5.0 to 5.2, and one was 6.4. No fault found.”",
+      "equipment": "card"
+    },
+    {
+      "id": "nine",
+      "name": "Card “9 tested. All were 5.0 to 5.2.”",
+      "equipment": "card"
+    },
+    {
+      "id": "typical",
+      "name": "Card “10 tested. All were about 5.”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "notebook-stage",
+      "title": "The notebook",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-full",
+          "instruction": "Put the card “May 4, 2026, 10:15, scale 3, method 2: lot 88, 12.050 g. JM” on “Can stay as it is” or “Not acceptable”.",
+          "action": "place",
+          "target": "full",
+          "to": "stays",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can a stranger see what, when, who and with what?",
+          "feedback": "Go through what, when, who and with what."
+        },
+        {
+          "id": "put-struck",
+          "instruction": "Put the card “8.310 g crossed out with one line, 8.130 g, misread, JM, May 4, 2026, 11:20” on “Can stay as it is” or “Not acceptable”.",
+          "action": "place",
+          "target": "struck",
+          "to": "stays",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can a stranger see the first number, and check who, when and why?",
+          "feedback": "Can you still read the first number? Is there a reason, a name and a date?"
+        },
+        {
+          "id": "put-fluid",
+          "instruction": "Put the card “Correction fluid under the number 0.52” on “Can stay as it is” or “Not acceptable”.",
+          "action": "place",
+          "target": "fluid",
+          "to": "fault",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can a stranger see the first number, and check who, when and why?",
+          "feedback": "Can you still read the first number?"
+        },
+        {
+          "id": "put-later",
+          "instruction": "Put the card “Friday: wrote down the readings of Monday from memory” on “Can stay as it is” or “Not acceptable”.",
+          "action": "place",
+          "target": "later",
+          "to": "fault",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can a stranger see the first number, and check who, when and why?",
+          "feedback": "When must raw data be written down?"
+        }
+      ]
+    },
+    {
+      "id": "sheet-stage",
+      "title": "The data sheet",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-hand",
+          "instruction": "Put the card “It splashed in my eye. What now?” on the section that answers it.",
+          "action": "place",
+          "target": "hand",
+          "to": "four",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of what each section is for: first aid, storage, or protection.",
+          "feedback": "Which section has what to do in the first seconds?"
+        },
+        {
+          "id": "put-shelf",
+          "instruction": "Put the card “Must it be kept cool?” on the section that answers it.",
+          "action": "place",
+          "target": "shelf",
+          "to": "seven",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of what each section is for: first aid, storage, or protection.",
+          "feedback": "Which section says how to keep it?"
+        },
+        {
+          "id": "put-glove",
+          "instruction": "Put the card “Do I need a face shield?” on the section that answers it.",
+          "action": "place",
+          "target": "glove",
+          "to": "eight",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Think of what each section is for: first aid, storage, or protection.",
+          "feedback": "Which section says what to wear?"
+        }
+      ]
+    },
+    {
+      "id": "ready-stage",
+      "title": "Get ready",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "find-eyewash",
+          "instruction": "Look closely at the eyewash, so that you know the way before you need it.",
+          "action": "inspect",
+          "target": "eyewash",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is at the safety station.",
+          "find": true
+        },
+        {
+          "id": "coat-on",
+          "instruction": "Put on the lab coat.",
+          "action": "wear",
+          "target": "coat",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is at the safety station."
+        },
+        {
+          "id": "goggles-on",
+          "instruction": "Put on the safety goggles.",
+          "action": "wear",
+          "target": "goggles",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are at the safety station."
+        }
+      ]
+    },
+    {
+      "id": "mix-stage",
+      "title": "Water first",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "rinse",
+          "instruction": "Rinse the beaker in the sink.",
+          "action": "use",
+          "target": "sink",
+          "with": "beaker",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Pick up the beaker. Then use it on the sink.",
+          "feedback": "Pick up the beaker, and use it on the sink."
+        },
+        {
+          "id": "water-in",
+          "instruction": "Pour water into the beaker, one time.",
+          "action": "use",
+          "target": "beaker",
+          "with": "water",
+          "check": {
+            "type": "range",
+            "property": "volume",
+            "min": 50,
+            "max": 50,
+            "unit": "mL"
+          },
+          "hint": "The water comes before the acid.",
+          "feedback": "The beaker needs one pour of water and no vinegar yet. If something else went in, empty it into the sink and start again."
+        },
+        {
+          "id": "vinegar-in",
+          "instruction": "Now pour vinegar into the water, one time. A strong acid would go in slowly, a little at a time.",
+          "action": "use",
+          "target": "beaker",
+          "with": "vinegar",
+          "check": {
+            "type": "range",
+            "property": "volume",
+            "min": 100,
+            "max": 100,
+            "unit": "mL"
+          },
+          "hint": "The acid goes into the water.",
+          "feedback": "The beaker needs one pour of each. If more went in, empty it into the sink and start with water."
+        }
+      ]
+    },
+    {
+      "id": "report-stage",
+      "title": "The report",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-report",
+          "instruction": "Put the one honest sentence about the ten samples on the chart “Report”.",
+          "action": "place",
+          "target": "all-ten",
+          "to": "report",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which sentence tells the reader everything that you know?",
+          "feedback": "What would the reader not learn from this sentence?"
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "no-goggles-water",
+      "name": "Working without goggles",
+      "severity": "caution",
+      "teaching": "Put on goggles before anything is poured, and keep them on until you are done.",
+      "sources": ["school-guide"],
+      "rule": {
+        "type": "require-before",
+        "step": "goggles-on",
+        "before": "water-in"
+      }
+    },
+    {
+      "id": "no-goggles-vinegar",
+      "name": "Working without goggles",
+      "severity": "caution",
+      "teaching": "Vinegar stings in the eyes, and a strong acid can burn them badly. Put your goggles on first.",
+      "sources": ["school-guide", "hcl"],
+      "rule": {
+        "type": "require-before",
+        "step": "goggles-on",
+        "before": "vinegar-in"
+      }
+    },
+    {
+      "id": "acid-first",
+      "name": "Acid before water",
+      "severity": "caution",
+      "teaching": "Water goes in first. With a strong acid, water poured on top can boil at once and throw acid at you.",
+      "sources": ["school-guide", "sulfuric"],
+      "rule": {
+        "type": "require-before",
+        "step": "water-in",
+        "before": "vinegar-in"
+      }
+    }
+  ],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.7,
+      "order": 0.1,
+      "safety": 0.2,
+      "time": 0
+    },
+    "targetMinutes": 26,
+    "passScore": 0.7
+  },
+  "sources": ["lab-standard", "glp", "sds", "school-guide", "misconduct"]
+}

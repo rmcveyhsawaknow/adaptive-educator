@@ -409,6 +409,26 @@ describe('the labs of Time, mass and units', () => {
   })
 })
 
+describe('the bench of Science at work', () => {
+  it('stops acid before water, and lets the learner go on in the right order', async () => {
+    const { session, upTo, attempt, act } = await startLab('science-at-work', 'audit-the-bench')
+    upTo('water-in')
+    act('beaker', 'use', 'vinegar')
+    expect(session.alarm?.name).toBe('Acid before water')
+    session.goOn()
+    attempt('water-in')
+    attempt('vinegar-in')
+    expect(session.isDone('vinegar-in')).toBe(true)
+  })
+
+  it('warns when the goggles are still off', async () => {
+    const { session, upTo, act } = await startLab('science-at-work', 'audit-the-bench')
+    upTo('goggles-on')
+    act('beaker', 'use', 'water')
+    expect(session.alarm?.name).toBe('Working without goggles')
+  })
+})
+
 describe('the ramp of Forces at work', () => {
   it('does not take run 3 or the design with the weight off the cart', async () => {
     const { session, upTo, attempt, act } = await startLab('forces-at-work', 'more-pull-more-mass')
