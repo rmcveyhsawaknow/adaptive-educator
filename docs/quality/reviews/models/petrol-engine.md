@@ -3,7 +3,7 @@
 - Verdict: passed
 - Fingerprint: 62bc22b862294c70
 - Reviewed: 2026-12-28
-- Reviewer: a second agent that did not make the model, for the pull request PRNUM
+- Reviewer: a second agent that did not make the model, for the pull request 533
 
 ## Points
 
@@ -32,13 +32,13 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 | Place | What was wrong | Level | Fixed in |
 | --- | --- | --- | --- |
-| Timing chain | It ran through the fins and the head | Fix first | #PRNUM |
-| Step Time | The cut open view hides the chain that the text is about, and both valves were shut | Fix first | #PRNUM |
-| Spark | It came late, and nothing said how a real engine differs | Fix first | #PRNUM |
-| Size and speed | Two descriptions did not agree, and the speeds looked like facts | Fix first | #PRNUM |
-| Fuel and air, in the 3D room | The gas had the wrong color while the whole engine was pointed at | Fix first | #PRNUM |
-| What the model simplifies | The muffler, the way of the oil and the levers of other engines were missing | Can wait | #PRNUM |
-| Words | British and American spelling were mixed | Can wait | #PRNUM |
+| Timing chain | It ran through the fins and the head | Fix first | #533 |
+| Step Time | The cut open view hides the chain that the text is about, and both valves were shut | Fix first | #533 |
+| Spark | It came late, and nothing said how a real engine differs | Fix first | #533 |
+| Size and speed | Two descriptions did not agree, and the speeds looked like facts | Fix first | #533 |
+| Fuel and air, in the 3D room | The gas had the wrong color while the whole engine was pointed at | Fix first | #533 |
+| What the model simplifies | The muffler, the way of the oil and the levers of other engines were missing | Can wait | #533 |
+| Words | British and American spelling were mixed | Can wait | #533 |
 
 ## Not checked
 

@@ -3,7 +3,7 @@
 - Verdict: passed
 - Fingerprint: cb0ff38de72afe9c
 - Reviewed: 2026-12-28
-- Reviewer: a second agent that did not make the model, for the pull request PRNUM
+- Reviewer: a second agent that did not make the model, for the pull request 533
 
 ## Points
 
@@ -33,14 +33,14 @@ Tick a point only after checking it yourself. If one does not apply, tick it and
 
 | Place | What was wrong | Level | Fixed in |
 | --- | --- | --- | --- |
-| Left coronary artery | It began beside the pulmonary artery and not at the aorta | Fix first | #PRNUM |
-| Step Out, cut open | The way from the right ventricle to the lungs is in the half that is cut away, and nothing said so | Fix first | #PRNUM |
-| Sources of the parts | Flaps, veins, wall and branches cited pages that do not name them | Fix first | #PRNUM |
-| Step Top up | The ventricles looked empty | Fix first | #PRNUM |
-| What the model simplifies | The coronary veins, the small muscles of the valves and the length of a faster beat were missing | Can wait | #PRNUM |
-| Step Out, cut open | A sliver of blue blood lay inside the wall between the ventricles | Can wait | #PRNUM |
-| Fat on the outside | It covered most of the left ventricle | Can wait | #PRNUM |
-| A quote | It had a full stop that is not on the page | Fix first | #PRNUM |
+| Left coronary artery | It began beside the pulmonary artery and not at the aorta | Fix first | #533 |
+| Step Out, cut open | The way from the right ventricle to the lungs is in the half that is cut away, and nothing said so | Fix first | #533 |
+| Sources of the parts | Flaps, veins, wall and branches cited pages that do not name them | Fix first | #533 |
+| Step Top up | The ventricles looked empty | Fix first | #533 |
+| What the model simplifies | The coronary veins, the small muscles of the valves and the length of a faster beat were missing | Can wait | #533 |
+| Step Out, cut open | A sliver of blue blood lay inside the wall between the ventricles | Can wait | #533 |
+| Fat on the outside | It covered most of the left ventricle | Can wait | #533 |
+| A quote | It had a full stop that is not on the page | Fix first | #533 |
 
 ## Not checked
 
