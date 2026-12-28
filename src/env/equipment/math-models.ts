@@ -1,8 +1,6 @@
 import {
   BoxGeometry,
   BufferGeometry,
-  CanvasTexture,
-  CircleGeometry,
   Color,
   DoubleSide,
   Float32BufferAttribute,
@@ -11,36 +9,18 @@ import {
   InstancedMesh,
   Matrix4,
   Mesh,
-  MeshBasicMaterial,
   MeshLambertMaterial,
-  PlaneGeometry,
-  SRGBColorSpace,
   type Object3D,
 } from 'three'
 import { COLOR, Kit } from '../look'
-import {
-  bagOf,
-  cubesOf,
-  labelsOf,
-  layersOf,
-  lineOf,
-  MATH_TABLE,
-  MOST_MARKS,
-  SOLIDS,
-  sidesOf,
-  widthOfShape,
-  written,
-} from './math-table'
+import { plate, type MathModel } from './plate'
+import { buildGraph } from './graph-models'
+import { GRAPHS } from './graph'
+import { bagOf, cubesOf, layersOf, MATH_TABLE, SOLIDS, sidesOf, widthOfShape } from './math-table'
+import { labelsOf, lineOf, MOST_MARKS, written } from './numbers'
 import type { Values } from './outfit'
 
-/** A model that can follow the settings of its thing. It is built as wide as it can get. */
-export interface MathModel {
-  object: Group
-  follow?: (read: (property: string) => number) => void
-}
-
 const { PI } = Math
-const hex = (color: number) => `#${color.toString(16).padStart(6, '0')}`
 
 /** A small cube of the base-ten set, in meters. All pieces keep their true proportions. */
 const UNIT = 0.014
@@ -91,36 +71,6 @@ function shapePiece(values?: Values): MathModel {
   )
   object.children[0]!.scale.x = widthOfShape(values)
   return { object }
-}
-
-/** Writing on a flat plate. Tests build models without a browser, which then stay blank. */
-function plate(
-  width: number,
-  depth: number,
-  pixels: number,
-  write: (context: CanvasRenderingContext2D, scale: number) => void,
-  round = false,
-): Object3D {
-  const material = new MeshBasicMaterial({ color: COLOR.paper })
-  if (typeof document !== 'undefined') {
-    const canvas = document.createElement('canvas')
-    const scale = pixels / Math.max(width, depth)
-    canvas.width = Math.round(width * scale)
-    canvas.height = Math.round(depth * scale)
-    const context = canvas.getContext('2d')!
-    context.fillStyle = hex(COLOR.paper)
-    context.fillRect(0, 0, canvas.width, canvas.height)
-    context.translate(canvas.width / 2, canvas.height / 2)
-    context.fillStyle = context.strokeStyle = hex(COLOR.iron)
-    context.textAlign = 'center'
-    context.textBaseline = 'middle'
-    write(context, scale)
-    material.map = new CanvasTexture(canvas)
-    material.map.colorSpace = SRGBColorSpace
-    material.color.set(0xffffff)
-  }
-  const shape = round ? new CircleGeometry(width / 2, 48) : new PlaneGeometry(width, depth)
-  return new Mesh(shape.rotateX(-PI / 2), material)
 }
 
 function numberLine(values?: Values): MathModel {
@@ -477,6 +427,7 @@ export const isMath = (equipment = ''): boolean => Object.hasOwn(MATH_TABLE, equ
 
 export function buildMath(equipment: string, values?: Values): MathModel {
   const build = (): MathModel => {
+    if (Object.hasOwn(GRAPHS, equipment)) return buildGraph(equipment, values)
     if (Object.hasOwn(SOLIDS, equipment)) return SOLID_MODELS[equipment]!()
     switch (equipment) {
       case 'base-ten':

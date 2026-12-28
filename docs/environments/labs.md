@@ -75,6 +75,44 @@ Each of these has a value that a check can read. The learner reads what a settin
 - The numbers of faces, edges and corners are never told, so a question about them can follow the lab. A step cannot ask for them.
 - Other starting values are not read. A tile grid always starts with 1 row of 1.
 
+### Graphs
+
+A `graph-board` is a sheet with two axes. What the learner can move on it comes from its `values`. It has one point unless they name something.
+
+| `values` | What the learner sets, and what checks can use |
+| --- | --- |
+| `x-from`, `x-to`, `x-step`, and the same for `y` | The axes, from -10 to 10 in steps of 1 unless set. Everything on the graph moves by these steps |
+| `points`: 0 to 4 | Points A to D. `x1` and `y1`, `x2` and `y2`, and so on |
+| `join`: 1 | With 2 points, a line through both. It gives `join-slope`, `join-start`, which is its height at 0, and `length`, the distance from A to B |
+| `join`: 2 | With 3 or 4 points, a shape. It gives `area` and `perimeter`. When two sides cross, `area` is `none` and no check on it passes |
+| `lines`: 1 or 2 | `slope` and `start`, and `slope-2` and `start-2`. Two lines give `cross-x` and `cross-y`. `slope-step` is 0.5 unless set. Slopes go from -10 to 10, and further when the axes need it, such as 0 to 600 miles over 10 hours |
+| `curve`: 1 | A parabola: `vertex-x`, `vertex-y` and `stretch`, from -5 to 5. `stretch-step` is 0.25 unless set |
+| `curve`: 2 | Growth or decay: `first`, the height at 0, and `factor`, which it is multiplied by for each 1 across, up to 4. `factor-step` is 0.1 unless set. Growth of 5% needs 0.05. Count years from 0, not from 1900 |
+| `curve`: 3 | A wave: `height`, `period` and `middle`, with angles in full turns, not degrees |
+| `tangent`: 1 | With a curve, a line that touches it. The learner sets `at`, and `steepness` is the slope there |
+| `dot-1-x`, `dot-1-y`, up to 20 | Dots that are drawn already. They have to be on the grid. With a line or a curve, `miss` is how far they are above or below it on average. With two lines, it is about the first |
+| `given-slope`, `given-start` | A dashed line that is drawn already. With a point, `on-line` is true when point A is on it. The page also says whether the point is above or below |
+| `given-stretch`, `given-vertex-x`, `given-vertex-y` | A dashed parabola that is drawn already, also with `on-line` |
+
+Any setting can start somewhere else with `start-` and its name, such as `start-x1` or `start-slope`.
+
+```json
+{
+  "id": "graph",
+  "name": "Graph of the taxi fare",
+  "equipment": "graph-board",
+  "values": { "x-from": 0, "x-to": 10, "y-from": 0, "y-to": 30, "lines": 1, "slope-step": 1 }
+}
+```
+
+- Each setting is a step of its own. To place a point, ask for how far across first and then how far up.
+- To read a line, give it with `given-slope` and `given-start`, and ask for `on-line`, or for the height at 0. Someone who cannot see the graph is told up to five places it goes through, with the height at 0 and the turning point among them. Use lines that go through whole steps.
+- To fit a line to data, check a range on `slope`, then on `start`. The page says how many dots are above and below.
+- The learner reads where two lines cross, as others see it. Ask for the lines, or for what the crossing means.
+- Name the graph after what it shows. The axes have no names of their own, so say in the instruction what goes across and what goes up.
+
+A `bar-chart` has `bars` in its `values`, from 1 to 8 and 4 unless set, `most` for the highest number and `step`. The learner sets `bar-1`, `bar-2` and so on. It gives `total` and `mean`. The bars have numbers, so say in the instruction what each one is.
+
 `placed` works everywhere. It is how many pieces of the `target` are on the material in `to`.
 
 ## How steps are checked

@@ -17,13 +17,16 @@ import {
 import type { LabAction } from '../../schema/content'
 import type { FrameInfo } from '../core/stage'
 import { GamepadReader, listen, type Command } from './input'
-import type { Outcome, World } from './world'
+import { shown as shownValue, type Action, type Outcome, type World } from './world'
 
 /** Deeds that are done up close, and deeds that leave the learner where they are. */
 const WORK = new Set<LabAction>(['inspect', 'use', 'measure', 'mark'])
 const STILL = new Set<LabAction>(['set', 'switch-on', 'switch-off'])
 /** Meters from the eye to a small thing up close. */
 const NEAREST = 0.95
+/** How many settings fit in the bubble at once. */
+const MOST_SETTINGS = 1
+const settingsOf = (actions: Action[]) => [...new Set(actions.flatMap(({ adjusts }) => adjusts ?? []))]
 
 export interface StationView {
   /** Where the learner's eyes are, in world units (meters). */
@@ -128,6 +131,10 @@ export class InteractionView {
   #outlines: Mesh[] = []
   /** Which of the highlighted thing's actions `act` does. */
   #choice = 0
+  /** The id of the choice as it was last shown, because its place in the list can change. */
+  #kept: string | undefined
+  /** The setting that the raise and lower keys move. */
+  #setting: string | undefined
   #outlined: string | null = null
   #pointed: number
   #tidied: number
@@ -180,6 +187,10 @@ export class InteractionView {
     }
 
     this.#bubble.className = 'env-bubble'
+
+    // The keys go on working after a click, because the view keeps the focus.
+
+    this.#bubble.addEventListener('mousedown', (event) => event.preventDefault())
     this.#bubble.hidden = true
     // The action list offers the same buttons to the keyboard and to screen readers.
     this.#bubble.setAttribute('aria-hidden', 'true')
@@ -235,6 +246,7 @@ export class InteractionView {
         const count = world.focus === null ? 0 : world.actionsFor(world.focus).length
         if (!count) return
         this.#choice = (this.#choice + 1) % count
+        this.#setting = world.actionsFor(world.focus!)[this.#choice].adjusts ?? this.#setting
         this.#fillBubble()
         this.#announce()
         return
@@ -309,7 +321,10 @@ export class InteractionView {
   /** The action that turns a thing's control up or down. For a choice, that is the next or previous option. */
   #adjustment(subject: string, direction: 'raise' | 'lower') {
     const actions = this.#world.actionsFor(subject)
-    const step = actions.find(({ id }) => id.startsWith(`${direction}.`))
+    // The setting that is shown. At the end of its range it stays there, and no other one moves in its place.
+    const setting = subject === this.#world.focus ? this.#setting : settingsOf(actions)[0]
+    const step = actions.find(({ id, adjusts }) => adjusts === setting && id.startsWith(`${direction}.`))
+    if (setting && !step) return
     const options = actions.filter(({ id }) => id.startsWith('choose.'))
     return step ?? options.at(direction === 'raise' ? 0 : -1)
   }
@@ -382,7 +397,17 @@ export class InteractionView {
       this.#tidied = this.#world.tidied
       this.#stepBack()
     }
-    if (outcome || this.#world.focus !== this.#outlined) this.#choice = 0
+    const { focus } = this.#world
+    if (focus !== this.#outlined) this.#setting = undefined
+    if (outcome || focus !== this.#outlined) {
+      const actions = focus ? this.#world.actionsFor(focus) : []
+      const settings = settingsOf(actions)
+      if (!settings.includes(this.#setting!)) this.#setting = settings[0]
+      // Someone who turns a setting up usually wants to turn it up again.
+      const again = outcome?.deed.action === 'set' ? actions.findIndex(({ id }) => id === this.#kept) : -1
+      const first = actions.findIndex(({ adjusts }) => !adjusts || adjusts === this.#setting)
+      this.#choice = Math.max(0, again === -1 ? first : again)
+    }
     this.#fillBubble()
     this.#outline(this.#world.focus)
     if (this.#world.pointed !== this.#pointed) {
@@ -440,15 +465,53 @@ export class InteractionView {
     }
     const title = document.createElement('strong')
     title.textContent = this.#nameOf(focus)
-    const buttons = actions.map(({ id, label }, i) => {
+    this.#kept = actions[this.#choice]?.id
+    const make = (label: string, onClick: () => void) => {
       const button = document.createElement('button')
       button.type = 'button'
       button.tabIndex = -1
-      button.classList.toggle('is-chosen', i === this.#choice)
       button.textContent = label
-      button.addEventListener('click', () => this.#world.perform(id))
+      button.addEventListener('click', onClick)
       return button
+    }
+    // With many settings the list would cover the thing, so it shows one setting at a time.
+    const settings = settingsOf(actions)
+    const { controls = [] } = settings.length ? this.#world.thing(focus) : {}
+    const now =
+      settings.length > MOST_SETTINGS
+        ? controls.find((control) => control.type === 'number' && control.property === this.#setting)
+        : undefined
+    this.#bubble.classList.toggle('is-short', now !== undefined)
+    if (now?.type === 'number')
+      title.textContent = `${this.#nameOf(focus)}: ${now.name} ${shownValue(now, Number(this.#world.value(focus, now.property)))}`
+    const buttons = actions.flatMap(({ id, label, adjusts, deed }, i) => {
+      if (now && adjusts && adjusts !== now.property) return []
+      const short =
+        now?.type === 'number' && adjusts
+          ? `${id.startsWith('raise.') ? 'Raise' : 'Lower'} to ${shownValue(now, Number(deed.value))}`
+          : label
+      const button = make(short, () => {
+        // The setting that was pressed is the one to go on with.
+        this.#choice = i
+        this.#kept = id
+        this.#setting = adjusts ?? this.#setting
+        this.#world.perform(id)
+      })
+      button.classList.toggle('is-chosen', i === this.#choice)
+      return [button]
     })
+    if (now) {
+      const next = settings[(settings.indexOf(now.property) + 1) % settings.length]
+      const control = controls.find(({ property }) => property === next)
+      buttons.push(
+        make(`Next: ${control!.name}`, () => {
+          this.#setting = next
+          this.#choice = actions.findIndex(({ adjusts }) => adjusts === next)
+          this.#fillBubble()
+          this.#announce()
+        }),
+      )
+    }
     this.#bubble.replaceChildren(title, ...buttons)
   }
 
@@ -665,7 +728,9 @@ export class InteractionView {
     }
     bubble.hidden = false
     // A long list does not fit above the thing and would cover it, so it goes to the side with more room.
-    if (sides && y < bubble.offsetHeight + 8) {
+    // A short one goes below it instead.
+    if (bubble.classList.contains('is-short')) y = height - 8
+    else if (sides && y < bubble.offsetHeight + 8) {
       const [left, right] = sides
       x = width - right >= left ? right + bubble.offsetWidth / 2 : left - bubble.offsetWidth / 2
     }

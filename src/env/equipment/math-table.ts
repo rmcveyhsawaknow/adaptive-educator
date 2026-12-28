@@ -1,16 +1,9 @@
-import type { NumberControl, Thing, World } from '../interaction/world'
+import type { Thing, World } from '../interaction/world'
+import { GRAPHS, plot } from './graph'
+import { lineOf, MOST_MARKS, number, tidy, written } from './numbers'
 import type { Catalog, Values } from './outfit'
 
 // Things for counting, measuring and algebra at the work table. No three.js here. `math-models.ts` draws them.
-
-const number = (
-  property: string,
-  name: string,
-  range: Pick<NumberControl, 'min' | 'max' | 'value'> & Partial<NumberControl>,
-): NumberControl => ({ type: 'number', property, name, step: 1, ...range })
-
-/** Without the crumbs of adding tenths. */
-export const tidy = (value: number) => Number(value.toFixed(6))
 
 /** The pieces of a base-ten set, by how many small cubes they are made of. */
 export const BLOCKS: Record<number, string> = {
@@ -30,46 +23,6 @@ export const widthOfShape = ({ sides = 4, width = 1 }: Values = {}): number =>
 
 const COUNTING = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
 const inWords = (count: number) => COUNTING[count - 1] ?? String(count)
-
-/** What the number line runs over. It ends on a step, and the marker starts on one. */
-export function lineOf({ from = 0, to = 10, step = 1, parts, start = from }: Values = {}) {
-  const each = parts && parts >= 1 ? 1 / Math.round(parts) : step > 0 ? step : 1
-  const count = Math.max(1, Math.round((to > from ? to - from : 10 * each) / each))
-  const first = Math.min(count, Math.max(0, Math.round((start - from) / each)))
-  return { from, to: tidy(from + count * each), step: each, count, start: tidy(from + first * each) }
-}
-
-/** A number on the line. With `parts` it is written as a fraction, such as 1 2/3. */
-export function written(value: number, { parts }: Values = {}): string {
-  const sign = value < 0 ? '−' : ''
-  if (!parts || parts < 2) return `${sign}${Math.abs(value)}`
-  const of = Math.round(parts)
-  const count = Math.round(Math.abs(value) * of)
-  const [whole, rest] = [Math.floor(count / of), count % of]
-  return `${sign}${[whole || !rest ? whole : '', rest ? `${rest}/${of}` : ''].filter((part) => part !== '').join(' ')}`
-}
-
-/** The numbers that are written on a number line. At most 11 fit. */
-export function labelsOf(values?: Values): number[] {
-  const { from, to, step } = lineOf(values)
-  const asked = values?.['label-every'] ?? 0
-  const every = asked > 0 ? asked : step
-  const gaps = (times: number) => (to - from) / (every * times)
-  const fits = (times: number) => gaps(times) <= 10 + 1e-9
-  // Counting by twos, fives and tens is easiest to read. Best is when the end of the line gets its number too.
-  const round = [1, 10, 100, 1000, 10_000].flatMap((ten) => [ten, 2 * ten, 5 * ten])
-  const times =
-    [...round, 3, 4, 6, 25].find(
-      (many) => fits(many) && gaps(many) >= 2 && Math.abs(gaps(many) - Math.round(gaps(many))) < 1e-6,
-    ) ??
-    round.find(fits) ??
-    Math.ceil(gaps(10))
-  const gap = every * times
-  return Array.from({ length: Math.floor((to - from) / gap + 1e-9) + 1 }, (_, i) => tidy(from + i * gap))
-}
-
-/** With more steps, the marks would run together. */
-export const MOST_MARKS = 200
 
 const MOST_TILES = 12
 const MOST_LAYERS = 6
@@ -238,6 +191,7 @@ export const MATH_TABLE = {
       }),
   },
   ...solids,
+  ...GRAPHS,
 } satisfies Catalog as Catalog
 
 /** What one bag in the balance weighs. */
@@ -308,6 +262,7 @@ export function simulateMath(world: World): void {
         break
       }
       default: {
+        if (Object.hasOwn(GRAPHS, equipment)) plot(world, thing)
         if (!Object.hasOwn(SOLIDS, equipment)) return
         for (const [property, value] of Object.entries(SOLIDS[equipment]!.counts ?? {}))
           world.setValue(id, property, value)
@@ -323,7 +278,10 @@ export function simulateMath(world: World): void {
     for (const thing of things) update(thing)
     // The pans move by themselves, so the learner hears what they do.
     const { equipment } = world.stations.some(({ id }) => id === target) ? {} : world.thing(target)
-    if (action !== 'set' || equipment !== 'pan-balance') return
+    if (action !== 'set') return
+    const note = equipment === 'graph-board' ? world.noteOf(target) : ''
+    if (note) return { message: `${note[0]!.toUpperCase()}${note.slice(1)}.` }
+    if (equipment !== 'pan-balance') return
     const tilt = tiltOf(world, world.thing(target))
     return {
       message: tilt === 0 ? 'The pans are level.' : `The ${tilt < 0 ? 'left' : 'right'} pan is lower.`,

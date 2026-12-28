@@ -1,6 +1,7 @@
 import { Box3, Group, Mesh, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
-import { labelsOf, SOLIDS, written } from '../../src/env/equipment/math-table'
+import { SOLIDS } from '../../src/env/equipment/math-table'
+import { labelsOf, written } from '../../src/env/equipment/numbers'
 import { buildMath } from '../../src/env/equipment/math-models'
 import { ProcedureSession, type Step } from '../../src/env/procedure/session'
 import { createWorld } from '../../src/env/rooms/study-nook.world'
