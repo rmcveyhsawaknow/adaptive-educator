@@ -6,50 +6,22 @@ import {
   CHANGE_SECONDS,
   controls,
   look,
-  problems,
   said,
   SHELL,
+  speed,
   things,
   toward,
-  type StudyModel,
 } from '../../src/env/study/model'
 import { Finishes } from '../../src/env/study/finish'
 import { buildPetrolEngine } from '../../src/env/study/models/petrol-engine'
 import { StudyModelView } from '../../src/env/study/view'
-import {
-  bump,
-  CRANK,
-  PETROL_ENGINE,
-  pose,
-  ROD,
-  speed,
-  VALVE_LIFT,
-} from '../../src/env/study/models/petrol-engine.data'
+import { bump, CRANK, pose, ROD, VALVE_LIFT } from '../../src/env/study/models/petrol-engine.motion'
+import petrolEngine from '../../content/models/petrol-engine.json'
+import type { StudyModel } from '../../src/schema/content'
+
+const PETROL_ENGINE = petrolEngine as StudyModel
 
 const part = (id: string) => PETROL_ENGINE.parts.find((entry) => entry.id === id)!
-
-describe('a study model file', () => {
-  it('has nothing wrong with it', () => {
-    expect(problems(PETROL_ENGINE)).toEqual([])
-  })
-
-  it('names what is wrong', () => {
-    const broken: StudyModel = {
-      ...PETROL_ENGINE,
-      parts: [{ id: 'piston', name: 'Piston', about: ' ', layer: 'inside', group: 'nowhere' }],
-      steps: [{ id: 'a', name: 'A', body: 'B', parts: ['wheel'], at: 2 }],
-      sources: [],
-    }
-    expect(problems(broken)).toEqual([
-      'Part "piston" has no description',
-      'No part is a shell, so there is nothing to see through or cut open',
-      'Part "piston" names the group "nowhere", which is not listed',
-      'Step "a" names the part "wheel", which is not in the model',
-      'Step "a" is not between 0 and 1',
-      'No source',
-    ])
-  })
-})
 
 describe('a study model in a room', () => {
   it('is a thing with a view, a step and its own settings, and a thing for each part', () => {
@@ -93,7 +65,7 @@ describe('a study model in a room', () => {
       'It is closed. From outside you see the cylinder, cylinder head, valve cover, crankcase, flywheel, timing chain, carburettor and exhaust pipe.',
     )
     expect(said(PETROL_ENGINE, 'cutaway')).toMatch(
-      /^One half of the cylinder.* is cut away\. 9 parts are inside/,
+      /^The front half of the cylinder.* is cut away\. 9 parts are inside/,
     )
     expect(said(PETROL_ENGINE, 'transparent')).toMatch(/are clear like glass/)
   })
@@ -172,7 +144,8 @@ describe('the petrol engine', () => {
   })
 
   it('burns at most once in two seconds, so nothing flashes', () => {
-    expect(speed(100)).toBeLessThanOrEqual(0.5)
+    expect(speed(PETROL_ENGINE, () => 100)).toBeLessThanOrEqual(0.5)
+    expect(speed(PETROL_ENGINE, () => 10)).toBeCloseTo(0.14)
     expect(pose(0.5).glow).toBe(0)
     expect(pose(0.75).glow).toBe(0)
   })

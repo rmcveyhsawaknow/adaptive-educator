@@ -185,6 +185,7 @@ it('counts opening a path as a free choice', () => {
     skills: [],
     wings: [],
     journeys: [],
+    models: [],
     courses: [],
     pathways: PATHS.map((entry) => ({ ...entry, title: entry.id, summary: entry.id, skills: [] })),
   })

@@ -8,6 +8,7 @@ import type {
   Lesson,
   Pathway,
   SkillFile,
+  StudyModel,
   Subject,
   Wing,
 } from '../schema/content.ts'
@@ -42,6 +43,8 @@ export class Content {
   wing = (id: string) => this.#read<Wing>(`wings/${id}.json`)
   /** Places on the globe, which a course or an activity names as its `journey`. */
   journey = (id: string) => this.#read<Journey>(`journeys/${id}.json`)
+  /** A study model, which a lab, a task or a lesson names as its `model`. */
+  model = (id: string) => this.#read<StudyModel>(`models/${id}.json`)
   pathway = (id: string) => this.#read<Pathway>(`pathways/${id}.json`)
   course = (id: string) => this.#read<Course>(`courses/${id}/course.json`)
   lesson = (course: string, id: string) => this.#read<Lesson>(`courses/${course}/lessons/${id}.json`)

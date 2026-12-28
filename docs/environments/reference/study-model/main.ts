@@ -7,11 +7,13 @@ import { QUALITY } from '../../../../src/env/core/quality'
 import { COLOR, contactShadows, Kit, SIZE } from '../../../../src/env/look'
 import { ROOMS } from '../../../../src/env/registry'
 import { Finishes } from '../../../../src/env/study/finish'
-import { advance, controls, said, type View } from '../../../../src/env/study/model'
+import { advance, controls, said, speed, type View } from '../../../../src/env/study/model'
 import { buildPetrolEngine } from '../../../../src/env/study/models/petrol-engine'
-import { PETROL_ENGINE as MODEL, speed } from '../../../../src/env/study/models/petrol-engine.data'
 import { StudyModelView } from '../../../../src/env/study/view'
+import type { StudyModel } from '../../../../src/schema/content'
+import petrolEngine from '../../../../content/models/petrol-engine.json'
 
+const MODEL = petrolEngine as StudyModel
 const query = new URLSearchParams(location.search)
 const canvas = document.querySelector<HTMLCanvasElement>('#stage')!
 const panel = document.querySelector<HTMLElement>('#panel')!
@@ -115,7 +117,7 @@ if (viewControl?.type === 'choice')
     )
 
 const steps = group('How it works, step by step')
-MODEL.steps.forEach((step, index) =>
+MODEL.steps!.forEach((step, index) =>
   toggle(
     steps,
     `${index + 1} ${step.name}`,
@@ -165,10 +167,10 @@ const simplified = element('ul')
 for (const line of MODEL.simplifies) element('li', line, simplified)
 element('h2', 'Sources')
 for (const source of MODEL.sources) {
-  const link = element('a', source.title)
+  const link = element('a', `${source.publisher}, ${source.title}`)
   link.href = source.url
   link.rel = 'noreferrer'
-  element('blockquote', `"${source.quote}"`)
+  for (const quote of source.quotes) element('blockquote', `"${quote}"`)
 }
 
 function pick(id: string | undefined) {
@@ -186,7 +188,7 @@ function sync() {
 }
 say.textContent = said(MODEL, state.view)
 if (state.picked) pick(state.picked)
-else if (state.step) say.textContent = MODEL.steps[state.step - 1]!.body
+else if (state.step) say.textContent = MODEL.steps![state.step - 1]!.body
 sync()
 
 // --- Turning and zooming ---
@@ -256,7 +258,7 @@ function draw(now: number) {
   state.phase = advance(MODEL, state.phase, {
     step: state.step,
     running: state.running,
-    speed: speed(state.throttle),
+    speed: speed(MODEL, () => state.throttle),
     delta,
   })
   view.update(delta, still, state.phase)

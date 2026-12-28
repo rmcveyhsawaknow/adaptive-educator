@@ -11,7 +11,8 @@ import {
   type Object3D,
   type Raycaster,
 } from 'three'
-import { look, SHELL, toward, type Shell, type StudyModel, type View } from './model'
+import type { StudyModel } from '../../schema/content'
+import { look, SHELL, toward, type Shell, type View } from './model'
 
 // Draws a study model in its three views. It knows nothing about any one model: a builder hands it one object
 // for each part id, and this file fades, cuts and dims them by the rules in model.ts.
@@ -19,10 +20,6 @@ import { look, SHELL, toward, type Shell, type StudyModel, type View } from './m
 export interface Built {
   /** One object for each part id of the model. A part's meshes must not share materials with another part. */
   parts: Record<string, Object3D>
-  /** The cut runs across this axis of the model, and takes away the side that `keeps` points away from. */
-  cut: { axis: 'x' | 'y' | 'z'; at: number; keeps: 1 | -1 }
-  /** Parts that are not shell but fill it, such as oil. They are cut with it, and their cut face has their color. */
-  cutToo?: string[]
   /** The color of cut faces. */
   section: number
   /** Moves the parts. `phase` runs from 0 to 1 through one cycle. */
@@ -72,7 +69,8 @@ export class StudyModelView {
         const material = child.material as Drawn['material']
         const drawn: Drawn = { mesh: child, material, own: material.opacity }
         child.userData.part = part.id
-        const filling = built.cutToo?.includes(part.id) ?? false
+        // Such as oil. Its cut face has its own color.
+        const filling = part.cut ?? false
         if (part.layer === 'shell' || filling) {
           material.clippingPlanes = [this.#plane]
           const color = filling ? (material as unknown as { color: Color }).color : built.section
@@ -90,7 +88,7 @@ export class StudyModelView {
       for (const { mesh, cap } of list) if (cap) mesh.add(cap)
       this.#drawn.set(part.id, list)
     }
-    const { axis, at, keeps } = built.cut
+    const { axis, at, keeps } = model.cut
     const box = new Box3().setFromObject(this.object)
     const far = keeps > 0 ? box.min[axis] : box.max[axis]
     this.#travel = Math.abs(far - at) + 0.01
@@ -139,7 +137,7 @@ export class StudyModelView {
     if (moving) this.#shell = toward(this.#shell, this.#view, delta, still)
     // The plane is kept in the room's coordinates, and the model may have been turned.
     this.object.updateWorldMatrix(true, false)
-    const { at, keeps } = this.#built.cut
+    const { at, keeps } = this.#model.cut
     this.#local.constant = -keeps * (at - keeps * (1 - this.#shell.cut) * this.#travel)
     this.#plane.copy(this.#local).applyMatrix4(this.object.matrixWorld)
     if (!moving && !this.#dirty) return

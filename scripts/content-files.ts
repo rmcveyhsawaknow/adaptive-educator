@@ -99,12 +99,26 @@ export function buildIndex(library: ContentLibrary, drafts: boolean): ContentInd
       if (place?.journey) journeys.add(place.journey)
     }
   }
+  const models = new Set<string>()
+  for (const { id } of courses) {
+    const { lessons, labs, assessments } = library.courses.get(id)!
+    const steps = [...lessons.values()].flatMap((lesson) => lesson.steps)
+    for (const step of steps) if (step.type === 'scene' && step.model) models.add(step.model)
+    const items = [
+      ...[...assessments.values()].flatMap((assessment) => assessment.items),
+      ...steps.flatMap((step) => (step.type === 'check' ? [step.item] : [])),
+    ]
+    for (const procedure of [...labs.values(), ...items])
+      if ('materials' in procedure)
+        for (const { model } of procedure.materials) if (model) models.add(model)
+  }
   return {
     subjects: [...library.subjects.values()],
     placements: placementsOf(library),
     skills: [...library.skills.keys()],
     wings: [...wings].sort(),
     journeys: [...journeys].sort(),
+    models: [...models].sort(),
     courses,
     pathways: [...library.pathways.values()].map(
       ({ id, title, summary, family, aptitudes, interests, stages, project }) => ({
@@ -166,6 +180,7 @@ export function isShipped(file: string, index: ContentIndex, library: ContentLib
             ),
           ),
     )
+  if (top === 'models') return index.models.some((id) => file === `models/${id}.json`)
   return top === 'subjects' || top === 'skills' || top === 'banks' || top === 'pathways'
 }
 
