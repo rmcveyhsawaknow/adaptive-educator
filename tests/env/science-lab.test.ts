@@ -214,6 +214,22 @@ describe('experiments', () => {
     expect(world.perform('use:sink').done).toBe(false)
   })
 
+  it('never heats an empty beaker', () => {
+    const world = chemistry('pick-up:beaker', 'receive:hot-plate')
+    const refusal = {
+      done: false,
+      message: 'Pour some water into the beaker first. Cold water can crack a hot, empty beaker.',
+    }
+    expect(world.perform('switch.on:hot-plate')).toMatchObject(refusal)
+    run(world, 'travel:safety-station', 'take-off:safety-goggles', 'travel:chemistry-bench')
+    expect(world.perform('switch.on:hot-plate').message).toMatch(/^Put on the safety goggles first/)
+    run(world, 'travel:safety-station', 'wear:safety-goggles', 'travel:chemistry-bench')
+    run(world, 'pick-up:beaker', 'put-back:beaker', 'switch.on:hot-plate', 'pick-up:beaker')
+    expect(world.perform('receive:hot-plate')).toMatchObject(refusal)
+    run(world, 'put-back:beaker', 'pick-up:water', 'use:beaker', 'put-back:water')
+    run(world, 'pick-up:beaker', 'receive:hot-plate')
+  })
+
   it('refuses what makes no sense, and says what to do', () => {
     const world = chemistry('pick-up:thermometer')
     expect(world.perform('measure:beaker').message).toBe('Pour some liquid into the beaker first.')
