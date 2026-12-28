@@ -17,10 +17,7 @@ All of this runs on your device.
 
 ## Help
 
-- [Request a course or study field](Request-a-course-or-study-field)
-- [Report a problem or a mistake in a lesson](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/new?template=feedback.yml)
-- Teachers, academics and tradespeople who can check courses are very welcome. Say so on the request form or on the issue of a course.
-- To write code or content, start with [CONTRIBUTING.md](https://github.com/rmcveyhsawaknow/adaptive-educator/blob/develop/CONTRIBUTING.md).
+[Contribute](Contribute) says how to help and how to reach the developer.
 
 ## Read more
 

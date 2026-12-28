@@ -1,0 +1,287 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "human-skin",
+  "name": "Human skin",
+  "kind": "living",
+  "summary": "A small block of skin with one hair, drawn many times larger than it is. Cut it open to see how the body lets heat out and keeps it in.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the layers"
+  },
+  "groups": [
+    {
+      "id": "layers",
+      "name": "Layers of the skin"
+    },
+    {
+      "id": "blood",
+      "name": "Vessels with blood"
+    },
+    {
+      "id": "sense",
+      "name": "What senses and reports"
+    },
+    {
+      "id": "act",
+      "name": "What changes the heat"
+    },
+    {
+      "id": "leaves",
+      "name": "What leaves the skin"
+    }
+  ],
+  "parts": [
+    {
+      "id": "epidermis",
+      "name": "Epidermis",
+      "about": "The thin outer layer, drawn as two bands. It is made of cells, packed closely. No blood vessels run through it.",
+      "layer": "shell",
+      "group": "layers",
+      "sources": ["os-layers"]
+    },
+    {
+      "id": "dermis",
+      "name": "Dermis",
+      "about": "The thick layer below. It holds the vessels, the nerve, the sweat gland and the root of the hair.",
+      "layer": "shell",
+      "group": "layers",
+      "sources": ["os-layers"]
+    },
+    {
+      "id": "fat",
+      "name": "Fat layer",
+      "about": "The soft yellow layer at the bottom. It stores fat, and it keeps heat in.",
+      "layer": "shell",
+      "group": "layers",
+      "sources": ["os-layers"]
+    },
+    {
+      "id": "small-arteries",
+      "name": "Small arteries",
+      "about": "Red. They bring warm blood from the inside of the body. Their walls can make them wide or narrow.",
+      "layer": "inside",
+      "group": "blood",
+      "sources": ["os-functions"]
+    },
+    {
+      "id": "fine-vessels",
+      "name": "Fine vessels",
+      "about": "Loops that turn from red to blue. They reach up to just below the epidermis, so the warm blood in them comes close to the air.",
+      "layer": "inside",
+      "group": "blood",
+      "sources": ["os-layers"]
+    },
+    {
+      "id": "small-veins",
+      "name": "Small veins",
+      "about": "Blue. They take the blood back to the inside of the body.",
+      "layer": "inside",
+      "group": "blood"
+    },
+    {
+      "id": "nerve",
+      "name": "Nerve endings",
+      "about": "Yellow. Their tips below the epidermis notice warm and cold. The rest leads toward the brain.",
+      "layer": "inside",
+      "group": "sense",
+      "sources": ["os-functions"]
+    },
+    {
+      "id": "message",
+      "name": "Message",
+      "about": "A bright dot that runs down the nerve. Orange means warm, and light blue means cold.",
+      "layer": "inside",
+      "group": "sense",
+      "sources": ["os-functions"]
+    },
+    {
+      "id": "sweat-gland",
+      "name": "Sweat gland",
+      "about": "A long tube, wound up deep in the dermis. Its straight end leads up to a small opening, the pore.",
+      "layer": "inside",
+      "group": "act",
+      "sources": ["os-accessory"]
+    },
+    {
+      "id": "hair",
+      "name": "Hair",
+      "about": "It grows out of a sleeve in the skin. Its thick end is deep in the dermis.",
+      "layer": "inside",
+      "group": "act",
+      "sources": ["os-accessory"]
+    },
+    {
+      "id": "hair-muscle",
+      "name": "Hair muscle",
+      "about": "A tiny muscle that runs up at a slant, from the root of the hair to the top of the dermis. When it gets short, it pulls the hair upright.",
+      "layer": "inside",
+      "group": "act",
+      "sources": ["os-accessory"]
+    },
+    {
+      "id": "oil-gland",
+      "name": "Oil gland",
+      "about": "Pale lumps beside the hair. They make oil for the hair and the skin.",
+      "layer": "inside",
+      "sources": ["os-accessory"]
+    },
+    {
+      "id": "sweat",
+      "name": "Sweat",
+      "about": "Blue drops. They are mostly water. They rise in the tube and lie on the skin.",
+      "layer": "outside",
+      "group": "leaves",
+      "sources": ["os-accessory"]
+    },
+    {
+      "id": "vapor",
+      "name": "Water vapor",
+      "about": "Pale puffs above the drop. This is what sweat turns into when it dries.",
+      "layer": "outside",
+      "group": "leaves",
+      "sources": ["os-homeostasis"]
+    },
+    {
+      "id": "heat",
+      "name": "Heat",
+      "about": "Orange arrows. The longer they are, the more heat leaves the skin.",
+      "layer": "outside",
+      "group": "leaves",
+      "sources": ["os-functions"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "sense",
+      "name": "It gets too warm",
+      "body": "You run, and your body gets warmer. Nerve endings in the skin and cells in the brain notice it. A message runs along the nerve toward the brain.",
+      "parts": ["nerve", "message"],
+      "at": 0.1,
+      "closeUp": "nerve",
+      "sources": ["os-functions", "os-homeostasis"]
+    },
+    {
+      "id": "open",
+      "name": "The vessels get wide",
+      "body": "The brain answers. The small arteries get wide, so more warm blood flows close to the surface. The arrows are long: a lot of heat leaves the skin.",
+      "parts": ["small-arteries", "fine-vessels", "small-veins", "heat"],
+      "at": 0.275,
+      "sources": ["os-functions", "os-homeostasis"]
+    },
+    {
+      "id": "sweat",
+      "name": "Sweat dries",
+      "body": "The gland sends sweat up to the pore. On the skin, the sweat turns into water vapor. This takes heat with it.",
+      "parts": ["sweat-gland", "sweat", "vapor", "heat"],
+      "at": 0.44,
+      "sources": ["os-homeostasis", "os-functions"]
+    },
+    {
+      "id": "narrow",
+      "name": "The vessels get narrow",
+      "body": "Now you stand in a cold wind. The nerve endings have sent a message again. The small arteries get narrow, so less warm blood comes near the surface. The arrows are short: the heat stays in the body.",
+      "parts": ["small-arteries", "fine-vessels", "small-veins", "heat"],
+      "at": 0.735,
+      "sources": ["os-functions", "os-homeostasis"]
+    },
+    {
+      "id": "upright",
+      "name": "The hair stands up",
+      "body": "The hair muscle gets short and pulls the hair upright. The skin rises around it: a goose bump. In animals with thick fur, the upright hairs hold a warm layer of air.",
+      "parts": ["hair-muscle", "hair", "heat"],
+      "at": 0.875,
+      "closeUp": "hair-muscle",
+      "sources": ["os-accessory"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "facts": [
+    {
+      "text": "The value that the body aims for is about 37 °C (98.6 °F).",
+      "sources": ["os-homeostasis"]
+    },
+    {
+      "text": "A very active person can lose 0.7 to 1.5 liters of sweat in one hour.",
+      "sources": ["os-functions"]
+    },
+    {
+      "text": "Even when you notice nothing, your skin gives off about half a liter of sweat a day.",
+      "sources": ["os-functions"]
+    },
+    {
+      "text": "The muscles also help in the cold. When you shiver, they make heat.",
+      "sources": ["os-homeostasis"]
+    }
+  ],
+  "simplifies": [
+    "It is drawn many times larger than real skin, and not all parts to the same scale. Vessels and tubes are thicker than they would be.",
+    "The epidermis is drawn as two bands. It really has four or five zones, and the top one alone is 15 to 30 cells deep.",
+    "The brain is not shown. It compares the messages with the value that it aims for. It also feels the heat of the blood itself.",
+    "Real blood is always red. Blue only shows which vessels lead back.",
+    "In the body, all of this takes minutes, and some steps run at the same time.",
+    "One hair, one sweat gland and one nerve stand for very many. The fine vessels form a dense net, not single loops in a row.",
+    "The skin of the palms and the soles has no hair and no hair muscles. This block shows skin from another place."
+  ],
+  "sources": [
+    {
+      "id": "os-homeostasis",
+      "title": "Anatomy and Physiology 2e, section 1.5: Homeostasis",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Blood vessels in the skin begin to dilate",
+        "As the sweat evaporates from the skin surface into the surrounding air, it takes heat with it.",
+        "the set point for normal human body temperature is approximately 37°C (98.6°F)",
+        "The muscle contractions of shivering release heat while using up ATP."
+      ]
+    },
+    {
+      "id": "os-layers",
+      "title": "Anatomy and Physiology 2e, section 5.1: Layers of the Skin",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "It does not have any blood vessels within it (i.e., it is avascular).",
+        "There are usually 15 to 30 layers of cells in the stratum corneum.",
+        "functions as a mode of fat storage and provides insulation and cushioning for the integument"
+      ]
+    },
+    {
+      "id": "os-accessory",
+      "title": "Anatomy and Physiology 2e, section 5.2: Accessory Structures of the Skin",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-2-accessory-structures-of-the-skin",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The hair root ends deep in the dermis at the hair bulb.",
+        "Each hair root is connected to a smooth muscle called the arrector pili",
+        "is visible in humans as goose bumps",
+        "Most sebaceous glands are associated with hair follicles."
+      ]
+    },
+    {
+      "id": "os-functions",
+      "title": "Anatomy and Physiology 2e, section 5.3: Functions of the Integumentary System",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-3-functions-of-the-integumentary-system",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "arterioles in the dermis dilate so that excess heat carried by the blood can dissipate through the skin",
+        "the arterioles constrict to minimize heat loss, particularly in the ends of the digits and tip of the nose",
+        "approximately 500 mL of sweat (insensible perspiration) are secreted a day",
+        "as much as 0.7 to 1.5 L per hour for an active person"
+      ]
+    }
+  ]
+}
