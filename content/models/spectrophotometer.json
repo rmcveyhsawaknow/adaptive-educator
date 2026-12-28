@@ -1,0 +1,280 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "spectrophotometer",
+  "name": "Spectrophotometer",
+  "kind": "machine",
+  "summary": "An instrument that sends light of one color through a liquid and measures how much of it gets through. So it tells how much of a dye is in the liquid.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the case and the lid"
+  },
+  "groups": [
+    {
+      "id": "light",
+      "name": "The light"
+    },
+    {
+      "id": "way",
+      "name": "What guides the light"
+    },
+    {
+      "id": "measure",
+      "name": "Sample and reading"
+    },
+    {
+      "id": "rest",
+      "name": "Case"
+    }
+  ],
+  "parts": [
+    {
+      "id": "case",
+      "name": "Case",
+      "about": "A closed box. It keeps the light of the room out, because this would be counted, too.",
+      "layer": "shell",
+      "group": "rest",
+      "sources": ["nist-glass"]
+    },
+    {
+      "id": "lid",
+      "name": "Lid",
+      "about": "A dark cover on top of the case. You open it to put the sample in, and you close it before you measure.",
+      "layer": "shell",
+      "group": "rest"
+    },
+    {
+      "id": "base",
+      "name": "Feet",
+      "about": "Four rubber feet. They keep the instrument from sliding.",
+      "layer": "outside",
+      "group": "rest",
+      "cut": true
+    },
+    {
+      "id": "screen",
+      "name": "Screen",
+      "about": "It shows the result as a number. In the model it is lit, but it stays blank.",
+      "layer": "outside",
+      "group": "measure"
+    },
+    {
+      "id": "lamp",
+      "name": "Lamp",
+      "about": "A small, bright lamp at the lower left. It gives white light, which is a mix of all colors.",
+      "layer": "inside",
+      "group": "light",
+      "sources": ["nist-glass"]
+    },
+    {
+      "id": "lens",
+      "name": "Lens",
+      "about": "A round piece of glass, thick in the middle. It gathers the light of the lamp into a beam.",
+      "layer": "inside",
+      "group": "way",
+      "sources": ["low-cost"]
+    },
+    {
+      "id": "first-slit",
+      "name": "First slit",
+      "about": "A black plate with a narrow gap. Only a thin beam gets through.",
+      "layer": "inside",
+      "group": "way",
+      "sources": ["nist-glass"]
+    },
+    {
+      "id": "white-light",
+      "name": "White light",
+      "about": "The pale beam from the lamp to the grating.",
+      "layer": "inside",
+      "group": "light"
+    },
+    {
+      "id": "grating",
+      "name": "Grating",
+      "about": "A small, shiny plate with very fine lines. It sends each color off in a slightly different direction.",
+      "layer": "inside",
+      "group": "way",
+      "sources": ["low-cost"]
+    },
+    {
+      "id": "colors",
+      "name": "Colors that are stopped",
+      "about": "Thin lines in violet, blue, yellow and red. They spread like a fan and end at the black plate.",
+      "layer": "inside",
+      "group": "light",
+      "sources": ["low-cost"]
+    },
+    {
+      "id": "second-slit",
+      "name": "Second slit",
+      "about": "A black plate behind the grating. Its gap lets one color through and stops the others.",
+      "layer": "inside",
+      "group": "way",
+      "sources": ["low-cost", "nist-glass"]
+    },
+    {
+      "id": "chosen-light",
+      "name": "Chosen light",
+      "about": "The blue-green line. It gets through the second slit, and then through the sample.",
+      "layer": "inside",
+      "group": "light",
+      "sources": ["low-cost"]
+    },
+    {
+      "id": "mirror",
+      "name": "Mirror",
+      "about": "A small, tilted mirror. It turns the beam toward the sample.",
+      "layer": "inside",
+      "group": "way"
+    },
+    {
+      "id": "cuvette",
+      "name": "Cuvette",
+      "about": "A small, clear box with a red liquid in it, in a black holder. The dye in the liquid takes in a part of the blue-green light.",
+      "layer": "inside",
+      "group": "measure",
+      "sources": ["low-cost", "portable"]
+    },
+    {
+      "id": "detector",
+      "name": "Detector",
+      "about": "A black block with a small window. It turns the light that arrives into an electrical signal.",
+      "layer": "inside",
+      "group": "measure",
+      "sources": ["low-cost"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "white",
+      "name": "White light",
+      "body": "The lamp gives white light. The lens gathers it, and the first slit makes it a thin beam.",
+      "parts": ["lamp", "lens", "first-slit", "white-light"],
+      "at": 0.18,
+      "sources": ["nist-glass", "low-cost"]
+    },
+    {
+      "id": "spread",
+      "name": "Spread out",
+      "body": "The beam hits the grating. Each color leaves in its own direction. So the white light becomes a fan of colors.",
+      "parts": ["grating", "colors", "chosen-light"],
+      "at": 0.35,
+      "sources": ["low-cost"]
+    },
+    {
+      "id": "choose",
+      "name": "Pick one color",
+      "body": "The second slit lets only blue-green light through. The other colors end at the black plate. A mirror turns the beam toward the sample.",
+      "parts": ["second-slit", "chosen-light", "mirror"],
+      "at": 0.48,
+      "sources": ["low-cost", "nist-glass"]
+    },
+    {
+      "id": "sample",
+      "name": "Through the sample",
+      "body": "The light goes through the liquid. The dye takes in some of it. Here, three of five dots are gone, and two go on.",
+      "parts": ["cuvette", "chosen-light"],
+      "at": 0.7,
+      "sources": ["low-cost", "portable"]
+    },
+    {
+      "id": "count",
+      "name": "Count the rest",
+      "body": "The detector measures the light that is left. The instrument compares it with the light that gets through a clear liquid, and shows the result.",
+      "parts": ["detector", "chosen-light", "screen"],
+      "at": 0.8,
+      "sources": ["low-cost", "portable"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "dye-amount",
+      "name": "red dye in the liquid",
+      "min": 0,
+      "max": 40,
+      "step": 5,
+      "value": 15,
+      "unit": "µmol per liter"
+    }
+  ],
+  "speed": {
+    "from": 0.08,
+    "to": 0.08
+  },
+  "readings": [
+    {
+      "property": "absorbance",
+      "name": "absorbance",
+      "setting": "dye-amount",
+      "from": 0,
+      "to": 1.04
+    }
+  ],
+  "facts": [
+    {
+      "text": "A solution that looks red lets red light through and takes in much of the blue-green light. So blue-green light is a good choice to measure it.",
+      "sources": ["low-cost"]
+    },
+    {
+      "text": "If one tenth of the light gets through, the absorbance is 1. If one hundredth gets through, it is 2.",
+      "sources": ["portable"]
+    },
+    {
+      "text": "An empty reading comes first: a cuvette with everything but the dye. It is called the blank.",
+      "sources": ["portable"]
+    }
+  ],
+  "simplifies": [
+    "In a real instrument the way of the light mostly lies flat. Here it stands upright, so that you can see it from the front.",
+    "Light is far too fast to watch, and its beam cannot be seen from the side in clean air. The lines and dots only show the way.",
+    "Five dots stand for a huge number of tiny portions of light. The picture always shows two of five getting through. That fits an absorbance of 0.4, and it does not change with the setting.",
+    "The five colors are examples. White light has all the colors between them, too.",
+    "A grating also throws back some white light that it does not spread. We leave it out.",
+    "In a real instrument, a motor turns the grating to choose another color. Here it stands still.",
+    "The lines on a real grating are far too fine to see. There are hundreds in each millimeter.",
+    "Many instruments have more mirrors and lenses, and a second way for the light, past the sample.",
+    "The cuvette and the slits are drawn larger than real ones, compared with the case.",
+    "The reading follows a straight line exactly. A real one bends when very little light gets through, and it scatters a little.",
+    "The case, the feet and the holders are our own design."
+  ],
+  "sources": [
+    {
+      "id": "low-cost",
+      "title": "Development of a Low-Cost UV-Vis Spectrophotometer",
+      "publisher": "PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7038951/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "a small slit that is used for selecting wavelengths",
+        "The analog voltage output is proportional to the received amount of light",
+        "the concentration value of a chemical substance is directly proportional to the amount of light it absorbs"
+      ]
+    },
+    {
+      "id": "nist-glass",
+      "title": "Glass Filters as a Standard Reference Material for Spectrophotometry, SP 260-116",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication260-116.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Stray radiant energy contributes to the degradation of optical transmittance measurements."
+      ]
+    },
+    {
+      "id": "portable",
+      "title": "A Portable, Low-Cost Spectrophotometer for Absorbance and Selected-Wavelength Fluorescence Measurements",
+      "publisher": "PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13717223/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "standard plastic cuvettes with a 10-mm optical path length",
+        "A blank (reference) measurement was first acquired"
+      ]
+    }
+  ]
+}
