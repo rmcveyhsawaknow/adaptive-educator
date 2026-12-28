@@ -2,6 +2,9 @@ import type { EnvironmentId } from '../src/engine/environment'
 import type {} from './fixtures/study'
 import { expect, openFixture, test } from './helpers'
 
+// A build machine draws a detailed model without a graphics card, which takes most of the usual 30 seconds.
+test.describe.configure({ timeout: 90_000 })
+
 const open = async (page: Parameters<typeof openFixture>[0], query: string) => {
   await openFixture(page, `study.html?${query}`)
   await page.waitForFunction(() => window.study)
