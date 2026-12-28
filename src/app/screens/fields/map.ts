@@ -13,13 +13,14 @@ export interface MapOptions {
   entries: Record<Kind, Entry[]>
   /** Without it there are only names. */
   progress?: ProgressOf
+  grownUps: boolean
   /** What is shown. The map changes it, and it lasts as long as the visit. */
   shown: { kind: Kind; view: View; layout: Layout }
   /** The learner chose map or list. */
   onLayout: (layout: Layout) => void
 }
 
-export function createMap({ entries, progress, shown, onLayout }: MapOptions): Child[] {
+export function createMap({ entries, progress, grownUps, shown, onLayout }: MapOptions): Child[] {
   const box = el('div', { class: 'field-groups' })
   const status = el('p', { role: 'status', class: 'only-read' })
 
@@ -36,7 +37,7 @@ export function createMap({ entries, progress, shown, onLayout }: MapOptions): C
         'a',
         {
           class: 'card',
-          href: hrefTo(routeOf(kind, place.id)),
+          href: hrefTo(routeOf(kind, place.id, grownUps)),
           // A tile shows the count as a bar, and here it is in words.
           'aria-label': !inList && words && `${place.title}, ${words}`,
         },
@@ -65,7 +66,7 @@ export function createMap({ entries, progress, shown, onLayout }: MapOptions): C
   }
   const change = () => {
     draw()
-    status.textContent = `${KINDS[shown.kind]}, ${VIEWS[progress ? shown.view : 'names']}.`
+    status.textContent = `${KINDS[shown.kind]}, ${VIEWS[progress ? shown.view : 'names']}, as ${shown.layout === 'list' ? 'a list' : 'tiles'}.`
   }
   const pick = <T extends string>(
     question: string,

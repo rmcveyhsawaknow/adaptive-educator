@@ -58,7 +58,7 @@ test('a learner finds the page under Paths, changes the view and opens a field',
 
   await page.getByRole('radio', { name: 'My progress' }).press('ArrowLeft')
   await expect(page.getByRole('radio', { name: 'Names' })).toBeFocused()
-  await expect(page.getByRole('status').filter({ hasText: 'Fields, Names.' })).toBeAttached()
+  await expect(page.getByRole('status').filter({ hasText: 'Fields, Names, as tiles.' })).toBeAttached()
   await expect(page.locator('.field-groups .track')).toHaveCount(0)
   await expect(names(page)).toHaveText(IN_ORDER)
   await page.getByRole('radio', { name: 'My progress' }).check()
@@ -148,6 +148,11 @@ test('a young learner sees things to try, and grown-ups see the progress', async
   await expect(page.getByRole('radio', { name: 'My progress' })).toBeChecked()
   await tiles(page).nth(2).click()
   await expect(page.getByRole('progressbar')).toBeVisible()
+  // The same field for the child, right after it.
+  await open(page, '#fields=building-trades')
+  await expect(page).toHaveURL(/#fields=building-trades$/)
+  await expect(page.getByRole('progressbar')).toHaveCount(0)
+  await page.goBack()
   await page.getByRole('button', { name: 'Back' }).click()
   await page.getByRole('button', { name: 'Back' }).click()
   await expect(heading(page)).toHaveText('For grown-ups')

@@ -62,7 +62,7 @@ Return `studies`, the place that events get, to show the words about the [study 
 
 `src/app/screens/fields.ts` shows [flows.md, 15](design/flows.md). `load.ts` joins the lists of `fields.json` with the courses and paths of this edition, `map.ts` draws tiles or a list, and `detail.ts` opens one. Tiles and list hold the same links in the same order, and no view changes that order. A field counts the skills of its paths, or of its courses while it has no path. An industry counts those of all fields that lead to it.
 
-Learners up to grade 5 see names and things to try. Their grown-ups open the same page with progress from "For grown-ups" (`#fields=grown.ups`). Nothing links to the page while there are no fields.
+Learners up to grade 5 see names and things to try. Their grown-ups open the same page with progress from "For grown-ups" (`#fields=grown.ups`, and `grown.` before the id of a field or industry). Nothing links to the page while no course or path belongs to a field.
 
 ## Content
 

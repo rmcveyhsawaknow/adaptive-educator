@@ -1,7 +1,7 @@
 // What the pages about fields and industries share (docs/design/flows.md, 15).
 import { Mastery } from '../../../engine/mastery.ts'
 import type { ContentIndex, FieldList } from '../../../schema/content-index.ts'
-import { FIELD_GROUPS, type FieldGroup } from '../../../schema/fields.ts'
+import { FIELD_GROUPS, type FieldGroup } from '../../../schema/field-names.ts'
 import type { Route } from '../../router.ts'
 import type { Dashboard } from '../dashboard/load.ts'
 
@@ -22,14 +22,31 @@ export interface Entry {
   skills: string[]
 }
 
-/** Ids of industries have this in front in the address. No file id holds a dot, so nothing else can match. */
+/** In front of an id in the address. No file id holds a dot, so nothing else can match. */
 const INDUSTRY = 'industry.'
-/** The page for the grown-ups of a learner up to grade 5, who sees names only. */
-export const GROWN_UPS = 'grown.ups'
+const GROWN = 'grown.'
+/** The map for the grown-ups of a learner up to grade 5, who sees names only. */
+export const GROWN_UPS = `${GROWN}ups`
 
-export const routeOf = (kind: Kind, id: string): Route => ({
+export interface Address {
+  /** Opened from the page for grown-ups. It is in the address, so a child who opens a field never gets it. */
+  grownUps: boolean
+  /** The field or industry. Without it, the map. */
+  open?: string
+}
+export function readAddress(id = ''): Address {
+  const grownUps = id.startsWith(GROWN)
+  const open = id === GROWN_UPS ? '' : grownUps ? id.slice(GROWN.length) : id
+  return { grownUps, ...(open && { open }) }
+}
+
+export const routeOf = (kind: Kind, id: string, grownUps = false): Route => ({
   name: 'fields',
-  id: kind === 'fields' ? id : `${INDUSTRY}${id}`,
+  id: `${grownUps ? GROWN : ''}${kind === 'industries' ? INDUSTRY : ''}${id}`,
+})
+export const mapRoute = (grownUps: boolean): Route => ({
+  name: 'fields',
+  ...(grownUps && { id: GROWN_UPS }),
 })
 
 const byTitle = (a: Entry, b: Entry) => a.place.title.localeCompare(b.place.title, 'en')
@@ -41,10 +58,9 @@ export function entriesOf(
   { courses, pathways }: Pick<ContentIndex, 'courses' | 'pathways'>,
 ): Record<Kind, Entry[]> {
   const make = (kind: Kind, place: Field | Industry, own: readonly Field[]): Entry => {
-    const ids = own.map(({ id }) => id)
-    const belongs = (card: { fields?: string[] }) => !!card.fields?.some((id) => ids.includes(id))
-    const paths = pathways.filter(belongs)
-    const taught = courses.filter(belongs)
+    const of = <T extends { fields?: string[] }>(cards: readonly T[], list: readonly Field[]) =>
+      cards.filter((card) => list.some(({ id }) => card.fields?.includes(id)))
+    const taught = of(courses, own)
     return {
       kind,
       place,
@@ -52,14 +68,19 @@ export function entriesOf(
         'industries' in place
           ? place.industries.flatMap((id) => industries.find((industry) => industry.id === id) ?? [])
           : [...own],
-      pathways: paths,
+      pathways: of(pathways, own),
       courses: taught,
       examples: (kind === 'fields' ? taught : courses).flatMap((course) =>
         (course.examples ?? [])
           .filter(({ industry }) => kind === 'fields' || industry === place.id)
           .map(({ id, title }) => ({ course: course.id, id, title })),
       ),
-      skills: unique((paths.length ? paths : taught).flatMap(({ skills }) => skills)),
+      skills: unique(
+        own.flatMap((field) => {
+          const paths = of(pathways, [field])
+          return (paths.length ? paths : of(courses, [field])).flatMap(({ skills }) => skills)
+        }),
+      ),
     }
   }
   return {

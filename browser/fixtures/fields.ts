@@ -66,12 +66,14 @@ export async function serveFields(page: Page, fields: FieldList = FIELDS) {
     const card = (list: { id: string; fields?: string[] }[], id: string) =>
       list.find((one) => one.id === id)!
     for (const each of [...index.courses, ...index.pathways]) delete each.fields
-    card(index.courses, 'sample-fractions').fields = ['building-trades']
-    Object.assign(card(index.courses, 'energy-moves'), {
-      fields: ['physics'],
-      examples: [{ id: 'keep-the-lights-on', title: 'Can we keep the lights on?', industry: 'energy' }],
-    })
-    card(index.pathways, 'welding').fields = ['building-trades']
+    if (fields.fields.length > 0) {
+      card(index.courses, 'sample-fractions').fields = ['building-trades']
+      Object.assign(card(index.courses, 'energy-moves'), {
+        fields: ['physics'],
+        examples: [{ id: 'keep-the-lights-on', title: 'Can we keep the lights on?', industry: 'energy' }],
+      })
+      card(index.pathways, 'welding').fields = ['building-trades']
+    }
     await route.fulfill({ json: index })
   })
   await page.route('**/content/fields.json', (route) => route.fulfill({ json: fields }))

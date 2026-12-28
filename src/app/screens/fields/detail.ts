@@ -1,5 +1,5 @@
 // One field or industry: what it is, how the learner is doing, ways to work in it, and where to start.
-import { JOB_LEVELS, type JobLevel } from '../../../schema/fields.ts'
+import { JOB_LEVELS, type JobLevel } from '../../../schema/field-names.ts'
 import type { GradeBand } from '../../../schema/content.ts'
 import { el, icon, progress, type Child, type IconName } from '../../../ui'
 import { Narrator } from '../../narrator.ts'
@@ -8,7 +8,7 @@ import type { Screen } from '../../screen.ts'
 import { findSpeaker } from '../../speech.ts'
 import { speakable } from '../../text/speakable.ts'
 import { GRADE_BANDS } from '../grade-bands.ts'
-import { routeOf, skillWords, type Entry, type Progress } from './load.ts'
+import { mapRoute, routeOf, skillWords, type Entry, type Progress } from './load.ts'
 
 const LEVELS: Record<JobLevel, { title: string; icon: IconName }> = {
   technician: { title: 'Technician', icon: 'tool' },
@@ -44,7 +44,7 @@ const links = (rows: readonly Row[]) =>
 
 export async function detail(
   { kind, place, joined, pathways, courses, examples }: Entry,
-  { made, band, back }: { made: Progress | undefined; band: GradeBand | undefined; back: Route },
+  { made, band, grownUps }: { made: Progress | undefined; band: GradeBand | undefined; grownUps: boolean },
 ): Promise<Screen> {
   const ways = JOB_LEVELS.flatMap((level) => {
     const day = place.days[level]
@@ -108,7 +108,10 @@ export async function detail(
                   {},
                   el(
                     'a',
-                    { class: 'button', href: hrefTo(routeOf(industry ? 'fields' : 'industries', id)) },
+                    {
+                      class: 'button',
+                      href: hrefTo(routeOf(industry ? 'fields' : 'industries', id, grownUps)),
+                    },
                     title,
                   ),
                 ),
@@ -149,7 +152,7 @@ export async function detail(
       ...(!industry && examples.length ? [heading('Examples from work'), exampleLinks(examples)] : []),
     ],
     tab: 'paths',
-    back,
+    back: mapRoute(grownUps),
     destroy() {
       narrator.stop()
       listen?.release()
