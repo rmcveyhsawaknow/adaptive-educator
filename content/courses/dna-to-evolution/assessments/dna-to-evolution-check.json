@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "dna-to-evolution-check",
-  "minutes": 42,
+  "minutes": 45,
   "title": "Show what you can do",
-  "summary": "Twenty-seven questions about DNA, common ancestry and biodiversity.",
+  "summary": "Twenty-seven questions about DNA, common ancestry and biodiversity, and one task with a cell.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -131,7 +131,7 @@
       ],
       "explanation": "T with A, G with C, and A with U.",
       "difficulty": 1.7,
-      "sources": ["os-transcription"]
+      "sources": ["nhgri-uracil"]
     },
     {
       "id": "check-decode",
@@ -167,7 +167,7 @@
       ],
       "explanation": "Three amino acids, and then the sign to stop.",
       "difficulty": 1.7,
-      "sources": ["os-translation"]
+      "sources": ["ml-making", "ncbi-code"]
     },
     {
       "id": "check-steps",
@@ -200,7 +200,70 @@
       ],
       "explanation": "The DNA stays in the nucleus. The copy goes out, and the protein is built outside.",
       "difficulty": 1.75,
-      "sources": ["os-transcription", "os-translation"]
+      "sources": ["ml-making"]
+    },
+    {
+      "id": "check-cell",
+      "type": "task",
+      "skills": ["science.life.dna"],
+      "prompt": "Show how a cell builds a protein, with no hints.",
+      "explanation": "The ribosome links the amino acids. In step 6 it comes to the codon that means stop. No amino acid is added there, and the chain comes free.",
+      "difficulty": 1.7,
+      "points": 3,
+      "sources": ["ml-making"],
+      "goal": "Make the cell transparent. Look closely at the part that links the amino acids into a chain. Then stop at the step in which the codon for “stop” is read.",
+      "materials": [
+        {
+          "id": "test-cell",
+          "name": "Cell that builds a protein",
+          "equipment": "study-model",
+          "model": "gene-to-protein"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-clear",
+              "instruction": "Make the cell transparent.",
+              "action": "set",
+              "target": "test-cell",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-machine",
+              "instruction": "Look closely at the part that links the amino acids into a chain.",
+              "action": "inspect",
+              "target": "test-cell-ribosome",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which part closes around the mRNA and reads it?"
+            },
+            {
+              "id": "t-stop",
+              "instruction": "Stop at the step in which the codon for “stop” is read.",
+              "action": "set",
+              "target": "test-cell",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 6
+              },
+              "feedback": "What happens to the chain at this codon?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-effect",
@@ -263,7 +326,7 @@
       ],
       "explanation": "Both stand for Pro. The protein stays the same.",
       "difficulty": 2.2,
-      "sources": ["os-translation"]
+      "sources": ["ml-making", "ncbi-code"]
     },
     {
       "id": "check-cells",
@@ -295,7 +358,7 @@
       ],
       "explanation": "Same DNA, but different genes are in use.",
       "difficulty": 1.7,
-      "sources": ["os-regulated"]
+      "sources": ["ml-onoff"]
     },
     {
       "id": "check-ask",
@@ -416,7 +479,7 @@
       ],
       "explanation": "Both read the same codons in the same way. This fits with a common ancestor.",
       "difficulty": 2.0,
-      "sources": ["os-translation"]
+      "sources": ["nas-evidence"]
     },
     {
       "id": "check-tree",
@@ -479,7 +542,7 @@
       ],
       "explanation": "The same plan under different forms points to shared ancestors.",
       "difficulty": 1.55,
-      "sources": ["os-evidence"]
+      "sources": ["nas-evidence"]
     },
     {
       "id": "check-look-alike",
@@ -511,7 +574,7 @@
       ],
       "explanation": "The same need can lead to the same form, without a recent common ancestor.",
       "difficulty": 2.5,
-      "sources": ["os-evidence"]
+      "sources": ["ls-convergent"]
     },
     {
       "id": "check-embryo",
@@ -638,7 +701,7 @@
       ],
       "explanation": "All of them are close relatives, so their genes are very much alike.",
       "difficulty": 1.55,
-      "sources": ["os-biodiversity"]
+      "sources": ["nps-biodiversity"]
     },
     {
       "id": "check-driver",
