@@ -1,0 +1,303 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "numbers-on-the-plan",
+  "title": "Numbers on the plan",
+  "summary": "Read sizes, short forms and notes, and find a missing size.",
+  "skills": ["practical.drawings.read-plan"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-arc",
+        "type": "choice",
+        "skills": ["practical.drawings.read-plan"],
+        "prompt": "What does the quarter circle beside a door tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "how high the door is",
+            "feedback": "A plan shows no heights here."
+          },
+          {
+            "id": "b",
+            "text": "what color the door is",
+            "feedback": "A plan does not show this."
+          },
+          {
+            "id": "c",
+            "text": "which way it swings"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What moves along this curve?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The space inside must stay empty.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "From stroke to stroke",
+      "image": {
+        "src": "media/chain.svg",
+        "alt": "A plan with three rooms side by side: shop 9 ft wide, hall 4 ft, office with a question mark. A longer line below shows 20 ft for all three."
+      },
+      "body": "A line with a small stroke at each end is a **dimension line**. The number belongs to the length between the strokes. Here, one line goes along all three rooms. Each room also has its own short line. The office has no number. Can you find it?",
+      "sources": ["sweethome-symbols"]
+    },
+    {
+      "id": "sum",
+      "type": "text",
+      "title": "The parts make the whole",
+      "body": "The short lines add up to the long one: 9 + 4 + ? = 20. So the office is 7 feet wide. This also helps you to find mistakes. If all parts are given, add them. If the sum is not the same as the long line, stop and ask. Someone made a mistake, and you do not know where."
+    },
+    {
+      "id": "short",
+      "type": "text",
+      "title": "Short forms",
+      "body": "There is little room on a plan. So people use short forms. In the United States, 9′ 6″ means 9 feet 6 inches. Two strokes stand for inches. *UP* and *DN* tell whether stairs go up or down. In this course, *W*, *D* and *H* are width, depth and height. But on another plan, *W* may be a window! So check the legend. Some plans give sizes in millimeters (mm). A note may say: “All sizes in mm.” Then 2400 is 2.4 meters.",
+      "sources": ["noble-sizes", "sweethome-symbols", "p5d-short", "db-units"]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Words on a plan",
+      "body": "You will also meet technical words. Often, the text around them helps. Read this note: “Partition walls carry no load. They only divide the space.” So a **partition** is a wall that only divides rooms. Its opposite is a **load-bearing wall**. It holds up what is above it. It is hard to tell which kind a wall is. So never take one out yourself. An expert, such as an engineer, has to decide this.",
+      "sources": ["vila-walls"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A note says: “Window W2: 1200 W × 900 H, sill 800 above floor.” All sizes are in mm. What does it tell you?",
+      "work": [
+        "1200 W is the width: 1,200 mm, or 1.2 m.",
+        "900 H is the height: 0.9 m.",
+        "The note says how high the *sill* is above the floor: 0.8 m. So it must be the lower edge of the window.",
+        "So the upper edge is at 0.8 + 0.9 = 1.7 m."
+      ],
+      "answer": "The window is 1.2 m wide and goes from 0.8 m to 1.7 m above the floor."
+    },
+    {
+      "id": "try-missing",
+      "type": "check",
+      "title": "Find the missing size",
+      "item": {
+        "id": "missing-size",
+        "type": "numeric",
+        "skills": ["practical.drawings.read-plan"],
+        "prompt": "A wall is 24 ft long. From left to right, the plan shows: wall 5 ft, door 3 ft, wall 10 ft, window. The window goes to the end of the wall. How wide is it, in feet?",
+        "answer": 6,
+        "unit": "ft",
+        "hints": [
+          {
+            "text": "Add up the parts that you know.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 + 3 + 10 = 18, and 24 − 18 = 6.",
+        "difficulty": 1.35,
+        "mistakes": [
+          {
+            "answer": 18,
+            "feedback": "This is the sum of the known parts. How much is left up to 24?"
+          },
+          {
+            "answer": 42,
+            "feedback": "The parts belong inside the 24 feet."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "read-feet",
+          "type": "choice",
+          "skills": ["practical.drawings.read-plan"],
+          "prompt": "What does 7′ 4″ mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "7 feet 4 inches"
+            },
+            {
+              "id": "b",
+              "text": "7 inches 4 feet",
+              "feedback": "One stroke stands for feet."
+            },
+            {
+              "id": "c",
+              "text": "7.4 feet",
+              "feedback": "A foot has 12 inches. So 4 inches is a third of a foot, and not 0.4."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one is larger, a foot or an inch? It comes first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One stroke is feet, and two strokes are inches.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "sum-wrong",
+          "type": "choice",
+          "skills": ["practical.drawings.read-plan"],
+          "prompt": "On a plan, three parts of a wall are 3 m, 4 m and 2 m. The long line says 10 m. You have to order the wall today. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Order 10 m, since it is the longest number.",
+              "feedback": "Which number is wrong? You do not know."
+            },
+            {
+              "id": "b",
+              "text": "Ask the person who drew the plan."
+            },
+            {
+              "id": "c",
+              "text": "Order 9 m, because you added it up.",
+              "feedback": "A part could also be wrong."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Add the parts. What do you notice?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The parts add up to 9 m, and not to 10 m. At least one number is wrong. The plan does not say which one.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "try-notes",
+      "type": "check",
+      "title": "What does the note say?",
+      "item": {
+        "id": "short-forms",
+        "type": "match",
+        "skills": ["practical.drawings.read-plan"],
+        "prompt": "Match each note with its meaning. Sizes without a sign are in millimeters.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "DN",
+            "right": "stairs that go down from here"
+          },
+          {
+            "id": "p2",
+            "left": "600 D",
+            "right": "60 cm from front to back"
+          },
+          {
+            "id": "p3",
+            "left": "10″",
+            "right": "less than a foot"
+          },
+          {
+            "id": "p4",
+            "left": "H 2100",
+            "right": "2.1 m from bottom to top"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which letters stand for a direction, and which for a size?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "D is depth, and H is height. Ten inches is less than twelve.",
+        "difficulty": 1.4,
+        "sources": ["sweethome-symbols", "noble-sizes"]
+      },
+      "others": [
+        {
+          "id": "mm-size",
+          "type": "choice",
+          "skills": ["practical.drawings.read-plan"],
+          "prompt": "A plan from Germany gives sizes in millimeters. A door says 900. How wide is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "9 m",
+              "feedback": "900 mm is less than 1 m."
+            },
+            {
+              "id": "b",
+              "text": "9 cm",
+              "feedback": "A person could not get through."
+            },
+            {
+              "id": "c",
+              "text": "90 cm"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "1 m is 1,000 mm. Is the door wider than this?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10 mm is 1 cm, so 900 mm is 90 cm.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "word-context",
+          "type": "choice",
+          "skills": ["practical.drawings.read-plan"],
+          "prompt": "A note says: “Leave a clearance of 30 inches in front of the stove, so that the oven door can open.” What is a *clearance*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a price that has been cut",
+              "feedback": "The word has this meaning in a shop. Does it fit here?"
+            },
+            {
+              "id": "b",
+              "text": "space that must stay empty"
+            },
+            {
+              "id": "c",
+              "text": "a line that must be painted",
+              "feedback": "What does the oven door need?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does an oven door need to open? Look at the end of the note.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“So that the door can open” tells you: this is free space.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Sizes around you",
+      "body": "Look at the box that a shelf, a tent or a TV came in. Which sizes do you find? Which letters or signs stand beside them?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “From paper to real”, you measure a plan with a ruler."
+    }
+  ]
+}
