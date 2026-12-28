@@ -1,0 +1,367 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "circuit-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Nine questions about circuits with steady and alternating current, and one task at the bench.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-node",
+      "type": "numeric",
+      "skills": ["engineering.electrical.dc-circuits"],
+      "prompt": "A source of 9 V feeds node A through 1 Ω. From A, 2 Ω lead to 0 V. How large is the voltage at A?",
+      "answer": 6,
+      "unit": "V",
+      "hints": [
+        {
+          "text": "What flows in must flow out.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$(9 - A) \\div 1 = A \\div 2$. So $18 - 2A = A$, and $A = 6$ V.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 3,
+          "feedback": "This is the voltage on the 1 Ω."
+        },
+        {
+          "answer": 9,
+          "feedback": "The 1 Ω take a part."
+        }
+      ]
+    },
+    {
+      "id": "check-two",
+      "type": "numeric",
+      "skills": ["engineering.electrical.dc-circuits"],
+      "prompt": "A source of 24 V feeds node A through 4 Ω. A second source, of 12 V, feeds A through 4 Ω. From A, 2 Ω lead to 0 V. How large is the voltage at A?",
+      "answer": 9,
+      "unit": "V",
+      "hints": [
+        {
+          "text": "Write down three currents, and multiply by 4.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$(24 - A) \\div 4 + (12 - A) \\div 4 = A \\div 2$. So $36 - 2A = 2A$, and $A = 9$ V.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 18,
+          "feedback": "This is the middle of both sources. The 2 Ω pull it down."
+        },
+        {
+          "answer": 36,
+          "feedback": "You added the sources."
+        }
+      ]
+    },
+    {
+      "id": "check-thev",
+      "type": "numeric",
+      "skills": ["engineering.electrical.dc-circuits"],
+      "prompt": "A box shows 10 V without a load. With a load of 20 Ω, it shows 8 V. Which voltage does it show with a load of 5 Ω?",
+      "answer": 5,
+      "unit": "V",
+      "hints": [
+        {
+          "text": "Find the inner resistance first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "At 20 Ω: $8 \\div 20 = 0.4$ A, and 2 V are lost. So the inner resistance is 5 Ω. With 5 Ω, half of the 10 V are left: 5 V.",
+      "difficulty": 3.4,
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "The voltage does not fall in step with the load."
+        },
+        {
+          "answer": 8,
+          "feedback": "This was with 20 Ω."
+        }
+      ]
+    },
+    {
+      "id": "check-cap",
+      "type": "numeric",
+      "skills": ["engineering.electrical.ac-phasors"],
+      "prompt": "A capacitor of 50 µF, which is 0.00005 F, is used at 60 Hz. How large is its reactance? Use $\\pi = 3.14$.",
+      "answer": 53.1,
+      "unit": "Ω",
+      "hints": [
+        {
+          "text": "$X_C = 1 \\div (2 \\pi f C)$.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$1 \\div (2 \\times 3.14 \\times 60 \\times 0.00005) = 53.1$ Ω.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 333,
+          "feedback": "You left out the 2π."
+        },
+        {
+          "answer": 0.0188,
+          "feedback": "Now take 1 divided by this number."
+        },
+        {
+          "answer": 106,
+          "feedback": "You left out the 2."
+        }
+      ],
+      "tolerance": 0.4
+    },
+    {
+      "id": "check-current",
+      "type": "numeric",
+      "skills": ["engineering.electrical.ac-phasors"],
+      "prompt": "A loop has a resistor of 12 Ω and a coil with a reactance of 16 Ω, in line. The source gives 60 V. How large is the current?",
+      "answer": 3,
+      "unit": "A",
+      "hints": [
+        {
+          "text": "Add the two as arrows.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$|Z| = \\sqrt{12^2 + 16^2} = 20$ Ω. $60 \\div 20 = 3$ A.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 2.14,
+          "feedback": "You added 12 and 16."
+        },
+        {
+          "answer": 5,
+          "feedback": "You left out the coil."
+        },
+        {
+          "answer": 20,
+          "feedback": "This is the impedance."
+        }
+      ]
+    },
+    {
+      "id": "check-lead",
+      "type": "choice",
+      "skills": ["engineering.electrical.ac-phasors"],
+      "prompt": "In a loop of resistor, coil and capacitor, the current comes *early*. You raise the frequency step by step. What happens to the angle?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It stays the same, because the parts are the same.",
+          "feedback": "Both reactances change with the frequency."
+        },
+        {
+          "id": "b",
+          "text": "The current gets into step, and then it lags."
+        },
+        {
+          "id": "c",
+          "text": "The current comes earlier and earlier.",
+          "feedback": "The capacitor gets weaker when the frequency rises."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which part wins now, and which one gets stronger?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Early means that the capacitor wins. With rising frequency, its reactance falls and that of the coil grows. They get equal, and then the coil wins.",
+      "difficulty": 3.7,
+      "sources": ["rlc"]
+    },
+    {
+      "id": "check-power",
+      "type": "numeric",
+      "skills": ["engineering.electrical.power-resonance"],
+      "prompt": "An elevator motor takes 25 A at 240 V, with a power factor of 0.8. How large is its true power, in watts?",
+      "answer": 4800,
+      "unit": "W",
+      "hints": [
+        {
+          "text": "Voltage times current times power factor.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "$240 \\times 25 \\times 0.8 = 4800$ W.",
+      "difficulty": 2.7,
+      "mistakes": [
+        {
+          "answer": 6000,
+          "feedback": "This is the apparent power."
+        },
+        {
+          "answer": 7500,
+          "feedback": "You divided by the power factor."
+        }
+      ]
+    },
+    {
+      "id": "check-loss",
+      "type": "numeric",
+      "skills": ["engineering.electrical.power-resonance"],
+      "prompt": "A factory raises its power factor from 0.6 to 0.9. Voltage and true power stay the same. Its current was 300 A. How large is it now?",
+      "answer": 200,
+      "unit": "A",
+      "hints": [
+        {
+          "text": "Voltage times current times power factor must stay the same.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Voltage × current × power factor stays the same. $300 \\times 0.6 \\div 0.9 = 200$ A.",
+      "difficulty": 3.2,
+      "mistakes": [
+        {
+          "answer": 450,
+          "feedback": "A better power factor needs less current."
+        },
+        {
+          "answer": 300,
+          "feedback": "The true power is the same, but the current changes."
+        }
+      ]
+    },
+    {
+      "id": "check-surprise",
+      "type": "choice",
+      "skills": ["engineering.electrical.power-resonance"],
+      "prompt": "A loop with coil and capacitor runs at 12 V. A technician changes only the frequency, and suddenly the capacitor fails. What is the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Near resonance, its voltage rose far above 12 V."
+        },
+        {
+          "id": "b",
+          "text": "A capacitor may only be used with steady current.",
+          "feedback": "Capacitors are used with alternating current all the time."
+        },
+        {
+          "id": "c",
+          "text": "The source gave more than 12 V.",
+          "feedback": "Only the frequency was changed."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens to the current at resonance?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Near resonance the current gets large. This current times the reactance can be many times the voltage of the source.",
+      "difficulty": 3.7,
+      "sources": ["rlc"]
+    },
+    {
+      "id": "check-tune",
+      "type": "task",
+      "skills": ["engineering.electrical.power-resonance"],
+      "prompt": "Tune a circuit on the bench, with no hints.",
+      "explanation": "$\\sqrt{0.1 \\times 0.000025} = 0.00158$, so $f_0 = 1 \\div (2 \\times 3.14 \\times 0.00158) = 101$ Hz. In steps of 10 Hz, 100 Hz comes closest.",
+      "difficulty": 3.2,
+      "points": 3,
+      "goal": "Set up the bench for alternating current with a resistor of 40 Ω, a coil of 100 mH and a capacitor of 25 µF. Turn the voltage up to 10 V. Set the frequency at which the loop takes the most current, in steps of 10 Hz.",
+      "materials": [
+        {
+          "id": "test-bench",
+          "name": "Alternating current bench",
+          "equipment": "ac-bench"
+        }
+      ],
+      "stages": [
+        {
+          "id": "build",
+          "title": "Set it up",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-r",
+              "instruction": "Set the resistor to 40 Ω.",
+              "action": "set",
+              "target": "test-bench",
+              "check": {
+                "type": "range",
+                "property": "resistor",
+                "min": 40,
+                "max": 40
+              },
+              "feedback": "The resistor must be 40 Ω."
+            },
+            {
+              "id": "t-l",
+              "instruction": "Set the coil to 100 mH.",
+              "action": "set",
+              "target": "test-bench",
+              "check": {
+                "type": "range",
+                "property": "coil",
+                "min": 100,
+                "max": 100
+              },
+              "feedback": "The coil must be 100 mH."
+            },
+            {
+              "id": "t-c",
+              "instruction": "Set the capacitor to 25 µF.",
+              "action": "set",
+              "target": "test-bench",
+              "check": {
+                "type": "range",
+                "property": "capacitor",
+                "min": 25,
+                "max": 25
+              },
+              "feedback": "The capacitor must be 25 µF."
+            }
+          ]
+        },
+        {
+          "id": "run",
+          "title": "Tune it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-v",
+              "instruction": "Turn the voltage up to 10 V.",
+              "action": "set",
+              "target": "test-bench",
+              "check": {
+                "type": "range",
+                "property": "volts",
+                "min": 10,
+                "max": 10
+              },
+              "feedback": "The voltage must be 10 V."
+            },
+            {
+              "id": "t-f",
+              "instruction": "Set the frequency at which the loop takes the most current, in steps of 10 Hz.",
+              "action": "set",
+              "target": "test-bench",
+              "check": {
+                "type": "range",
+                "property": "hertz",
+                "min": 100,
+                "max": 100
+              },
+              "feedback": "The current must be smaller on both sides."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

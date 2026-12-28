@@ -13,6 +13,7 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | English | 15 of 15 | 20 of 20 | 14 of 14 | 12 of 14 | 0 of 0 | 61 of 63 |
 | Engineering | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 75 | 0 of 75 |
 | Geography | 4 of 4 | 7 of 7 | 7 of 7 | 4 of 5 | 0 of 0 | 22 of 23 |
+| Health and care | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 21 | 0 of 21 |
 | Math | 21 of 21 | 37 of 37 | 34 of 34 | 16 of 26 | 0 of 3 | 108 of 121 |
 | Practical skills | 1 of 1 | 3 of 13 | 4 of 17 | 0 of 9 | 0 of 9 | 8 of 49 |
 | Science | 10 of 10 | 21 of 21 | 32 of 35 | 16 of 22 | 0 of 144 | 79 of 232 |
@@ -49,6 +50,13 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Geography | environment | 6 of 6 | 2 to 10 |
 | Geography | movement | 5 of 5 | 2 to 9 |
 | Geography | regions | 4 of 4 | 3 to 10 |
+| Health and care | team | 0 of 3 | 13 to 13 |
+| Health and care | vital-signs | 0 of 3 | 13 to 13 |
+| Health and care | infection-control | 0 of 3 | 13 to 13 |
+| Health and care | moving | 0 of 3 | 13 to 13 |
+| Health and care | dosage | 0 of 3 | 13 to 13 |
+| Health and care | records | 0 of 3 | 13 to 13 |
+| Health and care | careers | 0 of 3 | 13 to 13 |
 | Math | counting | 4 of 4 | K to K |
 | Math | operations | 13 of 13 | K to 5 |
 | Math | place-value | 10 of 10 | 1 to 5 |
@@ -95,23 +103,4 @@ Each cell gives the baseline skills out of all skills. Baseline skills are the f
 | Social studies | history | 13 of 14 | 2 to 12 |
 | Social studies | inquiry | 4 of 4 | 4 to 10 |
 
-## Standards cited
-
-| Framework | Cited by a skill | In our code list |
-| --- | --- | --- |
-| abet | 6 | 7 |
-| c3 | 71 | 283 |
-| ccss-ela | 70 | 574 |
-| ccss-math | 179 | 385 |
-| cip | 20 | 20 |
-| climate-literacy | 3 | 8 |
-| csta | 26 | 148 |
-| earth-science-literacy | 7 | 9 |
-| energy-literacy | 4 | 7 |
-| ncas | 15 | 73 |
-| ngss | 109 | 208 |
-| onet | 17 | 17 |
-| qis-key-concepts | 9 | 9 |
-| qt-competence | 23 | 42 |
-
-The code lists for computing and the arts are not complete yet, and a skill may cover only part of a standard it cites. [Standards](standards.md) says what is missing.
+`npm run content:coverage` counts the standards that the skills cite. The code lists for computing and the arts are not complete yet, and a skill may cover only part of a standard it cites. [Standards](standards.md) says what is missing.

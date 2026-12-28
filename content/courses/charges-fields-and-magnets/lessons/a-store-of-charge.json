@@ -1,0 +1,202 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-store-of-charge",
+  "title": "A store of charge",
+  "summary": "Work out how much charge and energy a capacitor holds, alone and with others.",
+  "skills": ["science.physics.capacitor-circuits"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-slope",
+        "type": "numeric",
+        "skills": ["science.physics.field-potential"],
+        "prompt": "Between two plates that are 2 mm apart there are 6 V. How many V/m is the field?",
+        "answer": 3000,
+        "unit": "V/m",
+        "hints": [
+          {
+            "text": "Change the millimeters to meters first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "6 V ÷ 0.002 m = 3,000 V/m.",
+        "difficulty": 2.9,
+        "sources": ["nasa-field"],
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "This is volts per *millimeter*. How many millimeters make a meter?"
+          },
+          {
+            "answer": 12,
+            "feedback": "Divide the volts by the distance."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Gather, then let go",
+      "body": "When a heart loses its rhythm, a **defibrillator** can give it a strong shock. It delivers up to a few hundred joules at once. So the device gathers the energy first, in a part called a capacitor. How does that work?",
+      "sources": ["defibrillator"]
+    },
+    {
+      "id": "what",
+      "type": "text",
+      "title": "Two plates and a gap",
+      "body": "A **capacitor** is two metal plates with a thin gap between them. The gap holds air, plastic or another insulator, so no charge can cross. A battery pulls electrons off one plate and pushes them onto the other. One plate gets the charge +Q, and the other gets −Q. We say that the capacitor “holds the charge Q”.",
+      "sources": ["doe-capacitor", "nasa-field"]
+    },
+    {
+      "id": "capacitance",
+      "type": "math",
+      "title": "Charge for each volt",
+      "tex": "C = \\frac{Q}{V}",
+      "spoken": "The capacitance C is the charge Q divided by the voltage V.",
+      "body": "The **capacitance** C tells how much charge fits for each volt. Its unit is the farad, F. One farad is huge, so parts are marked in microfarads (µF, millionths) or picofarads (pF, millionths of a millionth). Larger plates hold more. A thinner gap holds more, too: half the gap gives twice the capacitance.",
+      "sources": ["nasa-capacitor", "doe-capacitor", "nasa-field"]
+    },
+    {
+      "id": "energy",
+      "type": "math",
+      "title": "The energy inside",
+      "tex": "W = \\frac{1}{2} C V^2",
+      "spoken": "The energy W is one half times C times V squared.",
+      "body": "The stored energy grows with the *square* of the voltage. Why the half? The first bit of charge goes onto empty plates, and that is easy. The last bit has to go against the full voltage. On average, it is half the voltage.",
+      "sources": ["nasa-capacitor"]
+    },
+    {
+      "id": "two-ways",
+      "type": "image",
+      "title": "More than one",
+      "image": {
+        "src": "media/two-ways.svg",
+        "alt": "Left: two capacitors side by side, C equals C1 plus C2. Right: two in a row, 1 over C equals 1 over C1 plus 1 over C2."
+      },
+      "body": "Side by side (*in parallel*), the plates act like one larger pair. So the values add up. In a row (*in series*), the gaps add up, and the total is *smaller* than the smallest one. This is the other way round from resistors.",
+      "sources": ["doe-capacitor"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A flash uses a capacitor of 200 µF, charged to 300 V. How much charge does it hold, and how much energy? What if it had only 150 V? (The numbers are made up.)",
+      "work": [
+        "Charge: Q = C × V = 0.0002 F × 300 V = 0.06 C.",
+        "Energy: ½ × 0.0002 × 300² = 9 J.",
+        "Half the voltage gives a quarter of the energy, because the voltage counts squared."
+      ],
+      "answer": "0.06 C and 9 J. At 150 V, only 2.25 J are left.",
+      "sources": ["nasa-capacitor"]
+    },
+    {
+      "id": "try-energy",
+      "type": "check",
+      "title": "Raise the voltage",
+      "item": {
+        "id": "energy-tripled",
+        "type": "numeric",
+        "skills": ["science.physics.capacitor-circuits"],
+        "prompt": "A capacitor holds 2 J at 100 V. How many joules does it hold at 300 V?",
+        "answer": 18,
+        "unit": "J",
+        "hints": [
+          {
+            "text": "The voltage counts squared.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Three times the voltage gives 3² = 9 times the energy: 9 × 2 = 18.",
+        "difficulty": 2.9,
+        "sources": ["nasa-capacitor"],
+        "mistakes": [
+          {
+            "answer": 6,
+            "feedback": "You multiplied by 3. The voltage counts squared."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "parallel-sum",
+          "type": "numeric",
+          "skills": ["science.physics.capacitor-circuits"],
+          "prompt": "A capacitor of 30 µF and one of 60 µF are side by side (in parallel). How many µF do they have together?",
+          "answer": 90,
+          "unit": "µF",
+          "hints": [
+            {
+              "text": "They act like one larger pair of plates.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Side by side, the values add up: 30 + 60 = 90.",
+          "difficulty": 2.4,
+          "sources": ["doe-capacitor"],
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "This is the total in a row, in series."
+            }
+          ]
+        },
+        {
+          "id": "pull-apart",
+          "type": "choice",
+          "skills": ["science.physics.capacitor-circuits"],
+          "prompt": "A capacitor is charged, and then taken off the battery. Nothing touches its plates. Now the gap is made twice as wide. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The charge halves, and the voltage stays the same.",
+              "feedback": "Where could the charge go? The battery is gone."
+            },
+            {
+              "id": "b",
+              "text": "The charge stays, and the voltage doubles."
+            },
+            {
+              "id": "c",
+              "text": "Charge and voltage both stay the same.",
+              "feedback": "The capacitance has halved. So V = Q ÷ C must change."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which of the two, Q or V, cannot change here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The charge cannot leave. Half the capacitance with the same charge means twice the voltage. The extra energy comes from whoever pulls the plates apart.",
+          "difficulty": 3.4,
+          "sources": ["nasa-capacitor", "nasa-field"]
+        }
+      ]
+    },
+    {
+      "id": "safe",
+      "type": "text",
+      "title": "It bites after the plug is out",
+      "body": "A capacitor can stay charged *after* the plug is pulled. A microwave oven, for example, works with a high voltage inside. People have died when they tried to repair one at home, and even an unplugged oven can hurt you badly. So never open a microwave oven, a power supply or a flash. Leave this to trained people. At work in the United States, the rule is that dangerous stored energy must be released before anyone starts.",
+      "sources": ["microwave", "osha-stored"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A battery holds far more energy than a capacitor of the same size. Yet a camera flash uses a capacitor. What can a capacitor do that a battery cannot do as well?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Fast at first, then slow”. How long does it take to fill a capacitor?"
+    }
+  ]
+}

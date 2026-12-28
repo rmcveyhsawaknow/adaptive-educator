@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "listener",
+  "title": "Is someone listening?",
+  "industry": "defense-security",
+  "skills": ["science.quantum.test-entanglement", "science.quantum.entangled-pairs"],
+  "scenario": "Two offices make secret keys from entangled pairs. Someone on the line catches some of the qubits, measures them in Z, and sends new ones. The offices test a part of their pairs. They ask if a test in Z is enough.",
+  "input": {
+    "ask": "How many of the pairs does the listener catch?",
+    "options": [
+      {
+        "label": "none",
+        "result": 100,
+        "familiar": 100,
+        "says": "Both tests agree, as they should."
+      },
+      {
+        "label": "one in ten",
+        "result": 95,
+        "familiar": 100,
+        "says": "The test in X shows a small dip."
+      },
+      {
+        "label": "four in ten",
+        "result": 80,
+        "familiar": 100,
+        "says": "In X, it is plain to see."
+      },
+      {
+        "label": "all of them",
+        "result": 50,
+        "familiar": 100,
+        "says": "In X, only coin flips are left. In Z, all still looks perfect."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Equal results in the test",
+    "unit": "%"
+  },
+  "method": {
+    "name": "Test in X, too",
+    "about": "A measurement in Z breaks the link, and this shows in X."
+  },
+  "familiar": {
+    "name": "Test in Z only",
+    "about": "The listener sends on the same digit, so Z shows nothing."
+  },
+  "leavesOut": [
+    "Noise in the fiber lowers the share, too, even with no listener.",
+    "A clever listener would change direction from pair to pair."
+  ],
+  "numbers": "made-up"
+}

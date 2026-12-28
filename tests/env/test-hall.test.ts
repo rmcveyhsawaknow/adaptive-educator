@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import type { World } from '../../src/env/interaction/world'
-import { judge, runTank } from '../../src/env/rigs/control'
+import { judge, rawOf, runTank, type Line } from '../../src/env/rigs/control'
 import { loopHead, pumpHead, runLoop, wingAt, type Loop } from '../../src/env/rigs/fluids'
+import { alternate, amplify, opAmpStage, transistorStage } from '../../src/env/rigs/electronics'
+import { run, settle, table, type Chip } from '../../src/env/rigs/logic'
 import { exchange, runMotor, shake, transform } from '../../src/env/rigs/machines'
 import { bend, columnLimit, pull, SAMPLES, section, STRAINS, stuffOf } from '../../src/env/rigs/materials'
 import { backfillOf, solve, trussForces, wallCheck } from '../../src/env/rigs/structures'
@@ -296,6 +298,123 @@ describe('machines', () => {
   })
 })
 
+describe('electronics', () => {
+  const chip = (kind: string, one: number, two = 0): Chip => ({ kind: `chip-${kind}`, inputs: [one, two] })
+
+  it('adds with gates', () => {
+    // A, B and the carry C are 1, 2 and 3. Chip 1 is 5.
+    const adder = [
+      chip('xor', 1, 2),
+      chip('xor', 5, 3),
+      chip('and', 1, 2),
+      chip('and', 5, 3),
+      chip('or', 7, 8),
+    ]
+    expect(table(adder, 3, 2)).toBe('01101001')
+    expect(table(adder, 3, 5)).toBe('00010111')
+    // The order on the board does not matter.
+    expect(table([chip('not', 6), chip('and', 1, 2)], 2, 1)).toBe('1110')
+  })
+
+  it('counts, shifts, holds a bit and flickers', () => {
+    const steps = (chips: Chip[], place: number, switches: boolean[] = []) =>
+      run(chips, switches, 7)
+        .map((state) => Number(state[place - 1]))
+        .join('')
+    const counter = [chip('flip-flop', 6), chip('not', 5), chip('flip-flop', 8), chip('xor', 5, 7)]
+    expect(steps(counter, 1)).toBe('01010101')
+    expect(steps(counter, 3)).toBe('00110011')
+    const shift = [chip('flip-flop', 1), chip('flip-flop', 5), chip('flip-flop', 6)]
+    expect(steps(shift, 3, [true])).toBe('00011111')
+    const latch = [chip('nor', 1, 6), chip('nor', 2, 5)]
+    const set = settle(latch, [false, true], [false, false])
+    expect(set).toEqual([true, false])
+    expect(table(latch, 2, 1)).toBe('?100')
+    expect(settle(latch, [false, false], set)).toEqual(set)
+    // A ring that never settles does not spoil the lamps that have nothing to do with it.
+    const ring = [chip('not', 5), chip('and', 1, 2), chip('and', 5, 1), chip('flip-flop', 1)]
+    expect(settle(ring, [false, true], [])).toEqual([undefined, false, false, undefined])
+    expect(table(ring, 2, 2)).toBe('0001')
+    expect(table(ring, 2, 3)).toBe('00??')
+  })
+
+  it('remembers what came before', () => {
+    const world = createWorld({ bay: 'electronics' })
+    put(world, 'chip-flip-flop', 'logic-board')
+    setTo(world, 'chip-flip-flop', { 'in-1': 1 })
+    setTo(world, 'logic-board', { x: 1, 'switch-a': 1 })
+    expect(world.value('logic-board', 'x-lit')).toBe(false)
+    setTo(world, 'logic-board', { pulses: 1 })
+    setTo(world, 'logic-board', { 'switch-a': 0 })
+    expect(world.value('logic-board', 'x-lit')).toBe(true)
+    setTo(world, 'logic-board', { pulses: 2 })
+    expect(world.value('logic-board', 'x-lit')).toBe(false)
+    expect(world.noteOf('chip-flip-flop')).toBe('it is chip 1, and its input is joined to A')
+  })
+
+  it('says what the lamps do', () => {
+    const world = createWorld({ bay: 'electronics' })
+    put(world, 'chip-not', 'logic-board')
+    setTo(world, 'chip-not', { 'in-1': 5 })
+    setTo(world, 'logic-board', { x: 1 })
+    expect(world.noteOf('logic-board')).toContain('flickers')
+    setTo(world, 'chip-not', { 'in-1': 1 })
+    expect(world.value('logic-board', 'x-table')).toBe('1100')
+    expect(world.noteOf('logic-board')).toContain(
+      'its truth table is 1 for 00, 1 for 01, 0 for 10, 0 for 11',
+    )
+  })
+
+  it('finds current and phase of a ring', () => {
+    const ring = { volts: 12, hertz: 60, resistor: 100, coil: 0, capacitor: 0, wire: 8 }
+    expect(alternate(ring)).toMatchObject({ current: 120, phase: 0, 'coil-voltage': 0 })
+    expect(alternate({ ...ring, coil: 100 }).phase).toBeCloseTo(19.24, 1)
+    expect(alternate({ ...ring, capacitor: 10 }).phase).toBeCloseTo(-69.34, 1)
+    // At resonance only the resistance counts, and all power is used in it.
+    const tuned = alternate({ ...ring, coil: 100, capacitor: 10, hertz: 1000 / (2 * Math.PI) })
+    expect(tuned.current).toBeCloseTo(12000 / 108, 6)
+    expect(tuned.phase).toBeCloseTo(0, 6)
+    expect(tuned.power).toBeCloseTo(144 / 108, 6)
+  })
+
+  it('amplifies until the supply sets a limit', () => {
+    const stage = transistorStage(20, 2, 150)
+    expect(stage.rest).toBeCloseTo(6, 9)
+    expect(stage.gain).toBeCloseTo(-231.7, 1)
+    expect(amplify(stage, 20).clips).toBe(false)
+    expect(amplify(stage, 40)).toMatchObject({ clips: true })
+    expect(transistorStage(50, 10, 150)).toMatchObject({ gain: 0 })
+    expect(opAmpStage(9, 1, 100).gain).toBeCloseTo(10, 4)
+    expect(opAmpStage(99, 1, 1e4).gain).toBeCloseTo(100 / Math.SQRT2, 4)
+    expect(amplify(opAmpStage(100, 1, 100), 1000).output).toBeCloseTo(21, 9)
+  })
+
+  it('runs a program, and is fooled by a broken wire without a line for it', () => {
+    expect([rawOf(0), rawOf(100), rawOf(-25)]).toEqual([205, 1023, 0])
+    const settings = { setpoint: 60, gain: 1, integral: 0, derivative: 0, breaksAt: 300 }
+    const line = (when: Line['when'], reading: number, value: number, output: Line['output'] = 'pump') => ({
+      ...{ pin: 'level' as const, when, reading, output, value },
+    })
+    const program = [line('below', 650, 255), line('above', 750, 0)]
+    const fooled = runTank({ ...settings, program })
+    expect(Math.max(...fooled.levels.slice(0, 300))).toBeLessThan(75)
+    expect(Math.max(...fooled.levels)).toBe(100)
+    const safe = runTank({
+      ...settings,
+      program: [...program, line('below', 100, 0), line('below', 100, 255, 'lamp')],
+    })
+    expect(safe.pumps.at(-1)).toBe(0)
+    expect(safe.lamp).toBe(true)
+    const stopped = runTank({
+      ...settings,
+      breaksAt: undefined,
+      stopAt: 250,
+      program: [...program, { pin: 'stop-button', when: 'above', reading: 0, output: 'pump', value: 0 }],
+    })
+    expect(stopped.levels.at(-1)).toBeLessThan(5)
+  })
+})
+
 it('works with whatever a course sets', () => {
   const kinds = [
     'test-sample',
@@ -305,10 +424,15 @@ it('works with whatever a course sets', () => {
     'flow-bench',
     'rotor-rig',
     'heat-exchanger',
+    'tank-rig',
+    'logic-board',
+    'ac-bench',
+    'transistor',
   ]
   const names = [
     ...['sample', 'material', 'diameter', 'soil', 'height', 'lift', 'length', 'suction', 'meter-error'],
     ...['heavy', 'heavy-at', 'critical', 'hot-in', 'cold-in'],
+    ...['inputs', 'coil-resistance', 'beta', 'wire-breaks-at', 'stop-at'],
   ]
   for (const size of [0, -400, 9999]) {
     const values = Object.fromEntries(names.map((name) => [name, size]))

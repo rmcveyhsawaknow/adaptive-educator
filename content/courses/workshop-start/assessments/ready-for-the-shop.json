@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "ready-for-the-shop",
-  "minutes": 15,
+  "minutes": 18,
   "title": "Ready for the shop",
-  "summary": "Thirteen questions about hazards, signs, simple machines and the order of steps.",
+  "summary": "Thirteen questions about hazards, signs, simple machines and the order of steps. One task with a model of a vise.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -328,6 +328,69 @@
       "explanation": "She trades distance for force. Her hand goes a long way. The stone goes up only a little.",
       "difficulty": -0.1,
       "sources": ["te-machines"]
+    },
+    {
+      "id": "show-vise",
+      "type": "task",
+      "skills": ["practical.tools.simple-machines"],
+      "prompt": "Show how a vise works.",
+      "explanation": "You turn the handle at its end, far from the screw. So it is a lever. In step 2 the board is in, but the jaws do not press yet.",
+      "difficulty": -0.3,
+      "points": 1,
+      "sources": ["wiki-vise", "ets-machines"],
+      "goal": "Make the vise transparent. Look closely at the part that you turn like a lever. Then stop when the board is in, but nobody has turned the handle yet.",
+      "materials": [
+        {
+          "id": "test-vise",
+          "name": "Vise",
+          "equipment": "study-model",
+          "model": "bench-vise"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-clear",
+              "instruction": "Make the vise transparent.",
+              "action": "set",
+              "target": "test-vise",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-handle",
+              "instruction": "Look closely at the part that you turn like a lever.",
+              "action": "inspect",
+              "target": "test-vise-handle",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "You hold this part in your hand. It is long."
+            },
+            {
+              "id": "t-loose",
+              "instruction": "Stop when the board is in, but nobody has turned the handle yet.",
+              "action": "set",
+              "target": "test-vise",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "The board is between the jaws, but they do not touch it on both sides yet."
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "picture-job",

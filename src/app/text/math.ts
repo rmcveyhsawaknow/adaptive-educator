@@ -16,6 +16,17 @@ function loadKatex() {
   return loading
 }
 
+/** How small a wide formula may get. Any smaller is hard to read, so then it scrolls. */
+const SMALLEST = 0.7
+
+/** Makes a formula that is a little too wide smaller, because a cut end is easy to miss. */
+function fit(element: HTMLElement, formula: HTMLElement) {
+  formula.style.fontSize = ''
+  const { clientWidth, scrollWidth } = element
+  if (scrollWidth > clientWidth && clientWidth > 0)
+    formula.style.fontSize = `${Math.max(SMALLEST, (clientWidth / scrollWidth) * 0.99)}em`
+}
+
 /**
  * Shows the source until the formula is ready, and keeps it if KaTeX cannot load. Browsers name a formula by its
  * source, as in "\\frac{1}{6}", so it gets words of its own. A formula we cannot say keeps its MathML.
@@ -34,6 +45,12 @@ export function mathElement(
   loadKatex()
     .then((katex) => {
       katex.render(tex, formula, { displayMode: display, throwOnError: false, trust: false })
+      if (!display) return
+      new ResizeObserver(() => {
+        fit(element, formula)
+        // The fonts of KaTeX load once a formula is on the page, and are wider than those before.
+        void document.fonts.ready.then(() => fit(element, formula))
+      }).observe(element)
     })
     .catch((error) => console.warn('The formula is shown as plain text.', error))
   return element

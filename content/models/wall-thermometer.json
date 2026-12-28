@@ -1,0 +1,170 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "wall-thermometer",
+  "name": "Wall thermometer",
+  "kind": "machine",
+  "summary": "It tells how hot or cold the air is. This one hangs outside on a wall.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half of the bulb and the cup"
+  },
+  "groups": [
+    {
+      "id": "red",
+      "name": "The red liquid"
+    },
+    {
+      "id": "glass",
+      "name": "Glass"
+    },
+    {
+      "id": "read",
+      "name": "What you read"
+    },
+    {
+      "id": "hold",
+      "name": "What holds it"
+    }
+  ],
+  "parts": [
+    {
+      "id": "thread",
+      "name": "Red line",
+      "about": "Red liquid in the thin tube. Its top shows how warm it is.",
+      "layer": "outside",
+      "group": "red",
+      "sources": ["acs-thermometer"]
+    },
+    {
+      "id": "store",
+      "name": "Liquid in the bulb",
+      "about": "Most of the red liquid is here. When it gets warm, it needs more room.",
+      "layer": "inside",
+      "group": "red",
+      "sources": ["acs-thermometer", "hsw-bulb"],
+      "cut": true
+    },
+    {
+      "id": "bulb",
+      "name": "Bulb",
+      "about": "A round ball of glass at the bottom. It is full of red liquid.",
+      "layer": "shell",
+      "group": "glass",
+      "sources": ["hsw-bulb"]
+    },
+    {
+      "id": "tube",
+      "name": "Thin tube",
+      "about": "A long tube of glass. The hole in it is thin. So the red line moves a lot.",
+      "layer": "outside",
+      "group": "glass",
+      "sources": ["acs-thermometer", "hsw-bulb"]
+    },
+    {
+      "id": "board",
+      "name": "Board",
+      "about": "It holds all the parts. The hole at the top is for a nail.",
+      "layer": "outside",
+      "group": "hold"
+    },
+    {
+      "id": "scale",
+      "name": "Numbers and lines",
+      "about": "They go from 20 to 100. Each small line is 2 more.",
+      "layer": "outside",
+      "group": "read"
+    },
+    {
+      "id": "guard",
+      "name": "Metal cup",
+      "about": "It goes around the bulb. The glass is thin, and the cup keeps it from a bump.",
+      "layer": "shell",
+      "group": "hold"
+    },
+    {
+      "id": "holders",
+      "name": "Holders",
+      "about": "Bits of metal. They hold the tube and the cup on the board.",
+      "layer": "outside",
+      "group": "hold"
+    }
+  ],
+  "steps": [
+    {
+      "id": "morning",
+      "name": "A cold morning",
+      "body": "The air is cold. The red line is short. It stops at 50.",
+      "parts": ["thread", "scale"],
+      "at": 0,
+      "sources": ["acs-thermometer"]
+    },
+    {
+      "id": "up",
+      "name": "It gets warm",
+      "body": "The sun is up. The air gets warm. The red liquid gets warm too, and it needs more room. So it goes up the tube.",
+      "parts": ["store", "thread", "tube"],
+      "at": 0.25,
+      "sources": ["acs-thermometer", "hsw-bulb"]
+    },
+    {
+      "id": "noon",
+      "name": "A warm day",
+      "body": "Now the red line is long. It stops at 80.",
+      "parts": ["thread", "scale"],
+      "at": 0.5,
+      "sources": ["acs-thermometer"]
+    },
+    {
+      "id": "down",
+      "name": "It gets cold",
+      "body": "The sun goes down. The air gets cold. The red liquid needs less room. So it goes down.",
+      "parts": ["store", "thread", "tube"],
+      "at": 0.8,
+      "sources": ["acs-thermometer", "hsw-bulb"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "facts": [
+    {
+      "text": "The red liquid is most often a kind of alcohol. People dye it red.",
+      "sources": ["acs-thermometer"]
+    }
+  ],
+  "simplifies": [
+    "One day goes by here in less than half a minute.",
+    "The air does not warm up and cool down this evenly on a real day.",
+    "The tube is wider here. A real one is much thinner inside.",
+    "Many thermometers have two rows of numbers, F and C. This one has F only, on one side.",
+    "The liquid in the bulb looks the same all day. In a real one it gets a tiny bit bigger, and that bit goes up the tube."
+  ],
+  "sources": [
+    {
+      "id": "acs-thermometer",
+      "title": "Middle School Chemistry, Lesson 1.3: The Ups and Downs of Thermometers",
+      "publisher": "American Chemical Society",
+      "url": "https://www.acs.org/content/dam/acsorg/msc/downloads/chapter-1/lesson-3/ch1-l3-lesson-plan.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The red liquid is contained in a very thin tube so that a small difference in the volume of the liquid will be noticeable.",
+        "The liquid inside is probably a type of alcohol that's been dyed red."
+      ]
+    },
+    {
+      "id": "hsw-bulb",
+      "title": "How Thermometers Work",
+      "publisher": "HowStuffWorks",
+      "url": "https://home.howstuffworks.com/therm1.htm",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "All bulb thermometers use a fairly large bulb and a narrow tube to accentuate the change in volume."
+      ]
+    }
+  ]
+}

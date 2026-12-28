@@ -1,0 +1,218 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "the-field-pushes-back",
+  "title": "The field pushes back",
+  "summary": "Predict the direction of an induced current, and work out what a transformer does.",
+  "skills": ["science.physics.induction"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 24,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-change",
+        "type": "choice",
+        "skills": ["science.physics.induction"],
+        "prompt": "A strong magnet rests inside a coil with 1,000 turns. The circuit is closed. How large is the current?",
+        "options": [
+          {
+            "id": "a",
+            "text": "large, because of the many turns",
+            "feedback": "Each turn multiplies the change. How large is the change?"
+          },
+          {
+            "id": "b",
+            "text": "small at first, and then larger",
+            "feedback": "Nothing changes here as time goes by."
+          },
+          {
+            "id": "c",
+            "text": "zero"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does Faraday’s law ask for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The flux is large, but it does not change. A thousand times zero is zero.",
+        "difficulty": 2.9,
+        "sources": ["maglab-coil"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A slow fall",
+      "body": "A teacher lets a strong magnet fall toward a thick block of copper. Copper is not magnetic. Yet the magnet slows down before it lands, as if it fell through honey. What holds it back?",
+      "sources": ["harvard-magnet"]
+    },
+    {
+      "id": "lenz",
+      "type": "image",
+      "title": "Against the change",
+      "image": {
+        "src": "media/push-back.svg",
+        "alt": "A magnet and a ring. Its north end comes closer: the ring’s near side is north and repels it. It moves away: the near side is south and attracts it."
+      },
+      "body": "A current that is made by induction has a magnetic field of its own. It always works *against the change* that made it. This is **Lenz’s law**. When a north end comes closer, the ring turns its own north side to it, and pushes it away. When the magnet leaves, the ring pulls it back.",
+      "sources": ["nasa-flux", "doe-induction"]
+    },
+    {
+      "id": "energy",
+      "type": "text",
+      "title": "No energy from nothing",
+      "body": "Lenz’s law follows from the conservation of energy. Suppose that the ring *helped* the magnet along. Then the magnet would get faster and faster, and the current would grow, too. That would be energy from nothing. In fact, someone has to push the magnet against the force, and this work becomes electrical energy. So the crank of a generator is harder to turn when the lamp is on.",
+      "sources": ["maglab-lenz", "nasa-flux"]
+    },
+    {
+      "id": "transformer",
+      "type": "image",
+      "title": "Two coils, one flux",
+      "image": {
+        "src": "media/transformer.svg",
+        "alt": "An iron core shaped like a frame. A first coil with many turns on the left, and a second coil with few turns on the right."
+      },
+      "body": "A **transformer** has two coils on one iron core. Alternating current in the first coil makes a flux that changes all the time. The iron leads nearly the same flux through the second coil. So every turn, on either side, gets the same voltage.",
+      "sources": ["nasa-flux", "nasa-transformer"]
+    },
+    {
+      "id": "ratio",
+      "type": "math",
+      "title": "Volts follow turns",
+      "tex": "\\frac{V_2}{V_1} = \\frac{N_2}{N_1}",
+      "spoken": "V two over V one equals N two over N one.",
+      "body": "More turns on the second coil give a higher voltage, and fewer turns give a lower one. No energy is won. In an ideal transformer, volts times amps is the same on both sides. So a higher voltage comes with a smaller current.",
+      "sources": ["nasa-flux", "doe-transformer"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A charger in Kenya must bring 240 V down to 12 V. The first coil has 1,000 turns. How many turns does the second one need? It delivers 2 A. How large is the current in the first coil? (Take the transformer as ideal.)",
+      "work": [
+        "Voltage ratio: 12 ÷ 240 = 1/20.",
+        "Turns: 1,000 ÷ 20 = 50.",
+        "Power out: 12 V × 2 A = 24 W. So the first coil takes 24 W ÷ 240 V = 0.1 A."
+      ],
+      "answer": "50 turns, and 0.1 A in the first coil. The voltage is 20 times smaller, and the current is 20 times larger.",
+      "sources": ["nasa-flux", "doe-transformer"]
+    },
+    {
+      "id": "try-lenz",
+      "type": "check",
+      "title": "Which way does it push?",
+      "item": {
+        "id": "leaving-magnet",
+        "type": "choice",
+        "skills": ["science.physics.induction"],
+        "prompt": "You pull the *south* end of a magnet away from a closed copper ring. What does the ring do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It attracts the magnet."
+          },
+          {
+            "id": "b",
+            "text": "It repels the magnet.",
+            "feedback": "That would help the magnet to leave. What does the ring work against?"
+          },
+          {
+            "id": "c",
+            "text": "Nothing, because copper is not magnetic.",
+            "feedback": "The copper is not, but there is a current in it now."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Ask first: what is changing? The ring works against it.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The change is that the magnet leaves. The ring works against it, so it pulls. The kind of pole does not matter for this.",
+        "difficulty": 3.4,
+        "sources": ["nasa-flux"]
+      },
+      "others": [
+        {
+          "id": "step-down",
+          "type": "numeric",
+          "skills": ["science.physics.induction"],
+          "prompt": "An ideal transformer has 600 turns on the first coil and 150 on the second. The first coil gets 120 V of alternating current. How many volts does the second one give?",
+          "answer": 30,
+          "unit": "V",
+          "hints": [
+            {
+              "text": "How many times fewer turns does the second coil have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "150 ÷ 600 = 1/4, and 120 ÷ 4 = 30.",
+          "difficulty": 2.9,
+          "sources": ["nasa-flux"],
+          "mistakes": [
+            {
+              "answer": 480,
+              "feedback": "Fewer turns give fewer volts."
+            }
+          ]
+        },
+        {
+          "id": "cut-ring",
+          "type": "choice",
+          "skills": ["science.physics.induction"],
+          "prompt": "A magnet falls through a closed copper ring, and then through a ring with a thin cut in it. Which one slows the magnet more, and why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the cut ring, because the charges pile up at the cut",
+              "feedback": "They do pile up a little. But what makes the magnetic field that pushes back?"
+            },
+            {
+              "id": "b",
+              "text": "the closed ring, because a current can flow around it"
+            },
+            {
+              "id": "c",
+              "text": "both the same, because the flux changes in the same way",
+              "feedback": "The *voltage* is the same. But is there a current in both?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Voltage alone does not push. What does?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both rings get a voltage. Only in the closed ring does a current flow all the way around, and only a current makes the field that pushes back.",
+          "difficulty": 3.9,
+          "sources": ["nasa-flux", "nasa-transformer"]
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "type": "text",
+      "title": "Where this is used",
+      "body": "**Power.** Nearly all large generators turn a magnet near coils. Transformers then raise the voltage, so that a small current can carry the same power. *What the rule leaves out:* heat in the wires and in the iron.\n\n**Touch screens.** Under the glass is a grid of tiny capacitors. A finger disturbs the field between two wires, and the capacitance gets smaller. The screen finds the place where this happens. *What this leaves out:* water drops, which confuse it.\n\n**Telecommunications.** Each cable is a long capacitor, too. It has to charge and discharge for every bit. *What one time constant leaves out:* the resistance and the capacitance are spread along the whole cable.",
+      "sources": ["eia", "nasa-flux", "touch", "cable"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A transformer hums along on alternating current. Joined to a battery, it gives nothing after the first moment. Why?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: the lab “Map a field, make a voltage”. You map a field, time a capacitor, and predict what a generator gives."
+    }
+  ]
+}
