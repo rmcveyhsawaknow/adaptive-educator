@@ -138,6 +138,24 @@ describe('study model files', () => {
     ])
   })
 
+  it('keeps the light right on a shape that turns by more than a quarter', async () => {
+    const plate: Body = {
+      part: 'case',
+      name: 'plate',
+      pieces: [{ geometry: new BoxGeometry(1, 1, 1), surface: 'cast', color: 0xffffff }],
+      // Upside down
+      morphs: [(point) => point.set(point.x, -point.y, -point.z)],
+    }
+    const document = await write({ bodies: [plate] })
+    const [shape] = document.getRoot().listMeshes()[0]!.listPrimitives()
+    const [rest, turn] = [shape!, shape!.listTargets()[0]!].map((from) => from.getAttribute('NORMAL')!)
+    for (let i = 0; i < rest!.getCount(); i++) {
+      const [a, b] = [rest!.getElement(i, []), turn!.getElement(i, [])]
+      expect(a[1]! + b[1]!).toBeCloseTo(-a[1]!, 1)
+      expect(a[2]! + b[2]!).toBeCloseTo(-a[2]!, 1)
+    }
+  })
+
   it('holds each level to its limit', async () => {
     const heavy = { ...(await shape('case')), bytes: 200 * 1024 }
     const all = new Map(['low', 'medium', 'high'].map((tier) => [tier as Tier, heavy]))
