@@ -144,6 +144,32 @@ describe('profiles', () => {
   })
 })
 
+describe('the fields of an industry', () => {
+  const main = (order: Record<string, string[]>) =>
+    fieldProfiles(
+      graph,
+      {
+        ...list,
+        fields: Object.entries(order).map(([id, industries]) => field(id, 'professional', industries)),
+      } as FieldList,
+      { subjects: [], pathways: [], courses: [] },
+    ).find(({ id }) => id === industryKey('courts'))!.fields
+
+  it('are those that name it first or second', () => {
+    expect(main({ a: ['homes', 'medicine', 'courts'], b: ['homes', 'courts'], c: ['courts'] })).toEqual([
+      'c',
+      'b',
+    ])
+  })
+
+  it('are the ones that name it soonest when none does', () => {
+    expect(main({ a: ['homes', 'medicine', 'courts'], b: ['homes', 'medicine', 'x', 'courts'] })).toEqual([
+      'a',
+    ])
+    expect(main({ a: ['homes'] })).toEqual([])
+  })
+})
+
 describe('fields that fit', () => {
   it('differ with what the learner is good at and likes', () => {
     expect(ids(maker())[0]).toBe('building')

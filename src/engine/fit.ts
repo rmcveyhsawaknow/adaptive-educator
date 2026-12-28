@@ -30,6 +30,8 @@ export const FIT = {
   /** Two fields this close fit equally well, and need may decide which comes first. */
   tie: 0.05,
   top: 3,
+  /** An industry is made of the fields that name it among this many first ones. */
+  main: 2,
   /** Suggestions are for the learner from this grade, and for grown-ups below it. */
   fromGrade: 6,
 } as const
@@ -45,7 +47,7 @@ export interface FieldProfile extends FitProfile {
   families: PathwayFamily[]
   /** What its pathways and courses teach, in learning order. */
   skills: string[]
-  /** For an industry: the fields that lead to it, the main ones first. */
+  /** For an industry: the fields that mainly lead to it. */
   fields: string[]
 }
 
@@ -100,7 +102,10 @@ export function fieldProfiles(graph: SkillGraph, list: FieldList, cards: Cards):
   const industries = list.industries.map((industry): FieldProfile => {
     const place = (id: string) =>
       list.fields.find((field) => field.id === id)!.industries.indexOf(industry.id)
-    const leading = fields.filter(({ id }) => place(id) >= 0).sort((a, b) => place(a.id) - place(b.id))
+    const all = fields.filter(({ id }) => place(id) >= 0).sort((a, b) => place(a.id) - place(b.id))
+    // A field names up to eight industries. The last ones say little about what the work there is like.
+    const last = Math.max(FIT.main - 1, all.length ? place(all[0]!.id) : 0)
+    const leading = all.filter(({ id }) => place(id) <= last)
     return {
       id: industryKey(industry.id),
       kind: 'industry',
