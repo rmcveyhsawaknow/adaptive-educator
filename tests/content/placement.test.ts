@@ -10,7 +10,7 @@ import {
   placementStart,
 } from '../../src/engine/placement'
 import type { EngineState } from '../../src/engine/records'
-import { GRADE_LEVEL } from '../../src/engine/scale'
+import { GRADE_LEVEL, LAST_GRADE } from '../../src/engine/scale'
 import { SkillGraph } from '../../src/engine/skill-graph'
 import type { Item } from '../../src/schema/content'
 import { validateContent } from '../../src/schema/validate'
@@ -20,8 +20,15 @@ const { library, problems } = validateContent(readContentFolder('content'))
 const graph = new SkillGraph([...library.skills.values()].flatMap((file) => file.skills))
 const banks = [...library.banks.values()].filter(({ id }) => id.startsWith('placement-'))
 
-const BANDS = { 'k-2': [0, 2], '3-5': [3, 5], '6-8': [6, 8], '9-12': [9, 12] } as const
-const bands = Object.keys(BANDS) as (keyof typeof BANDS)[]
+const BANDS = {
+  'k-2': [0, 2],
+  '3-5': [3, 5],
+  '6-8': [6, 8],
+  '9-12': [9, 12],
+  'college-career': [13, 16],
+} as const
+// After grade 12 a bank is welcome, but not required.
+const bands = ['k-2', '3-5', '6-8', '9-12'] as const
 
 /** Issue #47 asks for 40 items in every grade band of these. */
 const CORE = ['math', 'ela', 'science', 'social-studies']
@@ -175,7 +182,7 @@ describe('a simulated placement with these items', () => {
 
   it.each(SUBJECTS)('finds the level of learners in every grade in %s', (subject) => {
     const rng = new Rng(47)
-    const runs = GRADE_LEVEL.flatMap((level, grade) =>
+    const runs = GRADE_LEVEL.slice(0, LAST_GRADE + 1).flatMap((level, grade) =>
       Array.from({ length: 30 }, () => ({ grade, ...sit(subject, grade, level + rng.normal(), rng) })),
     )
     const errors = runs.map(({ error }) => error)
@@ -188,7 +195,7 @@ describe('a simulated placement with these items', () => {
 
   it.each(CORE)('is nearly sure enough to stop early from grade 3 up in %s', (subject) => {
     const rng = new Rng(48)
-    const runs = GRADE_LEVEL.slice(3).flatMap((level, i) =>
+    const runs = GRADE_LEVEL.slice(3, LAST_GRADE + 1).flatMap((level, i) =>
       Array.from({ length: 30 }, () => sit(subject, i + 3, level + rng.normal(), rng)),
     )
     expect(mean(runs.map(({ standardError }) => standardError))).toBeLessThan(0.72)

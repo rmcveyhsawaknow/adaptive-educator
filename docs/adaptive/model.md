@@ -25,6 +25,14 @@ An author gives each item a grade and one of three levels. On-grade difficulty (
 
 Zero is on-grade work in grade 5, so every item fits the -6 to 6 range of the [content schema](../content/schema.md). An easier item is 0.5 below and a harder one 0.5 above. The steps shrink because yearly growth on standardized tests falls sharply after the early grades [1]. A skill in the graph has a grade and one of the same three levels, and its difficulty is `L(grade)` plus or minus that step. "Above grade" compares the skill's grade with the learner's and ignores the step.
 
+**After grade 12 (#570).** Years 13 to 16 carry the scale on, in college or in a trade or technician program. 13 is the first year:
+
+| Year | 13 | 14 | 15 | 16 |
+| --- | --- | --- | --- | --- |
+| `L(year)` | 2.9 | 3.2 | 3.5 | 3.8 |
+
+No measured growth covers these years for all learners, so the step of grades 10 to 12 is kept (*assumed*). In the content their band is `college-career`. It says how hard the work is. `adult` says who the learner is, and an adult may need grade 3 fractions. These skills are never part of the baseline, and each has at least one prerequisite, so there is always a way to it from school skills. No learner starts here because of an age or a setting. Section 7 says when the plan offers it.
+
 An adult profile starts at grade 8 unless the learner picks another level.
 
 So a placement error of half a logit is less than one grade in grade 2, but more than one grade in grade 10. Screens show a grade range, never a single grade, in the upper years.
@@ -57,7 +65,7 @@ Where a rule needs right or wrong, a score of 0.7 or more is right.
 
 The **reading estimate** is today's mean over the skills with a verbal weight of 0.6 or more and direct evidence, weighted by their information. Until there is any, no text is held back. It moves as the learner improves.
 
-**Text in the way.** `R = 1 / (1 + e^-(reading estimate - L(grade of the skill) + 1))`. It is 0.73 for a reader on grade level and 0.5 for one who reads a logit below it (*assumed*). Right and wrong answers get the same weight. If only wrong answers counted less, estimates would lean upward, and a weak reader could pass a safety skill by guessing. Placement and the behavior signals leave out answers by the same limit, and count the rest in full. What a placement keeps as evidence for strengths is weighted by `R` like any other answer.
+**Text in the way.** `R = 1 / (1 + e^-(reading estimate - L(grade of the skill) + 1))`. For a skill above grade 10, `L(10)` is used, because the text of our courses never asks for a higher reading grade, however hard the skill is. `R` is 0.73 for a reader on grade level and 0.5 for one who reads a logit below it (*assumed*). Right and wrong answers get the same weight. If only wrong answers counted less, estimates would lean upward, and a weak reader could pass a safety skill by guessing. Placement and the behavior signals leave out answers by the same limit, and count the rest in full. What a placement keeps as evidence for strengths is weighted by `R` like any other answer.
 
 ## 3. Placement (#21)
 
@@ -80,14 +88,14 @@ Every baseline subject is placed, plus a short hands-on reasoning set for spatia
 
 A skill with answers of its own knows more than a placement does. Its estimate and the seed are averaged, each weighted by one over its variance. A retake can therefore not erase what lessons showed.
 
-**The report** names up to three skills that the learner is proficient in with at least 80 percent chance, hardest first. Then it names the grades whose level is within one standard deviation: those the answers are typical for. Then it lists up to three places to start: the easiest skills with less than an even chance of proficiency whose prerequisites have more. Work at the learner's own level goes right only about half the time, so these can sit a grade or two below that range. It says the result is rough when the standard deviation is above 0.6.
+**The report** names up to three skills that the learner is proficient in with at least 80 percent chance, hardest first. Then it names the grades whose level is within one standard deviation: those the answers are typical for. Years after grade 12 are named only in a subject that has skills for them. Then it lists up to three places to start: the easiest skills with less than an even chance of proficiency whose prerequisites have more. Work at the learner's own level goes right only about half the time, so these can sit a grade or two below that range. It says the result is rough when the standard deviation is above 0.6.
 
 ## 4. Mastery (#22)
 
 | | |
 | --- | --- |
 | Inputs | Scored events, day, skill graph |
-| Cold start | The placement seed. Without placement, `L(grade)` of the learner with variance `1.5² + 0.5²`. Without a grade, the grade of the skill |
+| Cold start | The placement seed. Without placement, `L(grade)` of the learner with variance `1.5² + 0.5²`. Without a grade, the grade of the skill. A skill after grade 12 starts from the average of its prerequisites instead, and follows them until it has a record of its own |
 | Update | Before each scored answer add 0.04 to the mean, the expected gain from practice, and 0.01 to the variance. Then apply section 2 |
 | Outputs | Mean, variance, state and recall per skill |
 
@@ -219,7 +227,9 @@ For each activity, every track earns its current share as credit. The track with
 - **Stretch:** the open skill with the highest `Σ weight(d) × (1 + score(d))` over the top two dimensions, leaving out those the learner dismissed. Baseline subjects must be above grade. Other subjects may start up to two grades below, because the learner may be new to them. Difficulty is at most 0.5 above the current estimate. If nothing fits, use any skill within 1.0 of the estimate. A skill of a path the learner follows gets 1 more (section 9). Apart from safety, stretch does not wait for prerequisites to be secure, because proving that takes many answers. The difficulty limit keeps it within reach.
 - **Exploration:** an offer of three subjects, led by those with the least evidence. A trade is always one of them while there is one left to try. For each, the offer is the next new activity of the course whose difficulty is closest to 1.0 below the estimate. The one with the least evidence is suggested, or the best match once interests are known. The learner picks.
 
-**Safety first (#122).** An activity is planned only when the learner has shown every `practical.safety` skill beneath each of its skills, however far down, in at least 4 answers of their own. The skill must be secure, and the estimate from those answers alone (`Σ (I × θ + pull) / Σ I`, as in section 5) must be at the proficient bar or above. A placement or a high grade cannot make up for wrong answers, because knowing math or tools says nothing about safe habits. The forecast does not count either. Where an activity is held back, the plan offers its first missing safety skill in the same track. When no activity teaches that, the activity stays out of the plan, and what builds on it is not blocked. After "Reset my strengths" the learner shows safety again, because the answers behind it are gone. The course itself stays open, as section 10 asks.
+**After grade 12 (#570).** Stretch and exploration offer a skill after grade 12 only when it is less than 0.5 above the estimate and each prerequisite that something teaches is secure, or proficient with at least an even chance. So a strong learner in grade 10 or an adult who tested well gets there, and a new grade 12 learner first shows the skills below. An even chance is enough because the difficulty limit and the first answers correct a wrong guess quickly (*assumed*). A subject that only starts after grade 12 gets its check at the same moment, not before. Every course stays open to anyone, and asking for the way to such a skill gives the first open step beneath it, down to the basics.
+
+**Safety first (#122). An activity is planned only when the learner has shown every `practical.safety` skill beneath each of its skills, however far down, in at least 4 answers of their own. The skill must be secure, and the estimate from those answers alone (`Σ (I × θ + pull) / Σ I`, as in section 5) must be at the proficient bar or above. A placement or a high grade cannot make up for wrong answers, because knowing math or tools says nothing about safe habits. The forecast does not count either. Where an activity is held back, the plan offers its first missing safety skill in the same track. When no activity teaches that, the activity stays out of the plan, and what builds on it is not blocked. After "Reset my strengths" the learner shows safety again, because the answers behind it are gone. The course itself stays open, as section 10 asks.
 
 **Activities.** A skill is practiced through its next new activity in course order, or else the one finished longest ago. An activity that is mainly about another skill comes last, and only when the learner is ready for that skill too. Each skill comes up at most once a day, so practice is spread out, and each activity once per plan.
 
