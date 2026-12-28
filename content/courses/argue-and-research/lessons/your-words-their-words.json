@@ -1,0 +1,272 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "your-words-their-words",
+  "title": "Your words, their words",
+  "summary": "Quote, paraphrase, and name your sources.",
+  "skills": ["ela.writing.research"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-accurate",
+        "type": "choice",
+        "skills": ["ela.writing.research"],
+        "prompt": "You want to know how many people live in your town **today**. A careful book by a historian gives a number from 1950. What is the problem?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The writer is not credible, since historians do not count people.",
+            "feedback": "A historian can look up a count. Look at the year."
+          },
+          {
+            "id": "b",
+            "text": "The source is credible, but too old for this question."
+          },
+          {
+            "id": "c",
+            "text": "Books are less accurate than web pages.",
+            "feedback": "Both can be good or bad. What do you want to know, and for when?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare the year with your question.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The number may be right for 1950. Your question is about today.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The perfect sentence",
+      "body": "You find the perfect sentence for your report. You change two words and paste it in. Is it yours now?"
+    },
+    {
+      "id": "plagiarism",
+      "type": "text",
+      "title": "Not yours yet",
+      "body": "No. Using someone’s words or ideas as if they were your own is called **plagiarism**. Two changed words do not help. It is unfair to the writer, and your readers cannot check where a fact comes from."
+    },
+    {
+      "id": "ways",
+      "type": "image",
+      "title": "Three fair ways",
+      "image": {
+        "src": "media/three-ways.svg",
+        "alt": "Quote: their words, exactly, in quotation marks. Paraphrase: one passage, in your own words. Summary: only the main ideas. Every time: name the source."
+      },
+      "body": "There are three fair ways to use a source. A **quote** is best when the exact words matter. A **paraphrase** puts one passage in your own words. A **summary** gives the main ideas of a longer text in a few sentences. Most of the time, your own words are better: they show that you have understood.",
+      "sources": ["owl-quoting"]
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "Cover it up",
+      "body": "How to paraphrase: Read the passage. Cover it up. Write down what it says, as if you told a friend. Then look again: Is the meaning still the same? Are the numbers right? Did you use a string of the writer’s words by accident?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The town museum writes: *“The old mill was closed in 1961 because the river no longer carried enough water to turn its wheel.”* (We made this source up.) Use it in a report.",
+      "work": [
+        "Too close: “The old mill was shut in 1961 because the river no longer carried enough water to turn the wheel.” That is the same sentence with two small changes.",
+        "Wrong meaning: “The mill closed because the river flooded it.” These are your words, but not the facts.",
+        "Fair: “According to the town museum, the mill lost its power when the river ran too low. It closed in 1961.”"
+      ],
+      "answer": "The fair version keeps the facts, uses new words, and names the source."
+    },
+    {
+      "id": "cite",
+      "type": "text",
+      "title": "The list at the end",
+      "body": "At the end of your report, list your sources. A list entry is called a **citation**. Many schools use the same pattern for a web page, from a style called MLA:\n\n“Title of the page.” *Name of the website*, date, address.\n\nSo the page about trees looks like this:\n\n“Benefits of Trees and Vegetation.” *US EPA*, 15 May 2026, epa.gov/heatislands/benefits-trees-and-vegetation.\n\nFor a book, the pattern is: Last name, first name. *Title*. Publisher, year.\n\nIf a web page names its writer, the name comes first there, too. Ask your teacher which style to use, and then use it for every source.",
+      "sources": ["owl-mla", "owl-books", "epa-trees"]
+    },
+    {
+      "id": "join",
+      "type": "text",
+      "title": "Put sources together",
+      "body": "One source is seldom enough. Put several side by side. The EPA says that city forests are cooler than other parts of a city. But researchers in Melbourne, Australia, found that *street* trees changed the air only a little. Still, people in their shade took up much less heat from the sun and the walls. In Hong Kong, thick planting also made the air more humid, which took away a part of the gain.",
+      "sources": ["epa-trees", "rahman"]
+    },
+    {
+      "id": "join-result",
+      "type": "text",
+      "title": "One answer from many sources",
+      "body": "What do you write now? “City forests cool the air. A row of street trees may not, but it can still make a hot street easier to bear.” No single source says that. You found it by putting them together. What about the money? A study of five US cities found that they spent $13 to $65 a year on each tree. It estimated that each tree gave back $31 to $89.",
+      "sources": ["epa-trees", "rahman", "mcpherson"]
+    },
+    {
+      "id": "try-paraphrase",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "owl-passage",
+        "type": "choice",
+        "skills": ["ela.writing.research"],
+        "prompt": "The website of a bird center (made up for this question) says: *“Barn owls hunt mostly by sound and can find a mouse in total darkness.”* Which sentence is a fair *paraphrase*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Barn owls hunt mainly by sound and can find mice in total darkness, says the bird center.",
+            "feedback": "It names the source. But whose words are these?"
+          },
+          {
+            "id": "b",
+            "text": "The bird center says that barn owls see very well in the dark.",
+            "feedback": "These are new words. But what does the source say about how they hunt?"
+          },
+          {
+            "id": "c",
+            "text": "The bird center says that a barn owl needs no light, since its ears lead it to its food."
+          },
+          {
+            "id": "d",
+            "text": "A barn owl needs no light, since its ears lead it to its food.",
+            "feedback": "The words are new, and the meaning is right. What is missing?"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Check three things: the meaning, the words, the source.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It keeps the meaning, uses new words, and names the source.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "when-quote",
+          "type": "choice",
+          "skills": ["ela.writing.research"],
+          "prompt": "When is a quote a better choice than a paraphrase?",
+          "options": [
+            {
+              "id": "a",
+              "text": "When the exact words matter, as in a law"
+            },
+            {
+              "id": "b",
+              "text": "When a passage is so hard that your readers may not understand it",
+              "feedback": "Then your reader will not understand it either. What could you do for them?"
+            },
+            {
+              "id": "c",
+              "text": "When you want your report to be longer",
+              "feedback": "Does that help your reader?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "When would one changed word make a difference?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In a law or a poem, a single changed word can change the meaning.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "citation-missing",
+          "type": "choice",
+          "skills": ["ela.writing.research"],
+          "prompt": "Look at this citation: “How Bridges Move.” 3 March 2024, bridges.example/move. The page names no writer. Compare it with the pattern in this lesson. What is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The title of the page",
+              "feedback": "Look at the words in quotation marks."
+            },
+            {
+              "id": "b",
+              "text": "The day on which it was published",
+              "feedback": "Look at what follows the title."
+            },
+            {
+              "id": "c",
+              "text": "The name of the website"
+            },
+            {
+              "id": "d",
+              "text": "The number of words on the page",
+              "feedback": "Is that part of the pattern?"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Go through the pattern part by part.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The pattern is title, name of the website, date, address. The name tells your reader who stands behind the page.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "two-findings",
+          "type": "choice",
+          "skills": ["ela.writing.research"],
+          "prompt": "Two made-up findings: *Study A: “Students who slept longer remembered more words.”* *Study B: “Students who slept longer solved math problems no faster.”* Which sentence uses **both** fairly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Longer sleep helps students in every subject.",
+              "feedback": "Look at Study B again."
+            },
+            {
+              "id": "b",
+              "text": "Longer sleep helps students to remember more words.",
+              "feedback": "That is what Study A says. Where is Study B?"
+            },
+            {
+              "id": "c",
+              "text": "Longer sleep seems to help memory, but not speed in math."
+            },
+            {
+              "id": "d",
+              "text": "The studies contradict each other, so we know nothing.",
+              "feedback": "Did they measure the same thing?"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did each study measure?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The studies measured different things, so both can be true. The sentence says what each one found.",
+          "difficulty": 1.45
+        }
+      ]
+    },
+    {
+      "id": "try",
+      "type": "text",
+      "title": "A small project",
+      "body": "Now do a small project on paper. 1. Choose a question about something near you, such as a building, an animal or a job. 2. Find three sources, and at least one that is not a web page: a book, or a person who knows. 3. Take notes in your own words, with the name of the source. 4. Write down one new question that came up. 5. Answer your question in half a page, and list the sources. This app cannot read your text. Ask someone to check: new words, true meaning, sources named."
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why should you name the source even when you use only your own words?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now you know a lot about trees and cities. Next, you use it to win someone over."
+    }
+  ]
+}

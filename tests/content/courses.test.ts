@@ -772,6 +772,31 @@ describe('the mail room of How we govern ourselves', () => {
   })
 })
 
+describe('the lab of Argue and research', () => {
+  it('refuses weak cards, takes the rest in any order, and ends with the ending', async () => {
+    const { session, act, attempt } = await startLab('argue-and-research', 'build-the-case')
+    for (const [chart, card] of [
+      ['chart-claim', 'what-it-is'],
+      ['chart-use', 'fan-club'],
+      ['chart-other', 'haters'],
+      ['chart-answer', 'never'],
+      ['chart-money', 'survey'],
+    ]) {
+      act(chart!, 'place', card)
+      expect(session.feedback?.kind, card).toBe('miss')
+    }
+    for (const id of ['put-answer', 'put-use', 'put-claim', 'put-other', 'put-money']) {
+      expect(session.isDone('put-end')).toBe(false)
+      attempt(id)
+      expect(session.isDone(id), id).toBe(true)
+    }
+    act('chart-end', 'place', 'famous')
+    expect(session.feedback?.text).toMatch(/no new reason/)
+    attempt('put-end')
+    expect(session.isDone('put-end')).toBe(true)
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',
