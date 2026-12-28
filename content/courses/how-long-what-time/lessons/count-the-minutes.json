@@ -1,0 +1,227 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "count-the-minutes",
+  "title": "Count the minutes",
+  "summary": "Read the clock by fives. Then say if it is a.m. or p.m.",
+  "skills": ["math.measurement.tell-time"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-two",
+        "type": "choice",
+        "skills": ["math.measurement.tell-time"],
+        "prompt": "What time is it?",
+        "image": {
+          "src": "media/clock-2.svg",
+          "alt": "A clock. The long hand points to 12. The short hand points to 2."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "12 o’clock",
+            "feedback": "The long hand is at 12. The short hand tells the hour."
+          },
+          {
+            "id": "b",
+            "text": "2 o’clock"
+          },
+          {
+            "id": "c",
+            "text": "10 minutes after 12",
+            "feedback": "The short hand is at 2. It tells the hour."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look at the short hand.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The long hand is at 12, so it is a full hour. The short hand is at 2.",
+        "difficulty": -2.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "Catch the bus",
+      "transcript": "The bus comes at 4:15. How do you see that on a clock with hands?"
+    },
+    {
+      "id": "fives",
+      "type": "image",
+      "title": "Jump by fives",
+      "image": {
+        "src": "media/clock-fives.svg",
+        "alt": "A clock. Outside, from the top: zero, five, ten, fifteen, and so on, up to fifty-five."
+      },
+      "body": "From one big number to the next, it is 5 minutes. So count by fives, and start at the 12.",
+      "sources": ["ccss-2md"]
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "Same time, two clocks",
+      "image": {
+        "src": "media/two-clocks.svg",
+        "alt": "Two clocks with the same time. The long hand points to 3, and the short hand is a bit past 4. The other clock shows 4:15."
+      },
+      "body": "The long hand is at 3. Count: 5, 10, 15. So it is 4:15. The first number is the hour. Then come the minutes.",
+      "sources": ["ccss-2md"]
+    },
+    {
+      "id": "ampm",
+      "type": "image",
+      "title": "Morning or night?",
+      "image": {
+        "src": "media/day-line.svg",
+        "alt": "A line for one day. It goes from midnight to noon, and from noon to midnight. The first half is a.m. The other half is p.m."
+      },
+      "body": "There is an 8 o’clock in the morning, and one at night. From midnight to noon we write **a.m.** From noon to midnight we write **p.m.**",
+      "sources": ["nist-noon"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The short hand is a bit before 7. The long hand points to 10. It is dark, and you go to bed. What time is it?",
+      "work": [
+        "Count by fives up to the 10. That is 50 minutes.",
+        "The short hand did not get to 7 yet, so the hour is 6."
+      ],
+      "answer": "It is 6:50 p.m."
+    },
+    {
+      "id": "try-minutes",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "clock-five-twenty",
+        "type": "choice",
+        "skills": ["math.measurement.tell-time"],
+        "prompt": "What time is it?",
+        "image": {
+          "src": "media/clock-520.svg",
+          "alt": "A clock. The long hand points to 4. The short hand is a bit past 5."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "5:04",
+            "feedback": "The long hand is at 4. Each big number is 5 minutes."
+          },
+          {
+            "id": "b",
+            "text": "4:25",
+            "feedback": "You mixed up the two hands. The short one tells the hour."
+          },
+          {
+            "id": "c",
+            "text": "5:20"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Read the short hand first. Then count by fives.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The short hand is past 5. The long hand is at 4. Count: 5, 10, 15, 20.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "am-or-pm",
+          "type": "choice",
+          "skills": ["math.measurement.tell-time"],
+          "prompt": "You eat lunch at school. It is 12:30. What do you write?",
+          "options": [
+            {
+              "id": "a",
+              "text": "12:30 p.m."
+            },
+            {
+              "id": "b",
+              "text": "12:30 a.m.",
+              "feedback": "That is in the middle of the night."
+            },
+            {
+              "id": "c",
+              "text": "12:30 at night",
+              "feedback": "You eat lunch in the middle of the day."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is it before noon or after noon?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is after noon, so we write p.m.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "clock-quarter-to",
+          "type": "choice",
+          "skills": ["math.measurement.tell-time"],
+          "prompt": "What time is it?",
+          "image": {
+            "src": "media/clock-1145.svg",
+            "alt": "A clock. The long hand points to 9. The short hand is a bit before 12."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "12:45",
+              "feedback": "The short hand did not get to 12 yet."
+            },
+            {
+              "id": "b",
+              "text": "11:45"
+            },
+            {
+              "id": "c",
+              "text": "11:09",
+              "feedback": "The long hand is at 9. Each big number is 5 minutes."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Did the short hand get to 12?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The long hand is at 9: that is 45 minutes. The short hand is not at 12 yet, so the hour is 11.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Noon is 12 o’clock in the middle of the day. Why do some people just write “12 noon”?"
+    },
+    {
+      "id": "noon",
+      "type": "text",
+      "title": "Clear for all",
+      "body": "Noon is not before noon, and not after noon. So “12 noon” is very clear.",
+      "sources": ["nist-noon"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you look inside a clock."
+    }
+  ]
+}

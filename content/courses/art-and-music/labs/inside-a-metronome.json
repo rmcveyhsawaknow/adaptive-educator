@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "inside-a-metronome",
+  "minutes": 6,
+  "title": "Inside a metronome",
+  "summary": "Open a metronome, find what keeps it going, and find out how to make its beat faster.",
+  "sources": ["wiki-metronome"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["arts.music.steady-beat"],
+  "difficulty": -2.8,
+  "goal": "You have a metronome. It clicks a steady beat, and a dot shows each click. Work from 1 to 4.\n\n1. Cut the metronome open. Find the part that is wound up and pushes the wheels.\n2. Go through the steps. Stop when all the dots of the fast beat are there.\n3. What made the beat faster? Find the part that is in a new place on the arm.\n4. Go back to the slow beat. Stop where there are four dots, and the weight is still up.",
+  "materials": [
+    {
+      "id": "metronome",
+      "name": "Metronome",
+      "equipment": "study-model",
+      "model": "metronome"
+    }
+  ],
+  "stages": [
+    {
+      "id": "open-stage",
+      "title": "What keeps it going",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Set the view to cut open.",
+          "action": "set",
+          "target": "metronome",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the metronome. Choose “cut open”.",
+          "feedback": "The metronome is still closed. Set the view to cut open."
+        },
+        {
+          "id": "find-spring",
+          "instruction": "Which part is wound up and pushes the wheels? Look closely at it.",
+          "action": "inspect",
+          "target": "metronome-spring",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is a long steel band in a brass drum.",
+          "feedback": "That is another part. Which one is wound up like a snail shell?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "tempo-stage",
+      "title": "Slow and fast",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "go-fast",
+          "instruction": "Go through the steps. Stop when all the dots of the fast beat are there.",
+          "action": "set",
+          "target": "metronome",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "Fast clicks come close together. Look for the row with the short gaps.",
+          "feedback": "Not this step. Is there a dot in each place of the front row?"
+        },
+        {
+          "id": "find-weight",
+          "instruction": "Which part is in a new place on the arm? Look closely at it.",
+          "action": "inspect",
+          "target": "metronome-weight",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It was high up on the arm before. Now it is lower.",
+          "feedback": "That is another part. What did someone push down?",
+          "find": true
+        },
+        {
+          "id": "go-slow",
+          "instruction": "Go back to the slow beat. Stop where there are four dots, and the weight is still up.",
+          "action": "set",
+          "target": "metronome",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "The back row is full, and the front row is empty.",
+          "feedback": "Not this step. Count the dots, and look at the red weight."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 6,
+    "passScore": 0.7
+  }
+}

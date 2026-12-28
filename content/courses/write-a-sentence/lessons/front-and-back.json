@@ -1,0 +1,202 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "front-and-back",
+  "title": "Front and back",
+  "summary": "Use the lists in a book to find a page.",
+  "skills": ["ela.informational.text-features"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-heading",
+        "type": "choice",
+        "skills": ["ela.informational.text-features"],
+        "prompt": "A page has a picture of a whale. Under it, it says: “A whale jumps.” What do we call these words?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the heading",
+            "feedback": "The heading is on top of the page."
+          },
+          {
+            "id": "b",
+            "text": "the caption"
+          },
+          {
+            "id": "c",
+            "text": "the title",
+            "feedback": "The title is on the cover of the book."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "They tell you about the picture.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Words near a picture that tell you what it shows are the caption.",
+        "difficulty": -2.6
+      }
+    },
+    {
+      "id": "contents",
+      "type": "image",
+      "title": "At the front",
+      "image": {
+        "src": "media/contents.svg",
+        "alt": "A list. Frogs, page 4. Birds, page 8. Fish, page 12. Bees, page 16."
+      },
+      "body": "At the front, you find the contents. Do you want to read about bees? Go to page 16!",
+      "sources": ["ccss-ri2"]
+    },
+    {
+      "id": "back",
+      "type": "image",
+      "title": "At the back",
+      "image": {
+        "src": "media/index-gloss.svg",
+        "alt": "A glossary: gill, a part that a fish breathes with. Hive, a home for bees. An index: eggs, pages 5 and 9. Honey, 17. Nest, 9. Tail, 6 and 13."
+      },
+      "body": "At the back, the glossary tells you what words mean. The index tells you on which pages a word is.",
+      "sources": ["ccss-ri2"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What is a hive? How do you find out fast?",
+      "work": ["I want to know what a word means.", "So I go to the glossary, at the back."],
+      "answer": "A hive is a home for bees."
+    },
+    {
+      "id": "try-find",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "page-for-fish",
+        "type": "choice",
+        "skills": ["ela.informational.text-features"],
+        "prompt": "Look at the list. You want to read about fish. Which page do you go to?",
+        "image": {
+          "src": "media/contents.svg",
+          "alt": "Contents. Frogs 4. Birds 8. Fish 12. Bees 16."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "8",
+            "feedback": "That is the page for birds."
+          },
+          {
+            "id": "b",
+            "text": "4",
+            "feedback": "That is the page for frogs."
+          },
+          {
+            "id": "c",
+            "text": "12"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Find the word “Fish”. Then go to the right.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The list says: Fish, page 12.",
+        "difficulty": -2.1
+      },
+      "others": [
+        {
+          "id": "glossary-for",
+          "type": "choice",
+          "skills": ["ela.informational.text-features"],
+          "prompt": "What do you find in a glossary?",
+          "options": [
+            {
+              "id": "a",
+              "text": "what words mean"
+            },
+            {
+              "id": "b",
+              "text": "pictures of the pages",
+              "feedback": "Think of “gill” and “hive”."
+            },
+            {
+              "id": "c",
+              "text": "who made the book",
+              "feedback": "Think of “gill” and “hive”."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Think of “gill” and “hive”.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The glossary tells you what words mean.",
+          "difficulty": -2.6
+        },
+        {
+          "id": "index-nest",
+          "type": "choice",
+          "skills": ["ela.informational.text-features"],
+          "prompt": "You want to read about nests and eggs. Which page has both? Look at the index.",
+          "image": {
+            "src": "media/index-gloss.svg",
+            "alt": "Index: eggs 5, 9. Honey 17. Nest 9. Tail 6, 13."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "5",
+              "feedback": "There are eggs on page 5. But is there a nest?"
+            },
+            {
+              "id": "b",
+              "text": "9"
+            },
+            {
+              "id": "c",
+              "text": "17",
+              "feedback": "That is the page for honey."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which number do you see two times?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Eggs are on pages 5 and 9. Nests are on page 9. So page 9 has both.",
+          "difficulty": -1.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A tablet or a phone has small pictures to tap. How do they help you to find things?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Take a book about real things. Does it have contents, an index, or a glossary?"
+    },
+    {
+      "id": "lab",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you build sentences from word cards."
+    }
+  ]
+}

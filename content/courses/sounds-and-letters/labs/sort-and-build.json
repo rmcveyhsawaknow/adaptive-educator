@@ -1,0 +1,228 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "sort-and-build",
+  "minutes": 7,
+  "title": "Sort and build",
+  "summary": "Sort pictures by their first sound. Then build a word with letters.",
+  "skills": ["ela.foundations.sounds", "ela.foundations.letter-sounds"],
+  "goal": "Three pictures that start like “sun” are on one tray. Three that start like “ball” are on the other. Then the letters on the rack say “cat”, and at the end “hat”.",
+  "difficulty": -4.3,
+  "materials": [
+    {
+      "id": "sun-tray",
+      "name": "Tray “Starts like sun”",
+      "equipment": "tray"
+    },
+    {
+      "id": "ball-tray",
+      "name": "Tray “Starts like ball”",
+      "equipment": "tray"
+    },
+    {
+      "id": "the-sock",
+      "name": "Sock",
+      "equipment": "picture-sock"
+    },
+    {
+      "id": "the-bed",
+      "name": "Bed",
+      "equipment": "picture-bed"
+    },
+    {
+      "id": "the-seed",
+      "name": "Seed",
+      "equipment": "picture-seed"
+    },
+    {
+      "id": "the-box",
+      "name": "Box",
+      "equipment": "picture-box"
+    },
+    {
+      "id": "the-bird",
+      "name": "Bird",
+      "equipment": "picture-bird"
+    },
+    {
+      "id": "the-snake",
+      "name": "Snake",
+      "equipment": "picture-snake"
+    },
+    {
+      "id": "rack",
+      "name": "Letter rack",
+      "equipment": "row"
+    },
+    {
+      "id": "letter-t",
+      "name": "Letter t",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 20
+      }
+    },
+    {
+      "id": "letter-a",
+      "name": "Letter a",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 1
+      }
+    },
+    {
+      "id": "letter-h",
+      "name": "Letter h",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 8
+      }
+    },
+    {
+      "id": "letter-c",
+      "name": "Letter c",
+      "equipment": "letter-tile",
+      "values": {
+        "letter": 3
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "sort",
+      "title": "Sort by the first sound",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "sort-sock",
+          "instruction": "Say “sock”. Does it start like “sun” or like “ball”?",
+          "action": "place",
+          "target": "the-sock",
+          "to": "sun-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Say it slowly. Which one does it start like?",
+          "feedback": "Say it again: sock, sun. They start with the same sound."
+        },
+        {
+          "id": "sort-bed",
+          "instruction": "Say “bed”. Does it start like “sun” or like “ball”?",
+          "action": "place",
+          "target": "the-bed",
+          "to": "ball-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Say it slowly. Which one does it start like?",
+          "feedback": "Say it again: bed, ball. They start with the same sound."
+        },
+        {
+          "id": "sort-seed",
+          "instruction": "Say “seed”. Does it start like “sun” or like “ball”?",
+          "action": "place",
+          "target": "the-seed",
+          "to": "sun-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Say it slowly. Which one does it start like?",
+          "feedback": "Say it again: seed, sun. They start with the same sound."
+        },
+        {
+          "id": "sort-box",
+          "instruction": "Say “box”. Does it start like “sun” or like “ball”?",
+          "action": "place",
+          "target": "the-box",
+          "to": "ball-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Say it slowly. Which one does it start like?",
+          "feedback": "Say it again: box, ball. They start with the same sound."
+        },
+        {
+          "id": "sort-bird",
+          "instruction": "Say “bird”. Does it start like “sun” or like “ball”?",
+          "action": "place",
+          "target": "the-bird",
+          "to": "ball-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Say it slowly. Which one does it start like?",
+          "feedback": "Say it again: bird, ball. They start with the same sound."
+        },
+        {
+          "id": "sort-snake",
+          "instruction": "Say “snake”. Does it start like “sun” or like “ball”?",
+          "action": "place",
+          "target": "the-snake",
+          "to": "sun-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Say it slowly. Which one does it start like?",
+          "feedback": "Say it again: snake, sun. They start with the same sound."
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Build a word",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "build-cat",
+          "instruction": "Build the word “cat” on the rack. Use three letters.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "cat"
+          },
+          "hint": "It starts with c. The vowel a is in the middle.",
+          "feedback": "“Cat” starts with c, then comes a, then t. You can move a letter to a new place."
+        },
+        {
+          "id": "build-hat",
+          "instruction": "Now make the word “hat”. Change one letter. Then move it to the front.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "spells",
+            "value": "hat"
+          },
+          "hint": "Take off c. Put h on the rack. Then move h to the first place.",
+          "feedback": "“Hat” starts with h. A new letter lands at the end. Move h to the first place."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-rfk"]
+}

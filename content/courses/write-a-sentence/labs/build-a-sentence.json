@@ -1,0 +1,170 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "build-a-sentence",
+  "minutes": 8,
+  "title": "Build a sentence",
+  "summary": "Lay word cards in a row to make sentences.",
+  "skills": ["ela.writing.sentences", "ela.language.grammar-basics"],
+  "goal": "You build four sentences on the rack, one after the other. Each one starts with a big letter and ends with a mark.",
+  "difficulty": -2.6,
+  "materials": [
+    {
+      "id": "rack",
+      "name": "Word rack",
+      "equipment": "row"
+    },
+    {
+      "id": "dog",
+      "name": "Card “dog”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "the",
+      "name": "Card “The”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "dot",
+      "name": "Card “.”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sleeps",
+      "name": "Card “sleeps”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "outside",
+      "name": "Card “outside”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "you",
+      "name": "Card “you”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "mark",
+      "name": "Card “?”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "where",
+      "name": "Card “Where”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "are",
+      "name": "Card “are”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "foots",
+      "name": "Card “foots”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "cold",
+      "name": "Card “cold”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "my",
+      "name": "Card “My”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "feet",
+      "name": "Card “feet”",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "tell",
+      "title": "Tell something",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "build-dog",
+          "instruction": "Tell what the dog does. Start with “The”. Use three words and an end mark.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "the-dog-sleeps-dot"
+          },
+          "hint": "Start with the big letter. Who is it? What does it do?",
+          "feedback": "Start with “The”. Then who, then what it does. End with a period."
+        },
+        {
+          "id": "build-outside",
+          "instruction": "Now tell where the dog sleeps. Add one word.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "the-dog-sleeps-outside-dot"
+          },
+          "hint": "A new card lands at the end. Move it in front of the period.",
+          "feedback": "The word that tells where comes after “sleeps”. The period stays at the end."
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "title": "Ask something",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "build-where",
+          "instruction": "Clear the rack. You play hide and seek. Ask your friend for the place. Use three words and an end mark.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "where-are-you-mark"
+          },
+          "hint": "Which word asks for a place?",
+          "feedback": "Start with “Where”. A question needs a question mark at the end."
+        }
+      ]
+    },
+    {
+      "id": "odd",
+      "title": "An odd word",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "build-feet",
+          "instruction": "Clear the rack. You stand in the snow. Tell how your feet are. Use four words and an end mark.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "my-feet-are-cold-dot"
+          },
+          "hint": "One foot, two … ?",
+          "feedback": "Start with “My”. Look at the word for two: is it “foots” or “feet”? End with a period."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-lk", "ccss-l2"]
+}

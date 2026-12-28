@@ -1,0 +1,240 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "the-shape-table",
+  "minutes": 8,
+  "title": "The shape table",
+  "summary": "Sort shapes. Fold a cube. Cover a strip with equal shares.",
+  "skills": ["math.geometry.name-shapes", "math.geometry.compose-shapes", "math.fractions.equal-shares"],
+  "goal": "Three flat shapes are on one tray. Three solid shapes are on the other. The cube was opened and closed. The long strip is covered with four fourths.",
+  "difficulty": -3.1,
+  "materials": [
+    {
+      "id": "flat-tray",
+      "name": "Tray for flat shapes",
+      "equipment": "tray"
+    },
+    {
+      "id": "solid-tray",
+      "name": "Tray for solid shapes",
+      "equipment": "tray"
+    },
+    {
+      "id": "triangle",
+      "name": "Triangle",
+      "equipment": "shape-piece",
+      "values": {
+        "sides": 3
+      }
+    },
+    {
+      "id": "circle",
+      "name": "Circle",
+      "equipment": "shape-piece",
+      "values": {
+        "sides": 0
+      }
+    },
+    {
+      "id": "hexagon",
+      "name": "Hexagon",
+      "equipment": "shape-piece",
+      "values": {
+        "sides": 6
+      }
+    },
+    {
+      "id": "cone",
+      "name": "Cone",
+      "equipment": "cone"
+    },
+    {
+      "id": "cylinder",
+      "name": "Cylinder",
+      "equipment": "cylinder"
+    },
+    {
+      "id": "sphere",
+      "name": "Sphere",
+      "equipment": "sphere"
+    },
+    {
+      "id": "cube",
+      "name": "Cube",
+      "equipment": "cube"
+    },
+    {
+      "id": "long-strip",
+      "name": "Long strip",
+      "equipment": "fraction-strip"
+    },
+    {
+      "id": "fourth",
+      "name": "Short strip",
+      "equipment": "fraction-strip",
+      "quantity": 5,
+      "values": {
+        "share": 0.25
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "sort",
+      "title": "Flat or solid",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "sort-triangle",
+          "instruction": "Is the triangle flat or solid? Put it on the tray where it belongs.",
+          "action": "place",
+          "target": "triangle",
+          "to": "flat-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could you cut it from paper? Then it is flat.",
+          "feedback": "A triangle is flat. You could cut it from paper."
+        },
+        {
+          "id": "sort-cone",
+          "instruction": "Is the cone flat or solid? Put it on the tray where it belongs.",
+          "action": "place",
+          "target": "cone",
+          "to": "solid-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could you cut it from paper? Then it is flat.",
+          "feedback": "A cone is solid. It is not thin like paper."
+        },
+        {
+          "id": "sort-circle",
+          "instruction": "Is the circle flat or solid? Put it on the tray where it belongs.",
+          "action": "place",
+          "target": "circle",
+          "to": "flat-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could you cut it from paper? Then it is flat.",
+          "feedback": "A circle is flat. You could cut it from paper."
+        },
+        {
+          "id": "sort-cylinder",
+          "instruction": "Is the cylinder flat or solid? Put it on the tray where it belongs.",
+          "action": "place",
+          "target": "cylinder",
+          "to": "solid-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could you cut it from paper? Then it is flat.",
+          "feedback": "A cylinder is solid. It is not thin like paper."
+        },
+        {
+          "id": "sort-hexagon",
+          "instruction": "Is the hexagon flat or solid? Put it on the tray where it belongs.",
+          "action": "place",
+          "target": "hexagon",
+          "to": "flat-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could you cut it from paper? Then it is flat.",
+          "feedback": "A hexagon is flat. You could cut it from paper."
+        },
+        {
+          "id": "sort-sphere",
+          "instruction": "Is the sphere flat or solid? Put it on the tray where it belongs.",
+          "action": "place",
+          "target": "sphere",
+          "to": "solid-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could you cut it from paper? Then it is flat.",
+          "feedback": "A sphere is solid. It is not thin like paper."
+        }
+      ]
+    },
+    {
+      "id": "fold",
+      "title": "Open the cube",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "open-cube",
+          "instruction": "Open the cube until it lies flat. Which shapes do you see?",
+          "action": "set",
+          "target": "cube",
+          "check": {
+            "type": "equals",
+            "property": "fold",
+            "value": 0
+          },
+          "hint": "Go all the way to flat.",
+          "feedback": "It is not flat yet. Go on."
+        },
+        {
+          "id": "close-cube",
+          "instruction": "Six squares! Now close the cube again.",
+          "action": "set",
+          "target": "cube",
+          "check": {
+            "type": "equals",
+            "property": "fold",
+            "value": 100
+          },
+          "hint": "Go all the way up.",
+          "feedback": "It is not closed yet. Go on."
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "title": "Equal shares",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cover-strip",
+          "instruction": "Cover the long strip with short strips. How many equal shares do you need?",
+          "action": "place",
+          "target": "fourth",
+          "to": "long-strip",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 4
+          },
+          "hint": "Put them end to end. Leave no gap.",
+          "feedback": "Look at the long strip. Is there still a gap?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["ccss-kg", "ccss-2g"]
+}

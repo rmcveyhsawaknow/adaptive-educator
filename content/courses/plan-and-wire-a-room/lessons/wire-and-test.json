@@ -1,0 +1,301 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "wire-and-test",
+  "title": "Wire it and test it",
+  "summary": "Put the work in the right order, and read what the meter tells you about a room.",
+  "skills": ["practical.electrical.devices"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-last",
+        "type": "choice",
+        "skills": ["practical.safety.lockout"],
+        "prompt": "Three locks hang on a breaker. You take off yours. When may the power come back?",
+        "options": [
+          {
+            "id": "a",
+            "text": "right now, because your own work is done",
+            "feedback": "Two more people have locks there."
+          },
+          {
+            "id": "b",
+            "text": "when the other two locks are gone"
+          },
+          {
+            "id": "c",
+            "text": "after one hour",
+            "feedback": "A clock does not know who is still at work."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does each lock stand for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each lock stands for one person who may have a hand on a wire.",
+        "difficulty": 1.7,
+        "sources": ["osha-group"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A day early",
+      "body": "All boxes are set, and all cables are in. The people who hang the drywall are here a day early. “Just let us close the walls,” they say. “You can test everything later.” Why does the electrician say no?"
+    },
+    {
+      "id": "two-visits",
+      "type": "text",
+      "title": "Before the walls close",
+      "body": "An inspector comes twice. The first visit is the **rough-in**: boxes and cables are in, and every wall is still open. Only now can somebody see the staples, the holes in the studs and the steel plates. After the visit, the walls are closed. Then come the outlets, the switches and the lamps, and a second look at the end.",
+      "sources": ["boise", "manitoba"]
+    },
+    {
+      "id": "wire-plan",
+      "type": "text",
+      "title": "One after the other",
+      "body": "You know the screws: hot on *brass*, neutral on *silver*, ground on *green*. In a room with more than one device, work in a fixed way:\n\n- One device after the other, all the wires of one before you start the next.\n- Tug at each wire. It must not move.\n- Then all screws, and only then the power.\n\nA small habit like this keeps you from forgetting one wire of twelve."
+    },
+    {
+      "id": "expect",
+      "type": "text",
+      "title": "Four lines to write down",
+      "body": "Only trained people measure live parts, or learners with a qualified teacher beside them. The meter must be rated for the job, and set to AC volts. On a wrong setting, it can show 0 on a live wire.\n\nWrite down what you *expect* before you measure:\n\n- **Each outlet:** about 120 volts from hot to neutral, about 120 from hot to ground, and close to 0 from neutral to ground.\n- **Lamp, switch on:** about 120 volts at its holder.\n- **Lamp, switch off:** 0 volts from hot to ground at its holder.\n- **Outlets, lamp off:** still about 120 volts.\n\nThe last line is easy to forget. It tells you that the switch is on the right rung.",
+      "sources": ["fluke-outlets", "ecm-receptacle", "fluke-isolation"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Outlet 1 of a room is fine. Outlet 2 shows 120 volts from hot to neutral, and 0 volts from hot to ground. What is wrong?",
+      "work": [
+        "Hot to neutral is right. So the black and the white wire are where they belong, and both are tight.",
+        "Hot to ground should be 120. Here it is 0.",
+        "So the ground wire does not reach the green screw of outlet 2."
+      ],
+      "answer": "The ground is open at outlet 2. A lamp would work there, and nobody would notice. Switch off, lock and test. Then fix the ground wire."
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "In what order?",
+      "item": {
+        "id": "room-order",
+        "type": "order",
+        "skills": ["practical.electrical.devices"],
+        "prompt": "Put the work on a new room in order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Set the boxes and pull the cables."
+          },
+          {
+            "id": "b",
+            "text": "The inspector looks at the open walls."
+          },
+          {
+            "id": "c",
+            "text": "Close the walls."
+          },
+          {
+            "id": "d",
+            "text": "Connect outlets and switches, with the breaker locked off."
+          },
+          {
+            "id": "e",
+            "text": "Switch on and measure each outlet."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What can nobody see any more once the walls are closed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What disappears behind the wall is checked first. The power comes last.",
+        "difficulty": 2,
+        "sources": ["boise", "manitoba"]
+      },
+      "others": [
+        {
+          "id": "why-rough",
+          "type": "choice",
+          "skills": ["practical.electrical.devices"],
+          "prompt": "Why does an inspector come before the walls are closed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The cables and staples can still be seen."
+            },
+            {
+              "id": "b",
+              "text": "The room is warmer then.",
+              "feedback": "Think of what gets covered."
+            },
+            {
+              "id": "c",
+              "text": "The outlets can be tested then, all at once.",
+              "feedback": "They are not even in yet."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What gets covered?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "After that, the cable is hidden for many years.",
+          "difficulty": 1.5,
+          "sources": ["manitoba"]
+        },
+        {
+          "id": "closed-early",
+          "type": "choice",
+          "skills": ["practical.electrical.devices"],
+          "prompt": "The walls were closed before the first inspection. What is the honest next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Take photos of the finished wall.",
+              "feedback": "Nobody can see a staple on them."
+            },
+            {
+              "id": "b",
+              "text": "Say nothing, because the outlets work.",
+              "feedback": "A bad cable can work for years before it burns."
+            },
+            {
+              "id": "c",
+              "text": "Tell the inspector, and expect to open the wall again."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the inspector need to see?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "What nobody has seen can’t be passed. It costs a wall, but it may save a house.",
+          "difficulty": 2.5,
+          "sources": ["boise"]
+        }
+      ]
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Read the meter",
+      "item": {
+        "id": "read-fault",
+        "type": "choice",
+        "skills": ["practical.electrical.devices"],
+        "prompt": "You measure an outlet: 120 volts from hot to ground, and 0 volts from hot to neutral. A lamp does not work in it. What do you look for?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a tripped breaker",
+            "feedback": "Then there would be no 120 volts at all."
+          },
+          {
+            "id": "b",
+            "text": "a loose white wire"
+          },
+          {
+            "id": "c",
+            "text": "a loose bare ground wire",
+            "feedback": "The way to ground works."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which of the two readings is wrong? Which wire does it need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The hot wire is there, and the way to ground is fine. The way back over the neutral is open. With a lamp plugged in, the white side is live too, up to the break.",
+        "difficulty": 2
+      },
+      "others": [
+        {
+          "id": "all-zero",
+          "type": "choice",
+          "skills": ["practical.electrical.devices"],
+          "prompt": "An outlet shows 0 volts in all three tests, and your meter works. What is the most likely reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The outlet has no ground.",
+              "feedback": "Then hot to neutral would still show 120 volts."
+            },
+            {
+              "id": "b",
+              "text": "No hot wire reaches it."
+            },
+            {
+              "id": "c",
+              "text": "Hot and neutral are swapped.",
+              "feedback": "Then you would still see 120 volts."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which wire brings the voltage?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Look at the breaker, or at the box before this one. But this is no proof. If neutral and ground are both open, the hot wire can still be live.",
+          "difficulty": 1.5,
+          "sources": ["fluke-outlets"]
+        },
+        {
+          "id": "swapped",
+          "type": "choice",
+          "skills": ["practical.electrical.devices"],
+          "prompt": "In one outlet, the *left* and the *right* slot are swapped: black is on silver, and white is on brass. Which reading shows it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0 volts from the hot slot to the neutral slot",
+              "feedback": "Between the two slots there are still 120 volts."
+            },
+            {
+              "id": "b",
+              "text": "120 volts from the neutral slot to ground"
+            },
+            {
+              "id": "c",
+              "text": "The breaker trips at once.",
+              "feedback": "The two wires do not touch."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which slot should be close to 0 volts to ground?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The slot that should be close to 0 volts is live. A lamp still works, so only the meter tells you.",
+          "difficulty": 2.5,
+          "sources": ["ecm-receptacle"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next is the lab “Power for a room”. You open a breaker, wire a lamp with its switch and two outlets, and test them all."
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "earth-check",
-  "minutes": 20,
+  "minutes": 22,
   "title": "Show what you can do",
-  "summary": "Seventeen questions about climate, storms, erosion, the sky and far-away disasters.",
+  "summary": "Seventeen questions and a task about climate, storms, erosion, the sky and far-away disasters.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -260,6 +260,69 @@
       ],
       "explanation": "Erosion carries soil, sand or rock to another place.",
       "difficulty": -1.1
+    },
+    {
+      "id": "check-hill",
+      "type": "task",
+      "skills": ["science.earth.erosion"],
+      "prompt": "Show what you know about rain and soil, with no hints.",
+      "explanation": "Rain knocked soil loose on the bare side, and water carried it down. At the bottom the water left it in a pile. On the green side, the roots held the soil.",
+      "difficulty": -0.3,
+      "points": 3,
+      "sources": ["ontario-soil", "nps-roots"],
+      "goal": "Cut the hill open. Set the step in which the rain is over and one side has lost much of its soil. Then look closely at the place where that soil lies now.",
+      "materials": [
+        {
+          "id": "test-hill",
+          "name": "Hill with two sides",
+          "equipment": "study-model",
+          "model": "hillside"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-cut",
+              "instruction": "Cut the hill open.",
+              "action": "set",
+              "target": "test-hill",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-after",
+              "instruction": "Set the step in which the rain is over and one side has lost much of its soil.",
+              "action": "set",
+              "target": "test-hill",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "Is it still raining in this step? And is the soil still as thick on both sides?"
+            },
+            {
+              "id": "t-pile",
+              "instruction": "Look closely at the place where the lost soil lies now.",
+              "action": "inspect",
+              "target": "test-hill-pile",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That is another part. Water runs down. Where does it leave the soil?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-fair-test",
