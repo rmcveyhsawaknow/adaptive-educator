@@ -2,6 +2,7 @@ import { readContentFolder } from '../../scripts/content-files'
 import { letterOf } from '../../src/env/equipment/arranging'
 import type { World } from '../../src/env/interaction/world'
 import { ProcedureSession } from '../../src/env/procedure/session'
+import { TaskSession } from '../../src/env/procedure/task'
 import { openWorld, placeFor, roomFor } from '../../src/env/registry'
 import { STUDY_MODEL } from '../../src/env/study/model'
 import type { StudyRequest } from '../../src/env/study/world'
@@ -383,6 +384,7 @@ export async function play(
     now: () => 0,
   })
   session.attach(world)
+  const task = new TaskSession(world, { procedure: { ...lab, stages } })
   session.begin()
   const asked = lab.stages.flatMap(({ steps }) => steps)
   for (const [index, step] of stages.flatMap(({ steps }) => steps).entries()) {
@@ -396,5 +398,6 @@ export async function play(
   }
   if (!problems.length && !(session.result?.accuracy === 1 && session.result.safety === 1))
     problems.push(`ends with ${JSON.stringify(session.result)}`)
-  return { problems, missing }
+  // What an assessment would count, which gives no hints and takes a setting only once the learner goes on.
+  return { problems, missing, passed: task.passed }
 }

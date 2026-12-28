@@ -1423,3 +1423,27 @@ describe('the room of Plan and wire a room', () => {
     expect(session.isDone('choose-wire')).toBe(true)
   })
 })
+
+describe('the room of Weld a square frame', () => {
+  const lab = () => startLab('weld-a-square-frame', 'four-corners')
+
+  it('stops the welder without a helmet, clean air or a fire check', async () => {
+    const { session, upTo, attempt } = await lab()
+    upTo('wear-glasses')
+    attempt('machine-on')
+    expect(session.alarm).toBeDefined()
+    const ready = await lab()
+    ready.upTo('hood-on')
+    ready.attempt('machine-on')
+    expect(ready.session.alarm?.name).toBe('Welding without fume extraction')
+  })
+
+  it('asks for the corner across after the first one', async () => {
+    const { session, upTo, attempt } = await lab()
+    upTo('bead-second')
+    attempt('bead-third')
+    expect(session.isDone('bead-second')).toBe(false)
+    attempt('bead-second')
+    expect(session.isDone('bead-second')).toBe(true)
+  })
+})
