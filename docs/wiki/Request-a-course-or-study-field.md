@@ -2,6 +2,8 @@ Anyone can ask for something new to learn: learners, parents, teachers, tradespe
 
 **[Open the request form](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/new?template=course-request.yml)**
 
+**The form opens with the first public release.** Until then, the link shows an empty issue. You can already use it: write what you are asking for, its name and your idea, and add anything from the table below.
+
 You need a free GitHub account. The request is public, so leave out names, schools and other personal details. If you are under 13, ask an adult to send it for you.
 
 ## What to fill in
