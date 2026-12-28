@@ -2,8 +2,10 @@ import { Group, Object3D } from 'three'
 import type { World } from '../interaction/world'
 import { line, text } from '../lab/drawing'
 import { COLOR, Kit } from '../look'
-import { ARRANGING, IN_ROW, letterOf, numberOn, wordOf } from './arranging'
+import { ARRANGING, letterOf, numberOn, wordOf } from './arranging'
 import type { BoardModel } from './board-models'
+import { artOf, formOf } from './museum-table'
+import { IN_ROW } from './order'
 import { drawPicture } from './picture-models'
 import { pictureOf } from './pictures'
 import { plate } from './plate'
@@ -16,6 +18,8 @@ const WORD = { height: 0.07, letter: 0.014, least: 0.09, most: 0.2 }
 const ROW = { width: 1.16, depth: 0.14 }
 const NUMBER = { width: 0.42, depth: 0.23 }
 const GAP = 0.008
+export const ART_SIZE = { width: 0.18, depth: 0.14 }
+export const EVENT = { width: 0.15, depth: 0.1 }
 
 const wordWidth = (word: string) =>
   Math.min(WORD.most, Math.max(WORD.least, 0.03 + [...word].length * WORD.letter))
@@ -25,11 +29,14 @@ function widthOf(world: World, id: string): number {
   const thing = world.thing(id)
   const { equipment = '' } = thing
   if (equipment === 'letter-tile') return LETTER
+  if (artOf(equipment)) return ART_SIZE.width
+  if (equipment === 'event-card') return EVENT.width
+  if (formOf(equipment)) return 0.12
   return equipment === 'word-card' ? wordWidth(wordOf(thing)) : PICTURE
 }
 
 /** A card or a tile, with something on its upper side. */
-function card(
+export function card(
   [width, depth, height]: [number, number, number],
   color: number,
   pixels: number,
@@ -85,32 +92,40 @@ function row(world: World, id: string): BoardModel {
     .box([ROW.width, 0.018, 0.012], COLOR.oak, { at: [0, 0.009, ROW.depth / 2] })
   // Where it begins
   kit.box([0.012, 0.018, ROW.depth], COLOR.teal, { at: [-ROW.width / 2, 0.009, 0] })
+  const layOut = flow(world, id, slots, ROW.width - 0.03, [0.0105, 0])
+  return { object: new Group().add(kit.build(), ...slots), slots, update: () => void layOut() }
+}
+
+/** Lays things side by side, as wide as they are, in the order of the learner. Gives them in that order. */
+export function flow(
+  world: World,
+  id: string,
+  slots: Object3D[],
+  room: number,
+  [y, z]: [number, number],
+): () => { id: string; slot: number }[] {
   let seen = ''
-  return {
-    object: new Group().add(kit.build(), ...slots),
-    slots,
-    update() {
-      const on = world.things
-        .flatMap((thing) => {
-          const at = world.placeOf(thing.id)
-          return at.at === 'on' && at.id === id ? [{ id: thing.id, slot: at.slot }] : []
-        })
-        .sort((a, b) => Number(world.value(a.id, 'position')) - Number(world.value(b.id, 'position')))
-      const now = on.map((one) => `${one.id}:${one.slot}`).join()
-      if (now === seen) return
-      seen = now
-      const widths = on.map((one) => widthOf(world, one.id) + GAP)
-      const room = ROW.width - 0.03
-      // Many long words overlap a little.
-      const total = widths.reduce((sum, width) => sum + width, 0)
-      const last = widths.at(-1) ?? 0
-      const squeeze = total > room ? (room - last) / (total - last) : 1
-      let from = -room / 2
-      for (const [i, { slot }] of on.entries()) {
-        slots[slot]!.position.set(from + widths[i]! / 2, 0.0105 + (squeeze < 1 ? i * 0.0006 : 0), 0)
-        from += widths[i]! * squeeze
-      }
-    },
+  return () => {
+    const on = world.things
+      .flatMap((thing) => {
+        const at = world.placeOf(thing.id)
+        return at.at === 'on' && at.id === id ? [{ id: thing.id, slot: at.slot }] : []
+      })
+      .sort((a, b) => Number(world.value(a.id, 'position')) - Number(world.value(b.id, 'position')))
+    const now = on.map((one) => `${one.id}:${one.slot}`).join()
+    if (now === seen) return on
+    seen = now
+    const widths = on.map((one) => widthOf(world, one.id) + GAP)
+    // Many wide things overlap a little.
+    const total = widths.reduce((sum, width) => sum + width, 0)
+    const last = widths.at(-1) ?? 0
+    const squeeze = total > room ? (room - last) / (total - last) : 1
+    let from = -room / 2
+    for (const [i, { slot }] of on.entries()) {
+      slots[slot]!.position.set(from + widths[i]! / 2, y + (squeeze < 1 ? i * 0.0006 : 0), z)
+      from += widths[i]! * squeeze
+    }
+    return on
   }
 }
 

@@ -145,6 +145,34 @@ A check can read these:
 - About 6 pictures lie side by side on a tray. More are laid on top.
 - A drawing that is missing can be asked for in an issue. The drawings are code, so they need no license entry.
 
+### Timelines and exhibitions
+
+| `equipment` | |
+| --- | --- |
+| `timeline` | A long board for 8 things, from the earliest on the left to the latest. With `"values": { "dates": 1 }` the learner can show the dates below the things |
+| `gallery-wall` | A wall with 2 rows of 4 places. The learner moves a picture with its settings `column`, 1 to 4, and `level`, 1 for the upper row and 2 for the lower. On a taken place the two swap |
+| `event-card` | A card that shows the part of its name in quotation marks, or else its whole name |
+| `museum-…` | A small copy of an [exhibit](museum.md#shapes), from the list below. Only for the timeline |
+| `art-…` | A framed picture, from the list below, in cool colors, or in warm ones with `"values": { "warm": 1 }` |
+
+- Objects: `museum-jar`, `museum-bowl`, `museum-tablet`, `museum-scroll`, `museum-book`, `museum-statue`, `museum-mask`, `museum-necklace`, `museum-tool`, `museum-boat`, `museum-pyramid`, `museum-temple`, `museum-house`, `museum-coin`, `museum-lamp`, `museum-globe`, `museum-helmet`, `museum-textile`, `museum-figurine`, `museum-machine`.
+- Pictures: `art-landscape`, `art-still-life`, `art-city`, `art-waves`, `art-shapes`, `art-pattern`.
+- [Picture cards](#pictures-letters-and-words) fit on both.
+- `"values": { "year": -3100 }` dates a thing. Years BCE are negative. The learner hears a year only when the dates are shown, so write it into the name when it should be known.
+- `"values": { "weight": 3 }` says how strongly a picture draws the eye. It is 1 unless set. Say in the lab what makes a picture strong, such as size, contrast or color, because the learner sees only which half of the wall draws the eye more.
+
+| Property | |
+| --- | --- |
+| `in-order` of a `timeline` | True when all things with a year are on it and no year is earlier than the one before. When some belong elsewhere, `"values": { "pieces": 3 }` of the timeline says how many are enough |
+| `balanced` of a `gallery-wall` | True when everything that can hang there does, or as many as its value `pieces` says, and both halves weigh the same |
+| `order` of either | The ids of the materials from left to right, on the wall row by row, or `"none"` |
+| `pieces` of either | How many are there |
+| `left-weight`, `right-weight`, `balance` | What each half of the wall weighs, and the left minus the right |
+
+Use one `set` step on the timeline or the wall, as for a row: the learner arranges freely, and it counts when they press Check. Don't split it into two steps, because a step that is done is not looked at again.
+
+To compare things, use a `tray` for each side with a name such as "Only in 1900" and "Then and now". Four to six objects or cards lie side by side on a tray, or two framed pictures.
+
 ### Programs
 
 A `program-board` has a grid with a robot and a row of places for blocks. The learner puts blocks on it and switches the robot on.

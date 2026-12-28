@@ -2,6 +2,7 @@ import { Box3, Group, Object3D, Scene, Vector3 } from 'three'
 import type { World } from '../interaction/world'
 import { COLOR, contactShadows, Kit, type Vec3 } from '../look'
 import { table } from '../rooms/furniture'
+import { isMuseumPiece } from './museum-table-models'
 import { isArranged } from './arranging-models'
 import { buildBoard, isBoard, type Frame } from './board-models'
 import { buildMath, isMath, MAT } from './math-models'
@@ -105,7 +106,10 @@ export function addWorkTable(
   )
 
   // Blocks and money come in many sizes, so they are laid side by side. A tray of counters keeps its rows.
-  const pieces = items.some(({ equipment, math }) => (math && equipment !== 'mat') || isArranged(equipment))
+  const pieces = items.some(
+    ({ equipment, math }) =>
+      (math && equipment !== 'mat') || isArranged(equipment) || isMuseumPiece(equipment),
+  )
   const mats = items
     .filter(({ equipment }) => equipment === 'mat' || (pieces && equipment === 'tray'))
     .map(({ id, equipment }) => ({

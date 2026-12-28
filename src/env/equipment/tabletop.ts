@@ -3,6 +3,7 @@ import { World, type Reading, type Station, type Thing } from '../interaction/wo
 import { ARRANGING, simulateArranging } from './arranging'
 import { inches } from './inches'
 import { MATH_TABLE, simulateMath } from './math-table'
+import { MUSEUM_TABLE, simulateMuseumTable } from './museum-table'
 import { NETWORK, simulateNetwork } from './network'
 import { PROGRAM, simulateProgram } from './program'
 import { midSentence, outfit, type Catalog } from './outfit'
@@ -84,6 +85,7 @@ export const TABLETOP = {
   ...PROGRAM,
   ...NETWORK,
   ...ARRANGING,
+  ...MUSEUM_TABLE,
   pencil: { name: 'pencil', about: 'A sharp pencil.', movable: true },
   highlighter: {
     name: 'highlighter',
@@ -128,6 +130,7 @@ export function tableRoom({ stations, things, start, materials }: TableRoom): Wo
   simulateProgram(world)
   simulateNetwork(world)
   simulateArranging(world)
+  simulateMuseumTable(world)
   return world
 }
 

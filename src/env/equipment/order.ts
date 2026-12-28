@@ -1,4 +1,46 @@
-import type { World } from '../interaction/world'
+import type { NumberControl, World } from '../interaction/world'
+import { number } from './numbers'
+
+// Places in a row and on a wall, which the learner changes.
+
+/** Holders that keep an order. */
+const ROWS = ['row', 'timeline']
+const WALLS = ['gallery-wall']
+export const IN_ROW = 10
+/** Two rows on the wall. */
+export const WALL = { columns: 4, rows: 2 }
+export const ON_WALL = WALL.columns * WALL.rows
+const NTH = ['first', 'second', 'third', 'fourth']
+/** Such as "second in the upper row". */
+export const spotName = (spot: number) =>
+  `${NTH[(spot - 1) % WALL.columns]} in the ${spot > WALL.columns ? 'lower' : 'upper'} row`
+
+/** The places a thing can have. Each is on offer only on such a holder. */
+export const PLACES: NumberControl[] = [
+  number('position', 'place from the left', {
+    min: 1,
+    max: IN_ROW,
+    value: 0,
+    on: ROWS,
+    among: true,
+    moves: ['Move it to the right', 'Move it to the left'],
+  }),
+  number('column', 'place from the left', {
+    min: 1,
+    max: WALL.columns,
+    value: 0,
+    on: WALLS,
+    moves: ['Move it to the right', 'Move it to the left'],
+  }),
+  number('level', 'row on the wall', {
+    min: 1,
+    max: WALL.rows,
+    value: 0,
+    on: WALLS,
+    moves: ['Move it down', 'Move it up'],
+    show: (level) => (level > 1 ? 'the lower row' : 'the upper row'),
+  }),
+]
 
 /**
  * Keeps what lies on a holder in an order that the learner can change. A new piece goes to the end. Each piece

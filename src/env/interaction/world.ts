@@ -24,10 +24,11 @@ export interface NumberControl {
   /** How the value reads, when it is more than the number and its unit. */
   show?: (value: number) => string
   /**
-   * Its place among the things on a holder, counted from 1. The equipment ids of such holders. It is on offer only
-   * there, and it goes as far as there are things.
+   * The equipment that the thing must lie on for this to be on offer, such as a row for its place in the row.
    */
   on?: readonly string[]
+  /** It counts the things on that holder, so it goes only as far as there are any. */
+  among?: boolean
   /** What going up and down is called, when it is a move, such as "Move it to the right". */
   moves?: readonly [up: string, down: string]
 }
@@ -411,7 +412,7 @@ export class World {
       if (next === value) continue
       const move = control.moves?.[change > 0 ? 0 : 1]
       const label = move
-        ? `${move}, to place ${shown(control, next)}`
+        ? `${move}, to ${control.show ? '' : 'place '}${shown(control, next)}`
         : `${word} the ${control.name} to ${shown(control, next)}`
       add(`${key}.${property}`, label, { action: 'set', target: thing.id, property, value: next }, property)
     }
@@ -436,7 +437,7 @@ export class World {
   /** How far a control goes now. */
   maxOf(id: string, control: NumberControl): number {
     const place = this.placeOf(id)
-    if (!control.on || place.at !== 'on') return control.max
+    if (!control.among || place.at !== 'on') return control.max
     const beside = this.things.filter((other) => {
       const at = this.placeOf(other.id)
       return at.at === 'on' && at.id === place.id
