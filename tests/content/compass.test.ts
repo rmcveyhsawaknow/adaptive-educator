@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import model from '../../content/models/compass.json'
 import { arrowsAt, FAR, magnetAt, NEAR, needleAt, turnAt } from '../../art/study/compass-motion'
 
-const { PI, cos } = Math
+const { cos } = Math
 const at = (id: string) => model.steps.find((step) => step.id === id)!.at
 
 describe('the compass', () => {

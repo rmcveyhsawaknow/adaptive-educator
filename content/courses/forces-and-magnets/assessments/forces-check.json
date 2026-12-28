@@ -200,11 +200,11 @@
       "type": "task",
       "skills": ["science.forces.magnets"],
       "prompt": "Show what you know about the compass and the magnet, with no hints.",
-      "explanation": "With no other magnet near, the red N end points north. When the S end of the magnet comes near, it pulls that N end. So the needle turns half around.",
+      "explanation": "S pulls N. So when the S end of the magnet comes near, it pulls the red N end of the needle. The needle turns halfway around, and that end does not point north any more.",
       "difficulty": -0.3,
       "points": 3,
       "sources": ["maglab-compass", "cmosc-magnets"],
-      "goal": "Cut the compass open. Look closely at the end of the needle that points north when no magnet is near. Then set the step in which the S end of the magnet is close to the compass.",
+      "goal": "Cut the compass open. Set the step in which the red N end of the needle does not point to the sign for north. Then look closely at the end of the magnet that pulls it there.",
       "materials": [
         {
           "id": "test-compass",
@@ -232,18 +232,18 @@
               "feedback": "The view is one of its settings."
             },
             {
-              "id": "t-north",
-              "instruction": "Look closely at the end of the needle that points north when no magnet is near.",
+              "id": "t-pole",
+              "instruction": "Look closely at the end of the magnet that pulls the red N end of the needle.",
               "action": "inspect",
-              "target": "test-compass-needle-north",
+              "target": "test-compass-magnet-south",
               "check": {
                 "type": "done"
               },
-              "feedback": "Look at the letters on the card. Which end points to N?"
+              "feedback": "Think of the poles. Which pole pulls an N end?"
             },
             {
               "id": "t-swing",
-              "instruction": "Set the step in which the S end of the magnet is close to the compass.",
+              "instruction": "Set the step in which the red N end of the needle does not point to the sign for north.",
               "action": "set",
               "target": "test-compass",
               "check": {
@@ -251,7 +251,7 @@
                 "property": "step",
                 "value": 3
               },
-              "feedback": "Which letter is next to the compass?"
+              "feedback": "Where does the red end point? Look for the sign with an N and an arrow."
             }
           ]
         }

@@ -71,12 +71,13 @@ export function build(tier: Tier): StudySource {
   names.forEach((name, i) => {
     // From north, east is a quarter turn to the right
     const turn = (i * PI) / 2
-    const [x, z] = [0.0275 * cos(turn), 0.0275 * sin(turn)]
+    // N and S stand beside their marks, on the side that the cut keeps
+    const [x, z] = i % 2 ? [0, 0.0275 * sin(turn)] : [0.0232 * cos(turn), -0.0047]
     for (const stroke of letter(name, i ? 0.0058 : 0.0072, 0.0005))
       card(flat(stroke).translate(x, CARD + 0.0002, z), 'paint', i ? COLORS.ink : COLORS.north)
   })
   for (let i = 0; i < 24; i++) {
-    if (i % 6 === 0) continue
+    if (i % 12 === 6) continue
     const turn = (i * PI) / 12
     card(
       block(i % 3 ? 0.0022 : 0.0042, 0.0005, 0.0007, 0.0001)
@@ -159,7 +160,21 @@ export function build(tier: Tier): StudySource {
   arrow('weight', -1, COLORS.down)
   arrow('support', 1, COLORS.up)
 
-  body('board')(block(0.168, 0.006, 0.086, 0.003).translate(-0.038, -0.0032, 0), 'wood', COLORS.board)
+  const board = body('board')
+  board(block(0.19, 0.006, 0.086, 0.003).translate(-0.027, -0.0032, 0), 'wood', COLORS.board)
+  // A sign that stands beside the compass: north is this way
+  const sign = body('sign')
+  sign(block(0.018, 0.022, 0.0016, 0.001).translate(0.0525, 0.0145, -0.004), 'plastic', COLORS.card)
+  sign(bar([0.0525, -0.001, -0.004], [0.0525, 0.004, -0.004], 0.0012), 'machined', COLORS.pin)
+  const front = -0.004 + 0.0009
+  for (const stroke of letter('N', 0.0105, 0.0005))
+    sign(stroke.translate(0.0525, 0.0172, front), 'paint', COLORS.north)
+  sign(bar([0.0465, 0.0078, front], [0.0545, 0.0078, front], 0.0008), 'paint', COLORS.north)
+  sign(
+    new ConeGeometry(0.0021, 0.0042, by(8, 16, 24)).rotateZ(-PI / 2).translate(0.0566, 0.0078, front),
+    'paint',
+    COLORS.north,
+  )
 
   const pose = (phase: number): Record<string, Pose> => {
     const at = { position: new Vector3(0, TIP - 0.0003, 0), rotation: turned('y', needleAt(phase)) }
