@@ -1,6 +1,6 @@
 // The learning plan: the baseline first, more of what the learner is strong in, and something new.
 // See docs/adaptive/model.md, section 7. The same saved state and time always give the same plan.
-import type { Catalog, CatalogActivity, CatalogCourse } from './catalog.ts'
+import type { Catalog, CatalogActivity, CatalogCourse, CatalogField } from './catalog.ts'
 import { dayOf, Mastery, MASTERY } from './mastery.ts'
 import { INTERESTS, interestsAt, interestsKnown, type InterestProfile } from './interests.ts'
 import { isFollowed } from './pathways.ts'
@@ -27,7 +27,7 @@ export const PLAN = {
   overrun: 0.5,
   /** A skill shows a strength when that strength has at least this weight in it. */
   showsStrength: 0.3,
-  /** Added to the value of stretch work that belongs to a path the learner follows. */
+  /** Added to the value of stretch work for a path the learner follows, or a field or industry they chose. */
   followed: 1,
   /** Skills here come before everything that builds on them. */
   safetyDomain: 'practical.safety',
@@ -159,7 +159,10 @@ export class Planner {
     }
     return {
       ...earlier,
-      items: items.filter((item) => item.done || [item, ...(item.offer ?? [])].every(safe)),
+      items: items.filter(
+        (item) =>
+          item.done || (isStillWanted(item, state.records) && [item, ...(item.offer ?? [])].every(safe)),
+      ),
       credit: plan?.credit ?? earlier.credit,
     }
   }
@@ -199,6 +202,22 @@ export class Planner {
       mastery,
     ).isForLearner(subject)
   }
+
+  /** The fields and industries the learner chose, with their skills and everything those build on. */
+  chosenFields(records: Partial<EngineRecords>): ChosenField[] {
+    return (this.#catalog.fields ?? [])
+      .filter(({ id }) => isChosen(records, id))
+      .map((field) => {
+        let needed = this.#needed.get(field.id)
+        if (!needed) {
+          const own = field.skills.filter((id) => this.#graph.has(id))
+          const below = own.flatMap((id) => this.#graph.prerequisites(id, true).map((skill) => skill.id))
+          this.#needed.set(field.id, (needed = { own: new Set(own), all: new Set([...own, ...below]) }))
+        }
+        return { ...field, ...needed }
+      })
+  }
+  readonly #needed = new Map<string, Pick<ChosenField, 'own' | 'all'>>()
 
   readonly #safety = new Map<string, readonly SkillNode[]>()
 
@@ -251,6 +270,21 @@ export class Planner {
     )
   }
 }
+
+interface ChosenField extends CatalogField {
+  own: ReadonlySet<string>
+  /** Also what its own skills build on. */
+  all: ReadonlySet<string>
+}
+
+const isChosen = (records: Partial<EngineRecords>, id: string) =>
+  records.fields?.[id]?.choice === 'followed'
+
+/** Not chosen for a path or a field that the learner has let go of since. */
+const isStillWanted = (
+  { path, field }: { path?: string | undefined; field?: string | undefined },
+  records: Partial<EngineRecords>,
+) => (!path || isFollowed(records.pathways?.[path])) && (!field || isChosen(records, field))
 
 /** An activity on the way to a skill. */
 export interface Step extends PlanOption {
@@ -309,6 +343,14 @@ function settleFinished(
   return settled
 }
 
+/** What a track works on next, and why. */
+interface Found {
+  skill: SkillNode
+  path?: string
+  field?: string
+  reason: string
+}
+
 /** One plan being made. */
 class Draft {
   readonly #graph: SkillGraph
@@ -323,6 +365,7 @@ class Draft {
   readonly #required: readonly SkillNode[]
   readonly #shares: Record<Track, number>
   readonly #names: ReadonlyMap<string, string>
+  readonly #fields: readonly ChosenField[]
   /** Activities in this plan, and how often each skill is in it. */
   readonly #used = new Set<string>()
   readonly #visits = new Map<string, number>()
@@ -358,6 +401,7 @@ class Draft {
     this.#required = planner.required(state.records)
     this.#shares = sharesFor(planner.secured(state, time, mastery))
     this.#waiting = new Set(this.#unchecked().map(({ id }) => id))
+    this.#fields = planner.chosenFields(state.records)
     this.#names = new Map(catalog.subjects.map(({ id, name }) => [id, name]))
   }
 
@@ -413,7 +457,7 @@ class Draft {
 
   #stepsTo(skills: readonly string[], count: number, heldToo: boolean): Step[] {
     const steps: Step[] = []
-    const skip = (id: string) => this.#isDone(id) || (!heldToo && this.#isHeld(id))
+    const skip = (id: string) => this.#isDone(id) || (!heldToo && this.#isAssumed(id))
     for (const id of skills) {
       if (steps.length === count) break
       if (!this.#graph.has(id) || skip(id)) continue
@@ -473,7 +517,7 @@ class Draft {
     return kept
   }
 
-  #stillFits({ kind, skill, path, course, activity, subject, offer }: PlanItem): boolean {
+  #stillFits({ kind, skill, path, field, course, activity, subject, offer }: PlanItem): boolean {
     if (kind === 'check')
       return !this.#placedOn(dayOf(this.#now)) && this.#unchecked().some(({ id }) => id === subject)
     const usable = (option: { course?: string | undefined; activity: string }) => {
@@ -481,10 +525,10 @@ class Draft {
       return !!offered && this.#isSafe(offered)
     }
     if (!usable({ course, activity }) || offer?.some((option) => !usable(option))) return false
+    if (!isStillWanted({ path, field }, this.#records)) return false
     if (kind === 'exploration') return true
     if (!skill || !this.#graph.has(skill)) return false
     if (kind === 'stretch') {
-      if (path && !isFollowed(this.#records.pathways?.[path])) return false
       const { aptitudes } = this.#graph.get(skill)
       const dismissed = this.#records.dismissedStrengths ?? []
       return (
@@ -549,16 +593,16 @@ class Draft {
 
   #pick(track: Track, day: number): PlanItem | undefined {
     if (track === 'exploration') return this.#explore(day)
-    const found: { skill: SkillNode; path?: string; reason: string } | undefined =
-      track === 'baseline' ? this.#baseline() : this.#stretch()
+    const found: Found | undefined = track === 'baseline' ? this.#baseline() : this.#stretch()
     if (!found) return undefined
-    const { skill, path, reason } = found
+    const { skill, path, field, reason } = found
     const { course, activity } = this.#activityFor(skill.id)!
     return {
       ...entry(course, activity, day),
       kind: track,
       skill: skill.id,
       ...(path && { path }),
+      ...(field && { field }),
       reason,
       done: false,
     }
@@ -608,13 +652,14 @@ class Draft {
 
   // --- Baseline ---
 
-  #baseline(): { skill: SkillNode; reason: string } | undefined {
+  #baseline(): Found | undefined {
     const required = new Set(this.#required.map(({ id }) => id))
     const due = this.#mastery
       .dueForReview(this.#now)
       .find((skill) => required.has(skill.id) && !this.#visits.has(skill.id) && this.#available(skill))
     if (due) return { skill: due, reason: 'A quick review keeps this fresh.' }
-    // Lowest grade first, but what the learner likely has comes last. Within a grade, turns between subjects, then the skill closest to done.
+    // Lowest grade first, but what the learner likely has comes last. Within a grade, turns between subjects,
+    // then what leads to a field they chose, then the skill closest to done.
     const subjects = new Map<string, number>()
     for (const id of this.#today) {
       const subject = subjectOf(id)
@@ -635,18 +680,28 @@ class Draft {
       )
       .sort(
         (a, b) =>
-          likely(a) - likely(b) || a.grade - b.grade || turns(a) - turns(b) || nearness(b) - nearness(a),
+          likely(a) - likely(b) ||
+          a.grade - b.grade ||
+          turns(a) - turns(b) ||
+          Number(!!this.#fieldOf(b)) - Number(!!this.#fieldOf(a)) ||
+          nearness(b) - nearness(a),
       )[0]
     if (!skill) return undefined
     const way = this.#wayTo(skill)!
-    return {
-      skill: way,
-      reason: way === skill ? this.#baselineReason(skill, nearness(skill)) : safetyReason(skill),
-    }
+    if (way !== skill) return { skill: way, reason: safetyReason(skill) }
+    if (nearness(skill) >= 0.5 && this.#mastery.get(skill.id).attempts)
+      return { skill, reason: 'You are close to this one.' }
+    const field = this.#fieldOf(skill)
+    if (field) return { skill, field: field.id, reason: fieldReason(field, skill) }
+    return { skill, reason: this.#baselineReason(skill) }
   }
 
-  #baselineReason(skill: SkillNode, nearness: number): string {
-    if (nearness >= 0.5 && this.#mastery.get(skill.id).attempts) return 'You are close to this one.'
+  /** The chosen field that a skill belongs to or leads to. One it belongs to comes first. */
+  #fieldOf({ id }: SkillNode): ChosenField | undefined {
+    return this.#fields.find(({ own }) => own.has(id)) ?? this.#fields.find(({ all }) => all.has(id))
+  }
+
+  #baselineReason(skill: SkillNode): string {
     const next = this.#graph.unlocks(skill.id)[0]
     if (next && this.#grade !== undefined && skill.grade < this.#grade)
       return `This helps with a later skill: ${next.name}.`
@@ -749,7 +804,7 @@ class Draft {
       .map(({ dimension, score, status }) => ({ dimension, score, sure: status === 'strength' })))
   }
 
-  #stretch(): { skill: SkillNode; path?: string; reason: string } | undefined {
+  #stretch(): Found | undefined {
     const top = this.#strengths()
     const value = ({ aptitudes }: SkillNode) =>
       top.reduce((sum, { dimension, score }) => sum + (aptitudes[dimension] ?? 0) * (1 + score), 0)
@@ -758,7 +813,8 @@ class Draft {
       isFollowed(this.#records.pathways?.[id]),
     )
     const pathOf = ({ id }: SkillNode) => followed.find(({ skills }) => skills.includes(id))
-    const worth = (skill: SkillNode) => value(skill) + (pathOf(skill) ? PLAN.followed : 0)
+    const worth = (skill: SkillNode) =>
+      value(skill) + (pathOf(skill) || this.#fieldOf(skill) ? PLAN.followed : 0)
     const grade = this.#grade ?? 0
     const available = this.#graph.skills.filter((skill) => this.#isInReach(skill) && this.#wayTo(skill))
     const reachable = available.filter(
@@ -776,6 +832,8 @@ class Draft {
     if (way !== skill) return { skill: way, reason: safetyReason(skill) }
     const path = pathOf(skill)
     if (path) return { skill, path: path.id, reason: `This is part of a path you follow: ${path.title}.` }
+    const field = this.#fieldOf(skill)
+    if (field) return { skill, field: field.id, reason: fieldReason(field, skill) }
     const strength = top.find(
       ({ dimension, sure }) => sure && (skill.aptitudes[dimension] ?? 0) >= PLAN.showsStrength,
     )
@@ -886,6 +944,8 @@ const optionFor = (course: CatalogCourse, activity: CatalogActivity, skill: stri
   minutes: activity.minutes,
 })
 const safetyReason = ({ name }: SkillNode) => `Safety comes first. This leads to: ${name}.`
+const fieldReason = ({ kind, title, own }: ChosenField, { id }: SkillNode) =>
+  `This ${own.has(id) ? 'is part of' : 'leads to'} ${kind === 'field' ? 'a field' : 'an industry'} you chose: ${title}.`
 const IN_SAFETY = `${PLAN.safetyDomain}.`
 /** Asked a great many times for each plan, so it does not take the id apart. */
 const isSafety = (skill: string) => skill.startsWith(IN_SAFETY)

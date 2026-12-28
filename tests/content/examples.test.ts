@@ -30,6 +30,11 @@ describe('industry examples', () => {
     },
   )
 
+  // Two bare dollar signs make the text between them a formula.
+  it.each(examples)('%s has no two bare dollar signs in its scenario', (_, example) => {
+    expect(example.scenario).not.toMatch(/(?<!\\)\$.*(?<!\\)\$/s)
+  })
+
   it.each(examples)('%s reads at grade 7 or below', (_, example) => {
     const { title, scenario, input, method, familiar, leavesOut } = example
     const says = input.options.map((option) => option.says)

@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "three-beads",
-  "minutes": 18,
+  "minutes": 23,
   "place": {
     "bay": "welding-booth"
   },
@@ -13,14 +13,14 @@
       "safety": 0.35,
       "time": 0
     },
-    "targetMinutes": 18,
+    "targetMinutes": 23,
     "passScore": 0.75
   },
   "title": "Three beads",
-  "summary": "Run three beads. Each one trains one thing: speed, distance, then angle.",
+  "summary": "Look inside a gun. Then run three beads. Each one trains one thing: speed, distance, then angle.",
   "skills": ["practical.welding.bead", "practical.welding.safety"],
   "difficulty": 2,
-  "goal": "Three beads on $\\frac{1}{8}$ inch steel. First set the speed to 15 inches a minute, then let $\\frac{3}{8}$ inch of wire show, then lean the gun 10 to 15 degrees. Each bead should be better than the one before.",
+  "goal": "First, cut open the model of the gun on its stand. It is only a model. Find the part that passes the current into the wire. Stop at the step “Gas keeps the air out”, and find the part that lets the gas out through openings in its side. Stop at the step “The gun travels”, and find the solid metal that the puddle leaves behind.\n\nThen run three beads on $\\frac{1}{8}$ inch steel. First set the speed to 15 inches a minute, then let $\\frac{3}{8}$ inch of wire show, then lean the gun 10 to 15 degrees. Each bead should be better than the one before.",
   "materials": [
     {
       "id": "mig-welder",
@@ -90,9 +90,97 @@
       "id": "gun",
       "name": "Welding gun",
       "equipment": "welding-gun"
+    },
+    {
+      "id": "model-gun",
+      "name": "Model of a MIG gun",
+      "equipment": "study-model",
+      "model": "mig-gun"
     }
   ],
   "stages": [
+    {
+      "id": "look-stage",
+      "title": "Look inside the gun",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-gun",
+          "instruction": "Set the view of the model to cut open.",
+          "action": "set",
+          "target": "model-gun",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the model.",
+          "feedback": "The model is still closed. Set its view to cut open."
+        },
+        {
+          "id": "find-tip",
+          "instruction": "Which part passes the current into the wire? Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "model-gun-contact-tip",
+          "check": {
+            "type": "done"
+          },
+          "hint": "The wire slides through it and touches it, just before it comes out.",
+          "feedback": "Look for the last piece of metal that the wire touches inside the gun.",
+          "find": true
+        },
+        {
+          "id": "step-gas",
+          "instruction": "Go through the steps and read them. Stop at the one in which the gas covers the puddle.",
+          "action": "set",
+          "target": "model-gun",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "The gun is already on its way along the joint.",
+          "feedback": "Is this step about the gas and what it keeps away?"
+        },
+        {
+          "id": "find-diffuser",
+          "instruction": "Which part lets the gas out through openings in its side? Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "model-gun-diffuser",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It sits at the end of the neck, inside the nozzle.",
+          "feedback": "Follow the blue dots down the neck. Where do they come out?",
+          "find": true
+        },
+        {
+          "id": "step-travel",
+          "instruction": "Stop at the step in which the gun moves along the joint.",
+          "action": "set",
+          "target": "model-gun",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "A few ripples lie behind the arc in this step.",
+          "feedback": "Read the names of the steps. In which one does the gun move on?"
+        },
+        {
+          "id": "find-bead",
+          "instruction": "Which part is the solid metal that the puddle leaves behind? Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "model-gun-bead",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lies between the two plates, and it has ripples.",
+          "feedback": "This part should be made by the puddle, and it should be solid.",
+          "find": true
+        }
+      ]
+    },
     {
       "id": "get-ready",
       "title": "Get ready",
@@ -483,5 +571,6 @@
       },
       "sources": ["cfr-1910-252", "miller-gun"]
     }
-  ]
+  ],
+  "sources": ["bernard-parts", "bernard-front", "wa-glossary", "patent-diffuser"]
 }

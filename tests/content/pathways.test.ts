@@ -24,8 +24,17 @@ const ADVANCED = [
   'arts',
 ]
 
+/** Issue #583: the engineering disciplines continue "engineering" after grade 12. */
+const DISCIPLINES = [
+  'mechanical-engineering',
+  'electrical-engineering',
+  'civil-engineering',
+  'fluids-engineering',
+  'computer-engineering',
+]
+
 /** Other paths with tools, power or chemicals. */
-const HANDS_ON = ['mechatronics', 'lab-technician', 'engineering']
+const HANDS_ON = ['mechatronics', 'lab-technician', 'engineering', ...DISCIPLINES]
 
 const skills = new Map([...library.skills.values()].flatMap((file) => file.skills.map((s) => [s.id, s])))
 
@@ -73,6 +82,22 @@ describe('pathways', () => {
     expect(requiredBy(stages.flatMap(({ skills }) => skills))).toContain(
       'practical.safety.electrical-safety',
     )
+  })
+
+  it('lead through every engineering skill, and name a technician in each discipline', () => {
+    const paths = DISCIPLINES.map((id) => library.pathways.get(id)!)
+    // Systems and the capstone join all five, so the shared path ends with them.
+    const together = [...paths, library.pathways.get('engineering')!]
+    const listed = new Set(together.flatMap(({ stages }) => stages.flatMap(({ skills }) => skills)))
+    const all = library.skills.get('engineering')!.skills.map(({ id }) => id)
+    expect(all.filter((id) => !listed.has(id) && !/^engineering\.(systems|capstone)\./.test(id))).toEqual(
+      [],
+    )
+    for (const { id, careers } of paths)
+      expect(
+        careers.map(({ code }) => code).some((code) => /^17-3|^5/.test(code)),
+        id,
+      ).toBe(true)
   })
 
   it('differ enough that the recommender can tell them apart', () => {
