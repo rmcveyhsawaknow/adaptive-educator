@@ -1,0 +1,307 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "warm-room-cold-clues",
+  "title": "Warm room, cold clues",
+  "summary": "Find the fault in a cooling system by its numbers, one change at a time.",
+  "skills": ["practical.tools.troubleshoot"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-lock",
+        "type": "choice",
+        "skills": ["practical.safety.lockout"],
+        "prompt": "What does the thermostat *not* do when you set it to “off”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It does not stop the fan.",
+            "feedback": "The machine does stop."
+          },
+          {
+            "id": "b",
+            "text": "It does not cut the 240 volts."
+          },
+          {
+            "id": "c",
+            "text": "It does not open the 24-volt line.",
+            "feedback": "This is just what it does."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which part of the ladder is the thermostat in?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The 240 volts are still in the outdoor unit. Only the cut-off or the breaker takes them away.",
+        "difficulty": 1.7,
+        "sources": ["lowes"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two technicians",
+      "body": "“It blows, but it doesn’t cool.” One technician adds refrigerant right away. It helps for two weeks. The second one looks at the air filter first, and is done in five minutes. What did the first one not ask?"
+    },
+    {
+      "id": "simple",
+      "type": "text",
+      "title": "The simple things first",
+      "body": "Start with what costs nothing, and look before you measure:\n\n1. Is the thermostat set to cool, and lower than the room?\n2. Do both fans run?\n3. Is the air filter full of dust?\n4. Does dust or grass cover the outdoor unit?\n\nOnly then come the instruments. Often, the fault is found without them.",
+      "sources": ["energystar", "lowes"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "What the numbers say",
+      "image": {
+        "src": "media/signs.svg",
+        "alt": "Low side, high side, air out. No fault: 120, 340, 60 °F. Dirty outdoor coil: 135, 460, 66. Full filter: 95, 300, 52. Low refrigerant: 85, 260, 70."
+      },
+      "body": "A **gauge set** shows the pressure on both sides of the compressor, in psi. A thermometer shows how cool the air gets. The room here is at 80 °F. All these numbers come from our bench. A real unit has its own, and they change with the weather. But the *direction* is the same:\n\n- *Dirty outdoor coil:* the heat cannot get out, so the high side goes up.\n- *Full filter:* little air gets to the cold coil, so the low side drops. The little air that comes gets very cold. In the end, the coil can turn to ice.\n- *Low refrigerant:* both sides drop, and the air stays warm.",
+      "sources": ["achr-coil", "achr-filter", "achr-charge"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A unit shows 95 and 300 psi, and the air comes out at 52 °F. The owner says: “52 degrees, so it cools better than ever!” Is she right?",
+      "work": [
+        "Look for the row: 95, 300 and 52 fit the full air filter.",
+        "The air is very cold, but there is little of it. So little heat leaves the room.",
+        "Next, she can check it: take the filter out and look."
+      ],
+      "answer": "No. A new filter costs little. Without it, the coil can ice up, and then no air gets through at all.",
+      "sources": ["achr-filter"]
+    },
+    {
+      "id": "charge",
+      "type": "text",
+      "title": "A fault that is not yours",
+      "body": "What about the last row? Refrigerant is not used up. If it is low, there is a *leak*. The rule in the US: only a **certified** technician may do this work, even put gauges on a real unit. A learner may do it only with a certified technician close by, all the time.\n\nFinding the leak and closing it is better than filling up again and again. Letting refrigerant out on purpose is against the law.\n\nSo you write down the numbers, leave the unit off, and call.",
+      "sources": ["epa-cert", "epa-home"]
+    },
+    {
+      "id": "try-signs",
+      "type": "check",
+      "title": "Read the clues",
+      "item": {
+        "id": "row-high",
+        "type": "choice",
+        "skills": ["practical.tools.troubleshoot"],
+        "prompt": "The gauges show 135 and 460 psi. The air comes out at 66 °F. What is your next step?",
+        "image": {
+          "src": "media/signs.svg",
+          "alt": "Low side, high side, air out. No fault: 120, 340, 60 °F. Dirty outdoor coil: 135, 460, 66. Full filter: 95, 300, 52. Low refrigerant: 85, 260, 70."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Let a technician fill up the refrigerant.",
+            "feedback": "Then the high side would be low."
+          },
+          {
+            "id": "b",
+            "text": "Look at the fins of the outdoor unit."
+          },
+          {
+            "id": "c",
+            "text": "Put in a new air filter.",
+            "feedback": "Then the low side would have dropped."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which row fits all three numbers?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The high side is far up. The heat does not get out. So look where it should leave.",
+        "difficulty": 1.7,
+        "sources": ["achr-coil"]
+      },
+      "others": [
+        {
+          "id": "first-look",
+          "type": "choice",
+          "skills": ["practical.tools.troubleshoot"],
+          "prompt": "A room stays warm. What do you check first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the thermostat"
+            },
+            {
+              "id": "b",
+              "text": "the pressure of the refrigerant",
+              "feedback": "This takes a technician and time."
+            },
+            {
+              "id": "c",
+              "text": "the motor of the compressor",
+              "feedback": "It is the hardest part to reach."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which check is quick and safe?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It takes five seconds, it is safe, and it costs nothing.",
+          "difficulty": 1.2
+        },
+        {
+          "id": "half-done",
+          "type": "choice",
+          "skills": ["practical.tools.troubleshoot"],
+          "prompt": "The gauges showed 110 and 420 psi. After you cleaned the outdoor unit, they show 95 and 300. What do you know now?",
+          "image": {
+            "src": "media/signs.svg",
+            "alt": "Low side, high side, air out. No fault: 120, 340, 60 °F. Dirty outdoor coil: 135, 460, 66. Full filter: 95, 300, 52. Low refrigerant: 85, 260, 70."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "The cleaning has broken something.",
+              "feedback": "The high side came down, as it should."
+            },
+            {
+              "id": "b",
+              "text": "All is well, because the numbers are lower.",
+              "feedback": "Compare them with the first row."
+            },
+            {
+              "id": "c",
+              "text": "There was a second fault as well."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which row do the new numbers fit?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "95 and 300 fit the full filter. One fault can hide another. That is why you measure after each change.",
+          "difficulty": 2.2,
+          "sources": ["achr-coil", "achr-filter"]
+        }
+      ]
+    },
+    {
+      "id": "try-one",
+      "type": "check",
+      "title": "One at a time",
+      "item": {
+        "id": "both-changed",
+        "type": "choice",
+        "skills": ["practical.tools.troubleshoot"],
+        "prompt": "You clean the outdoor coil and change the filter at the same time. Now all numbers are right. What do you *not* know?",
+        "options": [
+          {
+            "id": "a",
+            "text": "if the unit works",
+            "feedback": "The numbers say that it does."
+          },
+          {
+            "id": "b",
+            "text": "if the numbers are right",
+            "feedback": "You compared them with the table."
+          },
+          {
+            "id": "c",
+            "text": "which of the two was the fault"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many things did you change?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the same fault comes back, you do not know where to look. Change one thing, measure, and then change the next one.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "after-fix",
+          "type": "choice",
+          "skills": ["practical.tools.troubleshoot"],
+          "prompt": "You have cleaned the fins. What comes next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You change the filter as well, to be sure.",
+              "feedback": "First find out what the cleaning did."
+            },
+            {
+              "id": "b",
+              "text": "You measure again."
+            },
+            {
+              "id": "c",
+              "text": "You pack up, because the fault is gone.",
+              "feedback": "You don’t know this yet."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How do you know that it helped?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only a new measurement shows if the change helped.",
+          "difficulty": 1.2
+        },
+        {
+          "id": "two-weeks",
+          "type": "choice",
+          "skills": ["practical.tools.troubleshoot"],
+          "prompt": "Each summer, someone fills up the refrigerant of the same unit. It cools for a few weeks. What should happen this time?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A technician finds the leak and closes it."
+            },
+            {
+              "id": "b",
+              "text": "They fill in more than last year.",
+              "feedback": "It will get out again."
+            },
+            {
+              "id": "c",
+              "text": "They set the thermostat lower.",
+              "feedback": "The refrigerant is still missing."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where does it go each year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Refrigerant does not get used up. If it is gone, it got out somewhere.",
+          "difficulty": 2.2,
+          "sources": ["epa-home"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Now go to the bench. In “The room that stays warm”, two things are wrong at once."
+    }
+  ]
+}

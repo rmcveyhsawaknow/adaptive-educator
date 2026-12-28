@@ -1,0 +1,318 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "read-the-ladder",
+  "title": "Read the ladder",
+  "summary": "Follow a ladder diagram, and tell what runs and what stops.",
+  "skills": ["practical.drawings.schematic"],
+  "modalities": ["read", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "item": {
+        "id": "recall-par",
+        "type": "choice",
+        "skills": ["science.electricity.series-parallel"],
+        "prompt": "A compressor and a fan are in parallel. The fan stops, because its motor has a gap. What does the compressor do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It runs on."
+          },
+          {
+            "id": "b",
+            "text": "It stops as well.",
+            "feedback": "It has a path of its own."
+          },
+          {
+            "id": "c",
+            "text": "It runs twice as fast.",
+            "feedback": "It gets the same voltage as before."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Do they share one path?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each has its own path. But without the fan, the heat cannot leave, and the pressure rises.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Thirty wires, nine lines",
+      "body": "Behind the cover of the outdoor unit, there are thirty wires in six colors. On the inside of the cover, there is a drawing with only nine lines. A technician looks at the drawing first. Why?"
+    },
+    {
+      "id": "rungs",
+      "type": "image",
+      "title": "A ladder with rungs",
+      "image": {
+        "src": "media/ladder.svg",
+        "alt": "Ladder diagram. 24 volts: T, open; H and L, closed; then coil K, all in one line. 240 volts: contact K, open, then M and F side by side."
+      },
+      "body": "This is a **ladder diagram**. The two long lines at the sides are the supply. Each line between them is a **rung**: one path from left to right.\n\n- A gap with a lever is a **switch**. T is the thermostat. H opens when the pressure is too high, and L when it is too low.\n- A circle is a **load**. K is the coil of the contactor. M is the compressor, and F is the outdoor fan.\n\nLook for K. It is there *twice*: the coil in the upper part, and the switch that it moves in the lower part. They have the same letter, because they belong together.",
+      "sources": ["interplay", "hvacr-lv"]
+    },
+    {
+      "id": "normal",
+      "type": "text",
+      "title": "Drawn at rest",
+      "body": "How is a switch drawn, open or closed? A ladder diagram shows it as it is *without power*. The thermostat and the switch of a contactor are drawn open. Safety switches are drawn closed, because they open only when something is wrong.\n\nSo the drawing is not a photo of this moment. You read it like a story: *if* T closes, *then* …",
+      "sources": ["interplay"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The room gets warm, and T closes. Follow the ladder. What happens?",
+      "work": [
+        "Upper rung: T is closed now. H and L are closed as well. So the path is complete, and coil K gets 24 volts.",
+        "Coil K pulls. In the lower part, the switch K closes.",
+        "Now current flows to M, and beside it to F."
+      ],
+      "answer": "The compressor and the fan start together. One small switch on the wall has started both.",
+      "sources": ["hvacr-lv", "interplay"]
+    },
+    {
+      "id": "try-ladder",
+      "type": "check",
+      "title": "What if?",
+      "item": {
+        "id": "h-opens",
+        "type": "choice",
+        "skills": ["practical.drawings.schematic"],
+        "prompt": "The machine runs. Now H opens. What happens?",
+        "image": {
+          "src": "media/ladder.svg",
+          "alt": "Ladder diagram. 24 volts: T, open; H and L, closed; then coil K, all in one line. 240 volts: contact K, open, then M and F side by side."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Only M stops.",
+            "feedback": "M and F are behind the same switch."
+          },
+          {
+            "id": "b",
+            "text": "Coil K lets go, and M and F stop."
+          },
+          {
+            "id": "c",
+            "text": "Nothing, because T is still closed.",
+            "feedback": "They are in one line."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What is in the same rung as H?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The upper rung has a gap. Coil K gets no power, so its switch opens. Behind it are M and F.",
+        "difficulty": 1.35,
+        "sources": ["hvacr-lv"]
+      },
+      "others": [
+        {
+          "id": "find-coil",
+          "type": "choice",
+          "skills": ["practical.drawings.schematic"],
+          "prompt": "Which letter is there twice, and why?",
+          "image": {
+            "src": "media/ladder.svg",
+            "alt": "Ladder diagram. 24 volts: T, open; H and L, closed; then coil K, all in one line. 240 volts: contact K, open, then M and F side by side."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "M, because there are two motors.",
+              "feedback": "M is there once."
+            },
+            {
+              "id": "b",
+              "text": "T, because it is used the most.",
+              "feedback": "T is there once."
+            },
+            {
+              "id": "c",
+              "text": "K, for a coil and the switch it moves."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look for a letter above and below.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The same letter says: these belong together, although they are in two places of the drawing.",
+          "difficulty": 0.85,
+          "sources": ["interplay"]
+        },
+        {
+          "id": "only-fan",
+          "type": "choice",
+          "skills": ["practical.drawings.schematic"],
+          "prompt": "T is closed. M hums, but F stands still. Where can the fault *not* be?",
+          "image": {
+            "src": "media/ladder.svg",
+            "alt": "Ladder diagram. 24 volts: T, open; H and L, closed; then coil K, all in one line. 240 volts: contact K, open, then M and F side by side."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "at H"
+            },
+            {
+              "id": "b",
+              "text": "in the motor F",
+              "feedback": "If it is broken, only F stands still."
+            },
+            {
+              "id": "c",
+              "text": "in the wire that goes down to F",
+              "feedback": "A gap there stops only F."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do M and F share? What does only F have?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If H were open, M would stand still, too. So the upper rung is fine, and the fault lies in the path of F alone.",
+          "difficulty": 1.85,
+          "sources": ["interplay"]
+        }
+      ]
+    },
+    {
+      "id": "try-place",
+      "type": "check",
+      "title": "Where does it go?",
+      "item": {
+        "id": "water-switch",
+        "type": "choice",
+        "skills": ["practical.drawings.schematic"],
+        "prompt": "Water can run over in the drip pan. A small float opens a switch when this happens, and then the machine has to stop. Where does the switch go in the drawing?",
+        "image": {
+          "src": "media/ladder.svg",
+          "alt": "Ladder diagram. 24 volts: T, open; H and L, closed; then coil K, all in one line. 240 volts: contact K, open, then M and F side by side."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "in the rung with T, H and L"
+          },
+          {
+            "id": "b",
+            "text": "beside F, as a rung of its own",
+            "feedback": "Then it could not stop the machine."
+          },
+          {
+            "id": "c",
+            "text": "across H, from its left to its right side",
+            "feedback": "Then H could no longer stop the machine."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How do you connect a switch that has to stop everything?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In one line with T, H and L, it can say no like all the others.",
+        "difficulty": 1.35,
+        "sources": ["hvacr-lv"]
+      },
+      "others": [
+        {
+          "id": "volts-coil",
+          "type": "choice",
+          "skills": ["practical.drawings.schematic"],
+          "prompt": "How many volts does coil K get when T, H and L are closed?",
+          "image": {
+            "src": "media/ladder.svg",
+            "alt": "Ladder diagram. 24 volts: T, open; H and L, closed; then coil K, all in one line. 240 volts: contact K, open, then M and F side by side."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "240 volts",
+              "feedback": "This is the lower part."
+            },
+            {
+              "id": "b",
+              "text": "24 volts"
+            },
+            {
+              "id": "c",
+              "text": "0 volts",
+              "feedback": "The path is complete now."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is written above this rung?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is in the upper part, between the two sides with 24 volts.",
+          "difficulty": 0.85,
+          "sources": ["hvacr-lv"]
+        },
+        {
+          "id": "test-point",
+          "type": "choice",
+          "skills": ["practical.drawings.schematic"],
+          "prompt": "T is closed, but nothing starts. A technician finds 24 volts between T and H, and 0 volts between H and L. Both are measured against the right side. What do these two numbers say?",
+          "image": {
+            "src": "media/ladder.svg",
+            "alt": "Ladder diagram. 24 volts: T, open; H and L, closed; then coil K, all in one line. 240 volts: contact K, open, then M and F side by side."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "T is open.",
+              "feedback": "The 24 volts got through T."
+            },
+            {
+              "id": "b",
+              "text": "L is open.",
+              "feedback": "The voltage is gone even before L."
+            },
+            {
+              "id": "c",
+              "text": "H is open."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where does the voltage end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Before H there is voltage, and behind it there is none. So the gap is at H. Now the question is why the pressure got so high.",
+          "difficulty": 1.85,
+          "sources": ["hvacr-lv", "hphvac-pressure"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Off, and staying off”, you make this machine safe before a hand gets near it."
+    }
+  ]
+}
