@@ -265,6 +265,12 @@ async function report(
       { class: 'button plain', href: hrefTo({ name: 'strengths', id: PORTFOLIO }) },
       'Show my work in a portfolio',
     ),
+    grownUps &&
+      el(
+        'a',
+        { class: 'button plain', href: hrefTo({ name: 'settings', id: 'states' }) },
+        'State standards and tests',
+      ),
     el('small', {}, 'This is only on this device.'),
   ]
   return {

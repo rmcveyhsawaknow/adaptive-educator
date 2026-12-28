@@ -17,7 +17,8 @@ export function listFiles(files: ReadonlyMap<string, Buffer>): OfflineManifest {
     manifest.files[file] = [hash.slice(0, 16), bytes.length]
     const course = /^content\/courses\/([^/]+)\//.exec(file)?.[1]
     if (course) (manifest.courses[course] ??= []).push(file)
-    else if (/^(assets\/models|content\/(wings|journeys))\//.test(file)) manifest.places.push(file)
+    else if (/^(assets\/models\/|content\/((wings|journeys)\/|states\.json$))/.test(file))
+      manifest.places.push(file)
     else manifest.core.push(file)
   }
   manifest.version = createHash('sha256').update(JSON.stringify(manifest)).digest('hex').slice(0, 16)

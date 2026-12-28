@@ -23,6 +23,8 @@ export const settings: ShowScreen = async (context, route) => {
     return (await import('./saved-courses.ts')).savedCourses(context, route)
   if (route.name === 'settings' && route.id === 'accessibility')
     return (await import('./accessibility.ts')).accessibility(context, route)
+  if (route.name === 'settings' && route.id === 'states')
+    return (await import('./states/states.ts')).states(context, route)
   const { learner, store, reloadLearner } = context
   const about = el(
     'p',
@@ -34,6 +36,11 @@ export const settings: ShowScreen = async (context, route) => {
   const offline =
     !isPortable &&
     el('a', { class: 'button plain', href: hrefTo({ name: 'settings', id: 'offline' }) }, 'Use it offline')
+  const states = el(
+    'a',
+    { class: 'button plain', href: hrefTo({ name: 'settings', id: 'states' }) },
+    'State standards and tests',
+  )
   const back = { name: learner ? 'plan' : 'home' } as const
   if (!learner)
     return {
@@ -42,6 +49,7 @@ export const settings: ShowScreen = async (context, route) => {
         el('p', {}, 'Settings belong to a learner. Set one up first.'),
         el('a', { class: 'button main', href: '#onboarding' }, 'Start'),
         offline,
+        states,
         about,
       ],
       back,
@@ -152,6 +160,7 @@ export const settings: ShowScreen = async (context, route) => {
       el('small', {}, 'Classmates in the classroom are computer characters. No one can see you.'),
       el('a', { class: 'button plain', href: hrefTo({ name: 'settings', id: 'data' }) }, 'My data'),
       offline,
+      states,
       el('a', { class: 'button quiet', href: hrefTo({ name: 'home' }) }, 'Switch learner'),
       about,
       status,

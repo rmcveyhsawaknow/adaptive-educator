@@ -8,7 +8,7 @@ export interface OfflineManifest {
   files: Record<string, [hash: string, bytes: number]>
   /** What every screen needs. Kept from the first visit. */
   core: string[]
-  /** Models, museum wings and journeys. Kept once seen, and with the first saved course. */
+  /** Models, museum wings, journeys and the facts about each state. Kept once seen, and with the first saved course. */
   places: string[]
   /** The files of each course, by its id. */
   courses: Record<string, string[]>

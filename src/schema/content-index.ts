@@ -1,4 +1,6 @@
 import type { Course, Pathway, Subject } from './content.ts'
+import type { StateCode } from './state-names.ts'
+import type { StateFacts } from './states.ts'
 
 /** What the app knows about every course before it opens one. */
 export interface CourseCard extends Pick<
@@ -51,3 +53,6 @@ export interface ContentIndex {
   /** Everything needed to rank pathways without opening their files. */
   pathways: PathwayCard[]
 }
+
+/** The facts about each state, by postal code, with the shared standards by name. */
+export type StateList = Partial<Record<StateCode, StateFacts>>
