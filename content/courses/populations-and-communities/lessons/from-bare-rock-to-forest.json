@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-bare-rock-to-forest",
+  "title": "From bare rock to forest",
+  "summary": "Follow the steps by which a community builds up, and name what drives them.",
+  "skills": ["science.ecology.succession"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-chain",
+        "type": "choice",
+        "skills": ["science.ecology.species-interactions"],
+        "prompt": "Lady beetles eat aphids, and aphids suck sap from beans. A spray kills the lady beetles only. What happens to the beans?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They grow better, because there are fewer insects.",
+            "feedback": "Which insects are gone, and what did they eat?"
+          },
+          {
+            "id": "b",
+            "text": "They grow worse, because there are more aphids."
+          },
+          {
+            "id": "c",
+            "text": "Nothing, because lady beetles do not touch beans.",
+            "feedback": "The link is hidden, but it is there."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Go one link at a time.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Lady beetles −, aphids +, beans −.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "An island on day one",
+      "body": "In November 1963, the sea off Iceland began to boil. An island rose out of the water: Surtsey. It was bare, hot rock without a single seed. Scientists had it to themselves, and they have written down every plant since. How does a place without soil get a meadow?",
+      "sources": ["surtsey"]
+    },
+    {
+      "id": "primary",
+      "type": "text",
+      "title": "Two kinds of new start",
+      "body": "When a community builds up where there was *no soil*, it is called **primary succession**: on lava, or on rubble left by a glacier. When a fire or a plow removes the plants but leaves *soil, seeds and roots*, it is **secondary succession**. The second kind is usually much faster."
+    },
+    {
+      "id": "bay",
+      "type": "image",
+      "title": "A walk through time",
+      "image": {
+        "src": "media/bay.svg",
+        "alt": "Five plant covers in order, each taller than the last: crust and moss, dryas and willow, alder, spruce, hemlock."
+      },
+      "body": "In Glacier Bay in Alaska, you can walk through time. Near the ice, the ground was freed only a short time ago. Far away, it has been free for long. From the ice outward come: a black crust of algae, moss, dryas and willows, then thick alder, then spruce, and at last hemlock. In places, a wet bog may follow after hundreds of years.",
+      "sources": ["glacier"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Three drivers",
+      "body": "What drives it?\n\n- **Helping.** The rubble has hardly any nitrogen. Dryas and alder add nitrogen to the soil. That makes it better for others.\n- **Pushing out.** Spruce grows taller than alder and shades it out. So alder prepares the ground for the tree that replaces it.\n- **Arriving.** Who comes at all? Wind, water and birds decide.",
+      "sources": ["glacier"]
+    },
+    {
+      "id": "gulls",
+      "type": "text",
+      "title": "Then the gulls came",
+      "body": "On Surtsey, few plants held on for twenty years. Then, in about 1985, gulls began to nest. Their droppings brought about 47 kilograms of nitrogen a year to each hectare, and they carried seeds. In 2012, plants covered 90% of the ground in the gull colony, and only 7% outside it. The missing thing was not seeds alone. It was food for plants.",
+      "sources": ["surtsey", "surtsey-full"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Two fields lie side by side. One was a wheat field until last year. The other is a new gravel pit. In five years, the first is full of tall weeds and small birches, and the second has only a few tufts. Explain it.",
+      "work": [
+        "The wheat field has soil, with seeds and nutrients in it: secondary succession.",
+        "The gravel pit has no soil: primary succession.",
+        "In the pit, pioneers have to come from outside, and nitrogen has to build up first."
+      ],
+      "answer": "The difference is what was *left* in the ground and not who was unlucky. A little soil from next door, with its seeds and fungi, could speed up the pit."
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "With soil or without?",
+      "item": {
+        "id": "which-kind",
+        "type": "choice",
+        "skills": ["science.ecology.succession"],
+        "prompt": "Which of these is primary succession?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A meadow turns green again after a very dry and hot summer.",
+            "feedback": "Roots and soil are still there."
+          },
+          {
+            "id": "b",
+            "text": "Birches grow on a field that nobody plows any more.",
+            "feedback": "The field has soil."
+          },
+          {
+            "id": "c",
+            "text": "Moss and grass settle on rock that a landslide laid bare."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where does it begin without soil?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There is no soil at the start.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "pioneer",
+          "type": "choice",
+          "skills": ["science.ecology.succession"],
+          "prompt": "What makes a good pioneer on bare gravel?",
+          "options": [
+            {
+              "id": "a",
+              "text": "small seeds that fly far, and little need for nitrogen"
+            },
+            {
+              "id": "b",
+              "text": "heavy seeds that last long, and a need for deep shade",
+              "feedback": "Who carries heavy seeds there, and where is the shade?"
+            },
+            {
+              "id": "c",
+              "text": "tall growth and a need for rich soil",
+              "feedback": "There is no rich soil yet."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is missing on gravel?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It has to get there, and it has to live on almost nothing.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "no-alder",
+          "type": "choice",
+          "skills": ["science.ecology.succession"],
+          "prompt": "Someone removes all alder from a young slope in Glacier Bay as soon as it appears. What do you expect for the spruce?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It never arrives, because spruce grows from alder seeds.",
+              "feedback": "Spruce has its own seeds."
+            },
+            {
+              "id": "b",
+              "text": "Some may grow, but slowly, for lack of nitrogen."
+            },
+            {
+              "id": "c",
+              "text": "It takes over at once, because its rival is gone.",
+              "feedback": "Alder is a rival later. What does it do before?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does alder add to the soil?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Alder helps first and competes later. The balance of the two decides.",
+          "difficulty": 3.4,
+          "sources": ["glacier"]
+        }
+      ]
+    },
+    {
+      "id": "try-gull",
+      "type": "check",
+      "title": "What did the gulls do?",
+      "item": {
+        "id": "gull-evidence",
+        "type": "choice",
+        "skills": ["science.ecology.succession"],
+        "prompt": "Plants cover 90% of the gull colony and 7% of the ground outside. What makes the case stronger that the gulls *caused* this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The gulls are the largest birds on the island.",
+            "feedback": "Size is no evidence here."
+          },
+          {
+            "id": "b",
+            "text": "The green spread only after they came, and only there."
+          },
+          {
+            "id": "c",
+            "text": "Gulls also live on other islands that are covered with grass.",
+            "feedback": "There, the grass may have come first."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Could it be the other way around, that gulls chose the green part?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The order in time fits, and so does the place. And there is a known way for it to work: nitrogen.",
+        "difficulty": 2.9,
+        "sources": ["surtsey-full"]
+      },
+      "others": [
+        {
+          "id": "gull-nitrogen",
+          "type": "numeric",
+          "skills": ["science.ecology.succession"],
+          "prompt": "Rain brings about 1.2 kilograms of nitrogen a year to each hectare, and the gulls bring about 47. About how many times as much do the gulls bring? Round to a whole number.",
+          "answer": 39,
+          "unit": "times",
+          "hints": [
+            {
+              "text": "How many times does 1.2 fit into 47?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "47 ÷ 1.2 = 39.2.",
+          "difficulty": 2.4,
+          "sources": ["surtsey-full"],
+          "mistakes": [
+            {
+              "answer": 56.4,
+              "feedback": "Divide, and do not multiply."
+            },
+            {
+              "answer": 46,
+              "feedback": "Divide, and do not subtract."
+            },
+            {
+              "answer": 45.8,
+              "feedback": "Divide, and do not subtract."
+            }
+          ]
+        },
+        {
+          "id": "end-point",
+          "type": "choice",
+          "skills": ["science.ecology.succession"],
+          "prompt": "People used to say that succession always ends in one fixed, final forest. Why do ecologists doubt this now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Every forest burns down before it is old.",
+              "feedback": "Many do not."
+            },
+            {
+              "id": "b",
+              "text": "Succession takes so long that nobody has ever seen it happen.",
+              "feedback": "It has, on Surtsey and in Glacier Bay."
+            },
+            {
+              "id": "c",
+              "text": "Storms, fires, chance and a changing climate keep moving the goal."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What can happen during the hundreds of years that it takes?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The general direction can often be predicted. The exact end cannot.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Will it come back?” After a fire, the start is not bare rock. But does the old forest always return?"
+    }
+  ]
+}
