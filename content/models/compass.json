@@ -32,7 +32,7 @@
     {
       "id": "needle-north",
       "name": "North end of the needle",
-      "about": "The red, pointed half of the needle. The needle is a thin, light magnet. With no other magnet near, this end points north.",
+      "about": "The red, pointed half of the needle. The needle is a thin, light magnet. With no other magnet near, it points north, to the sign.",
       "layer": "inside",
       "group": "needle",
       "sources": ["maglab-compass", "hsw-compass"]
@@ -40,7 +40,7 @@
     {
       "id": "needle-south",
       "name": "South end of the needle",
-      "about": "The gray half of the needle. It always points the opposite way from the red half.",
+      "about": "The gray half of the needle. It is a south end, like the blue end of the magnet. It always points the opposite way from the red half.",
       "layer": "inside",
       "group": "needle",
       "sources": ["hsw-compass"]
@@ -48,7 +48,7 @@
     {
       "id": "cap",
       "name": "Cap",
-      "about": "A tiny brass hat in the middle of the needle. It is hollow below, and it sits on the tip of the pin.",
+      "about": "A tiny brass hat in the middle of the needle. It is fixed to the needle and hollow below. The tip of the pin stands in it.",
       "layer": "inside",
       "group": "needle"
     },
@@ -63,14 +63,14 @@
     {
       "id": "card",
       "name": "Card",
-      "about": "A round, pale card below the needle, with N, E, S and W for north, east, south and west. North is on the right here.",
+      "about": "A round, pale card below the needle, with N, E, S and W for north, east, south and west. North is on the right here. When the compass is cut open, the E is gone with the front half.",
       "layer": "shell",
       "group": "house"
     },
     {
       "id": "case",
       "name": "Case",
-      "about": "A low, round box of brass. A magnet does not pull brass, so the case does not hold the needle back.",
+      "about": "A low, round box of brass. It holds the card and the glass.",
       "layer": "shell",
       "group": "house"
     },
@@ -110,6 +110,13 @@
       "group": "forces"
     },
     {
+      "id": "sign",
+      "name": "Sign for north",
+      "about": "A small sign with a red N and an arrow. It stands on the board and shows which way north is.",
+      "layer": "outside",
+      "group": "house"
+    },
+    {
       "id": "board",
       "name": "Board",
       "about": "A wooden board below the compass and the magnet. It is not part of them.",
@@ -131,31 +138,49 @@
       "id": "north",
       "name": "It points north",
       "body": "The magnet is far away. Now only the Earth turns the needle, because the Earth is a huge, weak magnet. The red end points north.",
-      "parts": ["needle-north", "needle-south", "card", "magnet-south", "magnet-north"],
+      "parts": [
+        "needle-north",
+        "needle-south",
+        "card",
+        "magnet-south",
+        "magnet-north",
+        "cap",
+        "pin",
+        "sign"
+      ],
       "at": 0.13,
       "sources": ["maglab-compass", "hsw-compass"]
     },
     {
       "id": "swing",
       "name": "It turns to the magnet",
-      "body": "The south end of the magnet came near. It pushes the gray south end away and pulls the red north end. So the needle turns half around, without being touched.",
-      "parts": ["needle-north", "needle-south", "magnet-south", "magnet-north"],
+      "body": "The south end of the magnet came near. It pushes the gray south end away and pulls the red north end. So the needle turns halfway around, without being touched.",
+      "parts": ["needle-north", "needle-south", "magnet-south", "magnet-north", "cap", "pin", "sign"],
       "at": 0.42,
       "sources": ["maglab-compass", "cmosc-magnets"]
     },
     {
       "id": "back",
       "name": "Back again",
-      "body": "The magnet is far away again, and its force is too weak here. The needle swung to and fro, and came to rest. It points north again.",
-      "parts": ["needle-north", "needle-south", "card", "magnet-south", "magnet-north"],
+      "body": "The magnet is far away again, and its force is too weak here. The needle swung back and forth, and came to rest. It points north again.",
+      "parts": [
+        "needle-north",
+        "needle-south",
+        "card",
+        "magnet-south",
+        "magnet-north",
+        "cap",
+        "pin",
+        "sign"
+      ],
       "at": 0.66,
       "sources": ["maglab-compass"]
     },
     {
       "id": "stay",
       "name": "The other end",
-      "body": "Now the magnet is turned around, and its north end comes near. It pulls the gray south end, which is on this side already. So the needle stays as it is.",
-      "parts": ["needle-north", "needle-south", "magnet-south", "magnet-north"],
+      "body": "Now the magnet is turned around, and its north end is near. One end of the needle is pulled, and it is on this side already. So the needle stays as it is.",
+      "parts": ["needle-north", "needle-south", "magnet-south", "magnet-north", "cap", "pin", "sign"],
       "at": 0.87,
       "sources": ["cmosc-magnets"]
     }
@@ -168,14 +193,18 @@
     {
       "text": "The nearer a magnet is, the more it turns the needle away from north. So keep magnets away from a compass when you need it to find your way.",
       "sources": ["maglab-compass"]
+    },
+    {
+      "text": "Same poles push each other away. So why does an N end point north? The Earth’s magnetic pole up there is really a south pole. It pulls the N end of the needle.",
+      "sources": ["wtamu-compass"]
     }
   ],
   "simplifies": [
-    "Around a real compass there is always the pull of the Earth, also when the magnet is near. The magnet is only much stronger here.",
+    "Around a real compass there is always the pull of the Earth, even when the magnet is near. The magnet is only much stronger here.",
     "Here a few centimeters are enough to take the magnet away. On a real table, you would have to move a strong magnet much farther.",
     "A real needle would start to turn a little while the magnet is still coming. Here it waits until the magnet is near.",
     "The needle does not point exactly to the North Pole. It points to a place not far from it, the magnetic north.",
-    "The arrows are not real things. They show which way the forces go, and how strong they are.",
+    "The arrows are not real things. They show which way the forces go, and how strong they are. They go through the glass and the case. Open the compass to see both.",
     "The pin pushes at its tip, below the cap. The arrows are drawn beside it, so that you can see both.",
     "The needle is thicker than in most compasses, and the case is our own design.",
     "On most maps, north is at the top. Here it is on the right, so that you can see the whole needle."
@@ -222,6 +251,15 @@
       "accessed": "2026-12-28",
       "use": "reference",
       "quotes": ["If that velocity is zero, then the object remains at rest."]
+    },
+    {
+      "id": "wtamu-compass",
+      "title": "Why does a magnetic compass point to the Geographic North Pole?",
+      "publisher": "West Texas A&M University",
+      "url": "https://wtamu.edu/~cbaird/sq/2013/11/15/why-does-a-magnetic-compass-point-to-the-geographic-north-pole",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["the magnetic pole near earth's geographic north pole is actually the south magnetic pole"]
     }
   ]
 }
