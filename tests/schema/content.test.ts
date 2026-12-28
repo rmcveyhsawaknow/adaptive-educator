@@ -241,6 +241,13 @@ describe('rules across files', () => {
       '"saw" is not listed in materials',
     ],
     [
+      'a chart for the right things only that no step uses',
+      {
+        [labFile]: (l) => l.materials.push({ id: 'sheet', name: 'Sheet', equipment: 'chart', only: true }),
+      },
+      'No step puts anything on it',
+    ],
+    [
       'a state of an unknown material',
       {
         [labFile]: (l) => {

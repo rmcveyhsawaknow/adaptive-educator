@@ -45,6 +45,20 @@ const put = (world: World, id: string, on: string) => {
 }
 
 describe('a practical task', () => {
+  it('takes a step for each card on a chart where it does not belong', () => {
+    const materials: Procedure['materials'] = [
+      ...['dog', 'cat', 'oak'].map((id) => ({ id, name: id, equipment: 'card' })),
+      { id: 'animals', name: 'Animals', equipment: 'chart', only: true },
+    ]
+    const world = nook({ materials })
+    const steps = ['dog', 'cat'].map((id) => step(id, 'place', id, { to: 'animals' }))
+    const { session } = task(world, materials, steps)
+    for (const { id } of materials.slice(0, 3)) put(world, id, 'animals')
+    expect(session.passed).toEqual(['dog'])
+    world.perform('pick-up:oak')
+    expect(session.passed).toEqual(['dog', 'cat'])
+  })
+
   it('takes the marks at the end as the answer', () => {
     const materials = [
       { id: 'fact', name: 'Fact', equipment: 'card' },
