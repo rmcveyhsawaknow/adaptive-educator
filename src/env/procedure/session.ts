@@ -2,6 +2,7 @@ import type { EventPlace } from '../../engine/events'
 import type { NewEvent } from '../../app/storage/event-log'
 import { speakable } from '../../app/text/speakable'
 import type { Lab, LabAction } from '../../schema/content'
+import { isPlural } from '../interaction/words'
 import type { Deed, Guard, Outcome, World } from '../interaction/world'
 import {
   isSetting,
@@ -512,9 +513,10 @@ export class ProcedureSession {
   #missPlace(id: string, surface: string) {
     const step = this.#checks!.stepsOn(surface).findLast((one) => this.#done.has(one.id))
     if (step) this.#miss(step)
+    const { name } = this.#world!.thing(id)
     this.#feedback = {
       kind: 'miss',
-      text: `The ${this.#world!.thing(id).name} does not belong on the ${this.#nameOf(surface)}.`,
+      text: `The ${name} ${isPlural(name) ? 'do' : 'does'} not belong on the ${this.#nameOf(surface)}.`,
     }
   }
 

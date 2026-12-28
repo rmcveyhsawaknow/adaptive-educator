@@ -226,6 +226,14 @@ describe('experiments', () => {
     expect(world.readings).toEqual([])
   })
 
+  it('speaks of goggles as more than one', () => {
+    const world = createWorld({ bay: 'chemistry-bench' })
+    run(world, 'travel:safety-station', 'wear:safety-goggles')
+    expect(run(world, 'take-off:safety-goggles').message).toBe(
+      'The safety goggles are back in their place.',
+    )
+  })
+
   it('keeps chemicals and heat behind goggles', () => {
     const world = createWorld({ bay: 'chemistry-bench' })
     expect(world.perform('pick-up:vinegar').message).toMatch(/^Put on the safety goggles first/)
