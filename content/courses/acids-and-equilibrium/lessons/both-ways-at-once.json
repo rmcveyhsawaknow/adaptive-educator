@@ -1,0 +1,206 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "both-ways-at-once",
+  "title": "Both ways at once",
+  "summary": "Describe an equilibrium with a constant, and calculate where a reaction ends.",
+  "skills": ["science.chemistry.equilibrium"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-yield",
+        "type": "numeric",
+        "skills": ["science.chemistry.solution-amounts"],
+        "prompt": "The limiting reactant would allow 12.0 g of product. You get 9.0 g. What is the percent yield?",
+        "answer": 75,
+        "unit": "%",
+        "hints": [
+          {
+            "text": "Actual divided by theoretical.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "9.0 ÷ 12.0 = 0.75, so 75%.",
+        "difficulty": 2.4,
+        "sources": ["yield"],
+        "mistakes": [
+          {
+            "answer": 133,
+            "feedback": "The actual yield belongs on top."
+          },
+          {
+            "answer": 25,
+            "feedback": "This is what is missing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "It stops too early",
+      "body": "You heat hydrogen and iodine in a closed glass bulb. They form hydrogen iodide. After a while, nothing changes anymore. But there is still hydrogen *and* iodine in the bulb. Neither has run out. Why does it stop?"
+    },
+    {
+      "id": "two-ways",
+      "type": "image",
+      "title": "Two rates that meet",
+      "image": {
+        "src": "media/meet-in-the-middle.svg",
+        "alt": "Concentration over time. A falls from 10 to 3, B rises from 0 to 7. After about 8 minutes both lines are flat."
+      },
+      "body": "It has not stopped. The reaction also runs *backward*. At first there is much A, so A → B is fast. The more B there is, the faster B → A gets. In the end both run at the same rate. The amounts stay the same, though every second A and B turn into each other. This is **equilibrium**. We write ⇌ for it.",
+      "sources": ["balance"]
+    },
+    {
+      "id": "constant",
+      "type": "math",
+      "title": "One number for the end",
+      "tex": "a\\,A + b\\,B \\rightleftharpoons d\\,D \\qquad K = \\frac{[D]^d}{[A]^a\\,[B]^b}",
+      "spoken": "K is the product concentration divided by the reactant concentrations, each to the power of its number in the equation.",
+      "body": "Square brackets mean the concentration in mol/L. At one temperature, this fraction always has the same value at equilibrium, however you start. It is the **equilibrium constant** *K*. If K is large, there is mostly product. If K is small, mostly the starting substances are left. Solids and the water of the solution are left out.",
+      "sources": ["balance"]
+    },
+    {
+      "id": "quotient",
+      "type": "text",
+      "title": "Where will it go?",
+      "body": "Is a mixture at equilibrium? Put the concentrations of *this moment* into the same fraction. This is the **reaction quotient** *Q*. If Q is smaller than K, there is too little product, and the reaction goes forward. If Q is larger than K, it goes backward. If Q equals K, it stays.",
+      "sources": ["balance"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "H₂ + I₂ ⇌ 2 HI. Take K = 49. You start with 1.00 mol/L each of H₂ and I₂. How much HI is there at equilibrium?",
+      "work": [
+        "Let x be the part that reacts. Then [H₂] = [I₂] = 1.00 − x, and [HI] = 2x.",
+        "(2x)² ÷ (1.00 − x)² = 49. Take the root on both sides: 2x ÷ (1.00 − x) = 7.",
+        "2x = 7 − 7x, so x = 7 ÷ 9 = 0.78.",
+        "[HI] = 2 × 0.78 = 1.56 mol/L."
+      ],
+      "answer": "1.56 mol/L of HI, and 0.22 mol/L each of H₂ and I₂. *Check:* 1.56² ÷ 0.22² ≈ 50. The small difference comes from rounding.",
+      "sources": ["balance"]
+    },
+    {
+      "id": "quadratic",
+      "type": "text",
+      "title": "When the root does not work",
+      "body": "Often you cannot simply take the root. Then you get a quadratic equation, and only one of its two solutions makes sense. A concentration is never negative, and you cannot use up more than there is.",
+      "sources": ["acids"]
+    },
+    {
+      "id": "try-quotient",
+      "type": "check",
+      "title": "Forward or backward?",
+      "item": {
+        "id": "which-way",
+        "type": "choice",
+        "skills": ["science.chemistry.equilibrium"],
+        "prompt": "2 NO₂ ⇌ N₂O₄ has K = 170 at 25 °C (for this exercise). A bulb has 0.10 mol/L of NO₂ and 1.0 mol/L of N₂O₄. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "More NO₂ forms, because there is so much N₂O₄.",
+            "feedback": "Work out Q. Do not forget the square."
+          },
+          {
+            "id": "b",
+            "text": "Nothing, because both gases are there.",
+            "feedback": "Both are always there. Does the fraction fit?"
+          },
+          {
+            "id": "c",
+            "text": "More N₂O₄ forms."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Q = [N₂O₄] ÷ [NO₂]²",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Q = 1.0 ÷ 0.10² = 100. This is less than 170, so the reaction goes forward.",
+        "difficulty": 2.9,
+        "sources": ["balance"]
+      },
+      "others": [
+        {
+          "id": "same-rates",
+          "type": "choice",
+          "skills": ["science.chemistry.equilibrium"],
+          "prompt": "What is equal at equilibrium?",
+          "options": [
+            {
+              "id": "a",
+              "text": "how fast it goes forward and backward"
+            },
+            {
+              "id": "b",
+              "text": "the amounts of all substances",
+              "feedback": "K would then always have the same simple value. Look at the picture again."
+            },
+            {
+              "id": "c",
+              "text": "the masses on both sides at the start and at the end",
+              "feedback": "That is true for every reaction in a closed bulb. It says nothing about equilibrium."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do the two lines in the picture do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both ways run at the same rate. So the amounts stay as they are, but they need not be equal to each other.",
+          "difficulty": 2.4,
+          "sources": ["balance"]
+        },
+        {
+          "id": "simple-x",
+          "type": "numeric",
+          "skills": ["science.chemistry.equilibrium"],
+          "prompt": "A ⇌ B has K = 3. You start with 0.80 mol/L of A and no B. What is [B] at equilibrium, in mol/L?",
+          "answer": 0.6,
+          "unit": "mol/L",
+          "hints": [
+            {
+              "text": "Let x be the B that forms. What is left of A?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "x ÷ (0.80 − x) = 3. So x = 2.4 − 3x, and x = 0.60.",
+          "difficulty": 3.4,
+          "sources": ["balance"],
+          "mistakes": [
+            {
+              "answer": 2.4,
+              "feedback": "There cannot be more B than there was A."
+            },
+            {
+              "answer": 0.2,
+              "feedback": "This is what is left of A."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A bottle of soda stands closed on the table. Nothing seems to happen in it. What is happening at the surface all the time?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Push and shift”. What does an equilibrium do when you disturb it?"
+    }
+  ]
+}

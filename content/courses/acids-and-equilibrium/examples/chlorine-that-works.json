@@ -1,0 +1,57 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "chlorine-that-works",
+  "title": "How much of the chlorine works?",
+  "industry": "water-sanitation",
+  "skills": ["science.chemistry.acids-buffers"],
+  "scenario": "A swimming pool in Spain has 2 milligrams of chlorine in each liter. In water, a part of it is hypochlorous acid, which kills germs well. The rest is its conjugate base, which works far less. The pKₐ is about 7.5. The air makes the pH of the pool drift.",
+  "input": {
+    "ask": "What is the pH of the pool?",
+    "options": [
+      {
+        "label": "7.0",
+        "result": 76,
+        "familiar": 76,
+        "says": "The pH is right already. Both ways end up the same."
+      },
+      {
+        "label": "7.5",
+        "result": 76,
+        "familiar": 50,
+        "says": "At the pKₐ, half of the chlorine is in the weaker form."
+      },
+      {
+        "label": "8.0",
+        "result": 76,
+        "familiar": 24,
+        "says": "The test strip still shows enough chlorine. But most of it hardly works."
+      },
+      {
+        "label": "8.5",
+        "result": 76,
+        "familiar": 9,
+        "says": "Now only about one part in eleven works well."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Share of the chlorine that works well",
+    "unit": "%",
+    "better": "more"
+  },
+  "method": {
+    "name": "Set the pH first",
+    "about": "Add a little acid until the pH is 7.0, and keep it there. Then the ratio of acid to base is right."
+  },
+  "familiar": {
+    "name": "Look at the chlorine only",
+    "about": "The strip shows the right amount of chlorine. So leave the water as it is."
+  },
+  "leavesOut": [
+    "That a pH of 7.0 is at the lower end for eyes and pipes.",
+    "The chlorine that sunlight and swimmers use up.",
+    "The acid must never meet strong chlorine: poisonous gas would form."
+  ],
+  "numbers": "made-up",
+  "sources": ["chlorine"]
+}

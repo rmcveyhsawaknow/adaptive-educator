@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "sour-milk",
+  "title": "Is the milk still fresh?",
+  "industry": "food-beverage",
+  "skills": ["science.chemistry.solution-amounts", "science.chemistry.acids-buffers"],
+  "scenario": "A dairy in Kenya buys milk from many small farms. Bacteria slowly turn milk sugar into lactic acid. Milk is a buffer, so its pH falls only a little at first. The dairy wants to know early how much acid has formed.",
+  "input": {
+    "ask": "How much lactic acid have the bacteria made in each liter?",
+    "options": [
+      {
+        "label": "none",
+        "result": 0,
+        "familiar": 0,
+        "says": "Fresh milk. Both tests agree."
+      },
+      {
+        "label": "5 mmol",
+        "result": 5,
+        "familiar": 0,
+        "says": "The buffer hides it. The pH paper shows no change yet."
+      },
+      {
+        "label": "10 mmol",
+        "result": 10,
+        "familiar": 0,
+        "says": "The paper still looks the same. The titration needs clearly more base."
+      },
+      {
+        "label": "30 mmol",
+        "result": 30,
+        "familiar": 30,
+        "says": "Now the milk tastes sour, and the paper shows it, too."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Acid that the test finds",
+    "unit": "mmol/L",
+    "better": "more"
+  },
+  "method": {
+    "name": "Titrate a sample",
+    "about": "Add base of known concentration until the indicator turns pink. The extra base tells how much acid has formed."
+  },
+  "familiar": {
+    "name": "Dip a pH paper into it",
+    "about": "The paper takes a second and shows the pH in steps of half a unit."
+  },
+  "leavesOut": [
+    "That milk differs from cow to cow.",
+    "Germs that make no acid.",
+    "The minutes that each titration takes."
+  ],
+  "numbers": "made-up"
+}

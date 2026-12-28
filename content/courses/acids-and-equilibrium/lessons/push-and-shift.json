@@ -1,0 +1,215 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "push-and-shift",
+  "title": "Push and shift",
+  "summary": "Predict how an equilibrium answers to a change, and choose conditions for a factory.",
+  "skills": ["science.chemistry.equilibrium"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-k",
+        "type": "choice",
+        "skills": ["science.chemistry.equilibrium"],
+        "prompt": "For a reaction, Q = 5 and K = 0.2. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It goes forward.",
+            "feedback": "Is there too little or too much product?"
+          },
+          {
+            "id": "b",
+            "text": "It goes backward."
+          },
+          {
+            "id": "c",
+            "text": "It stays as it is.",
+            "feedback": "Only if Q equals K."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Compare Q with K.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Q is larger than K. So there is too much product.",
+        "difficulty": 2.9,
+        "sources": ["balance"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Bread from air",
+      "body": "Nearly half of all people eat food that was grown with nitrogen fertilizer. It is made from air. The reaction behind it gives out heat, so a cool reactor would be best. Yet the reactors run at more than 400 °C. Why?",
+      "sources": ["farms"]
+    },
+    {
+      "id": "principle",
+      "type": "text",
+      "title": "It pushes back",
+      "body": "Disturb an equilibrium, and it reacts so that the disturbance gets *smaller*. This is **Le Châtelier’s principle**. *Add* a substance: the reaction uses up a part of it. *Remove* one: the reaction makes more of it. You can always check this with Q. K stays the same, but Q has changed.",
+      "sources": ["shift", "balance"]
+    },
+    {
+      "id": "pressure",
+      "type": "text",
+      "title": "Squeeze it",
+      "body": "With gases, you can squeeze. In a smaller volume, the equilibrium shifts to the side with *fewer* gas particles. If both sides have the same number, squeezing changes nothing. And what if you pump in a gas that does not take part, at the same volume? The concentrations stay the same, so there is no shift.",
+      "sources": ["shift"]
+    },
+    {
+      "id": "temperature",
+      "type": "image",
+      "title": "Warm it",
+      "image": {
+        "src": "media/brown-gas.svg",
+        "alt": "Two brown NO₂ on the left and one colorless N₂O₄ on the right. The way to the right gives heat, the way to the left takes heat."
+      },
+      "body": "Temperature is different: it changes *K itself*. Think of heat as something that is made or used up. This reaction gives heat on its way to the right. Warm the bulb, and the equilibrium goes the way that *takes* heat, to the left. The gas gets darker brown. In ice water, it fades.",
+      "sources": ["shift"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "N₂ + 3 H₂ ⇌ 2 NH₃ gives out heat. What do high pressure, a high temperature, a catalyst and taking away the ammonia do to the share of ammonia?",
+      "work": [
+        "Pressure: 4 gas particles become 2. So high pressure helps.",
+        "Temperature: heat is given out. So a high temperature *lowers* the share.",
+        "Catalyst: it speeds up both ways. The equilibrium is reached sooner, but it does not shift.",
+        "Take ammonia away: more of it forms."
+      ],
+      "answer": "High pressure, low temperature and removal help. The catalyst only saves time.",
+      "sources": ["shift", "haber"]
+    },
+    {
+      "id": "compromise",
+      "type": "text",
+      "title": "A share, and a speed",
+      "body": "And why do they heat it, then? Because at a low temperature the reaction is far too slow. About 400 to 450 °C with an iron catalyst is a *compromise*: a smaller share, but quickly. In each pass, only about 15% turns into ammonia. The gas is cooled, the ammonia gets liquid and is taken out, and the rest goes back in. So in the end, about 98% is used.",
+      "sources": ["haber", "shift"]
+    },
+    {
+      "id": "try-shift",
+      "type": "check",
+      "title": "A larger share",
+      "item": {
+        "id": "shift-methanol",
+        "type": "choice",
+        "skills": ["science.chemistry.equilibrium"],
+        "prompt": "CO + 2 H₂ ⇌ CH₃OH (all gases) gives out heat. Which change gives a *larger share* of methanol?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a better catalyst",
+            "feedback": "It works faster in both directions."
+          },
+          {
+            "id": "b",
+            "text": "a smaller volume"
+          },
+          {
+            "id": "c",
+            "text": "a higher temperature",
+            "feedback": "The way to methanol gives heat. What does warming favor?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Count the gas particles on each side.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Three gas particles become one. So squeezing favors methanol.",
+        "difficulty": 2.9,
+        "sources": ["shift", "haber"]
+      },
+      "others": [
+        {
+          "id": "add-reactant",
+          "type": "choice",
+          "skills": ["science.chemistry.equilibrium"],
+          "prompt": "Fe³⁺ + SCN⁻ ⇌ FeSCN²⁺. The product is deep red, and the others are pale. You add more Fe³⁺. What do you see?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The red gets deeper."
+            },
+            {
+              "id": "b",
+              "text": "The red fades.",
+              "feedback": "What does the reaction do with the added Fe³⁺?"
+            },
+            {
+              "id": "c",
+              "text": "Nothing, because K stays the same.",
+              "feedback": "K does. Does the mixture still fit K?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which way uses up Fe³⁺?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The reaction uses up a part of the added Fe³⁺ and makes more of the red product.",
+          "difficulty": 2.4,
+          "sources": ["shift"]
+        },
+        {
+          "id": "k-changes",
+          "type": "choice",
+          "skills": ["science.chemistry.equilibrium"],
+          "prompt": "For a reaction, K is 40 at 300 K and 8 at 400 K. What does this tell you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It takes in heat on the way forward.",
+              "feedback": "Then warming would help the product. Does it?"
+            },
+            {
+              "id": "b",
+              "text": "It gives out heat on the way forward."
+            },
+            {
+              "id": "c",
+              "text": "It has fewer gas particles on the right.",
+              "feedback": "You learn this from the equation. What does the *temperature* tell you?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Does warming favor the product here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "At a higher temperature, there is less product. So the way backward takes heat, and the way forward gives it out.",
+          "difficulty": 3.4,
+          "sources": ["shift"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A catalyst does not change the share. Why do factories still pay a lot of money for a good one?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Counting the H⁺”. The most common equilibrium of all happens in water."
+    }
+  ]
+}
