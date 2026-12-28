@@ -1,0 +1,311 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "whose-eyes",
+  "title": "Whose eyes?",
+  "summary": "Compare who tells a story, and read stories from other places with care.",
+  "skills": ["ela.literature.world-literature", "ela.literature.complex-characters"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-culture",
+        "type": "choice",
+        "skills": ["ela.literature.world-literature"],
+        "prompt": "In a story, a narrator writes: “Of course we took off our shoes at the door.” What do the words “of course” tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The narrator is angry about the rule.",
+            "feedback": "Does “of course” sound angry?"
+          },
+          {
+            "id": "b",
+            "text": "This is a common custom where the narrator lives."
+          },
+          {
+            "id": "c",
+            "text": "The floor was wet from the rain on that day.",
+            "feedback": "Then the narrator would give this reason."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Would the narrator have to explain it to the neighbors?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "What people call “of course” is what they take for granted.",
+        "difficulty": 1.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "No worse nuisance?",
+      "body": "“In this world of human affairs there is no worse nuisance than a boy at the age of fourteen.” (A *nuisance* is something that gets on your nerves.) Who would say such a thing? And what would the boy say?",
+      "sources": ["lehigh-home"]
+    },
+    {
+      "id": "phatik",
+      "type": "text",
+      "title": "The Home-Coming",
+      "body": "The sentence is from “The Home-Coming”, also by Tagore. Phatik lives in a village and is the leader of the boys. His uncle offers to take him to Calcutta to go to school, and Phatik is full of joy. But his aunt does not want him there. He misses his mother, the open country and his friends.\n\nA voice outside the story tells it. First, this voice sounds like an adult: a boy of fourteen is “neither ornamental nor useful”. Then it goes *inside* Phatik: “The cramped atmosphere of neglect oppressed Phatik so much that he felt that he could hardly breathe.” (*Neglect* means that nobody cares for you.) The story ends sadly. Phatik runs away to go home, and falls very ill.",
+      "sources": ["lehigh-home"]
+    },
+    {
+      "id": "pov",
+      "type": "text",
+      "title": "Three questions",
+      "body": "**Point of view** is the position from which a story is told. Two questions help:\n\n1. *Who tells it?* A person in the story, who says “I”? Or a voice outside?\n2. *Whose thoughts do we get?* One person’s, or those of many?\n\nThen ask a third question: what can we *not* see from here? Mini’s father can’t tell us what Rahmun thought in prison. He was not there."
+    },
+    {
+      "id": "compare",
+      "type": "image",
+      "title": "Three stories, three views",
+      "image": {
+        "src": "media/who-tells.svg",
+        "alt": "A table. Lottery Ticket: an outside voice, mostly Ivan’s view. Cabuliwallah: Mini’s father, only his own. Home-Coming: an outside voice, it moves."
+      },
+      "body": "The voice in “The Home-Coming” can do what Mini’s father can’t: it moves. It lets you hear the adults first, and you may even smile. Then it shows you the boy who can hardly breathe. Now the smile is gone.",
+      "sources": ["se-lottery", "pg-tagore", "lehigh-home"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "“The Cabuliwallah” and “The Home-Coming” both show someone who is far from home. How does the point of view change what we feel?",
+      "work": [
+        "Who is far from home? Rahmun, and Phatik.",
+        "What do we see of Rahmun? Only what Mini’s father sees. We learn about his daughter late, together with the father.",
+        "What do we see of Phatik? The voice takes us inside. We know how he feels while his aunt does not."
+      ],
+      "answer": "With Rahmun, we are surprised, as the father is. With Phatik, we suffer with him, because we know more than the people around him.",
+      "sources": ["pg-tagore", "lehigh-home"]
+    },
+    {
+      "id": "try-pov",
+      "type": "check",
+      "title": "Another voice",
+      "item": {
+        "id": "if-rahmun-told",
+        "type": "choice",
+        "skills": ["ela.literature.world-literature"],
+        "prompt": "Think of “The Cabuliwallah” told by Rahmun himself. What would change most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "There would be no wedding anymore.",
+            "feedback": "He would still come on that day."
+          },
+          {
+            "id": "b",
+            "text": "Mini would talk less, and her mother would talk more.",
+            "feedback": "Would she change, or only the person who tells of her?"
+          },
+          {
+            "id": "c",
+            "text": "We would know about his daughter from the beginning."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does Rahmun know that the father does not?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "For Mini’s father, the paper is a surprise. For Rahmun, it is not.",
+        "difficulty": 2.0,
+        "sources": ["pg-tagore"]
+      },
+      "others": [
+        {
+          "id": "who-tells",
+          "type": "choice",
+          "skills": ["ela.literature.world-literature"],
+          "prompt": "“I watched the ships from my roof. My brother said nothing.” Whose thoughts can this narrator tell us for sure?",
+          "options": [
+            {
+              "id": "a",
+              "text": "only their own"
+            },
+            {
+              "id": "b",
+              "text": "only the brother’s",
+              "feedback": "The brother says nothing."
+            },
+            {
+              "id": "c",
+              "text": "those of everybody",
+              "feedback": "A person in the story can’t look into other heads."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who says “I”?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An “I” in the story knows only its own thoughts.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "nuisance-irony",
+          "type": "choice",
+          "skills": ["ela.literature.world-literature"],
+          "prompt": "Tagore’s voice first calls a boy of fourteen a nuisance. Then it shows how lonely Phatik is. What does this order do to the reader?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It proves that the adults were right.",
+              "feedback": "Does his loneliness make him a nuisance?"
+            },
+            {
+              "id": "b",
+              "text": "The reader sees what the adults miss."
+            },
+            {
+              "id": "c",
+              "text": "It tells the reader to laugh at Phatik to the end.",
+              "feedback": "Does “could hardly breathe” make you laugh?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How do you feel about him after each part?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You take the view of the adults first. So you feel it yourself when that view turns out to be too small.",
+          "difficulty": 2.45,
+          "sources": ["lehigh-home"]
+        }
+      ]
+    },
+    {
+      "id": "careful",
+      "type": "text",
+      "title": "Read with care",
+      "body": "Stories from other places open windows. But be careful:\n\n- One story is not a whole country. Two stories by Tagore do not tell you what “people in India” are like.\n- A story has a date. “The Home-Coming” is from 1892.\n- You often read a translation. Someone chose each English word.\n- Ask who tells about whom. The Nigerian writer Chinua Achebe grew up in an Igbo town. He wrote “Things Fall Apart” to answer the distorted pictures of Africa in many British books of the colonial time.",
+      "sources": ["lehigh-home", "nova-achebe"]
+    },
+    {
+      "id": "try-careful",
+      "type": "check",
+      "title": "Fair or not?",
+      "item": {
+        "id": "careful-claim",
+        "type": "choice",
+        "skills": ["ela.literature.world-literature"],
+        "prompt": "You have read one story from Norway about an unhappy marriage. Which sentence is fair?",
+        "options": [
+          {
+            "id": "a",
+            "text": "People in Norway are unhappy when they are married.",
+            "feedback": "One story can’t show this."
+          },
+          {
+            "id": "b",
+            "text": "This story shows one marriage in Norway, in the time of the writer."
+          },
+          {
+            "id": "c",
+            "text": "The story could happen anywhere, so the time and the place do not matter.",
+            "feedback": "The laws and customs of the place shape the story."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many marriages did you read about?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what the story can show, and no more.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "translation",
+          "type": "choice",
+          "skills": ["ela.literature.world-literature"],
+          "prompt": "Two English versions of a Russian story begin: “He was content” and “He was pleased with himself”. Why are they different?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Two translators chose different words."
+            },
+            {
+              "id": "b",
+              "text": "The writer wrote the story twice in English.",
+              "feedback": "The story is from Russia."
+            },
+            {
+              "id": "c",
+              "text": "One of them must be about another person.",
+              "feedback": "It is the same first sentence."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Who wrote the English words?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A translation is always a choice. The two sentences do not feel quite the same.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "inside-outside",
+          "type": "choice",
+          "skills": ["ela.literature.world-literature"],
+          "prompt": "A traveler writes: “On the beach, they did a strange dance.” A woman from the village writes: “We dance when the first boat comes home.” What is the main difference?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The traveler saw it, and the woman did not.",
+              "feedback": "She says “we dance”."
+            },
+            {
+              "id": "b",
+              "text": "The traveler likes to dance much more than the woman does.",
+              "feedback": "Does the text say this?"
+            },
+            {
+              "id": "c",
+              "text": "Only she tells what the dance is about."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Who knows why they dance?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "An outside view tells how it looks. An inside view can tell what it means.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "A window on your town",
+      "body": "Which story would someone from far away have to read to understand your street or your town? Who should tell it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What the stage adds”. A play is a story that waits for other people to finish it."
+    }
+  ]
+}
