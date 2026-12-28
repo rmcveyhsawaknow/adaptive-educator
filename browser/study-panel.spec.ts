@@ -22,6 +22,7 @@ const STEPS = [
   scene('whole', {}),
   scene('open', { view: 'cutaway', step: 'squeeze' }),
   scene('part', { target: 'piston' }),
+  scene('gone', { cue: 'hide' }),
   { id: 'end', type: 'text', body: 'end' },
 ]
 
@@ -58,6 +59,12 @@ test('a step of a lesson shows the model in its view and step, and the panel has
   await expect(page.getByText(/are clear like glass/)).toBeVisible()
   await panel.getByRole('button', { name: 'Show it in motion' }).click()
   await expect(panel.getByRole('button', { name: 'Stop the motion' })).toBeVisible()
+
+  // Without the model there is nothing to press, and its words stay.
+  await next.click()
+  await next.click()
+  await expect(panel.getByRole('button', { name: 'Next step' })).toBeHidden()
+  await expect(panel.getByText('Sources', { exact: true })).toBeVisible()
 })
 
 test('what the learner looks at is recorded once, and what the lesson shows is not', async ({ page }) => {

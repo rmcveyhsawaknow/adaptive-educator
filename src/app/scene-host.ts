@@ -174,6 +174,11 @@ export class SceneHost {
     }
   }
 
+  /** The screen has ended, and the next one is on its way. */
+  leave(): void {
+    this.#study?.end()
+  }
+
   /** Puts the words about the study model above the list of actions. The room works without them. */
   async #explain({ shown }: PlaceView, studies: EventPlace, turn: number): Promise<void> {
     if (!shown?.study) return

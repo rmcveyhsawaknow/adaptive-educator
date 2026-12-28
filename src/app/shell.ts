@@ -185,6 +185,7 @@ export async function startApp(root: HTMLElement): Promise<void> {
     leave()
     // What is still on the page belongs to a screen that has ended.
     scene.panel.inert = drawn
+    scene.leave()
     const waiting = setTimeout(() => {
       if (mine !== turn) return
       draw({ title: 'Opening…', hideTitle: true, content: [loading('Opening…')], ...frame })

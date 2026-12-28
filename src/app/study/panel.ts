@@ -23,6 +23,8 @@ export interface StudyPanel {
   element: HTMLElement
   /** Shows how the model stands now. The world does not tell when a step of a lesson sets it. */
   update(): void
+  /** The activity has ended, though its words stay until the next one opens. Nothing more is recorded. */
+  end(): void
   destroy(): void
 }
 
@@ -136,8 +138,10 @@ export function createStudyPanel({ study, world, onExplore, listen }: StudyPanel
 
   const update = () => {
     const here = world.station === station
-    travel.hidden = here
-    controls.hidden = !here
+    // A step of a lesson can take the model away.
+    const gone = world.isHidden(id)
+    travel.hidden = here || gone
+    controls.hidden = !here || gone
     const view = String(world.value(id, 'view'))
     for (const input of views.querySelectorAll('input')) input.checked = input.value === view
     const running = world.value(id, 'running') === true
@@ -198,14 +202,24 @@ export function createStudyPanel({ study, world, onExplore, listen }: StudyPanel
     })
     .catch(console.warn)
 
+  // A held Enter key would press again and again. A picture that flips quickly could cause a seizure.
+  element.addEventListener('keydown', (event) => {
+    if (event.repeat && event.key === 'Enter') event.preventDefault()
+  })
+
+  const end = () => {
+    closed = true
+    element.inert = true
+    stopListening()
+    voice?.stop()
+  }
   update()
   return {
     element,
     update,
+    end,
     destroy() {
-      closed = true
-      stopListening()
-      voice?.stop()
+      end()
       voice?.release()
       element.remove()
     },
