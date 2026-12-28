@@ -13,7 +13,7 @@ export function mathInWords(tex: string): string {
     // A hyphen in a word is not a minus.
     .replace(
       /\\(?:text|mathrm|mathbf)\{([^{}]*)\}/g,
-      (_, words: string) => ` ${words.replaceAll('-', HYPHEN)} `,
+      (_, words: string) => ` ${words.replace(/(?<=\w)-/g, HYPHEN)} `,
     )
   // From the inside out, because a fraction may hold another.
   for (let before = ''; before !== text;) {

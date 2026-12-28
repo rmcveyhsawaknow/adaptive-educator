@@ -17,6 +17,7 @@ it.each([
   ['2 \\times (-3)', '2 times (minus 3)'],
   ['x^{-1}', 'x to the power of minus 1'],
   ['\\text{well-known} - 1', 'well-known minus 1'],
+  ['\\text{-3 °C}', 'minus 3 °C'],
   ['a \\leq b', 'a is at most b'],
   ['\\left(a\\right)', '(a)'],
   ['\\frac12', '1 over 2'],
