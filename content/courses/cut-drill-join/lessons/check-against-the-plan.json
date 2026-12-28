@@ -1,0 +1,306 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "check-against-the-plan",
+  "title": "Check it against the plan",
+  "summary": "Measure your own work, compare it with the plan, and decide what to do.",
+  "skills": ["practical.working.quality-check", "practical.measuring.long-lengths"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-write",
+        "type": "choice",
+        "skills": ["practical.working.follow-instructions"],
+        "prompt": "You used shorter screws than the plan asks for, and it is safe. Why do you write this on the plan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Plans must be full of notes.",
+            "feedback": "Notes help only when they say something useful."
+          },
+          {
+            "id": "b",
+            "text": "The next person then knows what was really built."
+          },
+          {
+            "id": "c",
+            "text": "It makes the screws stronger.",
+            "feedback": "A note does not change the screws."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who may use this plan after you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A plan that does not match the work misleads the next builder.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Eight legs too short",
+      "body": "Tomás cuts eight legs for four benches. He measures the last one. It is $\\frac{1}{2}$ inch too short. So are all the others. When should he have measured?"
+    },
+    {
+      "id": "body",
+      "type": "text",
+      "title": "Three times to check",
+      "body": "Check your work three times:\n\n- **The first piece.** Measure it before you cut the rest. Factories do this, too.\n- **During the work.** Check after each step that is hard to undo.\n- **At the end.** Compare the whole thing with the plan.\n\nA mistake that you find early costs minutes. Found late, it can cost the whole batch.",
+      "sources": ["inspect"]
+    },
+    {
+      "id": "tolerance",
+      "type": "text",
+      "title": "How close is close enough?",
+      "body": "No cut is perfect. So a plan often says how much more or less is allowed. This is the **tolerance**. An example: “14 inches, $\\frac{1}{16}$ inch more or less”. Then each length from $13\\frac{15}{16}$ to $14\\frac{1}{16}$ inches is fine."
+    },
+    {
+      "id": "sheet",
+      "type": "image",
+      "title": "Write it down",
+      "image": {
+        "src": "media/check-sheet.svg",
+        "alt": "A check sheet; 1/16 inch more or less is allowed. Shelf 1: plan 30, measured 30. Shelf 2: 30, 30 1/16. Side 1: 14, 13 7/8. Side 2: 14, 14 1/16."
+      },
+      "body": "Write down what you measure. This is Mei’s **check sheet** for her shoe rack. Three pieces are fine. Side 1 is too short by $\\frac{1}{8}$ inch, and that is more than $\\frac{1}{16}$."
+    },
+    {
+      "id": "decide",
+      "type": "text",
+      "title": "Then decide",
+      "body": "What do you do with a piece that does not pass?\n\n- Too long: cut or sand it to size.\n- Too short: cut a new one. The short piece may serve for a smaller part.\n- Never hide it. Someone will stand, sit or lean on your work."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A plan says: “rail, 1 ft 10 in, $\\frac{1}{16}$ inch more or less”. You measure $22\\frac{1}{8}$ inches. Does it pass?",
+      "work": [
+        "1 ft 10 in is 12 + 10 = 22 inches.",
+        "The most that is allowed is 22 + $\\frac{1}{16}$ = $22\\frac{1}{16}$ inches.",
+        "$\\frac{1}{8}$ is the same as $\\frac{2}{16}$. That is more than $\\frac{1}{16}$."
+      ],
+      "answer": "No. It is too long by $\\frac{1}{16}$ inch more than is allowed. It can still be cut or sanded to size."
+    },
+    {
+      "id": "try-pass",
+      "type": "check",
+      "title": "Does it pass?",
+      "item": {
+        "id": "pass-or-not",
+        "type": "choice",
+        "skills": ["practical.working.quality-check"],
+        "prompt": "A plan says: “side, 16 inches, 1/8 inch more or less”. Which piece passes?",
+        "options": [
+          {
+            "id": "a",
+            "text": "15 3/4 inches",
+            "feedback": "It is 1/4 inch too short."
+          },
+          {
+            "id": "b",
+            "text": "16 1/16 inches"
+          },
+          {
+            "id": "c",
+            "text": "16 1/4 inches",
+            "feedback": "It is 1/4 inch too long."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What are the shortest and the longest lengths that are allowed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is only 1/16 inch too long, and 1/8 is allowed.",
+        "difficulty": 0.95
+      },
+      "others": [
+        {
+          "id": "what-tolerance",
+          "type": "choice",
+          "skills": ["practical.working.quality-check"],
+          "prompt": "A plan says: “12 inches, 1/8 inch more or less”. What does this mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The piece must be exactly 12 inches, and not a bit more.",
+              "feedback": "Then the plan would not say “more or less”."
+            },
+            {
+              "id": "b",
+              "text": "Cut 1/8 inch off at the end.",
+              "feedback": "It tells you what is allowed, not what to do."
+            },
+            {
+              "id": "c",
+              "text": "Each length from 11 7/8 to 12 1/8 inches is fine."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How much may you add? How much may you take away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The piece may be up to 1/8 inch shorter or longer.",
+          "difficulty": 0.49
+        },
+        {
+          "id": "add-up",
+          "type": "choice",
+          "skills": ["practical.working.quality-check"],
+          "prompt": "Four blocks lie in a row. Each may be up to 1/16 inch too long. By how much can the whole row be too long?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1/16 inch",
+              "feedback": "This is one block. There are four."
+            },
+            {
+              "id": "b",
+              "text": "1/4 inch"
+            },
+            {
+              "id": "c",
+              "text": "1/64 inch",
+              "feedback": "The mistakes add up. They do not get smaller."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens if *each* block is too long?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 × 1/16 = 4/16 = 1/4 inch. Small mistakes add up.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-when",
+      "type": "check",
+      "title": "When to check",
+      "item": {
+        "id": "when-check",
+        "type": "choice",
+        "skills": ["practical.working.quality-check"],
+        "prompt": "You will cut ten equal shelves. When is the best time for the first check?",
+        "options": [
+          {
+            "id": "a",
+            "text": "after the first shelf"
+          },
+          {
+            "id": "b",
+            "text": "after the last shelf",
+            "feedback": "If the size is wrong, all ten are wrong."
+          },
+          {
+            "id": "c",
+            "text": "when the shelves are screwed in",
+            "feedback": "Then it is hard to fix anything."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How many shelves do you lose if the size is wrong?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One wrong shelf is a small loss. Ten wrong shelves are a big one.",
+        "difficulty": 0.95,
+        "sources": ["inspect"]
+      },
+      "others": [
+        {
+          "id": "too-long-fix",
+          "type": "choice",
+          "skills": ["practical.working.quality-check"],
+          "prompt": "A leg is 1/4 inch too long. What can you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Saw or sand it to the right length."
+            },
+            {
+              "id": "b",
+              "text": "Throw it away. It can’t be fixed.",
+              "feedback": "Wood can be taken off. What is hard is to put it back."
+            },
+            {
+              "id": "c",
+              "text": "Leave it, because longer is safer.",
+              "feedback": "Then the bench wobbles."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which is easier to fix, too long or too short?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A piece that is too long can be made shorter.",
+          "difficulty": 0.49
+        },
+        {
+          "id": "wobble",
+          "type": "choice",
+          "skills": ["practical.working.quality-check"],
+          "prompt": "A finished stool wobbles. All four legs have the length of the plan. What do you check next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "if the wood is the color that the plan shows",
+              "feedback": "Color does not make a stool wobble."
+            },
+            {
+              "id": "b",
+              "text": "the price of the screws",
+              "feedback": "A price tells you nothing about the shape."
+            },
+            {
+              "id": "c",
+              "text": "the angles of the legs, and the floor"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What else decides where a leg meets the floor?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The lengths are fine. So the cause must be somewhere else: in the angles, the joints or the floor.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Be your own buyer",
+      "body": "Look at something that you made: a drawing, a meal, homework. What would you check first if you were the buyer?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in the lab “Build a planter box”, you find a wrong piece, cut and build."
+    }
+  ]
+}

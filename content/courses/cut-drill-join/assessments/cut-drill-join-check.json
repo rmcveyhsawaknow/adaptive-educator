@@ -1,0 +1,836 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "cut-drill-join-check",
+  "minutes": 42,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about lengths, plans, cuts, holes and checks, and two tasks with your hands.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "place": {
+    "bay": "woodworking-bench"
+  },
+  "items": [
+    {
+      "id": "check-table",
+      "type": "numeric",
+      "skills": ["practical.measuring.long-lengths"],
+      "prompt": "A number is missing in this table. What is it?",
+      "image": {
+        "src": "media/test-table.svg",
+        "alt": "A table with two columns, feet and inches. 1 foot: 12 inches. 5 feet: 60 inches. 7 feet: a question mark. 10 feet: 120 inches."
+      },
+      "answer": 84,
+      "unit": "inches",
+      "hints": [
+        {
+          "text": "What do you do with the feet to get the inches?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "7 feet are 7 × 12 = 84 inches.",
+      "difficulty": -1.05,
+      "mistakes": [
+        {
+          "answer": 19,
+          "feedback": "You added 7 and 12. Multiply them."
+        },
+        {
+          "answer": 70,
+          "feedback": "One foot has 12 inches, not 10."
+        }
+      ]
+    },
+    {
+      "id": "check-tape-place",
+      "type": "choice",
+      "skills": ["practical.measuring.long-lengths"],
+      "prompt": "What length does the arrow on this tape show?",
+      "image": {
+        "src": "media/tape-mark.svg",
+        "alt": "A tape from 33 to 40 inches. A mark at 36 says 3 F. An arrow points to 38."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "2 ft 2 in",
+          "feedback": "This is 26 inches. Count from the mark for 3 feet."
+        },
+        {
+          "id": "b",
+          "text": "3 ft 2 in"
+        },
+        {
+          "id": "c",
+          "text": "3 ft 8 in",
+          "feedback": "The 8 belongs to 38. Count how far the arrow is past 36."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Where is the mark for 3 feet? How far is the arrow past it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The arrow is at 38 inches. That is 36 + 2, so 3 ft 2 in.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-sense",
+      "type": "choice",
+      "skills": ["practical.measuring.long-lengths"],
+      "prompt": "Someone writes that a classroom door is 3 inches wide. What did they most likely mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 feet"
+        },
+        {
+          "id": "b",
+          "text": "3 yards",
+          "feedback": "That is as wide as a garage door for one car."
+        },
+        {
+          "id": "c",
+          "text": "3 miles",
+          "feedback": "That is an hour’s walk."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Picture the door. Which unit makes sense?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A door is about 3 feet wide. A person would not fit through 3 inches.",
+      "difficulty": -0.6
+    },
+    {
+      "id": "check-yards",
+      "type": "numeric",
+      "skills": ["practical.measuring.long-lengths"],
+      "prompt": "A bench is 1 yard 1 foot long. How many inches is that?",
+      "answer": 48,
+      "unit": "inches",
+      "hints": [
+        {
+          "text": "How many feet are in a yard?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1 yard is 36 inches and 1 foot is 12 inches. 36 + 12 = 48.",
+      "difficulty": -0.1,
+      "sources": ["nist-units"],
+      "mistakes": [
+        {
+          "answer": 37,
+          "feedback": "You added 1 inch. Add 1 foot."
+        },
+        {
+          "answer": 24,
+          "feedback": "A yard is 3 feet, not 1."
+        }
+      ]
+    },
+    {
+      "id": "check-read-first",
+      "type": "choice",
+      "skills": ["practical.working.follow-instructions"],
+      "prompt": "You get the instructions for a bookcase. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Start with step 1, and see what comes.",
+          "feedback": "A later step may need something that you must prepare now."
+        },
+        {
+          "id": "b",
+          "text": "Look at the last picture, and build what it shows.",
+          "feedback": "It does not show you the order or the warnings."
+        },
+        {
+          "id": "c",
+          "text": "Read all of them once before you start."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "When do you want to find out that a part is missing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Then you know what will come, and what must be ready.",
+      "difficulty": 0.04
+    },
+    {
+      "id": "check-seq",
+      "type": "order",
+      "skills": ["practical.working.follow-instructions"],
+      "prompt": "A plan says: “Hang the door. The hinges must be on it first. Drill the holes for the hinges before you screw them on. Close the door last, and see if it fits.” Put the work in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Drill the holes for the hinges."
+        },
+        {
+          "id": "b",
+          "text": "Screw the hinges onto the door."
+        },
+        {
+          "id": "c",
+          "text": "Hang the door."
+        },
+        {
+          "id": "d",
+          "text": "Close the door, and see if it fits."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Look for the words “first”, “before” and “last”.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The text starts with the door. But the hinges must be on it first, and the holes come before the hinges.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-drawing",
+      "type": "choice",
+      "skills": ["practical.working.follow-instructions"],
+      "prompt": "A plan says: “The sides are 12 inches high. Fasten the shelf *between* the sides, 6 inches above the floor.” Which drawing fits?",
+      "image": {
+        "src": "media/three-shelves.svg",
+        "alt": "Three drawings of two sides and a shelf. A: the shelf lies on top of the sides. B: between them, halfway up. C: between them, on the floor."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "feedback": "Here the shelf lies *on* the sides."
+        },
+        {
+          "id": "b",
+          "text": "B"
+        },
+        {
+          "id": "c",
+          "text": "C",
+          "feedback": "Here the shelf is between the sides, but it is on the floor."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Check two things: where the shelf ends, and how high it is.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Only in B is the shelf between the sides and halfway up. And 6 is half of 12.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-metric",
+      "type": "numeric",
+      "skills": ["practical.measuring.long-lengths"],
+      "prompt": "A plan from Brazil asks for a rail of 2 meters 5 centimeters. How many centimeters is that?",
+      "answer": 205,
+      "unit": "cm",
+      "hints": [
+        {
+          "text": "How many centimeters are in 2 meters?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1 meter is 100 centimeters. So 2 meters are 200, and 200 + 5 = 205.",
+      "difficulty": -0.1,
+      "sources": ["nist-units"],
+      "mistakes": [
+        {
+          "answer": 25,
+          "feedback": "This is 20 + 5. One meter is 100 centimeters, not 10."
+        },
+        {
+          "answer": 7,
+          "feedback": "You added meters and centimeters. Change the meters first."
+        },
+        {
+          "answer": 250,
+          "feedback": "This is 2 meters 50."
+        }
+      ]
+    },
+    {
+      "id": "check-units",
+      "type": "match",
+      "skills": ["practical.measuring.long-lengths"],
+      "prompt": "Match each amount with the same amount in a smaller unit.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "2 pounds of nails",
+          "right": "32 ounces"
+        },
+        {
+          "id": "p2",
+          "left": "2 hours for glue to dry",
+          "right": "120 minutes"
+        },
+        {
+          "id": "p3",
+          "left": "2 kilograms of screws",
+          "right": "2,000 grams"
+        },
+        {
+          "id": "p4",
+          "left": "2 liters of paint",
+          "right": "2,000 milliliters"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which small unit belongs to weight, which one to time, and which one to liquids?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1 pound is 16 ounces, 1 hour is 60 minutes, 1 kilogram is 1,000 grams, and 1 liter is 1,000 milliliters.",
+      "difficulty": -0.6,
+      "sources": ["nist-units"]
+    },
+    {
+      "id": "check-unclear",
+      "type": "choice",
+      "skills": ["practical.working.follow-instructions"],
+      "prompt": "Step 7 says: “Turn the screw until it is tight, but no further.” Your screw begins to turn very easily. What happened, and what do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has torn the wood in the hole. Stop, and ask for help with a new hole."
+        },
+        {
+          "id": "b",
+          "text": "It is tight now. Go on turning.",
+          "feedback": "A tight screw is hard to turn, not easy."
+        },
+        {
+          "id": "c",
+          "text": "The hole is too narrow for the screw. Turn faster, so that it goes in.",
+          "feedback": "In a narrow hole, the screw turns hard, not easily."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does “no further” warn you about?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“But no further” is a warning. When you go on, the thread tears the wood, and the screw does not hold any more.",
+      "difficulty": 1
+    },
+    {
+      "id": "check-kerf",
+      "type": "choice",
+      "skills": ["practical.tools.saw-drill"],
+      "prompt": "You mark five equal shelves on a long board, line to line. Then you saw along the lines. Why are most of the shelves a little too short?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You pressed too hard on the pencil.",
+          "feedback": "A thick line can cost a hair, but not this much."
+        },
+        {
+          "id": "b",
+          "text": "The first shelf was measured from the wrong end.",
+          "feedback": "Then the pieces would still be equal."
+        },
+        {
+          "id": "c",
+          "text": "Each cut takes some wood, too."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens to the wood in the slot?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each cut takes about 1/8 inch from the next shelf. So mark and cut one shelf after the other, and start with a board that has room for the cuts.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-saw-hand",
+      "type": "choice",
+      "skills": ["practical.tools.saw-drill"],
+      "prompt": "You saw a board. Where is your free hand?",
+      "options": [
+        {
+          "id": "a",
+          "text": "right beside the line, to press the board down",
+          "feedback": "The saw can jump to it. The vise holds the board."
+        },
+        {
+          "id": "b",
+          "text": "well away from the blade"
+        },
+        {
+          "id": "c",
+          "text": "under the cut, to catch the dust",
+          "feedback": "The teeth come through there."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What holds the board still?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The vise holds the board, so your hand can stay far from the teeth.",
+      "difficulty": 0.49
+    },
+    {
+      "id": "check-split",
+      "type": "choice",
+      "skills": ["practical.tools.saw-drill"],
+      "prompt": "A screw near the end of a pine board splits the wood. What could have helped most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a pilot hole"
+        },
+        {
+          "id": "b",
+          "text": "a longer screw",
+          "feedback": "It pushes the wood apart even more."
+        },
+        {
+          "id": "c",
+          "text": "a faster drill",
+          "feedback": "The screw still needs room."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What was in the way of the core?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A pilot hole makes room for the core. Then the screw does not push the wood apart.",
+      "difficulty": 0.49,
+      "sources": ["fine"]
+    },
+    {
+      "id": "check-no-pull",
+      "type": "choice",
+      "skills": ["practical.tools.saw-drill"],
+      "prompt": "A student drills the wide hole through *both* boards. What happens with the screw?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It splits the lower board.",
+          "feedback": "The wide hole leaves more than enough room."
+        },
+        {
+          "id": "b",
+          "text": "It holds the boards twice as well.",
+          "feedback": "What does the thread grip in a hole that is wider than the thread?"
+        },
+        {
+          "id": "c",
+          "text": "It grips nothing, and turns without pulling."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which board must the thread grip?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The thread needs wood in the lower board. In a wide hole, there is none beside it.",
+      "difficulty": 1.4,
+      "sources": ["fine"]
+    },
+    {
+      "id": "check-drill-why",
+      "type": "match",
+      "skills": ["practical.tools.saw-drill"],
+      "prompt": "Match each rule for drilling with its reason.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Clamp the work.",
+          "right": "A loose piece can spin."
+        },
+        {
+          "id": "p2",
+          "left": "Take off gloves and rings.",
+          "right": "The bit can catch them."
+        },
+        {
+          "id": "p3",
+          "left": "Take out the battery before you change the bit.",
+          "right": "The drill can start by accident."
+        },
+        {
+          "id": "p4",
+          "left": "Push less near the end.",
+          "right": "The bit can catch as it breaks through."
+        }
+      ],
+      "hints": [
+        {
+          "text": "For each rule, think of what happens without it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each rule answers one question: what could go wrong here?",
+      "difficulty": 0.95,
+      "sources": ["ccohs-drills", "sh-gloves", "osha-3080"]
+    },
+    {
+      "id": "check-sheet-read",
+      "type": "choice",
+      "skills": ["practical.working.quality-check"],
+      "prompt": "Look at the check sheet. Which piece does *not* pass?",
+      "image": {
+        "src": "media/test-sheet.svg",
+        "alt": "A check sheet; 1/16 inch is allowed. Top: plan 24, measured 24 1/16. Leg 1: 18, 18. Leg 2: 18, 18 1/8. Rail: 20, 19 15/16."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "the top",
+          "feedback": "It is 1/16 inch too long, and that is allowed."
+        },
+        {
+          "id": "b",
+          "text": "leg 2"
+        },
+        {
+          "id": "c",
+          "text": "the rail",
+          "feedback": "It is 1/16 inch too short, and that is allowed."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "For each piece, how far is it from the plan?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Leg 2 is 1/8 inch too long. Only 1/16 inch is allowed.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-first-part",
+      "type": "choice",
+      "skills": ["practical.working.quality-check"],
+      "prompt": "A team will drill the same hole into 40 boards. What is a good way to begin?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Drill all 40 while the tool is warm, and then check a few of them.",
+          "feedback": "If the hole is in the wrong place, 40 boards are lost."
+        },
+        {
+          "id": "b",
+          "text": "Let each person drill where it looks right.",
+          "feedback": "Then the holes do not match."
+        },
+        {
+          "id": "c",
+          "text": "Drill one board, check it against the plan, and then go on."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How many boards do you want to lose?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If the first hole is wrong, only one board is lost.",
+      "difficulty": 0.49,
+      "sources": ["inspect"]
+    },
+    {
+      "id": "check-hide",
+      "type": "choice",
+      "skills": ["practical.working.quality-check"],
+      "prompt": "You check a finished step stool. One screw did not grip, and the step moves a little. Nobody else has seen it. What is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do not let anyone use it, and repair the joint."
+        },
+        {
+          "id": "b",
+          "text": "Fill the hole with paint, so that it looks good.",
+          "feedback": "The step still moves, and now nobody can see it."
+        },
+        {
+          "id": "c",
+          "text": "Write “be careful” on it.",
+          "feedback": "A stool that can break is not safe with a note either."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What could happen to the next person who uses it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Someone will stand on it. A check is worth something only when you act on it.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-the-joint",
+      "type": "task",
+      "skills": ["practical.tools.saw-drill"],
+      "prompt": "Show what you know about the inside of a screw joint, with no hints.",
+      "explanation": "The clearance hole is the wide one, only in the upper board. The thread slides through it. In step 4, the thread bites into the lower board.",
+      "difficulty": 0.95,
+      "points": 3,
+      "goal": "Set the screw joint to *cut open*. Then set the step in which the *wide* bit works, and look closely at the hole that it makes. Last, set the step in which the thread cuts into the lower board, but a gap is still there.",
+      "materials": [
+        {
+          "id": "test-joint",
+          "name": "Screw joint",
+          "equipment": "study-model",
+          "model": "screw-joint"
+        }
+      ],
+      "stages": [
+        {
+          "id": "joint-task",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-open",
+              "instruction": "Set the view to cut open.",
+              "action": "set",
+              "target": "test-joint",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-wide",
+              "instruction": "Set the step in which the wide bit works.",
+              "action": "set",
+              "target": "test-joint",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 2
+              },
+              "feedback": "Which bit follows the narrow hole?"
+            },
+            {
+              "id": "t-hole",
+              "instruction": "Look closely at the wide hole.",
+              "action": "inspect",
+              "target": "test-joint-clearance-hole",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "It is only in the upper board."
+            },
+            {
+              "id": "t-bite",
+              "instruction": "Set the step in which the thread bites, and a gap is still there.",
+              "action": "set",
+              "target": "test-joint",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "The gap closes only in the last step."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-a-cut",
+      "type": "task",
+      "skills": [
+        "practical.tools.saw-drill",
+        "practical.working.follow-instructions",
+        "practical.working.quality-check"
+      ],
+      "prompt": "Follow a short plan to cut one board, safely and with no hints.",
+      "explanation": "1 ft 3 in is 15 inches. Glasses and the check of the saw come first. The vise holds the board, not your hand. At the end, you measure.",
+      "difficulty": 0.95,
+      "points": 4,
+      "goal": "Here is the plan for one side of a bird house.\n\n1. Before you touch the board, get yourself ready, and check your tool.\n2. The side is 1 ft 3 in long, $\\frac{1}{16}$ inch more or less. Mark the line only after the board is held.\n3. Cut. Then check the length of your piece.",
+      "materials": [
+        {
+          "id": "glasses",
+          "name": "Safety glasses",
+          "equipment": "safety-glasses"
+        },
+        {
+          "id": "saw",
+          "name": "Hand saw",
+          "equipment": "hand-saw"
+        },
+        {
+          "id": "pencil",
+          "name": "Pencil",
+          "equipment": "pencil"
+        },
+        {
+          "id": "tape",
+          "name": "Tape measure",
+          "equipment": "tape-measure"
+        },
+        {
+          "id": "bench-vise",
+          "name": "Vise",
+          "equipment": "vise"
+        },
+        {
+          "id": "side",
+          "name": "Pine board",
+          "equipment": "pine-board",
+          "values": {
+            "length": 24
+          },
+          "quantity": 2
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-ready",
+          "title": "Get ready",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-glasses",
+              "instruction": "Put on what your eyes need.",
+              "action": "wear",
+              "target": "glasses",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-saw",
+              "instruction": "Check your tool.",
+              "action": "inspect",
+              "target": "saw",
+              "check": {
+                "type": "done"
+              }
+            }
+          ]
+        },
+        {
+          "id": "t-cut",
+          "title": "Cut",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-hold",
+              "instruction": "Hold the board so that it can’t move.",
+              "action": "place",
+              "target": "side",
+              "to": "bench-vise",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "t-mark",
+              "instruction": "Mark the length of the plan.",
+              "action": "mark",
+              "target": "side",
+              "with": "pencil",
+              "check": {
+                "type": "range",
+                "property": "mark-at",
+                "min": 14.93,
+                "max": 15.07,
+                "unit": "in"
+              },
+              "feedback": "How many inches are 1 ft 3 in?"
+            },
+            {
+              "id": "t-saw-it",
+              "instruction": "Cut the piece.",
+              "action": "use",
+              "target": "side",
+              "with": "saw",
+              "check": {
+                "type": "range",
+                "property": "length",
+                "min": 14.93,
+                "max": 15.07,
+                "unit": "in"
+              },
+              "feedback": "The piece does not have the length of the plan."
+            },
+            {
+              "id": "t-measure",
+              "instruction": "Check the length of your piece.",
+              "action": "measure",
+              "target": "side",
+              "with": "tape",
+              "check": {
+                "type": "range",
+                "property": "length",
+                "min": 14.93,
+                "max": 15.07,
+                "unit": "in"
+              },
+              "feedback": "Measure the piece that you cut."
+            }
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "id": "t-bare-eyes",
+          "name": "Sawing without safety glasses",
+          "severity": "danger",
+          "teaching": "Chips and dust fly when you saw. They can hurt your eyes for good. Put on your glasses before you pick up the saw, and keep them on until the work is done.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-glasses",
+            "before": "t-saw-it"
+          },
+          "sources": ["osha-3080"]
+        },
+        {
+          "id": "t-loose",
+          "name": "Sawing a loose board",
+          "severity": "danger",
+          "teaching": "A loose board can slide or turn, and then the saw jumps toward your hand. Let the vise hold the board, and keep your free hand far from the blade.",
+          "rule": {
+            "type": "require-before",
+            "step": "t-hold",
+            "before": "t-saw-it"
+          },
+          "sources": ["osha-3080", "toh-saw"]
+        }
+      ]
+    }
+  ]
+}
