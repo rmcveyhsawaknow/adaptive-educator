@@ -1,0 +1,97 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "inside-a-hill",
+  "minutes": 6,
+  "title": "Inside a hill in the rain",
+  "summary": "Open a hill, find what holds its soil, and follow the soil that the rain takes away.",
+  "sources": ["ontario-soil", "natgeo-erosion"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.earth.erosion"],
+  "difficulty": -0.6,
+  "goal": "You have a model of a hill with a bare side and a green side. Work from 1 to 3.\n\n1. Cut the hill open. Find the part below the ground that holds on to the soil.\n2. Go through the steps. Stop when the bare side has loose soil on it that runs down.\n3. Look closely at the loose soil that the water takes along.",
+  "materials": [
+    {
+      "id": "hill",
+      "name": "Hill with two sides",
+      "equipment": "study-model",
+      "model": "hillside"
+    }
+  ],
+  "stages": [
+    {
+      "id": "open-stage",
+      "title": "What holds the soil",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Set the view to cut open.",
+          "action": "set",
+          "target": "hill",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the hill. Choose “cut open”.",
+          "feedback": "The hill is still closed. Set the view to cut open."
+        },
+        {
+          "id": "find-roots",
+          "instruction": "Which part below the ground holds on to the soil? Look closely at it.",
+          "action": "inspect",
+          "target": "hill-roots",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is on the green side, below the grass.",
+          "feedback": "That is another part. What grows down into the soil?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "rain-stage",
+      "title": "What the rain takes away",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "run-down",
+          "instruction": "Go through the steps. Stop when loose soil runs down the bare side.",
+          "action": "set",
+          "target": "hill",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 2
+          },
+          "hint": "Watch the left side of the hill, step by step.",
+          "feedback": "Not this step. Do you see small brown grains on their way down the left side?"
+        },
+        {
+          "id": "find-grains",
+          "instruction": "The water takes something along on the bare side. Look closely at it.",
+          "action": "inspect",
+          "target": "hill-grains",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is small and light brown.",
+          "feedback": "That is another part. What does the water carry down the left side?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 6,
+    "passScore": 0.7
+  }
+}
