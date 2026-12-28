@@ -23,7 +23,9 @@ const location = (id: string, latitude: number, longitude: number, site?: Locati
   longitude,
   site,
 })
-const forms = [...SITE_FORM_IDS, 'not-built-yet']
+/** These stand in the water of a lake. */
+const AFLOAT = ['boat', 'canoe', 'iceberg', 'stilt-house']
+const forms = [...SITE_FORM_IDS.filter((form) => !AFLOAT.includes(form)), 'not-built-yet']
 const lands = ['desert', 'forest', 'snow'] as const
 const trees = Array.from({ length: 30 }, (_, i) => ({
   form: ['palm', 'pine', 'rock'][i % 3],
@@ -38,6 +40,13 @@ const site = (i: number): Location['site'] => ({
   scenery: trees,
   points: forms.slice(i * 8, i * 8 + 8).map(point),
 })
+
+const lake: Location['site'] = {
+  land: 'grass',
+  water: 'lake',
+  scenery: trees,
+  points: AFLOAT.map((form, i) => ({ ...point(form, i), z: 44 })),
+}
 
 export const JOURNEY: Journey = {
   id: 'sample-journey',
@@ -58,6 +67,7 @@ export const JOURNEY: Journey = {
     location('kyoto', 35.01, 135.77, site(1)),
     location('ilulissat', 69.22, -51.1, site(2)),
     location('quito', -0.18, -78.47),
+    location('ganvie', 6.47, 2.42, lake),
     location('sydney', -33.87, 151.21),
   ],
 }

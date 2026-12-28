@@ -18,7 +18,7 @@ import {
 } from 'three'
 import { COLOR, contactShadows, Kit, lightRoom, SIZE } from '../look'
 import { buildSiteForm, clearOf, TALLEST, usualHeight } from '../places/forms'
-import { footprint, GRID, levelGround, RIVER, SEA } from '../places/ground'
+import { footprint, GRID, levelGround, RIVER, SEA, SURFACE } from '../places/ground'
 import {
   EMPTY_JOURNEY,
   globeIn,
@@ -170,7 +170,7 @@ function buildSite(site: Site, seed: number) {
     )
     // The slope of the shore begins a little before the sea.
     if (river) water.position.set(0, 0.03, -RIVER.far)
-    else water.position.set(0, -0.3, -(SEA.near - 8 + SEA.wide / 2))
+    else water.position.set(0, SURFACE.height, -(SURFACE.near + SEA.wide / 2))
     group.add(water)
   }
 

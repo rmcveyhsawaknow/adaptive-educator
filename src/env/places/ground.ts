@@ -1,16 +1,16 @@
 import { Box3, MathUtils, type Object3D } from 'three'
-import type { Site } from './journey'
+import { isOpen, type Site } from './journey'
 
 // The ground of a site: low hills far away, and level places where things stand.
 
 /** The ground is drawn as a grid of flat pieces, in meters. */
 export const GRID = { size: 240, parts: 48 }
 const PIECE = GRID.size / GRID.parts
-/** Where the water is, in meters from the middle of the view. */
+/** Where the water is, in meters from the middle of the view. A lake is drawn like the sea. */
 export const RIVER = { far: 18, wide: 9 }
 export const SEA = { near: 38, wide: 95 }
-/** What stands in the sea goes no deeper than this. */
-const AFLOAT = -0.3
+/** The height of the sea, and how far its surface reaches toward the learner, where the shore covers it. */
+export const SURFACE = { height: -0.3, near: SEA.near - 8 }
 
 /** The ground that a thing covers, in meters. */
 export interface Footprint {
@@ -43,7 +43,7 @@ function hills(x: number, z: number, seed: number, water: Site['water']): number
 
 /** How much of a point is under the sea, from 0 on land to 1 in deep water. */
 function inSea(x: number, z: number, seed: number, water: Site['water']): number {
-  if (water !== 'sea') return 0
+  if (!isOpen(water)) return 0
   const shore = SEA.near + 3 * Math.sin(x * 0.09 + seed)
   return MathUtils.smoothstep(-z, shore - 4, shore + 4)
 }
@@ -94,16 +94,17 @@ export function levelGround(seed: number, water: Site['water'], things: readonly
     return MathUtils.lerp(land, -1.5, inSea(x, z, seed, water))
   }
   const corner = (i: number) => i * PIECE - GRID.size / 2
-  /** The lowest corner of the pieces under a thing. The ground between corners is never lower. */
-  const lowest = ({ x, z, wide, deep }: Footprint): number => {
+  /** At the sea, a thing floats or stands at the surface wherever the ground is lower. */
+  const carries = (x: number, z: number) =>
+    isOpen(water) && -z >= SURFACE.near ? Math.max(height(x, z), SURFACE.height) : height(x, z)
+  /** Where the bottom of a thing goes: the lowest corner of the pieces under it. Between corners it is never lower. */
+  const under = ({ x, z, wide, deep }: Footprint): number => {
     const range = (middle: number, size: number) => {
       const from = Math.floor((middle - size / 2 + GRID.size / 2) / PIECE)
       const to = Math.ceil((middle + size / 2 + GRID.size / 2) / PIECE)
       return Array.from({ length: to - from + 1 }, (_, i) => corner(from + i))
     }
-    return Math.min(...range(x, wide).flatMap((cx) => range(z, deep).map((cz) => height(cx, cz))))
+    return Math.min(...range(x, wide).flatMap((cx) => range(z, deep).map((cz) => carries(cx, cz))))
   }
-  /** Where the bottom of a thing goes. */
-  const under = (thing: Footprint) => (floats(thing) ? Math.max(lowest(thing), AFLOAT) : lowest(thing))
   return { height, under }
 }

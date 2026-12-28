@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { Box3 } from 'three'
+import { Box3, Raycaster, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import { JOURNEY } from '../../browser/fixtures/journey'
 import { buildSiteForm, clearOf, SITE_FORM_IDS, usualHeight } from '../../src/env/places/forms'
@@ -205,6 +205,33 @@ describe('the sites', () => {
     const { max } = new Box3().setFromObject(buildSiteForm(form))
     // The learner is at -8.
     expect(clearOf(-4, usualHeight(form)) - max.z).toBeGreaterThan(-7)
+  })
+
+  it('call a lake a lake', () => {
+    const { message } = createWorld({ journey: JOURNEY }).perform('enter:ganvie')
+    expect(message).toContain('beyond the shore lies a wide lake')
+    expect(message).not.toContain('the sea')
+  })
+
+  it('all have a place in the sample journey, which the browser tests visit', () => {
+    const shown = JOURNEY.locations.flatMap(({ site }) => site?.points.map(({ form }) => form) ?? [])
+    expect([...shown].sort()).toEqual([...SITE_FORM_IDS, 'not-built-yet'].sort())
+    for (const { site } of JOURNEY.locations) expect(site?.points.length ?? 0).toBeLessThanOrEqual(8)
+  })
+
+  it('show homes and boats as they are', () => {
+    /** What a level ray from the front meets first, in shares of the height. */
+    const hitAt = (form: string, x: number, y: number) => {
+      const object = buildSiteForm(form, 1)
+      object.updateMatrixWorld(true)
+      return new Raycaster(new Vector3(x, y, 9), new Vector3(0, 0, -1)).intersectObject(object).length > 0
+    }
+    // Under the floor of a house on posts there is a gap, and a ger has a wall down to the ground.
+    expect(hitAt('stilt-house', 0.3, 0.2)).toBe(false)
+    expect(hitAt('stilt-house', 0.3, 0.5)).toBe(true)
+    for (const y of [0.05, 0.5]) expect(hitAt('ger', 1, y)).toBe(true)
+    const size = new Box3().setFromObject(buildSiteForm('canoe')).getSize(new Vector3())
+    expect(size.x / size.z).toBeGreaterThan(5)
   })
 
   it('have all their shapes in the guide for authors', () => {

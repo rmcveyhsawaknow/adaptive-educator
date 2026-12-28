@@ -500,7 +500,7 @@ test('the globe leads to every site, and each stays within the scene budget', as
   await page.waitForFunction(() => window.room)
   expect(await countColors(page.locator('#stage'))).toBeGreaterThan(20)
   const actions = page.locator('.env-actions')
-  for (const id of ['giza', 'kyoto', 'ilulissat']) {
+  for (const id of ['giza', 'kyoto', 'ilulissat', 'ganvie']) {
     await actions.locator(`[data-action="enter:${id}"]`).press('Enter')
     expect(await page.evaluate(() => window.room.world.station)).toBe(`${id}-site`)
     const { drawCalls, triangles } = await page.evaluate(() => {
