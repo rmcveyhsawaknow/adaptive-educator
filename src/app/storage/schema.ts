@@ -58,6 +58,8 @@ export const preferencesSchema = z.strictObject({
   sound: z._default(z.enum(['off', 'quiet', 'normal', 'loud']), 'off'),
   /** Shows what a voice says, and names sounds. */
   captions: z._default(z.boolean(), true),
+  /** How the page about fields and industries lays them out. */
+  fieldsAs: z._default(z.enum(['map', 'list']), 'map'),
   /** In addition to the setting of the device. */
   reducedMotion: z.boolean(),
   /** `auto` follows the device. */
@@ -298,6 +300,7 @@ export const eventSchema = z.discriminatedUnion('verb', [
     what: z.enum(['view', 'step', 'part', 'setting'] satisfies Exploration['what'][]),
     object: id,
   }),
+  z.strictObject({ time, verb: z.literal('tried'), course: id, example: id, industry: id }),
   z.strictObject({
     time,
     verb: z.literal('chose'),
@@ -318,6 +321,7 @@ const verbs = [
   'adapted',
   'endangered',
   'explored',
+  'tried',
   'chose',
 ] as const
 export const summarySchema = z.strictObject({

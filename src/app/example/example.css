@@ -1,0 +1,46 @@
+.example-result {
+  display: grid;
+  gap: var(--gap);
+}
+.example-way {
+  display: grid;
+  gap: var(--gap-small);
+}
+.example-bar {
+  height: calc(var(--target) * 0.5);
+  overflow: hidden;
+  border: 2px solid var(--edge);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+}
+.example-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  transition: inline-size var(--slow) var(--ease);
+}
+.example-bar > .known {
+  background: var(--edge);
+}
+.example-better {
+  color: var(--good-edge);
+}
+.example-better > .icon {
+  vertical-align: text-bottom;
+}
+.example-ways {
+  margin: 0;
+}
+.example-ways > dt {
+  font-weight: bold;
+}
+.example-ways > dd {
+  margin: 0 0 var(--gap);
+}
+/* High contrast mode drops backgrounds, and here the length is the message. */
+@media (forced-colors: active) {
+  .example-bar > span {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}
