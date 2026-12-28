@@ -43,6 +43,7 @@ describe('a new course', () => {
     ['for K-2', { skills: ['math.counting.count-objects'] }],
     ['for a trade', { skills: ['practical.safety.protective-gear'] }],
     ['for adults', { gradeBand: 'adult' }],
+    ['with a study model', { model: 'human-heart' }],
     ['in science', { skills: [library.skills.get('science')!.skills[0]!.id] }],
   ])('%s is valid', (_, options) => {
     expect(withCourse(options).problems).toEqual([])
@@ -70,9 +71,25 @@ describe('a new course', () => {
     ['an unknown skill', { skills: ['math.nope.nope'] }, 'no skill "math.nope.nope"'],
     ['a course that exists', { id: 'sample-fractions' }, 'already there'],
     ['a history course without a wing', { kind: 'history' }, '--wing'],
+    ['an unknown study model', { model: 'nope' }, 'models/nope.json'],
     ['an unknown wing', { wing: 'nope' }, 'wings/nope.json'],
   ])('refuses %s', (_, options, message) => {
     expect(() => make(options)).toThrow(message)
+  })
+
+  it('shows its study model in the first lesson and in the lab, or asks why there is none', () => {
+    const { course, lessons, labs } = withCourse({ model: 'human-heart' }).library.courses.get(
+      'new-course',
+    )!
+    expect(course.model).toBe('human-heart')
+    expect(lessons.get('number-line')!.steps).toContainEqual(
+      expect.objectContaining({ type: 'scene', model: 'human-heart' }),
+    )
+    expect(labs.get('first-lab')!.materials).toContainEqual(
+      expect.objectContaining({ equipment: 'study-model', model: 'human-heart' }),
+    )
+    const without = withCourse().library.courses.get('new-course')!.course
+    expect(without).toMatchObject({ model: 'none', modelReason: expect.stringMatching(/^REPLACE/) })
   })
 
   it('writes nothing when the command is wrong', () => {
@@ -115,7 +132,18 @@ describe('advice', () => {
     ).toEqual([])
   })
 
+  it('asks for the study model in a lesson, a lab and a task', () => {
+    expect(messages({ model: 'human-heart' }, written)).toEqual([
+      'No task of an assessment uses the study model',
+    ])
+  })
+
   it.each<[string, (text: string) => string, string]>([
+    [
+      'a course with no study model and no reason',
+      (text) => text.replace(/,"model":"none","modelReason":"[^"]*"/, ''),
+      'Name the study model',
+    ],
     [
       'a hazard without a source',
       (text) => (text.includes('"hazards"') ? text.replaceAll(',"sources":["main-source"]', '') : text),

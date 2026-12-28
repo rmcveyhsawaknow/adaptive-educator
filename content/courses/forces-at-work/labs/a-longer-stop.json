@@ -1,0 +1,117 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-longer-stop",
+  "minutes": 8,
+  "title": "A longer stop",
+  "summary": "Open a helmet in a drop test, and find the pair of forces that stops the head.",
+  "sources": ["bhsi", "cfr", "os-impulse"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.forces.action-reaction"],
+  "difficulty": 0.95,
+  "goal": "In a test lab, a helmet falls on a block of steel. A metal head is inside. Work from 1 to 3.\n\n1. Cut the helmet open. Find the thick layer that gives way in a crash.\n2. Stop the test at the moment when the shell touches the steel. Then find the thing that the helmet pushes on, and that pushes back.\n3. Another lab lets its helmet hit at 2 m/s. Set your test to twice that speed.",
+  "materials": [
+    {
+      "id": "helmet",
+      "name": "Bike helmet in a drop test",
+      "equipment": "study-model",
+      "model": "bike-helmet"
+    }
+  ],
+  "stages": [
+    {
+      "id": "open-stage",
+      "title": "Open the helmet",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-helmet",
+          "instruction": "Set the view to cut open.",
+          "action": "set",
+          "target": "helmet",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the helmet. Choose “cut open”.",
+          "feedback": "The helmet is still closed. Set the view to cut open."
+        },
+        {
+          "id": "find-layer",
+          "instruction": "Which thick layer gives way, so that the stop takes longer? Look closely at the whole layer, not at the beads in it.",
+          "action": "inspect",
+          "target": "helmet-foam",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lies between the thin skin and the pads.",
+          "feedback": "That is another part. Look for a thick layer that can be crushed. Choose the whole layer, not its beads.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "pair-stage",
+      "title": "The pair of forces",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "stop-touch",
+          "instruction": "Go through the steps and read them. Stop at the moment when the helmet has reached the steel, but nothing is crushed yet.",
+          "action": "set",
+          "target": "helmet",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 2
+          },
+          "hint": "It comes right after the fall.",
+          "feedback": "Not this step. The fall is over, and the crushing has not begun."
+        },
+        {
+          "id": "find-partner",
+          "instruction": "The helmet pushes down on something. That thing pushes up on the helmet, just as hard. Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "helmet-anvil",
+          "check": {
+            "type": "done"
+          },
+          "hint": "In a real crash, the road does this job.",
+          "feedback": "That is another part. What does the helmet land on?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "speed-stage",
+      "title": "A faster test",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "double-speed",
+          "instruction": "Another lab lets its helmet hit at 2 m/s. Set your test to twice that speed.",
+          "action": "set",
+          "target": "helmet",
+          "check": {
+            "type": "equals",
+            "property": "hit-speed",
+            "value": 4
+          },
+          "hint": "What is two times 2?",
+          "feedback": "That is not twice 2 m/s."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.7
+  }
+}

@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "forces-check",
-  "minutes": 18,
+  "minutes": 21,
   "title": "Forces check",
-  "summary": "Twelve questions on force and mass, pairs of forces, pressure and fields.",
+  "summary": "Thirteen questions on force and mass, pairs of forces, pressure and fields.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -199,6 +199,69 @@
       "explanation": "The foam gives way, so the stop takes longer and needs less force. The two forces are a pair, so it gets smaller for both cars.",
       "difficulty": 1.45,
       "sources": ["travelers-crumple"]
+    },
+    {
+      "id": "check-helmet",
+      "type": "task",
+      "skills": ["science.forces.action-reaction"],
+      "prompt": "Show what you know about the helmet, with no hints.",
+      "explanation": "The head pushes on the foam, and the foam pushes on the head, just as hard. The red arrow shows the push on the head. It points up, so it slows the head down. The head stops once the foam has been crushed.",
+      "difficulty": 1.2,
+      "points": 3,
+      "sources": ["cfr", "os-impulse"],
+      "goal": "Cut the helmet open. While the foam is crushed, the head pushes down on it. Look closely at the part of the model that shows the *other* force of this pair. Then set the step in which the head has *just* stopped.",
+      "materials": [
+        {
+          "id": "test-helmet",
+          "name": "Bike helmet in a drop test",
+          "equipment": "study-model",
+          "model": "bike-helmet"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-open",
+              "instruction": "Cut the helmet open.",
+              "action": "set",
+              "target": "test-helmet",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-force",
+              "instruction": "The head pushes down on the foam. Look closely at the part of the model that shows the other force of this pair.",
+              "action": "inspect",
+              "target": "test-helmet-force-arrow",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The other force acts on the head, and points the other way. Which arrow shows a push, and not a motion?"
+            },
+            {
+              "id": "t-stop",
+              "instruction": "Set the step in which the head has just stopped.",
+              "action": "set",
+              "target": "test-helmet",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "The foam is crushed first. Then the head has stopped."
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-divers",
