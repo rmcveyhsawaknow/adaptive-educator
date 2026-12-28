@@ -2,11 +2,70 @@
 
 const HYPHEN = '\u2011'
 
+const FUNCTIONS: Record<string, string> = {
+  sin: 'sine',
+  cos: 'cosine',
+  tan: 'tangent',
+  sec: 'secant',
+  csc: 'cosecant',
+  cot: 'cotangent',
+  arcsin: 'inverse sine',
+  arccos: 'inverse cosine',
+  arctan: 'inverse tangent',
+  ln: 'natural log',
+  log: 'log',
+}
+const NAMES = Object.keys(FUNCTIONS).join('|')
+const FUNCTION = new RegExp(
+  `\\\\(${NAMES})(?![a-zA-Z])(?:\\^\\{?(-1|2)\\}?|_(?:\\{([^{}]*)\\}|(\\w)))?(?!\\s*[\\^_])\\s*(?=(.?))`,
+  'gs',
+)
+
+/** "the sine of", or "sine" when nothing follows, as in "the \\sin key". */
+function functionInWords(...[, name, power, base, digit, next]: (string | undefined)[]): string {
+  const inverse = power === '-1' ? 'inverse ' : ''
+  const suffix = power === '2' ? ' squared' : base || digit ? ` base ${base ?? digit}` : ''
+  const words = `${inverse}${FUNCTIONS[name!]}${suffix}`
+  return next && !/[)}=,]/.test(next) ? ` the ${words} of ` : ` ${words} `
+}
+
+/** "matrix with row 1: 12, 8; row 2: 7, 10;" */
+function matrixInWords(_: string, kind: string, cells: string): string {
+  const rows = cells
+    .split('\\\\')
+    .filter((row) => row.trim())
+    .map((row, index) => `row ${index + 1}: ${row.split('&').join(', ')}`)
+  return ` ${kind === 'v' ? 'the determinant of the matrix' : 'matrix'} with ${rows.join('; ')}; `
+}
+
+/** "the limit as x goes to 3 of" */
+function limitInWords(_: string, target: string): string {
+  const near = target
+    .replace(/\^\{?\+\}?\s*$/, ' from the right')
+    .replace(/\^\{?-\}?\s*$/, ' from the left')
+  return ` the limit as ${near} of `
+}
+
+const ROOTS: Record<string, string> = { 2: 'square', 3: 'cube' }
+
+/** Says "all over" when more than one term is on top, so that the last one does not sound like the whole top. */
+function fractionInWords(_: string, top: string, bottom: string): string {
+  const terms = /\S.*(?:[-−+]|\bof\b|\\(?:pm|times|cdot|div)(?![a-zA-Z]))/s.test(top)
+  return ` ${top}${terms ? ', all' : ''} over ${bottom} `
+}
+
 /** A formula in words. Covers school arithmetic. For anything harder, a math step carries its own words. */
 export function mathInWords(tex: string): string {
   let text = tex
     .replace(/\\(?:left|right)(?![a-zA-Z])/g, '')
     .replaceAll('{,}', ',')
+    .replace(/\\begin\{([bpv]?)matrix\}(.*?)\\end\{\1matrix\}/gs, matrixInWords)
+    // Thin and wide spaces.
+    .replace(/\\[,;:! ]/g, ' ')
+    .replace(/\\lim_\{((?:[^{}]|\{[-+]\})*)\}/g, limitInWords)
+    .replace(FUNCTION, functionInWords)
+    .replaceAll('{?}', ' an unknown number of ')
+    .replace(/(?<![a-zA-Z])([a-zA-Z])'(?!\w)/g, '$1 prime ')
     .replace(/\\([dt]?frac)\s*(\d)\s*(\d)/g, '\\$1{$2}{$3}')
     .replace(/(\d)\s*(?=\\[dt]?frac)/g, '$1 and ')
     .replace(/\^\{?\\circ\}?/g, ' degrees ')
@@ -19,7 +78,13 @@ export function mathInWords(tex: string): string {
   for (let before = ''; before !== text;) {
     before = text
     text = text
-      .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, ' $1 over $2 ')
+      .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, fractionInWords)
+      .replace(
+        /\\sqrt\[(\w)\]\{([^{}]*)\}/g,
+        (_, root: string, of: string) => ` the ${ROOTS[root] ?? `${root}th`} root of ${of} `,
+      )
+      .replace(/\\vec\s*(?:\{([^{}]*)\}|([a-zA-Z]))/g, ' vector $1$2 ')
+      .replace(/\\xrightarrow\{([^{}]*)\}/g, ', with $1, gives ')
       .replace(/\\sqrt\{([^{}]*)\}/g, ' the square root of $1 ')
       .replace(/\^\{?2\}?(?!\d)/g, ' squared ')
       .replace(/\^\{([^{}]*)\}|\^(\w)/g, ' to the power of $1$2 ')
@@ -32,7 +97,13 @@ export function mathInWords(tex: string): string {
     [/\\geq?(?![a-z])/g, ' is at least '],
     [/\\neq?(?![a-z])/g, ' is not equal to '],
     [/\\approx/g, ' is about '],
-    [/\\pi/g, ' pi '],
+    [/\\pm(?![a-z])/g, ' plus or minus '],
+    [/\\to(?![a-z])/g, ' goes to '],
+    [/\\rightarrow/g, ' gives '],
+    [/\\mid(?![a-z])/g, ' given '],
+    [/\\infty/g, ' infinity '],
+    [/\\langle/g, ' the vector '],
+    [/\\(pi|lambda|theta)(?![a-z])/g, ' $1 '],
     [/\\%/g, ' percent '],
     [/\\\$/g, ' dollars '],
     [/=/g, ' equals '],
@@ -44,11 +115,23 @@ export function mathInWords(tex: string): string {
     [/\\[a-zA-Z]+|[\\{}]/g, ' '],
   ]
   for (const [pattern, word] of words) text = text.replace(pattern, word)
-  return text.replaceAll(HYPHEN, '-').replace(/\s+/g, ' ').replaceAll('( ', '(').trim()
+  return (
+    text
+      .replaceAll(HYPHEN, '-')
+      .replace(/\s+/g, ' ')
+      .replaceAll('( ', '(')
+      // In 3\sin x and 2\sqrt{5} the two are multiplied.
+      .replace(/(\d) (?=the (?:\w+ ){1,4}of )/g, '$1 times ')
+      .replace(/ (?=[,;:)])/g, '')
+      .replace(/;(?=[,;)]|\s*$)/g, '')
+      .trim()
+  )
 }
 
 /** What `mathInWords` can say. It leaves out every other command, so its words would be wrong without them. */
-const SAYABLE =
-  /\\(?:left|right|[dt]?frac|circ|text|mathrm|mathbf|sqrt|times|cdot|div|leq?|geq?|neq?|approx|pi|lt|gt)(?![a-zA-Z])/g
+const SAYABLE = new RegExp(
+  `\\\\(?:(?:begin|end)\\{[bpv]?matrix\\}|lim(?=_\\{)|(?:${NAMES})(?![a-zA-Z])(?=\\^\\{?(?:-1|2)\\b|\\s*(?:[^\\s^]|$))|(?:left|right|[dt]?frac|circ|text|mathrm|mathbf|sqrt|times|cdot|div|leq?|geq?|neq?|approx|pi|lt|gt|pm|to|rightarrow|xrightarrow|mid|infty|langle|rangle|lambda|theta|vec)(?![a-zA-Z]))`,
+  'g',
+)
 
 export const canSay = (tex: string): boolean => !/\\[a-zA-Z]/.test(tex.replace(SAYABLE, ''))
