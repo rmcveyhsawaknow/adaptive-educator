@@ -11,7 +11,7 @@ export const ease = (from: number, to: number, at: number) => {
 /** How far the jaw goes in one turn of the screw. */
 export const PITCH = 0.009
 export const TURNS = 5
-export const BOARD = { thick: 0.03, low: -0.1008, high: 0.11, wide: 0.17 }
+export const BOARD = { thick: 0.03, low: -0.1024, high: 0.11, wide: 0.17 }
 /** The face of the wooden lining at the bench. */
 export const FACE = 0.016
 /** Half the length of the handle, from the screw to the hand. */

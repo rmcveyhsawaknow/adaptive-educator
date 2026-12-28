@@ -1,5 +1,7 @@
+import { Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 import model from '../../content/models/bench-vise.json'
+import { build } from '../../art/study/bench-vise'
 import {
   BOARD,
   boardAt,
@@ -45,6 +47,29 @@ describe('the vise', () => {
     expect([pushAt(at('hold')), gapAt(at('hold'))]).toEqual([1, BOARD.thick])
     for (const phase of phases) if (pushAt(phase) > 0) expect(gapAt(phase)).toBeCloseTo(BOARD.thick, 9)
     expect([pathAt(at('turn')), pathAt(at('hold'))]).toEqual([1, 0])
+  })
+
+  it('closes with the clock, seen from the handle, and the arrow on the path shows the same way', () => {
+    // The handle is on the x side and turns by minus this angle around x, so its top moves toward -z
+    const [before, after] = [turnAt(0.4), turnAt(0.41)]
+    expect(after).toBeGreaterThan(before)
+    const { pose, bodies } = build('low')
+    const top = (phase: number) => new Vector3(0, 1, 0).applyQuaternion(pose!(phase).handle!.rotation!)
+    const first = top(0.4)
+    const axis = first.clone().cross(top(0.402))
+    expect(axis.x).toBeLessThan(0)
+    // The cone is wide at its back and has its tip in front
+    const cone = bodies.find(({ name }) => name === 'hand-path')!.pieces[1]!.geometry
+    const at = cone.attributes.position!
+    const wide = { front: 0, back: 0 }
+    cone.computeBoundingBox()
+    const { min, max } = cone.boundingBox!
+    for (let i = 0; i < at.count; i++) {
+      if (Math.abs(at.getZ(i) - min.z) < 1e-6) wide.front = Math.max(wide.front, Math.abs(at.getX(i)))
+      if (Math.abs(at.getZ(i) - max.z) < 1e-6) wide.back = Math.max(wide.back, Math.abs(at.getX(i)))
+    }
+    expect(wide.front).toBeLessThan(0.001)
+    expect(wide.back).toBeGreaterThan(0.005)
   })
 
   it('states the way of the jaw and of the hand in one turn', () => {

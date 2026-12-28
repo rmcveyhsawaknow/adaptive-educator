@@ -132,8 +132,8 @@ export function build(tier: Tier): StudySource {
 
   // --- What turns: the screw and the handle. Drawn around x at the height of the screw ---
   const screw = body('screw')
-  screw(bar([-0.275, -0.004], 0.0098, 0), 'machined', COLORS.steel)
-  screw(bar([-0.0045, 0.0345], 0.0138, 0), 'machined', COLORS.steel)
+  screw(bar([-0.275, 0], 0.0098, 0), 'machined', COLORS.steel)
+  screw(bar([0.0002, 0.0345], 0.0138, 0), 'machined', COLORS.steel)
   const each = by(9, 16, 24)
   const count = Math.round((0.262 / PITCH) * each)
   const ridge = Array.from({ length: count + 1 }, (_, i): Place => {
@@ -164,14 +164,10 @@ export function build(tier: Tier): StudySource {
     true,
   )
   const path = body('hand-path', 'hand-path', { unshaded: true })
-  path(
-    new TorusGeometry(REACH + 0.02, 0.0022, by(5, 7, 10), by(30, 54, 80)).rotateY(PI / 2),
-    'paint',
-    COLORS.path,
-  )
+  path(new TorusGeometry(REACH, 0.0022, by(5, 7, 10), by(30, 54, 80)).rotateY(PI / 2), 'paint', COLORS.path)
   // An arrowhead on the ring, at its top, that points the way the hand goes
   path(
-    new ConeGeometry(0.009, 0.024, round).rotateX(PI / 2).translate(0, REACH + 0.02, 0.012),
+    new ConeGeometry(0.009, 0.024, round).rotateX(-PI / 2).translate(0, REACH, -0.012),
     'paint',
     COLORS.path,
   )
@@ -201,7 +197,7 @@ export function build(tier: Tier): StudySource {
       screw: turning,
       handle: turning,
       board: { position: new Vector3(0, boardAt(phase), 0) },
-      'hand-path': { position: new Vector3(face + HUB, LEVEL, 0), scale: size(pathAt(phase)) },
+      'hand-path': { position: new Vector3(face + HUB + 0.02, LEVEL, 0), scale: size(pathAt(phase)) },
       'push-left': { position: new Vector3(FACE - 0.001, 0.03, 0), scale: size(pushAt(phase)) },
       'push-right': {
         position: new Vector3(FACE + BOARD.thick + 0.001, 0.03, 0),
