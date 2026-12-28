@@ -1,0 +1,242 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "weather-or-climate",
+  "title": "Weather or climate?",
+  "summary": "Read long records and tell a trend from a single event.",
+  "skills": ["science.earth.climate-change"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-forecast",
+        "type": "choice",
+        "skills": ["science.earth.weather-fronts"],
+        "prompt": "Why is a forecast for tomorrow better than one for two weeks from now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The air does not move on some days.",
+            "feedback": "Air is always moving."
+          },
+          {
+            "id": "b",
+            "text": "Small errors grow with time."
+          },
+          {
+            "id": "c",
+            "text": "Forecasts are made only once a month.",
+            "feedback": "They are made every day."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens to a small mistake over many days?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Many things act on each other in the air. So a small error at the start gets larger and larger.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two quick claims",
+      "body": "It snows in April, and someone says: “So much for global warming!” Someone else sweats in October and says: “There is the proof!” Who is right?"
+    },
+    {
+      "id": "differ",
+      "type": "text",
+      "title": "Not the same thing",
+      "body": "Neither one! They are talking about **weather**: what the air is like at one place and time. **Climate** is the average of the weather over a long time, usually 30 years or more. Weather tells you what to wear today. Climate tells you what clothes to own.",
+      "sources": ["noaa-climate"]
+    },
+    {
+      "id": "decades",
+      "type": "image",
+      "title": "The whole Earth, for 140 years",
+      "image": {
+        "src": "media/decades.svg",
+        "alt": "Fourteen bars, one per decade, in °C against 1951–1980. 1880s to 1910s: 0.3 cooler. 1920s: 0.2 cooler. 1930s to 1970s: near 0. Then 0.2, 0.3, 0.5, 0.8 warmer."
+      },
+      "body": "This is the average of the *whole Earth*, from thousands of weather stations, ships and buoys. Each bar is the average of one decade, from the 1880s to the 2010s. The bars go up and down a little. But look at the long run. This direction is called a **trend**. The ten warmest years on record are the ten most recent ones.",
+      "sources": ["nasa-gistemp", "nasa-temp", "noaa-humans"]
+    },
+    {
+      "id": "small",
+      "type": "text",
+      "title": "Is one degree a lot?",
+      "body": "Earth is now more than 1 °C warmer than in the late 1800s. That sounds like very little. But it is the *average* of the whole Earth. It takes a huge amount of heat to warm all of the oceans, the land and the air by that much.",
+      "sources": ["nasa-world", "nasa-2024"]
+    },
+    {
+      "id": "other",
+      "type": "text",
+      "title": "More than thermometers",
+      "body": "Do other things tell the same story? Yes. **Glaciers**, which are slow rivers of ice, are shrinking almost everywhere. The ice sheets on Greenland and Antarctica are losing ice. The ocean has risen by about 20 centimeters in the last century. The ocean itself is getting warmer. These data come from different people and different tools, and they agree.",
+      "sources": ["nasa-evidence"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Use the chart. By how much did the average temperature rise from the 1900s to the 2000s?",
+      "work": [
+        "1900s: about 0.3 °C *below* the line at 0.",
+        "2000s: about 0.5 °C *above* it. 0.3 + 0.5 = 0.8."
+      ],
+      "answer": "By about 0.8 °C."
+    },
+    {
+      "id": "try-trend",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "cold-winter",
+        "type": "choice",
+        "skills": ["science.earth.climate-change"],
+        "prompt": "Last winter was the coldest in 20 years in one city. Does this show that Earth is not warming?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, Earth cannot get warmer if a city gets colder.",
+            "feedback": "One city is a tiny part of Earth."
+          },
+          {
+            "id": "b",
+            "text": "Yes, but only if it also snowed a lot.",
+            "feedback": "Snow in one place is weather, too."
+          },
+          {
+            "id": "c",
+            "text": "No, it is one place and one winter."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Is this weather or climate?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A trend needs the average of many places over many years.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "which-climate",
+          "type": "choice",
+          "skills": ["science.earth.climate-change"],
+          "prompt": "Which sentence is about *climate*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A storm hit the coast of Florida last night.",
+              "feedback": "That is one event."
+            },
+            {
+              "id": "b",
+              "text": "Summers in Arizona are hot and dry."
+            },
+            {
+              "id": "c",
+              "text": "Tomorrow it will be 12 °C in Boston.",
+              "feedback": "That is one day at one place."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one tells what is usual?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It tells what is usual over many years.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "best-question",
+          "type": "choice",
+          "skills": ["science.earth.climate-change"],
+          "prompt": "Someone shows you a chart: the average temperature went *down* from 2016 to 2018. They say: “The warming has stopped.” Which question helps you most to check this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "What do the last 50 years look like?"
+            },
+            {
+              "id": "b",
+              "text": "Who drew the chart, and is it pretty?",
+              "feedback": "That does not test the claim."
+            },
+            {
+              "id": "c",
+              "text": "What was the weather like on the day they drew it?",
+              "feedback": "One day tells nothing about a trend."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How long must a record be to show climate?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Three years are too short. In a long record, small ups and downs do not hide the trend.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Read the bars",
+      "item": {
+        "id": "rise-since",
+        "type": "numeric",
+        "skills": ["science.earth.climate-change"],
+        "prompt": "Use the chart. The 1920s were 0.2 °C cooler than the average of 1951–1980. The 1990s were 0.3 °C warmer. By how many °C did it get warmer between them?",
+        "image": {
+          "src": "media/decades.svg",
+          "alt": "Fourteen bars, one per decade, in °C against 1951–1980. 1880s to 1910s: 0.3 cooler. 1920s: 0.2 cooler. 1930s to 1970s: near 0. Then 0.2, 0.3, 0.5, 0.8 warmer."
+        },
+        "answer": 0.5,
+        "unit": "°C",
+        "hints": [
+          {
+            "text": "How far is it from −0.2 to 0.3 on a number line?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From −0.2 up to 0 is 0.2, and then 0.3 more: 0.5.",
+        "difficulty": 1.1,
+        "mistakes": [
+          {
+            "answer": 0.1,
+            "feedback": "You subtracted 0.2 from 0.3. But the 1920s lie *below* zero."
+          },
+          {
+            "answer": 0.3,
+            "feedback": "That is from zero up. The 1920s start below zero."
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Ask someone",
+      "body": "Ask an older person: “What was the winter like when you were my age?” Then think: is a memory good evidence for climate? What would be better?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A blanket of gases”. What keeps Earth warm?"
+    }
+  ]
+}

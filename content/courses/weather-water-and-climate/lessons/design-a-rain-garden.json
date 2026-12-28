@@ -1,0 +1,244 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "design-a-rain-garden",
+  "title": "Design a rain garden",
+  "summary": "Plan, compare, test and improve a way to reduce harm.",
+  "skills": ["science.earth.human-impact"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-monitor",
+        "type": "choice",
+        "skills": ["science.earth.human-impact"],
+        "prompt": "What does it mean to *monitor* a lake?",
+        "options": [
+          {
+            "id": "a",
+            "text": "to clean it once with a machine",
+            "feedback": "That is a change, not a measurement."
+          },
+          {
+            "id": "b",
+            "text": "to measure it again and again"
+          },
+          {
+            "id": "c",
+            "text": "to build a wall around it",
+            "feedback": "That does not tell you how the lake is."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is it done once, or many times?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With many measurements, you can see if the lake gets better or worse.",
+        "difficulty": 0.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A real problem",
+      "body": "The schoolyard at the Hill School is one big puddle after each storm. The water carries mud into the creek. The class has \\$6,000 and one spring. What would you do?"
+    },
+    {
+      "id": "criteria",
+      "type": "text",
+      "title": "What must it do?",
+      "body": "Engineers first say what the solution must do. These are the **criteria**. Here: catch at least 60% of the runoff. Then they list the limits. These are the **constraints**. Here: cost at most \\$6,000, ready in one spring, and safe for children."
+    },
+    {
+      "id": "garden",
+      "type": "image",
+      "title": "A hollow that drinks",
+      "image": {
+        "src": "media/garden.svg",
+        "alt": "A house with a pipe from the roof. The water flows into a shallow hollow with plants. Their roots go into the soil, and water sinks down."
+      },
+      "body": "One idea is a **rain garden**. It is a shallow hollow with plants, next to a roof or a street. Runoff flows in and slowly sinks into the soil. Soil and roots hold back some of the dirt. The water should be gone within 24 to 48 hours. So mosquitoes have no time to breed.",
+      "sources": ["epa-garden", "harford-garden"]
+    },
+    {
+      "id": "compare",
+      "type": "image",
+      "title": "Compare",
+      "image": {
+        "src": "media/designs.svg",
+        "alt": "A table. 1, gravel strip: 40% of the water caught, $2,000. 2, rain garden: 75%, $5,000. 3, large tank: 90%, $14,000."
+      },
+      "body": "Do not take the first idea. Compare several! Test each one against *all* criteria and constraints. The numbers here are made up. All three are safe and can be ready in spring. Only design 2 also catches enough and costs little enough."
+    },
+    {
+      "id": "improve",
+      "type": "text",
+      "title": "Test and improve",
+      "body": "Then build a small model and test it. Change *one* thing at a time. Which kind of soil lets water through fastest? How deep should the hollow be? Use what you learn to improve the design. And after it is built, go on measuring. Does it still work after a year?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A roof has an area of 100 square meters. A storm brings 2 centimeters of rain. The rain garden is 0.2 meters deep. How large must it be to hold all of this water?",
+      "work": ["2 centimeters = 0.02 meters. 100 × 0.02 = 2 cubic meters of water.", "2 ÷ 0.2 = 10."],
+      "answer": "10 square meters."
+    },
+    {
+      "id": "try-size",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "garden-size",
+        "type": "numeric",
+        "skills": ["science.earth.human-impact"],
+        "prompt": "A roof has an area of 150 square meters. A storm brings 4 centimeters of rain. The garden is 0.3 meters deep. How many square meters must it have to hold all of this water?",
+        "answer": 20,
+        "unit": "square meters",
+        "hints": [
+          {
+            "text": "First find how many cubic meters of water fall on the roof.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 centimeters = 0.04 meters. 150 × 0.04 = 6 cubic meters. 6 ÷ 0.3 = 20.",
+        "difficulty": 1.3,
+        "mistakes": [
+          {
+            "answer": 2000,
+            "feedback": "You used 4 meters of rain. 4 centimeters are 0.04 meters."
+          },
+          {
+            "answer": 6,
+            "feedback": "That is the water in cubic meters. Now divide by the depth."
+          },
+          {
+            "answer": 1.8,
+            "feedback": "You multiplied by the depth. Divide."
+          },
+          {
+            "answer": 200,
+            "feedback": "Check the units: 4 centimeters are 0.04 meters."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "match-words",
+          "type": "match",
+          "skills": ["science.earth.human-impact"],
+          "prompt": "Match each one with what fits.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "criterion",
+              "right": "It must catch 60% of the runoff."
+            },
+            {
+              "id": "p2",
+              "left": "constraint",
+              "right": "It may cost at most \\$6,000."
+            },
+            {
+              "id": "p3",
+              "left": "monitoring",
+              "right": "We measure the creek each month."
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which one is a limit?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Criteria say what it must do. Constraints are the limits.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "fair-test",
+          "type": "choice",
+          "skills": ["science.earth.human-impact"],
+          "prompt": "A class tests two soils in two cups. Cup 1 has sand and gets 200 mL of water. Cup 2 has clay and gets 400 mL. What is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The amount of water is not the same."
+            },
+            {
+              "id": "b",
+              "text": "They should have used the same soil in both cups.",
+              "feedback": "The soil is what they want to compare."
+            },
+            {
+              "id": "c",
+              "text": "They should have used a third cup without soil or water.",
+              "feedback": "That would not make the test fair."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many things did they change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If two things change, you cannot tell which one made the difference.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "One year later",
+      "item": {
+        "id": "after-year",
+        "type": "choice",
+        "skills": ["science.earth.human-impact"],
+        "prompt": "One year later, the rain garden catches only 45% of the runoff. What should the class do first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "nothing, because it once worked",
+            "feedback": "It does not meet the criterion now."
+          },
+          {
+            "id": "b",
+            "text": "build a tank for \\$14,000 at once",
+            "feedback": "That breaks a constraint. And the garden may be easy to fix."
+          },
+          {
+            "id": "c",
+            "text": "find out why it changed"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do you need to know before you can fix it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Mud may have filled the hollow, for example. If you know the cause, you can improve the design.",
+        "difficulty": 1.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your own design",
+      "body": "Pick a problem near you: trash, light at night, noise or wasted water. Write one criterion, two constraints and three ideas. How would you measure if your idea helps?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Weather or climate?” Is one cold day a sign of anything?"
+    }
+  ]
+}

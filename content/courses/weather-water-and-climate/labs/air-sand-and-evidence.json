@@ -1,0 +1,350 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "air-sand-and-evidence",
+  "minutes": 22,
+  "title": "Air, sand and evidence",
+  "summary": "Cool damp air until it rains, put a front in order, save a river bank, and sort evidence.",
+  "place": {
+    "bay": "discovery-table"
+  },
+  "sources": ["nws-fronts", "nasa-evidence", "nasa-causes"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": [
+    "science.earth.water-cycle",
+    "science.earth.weather-fronts",
+    "science.earth.human-impact",
+    "science.earth.climate-change"
+  ],
+  "difficulty": 1.1,
+  "goal": "Do parts 1 to 4 in order. The number line goes from 0 to 100. Set each answer on it, press Check, and then go on.\n\n1. The box holds air that is lifted at a front. As it rises, it cools. Set it to 30 °C, with 21 g of water vapor. Cool it down one degree at a time. Stop at the *first* temperature where a cloud forms. Then cool it down to 10 °C. How many grams of water have come out of each cubic meter? Round to the nearest whole number. Then set the vapor to 5 g, as in desert air. Does anything fall?\n2. A cold front passes a town. Lay the cards on the rack in the order in which the town feels them, from left to right.\n3. People cleared the plants from a steep river bank. Now a storm comes. Look closely at the river bank. Read how many grams of sand are lost, and write the number down. Make a better design. Criterion: at most 100 g are lost in the same storm, so leave the water and the time as they are. Constraint: making the slope flatter costs money, so make it *no flatter than you must*. What percent of the first loss is still lost?\n4. Each card is a piece of evidence. Does it show *that* Earth is getting warmer, or does it help to find the *cause*? Put it on the chart where it belongs.",
+  "materials": [
+    {
+      "id": "air",
+      "name": "Box of air",
+      "equipment": "weather-model"
+    },
+    {
+      "id": "line",
+      "name": "Number line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 100,
+        "step": 1,
+        "start": 0,
+        "label-every": 10
+      }
+    },
+    {
+      "id": "rack",
+      "name": "Rack",
+      "equipment": "row"
+    },
+    {
+      "id": "storm",
+      "name": "Card “heavy rain”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "cool",
+      "name": "Card “cool and dry”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "muggy",
+      "name": "Card “warm and damp”",
+      "equipment": "word-card"
+    },
+    {
+      "id": "bank",
+      "name": "River bank",
+      "equipment": "stream-table",
+      "values": {
+        "slope": 8,
+        "flow": 5,
+        "minutes": 10
+      }
+    },
+    {
+      "id": "warming",
+      "name": "Chart “It is getting warmer”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "cause",
+      "name": "Chart “What the cause is”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-upper",
+      "name": "the upper air has cooled",
+      "equipment": "card"
+    },
+    {
+      "id": "c-ice",
+      "name": "glaciers are shrinking almost everywhere",
+      "equipment": "card"
+    },
+    {
+      "id": "c-mark",
+      "name": "new carbon in the air has the mark of old fuel",
+      "equipment": "card"
+    },
+    {
+      "id": "c-sea",
+      "name": "the ocean is higher than 100 years ago",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "air-stage",
+      "title": "Lift the damp air",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "air-warm",
+          "instruction": "Set the temperature of the air to 30 °C.",
+          "action": "set",
+          "target": "air",
+          "check": {
+            "type": "range",
+            "property": "temperature",
+            "min": 30,
+            "max": 30
+          },
+          "hint": "Use the control for the temperature.",
+          "feedback": "The temperature should be 30 °C."
+        },
+        {
+          "id": "air-damp",
+          "instruction": "Set the water vapor to 21 g.",
+          "action": "set",
+          "target": "air",
+          "check": {
+            "type": "range",
+            "property": "vapor",
+            "min": 21,
+            "max": 21
+          },
+          "hint": "Use the control for the water vapor.",
+          "feedback": "The water vapor should be 21 g."
+        },
+        {
+          "id": "first-cloud",
+          "instruction": "Cool the air down one degree at a time. Stop at the first temperature where a cloud forms.",
+          "action": "set",
+          "target": "air",
+          "check": {
+            "type": "range",
+            "property": "temperature",
+            "min": 23,
+            "max": 23
+          },
+          "hint": "Read what the box shows after each degree. The dew point helps you, too.",
+          "feedback": "Is there a cloud now? Was there already one at a degree more?"
+        },
+        {
+          "id": "air-cold",
+          "instruction": "Now cool the air down to 10 °C. Read how much water has come out.",
+          "action": "set",
+          "target": "air",
+          "check": {
+            "type": "range",
+            "property": "temperature",
+            "min": 10,
+            "max": 10
+          },
+          "hint": "Set the temperature to 10.",
+          "feedback": "The temperature should be 10 °C."
+        },
+        {
+          "id": "grams-out",
+          "instruction": "How many grams of water have come out of each cubic meter? Round to the nearest whole number, and show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 12
+          },
+          "hint": "Read the box of air at 10 °C, with 21 g of vapor.",
+          "feedback": "Read how many grams have come out at 10 °C. Then round to the nearest whole number."
+        },
+        {
+          "id": "air-dry",
+          "instruction": "Leave the air at 10 °C. Set the water vapor to 5 g. Does anything fall?",
+          "action": "set",
+          "target": "air",
+          "check": {
+            "type": "range",
+            "property": "vapor",
+            "min": 5,
+            "max": 5
+          },
+          "hint": "Use the control for the water vapor.",
+          "feedback": "The water vapor should be 5 g."
+        }
+      ]
+    },
+    {
+      "id": "front-stage",
+      "title": "A cold front passes",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "order-front",
+          "instruction": "Lay the three cards on the rack in the order in which the town feels them: first on the left, last on the right.",
+          "action": "set",
+          "target": "rack",
+          "check": {
+            "type": "equals",
+            "property": "order",
+            "value": "muggy-storm-cool"
+          },
+          "hint": "Which air mass is there before the front comes?",
+          "feedback": "What is the air like before the front? What happens when the warm air is pushed up? Which air comes in?"
+        }
+      ]
+    },
+    {
+      "id": "bank-stage",
+      "title": "Save the river bank",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "look-bank",
+          "instruction": "Look closely at the river bank. Read how many grams of sand are lost, and write the number down.",
+          "action": "inspect",
+          "target": "bank",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Choose the river bank, and look closely at it."
+        },
+        {
+          "id": "hold-bank",
+          "instruction": "Choose a ground cover that holds the sand better.",
+          "action": "set",
+          "target": "bank",
+          "check": {
+            "type": "equals",
+            "property": "cover",
+            "value": "plants"
+          },
+          "hint": "What has roots that hold the soil?",
+          "feedback": "Change the ground cover. What holds the sand with its roots?",
+          "find": true
+        },
+        {
+          "id": "flatter",
+          "instruction": "Now make the slope flatter, but no flatter than you must. At most 100 g may be lost.",
+          "action": "set",
+          "target": "bank",
+          "check": {
+            "type": "range",
+            "property": "slope",
+            "min": 4,
+            "max": 4
+          },
+          "hint": "Go down in small steps. Read the grams after each one.",
+          "feedback": "Read the grams that are lost. Is it at most 100? Would a steeper slope do, too?",
+          "find": true
+        },
+        {
+          "id": "percent-left",
+          "instruction": "What percent of the first loss is still lost? Show it on the number line.",
+          "action": "set",
+          "target": "line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 10
+          },
+          "hint": "Divide the grams that are lost now by the grams that were lost at first.",
+          "feedback": "How many grams were lost at first, and how many now? Divide the new number by the first one."
+        }
+      ]
+    },
+    {
+      "id": "evidence-stage",
+      "title": "Two kinds of evidence",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-ice",
+          "instruction": "Put the card “glaciers are shrinking almost everywhere” on the chart where it belongs.",
+          "action": "place",
+          "target": "c-ice",
+          "to": "warming",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Many things can melt ice. Does the card name one?",
+          "feedback": "Does the card show that it is warmer? Or does it rule out or point to a cause?",
+          "find": true
+        },
+        {
+          "id": "put-upper",
+          "instruction": "Put the card “the upper air has cooled” on the chart where it belongs.",
+          "action": "place",
+          "target": "c-upper",
+          "to": "cause",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What would a stronger Sun do to the upper air?",
+          "feedback": "Does the card show that it is warmer? Or does it rule out or point to a cause?",
+          "find": true
+        },
+        {
+          "id": "put-sea",
+          "instruction": "Put the card “the ocean is higher than 100 years ago” on the chart where it belongs.",
+          "action": "place",
+          "target": "c-sea",
+          "to": "warming",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Warm water takes up more room, and melting ice adds water.",
+          "feedback": "Does the card show that it is warmer? Or does it rule out or point to a cause?",
+          "find": true
+        },
+        {
+          "id": "put-mark",
+          "instruction": "Put the card “new carbon in the air has the mark of old fuel” on the chart where it belongs.",
+          "action": "place",
+          "target": "c-mark",
+          "to": "cause",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Where does the new carbon come from?",
+          "feedback": "Does the card show that it is warmer? Or does it rule out or point to a cause?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 22,
+    "passScore": 0.7
+  }
+}
