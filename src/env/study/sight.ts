@@ -109,6 +109,11 @@ export class Sight {
     this.#isThere = isThere
   }
 
+  /** Whether the search for this `pose` is over. */
+  isDone(pose: string): boolean {
+    return pose === this.#pose && this.#next === this.#points.length
+  }
+
   /**
    * Looks again after `pose` has changed, for a short time in each frame. A search that has begun goes on to its end,
    * so the labels follow while the model is turned. Until then each part has its last place.

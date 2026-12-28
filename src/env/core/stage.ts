@@ -65,6 +65,8 @@ export interface Inset {
   /** Where it goes on the canvas, in CSS pixels from its top left corner. */
   box: { left: number; top: number; width: number; height: number }
   background: Color
+  /** Gets a copy of the picture, so that it need not be drawn again while nothing changes. */
+  copy?: HTMLCanvasElement
 }
 
 export type EnvironmentLoader = (
@@ -311,7 +313,7 @@ export class Stage {
     if (inset) this.#drawInset(scene, inset)
   }
 
-  #drawInset(scene: Scene, { camera, box: { left, top, width, height }, background }: Inset) {
+  #drawInset(scene: Scene, { camera, box: { left, top, width, height }, background, copy }: Inset) {
     const renderer = this.#renderer
     const { clientWidth, clientHeight } = this.#canvas
     const behind = scene.background
@@ -331,6 +333,23 @@ export class Stage {
       renderer.shadowMap.autoUpdate = true
       scene.background = behind
     }
+    if (!copy) return
+    const ratio = renderer.getPixelRatio()
+    copy.width = width * ratio
+    copy.height = height * ratio
+    copy
+      .getContext('2d')
+      ?.drawImage(
+        this.#canvas,
+        left * ratio,
+        top * ratio,
+        copy.width,
+        copy.height,
+        0,
+        0,
+        copy.width,
+        copy.height,
+      )
   }
 
   dispose(): void {

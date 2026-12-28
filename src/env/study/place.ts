@@ -235,6 +235,7 @@ export async function addStudyModel(
         parts: shown?.parts,
         eye,
         pose: `${world.value(id, 'view')} ${step} ${running} ${eye.toArray().map((x) => x.toFixed(2))} ${orbit.now.turn.toFixed(1)}`,
+        phase,
         share: radius / away,
       })
     },

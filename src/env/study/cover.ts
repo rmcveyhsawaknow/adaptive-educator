@@ -30,6 +30,8 @@ export interface Attention {
   eye: Vector3
   /** Changes when the parts may be hidden by others than before. */
   pose: string
+  /** Where the process stands. */
+  phase: number
   /** Half the width of the model for each meter of distance. */
   share: number
 }
@@ -47,11 +49,18 @@ export class StudyCover {
   readonly #sizes: ResizeObserver
   readonly #frame = document.createElement('div')
   readonly #caption = document.createElement('span')
+  /** The close-up as it was drawn last. It stands in for it while nothing changes. */
+  readonly #copy = document.createElement('canvas')
   readonly #near = new PerspectiveCamera(CLOSE_UP.fov, 1, 0.005, 5)
   readonly #box = new Box3()
   readonly #sphere = new Sphere()
   readonly #point = new Vector3()
   #lit = false
+  /** What decided how the last frame looked, and for how many frames that has been the same. */
+  #last: readonly unknown[] = []
+  #same = 0
+  /** What the places of the labels were last looked for with. */
+  #sought = ''
 
   constructor(
     world: World,
@@ -75,17 +84,29 @@ export class StudyCover {
     this.#bars = mountBars(world, id, model, orbit)
     this.#frame.className = 'study-close-up'
     this.#frame.setAttribute('aria-hidden', 'true')
-    this.#frame.append(this.#caption)
+    this.#frame.append(this.#copy, this.#caption)
     this.element.className = 'study-cover'
     this.element.append(this.#labels.element, this.#frame, this.#bars.element)
     // The size of the text can change, for example with the look for an age.
-    this.#sizes = new ResizeObserver(() => this.#labels.forget())
+    this.#sizes = new ResizeObserver(() => {
+      this.#labels.forget()
+      this.#last = []
+    })
     this.#sizes.observe(this.#bars.element.lastElementChild!)
   }
 
-  update({ subject, close, parts, eye, pose, share }: Attention): void {
+  update({ subject, close, parts, eye, pose, phase, share }: Attention): void {
     const { clientWidth: width, clientHeight: height } = this.element
     if (!width || !height) return
+    if (this.#isAsBefore([width, height, subject, close, pose, phase, this.#view.looks])) {
+      this.#same++
+      // The first of these frames makes the copy of the close-up.
+      this.closeUp &&= this.#same > 1 ? undefined : { ...this.closeUp, copy: this.#copy }
+      this.#copy.hidden = false
+      return
+    }
+    this.#same = 0
+    this.#copy.hidden = true
     const bottom = height - this.#bars.height - EDGE / 2
     this.closeUp =
       close && this.#view.isOpen(close) ? this.#lookCloser(close, eye, width, bottom) : undefined
@@ -100,7 +121,8 @@ export class StudyCover {
       .map(({ id }) => id)
       .filter((id) => this.#view.isOpen(id) && (!parts || parts.includes(id) || id === subject))
       .sort((a, b) => Number(b === subject) - Number(a === subject))
-    const places = this.#view.anchors(named, eye, `${pose} ${named.join()}`)
+    this.#sought = `${pose} ${named.join()}`
+    const places = this.#view.anchors(named, eye, this.#sought)
     const anchors = named.flatMap((id): Anchor[] => {
       const point = places.get(id)?.project(this.#camera)
       if (!point || Math.abs(point.z) > 1) return []
@@ -124,6 +146,16 @@ export class StudyCover {
         to: width / 2 + half,
       },
     })
+  }
+
+  /** Whether nothing has changed since the last frame, so that the labels and the close-up can stay as they are. */
+  #isAsBefore(now: unknown[]): boolean {
+    // A camera that comes to rest goes on by less and less. A tenth of a millimeter cannot be seen.
+    const places = [this.#camera.matrixWorld, this.#view.object.matrixWorld, this.#camera.projectionMatrix]
+    now.push(...places.flatMap(({ elements }) => elements.map((n) => Math.round(n * 1e4))))
+    const isSame = this.#view.hasLooked(this.#sought) && now.every((value, i) => value === this.#last[i])
+    this.#last = now
+    return isSame
   }
 
   /** A part from near by, seen from where the learner is. */

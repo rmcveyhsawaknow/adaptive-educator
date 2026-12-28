@@ -1,4 +1,5 @@
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
 import budgets from '../scripts/asset-budgets.json' with { type: 'json' }
 import type { EnvironmentId } from '../src/engine/environment'
 import { TIERS, type QualityTier } from '../src/env/core/quality'
@@ -26,8 +27,27 @@ for (const id of Object.keys(ROOMS) as EnvironmentId[]) {
   })
 }
 
-// A model costs the same in every room. So each model is measured on every tier in one room, and each other room with one.
-const [first, ...others] = readdirSync('content/models/media')
+/** What the file of a model on the high tier takes to draw. */
+function weightOf(model: string) {
+  const file = gunzipSync(readFileSync(`content/models/media/${model}/high.glbz`))
+  const { meshes, accessors } = JSON.parse(file.toString('utf8', 20, 20 + file.readUInt32LE(12))) as {
+    meshes: { primitives: { indices: number }[] }[]
+    accessors: { count: number }[]
+  }
+  const pieces = meshes.flatMap(({ primitives }) => primitives)
+  return {
+    model,
+    drawCalls: pieces.length,
+    indices: pieces.reduce((sum, { indices }) => sum + accessors[indices].count, 0),
+  }
+}
+
+// Every model keeps to limits of its own (`npm run check:assets`). Here the two that are the hardest to draw stand in a
+// room, the one with the most pieces and the one with the most triangles. A model costs the same in every room, so they
+// are measured on every tier in one room, and each other room with one of them.
+const weights = readdirSync('content/models/media').map(weightOf)
+const most = (key: 'drawCalls' | 'indices') => weights.reduce((a, b) => (b[key] > a[key] ? b : a)).model
+const [first, ...others] = new Set([most('drawCalls'), most('indices')])
 const PLACES: [EnvironmentId, string, readonly QualityTier[]][] = [
   ...[first, ...others].map((model) => ['workshop', model, TIERS] as [EnvironmentId, string, typeof TIERS]),
   ...(Object.keys(ROOMS) as EnvironmentId[])

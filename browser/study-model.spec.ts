@@ -151,6 +151,17 @@ test('the model turns and comes closer with buttons, keys, the wheel and a drag'
   expect(await page.evaluate(() => scrollY)).toBe(0)
 })
 
+test('the labels are there when a view has opened slowly and nothing moves any more', async ({ page }) => {
+  await open(page, 'room=workshop')
+  await page.evaluate(() => {
+    window.study.world.setFocus('thing-piston')
+    window.study.world.perform('choose.view.cutaway:thing')
+  })
+  await expect(
+    page.locator('.study-labels button:not([hidden])').filter({ hasText: 'Piston' }).first(),
+  ).toBeVisible()
+})
+
 test('a label picks its part, and a step has a close-up', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page, 'room=workshop')
@@ -164,6 +175,14 @@ test('a label picks its part, and a step has a close-up', async ({ page }) => {
   await expect(page.locator('.study-steps')).toContainText('1. Suck')
   await expect(page.locator('.study-close-up')).toContainText('Inlet valve')
   if (width > 700) await expect(page.locator('.study-labels button:not([hidden])')).toHaveCount(4)
+  // While nothing changes, a copy stands in for the close-up. It has more than one color, so it is no empty square.
+  const copy = page.locator('.study-close-up canvas:not([hidden])')
+  await expect(copy).toBeVisible()
+  const colors = await copy.evaluate((canvas: HTMLCanvasElement) => {
+    const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height)
+    return new Set(new Uint32Array(data.buffer)).size
+  })
+  expect(colors).toBeGreaterThan(50)
   await page.locator('.study-steps').getByText('Run').click()
   await expect(page.locator('.study-steps')).toContainText('Moving')
   await expect(page.locator('.study-close-up')).toBeHidden()

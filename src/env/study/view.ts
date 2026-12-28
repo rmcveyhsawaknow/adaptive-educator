@@ -2,6 +2,7 @@ import {
   AnimationMixer,
   BackSide,
   Box3,
+  Color,
   Group,
   Mesh,
   MeshBasicMaterial,
@@ -39,10 +40,14 @@ const AXIS = { x: new Vector3(1, 0, 0), y: new Vector3(0, 1, 0), z: new Vector3(
 /** The color that marks the highlighted thing everywhere, and how much of it a part takes. */
 const HIGHLIGHT = 0xffd23f
 const GLOW = 0.22
+/** How much of that the whole model gets. More would change the colors that the words speak of. */
+const WHOLE = 0.3
+const TINT = new Color(HIGHLIGHT)
 /** Below this a part does not take the pointer, throw a shadow or show its cut face. */
 const FAINT = 0.3
 /** The model is on this layer too, so that a close-up can leave out the room. */
 export const MODEL_LAYER = 1
+
 export class StudyModelView {
   readonly object = new Group()
   /** One for each part. They stay when the shapes change, so the room can keep pointing at them. */
@@ -67,6 +72,7 @@ export class StudyModelView {
   #focused: string | undefined
   #step = 0
   #dirty = true
+  #looks = 0
 
   /** The renderer needs `localClippingEnabled`, or the cutaway view looks like the complete one. */
   constructor(model: StudyModel) {
@@ -154,6 +160,16 @@ export class StudyModelView {
     this.#dirty = true
   }
 
+  /** A number that changes with every change of how the model looks, except its motion. */
+  get looks(): number {
+    return this.#looks
+  }
+
+  /** Whether the places for the labels were found for this `pose`, and no earlier one. */
+  hasLooked(pose: string): boolean {
+    return this.#sight?.isDone(pose) ?? false
+  }
+
   set(view: string): void {
     if (view === this.#view) return
     this.#view = view
@@ -180,15 +196,21 @@ export class StudyModelView {
     this.#glow(this.#focused, 0)
     this.#glow(part, GLOW)
     this.#focused = part
+    this.#looks++
   }
 
   #glow(part: string | undefined, share: number): void {
-    const drawn = part === 'whole' ? [...this.#drawn.values()].flat() : (this.#drawn.get(part ?? '') ?? [])
+    const isWhole = part === 'whole'
+    const drawn = isWhole ? [...this.#drawn.values()].flat() : (this.#drawn.get(part ?? '') ?? [])
     for (const { material } of drawn) {
       const { emissive } = material as Partial<MeshLambertMaterial>
-      if (emissive) emissive.setHex(HIGHLIGHT).multiplyScalar(share)
-      // Gas and flames have no light on them that could be added to, so they take on the color itself.
-      else (material as Material as MeshBasicMaterial).color.setHex(share ? HIGHLIGHT : 0xffffff)
+      if (emissive) emissive.setHex(HIGHLIGHT).multiplyScalar(isWhole ? share * WHOLE : share)
+      // Gas and flames have no light on them that could be added to, so they take on some of the color itself. Their
+      // own color tells whether they are fresh, burning or burnt, so it stays when the whole model is pointed at.
+      else
+        (material as Material as MeshBasicMaterial).color
+          .setHex(0xffffff)
+          .lerp(TINT, share && !isWhole ? 0.35 : 0)
     }
   }
 
@@ -272,6 +294,7 @@ export class StudyModelView {
     this.#plane.copy(this.#local).applyMatrix4(this.object.matrixWorld)
     if (!moving && !this.#dirty) return
     this.#dirty = false
+    this.#looks++
     for (const part of this.#model.parts) {
       const { opacity, cut } = look(this.#model, part, this.#shell, {
         picked: this.#picked,

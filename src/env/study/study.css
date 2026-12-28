@@ -119,9 +119,16 @@
 }
 .study-close-up {
   position: absolute;
-  box-sizing: border-box;
-  border: 2px solid var(--panel-line);
-  border-radius: 0.3rem;
+  isolation: isolate;
+  /* It lies over the picture and takes no room from it. */
+  outline: 2px solid var(--panel-line);
+  outline-offset: -2px;
+}
+.study-close-up canvas {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
 }
 .study-close-up span {
   position: absolute;
