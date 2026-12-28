@@ -1,0 +1,211 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-many-fit",
+  "title": "How many fit?",
+  "summary": "See what it means to divide by a fraction.",
+  "skills": ["math.fractions.divide"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-distance",
+        "type": "numeric",
+        "skills": ["math.numbers.negative-numbers"],
+        "prompt": "How many steps is it on the number line from −7 to 2?",
+        "answer": 9,
+        "unit": "steps",
+        "hints": [
+          {
+            "text": "Go to zero first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7 steps to zero, and 2 more. 7 + 2 = 9.",
+        "difficulty": 0.5,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "You subtracted. But the numbers are on different sides of zero."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "How many bows?",
+      "body": "You have 3 meters of ribbon. For one bow, you need $\\frac{3}{4}$ of a meter. How many bows can you make? Would you guess more than 3, or fewer?"
+    },
+    {
+      "id": "fit",
+      "type": "image",
+      "title": "Count the pieces",
+      "image": {
+        "src": "media/fit-three.svg",
+        "alt": "A bar of 3 meters, cut into fourths. Below it, four pieces of three fourths fit exactly."
+      },
+      "body": "3 ÷ $\\frac{3}{4}$ asks: How many times does $\\frac{3}{4}$ fit into 3? 3 meters are 12 fourths. Each bow takes 3 fourths. 12 ÷ 3 = 4. So 3 ÷ $\\frac{3}{4}$ = 4. The answer is *more* than 3, because each piece is shorter than a meter."
+    },
+    {
+      "id": "same-parts",
+      "type": "text",
+      "title": "The same parts",
+      "body": "So here is a way that always works. Cut both numbers into parts of the same size. Then divide the numbers of parts. For $\\frac{5}{6}$ ÷ $\\frac{1}{12}$: $\\frac{5}{6}$ = $\\frac{10}{12}$, and 10 twelfths ÷ 1 twelfth = 10."
+    },
+    {
+      "id": "pizza",
+      "type": "image",
+      "title": "Servings of pizza",
+      "image": {
+        "src": "media/fit-half.svg",
+        "alt": "A bar of one and a half pizzas, cut into eighths. Below it, four pieces of three eighths fit."
+      },
+      "body": "Here are 1$\\frac{1}{2}$ pizzas, and one serving is $\\frac{3}{8}$ of a pizza. Cut everything into eighths: 1$\\frac{1}{2}$ = $\\frac{12}{8}$. And 12 ÷ 3 = 4 servings."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How many times does $\\frac{2}{3}$ fit into $\\frac{1}{2}$?",
+      "work": [
+        "$\\frac{2}{3}$ is bigger than $\\frac{1}{2}$. So it does not fit even once.",
+        "Cut both into sixths: $\\frac{1}{2}$ = $\\frac{3}{6}$ and $\\frac{2}{3}$ = $\\frac{4}{6}$.",
+        "3 sixths ÷ 4 sixths = $\\frac{3}{4}$."
+      ],
+      "answer": "It fits $\\frac{3}{4}$ times. That is less than once."
+    },
+    {
+      "id": "try-fit",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "trail-signs",
+        "type": "numeric",
+        "skills": ["math.fractions.divide"],
+        "prompt": "A trail is $\\frac{9}{10}$ of a kilometer long. You split it into parts of $\\frac{3}{20}$ of a kilometer. How many parts do you get?",
+        "answer": 6,
+        "unit": "parts",
+        "hints": [
+          {
+            "text": "Cut both into twentieths.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$\\frac{9}{10}$ = $\\frac{18}{20}$. And 18 ÷ 3 = 6.",
+        "difficulty": 0.4,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "You divided 9 by 3. But tenths and twentieths are not the same size."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "tape",
+          "type": "numeric",
+          "skills": ["math.fractions.divide"],
+          "prompt": "A roll of tape is 4 meters long. You cut it into pieces of $\\frac{1}{5}$ of a meter. How many pieces do you get?",
+          "answer": 20,
+          "unit": "pieces",
+          "hints": [
+            {
+              "text": "How many pieces does one meter give?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One meter gives 5 pieces. So 4 meters give 20.",
+          "difficulty": 0,
+          "mistakes": [
+            {
+              "answer": 0.8,
+              "feedback": "You multiplied. How many pieces fit into the roll?"
+            }
+          ]
+        },
+        {
+          "id": "not-once",
+          "type": "choice",
+          "skills": ["math.fractions.divide"],
+          "prompt": "What is $\\frac{1}{4}$ ÷ $\\frac{1}{2}$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "2",
+              "feedback": "That is $\\frac{1}{2}$ ÷ $\\frac{1}{4}$. Which one is divided here?"
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{1}{2}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{1}{8}$",
+              "feedback": "You multiplied the fractions."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one is bigger? Does it fit even once?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$\\frac{1}{2}$ = $\\frac{2}{4}$. 1 fourth ÷ 2 fourths = $\\frac{1}{2}$. Only half of the bigger piece fits.",
+          "difficulty": 0.8
+        }
+      ]
+    },
+    {
+      "id": "try-story",
+      "type": "check",
+      "title": "Find the story",
+      "item": {
+        "id": "which-story",
+        "type": "choice",
+        "skills": ["math.fractions.divide"],
+        "prompt": "Which story fits 2 ÷ $\\frac{1}{3}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2 friends share $\\frac{1}{3}$ of a cake.",
+            "feedback": "That is $\\frac{1}{3}$ ÷ 2."
+          },
+          {
+            "id": "b",
+            "text": "You eat $\\frac{1}{3}$ of 2 cakes.",
+            "feedback": "That is $\\frac{1}{3}$ × 2."
+          },
+          {
+            "id": "c",
+            "text": "You cut 2 cakes into pieces of $\\frac{1}{3}$ cake."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does “divided by $\\frac{1}{3}$” ask?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You ask how many thirds fit into 2 cakes. The answer is 6 pieces.",
+        "difficulty": 0.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Explain it",
+      "body": "When you divide by a number less than 1, the answer is bigger than what you start with. Why does that make sense?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A shorter way”. You will see why people flip the second fraction."
+    }
+  ]
+}

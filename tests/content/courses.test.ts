@@ -1233,6 +1233,24 @@ describe('the lab of Proportions at work', () => {
   })
 })
 
+describe('the lab of Below zero', () => {
+  it('is not fooled by the biggest number behind a minus sign, or by a day just above zero', async () => {
+    const { session, upTo, attempt, act } = await startLab('below-zero', 'ice-station')
+    upTo('find-coldest')
+    act('coldest', 'place', 'mon')
+    expect(session.feedback).toMatchObject({ kind: 'miss' })
+    act('mon', 'pick-up')
+    act('near', 'place', 'fri')
+    expect(session.feedback).toMatchObject({ kind: 'miss' })
+    act('fri', 'pick-up')
+    for (const id of ['find-near', 'find-coldest']) attempt(id)
+    expect(session.isDone('find-near')).toBe(true)
+    upTo('cut-ice')
+    attempt('cut-ice')
+    expect(session.result).toBeTruthy()
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',
