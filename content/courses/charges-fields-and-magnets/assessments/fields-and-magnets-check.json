@@ -10,25 +10,29 @@
   },
   "items": [
     {
-      "id": "check-force",
+      "id": "check-slope",
       "type": "numeric",
       "skills": ["science.physics.field-potential"],
-      "prompt": "A field of 300 N/C pushes on a charge of 2 µC. How many micronewtons is the force?",
+      "prompt": "Two flat plates are 5 cm apart, with 30 V between them. How many V/m is the field?",
       "answer": 600,
-      "unit": "µN",
+      "unit": "V/m",
       "hints": [
         {
-          "text": "Force is charge times field.",
+          "text": "Change the centimeters to meters first.",
           "cost": 0.25
         }
       ],
-      "explanation": "2 × 300 = 600. Micro stays micro.",
+      "explanation": "30 V ÷ 0.05 m = 600 V/m.",
       "difficulty": 2.4,
       "sources": ["nasa-field"],
       "mistakes": [
         {
+          "answer": 6,
+          "feedback": "This is volts per *centimeter*."
+        },
+        {
           "answer": 150,
-          "feedback": "Multiply. Each coulomb gets 300 newtons."
+          "feedback": "Divide the volts by the distance."
         }
       ]
     },
@@ -92,61 +96,60 @@
       ]
     },
     {
-      "id": "check-equal-pair",
-      "type": "choice",
+      "id": "check-two-fields",
+      "type": "numeric",
       "skills": ["science.physics.field-potential"],
-      "prompt": "Two equal *positive* charges are a short way apart. Far away, we call the voltage 0. What is true halfway between them?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Field and voltage are both zero.",
-          "feedback": "The fields are arrows, and they cancel. But are voltages arrows?"
-        },
-        {
-          "id": "b",
-          "text": "The field is zero, but the voltage is not."
-        },
-        {
-          "id": "c",
-          "text": "The voltage is zero, but the field is not.",
-          "feedback": "That is true for one positive and one negative charge."
-        }
-      ],
-      "answer": "b",
+      "prompt": "A charge of +1 nC is on the left, and a charge of +2 nC is on the right. The point P is between them, 0.1 m from the first charge and 0.2 m from the second one. How many N/C is the field at P? (k = 9 × 10⁹ N·m²/C²)",
+      "answer": 450,
+      "unit": "N/C",
       "hints": [
         {
-          "text": "Add the fields as arrows, and the voltages as numbers.",
+          "text": "Work out each field alone. Then ask which way each arrow points.",
           "cost": 0.25
         }
       ],
-      "explanation": "The two arrows cancel. The two voltages are positive numbers, and they add up.",
+      "explanation": "The first charge gives 9 ÷ 0.01 = 900 N/C to the right. The second one gives 18 ÷ 0.04 = 450 N/C to the left. So 450 N/C to the right remain.",
       "difficulty": 3.4,
-      "sources": ["mit-potential", "nasa-field"]
+      "sources": ["nasa-field"],
+      "mistakes": [
+        {
+          "answer": 1350,
+          "feedback": "The two arrows point in opposite directions."
+        },
+        {
+          "answer": 0,
+          "feedback": "The arrows are opposite. But are they equally long?"
+        },
+        {
+          "answer": 900,
+          "feedback": "This is the first charge alone. Add the arrow of the second one."
+        }
+      ]
     },
     {
-      "id": "check-charge",
+      "id": "check-pair-charge",
       "type": "numeric",
       "skills": ["science.physics.capacitor-circuits"],
-      "prompt": "A capacitor of 50 µF is joined to 20 V. How many µC does it hold?",
-      "answer": 1000,
+      "prompt": "Two capacitors of 50 µF each are side by side (in parallel), and joined to 20 V. How many µC do they hold together?",
+      "answer": 2000,
       "unit": "µC",
       "hints": [
         {
-          "text": "How much charge fits for each volt?",
+          "text": "First find the total capacitance.",
           "cost": 0.25
         }
       ],
-      "explanation": "Q = C × V = 50 × 20 = 1,000.",
+      "explanation": "Together they have 100 µF. Q = C × V = 100 × 20 = 2,000.",
       "difficulty": 2.4,
-      "sources": ["nasa-capacitor"],
+      "sources": ["nasa-capacitor", "doe-capacitor"],
       "mistakes": [
         {
-          "answer": 2.5,
-          "feedback": "Multiply. Each volt brings 50 µC."
+          "answer": 1000,
+          "feedback": "This is the charge on one of them."
         },
         {
-          "answer": 10000,
-          "feedback": "This is the energy in µJ. The charge is C × V."
+          "answer": 500,
+          "feedback": "This would be right for two in a row, in series."
         }
       ]
     },
@@ -183,36 +186,31 @@
       "sources": ["nasa-capacitor"]
     },
     {
-      "id": "check-late",
-      "type": "choice",
+      "id": "check-current",
+      "type": "numeric",
       "skills": ["science.physics.capacitor-circuits"],
-      "prompt": "A capacitor charges through a resistor from a 10 V supply. When is the current largest?",
-      "options": [
-        {
-          "id": "a",
-          "text": "at the very start"
-        },
-        {
-          "id": "b",
-          "text": "when the capacitor is half full",
-          "feedback": "By then, the capacitor already pushes back with 5 V."
-        },
-        {
-          "id": "c",
-          "text": "at the end, when the voltage is highest",
-          "feedback": "By then, the capacitor pushes back with 10 V. What is left to drive a current?"
-        }
-      ],
-      "answer": "a",
+      "prompt": "A 10 V supply charges a capacitor through a resistor of 2 kΩ. At this moment, the capacitor has reached 4 V. How many milliamps flow?",
+      "answer": 3,
+      "unit": "mA",
       "hints": [
         {
-          "text": "What drives the current through the resistor?",
+          "text": "What voltage is left for the resistor?",
           "cost": 0.25
         }
       ],
-      "explanation": "At the start, the capacitor is empty. So the whole 10 V drive the current through the resistor.",
+      "explanation": "10 V − 4 V = 6 V are left for the resistor. 6 V ÷ 2,000 Ω = 0.003 A.",
       "difficulty": 2.9,
-      "sources": ["doe-capacitor"]
+      "sources": ["doe-capacitor"],
+      "mistakes": [
+        {
+          "answer": 5,
+          "feedback": "This was the current at the very start. By now, the capacitor pushes back."
+        },
+        {
+          "answer": 2,
+          "feedback": "The 4 V are on the capacitor. How many are on the resistor?"
+        }
+      ]
     },
     {
       "id": "check-log",
@@ -270,67 +268,62 @@
     },
     {
       "id": "check-tilt",
-      "type": "choice",
+      "type": "numeric",
       "skills": ["science.physics.induction"],
-      "prompt": "A coil turns evenly in an even field. At one moment, its flux is zero. What is its voltage at this moment?",
-      "options": [
-        {
-          "id": "a",
-          "text": "also zero",
-          "feedback": "Voltage comes from the *change* in flux, not from the flux."
-        },
-        {
-          "id": "b",
-          "text": "as large as it gets"
-        },
-        {
-          "id": "c",
-          "text": "half of its highest value",
-          "feedback": "How fast does the flux change when it passes through zero?"
-        }
-      ],
-      "answer": "b",
+      "prompt": "A coil with 50 turns faces a field, and the flux through it is 0.06 Wb. In 0.1 s, it is turned by 60°. (cos 60° = 0.5) How many volts is the average voltage?",
+      "answer": 15,
+      "unit": "V",
       "hints": [
         {
-          "text": "Think of the generator when the magnet stands upright.",
+          "text": "What is the flux after the turn? Then find the change.",
           "cost": 0.25
         }
       ],
-      "explanation": "The flux passes from one direction to the other. At this moment, it changes the fastest.",
+      "explanation": "The flux falls to 0.06 × 0.5 = 0.03 Wb. So it changes by 0.03 Wb: 50 × 0.03 ÷ 0.1 = 15.",
       "difficulty": 3.4,
-      "sources": ["mit-faraday"]
+      "sources": ["mit-faraday"],
+      "mistakes": [
+        {
+          "answer": 30,
+          "feedback": "The flux does not fall to zero. How much is left at 60°?"
+        },
+        {
+          "answer": 20,
+          "feedback": "60° is two thirds of 90°, but the flux does not fall evenly with the angle. Use the cosine."
+        }
+      ]
     },
     {
       "id": "check-lenz",
       "type": "choice",
       "skills": ["science.physics.induction"],
-      "prompt": "A generator runs evenly with no lamp joined. Then you switch on a lamp. Your arm keeps the speed the same. What do you notice?",
+      "prompt": "An aluminum disk spins freely. You hold a strong magnet close to its rim, without touching it. What happens?",
       "options": [
         {
           "id": "a",
-          "text": "The crank gets easier, because the current helps to turn it.",
+          "text": "The disk spins faster, because the current pushes it along.",
           "feedback": "Then you would get energy for nothing."
         },
         {
           "id": "b",
-          "text": "Nothing changes, because the magnet and the speed are the same.",
-          "feedback": "The voltage is the same. But now a current flows. What does its field do?"
+          "text": "Nothing happens, because aluminum is not magnetic.",
+          "feedback": "Aluminum conducts. What does a changing flux do in it?"
         },
         {
           "id": "c",
-          "text": "The crank gets harder to turn."
+          "text": "The disk slows down and gets a little warmer."
         }
       ],
       "answer": "c",
       "hints": [
         {
-          "text": "Where does the energy of the lamp come from?",
+          "text": "What does the current work against? And where does the energy go?",
           "cost": 0.25
         }
       ],
-      "explanation": "Now a current flows in the coils. Its field works against the turning of the magnet. The lamp gets its energy from your arm.",
+      "explanation": "The flux changes in each part of the disk that passes the magnet. Currents flow there, and their field works against the motion. The energy of motion turns into heat.",
       "difficulty": 3.4,
-      "sources": ["maglab-lenz"]
+      "sources": ["maglab-lenz", "nasa-flux"]
     },
     {
       "id": "check-transformer",
@@ -347,7 +340,7 @@
       ],
       "explanation": "The voltage is 25 times higher on the second side, so the current is 25 times smaller there: 0.4 × 25 = 10.",
       "difficulty": 3.9,
-      "sources": ["nasa-flux"],
+      "sources": ["doe-transformer"],
       "mistakes": [
         {
           "answer": 0.016,
@@ -360,10 +353,10 @@
       "type": "task",
       "skills": ["science.physics.induction"],
       "prompt": "Show what you know about induction at the generator, with no hints.",
-      "explanation": "The voltage is highest when the magnet stands upright, because the flux changes the fastest there. The second time, it pushes the other way. The voltage appears in the coils. Three times the speed gives three times the voltage.",
+      "explanation": "No flux runs through the coils when the magnet stands upright. At this moment, it changes the fastest. The second time is half a turn later. The voltage appears in the coils. 270 turns in a minute are 4.5 each second, and the magnet turns three times as fast as the crank. So the crank makes 1.5 turns per second.",
       "difficulty": 3.4,
       "points": 3,
-      "goal": "Cut the generator open. In one step, the voltage is highest for the *second* time, and the electrons move back. Set this step. Look closely at the part in which the voltage appears. With 0.5 turns of the crank per second, the highest voltage is 1 V. Set the crank to the speed that gives three times as much.",
+      "goal": "Cut the generator open. In two of the steps, no flux runs through the coils. Set the *second* one of them. Look closely at the part in which the voltage appears. The magnet turns three times for each turn of the crank. Set the crank so that the magnet makes 270 turns in one minute.",
       "materials": [
         {
           "id": "test-generator",
@@ -392,7 +385,7 @@
             },
             {
               "id": "t-step",
-              "instruction": "Set the step in which the voltage is highest for the *second* time.",
+              "instruction": "Set the *second* step in which no flux runs through the coils.",
               "action": "set",
               "target": "test-generator",
               "check": {
@@ -400,7 +393,7 @@
                 "property": "step",
                 "value": 5
               },
-              "feedback": "The magnet stands upright again."
+              "feedback": "How does the magnet stand when no flux runs through the coils?"
             },
             {
               "id": "t-coil",
@@ -410,11 +403,12 @@
               "check": {
                 "type": "done"
               },
-              "feedback": "It is made of many turns of copper wire."
+              "feedback": "It is the part with many turns.",
+              "find": true
             },
             {
               "id": "t-speed",
-              "instruction": "Set the crank to the speed that gives three times 1 V.",
+              "instruction": "Set the crank so that the magnet makes 270 turns in one minute.",
               "action": "set",
               "target": "test-generator",
               "check": {
@@ -422,7 +416,7 @@
                 "property": "crank-speed",
                 "value": 1.5
               },
-              "feedback": "The voltage grows with the speed."
+              "feedback": "First find the turns of the magnet in one second. Then those of the crank."
             }
           ]
         }
