@@ -16,6 +16,23 @@ const { library } = validateContent(readContentFolder('content'))
 // The sample shows the format to authors and is never taught.
 const courses = [...library.courses].filter(([id]) => id !== 'sample-fractions')
 
+/**
+ * Formulas that have words in them. Two amounts of money, as in "$3 and $4", turn into one, unless each dollar sign
+ * is written as \\$. Names of substances and \\text are fine.
+ */
+function wordsInFormulas(value: unknown): string[] {
+  if (typeof value === 'string')
+    return [...value.matchAll(/(?<!\\)\$((?:[^$\\]|\\.)*)\$/gs)]
+      .map(([, tex = '']) => tex)
+      .filter((tex) => /(?<![A-Za-z])[a-z]{3,}/.test(tex.replaceAll(/\\text\{[^}]*\}|\\[A-Za-z]+/g, '')))
+  return value && typeof value === 'object' ? Object.values(value).flatMap(wordsInFormulas) : []
+}
+
+/** Plain text, where a dollar sign is only a dollar sign. */
+const PLAIN = new Set(['name', 'title', 'alt'])
+const markdownOf = (value: unknown): unknown =>
+  JSON.parse(JSON.stringify(value, (key, inner: unknown) => (PLAIN.has(key) ? undefined : inner)))
+
 const itemsOf = ({ lessons, assessments }: CourseContent): Item[] => [
   ...[...lessons.values()].flatMap(({ steps }) =>
     steps.flatMap((step) => (step.type === 'check' ? [step.item, ...(step.others ?? [])] : [])),
@@ -230,6 +247,12 @@ describe.each(courses)('course %s', (id, content) => {
       }
       expect(session.handIn()).toMatchObject({ score: 1, passed: true })
     }
+  })
+
+  it('writes amounts of money so that they do not turn into formulas', () => {
+    const { course, lessons, assessments, labs } = content
+    const texts = [course, ...lessons.values(), ...assessments.values(), ...labs.values()]
+    expect(texts.flatMap((text) => wordsInFormulas(markdownOf(text)))).toEqual([])
   })
 
   it('assesses every skill with an easier, a middle and a harder item', () => {
