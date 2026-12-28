@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-safe-is-safe",
+  "title": "How safe is safe?",
+  "summary": "Use a factor of safety, and choose the wall of the pipe in your power station.",
+  "skills": ["engineering.core.failure-modes", "engineering.core.stress-strain"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 22,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-mode",
+        "type": "choice",
+        "skills": ["engineering.core.failure-modes"],
+        "prompt": "A ladder leg is pushed by the person who climbs. It is long and thin. What do you check first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "fatigue",
+            "feedback": "That needs many loads. First ask if it holds at all."
+          },
+          {
+            "id": "b",
+            "text": "buckling"
+          },
+          {
+            "id": "c",
+            "text": "that it looks strong",
+            "feedback": "Looks are no check."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is it pulled or pushed?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A long, thin part that is pushed can jump out to the side.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Would you stand under it?",
+      "body": "Your calculation says: the hook holds exactly 1,000 kg. Would you stand under 1,000 kg?"
+    },
+    {
+      "id": "factor",
+      "type": "text",
+      "title": "Keep a distance",
+      "body": "You should not, and good engineers don’t either. The load may be larger than you think. The steel may be weaker. A corner may crowd the stress. Your formula leaves things out. So we keep a distance.\n\nThe **factor of safety** is what a part can take, divided by what it has to take. If steel yields at 250 MPa, and the stress is 100 MPa, then the factor against yielding is 2.5.",
+      "sources": ["mst"]
+    },
+    {
+      "id": "how-much",
+      "type": "text",
+      "title": "Who says how much?",
+      "body": "How large should it be? A higher factor means more weight and cost, and also more trust. So codes and standards say it, for each kind of structure. A rocket has to be light, so it gets small factors, and much testing for them. For metal parts, a NASA standard asks for 1.4 against breaking. Where people or loads are less sure, factors are much larger. In a real job, never invent one. Look it up.",
+      "sources": ["nasa"]
+    },
+    {
+      "id": "allowed",
+      "type": "math",
+      "title": "From a check to a choice",
+      "tex": "\\sigma_{allowed} = \\frac{\\sigma_{yield}}{n}",
+      "spoken": "The allowed stress is the yield strength divided by the factor of safety, n.",
+      "body": "Turn the factor around, and you can *choose* a size. First find the stress that you allow. Then make the part so large that the stress stays below it."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A rod must hold 28 kN. Its steel yields at 350 MPa, and the factor shall be 2.5. How large must its cross section be?",
+      "work": ["Allowed stress: $350 \\div 2.5 = 140$ MPa.", "Area: $28{,}000 \\div 140 = 200$ mm²."],
+      "answer": "At least 200 mm². That is a round rod of 16 mm."
+    },
+    {
+      "id": "try-factor",
+      "type": "check",
+      "title": "A hanger rod",
+      "item": {
+        "id": "factor-rod",
+        "type": "numeric",
+        "skills": ["engineering.core.failure-modes"],
+        "prompt": "A hanger rod has a stress of 80 MPa. Its steel yields at 240 MPa. What is its factor of safety against yielding?",
+        "answer": 3,
+        "hints": [
+          {
+            "text": "What can it take, divided by what it has to take?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$240 \\div 80 = 3$.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 160,
+            "feedback": "This is the difference. A factor is a division."
+          },
+          {
+            "answer": 0.33,
+            "feedback": "You divided the wrong way around."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "factor-one",
+          "type": "choice",
+          "skills": ["engineering.core.failure-modes"],
+          "prompt": "A part has a factor of safety of 0.9 against yielding. What does that mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It is safe, because 0.9 is almost 1.",
+              "feedback": "Below 1, it has to take more than it can."
+            },
+            {
+              "id": "b",
+              "text": "It will yield under its load."
+            },
+            {
+              "id": "c",
+              "text": "It has 90% of its strength left.",
+              "feedback": "It has nothing left."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What would exactly 1 mean?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It can take only 90% of what it has to take.",
+          "difficulty": 2.4,
+          "sources": ["mst"]
+        },
+        {
+          "id": "choose-area",
+          "type": "numeric",
+          "skills": ["engineering.core.failure-modes"],
+          "prompt": "A tie rod must hold 45 kN. Its steel yields at 300 MPa. The code asks for a factor of 2 against yielding. How large must the cross section be?",
+          "answer": 300,
+          "unit": "mm²",
+          "hints": [
+            {
+              "text": "Find the allowed stress first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Allowed: $300 \\div 2 = 150$ MPa. $45{,}000 \\div 150 = 300$ mm².",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 150,
+              "feedback": "This is the allowed stress, or an area without a factor."
+            },
+            {
+              "answer": 75,
+              "feedback": "You used the factor the wrong way around."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pipe-wall",
+      "type": "image",
+      "title": "Water in a pipe",
+      "image": {
+        "src": "media/pipe.svg",
+        "alt": "Left: the end of a pipe. Water pushes on its wall from inside. Right: half of the pipe. The water pushes it to the right, and both cut walls pull it back."
+      },
+      "body": "Now the pipe of your power station. The water in it pushes on the wall from inside, everywhere. Cut the pipe in half in your mind. The water pushes the half away, and the two cut walls hold it. So the wall is pulled *around* the pipe, like the hoop of a barrel."
+    },
+    {
+      "id": "hoop",
+      "type": "math",
+      "title": "Hoop stress",
+      "tex": "\\sigma = \\frac{p\\,r}{t}",
+      "spoken": "Hoop stress sigma equals pressure p times radius r divided by wall t.",
+      "body": "$p$ is the pressure, $r$ the inside radius and $t$ the wall. It works for thin walls, up to about a tenth of the radius. The stress *along* the pipe is only half as large. So a pipe that bursts usually splits open along its length.",
+      "sources": ["mst"]
+    },
+    {
+      "id": "station-check",
+      "type": "check",
+      "title": "Choose the wall",
+      "item": {
+        "id": "station-wall",
+        "type": "numeric",
+        "skills": ["engineering.core.failure-modes"],
+        "prompt": "“Pipes, pumps and turbines” hands you the highest pressure, 2.97 MPa. The inside radius is 1,500 mm. The steel yields at 350 MPa, and we want a factor of 2.5. How thick must the wall be at least, in millimeters?",
+        "answer": 31.8,
+        "unit": "mm",
+        "hints": [
+          {
+            "text": "First the allowed stress. Then turn $\\sigma = p\\,r \\div t$ around.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Allowed: $350 \\div 2.5 = 140$ MPa. $t = 2.97 \\times 1500 \\div 140 = 31.8$ mm.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 12.7,
+            "feedback": "You left out the factor of safety."
+          },
+          {
+            "answer": 63.6,
+            "feedback": "You used the full width of 3,000 mm, not the radius."
+          },
+          {
+            "answer": 5.1,
+            "feedback": "You used the factor the wrong way around."
+          }
+        ],
+        "tolerance": 0.3
+      },
+      "others": [
+        {
+          "id": "hoop-stress",
+          "type": "numeric",
+          "skills": ["engineering.core.stress-strain"],
+          "prompt": "A thin pipe has an inside radius of 200 mm and a wall of 5 mm. The pressure in it is 2 MPa. How large is the hoop stress?",
+          "answer": 80,
+          "unit": "MPa",
+          "hints": [
+            {
+              "text": "Pressure times radius, divided by the wall.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2 \\times 200 \\div 5 = 80$ MPa.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 160,
+              "feedback": "You used the full width."
+            },
+            {
+              "answer": 0.05,
+              "feedback": "You divided by the radius and multiplied by the wall."
+            }
+          ]
+        },
+        {
+          "id": "wall-round",
+          "type": "choice",
+          "skills": ["engineering.core.failure-modes"],
+          "prompt": "You find that a wall must be at least 31.8 mm. Steel plates come in 30, 32 and 35 mm. Which one do you take, and why?",
+          "options": [
+            {
+              "id": "a",
+              "text": "30 mm, because it is the closest one below",
+              "feedback": "Then the factor is smaller than you wanted."
+            },
+            {
+              "id": "b",
+              "text": "35 mm, because more is always better",
+              "feedback": "It holds. But over 800 m of pipe, it is a lot of steel for nothing."
+            },
+            {
+              "id": "c",
+              "text": "32 mm, the thinnest one that is thick enough"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "May you round down here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A size that must be “at least” is rounded up, never down. The next plate above 31.8 mm is 32 mm.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "type": "text",
+      "title": "Meets the other disciplines",
+      "body": "*Meets the other disciplines.* You received two things: the torque on the shaft from “Design a machine”, and the highest pressure from “Pipes, pumps and turbines”. You hand on two answers. The shaft holds, with a shear stress of *33 MPa*. The pipe gets a wall of *32 mm*, with a hoop stress of 139 MPa. This wall also sets how fast a wave of pressure runs through the pipe. The fluids course needs that.\n\nWe left out rust, welds, fatigue and the push from outside when the pipe is empty. A real pipe needs all of them, and a code."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "In the lab, you open a test machine, pull a steel sample until it breaks, and find the best way to lay a beam."
+    }
+  ]
+}

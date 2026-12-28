@@ -1,0 +1,324 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-parts-fail",
+  "title": "How parts fail",
+  "summary": "Tell apart overload, buckling and fatigue, and see why corners matter.",
+  "skills": ["engineering.core.failure-modes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-yield",
+        "type": "choice",
+        "skills": ["engineering.core.stress-strain"],
+        "prompt": "A bracket of steel P is bent for good after a storm, but it did not break. What do you know about the stress in it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It stayed below the yield strength.",
+            "feedback": "Then it would have sprung back."
+          },
+          {
+            "id": "b",
+            "text": "It went above the yield strength, but not above the tensile strength."
+          },
+          {
+            "id": "c",
+            "text": "It went above the tensile strength.",
+            "feedback": "Then it would have broken."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens between A and B on the curve?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It stays bent, so it yielded. It holds together, so it did not reach its limit.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A normal flight",
+      "body": "April 28, 1988, near Maui, Hawaii. At a height where the air is thin, about 18 feet of the upper body of a Boeing 737 tears off. A flight attendant is lost. Of 95 people on board, 94 come home. It was a normal flight, with a normal load. The airplane had made 89,680 flights before. So what broke it?",
+      "sources": ["aloha"]
+    },
+    {
+      "id": "overload",
+      "type": "text",
+      "title": "First way: overload",
+      "body": "**Too much at once.** The stress goes above what the material can take. A ductile part bends and warns you. A brittle one snaps. This is the way to fail that you know from the test machine."
+    },
+    {
+      "id": "buckling",
+      "type": "text",
+      "title": "Second way: buckling",
+      "body": "**Too thin to push.** Push on a long ruler from both ends. It jumps out to the side, long before the plastic is crushed. This is **buckling**. It depends on stiffness and shape, not on strength. If you double the length, a slender rod buckles at a *quarter* of the load. So a stronger steel does not help. A thicker or shorter rod does, or a tube.",
+      "sources": ["mst"]
+    },
+    {
+      "id": "buckle-worked",
+      "type": "example",
+      "problem": "A slender rod of 0.5 m buckles at 3,600 N. How much does it carry when it is 1.5 m long, with the same thickness and the same ends?",
+      "work": [
+        "It is three times as long.",
+        "The length counts twice: $3 \\times 3 = 9$.",
+        "So it carries a ninth: $3600 \\div 9 = 400$ N."
+      ],
+      "answer": "400 N. That is why tall scaffolds have braces. They cut one long rod into several short ones."
+    },
+    {
+      "id": "fatigue",
+      "type": "text",
+      "title": "Third way: fatigue",
+      "body": "**Too often.** Bend a paper clip back and forth, and it breaks, although no single bend broke it. The same happens with much smaller loads, after thousands or millions of times. A tiny crack starts. With each load, it grows a little. At some time, the rest is too thin. This is **fatigue**. It gives little warning, unless somebody looks for the cracks."
+    },
+    {
+      "id": "corners",
+      "type": "image",
+      "title": "Corners matter",
+      "image": {
+        "src": "media/windows.svg",
+        "alt": "Two metal sheets that are pulled to both sides, each with a hole in the middle. The hole in P has sharp corners. The hole in Q has round corners."
+      },
+      "body": "Where do cracks start? Where the stress is highest: at holes, sharp corners, scratches and welds. The force has to flow around a hole, and it crowds together there. The sharper the corner, the worse. This is a **stress concentration**.\n\nIn 1954, two Comet jets broke up in the air. In a test tank, another one tore at the corner of a squarish window, after thousands of pressure loads. Look at the windows of a jet today: their corners are round.",
+      "sources": ["comet"]
+    },
+    {
+      "id": "aloha-why",
+      "type": "text",
+      "title": "What broke it",
+      "body": "Back to Hawaii. An airplane is pumped up for each flight, and let down again. Each time, its skin is pulled a little. Tiny cracks grew at the rivet holes, many in one row. Then they joined all at once. The investigators said that the airline’s maintenance had not found the damage. Today, rules ask for special care with old airplanes.",
+      "sources": ["aloha"]
+    },
+    {
+      "id": "try-mode",
+      "type": "check",
+      "title": "What broke the axle?",
+      "item": {
+        "id": "which-mode",
+        "type": "choice",
+        "skills": ["engineering.core.failure-modes"],
+        "prompt": "The axle of a wagon breaks on a flat road, with half of its usual load. The break shows a smooth, dark part and a small, rough, bright part. What happened?",
+        "options": [
+          {
+            "id": "a",
+            "text": "overload, because it broke",
+            "feedback": "The load was only half as large as usual."
+          },
+          {
+            "id": "b",
+            "text": "fatigue: a crack grew for a long time, and then the rest gave way"
+          },
+          {
+            "id": "c",
+            "text": "buckling, because an axle is long",
+            "feedback": "Buckling comes from a push along the length. An axle is bent."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Was the load high? What does the old, dark part tell you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The smooth part is the old crack. The rough part broke at the end. An axle that turns is bent up and down with each turn.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "strut-mode",
+          "type": "choice",
+          "skills": ["engineering.core.failure-modes"],
+          "prompt": "A thin tent pole is pushed from both ends. It jumps out to the side. When you let go, it is straight again. What was this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "buckling"
+            },
+            {
+              "id": "b",
+              "text": "fatigue",
+              "feedback": "It happened the first time, not after many loads."
+            },
+            {
+              "id": "c",
+              "text": "yielding",
+              "feedback": "Then it would stay bent."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which way was it pushed?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It bent out under a push along its length, and it did not even yield.",
+          "difficulty": 2.4,
+          "sources": ["mst"]
+        },
+        {
+          "id": "buckle-length",
+          "type": "numeric",
+          "skills": ["engineering.core.failure-modes"],
+          "prompt": "A slender rod of 1 m buckles at 800 N. The same rod is made 2 m long, with the same ends. At which load does it buckle?",
+          "answer": 200,
+          "unit": "N",
+          "hints": [
+            {
+              "text": "The length counts twice.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Twice the length means a quarter of the load: $800 \\div 4 = 200$ N.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 400,
+              "feedback": "The length is squared."
+            },
+            {
+              "answer": 1600,
+              "feedback": "A longer rod buckles earlier."
+            },
+            {
+              "answer": 800,
+              "feedback": "A long ruler buckles much more easily than a short one."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-fix",
+      "type": "check",
+      "title": "Stop the crack",
+      "item": {
+        "id": "fix-crack",
+        "type": "choice",
+        "skills": ["engineering.core.failure-modes"],
+        "prompt": "A machine arm has a sharp inside corner. After a year, all arms show a small crack there. Which change is best?",
+        "image": {
+          "src": "media/windows.svg",
+          "alt": "Two metal sheets that are pulled to both sides, each with a hole in the middle. The hole in P has sharp corners. The hole in Q has round corners."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "a round corner, so that the stress spreads out"
+          },
+          {
+            "id": "b",
+            "text": "a coat of paint, so that the crack does not show",
+            "feedback": "Then nobody would find it in time."
+          },
+          {
+            "id": "c",
+            "text": "the same arm in a color that people see better",
+            "feedback": "The stress stays the same."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Why did the crack start just there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The corner makes the stress high. A round corner makes it smaller, and fatigue takes much longer to start.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "sharp-hole",
+          "type": "choice",
+          "skills": ["engineering.core.failure-modes"],
+          "prompt": "Both sheets are pulled again and again. Which one will probably crack first?",
+          "image": {
+            "src": "media/windows.svg",
+            "alt": "Two metal sheets that are pulled to both sides, each with a hole in the middle. The hole in P has sharp corners. The hole in Q has round corners."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "P, at a corner of its hole"
+            },
+            {
+              "id": "b",
+              "text": "Q, because round holes are weaker",
+              "feedback": "Round corners spread the stress."
+            },
+            {
+              "id": "c",
+              "text": "both at the same time, because the holes have the same width",
+              "feedback": "The shape of the corners makes the difference."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Where must the force make the sharpest turn?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Sharp corners crowd the stress together.",
+          "difficulty": 2.4,
+          "sources": ["comet"]
+        },
+        {
+          "id": "stronger-steel",
+          "type": "choice",
+          "skills": ["engineering.core.failure-modes"],
+          "prompt": "A thin steel strut buckled. Someone wants to replace it with a strut of the same size, in steel of twice the strength. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It carries twice as much.",
+              "feedback": "This would be right for a pull."
+            },
+            {
+              "id": "b",
+              "text": "It carries less, because strong steel is brittle.",
+              "feedback": "It does not even get close to breaking."
+            },
+            {
+              "id": "c",
+              "text": "It buckles at about the same load."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which number of the steel counts for buckling?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Buckling depends on stiffness, shape and length. All kinds of steel are about equally stiff.",
+          "difficulty": 3.4,
+          "sources": ["mst"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Look for cracks",
+      "body": "Look for a part near you that is loaded again and again: a hinge, a crank, a handle. Where would a crack start? Could you see it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “How safe is safe?”. You choose the wall of a pipe that holds back a lake."
+    }
+  ]
+}

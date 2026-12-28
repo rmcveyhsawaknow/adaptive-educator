@@ -1,0 +1,276 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "force-on-each-square",
+  "title": "Force on each square millimeter",
+  "summary": "Work out stress and strain, and how far a bar stretches.",
+  "skills": ["engineering.core.stress-strain"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A heavier elevator",
+      "body": "A steel cable carries an elevator. A second elevator is ten times as heavy. Does it need steel that is ten times as strong? Or is there an easier way?"
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course can do",
+      "body": "This course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs."
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "Same pull, two bars",
+      "image": {
+        "src": "media/two-bars.svg",
+        "alt": "Two bars, each pulled with 10 kN at both ends. The thin bar has a cross section of 50 square millimeters, the thick bar 200."
+      },
+      "body": "The same pull is hard for a thin bar and easy for a thick one. What counts is the force on each square millimeter of the **cross section**, the face that you see when you cut the bar straight through. This is the **stress**."
+    },
+    {
+      "id": "stress",
+      "type": "math",
+      "title": "Stress",
+      "tex": "\\sigma = \\frac{F}{A}",
+      "spoken": "Stress sigma equals force F divided by area A.",
+      "body": "The unit is the pascal, one newton on a square meter. That is tiny. So engineers use the megapascal: *1 MPa is 1 newton on each square millimeter*.\n\nThin bar: $10{,}000 \\div 50 = 200$ MPa. Thick bar: $10{,}000 \\div 200 = 50$ MPa.",
+      "sources": ["mst"]
+    },
+    {
+      "id": "strain",
+      "type": "math",
+      "title": "Strain",
+      "tex": "\\varepsilon = \\frac{\\Delta L}{L}",
+      "spoken": "Strain epsilon equals the change in length, delta L, divided by the length L.",
+      "body": "Everything stretches when you pull on it, also steel. A long bar stretches more than a short one. So we divide by the length. This is the **strain**. It has no unit, and people often give it in percent. A bar of 2,000 mm that gets 1 mm longer has a strain of $1 \\div 2000 = 0.0005$, or 0.05%.",
+      "sources": ["mst"]
+    },
+    {
+      "id": "hooke",
+      "type": "math",
+      "title": "How stiff is it?",
+      "tex": "\\sigma = E \\cdot \\varepsilon",
+      "spoken": "Stress equals E times strain.",
+      "body": "As long as the bar springs back, stress and strain grow together. The number $E$ says how *stiff* the material is. It is called **Young’s modulus**. In this course, we take 200 GPa for steel, which is 200,000 MPa, and 69 GPa for aluminum. So at the same stress, aluminum stretches almost three times as much.",
+      "sources": ["mst"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A steel rod is 3 m long and has a cross section of 100 mm². It holds 12 kN. How much longer does it get?",
+      "work": [
+        "Stress: $12{,}000 \\div 100 = 120$ MPa.",
+        "Strain: $120 \\div 200{,}000 = 0.0006$.",
+        "Longer by: $0.0006 \\times 3000 = 1.8$ mm."
+      ],
+      "answer": "1.8 mm. You would not see it. But a machine that must be exact to 0.01 mm would notice."
+    },
+    {
+      "id": "try-stress",
+      "type": "check",
+      "title": "Stress in a rod",
+      "item": {
+        "id": "rod-stress",
+        "type": "numeric",
+        "skills": ["engineering.core.stress-strain"],
+        "prompt": "A rod of 25 mm² holds a lamp and its frame, together 2,000 N. How large is the stress in the rod?",
+        "answer": 80,
+        "unit": "MPa",
+        "hints": [
+          {
+            "text": "Force divided by area. A newton on a square millimeter is a megapascal.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$2000 \\div 25 = 80$ MPa.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 50000,
+            "feedback": "You multiplied. Divide the force by the area."
+          },
+          {
+            "answer": 8,
+            "feedback": "Check the zeros: how many times does 25 fit into 2,000?"
+          },
+          {
+            "answer": 0.0125,
+            "feedback": "You divided the area by the force."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "thicker",
+          "type": "choice",
+          "skills": ["engineering.core.stress-strain"],
+          "prompt": "You change a rod for one with twice the cross section. The load stays the same. What happens to the stress?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It doubles.",
+              "feedback": "More area shares the same force."
+            },
+            {
+              "id": "b",
+              "text": "It is half as large."
+            },
+            {
+              "id": "c",
+              "text": "It stays the same, because the load is the same.",
+              "feedback": "The load is the same, but more square millimeters carry it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How many square millimeters share the load?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Twice as many square millimeters share the same force.",
+          "difficulty": 2.4,
+          "sources": ["mst"]
+        },
+        {
+          "id": "round-rod",
+          "type": "numeric",
+          "skills": ["engineering.core.stress-strain"],
+          "prompt": "A round rod is 20 mm thick. It holds 31.4 kN. How large is the stress? Use $\\pi = 3.14$.",
+          "answer": 100,
+          "unit": "MPa",
+          "hints": [
+            {
+              "text": "The area of a circle uses the radius, not the thickness.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$A = 3.14 \\times 10^2 = 314$ mm². $31{,}400 \\div 314 = 100$ MPa.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 25,
+              "feedback": "You used 20 mm as the radius."
+            },
+            {
+              "answer": 500,
+              "feedback": "You used the way around the circle. The area is π times the radius squared."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-stretch",
+      "type": "check",
+      "title": "A long cable",
+      "item": {
+        "id": "wire-stretch",
+        "type": "numeric",
+        "skills": ["engineering.core.stress-strain"],
+        "prompt": "A steel cable is 50 m long. The stress in it is 100 MPa. Use $E = 200{,}000$ MPa. How many millimeters longer does it get?",
+        "answer": 25,
+        "unit": "mm",
+        "hints": [
+          {
+            "text": "Find the strain first. Then multiply by the length in millimeters.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Strain: $100 \\div 200{,}000 = 0.0005$. Length: $0.0005 \\times 50{,}000 = 25$ mm.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 0.025,
+            "feedback": "This is in meters."
+          },
+          {
+            "answer": 0.0005,
+            "feedback": "This is the strain. Multiply it by the length."
+          },
+          {
+            "answer": 2.5,
+            "feedback": "50 m are 50,000 mm."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "strain-only",
+          "type": "numeric",
+          "skills": ["engineering.core.stress-strain"],
+          "prompt": "A bar of 400 mm gets 2 mm longer. What is its strain, in *percent*?",
+          "answer": 0.5,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Divide the change by the length. Then make it percent.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$2 \\div 400 = 0.005$, and this is 0.5%.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 0.005,
+              "feedback": "This is the strain as a number. Times 100, it is percent."
+            },
+            {
+              "answer": 200,
+              "feedback": "You divided the wrong way around."
+            },
+            {
+              "answer": 8,
+              "feedback": "You multiplied 2 by 4."
+            }
+          ]
+        },
+        {
+          "id": "swap-metal",
+          "type": "choice",
+          "skills": ["engineering.core.stress-strain"],
+          "prompt": "A steel rod stretches too much. The stress in it is far below what the steel can take. What helps?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a stronger kind of steel with the same E",
+              "feedback": "Strength is not stiffness. With the same E and the same area, it stretches just as much."
+            },
+            {
+              "id": "b",
+              "text": "a thicker rod of the same steel"
+            },
+            {
+              "id": "c",
+              "text": "an aluminum rod of the same size",
+              "feedback": "Aluminum has a smaller E, so it stretches almost three times as much."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which number says how far it stretches, and which one when it breaks?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A larger area makes the stress smaller, and so the strain, too. Kinds of steel differ a lot in strength, but hardly in stiffness.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Around you",
+      "body": "So the heavier elevator gets ten times the cross section, for example more cables. Look at a rope, a chain or a hook near you. Where is its cross section smallest?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Pull it until it breaks”. A bar tells you its strength only once."
+    }
+  ]
+}

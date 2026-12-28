@@ -1,0 +1,327 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "tensile-tester",
+  "name": "Tensile test machine",
+  "kind": "machine",
+  "summary": "A machine that pulls a steel bar until it breaks. It measures how hard it pulls and how far the bar stretches.",
+  "cut": {
+    "axis": "z",
+    "at": 0.0004,
+    "keeps": -1,
+    "removes": "the front half of the base, columns, crosshead and grips"
+  },
+  "groups": [
+    {
+      "id": "drive",
+      "name": "Drive"
+    },
+    {
+      "id": "frame",
+      "name": "Frame"
+    },
+    {
+      "id": "holding",
+      "name": "What holds the sample"
+    },
+    {
+      "id": "measuring",
+      "name": "What measures"
+    },
+    {
+      "id": "tested",
+      "name": "What is tested"
+    }
+  ],
+  "parts": [
+    {
+      "id": "base",
+      "name": "Base",
+      "about": "The heavy box at the bottom. It hides the motor and the belt, and it carries the columns and the lower grip.",
+      "layer": "shell",
+      "group": "frame",
+      "sources": ["manual"]
+    },
+    {
+      "id": "columns",
+      "name": "Columns",
+      "about": "Two tall covers with a plate on top. Each hides a screw. They are open toward the middle, so that the crosshead can move.",
+      "layer": "shell",
+      "group": "frame",
+      "sources": ["manual"]
+    },
+    {
+      "id": "motor",
+      "name": "Motor",
+      "about": "A dark electric motor in the base. A computer tells it how fast to turn.",
+      "layer": "inside",
+      "group": "drive",
+      "sources": ["manual"]
+    },
+    {
+      "id": "belt",
+      "name": "Belt and wheels",
+      "about": "A toothed belt around three wheels. It lets the motor turn both screws at the same speed.",
+      "layer": "inside",
+      "group": "drive",
+      "sources": ["manual"]
+    },
+    {
+      "id": "screws",
+      "name": "Screws",
+      "about": "Two long steel screws, one in each column. They turn slowly and stay at the same height.",
+      "layer": "inside",
+      "group": "drive",
+      "sources": ["manual"]
+    },
+    {
+      "id": "nuts",
+      "name": "Nuts",
+      "about": "One at each end of the crosshead. They can’t turn, so a turning screw lifts them.",
+      "layer": "inside",
+      "group": "drive",
+      "sources": ["manual"],
+      "cut": true
+    },
+    {
+      "id": "crosshead",
+      "name": "Crosshead",
+      "about": "The thick beam between the columns. It moves up and pulls the upper grip with it.",
+      "layer": "shell",
+      "group": "frame",
+      "sources": ["manual"]
+    },
+    {
+      "id": "load-cell",
+      "name": "Load cell",
+      "about": "A blue can between the crosshead and the upper grip. All of the pull goes through it, so it can measure the force.",
+      "layer": "shell",
+      "group": "measuring",
+      "sources": ["manual", "quality"]
+    },
+    {
+      "id": "foils",
+      "name": "Post with foils",
+      "about": "A steel post in the load cell. It stretches a tiny bit when it is pulled. Thin foils on it stretch too, and this changes how well they carry current.",
+      "layer": "inside",
+      "group": "measuring",
+      "sources": ["quality"]
+    },
+    {
+      "id": "grips",
+      "name": "Grips",
+      "about": "Two steel blocks, one above and one below the sample. Each has a hollow that gets narrow toward the sample.",
+      "layer": "shell",
+      "group": "holding",
+      "sources": ["manual", "wedge"]
+    },
+    {
+      "id": "wedges",
+      "name": "Wedges",
+      "about": "Two in each grip. The harder the sample pulls, the farther they slide into the narrow end, and the tighter they hold.",
+      "layer": "inside",
+      "group": "holding",
+      "sources": ["wedge"],
+      "cut": true
+    },
+    {
+      "id": "sample",
+      "name": "Sample",
+      "about": "A round steel bar. Its ends are thick for the grips. Its middle is thin and even, so it breaks there. Two dark rings mark the length that is measured.",
+      "layer": "outside",
+      "group": "tested",
+      "sources": ["uml"]
+    },
+    {
+      "id": "extensometer",
+      "name": "Extensometer",
+      "about": "A small gauge with two arms on the rings of the sample. It measures how far the rings move apart.",
+      "layer": "outside",
+      "group": "measuring",
+      "sources": ["quality", "uml"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "hold",
+      "name": "Hold the sample",
+      "body": "The wedges hold the thick ends. The crosshead stands still, so nothing pulls yet.",
+      "parts": ["wedges", "sample", "grips"],
+      "at": 0.04,
+      "closeUp": "wedges",
+      "sources": ["wedge"]
+    },
+    {
+      "id": "spring",
+      "name": "Pull a little",
+      "body": "The motor turns the screws, and the crosshead goes up. The sample stretches by about an eighth of a millimeter. You can’t see it, but the extensometer can. Let go now, and the sample springs back.",
+      "parts": ["screws", "crosshead", "extensometer", "sample"],
+      "at": 0.255,
+      "sources": ["manual", "washington"]
+    },
+    {
+      "id": "yield",
+      "name": "It gives way",
+      "body": "At 250 MPa the steel yields. It gets longer, although the pull does not grow. From now on, it stays longer when you let go.",
+      "parts": ["sample", "extensometer"],
+      "at": 0.41,
+      "closeUp": "sample",
+      "sources": ["washington"]
+    },
+    {
+      "id": "harden",
+      "name": "It gets stronger",
+      "body": "The steel hardens while it stretches. The whole thin part gets longer and thinner. At 400 MPa it reaches its highest stress.",
+      "parts": ["sample", "crosshead"],
+      "at": 0.61,
+      "closeUp": "sample",
+      "sources": ["washington"]
+    },
+    {
+      "id": "neck",
+      "name": "A neck forms",
+      "body": "Now one place gets thinner faster than the rest. This is the neck. The machine needs less and less force. The extensometer came off before, so that the break can’t hurt it.",
+      "parts": ["sample"],
+      "at": 0.84,
+      "closeUp": "sample",
+      "sources": ["washington", "uml"]
+    },
+    {
+      "id": "break",
+      "name": "It breaks",
+      "body": "The sample breaks in the neck. One end is like a cup, and the other fits into it. The two pieces are now longer together than the bar was.",
+      "parts": ["sample", "grips"],
+      "at": 0.95,
+      "closeUp": "sample",
+      "sources": ["princeton"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "settings": [
+    {
+      "property": "pull",
+      "name": "pull on the sample",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "value": 10,
+      "unit": "kN"
+    }
+  ],
+  "readings": [
+    {
+      "property": "stress",
+      "name": "stress in the thin part",
+      "setting": "pull",
+      "from": 0,
+      "to": 240,
+      "unit": "MPa"
+    },
+    {
+      "property": "stretch",
+      "name": "stretch between the rings",
+      "setting": "pull",
+      "from": 0,
+      "to": 0.12,
+      "unit": "mm"
+    }
+  ],
+  "facts": [
+    {
+      "text": "The numbers of the slider are for a thin part of 100 square millimeters and rings that are 100 mm apart. One kilonewton then makes a stress of 10 MPa.",
+      "sources": ["washington"]
+    },
+    {
+      "text": "Up to 24 kN, this steel springs back. If you double the pull, you double the stretch.",
+      "sources": ["washington"]
+    },
+    {
+      "text": "The load cell sits between the sample and the crosshead. So the force that it shows is the force in the sample.",
+      "sources": ["manual"]
+    },
+    {
+      "text": "After the neck starts, the stress in the test report falls. It is worked out with the first area. In the thin neck itself, the stress still rises.",
+      "sources": ["uml"]
+    }
+  ],
+  "simplifies": [
+    "The sample is drawn thicker than one with 100 square millimeters, so that the neck can be seen.",
+    "The slider shows only the first part of the test, in which the steel springs back. It does not move the picture.",
+    "A real test like this takes minutes. Here it takes seconds.",
+    "The stresses are typical for a common building steel. Each real steel has its own.",
+    "The upper wedges and grip stay in place in their block. In a real grip, the wedges slide a little.",
+    "The belt does not move in the picture, only its wheels do. Its teeth are not drawn.",
+    "Real machines have bearings at both ends of the screws, guides for the crosshead, cables, a control panel and a clear shield. They are left out.",
+    "The foils are drawn larger than they are, and the wires on them are left out.",
+    "The colors only tell the parts apart."
+  ],
+  "sources": [
+    {
+      "id": "manual",
+      "title": "Model 4465 tensile test machine, operator’s manual M10-24400-1",
+      "publisher": "Instron, on the pages of the University of Cincinnati",
+      "url": "https://www.eng.uc.edu/~beaucag/Classes/Characterization/M10-24400-1-2%20(4465%20manual).pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "two column covers which enclose the leadscrews",
+        "The leadscrews are a highly efficient ball screw type"
+      ]
+    },
+    {
+      "id": "wedge",
+      "title": "Mechanical Wedge Action Grips",
+      "publisher": "Instron",
+      "url": "https://www.instron.com/en/products/testing-accessories/grips/mechanical-wedge-action-grips/",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["After initial specimen contact, gripping force increases as the testing load increases."]
+    },
+    {
+      "id": "quality",
+      "title": "The Universality of a Universal Testing Machine",
+      "publisher": "Quality Magazine",
+      "url": "https://qualitymag.com/articles/93903-the-universality-of-a-universal-testing-machine",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "A strain gage-based load cell is at the heart of most measurement systems within a UTM.",
+        "An extensometer physically clamps to two points on the sample and measures the stretch or compression between them."
+      ]
+    },
+    {
+      "id": "uml",
+      "title": "Tensile test fundamentals, lecture notes for CIVE.3110",
+      "publisher": "University of Massachusetts Lowell",
+      "url": "https://faculty.uml.edu/tzuyang_yu/Teaching/documents/CIVE.3110_LN01_TensileTest_Fundamentals.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "usually less than the maximum tensile strength because necking reduces the cross-sectional area"
+      ]
+    },
+    {
+      "id": "princeton",
+      "title": "Table of materials pictures: ductile fracture",
+      "publisher": "Princeton University, Mechanical and Aerospace Engineering",
+      "url": "https://www.princeton.edu/~maelabs/hpt/materials/mater_24.htm",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["ductile cup-cone fracture surface"]
+    },
+    {
+      "id": "washington",
+      "title": "Stress-Strain Curves",
+      "publisher": "G. Miller, University of Washington",
+      "url": "https://faculty.washington.edu/gmiller/WebMoM/MoMpdf/StressStrainCurves.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "As the capacity for perfectly plastic deformation is used up, strain hardening begins.",
+        "The specimen begins to neck down and the load begins to decrease."
+      ]
+    }
+  ]
+}
