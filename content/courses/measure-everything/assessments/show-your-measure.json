@@ -127,11 +127,11 @@
       "type": "task",
       "skills": ["math.measurement.convert-units"],
       "prompt": "Show what you know about seconds and minutes, with no hints. The clock ticks once in each second.",
-      "explanation": "Half a minute is 30 seconds, so the clock ticks 30 times. The red second hand is then half of the way around its small ring.",
+      "explanation": "A minute has 60 seconds. A quarter of 60 is 15, so the clock ticks 15 times. The red second hand is then a quarter of the way around its small ring.",
       "difficulty": -0.7,
-      "points": 3,
-      "sources": ["hsw-clock"],
-      "goal": "First, set the clock to the step in which it has ticked for half a minute. Next, look closely at the hand that goes around once in a minute. Then set the step in which a whole minute has gone by.",
+      "points": 2,
+      "sources": ["wiki-anchor", "wiki-clock"],
+      "goal": "First, set the clock to the step in which it has ticked for a quarter of a minute. Then look closely at the hand that goes around once in a minute.",
       "materials": [
         {
           "id": "test-clock",
@@ -147,8 +147,8 @@
           "ordered": true,
           "steps": [
             {
-              "id": "t-half",
-              "instruction": "Set the step in which the clock has ticked for half a minute.",
+              "id": "t-quarter",
+              "instruction": "Set the step in which the clock has ticked for a quarter of a minute.",
               "action": "set",
               "target": "test-clock",
               "check": {
@@ -156,7 +156,7 @@
                 "property": "step",
                 "value": 3
               },
-              "feedback": "How many seconds are half a minute? Each tick is one second."
+              "feedback": "Cut 60 seconds into four equal parts. Each tick is one second."
             },
             {
               "id": "t-hand",
@@ -167,18 +167,6 @@
                 "type": "done"
               },
               "feedback": "That one is slower. Which hand goes on with each tick?"
-            },
-            {
-              "id": "t-whole",
-              "instruction": "Set the step in which a whole minute has gone by.",
-              "action": "set",
-              "target": "test-clock",
-              "check": {
-                "type": "equals",
-                "property": "step",
-                "value": 4
-              },
-              "feedback": "How many ticks are a whole minute?"
             }
           ]
         }

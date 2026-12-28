@@ -1,8 +1,20 @@
 // A pendulum clock as a small model. The cut takes away the front of the case and the middle of the dial, so that
 // the wheels show. The ring with the minutes and the hands stay. How it moves is in pendulum-clock-motion.ts.
-import { BoxGeometry, CircleGeometry, Path, Shape, Vector3 } from 'three'
+import { BoxGeometry, CircleGeometry, Path, Shape, Vector2, Vector3 } from 'three'
 import type { Pose, StudySource, Tier } from './kit.ts'
-import { escapeAt, greatAt, hourAt, middleAt, minuteAt, swingAt, TEETH } from './pendulum-clock-motion.ts'
+import {
+  armOutline,
+  escapeAt,
+  escapeOutline,
+  greatAt,
+  HANGS,
+  hourAt,
+  middleAt,
+  minuteAt,
+  swingAt,
+  TEETH,
+  WHEEL,
+} from './pendulum-clock-motion.ts'
 import { smoothPath, turned, workshop } from './parts.ts'
 
 const { PI, atan2, cos, hypot, sin } = Math
@@ -25,11 +37,11 @@ const COLORS = {
 
 /** The axles, seen from the front. */
 const C = { x: 0, y: 0 }
-const E = { x: 0, y: 0.055, r: 0.028 }
+const E = { x: 0, y: 0.055, r: WHEEL }
 const M = { x: 0.05, y: 0.03 }
 const G = { x: -0.041, y: -0.049 }
-/** The anchor and the pendulum hang here. Its two arms touch the wheel an eighth of a turn from its top. */
-const P = { x: 0, y: E.y + E.r * Math.SQRT2 }
+/** The anchor and the pendulum hang here. */
+const P = { x: 0, y: E.y + HANGS }
 /** How deep the wheels lie. */
 const Z = { escape: -0.014, minute: -0.029, middle: -0.041, great: -0.053, drum: -0.067, pendulum: -0.086 }
 const BOB = -0.205
@@ -132,25 +144,9 @@ export function build(tier: Tier): StudySource {
     COLORS.back,
   )
 
-  // --- The wheel at the anchor. Its teeth are thin and lean forward ---
+  // --- The wheel at the anchor. ---
   const escape = body('escape-wheel')
-  const rim = new Shape()
-  for (let i = 0; i < TEETH.escape; i++) {
-    // A tooth rests on the left arm at the start, an eighth of a turn from the top
-    const at = (3 * PI) / 4 + (i / TEETH.escape) * 2 * PI
-    const step = (2 * PI) / TEETH.escape
-    for (const [share, r] of [
-      [0.02, E.r],
-      [0.3, E.r * 0.84],
-      [0.86, E.r * 0.84],
-      [0.96, E.r],
-    ] as const) {
-      const turn = at + share * step
-      if (i || share > 0.02) rim.lineTo(r * cos(turn), r * sin(turn))
-      else rim.moveTo(r * cos(turn), r * sin(turn))
-    }
-  }
-  rim.closePath()
+  const rim = new Shape(escapeOutline().map(([x, y]) => new Vector2(x, y)))
   rim.holes.push(new Path().absarc(0, 0, E.r * 0.68, 0, 2 * PI, true))
   escape(extruded(rim, 0.003, 0, by(16, 34, 50)).translate(0, 0, Z.escape), 'paint', COLORS.escape)
   for (let i = 0; i < 4; i++)
@@ -171,20 +167,8 @@ export function build(tier: Tier): StudySource {
 
   // --- Anchor and pendulum. They swing together around the same axle ---
   const anchor = body('anchor')
-  const tip = E.r * 0.7071
-  for (const side of [1, -1]) {
-    // The arm ends where the edge of the wheel is, at an eighth of a turn
-    const arm = new Shape()
-    const [x, y] = [side * tip * 1.012, E.y + tip * 1.012 - P.y]
-    arm.moveTo(0, 0.0042)
-    arm.lineTo(side * 0.017, 0.0005)
-    arm.lineTo(side * 0.0262, -0.012)
-    arm.lineTo(x + side * 0.0026, y + 0.0022)
-    arm.lineTo(x, y)
-    arm.lineTo(x - side * 0.001, y + 0.0062)
-    arm.lineTo(side * 0.0128, -0.0052)
-    arm.lineTo(0, -0.0034)
-    arm.closePath()
+  for (const side of [1, -1] as const) {
+    const arm = new Shape(armOutline(side).map(([x, y]) => new Vector2(x, y)))
     anchor(extruded(arm, 0.0034, 0, 1).translate(0, 0, Z.escape), 'paint', COLORS.anchor)
   }
   anchor(axle(-0.088, -0.008, 0.002), 'machined', COLORS.steel)

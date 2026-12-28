@@ -3,6 +3,8 @@ import model from '../../content/models/felt-tent.json'
 import {
   bedsAt,
   crownAt,
+  crownPlaceAt,
+  PIPE,
   polesAt,
   roofFeltAt,
   smokeAt,
@@ -31,6 +33,17 @@ describe('the ger', () => {
       if (polesAt(phase) > 0.01) expect(crownAt(phase)).toBeCloseTo(1, 6)
       if (crownAt(phase) > 0.01) expect(wallAt(phase)).toBeCloseTo(1, 6)
       if (wallFeltAt(phase) > 0.01) expect(polesAt(phase)).toBeCloseTo(1, 6)
+    }
+  })
+
+  it('lifts the crown over the pipe of the stove', () => {
+    // While it stands in its place, the pipe goes through the small ring in its middle
+    for (let phase = 0; phase <= 1; phase += 0.0005) {
+      const [x, y, z] = crownPlaceAt(phase)
+      if (y - 0.0035 > PIPE.top) continue
+      const straightUp = Math.hypot(x, z) < 0.002
+      const beside = Math.hypot(x - PIPE.x, z - PIPE.z) > 0.034 + 0.0035 + PIPE.r
+      expect(straightUp || beside, `at ${phase}`).toBe(true)
     }
   })
 

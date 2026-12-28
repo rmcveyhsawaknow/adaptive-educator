@@ -177,11 +177,11 @@
       "type": "task",
       "skills": ["geography.regions.compare-places"],
       "prompt": "Show how a home can fit the place where it stands, with no hints.",
-      "explanation": "The felt keeps the cold wind out. Without the felt you see the frame. The frame comes apart, so that the family can take the home along.",
+      "explanation": "The felt keeps the cold wind out. The roof and the wall come apart, so that the family can take the home along.",
       "difficulty": -0.9,
       "points": 3,
-      "sources": ["ger", "natgeo-yurt"],
-      "goal": "First, look closely at the part of the ger that keeps the cold wind out. Next, set the step in which only this cover is off, and the whole frame still stands. Then look closely at the straight sticks that hold up the roof.",
+      "sources": ["ger", "uw-dwellings", "af-ger"],
+      "goal": "First, look closely at the part of the ger that keeps the cold wind out. Next, set the step in which the roof is down, but the round wall still stands. Then look closely at the many sticks that went from the wall up to the ring.",
       "materials": [
         {
           "id": "test-ger",
@@ -208,25 +208,25 @@
             },
             {
               "id": "t-off",
-              "instruction": "Set the step in which only the cover is off, and the whole frame still stands.",
+              "instruction": "Set the step in which the roof is down, but the round wall still stands.",
               "action": "set",
               "target": "test-ger",
               "check": {
                 "type": "equals",
                 "property": "step",
-                "value": 2
+                "value": 3
               },
-              "feedback": "Is the cover off in this step? And does the roof still stand?"
+              "feedback": "Look at the roof. Then look at the wall. Which of them is still in its place?"
             },
             {
               "id": "t-poles",
-              "instruction": "Look closely at the straight sticks that hold up the roof.",
+              "instruction": "Look closely at the many sticks that went from the wall up to the ring.",
               "action": "inspect",
               "target": "test-ger-poles",
               "check": {
                 "type": "done"
               },
-              "feedback": "That is another part. Which sticks go from the wall up to the ring?"
+              "feedback": "That is another part. These sticks are straight, and there are many of them."
             }
           ]
         }

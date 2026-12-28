@@ -34,7 +34,8 @@
       "name": "Second hand",
       "about": "A short, red hand in the small ring. It goes on a little with each tick, and once around in 60 seconds.",
       "layer": "outside",
-      "group": "show"
+      "group": "show",
+      "sources": ["wiki-anchor"]
     },
     {
       "id": "minute-hand",
@@ -70,15 +71,15 @@
       "about": "A long rod with a heavy, round piece of brass at its end. It swings from side to side.",
       "layer": "inside",
       "group": "beat",
-      "sources": ["hsw-clock"]
+      "sources": ["wiki-clock"]
     },
     {
       "id": "anchor",
       "name": "Anchor",
-      "about": "A blue piece with two arms, at the top. It swings with the pendulum, and its arms catch the orange wheel.",
+      "about": "A blue piece with two arms, at the top. It swings with the pendulum. First one arm stops the orange wheel, and then the other one.",
       "layer": "inside",
       "group": "beat",
-      "sources": ["hsw-clock"]
+      "sources": ["wiki-anchor"]
     },
     {
       "id": "escape-wheel",
@@ -86,7 +87,7 @@
       "about": "A wheel with 30 pointed teeth. The anchor lets it go on by only half a tooth at a time.",
       "layer": "inside",
       "group": "beat",
-      "sources": ["hsw-clock"]
+      "sources": ["wiki-anchor"]
     },
     {
       "id": "middle-wheel",
@@ -108,7 +109,7 @@
       "about": "The largest brass wheel, with a wooden drum behind it. The cord of the weight is wound on the drum.",
       "layer": "inside",
       "group": "wheels",
-      "sources": ["hsw-clock"]
+      "sources": ["wiki-clock"]
     },
     {
       "id": "weight",
@@ -116,7 +117,7 @@
       "about": "A heavy piece of brass on a cord. Gravity pulls it down very slowly. This pull turns the wheels.",
       "layer": "inside",
       "group": "wheels",
-      "sources": ["hsw-clock"]
+      "sources": ["wiki-clock"]
     },
     {
       "id": "case",
@@ -137,7 +138,7 @@
     {
       "id": "swing",
       "name": "The pendulum swings",
-      "body": "The pendulum goes from one side to the other. Each swing takes just as long as the one before. In this clock, that is one second.",
+      "body": "The pendulum goes from one side to the other. In this clock, that takes one second. Then it goes back, and that takes just as long.",
       "parts": [
         "second-hand",
         "minute-hand",
@@ -153,12 +154,12 @@
         "back"
       ],
       "at": 0.016667,
-      "sources": ["hsw-clock"]
+      "sources": ["wiki-clock"]
     },
     {
       "id": "tick",
       "name": "Tick",
-      "body": "The anchor swings, too. One arm lets go of a tooth, and the other arm catches the next one. This makes the sound: tick. The orange wheel has gone on a little.",
+      "body": "The anchor swings, too. One arm lets go of a tooth, and the wheel turns a little. Then the other arm stops the next tooth. This makes the sound: tick.",
       "parts": [
         "second-hand",
         "minute-hand",
@@ -173,14 +174,35 @@
         "weight",
         "back"
       ],
-      "at": 0.025,
+      "at": 0.027083,
       "closeUp": "escape-wheel",
-      "sources": ["hsw-clock"]
+      "sources": ["wiki-anchor", "wiki-clock"]
+    },
+    {
+      "id": "quarter",
+      "name": "After 15 ticks",
+      "body": "The clock has ticked 15 times. Each tick is one second. The red hand sits on the axle of the orange wheel. Look how far around it is now.",
+      "parts": [
+        "second-hand",
+        "minute-hand",
+        "hour-hand",
+        "ring",
+        "pendulum",
+        "anchor",
+        "escape-wheel",
+        "middle-wheel",
+        "minute-wheel",
+        "great-wheel",
+        "weight",
+        "back"
+      ],
+      "at": 0.25,
+      "sources": ["wiki-anchor"]
     },
     {
       "id": "half",
       "name": "After 30 ticks",
-      "body": "The clock has ticked 30 times. The red hand sits on the axle of the orange wheel. Look how far around it is now.",
+      "body": "The clock has ticked 30 times. The red hand points straight down.",
       "parts": [
         "second-hand",
         "minute-hand",
@@ -196,7 +218,7 @@
         "back"
       ],
       "at": 0.5,
-      "sources": ["hsw-clock"]
+      "sources": ["wiki-anchor"]
     },
     {
       "id": "minute",
@@ -217,7 +239,7 @@
         "back"
       ],
       "at": 0.995833,
-      "sources": ["hsw-clock"]
+      "sources": ["wiki-anchor"]
     }
   ],
   "speed": {
@@ -226,29 +248,46 @@
   },
   "facts": [
     {
-      "text": "Only the length of a pendulum changes how long a swing takes. A heavier one of the same length swings just as fast.",
-      "sources": ["hsw-clock"]
+      "text": "A longer pendulum takes more time to go from one side to the other.",
+      "sources": ["wiki-clock"]
     }
   ],
   "simplifies": [
-    "This is a small model. A real pendulum that takes one second for a swing is about 1 meter long. One as short as this would swing faster.",
+    "This is a small model. A real pendulum that takes one second to go from one side to the other is about 1 meter long. One as short as this would be faster.",
     "When the motion runs, it shows one minute in one minute. Then the long hand jumps back by one mark for a new start.",
     "The wheels behind the hour hand are left out. In a real clock, they make it 12 times as slow as the minute hand.",
     "The weight sinks too slowly to see it here. In real clocks, someone has to pull it up again, for example once a week.",
     "The second hand is not in this place in every clock, and many clocks have none.",
     "Real wheels are held by two metal plates. They are left out, so that you can see the wheels.",
     "The anchor is blue and one wheel is orange, so that you can find them. In real clocks they are gray and yellow like the rest.",
-    "Where the case is cut, it is red here. A real case is wood inside, too."
+    "Where the case is cut, it is red here. A real case is wood inside, too.",
+    "The pendulum swings wider here than in most real clocks, so that you can see it."
   ],
   "sources": [
     {
-      "id": "hsw-clock",
-      "title": "How Pendulum Clocks Work",
-      "publisher": "HowStuffWorks",
-      "url": "https://electronics.howstuffworks.com/gadgets/clocks-watches/clock3.htm",
+      "id": "wiki-anchor",
+      "title": "Anchor escapement",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Anchor_escapement",
       "accessed": "2026-12-28",
       "use": "reference",
-      "quotes": ["the only thing affecting the period of a pendulum is the length of that pendulum"]
+      "quotes": [
+        "the pallets alternately catching and releasing an escape wheel tooth on each side.",
+        "the escape wheel often had 30 teeth, which made the escape wheel rotate once per minute"
+      ]
+    },
+    {
+      "id": "wiki-clock",
+      "title": "Pendulum clock",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pendulum_clock",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The pendulum swings with a period that varies with the square root of its effective length.",
+        "A power source; either a weight on a cord or chain that turns a pulley or sprocket, or a mainspring.",
+        "approximately one metre (39 inches) long from pivot to center of bob"
+      ]
     }
   ]
 }

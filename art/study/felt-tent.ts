@@ -2,7 +2,18 @@
 // cut takes away the front half of the felt and the frame. How it is taken down is in felt-tent-motion.ts.
 import { LatheGeometry, SphereGeometry, TorusGeometry, Vector2, Vector3 } from 'three'
 import type { Pose, StudySource, Tier } from './kit.ts'
-import { bedsAt, crownAt, polesAt, roofFeltAt, smokeAt, wallAt, wallFeltAt } from './felt-tent-motion.ts'
+import {
+  bedsAt,
+  CROWN_HIGH,
+  crownAt,
+  crownPlaceAt,
+  PIPE,
+  polesAt,
+  roofFeltAt,
+  smokeAt,
+  wallAt,
+  wallFeltAt,
+} from './felt-tent-motion.ts'
 import { HIDDEN, smoothPath, turned, workshop, type Point } from './parts.ts'
 
 const { PI, cos, sin } = Math
@@ -28,7 +39,7 @@ const COLORS = {
 
 /** The wall, the crown and the gap for the door, which is at +x. */
 const [R, HIGH] = [0.15, 0.072]
-const CROWN = { r: 0.034, y: 0.12 }
+const CROWN = { r: 0.034, y: CROWN_HIGH }
 const GAP = 0.155
 
 export function build(tier: Tier): StudySource {
@@ -181,7 +192,7 @@ export function build(tier: Tier): StudySource {
 
   // --- Door ---
   const door = body('door')
-  door(block(0.004, 0.062, 0.038, 0.001).translate(0, 0.033, 0), 'paint', COLORS.door)
+  door(block(0.004, 0.069, 0.038, 0.001).translate(0, 0.0365, 0), 'paint', COLORS.door)
   door(block(0.0052, 0.024, 0.024, 0.001).translate(0, 0.045, 0), 'paint', COLORS.mark)
   door(block(0.0056, 0.018, 0.018, 0.001).translate(0, 0.045, 0), 'paint', COLORS.door)
   for (const side of [1, -1])
@@ -193,7 +204,7 @@ export function build(tier: Tier): StudySource {
   stove(block(0.03, 0.02, 0.024, 0.0015).translate(0, 0.0155, 0.002), 'cast', COLORS.stove)
   for (const x of [-0.011, 0.011])
     for (const z of [-0.006, 0.01]) stove(bar([x, 0.001, z], [x, 0.006, z], 0.0013), 'cast', COLORS.stove)
-  stove(bar([0.006, 0.025, -0.002], [0.006, 0.146, -0.002], 0.0032), 'machined', COLORS.pipe)
+  stove(bar([PIPE.x, 0.025, PIPE.z], [PIPE.x, PIPE.top, PIPE.z], PIPE.r), 'machined', COLORS.pipe)
   body('stove', 'fire', true)(
     block(0.014, 0.008, 0.0012, 0.001).translate(-0.003, 0.015, 0.0145),
     'spark',
@@ -288,13 +299,7 @@ export function build(tier: Tier): StudySource {
       poles: packed(poles, 0, 0.0115, -0.085),
       'pole-bundle': packed(1 - poles, 0, 0.0115, -0.085),
       posts: packed(crown, 0, 0.0115, -0.085),
-      crown: {
-        position: new Vector3(
-          0.098 * (1 - crown),
-          0.0055 + (CROWN.y - 0.0055) * crown,
-          -0.045 * (1 - crown),
-        ),
-      },
+      crown: { position: new Vector3(...crownPlaceAt(phase)) },
       wall: packed(wall, 0, 0.045, -0.118),
       'wall-folded': packed(1 - wall, 0, 0.045, -0.118),
       door: {
