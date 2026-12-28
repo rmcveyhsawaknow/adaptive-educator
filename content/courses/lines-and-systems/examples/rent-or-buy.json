@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "rent-or-buy",
+  "title": "Should the builder rent the lift or buy it?",
+  "industry": "construction",
+  "skills": ["math.algebra.systems", "math.functions.linear-functions"],
+  "scenario": "A builder needs a lift. Renting costs \\$200 a day. Buying costs \\$3,000, and \\$50 a day to run it.",
+  "input": {
+    "ask": "For how many days is it needed?",
+    "options": [
+      {
+        "label": "5 days",
+        "result": 1,
+        "familiar": 1,
+        "says": "For a short job, renting wins. Buying first would waste money."
+      },
+      {
+        "label": "10 days",
+        "result": 2,
+        "familiar": 2,
+        "says": "The two costs are closer now, but renting is still cheaper."
+      },
+      {
+        "label": "20 days",
+        "result": 4,
+        "familiar": 4,
+        "says": "Here the two lines cross. Both cost the same."
+      },
+      {
+        "label": "40 days",
+        "result": 5,
+        "familiar": 8,
+        "says": "Past the crossing point, buying is cheaper. The gap grows with every day."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Cost in thousands of dollars",
+    "better": "less"
+  },
+  "method": {
+    "name": "Find where the lines cross",
+    "about": "Write both costs as lines, find where they meet, and take the lower one."
+  },
+  "familiar": {
+    "name": "Always rent",
+    "about": "Rent, because there is nothing to pay at the start."
+  },
+  "leavesOut": [
+    "A bought lift can be sold again later.",
+    "It also needs a place to stand and a yearly check."
+  ],
+  "numbers": "made-up"
+}

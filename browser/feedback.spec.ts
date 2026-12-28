@@ -84,3 +84,29 @@ test('the header fits a narrow phone', async ({ page }) => {
   await open(page)
   await expect(form(page)).toBeInViewport({ ratio: 1 })
 })
+
+test('the footer leads to the discussions, after a warning, and stays out of lessons', async ({ page }) => {
+  const contribute = page.getByRole('button', { name: 'Contribute' })
+  for (const hash of ['#home', '#plan', '#course', COURSE, '#strengths', '#pathway', '#settings']) {
+    await page.goto('about:blank')
+    await page.goto(`${DEV_URL}/${hash}`)
+    await expect(contribute, hash).toBeVisible()
+  }
+  await contribute.click()
+  await expect(page.getByRole('button', { name: 'Stay here' })).toBeFocused()
+  await expect(page.getByRole('dialog', { name: 'Help build this app' })).toContainText(
+    'under 13, ask an adult',
+  )
+  await expect(page.getByRole('link', { name: 'Open the discussions on GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/rmcveyhsawaknow/adaptive-educator/discussions',
+  )
+  const { violations } = await new AxeBuilder({ page }).include('dialog').analyze()
+  expect(violations).toEqual([])
+  for (const activity of ['lesson=one-part', 'lab=fraction-strips', 'assessment=unit-check']) {
+    await page.goto('about:blank')
+    await page.goto(`${DEV_URL}/${COURSE}&${activity}`)
+    await expect(page.locator('.screen h1')).not.toHaveText(/^(Opening…)?$/)
+    await expect(contribute, activity).toHaveCount(0)
+  }
+})

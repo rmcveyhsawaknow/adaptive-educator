@@ -24,8 +24,37 @@ const ADVANCED = [
   'arts',
 ]
 
+/** Issue #583: the engineering disciplines continue "engineering" after grade 12. */
+const DISCIPLINES = [
+  'mechanical-engineering',
+  'electrical-engineering',
+  'civil-engineering',
+  'fluids-engineering',
+  'computer-engineering',
+]
+
+/** Issue #583: other fields that go on after grade 12. */
+const FIELD_PATHS = [
+  'chemistry',
+  'physics',
+  'life-sciences',
+  'earth-and-space',
+  'energy',
+  'pharma',
+  'ecology',
+  'economics',
+]
+
 /** Other paths with tools, power or chemicals. */
-const HANDS_ON = ['mechatronics', 'lab-technician', 'engineering']
+const HANDS_ON = [
+  'mechatronics',
+  'lab-technician',
+  'engineering',
+  'chemistry',
+  'energy',
+  'pharma',
+  ...DISCIPLINES,
+]
 
 const skills = new Map([...library.skills.values()].flatMap((file) => file.skills.map((s) => [s.id, s])))
 
@@ -72,6 +101,38 @@ describe('pathways', () => {
     // The rest may come through prerequisites.
     expect(requiredBy(stages.flatMap(({ skills }) => skills))).toContain(
       'practical.safety.electrical-safety',
+    )
+  })
+
+  it('lead through every engineering skill, and name a technician in each discipline', () => {
+    const paths = DISCIPLINES.map((id) => library.pathways.get(id)!)
+    // Systems and the capstone join all five, so the shared path ends with them.
+    const together = [...paths, library.pathways.get('engineering')!]
+    const listed = new Set(together.flatMap(({ stages }) => stages.flatMap(({ skills }) => skills)))
+    const all = library.skills.get('engineering')!.skills.map(({ id }) => id)
+    expect(all.filter((id) => !listed.has(id) && !/^engineering\.(systems|capstone)\./.test(id))).toEqual(
+      [],
+    )
+    for (const { id, careers } of paths)
+      expect(
+        careers.map(({ code }) => code).some((code) => /^17-3|^5/.test(code)),
+        id,
+      ).toBe(true)
+  })
+
+  it('lead through the skills after grade 12 of their own subjects', () => {
+    const listed = new Set(
+      pathways.flatMap(({ stages }) => stages.flatMap(({ skills: inStage }) => inStage)),
+    )
+    const own = FIELD_PATHS.flatMap((id) =>
+      library.pathways.get(id)!.stages.flatMap(({ skills: ids }) => ids),
+    )
+    const domains = new Set(
+      own.filter((id) => skills.get(id)!.grade > 12).map((id) => id.slice(0, id.lastIndexOf('.'))),
+    )
+    const after = [...skills.values()].filter(({ grade }) => grade > 12).map(({ id }) => id)
+    expect(after.filter((id) => domains.has(id.slice(0, id.lastIndexOf('.'))) && !listed.has(id))).toEqual(
+      [],
     )
   })
 

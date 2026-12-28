@@ -49,7 +49,7 @@ A subject has an `id`, `title`, `summary` and `interests`, which says what kind 
 | `id`, `subject`, `title`, `summary` | `subject` is the id of a file in `subjects/` |
 | `status` | `draft` or `published`. Learners only see published courses. Drafts are checked just as strictly |
 | `gradeBand` | `k-2`, `3-5`, `6-8`, `9-12`, `college-career` (work after grade 12) or `adult` (earlier work, for adults) |
-| `environment` | `kind` is `book`, `trade`, `science`, `history` or `geography`, and picks the environment. Optional `variant` (a theme), `bay` (a station, such as a welding booth) and `journey` (see [Journey](#journey)). A `history` course must name its museum wing as `variant`, and a `bay` there is a room of the wing |
+| `environment` | `kind` is `book`, `trade`, `science`, `history` or `geography`, and picks the environment. Optional `room` (a room by name, see [Rooms that a course names](../environments/rooms.md)), `variant` (a theme), `bay` (a station, such as a welding booth) and `journey` (see [Journey](#journey)). A `history` course must name its museum wing as `variant`, and a `bay` there is a room of the wing |
 | `interests` | Optional. Only when the course appeals to other interests than its subject. See [Interests](../adaptive/interests.md#interest-profiles) |
 | `skills` | Skill ids the course teaches, such as `math.fractions.unit-fractions` |
 | `prerequisites` | Optional skill ids the learner should already have |
@@ -70,7 +70,7 @@ Images and recordings that are not original name their `source`, which must be o
 
 ## Lesson
 
-A lesson has `skills`, `modalities`, `minutes`, an optional `place` (`variant`, `bay` and `journey`), and `steps`. Every step has an `id` and a `type`, and may have a `title` and `sources` (ids from `course.json`).
+A lesson has `skills`, `modalities`, `minutes`, an optional `place` (`room`, `variant`, `bay` and `journey`), and `steps`. Every step has an `id` and a `type`, and may have a `title` and `sources` (ids from `course.json`).
 
 | Step type | Fields |
 | --- | --- |
@@ -115,6 +115,8 @@ The steps must never ask for something a hazard rule forbids. Labs and hazards c
 ## Assessment and items
 
 An assessment has `minutes`, `passScore` from 0 to 1, `items`, and a `delivery` of `{ "mode": "fixed" }` or `{ "mode": "adaptive", "minItems": 5, "maxItems": 12, "standardError": 0.4 }`.
+
+An assessment across several disciplines, such as the engineering capstone, also has `parts`. Each is `{ "id": "fluids", "title": "Fluids", "domains": ["engineering.fluids"], "floor": 0.6 }`. An item counts for a part when its skills need that part and no other. To pass, the learner needs `passScore` in all and the `floor` in each part. Parts need `fixed` delivery and at least 4 points each that are about them alone. See [how it is scored](../adaptive/parts.md).
 
 Every item has an `id`, `skills`, `prompt`, `explanation` and `difficulty`. Difficulty is the author's estimate on the scale in the [learning model](../adaptive/model.md#1-the-common-scale). Take the value for the grade, for example -1.3 for grade 3, then subtract 0.5 for an easier item or add 0.5 for a harder one. Optional fields are `standards`, `sources`, `narration` (audio), `image`, `points` (1 unless set) and `hints`, each with a `cost` as a share of the points.
 

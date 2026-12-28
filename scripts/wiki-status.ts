@@ -9,6 +9,8 @@ export const REPOSITORY = 'rmcveyhsawaknow/adaptive-educator'
 /** What we read of an issue. */
 export interface Issue {
   number: number
+  /** Names the issue in GraphQL, for the community board. */
+  nodeId?: string
   title: string
   state: 'open' | 'closed'
   labels: string[]
@@ -70,6 +72,7 @@ export async function loadIssues(token = process.env.GH_TOKEN): Promise<Issue[]>
     if (!response.ok) throw new Error(`GitHub answered ${response.status} for the list of issues`)
     const found = (await response.json()) as {
       number: number
+      node_id: string
       title: string
       state: 'open' | 'closed'
       labels: { name: string }[]
@@ -83,6 +86,7 @@ export async function loadIssues(token = process.env.GH_TOKEN): Promise<Issue[]>
       if (issue.pull_request || (!trusted && !labels.includes('course-request'))) continue
       issues.push({
         number: issue.number,
+        nodeId: issue.node_id,
         title: trusted ? issue.title : '',
         state: issue.state,
         labels,

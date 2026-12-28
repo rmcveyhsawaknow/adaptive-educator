@@ -1,0 +1,305 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-the-sizes-start",
+  "title": "Where do the sizes start?",
+  "summary": "Choose the edge that all sizes start from, and find how small errors add up.",
+  "skills": ["engineering.core.views-dimensions"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-section",
+        "type": "choice",
+        "skills": ["engineering.core.views-dimensions"],
+        "prompt": "What does a set of thin slanted lines inside a part mean on a drawing?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The part was cut there."
+          },
+          {
+            "id": "b",
+            "text": "The part is round there.",
+            "feedback": "A round part is marked with Ø and a center line."
+          },
+          {
+            "id": "c",
+            "text": "The part is rough there.",
+            "feedback": "Roughness has a sign of its own."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of the bearing.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Section lines mark cut metal.",
+        "difficulty": 2.4
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Every size is right, and it does not fit",
+      "body": "A steel strip has four holes. A cover with four pins must drop onto it. Each distance on the strip was made within its limits. The first pin fits, the second fits, and the fourth hits steel. How can that be?"
+    },
+    {
+      "id": "two-ways",
+      "type": "image",
+      "title": "The same holes, twice",
+      "image": {
+        "src": "media/chain-base.svg",
+        "alt": "A strip with 4 holes, twice. First: four sizes in a row, 50 each. Second: all sizes start at the left edge: 50, 100, 150, 200."
+      },
+      "body": "There are two ways to give the places of the holes.\n\n- **Chain**: each size starts where the last one ended.\n- **From a datum**: every size starts at the *same* edge or face. This place is called the **datum**.\n\nOn paper both say the same. In the workshop they do not, because every size may be a little off.",
+      "sources": ["mcgill-dim"]
+    },
+    {
+      "id": "stack",
+      "type": "text",
+      "title": "Errors add up",
+      "body": "Say that each size may be off by ±0.2 mm. In the chain, the fourth hole lies four sizes away from the edge. In the worst case, all four errors go the same way. Then the hole is off by 4 × 0.2 = 0.8 mm. This is called a **tolerance stack**. With one size from the datum, the same hole is off by at most 0.2 mm.",
+      "sources": ["mcgill-tol"]
+    },
+    {
+      "id": "formula",
+      "type": "math",
+      "title": "The worst case",
+      "tex": "T = t_1 + t_2 + t_3 + \\dots",
+      "spoken": "T equals t one plus t two plus t three, and so on",
+      "body": "T is the largest error of the whole chain, and each t is the tolerance of one size in it. This is the *worst case*. NASA counts this way for the length of a rocket tank that is built from many large parts.",
+      "sources": ["nasa-tol"]
+    },
+    {
+      "id": "not-always",
+      "type": "text",
+      "title": "What must fit what?",
+      "body": "So a datum is always better? Not always. What if only the distance *between* hole 3 and hole 4 matters, because one small bracket sits on both? From the datum, both holes may be off by 0.2 mm, in opposite ways. So their distance may be off by 0.4 mm. One direct size of 50 ± 0.2 is better here.\n\nAsk what the part must do. Then give *that* distance its own size."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A shelf rail has 6 slots, 80 mm apart. Each distance may be off by ±0.5 mm. The rail hangs on slot 1 and slot 6. How far off can their distance be? (This example is made up.)",
+      "work": [
+        "Between slot 1 and slot 6 lie 5 distances.",
+        "Worst case in a chain: 5 × 0.5 = 2.5 mm.",
+        "The hooks in the wall allow only 1 mm."
+      ],
+      "answer": "Up to ±2.5 mm, which is too much. Give the distance from slot 1 to slot 6 as one size of its own: 400 ± 0.5 mm. And leave one of the small distances out, or the two would disagree."
+    },
+    {
+      "id": "try-stack",
+      "type": "check",
+      "title": "Add them up",
+      "item": {
+        "id": "stack-three",
+        "type": "numeric",
+        "skills": ["engineering.core.views-dimensions"],
+        "prompt": "A chain has three sizes: 30 ± 0.1, 45 ± 0.2 and 25 ± 0.1 mm. By how many millimeters can the whole length be off, in the worst case?",
+        "answer": 0.4,
+        "unit": "mm",
+        "hints": [
+          {
+            "text": "Add the three tolerances.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.1 + 0.2 + 0.1 = 0.4 mm.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 0.2,
+            "feedback": "This is only the largest one. All three can go the same way."
+          },
+          {
+            "answer": 100,
+            "feedback": "This is the whole length. How far can it be off?"
+          },
+          {
+            "answer": 0.8,
+            "feedback": "This is the whole width of the range. The length is off by half of it, up or down."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "datum-word",
+          "type": "choice",
+          "skills": ["engineering.core.views-dimensions"],
+          "prompt": "What is a datum on a drawing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the day on which the drawing was made and signed",
+              "feedback": "That stands in the title block."
+            },
+            {
+              "id": "b",
+              "text": "the face or edge from which sizes are measured"
+            },
+            {
+              "id": "c",
+              "text": "the largest size on the whole sheet",
+              "feedback": "A size starts at a datum. It is not the datum."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does the first size start?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All sizes from one datum start at the same place, so their errors do not add up.",
+          "difficulty": 2.4,
+          "sources": ["mcgill-dim"]
+        },
+        {
+          "id": "between-holes",
+          "type": "numeric",
+          "skills": ["engineering.core.views-dimensions"],
+          "prompt": "From one datum, hole A lies at 60 ± 0.15 mm and hole B at 90 ± 0.15 mm. By how many millimeters can the distance between A and B be off?",
+          "answer": 0.3,
+          "unit": "mm",
+          "hints": [
+            {
+              "text": "Let one hole go left and the other go right.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A can be 0.15 mm too far left while B is 0.15 mm too far right. That makes 0.3 mm.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 0.15,
+              "feedback": "Both holes can be off, and in opposite ways."
+            },
+            {
+              "answer": 30,
+              "feedback": "This is the distance. How far can it be off?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-choose",
+      "type": "check",
+      "title": "Choose the start",
+      "item": {
+        "id": "which-datum",
+        "type": "choice",
+        "skills": ["engineering.core.views-dimensions"],
+        "prompt": "A pump stands on its flat foot. The height of its shaft above the floor must fit a motor. Which face should be the datum for this height?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the top of the pump housing",
+            "feedback": "Then the whole height of the pump goes into the error as well."
+          },
+          {
+            "id": "b",
+            "text": "the nameplate",
+            "feedback": "A thin plate that someone glued on is no safe place to measure from."
+          },
+          {
+            "id": "c",
+            "text": "the bottom of the foot"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which face touches the floor?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The foot is what stands on the floor. A size from there has no detour.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "chain-seen",
+          "type": "choice",
+          "skills": ["engineering.core.views-dimensions"],
+          "prompt": "On a drawing, each size starts where the last one ended. What is the danger?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The errors can add up from one end to the other."
+            },
+            {
+              "id": "b",
+              "text": "The part gets heavier with every size.",
+              "feedback": "Sizes on paper have no weight."
+            },
+            {
+              "id": "c",
+              "text": "The reader has to measure the paper with a ruler.",
+              "feedback": "Nobody should do that. The numbers count."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What happens if each size is a little too long?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Every size brings its own error, and they may all go the same way.",
+          "difficulty": 2.4,
+          "sources": ["mcgill-dim"]
+        },
+        {
+          "id": "direct-size",
+          "type": "choice",
+          "skills": ["engineering.core.views-dimensions"],
+          "prompt": "Two holes carry one hinge. The plate also has ten other holes for screws that have plenty of room. How do you give the sizes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "All twelve holes in one long chain from the left edge to the right, each with ±0.05 mm",
+              "feedback": "This is dear, and the errors still add up."
+            },
+            {
+              "id": "b",
+              "text": "One tight size between the hinge holes, and wider ones from a datum for the rest"
+            },
+            {
+              "id": "c",
+              "text": "All twelve from the datum, each with ±0.05 mm",
+              "feedback": "That makes ten holes dear for no reason."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which distance does the hinge care about?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The hinge needs its two holes at the right distance. The others may be less exact, and this saves money.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your own datum",
+      "body": "Look at a door and its frame. Which edge would you measure from to place the lock? Why this one?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Loose, tight or in between?” You press a bushing into a housing, and a shaft slides in."
+    }
+  ]
+}

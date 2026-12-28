@@ -433,7 +433,13 @@ describe('reading a progress file', () => {
 
 it('reads preferences from before the rooms had sound', () => {
   const { sound, captions, ...older } = defaultPreferences
-  expect(preferencesSchema.parse(older)).toEqual({ ...older, sound: 'off', captions: true })
+  expect(preferencesSchema.parse(older)).toEqual({
+    ...older,
+    sound: 'off',
+    captions: true,
+    fieldsAs: 'map',
+    ageGroup: null,
+  })
   expect([sound, captions]).toEqual(['off', true])
 })
 
@@ -455,6 +461,8 @@ it('has no personal data fields', () => {
     'flatView',
     'sound',
     'captions',
+    'fieldsAs',
+    'ageGroup',
     'reducedMotion',
     'theme',
     'contrast',

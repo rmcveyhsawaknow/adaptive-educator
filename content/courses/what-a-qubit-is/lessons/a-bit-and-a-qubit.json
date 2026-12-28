@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-bit-and-a-qubit",
+  "title": "A bit and a qubit",
+  "summary": "Tell apart what a bit holds and what a qubit holds, and what you can read from each.",
+  "skills": ["science.quantum.qubit-states"],
+  "modalities": ["read", "watch", "interact", "hands-on"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A switch and a needle",
+      "body": "A light switch is up or down. A bit in your phone is like that: 0 or 1, and nothing between. What would you need to describe a compass needle instead?"
+    },
+    {
+      "id": "two",
+      "type": "image",
+      "title": "Two values, or a direction",
+      "image": {
+        "src": "media/bit-and-qubit.svg",
+        "alt": "Left: a bit with two boxes, 1 and 0, and 1 is lit. Right: a qubit as a ball with 0 at the top, 1 at the bottom, and an arrow that points between them."
+      },
+      "body": "A **bit** has two values. A **qubit**, or quantum bit, has two *basic* states, also called 0 and 1. But it can be in a mix of both as well. Such a mix is called a **superposition**. Like a needle, it has a direction.",
+      "sources": ["nist-qc"]
+    },
+    {
+      "id": "measure",
+      "type": "text",
+      "title": "Measuring changes it",
+      "body": "Now the catch. You cannot look at the direction itself. When you **measure** a qubit, you get 0 or 1, and nothing else. Which one comes up is decided by chance, and the direction sets the chances. After that, the mix is gone: the qubit is in the state that came up.",
+      "sources": ["nist-qc", "qubit-page"]
+    },
+    {
+      "id": "not",
+      "type": "text",
+      "title": "Not quite right",
+      "body": "Three things that people often say, and what is true:\n\n- “A qubit is 0 and 1 at the same time.” It is in *one* state. This state is a mix, and it gives 0 or 1 when measured.\n- “We just don’t know the value yet.” A hidden coin is already heads or tails. A mix is not: later turns can show the difference.\n- “One qubit stores endless data.” It has endless states, but one measurement gives one bit.",
+      "sources": ["nist-qc", "student"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A qubit is in an even mix, so 0 and 1 are equally likely. You measure it and get 1. You measure the *same* qubit again at once. What comes up?",
+      "work": [
+        "The first measurement gave 1.",
+        "After it, the qubit is in the state 1. The mix is gone.",
+        "In the state 1, a measurement always gives 1."
+      ],
+      "answer": "1 again, for certain (if no noise gets in between).",
+      "sources": ["qubit-page"]
+    },
+    {
+      "id": "try-again",
+      "type": "check",
+      "title": "Before and after",
+      "item": {
+        "id": "measure-twice",
+        "type": "choice",
+        "skills": ["science.quantum.qubit-states"],
+        "prompt": "You prepare a fresh qubit in an even mix and measure it: 0. You prepare *another* one in the same way and measure it. What do you know before you look?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It will be 0 again, because it was prepared in the same way.",
+            "feedback": "The same preparation gives the same chances, not the same result."
+          },
+          {
+            "id": "b",
+            "text": "It will be 0 or 1, and both are equally likely."
+          },
+          {
+            "id": "c",
+            "text": "It will be 1, because the last one was 0.",
+            "feedback": "The second qubit knows nothing about the first one."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is this the same qubit, or a new one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A fresh qubit in an even mix has equal chances each time. Only the *same* qubit, measured again at once, repeats its result.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "one-result",
+          "type": "choice",
+          "skills": ["science.quantum.qubit-states"],
+          "prompt": "What can come out when you measure one qubit once?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0 or 1"
+            },
+            {
+              "id": "b",
+              "text": "any number from 0 to 1",
+              "feedback": "The state has a direction, but the result has only two values."
+            },
+            {
+              "id": "c",
+              "text": "0 and 1 together",
+              "feedback": "You always get exactly one of them."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How many values can the display show?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "However the state points, one measurement gives one of two results.",
+          "difficulty": 2.4,
+          "sources": ["nist-qc"]
+        },
+        {
+          "id": "hidden-coin",
+          "type": "choice",
+          "skills": ["science.quantum.qubit-states"],
+          "prompt": "A coin lies under a cup. A qubit is in an even mix. What is the difference?",
+          "options": [
+            {
+              "id": "a",
+              "text": "There is none. In both cases, there is a value, and we just don’t know it yet.",
+              "feedback": "The coin has a value already. The qubit has none yet."
+            },
+            {
+              "id": "b",
+              "text": "The coin has equal chances, and the qubit has not.",
+              "feedback": "For someone who guesses, both are 50 to 50."
+            },
+            {
+              "id": "c",
+              "text": "The coin already lies on one side. The qubit has no value yet."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What changes when you look?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If you lift the cup, you only learn something. If you measure the qubit, you change it.",
+          "difficulty": 3.4,
+          "sources": ["nist-qc"]
+        }
+      ]
+    },
+    {
+      "id": "try-store",
+      "type": "check",
+      "title": "How much is in it?",
+      "item": {
+        "id": "how-much",
+        "type": "choice",
+        "skills": ["science.quantum.qubit-states"],
+        "prompt": "A friend says: “A qubit can point in endless directions, so one qubit can hold a whole library.” What is the best answer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Right. You only need a direction that is fine enough, and then you can store a whole book.",
+            "feedback": "How would you read it out again?"
+          },
+          {
+            "id": "b",
+            "text": "Wrong. A qubit has only two states.",
+            "feedback": "It has endless states. The problem is reading them."
+          },
+          {
+            "id": "c",
+            "text": "You can set such a direction, but one measurement gives back only one bit."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What comes out at the end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Whatever you wrote into the direction, the reader gets 0 or 1, and the direction is gone.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "mix-word",
+          "type": "choice",
+          "skills": ["science.quantum.qubit-states"],
+          "prompt": "What is a superposition of one qubit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a very fast switch between 0 and 1",
+              "feedback": "Nothing switches back and forth."
+            },
+            {
+              "id": "b",
+              "text": "a state that is a mix of 0 and 1"
+            },
+            {
+              "id": "c",
+              "text": "a qubit on top of another qubit",
+              "feedback": "The word is about states, not places."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is it one state, or two?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is one single state, and it sets the chances for 0 and 1.",
+          "difficulty": 2.4,
+          "sources": ["nist-qc"]
+        },
+        {
+          "id": "same-prep",
+          "type": "choice",
+          "skills": ["science.quantum.qubit-states"],
+          "prompt": "You get 1,000 qubits, all prepared in the same way. You measure each one once: 1,000 times 0. What can you say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The state was 0, or very close to it."
+            },
+            {
+              "id": "b",
+              "text": "They were in an even mix.",
+              "feedback": "Then about half would give 1."
+            },
+            {
+              "id": "c",
+              "text": "Nothing at all, because the results are chance.",
+              "feedback": "1,000 results tell you a lot about the chances."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What would an even mix give?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In an even mix, 1,000 zeros in a row would practically never happen.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "When looking changes things",
+      "body": "A thermometer in a cup of tea changes the tea a little. A question can change what a person thinks. How is the measurement of a qubit like this, and how is it different?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A map of states”. You see every state of a qubit on one ball."
+    }
+  ]
+}

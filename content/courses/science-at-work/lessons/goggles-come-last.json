@@ -1,0 +1,334 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "goggles-come-last",
+  "title": "Goggles come last",
+  "summary": "Choose protection in the right order, and know what to do in the first seconds.",
+  "skills": ["science.labwork.chemical-safety"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 19,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-eight",
+        "type": "choice",
+        "skills": ["science.labwork.chemical-safety"],
+        "prompt": "Which section of a data sheet tells you what to wear?",
+        "options": [
+          {
+            "id": "a",
+            "text": "section 8"
+          },
+          {
+            "id": "b",
+            "text": "section 2",
+            "feedback": "This one says what the hazards are."
+          },
+          {
+            "id": "c",
+            "text": "section 13",
+            "feedback": "This one is about throwing it away."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "In the table, it comes right after handling and storage.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Section 8 says how much may be in the air, and how to protect yourself.",
+        "difficulty": 2.9,
+        "sources": ["sds"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What are goggles for?",
+      "body": "“I had my goggles on.” That is good. But could the splash have been avoided at all? Goggles do not stop an accident. They only make it less bad."
+    },
+    {
+      "id": "levels",
+      "type": "image",
+      "title": "Five levels",
+      "image": {
+        "src": "media/levels.svg",
+        "alt": "Five levels, widest on top: remove the hazard; use something safer; hood, shield, closed box; rules, training, less time; goggles, gloves, coat."
+      },
+      "body": "Safety people think in an order, from the best to the weakest. First, **get rid** of the hazard. If you cannot, **replace** it with something safer. Check that the new thing brings no new danger. Then put something **between** you and the hazard, such as a hood. After that come **rules**, such as shorter work and training. What you *wear* comes last, because it works only if it fits and if you wear it every time. Last does not mean that you may skip it. Put your goggles on before you open anything. You will often need several levels at once.",
+      "sources": ["controls"]
+    },
+    {
+      "id": "try-level",
+      "type": "check",
+      "title": "The strongest change",
+      "item": {
+        "id": "better-level",
+        "type": "choice",
+        "skills": ["science.labwork.chemical-safety"],
+        "prompt": "A print shop cleans its rollers with a solvent that gives off harmful vapor. Which change is the strongest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "masks for all workers",
+            "feedback": "A mask is worn, so it is on the last level."
+          },
+          {
+            "id": "b",
+            "text": "a large sign that says “Please open the window”",
+            "feedback": "A sign is a rule. Is there something better?"
+          },
+          {
+            "id": "c",
+            "text": "a cleaner that was checked and is less harmful"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one changes the hazard itself?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Something safer is the second level. A rule and a mask come after it.",
+        "difficulty": 2.9,
+        "sources": ["controls"]
+      },
+      "others": [
+        {
+          "id": "name-level",
+          "type": "choice",
+          "skills": ["science.labwork.chemical-safety"],
+          "prompt": "A clear shield stands between the worker and the hot oil. Which kind of protection is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a barrier in between"
+            },
+            {
+              "id": "b",
+              "text": "something that you wear",
+              "feedback": "The shield stands by itself. Nobody has to put it on."
+            },
+            {
+              "id": "c",
+              "text": "a rule",
+              "feedback": "It works even if nobody thinks of it."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Does it depend on what the worker does?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is a barrier that works by itself, like a hood.",
+          "difficulty": 2.4,
+          "sources": ["controls"]
+        },
+        {
+          "id": "order-levels",
+          "type": "order",
+          "skills": ["science.labwork.chemical-safety"],
+          "prompt": "A lab uses a poisonous dye powder that blows about. Put its ideas in order, from the strongest to the weakest.",
+          "entries": [
+            {
+              "id": "none",
+              "text": "Stop using the dye, because the test works without it"
+            },
+            {
+              "id": "liquid",
+              "text": "Buy the dye as a liquid, which does not blow about"
+            },
+            {
+              "id": "hood",
+              "text": "Weigh the powder in a hood"
+            },
+            {
+              "id": "train",
+              "text": "Train all who use the powder"
+            },
+            {
+              "id": "mask",
+              "text": "Wear the breathing mask that section 8 names"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Which idea makes the powder disappear?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Remove, replace, put something between, make rules, and wear something. Labs often use several of them.",
+          "difficulty": 3.4,
+          "sources": ["controls"]
+        }
+      ]
+    },
+    {
+      "id": "hood",
+      "type": "image",
+      "title": "Let the hood do its work",
+      "image": {
+        "src": "media/hood.svg",
+        "alt": "A hood from the front: a glass sash at the top, a beaker far inside marked “work here”, and a red strip along the front marked “front 6 inches: keep free”."
+      },
+      "body": "A **fume hood** pulls air in at the front, so vapor does not reach your face. It works only if you help it. Check first that the air really goes in. Work at least 6 inches, about 15 cm, behind the front edge. Keep your *face* outside, and the glass at the marked height. Move slowly. Wear goggles, gloves and a coat here, too. Do not store bottles in the hood. They can get in the way of the air. If the alarm sounds or the air stops, stop work and close the glass.",
+      "sources": ["hood"]
+    },
+    {
+      "id": "gloves",
+      "type": "text",
+      "title": "Which glove?",
+      "body": "No glove holds back every chemical. Some liquids pass slowly through a glove that has no hole. So take the kind that section 8 names. Look for holes and tears before you put gloves on. Take them off before you touch a door handle or a light switch. Wash your hands with soap afterward, even if you wore gloves. And no food or drink where there are chemicals, open or closed.",
+      "sources": ["school-guide", "lab-standard", "prudent"]
+    },
+    {
+      "id": "acid",
+      "type": "text",
+      "title": "Acid into water",
+      "body": "Sometimes a strong acid must be **diluted**, which means thinned with water. This gives off a lot of heat. So pour the acid *slowly* into plenty of water, and never water into the acid. A little water on a lot of acid can boil at once and throw acid at you. Do this only if you are trained, in a hood, with splash goggles and the right gloves.",
+      "sources": ["school-guide", "sulfuric"]
+    },
+    {
+      "id": "first",
+      "type": "text",
+      "title": "The first seconds",
+      "body": "Know what to do in the first seconds.\n\n- **In the eye:** go to the eyewash at once and call for help. Hold the eye open, and flush with plenty of water for at least 15 minutes. If you wear contact lenses, take them out while you keep flushing. Somebody else gets medical help right away.\n- **On the skin:** flush with plenty of water at once, for at least 15 minutes. Take off wet clothes *while the water runs*. Get medical help.\n- **On the floor:** keep others away and tell the person in charge. If it gives off vapor or could catch fire, leave the room and warn the others. Clean up only if you are trained, and as section 6 says.\n\nA few chemicals need something more than water. Section 4 says so, and that is why you read it *before* you start. In a new lab, find the eyewash and the shower first. And do not work with chemicals alone.\n\nThis course teaches ideas and steps. It does not replace training by a qualified person in your own lab.",
+      "sources": ["school-guide", "prudent", "hcl", "lab-standard"]
+    },
+    {
+      "id": "try-splash",
+      "type": "check",
+      "title": "The first thing",
+      "item": {
+        "id": "splash",
+        "type": "choice",
+        "skills": ["science.labwork.chemical-safety"],
+        "prompt": "Acid splashes into the eye of a colleague. What comes first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Look up section 4 of the data sheet with them.",
+            "feedback": "Read it before the work, and not now. Every second counts."
+          },
+          {
+            "id": "b",
+            "text": "Drive to the hospital as fast as you can.",
+            "feedback": "The acid keeps burning all the way there."
+          },
+          {
+            "id": "c",
+            "text": "Lead them to the eyewash and flush right away."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What stops the burning?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Water comes first. Somebody else calls for help and brings the data sheet.",
+        "difficulty": 2.9,
+        "sources": ["school-guide", "hcl"]
+      },
+      "others": [
+        {
+          "id": "hood-face",
+          "type": "choice",
+          "skills": ["science.labwork.chemical-safety"],
+          "prompt": "You cannot see the scale in the hood well. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Put your head in, but only for a short moment.",
+              "feedback": "Then you breathe what the hood should keep away from you."
+            },
+            {
+              "id": "b",
+              "text": "Keep your face out, and turn the scale toward you."
+            },
+            {
+              "id": "c",
+              "text": "Move the beaker to the front edge.",
+              "feedback": "There the air may not catch the vapor."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which parts of you may be inside?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Your face stays outside, and the work stays at least 6 inches inside.",
+          "difficulty": 2.4,
+          "sources": ["hood"]
+        },
+        {
+          "id": "acid-water",
+          "type": "choice",
+          "skills": ["science.labwork.chemical-safety"],
+          "prompt": "You must dilute a strong acid. Why does the acid go slowly into the water, and never the other way around?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The acid is more expensive than water.",
+              "feedback": "This is about heat and not about money."
+            },
+            {
+              "id": "b",
+              "text": "There is a lot of water to take up the heat."
+            },
+            {
+              "id": "c",
+              "text": "The mix gets a better color this way.",
+              "feedback": "Think about heat."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What gets hot, and what can take up the heat?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Thinning the acid gives off heat. A little water on a lot of acid can boil and throw acid at you.",
+          "difficulty": 3.4,
+          "sources": ["school-guide", "sulfuric"]
+        }
+      ]
+    },
+    {
+      "id": "case",
+      "type": "example",
+      "title": "What went wrong?",
+      "problem": "In January 2010, a student at a university in Texas was badly hurt when a compound blew up. The heads of the lab believed that they had set a limit of 100 milligrams. The students had made about 10 grams in one go. How could that happen?",
+      "work": [
+        "10 grams is 10,000 mg. That is 100 times the limit.",
+        "The limit had only been spoken. Few of the students who were asked believed that there was a strict limit.",
+        "There was no formal system to tell people about the limit or to check it.",
+        "There had been two **near misses**, accidents that almost hurt someone, in the same labs since 2007. The lessons were missed."
+      ],
+      "answer": "A rule that is not written down and not checked is not a rule. Report near misses, because they are free lessons.",
+      "sources": ["csb"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Think of a job with a hazard, at home or at work. Which of the five levels are in use there? Which one could be added?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Every number you got”. You have good records and both eyes. Now you must tell others what you found."
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "when-a-part-fails",
+  "title": "When a part fails",
+  "summary": "Use a vote, a time limit and a safe state, so that one broken part does no harm.",
+  "skills": ["engineering.computer.reliability-security"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-proof",
+        "type": "choice",
+        "skills": ["engineering.computer.testing-review"],
+        "prompt": "You fixed a fault, and the new test passes. You never saw the test fail before the repair. What is the weak point?",
+        "options": [
+          {
+            "id": "a",
+            "text": "You don’t know that the test can find this fault at all."
+          },
+          {
+            "id": "b",
+            "text": "You have to throw away the whole repair and start again from zero.",
+            "feedback": "You can check it: take the repair out for a moment, and run the test."
+          },
+          {
+            "id": "c",
+            "text": "The older tests are not needed any more after that.",
+            "feedback": "They are still needed, in case the repair broke something."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What does a test that passes tell you, if it always passes?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A test that always passes proves nothing. See it fail once.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A lock was missing",
+      "body": "Between 1985 and 1987, six people got far too much radiation from a machine that should have treated their cancer: the Therac-25. The older model had separate circuits and mechanical locks to stop a wrong dose. The new one relied more on software for this. The software had faults.",
+      "sources": ["therac"]
+    },
+    {
+      "id": "lesson",
+      "type": "text",
+      "title": "Plan for the fault",
+      "body": "The two researchers who studied the accidents did not say: “Write perfect software.” They said that almost all complex software will do something unexpected under some conditions. Fixing one fault after another did not make the machine safe. So design the *whole system* so that one fault does no harm.",
+      "sources": ["therac-lessons"]
+    },
+    {
+      "id": "state",
+      "type": "text",
+      "title": "The safe state",
+      "body": "Start with one question: *what is the safe state?* What should happen if nobody knows anything any more?\n\n- A saw stops.\n- A train signal turns red.\n- A freezer for food keeps cooling, and calls someone.\n\n“Off” is not always safe. Then watch for silence. If a sensor has not answered for, say, 2 seconds, treat it as broken. This limit is a **timeout**. A program that waits for ever has stopped, and nobody has noticed."
+    },
+    {
+      "id": "vote",
+      "type": "image",
+      "title": "Two of three",
+      "image": {
+        "src": "media/vote.svg",
+        "alt": "Table of three sensors and the vote. Three high: trip. Two high, one low: trip. One high, two low: no trip. Three low: no trip."
+      },
+      "body": "One sensor can fail in two ways. It says “high” when all is well: a *false trip*, and the plant stands still. Or it stays silent in danger: a *missed trip*. That is worse.\n\nThree sensors and a **vote** help against both. The machine trips if at least *two of three* say “high”. One broken sensor can neither stop the plant nor hide the danger. NASA used the same idea in the computer of its Saturn 5 rocket.",
+      "sources": ["nasa-vote"]
+    },
+    {
+      "id": "odds",
+      "type": "math",
+      "title": "How much does it help?",
+      "tex": "3 p^2 (1-p) + p^3 \\approx 3 p^2",
+      "spoken": "3 p squared times 1 minus p, plus p cubed, is about 3 p squared",
+      "body": "Say that each sensor is broken with a chance of $p = 0.01$ when you need it. One sensor alone fails you in 1 of 100 cases. Two or more of three are broken in about $3 \\times 0.01^2 = 0.0003$, or 3 of 10,000. But this is only true if they fail *independently*."
+    },
+    {
+      "id": "common",
+      "type": "text",
+      "title": "One cause, three failures",
+      "body": "Three sensors on one cable are one sensor. If the cable breaks, all three are gone. When one cause takes out several parts at the same time, engineers speak of a **common-cause failure**. In power plants, shared causes have been a wrong setting, dirt, or water that sprayed over several motors.\n\nSo keep copies apart: other cables, other places, sometimes another maker. Remember Ariane 5: two computers, one program, one mistake.",
+      "sources": ["nrc-ccf", "ariane"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A tank for hot water has three temperature sensors. The burner must stop when two of three show 95 °C or more. Sensor B breaks and shows 0 °C for ever. Does the rule still work? (This example is made up.)",
+      "work": [
+        "The water is too hot: A and C show 96 °C, B shows 0 °C. Two are high, so the burner stops.",
+        "The water is fine: A and C show 70 °C, B shows 0 °C. None is high, so it runs on.",
+        "But now A and C must *both* work. One more failure, and danger stays hidden. So the program must also report that B is broken."
+      ],
+      "answer": "Yes. But the reserve is gone, and someone must repair B soon."
+    },
+    {
+      "id": "try-vote",
+      "type": "check",
+      "title": "Count the votes",
+      "item": {
+        "id": "stuck-high",
+        "type": "choice",
+        "skills": ["engineering.computer.reliability-security"],
+        "prompt": "A greenhouse closes its roof if at least two of three rain sensors say “rain”. Sensor A is stuck and always says “rain”. Sensors B and C work. Now it starts to rain. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing, because A has spoiled the vote.",
+            "feedback": "B and C both feel the rain. How many votes are there?"
+          },
+          {
+            "id": "b",
+            "text": "The roof closes, because at least two say “rain”."
+          },
+          {
+            "id": "c",
+            "text": "The roof had already closed by itself at the time when A broke.",
+            "feedback": "One vote alone is not enough."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Count the votes for “rain”.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A, B and C all say “rain”. On a dry day, A would be alone, and the roof would stay open. In both cases, the result is right. Still, A must be repaired.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "safe-state",
+          "type": "choice",
+          "skills": ["engineering.computer.reliability-security"],
+          "prompt": "The program of a gas heater gets no more numbers from its flame sensor. What is the safe thing to do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Go on with the last number, until a new one comes.",
+              "feedback": "The flame may be out, while gas flows into the room."
+            },
+            {
+              "id": "b",
+              "text": "Wait for the sensor, for as long as it takes.",
+              "feedback": "While the program waits, gas may flow."
+            },
+            {
+              "id": "c",
+              "text": "Close the gas valve and give an alarm."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What is the worst that could be true right now?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without a flame, gas is dangerous. When you don’t know, go to the state that harms nobody.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "two-of-three",
+          "type": "numeric",
+          "skills": ["engineering.computer.reliability-security"],
+          "prompt": "Each of three sensors is broken with a chance of 0.02 when it is needed, and they fail independently. About how many times in 10,000 cases are two or more broken? Use $3p^2$.",
+          "answer": 12,
+          "unit": "cases",
+          "hints": [
+            {
+              "text": "Square 0.02 first. Then multiply by 3, and by 10,000.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$3 \\times 0.02^2 = 3 \\times 0.0004 = 0.0012$. In 10,000 cases, that is 12.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 200,
+              "feedback": "This is for one single sensor."
+            },
+            {
+              "answer": 4,
+              "feedback": "This is for one certain pair. There are three pairs."
+            },
+            {
+              "answer": 600,
+              "feedback": "You multiplied by p only once."
+            }
+          ],
+          "tolerance": 0.3
+        }
+      ]
+    },
+    {
+      "id": "try-common",
+      "type": "check",
+      "title": "What do they share?",
+      "item": {
+        "id": "common-cause",
+        "type": "choice",
+        "skills": ["engineering.computer.reliability-security"],
+        "prompt": "A dam has three water sensors with a vote. All three hang in one pipe. In winter, the pipe freezes. What was the mistake?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Three sensors are too few. Five would have solved it.",
+            "feedback": "Five sensors in the frozen pipe are of no more use."
+          },
+          {
+            "id": "b",
+            "text": "One cause could take out all three at the same time."
+          },
+          {
+            "id": "c",
+            "text": "A vote should never be used for water.",
+            "feedback": "The vote was fine. Look at where the sensors hang."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What do the three sensors share?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The vote counts on sensors that fail one by one. Here, one frozen pipe stops all three. Sensors of different kinds, in places that stay free of ice, are less likely to fail together.",
+        "difficulty": 2.9,
+        "sources": ["nrc-ccf"]
+      },
+      "others": [
+        {
+          "id": "which-share",
+          "type": "choice",
+          "skills": ["engineering.computer.reliability-security"],
+          "prompt": "Three computers check each other. What could still stop all three at once?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They all hang on the same power line."
+            },
+            {
+              "id": "b",
+              "text": "One of them has a loose screw.",
+              "feedback": "This stops one computer. The other two outvote it."
+            },
+            {
+              "id": "c",
+              "text": "One of them is a little slower.",
+              "feedback": "The other two still agree."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one hits all three?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When the power line fails, all three go dark. This is a common cause.",
+          "difficulty": 2.4,
+          "sources": ["nrc-ccf"]
+        },
+        {
+          "id": "no-lock",
+          "type": "choice",
+          "skills": ["engineering.computer.reliability-security"],
+          "prompt": "A maker wants to take out the mechanical lock of a machine, because the new software checks the same thing. What is the strongest reason against it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A lock made of metal is always a good deal cheaper than any software.",
+              "feedback": "The price is not the point here."
+            },
+            {
+              "id": "b",
+              "text": "Software can never check whether a door is shut.",
+              "feedback": "It can. But what if it is wrong?"
+            },
+            {
+              "id": "c",
+              "text": "Then a single fault in the software is enough to hurt someone."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many faults does it take before someone gets hurt?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With both, two different things must fail at the same time. With the Therac-25, much of this second line was missing.",
+          "difficulty": 3.4,
+          "sources": ["therac"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Safe states around you",
+      "body": "Which machine near you has a safe state? What does an elevator do when the power fails, or a gas stove when its flame goes out?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When someone attacks it”. Broken parts don’t think. Some people do."
+    }
+  ]
+}

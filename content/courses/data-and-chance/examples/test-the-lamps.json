@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "test-the-lamps",
+  "title": "How many lamps should the factory test?",
+  "industry": "manufacturing",
+  "skills": ["math.data.sampling"],
+  "scenario": "A box holds 1,000 lamps, and 50 of them do not work. The tester does not know that. The tester takes some lamps by chance and tries them.",
+  "input": {
+    "ask": "How many lamps does the tester try?",
+    "options": [
+      {
+        "label": "No lamps",
+        "result": 0,
+        "familiar": 0,
+        "says": "Without a test, both ways know nothing about the inside of the box."
+      },
+      {
+        "label": "10 lamps",
+        "result": 0.5,
+        "familiar": 0,
+        "says": "A tiny sample may hold no bad lamp at all. Then the box looks perfect, and it is not."
+      },
+      {
+        "label": "40 lamps",
+        "result": 2,
+        "familiar": 0,
+        "says": "A few bad lamps should turn up now. The tester starts to see the problem."
+      },
+      {
+        "label": "100 lamps",
+        "result": 5,
+        "familiar": 0,
+        "says": "With more lamps, the share of bad ones gets closer to the truth, and most of the box is still untouched."
+      },
+      {
+        "label": "200 lamps",
+        "result": 10,
+        "familiar": 0,
+        "says": "This takes the longest. The tester has to decide whether knowing more is worth the time."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Bad lamps you can expect to find",
+    "better": "more"
+  },
+  "method": {
+    "name": "Random sample",
+    "about": "Pick lamps by chance from the whole box, and test them."
+  },
+  "familiar": {
+    "name": "Look at the box",
+    "about": "Look at the outside of the box. If it is not damaged, send it."
+  },
+  "leavesOut": [
+    "Chance can give more or fewer bad lamps than expected.",
+    "Some lamps fail only after weeks of use."
+  ],
+  "numbers": "made-up"
+}

@@ -377,8 +377,13 @@ export function build(tier: Tier): StudySource {
   )
 
   // --- Motion ---
+  /** Once the fold has passed a germ, it lies a little deeper in the bag, so that it does not poke out of a wrinkle. */
   const ways = spots.map((at) =>
-    Array.from({ length: SHAPES }, (_, i) => (i === 0 ? at : turned(at, foldAt(i), GAP))),
+    Array.from({ length: SHAPES }, (_, i) => {
+      if (i === 0) return at
+      const deep = 0.003 * ease(0, 0.02, foldAt(i) - at.x)
+      return turned(at.clone().addScaledVector(outward(hand, at), deep), foldAt(i), GAP)
+    }),
   )
   const AWAY = new Vector3(0.09, -0.03, 0)
   const MID = new Vector3(0.18, 0, 0)

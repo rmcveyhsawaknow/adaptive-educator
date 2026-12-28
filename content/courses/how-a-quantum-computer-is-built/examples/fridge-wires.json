@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "fridge-wires",
+  "title": "How many wires can go into the cold?",
+  "industry": "semiconductors",
+  "skills": ["science.quantum.cold-vacuum-control", "science.quantum.hardware-limits"],
+  "scenario": "A chip company plans a larger quantum chip. Each qubit needs its own cable from the warm room. An engineer checks how much of the cooling the cables use up.",
+  "input": {
+    "ask": "How many qubits get their own cable?",
+    "options": [
+      {
+        "label": "50",
+        "result": 5,
+        "familiar": 0,
+        "says": "The cables use 5% of the cooling. This is no worry."
+      },
+      {
+        "label": "200",
+        "result": 20,
+        "familiar": 0,
+        "says": "A fifth is gone. The chip and the filters need cooling, too."
+      },
+      {
+        "label": "500",
+        "result": 50,
+        "familiar": 0,
+        "says": "Half of all cooling goes into cables."
+      },
+      {
+        "label": "1,000",
+        "result": 100,
+        "familiar": 0,
+        "says": "Nothing is left for the chip itself. The plan needs fewer wires for each qubit."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Share of the cooling used by cables",
+    "unit": "%",
+    "better": "less"
+  },
+  "method": {
+    "name": "Add up the heat of the cables",
+    "about": "Each cable brings the same small amount of heat to the cold plate."
+  },
+  "familiar": {
+    "name": "Count the space only",
+    "about": "The cables fit through the opening, so they seem to cost nothing."
+  },
+  "leavesOut": [
+    "Different kinds of cable carry very different amounts of heat.",
+    "Signals heat the attenuators as well.",
+    "A refrigerator has several plates, each with its own limit."
+  ],
+  "numbers": "made-up"
+}

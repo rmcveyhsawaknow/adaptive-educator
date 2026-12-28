@@ -1,7 +1,7 @@
 # Review of Physics: motion and momentum
 
 - Verdict: passed
-- Fingerprint: e640afb43192add3
+- Fingerprint: 67140706468aeeed
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: not needed for this course. The owner signed off the helmet sentences in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/218#issuecomment-8159861928)
@@ -33,4 +33,5 @@ Nothing had to be fixed before release. The points that can wait are in the [com
 
 ## Later changes
 
-The study model of a bike helmet has its own review.
+- The study model of a bike helmet has its own review.
+- 2026-12-28: three industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.

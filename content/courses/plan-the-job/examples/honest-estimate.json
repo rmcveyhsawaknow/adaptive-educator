@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "honest-estimate",
+  "title": "Does the painter earn anything on this job?",
+  "industry": "real-estate",
+  "skills": ["practical.estimating.cost-estimate"],
+  "scenario": "A painter offers to paint an apartment for a landlord. Paint and brushes cost \\$200. Each hour of work should bring in \\$30.",
+  "input": {
+    "ask": "How many hours will it take?",
+    "options": [
+      {
+        "label": "5 hours",
+        "result": 350,
+        "familiar": 350,
+        "says": "For a very short job, the quick guess is about right."
+      },
+      {
+        "label": "10 hours",
+        "result": 500,
+        "familiar": 350,
+        "says": "The old price leaves work that nobody pays for."
+      },
+      {
+        "label": "20 hours",
+        "result": 800,
+        "familiar": 350,
+        "says": "The old price pays for only a few of these hours. The painter would work the rest for nothing."
+      },
+      {
+        "label": "40 hours",
+        "result": 1400,
+        "familiar": 350,
+        "says": "Without a list of hours, a big job can ruin a small company."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Price in the offer",
+    "unit": "dollars"
+  },
+  "method": {
+    "name": "List every cost",
+    "about": "Write down materials and hours, and add them up."
+  },
+  "familiar": {
+    "name": "One price for all",
+    "about": "Ask for what the last small job cost."
+  },
+  "leavesOut": [
+    "The way there and cleaning up take time too.",
+    "A helper, insurance and tools have to be paid as well."
+  ],
+  "numbers": "made-up"
+}

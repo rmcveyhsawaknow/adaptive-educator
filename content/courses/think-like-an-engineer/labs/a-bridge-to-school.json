@@ -1,0 +1,403 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-bridge-to-school",
+  "minutes": 30,
+  "title": "A bridge to school",
+  "summary": "Turn a village’s wishes into requirements, find the load and the strength, and choose between four designs.",
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["engineering.core.requirements", "engineering.core.estimates"],
+  "difficulty": 2.9,
+  "sources": ["nasa-req"],
+  "goal": "A village asks for “a good, safe bridge” over a stream, so that children can walk to school. The village and its numbers are made up. Do parts 1 to 4 in order.\n\n1. *Sort.* Put each sentence on the chart “Ready to test”, “Too vague” or “Tells how, not what”.\n2. *Load and strength.* At most 40 people stand on the bridge, 80 kg each. Take 10 N for each kilogram. Set the total load on the load line, in kN. The village asks for a safety factor of 4. Set the strength that the bridge needs on the strength line.\n3. *Musts.* The bridge must have the strength that you found. It must stay open when the water is 1.5 m above normal. Each design card gives the load that breaks it and the flood height that it can stand. Put the card on “Meets every must” or “Fails a must”.\n4. *Wishes.* Compare only the designs that meet every must. A low price has the weight 3, and quick building the weight 1. Points for price and speed: A 2 and 5, B 5 and 5, C 4 and 4, D 4 and 2. Set the total of each design that is left on the score line, one after the other in the order of the alphabet, and check your work each time. Finally, put the “Build” card of the design with the highest total among them on “Our choice”.",
+  "materials": [
+    {
+      "id": "ready",
+      "name": "Chart “Ready to test”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "vague",
+      "name": "Chart “Too vague”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "how",
+      "name": "Chart “Tells how, not what”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "r-people",
+      "name": "Card “It shall carry 40 people of 80 kg each”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-easy",
+      "name": "Card “It shall be easy to use”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-bamboo",
+      "name": "Card “It shall be made of bamboo”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-flood",
+      "name": "Card “It shall stay open with water 1.5 m above normal”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-cable",
+      "name": "Card “It shall hang on steel cables”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-safe",
+      "name": "Card “It shall be safe enough”",
+      "equipment": "card"
+    },
+    {
+      "id": "load-line",
+      "name": "Load line, in kN",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 60,
+        "step": 2,
+        "start": 0,
+        "label-every": 3
+      }
+    },
+    {
+      "id": "strength-line",
+      "name": "Strength line, in kN",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 200,
+        "step": 4,
+        "start": 0,
+        "label-every": 5
+      }
+    },
+    {
+      "id": "pass",
+      "name": "Chart “Meets every must”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "fail",
+      "name": "Chart “Fails a must”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "d-a",
+      "name": "Card “Design A: 150 kN, flood 2.0 m”",
+      "equipment": "card"
+    },
+    {
+      "id": "d-b",
+      "name": "Card “Design B: 110 kN, flood 2.2 m”",
+      "equipment": "card"
+    },
+    {
+      "id": "d-c",
+      "name": "Card “Design C: 200 kN, flood 1.2 m”",
+      "equipment": "card"
+    },
+    {
+      "id": "d-d",
+      "name": "Card “Design D: 160 kN, flood 1.8 m”",
+      "equipment": "card"
+    },
+    {
+      "id": "score-line",
+      "name": "Score line",
+      "equipment": "number-line",
+      "values": {
+        "from": 0,
+        "to": 20,
+        "step": 1,
+        "start": 0,
+        "label-every": 2
+      }
+    },
+    {
+      "id": "choice",
+      "name": "Chart “Our choice”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "build-a",
+      "name": "Card “Build A”",
+      "equipment": "card"
+    },
+    {
+      "id": "build-b",
+      "name": "Card “Build B”",
+      "equipment": "card"
+    },
+    {
+      "id": "build-c",
+      "name": "Card “Build C”",
+      "equipment": "card"
+    },
+    {
+      "id": "build-d",
+      "name": "Card “Build D”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "sort",
+      "title": "Sort the sentences",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "sort-people",
+          "instruction": "Put the card “It shall carry 40 people of 80 kg each” on the chart where it belongs.",
+          "action": "place",
+          "target": "r-people",
+          "to": "ready",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could two people test it and get the same answer? Does it say what is needed, or how to build it?",
+          "feedback": "Ask three things. Is there a number to test? Is it only a word such as “good”? Or does it name a material or a part?"
+        },
+        {
+          "id": "sort-easy",
+          "instruction": "Put the card “It shall be easy to use” on the chart where it belongs.",
+          "action": "place",
+          "target": "r-easy",
+          "to": "vague",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could two people test it and get the same answer? Does it say what is needed, or how to build it?",
+          "feedback": "Ask three things. Is there a number to test? Is it only a word such as “good”? Or does it name a material or a part?"
+        },
+        {
+          "id": "sort-bamboo",
+          "instruction": "Put the card “It shall be made of bamboo” on the chart where it belongs.",
+          "action": "place",
+          "target": "r-bamboo",
+          "to": "how",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could two people test it and get the same answer? Does it say what is needed, or how to build it?",
+          "feedback": "Ask three things. Is there a number to test? Is it only a word such as “good”? Or does it name a material or a part?"
+        },
+        {
+          "id": "sort-flood",
+          "instruction": "Put the card “It shall stay open with water 1.5 m above normal” on the chart where it belongs.",
+          "action": "place",
+          "target": "r-flood",
+          "to": "ready",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could two people test it and get the same answer? Does it say what is needed, or how to build it?",
+          "feedback": "Ask three things. Is there a number to test? Is it only a word such as “good”? Or does it name a material or a part?"
+        },
+        {
+          "id": "sort-cable",
+          "instruction": "Put the card “It shall hang on steel cables” on the chart where it belongs.",
+          "action": "place",
+          "target": "r-cable",
+          "to": "how",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could two people test it and get the same answer? Does it say what is needed, or how to build it?",
+          "feedback": "Ask three things. Is there a number to test? Is it only a word such as “good”? Or does it name a material or a part?"
+        },
+        {
+          "id": "sort-safe",
+          "instruction": "Put the card “It shall be safe enough” on the chart where it belongs.",
+          "action": "place",
+          "target": "r-safe",
+          "to": "vague",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Could two people test it and get the same answer? Does it say what is needed, or how to build it?",
+          "feedback": "Ask three things. Is there a number to test? Is it only a word such as “good”? Or does it name a material or a part?"
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "title": "Load and strength",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "set-load",
+          "instruction": "40 people of 80 kg each stand on the bridge. Take 10 N for each kilogram. Set their load on the load line, in kN.",
+          "action": "set",
+          "target": "load-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 32
+          },
+          "hint": "First the mass of all people, then 10 N for each kilogram. 1,000 N is 1 kN.",
+          "feedback": "40 people have a mass of 40 × 80 kg. Multiply by 10 N, and change newtons to kilonewtons."
+        },
+        {
+          "id": "set-strength",
+          "instruction": "The village asks for a safety factor of 4. Set the strength that the bridge needs on the strength line.",
+          "action": "set",
+          "target": "strength-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 128
+          },
+          "hint": "The safety factor is the strength divided by the load.",
+          "feedback": "Multiply the load that you found by the safety factor of 4."
+        }
+      ]
+    },
+    {
+      "id": "musts",
+      "title": "Check the musts",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "must-a",
+          "instruction": "Put the card of design A on “Meets every must” or “Fails a must”.",
+          "action": "place",
+          "target": "d-a",
+          "to": "pass",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare its strength with the one that you found. Compare its flood height with 1.5 m.",
+          "feedback": "The bridge must hold at least 128 kN, and stay open with water 1.5 m above normal. One miss is enough to fail."
+        },
+        {
+          "id": "must-b",
+          "instruction": "Put the card of design B on “Meets every must” or “Fails a must”.",
+          "action": "place",
+          "target": "d-b",
+          "to": "fail",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare its strength with the one that you found. Compare its flood height with 1.5 m.",
+          "feedback": "The bridge must hold at least 128 kN, and stay open with water 1.5 m above normal. One miss is enough to fail."
+        },
+        {
+          "id": "must-c",
+          "instruction": "Put the card of design C on “Meets every must” or “Fails a must”.",
+          "action": "place",
+          "target": "d-c",
+          "to": "fail",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare its strength with the one that you found. Compare its flood height with 1.5 m.",
+          "feedback": "The bridge must hold at least 128 kN, and stay open with water 1.5 m above normal. One miss is enough to fail."
+        },
+        {
+          "id": "must-d",
+          "instruction": "Put the card of design D on “Meets every must” or “Fails a must”.",
+          "action": "place",
+          "target": "d-d",
+          "to": "pass",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare its strength with the one that you found. Compare its flood height with 1.5 m.",
+          "feedback": "The bridge must hold at least 128 kN, and stay open with water 1.5 m above normal. One miss is enough to fail."
+        }
+      ]
+    },
+    {
+      "id": "wishes",
+      "title": "Weigh the wishes",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "score-a",
+          "instruction": "Points for price and speed: A 2 and 5, B 5 and 5, C 4 and 4, D 4 and 2. Price has the weight 3, speed the weight 1. Take the designs that meet every must, in the order of the alphabet. Set the total of the first one on the score line.",
+          "action": "set",
+          "target": "score-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 11
+          },
+          "hint": "Multiply the points by the weights, and then add.",
+          "feedback": "Take only designs that meet every must. The price counts 3 times and the speed once."
+        },
+        {
+          "id": "score-d",
+          "instruction": "Points for price and speed: A 2 and 5, B 5 and 5, C 4 and 4, D 4 and 2. Price has the weight 3, speed the weight 1. Now set the total of the next design that meets every must.",
+          "action": "set",
+          "target": "score-line",
+          "check": {
+            "type": "equals",
+            "property": "at",
+            "value": 14
+          },
+          "hint": "Multiply the points by the weights, and then add.",
+          "feedback": "Take only designs that meet every must. The price counts 3 times and the speed once."
+        },
+        {
+          "id": "choose",
+          "instruction": "Put the card of the design with the highest total on “Our choice”. Only designs that meet every must count.",
+          "action": "place",
+          "target": "build-d",
+          "to": "choice",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which designs meet every must? Which of these has the higher total?",
+          "feedback": "A design that fails a must is out, even with a higher total."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 30,
+    "passScore": 0.7
+  }
+}

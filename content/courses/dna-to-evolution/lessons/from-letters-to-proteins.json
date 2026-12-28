@@ -5,7 +5,7 @@
   "summary": "Follow the way from a gene to a protein, and read a codon table.",
   "skills": ["science.life.dna"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 15,
+  "minutes": 16,
   "steps": [
     {
       "id": "recall",
@@ -51,17 +51,51 @@
     },
     {
       "id": "transcription",
-      "type": "text",
+      "type": "scene",
       "title": "Copy the recipe",
-      "body": "*Step 1: Copy.* The DNA stays in the nucleus. The cell copies one gene into **messenger RNA**, or mRNA. This is called *transcription*. The letters pair as before, with one difference: RNA uses U instead of T. So across from an A in the DNA stands a U in the mRNA. Then the mRNA leaves the nucleus.",
-      "sources": ["os-transcription"]
+      "cue": "show",
+      "target": "gene-to-protein",
+      "model": "gene-to-protein",
+      "view": "cutaway",
+      "step": "copy",
+      "body": "*Step 1: Copy.* Here is a cell, cut open, with one gene drawn very large. A protein called RNA polymerase moves along the open DNA and copies the gene into **messenger RNA**, or mRNA. This is called *transcription*. The letters pair as before, with one difference: RNA uses U instead of T. So across from an A in the DNA stands a U in the mRNA.",
+      "sources": ["ml-making", "nigms-polymerase", "nhgri-uracil"]
+    },
+    {
+      "id": "to-the-kitchen",
+      "type": "scene",
+      "title": "The copy goes to the kitchen",
+      "cue": "show",
+      "target": "gene-to-protein",
+      "model": "gene-to-protein",
+      "view": "cutaway",
+      "step": "leave",
+      "body": "The DNA closes again. It stays in the nucleus, like the old book in the library. The mRNA leaves through an opening in the wall of the nucleus.",
+      "sources": ["ml-making", "nhgri-nuclear"]
     },
     {
       "id": "translation",
-      "type": "text",
+      "type": "scene",
       "title": "Build the protein",
-      "body": "*Step 2: Build.* A small machine in the cell, the *ribosome*, reads the mRNA. It reads three letters at a time. Three letters are a **codon**. Each codon stands for one **amino acid**, or it says “stop”. The ribosome links the amino acids into a chain. The chain folds up, and it is a protein. This step is called *translation*.",
-      "sources": ["os-translation", "nhgri-codon"]
+      "cue": "show",
+      "target": "gene-to-protein",
+      "model": "gene-to-protein",
+      "view": "cutaway",
+      "step": "read",
+      "body": "*Step 2: Build.* A small machine in the cell, the *ribosome*, reads the mRNA. It reads three letters at a time. Three letters are a **codon**. Each codon stands for one **amino acid**, or it says “stop”. A *transfer RNA* with the matching letters brings the amino acid. This step is called *translation*.",
+      "sources": ["ml-making", "nhgri-codon"]
+    },
+    {
+      "id": "chain",
+      "type": "scene",
+      "title": "One more for every codon",
+      "cue": "show",
+      "target": "gene-to-protein",
+      "model": "gene-to-protein",
+      "view": "cutaway",
+      "step": "grow",
+      "body": "The ribosome moves on to the next codon. It links the next amino acid to the chain. At the word “stop”, it lets the chain go. The chain folds up, and it is a protein.",
+      "sources": ["ml-making", "nhgri-ribosome"]
     },
     {
       "id": "steps",
@@ -72,7 +106,7 @@
         "alt": "Three rows. DNA: TAC CTT. mRNA: AUG GAA. Protein: Met, Glu. Arrows lead from each group of three letters to the next row."
       },
       "body": "Follow the arrows down. TAC in the DNA becomes AUG in the mRNA. AUG stands for the amino acid Met, and it is also the sign for “start here”.",
-      "sources": ["os-transcription", "os-translation"]
+      "sources": ["ml-making", "ncbi-code"]
     },
     {
       "id": "table",
@@ -83,7 +117,7 @@
         "alt": "A codon table. AUG: Met, start. GAA: Glu. GAG: Glu. UGG: Trp. GUG: Val. CCU: Pro. AAA: Lys. UAA: stop."
       },
       "body": "This is a small part of the codon table. The names of the amino acids are short forms: Glu is glutamic acid, and Val is valine. There are 64 codons in all: 61 for amino acids, and 3 that say “stop”. But there are just 20 common amino acids. So most of them have more than one codon.",
-      "sources": ["nhgri-codon", "os-translation"]
+      "sources": ["nhgri-codon", "ncbi-code"]
     },
     {
       "id": "worked",
@@ -95,7 +129,7 @@
         "Read the table: AUG is Met, CCU is Pro, AAA is Lys."
       ],
       "answer": "Met, Pro, Lys",
-      "sources": ["os-translation"]
+      "sources": ["ncbi-code"]
     },
     {
       "id": "try-read",
@@ -135,7 +169,7 @@
         ],
         "explanation": "UAA says “stop”. No amino acid is added for it.",
         "difficulty": 1.7,
-        "sources": ["os-translation"]
+        "sources": ["ml-making", "ncbi-code"]
       },
       "others": [
         {
@@ -168,7 +202,7 @@
           ],
           "explanation": "C with G, A with U, and T with A.",
           "difficulty": 1.25,
-          "sources": ["os-transcription"]
+          "sources": ["nhgri-uracil"]
         },
         {
           "id": "dna-to-chain",
@@ -204,7 +238,7 @@
           ],
           "explanation": "The mRNA is AUG GAG UAA: Met, Glu, and then stop.",
           "difficulty": 2.2,
-          "sources": ["os-translation"]
+          "sources": ["ml-making", "ncbi-code"]
         }
       ]
     },
@@ -212,8 +246,8 @@
       "id": "shape",
       "type": "text",
       "title": "Order makes shape, shape makes the job",
-      "body": "Why does the order of the amino acids matter so much? Each amino acid has its own nature. Some like water, and some avoid it. So each chain folds in its own way. The *shape* of a protein decides what it can do. One protein can carry oxygen, and another can break down food.",
-      "sources": ["os-molecules"]
+      "body": "Why does the order of the amino acids matter so much? Each chain folds in its own way, and the order decides how. The *shape* of a protein decides what it can do. Hemoglobin can carry oxygen, and other proteins speed up what happens in a cell.",
+      "sources": ["ml-proteins", "ml-hbb"]
     },
     {
       "id": "try-chain",
@@ -254,7 +288,7 @@
         ],
         "explanation": "DNA, mRNA, chain, shape, job: each step decides the next.",
         "difficulty": 1.75,
-        "sources": ["os-translation"]
+        "sources": ["ml-making"]
       },
       "others": [
         {
