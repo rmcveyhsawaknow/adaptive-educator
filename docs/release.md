@@ -5,8 +5,9 @@ The app is a static site served by GitHub Pages at https://rmcveyhsawaknow.githu
 ## How a release happens
 
 1. Feature pull requests merge into `develop`. CI runs the type check, tests and build on each one.
-2. Open a pull request from `develop` to `main`. CI runs again.
-3. Merging into `main` starts **Test and release GitHub Pages**. It tests and builds, replaces the generated `gh-pages` branch with the build, asks GitHub for a Pages build and then checks that the public `revision.txt` matches the released commit.
+2. Take a release branch from `develop`, so that later merges do not change what is being tested. On it, set each course that `npm run check:reviews` lists as `reviewed` to `published`, and run `npm run content:lint` and, after a build, `npm run check:hosts`. Both look only at published courses, so they can find something new here. A course that the lint stops goes back to `draft`.
+3. Open a pull request from the release branch to `main`. CI runs again. The owner merges it. Then merge `main` back into `develop`.
+4. Merging into `main` starts **Test and release GitHub Pages**. It tests and builds, replaces the generated `gh-pages` branch with the build, asks GitHub for a Pages build and then checks that the public `revision.txt` matches the released commit.
 
 Pull requests and `develop` never publish.
 
