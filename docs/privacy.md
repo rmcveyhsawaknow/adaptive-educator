@@ -10,7 +10,7 @@ Every feature must follow the rules below. Cite them by number in issues and pul
 | --- | --- | --- |
 | **P1** | **No accounts.** No sign-in, email address, password or age check that asks for a birth date. | Review |
 | **P2** | **Learner data stays on the device.** Answers, scores, timing, strengths, interests, plans and preferences are stored only in the browser. The learner can export them to a file, import them and delete them. | Security policy, review |
-| **P3** | **No personal data fields.** The app keeps a nickname, an avatar chosen from a set, an age band, goals, interests and learning preferences. It keeps the school grade given at setup only as the level where the work starts. There is no field for a real name, birth date, contact details, school, location or photo. The nickname prompt says not to use a real name. | Schema tests (#11) |
+| **P3** | **No personal data fields.** The app keeps a nickname, an avatar chosen from a set, an age band, goals, interests and learning preferences. An adult may add a ten-year age group (P13). It keeps the school grade given at setup only as the level where the work starts. There is no field for a real name, birth date, birth year, contact details, school, location or photo. The nickname prompt says not to use a real name. | Schema tests (#11) |
 | **P4** | **Free text is never sent anywhere.** Written answers, notes and reflections are stored under P2 and are never added to a link or a feedback form. | Security policy, review |
 | **P5** | **The app contacts only the site it was loaded from.** No third-party scripts, fonts, media, analytics, counters, error reporting or AI services. | Security policy, `npm run check:hosts` |
 | **P6** | **No contact between users.** No chat, comments, shared rooms, leaderboards or public profiles. Classmates are simulated and are described as simulated. | `npm run check:hosts` rejects peer connections, review |
@@ -20,6 +20,20 @@ Every feature must follow the rules below. Cite them by number in issues and pul
 | **P10** | **No persuasion tricks.** No ads, purchases, streak penalties or nudges to keep a child in the app. | Review |
 | **P11** | **Strengths are the learner's own.** Rankings and recommendations are shown only to the person using the device, are explained in plain language and can be reset. | Review |
 | **P12** | **The privacy page stays true.** A change to what is stored or linked updates `privacy.html` in the same pull request. | Review |
+| **P13** | **Age is a range, and nobody has to give it.** The app never asks for a birth date, a birth year or an exact age. See [Age and working years](#age-and-working-years). | `browser/age.spec.ts`, schema tests, review |
+
+## Age and working years
+
+The fields and industries page sets the need for workers against the years in which a learner will work. It needs only a rough age for that, because the official projections cover ten years. These rules apply to that page and to any later feature that needs an age.
+
+1. **Learners in school are not asked.** The age is worked out as a range of two years from the grade given at setup and the date of setup, both already saved. It is worked out each time it is shown, and it is not saved. Without the date, a grade saved two years ago would give the wrong age.
+2. **An adult may pick a ten-year age group,** such as "30s". The question appears only on the page that uses it, and it has a Skip button. An adult's saved grade is 8 because work starts there, so it is never used as an age.
+3. **The page works without an age.** It then shows the calendar years alone, and says nothing that a learner with an age would not also see.
+4. **The age group is learner data (P2).** It is stored as one of the fixed groups, in the learner's preferences. It never appears in an address, a link, a print view's file name or a feedback form.
+5. **It can be removed.** My data lists it, and the learner can change it to "Not given" there or on the page. Erasing the learner erases it too.
+6. **It changes nothing else.** The age group is not used to rank strengths, to choose courses or to hide a field. Nobody is told that they are too old or too young for a kind of work.
+
+The options that were weighed are on [issue #575](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/575).
 
 ## How the rules are enforced
 

@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 import lesson from '../content/courses/energy-moves/lessons/follow-the-energy.json' with { type: 'json' }
 import { EXAMPLE, serveExample } from './fixtures/example'
+import { serveFields } from './fixtures/fields'
 import { DEV_URL, expect, test } from './helpers'
 
 // Checks every screen, and every kind of lesson step and question, against WCAG 2.2 AA. What a machine cannot
@@ -66,6 +67,10 @@ const SCREENS: Record<string, [string, ((page: Page) => Promise<void>)?]> = {
   'progress report': ['#strengths=report'],
   portfolio: ['#strengths=portfolio'],
   paths: ['#pathway'],
+  'fields and industries': ['#fields=grown.ups'],
+  'fields as a list': ['#fields=grown.ups', (page) => press(page, 'Show as a list')],
+  'one field': ['#fields=building-trades'],
+  'one industry': ['#fields=industry.energy'],
   settings: ['#settings'],
   'my data': ['#settings=data'],
   offline: ['#settings=offline'],
@@ -168,6 +173,7 @@ for (const [name, [address, act]] of Object.entries(SCREENS))
       store.close()
     })
     if (address.includes('&example=')) await serveExample(page)
+    if (address.startsWith('#fields')) await serveFields(page)
     await page.goto(`${DEV_URL}/${address}`)
     await expect(page.locator('h1')).not.toHaveText(/^(Opening…)?$/)
     await act?.(page)
