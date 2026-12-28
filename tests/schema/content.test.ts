@@ -840,6 +840,27 @@ describe('journeys', () => {
     ])
   })
 
+  it('wants pins with coordinates, and two places for a route', () => {
+    const withPins = (place: object | undefined, ...materials: object[]) => {
+      const files = travel(undefined, undefined, true)
+      const lab = JSON.parse(files.get(labFile)!)
+      lab.materials.push(...materials.map((one, i) => ({ id: `extra-${i}`, name: 'Extra', ...one })))
+      files.set(labFile, JSON.stringify({ ...lab, place }))
+      return problems(files).map((problem) => problem.replace(/^.*\]\.?/, ''))
+    }
+    const nile = { journey: 'nile' }
+    const pin = { equipment: 'map-pin', values: { latitude: 30, longitude: 31 } }
+    const route = { equipment: 'route' }
+    expect(withPins(nile, pin, pin, route)).toEqual([])
+    expect(withPins(nile, route)).toEqual([])
+    expect(withPins(nile, pin, route)[0]).toContain('A route needs two pins')
+    expect(withPins(nile, { ...pin, values: { latitude: 95, longitude: 0 } })[0]).toContain(
+      'needs its latitude',
+    )
+    expect(withPins(nile, { ...pin, quantity: 2 })[0]).toContain('an entry of its own')
+    expect(withPins(undefined, pin)[0]).toContain('Only a geography course')
+  })
+
   it('refuses a place that is not on the journey', () => {
     expect(problems(travel(undefined, { journey: 'amazon' }))).toEqual([
       `${courseFile} environment.journey: There is no journeys/amazon.json`,

@@ -176,7 +176,14 @@ export function mountActionList(
 
   let shown = ''
   const refresh = () => {
-    const state = JSON.stringify(world.actions.map(({ id, label }) => [id, label]))
+    const state = JSON.stringify(
+      // A slider can move by itself, when the thing goes on past what was asked for.
+      world.actions.map(({ id, label, deed, adjusts }) => [
+        id,
+        label,
+        adjusts && world.value(deed.target, adjusts),
+      ]),
+    )
     if (state !== shown) render()
     shown = state
     highlight()

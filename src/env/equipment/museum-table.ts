@@ -2,6 +2,7 @@ import type { Consequence, Thing, World } from '../interaction/world'
 import { wordOf } from './arranging'
 import { yearName } from '../museum/wing'
 import { choice } from '../lab/model-table'
+import { grid } from './grid'
 import { tidy, tidyList } from './numbers'
 import { arrange, ON_WALL, PLACES, spotName, WALL } from './order'
 import type { Catalog, Equipment, Values } from './outfit'
@@ -141,7 +142,7 @@ export function simulateMuseumTable(world: World): void {
 
   const walls = world.things
     .filter(({ equipment }) => equipment === 'gallery-wall')
-    .map(({ id }) => ({ id, ...hang(world, id) }))
+    .map(({ id }) => ({ id, ...grid(world, id, { ...WALL, names: ['column', 'level'] }) }))
   const settleWall = ({ id, spots }: (typeof walls)[number]): string => {
     const now = spots().map((one) => (isThere(one) ? one : undefined))
     const hung = now.filter(isThere).map((one) => world.thing(one))
@@ -200,42 +201,4 @@ export function simulateMuseumTable(world: World): void {
     const other = swapped ? ` It changed places with the ${world.thing(swapped).name}.` : ''
     return { message: `${where}${other} ${message}` }
   })
-}
-
-/** Keeps where each thing hangs. A new one takes the first free place, and moving to a taken place swaps the two. */
-function hang(world: World, holder: string) {
-  let spots: (string | undefined)[] = Array.from({ length: ON_WALL })
-  /** What the last move changed places with. */
-  let swapped: string | undefined
-  const isOn = (id?: string) => {
-    const place = id === undefined ? undefined : world.placeOf(id)
-    return place?.at === 'on' && place.id === holder
-  }
-  const put = (id: string, column: number, level: number) => {
-    world.setValue(id, 'column', column)
-    world.setValue(id, 'level', level)
-  }
-  const refresh = () => {
-    for (const id of spots) if (id && world.placeOf(id).at !== 'on') put(id, 0, 0)
-    spots = spots.map((id) => (isOn(id) ? id : undefined))
-    for (const { id } of world.things)
-      if (isOn(id) && !spots.includes(id)) spots[spots.indexOf(undefined)] = id
-    for (const [i, id] of spots.entries())
-      if (id) put(id, (i % WALL.columns) + 1, Math.floor(i / WALL.columns) + 1)
-  }
-  world.addEffect(({ action, target, property, value }) => {
-    const from = spots.indexOf(target)
-    swapped = undefined
-    if (action === 'set' && from >= 0 && (property === 'column' || property === 'level')) {
-      const column = property === 'column' ? Number(value) - 1 : from % WALL.columns
-      const level = property === 'level' ? Number(value) - 1 : Math.floor(from / WALL.columns)
-      const to = level * WALL.columns + column
-      if (to !== from) swapped = spots[to]
-      ;[spots[from], spots[to]] = [spots[to], spots[from]]
-    }
-    refresh()
-    return undefined
-  })
-  refresh()
-  return { spots: () => spots, swapped: () => swapped }
 }

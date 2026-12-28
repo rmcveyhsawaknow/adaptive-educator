@@ -3,6 +3,9 @@ import { number } from './numbers'
 
 // Places in a row and on a wall, which the learner changes.
 
+/** The station of the table that a lab brings. */
+export const WORK_TABLE = 'work-table'
+
 /** Holders that keep an order. */
 const ROWS = ['row', 'timeline']
 const WALLS = ['gallery-wall']
@@ -14,6 +17,30 @@ const NTH = ['first', 'second', 'third', 'fourth']
 /** Such as "second in the upper row". */
 export const spotName = (spot: number) =>
   `${NTH[(spot - 1) % WALL.columns]} in the ${spot > WALL.columns ? 'lower' : 'upper'} row`
+
+export const TOWN_MAP = 'town-map'
+/** The squares of a town map, with north at the top. */
+export const TOWN = { columns: 6, rows: 4 }
+export const townPlaces: NumberControl[] = [
+  number('across', 'place across', {
+    min: 1,
+    max: TOWN.columns,
+    value: 0,
+    on: [TOWN_MAP],
+    moves: ['Move it to the east', 'Move it to the west'],
+    toldByModel: true,
+    show: (column) => `column ${String.fromCharCode(64 + Math.max(1, column))}`,
+  }),
+  number('down', 'place down', {
+    min: 1,
+    max: TOWN.rows,
+    value: 0,
+    on: [TOWN_MAP],
+    moves: ['Move it to the south', 'Move it to the north'],
+    toldByModel: true,
+    show: (row) => `row ${row}`,
+  }),
+]
 
 /** The places a thing can have. Each is on offer only on such a holder. */
 export const PLACES: NumberControl[] = [

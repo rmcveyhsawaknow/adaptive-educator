@@ -25,8 +25,8 @@ export function stateOf(world: World, { id, controls = [] }: Thing): string[] {
   const position = (thing: Thing) =>
     (thing.controls ?? []).reduce((sum, one) => {
       if (one.type !== 'number' || !one.on || !world.isInUse(thing.id, one)) return sum
-      // On a wall it is read row by row.
-      return sum + Number(world.value(thing.id, one.property)) * (one.property === 'level' ? 100 : 1)
+      // On a wall and on a map it is read row by row.
+      return sum + Number(world.value(thing.id, one.property)) * (['level', 'down'].includes(one.property) ? 100 : 1)
     }, 0)
   carried.sort((a, b) => position(a) - position(b))
   if (carried.length) settings.push(`holding the ${join(carried.map(({ name }) => name))}`)

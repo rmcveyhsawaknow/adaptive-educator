@@ -3,11 +3,13 @@ import type { World } from '../interaction/world'
 import { COLOR, contactShadows, Kit, type Vec3 } from '../look'
 import { table } from '../rooms/furniture'
 import { isMuseumPiece } from './museum-table-models'
+import { isTown } from './town-models'
 import { isArranged } from './arranging-models'
 import { buildBoard, isBoard, type Frame } from './board-models'
 import { buildMath, isMath, MAT } from './math-models'
 import { pack } from './shop'
-import { lengthOf, stripsOn, WORK_TABLE } from './tabletop'
+import { WORK_TABLE } from './order'
+import { lengthOf, stripsOn } from './tabletop'
 import { drawSized, isSized, TABLE, TABLETOP_MODELS, widthOf } from './tabletop-models'
 
 interface Setup {
@@ -108,7 +110,10 @@ export function addWorkTable(
   // Blocks and money come in many sizes, so they are laid side by side. A tray of counters keeps its rows.
   const pieces = items.some(
     ({ equipment, math }) =>
-      (math && equipment !== 'mat') || isArranged(equipment) || isMuseumPiece(equipment),
+      (math && equipment !== 'mat') ||
+      isArranged(equipment) ||
+      isMuseumPiece(equipment) ||
+      isTown(equipment),
   )
   const mats = items
     .filter(({ equipment }) => equipment === 'mat' || (pieces && equipment === 'tray'))

@@ -6,7 +6,19 @@ import { ROOMS } from '../../src/env/registry'
 import type { GradeBand } from '../../src/schema/content'
 
 import { JOURNEY } from './journey'
-import { BOARDS, GLOBE, GRAPHS, HISTORY, MATERIALS, MATH, NETWORK, PICTURES, WOODWORK } from './materials'
+import {
+  BOARDS,
+  GLOBE,
+  GRAPHS,
+  HISTORY,
+  LANDS_AND_ROUTES,
+  MATERIALS,
+  MATH,
+  NETWORK,
+  PICTURES,
+  TOWN,
+  WOODWORK,
+} from './materials'
 import { media, WING } from './wing'
 
 const query = new URLSearchParams(location.search)
@@ -28,6 +40,8 @@ const request = {
       network: NETWORK,
       pictures: PICTURES,
       history: HISTORY,
+      layers: LANDS_AND_ROUTES,
+      town: TOWN,
     }[query.get('materials')!] ?? (query.has('materials') ? MATERIALS : undefined),
   gradeBand: (query.get('band') ?? undefined) as GradeBand | undefined,
 }

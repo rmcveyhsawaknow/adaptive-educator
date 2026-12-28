@@ -574,7 +574,7 @@ function checkJourneys(
       if (place) check(`courses/${courseId}/${folder}/${id}.json`, ['place'], place)
 }
 
-/** The globe is in one room only, and there is one of it. */
+/** The globe is in one room only, there is one of it, and pins and routes belong to it. */
 function checkGlobe(
   course: Course,
   place: Lab['place'],
@@ -586,8 +586,30 @@ function checkGlobe(
   const globes = materials.flatMap(({ equipment, quantity = 1 }, i) =>
     equipment === 'globe' ? [{ i, quantity }] : [],
   )
-  if (!globes.length) return
-  const at = [...path, 'materials', globes.at(-1)!.i]
+  const extras = materials.flatMap(({ equipment, quantity = 1, values }, i) =>
+    equipment === 'map-pin' || equipment === 'route' ? [{ i, equipment, quantity, values }] : [],
+  )
+  const last = globes.at(-1) ?? extras[0]
+  if (!last) return
+  const at = [...path, 'materials', last.i]
+  for (const { i, equipment, quantity, values } of extras) {
+    const here = [...path, 'materials', i]
+    if (quantity > 1) report(file, here, 'Each pin and route needs an entry of its own')
+    if (equipment !== 'map-pin') continue
+    for (const [property, most] of [
+      ['latitude', 90],
+      ['longitude', 180],
+    ] as const)
+      if (!(Math.abs(values?.[property] ?? NaN) <= most))
+        report(file, [...here, 'values', property], `A pin needs its ${property}, up to ${most} degrees`)
+  }
+  const pins = extras.filter(({ equipment }) => equipment === 'map-pin').length
+  if (
+    pins < 2 &&
+    extras.length > pins &&
+    (pins || { ...course.environment, ...place }.journey === undefined)
+  )
+    report(file, at, 'A route needs two pins, or a journey with places and no pins')
   if (globes.length > 1 || globes.some(({ quantity }) => quantity > 1))
     report(file, at, 'The room has only one globe')
   const { kind, journey } = { ...course.environment, ...place }
