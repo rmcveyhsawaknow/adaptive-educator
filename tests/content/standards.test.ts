@@ -26,6 +26,9 @@ const shapes: Record<string, RegExp> = {
   ngss: /^(K|[1-5]|K-2|3-5|MS|HS)-(PS[1-4]|LS[1-4]|ESS[1-3]|ETS1)-\d$/,
   c3: /^D[1-4](\.(Civ|Eco|Geo|His))?\.\d{1,2}\.(K-2|3-5|6-8|9-12)$/,
   csta: /^(E[3-5]|MS|HS)-[A-Z]{3}-[A-Z]{2}-\d{2}$/,
+  onet: /^\d{2}-\d{4}\.\d{2}$/,
+  'earth-science-literacy': /^BI-[1-9]$/,
+  'climate-literacy': /^CL-[1-8]$/,
   ncas: /^(VA:(Cr|Pr|Re|Cn)\d{1,2}\.\d\.([258]|I)a|MU:(Cr|Pr)\d\.\d\.8[a-c])$/,
 }
 
@@ -37,6 +40,18 @@ const totals: Record<string, number> = {
   c3: 283,
   csta: 148,
   ncas: 73,
+  'openstax-chemistry-2e': 62,
+  'openstax-university-physics-1': 60,
+  'openstax-university-physics-2': 61,
+  'openstax-university-physics-3': 24,
+  'openstax-biology-2e': 46,
+  'openstax-microbiology': 13,
+  'openstax-anatomy-physiology-2e': 45,
+  'openstax-astronomy-2e': 21,
+  'openstax-statistics-2e': 19,
+  onet: 5,
+  'earth-science-literacy': 9,
+  'climate-literacy': 8,
 }
 
 describe('standards sources', () => {
@@ -57,7 +72,7 @@ describe.each(lists)('code list %s', (file) => {
 
   it('holds unique, well formed codes and no statement text', () => {
     const codes = list.sets.flatMap((s) => s.codes)
-    const shape = shapes[list.source]
+    const shape = list.source.startsWith('openstax-') ? /^\d{1,2}\.\d{1,2}$/ : shapes[list.source]
     expect(shape, `add a code shape for ${list.source}`).toBeDefined()
     expect(codes.filter((code) => !shape!.test(code))).toEqual([])
     expect(new Set(codes).size).toBe(codes.length)
