@@ -46,14 +46,14 @@ Write like a patient person at the next bench who is good at this.
 
 These limits are our own targets, set below the grade so that reading does not hide what a learner can do in math or a workshop. Grade level means the Flesch-Kincaid grade of the text without formulas and required technical words.
 
-|                                    | K-2                          | 3-5                    | 6-8                      | 9-12                     | Adult                 |
-| ---------------------------------- | ---------------------------- | ---------------------- | ------------------------ | ------------------------ | --------------------- |
-| Reading grade, at most             | 1                            | 3                      | 6                        | 8                        | 8                     |
-| Words in a sentence, usually under | 8                            | 12                     | 16                       | 20                       | 20                    |
-| Text in one step                   | One sentence                 | Two or three sentences | A short paragraph        | One or two paragraphs    | One or two paragraphs |
-| New words in a lesson, at most     | 2                            | 4                      | 6                        | 8                        | 8                     |
-| Minutes in a lesson                | 5                            | 5 to 10                | 10 to 15                 | 10 to 20                 | 10 to 20              |
-| Starts from                        | Things they can see or touch | Home, play and school  | How things work, and why | Real tasks and decisions | A job to get done     |
+|                                    | K-2                          | 3-5                    | 6-8                      | 9-12                     | Adult                 | College and career                   |
+| ---------------------------------- | ---------------------------- | ---------------------- | ------------------------ | ------------------------ | --------------------- | ------------------------------------ |
+| Reading grade, at most             | 1                            | 3                      | 6                        | 8                        | 8                     | 10                                   |
+| Words in a sentence, usually under | 8                            | 12                     | 16                       | 20                       | 20                    | 20                                   |
+| Text in one step                   | One sentence                 | Two or three sentences | A short paragraph        | One or two paragraphs    | One or two paragraphs | One or two paragraphs                |
+| New words in a lesson, at most     | 2                            | 4                      | 6                        | 8                        | 8                     | 10                                   |
+| Minutes in a lesson                | 5                            | 5 to 10                | 10 to 15                 | 10 to 20                 | 10 to 20              | 10 to 25                             |
+| Starts from                        | Things they can see or touch | Home, play and school  | How things work, and why | Real tasks and decisions | A job to get done     | A task from the work or study itself |
 
 - **K-2:** everything works by listening. Use `narrated` steps, pictures, and item types without typing: `choice`, `match`, `order` and `hotspot`.
 - **Adults** may need early skills. Give them adult situations and pictures, whatever the skill's grade.
@@ -126,6 +126,20 @@ Every course with a physical focus point shows it as a [study model](../environm
 - Do not ask for a value that is set at the start.
 
 [Labs](../environments/labs.md#study-models) lists every control and value that a check can use.
+
+## Industry examples
+
+An industry example shows somebody at work who needs what the course teaches. It takes about a minute: read a question, change one thing, and compare the way this course teaches with a familiar one. It never counts toward progress. The course page lists its examples under "Where people use this". The format is in [fields.md](fields.md#example).
+
+1. Start from a real question of the industry, one that a person in that job would ask out loud: "Two teams need the same scanner. Can we avoid double booking?"
+2. Choose one thing to change, with 3 to 9 settings. Include one where the familiar way does as well or better, if there is one. That is honest, and it shows when the method is worth the effort.
+3. Work out both numbers for every setting. Write down how in the pull request, so that the reviewer can do it again.
+4. In `says`, tell what this setting shows. Do not repeat the numbers, because the page has them and reads them aloud.
+5. In `leavesOut`, name what would change the answer in a real case.
+6. Write `made-up` for numbers you chose yourself. The page says so. For real ones, name the sources.
+7. Open it at `#course=<course-id>&example=<id>`, listen to it once, and try it with the keyboard.
+
+The reading level of the course applies. Show people of any kind in any job, and do not promise a job or a wage.
 
 ## Facts and sources
 

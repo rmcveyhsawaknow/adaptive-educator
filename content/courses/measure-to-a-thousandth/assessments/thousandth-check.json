@@ -1,0 +1,723 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "thousandth-check",
+  "minutes": 38,
+  "title": "Show what you can do",
+  "summary": "Sixteen questions about calipers, limits, drawings, CAD and safety, and two tasks with your hands.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-read",
+      "type": "numeric",
+      "skills": ["practical.measuring.calipers"],
+      "prompt": "How wide is the part that this caliper measures, in inches?",
+      "image": {
+        "src": "media/t-dial.svg",
+        "alt": "Beam: the slider has passed three marks after 0, each worth 0.100. The needle on the dial stands at 91."
+      },
+      "answer": 0.391,
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Beam first, then dial.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The slider has passed the third mark after 0: 0.300. The needle stands at 91: 0.091. Together: 0.391 inch.",
+      "difficulty": 1.35,
+      "mistakes": [
+        {
+          "answer": 3.91,
+          "feedback": "Each mark on the beam is a tenth of an inch."
+        },
+        {
+          "answer": 0.491,
+          "feedback": "Count the marks after 0 that you can still see."
+        },
+        {
+          "answer": 0.3091,
+          "feedback": "One mark on the dial is 0.001 inch."
+        }
+      ]
+    },
+    {
+      "id": "check-clean",
+      "type": "choice",
+      "skills": ["practical.measuring.calipers"],
+      "prompt": "You close the caliper, and the needle does not go back to 0. What do you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "if the part is made of steel",
+          "feedback": "There is no part between the jaws."
+        },
+        {
+          "id": "b",
+          "text": "if there is dirt on the jaws"
+        },
+        {
+          "id": "c",
+          "text": "if the drawing is the latest one",
+          "feedback": "The drawing does not move the needle."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What could keep the jaws from closing?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A tiny chip keeps the jaws apart. Clean them, and look at the needle again.",
+      "difficulty": 0.9,
+      "sources": ["wa-direct"]
+    },
+    {
+      "id": "check-fine",
+      "type": "choice",
+      "skills": ["practical.measuring.calipers"],
+      "prompt": "A caliper shows steps of 0.02 mm. For which part is this step small enough, by the rule of ten?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a shaft from 19.95 to 20.05 mm",
+          "feedback": "The range is 0.10. A tenth of it is 0.01, and the step is larger."
+        },
+        {
+          "id": "b",
+          "text": "a spacer from 7.8 to 8.2 mm"
+        },
+        {
+          "id": "c",
+          "text": "a pin from 5.99 to 6.01 mm",
+          "feedback": "Here one step is as large as the whole range."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Find the range of each part, and take a tenth of it.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From 7.8 to 8.2 the range is 0.4 mm. A tenth of it is 0.04, and the step is smaller than that.",
+      "difficulty": 1.85,
+      "sources": ["mahr"]
+    },
+    {
+      "id": "check-average",
+      "type": "choice",
+      "skills": ["practical.measuring.calipers"],
+      "prompt": "With a caliper you read 0.412, 0.413 and 0.413 inch. A calculator gives the average 0.4126667. What do you write down?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0.4126667 inch",
+          "feedback": "The caliper can’t show these last digits."
+        },
+        {
+          "id": "b",
+          "text": "0.4 inch",
+          "feedback": "You know more than that."
+        },
+        {
+          "id": "c",
+          "text": "0.413 inch"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is the smallest step of the caliper?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The last digit is one that the caliper really shows: a thousandth.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-upper",
+      "type": "numeric",
+      "skills": ["practical.measuring.tolerance"],
+      "prompt": "A shaft should be 0.312 ± 0.004 inch wide. What is the largest good size, in inches?",
+      "answer": 0.316,
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Which sign leads to the largest size?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.312 + 0.004 = 0.316 inch.",
+      "difficulty": 0.9,
+      "mistakes": [
+        {
+          "answer": 0.308,
+          "feedback": "This is the smallest good size."
+        },
+        {
+          "answer": 0.352,
+          "feedback": "0.004 is 4 thousandths, not 4 hundredths."
+        }
+      ]
+    },
+    {
+      "id": "check-one-way",
+      "type": "choice",
+      "skills": ["practical.measuring.tolerance"],
+      "prompt": "A drawing in millimeters says 40.00 + 0.05 − 0.00 for a *shaft*. It measures 39.98. What now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is good.",
+          "feedback": "It may be larger than 40.00, but not smaller."
+        },
+        {
+          "id": "b",
+          "text": "Cut it again.",
+          "feedback": "Cutting makes it even thinner."
+        },
+        {
+          "id": "c",
+          "text": "It is scrap."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What is the smallest good size here?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The smallest good size is 40.00 mm. The shaft is below it, and you can’t add steel.",
+      "difficulty": 1.35,
+      "sources": ["wtcs-tol"]
+    },
+    {
+      "id": "check-depth",
+      "type": "numeric",
+      "skills": ["practical.measuring.tolerance"],
+      "prompt": "A bar on the lathe is 1.138 inches wide. It should be 1.100 ± 0.002. How deep do you cut to reach 1.100, in inches?",
+      "answer": 0.019,
+      "unit": "in",
+      "hints": [
+        {
+          "text": "The tool takes the same depth off on all sides.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1.138 − 1.100 = 0.038. The tool cuts on all sides, so half of it: 0.019 inch.",
+      "difficulty": 1.85,
+      "sources": ["or-speed"],
+      "mistakes": [
+        {
+          "answer": 0.038,
+          "feedback": "This would take off twice as much as you want."
+        },
+        {
+          "answer": 0.018,
+          "feedback": "This gives 1.102. You want 1.100."
+        }
+      ]
+    },
+    {
+      "id": "check-stop",
+      "type": "choice",
+      "skills": ["practical.safety.spot-hazards"],
+      "prompt": "You have taken a cut. What comes *right before* you measure the bar in the lathe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The lathe is off, and the bar stands still."
+        },
+        {
+          "id": "b",
+          "text": "The lathe runs slowly, so that the chips fall off.",
+          "feedback": "A slow bar can catch you, too."
+        },
+        {
+          "id": "c",
+          "text": "You put on thick gloves against hot chips.",
+          "feedback": "Gloves can get caught when the lathe turns."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What could pull your hand in?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Never bring a hand or a tool for measuring near a bar that moves.",
+      "difficulty": -0.8,
+      "sources": ["cornell-lathe", "osha-lathe"]
+    },
+    {
+      "id": "check-wear",
+      "type": "choice",
+      "skills": ["practical.safety.spot-hazards"],
+      "prompt": "Someone walks up to a lathe that is about to start. What should they change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "their safety glasses",
+          "feedback": "Glasses protect the eyes. They stay on."
+        },
+        {
+          "id": "b",
+          "text": "their closed shoes",
+          "feedback": "Closed shoes are right in a workshop."
+        },
+        {
+          "id": "c",
+          "text": "the loose scarf around their neck"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What could the bar catch?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The spinning bar can catch anything loose, and pull the person in.",
+      "difficulty": -1.8,
+      "sources": ["cornell-lathe", "osha-lathe"]
+    },
+    {
+      "id": "check-key",
+      "type": "choice",
+      "skills": ["practical.safety.spot-hazards"],
+      "prompt": "The bar is tight, and the guard is up. The chuck key still sits in the chuck. What do you do before you switch on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take out the key, then close the guard."
+        },
+        {
+          "id": "b",
+          "text": "Close the guard over the key.",
+          "feedback": "The key would hit the guard when the chuck turns."
+        },
+        {
+          "id": "c",
+          "text": "Leave the key in, so that you find it again.",
+          "feedback": "When the chuck turns, the key flies out."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens to the key when the chuck spins?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Nothing loose may sit in the chuck when it starts to turn.",
+      "difficulty": -1.3,
+      "sources": ["cornell-lathe", "osha-lathe"]
+    },
+    {
+      "id": "check-plate-length",
+      "type": "numeric",
+      "skills": ["practical.drawings.shop-drawing"],
+      "prompt": "Look at the cover plate. What is the largest good *width* from left to right, in inches?",
+      "image": {
+        "src": "media/t-plate.svg",
+        "alt": "A cover plate, 3.00 by 1.75, .250 thick. Hole Ø.500, center 1.00 from left, .875 from bottom. Block: revision C, inch, .XX ±.02, .XXX ±.004, scale 1:1."
+      },
+      "answer": 3.02,
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Count the digits after the point.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "3.00 has two digits after the point. The block says .XX ±.02. So 3.00 + 0.02 = 3.02 inches.",
+      "difficulty": 1.7,
+      "sources": ["wtcs-tol"],
+      "mistakes": [
+        {
+          "answer": 3.004,
+          "feedback": "This is the tolerance for three digits."
+        },
+        {
+          "answer": 2.98,
+          "feedback": "This is the smallest good width."
+        }
+      ]
+    },
+    {
+      "id": "check-dash-line",
+      "type": "choice",
+      "skills": ["practical.drawings.shop-drawing"],
+      "prompt": "On a drawing you see a thin line whose dashes change all the time: long, short, long, short. What does it tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Here is an edge that you can’t see.",
+          "feedback": "A hidden edge has short dashes, all the same."
+        },
+        {
+          "id": "b",
+          "text": "Here is the middle of something round."
+        },
+        {
+          "id": "c",
+          "text": "Here the part will be cut in two.",
+          "feedback": "That line is much thicker."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which lines have dashes that are all the same?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a center line. Round things are placed and measured by their center.",
+      "difficulty": 1.2,
+      "sources": ["wtcs-lines"]
+    },
+    {
+      "id": "check-hole-edge",
+      "type": "numeric",
+      "skills": ["practical.drawings.shop-drawing"],
+      "prompt": "Look at the cover plate. How far is it from the center of the hole to the *right* edge, in inches?",
+      "image": {
+        "src": "media/t-plate.svg",
+        "alt": "A cover plate, 3.00 by 1.75, .250 thick. Hole Ø.500, center 1.00 from left, .875 from bottom. Block: revision C, inch, .XX ±.02, .XXX ±.004, scale 1:1."
+      },
+      "answer": 2,
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Which two sizes run from left to right?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The whole plate is 3.00 wide. The center is 1.00 from the left edge. 3.00 − 1.00 = 2.00 inches.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 1,
+          "feedback": "This is the way to the left edge."
+        },
+        {
+          "answer": 1.5,
+          "feedback": "The hole is not in the middle of the plate."
+        },
+        {
+          "answer": 0.75,
+          "feedback": "Look at the sizes that run from left to right."
+        }
+      ]
+    },
+    {
+      "id": "check-cad-start",
+      "type": "choice",
+      "skills": ["computing.design.cad-drawing"],
+      "prompt": "What do you do first when you draw a new bracket in CAD?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sketch its outline."
+        },
+        {
+          "id": "b",
+          "text": "Add the title block.",
+          "feedback": "It belongs to the drawing, which comes last."
+        },
+        {
+          "id": "c",
+          "text": "Choose the three views.",
+          "feedback": "Views are made from a solid. There is none yet."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What are the rules and sizes put on?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The rough outline comes first. Rules and sizes make it exact.",
+      "difficulty": 1.2,
+      "sources": ["fc-sketch"]
+    },
+    {
+      "id": "check-cad-loose",
+      "type": "choice",
+      "skills": ["computing.design.cad-drawing"],
+      "prompt": "In a sketch of a rectangle, the lower left corner is fixed. All lines are level or upright, and the width is 5.00. You can still drag its upper edge up and down. What is missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the diameter",
+          "feedback": "A rectangle has none."
+        },
+        {
+          "id": "b",
+          "text": "a rule that makes the upper edge level",
+          "feedback": "It is level already. It moves as a whole."
+        },
+        {
+          "id": "c",
+          "text": "the height"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which size runs up and down?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "With the height, nothing can move any more.",
+      "difficulty": 1.7,
+      "sources": ["fc-sketch"]
+    },
+    {
+      "id": "check-cad-change",
+      "type": "choice",
+      "skills": ["computing.design.cad-drawing"],
+      "prompt": "A plate has four holes, each 0.50 inch from the two edges of its corner. The plate gets wider. Which way of drawing keeps the holes right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give each hole a fixed place, measured from the left edge.",
+          "feedback": "The holes on the right would then stay behind."
+        },
+        {
+          "id": "b",
+          "text": "Measure each hole from the edges of its own corner."
+        },
+        {
+          "id": "c",
+          "text": "Draw the holes again after each change.",
+          "feedback": "It works, but each time you can make a mistake."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which edges does each hole belong to?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "When a corner moves, its hole moves along. The drawing says what you mean.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-sort-task",
+      "type": "task",
+      "skills": ["practical.measuring.tolerance"],
+      "prompt": "Decide about three pins, with no hints.",
+      "explanation": "The limits are 0.495 and 0.505 inch. 0.507 is too large and can be cut again. 0.493 is too small and is scrap. 0.496 is good already.",
+      "difficulty": 1.35,
+      "points": 3,
+      "goal": "The drawing says 0.500 ± 0.005 inch. Measure all three pins with the caliper. Then put on safety glasses. Place the pin that can be saved with a cut in the lathe. Leave the lathe off.",
+      "materials": [
+        {
+          "id": "jaw-tool",
+          "name": "Caliper",
+          "equipment": "caliper"
+        },
+        {
+          "id": "first",
+          "name": "First pin",
+          "equipment": "round-bar",
+          "values": {
+            "diameter": 0.496
+          }
+        },
+        {
+          "id": "second",
+          "name": "Second pin",
+          "equipment": "round-bar",
+          "values": {
+            "diameter": 0.507
+          }
+        },
+        {
+          "id": "third",
+          "name": "Third pin",
+          "equipment": "round-bar",
+          "values": {
+            "diameter": 0.493
+          }
+        },
+        {
+          "id": "turner",
+          "name": "Lathe",
+          "equipment": "lathe"
+        },
+        {
+          "id": "goggles",
+          "name": "Safety glasses",
+          "equipment": "safety-glasses"
+        }
+      ],
+      "stages": [
+        {
+          "id": "measure-three",
+          "title": "Measure",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "m-first",
+              "instruction": "Measure the first pin.",
+              "action": "measure",
+              "target": "first",
+              "with": "jaw-tool",
+              "check": {
+                "type": "range",
+                "property": "diameter",
+                "min": 0.4955,
+                "max": 0.4965,
+                "unit": "in"
+              },
+              "feedback": "Use the caliper."
+            },
+            {
+              "id": "m-second",
+              "instruction": "Measure the second pin.",
+              "action": "measure",
+              "target": "second",
+              "with": "jaw-tool",
+              "check": {
+                "type": "range",
+                "property": "diameter",
+                "min": 0.5065000000000001,
+                "max": 0.5075,
+                "unit": "in"
+              },
+              "feedback": "Use the caliper."
+            },
+            {
+              "id": "m-third",
+              "instruction": "Measure the third pin.",
+              "action": "measure",
+              "target": "third",
+              "with": "jaw-tool",
+              "check": {
+                "type": "range",
+                "property": "diameter",
+                "min": 0.4925,
+                "max": 0.4935,
+                "unit": "in"
+              },
+              "feedback": "Use the caliper."
+            }
+          ]
+        },
+        {
+          "id": "choose-one",
+          "title": "Decide",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "eyes",
+              "instruction": "Put on the safety glasses.",
+              "action": "wear",
+              "target": "goggles",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "save",
+              "instruction": "Place the pin that can be saved in the lathe.",
+              "action": "place",
+              "target": "second",
+              "to": "turner",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Work out both limits. Which pin has steel to spare?",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-model-task",
+      "type": "task",
+      "skills": ["practical.measuring.calipers"],
+      "prompt": "Show that you know the caliper, with no hints.",
+      "explanation": "The clamp screw on top holds the slider, so the reading stays. The rack is the straight row of teeth on the beam. The gears travel past it, and that is why they turn. And before any of this, you close the jaws and check that the needle is at zero.",
+      "difficulty": 0.9,
+      "points": 3,
+      "goal": "The large caliper is ready. First, set the step that you do before you measure anything. Then set the view to transparent. Look closely at the part with teeth that never moves along the beam. Last, look closely at the part that keeps the slider in its place while you read.",
+      "materials": [
+        {
+          "id": "show",
+          "name": "Large dial caliper",
+          "equipment": "study-model",
+          "model": "dial-caliper"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-parts",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "p-step",
+              "instruction": "Set the step that comes before all measuring.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 1
+              },
+              "feedback": "What do you check with the jaws closed?"
+            },
+            {
+              "id": "p-view",
+              "instruction": "Set the view to transparent.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings."
+            },
+            {
+              "id": "p-still",
+              "instruction": "Look closely at the part with teeth that never moves along the beam.",
+              "action": "inspect",
+              "target": "show-rack",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "The gears ride with the slider. Which teeth stay behind?",
+              "find": true
+            },
+            {
+              "id": "p-hold",
+              "instruction": "Look closely at the part that keeps the slider in its place.",
+              "action": "inspect",
+              "target": "show-clamp-screw",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which part do you tighten?",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

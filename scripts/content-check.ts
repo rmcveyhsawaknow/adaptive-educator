@@ -1,4 +1,5 @@
 // Validates every file under content/, or under the folder given as an argument.
+import { needRecords } from '../src/schema/fields.ts'
 import { validateContent } from '../src/schema/validate.ts'
 import { readContentFolder } from './content-files.ts'
 import { linkProblems } from './states.ts'
@@ -7,6 +8,7 @@ import hosts from './outbound-hosts.json' with { type: 'json' }
 const root = process.argv[2] ?? 'content'
 const files = readContentFolder(root)
 const { library, problems } = validateContent(files)
+const need = [...library.need.values()].flatMap(needRecords)
 problems.push(
   ...linkProblems(library.states, hosts.links),
   ...linkProblems(library.coverage, hosts.links, 'coverage'),
@@ -31,7 +33,17 @@ if (problems.length > 0) {
   console.error(`\nContent check failed: ${problems.length} problem${problems.length === 1 ? '' : 's'}.`)
   process.exitCode = 1
 } else {
+  const places = [...library.fields.values(), ...library.industries.values()]
+  const used = new Set([
+    ...places.flatMap(({ jobs }) => jobs.map(({ code }) => code)),
+    ...[...library.industries.values()].flatMap(({ naics }) => naics),
+  ])
+  const unused = need
+    .flatMap(({ about }) => about.occupation ?? about.naics ?? [])
+    .filter((code) => !used.has(code))
+  if (unused.length > 0)
+    console.log(`Codes with numbers that no field or industry uses: ${[...new Set(unused)].join(', ')}.`)
   console.log(
-    `Content is valid: ${library.subjects.size} subjects, ${library.courses.size} courses, ${library.banks.size} item banks, ${library.wings.size} museum wings, ${library.journeys.size} journeys, ${library.models.size} study models, ${library.pathways.size} pathways, facts for ${library.states.size} of 51 states, coverage for ${library.coverage.size}.`,
+    `Content is valid: ${library.subjects.size} subjects, ${library.courses.size} courses, ${library.banks.size} item banks, ${library.wings.size} museum wings, ${library.journeys.size} journeys, ${library.models.size} study models, ${library.pathways.size} pathways, ${library.fields.size} fields, ${library.industries.size} industries, ${need.length} need numbers, facts for ${library.states.size} of 51 states, coverage for ${library.coverage.size}.`,
   )
 }

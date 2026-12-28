@@ -1294,3 +1294,54 @@ describe('the robot of How computers follow orders', () => {
     expect(session.result).toBeTruthy()
   })
 })
+
+describe('the lathe of Measure to a thousandth', () => {
+  const lab = () => startLab('measure-to-a-thousandth', 'from-bar-to-pin')
+
+  it('does not start without glasses or with the guard up', async () => {
+    const { session, world, upTo, act } = await lab()
+    upTo('glasses-on')
+    act('machine', 'switch-on')
+    expect(session.alarm?.name).toBe('Switching on the lathe without safety glasses')
+    session.goOn()
+    act('glasses', 'wear')
+    act('machine', 'switch-on')
+    expect(session.alarm?.name).toBe('Switching on the lathe with the guard up')
+    expect(world.value('machine', 'on')).toBe(false)
+  })
+
+  it('stops a hand that measures the bar while it spins', async () => {
+    const { session, upTo, attempt } = await lab()
+    upTo('lathe-off')
+    attempt('check-bar')
+    expect(session.alarm?.name).toBe('Measuring a bar that may still turn')
+    expect(session.isDone('check-bar')).toBe(false)
+  })
+})
+
+describe('the car of Find the fault', () => {
+  const lab = () => startLab('find-the-fault', 'it-only-clicks')
+
+  it('stops hands on the battery without glasses, gloves or with the key on', async () => {
+    const { session, world, upTo, act } = await lab()
+    upTo('key-off')
+    world.perform(`put-back:${world.held}`)
+    // The brush stays on the board until the glasses are on
+    expect(world.perform('pick-up:brush')).toMatchObject({ done: false, unsafe: true })
+    act('glasses', 'wear')
+    act('battery', 'use', 'brush')
+    expect(session.alarm?.name).toBe('Working on the battery with the key on')
+    session.goOn()
+    act('key', 'switch-off')
+    act('battery', 'use', 'brush')
+    expect(session.alarm?.name).toBe('Brushing the battery posts without gloves')
+    expect(world.value('battery', 'corroded')).toBe(1)
+  })
+
+  it('does not take the charger for the brush', async () => {
+    const { session, upTo, act } = await lab()
+    upTo('mend')
+    act('battery', 'use', 'charger')
+    expect(session.isDone('mend')).toBe(false)
+  })
+})

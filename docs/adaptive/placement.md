@@ -21,6 +21,7 @@ new AssessmentSession({ assessment, choose, state: saved, record })
 - Leave `course` out, so the events are marked as placement.
 - Keep the assessment id the same between a break and carrying on. The engine finds the unfinished run by it.
 - Put the items of every grade in it, not only those near the learner's grade. A learner in grade 8 may work at grade 3 level.
+- Items after grade 12 go in a bank `placement-<subject>-college-career`. They join the check of the subject, and only learners with strong answers meet them.
 - An item measures its first skill. It is left out while that skill is not in the graph.
 - Read every prompt aloud, except when reading is what is measured, and mark its answer as read aloud. Do the same when a prompt needs no reading. Otherwise answers of a learner who finds reading hard may not count, and after five of those the placement stops.
 - Place reading first.

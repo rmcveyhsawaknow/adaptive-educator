@@ -10,7 +10,7 @@ import { DIMENSIONS, type Dimension } from '../engine/skill-graph.ts'
 
 // --- Shared values ---
 
-const id = z
+export const id = z
   .string()
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Use lowercase words joined by hyphens, for example "tape-measure"')
   .max(64)
@@ -33,7 +33,7 @@ const html = /<[a-zA-Z/!]/
 const htmlMessage = 'HTML is not allowed. For math, put it between dollar signs: "$a < b$"'
 
 /** One line of plain text. The app shows it as is, without Markdown. */
-const label = text(160)
+export const label = text(160)
   .regex(/^[^\r\n]*$/, 'Must be a single line')
   .refine((value) => !html.test(value), htmlMessage)
 
@@ -43,7 +43,7 @@ const link = /\]\s?[([]|^\s*\[[^\]]+\]:|:\/\/|\bwww\./im
 const linkMessage = 'Links and inline images are not allowed. Cite a source, or use an image field'
 
 /** Markdown with inline math. HTML and links are refused so content can never inject markup or point elsewhere. */
-const markdown = text(6000)
+export const markdown = text(6000)
   .refine((value) => !html.test(value.replace(inlineMath, '')), htmlMessage)
   .refine((value) => !link.test(value.replace(inlineMath, '')), linkMessage)
 
@@ -55,17 +55,17 @@ const mediaPath = (extensions: string) =>
       `Use a file in this folder's media/ directory with a lowercase name ending in ${extensions.replaceAll('|', ', ')}`,
     )
 
-const uniqueIds = <T extends { id: string }>(list: readonly T[]) =>
+export const uniqueIds = <T extends { id: string }>(list: readonly T[]) =>
   new Set(list.map((entry) => entry.id)).size === list.length
-const uniqueValues = (list: readonly unknown[]) => new Set(list).size === list.length
-const uniqueIdsMessage = 'Two entries have the same id'
+export const uniqueValues = (list: readonly unknown[]) => new Set(list).size === list.length
+export const uniqueIdsMessage = 'Two entries have the same id'
 
-const ids = z.array(id).min(1).refine(uniqueValues, 'The same id is listed twice')
-const skills = z.array(skillId).min(1).refine(uniqueValues, 'The same skill is listed twice')
+export const ids = z.array(id).min(1).refine(uniqueValues, 'The same id is listed twice')
+export const skills = z.array(skillId).min(1).refine(uniqueValues, 'The same skill is listed twice')
 const minutes = z.number().int().min(1).max(240)
 const share = z.number().min(0).max(1)
 
-export const gradeBandSchema = z.enum(['k-2', '3-5', '6-8', '9-12', 'adult'])
+export const gradeBandSchema = z.enum(['k-2', '3-5', '6-8', '9-12', 'adult', 'college-career'])
 
 export const modalitySchema = z.enum(['read', 'watch', 'listen', 'interact', 'hands-on'])
 
@@ -129,7 +129,7 @@ const placeSchema = z.strictObject({
 })
 
 /** Ids of the course or bank sources that back a statement. */
-const cites = ids.optional().describe('Ids of the sources that back this')
+export const cites = ids.optional().describe('Ids of the sources that back this')
 
 const difficulty = z
   .number()
@@ -525,7 +525,7 @@ export const lessonStepSchema = z.discriminatedUnion('type', [
 
 // --- Files ---
 
-const editorSchema = {
+export const editorSchema = {
   $schema: z.string().optional().describe('Path to the JSON Schema, for editor help'),
 }
 
@@ -811,7 +811,7 @@ export const wingSchema = z
 /** The three views that every study model has. A model can add layers that come off, such as skin. */
 export const MODEL_VIEWS = ['complete', 'transparent', 'cutaway'] as const
 
-const plainText = (max: number) =>
+export const plainText = (max: number) =>
   text(max)
     .regex(/^[^\r\n]*$/, 'Must be a single paragraph')
     .refine((value) => !html.test(value), htmlMessage)
@@ -1135,8 +1135,10 @@ const skillSchema = z.strictObject({
     .number()
     .int()
     .min(0)
-    .max(12)
-    .describe('The school year it is usually learned, from kindergarten (0) to 12'),
+    .max(16)
+    .describe(
+      'The school year it is usually learned, from kindergarten (0) to 12. 13 to 16 are the years after school, in college or in training for a career',
+    ),
   challenge: z
     .enum(['easier', 'on-grade', 'harder'])
     .optional()
@@ -1167,6 +1169,8 @@ export const fileSchemas = {
 }
 
 export type GradeBand = z.infer<typeof gradeBandSchema>
+/** The bands a learner can be in. Work after grade 12 is reached by what a learner can do, not by a setting. */
+export type LearnerBand = Exclude<GradeBand, 'college-career'>
 export type Modality = z.infer<typeof modalitySchema>
 export type Standard = z.infer<typeof standardSchema>
 export type Source = z.infer<typeof sourceSchema>

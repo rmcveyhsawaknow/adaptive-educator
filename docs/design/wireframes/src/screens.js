@@ -1734,7 +1734,7 @@ const wide = [
 
 // The counts are samples. The tests and credits of Texas were read on tea.texas.gov on 27 Dec 2026.
 const pick = (label, value) =>
-  `<div class="grow"><small>${label}</small><div class="field"><span class="grow">${value}</span>${icon('down')}</div></div>`
+  `<div class="grow"><small>${label}</small><div class="field"><span class="grow">${value}</span>${icon('open')}</div></div>`
 const MARKS = { Covered: 'full', Partly: 'half', 'Not covered yet': 'none', 'Not checked': 'help' }
 const mark = (word) => `<span class="mark">${icon(MARKS[word])}${word}</span>`
 const counted = (title, word, text) =>
@@ -1924,6 +1924,313 @@ const stateWide = [
   ),
 ]
 
+// ---------------------------------------------------------------- 16. Fields and industries
+
+// Civil engineering and world energy use real figures (US Bureau of Labor Statistics and International Energy
+// Agency, read 28 Dec 2026). Every other word, count and bar is a sample.
+const seg = (names, on) =>
+  `<div class="seg">${names.map((name, i) => `<span class="${i === on ? 'on' : ''}">${name}</span>`).join('')}</div>`
+const WHAT = ['Fields', 'Industries']
+const SHOW = ['Names', 'My progress', 'Need']
+const WHEN = ['Now', '10 years', 'Later']
+const WHERE = ['US', 'World']
+const FIELDS = {
+  Science: [
+    ['flask', 'Chemistry', 40, 'level', 'Average'],
+    ['bolt', 'Physics', 55, 'level', 'Average', true],
+    ['leaf', 'Ecology', 10, 'slower', 'Slower'],
+  ],
+  'Build and power': [
+    ['path', 'Civil engineering', 35, 'up', 'Faster', true],
+    ['sun', 'Energy', 20, 'up', 'Faster'],
+    ['tool', 'Building trades', 60, 'up', 'Faster', true],
+  ],
+  'People and money': [
+    ['heart', 'Health', 5, 'up', 'Faster'],
+    ['number', 'Economics', 15, 'help', 'No figure'],
+    ['file', 'Office work', 25, 'down', 'Fewer jobs'],
+  ],
+}
+const fits = `<em class="fits">${icon('star')}Fits you</em>`
+const sign = (name, word) => `<em>${icon(name)}${word}</em>`
+const fieldTile = ([i, name, done, way, word, fit], show, on) =>
+  `<div class="tile field-tile ${name === on ? 'on' : ''}">${icon(i)}<span>${name}</span>${
+    show === 1 ? bar(done) : show === 2 ? sign(way, word) : ''
+  }${show && fit ? fits : ''}</div>`
+const fieldMap = (show, { groups = Object.keys(FIELDS), on } = {}) =>
+  groups
+    .map(
+      (group) =>
+        `<b class="group">${group}</b>` +
+        grid(
+          3,
+          FIELDS[group].map((entry) => fieldTile(entry, show, on)),
+        ),
+    )
+    .join('')
+const fact = (value, text, source) => card(`<b>${value}</b>${small(text)}<small><u>${source}</u></small>`)
+/** The years someone may work, against how far the official numbers reach. Shares of the bar, from 0 to 100. */
+const years = ({ start, counted, marks }) =>
+  `<div class="years"><div class="track"><i style="width:${counted}%"></i><s style="left:${start}%"></s></div>${marks
+    .map(
+      ([at, year, age]) =>
+        `<span style="${at === 100 ? 'right:0' : `left:${at}%`}"><b>${year}</b>${age}</span>`,
+    )
+    .join('')}</div>`
+const TEEN = {
+  start: 9,
+  counted: 15,
+  marks: [
+    [0, '2026', 'age 13'],
+    [15, '2034', 'age 21'],
+    [100, '2080', 'age 67'],
+  ],
+}
+const fields = [
+  band(
+    'g35',
+    'Up to grade 5: places to look around. No progress, no advice and no job numbers.',
+    head('Where people use it'),
+    body(
+      h2('What do people do with it?') +
+        grid(2, [
+          tile('flask', 'Chemistry'),
+          tile('sun', 'Energy'),
+          tile('path', 'Bridges and roads', 'on'),
+          tile('heart', 'Health'),
+          tile('leaf', 'Nature'),
+          tile('tool', 'Building'),
+        ]) +
+        small('Tap one to see what people do there, and try it.'),
+    ),
+    tabs('g35', 3),
+  ),
+  band(
+    'g68',
+    'My progress. The bar is skills shown so far. A star and the words Fits you mark the strongest areas.',
+    head('Fields and industries', { right: ['list'] }),
+    body(
+      seg(WHAT, 0) +
+        seg(SHOW, 1) +
+        fieldMap(1, { groups: ['Science', 'Build and power'] }) +
+        small('Every field is open to you.'),
+    ),
+    tabs('g68', 3),
+  ),
+  band(
+    'g912',
+    'Need, as an arrow and a word. The star stays, so both can be read at once.',
+    head('Fields and industries', { right: ['list'] }),
+    body(
+      seg(WHAT, 0) +
+        seg(SHOW, 2) +
+        row(seg(WHERE, 0), seg(WHEN, 1)) +
+        small('Growth compared with all US jobs') +
+        fieldMap(2, { groups: ['Build and power', 'People and money'] }),
+    ),
+    tabs('g912', 3),
+  ),
+  band(
+    'adult',
+    'The list. Same fields, same order, with the reason in words. Remembered once chosen.',
+    head('Fields and industries', { right: ['grid'] }),
+    body(
+      seg(WHAT, 0) +
+        seg(SHOW, 1) +
+        '<b class="group">Build and power</b>' +
+        card(
+          `<div class="row"><b class="grow">Civil engineering</b><span class="field-tile">${fits}</span></div>${small('Strong in measuring and forces. 14 of 40 skills.')}`,
+        ) +
+        card(`<b>Energy</b>${small('8 of 40 skills. We need to see more.')}`) +
+        card(
+          `<div class="row"><b class="grow">Building trades</b><span class="field-tile">${fits}</span></div>${small('Strong in hands-on work. 24 of 40 skills.')}`,
+        ),
+    ),
+    tabs('adult', 3),
+  ),
+]
+const fieldDetails = [
+  extra(
+    'g68',
+    'One field',
+    'The learner first, then the work. Three levels of jobs side by side, none above another.',
+    head('Civil engineering', { right: ['listen'] }),
+    body(
+      p('Plan and build bridges, roads and water systems.') +
+        card(
+          `<div class="row"><b class="grow">You</b><span class="field-tile">${fits}</span></div>${small('Strong in measuring and forces')}${bar(35)}${small('14 of 40 skills')}`,
+        ) +
+        '<b>Three ways to work in it</b>' +
+        grid(3, [
+          tile('tool', 'Survey technician', 'short'),
+          tile('path', 'Civil engineer', 'short'),
+          tile('flask', 'Bridge researcher', 'short'),
+        ]) +
+        btn('Is it needed?', 'left') +
+        btn('Courses and examples', 'left'),
+    ),
+    foot(btn('Learn toward this', 'main')),
+  ),
+  extra(
+    'g68',
+    'Is it needed?',
+    'Each number has its source and years. The bar shows how far the numbers reach.',
+    head('Civil engineering'),
+    body(
+      row(seg(WHERE, 0)) +
+        fact(
+          'Faster than average',
+          '+5.0% from 2024 to 2034. All jobs: +3.1%',
+          'US Bureau of Labor Statistics',
+        ) +
+        fact('368,900 people', 'did this job in the US in 2024', 'US Bureau of Labor Statistics') +
+        '<b>My working years</b>' +
+        years(TEEN) +
+        small(
+          'Dark: official numbers. The line: age 18. Past the dark part there are no counts, only a direction.',
+        ) +
+        `<div class="row field-tile">${sign('up', 'Later: rising')}</div>` +
+        small('Old bridges and pipes must be renewed.'),
+    ),
+    foot(btn('How sure is this?')),
+  ),
+  extra(
+    'g68',
+    'How sure is this?',
+    'The same four labels everywhere. A forecast is never called a promise.',
+    head('How sure is this?'),
+    body(
+      `<div><b>Official projection</b><br>${small('A statistics office worked it out for ten years.')}</div>` +
+        `<div><b>Survey</b><br>${small('What employers say they expect. An opinion.')}</div>` +
+        `<div><b>Industry study</b><br>${small('Paid for by the industry itself.')}</div>` +
+        `<div><b>Direction only</b><br>${small('A cause we know, such as more older people. No count.')}</div>` +
+        note('A projection can be wrong. New inventions change jobs.') +
+        p('Pick what you care about. Need can change, and you can too.'),
+    ),
+    foot(btn('Back', 'main')),
+  ),
+  extra(
+    'g912',
+    'One industry',
+    'Reached from a field or from Industries. A one-minute example comes before the numbers.',
+    head('Energy', { right: ['listen'] }),
+    body(
+      p('Make power, move it, and use less of it.') +
+        unit('bolt', 'Example: keep the lights on', '1 min. Change the wind and see') +
+        '<b>Fields that lead here</b>' +
+        row(tag('Physics'), tag('Building trades'), tag('Economics')) +
+        row(seg(WHERE, 1)) +
+        fact('78.2 million people', 'worked in energy worldwide in 2025', 'International Energy Agency') +
+        note('No ten-year figure for the world.', 'help'),
+    ),
+    foot(btn('Learn toward this', 'main')),
+  ),
+  extra(
+    'g68',
+    'Learn toward this',
+    'Says what changes in the plan before it does. The basics always stay.',
+    scene('blocks', 636) +
+      dialog(
+        h2('Add civil engineering to your plan?') +
+          p('You start with work at your level: forces and scale drawings. Your basics stay in the plan.') +
+          btn('Add it', 'main') +
+          btn('Not now') +
+          small('You can follow more than one, and stop at any time.'),
+      ),
+  ),
+]
+const fieldStates = [
+  extra(
+    'adult',
+    'Age, for adults',
+    'Asked only here, and only when Need is open. Ten-year groups, no birth date. Skipping works.',
+    head('Fields and industries'),
+    body(
+      h2('Show your working years?') +
+        p('Then we can mark which numbers fall in them. Pick your age group.') +
+        grid(3, [
+          tile('', 'Under 20', 'short'),
+          tile('', '20s', 'short'),
+          tile('', '30s', 'short on'),
+          tile('', '40s', 'short'),
+          tile('', '50s', 'short'),
+          tile('', '60 and up', 'short'),
+        ]) +
+        small('This stays on this device. You can remove it in My data.'),
+    ),
+    foot(btn('Show them', 'main') + btn('Skip', 'quiet')),
+  ),
+  empty(
+    'Too little evidence. The map still works, and no star is given on a guess.',
+    head('Fields and industries', { right: ['list'] }),
+    body(
+      seg(WHAT, 0) +
+        seg(SHOW, 1) +
+        note('Too soon to say what fits you. Try three different things first.', 'help') +
+        btn('Go to Today', 'main') +
+        `<b class="group">Science</b>` +
+        grid(3, [
+          `<div class="tile field-tile">${icon('flask')}<span>Chemistry</span>${bar(0)}</div>`,
+          `<div class="tile field-tile">${icon('bolt')}<span>Physics</span>${bar(6)}</div>`,
+          `<div class="tile field-tile">${icon('leaf')}<span>Ecology</span>${bar(0)}</div>`,
+        ]),
+    ),
+    tabs('g68', 3),
+  ),
+  extra(
+    'g68',
+    'No figure, or a small field',
+    'A missing number is named. It is never shown as low need.',
+    head('Quantum computing'),
+    body(
+      row(seg(WHERE, 0)) +
+        note('We found no official count of these jobs.', 'help') +
+        '<b>What we do know</b>' +
+        fact(
+          'Small and uncertain',
+          'More job ads ask for it each year, from a low start.',
+          'MIT, a study',
+        ) +
+        `<div class="row field-tile">${sign('help', 'Later: not known')}</div>` +
+        small('Skills from it also help in electronics and computing.'),
+    ),
+    foot(btn('Learn toward this', 'main')),
+  ),
+  loading(
+    'Names come with the app. Progress and need fill in after.',
+    head('Fields and industries', { right: ['list'] }),
+    body(
+      seg(WHAT, 0) +
+        seg(SHOW, 1) +
+        fieldMap(0, { groups: ['Science', 'Build and power'] }) +
+        small('Adding your progress'),
+    ),
+    tabs('g68', 3),
+  ),
+  error(
+    'The need file did not load. Names, progress and courses still work.',
+    head('Fields and industries', { right: ['list'] }),
+    body(
+      seg(WHAT, 0) +
+        seg(SHOW, 2) +
+        note('The job numbers did not load. You can still open every field.') +
+        btn('Try again') +
+        fieldMap(0, { groups: ['Science'] }),
+    ),
+    tabs('g68', 3),
+  ),
+]
+const fieldWide = [
+  frame(
+    'g912',
+    'Fields and industries, wide screen',
+    'The map stays on the left and the chosen field opens beside it. Same parts, same order.',
+    head('Fields and industries', { right: ['list'] }) +
+      `<div class="split"><div class="grow">${body(row(seg(WHAT, 0), seg(SHOW, 2)) + row(seg(WHERE, 0), seg(WHEN, 1)) + small('Growth compared with all US jobs') + fieldMap(2, { groups: ['Science', 'Build and power'], on: 'Civil engineering' }))}</div><div class="panel edge">${body(h2('Civil engineering') + small('Strong in measuring and forces. 14 of 40 skills.') + fact('Faster than average', '+5.0% from 2024 to 2034. All jobs: +3.1%', 'US Bureau of Labor Statistics') + '<b>My working years</b>' + years(TEEN) + small('Dark: official numbers. The line: age 18.') + '<b>Industries</b>' + row(tag('Construction'), tag('Water'), tag('Transport')))}${foot(btn('Learn toward this', 'main'))}</div></div>`,
+    true,
+  ),
+]
+
 export const sheets = Object.entries({
   '01-welcome': welcome,
   '01-welcome-states': welcomeStates,
@@ -1955,4 +2262,8 @@ export const sheets = Object.entries({
   '15-state-standards': states,
   '15-state-standards-states': stateStates,
   '15-state-standards-wide': stateWide,
+  '16-fields': fields,
+  '16-fields-detail': fieldDetails,
+  '16-fields-states': fieldStates,
+  '16-fields-wide': fieldWide,
 })
