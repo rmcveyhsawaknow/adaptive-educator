@@ -1,0 +1,400 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "power-station",
+  "name": "Power station",
+  "kind": "machine",
+  "summary": "A power station that burns coal, from the fuel to the power line. A real one fills several city blocks. Stations that split uranium, and some that burn gas or wood, also make steam to turn a turbine.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half"
+  },
+  "groups": [
+    {
+      "id": "heat",
+      "name": "Turns fuel into heat"
+    },
+    {
+      "id": "steam-side",
+      "name": "Carries the energy as steam"
+    },
+    {
+      "id": "turning",
+      "name": "Turns heat into motion"
+    },
+    {
+      "id": "power",
+      "name": "Turns motion into electricity"
+    },
+    {
+      "id": "cooling",
+      "name": "Takes heat away"
+    },
+    {
+      "id": "rest",
+      "name": "Ground"
+    }
+  ],
+  "parts": [
+    {
+      "id": "coal",
+      "name": "Coal belt and mill",
+      "about": "The belt brings coal. The mill grinds it to a fine powder, which is blown into the fire.",
+      "layer": "outside",
+      "group": "heat",
+      "sources": ["usgs"]
+    },
+    {
+      "id": "boiler",
+      "name": "Boiler",
+      "about": "A tall room with brick-red walls. The fire burns inside it.",
+      "layer": "shell",
+      "group": "heat",
+      "sources": ["usgs"]
+    },
+    {
+      "id": "fire",
+      "name": "Fire",
+      "about": "The burning coal powder. Here the energy stored in the fuel becomes heat.",
+      "layer": "inside",
+      "group": "heat",
+      "sources": ["usgs"]
+    },
+    {
+      "id": "tubes",
+      "name": "Boiler tubes",
+      "about": "Thin steel tubes along the walls of the boiler. Water flows up in them and boils. They are blue where they hold water, and white where they hold steam.",
+      "layer": "inside",
+      "group": "steam-side",
+      "cut": true,
+      "sources": ["usgs"]
+    },
+    {
+      "id": "exhaust",
+      "name": "Exhaust gas",
+      "about": "Gray puffs. They leave the fire hot, so they carry some of the energy away.",
+      "layer": "inside",
+      "group": "heat",
+      "cut": true,
+      "sources": ["ornl"]
+    },
+    {
+      "id": "chimney",
+      "name": "Chimney",
+      "about": "A tall pipe that leads the exhaust gas out, high above the ground.",
+      "layer": "shell",
+      "group": "heat"
+    },
+    {
+      "id": "steam-pipe",
+      "name": "Drum and steam pipe",
+      "about": "In the drum, steam gathers above the water. The pipe leads it to the turbine. In a real station it is wrapped to keep the heat in.",
+      "layer": "shell",
+      "group": "steam-side",
+      "sources": ["doe-boiler"]
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "about": "White balls. Hot steam under high pressure leaves the drum and rushes to the blades.",
+      "layer": "inside",
+      "group": "steam-side",
+      "cut": true,
+      "sources": ["tva"]
+    },
+    {
+      "id": "turbine-case",
+      "name": "Turbine case",
+      "about": "A steel case that holds the steam in. It gets wider, because steam takes up more room as its pressure falls.",
+      "layer": "shell",
+      "group": "turning"
+    },
+    {
+      "id": "blades",
+      "name": "Turbine blades and shaft",
+      "about": "Wheels full of short blades on one long shaft. Steam pushes the blades, and the shaft turns. One blade of each wheel is orange, so that you can see it turn.",
+      "layer": "inside",
+      "group": "turning",
+      "cut": true,
+      "sources": ["eia-how"]
+    },
+    {
+      "id": "generator-case",
+      "name": "Generator case",
+      "about": "A round steel case. It holds the coils still.",
+      "layer": "shell",
+      "group": "power"
+    },
+    {
+      "id": "coils",
+      "name": "Copper coils",
+      "about": "Copper bars in a ring around the magnet. They stand still, and electric current starts in them.",
+      "layer": "inside",
+      "group": "power",
+      "cut": true,
+      "sources": ["eia-how"]
+    },
+    {
+      "id": "magnet",
+      "name": "Turning magnet",
+      "about": "An electromagnet on the shaft, with a red and a blue half. It turns inside the coils.",
+      "layer": "inside",
+      "group": "power",
+      "cut": true,
+      "sources": ["eia-how"]
+    },
+    {
+      "id": "condenser",
+      "name": "Condenser",
+      "about": "A large box below the turbine. Used steam cools down in it and turns back into water.",
+      "layer": "shell",
+      "group": "cooling",
+      "sources": ["tva"]
+    },
+    {
+      "id": "cooling-tubes",
+      "name": "Cooling tubes",
+      "about": "River water flows through these tubes, and steam touches them from outside. The water comes in cool (blue) and leaves warmer (orange).",
+      "layer": "inside",
+      "group": "cooling",
+      "cut": true,
+      "sources": ["tva"]
+    },
+    {
+      "id": "river",
+      "name": "River water",
+      "about": "Cool water from the river goes into the condenser by the blue pipe. It comes back warmer by the orange pipe.",
+      "layer": "outside",
+      "group": "cooling",
+      "sources": ["tva"]
+    },
+    {
+      "id": "water",
+      "name": "Boiler water",
+      "about": "Very clean water that goes round and round. It drips off the cold tubes, flows back to the boiler and boils again.",
+      "layer": "inside",
+      "group": "steam-side",
+      "cut": true,
+      "sources": ["tva", "usgs"]
+    },
+    {
+      "id": "pump",
+      "name": "Pump and water pipe",
+      "about": "The pump pushes the water back into the boiler, against the pressure of the steam.",
+      "layer": "shell",
+      "group": "steam-side"
+    },
+    {
+      "id": "transformer",
+      "name": "Transformer and line",
+      "about": "The transformer raises the voltage. Then the line carries the power far away with small losses.",
+      "layer": "outside",
+      "group": "power",
+      "sources": ["eia-line"]
+    },
+    {
+      "id": "base",
+      "name": "Ground",
+      "about": "The ground that the station stands on.",
+      "layer": "outside",
+      "group": "rest"
+    }
+  ],
+  "steps": [
+    {
+      "id": "burn",
+      "name": "Burn the fuel",
+      "body": "Coal powder burns in the boiler. The energy stored in the coal becomes heat. Hot exhaust gas leaves by the chimney and takes a part of the heat with it.",
+      "parts": ["coal", "fire", "exhaust", "chimney"],
+      "at": 0.08,
+      "sources": ["usgs", "ornl"]
+    },
+    {
+      "id": "boil",
+      "name": "Make steam",
+      "body": "The heat goes through the walls of the tubes into the water. The water boils, and steam gathers in the drum.",
+      "parts": ["fire", "tubes", "water", "steam", "steam-pipe"],
+      "at": 0.24,
+      "sources": ["usgs", "doe-boiler"]
+    },
+    {
+      "id": "push",
+      "name": "Push the blades",
+      "body": "Steam under high pressure pushes the blades of the turbine and turns the shaft. Heat becomes motion.",
+      "parts": ["steam", "steam-pipe", "blades", "turbine-case"],
+      "at": 0.4,
+      "closeUp": "blades",
+      "sources": ["eia-how", "tva"]
+    },
+    {
+      "id": "generate",
+      "name": "Make electricity",
+      "body": "The shaft turns a magnet inside copper coils. This starts an electric current in the coils. Motion becomes electricity.",
+      "parts": ["magnet", "coils", "blades"],
+      "at": 0.56,
+      "closeUp": "magnet",
+      "sources": ["eia-how"]
+    },
+    {
+      "id": "cool",
+      "name": "Cool the steam",
+      "body": "The used steam touches cold tubes and turns back into water. A large part of the heat from the fuel goes into the river water here. This water is too cool to push a turbine.",
+      "parts": ["cooling-tubes", "condenser", "river", "steam", "water"],
+      "at": 0.72,
+      "closeUp": "condenser",
+      "sources": ["tva"]
+    },
+    {
+      "id": "send",
+      "name": "Send it out",
+      "body": "The pump pushes the water back to the boiler. The transformer raises the voltage, and the line carries the power to homes and factories.",
+      "parts": ["transformer", "pump", "water"],
+      "at": 0.88,
+      "sources": ["eia-line"]
+    }
+  ],
+  "settings": [
+    {
+      "property": "fuel-heat",
+      "name": "heat from the fuel each second",
+      "min": 300,
+      "max": 1500,
+      "step": 300,
+      "value": 300,
+      "unit": "megajoules"
+    }
+  ],
+  "speed": {
+    "from": 0.07,
+    "to": 0.07
+  },
+  "readings": [
+    {
+      "property": "electricity",
+      "name": "electricity each second",
+      "setting": "fuel-heat",
+      "from": 100,
+      "to": 500,
+      "unit": "megajoules"
+    },
+    {
+      "property": "lost-heat",
+      "name": "heat lost each second",
+      "setting": "fuel-heat",
+      "from": 200,
+      "to": 1000,
+      "unit": "megajoules"
+    }
+  ],
+  "facts": [
+    {
+      "text": "A station that uses 10,500 Btu of fuel for each kilowatt-hour has an efficiency of 33%.",
+      "sources": ["eia-rate"]
+    },
+    {
+      "text": "In one large coal station, the boilers heat to about 1,000 °F (540 °C), and the turbine turns 3,600 times a minute.",
+      "sources": ["tva"]
+    },
+    {
+      "text": "Steam turbines made about 42% of the electricity in the United States in 2022.",
+      "sources": ["eia-how"]
+    },
+    {
+      "text": "In 2025, US power stations and lines lost nearly 60% of the energy that went into making electricity. Almost all of it was lost in the stations, as heat.",
+      "sources": ["eia-loss"]
+    }
+  ],
+  "simplifies": [
+    "The parts are not in scale with each other. The pipes, the balls of steam and the drops are far too large, and the boiler is too small.",
+    "In this model, one third of the heat becomes electricity at every setting. Real stations differ: old ones do worse, and the best ones do better.",
+    "A real station cleans its exhaust gas and gathers its ash. Both kinds of equipment are left out.",
+    "In a real station, the steam goes from the drum through more tubes in the hot gas, which make it much hotter. They are left out.",
+    "The drum hangs inside the hot boiler here. In a real station, it is kept out of the way of the hottest gas.",
+    "A real turbine has several cases. Between its turning wheels stand rows of fixed blades that aim the steam. They are left out.",
+    "Here water enters the tubes at the bottom and goes up once. In many boilers with a drum, it goes round several times.",
+    "The turbine turns far more slowly here than in a real station."
+  ],
+  "sources": [
+    {
+      "id": "usgs",
+      "title": "A Coal-Fired Thermoelectric Power Plant",
+      "publisher": "United States Geological Survey",
+      "url": "https://www.usgs.gov/water-science-school/science/a-coal-fired-thermoelectric-power-plant",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "runs through a series of pipes in the boiler, to steam",
+        "The high-pressure steam turns the blades of a turbine"
+      ]
+    },
+    {
+      "id": "doe-boiler",
+      "title": "Fundamentals Handbook: Mechanical Science, volume 2 (DOE-HDBK-1018/2-93), Boilers",
+      "publisher": "United States Department of Energy",
+      "url": "https://nuclearpowertraining.tpub.com/h1018v2/css/Boilers-96.htm",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["the water in the risers or circulating tubes"]
+    },
+    {
+      "id": "ornl",
+      "title": "Steam System Survey Guide (ORNL/TM-2001/263)",
+      "publisher": "Oak Ridge National Laboratory",
+      "url": "https://www.energy.gov/sites/prod/files/2014/04/f15/steam_survey_guide.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["the energy exiting the boiler with the flue gas"]
+    },
+    {
+      "id": "tva",
+      "title": "How a Coal Plant Works",
+      "publisher": "Tennessee Valley Authority",
+      "url": "https://www.tva.com/energy/our-power-system/coal/how-a-coal-plant-works",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Coal-fired plants produce electricity by burning coal in a boiler to produce steam."]
+    },
+    {
+      "id": "eia-how",
+      "title": "Electricity explained: How electricity is generated",
+      "publisher": "United States Energy Information Administration",
+      "url": "https://www.eia.gov/energyexplained/electricity/how-electricity-is-generated.php",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["accounted for about 42% of U.S. electricity generation in 2022"]
+    },
+    {
+      "id": "eia-line",
+      "title": "Electricity explained: How electricity is delivered to consumers",
+      "publisher": "United States Energy Information Administration",
+      "url": "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Higher-voltage electricity makes long-distance electricity transmission more efficient and less expensive."
+      ]
+    },
+    {
+      "id": "eia-loss",
+      "title": "Almost 60% of primary energy used for electricity is lost to conversion and transmission",
+      "publisher": "United States Energy Information Administration",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68524",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "with nearly 60% lost",
+        "About 95% of the losses came from converting primary energy into electricity"
+      ]
+    },
+    {
+      "id": "eia-rate",
+      "title": "What is the efficiency of different types of power plants?",
+      "publisher": "United States Energy Information Administration",
+      "url": "https://www.eia.gov/tools/faqs/faq.php?id=107&t=3",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["if the heat rate is 10,500 Btu, the efficiency is 33%"]
+    }
+  ]
+}
