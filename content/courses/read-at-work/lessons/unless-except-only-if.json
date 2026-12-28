@@ -1,0 +1,310 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "unless-except-only-if",
+  "title": "Unless, except, only if",
+  "summary": "Find the special cases in a manual, and use a fault table.",
+  "skills": ["ela.informational.technical-manual"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-limit",
+        "type": "choice",
+        "skills": ["ela.informational.technical-manual"],
+        "prompt": "“Heat the glue for 10 minutes, or until it is clear.” After 6 minutes, it is clear. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Heat it for 4 more minutes.",
+            "feedback": "Read the word “or” again."
+          },
+          {
+            "id": "b",
+            "text": "Stop heating."
+          },
+          {
+            "id": "c",
+            "text": "Heat it for 10 more minutes.",
+            "feedback": "The glue is clear. What does the text say then?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which of the two happens first?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "There are two ways to finish. The first one that comes true ends the step.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A cold morning",
+      "body": "The next morning is cold. It is 38 °F (3 °C) outside. You know the five steps by heart now. But on the next page, there is a line in small letters: “Do not start the pump below 41 °F (5 °C).” One line changes everything."
+    },
+    {
+      "id": "exceptions",
+      "type": "text",
+      "title": "Words that change a rule",
+      "body": "A rule tells you what to do most of the time. An **exception** tells you when the rule does not hold. Look for these words:\n\n- *Unless* means “if not”. “Fill the tank unless it is full.”\n- *Except* takes something out of a group. “Check all valves except the red one.”\n- *Only if* gives a condition that must be met. “Go in only if the fan is on.”\n\nExceptions often stand in a note, in a box, or on another page. That is one more reason to read all of it first."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "“Use 20 milliliters of cleaner for each 5 liters of water. For tanks over 20 liters, use half as much cleaner.” Your tank holds 30 liters. How much cleaner do you need?",
+      "work": [
+        "The rule: 30 ÷ 5 = 6, and 6 × 20 = 120 milliliters.",
+        "Is there an exception? Yes, for tanks over 20 liters.",
+        "Does it fit? 30 is more than 20. So take half: 120 ÷ 2 = 60."
+      ],
+      "answer": "You need 60 milliliters of cleaner."
+    },
+    {
+      "id": "try-exception",
+      "type": "check",
+      "title": "Rule or exception?",
+      "item": {
+        "id": "feeding-plants",
+        "type": "numeric",
+        "skills": ["ela.informational.technical-manual"],
+        "prompt": "“Give each plant 2 liters of water a day. On days over 90 °F (32 °C), give 3 liters, except to plants in the shade.” It is 95 °F (35 °C). You have 10 plants in the sun and 4 in the shade. How many liters do you need?",
+        "answer": 38,
+        "unit": "L",
+        "hints": [
+          {
+            "text": "Which plants get 3 liters today?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Sun: 10 × 3 = 30. Shade: 4 × 2 = 8. Together, that is 38.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 42,
+            "feedback": "The plants in the shade get 2 liters."
+          },
+          {
+            "answer": 28,
+            "feedback": "It is over 90 °F. What does that change?"
+          },
+          {
+            "answer": 32,
+            "feedback": "Take 2 liters for the shade, and 3 for the sun."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "unless-full",
+          "type": "choice",
+          "skills": ["ela.informational.technical-manual"],
+          "prompt": "“Empty the bin at noon, unless it is less than half full.” At noon, the bin is one quarter full. What do you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You leave it."
+            },
+            {
+              "id": "b",
+              "text": "You empty it.",
+              "feedback": "A quarter is less than a half."
+            },
+            {
+              "id": "c",
+              "text": "You fill it.",
+              "feedback": "The text does not say this."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is a quarter less than a half?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Unless” means “if not”. The bin is less than half full, so the rule does not hold.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "two-exceptions",
+          "type": "choice",
+          "skills": ["ela.informational.technical-manual"],
+          "prompt": "“Visitors must wear a helmet, except in the office. During a crane test, everyone must wear one everywhere.” There is a crane test. You visit the office. What is true?",
+          "options": [
+            {
+              "id": "a",
+              "text": "You need no helmet, because you are in the office.",
+              "feedback": "Read the second sentence. What does “everywhere” mean?"
+            },
+            {
+              "id": "b",
+              "text": "Only workers need a helmet.",
+              "feedback": "What does “everyone” mean?"
+            },
+            {
+              "id": "c",
+              "text": "You need a helmet."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which sentence is about today?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The second sentence sets the exception aside. During the test, there is none.",
+          "difficulty": 2.15
+        }
+      ]
+    },
+    {
+      "id": "faults",
+      "type": "image",
+      "title": "Find the row that fits",
+      "image": {
+        "src": "media/fault-table.svg",
+        "alt": "A table. Light blinks, gauge 0 bar: tank empty. Light blinks, over 4 bar: filter blocked. Light off, 0 bar: no power. Light on, under 2 bar: a valve leaks."
+      },
+      "body": "When something does not work, use the **fault table**. Do not guess. First write down *all* the signs. Then find the row in which each sign fits. A blinking light alone is not enough here: two rows begin with it. The gauge decides."
+    },
+    {
+      "id": "try-table",
+      "type": "check",
+      "title": "Use the fault table",
+      "item": {
+        "id": "read-faults",
+        "type": "choice",
+        "skills": ["ela.informational.technical-manual"],
+        "prompt": "The green light blinks, and the gauge shows 4.5 bar. What is the likely cause?",
+        "image": {
+          "src": "media/fault-table.svg",
+          "alt": "A table. Light blinks, gauge 0 bar: tank empty. Light blinks, over 4 bar: filter blocked. Light off, 0 bar: no power. Light on, under 2 bar: a valve leaks."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "The tank is empty.",
+            "feedback": "Then the gauge would show 0."
+          },
+          {
+            "id": "b",
+            "text": "A valve leaks.",
+            "feedback": "Then the light would stay on."
+          },
+          {
+            "id": "c",
+            "text": "The filter is blocked."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Check the light and the gauge.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Both signs fit only the second row: it blinks, and the gauge is over 4 bar.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "one-sign",
+          "type": "choice",
+          "skills": ["ela.informational.technical-manual"],
+          "prompt": "The light is off. What is the likely cause?",
+          "image": {
+            "src": "media/fault-table.svg",
+            "alt": "A table. Light blinks, gauge 0 bar: tank empty. Light blinks, over 4 bar: filter blocked. Light off, 0 bar: no power. Light on, under 2 bar: a valve leaks."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "There is no power."
+            },
+            {
+              "id": "b",
+              "text": "The tank is empty.",
+              "feedback": "Then the light would blink."
+            },
+            {
+              "id": "c",
+              "text": "The filter is blocked.",
+              "feedback": "Then the light would blink."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Find “off” in the first column.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only one row has “off”.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "next-check",
+          "type": "choice",
+          "skills": ["ela.informational.technical-manual"],
+          "prompt": "The light stays on. You have not looked at the gauge. A coworker says: “A valve leaks!” What is the best answer?",
+          "image": {
+            "src": "media/fault-table.svg",
+            "alt": "A table. Light blinks, gauge 0 bar: tank empty. Light blinks, over 4 bar: filter blocked. Light off, 0 bar: no power. Light on, under 2 bar: a valve leaks."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "“Right, only one row has a light that stays on.”",
+              "feedback": "A pump that works well also has a light that stays on."
+            },
+            {
+              "id": "b",
+              "text": "“Let’s check the gauge first.”"
+            },
+            {
+              "id": "c",
+              "text": "“No, the light would blink then.”",
+              "feedback": "For a leak, the table says that the light stays on."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What does the light do when all is well? Think of step 4.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The table is only for faults. In normal use, the light stays on too, with 2 to 3 bar.",
+          "difficulty": 2.15
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "type": "text",
+      "title": "When the right step is to stop",
+      "body": "Some steps are not for you. In the US, workers must usually cut off all energy before they repair a machine. They lock it, so that nobody can turn it on. Then they check that no energy is left. The trained workers who do this are called *authorized employees*. So if a manual says “authorized employees only”, stop and get help. That is following the manual, too.",
+      "sources": ["osha-loto"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Inside the box",
+      "body": "Why do writers of manuals put some exceptions into boxes with a thick border? What would you put into a box for your kitchen at home?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “One word, one meaning”. At work, common words can mean something else."
+    }
+  ]
+}

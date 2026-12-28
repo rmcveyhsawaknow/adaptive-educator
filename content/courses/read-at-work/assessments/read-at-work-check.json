@@ -1,0 +1,788 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "read-at-work-check",
+  "minutes": 36,
+  "title": "Show what you can do",
+  "summary": "Twenty-five questions about manuals, exact words, clear sentences and reports. Only your own text shows how well you write.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-stop",
+      "type": "choice",
+      "skills": ["ela.informational.technical-manual"],
+      "prompt": "“Stir the paint until no lumps are left, for 3 minutes at least.” After 2 minutes, there are no lumps. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop now, because the lumps are gone.",
+          "feedback": "Read the part after the comma."
+        },
+        {
+          "id": "b",
+          "text": "Stir for one more minute."
+        },
+        {
+          "id": "c",
+          "text": "Stir for 3 more minutes.",
+          "feedback": "You have stirred for 2 minutes already."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does “at least” mean?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“At least” gives the shortest time. 2 minutes are not enough.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "check-sequence",
+      "type": "order",
+      "skills": ["ela.informational.technical-manual"],
+      "prompt": "Read the text, and put the actions in the right order. “Switch the saw on only after the guard is down. Lower the guard once the wood is clamped. Before you clamp the wood, mark the cut.”",
+      "entries": [
+        {
+          "id": "mark",
+          "text": "Mark the cut."
+        },
+        {
+          "id": "clamp",
+          "text": "Clamp the wood."
+        },
+        {
+          "id": "guard",
+          "text": "Lower the guard."
+        },
+        {
+          "id": "switch",
+          "text": "Switch the saw on."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Read from the end to the start.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Before”, “once” and “only after” give the order: mark, clamp, guard, switch.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-dose",
+      "type": "numeric",
+      "skills": ["ela.informational.technical-manual"],
+      "prompt": "“Charge a battery for 2 hours for each bar that is missing on its display. Batteries that are colder than 50 °F (10 °C) need 2 hours more. Never charge longer than 9 hours.” A battery is at 40 °F (4 °C), and 4 bars are missing. How many hours do you charge it?",
+      "answer": 9,
+      "unit": "h",
+      "hints": [
+        {
+          "text": "Use the rule, then the special case, then the limit.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "4 × 2 = 8, and 2 more makes 10. But the limit is 9.",
+      "difficulty": 2.2,
+      "mistakes": [
+        {
+          "answer": 10,
+          "feedback": "There is a limit."
+        },
+        {
+          "answer": 8,
+          "feedback": "What does the text say about cold batteries?"
+        },
+        {
+          "answer": 4,
+          "feedback": "It is 2 hours for each bar."
+        }
+      ]
+    },
+    {
+      "id": "check-unless",
+      "type": "choice",
+      "skills": ["ela.informational.technical-manual"],
+      "prompt": "“All staff must sign the list, unless they work from home or have signed already this week.” Who must sign today?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lena, who works from home",
+          "feedback": "Read the part after “unless”."
+        },
+        {
+          "id": "b",
+          "text": "Omar, who signed on Monday this week",
+          "feedback": "Read the part after “unless”."
+        },
+        {
+          "id": "c",
+          "text": "Sara, who is in the office and signed last week"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Check both exceptions for each person.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "She does not work from home, and last week does not count.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-fault",
+      "type": "choice",
+      "skills": ["ela.informational.technical-manual"],
+      "prompt": "A printer manual says: “Red light and a beep: no paper. Red light, no beep: the lid is open. Yellow light and a beep: little ink.” You see a red light. You hear nothing. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Close the lid."
+        },
+        {
+          "id": "b",
+          "text": "Add paper.",
+          "feedback": "Then it would beep, too."
+        },
+        {
+          "id": "c",
+          "text": "Change the ink.",
+          "feedback": "Then the light would be yellow."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Write down both signs.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Both signs must fit: a red light and no beep.",
+      "difficulty": 1.75
+    },
+    {
+      "id": "check-term",
+      "type": "choice",
+      "skills": ["ela.vocabulary.precise-vocabulary"],
+      "prompt": "“Check the clearance, the free space between the truck and the bridge.” What does “clearance” mean here?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a sale with low prices",
+          "feedback": "This is another meaning of the word."
+        },
+        {
+          "id": "b",
+          "text": "the free space between two things"
+        },
+        {
+          "id": "c",
+          "text": "the permission to enter",
+          "feedback": "This is another meaning of the word."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look for a definition close by.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The part after the comma gives the definition.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-academic",
+      "type": "choice",
+      "skills": ["ela.vocabulary.precise-vocabulary"],
+      "prompt": "“Make sure that there is sufficient light.” What does “sufficient” mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "very bright",
+          "feedback": "It says that there is as much light as you need, not the most."
+        },
+        {
+          "id": "b",
+          "text": "natural",
+          "feedback": "It says how much light, and not what kind."
+        },
+        {
+          "id": "c",
+          "text": "enough"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Try each one in the sentence.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Sufficient” means “as much as you need”.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "check-exact",
+      "type": "choice",
+      "skills": ["ela.vocabulary.precise-vocabulary"],
+      "prompt": "Which instruction is the most exact?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Heat the soup until it is nice and hot.",
+          "feedback": "How hot is “nice and hot”?"
+        },
+        {
+          "id": "b",
+          "text": "Heat the soup for a while.",
+          "feedback": "How long is that?"
+        },
+        {
+          "id": "c",
+          "text": "Heat the soup to 165 °F (74 °C)."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one can two people do in the same way?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Everybody can check this number with a thermometer.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-one-name",
+      "type": "choice",
+      "skills": ["ela.vocabulary.precise-vocabulary"],
+      "prompt": "A machine has one button. Its manual says: “Press the button. When the switch is lit, let go of the key.” What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One part has three names."
+        },
+        {
+          "id": "b",
+          "text": "The words are too short.",
+          "feedback": "Short words are good. What else do you see?"
+        },
+        {
+          "id": "c",
+          "text": "It should have even more names, for good style.",
+          "feedback": "In a story, perhaps. But this is a manual."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How many parts would a new worker look for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In a manual, one thing keeps one name.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-parallel",
+      "type": "choice",
+      "skills": ["ela.language.style"],
+      "prompt": "Which sentence has a parallel structure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The guard checks the doors, the alarm and locking the gate.",
+          "feedback": "“Locking” has another form."
+        },
+        {
+          "id": "b",
+          "text": "The guard checks the doors, tests the alarm and locks the gate."
+        },
+        {
+          "id": "c",
+          "text": "The guard checks the doors, tests the alarm and the gate is locked.",
+          "feedback": "The last part has a new subject."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Look at the verb in each part.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Checks”, “tests” and “locks” have the same form.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-combine",
+      "type": "choice",
+      "skills": ["ela.language.style"],
+      "prompt": "Which sentence shows the contrast? “The road was short. The trip took two hours.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because the road was short, the trip took two hours.",
+          "feedback": "A short road is not the reason for a long trip."
+        },
+        {
+          "id": "b",
+          "text": "The road was short, and the trip took two hours.",
+          "feedback": "It does not show that this is a surprise."
+        },
+        {
+          "id": "c",
+          "text": "Although the road was short, the trip took two hours."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which word shows a surprise?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Although” shows that you would expect something else.",
+      "difficulty": 1.75
+    },
+    {
+      "id": "check-relative",
+      "type": "choice",
+      "skills": ["ela.language.style"],
+      "prompt": "Which sentence joins these ideas best? “The van is in the yard. It has a flat tire.”",
+      "options": [
+        {
+          "id": "a",
+          "text": "The van that is in the yard has a flat tire."
+        },
+        {
+          "id": "b",
+          "text": "The van is in the yard, it has a flat tire.",
+          "feedback": "A comma alone is too weak."
+        },
+        {
+          "id": "c",
+          "text": "The van that is in the yard, and has a flat tire.",
+          "feedback": "This is not a whole sentence. What about the van?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one is a whole sentence without two subjects side by side?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“That is in the yard” is a relative clause. It tells which van.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-start-phrase",
+      "type": "choice",
+      "skills": ["ela.language.style"],
+      "prompt": "Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cleaning the shelf, Rosa found an old letter."
+        },
+        {
+          "id": "b",
+          "text": "Cleaning the shelf, an old letter fell down.",
+          "feedback": "Did the letter clean the shelf?"
+        },
+        {
+          "id": "c",
+          "text": "Cleaning the shelf, the letter was found.",
+          "feedback": "Who cleaned the shelf?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who cleaned the shelf?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Rosa cleaned the shelf, and she is the subject.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-semicolon",
+      "type": "choice",
+      "skills": ["ela.language.style"],
+      "prompt": "Which sentence is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The shop opens at nine, however, the café opens at seven.",
+          "feedback": "Both sides can stand alone. A comma is too weak."
+        },
+        {
+          "id": "b",
+          "text": "The shop opens at nine; however, the café opens at seven."
+        },
+        {
+          "id": "c",
+          "text": "The shop opens at nine; although the café opens at seven.",
+          "feedback": "“Although the café opens at seven” cannot stand alone."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Can each side stand alone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A semicolon joins two clauses that can stand alone. A comma follows “however”.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-colon",
+      "type": "choice",
+      "skills": ["ela.language.style"],
+      "prompt": "Which sentence uses the colon correctly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The label gives one rule: “Keep this dry.”"
+        },
+        {
+          "id": "b",
+          "text": "The label says that: “Keep this dry.”",
+          "feedback": "“The label says that” is not a whole sentence."
+        },
+        {
+          "id": "c",
+          "text": "The label: gives one rule “Keep this dry.”",
+          "feedback": "What comes after “label”?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Can the first part stand alone?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The first part is a whole sentence, and a quotation follows.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "check-spelling",
+      "type": "choice",
+      "skills": ["ela.language.style"],
+      "prompt": "Which sentence has *no* mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The breaks of the truck are new.",
+          "feedback": "A break is a pause."
+        },
+        {
+          "id": "b",
+          "text": "Your late for the meeting.",
+          "feedback": "It must be “you are”."
+        },
+        {
+          "id": "c",
+          "text": "Their van is parked over there."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Read each word slowly. Is it the right one?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "“Their” shows who owns the van, and “there” is a place. The others need “brakes” and “You’re”.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-finding",
+      "type": "choice",
+      "skills": ["ela.writing.technical-report"],
+      "prompt": "Which sentence belongs under “Findings”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Someone was careless again.",
+          "feedback": "This is blame. What was seen?"
+        },
+        {
+          "id": "b",
+          "text": "Four of the 30 boxes were wet."
+        },
+        {
+          "id": "c",
+          "text": "The boxes should be stored on shelves.",
+          "feedback": "This says what should happen."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one can you check?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It gives numbers that anybody can check.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "check-conclusion",
+      "type": "choice",
+      "skills": ["ela.writing.technical-report"],
+      "prompt": "Findings: “On five days with rain, water came in under the back door. On nine dry days, the floor stayed dry.” Which conclusion is fair?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rain seems to get in under the back door."
+        },
+        {
+          "id": "b",
+          "text": "The door was put in by bad workers.",
+          "feedback": "The findings say nothing about workers."
+        },
+        {
+          "id": "c",
+          "text": "A pipe under the floor is broken.",
+          "feedback": "Then why was it dry on nine days?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What do the five days have in common?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The water came only on days with rain. “Seems to” leaves room for doubt.",
+      "difficulty": 2.2
+    },
+    {
+      "id": "check-link",
+      "type": "choice",
+      "skills": ["ela.writing.technical-report"],
+      "prompt": "“The first test went well. ▢, the second test failed.” Which link fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "For example",
+          "feedback": "The second test is not an example of the first."
+        },
+        {
+          "id": "b",
+          "text": "However"
+        },
+        {
+          "id": "c",
+          "text": "Therefore",
+          "feedback": "A good first test is not the reason for a failure."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Do the two facts point the same way?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The second result is different from the first. That is a contrast.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-tone",
+      "type": "choice",
+      "skills": ["ela.writing.technical-report"],
+      "prompt": "Which sentence fits best in a report?",
+      "options": [
+        {
+          "id": "a",
+          "text": "OMG, the paint job is awful!",
+          "feedback": "This shows a feeling, and it uses slang."
+        },
+        {
+          "id": "b",
+          "text": "The paint looks kind of weird to me, to be honest.",
+          "feedback": "What exactly is wrong?"
+        },
+        {
+          "id": "c",
+          "text": "The paint has bubbles on the north wall."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which one tells a painter what to look at?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says what is wrong and where, without slang.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-visual",
+      "type": "choice",
+      "skills": ["ela.writing.technical-report"],
+      "prompt": "You counted the visitors of a pool each hour, from 8 a.m. to 8 p.m. You want to show when it is most crowded. What is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a list of all visitors by name",
+          "feedback": "Names do not show the hours. And they are private."
+        },
+        {
+          "id": "b",
+          "text": "a chart with a clear heading"
+        },
+        {
+          "id": "c",
+          "text": "a photo of the full pool at noon",
+          "feedback": "It shows only one moment."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What shows many numbers over time?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A chart shows at a glance where the numbers are highest.",
+      "difficulty": 1.75
+    },
+    {
+      "id": "check-reader",
+      "type": "choice",
+      "skills": ["ela.writing.technical-report"],
+      "prompt": "You write to a new helper who does not know the machine. Which text fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The P-40 must be at 2.",
+          "feedback": "A new helper does not know what this means."
+        },
+        {
+          "id": "b",
+          "text": "The gauge, the round dial on top, must show 2 bar."
+        },
+        {
+          "id": "c",
+          "text": "You know which value it should show before you start the machine.",
+          "feedback": "A new helper does not know it."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does this reader not know yet?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It explains the gauge, and gives the exact value.",
+      "difficulty": 1.7
+    },
+    {
+      "id": "check-heading",
+      "type": "choice",
+      "skills": ["ela.writing.technical-report"],
+      "prompt": "A part of a report tells how the roof was tested. Which heading fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How we tested the roof"
+        },
+        {
+          "id": "b",
+          "text": "The roof and other things",
+          "feedback": "What about the roof? And which other things?"
+        },
+        {
+          "id": "c",
+          "text": "Read this!",
+          "feedback": "It does not say what is in this part."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which one tells the reader what comes?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says exactly what is in this part.",
+      "difficulty": 1.25
+    },
+    {
+      "id": "check-ending",
+      "type": "choice",
+      "skills": ["ela.writing.technical-report"],
+      "prompt": "A report found that the back stairs are dark, and that two people fell there. Which ending helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The repair team should put up two lamps by Friday."
+        },
+        {
+          "id": "b",
+          "text": "So that is all that I can say about the stairs at the moment.",
+          "feedback": "What should happen now?"
+        },
+        {
+          "id": "c",
+          "text": "The front stairs were painted last year.",
+          "feedback": "This is new, and it does not help."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does the reader have to do next?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says what should happen, who should do it, and by when.",
+      "difficulty": 1.75
+    },
+    {
+      "id": "check-steps",
+      "type": "choice",
+      "skills": ["ela.writing.technical-report"],
+      "prompt": "A set of instructions says: “3. Pour the water into the pan. Warning: The pan is very hot!” How do you improve it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave the warning out.",
+          "feedback": "The reader needs it."
+        },
+        {
+          "id": "b",
+          "text": "Write the warning in more exact words, but in the same place.",
+          "feedback": "The reader has already poured the water by then."
+        },
+        {
+          "id": "c",
+          "text": "Move the warning in front of step 3."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "When does the reader need to know this?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A warning must come before the step in which it is needed.",
+      "difficulty": 2.2
+    }
+  ]
+}
