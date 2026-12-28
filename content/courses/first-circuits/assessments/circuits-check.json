@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "circuits-check",
-  "minutes": 20,
+  "minutes": 22,
   "title": "Show what you can do",
-  "summary": "Fifteen questions about circuits, energy, materials and fair tests.",
+  "summary": "Fifteen questions and a task about circuits, energy, materials and fair tests.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -166,6 +166,69 @@
       ],
       "explanation": "The strip slides out, and the two wires touch. The loop is full, and the buzzer sounds.",
       "difficulty": -0.1
+    },
+    {
+      "id": "check-flashlight",
+      "type": "task",
+      "skills": ["science.electricity.simple-circuit"],
+      "prompt": "Show what you know about the loop in a flashlight, with no hints.",
+      "explanation": "The batteries push the current. With the switch off, the metal strip has a gap. So no current flows, and the bulb is dark.",
+      "difficulty": -0.3,
+      "points": 3,
+      "sources": ["osmo-parts", "ui-circuit"],
+      "goal": "Cut the flashlight open. Look closely at the part that pushes the current. Then set the step in which no current can flow.",
+      "materials": [
+        {
+          "id": "test-light",
+          "name": "Flashlight",
+          "equipment": "study-model",
+          "model": "flashlight"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-cut",
+              "instruction": "Cut the flashlight open.",
+              "action": "set",
+              "target": "test-light",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-push",
+              "instruction": "Look closely at the part that pushes the current.",
+              "action": "inspect",
+              "target": "test-light-batteries",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which part holds stored energy?"
+            },
+            {
+              "id": "t-gap",
+              "instruction": "Set the step in which no current can flow.",
+              "action": "set",
+              "target": "test-light",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 1
+              },
+              "feedback": "Is there a gap in the loop in this step?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-redesign",
