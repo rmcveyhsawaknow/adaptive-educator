@@ -230,6 +230,12 @@ export const AMBIENCE: Record<EnvironmentId, Ambience> = {
       { type: 'hum', hz: 150, gain: 0.005 },
     ],
   },
+  'grid-control': {
+    layers: [
+      { type: 'noise', hz: 500, gain: 0.06 },
+      { type: 'hum', hz: 120, gain: 0.008 },
+    ],
+  },
   museum: {
     layers: [{ type: 'noise', hz: 240, gain: 0.12, swell: { seconds: 17, depth: 0.2 } }],
     sometimes: { effect: 'steps', gain: 0.12, every: [18, 40] },

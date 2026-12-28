@@ -48,10 +48,10 @@ export const asText = ({ unit, digits }: Channel, value: number) =>
 export function rounding<Name extends string>(channels: Record<Name, Channel>) {
   return (results: Record<Name, number>) =>
     Object.fromEntries(
-      (Object.entries(results) as [Name, number][]).map(([property, value]) => [
-        property,
-        rounded(value, channels[property].digits),
-      ]),
+      (Object.entries(results) as [Name, number][])
+        // A model can know more than the rig shows.
+        .filter(([property]) => Object.hasOwn(channels, property))
+        .map(([property, value]) => [property, rounded(value, channels[property].digits)]),
     ) as Record<Name, number>
 }
 
