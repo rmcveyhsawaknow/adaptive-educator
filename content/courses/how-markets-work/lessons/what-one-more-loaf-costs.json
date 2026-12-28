@@ -1,0 +1,299 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-one-more-loaf-costs",
+  "title": "What one more loaf costs",
+  "summary": "Take costs apart, and find how much a firm should make.",
+  "skills": ["social-studies.economics.costs-and-competition"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 16,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-incidence",
+        "type": "choice",
+        "skills": ["social-studies.economics.elasticity"],
+        "prompt": "Bread and cake get the same tax, and supply is the same for both. The price of bread rises by almost the whole tax, and the price of cake by very little. What does this tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Demand for bread is more elastic than for cake.",
+            "feedback": "Then buyers of bread would leave, and its price could not rise so much."
+          },
+          {
+            "id": "b",
+            "text": "Demand for bread is less elastic than for cake."
+          },
+          {
+            "id": "c",
+            "text": "Sellers broke the law.",
+            "feedback": "Prices may rise after a tax. The law only says who hands it in."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who had nowhere to go?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Buyers of bread can hardly avoid the tax, so they carry most of it.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The loaves that lose money",
+      "body": "A baker can sell each loaf for \\$4. At 80 loaves a day, the average cost is also \\$4. “So 80 is the most I should bake,” the baker says. In fact, the last 20 loaves lose money. How can that be?"
+    },
+    {
+      "id": "kinds",
+      "type": "text",
+      "title": "Four words for cost",
+      "body": "**Fixed costs** stay the same however much you make, such as rent. **Variable costs** grow with each piece, such as flour. Two more numbers come from them:\n\n- *average cost* = all costs ÷ all loaves\n- *marginal cost* = the cost of one more loaf",
+      "sources": ["sba"]
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "A day in the bakery",
+      "image": {
+        "src": "media/bakery.svg",
+        "alt": "Loaves, all costs, cost of one more, average. 20: $100, $2, $5. 40: $140, $2, $3.50. 60: $210, $3.50, $3.50. 80: $320, $5.50, $4. None: $60."
+      },
+      "body": "Rent and oven are \\$60 a day, even with no loaf. The first loaves cost \\$2 more each. Then a second baker works late, the oven gets crowded, and one more loaf costs more and more. The average falls at first, because the \\$60 is spread over more loaves. Later it rises again. (The numbers are made up.)"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The baker sells each loaf for \\$4. How many loaves bring the most profit: 40, 60 or 80?",
+      "work": [
+        "Compare the price with the cost of one more loaf, and not with the average.",
+        "From 40 to 60, one more loaf costs \\$3.50 and brings \\$4. Bake them.",
+        "From 60 to 80, one more loaf costs \\$5.50 and brings \\$4. Stop.",
+        "Check: 40 loaves: 160 − 140 = \\$20. 60 loaves: 240 − 210 = \\$30. 80 loaves: 320 − 320 = \\$0."
+      ],
+      "answer": "60 loaves. The rule: go on as long as one more brings in more than it costs."
+    },
+    {
+      "id": "try-marginal",
+      "type": "check",
+      "title": "One more shirt",
+      "item": {
+        "id": "marginal-shirts",
+        "type": "numeric",
+        "skills": ["social-studies.economics.costs-and-competition"],
+        "prompt": "A workshop makes 50 shirts for \\$700 in all, and 60 shirts for \\$790 in all. What does each of the last 10 shirts cost, in dollars?",
+        "answer": 9,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "Look only at what the last ten added.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "790 − 700 = 90, and 90 ÷ 10 = 9.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 13.17,
+            "feedback": "This is the average of all 60 shirts."
+          },
+          {
+            "answer": 13.2,
+            "feedback": "This is the average of all 60 shirts."
+          },
+          {
+            "answer": 14,
+            "feedback": "This is the average of the first 50 shirts."
+          },
+          {
+            "answer": 90,
+            "feedback": "This is for all ten together."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "average-chairs",
+          "type": "numeric",
+          "skills": ["social-studies.economics.costs-and-competition"],
+          "prompt": "A shop has fixed costs of \\$300 a week. Each chair adds \\$20. What does a chair cost on average when it makes 12?",
+          "answer": 45,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Add up all costs first. Then divide.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "300 + 12 × 20 = 540, and 540 ÷ 12 = 45.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 20,
+              "feedback": "This leaves out the fixed costs."
+            },
+            {
+              "answer": 25,
+              "feedback": "This leaves out the \\$20 for each chair."
+            },
+            {
+              "answer": 320,
+              "feedback": "This would be the cost of a single chair."
+            }
+          ]
+        },
+        {
+          "id": "best-output",
+          "type": "numeric",
+          "skills": ["social-studies.economics.costs-and-competition"],
+          "prompt": "A potter gets \\$15 for a bowl. One more bowl costs \\$6 for bowls 1 to 10, \\$11 for bowls 11 to 20 and \\$18 for bowls 21 to 30. Fixed costs are \\$100. What is the highest profit, in dollars?",
+          "answer": 30,
+          "unit": "dollars",
+          "hints": [
+            {
+              "text": "Which bowls bring in more than they cost? Then take away all costs, the fixed ones too.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Make 20: 20 × 15 − 60 − 110 − 100 = 30.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 130,
+              "feedback": "Do not forget the fixed costs."
+            },
+            {
+              "answer": 0,
+              "feedback": "Bowls 21 to 30 lose money. Stop before them."
+            },
+            {
+              "answer": -10,
+              "feedback": "Bowls 11 to 20 still bring in more than they cost."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-break-even",
+      "type": "check",
+      "title": "When does it pay?",
+      "item": {
+        "id": "break-even",
+        "type": "numeric",
+        "skills": ["social-studies.economics.costs-and-competition"],
+        "prompt": "A food truck has fixed costs of \\$1,800 a month. A meal sells for \\$9 and costs \\$4 to make. How many meals must it sell to break even?",
+        "answer": 360,
+        "unit": "meals",
+        "hints": [
+          {
+            "text": "How much of each \\$9 is left to pay the fixed costs?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each meal brings 9 − 4 = \\$5 toward the fixed costs. 1,800 ÷ 5 = 360.",
+        "difficulty": 2.9,
+        "sources": ["sba"],
+        "mistakes": [
+          {
+            "answer": 200,
+            "feedback": "Each meal also costs \\$4 to make."
+          },
+          {
+            "answer": 450,
+            "feedback": "Divide by what is left of each \\$9, not by the cost of a meal."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "fixed-or-not",
+          "type": "choice",
+          "skills": ["social-studies.economics.costs-and-competition"],
+          "prompt": "Which of these is a fixed cost for a delivery company this month?",
+          "options": [
+            {
+              "id": "a",
+              "text": "fuel",
+              "feedback": "More trips use more fuel."
+            },
+            {
+              "id": "b",
+              "text": "the rent for its garage"
+            },
+            {
+              "id": "c",
+              "text": "the boxes that it packs",
+              "feedback": "More orders need more boxes."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What stays the same with no deliveries at all?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The rent is the same for ten deliveries and for a thousand.",
+          "difficulty": 2.4,
+          "sources": ["sba"]
+        },
+        {
+          "id": "fixed-rise",
+          "type": "choice",
+          "skills": ["social-studies.economics.costs-and-competition"],
+          "prompt": "The rent of the food truck’s kitchen goes up. Everything else stays the same. What happens to the number of meals that brings the most profit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It stays the same."
+            },
+            {
+              "id": "b",
+              "text": "It goes up, because the truck has to earn the rent.",
+              "feedback": "If one more meal had paid off, it should have been sold before."
+            },
+            {
+              "id": "c",
+              "text": "It goes down, because each meal is now more expensive.",
+              "feedback": "The average cost rises, but the cost of one more meal does not."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Does the rent change what one more meal costs?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Neither the price nor the cost of one more meal has changed. The profit is lower, and the break-even point is higher.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "type": "text",
+      "title": "Why large can be cheap",
+      "body": "Large firms can spread fixed costs over more pieces, so the average falls. This is one source of **economies of scale**. A real example: in a US study from 2016, the smallest banks spent 8.7% of their running costs on following the rules. Banks many times larger spent 2.9%.",
+      "sources": ["fed-scale"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "A café is open from 2 to 4 p.m. and takes in less than its rent for those hours. Can it still be right to stay open? Which cost decides?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “One seller or a thousand”. The price of \\$4 came from somewhere. Who sets it?"
+    }
+  ]
+}

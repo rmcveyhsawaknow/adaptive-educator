@@ -1,0 +1,266 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "how-strongly-do-buyers-react",
+  "title": "How strongly do buyers react?",
+  "summary": "Measure how much sales change when a price changes.",
+  "skills": ["social-studies.economics.elasticity"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Raise it or lower it?",
+      "body": "A bus company needs more money. One manager says: “Raise the fare.” Another says: “Lower it, and more people will ride.” Both could be right. It depends on one number that neither of them has looked up."
+    },
+    {
+      "id": "define",
+      "type": "text",
+      "title": "One number for a reaction",
+      "body": "That number is the **price elasticity of demand**. It compares two percent changes:\n\n*elasticity = change in quantity (%) ÷ change in price (%)*\n\nA fare goes up 10%, and trips fall 4%. The elasticity is −4 ÷ 10 = −0.4. The minus sign only says that price and quantity move in opposite directions. For the strength, look at the size: 0.4.",
+      "sources": ["fed-elasticity"]
+    },
+    {
+      "id": "names",
+      "type": "text",
+      "title": "Elastic or inelastic",
+      "body": "- Size above 1: demand is **elastic**. Buyers react more strongly than the price moved.\n- Size below 1: demand is **inelastic**. They react less strongly.\n\nFour things push the size up or down. Are there substitutes, meaning other things that do the same job? Does it take a large part of the buyer’s income? Is it a need or a treat? How loyal are buyers to the brand? Time matters, too: with more time, buyers find more ways to change.",
+      "sources": ["fed-elasticity", "erp-tax"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A museum raises its ticket from \\$8 to \\$12. Visitors fall from 1,100 to 900 a day. What is the elasticity? (The numbers are made up.)",
+      "work": [
+        "From \\$8 to \\$12 is up 50%. But from \\$12 to \\$8 is down 33%. To get the same answer both ways, divide by the *average*. This is the midpoint method.",
+        "Price: a change of 4, average 10. That is 40%.",
+        "Visitors: a change of −200, average 1,000. That is −20%.",
+        "−20 ÷ 40 = −0.5."
+      ],
+      "answer": "−0.5. Demand is inelastic: the price moved by 40%, and visitors by only 20%."
+    },
+    {
+      "id": "try-midpoint",
+      "type": "check",
+      "title": "Measure it",
+      "item": {
+        "id": "midpoint-coffee",
+        "type": "numeric",
+        "skills": ["social-studies.economics.elasticity"],
+        "prompt": "A café raises the price of a coffee from \\$3 to \\$5. Sales fall from 140 to 60 cups a day. Use the midpoint method. What is the *size* of the elasticity (without the minus sign)?",
+        "answer": 1.6,
+        "hints": [
+          {
+            "text": "Divide each change by the average of the old and the new value.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Price: 2 ÷ 4 = 50%. Cups: 80 ÷ 100 = 80%. And 80 ÷ 50 = 1.6.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": -1.6,
+            "feedback": "The number is right. The size leaves out the minus sign."
+          },
+          {
+            "answer": 0.857,
+            "feedback": "You divided by the old values. Use the averages."
+          },
+          {
+            "answer": 0.625,
+            "feedback": "You divided price by quantity. The quantity goes on top."
+          },
+          {
+            "answer": 0.86,
+            "feedback": "You divided by the old values. Use the averages."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "simple-elastic",
+          "type": "numeric",
+          "skills": ["social-studies.economics.elasticity"],
+          "prompt": "The price of a game rises by 20%. Sales fall by 30%. What is the size of the elasticity?",
+          "answer": 1.5,
+          "hints": [
+            {
+              "text": "Change in quantity, divided by change in price.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "30 ÷ 20 = 1.5.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": -1.5,
+              "feedback": "The number is right. The size leaves out the minus sign."
+            },
+            {
+              "answer": 0.667,
+              "feedback": "Turn the division around."
+            },
+            {
+              "answer": 0.67,
+              "feedback": "Turn the division around."
+            },
+            {
+              "answer": 10,
+              "feedback": "Divide, and do not subtract."
+            }
+          ]
+        },
+        {
+          "id": "back-to-quantity",
+          "type": "numeric",
+          "skills": ["social-studies.economics.elasticity"],
+          "prompt": "The elasticity of demand for a train line is −0.3. The fare rises by 15%. By how many percent do trips fall?",
+          "answer": 4.5,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "Turn the formula around: change in quantity = elasticity × change in price.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "0.3 × 15 = 4.5.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 50,
+              "feedback": "Multiply, and do not divide."
+            },
+            {
+              "answer": 0.02,
+              "feedback": "Multiply 0.3 by 15."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-which",
+      "type": "check",
+      "title": "Who can switch?",
+      "item": {
+        "id": "most-elastic",
+        "type": "choice",
+        "skills": ["social-studies.economics.elasticity"],
+        "prompt": "Which of these is likely to have the most elastic demand?",
+        "options": [
+          {
+            "id": "a",
+            "text": "salt for the kitchen table",
+            "feedback": "It costs little, and hardly anything replaces it."
+          },
+          {
+            "id": "b",
+            "text": "all gasoline in the country, next week",
+            "feedback": "Most drivers can’t change how they travel within a week."
+          },
+          {
+            "id": "c",
+            "text": "gasoline from one of four stations on a road"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where can a buyer switch most easily?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The other stations are close substitutes. Drivers can switch at once.",
+        "difficulty": 2.9,
+        "sources": ["fed-elasticity"]
+      },
+      "others": [
+        {
+          "id": "substitute-role",
+          "type": "choice",
+          "skills": ["social-studies.economics.elasticity"],
+          "prompt": "A new train line opens beside a toll road. What happens to demand for the road?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It becomes more elastic."
+            },
+            {
+              "id": "b",
+              "text": "It becomes less elastic.",
+              "feedback": "Drivers now have one more way to avoid the toll."
+            },
+            {
+              "id": "c",
+              "text": "Its elasticity stays the same, because the road did not change.",
+              "feedback": "Elasticity depends on what else buyers can choose."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What can drivers do now that they could not do before?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With a substitute, more drivers leave when the toll rises.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "time-role",
+          "type": "choice",
+          "skills": ["social-studies.economics.elasticity"],
+          "prompt": "Heating oil doubles in price and stays there. Why is demand more elastic after five years than after five weeks?",
+          "options": [
+            {
+              "id": "a",
+              "text": "People get used to the price and stop noticing it.",
+              "feedback": "Then demand would become less elastic."
+            },
+            {
+              "id": "b",
+              "text": "People have had time to insulate."
+            },
+            {
+              "id": "c",
+              "text": "The price rise is a smaller percentage after five years.",
+              "feedback": "The change in price is the same. The reaction is not."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What could a family change in five years but not in five weeks?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Some answers to a high price need time and money.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "real",
+      "type": "image",
+      "title": "A very weak reaction",
+      "image": {
+        "src": "media/gas.svg",
+        "alt": "Two bars. A price drop of 25% to 50% in gasoline leads to 1% more car travel."
+      },
+      "body": "Here is a real one. In 2014, the US Energy Information Administration put the short-term elasticity of car travel to the price of gasoline at −0.02 to −0.04. So gasoline would have to become 25% to 50% cheaper for people to drive just 1% more. In the mid-1990s, a drop of 12% was enough.",
+      "sources": ["eia-gas"]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why might demand for car travel have become *less* elastic since the 1990s? Think of what people spend on fuel compared with their income, and where they live."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Who really pays the tax?” The same number tells you what a price change does to a company’s revenue, and who carries a tax."
+    }
+  ]
+}
