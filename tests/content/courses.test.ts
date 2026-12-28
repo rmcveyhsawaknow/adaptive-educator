@@ -916,6 +916,29 @@ describe('the lab of Area, perimeter and volume', () => {
   })
 })
 
+describe('the lab of Angles, shapes and grids', () => {
+  it('tells the triangles apart, and takes the corners of a rectangle only', async () => {
+    const { session, upTo, attempt, act } = await startLab('angles-and-grids', 'plan-a-garden')
+    act('clock-1', 'inspect')
+    expect(session.isDone('look-1')).toBe(false)
+    upTo('put-right')
+    expect([session.isDone('look-1'), session.isDone('look-2')]).toEqual([true, true])
+    act('right-chart', 'place', 't-obtuse')
+    expect(session.feedback?.kind).toBe('miss')
+    act('t-obtuse', 'pick-up')
+    upTo('c-across')
+    for (const id of ['d-up', 'c-up', 'c-across']) {
+      attempt(id)
+      session.check()
+    }
+    expect(['d-up', 'c-up', 'c-across'].map((id) => session.isDone(id))).toEqual([true, true, true])
+    expect(session.result).toBeFalsy()
+    attempt('d-across')
+    session.check()
+    expect(session.result).toBeTruthy()
+  })
+})
+
 describe('unsafe moves in the trades labs', () => {
   it.each(['walk-the-shop', 'cut-in-order'])(
     'stops a hand on the switch of the big saw in %s',

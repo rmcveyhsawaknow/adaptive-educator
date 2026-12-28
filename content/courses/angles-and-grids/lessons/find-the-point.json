@@ -1,0 +1,244 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "find-the-point",
+  "title": "Find the point",
+  "summary": "Use two numbers to say where a point is.",
+  "skills": ["math.geometry.coordinate-plane"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-triangle",
+        "type": "choice",
+        "skills": ["math.geometry.classify-shapes"],
+        "prompt": "A triangle has angles of 100, 50 and 30 degrees. What kind of triangle is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a right triangle",
+            "feedback": "A right triangle has an angle of exactly 90 degrees."
+          },
+          {
+            "id": "b",
+            "text": "an acute triangle",
+            "feedback": "Then all three angles would be less than 90 degrees."
+          },
+          {
+            "id": "c",
+            "text": "an obtuse triangle"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Look at the largest angle.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One angle, 100 degrees, is larger than a right angle.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A dig in squares",
+      "body": "People who dig for things from long ago are called archeologists. They divide the place where they dig into small squares. Then they use two numbers for each find. Why could that help?",
+      "sources": ["nps-grid"]
+    },
+    {
+      "id": "grid",
+      "type": "image",
+      "title": "Across and up",
+      "image": {
+        "src": "media/point-35.svg",
+        "alt": "A grid. Along the bottom are the numbers 0 to 8, and up the side are 0 to 6. Point A is 3 across and 5 up."
+      },
+      "body": "The line across is the **x-axis**. The line up is the **y-axis**. They meet at the *origin*. Start there, go 3 across and 5 up, and you are at point A."
+    },
+    {
+      "id": "pair",
+      "type": "text",
+      "title": "Two numbers in order",
+      "body": "We write that as (3, 5). The two numbers are the **coordinates** of A. So (3, 5) and (5, 3) are two different points."
+    },
+    {
+      "id": "names",
+      "type": "text",
+      "title": "Which is which?",
+      "body": "The first number is the *x-coordinate*. It tells how far to go across, along the x-axis. The second one is the *y-coordinate*. It tells how far to go up, along the y-axis."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "How do you find the point (6, 2)?",
+      "work": [
+        "Start at the origin, (0, 0).",
+        "The first number is 6. Go 6 across.",
+        "The second number is 2. Go 2 up.",
+        "Check: under the point is the 6 on the x-axis. To the left of it is the 2 on the y-axis."
+      ],
+      "answer": "It is 6 across and 2 up."
+    },
+    {
+      "id": "try-point",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "find-52",
+        "type": "choice",
+        "skills": ["math.geometry.coordinate-plane"],
+        "prompt": "Which point is at (5, 2)?",
+        "image": {
+          "src": "media/points-pqr.svg",
+          "alt": "A grid with three points. P is 2 across and 5 up. Q is 5 across and 2 up. R is 5 across and 5 up."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Point P",
+            "feedback": "P is 2 across and 5 up. That is (2, 5)."
+          },
+          {
+            "id": "b",
+            "text": "Point Q"
+          },
+          {
+            "id": "c",
+            "text": "Point R",
+            "feedback": "R is 5 across, but it is also 5 up."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which number tells you how far to go across?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Q is 5 across and 2 up.",
+        "difficulty": 0
+      },
+      "others": [
+        {
+          "id": "first-number",
+          "type": "choice",
+          "skills": ["math.geometry.coordinate-plane"],
+          "prompt": "You look for the point (4, 1). What do you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Go 4 across."
+            },
+            {
+              "id": "b",
+              "text": "Go 4 up.",
+              "feedback": "The first number tells how far to go across."
+            },
+            {
+              "id": "c",
+              "text": "Go 1 across.",
+              "feedback": "1 is the second number. It tells how far to go up."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What does the first number tell you?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The first number is 4, and it tells how far to go across.",
+          "difficulty": -0.5
+        },
+        {
+          "id": "on-the-axis",
+          "type": "choice",
+          "skills": ["math.geometry.coordinate-plane"],
+          "prompt": "A point lies on the y-axis. Which one could it be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(3, 0)",
+              "feedback": "That is 3 across and 0 up. It lies on the x-axis."
+            },
+            {
+              "id": "b",
+              "text": "(3, 3)",
+              "feedback": "That is 3 across. The y-axis is 0 across."
+            },
+            {
+              "id": "c",
+              "text": "(0, 3)"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How far across is the y-axis?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "On the y-axis you do not go across at all. So the first number is 0.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Name the point",
+      "item": {
+        "id": "read-t",
+        "type": "choice",
+        "skills": ["math.geometry.coordinate-plane"],
+        "prompt": "What are the coordinates of point T?",
+        "image": {
+          "src": "media/point-t.svg",
+          "alt": "A grid with two points. T is 7 across and 3 up. S is on the y-axis, 4 up."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "(7, 3)"
+          },
+          {
+            "id": "b",
+            "text": "(3, 7)",
+            "feedback": "That is 3 across and 7 up. Which number comes first?"
+          },
+          {
+            "id": "c",
+            "text": "(0, 4)",
+            "feedback": "That is point S."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How far across is T? How far up?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "T is 7 across and 3 up.",
+        "difficulty": 0.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why must everybody use the two numbers in the same order?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you use a grid as a map and as a graph."
+    }
+  ]
+}
