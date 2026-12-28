@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "find-the-seafloor",
+  "title": "How deep is the water under the ship?",
+  "industry": "logistics",
+  "skills": ["science.waves.wave-model", "science.waves.wave-materials"],
+  "scenario": "A ship sends a short sound down. It bounces off the sea floor and comes back. Sound travels about 1,500 meters each second in sea water.",
+  "input": {
+    "ask": "How long until the echo comes back?",
+    "options": [
+      {
+        "label": "0 seconds",
+        "result": 0,
+        "familiar": 0,
+        "says": "The echo comes back at once. The ship has touched the ground, whatever way you count."
+      },
+      {
+        "label": "0.1 seconds",
+        "result": 75,
+        "familiar": 150,
+        "says": "The water is shallow. Forgetting the way back makes it look twice as deep, and the ship could hit the ground."
+      },
+      {
+        "label": "1 second",
+        "result": 750,
+        "familiar": 1500,
+        "says": "The sound went down and up again. Only half of the way counts."
+      },
+      {
+        "label": "4 seconds",
+        "result": 3000,
+        "familiar": 6000,
+        "says": "This is the open ocean. The mistake is as big as the depth itself."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Depth of the water",
+    "unit": "m"
+  },
+  "method": {
+    "name": "Half of the way",
+    "about": "Multiply speed by time, and take half, because the sound goes down and back."
+  },
+  "familiar": {
+    "name": "Speed times time",
+    "about": "Multiply the speed by the whole time."
+  },
+  "leavesOut": [
+    "Warm, cold and salty water change the speed a little.",
+    "Soft mud gives a weaker echo than rock."
+  ],
+  "numbers": "made-up"
+}

@@ -166,6 +166,7 @@ export const MEASURES = {
   pay: 'median pay a year in US dollars',
   hires: 'people to be hired over the whole period, also in place of those who leave',
   shortfall: 'people missing',
+  needed: 'people needed by that year, also in place of those who leave',
   'share-percent': 'share in percent, with the whole in `name`',
 } as const
 export type NeedMeasure = keyof typeof MEASURES
@@ -205,7 +206,7 @@ const needRecordSchema = z
     if (measure === 'change-percent' && value < -100) issue('value', 'Nothing can fall by more than 100%')
     if (measure === 'share-percent' && value > 100) issue('value', 'A share is at most 100%')
     if (
-      ['employed', 'change-count', 'openings', 'hires', 'shortfall'].includes(measure) &&
+      ['employed', 'change-count', 'openings', 'hires', 'shortfall', 'needed'].includes(measure) &&
       !Number.isInteger(value)
     )
       issue('value', 'People are counted in whole numbers')

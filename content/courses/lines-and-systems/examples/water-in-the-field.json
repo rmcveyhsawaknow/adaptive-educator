@@ -1,0 +1,57 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "water-in-the-field",
+  "title": "When will the farm's water tank be empty?",
+  "industry": "agriculture-forestry",
+  "skills": ["math.algebra.slope", "math.algebra.linear-equations"],
+  "scenario": "A tank holds 600 gallons. A pump takes the same amount out every hour. The farmer checks the tank after two hours and wants to know how much is left later.",
+  "input": {
+    "ask": "How much does the pump take in an hour?",
+    "options": [
+      {
+        "label": "0 gallons",
+        "result": 600,
+        "familiar": 600,
+        "says": "The pump is off. One look is enough today."
+      },
+      {
+        "label": "20 gallons",
+        "result": 440,
+        "familiar": 560,
+        "says": "The pump is slow, so the tank is still mostly full after a working day."
+      },
+      {
+        "label": "50 gallons",
+        "result": 200,
+        "familiar": 500,
+        "says": "The line goes down steeply. The farmer has to fill the tank soon."
+      },
+      {
+        "label": "60 gallons",
+        "result": 120,
+        "familiar": 480,
+        "says": "The level falls so fast that little is left by the end of the day."
+      },
+      {
+        "label": "75 gallons",
+        "result": 0,
+        "familiar": 450,
+        "says": "The tank runs dry just as the day ends. One look in the morning would not have told that."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Gallons left after 8 hours",
+    "unit": "gal"
+  },
+  "method": {
+    "name": "Slope",
+    "about": "Use the amount for each hour as the slope of a line, and follow it for 8 hours."
+  },
+  "familiar": {
+    "name": "One look",
+    "about": "Look after 2 hours and hope that it stays like that."
+  },
+  "leavesOut": ["Rain can fill the tank, and heat dries it.", "Pumps slow down when the water is low."],
+  "numbers": "made-up"
+}
