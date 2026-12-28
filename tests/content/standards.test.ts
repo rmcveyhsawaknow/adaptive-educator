@@ -29,6 +29,7 @@ const shapes: Record<string, RegExp> = {
   onet: /^\d{2}-\d{4}\.\d{2}$/,
   'earth-science-literacy': /^BI-[1-9]$/,
   'climate-literacy': /^CL-[1-8]$/,
+  'energy-literacy': /^EL-[1-7]$/,
   ncas: /^(VA:(Cr|Pr|Re|Cn)\d{1,2}\.\d\.([258]|I)a|MU:(Cr|Pr)\d\.\d\.8[a-c])$/,
 }
 
@@ -49,9 +50,10 @@ const totals: Record<string, number> = {
   'openstax-anatomy-physiology-2e': 45,
   'openstax-astronomy-2e': 21,
   'openstax-statistics-2e': 19,
-  onet: 5,
+  onet: 16,
   'earth-science-literacy': 9,
   'climate-literacy': 8,
+  'energy-literacy': 7,
 }
 
 describe('standards sources', () => {
