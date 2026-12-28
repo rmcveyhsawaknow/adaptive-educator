@@ -80,6 +80,7 @@ export const fields: ShowScreen = async (context, route) => {
     shown.kind = opened.kind
     const grade = learner && (await store.records(learner.profile.id)).start?.grade
     const need: NeedOptions = {
+      kind: opened.kind,
       needOf: (place) => needOf(opened, place),
       sources: list.sources,
       shown,

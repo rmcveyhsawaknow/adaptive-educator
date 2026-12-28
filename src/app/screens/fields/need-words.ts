@@ -76,6 +76,9 @@ function amount({ measure, value, exactness }: Figure): string {
       return `${people(value, exactness)} openings a year`
     case 'hires':
       return `${people(value, exactness)} people to be hired`
+    // Also in place of those who leave, so it is not growth.
+    case 'needed':
+      return `${people(value, exactness)} people needed`
     case 'shortfall':
       return `${people(value, exactness)} people missing`
     case 'change-count':
@@ -132,8 +135,10 @@ const PACE_WORDS: Record<Pace, string> = {
 
 /** The headline over the growth of a field. Below the average is not always growth. */
 export function growthHeadline({ percent: { value }, pace }: NonNullable<Need['growth']>): string {
-  if (value === 0) return 'As many jobs as now'
-  if (value < 0) return PACE_WORDS.fewer
+  if (pace === 'fewer') return PACE_WORDS.fewer
+  // So little less that the tile says Slower, not Fewer jobs.
+  if (value <= 0)
+    return pace ? 'About as many jobs as now' : value ? PACE_WORDS.fewer : 'As many jobs as now'
   return pace ? PACE_WORDS[pace] : 'Growing'
 }
 
@@ -146,8 +151,11 @@ export function countedUntil(need: Need | undefined): number | undefined {
 }
 
 /** Said over the map, because a word like Faster means nothing without what it is compared with. */
-export function captionOf(place: Place, when: When): string {
-  if (when === 'now') return `How many people work in it ${IN_PLACE[place]}.`
+export function captionOf(kind: 'fields' | 'industries', place: Place, when: When): string {
+  if (when === 'now')
+    return kind === 'fields'
+      ? `How many people work in the jobs it leads to, ${IN_PLACE[place]}. A job can count for more than one field.`
+      : `How many people work in it ${IN_PLACE[place]}.`
   if (when === 'later')
     return `Where it is heading ${IN_PLACE[place]} after the official numbers end. A direction, not a count.`
   return `Growth over about ten years ${IN_PLACE[place]}. A word such as Faster compares it with all jobs.`

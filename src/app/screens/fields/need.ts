@@ -2,6 +2,7 @@
 import type { Figure, JobNeed, Need } from '../../../engine/need.ts'
 import type { FieldList } from '../../../schema/content-index.ts'
 import { button, choices, el, note, openDialog, type Child } from '../../../ui'
+import type { Kind } from './load.ts'
 import { AGE_GROUPS, workingYears, type AgeGroup, type AgeRange } from './age.ts'
 import {
   directionMark,
@@ -21,9 +22,10 @@ import {
 export const CHOOSE = 'Pick what you care about. Need can change, and so can you.'
 
 export const markElement = ({ arrow, word }: Mark) =>
-  el('span', { class: 'need-mark' }, arrow && el('span', { 'aria-hidden': 'true' }, arrow), word)
+  el('span', { class: 'need-mark' }, arrow && el('span', { 'aria-hidden': 'true' }, `${arrow}\u00a0`), word)
 
 export interface NeedOptions {
+  kind: Kind
   needOf: (place: Place) => Need | undefined
   sources: FieldList['sources']
   /** Which place was looked at last. Changed here. */
@@ -36,7 +38,16 @@ export interface NeedOptions {
   about: 'you' | 'them'
 }
 
-export function needSection({ needOf, sources, shown, age, adult, year, about }: NeedOptions): HTMLElement {
+export function needSection({
+  kind,
+  needOf,
+  sources,
+  shown,
+  age,
+  adult,
+  year,
+  about,
+}: NeedOptions): HTMLElement {
   const link = (key: string) => {
     const source = sources[key]
     return (
@@ -54,6 +65,7 @@ export function needSection({ needOf, sources, shown, age, adult, year, about }:
     )
   }
   /** A number never stands without its place, years, kind and sources. */
+  const notesOf = ({ notes }: Figure) => notes.map((text) => el('small', {}, text))
   const sourceOf = (entry: Figure, name = '') =>
     el(
       'details',
@@ -61,8 +73,10 @@ export function needSection({ needOf, sources, shown, age, adult, year, about }:
       el(
         'summary',
         {},
-        `${name}${KIND_LABELS[entry.kind]}, ${IN_PLACE[entry.place]}, ${whenWords(entry.when)}. Source`,
+        `${name}${KIND_LABELS[entry.kind]}, ${PLACES[entry.place]}, ${whenWords(entry.when)}. Source`,
       ),
+      // The notes on a sum are about single jobs, which show them again below.
+      ...(entry.sum ? notesOf(entry) : []),
       el('ul', {}, ...entry.sources.map(link)),
     )
   const figure = (shown: Figure, headline: string, text: string, ...more: Child[]) =>
@@ -77,7 +91,7 @@ export function needSection({ needOf, sources, shown, age, adult, year, about }:
           {},
           `${shown.measure === 'change-percent' ? 'Worked out by this app from the people in' : 'Added up by this app from'}: ${shown.names.join('; ')}.`,
         ),
-      ...shown.notes.map((text) => el('small', {}, text)),
+      ...(shown.sum ? [] : notesOf(shown)),
       sourceOf(shown),
       ...more,
     )
@@ -93,7 +107,7 @@ export function needSection({ needOf, sources, shown, age, adult, year, about }:
         change,
         growthHeadline(growth),
         `${figureWords(change)} ${whenWords(change.when)}.${all}${few}`,
-        ...(allWork?.notes ?? []).map((text) => el('small', {}, text)),
+        ...(allWork ? notesOf(allWork) : []),
         // The rate of all jobs has a kind and sources of its own.
         allWork && sourceOf(allWork, 'All jobs: '),
       ),
@@ -114,7 +128,7 @@ export function needSection({ needOf, sources, shown, age, adult, year, about }:
           el(
             'small',
             {},
-            `${KIND_LABELS[education.kind]}, ${IN_PLACE[shown.place]}, ${whenWords(education.when)}.`,
+            `${KIND_LABELS[education.kind]}, ${PLACES[shown.place]}, ${whenWords(education.when)}.`,
           ),
           el('ul', {}, ...education.sources.map(link)),
         ),
@@ -236,7 +250,15 @@ export function needSection({ needOf, sources, shown, age, adult, year, about }:
           note('info', `We found no number for all of it ${where}. That does not mean the need is low.`),
         ...(need ? growth(need) : []),
         any && !need.growth && note('info', `We found no figure for its growth ${where}.`),
-        now && figure(now, figureWords(now), `worked in it ${where} ${whenWords(now.when)}.`),
+        now &&
+          figure(
+            now,
+            figureWords(now),
+            // A physicist counts for quantum technology too, and most of them work on something else.
+            kind === 'fields' && now.sum
+              ? `worked in these jobs ${where} ${whenWords(now.when)}. Not all of them work in this field.`
+              : `worked in it ${where} ${whenWords(now.when)}.`,
+          ),
         openings &&
           figure(
             openings,
@@ -244,11 +266,7 @@ export function needSection({ needOf, sources, shown, age, adult, year, about }:
             `expected ${where} ${whenWords(openings.when)}. Many are to take the place of people who leave.`,
           ),
         ...more.map((entry) =>
-          figure(
-            entry,
-            figureWords(entry),
-            `${entry.names.join('; ')}, ${where} ${whenWords(entry.when)}.`,
-          ),
+          figure(entry, figureWords(entry), `${entry.names.join('; ')}, ${whenWords(entry.when)}.`),
         ),
         need && later(need),
         perJob.length > 0 && el('h3', {}, 'Each job in numbers'),

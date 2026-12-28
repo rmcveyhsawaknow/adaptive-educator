@@ -7,7 +7,7 @@ import {
   markOf,
   percent,
 } from '../../src/app/screens/fields/need-words.ts'
-import { NeedModel, type Figure, type Need } from '../../src/engine/need.ts'
+import { NeedModel, type Figure, type Need, type Pace } from '../../src/engine/need.ts'
 
 const model = new NeedModel(FIELDS, 2026)
 const figure = (measure: Figure['measure'], value: number, exactness?: Figure['exactness']): Figure => ({
@@ -42,6 +42,7 @@ describe('need in words', () => {
     expect(figureWords(figure('employed', 78_200_000))).toBe('78.2 million people')
     expect(figureWords(figure('employed', 368_900, 'at-least'))).toBe('At least 368,900 people')
     expect(figureWords(figure('change-count', -7800))).toBe('7,800 fewer people')
+    expect(figureWords(figure('needed', 44_000_000))).toBe('44 million people needed')
     expect(figureWords(figure('pay', 92_560))).toBe('$92,560 a year')
     expect([5, -4.2, 0].map(percent)).toEqual(['+5%', '−4.2%', '0%'])
   })
@@ -55,15 +56,13 @@ describe('need in words', () => {
   })
 
   it('does not call it growth when there are fewer jobs, or the same', () => {
-    const growth = (value: number) => ({
-      percent: figure('change-percent', value),
-      pace: 'slower' as const,
-    })
-    expect([1, 0, -0.5].map((value) => growthHeadline(growth(value)))).toEqual([
-      'Growing slower than average',
-      'As many jobs as now',
-      'Fewer jobs than now',
-    ])
+    const growth = (value: number, pace?: Pace) =>
+      growthHeadline({ percent: figure('change-percent', value), ...(pace && { pace }) })
+    expect(growth(1, 'slower')).toBe('Growing slower than average')
+    expect(growth(-0.2, 'slower')).toBe('About as many jobs as now')
+    expect(growth(-3.8, 'fewer')).toBe('Fewer jobs than now')
+    expect(growth(-0.5)).toBe('Fewer jobs than now')
+    expect(growth(0)).toBe('As many jobs as now')
   })
 
   it('counts only official projections as official', () => {

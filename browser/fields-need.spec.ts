@@ -79,10 +79,7 @@ test('a teenager sees need now, in ten years and later, with the source of each 
   // One tap.
   const source = need(page).getByRole('link', { name: 'The totals page' }).first()
   await expect(source).toBeHidden()
-  await need(page)
-    .getByText('All jobs: Official projection, in the US, from 2025 to 2035. Source')
-    .first()
-    .click()
+  await need(page).getByText('All jobs: Official projection, US, from 2025 to 2035. Source').first().click()
   await expect(source).toBeVisible()
   await expect(source).toHaveAttribute('href', 'https://example.org/totals')
 

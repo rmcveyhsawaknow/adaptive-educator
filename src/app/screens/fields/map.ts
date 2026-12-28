@@ -87,12 +87,12 @@ export function createMap({ entries, progress, needOf, grownUps, shown, onLayout
   const caption = el('p')
   const setNeed = () => {
     need.hidden = caption.hidden = choose.hidden = view() !== 'need'
-    caption.textContent = captionOf(shown.place, shown.when)
+    caption.textContent = captionOf(shown.kind, shown.place, shown.when)
   }
   const change = () => {
     draw()
     setNeed()
-    status.textContent = `${KINDS[shown.kind]}, ${VIEWS[view()]}, as ${shown.layout === 'list' ? 'a list' : 'tiles'}.${view() === 'need' ? ` ${captionOf(shown.place, shown.when)}` : ''}`
+    status.textContent = `${KINDS[shown.kind]}, ${VIEWS[view()]}, as ${shown.layout === 'list' ? 'a list' : 'tiles'}.${view() === 'need' ? ` ${captionOf(shown.kind, shown.place, shown.when)}` : ''}`
   }
   const pick = <T extends string>(
     question: string,
