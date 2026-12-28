@@ -1,0 +1,269 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "use-a-protractor",
+  "title": "Measure an angle",
+  "summary": "Read a protractor, and use it to draw an angle.",
+  "skills": ["math.measurement.angles"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-quarter",
+        "type": "numeric",
+        "skills": ["math.measurement.angles"],
+        "prompt": "A gate opens by a quarter of a full turn. How many degrees is that?",
+        "answer": 90,
+        "hints": [
+          {
+            "text": "How many degrees are in a full turn?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "360 ÷ 4 = 90.",
+        "difficulty": -1.1,
+        "mistakes": [
+          {
+            "answer": 45,
+            "feedback": "That is an eighth of a full turn."
+          },
+          {
+            "answer": 180,
+            "feedback": "That is half a turn."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A ramp for a toy car",
+      "body": "You want to build a ramp for a toy car. The plan says: 20 degrees. How do you find 20 degrees on a board?"
+    },
+    {
+      "id": "protractor",
+      "type": "image",
+      "title": "Read a protractor",
+      "image": {
+        "src": "media/measure-70.svg",
+        "alt": "A protractor: half a circle with two rows of numbers from 0 to 180. One ray is at the inner 0. The other one crosses at the inner 70."
+      },
+      "body": "This tool is a **protractor**. Put the middle of its straight edge on the point where the rays meet. Turn it until one ray goes through a 0. Each small mark is 10 degrees here. The other ray crosses at 70 degrees."
+    },
+    {
+      "id": "rows",
+      "type": "text",
+      "title": "Two rows of numbers",
+      "body": "There are two rows of numbers. Read the row that has its 0 on your first ray. In the picture, that is the *inner* row. Then check: an angle smaller than a right angle must have less than 90 degrees."
+    },
+    {
+      "id": "other-side",
+      "type": "image",
+      "title": "From the other side",
+      "image": {
+        "src": "media/measure-130.svg",
+        "alt": "A protractor. One ray points to the left, through the outer 0. The other one crosses one small mark after the outer 120."
+      },
+      "body": "Here the first ray points the other way. It goes through the 0 of the *outer* row. How large is this angle? The next step tells you."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The first ray goes through the 0 of the *outer* row. The other ray crosses at 130 in the outer row and at 50 in the inner row. How large is the angle?",
+      "work": [
+        "The 0 is in the outer row. So read the outer row: 130.",
+        "Check: 130 is more than 90. So the angle must look wider than a square corner."
+      ],
+      "answer": "The angle is 130 degrees."
+    },
+    {
+      "id": "try-read",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "read-wide",
+        "type": "numeric",
+        "skills": ["math.measurement.angles"],
+        "prompt": "How many degrees is this angle?",
+        "image": {
+          "src": "media/measure-140.svg",
+          "alt": "A protractor. One ray is at the inner 0. The other one is two small marks after the inner 120."
+        },
+        "answer": 140,
+        "hints": [
+          {
+            "text": "Which row has its 0 on a ray? Is the angle wider than a square corner?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One ray goes through the inner 0. So read the inner row. The other ray crosses at 140.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 40,
+            "feedback": "That is the other row. This angle is wider than a square corner."
+          },
+          {
+            "answer": 130,
+            "feedback": "Count the small marks after 120. Each one is 10 degrees."
+          },
+          {
+            "answer": 150,
+            "feedback": "Look again. Which mark does the ray cross?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "read-narrow",
+          "type": "numeric",
+          "skills": ["math.measurement.angles"],
+          "prompt": "How many degrees is this angle?",
+          "image": {
+            "src": "media/measure-60.svg",
+            "alt": "A protractor. One ray is at the inner 0. The other one is at the inner 60, which is the outer 120."
+          },
+          "answer": 60,
+          "hints": [
+            {
+              "text": "Which row has its 0 on a ray?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One ray goes through the inner 0. The other one crosses at 60 in the inner row.",
+          "difficulty": -1.1,
+          "mistakes": [
+            {
+              "answer": 120,
+              "feedback": "That is the other row. This angle is narrower than a square corner."
+            }
+          ]
+        },
+        {
+          "id": "read-five",
+          "type": "numeric",
+          "skills": ["math.measurement.angles"],
+          "prompt": "This protractor has a small mark for every 5 degrees. How many degrees is the angle?",
+          "image": {
+            "src": "media/measure-65.svg",
+            "alt": "A protractor with a mark every 5 degrees. One ray is at the inner 0. The other one is one small mark after the inner 60."
+          },
+          "answer": 65,
+          "hints": [
+            {
+              "text": "Which row has its 0 on a ray? How much is one small mark here?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One ray goes through the inner 0. The other one crosses one small mark after 60, in the inner row.",
+          "difficulty": -0.4,
+          "mistakes": [
+            {
+              "answer": 115,
+              "feedback": "That is the other row. This angle is narrower than a square corner."
+            },
+            {
+              "answer": 61,
+              "feedback": "One small mark is 5 degrees here, not 1."
+            },
+            {
+              "answer": 70,
+              "feedback": "One small mark is 5 degrees here, not 10."
+            }
+          ]
+        },
+        {
+          "id": "read-between",
+          "type": "numeric",
+          "skills": ["math.measurement.angles"],
+          "prompt": "This time, no ray goes through a 0. How many degrees is the angle between the two rays?",
+          "image": {
+            "src": "media/measure-30-100.svg",
+            "alt": "A protractor. One ray is at the inner 30. The other one is one small mark after the inner 90."
+          },
+          "answer": 70,
+          "hints": [
+            {
+              "text": "Read both rays in the same row. How far is it from one to the other?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In the inner row, one ray is at 30 and the other one is at 100. 100 − 30 = 70.",
+          "difficulty": -0.1,
+          "mistakes": [
+            {
+              "answer": 100,
+              "feedback": "The first ray is not at 0. Where does it start?"
+            },
+            {
+              "answer": 130,
+              "feedback": "You added. How far is it *from* one ray *to* the other?"
+            },
+            {
+              "answer": 80,
+              "feedback": "That is where one ray crosses the outer row. Read both rays in the same row."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draw",
+      "type": "text",
+      "title": "Draw an angle",
+      "body": "You can draw an angle, too. Draw a ray, and put the protractor on it: the middle on its start, and a 0 on the ray. Find 100 in the row that starts at your ray. Make a dot there, and join it to the start. Try it on paper."
+    },
+    {
+      "id": "try-draw",
+      "type": "check",
+      "title": "In the right order",
+      "item": {
+        "id": "draw-order",
+        "type": "order",
+        "skills": ["math.measurement.angles"],
+        "prompt": "You want to draw an angle of 50 degrees. Put the steps in order.",
+        "entries": [
+          {
+            "id": "s1",
+            "text": "Draw one ray."
+          },
+          {
+            "id": "s2",
+            "text": "Put the middle of the protractor on the start of the ray, with the ray at 0."
+          },
+          {
+            "id": "s3",
+            "text": "Make a dot at 50, in the row that starts at your ray."
+          },
+          {
+            "id": "s4",
+            "text": "Take the protractor away, and draw a ray from the start through the dot."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do you need before you can put the protractor down?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First you need a ray to measure from. The dot shows you where the second ray must go.",
+        "difficulty": -0.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why does a protractor have *two* rows of numbers?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you put angles together and take them apart."
+    }
+  ]
+}

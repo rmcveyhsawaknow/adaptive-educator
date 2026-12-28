@@ -1,0 +1,194 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "add-the-angles",
+  "title": "Add the angles",
+  "summary": "Find an angle without measuring it.",
+  "skills": ["math.measurement.angles"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-row",
+        "type": "numeric",
+        "skills": ["math.measurement.angles"],
+        "prompt": "You measure an angle with a protractor. One ray goes through the 0 of the inner row. The other ray crosses at 80 in the inner row and at 100 in the outer row. How many degrees is the angle?",
+        "answer": 80,
+        "hints": [
+          {
+            "text": "Which row has its 0 on the first ray?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The 0 is in the inner row, so read the inner row.",
+        "difficulty": -0.8,
+        "mistakes": [
+          {
+            "answer": 100,
+            "feedback": "That is the row that does not start at your ray."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two slices of cake",
+      "body": "Two slices of cake lie side by side. You know the angle of each one. Do you have to measure both together?"
+    },
+    {
+      "id": "together",
+      "type": "image",
+      "title": "Side by side",
+      "image": {
+        "src": "media/two-together.svg",
+        "alt": "Two angles side by side, with one ray in the middle: 20 degrees and 50 degrees."
+      },
+      "body": "No, you can add. The angles share a ray, and they do not lie on top of each other. So the large angle is 20 + 50 = 70 degrees."
+    },
+    {
+      "id": "known",
+      "type": "text",
+      "title": "Angles that you know",
+      "body": "Some angles you know without a protractor. A right angle is 90 degrees. A straight line is 180 degrees. All the way around a point is 360 degrees. So if one part is missing, you can take away the parts that you know."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A right angle is cut into two parts. One part is 35 degrees. How large is the other part?",
+      "work": ["Both parts together are 90 degrees.", "90 − 35 = 55.", "Check: 35 + 55 = 90."],
+      "answer": "The other part is 55 degrees."
+    },
+    {
+      "id": "try-missing",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "other-part",
+        "type": "numeric",
+        "skills": ["math.measurement.angles"],
+        "prompt": "A right angle is cut into two parts. One part is 28 degrees. How many degrees is the other part?",
+        "answer": 62,
+        "hints": [
+          {
+            "text": "How many degrees do both parts have together?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "90 − 28 = 62.",
+        "difficulty": -0.6,
+        "mistakes": [
+          {
+            "answer": 152,
+            "feedback": "You took 28 away from 180. That is a straight line. A right angle is smaller."
+          },
+          {
+            "answer": 118,
+            "feedback": "You added. 90 is already both parts together."
+          },
+          {
+            "answer": 72,
+            "feedback": "Check it: 72 + 28 = 100."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "two-parts",
+          "type": "numeric",
+          "skills": ["math.measurement.angles"],
+          "prompt": "Two angles lie side by side. One is 45 degrees, and one is 30 degrees. How many degrees are they together?",
+          "answer": 75,
+          "hints": [
+            {
+              "text": "Do you add or take away?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "45 + 30 = 75.",
+          "difficulty": -1.1,
+          "mistakes": [
+            {
+              "answer": 15,
+              "feedback": "You took away. How large are both *together*?"
+            }
+          ]
+        },
+        {
+          "id": "around-point",
+          "type": "numeric",
+          "skills": ["math.measurement.angles"],
+          "prompt": "Three angles go all the way around a point. One is 150 degrees, and one is 95 degrees. How many degrees is the third one?",
+          "answer": 115,
+          "hints": [
+            {
+              "text": "How many degrees is it all the way around?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "150 + 95 = 245. 360 − 245 = 115.",
+          "difficulty": -0.1,
+          "mistakes": [
+            {
+              "answer": 245,
+              "feedback": "Those are the two angles that you know. How much more makes 360?"
+            },
+            {
+              "answer": 125,
+              "feedback": "Check it: 150 + 95 + 125 = 370."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-straight",
+      "type": "check",
+      "title": "On a straight line",
+      "item": {
+        "id": "middle-part",
+        "type": "numeric",
+        "skills": ["math.measurement.angles"],
+        "prompt": "The three angles make a straight line. How many degrees is the one in the middle?",
+        "image": {
+          "src": "media/straight-three.svg",
+          "alt": "A straight line. Two rays go up from one point on it. From left to right, the three angles are 40 degrees, a question mark and 60 degrees."
+        },
+        "answer": 80,
+        "hints": [
+          {
+            "text": "How many degrees does a straight line have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "60 + 40 = 100. 180 − 100 = 80.",
+        "difficulty": -0.1,
+        "mistakes": [
+          {
+            "answer": 100,
+            "feedback": "Those are the two angles that you know. How much more makes 180?"
+          },
+          {
+            "answer": 260,
+            "feedback": "You took 100 away from 360. That is all the way around. A straight line is half of that."
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Can two *acute* angles together make an obtuse angle? Find an example."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you look at lines that never meet."
+    }
+  ]
+}

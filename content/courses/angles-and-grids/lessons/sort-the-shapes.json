@@ -1,0 +1,253 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "sort-the-shapes",
+  "title": "Sort the shapes",
+  "summary": "Look at sides and angles, and give a shape its names.",
+  "skills": ["math.geometry.classify-shapes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-letter",
+        "type": "choice",
+        "skills": ["math.geometry.classify-shapes"],
+        "prompt": "Which capital letter has two strokes that are parallel?",
+        "options": [
+          {
+            "id": "a",
+            "text": "T",
+            "feedback": "Its two strokes meet at a right angle."
+          },
+          {
+            "id": "b",
+            "text": "N"
+          },
+          {
+            "id": "c",
+            "text": "L",
+            "feedback": "Its two strokes meet at a right angle."
+          },
+          {
+            "id": "d",
+            "text": "V",
+            "feedback": "Its two strokes meet at the bottom."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Look for two strokes that would never meet.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The two upright strokes of an N never meet.",
+        "difficulty": -0.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Four sides each",
+      "body": "A door, a kite and a road sign all have four sides. But they do not look the same. What makes them different?"
+    },
+    {
+      "id": "four",
+      "type": "image",
+      "title": "Ask two things",
+      "image": {
+        "src": "media/four-names.svg",
+        "alt": "Four shapes with four sides: a rectangle, a parallelogram, a rhombus and a trapezoid."
+      },
+      "body": "Ask two things. Are there *parallel sides*? Are there *right angles*?"
+    },
+    {
+      "id": "names",
+      "type": "text",
+      "title": "Four names",
+      "body": "A **parallelogram** has two pairs of parallel sides. A *rectangle* has four right angles. In a **rhombus**, all four sides have the same length. The *trapezoid* in the picture has only one pair of parallel sides."
+    },
+    {
+      "id": "more-names",
+      "type": "text",
+      "title": "More than one name",
+      "body": "A shape can have more than one name. A square has four right angles, so it is a rectangle. It has four equal sides, so it is a rhombus, too."
+    },
+    {
+      "id": "triangles",
+      "type": "image",
+      "title": "Three kinds of triangles",
+      "image": {
+        "src": "media/three-triangles.svg",
+        "alt": "Three triangles. The acute one has three narrow angles. The right one has a square corner. The obtuse one has a wide angle."
+      },
+      "body": "You sort triangles by their largest angle. A **right triangle** has one right angle. An obtuse triangle has one obtuse angle. In an acute triangle, all three angles are acute."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A shape has four sides. There are two pairs of parallel sides, but no right angles. The sides are not all equal. What is it?",
+      "work": [
+        "Two pairs of parallel sides: it is a parallelogram.",
+        "No right angles: it cannot be a rectangle or a square.",
+        "The sides are not all equal: it is not a rhombus."
+      ],
+      "answer": "Its best name is parallelogram."
+    },
+    {
+      "id": "try-name",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "name-it",
+        "type": "choice",
+        "skills": ["math.geometry.classify-shapes"],
+        "prompt": "A shape has four sides and four right angles. The sides are not all equal. What is its best name?",
+        "options": [
+          {
+            "id": "a",
+            "text": "square",
+            "feedback": "In a square, all four sides are equal."
+          },
+          {
+            "id": "b",
+            "text": "rhombus",
+            "feedback": "In a rhombus, all four sides are equal."
+          },
+          {
+            "id": "c",
+            "text": "rectangle"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What do four right angles tell you?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Four right angles make it a rectangle. It is no square, since the sides are not all equal.",
+        "difficulty": -0.6
+      },
+      "others": [
+        {
+          "id": "no-parallel",
+          "type": "choice",
+          "skills": ["math.geometry.classify-shapes"],
+          "prompt": "Which shape has no parallel sides at all?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a triangle"
+            },
+            {
+              "id": "b",
+              "text": "a rectangle",
+              "feedback": "Its opposite sides never meet. So they are parallel."
+            },
+            {
+              "id": "c",
+              "text": "a parallelogram",
+              "feedback": "It has two pairs of parallel sides."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "In which shape does each side meet all the others?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In a triangle, each side meets the two others.",
+          "difficulty": -1.1
+        },
+        {
+          "id": "every-rectangle",
+          "type": "choice",
+          "skills": ["math.geometry.classify-shapes"],
+          "prompt": "What is true for *every* rectangle?",
+          "options": [
+            {
+              "id": "a",
+              "text": "All four sides are equal.",
+              "feedback": "That is only true for a square."
+            },
+            {
+              "id": "b",
+              "text": "It is also a parallelogram."
+            },
+            {
+              "id": "c",
+              "text": "It has two acute angles.",
+              "feedback": "All of its angles are right angles."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Think of a long, thin rectangle, too. What stays true?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A rectangle has two pairs of parallel sides. That makes it a parallelogram.",
+          "difficulty": -0.1
+        }
+      ]
+    },
+    {
+      "id": "try-right",
+      "type": "check",
+      "title": "Find the square corner",
+      "item": {
+        "id": "find-right",
+        "type": "choice",
+        "skills": ["math.geometry.classify-shapes"],
+        "prompt": "Which one is a right triangle?",
+        "image": {
+          "src": "media/which-right.svg",
+          "alt": "Three triangles, each one turned a little. Angles of A: 55, 60 and 65 degrees. Of B: 35, 55 and 90. Of C: 30, 110 and 40."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Triangle A",
+            "feedback": "All of its angles are narrower than a square corner."
+          },
+          {
+            "id": "b",
+            "text": "Triangle B"
+          },
+          {
+            "id": "c",
+            "text": "Triangle C",
+            "feedback": "It has one angle that is much wider than a square corner."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Hold the corner of a sheet of paper to the widest angle of each one.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Triangle B has a square corner. It does not have to be at the bottom.",
+        "difficulty": -0.5
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Can a triangle have two right angles? Try to draw one. What happens?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you give each point on a grid its own two numbers."
+    }
+  ]
+}
