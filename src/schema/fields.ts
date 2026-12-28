@@ -15,9 +15,7 @@ import {
   uniqueIdsMessage,
   uniqueValues,
 } from './content.ts'
-
-/** How far a job is from the bench to the open question. About half of technical work needs no bachelor's degree. */
-export const JOB_LEVELS = ['technician', 'professional', 'researcher'] as const
+import { FIELD_GROUPS, JOB_LEVELS, type FieldGroup } from './field-names.ts'
 
 const soc = z
   .string()
@@ -28,18 +26,6 @@ const naics = z
     /^(\d{2,6}|\d{2}-\d{2})$/,
     'Use a NAICS code such as "3254", or a range of sectors such as "31-33"',
   )
-
-/** Groups of tiles on the page about fields, in the order they are shown, with their titles. */
-export const FIELD_GROUPS = {
-  science: 'Science',
-  health: 'Health and care',
-  build: 'Build and power',
-  computing: 'Computers and data',
-  land: 'Food, land and sea',
-  people: 'People and money',
-  arts: 'Arts and ideas',
-} as const
-export type FieldGroup = keyof typeof FIELD_GROUPS
 
 /** The icons of src/ui/icons.ts that can stand for a field or an industry. */
 const FIELD_ICONS = [
@@ -395,7 +381,6 @@ export const exampleSchema = z
   })
   .describe('A question from an industry that takes about a minute: change one thing and compare two ways')
 
-export type JobLevel = (typeof JOB_LEVELS)[number]
 export type Field = z.infer<typeof fieldSchema>
 export type Industry = z.infer<typeof industrySchema>
 export type NeedFile = z.infer<typeof needSchema>
