@@ -11,7 +11,7 @@
       "id": "hook",
       "type": "text",
       "title": "Two beds, two numbers",
-      "body": "At 1800, Mr. Aho breathes 22 times a minute. Ms. Bell in the next bed breathes 20 times. The two numbers are close together. One of the two needs help now. Which one?"
+      "body": "At 1800, Mr. Aho breathes 22 times a minute. Ms. Bell in the next bed breathes 17 times. One of the two needs help now. The numbers show which one. What else do they show?"
     },
     {
       "id": "graph",
@@ -19,17 +19,17 @@
       "title": "Not where, but where to",
       "image": {
         "src": "media/two-days.svg",
-        "alt": "Breaths a minute in four readings. Line A climbs: 14, 16, 19, 22. Dashed line B stays level: 20, 20, 19, 20."
+        "alt": "Breaths a minute at 0600, 1000, 1400 and 1800. Line A climbs: 14, 16, 19, 22. Dashed line B stays level: 17, 17, 16, 17."
       },
-      "body": "Line A belongs to Mr. Aho, and line B to Ms. Bell. She has breathed about 20 times a minute all day. For her, that is usual. He started at 14 and has climbed at each reading. No single step was large.\n\nA **trend** is the direction in which several readings move. A study of patients in hospitals showed: whoever looks at the trend as well as the newest number finds those who get worse more reliably.",
+      "body": "Line A belongs to Mr. Aho, and line B to Ms. Bell. She has breathed about 17 times a minute all day. He started at 14 and has climbed at each reading. No single step was large.\n\nA **trend** is the direction in which several readings move. In a study of patients in hospitals, computer models found those who got worse somewhat more reliably when they also used the trend. Looking only at the step from the last reading did not help. So look at the whole row.",
       "sources": ["trends-study"]
     },
     {
       "id": "baseline",
       "type": "text",
       "title": "Usual for whom?",
-      "body": "To see a change, you have to know what is usual for *this* person. This is called the **baseline**. Tables for adults say that 12 to 18 breaths a minute at rest are normal, and a pulse from 60 to 100. A well-trained runner may have a pulse of 48 and be healthy. If the same runner has 88 at rest, that lies within the normal range. But it is 40 more than usual.",
-      "sources": ["vital-signs"]
+      "body": "To see a change, you have to know what is usual for *this* person. This is called the **baseline**. Tables for adults say that 12 to 18 breaths a minute at rest are normal, and a pulse from 60 to 100. A well-trained runner may have a pulse of 48 and be healthy. If the same runner has 88 at rest, that lies within the normal range. But it is 40 more than usual, so tell the nurse.\n\nTables differ a little: one says 12 to 18 breaths, another 12 to 20. Use the limits of your workplace.",
+      "sources": ["vital-signs", "na-data"]
     },
     {
       "id": "try-trend",
@@ -134,8 +134,15 @@
         "src": "media/morning.svg",
         "alt": "Readings of one day. 0600: 14 breaths, pulse 72, 36.8 °C. 1000: 16, 78, 36.9. 1400: 19, 88, 37.2. 1800: 22, 99, 37.6."
       },
-      "body": "Now look at Mr. Aho’s whole table. Breathing, pulse and temperature all climb. When several signs move together, it is less likely that somebody just measured badly. This is the pattern that you report *now*, and not at the end of the shift.\n\nBefore patients in a hospital get into serious danger, there are often signs hours earlier. This is why many hospitals have a team that anyone on the staff may call.",
+      "body": "Now look at Mr. Aho’s whole table. Breathing, pulse and temperature all climb. When several signs move together, it is less likely that somebody just measured badly. Report this *now*, and not at the end of the shift.\n\nBefore patients in a hospital get into serious danger, there are often signs hours earlier. This is why many hospitals have a team that anyone on the staff may call.",
       "sources": ["rapid-response"]
+    },
+    {
+      "id": "limits",
+      "type": "text",
+      "title": "One reading can be enough",
+      "body": "A trend is an *extra* warning. It does not replace the limits. One reading outside the limits of your workplace goes to the nurse at once, even if you have no earlier number. So does trouble breathing, chest pain, or a feeling that something is wrong. His 22 breaths alone were reason enough.",
+      "sources": ["na-data", "na-documenting", "rapid-response"]
     },
     {
       "id": "worked",
@@ -153,7 +160,7 @@
       "id": "outlier",
       "type": "text",
       "title": "The number that does not fit",
-      "body": "What about a number that does not fit at all? Pulse 74, 76, *147*, 75. It may be a mistake: a slipped sensor, a miscount, two digits swapped. It may also be real. So don’t delete it, and don’t ignore it. Look at the *person* first. If they are in trouble, call for help. If not, measure again at once, and write down both.",
+      "body": "What about a number that does not fit at all? Pulse 74, 76, *147*, 75. It may be a mistake: a slipped sensor, a miscount, two digits swapped. It may also be real. So don’t delete it, and don’t ignore it. Look at the *person* first. If they are in trouble, call for help. If not, measure again at once, write down both, and tell the nurse about both.",
       "sources": ["na-documenting", "na-data"]
     },
     {
@@ -168,11 +175,11 @@
         "options": [
           {
             "id": "a",
-            "text": "Measure again now, and write down both readings."
+            "text": "Measure again now, write down both, and tell the nurse."
           },
           {
             "id": "b",
-            "text": "Write 36.8, because 33.1 can’t possibly be right for her.",
+            "text": "Write 36.8, because 33.1 can’t possibly be right for her today.",
             "feedback": "You would be making up a number."
           },
           {
@@ -188,7 +195,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "She looks well, so the measurement is the first suspect. The second reading will show it. If it is low again, tell the nurse at once.",
+        "explanation": "She looks well, so the measurement is the first suspect. The second reading will show it. The nurse hears about both, whatever it says.",
         "difficulty": 2.9,
         "sources": ["na-documenting"]
       },
@@ -265,7 +272,7 @@
         "id": "back-objective",
         "type": "choice",
         "skills": ["health.records.read-chart"],
-        "prompt": "From an earlier lesson: Mr. Aho says: “I feel as if somebody is sitting on my chest.” How do you write it down?",
+        "prompt": "From an earlier lesson: Mr. Aho says: “I feel as if somebody is sitting on my chest.” You have called the nurse at once. How do you write it down afterward?",
         "options": [
           {
             "id": "a",
@@ -289,7 +296,7 @@
             "cost": 0.25
           }
         ],
-        "explanation": "And it does not stay in the chart: chest pain and trouble breathing go to the nurse *immediately*.",
+        "explanation": "Chest pain or trouble breathing goes to the nurse *first*, and into the chart after that.",
         "difficulty": 2.4,
         "sources": ["na-data", "na-documenting"]
       }
