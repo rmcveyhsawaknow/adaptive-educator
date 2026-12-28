@@ -237,7 +237,7 @@ export function build(tier: Tier): StudySource {
   const pieces = by(40, 90, 150)
   const band = Array.from({ length: pieces + 1 }, (_, i): Point => {
     const share = i / pieces
-    const [r, turn] = [0.0042 + 0.0125 * share, share * turns * 2 * PI]
+    const [r, turn] = [0.0016 + 0.0151 * share, share * turns * 2 * PI]
     return [r * cos(turn), r * sin(turn), Z.spring + 0.0019]
   })
   const coil = body('spring', 'coil')

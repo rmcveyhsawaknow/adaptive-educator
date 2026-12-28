@@ -386,11 +386,11 @@
       "type": "task",
       "skills": ["arts.music.steady-beat"],
       "prompt": "Show what you know about the beat and its tempo, with no hints.",
-      "explanation": "In a slow tempo, more time goes by from one click to the next. So the dots are farther apart. Both beats are steady, because in each row all the gaps are the same.",
+      "explanation": "With the weight low down, the arm swings fast. In a fast tempo, less time goes by between two clicks. So the next dots come in the row with the short gaps.",
       "difficulty": -2.6,
-      "points": 3,
+      "points": 2,
       "sources": ["wiki-metronome"],
-      "goal": "The dots show the clicks of a metronome. A long gap between two dots means a long time. First, set the last step, so that both rows are full. Then look closely at the row with the slower tempo. Last, look closely at the part that you push up to make the beat slow.",
+      "goal": "The dots show the clicks of a metronome. A short gap between two places means a short time. First, stop where the weight is down, but no click has come since then. Then look closely at the row of places that will fill up next.",
       "materials": [
         {
           "id": "test-metronome",
@@ -406,36 +406,26 @@
           "ordered": true,
           "steps": [
             {
-              "id": "t-last",
-              "instruction": "Set the last step, so that both rows of dots are full.",
+              "id": "t-push",
+              "instruction": "Stop where the weight is down, but no click has come since then.",
               "action": "set",
               "target": "test-metronome",
               "check": {
                 "type": "equals",
                 "property": "step",
-                "value": 5
+                "value": 4
               },
-              "feedback": "Is there a dot in each place of both rows?"
+              "feedback": "Look at the weight on the arm. Then look at the dots. Has a new row begun?"
             },
             {
               "id": "t-row",
-              "instruction": "Look closely at the row of dots with the slower tempo.",
+              "instruction": "Look closely at the row of places that will fill up next.",
               "action": "inspect",
-              "target": "test-metronome-slow-dots",
+              "target": "test-metronome-fast-dots",
               "check": {
                 "type": "done"
               },
-              "feedback": "In a slow tempo, does more time go by between two clicks, or less?"
-            },
-            {
-              "id": "t-weight",
-              "instruction": "Look closely at the part that you push up to make the beat slow.",
-              "action": "inspect",
-              "target": "test-metronome-weight",
-              "check": {
-                "type": "done"
-              },
-              "feedback": "That is another part. What can go up and down on the arm?"
+              "feedback": "Will the beat be slow or fast now? Do the clicks come with long gaps or with short ones?"
             }
           ]
         }
