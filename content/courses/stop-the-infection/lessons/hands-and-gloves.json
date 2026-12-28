@@ -1,0 +1,312 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "hands-and-gloves",
+  "title": "Clean hands, dirty glove",
+  "summary": "Clean your hands at the right moments, and take off a glove without touching the dirt.",
+  "skills": ["health.infection-control.hands-and-gear"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The phone rings",
+      "body": "You are wearing gloves and have cleaned a wound. The phone rings. You answer it, of course: you are wearing gloves! What is on the phone now?"
+    },
+    {
+      "id": "moments",
+      "type": "text",
+      "title": "Six moments",
+      "body": "Clean your hands\n\n- *right before* you touch a person\n- before a clean task, such as a wound or a tube\n- when you go from a dirty place on the body to a clean one\n- *after* you have touched the person, their bed or their things\n- after contact with blood or other body fluids\n- right after you take off gloves.",
+      "sources": ["hands"]
+    },
+    {
+      "id": "how",
+      "type": "text",
+      "title": "Rub or wash?",
+      "body": "**Hand rub** is best most of the time. It is quick and works well. Take enough, and rub until your hands are dry, for about 20 seconds. Many people forget the thumbs, the fingertips and between the fingers.\n\n**Soap and water** are needed when your hands *look* dirty, before you eat, after the bathroom, and after care for people with C. diff or norovirus. These two cause bad diarrhea, and hand rub is not enough. Rub with soap for 15 to 20 seconds, rinse, and dry your hands with a paper towel. Use the towel to close the faucet.\n\nKeep nails short, and wear no artificial ones if you care for people who are very ill.",
+      "sources": ["hands", "precautions"]
+    },
+    {
+      "id": "try-hands",
+      "type": "check",
+      "title": "At the right moment",
+      "item": {
+        "id": "rub-or-soap",
+        "type": "choice",
+        "skills": ["health.infection-control.hands-and-gear"],
+        "prompt": "You have cared for a person with C. diff and taken off your gloves. Your hands look clean. What now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Hand rub, because the hands look clean.",
+            "feedback": "Against this germ, hand rub is not enough."
+          },
+          {
+            "id": "b",
+            "text": "Nothing, because you were wearing gloves.",
+            "feedback": "Gloves do not take the place of clean hands."
+          },
+          {
+            "id": "c",
+            "text": "Wash them with soap and water."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which germs are the exception?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Alcohol does not work well against C. diff. Soap and water wash it off your hands.",
+        "difficulty": 2.9,
+        "sources": ["hands", "precautions"]
+      },
+      "others": [
+        {
+          "id": "forgotten",
+          "type": "choice",
+          "skills": ["health.infection-control.hands-and-gear"],
+          "prompt": "Which part of the hand is often forgotten?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the thumb and the fingertips"
+            },
+            {
+              "id": "b",
+              "text": "the middle of the palm",
+              "feedback": "It is the first to get wet."
+            },
+            {
+              "id": "c",
+              "text": "the back of the hand near the wrist watch",
+              "feedback": "Take the watch off if your workplace says so."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Rub your hands without thinking. What stays dry?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "And the fingertips touch the most.",
+          "difficulty": 2.4,
+          "sources": ["hands"]
+        },
+        {
+          "id": "which-moments",
+          "type": "multi",
+          "skills": ["health.infection-control.hands-and-gear"],
+          "prompt": "You help Mr. Ito wash. Then you check the tube that leads to his bladder. Last, you push his table closer. When do you have to clean your hands? Choose three.",
+          "options": [
+            {
+              "id": "a",
+              "text": "before you start to help him wash"
+            },
+            {
+              "id": "b",
+              "text": "while you explain to him what you will do",
+              "feedback": "You have not touched anything yet."
+            },
+            {
+              "id": "c",
+              "text": "after washing him, and before you touch the tube"
+            },
+            {
+              "id": "d",
+              "text": "after you have pushed the table, when you leave"
+            }
+          ],
+          "answers": ["a", "c", "d"],
+          "hints": [
+            {
+              "text": "Go through the six moments.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Before touching him, before the clean task, and after touching his things. The table belongs to his surroundings.",
+          "difficulty": 3.4,
+          "sources": ["hands"]
+        }
+      ]
+    },
+    {
+      "id": "see-dirty",
+      "type": "scene",
+      "title": "Clean inside, dirty outside",
+      "cue": "highlight",
+      "target": "germs",
+      "model": "gloved-hand",
+      "view": "cutaway",
+      "step": "dirty",
+      "body": "Look at the green balls. They stand for germs, and are drawn much too large. All of them sit on the outside of the glove. The skin is clean. Now you see what is on the phone: what was on the *glove*.",
+      "sources": ["ppe"]
+    },
+    {
+      "id": "see-turn",
+      "type": "scene",
+      "title": "Inside out",
+      "cue": "highlight",
+      "target": "glove-inside",
+      "model": "gloved-hand",
+      "view": "complete",
+      "step": "turn",
+      "body": "The glove is being pulled off, and turns inside out. The pale side, which lay on the skin, comes to the outside. The dirty side folds inward.",
+      "sources": ["ppe"]
+    },
+    {
+      "id": "see-off",
+      "type": "scene",
+      "title": "And yet",
+      "cue": "highlight",
+      "target": "skin-germs",
+      "model": "gloved-hand",
+      "view": "complete",
+      "step": "off",
+      "body": "The dirt is shut in. But look at the skin! A few germs got there through tiny holes, or because a finger touched the outside. This is why you clean your hands *right after*.",
+      "sources": ["ppe", "hands"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You have changed the bandage of Ms. Ruiz. Now you want to straighten her pillow and then write down what you did. What about your gloves?",
+      "work": [
+        "The gloves have touched the old bandage, so their outside is dirty.",
+        "The pillow lies at her face. Going from dirty to clean means: take the gloves off, and clean your hands.",
+        "After the pillow, you leave her. So clean your hands again before you touch the keyboard."
+      ],
+      "answer": "Gloves off, clean hands, pillow, clean hands, keyboard. The keyboard is used by everyone.",
+      "sources": ["hands"]
+    },
+    {
+      "id": "take-off",
+      "type": "text",
+      "title": "Glove to glove, skin to skin",
+      "body": "**How to take them off:**\n\n1. With one gloved hand, grip the palm of the other glove. Pull it off, so that it turns inside out. Glove touches glove.\n2. Hold it in the hand that still wears a glove.\n3. With your bare fingers, reach *under* the edge at the wrist. Skin touches only the inside.\n4. Pull the second glove off over the first. Now one bag holds the other.\n5. Throw them away. Clean your hands.\n\nPut on new gloves for each person, when you go from a dirty place on the body to a clean one, and if a glove tears.",
+      "sources": ["ppe", "hands"]
+    },
+    {
+      "id": "try-glove",
+      "type": "check",
+      "title": "Off with it",
+      "item": {
+        "id": "glove-order",
+        "type": "order",
+        "skills": ["health.infection-control.hands-and-gear"],
+        "prompt": "Put the steps of taking off gloves into the right order.",
+        "entries": [
+          {
+            "id": "a",
+            "text": "Grip the palm of one glove with the other glove."
+          },
+          {
+            "id": "b",
+            "text": "Pull it off inside out, and hold it."
+          },
+          {
+            "id": "c",
+            "text": "Slide bare fingers under the edge of the second glove."
+          },
+          {
+            "id": "d",
+            "text": "Pull the second glove off over the first one."
+          },
+          {
+            "id": "e",
+            "text": "Throw both away, and clean your hands."
+          }
+        ],
+        "hints": [
+          {
+            "text": "What may bare fingers touch?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First glove touches glove, then skin touches the inside.",
+        "difficulty": 2.9,
+        "sources": ["ppe"]
+      },
+      "others": [
+        {
+          "id": "bare-fingers",
+          "type": "choice",
+          "skills": ["health.infection-control.hands-and-gear"],
+          "prompt": "You have taken one glove off. What may your bare fingers touch on the other glove?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the palm on the outside",
+              "feedback": "This is where most of the dirt is."
+            },
+            {
+              "id": "b",
+              "text": "the inside, at the wrist"
+            },
+            {
+              "id": "c",
+              "text": "the fingertips, if you are quick",
+              "feedback": "They are dirty, however quick you are."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which side was never in touch with the patient?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The inside lay on your skin and counts as clean.",
+          "difficulty": 2.4,
+          "sources": ["ppe"]
+        },
+        {
+          "id": "why-after",
+          "type": "choice",
+          "skills": ["health.infection-control.hands-and-gear"],
+          "prompt": "A colleague says: “I wore gloves, so my hands are clean.” Which answer is best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Right, a glove keeps every single germ away.”",
+              "feedback": "Gloves can have holes, and fingers slip."
+            },
+            {
+              "id": "b",
+              "text": "“Then use hand rub on the gloves.”",
+              "feedback": "Gloves are thrown away, and not cleaned."
+            },
+            {
+              "id": "c",
+              "text": "“Germs can get in when you take them off.”"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What did you see in the model at the end?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Glove and clean hands belong together: before, and right after.",
+          "difficulty": 3.4,
+          "sources": ["hands"]
+        }
+      ]
+    },
+    {
+      "id": "task",
+      "type": "text",
+      "title": "The ketchup test",
+      "body": "Try it with thin household gloves. Put a little washable paint or ketchup on both palms of the gloves. Take them off as described. Is there any color on your skin? Do not use gloves that have touched something dangerous, and no latex if you are allergic to it."
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "Sometimes you wear not only gloves, but also a gown, a mask and goggles. Then the order counts."
+    }
+  ]
+}

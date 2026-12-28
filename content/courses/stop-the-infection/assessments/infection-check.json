@@ -1,0 +1,542 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "infection-check",
+  "minutes": 28,
+  "title": "Show what you can do",
+  "summary": "Fourteen questions about germs, gear, cleaning and sharps, and one task with the hand in a dirty glove.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-link",
+      "type": "choice",
+      "skills": ["health.infection-control.break-the-chain"],
+      "prompt": "A nurse covers a wound with a clean bandage. Which link of the chain does this break?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the way in"
+        },
+        {
+          "id": "b",
+          "text": "the place where the germ lives",
+          "feedback": "The germ may still live elsewhere."
+        },
+        {
+          "id": "c",
+          "text": "the germ itself",
+          "feedback": "The bandage does not kill it."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What could enter through a wound?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A wound is an open door, and the bandage closes it.",
+      "difficulty": 2.4,
+      "sources": ["chain"]
+    },
+    {
+      "id": "check-chain",
+      "type": "order",
+      "skills": ["health.infection-control.break-the-chain"],
+      "prompt": "A cold travels from Ana to Ben. Put the links into the right order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "The virus lives in Ana’s nose."
+        },
+        {
+          "id": "b",
+          "text": "Ana sneezes into her hand."
+        },
+        {
+          "id": "c",
+          "text": "She touches a door handle, and so does Ben."
+        },
+        {
+          "id": "d",
+          "text": "Ben rubs his eye."
+        },
+        {
+          "id": "e",
+          "text": "Ben gets ill."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Where is the virus at the beginning?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Where it lives, way out, journey, way in, person at risk.",
+      "difficulty": 2.9,
+      "sources": ["chain"]
+    },
+    {
+      "id": "check-where-break",
+      "type": "choice",
+      "skills": ["health.infection-control.break-the-chain"],
+      "prompt": "Look at this chain: a patient with a stomach virus, a bathroom, your hands, a lunch tray, another patient. Where can *you* break it best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "at the patient, who should not go to the bathroom",
+          "feedback": "That is not possible."
+        },
+        {
+          "id": "b",
+          "text": "at your hands, before you touch the tray"
+        },
+        {
+          "id": "c",
+          "text": "at the other patient, who should not eat",
+          "feedback": "This would harm the patient."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which link do you hold in your own hands?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "You can do it yourself, now, and it costs less than a minute. Use soap and water here.",
+      "difficulty": 3.4,
+      "sources": ["chain", "hands"]
+    },
+    {
+      "id": "check-door",
+      "type": "choice",
+      "skills": ["health.infection-control.break-the-chain"],
+      "prompt": "Two signs hang at a door: “Contact” and “Droplet”. What do you wear at least?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a gown and gloves",
+          "feedback": "What protects your mouth and nose?"
+        },
+        {
+          "id": "b",
+          "text": "a mask, goggles and gloves",
+          "feedback": "What protects your clothes?"
+        },
+        {
+          "id": "c",
+          "text": "a gown, a mask and gloves"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does each of the two signs ask for?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two ways of traveling need both kinds of protection.",
+      "difficulty": 2.9,
+      "sources": ["precautions"]
+    },
+    {
+      "id": "check-hands-before",
+      "type": "choice",
+      "skills": ["health.infection-control.hands-and-gear"],
+      "prompt": "When do you clean your hands if you are going to wear gloves?",
+      "options": [
+        {
+          "id": "a",
+          "text": "only before you put them on",
+          "feedback": "And what about germs that get in when you take them off?"
+        },
+        {
+          "id": "b",
+          "text": "only after you have taken them off and thrown them away",
+          "feedback": "And what about germs that you put into the box of gloves?"
+        },
+        {
+          "id": "c",
+          "text": "before you put them on, and after you take them off"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What do you touch before? And what happens at the end?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Gloves do not take the place of clean hands.",
+      "difficulty": 2.4,
+      "sources": ["hands"]
+    },
+    {
+      "id": "check-soap",
+      "type": "choice",
+      "skills": ["health.infection-control.hands-and-gear"],
+      "prompt": "In which case is hand rub *not* enough?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There is a brown spot on your hand."
+        },
+        {
+          "id": "b",
+          "text": "You have just measured the pulse of a patient.",
+          "feedback": "The hands do not look dirty, so hand rub is fine."
+        },
+        {
+          "id": "c",
+          "text": "You are about to enter a room.",
+          "feedback": "Hand rub is fine here."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What does hand rub not take off?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Hands that look dirty need soap and water.",
+      "difficulty": 2.9,
+      "sources": ["hands"]
+    },
+    {
+      "id": "check-on",
+      "type": "order",
+      "skills": ["health.infection-control.hands-and-gear"],
+      "prompt": "You are getting dressed for a room. Put the pieces into the right order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "gown"
+        },
+        {
+          "id": "b",
+          "text": "mask"
+        },
+        {
+          "id": "c",
+          "text": "face shield"
+        },
+        {
+          "id": "d",
+          "text": "gloves"
+        }
+      ],
+      "hints": [
+        {
+          "text": "What goes over the cuffs?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Body, mouth and nose, eyes, hands.",
+      "difficulty": 2.9,
+      "sources": ["ppe"]
+    },
+    {
+      "id": "check-touch",
+      "type": "choice",
+      "skills": ["health.infection-control.hands-and-gear"],
+      "prompt": "You take off a mask with two ties. Where do you touch it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "at the front, to press it together",
+          "feedback": "The front is dirty."
+        },
+        {
+          "id": "b",
+          "text": "only at the ties, the lower one first"
+        },
+        {
+          "id": "c",
+          "text": "at both edges, right next to your cheeks",
+          "feedback": "There you touch the front, too."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which part of it was turned to the patient?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The ties are at the back and count as clean. If the lower one is open first, the mask does not fall onto your neck.",
+      "difficulty": 2.9,
+      "sources": ["ppe"]
+    },
+    {
+      "id": "check-skip",
+      "type": "choice",
+      "skills": ["health.infection-control.hands-and-gear"],
+      "prompt": "Kim has taken off the gloves first and then touches the front of the gown to pull it off. What is the best next step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go on as before, because the dirty gloves are off already.",
+          "feedback": "What is on the bare hands now?"
+        },
+        {
+          "id": "b",
+          "text": "Put the used gloves back on.",
+          "feedback": "They are dirty inside and outside by now."
+        },
+        {
+          "id": "c",
+          "text": "Stop, clean the hands, and hold the gown at the back."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What did the bare hands just touch?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It can happen to anyone. What counts is that the hands are clean before they touch something else.",
+      "difficulty": 3.4,
+      "sources": ["ppe", "doffing"]
+    },
+    {
+      "id": "check-model",
+      "type": "task",
+      "skills": ["health.infection-control.hands-and-gear"],
+      "prompt": "Show what happens on the hand, with no hints.",
+      "explanation": "The glove is off in step 3, and some germs are on the skin. In step 5, the hand is clean and dry. In step 1, germs sit only on the outside of the glove.",
+      "difficulty": 3.4,
+      "points": 3,
+      "goal": "Make the hand transparent. Set the step in which the glove is off, but the skin is not clean yet. Look closely at what is on the skin. Last, set the step in which you may put on a new glove.",
+      "materials": [
+        {
+          "id": "test-glove",
+          "name": "Hand in a dirty glove",
+          "equipment": "study-model",
+          "model": "gloved-hand"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "t-clear",
+              "instruction": "Make the hand transparent.",
+              "action": "set",
+              "target": "test-glove",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-off",
+              "instruction": "Set the step in which the glove is off, but the skin is not clean yet.",
+              "action": "set",
+              "target": "test-glove",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "Look for the moment right after the glove comes off, before anything else is done."
+            },
+            {
+              "id": "t-skin",
+              "instruction": "Look closely at what is on the skin now.",
+              "action": "inspect",
+              "target": "test-glove-skin-germs",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "There are germs in two places. Which ones sit on the hand itself?"
+            },
+            {
+              "id": "t-new",
+              "instruction": "Set the step in which you may put on a new glove.",
+              "action": "set",
+              "target": "test-glove",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "The hand has to be clean *and* dry."
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "id": "check-first-clean",
+      "type": "choice",
+      "skills": ["health.infection-control.clean-and-sharps"],
+      "prompt": "A table is sticky with juice. You have a disinfectant. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Spray on twice as much of the disinfectant.",
+          "feedback": "It does not get through the dirt."
+        },
+        {
+          "id": "b",
+          "text": "Wipe off the juice with a cleaner."
+        },
+        {
+          "id": "c",
+          "text": "Let the disinfectant dry on the juice.",
+          "feedback": "Germs are safe below the dirt."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What protects the germs from the product?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "First clean, then disinfect.",
+      "difficulty": 2.4,
+      "sources": ["cleaning", "epa"]
+    },
+    {
+      "id": "check-room",
+      "type": "order",
+      "skills": ["health.infection-control.clean-and-sharps"],
+      "prompt": "Clean this room from clean to dirty. Put the places into the right order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "the bedside table"
+        },
+        {
+          "id": "b",
+          "text": "the sink in the bathroom"
+        },
+        {
+          "id": "c",
+          "text": "the toilet"
+        },
+        {
+          "id": "d",
+          "text": "the floor of the bathroom"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which place is the cleanest? What comes last?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From clean to dirty, and the floor last, because everything drips onto it.",
+      "difficulty": 2.9,
+      "sources": ["cleaning"]
+    },
+    {
+      "id": "check-mix",
+      "type": "choice",
+      "skills": ["health.infection-control.clean-and-sharps"],
+      "prompt": "A colleague pours bleach into a bucket that still holds another cleaner. It smells sharp, and your eyes burn. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pour in a lot of water, so that it gets thinner.",
+          "feedback": "You would stand in the gas for longer."
+        },
+        {
+          "id": "b",
+          "text": "Open the window, and wait next to it.",
+          "feedback": "Do not stay in there."
+        },
+        {
+          "id": "c",
+          "text": "Get everybody out, keep others away, and tell the supervisor."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What harms you right now?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The gas can kill. If somebody can’t breathe well, call the emergency number at once.",
+      "difficulty": 3.4,
+      "sources": ["bleach"]
+    },
+    {
+      "id": "check-stick",
+      "type": "choice",
+      "skills": ["health.infection-control.clean-and-sharps"],
+      "prompt": "You have stuck yourself on a used needle. What is the right order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wash it, tell the supervisor right away, and get medical care at once."
+        },
+        {
+          "id": "b",
+          "text": "Get medical care tomorrow, and tell the supervisor after that.",
+          "feedback": "Some medicines have to be started quickly."
+        },
+        {
+          "id": "c",
+          "text": "Press on it, cover it with a bandage, and finish your round first.",
+          "feedback": "Nothing may wait here."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What comes first, and what can’t wait?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Every minute counts, even if it hardly bleeds.",
+      "difficulty": 2.9,
+      "sources": ["needlestick"]
+    },
+    {
+      "id": "check-container",
+      "type": "choice",
+      "skills": ["health.infection-control.clean-and-sharps"],
+      "prompt": "You want to move a sharps container. It stands on the floor and is full to the top. A needle sticks out. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Push the needle in with a pen, and close the lid.",
+          "feedback": "Nobody pushes anything in there."
+        },
+        {
+          "id": "b",
+          "text": "Leave it, keep others away, and call the nurse."
+        },
+        {
+          "id": "c",
+          "text": "Carry it carefully to the nurse with both hands.",
+          "feedback": "The needle sticks out, and you could trip."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What could happen on the way?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "There are three mistakes at once: on the floor, too full, and open. It has to be put right by somebody who is trained and has the right gear.",
+      "difficulty": 3.4,
+      "sources": ["sharps"]
+    }
+  ]
+}
