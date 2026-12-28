@@ -1,0 +1,247 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "grow-and-shrink",
+  "title": "Towns that grow and shrink",
+  "summary": "See what happens when a resource is found, and when it runs out.",
+  "skills": ["geography.movement.settlement"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 9,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-needs",
+        "type": "choice",
+        "skills": ["geography.movement.settlement"],
+        "prompt": "What do people need every day, in each place where they settle?",
+        "options": [
+          {
+            "id": "a",
+            "text": "water to drink"
+          },
+          {
+            "id": "b",
+            "text": "a harbor for ships",
+            "feedback": "Many towns have no harbor."
+          },
+          {
+            "id": "c",
+            "text": "gold in the ground",
+            "feedback": "You cannot drink it."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What could you not do without for even a few days?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Nobody can live without water. So it must be close, or people must bring it.",
+        "difficulty": -0.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Gold!",
+      "body": "A small, quiet place. Someone shouts: “Gold!” Two years later, there are thousands of people, hotels and shops. What do you think happens when the gold is gone?"
+    },
+    {
+      "id": "dawson",
+      "type": "image",
+      "title": "Dawson, Canada",
+      "image": {
+        "src": "media/dawson-people.svg",
+        "alt": "Two bars. People in Dawson: 16,000 in 1898, and 1,577 in 2021."
+      },
+      "body": "Two rivers meet in the north of Canada. Han people had long caught and dried salmon there. In 1896, gold was found not far away. By the summer of 1898, about 16,000 people lived in the new town of Dawson. When gold was found in another place, many left again.",
+      "sources": ["dawson"]
+    },
+    {
+      "id": "hwechin",
+      "type": "text",
+      "title": "Who was there first?",
+      "body": "The newcomers took over the place where Han people fished. Many Han people had to move to a village called Moosehide. They are the Tr’ondëk Hwëch’in. Today they have their own government, and a center in Dawson that tells their story.",
+      "sources": ["trondek"]
+    },
+    {
+      "id": "today",
+      "type": "text",
+      "title": "A new reason to stay",
+      "body": "Dawson did not disappear. Some people still mine gold. And many visitors come to see the old houses. The place found a new resource: its own history.",
+      "sources": ["dawson"]
+    },
+    {
+      "id": "move",
+      "type": "text",
+      "title": "People follow resources",
+      "body": "So people often move *to* a resource, such as water, soil, gold or work. When it runs out, or when a better one is found, many move on. A town with only one resource is in danger. A town with many can keep going."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A made-up town has one big fish factory. Nearly everyone works there. Then the fish are gone. What could happen, and what could help?",
+      "work": [
+        "Without fish, the factory closes. People lose their work.",
+        "Some families move away. Shops have fewer customers.",
+        "If the town also has a harbor and a nice beach, it can look for other work."
+      ],
+      "answer": "The town may shrink. New kinds of work could help it to stay alive."
+    },
+    {
+      "id": "try-two",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "one-or-many",
+        "type": "choice",
+        "skills": ["geography.movement.settlement"],
+        "prompt": "Town A has a coal mine, and nothing else. Town B has a mine, farms, a railroad and a school for nurses. Both mines close. What will most likely happen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both towns will be empty in a year.",
+            "feedback": "In Town B, there is other work."
+          },
+          {
+            "id": "b",
+            "text": "Town A will grow, since it is quiet now.",
+            "feedback": "Where will the people work?"
+          },
+          {
+            "id": "c",
+            "text": "Town A will lose more of its people."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is left in each town without the mine?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In Town B, people can find other work. In Town A, the mine was the only reason to stay.",
+        "difficulty": 0.1
+      },
+      "others": [
+        {
+          "id": "why-dawson",
+          "type": "choice",
+          "skills": ["geography.movement.settlement"],
+          "prompt": "Why did so many people go to Dawson in 1898?",
+          "options": [
+            {
+              "id": "a",
+              "text": "to catch salmon",
+              "feedback": "Han people did that long before."
+            },
+            {
+              "id": "b",
+              "text": "to look for gold"
+            },
+            {
+              "id": "c",
+              "text": "to see old houses",
+              "feedback": "That is a reason today."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What did someone shout?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Gold was found close to it. People came from far away and hoped to get rich.",
+          "difficulty": -0.6
+        },
+        {
+          "id": "fish-first",
+          "type": "choice",
+          "skills": ["geography.movement.settlement"],
+          "prompt": "Han people came to the same spot long before the gold. What does this show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One place can offer more than one resource."
+            },
+            {
+              "id": "b",
+              "text": "Nobody had used the place before 1896.",
+              "feedback": "Who caught salmon there?"
+            },
+            {
+              "id": "c",
+              "text": "Where there is fish, there is always gold.",
+              "feedback": "Most rivers with fish have no gold."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What did each group look for at this spot?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "For Han people, the salmon mattered. For the newcomers, it was the gold close by.",
+          "difficulty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "try-graph",
+      "type": "check",
+      "title": "Read the bars",
+      "item": {
+        "id": "dawson-bars",
+        "type": "choice",
+        "skills": ["geography.movement.settlement"],
+        "prompt": "Look at the bars. What do they show about Dawson?",
+        "image": {
+          "src": "media/dawson-people.svg",
+          "alt": "Two bars. People in Dawson: 16,000 in 1898, and 1,577 in 2021."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Fewer people lived there in 2021 than in 1898."
+          },
+          {
+            "id": "b",
+            "text": "Nobody lives there now.",
+            "feedback": "Read the number for 2021."
+          },
+          {
+            "id": "c",
+            "text": "It has grown a lot since the year 1898.",
+            "feedback": "Compare the two bars."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What do the numbers next to the bars count?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "About 16,000 people lived there in 1898, and 1,577 in 2021.",
+        "difficulty": 0
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "What brings people to the place where you live? Is it one thing, or are there many?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next comes the lab. You find secret places on the globe, and you read what kind of places they are."
+    }
+  ]
+}
