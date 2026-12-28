@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "waves-check",
-  "minutes": 20,
+  "minutes": 22,
   "title": "Show what you can do",
-  "summary": "Fifteen questions about waves, light and good designs.",
+  "summary": "Fifteen questions and a task about waves, light and good designs.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -285,6 +285,69 @@
       ],
       "explanation": "The light starts at the lamp. The fish reflects it, and then it gets into your eye.",
       "difficulty": -0.2
+    },
+    {
+      "id": "check-eye",
+      "type": "task",
+      "skills": ["science.waves.light-see"],
+      "prompt": "Show what you know about light and the eye, with no hints.",
+      "explanation": "Light has to get in through the pupil. When it hits the back of the eye, a message runs along the nerve to the brain. Then you see.",
+      "difficulty": -0.3,
+      "points": 3,
+      "sources": ["nei-eyes"],
+      "goal": "Cut the eye open. Set the step in which a message runs to the brain. Then look closely at the hole that lets light into the eye.",
+      "materials": [
+        {
+          "id": "test-eye",
+          "name": "Eye and apple",
+          "equipment": "study-model",
+          "model": "human-eye"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-cut",
+              "instruction": "Cut the eye open.",
+              "action": "set",
+              "target": "test-eye",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-message",
+              "instruction": "Set the step in which a message runs to the brain.",
+              "action": "set",
+              "target": "test-eye",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 4
+              },
+              "feedback": "The message leaves the eye at the back. Do you see it move there?"
+            },
+            {
+              "id": "t-pupil",
+              "instruction": "Look closely at the hole that lets light into the eye.",
+              "action": "inspect",
+              "target": "test-eye-pupil",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That is another part. Where is there a hole?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-aim",

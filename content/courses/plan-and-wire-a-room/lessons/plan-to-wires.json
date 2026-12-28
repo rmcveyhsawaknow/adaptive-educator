@@ -1,0 +1,336 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "plan-to-wires",
+  "title": "From plan to wires",
+  "summary": "Read and check the wiring diagram of a room with several outlets.",
+  "skills": ["practical.drawings.schematic"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-awg",
+        "type": "choice",
+        "skills": ["practical.electrical.cables"],
+        "prompt": "A circuit has a breaker of 15 amps. Which copper cable fits, and is not thicker than it has to be?",
+        "options": [
+          {
+            "id": "a",
+            "text": "14 AWG"
+          },
+          {
+            "id": "b",
+            "text": "10 AWG",
+            "feedback": "It is safe, but much thicker than needed."
+          },
+          {
+            "id": "c",
+            "text": "18 AWG",
+            "feedback": "A larger number is a thinner wire."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "A smaller number is a thicker wire.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "14 AWG is made for up to 15 amps here.",
+        "difficulty": 1.7,
+        "sources": ["larimer"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Beads on a string",
+      "body": "Mei wires three outlets. She thinks: “First the current goes through outlet 1, then through 2, then through 3.” She draws one long line, like beads on a string. When she plugs in only one lamp, nothing works. Why not?"
+    },
+    {
+      "id": "circuit-step",
+      "type": "image",
+      "title": "A ladder, not a string",
+      "image": {
+        "src": "media/circuit.svg",
+        "alt": "Wiring diagram. Outlets A and B and lamp C each sit between the hot and the neutral line. Switch S is in the hot wire of lamp C only."
+      },
+      "body": "On a wiring diagram, a room looks like a ladder. One rail is **hot**, the other is **neutral**. Each outlet and each lamp is a rung of its own, from rail to rail. This is **parallel** wiring. Each one gets the full 120 volts, and each one works alone. In Mei’s string, the current had to pass through every outlet, and an empty outlet is a gap.",
+      "sources": ["inspectapedia"]
+    },
+    {
+      "id": "switch-place",
+      "type": "text",
+      "title": "One switch, one rung",
+      "body": "Look at the switch S. It sits in the *hot* wire, and only on the rung of the lamp. So it does two things right:\n\n- When it is off, no hot wire reaches the lamp holder.\n- The outlets stay on, whatever the switch does.\n\nThe ground wire is left out in this drawing. In a real room, it runs to every outlet, to the switch and to the lamp."
+    },
+    {
+      "id": "chain-step",
+      "type": "image",
+      "title": "A ladder looks like a chain",
+      "image": {
+        "src": "media/chain.svg",
+        "alt": "A panel and four outlets in a row, 1 to 4. A cable runs from the panel to outlet 1, from 1 to 2, from 2 to 3, and from 3 to 4."
+      },
+      "body": "In the wall, the ladder looks like a chain. One cable runs from the panel to box 1. The next one runs from box 1 to box 2, and so on. There are two ways to pass the power on. Some electricians use the second pair of screws on the outlet. Others join the wires in the box and lead a short piece to the outlet, a **pigtail**. Both are still a ladder. But they fail in different ways.",
+      "sources": ["inspectapedia"]
+    },
+    {
+      "id": "fail",
+      "type": "text",
+      "title": "Where does it stop?",
+      "body": "With the screws of the outlet: if a wire comes loose at box 2, then box 3 and box 4 are dark as well. With pigtails: if the wire at the outlet in box 2 comes loose, only this outlet is dark. This helps you find a fault. Ask first: *which is the last box that works?*",
+      "sources": ["inspectapedia"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Boxes 1 and 2 of the chain work. Boxes 3 and 4 are dark. Where do you look first?",
+      "work": [
+        "Power comes from the panel through 1 and 2.",
+        "Box 2 is the last one that works. Box 3 is the first dark one.",
+        "So the fault lies between them: at the wires that leave box 2, in the cable, or at the wires that enter box 3."
+      ],
+      "answer": "Switch off, lock and test. Then look in box 2 and box 3. Boxes 1 and 4 can wait."
+    },
+    {
+      "id": "try-ladder",
+      "type": "check",
+      "title": "Read the ladder",
+      "item": {
+        "id": "switch-off",
+        "type": "choice",
+        "skills": ["practical.drawings.schematic"],
+        "prompt": "In this diagram, switch S is open. Which things have power?",
+        "image": {
+          "src": "media/circuit.svg",
+          "alt": "Wiring diagram. Outlets A and B and lamp C each sit between the hot and the neutral line. Switch S is in the hot wire of lamp C only."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "nothing at all",
+            "feedback": "Follow the hot line from the panel to A."
+          },
+          {
+            "id": "b",
+            "text": "A and B"
+          },
+          {
+            "id": "c",
+            "text": "A, B and C",
+            "feedback": "The switch is on the rung of C."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Follow the hot line to each letter. Is there a gap?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The switch cuts only the rung of the lamp. The outlets sit on rungs of their own.",
+        "difficulty": 1.35,
+        "sources": ["inspectapedia"]
+      },
+      "others": [
+        {
+          "id": "unplug",
+          "type": "choice",
+          "skills": ["practical.drawings.schematic"],
+          "prompt": "In this diagram, the lamp at outlet A is unplugged. What happens at outlet B?",
+          "image": {
+            "src": "media/circuit.svg",
+            "alt": "Wiring diagram. Outlets A and B and lamp C each sit between the hot and the neutral line. Switch S is in the hot wire of lamp C only."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing changes."
+            },
+            {
+              "id": "b",
+              "text": "It goes off.",
+              "feedback": "B has its own way between hot and neutral."
+            },
+            {
+              "id": "c",
+              "text": "It gets twice the voltage.",
+              "feedback": "The rails stay at 120 volts."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Does the current for B go through A?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each outlet is a rung of its own.",
+          "difficulty": 0.85,
+          "sources": ["inspectapedia"]
+        },
+        {
+          "id": "move-switch",
+          "type": "choice",
+          "skills": ["practical.drawings.schematic"],
+          "prompt": "Somebody moves switch S to the hot rail, between the panel and outlet A. What happens now?",
+          "image": {
+            "src": "media/circuit.svg",
+            "alt": "Wiring diagram. Outlets A and B and lamp C each sit between the hot and the neutral line. Switch S is in the hot wire of lamp C only."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the lamp can be switched.",
+              "feedback": "Now everything lies behind the switch."
+            },
+            {
+              "id": "b",
+              "text": "The switch no longer does anything.",
+              "feedback": "It cuts the hot rail."
+            },
+            {
+              "id": "c",
+              "text": "The switch turns off both outlets and the lamp."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What lies behind the new gap?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Everything behind the gap loses its hot wire. A clock or a computer at A would go off with the light.",
+          "difficulty": 1.85,
+          "sources": ["inspectapedia"]
+        }
+      ]
+    },
+    {
+      "id": "try-chain",
+      "type": "check",
+      "title": "Find the gap",
+      "item": {
+        "id": "first-dark",
+        "type": "choice",
+        "skills": ["practical.drawings.schematic"],
+        "prompt": "The outlets pass the power on with their own screws. Outlet 1 works. Outlets 2, 3 and 4 are dark. Where do you look first?",
+        "image": {
+          "src": "media/chain.svg",
+          "alt": "A panel and four outlets in a row, 1 to 4. A cable runs from the panel to outlet 1, from 1 to 2, from 2 to 3, and from 3 to 4."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "at outlet 4, because it is the last one",
+            "feedback": "The power never gets that far."
+          },
+          {
+            "id": "b",
+            "text": "at the breaker",
+            "feedback": "Outlet 1 still works."
+          },
+          {
+            "id": "c",
+            "text": "at outlets 1 and 2"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which is the last one that works?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The power stops between the last box that works and the first dark one.",
+        "difficulty": 1.35,
+        "sources": ["inspectapedia"]
+      },
+      "others": [
+        {
+          "id": "all-dark",
+          "type": "choice",
+          "skills": ["practical.drawings.schematic"],
+          "prompt": "All four outlets are dark. What do you look at first?",
+          "image": {
+            "src": "media/chain.svg",
+            "alt": "A panel and four outlets in a row, 1 to 4. A cable runs from the panel to outlet 1, from 1 to 2, from 2 to 3, and from 3 to 4."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "the breaker"
+            },
+            {
+              "id": "b",
+              "text": "outlet 3",
+              "feedback": "Would a fault there make outlet 1 dark?"
+            },
+            {
+              "id": "c",
+              "text": "the cable from 3 to 4",
+              "feedback": "It feeds only outlet 4."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What do all four have in common?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Everything hangs on the breaker, so look there first. If it has tripped, find out why.",
+          "difficulty": 0.85,
+          "sources": ["fluke-outlets"]
+        },
+        {
+          "id": "only-one",
+          "type": "choice",
+          "skills": ["practical.drawings.schematic"],
+          "prompt": "Only outlet 2 is dark. Outlets 1, 3 and 4 work. What does this tell you?",
+          "image": {
+            "src": "media/chain.svg",
+            "alt": "A panel and four outlets in a row, 1 to 4. A cable runs from the panel to outlet 1, from 1 to 2, from 2 to 3, and from 3 to 4."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "The cable from 1 to 2 is broken.",
+              "feedback": "Then 3 and 4 would be dark as well."
+            },
+            {
+              "id": "b",
+              "text": "The power passes box 2, but not into its outlet."
+            },
+            {
+              "id": "c",
+              "text": "Outlet 4 feeds outlet 3.",
+              "feedback": "The chain starts at the panel."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How does the power get to 3 and 4?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The wires in box 2 are joined, so the power goes on. The short piece to the outlet is loose, or the outlet is broken.",
+          "difficulty": 1.85,
+          "sources": ["inspectapedia"]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Two locks”, there are two people at work, and one of them wants to go home."
+    }
+  ]
+}

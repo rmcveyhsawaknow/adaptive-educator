@@ -111,6 +111,7 @@ const planSchema = z.strictObject({
         subject: id,
         skill: z.optional(id),
         path: z.optional(id),
+        field: z.optional(id),
         offer: z.optional(
           z
             .array(
@@ -277,6 +278,7 @@ export const eventSchema = z.discriminatedUnion('verb', [
     ...placeFields,
     seconds,
     score: z.optional(share),
+    floorMissed: z.optional(z.literal(true)),
     modality: z.optional(modality),
   }),
   z.strictObject({ time, verb: z.literal('left'), ...placeFields, seconds }),

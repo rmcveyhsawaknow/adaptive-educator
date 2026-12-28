@@ -1,7 +1,9 @@
 import { site } from '../equipment/site'
 import type { Catalog } from '../equipment/outfit'
 import { CONTROL, simulateControl } from '../rigs/control'
+import { ELECTRONICS, simulateElectronics } from '../rigs/electronics'
 import { FLUIDS, simulateFluids } from '../rigs/fluids'
+import { LOGIC, simulateLogic } from '../rigs/logic'
 import { DATA_LOGGER } from '../rigs/logger'
 import { MACHINES, simulateMachines } from '../rigs/machines'
 import { MATERIALS, simulateMaterials } from '../rigs/materials'
@@ -24,6 +26,8 @@ export const HALL_EQUIPMENT = {
   ...FLUIDS,
   ...MACHINES,
   ...CONTROL,
+  ...ELECTRONICS,
+  ...LOGIC,
 } satisfies Catalog
 
 export const { equipment, own, needsTable, createWorld } = site({
@@ -38,6 +42,7 @@ export const { equipment, own, needsTable, createWorld } = site({
     { id: 'machines', name: 'machines bay' },
     { id: 'drives', name: 'drives bay' },
     { id: 'control', name: 'control bay' },
+    { id: 'electronics', name: 'electronics bay' },
   ],
   fixed: {
     entrance: ['safety-goggles', 'first-aid-kit'],
@@ -47,14 +52,26 @@ export const { equipment, own, needsTable, createWorld } = site({
     wind: ['wind-tunnel'],
     machines: ['rotor-rig', 'heat-exchanger'],
     drives: ['motor-brake', 'transformer'],
-    control: ['tank-rig'],
+    control: ['tank-rig', 'microcontroller'],
+    electronics: ['logic-board', 'ac-bench', 'amplifier-board'],
   },
   tools: {
     entrance: ['data-logger'],
     materials: ['test-sample', 'test-beam'],
     structures: ['drain-rod'],
     wind: ['wing-section', 'test-body'],
-    control: ['rule-card'],
+    control: ['rule-card', 'program-line'],
+    electronics: [
+      'transistor',
+      'op-amp',
+      'chip-and',
+      'chip-or',
+      'chip-not',
+      'chip-nand',
+      'chip-nor',
+      'chip-xor',
+      'chip-flip-flop',
+    ],
   },
   simulate(world) {
     simulateMaterials(world)
@@ -62,5 +79,7 @@ export const { equipment, own, needsTable, createWorld } = site({
     simulateFluids(world)
     simulateMachines(world)
     simulateControl(world)
+    simulateElectronics(world)
+    simulateLogic(world)
   },
 })

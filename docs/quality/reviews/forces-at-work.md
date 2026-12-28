@@ -1,7 +1,7 @@
 # Review of Forces at work
 
 - Verdict: passed
-- Fingerprint: 1b7df1bcc8367f5f
+- Fingerprint: d9427b779d971c4b
 - Reviewed: 2026-12-28
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/218#issuecomment-8159861928
@@ -38,4 +38,5 @@
 
 ## Later changes
 
-The study model of a bike helmet came in with [#537](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/537), before the recheck. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/218#issuecomment-8161030811).
+- The study model of a bike helmet came in with [#537](https://github.com/rmcveyhsawaknow/adaptive-educator/pull/537), before the recheck. The verdict is in this [comment](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/218#issuecomment-8161030811).
+- 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen.

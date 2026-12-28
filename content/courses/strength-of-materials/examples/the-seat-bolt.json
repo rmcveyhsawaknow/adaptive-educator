@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "the-seat-bolt",
+  "title": "Which bolt holds the bench seat?",
+  "industry": "manufacturing",
+  "skills": ["engineering.core.stress-strain"],
+  "scenario": "A factory makes gym benches. One bolt holds the seat. An athlete of 150 kg weighs about 1,500 N. When this athlete drops onto the seat, the bolt feels 12,000 N for a moment. The bolt’s steel yields at 240 MPa.",
+  "input": {
+    "ask": "How large is the cross section of the bolt?",
+    "options": [
+      {
+        "label": "20 mm²",
+        "result": 600,
+        "familiar": 75,
+        "says": "Far above what the steel can take. It stretches at once."
+      },
+      {
+        "label": "50 mm²",
+        "result": 240,
+        "familiar": 30,
+        "says": "Exactly at the limit. One harder drop, and the bolt stays longer."
+      },
+      {
+        "label": "80 mm²",
+        "result": 150,
+        "familiar": 18.8,
+        "says": "Now there is some distance to the limit."
+      },
+      {
+        "label": "150 mm²",
+        "result": 80,
+        "familiar": 10,
+        "says": "A third of the limit. This also leaves room for wear and for many years of use."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Stress to plan for, in the bolt",
+    "unit": "MPa"
+  },
+  "method": {
+    "name": "Plan for the drop",
+    "about": "Divide the largest pull, 12,000 N, by the cross section."
+  },
+  "familiar": {
+    "name": "Plan for sitting still",
+    "about": "Take only the weight of the athlete. The smallest bolt then looks fine."
+  },
+  "leavesOut": [
+    "Threads cut into the bolt make it thinner there.",
+    "A drop is a sudden load, and this one is only an estimate.",
+    "Thousands of drops can crack a bolt that would hold one."
+  ],
+  "numbers": "made-up"
+}

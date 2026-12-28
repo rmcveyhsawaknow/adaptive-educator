@@ -2,18 +2,19 @@
 
 A long hall with a bay for each kind of rig, so that a learner sees all engineering disciplines side by side. Ask for it with `"room": "test-hall"`, in a course or in the `place` of one lab. See [Rooms that a course names](rooms.md).
 
-| `bay`        | Has                                                                                                |
-| ------------ | -------------------------------------------------------------------------------------------------- |
-| `entrance`   | `safety-goggles`, `first-aid-kit` and the `data-logger`. The room starts here when no bay is named |
-| `materials`  | `load-frame`, `beam-rig` and `column-rig`, with a `test-sample` and a `test-beam`                  |
-| `structures` | `truss-rig` and `soil-box`, with a `drain-rod`                                                     |
-| `fluids`     | `flow-bench` and `dye-tube`                                                                        |
-| `wind`       | `wind-tunnel`, with a `wing-section` and a `test-body`                                             |
-| `machines`   | `rotor-rig` and `heat-exchanger`                                                                   |
-| `drives`     | `motor-brake` and `transformer`                                                                    |
-| `control`    | `tank-rig`, with a `rule-card`                                                                     |
+| `bay`         | Has                                                                                                |
+| ------------- | -------------------------------------------------------------------------------------------------- |
+| `entrance`    | `safety-goggles`, `first-aid-kit` and the `data-logger`. The room starts here when no bay is named |
+| `materials`   | `load-frame`, `beam-rig` and `column-rig`, with a `test-sample` and a `test-beam`                  |
+| `structures`  | `truss-rig` and `soil-box`, with a `drain-rod`                                                     |
+| `fluids`      | `flow-bench` and `dye-tube`                                                                        |
+| `wind`        | `wind-tunnel`, with a `wing-section` and a `test-body`                                             |
+| `machines`    | `rotor-rig` and `heat-exchanger`                                                                   |
+| `drives`      | `motor-brake` and `transformer`                                                                    |
+| `control`     | `tank-rig` and `microcontroller`, with a `rule-card` and a `program-line`                          |
+| `electronics` | `logic-board`, `ac-bench` and `amplifier-board`, with chips, a `transistor` and an `op-amp`        |
 
-**One tool reads every rig.** `measure` a rig with the `data-logger`, and all numbers in the column "Readings" below go into the notebook. The learner carries it from bay to bay. In a lab that names materials, add it to them. A rig also shows its numbers on its own screen and in flat view. Only the truss keeps its forces back until it is read, so that a learner can work them out first.
+**One tool reads every rig.** `measure` a rig with the `data-logger`, and all numbers in the column "Readings" below go into the notebook. The learner carries it from bay to bay. In a lab that names materials, add it to them. A rig also shows its numbers on its own screen and in flat view. The logic board and the microcontroller have no numbers to read, so use `inspect` steps there. Only the truss keeps its forces back until it is read, so that a learner can work them out first.
 
 The settings of a rig are for `set` steps. A result that is not there yet, such as the flow of a pump that is off, is `none`. A study model can stand in this room as in any other.
 
@@ -91,9 +92,10 @@ Between those two, the head falls with the square of the flow. Readings: `flow` 
 The `tank-rig` runs a trial of 400 seconds when it is switched on. The level starts at 20 cm, and at 200 s a second tap opens. The learner sets the target, `setpoint`, and with `controlled-by` who runs the pump:
 
 - `settings`: a controller with `gain` in percent for each centimeter, `integral` and `derivative`. A setting of 0 turns that part off.
+- `microcontroller`: the program of the [microcontroller](#a-microcontroller) beside the tank.
 - `rules`: a small program of up to 6 cards. `place` a `rule-card` on the rig. The learner sets its `when` (`below` or `above`), `level` in cm and `pump` in percent. The controller reads all cards from top to bottom, again and again. The last one that fits counts, and when none fits the pump stays as it is.
 
-Readings: `overshoot`, `offset` (below the target is negative) and `swing` over the last 40 of the first 200 seconds, `settling-time` in s until the level stays within 2 cm, `dip` after the second tap opens, and `starts` of the pump. A check can also read `overflows`.
+Readings: `overshoot`, `offset` (below the target is negative) and `swing` over the last 40 of the first 200 seconds, `settling-time` in s until the level stays within 2 cm, `dip` after the second tap opens, and `starts` of the pump. A check can also read `overflows`, `highest` in cm, and how the trial ends: `pump-at-end` in percent and `lamp-at-end`, true when the alarm lamp is lit. Those three are `"none"` before a trial.
 
 | `gain`, `integral`, `derivative` | What happens with a target of 60 cm       |
 | -------------------------------- | ----------------------------------------- |
@@ -101,12 +103,67 @@ Readings: `overshoot`, `offset` (below the target is negative) and `swing` over 
 | 3, 0.5, 0                        | It goes 9.5 cm past and keeps on swinging |
 | 5, 0.1, 10                       | It settles in 63 s without going past     |
 
+### A microcontroller
+
+The `microcontroller` reads the pins of the tank and sets its outputs. `place` up to 8 `program-line`s on it, set `controlled-by` on the tank to `microcontroller`, and switch on the trial. A line says: if a pin reads below or above a number, set an output to a value. The lines run from top to bottom, again and again, and an output keeps its value until a line sets it. The learner sets on each line:
+
+| Setting   | Values                                                                                                                                                                        |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pin`     | `level`, which is A0 and reads 205 for an empty tank and 1,023 for a full one. `float-switch`, D2, reads 1 from 95 cm on. `stop-button`, D4, reads 1 once it has been pressed |
+| `when`    | `below` or `above`                                                                                                                                                            |
+| `reading` | 0 to 1,023. To ask whether a switch is on, use `above` and 0                                                                                                                  |
+| `output`  | `pump`, D9, or `lamp`, D10                                                                                                                                                    |
+| `value`   | 0 to 255. 255 is full power for the pump, and anything above 0 lights the lamp                                                                                                |
+
+The level comes as 4 to 20 mA through 250 Ω, so as 1 to 5 V. For a level in cm, the pin reads 205 + 8.18 for each cm. With a broken wire it reads 0, which no level gives. So a program can tell a broken wire from an empty tank, and stop the pump.
+
+`values` of the `tank-rig` make things go wrong, at a time in seconds from 1 to 400: `wire-breaks-at` and `stop-at`, when someone presses the stop button. A wire that breaks fools the controller with settings and the rule cards as well. The page does not tell when it happens, only what follows.
+
+## Electronics
+
+**Logic on a board.** `connect` chips to the `logic-board`. They take its places 1 to 8 in this order, and a chip gets its number from its place. Bring as many of each as the learner may use:
+
+| `equipment`      | Its output                                       |
+| ---------------- | ------------------------------------------------ |
+| `chip-and`       | 1 when both inputs are 1                         |
+| `chip-or`        | 1 when at least one input is 1                   |
+| `chip-not`       | 1 when its input is 0                            |
+| `chip-nand`      | 0 only when both inputs are 1                    |
+| `chip-nor`       | 1 only when both inputs are 0                    |
+| `chip-xor`       | 1 when its inputs differ                         |
+| `chip-flip-flop` | takes the value of its input on each clock pulse |
+
+The learner sets where each input comes from, `in-1` and on most chips `in-2`: 0 for nothing, 1 to 4 for the switches A to D, and 5 to 12 for the chips 1 to 8. On the board they set `x` and `y`, the number of the chip that lights each lamp, the switches `switch-a` to `switch-d` to 0 or 1, and `pulses`, how many clock pulses have come since the start. `values` of the board: `inputs`, how many switches it has, 1 to 4 and 2 unless set.
+
+A check can read `x-lit` and `y-lit`, and:
+
+- `x-table` and `y-table`, the truth table as a text with a digit for each row, for a lamp that no flip-flop has a say in. With two switches the rows are 00, 01, 10 and 11, with A first. A half adder has `"0110"` for the sum and `"0001"` for the carry, a full adder with A, B and C `"01101001"` and `"00010111"`.
+- `x-steps` and `y-steps`, for a lamp that a flip-flop has a say in: the lamp at the start and after each of 7 pulses, all with the switches as they are now. A flip-flop that gets its own output through a NOT chip has `"01010101"`.
+- `chips`, how many are on the board. Ask for few to make a design better.
+
+`x-lit` and `y-lit` are true or false for a joined lamp, and `"none"` while it is not joined or flickers.
+
+The board remembers. A flip-flop takes the switches as they were at its pulse, so a learner can load a shift register bit by bit, and two NOR chips in a ring hold a bit. With fewer `pulses` than before, everything starts again from 0. In a table, the digit is `?` where the lamp flickers or depends on what came before, so a latch of two NOR chips has `"?010"` or `"?100"`. The page tells the truth table, so ask the learner to write theirs down first.
+
+**Alternating current.** On the `ac-bench` a source feeds a resistor, a coil and a capacitor, one after the other. The learner sets `volts` from 0 to 24, `hertz` from 10 to 2,000 in steps of 10, `resistor` from 10 to 1,000 Ω, `coil` from 0 to 200 mH and `capacitor` from 0 to 50 µF. At 0 a coil or a capacitor is taken out. `values`: `coil-resistance`, the resistance of the wire in the coil, 8 Ω unless set. The page only says that there is some, so a measured current differs a little from the predicted one, and the learner can find out why. Readings: `current` in mA, `phase` in degrees, above zero when the current lags behind the voltage, `power` in W, `resistor-voltage`, `coil-voltage` and `capacitor-voltage` in V. All are effective values.
+
+**An amplifier.** `connect` a `transistor` or an `op-amp` to the `amplifier-board`. The board has a supply of 12 V. The learner sets the `signal`, 0 to 1,000 mV from the middle to its top, and the `frequency`, a power of ten from 2 for 100 Hz to 6 for 1 MHz.
+
+- On the transistor: `bias`, 0 to 50 µA into the base, and `load`, 0.5 to 10 kΩ to the supply. `values`: `beta`, the current gain, 150 unless set. The gain is the current through it by 25.9 mV, times the load, and turns the signal upside down. The output can go from 0.2 to 12 V.
+- On the op-amp: `feedback`, 0 to 100 kΩ, and `ground`, 1 to 10 kΩ. The gain is 1 + `feedback` by `ground`, and falls when gain times frequency comes near 1 MHz. The output can go from -10.5 to 10.5 V.
+
+Readings: `output` in V from the top to the bottom of the wave, `gain`, and `resting-voltage`. A check can also read `clips`, true when the tips are cut off, and `"none"` when no signal comes through. The `gain` is measured, so it falls once the tips are cut off, and it is above zero for the transistor too, though its output is upside down.
+
 ## What it leaves out
 
 - The numbers are typical ones for each material and machine, worked out with textbook rules, and not from a real sample. Do not cite them as data.
 - Every sample of a kind is the same. Real ones differ, so real tests are repeated.
 - Beams break only by bending. Real ones can also buckle sideways or be crushed at the supports.
 - The controller sees the level a few seconds late, but without noise.
+- The `frequency` changes nothing on the transistor, whose gain falls as well in a real circuit. The op-amp has no limit on how fast its output can climb, and does not fall behind the signal.
+- The transistor bends a large signal a little even before its tips are cut off, and its gain changes with heat. Here it does neither.
+- Chips switch at once, so nothing is lost on the way. In real ones each step takes some nanoseconds.
+- A real microcontroller program also has set-up, timing and a watchdog.
 - A real test hall has more rules: guards, a trained operator, and nobody near a sample under load.
 
 No engineer has checked these models yet.

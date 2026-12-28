@@ -229,6 +229,13 @@ For each activity, every track earns its current share as credit. The track with
 
 **After grade 12 (#570).** Stretch and exploration offer a skill after grade 12 only when it is less than 0.5 above the estimate and each prerequisite that something teaches is secure, or proficient with at least an even chance. So a strong learner in grade 10 or an adult who tested well gets there, and a new grade 12 learner first shows the skills below. An even chance is enough because the difficulty limit and the first answers correct a wrong guess quickly (*assumed*). A subject that only starts after grade 12 gets its check at the same moment, not before. Every course stays open to anyone, and asking for the way to such a skill gives the first open step beneath it, down to the basics.
 
+**A chosen field or industry (#579).** The plan leads there from the learner's present level. Its way is the skills of the field and everything they build on.
+- In stretch, a skill on the way gets 1 more, like one of a followed path, and never both.
+- In core work, the order of grades and subjects stays. Between two skills of the same grade in subjects whose turn it is, the one on the way comes first. On a day with one core activity that is mostly the subject the field builds on, until that grade's skills on the way are done. The shares do not change, and no core skill is left out.
+- The reason names the choice, and says whether the skill is part of the field or leads to it. With several choices it names the first one that has the skill itself, or else the first it leads to.
+- When the learner takes the choice back, the items that name it leave the plan of that day.
+- Asking for the way to a field (or a path) leaves out assumed skills far below grade, unless nothing else is left.
+
 **Safety first (#122).** An activity is planned only when the learner has shown every `practical.safety` skill beneath each of its skills, however far down, in at least 4 answers of their own. The skill must be secure, and the estimate from those answers alone (`Σ (I × θ + pull) / Σ I`, as in section 5) must be at the proficient bar or above. A placement or a high grade cannot make up for wrong answers, because knowing math or tools says nothing about safe habits. The forecast does not count either. Where an activity is held back, the plan offers its first missing safety skill in the same track. When no activity teaches that, the activity stays out of the plan, and what builds on it is not blocked. After "Reset my strengths" the learner shows safety again, because the answers behind it are gone. The course itself stays open, as section 10 asks.
 
 **Activities.** A skill is practiced through its next new activity in course order, or else the one finished longest ago. An activity that is mainly about another skill comes last, and only when the learner is ready for that skill too. Each skill comes up at most once a day, so practice is spread out, and each activity once per plan.
@@ -442,6 +449,22 @@ own work = Σ trust × (estimate - own average) / (Σ trust + 1 / 0.8²), over t
 - **Need** decides only between fields that fit equally well: those within 0.05 (*assumed*) of the best one not yet placed. Those that grow faster than all jobs go first. Low need moves nothing, and neither does a missing figure. A field that moved up because of it says so in a sentence of its own, apart from the reason. Fit and need are never added up to one number.
 - **No bad news.** The match is never shown. There is no word for a poor fit, only a mark on good ones.
 - **Age.** Suggestions are for the learner from grade 6. Below that they belong on the page for grown-ups.
+
+## 15. A test across disciplines (#671)
+
+| | |
+| --- | --- |
+| Inputs | The points of each task or question, the skills it is about, and the disciplines of the test, each with a floor |
+| Cold start | None. It rests on this test alone |
+| Outputs | Passed or not, a result for each discipline, and what to review in it |
+
+- **Evidence.** Each answer counts as evidence for all its skills, as in every assessment (section 2). So a capstone moves the estimates in all disciplines, and through them strengths, fields and the plan.
+- **Result of a discipline.** The share of points of the tasks that need this discipline and no other. A task that needs two counts for the whole test and as evidence for its skills, but for neither discipline, because a miss does not say which of the two was missing.
+- **Passing.** The whole test must reach its pass score and every discipline its floor. A strong discipline never makes up for a weak one. A try that misses a floor is never listed as passed, whatever its score. The content check asks for at least 4 points in each discipline, and that one miss still leaves the floor within reach.
+- **What to strengthen.** The disciplines below their floor, the weakest first, each with up to three skills that went least well.
+- **Limits.** A discipline has few tasks, so its result is a rough one. The text says what to strengthen and never that a learner is unable. A learner can take the test again.
+
+A floor of 0.6 with a pass score of 0.7 is a good start (*assumed*). In the simulation there are five disciplines with 8 tasks each, and 5 tasks that need two. A learner who is strong in one (2 logits above the tasks) and weak in the others (0.5 below) is told to strengthen each of the four at least 9 times in 10 when tasks have five steps, and at least 8 times in 10 when a task is only right or wrong. A learner who is strong in all passes at least 9 times in 10.
 
 ## Sources
 

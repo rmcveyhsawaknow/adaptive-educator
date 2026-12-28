@@ -1,0 +1,234 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "make-new-shapes",
+  "title": "Make new shapes",
+  "summary": "Put shapes together like a puzzle.",
+  "skills": ["math.geometry.compose-shapes"],
+  "modalities": ["listen", "watch", "interact"],
+  "minutes": 5,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-ball-name",
+        "type": "choice",
+        "skills": ["math.geometry.name-shapes"],
+        "prompt": "What is a ball?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A cube",
+            "feedback": "A cube has square faces."
+          },
+          {
+            "id": "b",
+            "text": "A sphere"
+          },
+          {
+            "id": "c",
+            "text": "A circle",
+            "feedback": "A circle is flat. A ball is solid."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "It is solid and round on all sides.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A ball is round on all sides. It is a sphere.",
+        "difficulty": -4.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "narrated",
+      "title": "No square left",
+      "transcript": "You have two triangles. No square is left in the box. Can you still make a square?"
+    },
+    {
+      "id": "square",
+      "type": "image",
+      "title": "Two make one",
+      "image": {
+        "src": "media/two-make-square.svg",
+        "alt": "Two triangles. Next to them, the two triangles sit side by side and make a square."
+      },
+      "body": "Turn one triangle. Push the long sides together. Now you have a square!",
+      "sources": ["ccss-1g"]
+    },
+    {
+      "id": "hexagon",
+      "type": "image",
+      "title": "Two ways",
+      "image": {
+        "src": "media/hexagon-two-ways.svg",
+        "alt": "Two hexagons that are the same. The first is made of six triangles. The other is made of two bigger pieces."
+      },
+      "body": "You can make the same shape in more than one way.",
+      "sources": ["ccss-1g"]
+    },
+    {
+      "id": "circle",
+      "type": "image",
+      "title": "Make a circle",
+      "image": {
+        "src": "media/circle-parts.svg",
+        "alt": "Two half circles, side by side. Four quarter circles, close together."
+      },
+      "body": "Two half circles make a circle. Four quarter circles do, too.",
+      "sources": ["ccss-1g"]
+    },
+    {
+      "id": "tangram",
+      "type": "image",
+      "title": "A puzzle from China",
+      "image": {
+        "src": "media/tangram.svg",
+        "alt": "A big square made of seven pieces. Five are triangles. One is a small square. One is a slanted shape with four sides."
+      },
+      "body": "This puzzle is from China. It is called a tangram. You move the 7 pieces to make animals, people, and things.",
+      "sources": ["tangram"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You have a square and a triangle. How can you make a house?",
+      "work": ["Put the square down. That is the wall.", "Put the triangle on top. That is the roof."],
+      "answer": "The square and the triangle make a house."
+    },
+    {
+      "id": "try-new",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "two-squares-make",
+        "type": "choice",
+        "skills": ["math.geometry.compose-shapes"],
+        "prompt": "Put these two squares side by side. Which new shape do you get?",
+        "image": {
+          "src": "media/two-squares.svg",
+          "alt": "Two squares that are the same."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "A rectangle"
+          },
+          {
+            "id": "b",
+            "text": "A triangle",
+            "feedback": "A triangle has 3 sides. Draw around the two squares."
+          },
+          {
+            "id": "c",
+            "text": "A bigger square",
+            "feedback": "It gets longer, but not higher."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Draw around both squares with your finger.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is long and has 4 sides. It is a rectangle.",
+        "difficulty": -3.1
+      },
+      "others": [
+        {
+          "id": "house-parts",
+          "type": "choice",
+          "skills": ["math.geometry.compose-shapes"],
+          "prompt": "Which two shapes make this house?",
+          "image": {
+            "src": "media/house.svg",
+            "alt": "A house. The wall has 4 sides that are the same. The roof has 3 sides."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Two squares",
+              "feedback": "Look at the top. Count the sides of the roof."
+            },
+            {
+              "id": "b",
+              "text": "A circle and a square",
+              "feedback": "Look at the top. Is it round?"
+            },
+            {
+              "id": "c",
+              "text": "A square and a triangle"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Look at the wall. Then look at the roof.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The wall is a square. The roof is a triangle.",
+          "difficulty": -3.6
+        },
+        {
+          "id": "triangles-in-trapezoid",
+          "type": "choice",
+          "skills": ["math.geometry.compose-shapes"],
+          "prompt": "This shape is made of triangles. You take away the one in the middle. What is left?",
+          "image": {
+            "src": "media/trapezoid-tris.svg",
+            "alt": "Three triangles side by side in a row. The one in the middle is on its head."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "One big triangle",
+              "feedback": "Cover the middle one with your thumb. Do the other two still touch along a side?"
+            },
+            {
+              "id": "b",
+              "text": "Two triangles"
+            },
+            {
+              "id": "c",
+              "text": "A square",
+              "feedback": "Cover the middle one with your thumb. What do you see?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Cover the middle one with your thumb.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "There are 3 triangles. One goes away, so 2 are left.",
+          "difficulty": -2.6
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Can you put two circles together with no gap? Why, or why not?"
+    },
+    {
+      "id": "home",
+      "type": "text",
+      "title": "Try it",
+      "body": "Fold a square sheet from corner to corner. Open it. Which two shapes do you see?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you build with solid shapes."
+    }
+  ]
+}
