@@ -30,7 +30,7 @@ export const germAt = (phase: number, order: number) =>
   ease(0.05 + 0.09 * order, 0.07 + 0.09 * order, phase) * (1 - ease(0.66, 0.68, phase))
 /** The size of a germ on the skin. They get there while the glove comes off, and the rub kills them. */
 export const skinGermAt = (phase: number, order: number) =>
-  ease(0.34 + 0.12 * order, 0.38 + 0.12 * order, phase) *
+  ease(0.42 + 0.12 * order, 0.45 + 0.12 * order, phase) *
   (1 - ease(0.75 + 0.03 * order, 0.78 + 0.03 * order, phase))
 /** How much of the hand the rub covers, from 0 to 1. It dries at the end. */
 export const rubAt = (phase: number) => ease(0.68, 0.73, phase) * (1 - ease(0.8, 0.84, phase))

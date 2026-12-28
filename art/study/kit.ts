@@ -285,7 +285,8 @@ export async function write(source: StudySource): Promise<Document> {
           over.crossVectors(n, side)
           s.copy(morph(p.clone().addScaledVector(side, 1e-4))).sub(q)
           t.copy(morph(p.clone().addScaledVector(over, 1e-4))).sub(q)
-          s.cross(t).normalize()
+          // As long as the old one. A shape that turns inside out has short normals, because no change over 1 can be stored
+          s.cross(t).setLength(n.length())
           turned.set((s.lengthSq() ? s.sub(n) : s).toArray(), i * 3)
         }
         const target = document.createPrimitiveTarget().setAttribute('POSITION', accessor('VEC3', moved))

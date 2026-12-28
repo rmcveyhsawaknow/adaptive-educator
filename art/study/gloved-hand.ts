@@ -26,7 +26,7 @@ const COLORS = {
   bone: 0xeadfc6,
   nail: 0xe8b9a6,
   outside: 0x0b46d8,
-  inside: 0xdcebf5,
+  inside: 0xa9bccb,
   germ: 0x86b81a,
   rub: 0xd8f1ff,
 }
@@ -66,7 +66,7 @@ const FINGERS = [
   finger(0.023, -0.0112, -5, 0.073, [0.0091, 0.0075]),
   finger(0.011, -0.0325, -13, 0.058, [0.0081, 0.0067]),
 ]
-const THUMB = finger(-0.05, 0.03, 42, 0.064, [0.0125, 0.0092], [-0.05, 0.025])
+const THUMB = finger(-0.05, 0.03, 42, 0.078, [0.0125, 0.0092], [-0.05, 0.035])
 const ALL = [...FINGERS, THUMB]
 const tipOf = ({ root, way, long }: Finger): At => [root[0] + way[0] * long, root[1] + way[1] * long, 0]
 const along = ({ root, way }: Finger, t: number): At => [root[0] + way[0] * t, root[1] + way[1] * t, 0]
@@ -90,7 +90,7 @@ const wristEnd = half([WRIST, 0, 0], [-1, 0, 0])
 
 /** The distances of the walls from the innermost one. The inside of the glove is one part, and the outside another. */
 const WALL = [0, 0.0007, 0.0015] as const
-const ROOM = 0.0052
+const ROOM = 0.0062
 const TIP = 0.124
 /** Beyond the fingertips, an empty glove falls together. */
 const slack = (x: number) => (x > TIP ? TIP + (x - TIP) * 0.6 : x)
@@ -174,7 +174,7 @@ export function build(tier: Tier): StudySource {
     return (geometry: BufferGeometry, surface: Surface, color: number, piece: Partial<Piece> = {}) =>
       void made.pieces.push({ geometry, surface, color, ...piece })
   }
-  const box = new Box3(new Vector3(WRIST - 0.004, -0.06, -0.026), new Vector3(0.122, 0.092, 0.026))
+  const box = new Box3(new Vector3(WRIST - 0.004, -0.06, -0.026), new Vector3(0.122, 0.102, 0.026))
   const step = by(0.0024, 0.0017, 0.0012)
 
   // --- Skin, bones and nails ---
@@ -196,23 +196,38 @@ export function build(tier: Tier): StudySource {
     })
   const bones = any(
     ...FINGERS.flatMap((one) => joints(one, [0.03, 0.52, 0.81, 1.04], one.thick[0] * 0.48)),
-    ...joints(THUMB, [0.02, 0.56, 1.02], THUMB.thick[0] * 0.44),
+    ...joints(THUMB, [0.45, 0.77, 1.02], THUMB.thick[0] * 0.44),
     // In the palm, one bone leads to each finger
-    ...FINGERS.map((one) => {
+    ...FINGERS.map((one, i) => {
       const [x, y] = one.root
+      const base = [-0.047, -0.037, -0.033, -0.04][i]!
       return melt(
         0.002,
-        cone([-0.062, y * 0.52, 0], 0.0052, [-0.05, y * 0.58, 0], 0.004),
-        cone([-0.062, y * 0.52, 0], 0.0036, [x - 0.007, y * 0.94, 0], 0.0035),
+        cone([base, y * 0.6, 0], 0.0052, [base + 0.01, y * 0.68, 0], 0.004),
+        cone([base, y * 0.6, 0], 0.0036, [x - 0.007, y * 0.94, 0], 0.0035),
         cone([x - 0.012, y * 0.92, 0], 0.0042, [x - 0.007, y * 0.94, 0], 0.0054),
       )
     }),
-    melt(0.002, cone([-0.072, 0.0145, 0], 0.0052, [-0.055, 0.0262, 0], 0.0052)),
-    // Two rows of small bones in the wrist, and the ends of the two bones of the forearm
-    ...[-0.0125, -0.0035, 0.006].map((y) => cone([-0.0735, y, 0], 0.0037, [-0.0745, y, 0], 0.0037)),
-    ...[-0.0105, 0.0005, 0.0115].map((y) => cone([-0.0835, y, 0], 0.0042, [-0.0845, y, 0], 0.0042)),
-    both(melt(0.003, cone([-0.1, 0.0065, 0], 0.0088, [-0.17, 0.0085, 0], 0.0062)), wristEnd),
-    both(melt(0.003, cone([-0.099, -0.0135, 0], 0.0058, [-0.17, -0.0105, 0], 0.0048)), wristEnd),
+    melt(
+      0.002,
+      cone(along(THUMB, -0.011), 0.0056, along(THUMB, 0.02), 0.0042),
+      cone(along(THUMB, 0.02), 0.0042, along(THUMB, 0.0275), 0.0058),
+    ),
+    // Two rows of four small bones in the wrist, and the ends of the two bones of the forearm
+    ...(
+      [
+        [-0.0565, 0.0125, 0.0042],
+        [-0.0492, 0.0055, 0.0045],
+        [-0.0448, -0.0042, 0.0046],
+        [-0.0495, -0.0138, 0.0044],
+        [-0.0665, 0.0125, 0.0046],
+        [-0.0592, 0.0032, 0.0044],
+        [-0.0555, -0.0055, 0.0042],
+        [-0.0597, -0.0142, 0.004],
+      ] as const
+    ).map(([x, y, r]) => cone([x, y, 0], r, [x - 0.0008, y, 0], r)),
+    both(melt(0.003, cone([-0.0805, 0.0065, 0], 0.0088, [-0.17, 0.0085, 0], 0.0062)), wristEnd),
+    both(melt(0.003, cone([-0.0785, -0.0125, 0], 0.0058, [-0.17, -0.0105, 0], 0.0048)), wristEnd),
   )
   body('bones', 'bones')(
     surfaceOf(both(bones, grown(wristEnd, 0.0003)), box, by(0.0018, 0.0012, 0.0009), by(1250, 7000, 28000)),
@@ -278,6 +293,9 @@ export function build(tier: Tier): StudySource {
     )
     made.setIndex(list)
     made.computeVertexNormals()
+    // Turned inside out, a normal points the other way. Half as long, its change can still be stored
+    const normal = made.getAttribute('normal') as BufferAttribute
+    normal.array.forEach((n, i) => (normal.array[i] = n / 2))
     return made
   }
   const morphs = Array.from({ length: SHAPES - 1 }, (_, i) => (p: Vector3) => turned(p, foldAt(i + 1), GAP))
@@ -339,11 +357,11 @@ export function build(tier: Tier): StudySource {
     for (const piece of germ()) add(piece, 'plastic', COLORS.germ, { smooth: true })
   })
   const skinSpots = [
-    onto(-0.106, 0.05, -0.0012, GERM * 0.7),
+    onto(-0.09, 0.05, -0.0012, GERM * 0.7),
     onto(0.09, 0.06, -0.0012, GERM * 0.7),
     onto(0.012, -0.05, -0.0012, GERM * 0.7),
     onto(-0.02, 0.01, 0.03, GERM * 0.7),
-    onto(-0.108, -0.045, -0.0012, GERM * 0.7),
+    onto(-0.086, -0.045, -0.0012, GERM * 0.7),
   ]
   skinSpots.forEach((_, i) => {
     const add = body('skin-germs', `skin-germ-${i}`, { unshaded: true })
