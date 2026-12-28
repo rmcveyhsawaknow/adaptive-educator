@@ -164,6 +164,15 @@ describe('changing the choice', () => {
     }
   })
 
+  it('is not undone by putting an earlier plan back', () => {
+    const state = planned(choose(learner(7), 'law'))
+    const { plan: earlier } = state.records
+    const { records } = chooseField(planner, state, 'law', undefined, NOON)
+    const now = { ...state, records: { ...state.records, ...records } }
+    expect(led(planner.restore(state, earlier!).items).length).toBeGreaterThan(0)
+    expect(led(planner.restore(now, earlier!).items)).toEqual([])
+  })
+
   it('leaves other choices alone', () => {
     const state = choose(learner(7), 'law')
     expect(chooseField(planner, state, 'industry.energy', 'followed', NOON).records.fields).toEqual({

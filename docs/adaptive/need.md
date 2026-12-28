@@ -5,7 +5,7 @@
 ## Reading it
 
 ```ts
-const model = new NeedModel(await content.fields())
+const model = new NeedModel(await content.fields(), new Date().getFullYear())
 model.field('civil-engineering', 'us') // or model.industry('energy', 'world')
 ```
 
@@ -18,7 +18,7 @@ Make one model and keep it. It is undefined for an id that does not exist.
 | `openings` | A year, over the same years | 10 years, beside growth |
 | `later.direction`, `later.drivers` | A direction and its reasons. `DIRECTION_LABELS` has the words | Later |
 | `jobs` | Each job with its level, people, growth, openings, pay and usual education | Three ways to work in it |
-| `more` | Other numbers, such as people missing or to be hired | Under the need card |
+| `more` | Other numbers, such as people missing or to be hired, estimates for a later year and past growth | Under the need card |
 | `confidence` | How sure it is, as a whole. `CONFIDENCE_LABELS` has the words | The label |
 | `small` | So few people that growth in percent says little | A note beside growth |
 

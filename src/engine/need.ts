@@ -137,8 +137,11 @@ export class NeedModel {
   readonly #industries: ReadonlyMap<string, FieldList['industries'][number]>
   readonly #drivers: readonly NeedDriver[]
   readonly #records = new Map<string, NeedRecord[]>()
+  readonly #year: number
 
-  constructor({ fields, industries, need, drivers }: FieldList) {
+  /** @param year The present one. Numbers for later years are not shown as now, and older growth not as ahead. */
+  constructor({ fields, industries, need, drivers }: FieldList, year: number) {
+    this.#year = year
     this.#fields = new Map(fields.map((field) => [field.id, field]))
     this.#industries = new Map(industries.map((industry) => [industry.id, industry]))
     this.#drivers = drivers
@@ -190,17 +193,21 @@ export class NeedModel {
     const first = (find: (list: NumberRecord[][]) => Figure | undefined) =>
       groups.reduce<Figure | undefined>((found, list) => found ?? find(list), undefined)
 
-    const now = first((list) => total(list, 'employed', ({ kind }) => kind !== 'projection'))
-    const percent = first(growthOf)
+    const now = first((list) => total(list, 'employed', this.#isNow))
+    const percent = first((list) => growthOf(list, this.#isAhead))
     const openings = first((list) => total(list, 'openings'))
     const allWork = percent && this.#allWork(percent)
     const pace = percent && allWork && paceOf(percent.value, allWork.value)
     const reasons = drivers.filter((driver) => driver.place === place)
     const later = { direction: directionOf(reasons), drivers: reasons }
-    const main: Measure[] = ['employed', 'change-percent', 'change-count', 'openings', 'pay']
+    const isElsewhere = (record: NumberRecord) => {
+      if (record.measure === 'employed') return this.#isNow(record) || record.kind === 'projection'
+      if (record.measure === 'change-percent') return this.#isAhead(record)
+      return record.measure === 'openings' || record.measure === 'pay'
+    }
     const more = groups
       .flat(2)
-      .filter(({ measure }) => !main.includes(measure))
+      .filter((record) => !isElsewhere(record))
       .map(figure)
     const shown = [now, percent, openings, ...more].filter((entry) => entry !== undefined)
     return {
@@ -212,7 +219,8 @@ export class NeedModel {
       jobs: item.jobs.map((job) => this.#job(job, place)),
       more,
       confidence: confidenceOf(shown, later.direction),
-      small: !!now && now.value < NEED.small,
+      // A sum that is not complete may be much larger.
+      small: !!now && now.value < NEED.small && !isLeast(now.exactness),
     }
   }
 
@@ -223,8 +231,8 @@ export class NeedModel {
     const numbers = [records.filter(isNumber)]
     const education = newest(records.filter((record) => record.measure === 'education'))
     const entries = {
-      employed: total(numbers, 'employed', ({ kind }) => kind !== 'projection'),
-      growth: growthOf(numbers),
+      employed: total(numbers, 'employed', this.#isNow),
+      growth: growthOf(numbers, this.#isAhead),
       openings: total(numbers, 'openings'),
       pay: total(numbers, 'pay'),
     }
@@ -243,6 +251,10 @@ export class NeedModel {
       }),
     }
   }
+
+  /** An estimate for a later year is not how many there are now, whoever made it. */
+  readonly #isNow = ({ kind, when }: NumberRecord) => kind !== 'projection' && endOf(when) <= this.#year
+  readonly #isAhead = ({ kind, when }: NumberRecord) => kind !== 'count' && endOf(when) > this.#year
 
   /** The growth of all jobs in the same place over the same years. */
   #allWork({ place, when }: Figure): Figure | undefined {
@@ -302,9 +314,13 @@ function total(
 function sum(records: readonly NumberRecord[], partial: boolean): Figure {
   const figures = records.map(figure)
   const [only] = figures as [Figure]
-  if (figures.length === 1) return partial ? { ...only, exactness: 'at-least' } : only
+  if (figures.length === 1 && !partial) return only
   const { measure, place, when } = only
-  const exactness = partial ? 'at-least' : figures.some((entry) => entry.exactness) ? 'about' : undefined
+  // Nothing in it may be too high, or it is not a least.
+  const least = figures.every(({ exactness }) => !exactness || isLeast(exactness))
+  const vague = partial || figures.some(({ exactness }) => exactness)
+  const exactness = vague ? (least ? 'at-least' : 'about') : undefined
+  if (figures.length === 1) return { ...only, exactness }
   return {
     names: figures.flatMap(({ names }) => names),
     measure,
@@ -319,10 +335,20 @@ function sum(records: readonly NumberRecord[], partial: boolean): Figure {
   }
 }
 
-/** Change in percent. Of several codes, from their people in the first and the last year together. */
-function growthOf(list: readonly NumberRecord[][]): Figure | undefined {
-  if (list.length === 1) return total(list, 'change-percent')
-  const changes = list.map((records) => records.filter(({ measure }) => measure === 'change-percent'))
+const isLeast = (exactness: Figure['exactness']) => exactness === 'at-least' || exactness === 'more-than'
+
+/**
+ * Change in percent. Of several codes, from their people in the first and the last year together. Undefined when
+ * most of the known people work in jobs without a figure.
+ */
+function growthOf(
+  list: readonly NumberRecord[][],
+  isAhead: (record: NumberRecord) => boolean,
+): Figure | undefined {
+  if (list.length === 1) return total(list, 'change-percent', isAhead)
+  const changes = list.map((records) =>
+    records.filter((record) => record.measure === 'change-percent' && isAhead(record)),
+  )
   const found = gather(
     list.length,
     changes.flat().map(({ when }) => when),
@@ -336,10 +362,18 @@ function growthOf(list: readonly NumberRecord[][]): Figure | undefined {
         const after = employed.find(
           (record) => record.kind === 'projection' && endOf(record.when) === endOf(when),
         )
-        return change && before && after ? [{ change, before, after }] : []
+        return change && before && after ? [{ change, before, after, records }] : []
       }),
   )
   if (!found) return undefined
+  const covered = new Set(found.map(({ records }) => records))
+  const without = list
+    .filter((records) => !covered.has(records))
+    .map((records) =>
+      newest(records.filter(({ measure, kind }) => measure === 'employed' && kind !== 'projection')),
+    )
+    .reduce((all, record) => all + (record?.value ?? 0), 0)
+  if (without > found.reduce((all, { before }) => all + before.value, 0)) return undefined
   if (found.length === 1) return figure(found[0]!.change)
   const people = (side: 'before' | 'after') => found.reduce((all, code) => all + code[side].value, 0)
   if (!people('before')) return undefined
@@ -354,7 +388,8 @@ function growthOf(list: readonly NumberRecord[][]): Figure | undefined {
 
 function paceOf(percent: number, allWork: number): Pace {
   if (percent <= NEED.fewer) return 'fewer'
-  const off = percent - allWork
+  // Both have one decimal, and 4.4 - 3.4 is not exactly 1 for a computer.
+  const off = Math.round((percent - allWork) * 10) / 10
   return off > NEED.average ? 'faster' : off < -NEED.average ? 'slower' : 'average'
 }
 

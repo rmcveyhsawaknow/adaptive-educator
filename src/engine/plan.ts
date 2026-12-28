@@ -159,7 +159,10 @@ export class Planner {
     }
     return {
       ...earlier,
-      items: items.filter((item) => item.done || [item, ...(item.offer ?? [])].every(safe)),
+      items: items.filter(
+        (item) =>
+          item.done || (isStillWanted(item, state.records) && [item, ...(item.offer ?? [])].every(safe)),
+      ),
       credit: plan?.credit ?? earlier.credit,
     }
   }
@@ -269,6 +272,12 @@ interface ChosenField extends CatalogField {
 
 const isChosen = (records: Partial<EngineRecords>, id: string) =>
   records.fields?.[id]?.choice === 'followed'
+
+/** Not chosen for a path or a field that the learner has let go of since. */
+const isStillWanted = (
+  { path, field }: { path?: string | undefined; field?: string | undefined },
+  records: Partial<EngineRecords>,
+) => (!path || isFollowed(records.pathways?.[path])) && (!field || isChosen(records, field))
 
 /** An activity on the way to a skill. */
 export interface Step extends PlanOption {
@@ -509,11 +518,10 @@ class Draft {
       return !!offered && this.#isSafe(offered)
     }
     if (!usable({ course, activity }) || offer?.some((option) => !usable(option))) return false
-    if (field && !isChosen(this.#records, field)) return false
+    if (!isStillWanted({ path, field }, this.#records)) return false
     if (kind === 'exploration') return true
     if (!skill || !this.#graph.has(skill)) return false
     if (kind === 'stretch') {
-      if (path && !isFollowed(this.#records.pathways?.[path])) return false
       const { aptitudes } = this.#graph.get(skill)
       const dismissed = this.#records.dismissedStrengths ?? []
       return (

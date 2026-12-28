@@ -231,7 +231,7 @@ For each activity, every track earns its current share as credit. The track with
 
 **A chosen field or industry (#579).** The plan leads there from the learner's present level. Its way is the skills of the field and everything they build on.
 - In stretch, a skill on the way gets 1 more, like one of a followed path, and never both.
-- In core work, the order of grades and subjects stays. Between two skills of the same grade in subjects whose turn it is, the one on the way comes first. The shares do not change, so the baseline is as safe as without a choice.
+- In core work, the order of grades and subjects stays. Between two skills of the same grade in subjects whose turn it is, the one on the way comes first. On a day with one core activity that is mostly the subject the field builds on, until that grade's skills on the way are done. The shares do not change, and no core skill is left out.
 - The reason names the choice, and says whether the skill is part of the field or leads to it. With several choices it names the first one that has the skill itself, or else the first it leads to.
 - When the learner takes the choice back, the items that name it leave the plan of that day.
 - Asking for the way to a field (or a path) leaves out assumed skills far below grade, unless nothing else is left.
@@ -421,9 +421,9 @@ Rules the simulation does not cover, which unit tests must: the 10-minute stop, 
 
 - **Whose numbers.** A field counts the people in its jobs, by occupation code. An industry counts everyone who works in it, by industry code. A code that is part of another one is left out, so nobody counts twice. A number about the field itself is used when its codes have none.
 - **Adding up.** Only numbers for the same years are added. When some of the codes have no number, the sum says "at least". With fewer than half of them there is no sum, because a small part would look like low need. Growth comes from the people in the first and the last year together, not from the average of the percentages. Pay is never added or averaged, only shown per job.
-- **Now and ten years.** Growth is compared with that of all jobs in the same place over the same years. Within 1 point it is average, above that faster, below slower. At -1% or less there are fewer jobs. The US Bureau of Labor Statistics sets such ranges anew with each release, and its average covers about one point to each side of all jobs [7]. Without a figure for all jobs there is no word, only the number. Openings stand beside growth, because most come from people who retire or change jobs.
+- **Now and ten years.** Growth is compared with that of all jobs in the same place over the same years. Within 1 point it is average, above that faster, below slower. At -1% or less there are fewer jobs. The US Bureau of Labor Statistics sets such ranges anew with each release, and its average covers about one point to each side of all jobs [7]. Without a figure for all jobs there is no word, only the number. When most of the known people work in jobs without a projection, the field has no growth figure. Growth that already happened is not shown as growth ahead, and an estimate for a later year not as people now. Openings stand beside growth, because most come from people who retire or change jobs.
 - **Later.** Only a direction, from drivers with a source. When drivers pull both ways, or there are none, it is not known. No number is worked out for years that nobody has projected.
-- **How sure.** The weakest kind of number decides: official, survey, then industry study. With only drivers it is direction only. Below 50,000 people (*assumed*) the field is marked small, because fast growth then still means few jobs.
+- **How sure.** The weakest kind of number decides: official, survey, then industry study. With only drivers it is direction only. Below 50,000 people (*assumed*) the field is marked small, unless the sum is only "at least", because fast growth then still means few jobs.
 
 Need never changes a plan by itself, and it is never a reason against a field.
 
@@ -438,15 +438,15 @@ Need never changes a plan by itself, and it is never a reason against a field.
 
 ```
 match = pathway match (section 9) + 0.25 × own work
-own work = Σ trust × (estimate - own average) / (Σ trust + 1 / 0.49²), over the skills of the field, from -1 to 1
+own work = Σ trust × (estimate - own average) / (Σ trust + 1 / 0.8²), over the skills of the field, from -1 to 1
 ```
 
 - **What matters in a field.** The average of its pathways' aptitudes and interests, because their authors chose those weights. A field without a pathway takes the average of what its courses teach and of whom they appeal to. An industry is made of the fields that lead to it.
 - **Own work.** How well the learner does in the field's own skills, against their own average and not against other learners. It counts little (*assumed*), because strengths already contain the same answers. Pace is inside the strength scores (section 5) and does not count again.
 - **Which ones fit.** A match of 0.2 or more (*assumed*) and at least one strength or interest to name. Three are named, and the best fit of each family (trade, technical, advanced) that is missing. A field gets its families from its pathways and trade courses, or else from the level of its jobs. A family without a good fit stays out, and every field stays on the page.
-- **Industries.** An industry fits when a field that leads to it does. Its match is the average of the best two, and its reason names them.
+- **Industries.** An industry fits when a field that leads to it does. Its match is the average of the best two that fit, and its reason names them.
 - **The learner's choice** comes first, whatever the match. A field that was turned down is not named, and an industry does not fit because of it.
-- **Need** decides only between fields that fit equally well: those within 0.05 (*assumed*) of the best one not yet placed. Faster growth than all jobs goes first, slower growth or fewer jobs last, and no figure counts as average. A field that moved up because of it says so in a sentence of its own, apart from the reason. Fit and need are never added up to one number.
+- **Need** decides only between fields that fit equally well: those within 0.05 (*assumed*) of the best one not yet placed. Those that grow faster than all jobs go first. Low need moves nothing, and neither does a missing figure. A field that moved up because of it says so in a sentence of its own, apart from the reason. Fit and need are never added up to one number.
 - **No bad news.** The match is never shown. There is no word for a poor fit, only a mark on good ones.
 - **Age.** Suggestions are for the learner from grade 6. Below that they belong on the page for grown-ups.
 

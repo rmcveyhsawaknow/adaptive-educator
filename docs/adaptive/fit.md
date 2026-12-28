@@ -21,7 +21,7 @@ suggestFields(graph, state, profiles, time, { needOf })
 
 - Mark a field with "Fits you" when `fits` is true. Show nothing in its place when it is not.
 - `reason` is a full sentence. `strengths`, `likes` and `skills` are the parts behind it. `skills` are the ones the learner does best in this field.
-- `need` is a sentence of its own. Place it beside need, never inside the reason.
+- `need` is a sentence of its own, only there when need moved the field up. Place it beside need, never inside the reason.
 - `match` is only for ordering. Never show it, also not as a bar or a percentage.
 - Progress has no goal and no comparison with others.
 

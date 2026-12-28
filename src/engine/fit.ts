@@ -4,7 +4,7 @@ import type { CourseCard, FieldList, PathwayCard } from '../schema/content-index
 import type { InterestProfile } from './interests.ts'
 import { INTERESTS } from './interests.ts'
 import { Mastery, MASTERY } from './mastery.ts'
-import type { Need, Pace } from './need.ts'
+import type { Need } from './need.ts'
 import {
   evidenceOf,
   explain,
@@ -316,9 +316,7 @@ class Judge {
   }
 }
 
-const NEEDED: Partial<Record<Pace, number>> = { faster: 1, slower: -1, fewer: -1 }
-
-/** Puts fits that are as good as equal in the order of need. No figure counts as average, not as low. */
+/** Among fits that are as good as equal, those that need more people come first. Low need moves nothing. */
 function byNeed(fits: readonly Fit[], needOf: (profile: FieldProfile) => Need | undefined): Fit[] {
   const result: Fit[] = []
   let rest = [...fits]
@@ -326,16 +324,15 @@ function byNeed(fits: readonly Fit[], needOf: (profile: FieldProfile) => Need | 
     const [head] = rest as [Fit]
     const equal = rest.filter(({ match }) => head.match - match <= FIT.tie)
     rest = rest.slice(equal.length)
-    const needs = new Map(
-      equal.map((fit) => [fit, NEEDED[needOf(fit.profile)?.growth?.pace ?? 'average'] ?? 0]),
-    )
-    const ordered = [...equal].sort((a, b) => needs.get(b)! - needs.get(a)!)
+    const needed = equal.filter(({ profile }) => needOf(profile)?.growth?.pace === 'faster')
+    const others = equal.filter((fit) => !needed.includes(fit))
     result.push(
-      ...ordered.map((fit, i) =>
-        needs.get(fit)! > 0 && i < equal.indexOf(fit)
+      ...needed.map((fit, i) =>
+        i < equal.indexOf(fit)
           ? { ...fit, need: 'Jobs here are expected to grow faster than jobs as a whole.' }
           : fit,
       ),
+      ...others,
     )
   }
   return result

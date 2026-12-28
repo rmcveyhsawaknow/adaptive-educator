@@ -3,6 +3,7 @@ import { NEED, NeedModel, type Figure } from '../../src/engine/need'
 import type { FieldList } from '../../src/schema/content-index'
 import { needRecords, type NeedFile, type NeedRecord } from '../../src/schema/fields'
 
+type NumberExactness = Figure['exactness']
 type Job = FieldList['fields'][number]['jobs'][number]
 const job = (code: string, level: Job['level'] = 'professional'): Job => ({
   code,
@@ -135,7 +136,7 @@ const list: FieldList = {
   ],
   sources: {},
 }
-const model = new NeedModel(list)
+const model = new NeedModel(list, 2026)
 
 /** Every number in an answer, however deep. */
 function figures(value: unknown): Figure[] {
@@ -163,7 +164,7 @@ describe('need', () => {
     expect(model.field('physics', 'us')!.growth!.pace).toBe('faster')
     expect(model.field('press', 'us')!.growth!.pace).toBe('fewer')
     expect(model.industry('making', 'us')!.growth!.pace).toBe('slower')
-    const without = new NeedModel({ ...list, need: list.need.filter((each) => each !== allWork) })
+    const without = new NeedModel({ ...list, need: list.need.filter((each) => each !== allWork) }, 2026)
     expect(without.field('physics', 'us')!.growth).toEqual({
       percent: expect.objectContaining({ value: 20 }),
     })
@@ -228,6 +229,86 @@ describe('need', () => {
         }
     // Its only record names no source.
     expect(figures(model.field('nothing', 'us'))).toEqual([])
+  })
+
+  describe('with other numbers', () => {
+    const about = (more: Partial<NeedRecord>) => record({ about: { field: 'quantum' }, ...more })
+    const quantum = (...need: NeedRecord[]) =>
+      new NeedModel({ ...list, need: [allWork, ...need] }, 2026).field('quantum', 'us')!
+    const ahead = { measure: 'change-percent', when: period, kind: 'projection' } as const
+
+    it('does not take an estimate for a later year as now', () => {
+      const need = quantum(
+        about({ value: 30_000, when: { year: 2024 }, kind: 'survey' }),
+        about({ value: 250_000, when: { year: 2030 }, kind: 'industry-study' }),
+      )
+      expect(need.now).toMatchObject({ value: 30_000 })
+      expect(need.small).toBe(true)
+      expect(need.more).toMatchObject([{ value: 250_000 }])
+    })
+
+    it('does not take past growth as growth ahead', () => {
+      const need = quantum(
+        about({ measure: 'change-percent', value: 40, when: { from: 2015, to: 2025 } }),
+        about({ measure: 'change-count', value: 9000, when: period, kind: 'projection' }),
+      )
+      expect(need.growth).toBeUndefined()
+      expect(need.more.map(({ value }) => value)).toEqual([40, 9000])
+    })
+
+    it('calls growth within one point of all jobs average, also for a computer', () => {
+      const pace = (percent: number, all: number) =>
+        new NeedModel(
+          {
+            ...list,
+            need: [{ ...allWork, value: all } as NeedRecord, about({ ...ahead, value: percent })],
+          },
+          2026,
+        ).field('quantum', 'us')!.growth!.pace
+      expect(pace(4.4, 3.4)).toBe('average')
+      expect(pace(1.2, 2.2)).toBe('average')
+      expect(pace(4.5, 3.4)).toBe('faster')
+    })
+
+    const two = (...need: NeedRecord[]) =>
+      new NeedModel(
+        { ...list, fields: [field('two', job('11-0001'), job('11-0002'))], need: [allWork, ...need] },
+        2026,
+      ).field('two', 'us')!
+    const people = (code: string, more: Partial<NeedRecord>) =>
+      record({ about: { occupation: code }, when: { year: 2025 }, ...more })
+
+    it('does not call a field small when some of its jobs have no number', () => {
+      expect(two(people('11-0001', { value: 40_000 }))).toMatchObject({
+        now: { exactness: 'at-least' },
+        small: false,
+      })
+    })
+
+    it('has no growth for a field when most of its people work in a job without a projection', () => {
+      const first = [
+        people('11-0001', { value: 100_000 }),
+        people('11-0001', { value: 130_000, when: { year: 2035 }, kind: 'projection' }),
+        people('11-0001', { ...ahead, value: 30 }),
+      ]
+      expect(two(...first, people('11-0002', { value: 900_000 })).growth).toBeUndefined()
+      expect(two(...first, people('11-0002', { value: 50_000 })).growth).toMatchObject({
+        percent: { value: 30 },
+      })
+    })
+
+    it('says "at least" only when nothing in the sum may be too high', () => {
+      const exact = (...list: NumberExactness[]) =>
+        two(
+          ...list.map((exactness, i) =>
+            people(`11-000${i + 1}`, { value: 60_000, ...(exactness && { exactness }) }),
+          ),
+        ).now!.exactness
+      expect(exact('less-than')).toBe('about')
+      expect(exact('more-than', 'more-than')).toBe('at-least')
+      expect(exact('more-than', 'less-than')).toBe('about')
+      expect(exact(undefined, undefined)).toBeUndefined()
+    })
   })
 
   it('knows only what is in the content', () => {

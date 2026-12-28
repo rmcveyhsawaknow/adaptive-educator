@@ -247,6 +247,10 @@ describe('need', () => {
     expect(fits[0]!.reason).not.toMatch(/job/i)
   })
 
+  it('moves nothing down', () => {
+    expect(named({ one: 'fewer' }).map(({ profile }) => profile.id)).toEqual(['one', 'two'])
+  })
+
   it('never brings in a field that does not fit or lifts a weaker fit over a better one', () => {
     expect(named({ law: 'faster' }).map(({ profile }) => profile.id)).not.toContain('law')
     const both = learner(['mechanical', 'spatial', 'social'], ['realistic'])
