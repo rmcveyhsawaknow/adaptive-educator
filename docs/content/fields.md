@@ -110,7 +110,7 @@ A driver is a reason why the need moves beyond the official ten years. It has a 
 | `industry`, `skills` | An industry, and skills of the course that the example uses |
 | `scenario` | Markdown. Who asks, and why it matters to them |
 | `input` | `ask` is what the learner changes. `options` are 3 to 9 settings in order, each with a `label`, the `result` of the course's method, the number for the `familiar` way, and `says`, what this shows in words |
-| `outcome` | What both numbers count: `name`, and optionally `unit` and which is `better`, `more` or `less` |
+| `outcome` | What both numbers count: `name`, and optionally `unit` (`$` and `%` are written the usual way) and which is `better`, `more` or `less` |
 | `method`, `familiar` | The way this course teaches, and what people do without it. Each has a `name` and an `about` |
 | `leavesOut` | 1 to 5 things a real case has and this does not |
 | `numbers` | `made-up` or `measured`. The app says when they are made up. Measured numbers need `sources` from the course |
