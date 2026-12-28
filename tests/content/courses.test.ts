@@ -20,13 +20,15 @@ const courses = [...library.courses].filter(([id]) => id !== 'sample-fractions')
 
 /**
  * Formulas that have words in them. Two amounts of money, as in "$3 and $4", turn into one, unless each dollar sign
- * is written as \\$. Names of substances and \\text are fine.
+ * is written as \\$. Names of substances, \\text and \\begin are fine.
  */
 function wordsInFormulas(value: unknown): string[] {
   if (typeof value === 'string')
     return [...value.matchAll(/(?<!\\)\$((?:[^$\\]|\\.)*)\$/gs)]
       .map(([, tex = '']) => tex)
-      .filter((tex) => /(?<![A-Za-z])[a-z]{3,}/.test(tex.replaceAll(/\\text\{[^}]*\}|\\[A-Za-z]+/g, '')))
+      .filter((tex) =>
+        /(?<![A-Za-z])[a-z]{3,}/.test(tex.replaceAll(/\\(?:text|begin|end)\{[^}]*\}|\\[A-Za-z]+/g, '')),
+      )
   return value && typeof value === 'object' ? Object.values(value).flatMap(wordsInFormulas) : []
 }
 
