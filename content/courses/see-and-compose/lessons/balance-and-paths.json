@@ -1,0 +1,319 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "balance-and-paths",
+  "title": "Balance and paths",
+  "summary": "Place shapes so that a picture holds together, and guide the eye through it.",
+  "skills": ["arts.visual.color-composition"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "place": {
+    "variant": "art-gallery",
+    "bay": "waves"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-contrast",
+        "type": "choice",
+        "skills": ["arts.visual.color-composition"],
+        "prompt": "A white cat should stand out. Where do you paint it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "on fresh snow",
+            "feedback": "White on white has almost no contrast."
+          },
+          {
+            "id": "b",
+            "text": "on a pale gray sofa",
+            "feedback": "This is almost as light as the cat."
+          },
+          {
+            "id": "c",
+            "text": "on a dark blue rug"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where is the difference between light and dark largest?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "White on dark blue is a strong contrast of light and dark.",
+        "difficulty": 0.5
+      }
+    },
+    {
+      "id": "layouts",
+      "type": "image",
+      "title": "Will it tip?",
+      "image": {
+        "src": "media/layouts.svg",
+        "alt": "Three layouts. 1: a large tree in the middle, small trees on both sides. 2: a large tree left, a small red house far right. 3: all things on the left."
+      },
+      "body": "How you place things in a picture is called **composition**. Look at the three layouts. Which one seems to tip over?"
+    },
+    {
+      "id": "weight",
+      "type": "text",
+      "title": "Visual weight",
+      "body": "Each thing in a picture has a *visual weight*. This means how much it draws the eye. Large, dark, bright or detailed things weigh more. A picture has **balance** when the weight on both sides is about equal. Layout 1 does it with the same on both sides. Layout 2 does it in another way. The house is small, but it is bright red. So it balances the large tree. In layout 3, the right side is empty.",
+      "sources": ["getty-principles"]
+    },
+    {
+      "id": "space",
+      "type": "text",
+      "title": "Room to breathe",
+      "body": "Empty space is not wasted. It lets the eye rest, and it makes the main thing stronger. One bird in a wide sky looks lonely and free. Ten birds in the same sky look like a crowd. An artist can also break the balance on purpose, to make a picture feel wild or unsafe."
+    },
+    {
+      "id": "paths",
+      "type": "image",
+      "title": "Paths for the eye",
+      "image": {
+        "src": "media/paths.svg",
+        "alt": "A winding road and a fence lead from the lower left to a red house on the right. A branch at the upper right points to the house, too."
+      },
+      "body": "Your eye likes to follow lines. Here, the road, the fence and even the branch at the top point to the same place. These are **leading lines**. The spot where they take you is the *focal point*, the most important place in the picture.",
+      "sources": ["getty-principles"]
+    },
+    {
+      "id": "wave-path",
+      "type": "scene",
+      "title": "Follow the wave",
+      "cue": "focus",
+      "target": "great-wave",
+      "body": "Put your finger on the left edge and follow the big wave up and around. Where does the curve send you? Down to the small mountain. The mountain is tiny, but the wave leads you to it and bends over it like a frame.",
+      "sources": ["met-wave", "ngv-waves"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Raj draws a big, dark ship on the left. The right side is empty, and the picture tips. He does not want a second ship. What can he do?",
+      "work": [
+        "He needs some weight on the right. It can be small, if it is strong.",
+        "A bright yellow sun close to the right edge is strong.",
+        "The waves can run from the ship to the sun. So the eye moves across."
+      ],
+      "answer": "The small, bright sun balances the big ship, and the waves lead from one to the other."
+    },
+    {
+      "id": "try-balance",
+      "type": "check",
+      "title": "Hold the balance",
+      "item": {
+        "id": "balance-fix",
+        "type": "choice",
+        "skills": ["arts.visual.color-composition"],
+        "prompt": "A picture has a large gray rock on the left. What can you add to balance it *best*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a second rock beside the first",
+            "feedback": "Then the left side gets even heavier."
+          },
+          {
+            "id": "b",
+            "text": "a small, bright red flower on the right"
+          },
+          {
+            "id": "c",
+            "text": "a pale gray cloud on the right, hardly seen",
+            "feedback": "It hardly draws the eye."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What draws the eye, although it is small?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is small, but the strong color gives it weight.",
+        "difficulty": 0.5
+      },
+      "others": [
+        {
+          "id": "heavier",
+          "type": "choice",
+          "skills": ["arts.visual.color-composition"],
+          "prompt": "Two circles have the same color. Which one has more *visual weight*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the larger one"
+            },
+            {
+              "id": "b",
+              "text": "the smaller one",
+              "feedback": "Which one do you see first?"
+            },
+            {
+              "id": "c",
+              "text": "Both have the same.",
+              "feedback": "Size counts, too."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one do you see first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Large things draw the eye more.",
+          "difficulty": 0.05,
+          "sources": ["getty-principles"]
+        },
+        {
+          "id": "unbalanced",
+          "type": "choice",
+          "skills": ["arts.visual.color-composition"],
+          "prompt": "For a film about a storm, an artist puts everything into the lower left corner and tilts it. What may be the reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "She did not have enough paper.",
+              "feedback": "There was room on the right."
+            },
+            {
+              "id": "b",
+              "text": "Every picture must look like this.",
+              "feedback": "Most pictures are balanced."
+            },
+            {
+              "id": "c",
+              "text": "It should feel unsafe."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How does a storm feel?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A picture that tips makes us uneasy. Here it fits.",
+          "difficulty": 1
+        }
+      ]
+    },
+    {
+      "id": "try-lines",
+      "type": "check",
+      "title": "Lead the way",
+      "item": {
+        "id": "lead-to-door",
+        "type": "choice",
+        "skills": ["arts.visual.color-composition"],
+        "prompt": "You want people to look at a small door at the end of a yard. Which plan leads the eye there?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a path that runs up to the door"
+          },
+          {
+            "id": "b",
+            "text": "a path that crosses in front of it",
+            "feedback": "The eye would follow it out of the picture."
+          },
+          {
+            "id": "c",
+            "text": "a high tree at the edge",
+            "feedback": "It draws the eye away from the door."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Along which line would your eye walk?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The eye follows the path and lands at the door.",
+        "difficulty": 0.55
+      },
+      "others": [
+        {
+          "id": "focal-word",
+          "type": "choice",
+          "skills": ["arts.visual.color-composition"],
+          "prompt": "What is the *focal point* of a picture?",
+          "options": [
+            {
+              "id": "a",
+              "text": "its exact middle",
+              "feedback": "It can be anywhere."
+            },
+            {
+              "id": "b",
+              "text": "the place that you should see first"
+            },
+            {
+              "id": "c",
+              "text": "the place where the artist signs",
+              "feedback": "That is mostly in a corner."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does everything in the picture point?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Contrast, color and lines can all lead you there.",
+          "difficulty": 0.1,
+          "sources": ["getty-principles"]
+        },
+        {
+          "id": "look-out",
+          "type": "choice",
+          "skills": ["arts.visual.color-composition"],
+          "prompt": "A drawing shows a girl at the right edge. She looks out of the picture to the right. Many people soon look away. What would help most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Give her a hat.",
+              "feedback": "Would it change where she looks?"
+            },
+            {
+              "id": "b",
+              "text": "Add a dog at the right edge that runs out of the picture.",
+              "feedback": "Then the dog leads out, too."
+            },
+            {
+              "id": "c",
+              "text": "Let her look to the left, into the picture."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where do your own eyes go when someone looks to the side?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "We follow the eyes of people like a line. So her eyes should keep us inside.",
+          "difficulty": 1.05
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Move the shapes",
+      "body": "Cut four shapes out of paper: one large, two small, one very bright. Move them on a sheet until nothing tips. How many ways do you find?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “Near and far”, you make a flat sheet look deep."
+    }
+  ]
+}

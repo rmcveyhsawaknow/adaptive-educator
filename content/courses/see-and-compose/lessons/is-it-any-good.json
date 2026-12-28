@@ -1,0 +1,312 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "is-it-any-good",
+  "title": "Is it any good?",
+  "summary": "Judge a work of art with criteria and evidence, and answer the other side.",
+  "skills": ["arts.responding.judge-art"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "variant": "art-gallery",
+    "bay": "message"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-criterion",
+        "type": "choice",
+        "skills": ["arts.visual.revise-artwork"],
+        "prompt": "Which sentence is a *criterion* for a lullaby, a song to fall asleep to?",
+        "options": [
+          {
+            "id": "a",
+            "text": "I know the singer.",
+            "feedback": "This says nothing about the song."
+          },
+          {
+            "id": "b",
+            "text": "It is my favorite.",
+            "feedback": "This is a feeling, not a point to judge by."
+          },
+          {
+            "id": "c",
+            "text": "It calms a small child."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What is a lullaby for?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It comes from what the song is for, and you can check it.",
+        "difficulty": 1.35
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Two visitors",
+      "body": "“That’s not art. My little brother could do it!” – “It is the best thing I have ever seen!” Two people stand in front of the same work. Who is right? You can’t measure art with a ruler. But some judgments are better than others, because they have better reasons."
+    },
+    {
+      "id": "taste",
+      "type": "text",
+      "title": "Taste or judgment?",
+      "body": "“I like it” is **taste**. No one can say that you are wrong. A **judgment** is more: “It is good, *because* …” It needs three parts:\n\n1. a *claim*: how good is it?\n2. a *criterion*: by which point do you judge?\n3. *evidence*: what in the work shows it?"
+    },
+    {
+      "id": "wall-case",
+      "type": "scene",
+      "title": "A wall of names",
+      "cue": "focus",
+      "target": "memorial-wall",
+      "body": "The student **Maya Lin** won a contest for a memorial. Some people were angry, among them some veterans of the war. One opponent called her plan “a black scar”. There was no hero on a horse and no flag. There were only two black walls in the ground. On them are the names of more than 58,000 Americans who died or went missing in the Vietnam War. What would you have said? Look closely before you go on.",
+      "sources": ["pbs-wall", "nps-wall"]
+    },
+    {
+      "id": "both-sides",
+      "type": "text",
+      "title": "Two criteria",
+      "body": "Here are both sides, in our own words.\n\n*Against:* A memorial should honor soldiers. This one lies low in the ground and is black. It looks like shame.\n\n*For:* A memorial should help people to remember. Here, each person has a name. You see your own face in the stone, between the names. This brings you close to them.\n\nBoth sides use a criterion. They do not have the *same* one. That is often why people disagree about art.",
+      "sources": ["pbs-wall", "nps-wall"]
+    },
+    {
+      "id": "later",
+      "type": "text",
+      "title": "What came later",
+      "body": "The walls stayed black, and the memorial opened in 1982. Two years later, a statue of three soldiers and a flag were added nearby. In 1993, a statue for the women who served followed. Today, very many people visit the wall, and it is widely praised. That alone does not prove that it is good. But it shows that it reaches people.",
+      "sources": ["pbs-wall", "nps-wall"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Write a judgment of the Great Wave for a friend who says: “It is only a wave.”",
+      "work": [
+        "*Claim:* It is a strong picture of danger.",
+        "*Criterion:* A picture of danger should make you feel small.",
+        "*Evidence:* The wave is higher than everything else, even the mountain. The foam looks like claws. The people in the boats bend low.",
+        "*The other side:* You are right that not much happens. But we stop just before the wave breaks. That makes it so tense."
+      ],
+      "answer": "Claim, criterion, evidence, and a fair answer to the other side.",
+      "sources": ["met-wave"]
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Name the parts",
+      "item": {
+        "id": "argument-parts",
+        "type": "match",
+        "skills": ["arts.responding.judge-art"],
+        "prompt": "A visitor judges a painting of a storm. Match each sentence with its part.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "“This is a powerful painting.”",
+            "right": "the claim"
+          },
+          {
+            "id": "p2",
+            "left": "“A storm should look wild.”",
+            "right": "the criterion"
+          },
+          {
+            "id": "p3",
+            "left": "“The thick, dark strokes run in all directions.”",
+            "right": "the evidence"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Which one can you check by looking? Which one is a rule to judge by?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The evidence is what you can see in the work.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "taste-which",
+          "type": "choice",
+          "skills": ["arts.responding.judge-art"],
+          "prompt": "Which sentence is only *taste*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“I love cats, so I love it.”"
+            },
+            {
+              "id": "b",
+              "text": "“The cat looks alive, because each hair is drawn.”",
+              "feedback": "This one names something in the picture."
+            },
+            {
+              "id": "c",
+              "text": "“The dark corner makes the cat look lost.”",
+              "feedback": "This one names something in the picture."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which sentence tells you nothing about the picture?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It tells about you, and not about the picture.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "two-rules",
+          "type": "choice",
+          "skills": ["arts.responding.judge-art"],
+          "prompt": "Eva says: “The chair is great art, because it looks new and wild.” Omar says: “It is bad, because no one can sit on it.” Why do they disagree?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One of them has not seen the chair.",
+              "feedback": "Both describe it well."
+            },
+            {
+              "id": "b",
+              "text": "They use different criteria."
+            },
+            {
+              "id": "c",
+              "text": "Eva has no reason.",
+              "feedback": "She has one: it looks new and wild."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What is important to Eva? What is important to Omar?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Eva judges the look, and Omar judges the use. First they should talk about what the chair is for.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "try-evidence",
+      "type": "check",
+      "title": "Find the evidence",
+      "item": {
+        "id": "best-evidence",
+        "type": "choice",
+        "skills": ["arts.responding.judge-art"],
+        "prompt": "“This statue shows how tired the farmer is.” Which evidence supports this *best*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The statue is made of bronze.",
+            "feedback": "Bronze can show anything."
+          },
+          {
+            "id": "b",
+            "text": "Many people take photos of it.",
+            "feedback": "This is about the visitors."
+          },
+          {
+            "id": "c",
+            "text": "The shoulders hang down."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What in the statue looks tired?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "You can see it, and it fits the claim.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "famous",
+          "type": "choice",
+          "skills": ["arts.responding.judge-art"],
+          "prompt": "“It is good, because it is famous.” Why is this a weak reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Fame is not in the work."
+            },
+            {
+              "id": "b",
+              "text": "Famous works are always bad.",
+              "feedback": "Many famous works are very good."
+            },
+            {
+              "id": "c",
+              "text": "No one knows what is famous.",
+              "feedback": "People may well know. But what do they see in it?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Does it name anything that you can see?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The poster “We Can Do It!” was almost unknown for more than 30 years. The picture was the same all the time.",
+          "difficulty": 0.95,
+          "sources": ["smith-wecando"]
+        },
+        {
+          "id": "fair-answer",
+          "type": "choice",
+          "skills": ["arts.responding.judge-art"],
+          "prompt": "You find a painting of a plain blue square strong. A friend says: “There is nothing on it.” Which answer is fair *and* strong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“You just do not understand modern art, that is all.”",
+              "feedback": "This attacks your friend."
+            },
+            {
+              "id": "b",
+              "text": "“True. But look how the blue seems to move.”"
+            },
+            {
+              "id": "c",
+              "text": "“It costs a million dollars.”",
+              "feedback": "A price is no evidence from the picture."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which answer takes the friend’s point seriously?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It agrees with what is right, and then shows something that can be seen.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Argue for the other side",
+      "body": "Choose a song, a building or a picture that you do *not* like. Try to argue for it: one claim, one criterion, two pieces of evidence. Did you see anything new?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in the lab “A small exhibition”, you hang pictures in balance and sort near and far. You also plan a poster and find good reasons."
+    }
+  ]
+}

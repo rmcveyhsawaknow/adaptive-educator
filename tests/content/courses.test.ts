@@ -138,6 +138,29 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
   }
 }
 
+/** Hangs all pictures one after the other, in an order that gives both halves of the wall the same weight. */
+function hangBalanced(world: World, wall: string) {
+  const pictures = world.things.filter(({ equipment = '' }) => equipment.startsWith('art-'))
+  const orders = (hung: typeof pictures): typeof pictures | undefined => {
+    if (hung.length === pictures.length) {
+      const lean = hung.reduce(
+        (sum, { values }, i) => sum + (values?.weight ?? 1) * (i % 4 < 2 ? 1 : -1),
+        0,
+      )
+      return lean === 0 ? hung : undefined
+    }
+    for (const next of pictures.filter((one) => !hung.includes(one))) {
+      const found = orders([...hung, next])
+      if (found) return found
+    }
+    return undefined
+  }
+  for (const { id } of orders([]) ?? []) {
+    world.perform(`pick-up:${id}`)
+    world.perform(`receive:${wall}`)
+  }
+}
+
 const ROOM_7_BY_5: [number, number][] = [
   [0, 0],
   [7, 0],
@@ -166,6 +189,11 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
     check.type === 'range' && Number(value) >= check.min && Number(value) <= check.max
   if (PROGRAMS[step.id] && world.thing(target).equipment === 'program-board')
     layProgram(world, target, PROGRAMS[step.id]!)
+  if (action === 'set' && world.thing(target).equipment === 'gallery-wall') {
+    hangBalanced(world, target)
+    if (session.step?.id === step.id) session.check()
+    return
+  }
   if (action === 'set' && ['row', 'timeline'].includes(world.thing(target).equipment ?? '')) {
     layRow(world, target, check)
     if (session.step?.id === step.id) session.check()
