@@ -2,6 +2,7 @@ import { Box3, Group, Object3D, Scene, Vector3 } from 'three'
 import type { World } from '../interaction/world'
 import { COLOR, contactShadows, Kit, type Vec3 } from '../look'
 import { table } from '../rooms/furniture'
+import { buildBoard, isBoard, type Frame } from './board-models'
 import { buildMath, isMath, MAT } from './math-models'
 import { pack } from './shop'
 import { lengthOf, stripsOn, WORK_TABLE } from './tabletop'
@@ -17,7 +18,12 @@ interface Setup {
  * Puts a table with a lab's materials into a room, when the room's world has one. It stands in the open floor
  * and only shows while the learner is at it. Call the returned function for each frame.
  */
-export function addWorkTable(scene: Scene, world: World, setup: Setup, [x, y, z]: Vec3): () => void {
+export function addWorkTable(
+  scene: Scene,
+  world: World,
+  setup: Setup,
+  [x, y, z]: Vec3,
+): (frame: Frame) => void {
   if (!world.stations.some(({ id }) => id === WORK_TABLE)) return () => {}
   const top = y + TABLE.height
   const kit = new Kit()
@@ -40,8 +46,10 @@ export function addWorkTable(scene: Scene, world: World, setup: Setup, [x, y, z]
   const items = world.things
     .filter(({ station }) => station === WORK_TABLE)
     .map(({ id, equipment, material, values }) => {
-      const { object, follow } =
-        equipment !== undefined && isMath(equipment)
+      const board = isBoard(equipment) ? buildBoard(world, id, equipment!) : undefined
+      const { object, follow } = board
+        ? { object: board.object, follow: undefined }
+        : equipment !== undefined && isMath(equipment)
           ? buildMath(equipment, values)
           : {
               object: isSized(equipment)
@@ -59,7 +67,7 @@ export function addWorkTable(scene: Scene, world: World, setup: Setup, [x, y, z]
       // A net is laid out with room to unfold, and goes on a mat as the closed solid.
       const closed = follow ? new Box3().setFromObject(object) : box
       const math = follow !== undefined || isMath(equipment)
-      return { id, equipment, object, box, closed, math, follow, mark, seen: '' }
+      return { id, equipment, object, box, closed, math, follow, board, mark, seen: '' }
     })
   // When there is too much for the table, everything becomes a little smaller.
   let scale = 1
@@ -74,7 +82,7 @@ export function addWorkTable(scene: Scene, world: World, setup: Setup, [x, y, z]
     scale -= 0.1
     places = arrange()
   }
-  const holders = items.map(({ id, equipment, object, box, math }, i) => {
+  const holders = items.map(({ id, equipment, object, box, math, board }, i) => {
     const place = places[i] ?? { x: 0, y: 0 }
     object.scale.setScalar(scale)
     const middle = math ? box.getCenter(new Vector3()).multiplyScalar(scale) : new Vector3()
@@ -88,6 +96,7 @@ export function addWorkTable(scene: Scene, world: World, setup: Setup, [x, y, z]
       object.add(...slots)
       setup.slots![id] = slots
     }
+    if (board?.slots) setup.slots![id] = board.slots
     return { id, holder }
   })
   const holding = items.flatMap(({ id, equipment }) =>
@@ -128,8 +137,9 @@ export function addWorkTable(scene: Scene, world: World, setup: Setup, [x, y, z]
     }
   }
 
-  return () => {
+  return (frame) => {
     for (const item of items) {
+      item.board?.update(frame)
       if (item.mark) item.mark.visible = world.value(item.id, 'marked') === true
       if (!item.follow) continue
       const { controls = [] } = world.thing(item.id)

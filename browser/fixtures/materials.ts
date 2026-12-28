@@ -60,3 +60,13 @@ export const GRAPHS: Lab['materials'] = [
   material('graph-board', 1, { lines: 2, 'dot-1-x': 1, 'dot-1-y': 4 }, 'line-graph'),
   material('bar-chart'),
 ]
+
+/** A robot with a program, and a network. */
+export const BOARDS: Lab['materials'] = [
+  material('program-board', 1, { 'goal-column': 2, 'goal-row': 3, 'wall-1-column': 3, 'wall-1-row': 3 }),
+  material('block-forward', 3),
+  material('block-right', 2),
+  material('block-repeat'),
+  material('block-end'),
+]
+export const NETWORK: Lab['materials'] = [material('network-board')]

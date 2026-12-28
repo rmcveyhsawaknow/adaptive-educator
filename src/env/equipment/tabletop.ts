@@ -2,6 +2,8 @@ import type { Lab } from '../../schema/content'
 import { World, type Reading, type Station, type Thing } from '../interaction/world'
 import { inches } from './inches'
 import { MATH_TABLE, simulateMath } from './math-table'
+import { NETWORK, simulateNetwork } from './network'
+import { PROGRAM, simulateProgram } from './program'
 import { midSentence, outfit, type Catalog } from './outfit'
 
 // Things for work at a table: labs in the study nook, the classroom, the museum and at historic places.
@@ -78,6 +80,8 @@ export const TABLETOP = {
     holds: { action: 'place', only: ['card'], capacity: 12 },
   },
   ...MATH_TABLE,
+  ...PROGRAM,
+  ...NETWORK,
   pencil: { name: 'pencil', about: 'A sharp pencil.', movable: true },
   highlighter: {
     name: 'highlighter',
@@ -119,6 +123,8 @@ export function tableRoom({ stations, things, start, materials }: TableRoom): Wo
   })
   simulate(world)
   simulateMath(world)
+  simulateProgram(world)
+  simulateNetwork(world)
   return world
 }
 

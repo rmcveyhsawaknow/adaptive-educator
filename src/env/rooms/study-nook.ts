@@ -221,9 +221,9 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
   return {
     scene,
     camera: new PerspectiveCamera(42, 1, 0.1, 40),
-    update() {
+    update(frame) {
       dress()
-      setTable()
+      setTable(frame)
     },
     surfaces: { wall, desk },
     interaction,

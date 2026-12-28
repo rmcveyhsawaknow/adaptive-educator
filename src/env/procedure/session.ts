@@ -72,7 +72,7 @@ const FREE: ReadonlySet<LabAction> = new Set(['inspect', 'pick-up', 'wear', 'mea
 const round = (seconds: number) => Math.round(seconds * 10) / 10
 
 /** Properties that describe the result of one attempt, and not of work that grows. */
-const JUDGED = /^bead-|-score$/
+const JUDGED = /^bead-|-score$|^(gems|number|goal-blocks)$/
 
 export class ProcedureSession {
   readonly procedure: Procedure

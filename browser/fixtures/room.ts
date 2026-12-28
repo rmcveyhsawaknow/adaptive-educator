@@ -6,7 +6,7 @@ import { ROOMS } from '../../src/env/registry'
 import type { GradeBand } from '../../src/schema/content'
 
 import { JOURNEY } from './journey'
-import { GLOBE, GRAPHS, MATERIALS, MATH, WOODWORK } from './materials'
+import { BOARDS, GLOBE, GRAPHS, MATERIALS, MATH, NETWORK, WOODWORK } from './materials'
 import { media, WING } from './wing'
 
 const query = new URLSearchParams(location.search)
@@ -19,8 +19,9 @@ const request = {
   journey: query.has('journey') ? JOURNEY : undefined,
   media,
   materials:
-    { box: WOODWORK, globe: GLOBE, math: MATH, graphs: GRAPHS }[query.get('materials')!] ??
-    (query.has('materials') ? MATERIALS : undefined),
+    { box: WOODWORK, globe: GLOBE, math: MATH, graphs: GRAPHS, boards: BOARDS, network: NETWORK }[
+      query.get('materials')!
+    ] ?? (query.has('materials') ? MATERIALS : undefined),
   gradeBand: (query.get('band') ?? undefined) as GradeBand | undefined,
 }
 const world = createWorld(request)

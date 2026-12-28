@@ -156,8 +156,8 @@ export const create: SceneModule['create'] = (_context, { gradeBand = '3-5' }, w
   return {
     scene,
     camera: new PerspectiveCamera(46, 1, 0.1, 40),
-    update({ elapsed, reducedMotion }) {
-      setTable()
+    update({ delta, elapsed, reducedMotion }) {
+      setTable({ delta, reducedMotion })
       const present = PRESENT[world.value('seating', 'company') as (typeof COMPANY)[number]]
       for (const [i, { object, upper }] of classmates.entries()) {
         object.visible = i < present

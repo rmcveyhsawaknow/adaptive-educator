@@ -154,8 +154,8 @@ export const create: SceneModule['create'] = ({ signal }, { bay, wing = EMPTY_WI
   return {
     scene,
     camera,
-    update() {
-      setTable()
+    update(frame) {
+      setTable(frame)
       for (const { x, group } of galleries.values()) {
         const near = (from: number) => Math.abs(x - from) < ROOM_WIDTH * 0.7
         // Walls hide the rooms next door, except from the way between them.

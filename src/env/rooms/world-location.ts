@@ -312,7 +312,7 @@ export const create: SceneModule['create'] = (_context, { bay, journey = EMPTY_J
     camera,
     update({ delta, reducedMotion }) {
       if (station !== world.station) arrive()
-      setTable()
+      setTable({ delta, reducedMotion })
       if (!room.visible) return
       const { turn, tilt } = goal()
       const k = reducedMotion ? 1 : 1 - Math.exp(-delta * 5)

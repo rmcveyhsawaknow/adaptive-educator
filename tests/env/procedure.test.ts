@@ -7,6 +7,7 @@ import { World } from '../../src/env/interaction/world'
 import { ProcedureSession, type Guidance, type Procedure, type Step } from '../../src/env/procedure/session'
 import { inches } from '../../src/env/equipment/inches'
 import { TABLETOP } from '../../src/env/equipment/tabletop'
+import { isBoard } from '../../src/env/equipment/board-models'
 import { buildMath, isMath } from '../../src/env/equipment/math-models'
 import { isSized, TABLETOP_MODELS } from '../../src/env/equipment/tabletop-models'
 import { placeFor, roomFor, ROOMS } from '../../src/env/registry'
@@ -222,7 +223,8 @@ describe('the work table', () => {
     for (const id of Object.keys(TABLETOP)) {
       expect(guide).toContain(`\`${id}\``)
       if (isMath(id)) expect(buildMath(id).object.name).toBe(id)
-      else if (!isSized(id)) expect(TABLETOP_MODELS.build(id).name).toBe(id)
+      // Boards are drawn from their world, in boards.test.ts.
+      else if (!isSized(id) && !isBoard(id)) expect(TABLETOP_MODELS.build(id).name).toBe(id)
     }
   })
 
@@ -277,6 +279,47 @@ describe('the work table', () => {
 })
 
 describe('steps', () => {
+  it('count a run of a program that gets only part of the way, but not one that cannot start', () => {
+    const gem = (at: number) => ({ [`gem-${at}-column`]: 1, [`gem-${at}-row`]: at + 1 })
+    const piece = (id: string, quantity = 1, values = {}) => ({
+      id,
+      name: id,
+      equipment: id,
+      quantity,
+      values,
+    })
+    const world = nook({
+      materials: [
+        piece('program-board', 1, { ...gem(1), ...gem(2) }),
+        piece('block-forward', 2),
+        piece('block-pick-up', 2),
+      ],
+    })
+    const collect: Step = {
+      id: 'collect',
+      instruction: 'Collect both gems.',
+      action: 'switch-on',
+      target: 'program-board',
+      check: { type: 'equals', property: 'gems', value: 2 },
+      feedback: 'One gem is left.',
+    }
+    const stage = { id: 'run', title: 'Run', ordered: false, steps: [collect] }
+    const { session } = start({ ...WELD, hazards: [], stages: [stage] } as Procedure, world)
+    const put = (...ids: string[]) => ids.forEach((id) => lay(world, id))
+    const lay = (on: World, id: string) => {
+      on.perform(`pick-up:${id}`)
+      on.perform('receive:program-board')
+    }
+    expect(world.perform('switch.on:program-board').done).toBe(false)
+    expect(session.feedback?.kind).not.toBe('miss')
+    put('block-forward', 'block-pick-up')
+    world.perform('switch.on:program-board')
+    expect(session.feedback).toEqual({ kind: 'miss', text: 'One gem is left.' })
+    put('block-forward-2', 'block-pick-up-2')
+    world.perform('switch.on:program-board')
+    expect(session.result).toMatchObject({ accuracy: 0.5 })
+  })
+
   it('counts a setting only when the learner checks it or goes on', () => {
     const { world, wear, session, of } = booth()
     wear('helmet')
