@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "drill-to-the-layer",
+  "title": "How old is the layer that the drill reaches?",
+  "industry": "mining-metals",
+  "skills": ["science.earth.geologic-time", "science.earth.rock-cycle"],
+  "scenario": "A crew drills into layers of old mud that turned to stone. In this place, 1 meter of rock took 20,000 years to form. They look for a layer with copper.",
+  "input": {
+    "ask": "How deep is the drill?",
+    "options": [
+      {
+        "label": "0 meters",
+        "result": 0,
+        "familiar": 0,
+        "says": "At the top lies the youngest rock."
+      },
+      {
+        "label": "50 meters",
+        "result": 1000,
+        "familiar": 0.5,
+        "says": "The drill has already gone back further than all written history."
+      },
+      {
+        "label": "200 meters",
+        "result": 4000,
+        "familiar": 2,
+        "says": "Deep layers are older, as long as nothing has turned them over."
+      },
+      {
+        "label": "500 meters",
+        "result": 10000,
+        "familiar": 5,
+        "says": "The guess still thinks in the time of people. Rock thinks in millions of years."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Age in thousands of years"
+  },
+  "method": {
+    "name": "Read the layers",
+    "about": "Multiply the depth by the time that one meter needed."
+  },
+  "familiar": {
+    "name": "Think in human time",
+    "about": "Guess that a meter of ground takes about ten years."
+  },
+  "leavesOut": [
+    "Layers form fast in some times and slowly in others.",
+    "Water can wear a layer away, so some years are missing."
+  ],
+  "numbers": "made-up"
+}

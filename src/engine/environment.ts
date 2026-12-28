@@ -3,8 +3,17 @@
 /** What kind of work a course asks the learner to do. */
 export type CourseKind = 'book' | 'trade' | 'science' | 'history' | 'geography'
 
+/** Rooms that a course asks for by name, because its kind alone does not lead there. */
+export const NAMED_ROOMS = ['field-station', 'test-hall'] as const
+
 export type EnvironmentId =
-  'classroom' | 'study-nook' | 'workshop' | 'science-lab' | 'museum' | 'world-location'
+  | 'classroom'
+  | 'study-nook'
+  | 'workshop'
+  | 'science-lab'
+  | 'museum'
+  | 'world-location'
+  | (typeof NAMED_ROOMS)[number]
 
 export interface LearnerSpacePreference {
   /** Book work happens with simulated classmates or in the learner's own space. */

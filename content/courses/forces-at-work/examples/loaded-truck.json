@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "loaded-truck",
+  "title": "How far does a loaded truck roll before it stops?",
+  "industry": "logistics",
+  "skills": ["science.forces.force-mass-motion"],
+  "scenario": "A truck drives at town speed. Its brakes push back with the same force every time. The driver has to know how the load changes the way to a stop.",
+  "input": {
+    "ask": "How heavy is the truck with its load?",
+    "options": [
+      {
+        "label": "5 tons",
+        "result": 10,
+        "familiar": 10,
+        "says": "The empty truck stops as the driver expects."
+      },
+      {
+        "label": "10 tons",
+        "result": 20,
+        "familiar": 10,
+        "says": "Twice the mass slows down half as fast. The truck needs twice the way."
+      },
+      {
+        "label": "15 tons",
+        "result": 30,
+        "familiar": 10,
+        "says": "The gap to the car in front has to grow with the load."
+      },
+      {
+        "label": "20 tons",
+        "result": 40,
+        "familiar": 10,
+        "says": "A driver who trusts the feel of the empty truck could hit the car in front."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Gap the driver leaves",
+    "unit": "m"
+  },
+  "method": {
+    "name": "Force and mass",
+    "about": "The same force changes a larger mass more slowly. Work out the way with the mass."
+  },
+  "familiar": {
+    "name": "Same as empty",
+    "about": "Leave the gap that was enough for the empty truck."
+  },
+  "leavesOut": [
+    "The driver also needs time to react.",
+    "Wet roads and worn tires make the way longer.",
+    "Real brakes push harder when the truck is heavier."
+  ],
+  "numbers": "made-up"
+}

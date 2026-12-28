@@ -1,5 +1,5 @@
 // Test page that puts a study model in any room, the way a lesson does. ?room= &model= &quality= &flat
-import type { EnvironmentId } from '../../src/engine/environment'
+import { NAMED_ROOMS, type EnvironmentId } from '../../src/engine/environment'
 import type { QualityMode } from '../../src/env/core/quality'
 import { PlaceView } from '../../src/env/place-view'
 import { EnvironmentGuide, ROOMS } from '../../src/env/registry'
@@ -25,7 +25,10 @@ const KIND = {
   classroom: 'book',
   'study-nook': 'book',
   'world-location': 'geography',
+  'field-station': 'science',
+  'test-hall': 'science',
 } as const
+const NAMED: readonly string[] = NAMED_ROOMS
 const guide = new EnvironmentGuide(
   view,
   () => ({ space: room === 'classroom' ? 'shared' : 'private' }),
@@ -33,7 +36,12 @@ const guide = new EnvironmentGuide(
   ROOMS,
 )
 await guide.enter({
-  course: { environment: { kind: KIND[room] } },
+  course: {
+    environment: {
+      kind: KIND[room],
+      ...(NAMED.includes(room) && { room: room as (typeof NAMED_ROOMS)[number] }),
+    },
+  },
   ...(room === 'museum' && { wing: WING, media }),
   ...(room === 'world-location' && { journey: JOURNEY }),
   study: { id: 'thing', model, media: (file) => `/content/models/media/${id}/${file}` },

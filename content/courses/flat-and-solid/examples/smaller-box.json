@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "smaller-box",
+  "title": "Which box needs the least cardboard?",
+  "industry": "wholesale-distribution",
+  "skills": ["math.geometry.solids", "math.geometry.nets"],
+  "scenario": "A company sends 64 small cubes of soap. Each cube is one inch wide. The box can be long and flat or more like a cube.",
+  "input": {
+    "ask": "Which box holds the 64 cubes?",
+    "options": [
+      {
+        "label": "64 × 1 × 1",
+        "result": 258,
+        "familiar": 258,
+        "says": "A long stick has a lot of outside for what it holds."
+      },
+      {
+        "label": "16 × 4 × 1",
+        "result": 168,
+        "familiar": 258,
+        "says": "Flatter and wider already saves a lot of cardboard."
+      },
+      {
+        "label": "8 × 4 × 2",
+        "result": 112,
+        "familiar": 258,
+        "says": "The closer the sides are to each other, the less cardboard it takes."
+      },
+      {
+        "label": "4 × 4 × 4",
+        "result": 96,
+        "familiar": 258,
+        "says": "The cube holds the same soap with the least outside."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Cardboard",
+    "unit": "sq in",
+    "better": "less"
+  },
+  "method": {
+    "name": "Surface area",
+    "about": "Add the areas of all six sides, and compare the boxes."
+  },
+  "familiar": {
+    "name": "Keep the old box",
+    "about": "Use the long box that the company has always used."
+  },
+  "leavesOut": ["A box also needs flaps and glue.", "A long box may fit better on a truck."],
+  "numbers": "made-up"
+}

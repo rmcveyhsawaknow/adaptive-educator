@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "report-for-the-boss",
+  "title": "How soon does someone act on the report?",
+  "industry": "manufacturing",
+  "skills": ["ela.language.style", "ela.writing.technical-report"],
+  "scenario": "A worker found a crack in a machine and writes a report. The manager has many papers on the desk and gets through about one page of each a day. The report says what to do in one place.",
+  "input": {
+    "ask": "On which page does the advice stand?",
+    "options": [
+      {
+        "label": "Page 1",
+        "result": 1,
+        "familiar": 1,
+        "says": "The advice comes first. The manager can act on the first day."
+      },
+      {
+        "label": "Page 3",
+        "result": 1,
+        "familiar": 3,
+        "says": "The report waits until someone has time."
+      },
+      {
+        "label": "Page 6",
+        "result": 1,
+        "familiar": 6,
+        "says": "All the work is in there, and nobody gets to the point."
+      },
+      {
+        "label": "Page 10",
+        "result": 1,
+        "familiar": 10,
+        "says": "By then, the machine may have broken."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Days until someone acts",
+    "unit": "days",
+    "better": "less"
+  },
+  "method": {
+    "name": "Advice first",
+    "about": "Say on page 1 what is wrong, what to do, and by when. Put details after that."
+  },
+  "familiar": {
+    "name": "In the order it happened",
+    "about": "Tell the story from the first day to the end."
+  },
+  "leavesOut": [
+    "Something dangerous needs a call and a stop, not a report.",
+    "A specialist will want the details as well."
+  ],
+  "numbers": "made-up"
+}

@@ -4,7 +4,8 @@ import { SimulatedEngine } from './engine'
 import { report } from './report'
 import { Rng } from './rng'
 import { measure, population, simulate, SKILLS } from './run'
-import { DIMENSIONS } from './world'
+import type { FieldProfile } from '../../../src/engine/fit'
+import { DIMENSIONS, PATHWAYS } from './world'
 
 /** Thresholds from docs/adaptive/model.md. Change them there first. */
 
@@ -62,16 +63,18 @@ describe('simulated learners', { timeout: 60_000 }, () => {
 })
 
 describe('the engine', { timeout: 60_000 }, () => {
+  const typical = (strong: string[], interest: number[]) => ({
+    ...randomTraits(new Rng(3)),
+    grade: 8,
+    general: 0,
+    aptitude: DIMENSIONS.map((d) => (strong.includes(d) ? 1.2 : -0.5)),
+    interest,
+    readingDifficulty: 0,
+  })
+
   /** The best pathway family for a learner strong in the given dimensions with the given interests. */
   const families = (strong: string[], interest: number[]) => {
-    const traits = {
-      ...randomTraits(new Rng(3)),
-      grade: 8,
-      general: 0,
-      aptitude: DIMENSIONS.map((d) => (strong.includes(d) ? 1.2 : -0.5)),
-      interest,
-      readingDifficulty: 0,
-    }
+    const traits = typical(strong, interest)
     return Array.from(
       { length: 10 },
       (_, i) => simulate(traits, 50 + i, 12).engine.pathways()[0].pathway.family,
@@ -87,6 +90,32 @@ describe('the engine', { timeout: 60_000 }, () => {
   it('leads verbal and quantitative learners to advanced study', () => {
     const list = families(['verbal', 'quantitative'], [-1, 1.5, 0, 0, 0, -0.5])
     expect(share(list, 'advanced')).toBeGreaterThanOrEqual(0.9)
+  })
+
+  it('names different fields of study for different strengths, each with a reason', () => {
+    const fields = PATHWAYS.map((path): FieldProfile => ({
+      ...path,
+      kind: 'field',
+      title: path.id,
+      families: [path.family],
+      skills: [],
+      fields: [],
+    }))
+    const best = (strong: string[], interest: number[]) =>
+      Array.from({ length: 10 }, (_, i) => {
+        const { engine } = simulate(typical(strong, interest), 50 + i, 12)
+        const { fits } = engine.fields(fields)
+        for (const { reason } of fits) expect(reason).toMatch(/^You (are strong in|like) /)
+        return fits[0]?.profile.id
+      })
+    const often = (list: unknown[], ...ids: string[]) =>
+      list.filter((id) => ids.includes(String(id))).length / list.length
+    const maker = best(['mechanical', 'spatial'], [1.5, 0, 0, -0.5, -0.5, -0.5])
+    const thinker = best(['verbal', 'social'], [-1, 0, 0, 0.5, 1.5, -0.5])
+    const scientist = best(['scientific', 'quantitative'], [-0.5, 1.5, 0, 0, -0.5, 0])
+    expect(often(maker, 'welding', 'electrical', 'carpentry')).toBeGreaterThanOrEqual(0.9)
+    expect(often(thinker, 'law and humanities')).toBeGreaterThanOrEqual(0.9)
+    expect(often(scientist, 'mathematics and physics', 'life sciences')).toBeGreaterThanOrEqual(0.9)
   })
 
   it('recommends no pathway and names no strength before there is evidence', () => {

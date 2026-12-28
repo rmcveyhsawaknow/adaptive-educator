@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "map-for-the-crew",
+  "title": "How much cable does the crew need?",
+  "industry": "telecommunications",
+  "skills": ["math.geometry.scale-drawings", "math.ratios.proportions"],
+  "scenario": "A crew lays cable along a street. On the plan, 1 inch stands for 40 feet. They measure the plan and load the truck.",
+  "input": {
+    "ask": "How long is the line on the plan?",
+    "options": [
+      {
+        "label": "1 inch",
+        "result": 40,
+        "familiar": 40,
+        "says": "For one inch, the scale tells the length at once."
+      },
+      {
+        "label": "3 inches",
+        "result": 120,
+        "familiar": 90,
+        "says": "Three times the line means three times the cable."
+      },
+      {
+        "label": "5 inches",
+        "result": 200,
+        "familiar": 140,
+        "says": "Guessing by the look of the plan falls short. The crew would have to drive back."
+      },
+      {
+        "label": "8 inches",
+        "result": 320,
+        "familiar": 215,
+        "says": "The longer the line, the more a guess is off."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Feet of cable",
+    "unit": "ft"
+  },
+  "method": {
+    "name": "Use the scale",
+    "about": "Multiply the length on the plan by 40."
+  },
+  "familiar": {
+    "name": "Guess from the plan",
+    "about": "Guess the street from how it looks on paper."
+  },
+  "leavesOut": ["Cable goes up and down poles too.", "Crews take some extra for joints."],
+  "numbers": "made-up"
+}

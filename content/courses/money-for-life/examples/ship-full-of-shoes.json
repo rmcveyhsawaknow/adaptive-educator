@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "ship-full-of-shoes",
+  "title": "Who gains when the town buys from abroad?",
+  "industry": "wholesale-distribution",
+  "skills": ["social-studies.economics.global-trade"],
+  "scenario": "A trader can buy shoes from a factory in town for $50. A factory abroad makes them too, and the ship costs $8 a pair. The trader looks at the full price.",
+  "input": {
+    "ask": "What does the factory abroad ask?",
+    "options": [
+      {
+        "label": "$45",
+        "result": 50,
+        "familiar": 50,
+        "says": "With the ship, the shoes from abroad cost more. Buying in town wins."
+      },
+      {
+        "label": "$40",
+        "result": 48,
+        "familiar": 50,
+        "says": "Now it pays off by a little."
+      },
+      {
+        "label": "$30",
+        "result": 38,
+        "familiar": 50,
+        "says": "Customers save money. The workers in the town factory may lose their jobs."
+      },
+      {
+        "label": "$20",
+        "result": 28,
+        "familiar": 50,
+        "says": "The gap is large. Someone should ask how these shoes are made and who pays for that."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Price for one pair",
+    "unit": "dollars",
+    "better": "less"
+  },
+  "method": {
+    "name": "Compare the full price",
+    "about": "Add the ship to the price abroad, and buy where it is lower."
+  },
+  "familiar": {
+    "name": "Always in town",
+    "about": "Buy from the factory next door."
+  },
+  "leavesOut": [
+    "A tax on goods from abroad can change the result.",
+    "Money spent in town also pays wages there."
+  ],
+  "numbers": "made-up"
+}

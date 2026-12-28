@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "wall-insulation",
+  "title": "How much heat does the wall lose?",
+  "industry": "construction",
+  "skills": ["science.energy.heat-transfer"],
+  "scenario": "A family wants to pay less for heating. A builder can put foam into the outer wall. Each extra inch slows the heat down.",
+  "input": {
+    "ask": "How thick is the foam?",
+    "options": [
+      {
+        "label": "No foam",
+        "result": 800,
+        "familiar": 800,
+        "says": "Nothing has changed yet. The heat goes straight out."
+      },
+      {
+        "label": "1 inch",
+        "result": 400,
+        "familiar": 800,
+        "says": "The first inch helps the most."
+      },
+      {
+        "label": "3 inches",
+        "result": 200,
+        "familiar": 800,
+        "says": "The wall loses far less heat now. The next inch will save less than the first one did."
+      },
+      {
+        "label": "7 inches",
+        "result": 100,
+        "familiar": 800,
+        "says": "Still better, but each inch brings less. The builder asks whether the wall should get that thick."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Heat lost through the wall",
+    "unit": "watts",
+    "better": "less"
+  },
+  "method": {
+    "name": "Slow the heat down",
+    "about": "Add a layer that heat moves through slowly."
+  },
+  "familiar": {
+    "name": "Turn up the heater",
+    "about": "Keep the wall and make up for the heat that is lost."
+  },
+  "leavesOut": [
+    "Heat also leaves through windows, roof and gaps.",
+    "The foam itself costs money and energy."
+  ],
+  "numbers": "made-up"
+}
