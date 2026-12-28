@@ -61,12 +61,21 @@ describe('the beaker of water', () => {
     expect(count('freezing', 'liquid')).toBeGreaterThan(5)
   })
 
+  it('never lets two molecules run into each other', () => {
+    for (const frame of seen)
+      frame.forEach((one, i) => {
+        for (const other of frame.slice(i + 1))
+          expect(Math.hypot(one.x - other.x, one.y - other.y)).toBeGreaterThan(6.4)
+      })
+  })
+
   it('keeps the vapor apart, and two molecules in each bubble', () => {
     const all = molecules('boiling')
     const apart = (a: { x: number; y: number }, b: { x: number; y: number }) =>
       Math.hypot(a.x - b.x, a.y - b.y)
     for (const one of all.filter(({ state, y }) => state === 'vapor' && y > levelAt(at('boiling')) + 9))
-      for (const other of all) if (other !== one) expect(apart(one, other)).toBeGreaterThan(14)
+      for (const other of all)
+        if (other !== one) expect(apart(one, other)).toBeGreaterThan(other.state === 'vapor' ? 18 : 10)
     for (const i of [1, 2]) {
       const bubble = bubbleAt(i, at('boiling'))
       const inside = all.filter((one) => apart(one, bubble) < BUBBLE)

@@ -10,6 +10,8 @@ export const ROOM = { radius: 36, liquid: 42, ice: 46, lid: 92 }
 export const MANY = 20
 /** Molecules closer than this push each other away. */
 export const NEAR = 10.3
+/** The centers of two molecules never come closer than this. */
+export const APART = 8
 /** Bubbles of vapor, and drops at the lid. Each bubble brings up two molecules, and each drop takes some down. */
 export const BUBBLES = [0.49, 0.55, 0.575] as const
 export const BUBBLE = 11
@@ -303,6 +305,30 @@ export function follow(count: number): Molecule[][] {
       one.vy = (one.vy + fy) * 0.93
       one.x += one.vx
       one.y += one.vy
+    }
+    // Nobody passes through anybody. Those in the ice, in a bubble or in a drop push the others away
+    const held = (one: (typeof list)[number]) =>
+      (one.site !== undefined && phase < 0.5) ||
+      one.state === 'drop' ||
+      (one.state === 'vapor' && one.bubble < 3 && !bubbleAt(one.bubble, phase).done)
+    for (let round = 0; round < 8; round++) {
+      list.forEach((one, i) => {
+        for (const other of list.slice(i + 1)) {
+          const [dx, dy] = [one.x - other.x, one.y - other.y]
+          const far = hypot(dx, dy) || 1e-3
+          if (far >= APART) continue
+          const [a, b] = [held(one) ? 0 : 1, held(other) ? 0 : 1]
+          const push = (APART - far) / far / max(1, a + b)
+          one.x += dx * push * a
+          one.y += dy * push * a
+          other.x -= dx * push * b
+          other.y -= dy * push * b
+        }
+      })
+      for (const one of list) {
+        one.x = max(-31.5, min(31.5, one.x))
+        one.y = max(4, min(ROOM.lid - 4, one.y))
+      }
     }
     if (tick % inner === 0) {
       const shake = shakeAt(heat)
