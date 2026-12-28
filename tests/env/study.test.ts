@@ -48,6 +48,20 @@ describe('a study model in a room', () => {
     expect(made.find(({ id }) => id === 'engine-piston')!.about).toMatch(/slides up and down/)
   })
 
+  it('says "the" once, also for a model whose name starts with it', () => {
+    const sun = { ...PETROL_ENGINE, name: 'The Sun' }
+    const [thing] = things(sun, 'sun', 'bench')
+    // The panel writes "About the ..." with this name.
+    expect(thing).toMatchObject({ name: 'Sun', label: 'The Sun' })
+    const world = new World({
+      stations: [{ id: 'bench', name: 'bench' }],
+      things: things(sun, 'sun', 'bench'),
+    })
+    const labels = world.actionsFor('sun').map(({ label }) => label)
+    expect(labels).toContain('Switch on the motion of the Sun')
+    expect(labels.join()).not.toMatch(/the the/i)
+  })
+
   it('works through the same world as every other thing, so a lab can check its view', () => {
     const world = new World({
       stations: [{ id: 'bench', name: 'bench' }],

@@ -1,0 +1,278 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "venturi-meter",
+  "name": "Venturi meter",
+  "kind": "machine",
+  "summary": "A pipe that gets narrow and then slowly wide again. Three glass tubes show the pressure, and from it you can tell how much water flows.",
+  "cut": {
+    "axis": "z",
+    "at": 0.0004,
+    "keeps": -1,
+    "removes": "the front half of the pipe wall and the rings"
+  },
+  "groups": [
+    {
+      "id": "way",
+      "name": "The way of the water"
+    },
+    {
+      "id": "pressure",
+      "name": "What shows the pressure"
+    },
+    {
+      "id": "holding",
+      "name": "What holds it"
+    },
+    {
+      "id": "water",
+      "name": "Water"
+    }
+  ],
+  "parts": [
+    {
+      "id": "pipe-ends",
+      "name": "Pipe ends",
+      "about": "The straight ends, 50 mm wide inside. Each has a flat ring, the flange, for the next pipe.",
+      "layer": "shell",
+      "group": "way",
+      "sources": ["usbr"]
+    },
+    {
+      "id": "narrowing-cone",
+      "name": "Narrowing cone",
+      "about": "Here the pipe gets narrow in a short way. The water has to speed up.",
+      "layer": "shell",
+      "group": "way",
+      "sources": ["doe"]
+    },
+    {
+      "id": "throat",
+      "name": "Throat",
+      "about": "The narrowest part, 25 mm wide. That is half the width of the pipe, and a quarter of its cross section.",
+      "layer": "shell",
+      "group": "way",
+      "sources": ["doe", "usbr"]
+    },
+    {
+      "id": "widening-cone",
+      "name": "Widening cone",
+      "about": "It gets wide again, more slowly than the first cone gets narrow. So the water calms down with few swirls.",
+      "layer": "shell",
+      "group": "way",
+      "sources": ["doe", "usbr"]
+    },
+    {
+      "id": "ring-chambers",
+      "name": "Ring chambers",
+      "about": "Hollow rings around the pipe at three places. Each joins the holes around the pipe, so its tube shows their average pressure.",
+      "layer": "shell",
+      "group": "pressure",
+      "sources": ["chamber"]
+    },
+    {
+      "id": "small-holes",
+      "name": "Small holes",
+      "about": "Narrow holes that lead through the wall into a ring chamber. They let the pressure out, and hardly any water moves in them.",
+      "layer": "inside",
+      "group": "pressure",
+      "sources": ["chamber"]
+    },
+    {
+      "id": "glass-tubes",
+      "name": "Glass tubes",
+      "about": "One stands on each ring chamber. They are open at the top. The higher the pressure below, the higher the water stands.",
+      "layer": "outside",
+      "group": "pressure",
+      "sources": ["doe"]
+    },
+    {
+      "id": "water-columns",
+      "name": "Water in the tubes",
+      "about": "Blue columns. Their tops show the pressure at three places at one glance.",
+      "layer": "outside",
+      "group": "pressure",
+      "sources": ["doe"]
+    },
+    {
+      "id": "board",
+      "name": "Board with lines",
+      "about": "A board behind the tubes. From one line to the next are 20 mm.",
+      "layer": "outside",
+      "group": "pressure",
+      "sources": ["doe"]
+    },
+    {
+      "id": "water-slices",
+      "name": "Slices of water",
+      "about": "Blue slices that show how the water moves. Each holds the same amount of water. In the throat it gets long and thin.",
+      "layer": "inside",
+      "group": "water",
+      "sources": ["doe"]
+    },
+    {
+      "id": "flow-arrow",
+      "name": "Flow arrow",
+      "about": "A red arrow before the inlet. It is there while water flows.",
+      "layer": "outside",
+      "group": "water",
+      "sources": ["doe"]
+    },
+    {
+      "id": "bolts",
+      "name": "Bolts",
+      "about": "They go through the flanges and hold the next pipes.",
+      "layer": "outside",
+      "group": "holding",
+      "sources": ["usbr"],
+      "cut": true
+    },
+    {
+      "id": "feet",
+      "name": "Feet",
+      "about": "They hold the meter level. So height plays no part, and only speed changes the pressure.",
+      "layer": "outside",
+      "group": "holding",
+      "sources": ["usbr"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "still",
+      "name": "Still water",
+      "body": "A valve is shut, and nothing flows. The water stands at the same height in all three tubes.",
+      "parts": ["glass-tubes", "water-columns", "board", "water-slices"],
+      "at": 0.06,
+      "sources": ["doe"]
+    },
+    {
+      "id": "speeds-up",
+      "name": "Narrow means fast",
+      "body": "Now the water flows at 0.25 m/s. Watch one slice. In the throat it gets long and thin, and it moves four times as fast. The same water has to pass everywhere.",
+      "parts": ["water-slices", "throat", "flow-arrow"],
+      "at": 0.36,
+      "sources": ["doe"]
+    },
+    {
+      "id": "pressure-falls",
+      "name": "Fast means less pressure",
+      "body": "Look at the tube on the throat. Its water stands about 48 mm lower than in the first tube. To make the water faster, some of its pressure is used.",
+      "parts": ["water-columns", "glass-tubes", "board", "throat", "water-slices"],
+      "at": 0.46,
+      "sources": ["doe", "usbr"]
+    },
+    {
+      "id": "comes-back",
+      "name": "Most of it comes back",
+      "body": "Behind the throat, the water slows down, and the pressure rises again. The third tube stands almost as high as the first. A little is lost.",
+      "parts": ["widening-cone", "water-columns", "glass-tubes", "board", "water-slices"],
+      "at": 0.58,
+      "sources": ["usbr"]
+    },
+    {
+      "id": "twice",
+      "name": "Twice the flow",
+      "body": "Now twice as much water flows. The difference between the first two tubes is not twice as large, but four times: about 191 mm.",
+      "parts": ["water-columns", "glass-tubes", "board", "flow-arrow", "water-slices"],
+      "at": 0.82,
+      "sources": ["doe"]
+    }
+  ],
+  "speed": {
+    "from": 0.05,
+    "to": 0.05
+  },
+  "settings": [
+    {
+      "property": "speed",
+      "name": "speed in the pipe",
+      "min": 0,
+      "max": 0.5,
+      "step": 0.05,
+      "value": 0.25,
+      "unit": "m/s"
+    }
+  ],
+  "readings": [
+    {
+      "property": "throat-speed",
+      "name": "speed in the throat",
+      "setting": "speed",
+      "from": 0,
+      "to": 2,
+      "unit": "m/s"
+    },
+    {
+      "property": "flow",
+      "name": "flow",
+      "setting": "speed",
+      "from": 0,
+      "to": 0.982,
+      "unit": "L/s"
+    }
+  ],
+  "facts": [
+    {
+      "text": "Half the width means a quarter of the cross section. So the water in the throat is always four times as fast as in the pipe.",
+      "sources": ["doe"]
+    },
+    {
+      "text": "The meter has no moving parts. But dirt can block its small holes.",
+      "sources": ["usbr"]
+    },
+    {
+      "text": "Four times the difference means twice the flow. So the flow goes with the square root of the difference.",
+      "sources": ["doe"]
+    },
+    {
+      "text": "Real water loses a little on its way. So the flow is a bit smaller than the simple formula says. The handbook uses a factor of 0.98.",
+      "sources": ["doe"]
+    }
+  ],
+  "simplifies": [
+    "Only some slices of the water are drawn. Real water fills the whole pipe, without gaps.",
+    "The slices have flat ends and the same speed everywhere across the pipe. Real water is slower at the wall.",
+    "The slices move more slowly on the screen than real water would.",
+    "The slider does not move the picture. The steps show 0.25 and 0.5 m/s.",
+    "The small holes are drawn as dark pins, so that they can be seen. They are wider than in a real meter, and the holes at the front are left out.",
+    "The loss behind the throat is an assumed value, a tenth of the difference.",
+    "In real meters, pipes often lead to a gauge in place of the open glass tubes.",
+    "The sizes, the bolts and the feet are our choice. Real meters often have a longer widening cone and a shorter throat.",
+    "The holes are joined by a hollow ring here. Other meters join them with small pipes.",
+    "The openings between the tubes and the ring chambers, and the water inside the chambers, are left out.",
+    "Seals, valves and the pipes before and behind are left out. The colors only tell the parts apart."
+  ],
+  "sources": [
+    {
+      "id": "doe",
+      "title": "Bernoulli’s Equation, from the DOE Fundamentals Handbook DOE-HDBK-1012/3-92",
+      "publisher": "US Department of Energy, on EngineeringLibrary.org",
+      "url": "https://engineeringlibrary.org/reference/bernoullis-equation-fluid-flow-doe-handbook",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "A venturi is a flow measuring device that consists of a gradual contraction followed by a gradual expansion."
+      ]
+    },
+    {
+      "id": "usbr",
+      "title": "Water Measurement Manual, chapter 14: Measurements in Pressure Conduits",
+      "publisher": "US Bureau of Reclamation",
+      "url": "https://www.usbr.gov/tsc/techreferences/mands/wmm/chap14_03.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["suppress exit turbulence with a gradually expanding tube boundary"]
+    },
+    {
+      "id": "chamber",
+      "title": "Piezometers for Flow Measurement; Level Gauges",
+      "publisher": "Control Global",
+      "url": "https://www.controlglobal.com/measure/flow/article/11381821/piezometers-for-flow-measurement-level-gauges",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The piezometer consists of several holes in the plane of the tap locations.",
+        "Each set of holes is connected to obtain their average pressure."
+      ]
+    }
+  ]
+}

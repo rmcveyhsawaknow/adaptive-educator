@@ -13,6 +13,7 @@ import { hrefTo } from '../router.ts'
 import type { AppContext, Learner, Screen, ShowScreen } from '../screen.ts'
 import { speakable } from '../text/speakable.ts'
 import { bandOf, greeting, loadDashboard, type Dashboard } from './dashboard/load.ts'
+import { chosenLine } from './fields/choose.ts'
 import { fieldsLink } from './fields/link.ts'
 import { compare } from './paths/compare.ts'
 import { detail } from './paths/detail.ts'
@@ -180,6 +181,7 @@ async function suggested(
             pathLinks(followed, whyFollowed, { notes }),
           ]
         : []),
+      data && chosenLine(data),
       ...middle().flat(),
       bandOf(learner) === 'adult' &&
         cards.length > 1 &&
