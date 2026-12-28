@@ -1,0 +1,312 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "from-smog-to-steel",
+  "title": "From smog to steel",
+  "summary": "Take a policy apart: problem, goal, tool and outcome.",
+  "skills": ["social-studies.civics.policy-outcomes"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sides",
+        "type": "choice",
+        "skills": ["social-studies.civics.constitution-debates"],
+        "prompt": "A judge says: “The words must fit the world of today.” Which view is this close to?",
+        "options": [
+          {
+            "id": "a",
+            "text": "originalism",
+            "feedback": "It asks for the *first* meaning."
+          },
+          {
+            "id": "b",
+            "text": "the living Constitution"
+          },
+          {
+            "id": "c",
+            "text": "neither, because judges have no views",
+            "feedback": "Judges differ in how they read."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Is the judge looking back or looking at today?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It applies the old principle to new things.",
+        "difficulty": 2.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Twenty million people",
+      "body": "April 22, 1970. Twenty million Americans go outside to demand cleaner air and water. It is the first Earth Day. At the end of the same year, a much stricter Clean Air Act becomes law. New cars must give off 90% less of some gases within five years. Car makers still have to find a way.",
+      "sources": ["epa-birth", "epa-timeline"]
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "Take it apart",
+      "image": {
+        "src": "media/policy-chain.svg",
+        "alt": "Boxes with arrows. Problem: smog. Goal: 90% less. Tool: a rule for new cars. Outcomes: what really happened. An arrow leads from outcomes back to problem."
+      },
+      "body": "A **policy** is a plan of action by a government. You can take every policy apart: What is the *problem*? What is the *goal*? What is the *tool*, such as a rule, a tax or money? And what is the **outcome**, the thing that really happens? The outcome shows whether the problem is solved."
+    },
+    {
+      "id": "open",
+      "type": "scene",
+      "title": "The answer to a law",
+      "cue": "show",
+      "target": "catalytic-converter",
+      "model": "catalytic-converter",
+      "view": "cutaway",
+      "body": "This is what most car makers built to meet the goal: a *catalytic converter*. It sits in the exhaust pipe. The front half is cut away. Exhaust from the engine flows in on the left. Turn it, and look at the narrow channels. This is a later type, with a sensor. The first ones, from 1975, could do less.",
+      "sources": ["letstalk", "epa-timeline"]
+    },
+    {
+      "id": "split",
+      "type": "scene",
+      "title": "What the law did not say",
+      "cue": "show",
+      "target": "catalytic-converter",
+      "model": "catalytic-converter",
+      "view": "cutaway",
+      "step": "split",
+      "body": "On the walls of the channels sit tiny grains of precious metal. There, harmful gases turn into less harmful ones. The metal has to be hot. A cold converter does little. The law did not name this machine. It named only the *result*, and engineers found the way.",
+      "sources": ["letstalk"]
+    },
+    {
+      "id": "leave",
+      "type": "scene",
+      "title": "What still comes out",
+      "cue": "show",
+      "target": "catalytic-converter",
+      "model": "catalytic-converter",
+      "view": "cutaway",
+      "step": "leave",
+      "body": "Mostly nitrogen, water and carbon dioxide leave the pipe, with a small rest of harmful gases. Carbon dioxide is not a poison in small amounts, but it warms the Earth. Keep this in mind for the argument about the EPA.",
+      "sources": ["letstalk"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Take the policy of 1970 apart.",
+      "work": [
+        "Problem: Exhaust makes the air of the cities harmful.",
+        "Goal: 90% less of some gases from new cars within five years.",
+        "Tool: a rule for car makers that sets the result, and not the machine.",
+        "Outcome to check: How clean are new cars? How clean is the *air*? What did it cost?"
+      ],
+      "answer": "Notice the two questions about the outcome. A new car can be clean while the air stays bad, for example if people drive twice as much.",
+      "sources": ["epa-birth", "epa-timeline"]
+    },
+    {
+      "id": "try-parts",
+      "type": "check",
+      "title": "Name the parts",
+      "item": {
+        "id": "policy-parts",
+        "type": "match",
+        "skills": ["social-studies.civics.policy-outcomes"],
+        "prompt": "A made-up city wants fewer plastic bags in its river. Match each sentence with its part of the policy.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Half as many bags in the river by 2030",
+            "right": "goal"
+          },
+          {
+            "id": "p2",
+            "left": "Shops must charge 10 cents for each bag.",
+            "right": "tool"
+          },
+          {
+            "id": "p3",
+            "left": "In 2030, divers count 60% fewer bags.",
+            "right": "outcome"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What do they want, what do they do, and what is seen in the end?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The goal is what the city wants. The tool is what it does. The outcome is what happens.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "which-tool",
+          "type": "choice",
+          "skills": ["social-studies.civics.policy-outcomes"],
+          "prompt": "Which one is a *tool* of a policy?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a tax on sugary drinks"
+            },
+            {
+              "id": "b",
+              "text": "healthier teeth",
+              "feedback": "This is a goal, or an outcome."
+            },
+            {
+              "id": "c",
+              "text": "too much sugar in drinks",
+              "feedback": "This is the problem."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one can a government *do*?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A tax, a rule and money are typical tools.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "why-result",
+          "type": "choice",
+          "skills": ["social-studies.civics.policy-outcomes"],
+          "prompt": "The law of 1970 set a result and did not name a machine. What is an *advantage* of this?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nobody has to check the cars.",
+              "feedback": "Someone must still test them."
+            },
+            {
+              "id": "b",
+              "text": "Every company has to build the same thing.",
+              "feedback": "It is the other way around."
+            },
+            {
+              "id": "c",
+              "text": "Companies can look for the best way."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What if someone finds a better idea next year?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If a better machine comes along, the law does not have to change.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "try-gap",
+      "type": "check",
+      "title": "The car and the air",
+      "item": {
+        "id": "car-or-air",
+        "type": "choice",
+        "skills": ["social-studies.civics.policy-outcomes"],
+        "prompt": "New cars get 50% cleaner, but people drive twice as many miles in them. (This example is made up.) How much less do these cars pollute the air in all?",
+        "options": [
+          {
+            "id": "a",
+            "text": "50% less, because each car is cleaner",
+            "feedback": "Count the miles, too."
+          },
+          {
+            "id": "b",
+            "text": "0% less: the amount stays the same"
+          },
+          {
+            "id": "c",
+            "text": "100% less",
+            "feedback": "Then no gas would come out."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Try it with 10 grams per mile and 100 miles.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Half as much per mile, times twice as many miles, is the same amount.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "left-over",
+          "type": "numeric",
+          "skills": ["social-studies.civics.policy-outcomes"],
+          "prompt": "A car gave off 80 grams of a gas per trip. The rule asks for 90% less. (This example is made up.) How many grams are still allowed?",
+          "answer": 8,
+          "unit": "grams",
+          "hints": [
+            {
+              "text": "How much is 10% of 80?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "90% of 80 is 72, and 80 − 72 = 8.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 72,
+              "feedback": "This is how much must go away. What is left?"
+            },
+            {
+              "answer": 10,
+              "feedback": "Take 10% *of 80*."
+            }
+          ]
+        },
+        {
+          "id": "three-times",
+          "type": "numeric",
+          "skills": ["social-studies.civics.policy-outcomes"],
+          "prompt": "Each car gives off 90% less than before. But there are 3 times as many miles. (This example is made up.) What percent of the old amount do all cars give off now?",
+          "answer": 30,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "What percent is left per mile? Then multiply by the miles.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10% per mile, times 3, is 30%.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 270,
+              "feedback": "Use what is *left* per mile, and not what is gone."
+            },
+            {
+              "answer": 10,
+              "feedback": "Now count the miles, too."
+            },
+            {
+              "answer": 70,
+              "feedback": "This is how much less it is. What is left?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Did it work?” You compare what was planned with what happened."
+    }
+  ]
+}
