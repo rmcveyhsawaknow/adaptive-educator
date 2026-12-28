@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "tide-for-the-crane",
+  "title": "How much room is there under the bridge?",
+  "industry": "construction",
+  "skills": ["math.functions.trig-functions"],
+  "scenario": "A floating crane has to pass under a bridge. The water rises and falls like a wave, once in 12 hours. At middle water there are 20 meters of room, and the tide moves the water up or down by 3 meters.",
+  "input": {
+    "ask": "How many hours after low water does it arrive?",
+    "options": [
+      {
+        "label": "0 hours",
+        "result": 23,
+        "familiar": 20,
+        "says": "At low water there is the most room. The crane should be there now."
+      },
+      {
+        "label": "3 hours",
+        "result": 20,
+        "familiar": 20,
+        "says": "The water stands halfway. Here the average is exactly right."
+      },
+      {
+        "label": "6 hours",
+        "result": 17,
+        "familiar": 20,
+        "says": "High water leaves the least room. The average hides the one hour that matters."
+      },
+      {
+        "label": "10 hours",
+        "result": 21.5,
+        "familiar": 20,
+        "says": "The water falls again, and the room comes back."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Room under the bridge",
+    "unit": "m"
+  },
+  "method": {
+    "name": "Model it as a wave",
+    "about": "Use a cosine with a middle of 20, a swing of 3 and a period of 12 hours."
+  },
+  "familiar": {
+    "name": "Use the average",
+    "about": "Plan with the middle water level."
+  },
+  "leavesOut": ["Storms and river water change the level.", "Real tides have more than one wave in them."],
+  "numbers": "made-up"
+}

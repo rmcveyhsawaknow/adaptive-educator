@@ -87,6 +87,20 @@ const PLACES: Record<EnvironmentId, { wall: number; shapes: Shape[] }> = {
       ...room(COLOR.leaf, COLOR.oak),
     ],
   },
+  'test-hall': {
+    wall: COLOR.concrete,
+    shapes: [
+      [
+        COLOR.slate,
+        rect(0, 0, 400, 14) + rect(40, 14, 6, 100) + rect(200, 14, 6, 100) + rect(354, 14, 6, 100),
+      ],
+      [COLOR.teal, rect(66, 40, 12, 110) + rect(118, 40, 12, 110) + rect(60, 34, 76, 12)],
+      [COLOR.steel, rect(92, 46, 12, 34) + rect(92, 104, 12, 46) + rect(96, 80, 4, 24)],
+      [COLOR.daylight, rect(230, 76, 110, 36)],
+      [COLOR.denim, `M222 70h126v8h-126zM222 110h126v8h-126zM240 118h8v32h-8zM322 118h8v32h-8z`],
+      ...room(COLOR.slate, COLOR.concrete),
+    ],
+  },
   museum: {
     wall: COLOR.aubergine,
     shapes: [
