@@ -143,7 +143,7 @@ export interface FitsOf {
 export const fitOf = (fits: FitsOf | undefined, { kind, place }: Entry): Fit | undefined =>
   fits?.marked[kind].find(({ profile }) => profile.id === keyOf(kind, place.id))
 /** Where the engine keeps its profile of a field or an industry. */
-const keyOf = (kind: Kind, id: string) => (kind === 'industries' ? industryKey(id) : id)
+export const keyOf = (kind: Kind, id: string) => (kind === 'industries' ? industryKey(id) : id)
 
 /** Undefined for a learner who is too young to be told, below grade 6. Their grown-ups are. */
 export function fitsFor(
