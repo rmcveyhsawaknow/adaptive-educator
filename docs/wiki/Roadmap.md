@@ -1,4 +1,4 @@
-This page gives the direction and the order. The [status page](Status) shows progress, and the [issues](https://github.com/rmcveyhsawaknow/adaptive-educator/issues) are the source of truth for the work. There are no promised dates.
+This page gives the direction and the order. The [status page](Status) shows progress, and the [issues](https://github.com/rmcveyhsawaknow/adaptive-educator/issues) are the source of truth for the work. There are no promised dates. The [community board](Community-board) sorts the same work for learners, parents, educators, employers and funders.
 
 _Order last checked on December 28, 2026._
 

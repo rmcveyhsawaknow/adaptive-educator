@@ -21,7 +21,7 @@ To apply or update it, the owner opens Settings, Rules, Rulesets, New ruleset, I
 
 ## Issues
 
-- Every change starts from an issue. Use the issue forms. Anyone can ask for a course or a study field with the [request form](.github/ISSUE_TEMPLATE/course-request.yml).
+- Every change starts from an issue. Use the issue forms. Anyone can ask for a course or a study field with the [request form](.github/ISSUE_TEMPLATE/course-request.yml), or offer help with the [contributor form](.github/ISSUE_TEMPLATE/contribute.yml). To talk to the developer first, use [Discussions](https://github.com/rmcveyhsawaknow/adaptive-educator/discussions).
 - Each issue has one `domain:*` label, a `type:*` label, a `priority:*` label and a milestone, and is listed in its milestone epic.
 - Issues say what they depend on and what they unblock. Do not start one whose dependencies are still open.
 
@@ -46,6 +46,10 @@ See [docs/release.md](docs/release.md).
 ## Wiki
 
 The wiki is written in [docs/wiki](docs/wiki). A workflow copies it to GitHub after each merge into `develop`, so change it there and not in the wiki. Lists, numbers and pictures of study models are filled in by `scripts/build-wiki.ts`. Pictures of the app are taken with `npm run wiki:pictures`: run it again when a screen or a room changes a lot. When the order of work changes, update `docs/wiki/Roadmap.md` in the same pull request.
+
+## Community board
+
+`scripts/board-rules.ts` sorts every issue for the [community board](docs/community-board.md) and the audience pages of the wiki. Add a line there when you add a milestone.
 
 ## Agents
 
