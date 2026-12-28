@@ -39,4 +39,6 @@ What is open today stays when it still makes sense, so a choice mostly changes t
 
 ## For content authors
 
+The order of `industries` in a field matters. The first two are the industries it mainly leads to, and the profile of an industry comes from such fields. An industry that no field names that early uses the ones that name it soonest.
+
 A field takes its profile from the pathways that name it. Without one it uses its courses, so a field with neither never fits anyone. The weights of a course's skills then decide, which is less exact than a pathway.
