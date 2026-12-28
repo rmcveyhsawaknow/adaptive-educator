@@ -64,7 +64,7 @@ export interface Room {
   world(): Promise<WorldModule>
   scene(): Promise<SceneModule>
   /** What the scene downloads only for a lab: the table with its materials. */
-  table?(): Promise<unknown>
+  table?(materials: Lab['materials']): Promise<unknown>
   /** What else the room is built from, apart from the variant and bay. It is built again when one changes. */
   follows?: ('gradeBand' | 'materials' | 'wing' | 'journey')[]
   /** Words that stand beside the room in 3D and in 2D. */
@@ -111,6 +111,9 @@ export const ROOMS: Rooms = {
   'science-lab': {
     world: () => import('./rooms/science-lab.world'),
     scene: () => import('./rooms/science-lab'),
+    // Most labs here need none.
+    table: async (materials) =>
+      (await import('./rooms/science-lab.world')).needsTable(materials) && table(),
     words: () => import('./lab/notebook'),
     follows: ['materials'],
   },
@@ -314,7 +317,7 @@ export class EnvironmentGuide {
     // The scene is not needed in 2D, and it brings three.js with it.
     const flat = this.#view.state.flat
     const parts: (Promise<unknown> | undefined)[] = [room.world()]
-    if (!flat) parts.push(room.scene(), setting.materials && room.table?.())
+    if (!flat) parts.push(room.scene(), setting.materials && room.table?.(setting.materials))
     Promise.all(parts).catch(() => {})
   }
 }

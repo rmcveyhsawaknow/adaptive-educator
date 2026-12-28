@@ -666,6 +666,24 @@ test('a robot follows a program of blocks, and a network shows the way of a mess
   expect((await picture()) === whole).toBe(false)
 })
 
+test('a science lab has a table for cards, which stays within the scene budget', async ({ page }) => {
+  await openFixture(page, 'room.html?room=science-lab&bay=discovery-table&materials=findings')
+  await page.waitForFunction(() => window.room)
+  const table = page.getByRole('button', { name: /work table/ }).first()
+  await table.click()
+  await page.getByRole('button', { name: 'Pick up the makes food' }).first().click()
+  const calls = await page.evaluate(() => {
+    const { stage, world } = window.room
+    world.perform('receive:jobs')
+    stage.pause()
+    for (let i = 0; i < 40; i++) stage.step(100)
+    return stage.stats.drawCalls
+  })
+  expect(await page.evaluate(() => window.room.world.placeOf('gives-food'))).toMatchObject({ id: 'jobs' })
+  expect(calls).toBeGreaterThan(5)
+  expect(calls).toBeLessThanOrEqual(100)
+})
+
 test('pictures and letters go into a row, and the learner moves them', async ({ page }) => {
   await openFixture(page, 'room.html?room=classroom&materials=pictures')
   await page.waitForFunction(() => window.room)

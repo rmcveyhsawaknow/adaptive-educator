@@ -12,6 +12,7 @@ import {
 } from 'three'
 import { FOAM, Particles } from '../effects'
 import { fireExtinguisher, firstAidKit } from '../equipment/models'
+import { setTableIn } from '../equipment/set-table'
 import { buildShop, placed, WALL, type Bay } from '../equipment/shop'
 import { COLOR, Kit, SAFETY, SIZE, type Vec3 } from '../look'
 import type { SceneModule } from '../registry'
@@ -336,7 +337,7 @@ const INDICATORS: Record<string, Vec3> = {
 /** A pendulum swings this many times for show, however many were timed. */
 const SWINGS_SHOWN = 3
 
-export const create: SceneModule['create'] = (_context, _request, world) => {
+export const create: SceneModule['create'] = async (_context, { bay = '' }, world) => {
   const shop = buildShop(world, {
     bays: BAYS,
     models: LAB_MODELS,
@@ -344,6 +345,7 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
     ends: COLOR.plaster,
     floor: 0xd5d3c8,
     post: COLOR.plaster,
+    tableBay: Object.hasOwn(BAYS, bay) ? bay : 'safety-station',
   })
   const { scene, camera, objects, views, slots } = shop
   const all = (equipment: string) =>
@@ -526,6 +528,7 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
     }
   }
 
+  const setTable = await setTableIn(scene, world, shop, shop.tableAt)
   const update = (delta: number, reducedMotion: boolean) => {
     for (const step of follow) step(delta, reducedMotion)
   }
@@ -533,8 +536,10 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
   return {
     scene,
     camera,
-    update({ delta, reducedMotion }) {
+    update(frame) {
+      const { delta, reducedMotion } = frame
       shop.update()
+      setTable(frame)
       update(delta, reducedMotion)
       foam.update(delta)
       if (reducedMotion) foam.object.visible = false

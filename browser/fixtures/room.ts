@@ -8,6 +8,7 @@ import type { GradeBand } from '../../src/schema/content'
 import { JOURNEY } from './journey'
 import {
   BOARDS,
+  FINDINGS,
   GLOBE,
   GRAPHS,
   HISTORY,
@@ -44,6 +45,7 @@ const request = {
       layers: LANDS_AND_ROUTES,
       town: TOWN,
       warmth: WARMTH,
+      findings: FINDINGS,
     }[query.get('materials')!] ?? (query.has('materials') ? MATERIALS : undefined),
   gradeBand: (query.get('band') ?? undefined) as GradeBand | undefined,
 }

@@ -46,8 +46,8 @@ export interface OutfitPlan {
   start?: string
   /** What belongs to the room itself. A material must not have the id of one of these. */
   room?: Thing[]
-  /** The station with room for a lab's materials. It is the one the learner starts at, unless set. */
-  materialsAt?: string
+  /** The station with room for this material of a lab. It is the one the learner starts at, unless set. */
+  materialsAt?: (equipment?: string) => string | undefined
   materials?: Lab['materials']
 }
 
@@ -102,7 +102,10 @@ export function outfit(plan: OutfitPlan): World {
       items.push({ ...material, id, equipment, station })
     }
   }
-  if (plan.materials) items.push(...open.map((piece) => ({ ...piece, station: plan.materialsAt ?? start })))
+  if (plan.materials)
+    items.push(
+      ...open.map((piece) => ({ ...piece, station: plan.materialsAt?.(piece.equipment) ?? start })),
+    )
   else {
     for (const [station, kinds] of Object.entries(tools))
       items.push(

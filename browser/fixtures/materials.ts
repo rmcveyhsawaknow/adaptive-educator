@@ -130,3 +130,15 @@ export const WARMTH: Lab['materials'] = [
   ...[1, 2, 3].map((powder) => material('white-powder', 1, { powder }, `powder-${powder}`)),
   ...['beaker-lid', 'foam-wrap', 'wool-wrap', 'foil-wrap'].map((id) => material(id)),
 ]
+
+/** For the science lab: something to look at, and cards to say what it shows. */
+export const FINDINGS: Lab['materials'] = [
+  material('microscope'),
+  material('slide'),
+  { id: 'gives-food', name: 'Makes food', equipment: 'card' },
+  { id: 'lets-air-in', name: 'Lets air in', equipment: 'card' },
+  { id: 'jobs', name: 'Jobs of the leaf', equipment: 'chart', only: true },
+  { id: 'parts', name: 'Tray for parts', equipment: 'tray' },
+  { id: 'plant-row', name: 'Row', equipment: 'row' },
+  ...['seed', 'sprout', 'flower'].map((name) => material(`picture-${name}`)),
+]
