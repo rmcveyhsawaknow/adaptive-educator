@@ -1,0 +1,356 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "electric-bell",
+  "name": "Electric bell",
+  "kind": "machine",
+  "summary": "A bell that rings as long as you press its button. Cut it open to see how a magnet and a gap in the loop make the hammer go back and forth.",
+  "cut": {
+    "axis": "z",
+    "at": 0,
+    "keeps": -1,
+    "removes": "the front half"
+  },
+  "groups": [
+    {
+      "id": "loop",
+      "name": "The loop"
+    },
+    {
+      "id": "magnet",
+      "name": "The magnet"
+    },
+    {
+      "id": "moves",
+      "name": "What moves and rings"
+    },
+    {
+      "id": "around",
+      "name": "Around it"
+    }
+  ],
+  "parts": [
+    {
+      "id": "battery",
+      "name": "Battery",
+      "about": "A black and orange cylinder. It pushes the charge around the loop. One wire leaves at the minus end. The other comes back to the plus end.",
+      "layer": "outside",
+      "group": "loop",
+      "sources": ["doe-electrical"]
+    },
+    {
+      "id": "button",
+      "name": "Button",
+      "about": "A red button in a white ring. It is a switch, and it closes the loop only while someone holds it down.",
+      "layer": "outside",
+      "group": "loop",
+      "sources": ["schneider-bells"]
+    },
+    {
+      "id": "wire",
+      "name": "Wires",
+      "about": "Copper with a coat of plastic. They join the battery, the coils, the contact screw and the button in one loop.",
+      "layer": "outside",
+      "group": "loop"
+    },
+    {
+      "id": "charges",
+      "name": "Moving charges",
+      "about": "Yellow beads that stand for charges in the metal. They drift only while the loop has no gap.",
+      "layer": "outside",
+      "group": "loop",
+      "sources": ["doe-electrical"]
+    },
+    {
+      "id": "screw",
+      "name": "Contact screw",
+      "about": "A brass screw on a post. Its tip touches the spring when the bell is at rest. When they part, the loop has a gap.",
+      "layer": "inside",
+      "group": "loop",
+      "sources": ["schneider-bells"]
+    },
+    {
+      "id": "coil",
+      "name": "Coils",
+      "about": "Two coils of copper wire, one above the other. A short wire joins them, so the same current goes through both.",
+      "layer": "inside",
+      "group": "magnet",
+      "cut": true,
+      "sources": ["wiki-bell", "doe-electrical"]
+    },
+    {
+      "id": "core",
+      "name": "Iron core",
+      "about": "Two iron rods in the coils, joined by an iron bar. They make the magnet much stronger.",
+      "layer": "inside",
+      "group": "magnet",
+      "sources": ["schneider-bells", "doe-electrical"]
+    },
+    {
+      "id": "pull",
+      "name": "Pull arrows",
+      "about": "Green arrows. They show when the magnet pulls, and which way.",
+      "layer": "inside",
+      "group": "magnet"
+    },
+    {
+      "id": "strip",
+      "name": "Iron strip",
+      "about": "It stands close to the ends of the iron core. It carries the hammer.",
+      "layer": "inside",
+      "group": "moves",
+      "sources": ["schneider-bells", "wiki-bell"]
+    },
+    {
+      "id": "spring",
+      "name": "Spring",
+      "about": "A thin piece of metal. It holds the iron strip and pushes it back. Its free end leans on the tip of the contact screw.",
+      "layer": "inside",
+      "group": "moves",
+      "sources": ["schneider-bells"]
+    },
+    {
+      "id": "hammer",
+      "name": "Hammer",
+      "about": "A rod with a metal ball. It moves with the iron strip.",
+      "layer": "outside",
+      "group": "moves",
+      "sources": ["wiki-bell"]
+    },
+    {
+      "id": "gong",
+      "name": "Gong",
+      "about": "A metal bowl. It rings when the hammer hits its rim.",
+      "layer": "outside",
+      "group": "moves",
+      "sources": ["wiki-bell"]
+    },
+    {
+      "id": "sound",
+      "name": "Sound marks",
+      "about": "Orange lines beside the gong. They show each hit.",
+      "layer": "outside",
+      "group": "moves"
+    },
+    {
+      "id": "cover",
+      "name": "Cover",
+      "about": "A box that keeps dust and fingers away from the moving parts. A slot at the top lets the hammer through.",
+      "layer": "shell",
+      "group": "around"
+    },
+    {
+      "id": "board",
+      "name": "Board",
+      "about": "An upright wooden board on a foot. It holds all the parts in their places.",
+      "layer": "outside",
+      "group": "around"
+    }
+  ],
+  "steps": [
+    {
+      "id": "press",
+      "name": "Press the button",
+      "body": "The button closes the last gap in the loop. Charge drifts through the wires and the coils. So the coils become a magnet.",
+      "parts": [
+        "board",
+        "battery",
+        "button",
+        "wire",
+        "charges",
+        "coil",
+        "core",
+        "strip",
+        "spring",
+        "screw",
+        "pull",
+        "hammer",
+        "gong",
+        "sound"
+      ],
+      "at": 0.14,
+      "sources": ["schneider-bells", "wiki-bell", "doe-electrical"]
+    },
+    {
+      "id": "pull",
+      "name": "The strip moves",
+      "body": "The magnet pulls the iron strip toward it. The hammer moves too. The end of the spring still touches the screw, so the current still flows.",
+      "parts": [
+        "board",
+        "battery",
+        "button",
+        "wire",
+        "charges",
+        "coil",
+        "core",
+        "strip",
+        "spring",
+        "screw",
+        "pull",
+        "hammer",
+        "gong",
+        "sound"
+      ],
+      "at": 0.217,
+      "sources": ["schneider-bells", "wiki-bell"]
+    },
+    {
+      "id": "hit",
+      "name": "The hammer hits",
+      "body": "The strip was already moving fast. So it swings on, and the hammer hits the gong. The spring has left the screw, and now there is a gap. No current flows, and the magnet has let go.",
+      "parts": [
+        "board",
+        "battery",
+        "button",
+        "wire",
+        "charges",
+        "coil",
+        "core",
+        "strip",
+        "spring",
+        "screw",
+        "pull",
+        "hammer",
+        "gong",
+        "sound"
+      ],
+      "at": 0.309,
+      "sources": ["schneider-bells", "wiki-bell"]
+    },
+    {
+      "id": "back",
+      "name": "The way back",
+      "body": "Nothing pulls on the strip now. The bent spring pushes it away from the coils. There is still a small gap at the screw.",
+      "parts": [
+        "board",
+        "battery",
+        "button",
+        "wire",
+        "charges",
+        "coil",
+        "core",
+        "strip",
+        "spring",
+        "screw",
+        "pull",
+        "hammer",
+        "gong",
+        "sound"
+      ],
+      "at": 0.375,
+      "sources": ["schneider-bells", "wiki-bell"]
+    },
+    {
+      "id": "again",
+      "name": "It starts again",
+      "body": "The spring touches the screw again. The loop is closed, and the coils pull once more. The bell goes on like this by itself.",
+      "parts": [
+        "board",
+        "battery",
+        "button",
+        "wire",
+        "charges",
+        "coil",
+        "core",
+        "strip",
+        "spring",
+        "screw",
+        "pull",
+        "hammer",
+        "gong",
+        "sound"
+      ],
+      "at": 0.485,
+      "sources": ["schneider-bells", "wiki-bell"]
+    },
+    {
+      "id": "release",
+      "name": "Let go of the button",
+      "body": "Now the gap is in the button. The spring touches the screw, but no charge moves. The bell is at rest.",
+      "parts": [
+        "board",
+        "battery",
+        "button",
+        "wire",
+        "charges",
+        "coil",
+        "core",
+        "strip",
+        "spring",
+        "screw",
+        "pull",
+        "hammer",
+        "gong",
+        "sound"
+      ],
+      "at": 0.94,
+      "sources": ["schneider-bells", "wiki-bell"]
+    }
+  ],
+  "speed": {
+    "from": 0.08,
+    "to": 0.08
+  },
+  "facts": [
+    {
+      "text": "Around 1850, John Mirand added a hammer and a gong to a buzzing magnet switch. That made the electric bell as we know it.",
+      "sources": ["wiki-bell"]
+    },
+    {
+      "text": "Bells of this kind often run on a low voltage, from about 5 to 24 volts.",
+      "sources": ["wiki-bell"]
+    }
+  ],
+  "simplifies": [
+    "A real bell hits its gong many times in a second. Here it is slowed down, and one press gives only two hits.",
+    "The beads move the way electrons do, from minus to plus. Many books draw the current the other way.",
+    "Real charges are far too small to see, and there are far more of them. They also drift much more slowly than the beads do.",
+    "The beads are not drawn inside the coils, the battery and the button, but the charges go through there as well.",
+    "The arrows and the sound marks are not part of a bell. This model makes no sound.",
+    "The magnet starts and stops at once here. In a real bell that takes a short time.",
+    "The coils of a real bell have many more turns, and their wire is thinner.",
+    "The gaps are drawn wider than in most real bells, so that you can see them.",
+    "Many bells have their button far away, at the door. Here it is on the same board, so that you can see the whole loop.",
+    "The colors of the wires, the spring, the button and the battery are our own choice. Where the coils and the cover are cut, they are red.",
+    "In many real bells the brass screw can be turned to set the gap. Here it is fixed."
+  ],
+  "sources": [
+    {
+      "id": "schneider-bells",
+      "title": "How to Install Electric Bells, Annunciators, and Alarms",
+      "publisher": "Norman H. Schneider, at Project Gutenberg",
+      "url": "https://gutenberg.org/files/57391/57391-h/57391-h.htm",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "is a brass screw with a platinum tip touching a platinum disc on a spring attached to the armature.",
+        "which then breaks contact at S.",
+        "The spring mounting of A causes it to jump back to its first position"
+      ]
+    },
+    {
+      "id": "wiki-bell",
+      "title": "Electric bell",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Electric_bell",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "struck by a spring-loaded arm (A) with a metal ball on the end called a clapper",
+        "This opens a pair of electrical contacts (T) attached to the clapper arm",
+        "John Mirand around 1850 added a clapper and gong to make the standard electric bell"
+      ]
+    },
+    {
+      "id": "doe-electrical",
+      "title": "DOE Fundamentals Handbook: Electrical Science, volume 1",
+      "publisher": "United States Department of Energy",
+      "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL1.pdf",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "The movement or flow of these electrons is called electron current flow or just current.",
+        "the more current, the stronger the magnetic field; the more turns of wire, the more concentrated the lines of force."
+      ]
+    }
+  ]
+}

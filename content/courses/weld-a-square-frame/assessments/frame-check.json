@@ -1,0 +1,1229 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "frame-check",
+  "minutes": 42,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about drawings, joints, squareness, heat and tolerance, and two tasks with your hands.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-between",
+      "type": "numeric",
+      "skills": ["practical.drawings.shop-drawing"],
+      "prompt": "Look at the drawing. The two bars of 36 inches run the full length. How long are the other two, in inches?",
+      "image": {
+        "src": "media/t-drawing.svg",
+        "alt": "Shop drawing of a frame, 36 inches wide and 20 high, from bar 3 inches wide. The top and bottom bars run full width. Notes: sizes ± 1/8, ends cut straight."
+      },
+      "answer": 14,
+      "unit": "in",
+      "hints": [
+        {
+          "text": "What do the long bars take from the 20 inches?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 − 3 − 3 = 14 inches.",
+      "difficulty": 1.2,
+      "mistakes": [
+        {
+          "answer": 20,
+          "feedback": "The long bars take some of that."
+        },
+        {
+          "answer": 17,
+          "feedback": "There is a long bar on both sides."
+        },
+        {
+          "answer": 30,
+          "feedback": "This is the other side."
+        }
+      ]
+    },
+    {
+      "id": "check-stock",
+      "type": "numeric",
+      "skills": ["practical.drawings.shop-drawing"],
+      "prompt": "You make this frame. How many inches of bar do you need for all four pieces, without the loss from sawing?",
+      "image": {
+        "src": "media/t-drawing.svg",
+        "alt": "Shop drawing of a frame, 36 inches wide and 20 high, from bar 3 inches wide. The top and bottom bars run full width. Notes: sizes ± 1/8, ends cut straight."
+      },
+      "answer": 100,
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Find the length of the two short pieces first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "36 + 36 + 14 + 14 = 100 inches.",
+      "difficulty": 1.7,
+      "mistakes": [
+        {
+          "answer": 112,
+          "feedback": "The short bars fit between the long ones, so they are shorter than 20."
+        },
+        {
+          "answer": 50,
+          "feedback": "This is half of the frame."
+        }
+      ]
+    },
+    {
+      "id": "check-sign",
+      "type": "choice",
+      "skills": ["practical.drawings.shop-drawing"],
+      "prompt": "What does this sign ask for?",
+      "image": {
+        "src": "media/t-symbol.svg",
+        "alt": "An arrow points at the left corner of a tee joint. Below its line: 3/16, a triangle, 4. Above the line: 1/8, a triangle, 3."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "two welds of the same size, one on each side",
+          "feedback": "Read the number left of each triangle."
+        },
+        {
+          "id": "b",
+          "text": "arrow side: 3/16 and 4 inches long. Other side: 1/8 and 3 inches long"
+        },
+        {
+          "id": "c",
+          "text": "arrow side: 1/8 and 3 inches long. Other side: 3/16 and 4 inches long",
+          "feedback": "Which side does the lower triangle stand for?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Below the line, or above it: which is the side of the arrow?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Below the line is the side of the arrow. Above it is the other side.",
+      "difficulty": 2.2,
+      "sources": ["or-symbols"]
+    },
+    {
+      "id": "check-post",
+      "type": "choice",
+      "skills": ["practical.welding.joints"],
+      "prompt": "A post for the handle stands with its end on the bar. Which joint and which weld do you plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a butt joint, welded along the cut",
+          "feedback": "The parts do not lie in one plane."
+        },
+        {
+          "id": "b",
+          "text": "a tee joint with fillet welds"
+        },
+        {
+          "id": "c",
+          "text": "a lap joint with one long weld",
+          "feedback": "Nothing overlaps here."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Does the post lie on the bar, or stand on it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The end of the post meets the face of the bar. The welds go into the corners.",
+      "difficulty": 1.2,
+      "sources": ["wa-joints"]
+    },
+    {
+      "id": "check-throat",
+      "type": "numeric",
+      "skills": ["practical.welding.joints"],
+      "prompt": "A drawing from the US asks for a fillet weld of 0.5 inch, with equal legs. How long is the throat, in inches?",
+      "answer": 0.35,
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Is the size the leg or the throat here?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In the US, the size is the leg. 0.7 × 0.5 = 0.35 inch.",
+      "difficulty": 1.7,
+      "sources": ["hii", "cwb"],
+      "mistakes": [
+        {
+          "answer": 0.5,
+          "feedback": "This is the leg."
+        },
+        {
+          "answer": 0.71,
+          "feedback": "You divided. The throat is shorter than the leg."
+        }
+      ]
+    },
+    {
+      "id": "check-fat",
+      "type": "choice",
+      "skills": ["practical.welding.joints"],
+      "prompt": "A drawing asks for a leg of 1/8 inch. A welder makes 1/4 inch “to be safe”. What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Good. Twice the leg makes twice the strength at no cost.",
+          "feedback": "It costs metal, time and shape. And is it melted in?"
+        },
+        {
+          "id": "b",
+          "text": "It does not matter, because nobody will measure it.",
+          "feedback": "The fit of the parts will show it."
+        },
+        {
+          "id": "c",
+          "text": "It pulls the parts more, and may not have melted in."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens when a large weld cools?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "More hot metal means more shrinking. And size does not prove that the root is melted.",
+      "difficulty": 2.2,
+      "sources": ["twi-034", "twi-066"]
+    },
+    {
+      "id": "check-equal",
+      "type": "choice",
+      "skills": ["practical.measuring.square-level"],
+      "prompt": "How do you check with a tape alone that a frame is square?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare its two diagonals."
+        },
+        {
+          "id": "b",
+          "text": "Measure the four sides.",
+          "feedback": "A frame can lean with all sides right."
+        },
+        {
+          "id": "c",
+          "text": "Measure one side twice.",
+          "feedback": "This shows only that you read the tape well."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which lengths change when a frame leans?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "When the sides across are the same, equal diagonals mean square corners.",
+      "difficulty": 0,
+      "sources": ["hackaday"]
+    },
+    {
+      "id": "check-push",
+      "type": "choice",
+      "skills": ["practical.measuring.square-level"],
+      "prompt": "Look at the picture. Which corners do you push toward each other?",
+      "image": {
+        "src": "media/t-diagonals.svg",
+        "alt": "A frame that leans to the left, with corners A, B, C and D. From A to C it is 50 1/8 inches. From B to D it is 49 7/8 inches."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A and C"
+        },
+        {
+          "id": "b",
+          "text": "B and D",
+          "feedback": "This diagonal is the shorter one."
+        },
+        {
+          "id": "c",
+          "text": "C and D",
+          "feedback": "This is a side."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which diagonal is too long?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "From A to C it is 1/4 inch longer. It has to get shorter.",
+      "difficulty": 0.5
+    },
+    {
+      "id": "check-fifty",
+      "type": "numeric",
+      "skills": ["practical.measuring.square-level"],
+      "prompt": "The frame in the picture is 40 by 30 inches. How long must both diagonals be when it is square, in inches?",
+      "image": {
+        "src": "media/t-diagonals.svg",
+        "alt": "A frame that leans to the left, with corners A, B, C and D. From A to C it is 50 1/8 inches. From B to D it is 49 7/8 inches."
+      },
+      "answer": 50,
+      "unit": "in",
+      "hints": [
+        {
+          "text": "Think of 3, 4 and 5.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "40 is 4 × 10, and 30 is 3 × 10. So the diagonal is 5 × 10 = 50 inches.",
+      "difficulty": 1,
+      "sources": ["maine"],
+      "mistakes": [
+        {
+          "answer": 70,
+          "feedback": "You added the sides."
+        },
+        {
+          "answer": 50.125,
+          "feedback": "This is one of the two now. They have to meet in the middle."
+        }
+      ]
+    },
+    {
+      "id": "check-lean",
+      "type": "choice",
+      "skills": ["practical.welding.bead"],
+      "prompt": "A post was welded on its *right* side only. It was straight before. How does it stand now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It leans a little bit to the left.",
+          "feedback": "The weld pulls to its own side."
+        },
+        {
+          "id": "b",
+          "text": "It leans to the right."
+        },
+        {
+          "id": "c",
+          "text": "It is straight, but shorter.",
+          "feedback": "Look at what the weld pulls."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does a weld do when it cools?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The weld shrinks as it cools, and pulls the post to its side.",
+      "difficulty": 1.5,
+      "sources": ["lw-distortion"]
+    },
+    {
+      "id": "check-tests",
+      "type": "choice",
+      "skills": ["practical.welding.bead"],
+      "prompt": "The test piece has a good bead. The bars of the frame are twice as thick as the test piece. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Weld the frame with the same settings.",
+          "feedback": "Thicker steel takes away more heat."
+        },
+        {
+          "id": "b",
+          "text": "Weld the frame more slowly, with the same current.",
+          "feedback": "The bead gets fat, and still does not melt in."
+        },
+        {
+          "id": "c",
+          "text": "Run a new test on steel as thick as the bars."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the current depend on?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A test only tells you about steel that is the same.",
+      "difficulty": 2,
+      "sources": ["fender", "miller-101"]
+    },
+    {
+      "id": "check-sequence",
+      "type": "order",
+      "skills": ["practical.welding.bead"],
+      "prompt": "The four corners of a frame are A, B, C and D, clockwise. It is clamped, square and tacked. You start with B. After the second corner, you go to A. Put the work in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Weld corner B."
+        },
+        {
+          "id": "b",
+          "text": "Weld the corner across from B."
+        },
+        {
+          "id": "c",
+          "text": "Weld corner A."
+        },
+        {
+          "id": "d",
+          "text": "Weld the corner across from A."
+        },
+        {
+          "id": "e",
+          "text": "Let it cool, open the clamps and measure."
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which corner is the farthest from the one you have just welded?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "D lies across from B, and C across from A. So the heat jumps over the frame each time.",
+      "difficulty": 2.5,
+      "sources": ["lw-distortion"]
+    },
+    {
+      "id": "check-least",
+      "type": "choice",
+      "skills": ["practical.measuring.tolerance"],
+      "prompt": "A side should be 30 inches, ± 1/16. How long must it be at least?",
+      "options": [
+        {
+          "id": "a",
+          "text": "30 inches",
+          "feedback": "The tolerance goes both ways."
+        },
+        {
+          "id": "b",
+          "text": "29 7/8 inches",
+          "feedback": "This is 1/8 less."
+        },
+        {
+          "id": "c",
+          "text": "29 15/16 inches"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Take the tolerance away once.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "30 − 1/16 = 29 15/16 inches.",
+      "difficulty": 0.85
+    },
+    {
+      "id": "check-two",
+      "type": "choice",
+      "skills": ["practical.measuring.tolerance"],
+      "prompt": "A frame should be 36 by 20 inches, ± 1/8. It measures 36 1/16 by 20 3/16. Does it pass?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because one side is very close.",
+          "feedback": "Each side has to pass."
+        },
+        {
+          "id": "b",
+          "text": "No, the short side is too long."
+        },
+        {
+          "id": "c",
+          "text": "No, both sides are too long.",
+          "feedback": "1/16 is less than 1/8."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Check each side by itself.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "20 3/16 is more than 20 1/8. One size out of the limits is enough.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-cut-long",
+      "type": "choice",
+      "skills": ["practical.measuring.tolerance"],
+      "prompt": "A side should be 60 inches, ± 1/16. Your last three frames came out at 59 3/4, and their bars were cut to 60. What do you do with the next one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cut and set the bars at 60 1/4."
+        },
+        {
+          "id": "b",
+          "text": "Cut the bars at 59 3/4.",
+          "feedback": "Then it ends at 59 1/2."
+        },
+        {
+          "id": "c",
+          "text": "Ask the customer for a larger tolerance first.",
+          "feedback": "You can put this right yourself."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "How much is lost between cutting and measuring?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The welds pull it 1/4 inch shorter each time. 60 1/4 − 1/4 = 60.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "check-clean",
+      "type": "choice",
+      "skills": ["practical.working.quality-check"],
+      "prompt": "You want to see whether a weld has a crack. What helps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a coat of paint",
+          "feedback": "Paint hides a crack."
+        },
+        {
+          "id": "b",
+          "text": "clean steel, good light"
+        },
+        {
+          "id": "c",
+          "text": "a quick look from the door",
+          "feedback": "A crack can be as thin as a hair."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What could hide it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A thin crack is easy to miss under dirt or paint.",
+      "difficulty": 0.4
+    },
+    {
+      "id": "check-fault",
+      "type": "choice",
+      "skills": ["practical.working.quality-check"],
+      "prompt": "Look at the three welds. Which one has metal that rolled over the plate and did not melt in?",
+      "image": {
+        "src": "media/t-welds.svg",
+        "alt": "Three fillet welds, cut through. A bulges out over the flat plate. B fills the corner like a triangle. C has a groove in the upright, just above the weld."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A"
+        },
+        {
+          "id": "b",
+          "text": "B",
+          "feedback": "Its edges run smoothly into the steel."
+        },
+        {
+          "id": "c",
+          "text": "C",
+          "feedback": "This one has a groove beside the weld."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Look at the lower edge of each weld.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "This is an overlap. It looks big, but its edge only lies on the plate.",
+      "difficulty": 0.9,
+      "sources": ["hii"]
+    },
+    {
+      "id": "check-hidden",
+      "type": "choice",
+      "skills": ["practical.working.quality-check"],
+      "prompt": "The frame passes all measurements, and every weld looks good. A friend wants to hang it from the ceiling and sit on it. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fine, because it passed.",
+          "feedback": "It passed as a cart, and only on the outside."
+        },
+        {
+          "id": "b",
+          "text": "Fine, if one more bead goes on each corner.",
+          "feedback": "More metal does not show what is inside."
+        },
+        {
+          "id": "c",
+          "text": "No. Looking can’t show if the root has melted."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What can your eyes not see?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A load over or under people needs a design and tests of its own.",
+      "difficulty": 1.4,
+      "sources": ["twi-066"]
+    },
+    {
+      "id": "check-weld-task",
+      "type": "task",
+      "skills": ["practical.welding.bead"],
+      "prompt": "Weld a pair of corners for a thicker frame, with no hints.",
+      "explanation": "0.140 inch is 140 thousandths, so about 140 amps. The gear, the extractor and the fire check come before the arc. The test piece comes before the frame. After corner 1 comes the corner across.",
+      "difficulty": 2.5,
+      "points": 10,
+      "sources": ["cfr-1910-252", "osha-3647", "miller-101"],
+      "goal": "A frame from steel 0.140 inch thick. Corners 1, 2, 3 and 4 go around it, clockwise. Corners 2 and 4 are done, and cold. Work as safely as in a real booth. Brush the three pieces, choose the settings yourself, and run a good bead on the test piece. Then weld corner 1, and after it the corner across. Leave the welder off, and look for sparks at the end.",
+      "materials": [
+        {
+          "id": "mig-welder",
+          "name": "MIG welder",
+          "equipment": "welder"
+        },
+        {
+          "id": "extractor",
+          "name": "Fume extractor",
+          "equipment": "fume-hood"
+        },
+        {
+          "id": "extinguisher",
+          "name": "Fire extinguisher",
+          "equipment": "fire-extinguisher"
+        },
+        {
+          "id": "glasses",
+          "name": "Safety glasses",
+          "equipment": "safety-glasses"
+        },
+        {
+          "id": "jacket",
+          "name": "Welding jacket",
+          "equipment": "welding-jacket"
+        },
+        {
+          "id": "helmet",
+          "name": "Welding helmet, shade 10",
+          "equipment": "welding-helmet"
+        },
+        {
+          "id": "gloves",
+          "name": "Welding gloves",
+          "equipment": "welding-gloves"
+        },
+        {
+          "id": "brush",
+          "name": "Wire brush",
+          "equipment": "wire-brush"
+        },
+        {
+          "id": "gun",
+          "name": "Welding gun",
+          "equipment": "welding-gun"
+        },
+        {
+          "id": "trial",
+          "name": "Test piece, 0.140 inch",
+          "equipment": "steel-plate",
+          "values": {
+            "thickness": 0.14
+          }
+        },
+        {
+          "id": "corner-1",
+          "name": "Corner 1",
+          "equipment": "steel-plate",
+          "values": {
+            "thickness": 0.14
+          }
+        },
+        {
+          "id": "corner-3",
+          "name": "Corner 3",
+          "equipment": "steel-plate",
+          "values": {
+            "thickness": 0.14
+          }
+        }
+      ],
+      "stages": [
+        {
+          "id": "t-ready",
+          "title": "Get ready",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "check-extinguisher",
+              "instruction": "Make sure that no fire can start, and that you could put one out.",
+              "action": "inspect",
+              "target": "extinguisher",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "check-machine",
+              "instruction": "Check the machine for damage.",
+              "action": "inspect",
+              "target": "mig-welder",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "wear-glasses",
+              "instruction": "Protect your eyes from chips.",
+              "action": "wear",
+              "target": "glasses",
+              "check": {
+                "type": "done"
+              }
+            }
+          ]
+        },
+        {
+          "id": "t-steel",
+          "title": "Prepare the steel",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "brush-trial",
+              "instruction": "Clean the test piece.",
+              "action": "use",
+              "target": "trial",
+              "with": "brush",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "brush-1",
+              "instruction": "Clean corner 1.",
+              "action": "use",
+              "target": "corner-1",
+              "with": "brush",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "brush-3",
+              "instruction": "Clean corner 3.",
+              "action": "use",
+              "target": "corner-3",
+              "with": "brush",
+              "check": {
+                "type": "done"
+              }
+            }
+          ]
+        },
+        {
+          "id": "t-dress",
+          "title": "Dress",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "wear-jacket",
+              "instruction": "Protect your body.",
+              "action": "wear",
+              "target": "jacket",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "wear-helmet",
+              "instruction": "Protect your eyes and face from the arc.",
+              "action": "wear",
+              "target": "helmet",
+              "check": {
+                "type": "done"
+              }
+            },
+            {
+              "id": "wear-gloves",
+              "instruction": "Protect your hands.",
+              "action": "wear",
+              "target": "gloves",
+              "check": {
+                "type": "done"
+              }
+            }
+          ]
+        },
+        {
+          "id": "t-start",
+          "title": "Set and switch on",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "set-current",
+              "instruction": "Set the current for this steel.",
+              "action": "set",
+              "target": "mig-welder",
+              "check": {
+                "type": "range",
+                "property": "amperage",
+                "min": 130,
+                "max": 150,
+                "unit": "A"
+              },
+              "feedback": "How many thousandths of an inch is the steel?"
+            },
+            {
+              "id": "set-speed",
+              "instruction": "Set a good travel speed.",
+              "action": "set",
+              "target": "gun",
+              "check": {
+                "type": "range",
+                "property": "travel-speed",
+                "min": 10,
+                "max": 16,
+                "unit": "in/min"
+              },
+              "feedback": "The gun is still too fast or too slow."
+            },
+            {
+              "id": "set-wire",
+              "instruction": "Set how much wire shows.",
+              "action": "set",
+              "target": "gun",
+              "check": {
+                "type": "range",
+                "property": "stick-out",
+                "min": 0.375,
+                "max": 0.5,
+                "unit": "in"
+              },
+              "feedback": "Too much or too little wire shows."
+            },
+            {
+              "id": "set-lean",
+              "instruction": "Set the lean of the gun.",
+              "action": "set",
+              "target": "gun",
+              "check": {
+                "type": "range",
+                "property": "travel-angle",
+                "min": 10,
+                "max": 15,
+                "unit": "degrees"
+              },
+              "feedback": "The gun leans too much or too little."
+            },
+            {
+              "id": "hood-on",
+              "instruction": "Make sure that the smoke goes away from you.",
+              "action": "switch-on",
+              "target": "extractor",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              },
+              "feedback": "The extractor is still off."
+            },
+            {
+              "id": "machine-on",
+              "instruction": "Switch on the welder.",
+              "action": "switch-on",
+              "target": "mig-welder",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": true
+              },
+              "feedback": "The welder is still off."
+            }
+          ]
+        },
+        {
+          "id": "t-weld",
+          "title": "Weld it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "bead-trial",
+              "instruction": "Run a good bead on the test piece.",
+              "action": "use",
+              "target": "trial",
+              "with": "gun",
+              "check": {
+                "type": "range",
+                "property": "bead-score",
+                "min": 0.8,
+                "max": 1
+              },
+              "feedback": "Read the message about the bead, change the gun or the current, and weld again."
+            },
+            {
+              "id": "bead-one",
+              "instruction": "Weld corner 1.",
+              "action": "use",
+              "target": "corner-1",
+              "with": "gun",
+              "check": {
+                "type": "range",
+                "property": "bead-score",
+                "min": 0.8,
+                "max": 1
+              },
+              "feedback": "Read the message about the bead, and weld again."
+            },
+            {
+              "id": "bead-across",
+              "instruction": "Weld the corner across from it.",
+              "action": "use",
+              "target": "corner-3",
+              "with": "gun",
+              "check": {
+                "type": "range",
+                "property": "bead-score",
+                "min": 0.8,
+                "max": 1
+              },
+              "feedback": "Read the message about the bead, and weld again."
+            }
+          ]
+        },
+        {
+          "id": "t-end",
+          "title": "Finish",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "machine-off",
+              "instruction": "Leave the machine safe.",
+              "action": "switch-off",
+              "target": "mig-welder",
+              "check": {
+                "type": "equals",
+                "property": "on",
+                "value": false
+              },
+              "feedback": "The welder is still on."
+            },
+            {
+              "id": "last-look",
+              "instruction": "Look for smoke and sparks.",
+              "action": "inspect",
+              "target": "extinguisher",
+              "check": {
+                "type": "done"
+              }
+            }
+          ]
+        }
+      ],
+      "hazards": [
+        {
+          "id": "bare-eyes-1",
+          "name": "Brushing steel without safety glasses",
+          "severity": "caution",
+          "teaching": "Bristles and rust fly off the brush. Put on your safety glasses first.",
+          "rule": {
+            "type": "require-before",
+            "step": "wear-glasses",
+            "before": "brush-trial"
+          },
+          "sources": ["cfr-1910-133"]
+        },
+        {
+          "id": "bare-eyes-2",
+          "name": "Brushing steel without safety glasses",
+          "severity": "caution",
+          "teaching": "Bristles and rust fly off the brush. Put on your safety glasses first.",
+          "rule": {
+            "type": "require-before",
+            "step": "wear-glasses",
+            "before": "brush-1"
+          },
+          "sources": ["cfr-1910-133"]
+        },
+        {
+          "id": "bare-eyes-3",
+          "name": "Brushing steel without safety glasses",
+          "severity": "caution",
+          "teaching": "Bristles and rust fly off the brush. Put on your safety glasses first.",
+          "rule": {
+            "type": "require-before",
+            "step": "wear-glasses",
+            "before": "brush-3"
+          },
+          "sources": ["cfr-1910-133"]
+        },
+        {
+          "id": "no-fire-check",
+          "name": "A spark with nothing ready for a fire",
+          "severity": "danger",
+          "teaching": "Sparks can start a fire. Clear away what burns, close the screen and find the extinguisher before the first spark.",
+          "rule": {
+            "type": "require-before",
+            "step": "check-extinguisher",
+            "before": "machine-on"
+          },
+          "sources": ["cfr-1910-252"]
+        },
+        {
+          "id": "no-machine-check",
+          "name": "A machine that nobody looked at",
+          "severity": "caution",
+          "teaching": "A damaged cable can give you a shock. Look at the cables, the clamp and the gun before you switch on.",
+          "rule": {
+            "type": "require-before",
+            "step": "check-machine",
+            "before": "machine-on"
+          },
+          "sources": ["osu-arc", "tdi-welding"]
+        },
+        {
+          "id": "no-helmet-1",
+          "name": "An arc without a helmet",
+          "severity": "danger",
+          "teaching": "The arc can burn your eyes within seconds, and you may not feel it until hours later. Put the helmet on before the machine goes on.",
+          "rule": {
+            "type": "require-before",
+            "step": "wear-helmet",
+            "before": "machine-on"
+          },
+          "sources": ["tdi-welding", "cfr-1910-252"]
+        },
+        {
+          "id": "no-extraction-1",
+          "name": "Welding without fume extraction",
+          "severity": "danger",
+          "teaching": "Welding smoke can damage your lungs. The extractor has to run before the first smoke, close to the weld.",
+          "rule": {
+            "type": "require-before",
+            "step": "hood-on",
+            "before": "machine-on"
+          },
+          "sources": ["osha-3647"]
+        },
+        {
+          "id": "no-helmet-2",
+          "name": "An arc without a helmet",
+          "severity": "danger",
+          "teaching": "The arc can burn your eyes within seconds, and you may not feel it until hours later. Put the helmet on before the machine goes on.",
+          "rule": {
+            "type": "require-before",
+            "step": "wear-helmet",
+            "before": "bead-trial"
+          },
+          "sources": ["tdi-welding", "cfr-1910-252"]
+        },
+        {
+          "id": "no-extraction-2",
+          "name": "Welding without fume extraction",
+          "severity": "danger",
+          "teaching": "Welding smoke can damage your lungs. The extractor has to run before the first smoke, close to the weld.",
+          "rule": {
+            "type": "require-before",
+            "step": "hood-on",
+            "before": "bead-trial"
+          },
+          "sources": ["osha-3647"]
+        },
+        {
+          "id": "no-helmet-3",
+          "name": "An arc without a helmet",
+          "severity": "danger",
+          "teaching": "The arc can burn your eyes within seconds, and you may not feel it until hours later. Put the helmet on before the machine goes on.",
+          "rule": {
+            "type": "require-before",
+            "step": "wear-helmet",
+            "before": "bead-one"
+          },
+          "sources": ["tdi-welding", "cfr-1910-252"]
+        },
+        {
+          "id": "no-extraction-3",
+          "name": "Welding without fume extraction",
+          "severity": "danger",
+          "teaching": "Welding smoke can damage your lungs. The extractor has to run before the first smoke, close to the weld.",
+          "rule": {
+            "type": "require-before",
+            "step": "hood-on",
+            "before": "bead-one"
+          },
+          "sources": ["osha-3647"]
+        },
+        {
+          "id": "no-helmet-4",
+          "name": "An arc without a helmet",
+          "severity": "danger",
+          "teaching": "The arc can burn your eyes within seconds, and you may not feel it until hours later. Put the helmet on before the machine goes on.",
+          "rule": {
+            "type": "require-before",
+            "step": "wear-helmet",
+            "before": "bead-across"
+          },
+          "sources": ["tdi-welding", "cfr-1910-252"]
+        },
+        {
+          "id": "no-extraction-4",
+          "name": "Welding without fume extraction",
+          "severity": "danger",
+          "teaching": "Welding smoke can damage your lungs. The extractor has to run before the first smoke, close to the weld.",
+          "rule": {
+            "type": "require-before",
+            "step": "hood-on",
+            "before": "bead-across"
+          },
+          "sources": ["osha-3647"]
+        },
+        {
+          "id": "hot-steel-1",
+          "name": "Picking up steel that can be hot",
+          "severity": "danger",
+          "teaching": "Steel stays hot long after it stops glowing. Never touch it to find out. Leave the plates where they are.",
+          "rule": {
+            "type": "forbid",
+            "action": "pick-up",
+            "target": "trial"
+          },
+          "sources": ["cfr-1910-252", "miller-gun"]
+        },
+        {
+          "id": "hot-steel-2",
+          "name": "Picking up steel that can be hot",
+          "severity": "danger",
+          "teaching": "Steel stays hot long after it stops glowing. Never touch it to find out. Leave the plates where they are.",
+          "rule": {
+            "type": "forbid",
+            "action": "pick-up",
+            "target": "corner-1"
+          },
+          "sources": ["cfr-1910-252", "miller-gun"]
+        },
+        {
+          "id": "hot-steel-3",
+          "name": "Picking up steel that can be hot",
+          "severity": "danger",
+          "teaching": "Steel stays hot long after it stops glowing. Never touch it to find out. Leave the plates where they are.",
+          "rule": {
+            "type": "forbid",
+            "action": "pick-up",
+            "target": "corner-3"
+          },
+          "sources": ["cfr-1910-252", "miller-gun"]
+        }
+      ]
+    },
+    {
+      "id": "check-model-task",
+      "type": "task",
+      "skills": ["practical.welding.joints"],
+      "prompt": "Find your way in a weld, with no hints.",
+      "explanation": "The throat is the shortest way through the weld. The legs run along the two plates, and a US drawing gives their length. In the step “Hold it with tacks”, only two short welds hold the upright.",
+      "difficulty": 1.7,
+      "points": 3,
+      "sources": ["hii", "twi-036"],
+      "goal": "Set the view of the weld to transparent. Set the step in which only tacks hold the plates, and look closely at them. Then set the last step, and look closely at the line that shows the shortest way through the weld.",
+      "materials": [
+        {
+          "id": "show",
+          "name": "Weld",
+          "equipment": "study-model",
+          "model": "fillet-weld"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-parts",
+          "title": "Show it",
+          "ordered": true,
+          "steps": [
+            {
+              "id": "p-view",
+              "instruction": "Set the view to transparent.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "transparent"
+              },
+              "feedback": "The view is one of the settings."
+            },
+            {
+              "id": "p-tacks",
+              "instruction": "Set the step in which only tacks hold the plates.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 1
+              },
+              "feedback": "In which step is there no long weld yet?"
+            },
+            {
+              "id": "p-look",
+              "instruction": "Look closely at the short welds that hold the plates.",
+              "action": "inspect",
+              "target": "show-tacks",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which welds are there before the first long one?",
+              "find": true
+            },
+            {
+              "id": "p-size",
+              "instruction": "Set the last step.",
+              "action": "set",
+              "target": "show",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 5
+              },
+              "feedback": "It is the one with the lines for the size."
+            },
+            {
+              "id": "p-throat",
+              "instruction": "Look closely at the line that shows the shortest way through the weld.",
+              "action": "inspect",
+              "target": "show-throat",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Which line runs from the corner to the sloping side?",
+              "find": true
+            }
+          ]
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}
