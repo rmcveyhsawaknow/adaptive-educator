@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "forces-check",
-  "minutes": 20,
+  "minutes": 22,
   "title": "Show what you can do",
-  "summary": "Sixteen questions about pushes, magnets, gravity and energy.",
+  "summary": "Sixteen questions and a task about pushes, magnets, gravity and energy.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -194,6 +194,69 @@
       ],
       "explanation": "The rings push each other away. Only same poles do that.",
       "difficulty": -1.3
+    },
+    {
+      "id": "check-compass",
+      "type": "task",
+      "skills": ["science.forces.magnets"],
+      "prompt": "Show what you know about the compass and the magnet, with no hints.",
+      "explanation": "With no other magnet near, the red N end points north. When the S end of the magnet comes near, it pulls that N end. So the needle turns half around.",
+      "difficulty": -0.3,
+      "points": 3,
+      "sources": ["maglab-compass", "cmosc-magnets"],
+      "goal": "Cut the compass open. Look closely at the end of the needle that points north when no magnet is near. Then set the step in which the S end of the magnet is close to the compass.",
+      "materials": [
+        {
+          "id": "test-compass",
+          "name": "Compass and magnet",
+          "equipment": "study-model",
+          "model": "compass"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-cut",
+              "instruction": "Cut the compass open.",
+              "action": "set",
+              "target": "test-compass",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-north",
+              "instruction": "Look closely at the end of the needle that points north when no magnet is near.",
+              "action": "inspect",
+              "target": "test-compass-needle-north",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "Look at the letters on the card. Which end points to N?"
+            },
+            {
+              "id": "t-swing",
+              "instruction": "Set the step in which the S end of the magnet is close to the compass.",
+              "action": "set",
+              "target": "test-compass",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "Which letter is next to the compass?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-static",
