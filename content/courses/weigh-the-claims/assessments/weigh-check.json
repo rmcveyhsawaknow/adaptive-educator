@@ -1,0 +1,431 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "weigh-check",
+  "minutes": 18,
+  "title": "Show what you can do",
+  "summary": "Twelve questions on evidence, on texts that disagree, on sources and on discussions. They show if you know good moves. Only a real talk shows how you use them.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-relevant",
+      "type": "choice",
+      "skills": ["ela.informational.evaluate-claims"],
+      "prompt": "Claim: “Our school garden saves the kitchen money.” Which evidence fits the claim?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The garden has 14 beds, a small shed and a long row of berry bushes.",
+          "feedback": "That describes the garden. What about money?"
+        },
+        {
+          "id": "b",
+          "text": "The kitchen spent $300 less on food this year."
+        },
+        {
+          "id": "c",
+          "text": "Students enjoy working in the garden.",
+          "feedback": "That may be true. But what about money?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would change if the claim were true?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It shows money that was not spent. You could still ask if the garden itself cost something.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-sample",
+      "type": "choice",
+      "skills": ["ela.informational.evaluate-claims"],
+      "prompt": "“Students in our school sleep enough. I asked the five members of the early running club. All of them go to bed before nine. So we need no lesson about sleep.” What is the **main** weakness of this argument?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Five early runners do not stand for the school."
+        },
+        {
+          "id": "b",
+          "text": "Nine o’clock is much too late for students of this age.",
+          "feedback": "That is about the hour. What about the way the writer found out?"
+        },
+        {
+          "id": "c",
+          "text": "A lesson about sleep would take up too much time in class.",
+          "feedback": "That may be so. But does it show a weak point in the argument?"
+        },
+        {
+          "id": "d",
+          "text": "Members of a running club never tell the truth about sleep.",
+          "feedback": "Is there a reason to think so? How many students were asked, and which ones?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Whom did the writer ask, and whom not?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sample is small, and it is one-sided: people who run early go to bed early. The evidence is not enough for a claim about the whole school.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-cause",
+      "type": "choice",
+      "skills": ["ela.informational.evaluate-claims"],
+      "prompt": "In a school, students who play an instrument have better grades in math. A teacher says: “So music lessons raise math grades.” What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That is right, since the grades were measured for every student.",
+          "feedback": "The grades are not in doubt. What about the reason for them?"
+        },
+        {
+          "id": "b",
+          "text": "That is wrong, since music has nothing to do with math.",
+          "feedback": "You cannot tell that from this. What do we know?"
+        },
+        {
+          "id": "c",
+          "text": "Maybe, but the two groups may differ in other ways."
+        },
+        {
+          "id": "d",
+          "text": "That is right, since math and music both need a lot of practice.",
+          "feedback": "That is a guess at a reason. Was it tested?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What else could be different between the two groups?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Perhaps students with more free time or help at home do both. To test it, you would have to give lessons to one of two groups that are alike.",
+      "difficulty": 1.45
+    },
+    {
+      "id": "check-fact-meaning",
+      "type": "choice",
+      "skills": ["ela.informational.conflicting-texts"],
+      "prompt": "**Text 1:** “The night market opened in June. About 50 stands sell food until midnight. The street has never been so full of life.” **Text 2:** “The night market opened in June. About 50 stands sell food until two in the morning. The street has never been so loud.” On which point do the texts disagree about a **fact**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When the stands close"
+        },
+        {
+          "id": "b",
+          "text": "If the street is better or worse now",
+          "feedback": "“Full of life” and “loud” give a meaning to what the writers saw and heard. Can you look that up?"
+        },
+        {
+          "id": "c",
+          "text": "How many stands there are",
+          "feedback": "Compare the numbers of stands."
+        },
+        {
+          "id": "d",
+          "text": "In which month the market opened",
+          "feedback": "Compare the months."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which point could you check, and is it different in the two texts?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Midnight and two in the morning cannot both be right, and you can check it. “Full of life” and “loud” are interpretations.",
+      "difficulty": 0.85
+    },
+    {
+      "id": "check-both-true",
+      "type": "choice",
+      "skills": ["ela.informational.conflicting-texts"],
+      "prompt": "**Text 1:** “The museum is the most visited in the state.” **Text 2:** “The number of visitors to the museum has fallen for five years.” Which statement is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only one of the two texts can be true, so check which.",
+          "feedback": "Could the first place still have fewer visitors than before?"
+        },
+        {
+          "id": "b",
+          "text": "Text 2 shows that Text 1 is false, as the numbers went down.",
+          "feedback": "Text 2 compares years. What does Text 1 compare?"
+        },
+        {
+          "id": "c",
+          "text": "Both texts are only opinions.",
+          "feedback": "You can check both in the numbers."
+        },
+        {
+          "id": "d",
+          "text": "Both can be true, as they compare other things."
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "What does each text compare?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Text 1 compares museums, and Text 2 compares years. The museum can lose visitors and still have the most.",
+      "difficulty": 1.35
+    },
+    {
+      "id": "check-resolve",
+      "type": "choice",
+      "skills": ["ela.informational.conflicting-texts"],
+      "prompt": "**Text 1:** “The bridge fell because of the flood. A guard saw the water hit it.” **Text 2:** “The bridge fell because its steel had rusted. Tests of the steel show it.” Which question helps **most** to settle this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Which of the two writers is better known in the area?",
+          "feedback": "That does not tell what happened to the bridge."
+        },
+        {
+          "id": "b",
+          "text": "Did similar bridges on the river, with sound steel, stand up to the flood?"
+        },
+        {
+          "id": "c",
+          "text": "How much did the bridge cost to build?",
+          "feedback": "Would the answer tell you why it fell?"
+        },
+        {
+          "id": "d",
+          "text": "Did the guard really stand near the water when it fell?",
+          "feedback": "Say that the guard did. Would you then know if rust played a part?"
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What would show if the flood alone was strong enough?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "If similar, sound bridges stood, that points to the rust. It is not proof, since the bridges may differ in other ways. Both causes may also have worked together.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "check-why-made",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.evaluate-sources"],
+      "prompt": "A leaflet says that a new road will be good for the valley. It was made by the company that will build the road. For which question is the leaflet a **good** source?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How will the road change the lives of people in the valley?",
+          "feedback": "The company earns money with the road. Who else could answer this?"
+        },
+        {
+          "id": "b",
+          "text": "Is there a better plan for the valley than a new road?",
+          "feedback": "Would the company tell you about it?"
+        },
+        {
+          "id": "c",
+          "text": "How does the company argue for the road?"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does the company know best, and want you to know?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The leaflet shows best what the company says and wants. For the effects on the valley, look for others who know it, and who gain nothing.",
+      "difficulty": 0.85
+    },
+    {
+      "id": "check-sideways",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.evaluate-sources"],
+      "prompt": "A site about sleep looks serious. It also sells pillows. You want to know if you can trust its advice. What tells you **most**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "What other sources say about the site"
+        },
+        {
+          "id": "b",
+          "text": "How clear and well designed its pages are",
+          "feedback": "Good design can be bought."
+        },
+        {
+          "id": "c",
+          "text": "How many articles it has about sleep",
+          "feedback": "A lot of text can still mislead you."
+        },
+        {
+          "id": "d",
+          "text": "What it says on its own “About us” page",
+          "feedback": "There the site speaks about itself. Who else could tell you?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who else could know about this site?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "That is lateral reading. You leave the site and look at what others know about it.",
+      "difficulty": 1.35,
+      "sources": ["edutopia-lateral"]
+    },
+    {
+      "id": "check-fit-source",
+      "type": "choice",
+      "skills": ["social-studies.inquiry.evaluate-sources"],
+      "prompt": "You ask: “How did farm workers in our county live in 1935?” Which source fits this question best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A novel from 1990 that follows a worker through one year",
+          "feedback": "It may be well researched. But who wrote it, and when?"
+        },
+        {
+          "id": "b",
+          "text": "A speech from 1935 by the largest landowner of the county",
+          "feedback": "It is from the right time. But whose life did the landowner know, and what did they want?"
+        },
+        {
+          "id": "c",
+          "text": "An interview from 1985 with someone who worked there",
+          "feedback": "This comes close. But how well does one person remember after 50 years?"
+        },
+        {
+          "id": "d",
+          "text": "Letters that several workers sent home in 1935"
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Who knew it from their own life, and when did they write it down?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The letters come from the people you ask about, and from that time. Several writers are better than one. You should still ask what they did not want to tell at home.",
+      "difficulty": 1.85
+    },
+    {
+      "id": "check-say-back",
+      "type": "choice",
+      "skills": ["ela.speaking.discuss-evidence"],
+      "prompt": "Ana says: “If we move the concert to Friday, the choir cannot come.” Which reply shows best that you have listened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“Friday is better for me, because I have soccer on Thursday.”",
+          "feedback": "What did Ana say about the choir?"
+        },
+        {
+          "id": "b",
+          "text": "“So the choir is the problem with Friday?”"
+        },
+        {
+          "id": "c",
+          "text": "“We should not have a concert at all.”",
+          "feedback": "That leaves Ana’s point."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which reply uses what Ana said?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It says back what Ana means, so she can tell if you got it right.",
+      "difficulty": 0.45
+    },
+    {
+      "id": "check-steer",
+      "type": "choice",
+      "skills": ["ela.speaking.discuss-evidence"],
+      "prompt": "Your group should decide on a place for the class trip. The talk has moved to a new video game. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“You never listen to anyone!”",
+          "feedback": "That blames people. Does it bring the group back?"
+        },
+        {
+          "id": "b",
+          "text": "Nothing, since the group will come back on its own",
+          "feedback": "It may take long. What could help?"
+        },
+        {
+          "id": "c",
+          "text": "“Can that wait until lunch? Which places for the trip are still on our list?”"
+        },
+        {
+          "id": "d",
+          "text": "“I have that game too, and the last level is really hard for me.”",
+          "feedback": "That leads further away from the question."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does your group still have to decide?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It takes the others seriously and brings the group back to its question.",
+      "difficulty": 0.95
+    },
+    {
+      "id": "check-new-evidence",
+      "type": "choice",
+      "skills": ["ela.speaking.discuss-evidence"],
+      "prompt": "In a discussion you said that the pool should open on Sundays, because it would be full. Someone shows a survey: only 12 of 200 people would come. What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "“That is fewer than I thought. Were families asked too?”"
+        },
+        {
+          "id": "b",
+          "text": "“Surveys are never right.”",
+          "feedback": "Is there a reason to doubt this one? What could you ask?"
+        },
+        {
+          "id": "c",
+          "text": "“It would be full. I am sure of it, and so are all of my friends.”",
+          "feedback": "What is your evidence against the survey?"
+        },
+        {
+          "id": "d",
+          "text": "“Fine, then close the pool completely.”",
+          "feedback": "Does the survey say anything about the other days?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What would you like to know about the survey?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It accepts the new evidence and asks a question that shows how good the survey is.",
+      "difficulty": 1.45
+    }
+  ]
+}

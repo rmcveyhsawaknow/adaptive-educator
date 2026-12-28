@@ -1,0 +1,208 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-texts-disagree",
+  "title": "Where texts disagree",
+  "summary": "Find out if two writers disagree about facts or about what they mean.",
+  "skills": ["ela.informational.conflicting-texts"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-other-cause",
+        "type": "choice",
+        "skills": ["ela.informational.evaluate-claims"],
+        "prompt": "“Since we planted trees on our street, there are fewer accidents. So trees prevent accidents.” In the same year, the speed limit was lowered. What does this mean for the claim?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is false, since trees along a street cannot change how people drive.",
+            "feedback": "You cannot tell that either. What do we know now?"
+          },
+          {
+            "id": "b",
+            "text": "The speed may be the cause, so it is not shown."
+          },
+          {
+            "id": "c",
+            "text": "It is true, since there are fewer accidents.",
+            "feedback": "Two things changed in the same year. Which one did it?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How many things changed in that year?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two things changed at the same time. The evidence does not tell which one made the difference.",
+        "difficulty": 0.95
+      }
+    },
+    {
+      "id": "texts",
+      "type": "text",
+      "title": "Two texts, one path",
+      "body": "Text A, by the bike club: “The path is a success. The town hall counted the people in the center on three Saturdays. The average rose from 400 to 620. Shops have new customers. Before the path, 300 people a day got off the bus in the center.”\n\nText B, by the bus drivers: “The path is a mistake. Two bus lines were cut to pay for it. Now only 210 people a day get off the bus in the center. Older people who cannot ride a bike stay at home.”"
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Facts or meaning?",
+      "image": {
+        "src": "media/two-texts.svg",
+        "alt": "A table with two columns. Text A: bus riders before the path, 300; “A success”. Text B: bus riders now, 210; “A mistake”."
+      },
+      "body": "Writers can disagree in two ways. They disagree about **facts** when both cannot be true at once. They disagree about the **interpretation** when they give the same facts another meaning. Which kind do you see in the first row, and which in the second?"
+    },
+    {
+      "id": "trap",
+      "type": "text",
+      "title": "A false conflict",
+      "body": "Look closely at the numbers for the bus. Text A says 300, and Text B says 210. Is that a conflict? No! Text A speaks about the time *before* the path, and Text B about *now*. Both can be true. Always check if two texts speak about the same time, place and thing. It would be a conflict of facts if Text B said that only 400 people came on those three Saturdays. Then you could look at the count of the town hall."
+    },
+    {
+      "id": "left-out",
+      "type": "text",
+      "title": "What is missing?",
+      "body": "Notice also what each text leaves out. The bike club does not say that bus lines were cut. The bus drivers do not say that more people were counted on Saturdays. Each writer chose the facts that help their view. Each text also has a sentence with no number and no source. Can you find it?"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Text A says “a success”, and Text B says “a mistake”. Which is right?",
+      "work": [
+        "These words judge the path. They are interpretations, not facts.",
+        "Each writer measures something else: Text A looks at how full the center is, and Text B at who can still get there.",
+        "So first ask: a success for whom, and in what?"
+      ],
+      "answer": "The texts do not contradict each other on any fact. They disagree about what matters most."
+    },
+    {
+      "id": "try-kind",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "river-fish",
+        "type": "choice",
+        "skills": ["ela.informational.conflicting-texts"],
+        "prompt": "**Text 1:** “In 2020 the city counted 80 salmon at the dam.” **Text 2:** “In 2020 only 30 salmon reached the dam, by the city’s own count.” Where do they disagree?",
+        "options": [
+          {
+            "id": "a",
+            "text": "On a fact: the numbers of one count differ"
+          },
+          {
+            "id": "b",
+            "text": "On the meaning: one writer is hopeful, and the other one is not",
+            "feedback": "“Only” shows a feeling. But compare the numbers first."
+          },
+          {
+            "id": "c",
+            "text": "Nowhere: they speak about different years",
+            "feedback": "Look at the years again."
+          },
+          {
+            "id": "d",
+            "text": "Nowhere: they speak about different dams",
+            "feedback": "Both report the count of the city at the dam."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Compare the year, the place and the thing that was counted.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The year, the place and the count are the same. 80 and 30 cannot both be right. You can check it in the records of the city.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "same-facts",
+          "type": "choice",
+          "skills": ["ela.informational.conflicting-texts"],
+          "prompt": "**Text 1:** “Half of the seats were taken. What a good start!” **Text 2:** “Half of the seats stayed empty. What a poor start!” What do the texts disagree about?",
+          "options": [
+            {
+              "id": "a",
+              "text": "How many seats were taken",
+              "feedback": "Half taken and half empty is the same number."
+            },
+            {
+              "id": "b",
+              "text": "What the number means"
+            },
+            {
+              "id": "c",
+              "text": "Which event it was",
+              "feedback": "Nothing tells you that these were two events."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is “half taken” another number than “half empty”?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both give the same fact. One writer is pleased, and the other is not.",
+          "difficulty": 0.85
+        },
+        {
+          "id": "settle-it",
+          "type": "choice",
+          "skills": ["ela.informational.conflicting-texts"],
+          "prompt": "**Text 1:** “The wall is 700 years old, as the oldest letter that names it shows.” **Text 2:** “The wall is at least 900 years old, as the wood inside its base shows.” Which statement fits **both** pieces of evidence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The wall is 800 years old, right between the two.",
+              "feedback": "The middle of two numbers is not evidence. Can a letter be written long after a wall was built?"
+            },
+            {
+              "id": "b",
+              "text": "One of the writers must be lying.",
+              "feedback": "Both can report truly what they found. What does the letter really show?"
+            },
+            {
+              "id": "c",
+              "text": "The wall was already there before anyone wrote the letter that names it."
+            },
+            {
+              "id": "d",
+              "text": "Letters are always better evidence than wood.",
+              "feedback": "It depends on the question. What can a letter tell you about the start of a wall?"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does the letter show for sure, and what does it not show?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The letter shows only that the wall stood 700 years ago. It may have been old by then. So the wood and the letter do not contradict each other. The first text drew too much from its evidence.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Two honest people look at the same facts and come to different views. How can that be?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Both texts come from people who want something. How far can you trust them? That is next."
+    }
+  ]
+}
