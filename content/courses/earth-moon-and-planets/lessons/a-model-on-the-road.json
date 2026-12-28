@@ -1,0 +1,238 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-model-on-the-road",
+  "title": "A model on the road",
+  "summary": "Use ratios to build a true-to-scale model of the solar system.",
+  "skills": ["science.earth.solar-system"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-galaxy",
+        "type": "choice",
+        "skills": ["science.earth.solar-system"],
+        "prompt": "Why do the planets go around the Sun, and not around each other?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is the hottest thing in it.",
+            "feedback": "Heat does not hold planets."
+          },
+          {
+            "id": "b",
+            "text": "It has nearly all of the mass."
+          },
+          {
+            "id": "c",
+            "text": "It is the oldest thing in it.",
+            "feedback": "Age does not hold planets."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What makes gravity strong?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The more mass, the stronger the pull.",
+        "difficulty": 0.85,
+        "sources": ["os-planets"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "What books do not show",
+      "body": "In most books, the planets sit side by side, close to the Sun. Those pictures are not to scale, and there is a good reason. A true one would not fit into the book. Let us see why."
+    },
+    {
+      "id": "sizes",
+      "type": "image",
+      "title": "True sizes",
+      "image": {
+        "src": "media/sizes.svg",
+        "alt": "The eight planets drawn to the same scale. Mercury, Venus, Earth and Mars are tiny next to Jupiter and Saturn. Uranus and Neptune are in between."
+      },
+      "body": "Here, the *sizes* of the planets are right, compared with each other. Jupiter is about 11 times as wide as Earth. The Sun would be more than 100 times as wide as Earth. It would not fit on this page. (The distances are not right at all.)",
+      "sources": ["nssdc-ratio", "nasa-sun"]
+    },
+    {
+      "id": "scale",
+      "type": "text",
+      "title": "Earth is a grape",
+      "body": "A **scale model** makes everything smaller by the same factor. Let us make all things one *billion* times smaller. Now Earth is as big as a grape. The Moon is a pea, a bit more than a foot away. The Sun is a ball about 5 feet wide.",
+      "sources": ["os-planets"]
+    },
+    {
+      "id": "road",
+      "type": "image",
+      "title": "Blocks away",
+      "image": {
+        "src": "media/road.svg",
+        "alt": "A table of distances from the Sun in blocks. Earth 1, Jupiter 5, Saturn 10, Neptune 30."
+      },
+      "body": "How far apart are they? In this model, the grape is one city block from the Sun, about 160 yards. Jupiter, a large grapefruit, is 5 blocks away. Neptune is 30 blocks away. Between them is almost nothing. Space is really empty!",
+      "sources": ["os-planets"]
+    },
+    {
+      "id": "au",
+      "type": "text",
+      "title": "A handy unit",
+      "body": "Miles are not handy here. Earth is 93 million miles from the Sun. Scientists call this distance one **astronomical unit**, or AU. Jupiter is at 5.2 AU, so it is 5.2 times as far from the Sun as Earth.",
+      "sources": ["nasa-sun", "nssdc-ratio"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "In a model, Earth is 2 cm wide. Mars is about half as wide as Earth, and Jupiter about 11 times as wide. How wide are they in the model?",
+      "work": ["Mars: 0.5 × 2 = 1.", "Jupiter: 11 × 2 = 22."],
+      "answer": "Mars is 1 cm wide, and Jupiter is 22 cm wide.",
+      "sources": ["nssdc-ratio"]
+    },
+    {
+      "id": "try-scale",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "neptune-field",
+        "type": "numeric",
+        "skills": ["science.earth.solar-system"],
+        "prompt": "You build a model on a road. Earth stands 4 meters from the Sun. Neptune is 30 AU from the Sun. How many meters from the Sun must it stand?",
+        "answer": 120,
+        "unit": "meters",
+        "hints": [
+          {
+            "text": "How many meters stand for 1 AU?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 AU is 4 meters. 30 × 4 = 120.",
+        "difficulty": 1,
+        "sources": ["nssdc-ratio"],
+        "mistakes": [
+          {
+            "answer": 34,
+            "feedback": "You added. Each AU is 4 meters."
+          },
+          {
+            "answer": 30,
+            "feedback": "That is the number of AU. Each one is 4 meters long."
+          },
+          {
+            "answer": 7.5,
+            "feedback": "You divided. Neptune is farther away than Earth, not closer."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "jupiter-wide",
+          "type": "numeric",
+          "skills": ["science.earth.solar-system"],
+          "prompt": "In a model, Earth is 3 cm wide. Jupiter is 11 times as wide. How wide is Jupiter in the model?",
+          "answer": 33,
+          "unit": "cm",
+          "hints": [
+            {
+              "text": "Every size gets the same factor.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "11 × 3 = 33.",
+          "difficulty": 0.5,
+          "mistakes": [
+            {
+              "answer": 14,
+              "feedback": "You added. “11 times as wide” means multiply."
+            }
+          ]
+        },
+        {
+          "id": "sun-model",
+          "type": "numeric",
+          "skills": ["science.earth.solar-system"],
+          "prompt": "The Sun is about 865,000 miles wide, and Earth about 8,000 miles. In a model, Earth is a 2 cm marble. About how wide is the Sun in the model? Round to the nearest whole number.",
+          "answer": 216,
+          "unit": "cm",
+          "hints": [
+            {
+              "text": "First find how many times as wide as Earth the Sun is.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "865,000 ÷ 8,000 is about 108.1. The Sun is about 108 times as wide, and 108.1 × 2 is about 216.",
+          "difficulty": 1.4,
+          "sources": ["nasa-sun"],
+          "mistakes": [
+            {
+              "answer": 108,
+              "feedback": "That is how many times as wide the Sun is. The marble is 2 cm wide."
+            },
+            {
+              "answer": 54,
+              "feedback": "You divided by 2. Each Earth is 2 cm wide."
+            },
+            {
+              "answer": 110,
+              "feedback": "You added 2. The Sun is 108 times as wide as the marble."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-flaw",
+      "type": "check",
+      "title": "What is wrong?",
+      "item": {
+        "id": "poster-flaw",
+        "type": "choice",
+        "skills": ["science.earth.solar-system"],
+        "prompt": "A poster shows all eight planets with their sizes to scale. They stand side by side, as wide as a door. What is *not* to scale?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the distances"
+          },
+          {
+            "id": "b",
+            "text": "the size of Jupiter",
+            "feedback": "All sizes are to scale."
+          },
+          {
+            "id": "c",
+            "text": "the number of planets",
+            "feedback": "All eight are there."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "How far apart are the planets really?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "With planets this big, Neptune would be miles away.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Sunlight takes about 8 minutes to reach Earth. About how long does it take to reach Neptune, at 30 AU? (Check: it is about 4 hours.) What does this mean for talking to a spacecraft there?",
+      "sources": ["nasa-neptune"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What the numbers tell”. Can you tell planets apart using only data?"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-month-of-moons",
+  "title": "A month of moons",
+  "summary": "Name the phases in order, and predict the next one.",
+  "skills": ["science.earth.moon-seasons"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-lit",
+        "type": "choice",
+        "skills": ["science.earth.moon-seasons"],
+        "prompt": "How much of the Moon does the Sun light at full moon?",
+        "options": [
+          {
+            "id": "a",
+            "text": "one half"
+          },
+          {
+            "id": "b",
+            "text": "all of it",
+            "feedback": "The back of the Moon is dark then."
+          },
+          {
+            "id": "c",
+            "text": "a quarter",
+            "feedback": "Think of a ball in front of a lamp."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Think of a ball in front of a lamp.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is always one half. At full moon, we see all of this half.",
+        "difficulty": 0.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A calendar in the sky",
+      "body": "For thousands of years, people have planned by the Moon: when to plant, when to fish, when to feast. Our words “month” and “moon” belong together. How can the Moon be a calendar?"
+    },
+    {
+      "id": "faces",
+      "type": "image",
+      "title": "Eight phases",
+      "image": {
+        "src": "media/faces.svg",
+        "alt": "Eight phases. Waxing crescent, first quarter and waxing gibbous are bright on the right. Waning gibbous, last quarter and waning crescent on the left."
+      },
+      "body": "Here are the eight phases. **Waxing** means that the bright part grows. **Waning** means that it shrinks. A **crescent** is thin, and a **gibbous** moon is more than half bright. This is the view from the United States and other places in the north.",
+      "sources": ["nasa-phases"]
+    },
+    {
+      "id": "sides",
+      "type": "text",
+      "title": "Right or left?",
+      "body": "See the pattern: while the Moon is waxing, its *right* side is bright. While it is waning, its *left* side is bright. (In the far south of the world, in Australia for example, it is the other way around. Compared with our view, people there see the Moon upside down.)"
+    },
+    {
+      "id": "time",
+      "type": "text",
+      "title": "How long?",
+      "body": "From one new moon to the next, it takes about **29.5 days**. So from new to full is about 15 days, or two weeks. From new to first quarter is about one week. Now you can predict the Moon!",
+      "sources": ["nasa-phases"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "There is a full moon on October 6. About when is the next *new* moon?",
+      "work": ["From full to new is half of the way around: about 15 days.", "6 + 15 = 21."],
+      "answer": "About October 21."
+    },
+    {
+      "id": "same-face",
+      "type": "text",
+      "title": "One side only",
+      "body": "The Moon also turns, once in each trip around Earth. So the same side always faces us. The other side is not a “dark side”. The Sun shines on it, too. We just never see it from here.",
+      "sources": ["nasa-phases"]
+    },
+    {
+      "id": "try-predict",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "next-full",
+        "type": "numeric",
+        "skills": ["science.earth.moon-seasons"],
+        "prompt": "There is a new moon on May 2. About which day in May is the next *full* moon?",
+        "answer": 17,
+        "hints": [
+          {
+            "text": "How much of the 29.5 days is it from new to full?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "From new to full is about 15 days. 2 + 15 = 17.",
+        "difficulty": 0.75,
+        "mistakes": [
+          {
+            "answer": 31,
+            "feedback": "That is nearly the next new moon. Full moon is halfway."
+          },
+          {
+            "answer": 32,
+            "feedback": "That is the next new moon. Full moon is halfway."
+          },
+          {
+            "answer": 9,
+            "feedback": "That is the first quarter, after one week."
+          },
+          {
+            "answer": 15,
+            "feedback": "It takes 15 days. But it starts on May 2."
+          }
+        ],
+        "tolerance": 1
+      },
+      "others": [
+        {
+          "id": "order-phases",
+          "type": "order",
+          "skills": ["science.earth.moon-seasons"],
+          "prompt": "Put the phases in order. Start with new moon.",
+          "entries": [
+            {
+              "id": "a",
+              "text": "new moon"
+            },
+            {
+              "id": "b",
+              "text": "waxing crescent"
+            },
+            {
+              "id": "c",
+              "text": "first quarter"
+            },
+            {
+              "id": "d",
+              "text": "full moon"
+            },
+            {
+              "id": "e",
+              "text": "last quarter"
+            }
+          ],
+          "hints": [
+            {
+              "text": "What does “waxing” mean?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The bright part grows until full moon, and then it shrinks.",
+          "difficulty": 0.35
+        },
+        {
+          "id": "which-phase",
+          "type": "choice",
+          "skills": ["science.earth.moon-seasons"],
+          "prompt": "In Chicago, you see a moon that is more than half bright. The bright part is on the left. What will you see over the next few days?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The bright part will grow each day.",
+              "feedback": "Which side is bright while the Moon is waxing?"
+            },
+            {
+              "id": "b",
+              "text": "The bright part will shrink."
+            },
+            {
+              "id": "c",
+              "text": "It stays as it is.",
+              "feedback": "The Moon keeps moving each day."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is it waxing or waning?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Left side bright means waning. After waning gibbous comes the last quarter.",
+          "difficulty": 0.95
+        }
+      ]
+    },
+    {
+      "id": "try-look",
+      "type": "check",
+      "title": "What is this phase?",
+      "item": {
+        "id": "thin-moon",
+        "type": "choice",
+        "skills": ["science.earth.moon-seasons"],
+        "prompt": "This is the Moon over Denver one evening. Which phase is it?",
+        "image": {
+          "src": "media/evening-moon.svg",
+          "alt": "A thin bright moon in a dark sky. Only its right edge is bright."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "waxing crescent"
+          },
+          {
+            "id": "b",
+            "text": "waning crescent",
+            "feedback": "Then the left side is bright."
+          },
+          {
+            "id": "c",
+            "text": "first quarter",
+            "feedback": "Then half of the face is bright."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which side is bright?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It is thin, and the right side is bright. So it is growing.",
+        "difficulty": 0.55
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Look up",
+      "body": "Look at the Moon tonight, and draw it. Predict how it will look in one week. Then check! (If you see no Moon, it may be up during the day.)"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When shadows fall”. Sometimes the Sun goes dark at noon."
+    }
+  ]
+}
