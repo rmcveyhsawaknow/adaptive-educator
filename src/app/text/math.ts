@@ -46,9 +46,11 @@ export function mathElement(
     .then((katex) => {
       katex.render(tex, formula, { displayMode: display, throwOnError: false, trust: false })
       if (!display) return
-      new ResizeObserver(() => fit(element, formula)).observe(element)
-      // The fonts of KaTeX load once a formula needs them, and are wider than those before.
-      void document.fonts.ready.then(() => fit(element, formula))
+      new ResizeObserver(() => {
+        fit(element, formula)
+        // The fonts of KaTeX load once a formula is on the page, and are wider than those before.
+        void document.fonts.ready.then(() => fit(element, formula))
+      }).observe(element)
     })
     .catch((error) => console.warn('The formula is shown as plain text.', error))
   return element
