@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "which-hook",
+  "title": "Which hook lifts the motor?",
+  "industry": "construction",
+  "skills": ["engineering.core.estimates"],
+  "scenario": "A crew lifts motors onto a roof with a crane. The hook breaks at some load, and nobody wants to find out at which one. The rule book of this company asks for a safety factor of 5.",
+  "input": {
+    "ask": "How heavy is the motor?",
+    "options": [
+      {
+        "label": "1 ton",
+        "result": 5,
+        "familiar": 1,
+        "says": "A hook that breaks at 1 ton would have no reserve at all, even for this small motor."
+      },
+      {
+        "label": "2 tons",
+        "result": 10,
+        "familiar": 2,
+        "says": "When the crane starts with a jerk, the pull is larger than the weight. The reserve covers this."
+      },
+      {
+        "label": "4 tons",
+        "result": 20,
+        "familiar": 4,
+        "says": "The factor stays the same, so twice the load needs twice the strength."
+      },
+      {
+        "label": "6 tons",
+        "result": 30,
+        "familiar": 6,
+        "says": "The gap is now 24 tons. A large hook costs more, but it costs less than a motor that falls."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Load at which the hook breaks",
+    "unit": "tons",
+    "better": "more"
+  },
+  "method": {
+    "name": "Safety factor",
+    "about": "Multiply the largest load by the factor from the rule, and buy a hook with at least this strength."
+  },
+  "familiar": {
+    "name": "Just strong enough",
+    "about": "Buy a hook that breaks at the weight of the motor."
+  },
+  "leavesOut": [
+    "Real lifting gear is marked with its safe load, and trained people check it before each use.",
+    "Wind, a jerk or a bent hook can add to the load.",
+    "The sling and the chain need their own check."
+  ],
+  "numbers": "made-up"
+}

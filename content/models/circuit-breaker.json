@@ -1,0 +1,286 @@
+{
+  "$schema": "../../src/schema/json/model.schema.json",
+  "id": "circuit-breaker",
+  "name": "Circuit breaker",
+  "kind": "machine",
+  "summary": "A switch in the electrical panel that opens by itself when too much current flows. Heat opens it slowly, and a magnet opens it at once.",
+  "cut": {
+    "axis": "z",
+    "at": 0.0107,
+    "keeps": -1,
+    "removes": "the front of the case"
+  },
+  "groups": [
+    {
+      "id": "way",
+      "name": "The way of the current"
+    },
+    {
+      "id": "sense",
+      "name": "What notices too much"
+    },
+    {
+      "id": "move",
+      "name": "What moves"
+    },
+    {
+      "id": "rest",
+      "name": "The rest"
+    }
+  ],
+  "parts": [
+    {
+      "id": "case",
+      "name": "Case",
+      "about": "A case of hard plastic. It keeps fingers away from live metal, and the arc inside.",
+      "layer": "shell",
+      "group": "rest"
+    },
+    {
+      "id": "handle",
+      "name": "Handle",
+      "about": "The part that a person moves. It also shows what happened: on, off, or in between after a trip.",
+      "layer": "inside",
+      "group": "move",
+      "sources": ["sce"]
+    },
+    {
+      "id": "clip",
+      "name": "Clip",
+      "about": "Springy copper jaws. They hold on to the bar of the panel, and the current comes in here.",
+      "layer": "inside",
+      "group": "way"
+    },
+    {
+      "id": "fixed-contact",
+      "name": "Fixed contact",
+      "about": "A silvery button on a copper strip. It never moves.",
+      "layer": "inside",
+      "group": "way",
+      "sources": ["digikey"]
+    },
+    {
+      "id": "arm",
+      "name": "Arm",
+      "about": "A copper lever that turns around a pin. One end carries the other contact. The other end is held down by the hook.",
+      "layer": "inside",
+      "group": "move",
+      "sources": ["digikey"]
+    },
+    {
+      "id": "spring",
+      "name": "Spring",
+      "about": "It is stretched, and always pulls at the arm. When the hook lets go, it tears the contacts apart.",
+      "layer": "inside",
+      "group": "move",
+      "sources": ["digikey"]
+    },
+    {
+      "id": "hook",
+      "name": "Hook",
+      "about": "A small latch at the end of the strip. It holds the arm down. A small move to the side is enough to let it go.",
+      "layer": "inside",
+      "group": "move",
+      "sources": ["digikey"]
+    },
+    {
+      "id": "strip",
+      "name": "Strip of two metals",
+      "about": "Two metals that are joined flat, side by side. The one that looks like brass, on the side of the arm, grows more when it gets hot. So the strip bends away from the arm.",
+      "layer": "inside",
+      "group": "sense",
+      "sources": ["digikey", "mindset"]
+    },
+    {
+      "id": "coil",
+      "name": "Coil",
+      "about": "Turns of copper wire. All the current goes through it and makes it a magnet. In normal use it is too weak to do anything.",
+      "layer": "inside",
+      "group": "sense",
+      "sources": ["digikey"]
+    },
+    {
+      "id": "plunger",
+      "name": "Plunger",
+      "about": "A steel rod that sticks out of the coil. A very strong current drives it against the strip.",
+      "layer": "inside",
+      "group": "sense",
+      "sources": ["digikey"]
+    },
+    {
+      "id": "leads",
+      "name": "Soft leads",
+      "about": "Two flexible copper wires. They bring the current from the arm to the coil, and on to the strip, wherever these parts move.",
+      "layer": "inside",
+      "group": "way",
+      "sources": ["mindset"]
+    },
+    {
+      "id": "screw",
+      "name": "Screw for the wire",
+      "about": "A brass clamp. Its screw presses the hot wire of the room tight.",
+      "layer": "inside",
+      "group": "way"
+    },
+    {
+      "id": "wire",
+      "name": "Hot wire",
+      "about": "A copper wire in a black coat. It leaves for the outlets and lamps.",
+      "layer": "outside",
+      "group": "way"
+    },
+    {
+      "id": "panel-bar",
+      "name": "Bar of the panel",
+      "about": "A metal bar in the electrical panel. It brings the power to a row of breakers. Only the main switch cuts it off. So when just one breaker is off, the bar is still live.",
+      "layer": "outside",
+      "group": "way",
+      "sources": ["fhb-panel"]
+    },
+    {
+      "id": "arc-plates",
+      "name": "Arc plates",
+      "about": "A row of steel plates below the contacts. They cut the arc into short pieces, so that it goes out.",
+      "layer": "inside",
+      "group": "rest",
+      "sources": ["digikey"]
+    },
+    {
+      "id": "arc",
+      "name": "Arc",
+      "about": "Current that jumps through the air as a bright, hot flash while the contacts open.",
+      "layer": "inside",
+      "group": "rest",
+      "sources": ["digikey"]
+    },
+    {
+      "id": "current",
+      "name": "Dots for the current",
+      "about": "They show the way of the current. A real breaker has no dots, and real current swings back and forth.",
+      "layer": "inside",
+      "group": "way"
+    }
+  ],
+  "steps": [
+    {
+      "id": "normal",
+      "name": "On, with a normal load",
+      "body": "The hook holds the arm down, and the contacts touch. The current goes through the arm, the coil and the strip to the wire. The strip stays almost straight.",
+      "parts": ["current", "fixed-contact", "arm", "coil", "strip"],
+      "at": 0.08,
+      "sources": ["mindset", "digikey"]
+    },
+    {
+      "id": "warm",
+      "name": "A little too much, for a while",
+      "body": "Too many things run at once. More current flows than the breaker is made for. The strip gets hot and slowly bends to the side. The hook has almost left the arm.",
+      "parts": ["strip", "hook", "arm", "fixed-contact", "current"],
+      "at": 0.336,
+      "sources": ["digikey"]
+    },
+    {
+      "id": "open",
+      "name": "It trips",
+      "body": "The hook has let go, and the spring pulls the right end of the arm up. At the left end, the contacts fly apart. An arc jumps between them and is cut up by the plates.",
+      "parts": ["hook", "strip", "spring", "arm", "fixed-contact", "arc", "arc-plates"],
+      "at": 0.38,
+      "sources": ["digikey"]
+    },
+    {
+      "id": "off",
+      "name": "Off, and then on again",
+      "body": "The handle has been moved all the way to off. The strip has cooled down and is straight again. Now the handle can press the arm back under the hook.",
+      "parts": ["handle", "strip", "arm", "hook"],
+      "at": 0.615,
+      "sources": ["sce"]
+    },
+    {
+      "id": "magnet",
+      "name": "A short circuit",
+      "body": "Hot touches neutral or ground somewhere, and a very strong current flows. The strip has no time to get hot. The coil drives the plunger out at once. It pushes the strip aside, and the hook has let go.",
+      "parts": ["coil", "plunger", "strip", "hook", "arm", "fixed-contact", "arc"],
+      "at": 0.784,
+      "sources": ["digikey"]
+    }
+  ],
+  "speed": {
+    "from": 0.03,
+    "to": 0.03
+  },
+  "facts": [
+    {
+      "text": "An ordinary breaker protects the wires in the wall from getting too hot. It does not protect people from a shock. Far less current is enough to hurt a person.",
+      "sources": ["osha-3075", "mindset"]
+    },
+    {
+      "text": "On the curve of one small breaker, the magnet needs about 10 thousandths of a second. Heat can need from seconds up to an hour, depending on how much too much it is.",
+      "sources": ["digikey", "mindset"]
+    }
+  ],
+  "simplifies": [
+    "Every maker builds breakers in another way. The parts here do the real jobs, but they are arranged so that you can see them.",
+    "The linkage between handle, arm and hook is much simpler here. Most real breakers open even when somebody holds the handle at on.",
+    "Everything runs in one short loop. In truth, minutes can pass before the heat opens the breaker, and the magnet needs only a tiny part of a second.",
+    "The strip bends more than a real one.",
+    "After a trip, a person has to find the cause before the breaker is switched on again. The loop leaves that out.",
+    "The dots show where current flows, and that more flows when it is too much. They do not show how much.",
+    "Many breakers have more parts, such as a test button and electronics that notice a current through a person or a loose wire."
+  ],
+  "sources": [
+    {
+      "id": "mindset",
+      "title": "Circuit Breakers (MCBs)",
+      "publisher": "The Engineering Mindset",
+      "url": "https://theengineeringmindset.com/circuit-breakers-mcbs",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "When the strip is heated, one metal expands slowly, the other expands much faster which causes the strip to bend.",
+        "The plates will divide the arc into lots of smaller arcs",
+        "Even if the lever is held in the on position, most will still be able to trip"
+      ]
+    },
+    {
+      "id": "osha-3075",
+      "title": "Controlling Electrical Hazards (OSHA 3075)",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://obis.osha.gov/Publications/3075.html",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["Fuses and circuit breakers are designed to protect conductors and equipment."]
+    },
+    {
+      "id": "sce",
+      "title": "Reset Circuit Breakers",
+      "publisher": "Southern California Edison",
+      "url": "https://www.sce.com/customer-service-center/help-center/outages/general/reset-circuit-breakers",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["the middle position between", "move the switch to the full"]
+    },
+    {
+      "id": "fhb-panel",
+      "title": "Understanding Service Panels",
+      "publisher": "Fine Homebuilding",
+      "url": "https://www.finehomebuilding.com/project-guides/wiring/understanding-service-panels",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": ["de-energizes the hot buses"]
+    },
+    {
+      "id": "digikey",
+      "title": "What’s Inside a Circuit Breaker? An Introduction to the Thermal and Magnetic Trip",
+      "publisher": "DigiKey TechForum",
+      "url": "https://forum.digikey.com/t/what-s-inside-a-circuit-breaker-an-introduction-to-the-thermal-and-magnetic-trip/52200",
+      "accessed": "2026-12-28",
+      "use": "reference",
+      "quotes": [
+        "Excessive current bends the strip causing it to press against a mechanical latch",
+        "Excessive current causes the plunger to move.",
+        "This heavy spring forces the contacts to open as fast as possible.",
+        "It serves to divide and conquer the arc that forms within the circuit breaker.",
+        "it takes 10 ms for the solenoid to strike the trip mechanism"
+      ]
+    }
+  ]
+}

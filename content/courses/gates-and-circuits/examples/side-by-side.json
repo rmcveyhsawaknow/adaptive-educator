@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "side-by-side",
+  "title": "How much time do steps side by side save?",
+  "industry": "semiconductors",
+  "skills": ["science.quantum.build-circuits"],
+  "scenario": "An engineer designs the electronics for a chip with eight qubits. If the electronics can send four pulses at once, four gates on two qubits each can run at the same time. The engineer asks what this gains. One gate takes 0.3 microseconds.",
+  "input": {
+    "ask": "How many such gates does the program have?",
+    "options": [
+      {
+        "label": "8",
+        "result": 0.6,
+        "familiar": 2.4,
+        "says": "Two steps instead of eight."
+      },
+      {
+        "label": "40",
+        "result": 3,
+        "familiar": 12,
+        "says": "A quarter of the time, and so less time to lose the state."
+      },
+      {
+        "label": "200",
+        "result": 15,
+        "familiar": 60,
+        "says": "With qubits that last 50 microseconds, only one of the two ways has a chance."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Time for all gates",
+    "unit": "microseconds",
+    "better": "less"
+  },
+  "method": {
+    "name": "Four gates at once",
+    "about": "Gates on different qubits share a step."
+  },
+  "familiar": {
+    "name": "One gate at a time",
+    "about": "Simple electronics, and each gate waits for the one before."
+  },
+  "leavesOut": [
+    "Many programs have gates that must wait for others.",
+    "Pulses that run at once can disturb each other."
+  ],
+  "numbers": "made-up"
+}

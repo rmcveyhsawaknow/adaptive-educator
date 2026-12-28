@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/assessment.schema.json",
   "id": "orders-check",
-  "minutes": 18,
+  "minutes": 20,
   "title": "Show what you can do",
-  "summary": "Fifteen questions about the parts of a computer, exact steps, loops and choices.",
+  "summary": "Fifteen questions and a task about the parts of a computer, exact steps, loops and choices.",
   "passScore": 0.7,
   "delivery": {
     "mode": "fixed"
@@ -70,6 +70,69 @@
       ],
       "explanation": "Storage keeps files without power.",
       "difficulty": -0.6
+    },
+    {
+      "id": "check-laptop",
+      "type": "task",
+      "skills": ["computing.systems.parts"],
+      "prompt": "Show what you know about the parts of a laptop, with no hints.",
+      "explanation": "The letter comes in through a key. The processor works on it, and the screen shows it: that is output. Memory holds what the laptop uses right now, and it loses this when the power goes off.",
+      "difficulty": 0.1,
+      "points": 3,
+      "sources": ["oak-computer", "unm-memory"],
+      "goal": "Cut the laptop open. Set the step in which the output appears for the first time. Then look closely at the card that loses the letter when the power goes off.",
+      "materials": [
+        {
+          "id": "test-laptop",
+          "name": "Laptop",
+          "equipment": "study-model",
+          "model": "laptop"
+        }
+      ],
+      "stages": [
+        {
+          "id": "show-stage",
+          "title": "Show it",
+          "ordered": false,
+          "steps": [
+            {
+              "id": "t-cut",
+              "instruction": "Cut the laptop open.",
+              "action": "set",
+              "target": "test-laptop",
+              "check": {
+                "type": "equals",
+                "property": "view",
+                "value": "cutaway"
+              },
+              "feedback": "The view is one of its settings."
+            },
+            {
+              "id": "t-output",
+              "instruction": "Set the step in which the output appears for the first time.",
+              "action": "set",
+              "target": "test-laptop",
+              "check": {
+                "type": "equals",
+                "property": "step",
+                "value": 3
+              },
+              "feedback": "Output is what comes out for you to see. Where does it appear first?"
+            },
+            {
+              "id": "t-memory",
+              "instruction": "Look closely at the card that loses the letter when the power goes off.",
+              "action": "inspect",
+              "target": "test-laptop-memory",
+              "check": {
+                "type": "done"
+              },
+              "feedback": "That is another part. Which one holds only what is used right now?"
+            }
+          ]
+        }
+      ],
+      "hazards": []
     },
     {
       "id": "check-together",

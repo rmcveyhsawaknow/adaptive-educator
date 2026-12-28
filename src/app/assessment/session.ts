@@ -2,6 +2,7 @@
 // No page code. The view in ./view.ts draws it.
 import type { Assessment, Item } from '../../schema/content.ts'
 import type { EventPlace } from '../../engine/events.ts'
+import { scoreParts, type PartResult } from '../../engine/parts.ts'
 import type { NewEvent } from '../storage/event-log.ts'
 import { earnedPoints, fits, guessChance, isEmpty, pointsFor, scoreItem, type Response } from './score.ts'
 
@@ -65,6 +66,8 @@ export interface AssessmentResult {
   passed: boolean | undefined
   /** Average score per skill, best first. */
   skills: { skill: string; score: number }[]
+  /** One for each discipline, when the assessment has several. */
+  parts?: PartResult[]
 }
 
 export interface SessionOptions {
@@ -378,14 +381,23 @@ export class AssessmentSession {
       })
       .sort((a, b) => b.score - a.score)
     // Rounding must not fail a learner who has exactly the pass score.
-    const passed = this.#adaptive ? undefined : score >= this.assessment.passScore - 1e-9
-    this.#result = { items, earned, possible, score, passed, skills }
+    const enough = score >= this.assessment.passScore - 1e-9
+    const parts =
+      this.assessment.parts &&
+      scoreParts(
+        this.assessment.parts,
+        items.map(({ item, earned }) => ({ skills: item.skills, earned, possible: pointsFor(item) })),
+      )
+    const passed = this.#adaptive ? undefined : enough && (parts ?? []).every(({ reached }) => reached)
+    this.#result = { items, earned, possible, score, passed, skills, ...(parts && { parts }) }
     this.#since = undefined
     this.#record({
       verb: 'completed',
       ...this.#place,
       seconds: round(this.#sitting),
       ...(!this.#adaptive && { score: Math.min(1, score) }),
+      // The score alone would say that it was passed.
+      ...(parts?.some(({ reached }) => !reached) && { floorMissed: true as const }),
     })
     return this.#result
   }

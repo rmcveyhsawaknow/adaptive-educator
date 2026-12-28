@@ -1,3 +1,4 @@
+import { summarize } from '../../src/engine/events'
 import { describe, expect, it } from 'vitest'
 import { activitiesOf, percent, projectParts, resultsOf } from '../../src/app/screens/dashboard/work'
 import { openMemoryDatabase } from '../../src/app/storage/database'
@@ -48,6 +49,24 @@ describe('results', () => {
     await store.compactEvents(id)
     expect((await store.events(id)).some(({ verb }) => verb === 'completed')).toBe(false)
     expect((await resultsOf(store, id)).get('shop.sort')).toBe(0.8)
+  })
+
+  it('leave out a try that missed a floor, also as a weekly total', async () => {
+    const { store, id } = await played(['sort', 0.75])
+    const capstone = { course: 'shop', type: 'assessment', activity: 'capstone', seconds: 60 } as const
+    await store.addEvents(id, [
+      { ...capstone, time: 5, verb: 'completed', score: 0.9, floorMissed: true },
+      { ...capstone, time: 6, verb: 'completed', score: 0.72 },
+      { ...capstone, activity: 'other', time: 7, verb: 'completed', score: 0.9, floorMissed: true },
+    ])
+    const expected = new Map([
+      ['shop.sort', 0.75],
+      ['shop.capstone', 0.72],
+    ])
+    expect(await resultsOf(store, id)).toEqual(expected)
+    const totals = summarize(await store.events(id), [])
+    expect(totals.find(({ object }) => object === 'assessment.capstone')!.best).toBe(0.72)
+    expect(totals.find(({ object }) => object === 'assessment.other')!.best).toBeUndefined()
   })
 
   it('never round up to a pass', () => {

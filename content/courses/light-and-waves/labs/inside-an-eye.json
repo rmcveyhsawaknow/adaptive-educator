@@ -1,0 +1,97 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "inside-an-eye",
+  "minutes": 6,
+  "title": "Inside an eye",
+  "summary": "Open an eye, follow the light to its end, and see what happens when the lamp gets brighter.",
+  "sources": ["nei-eyes", "kh-eyes"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.waves.light-see"],
+  "difficulty": -0.6,
+  "goal": "You have a model of an eye that looks at an apple. Work from 1 to 3.\n\n1. Cut the eye open. Find the layer at the back that feels the light.\n2. Go through the steps. Stop when the lamp is brighter and the pupil is small.\n3. Two lines of light do not get in now. Look closely at the part that stops them.",
+  "materials": [
+    {
+      "id": "eye",
+      "name": "Eye and apple",
+      "equipment": "study-model",
+      "model": "human-eye"
+    }
+  ],
+  "stages": [
+    {
+      "id": "open-stage",
+      "title": "Follow the light",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Set the view to cut open.",
+          "action": "set",
+          "target": "eye",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the model. Choose “cut open”.",
+          "feedback": "The eye is still closed. Set the view to cut open."
+        },
+        {
+          "id": "find-retina",
+          "instruction": "Where does the light end? Look closely at the layer at the back that feels it.",
+          "action": "inspect",
+          "target": "eye-retina",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It lines the inside of the back of the eye.",
+          "feedback": "That is another part. Go on along the light, to the back of the eye.",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "bright-stage",
+      "title": "A brighter lamp",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "make-bright",
+          "instruction": "Go through the steps. Stop when the lamp is brighter and the pupil is small.",
+          "action": "set",
+          "target": "eye",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 5
+          },
+          "hint": "Look at the lamp and at the three lines of light in each step.",
+          "feedback": "The pupil is still wide here. Try another step."
+        },
+        {
+          "id": "find-iris",
+          "instruction": "Now two of the three lines of light do not get in. Which part stops them? Look closely at it.",
+          "action": "inspect",
+          "target": "eye-iris",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Follow an outer line from the apple. Where does it end?",
+          "feedback": "That is another part. What does an outer line of light hit, right beside the pupil?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 6,
+    "passScore": 0.7
+  }
+}

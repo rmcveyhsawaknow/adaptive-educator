@@ -189,11 +189,4 @@ export function simulateControl(world: World): void {
       ].join(', '),
     )
   })
-  // A card on the tank changes the trial, so the learner hears of that as well.
-  world.addEffect(({ action, target }) => {
-    const place = action === 'set' && world.thing(target).equipment === 'rule-card' && world.placeOf(target)
-    if (!place || place.at !== 'on' || world.value(place.id, 'on') !== true) return undefined
-    const note = world.noteOf(place.id)
-    return note ? { message: `In the tank, ${note}.` } : undefined
-  })
 }
