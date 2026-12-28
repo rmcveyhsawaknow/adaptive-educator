@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "loading-order",
+  "title": "In which order should the van go?",
+  "industry": "logistics",
+  "skills": ["science.quantum.quantum-search"],
+  "scenario": "A delivery firm wants the shortest route through all stops of a van. It could try every order. It asks how much a quantum search among all orders would help.",
+  "input": {
+    "ask": "How many stops does the van have?",
+    "options": [
+      {
+        "label": "5",
+        "result": 9,
+        "familiar": 120,
+        "says": "A laptop tries all orders in no time."
+      },
+      {
+        "label": "10",
+        "result": 1524,
+        "familiar": 3628800,
+        "says": "The saving looks huge, but a laptop tries all of these quickly, too."
+      },
+      {
+        "label": "15",
+        "result": 915000,
+        "familiar": 1310000000000,
+        "says": "The gap grows with each stop."
+      },
+      {
+        "label": "20",
+        "result": 1250000000,
+        "familiar": 2430000000000000000,
+        "says": "Even the root of such a number is more than a billion rounds."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Orders to try, or rounds",
+    "unit": "steps",
+    "better": "less"
+  },
+  "method": {
+    "name": "Quantum search",
+    "about": "0.8 times the root of the number of orders."
+  },
+  "familiar": {
+    "name": "Try every order",
+    "about": "Each stop more multiplies the number of orders."
+  },
+  "leavesOut": [
+    "Clever ordinary methods skip nearly all orders and find very good routes.",
+    "One round takes far longer than one ordinary try.",
+    "The shortest length is not known before. So the search has to run several times."
+  ],
+  "numbers": "made-up"
+}

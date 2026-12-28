@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "exam-average",
+  "title": "How exact is exact enough?",
+  "industry": "education-training",
+  "skills": ["science.quantum.average-risk"],
+  "scenario": "A school board wants to know what share of students would pass a new exam. It tries the exam in a computer model with random students.",
+  "input": {
+    "ask": "How exact must the answer be?",
+    "options": [
+      {
+        "label": "10 points",
+        "result": 30,
+        "familiar": 100,
+        "says": "A rough answer. Both ways are quick."
+      },
+      {
+        "label": "5 points",
+        "result": 60,
+        "familiar": 400,
+        "says": "Good enough for most plans."
+      },
+      {
+        "label": "1 point",
+        "result": 300,
+        "familiar": 10000,
+        "says": "The gap grows."
+      },
+      {
+        "label": "0.1 points",
+        "result": 3000,
+        "familiar": 1000000,
+        "says": "Hardly any school needs this. For the sampling, it is a lot of work."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Steps or samples",
+    "better": "less"
+  },
+  "method": {
+    "name": "Amplitude estimation",
+    "about": "About 3 divided by the margin."
+  },
+  "familiar": {
+    "name": "Random samples",
+    "about": "1 divided by the square of the margin."
+  },
+  "leavesOut": [
+    "A quantum step takes far longer than an ordinary sample.",
+    "Both rules are for chances near one half. For rare events, fewer of both are enough for the same margin, and the gain is smaller.",
+    "Real students are not random numbers. The model may be wrong."
+  ],
+  "numbers": "made-up"
+}
