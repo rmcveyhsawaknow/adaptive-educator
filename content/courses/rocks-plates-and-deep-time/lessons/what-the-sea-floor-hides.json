@@ -1,0 +1,234 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-the-sea-floor-hides",
+  "title": "What the sea floor hides",
+  "summary": "Use data from the sea floor to show that it spreads.",
+  "skills": ["science.earth.plate-tectonics"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-puzzle",
+        "type": "choice",
+        "skills": ["science.earth.plate-tectonics"],
+        "prompt": "What was missing in Wegener’s idea?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a way that continents could move"
+          },
+          {
+            "id": "b",
+            "text": "fossils from at least two continents",
+            "feedback": "He had these."
+          },
+          {
+            "id": "c",
+            "text": "rocks that match",
+            "feedback": "He had these."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "He had fossils and rocks. What did he not have?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "He had good evidence *that* they moved, but no good answer to *how*.",
+        "difficulty": 0.65,
+        "sources": ["ng-drift"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Mountains under water",
+      "body": "For a long time, people thought the sea floor was flat and very old. Then ships measured it with sound. In the middle of the Atlantic, they found a chain of mountains, almost all of it under water. It goes on around the whole Earth, for more than 50,000 kilometers!",
+      "sources": ["usgs-developing"]
+    },
+    {
+      "id": "ridge",
+      "type": "image",
+      "title": "New floor",
+      "image": {
+        "src": "media/ridge.svg",
+        "alt": "A cut through the sea floor. In the middle, hot rock rises at a ridge. Arrows point away from it on both sides. Near it, rock is young. Far away, it is older."
+      },
+      "body": "Such a chain is called a **mid-ocean ridge**. Hot rock rises there and comes out as lava. It cools and makes new sea floor. Then the floor moves away to both sides, and new rock fills the gap. This is **sea-floor spreading**.",
+      "sources": ["usgs-developing"]
+    },
+    {
+      "id": "ages",
+      "type": "text",
+      "title": "Evidence 3: ages",
+      "body": "How do we know? People drilled into the floor and found the age of the rock. At the ridge, it is very young. The farther away, the older it gets, and it does so on *both* sides. This is just what we expect if the floor spreads.",
+      "sources": ["usgs-developing"]
+    },
+    {
+      "id": "trench",
+      "type": "text",
+      "title": "Where does the old floor go?",
+      "body": "But the Earth does not grow. So old sea floor must go somewhere. In other places, there are deep, narrow **trenches**. There, old floor sinks back into the hot inside of the Earth. That is why very little sea floor is older than 150 million years. The oldest known rocks on land are about 4 billion years old.",
+      "sources": ["usgs-developing", "noaa-age", "usgs-age"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Rock that is 4 million years old lies 100 kilometers from a ridge. The floor always moved at the same speed. How old is the rock 250 kilometers away?",
+      "work": ["100 ÷ 4 = 25 kilometers in each million years.", "250 ÷ 25 = 10."],
+      "answer": "About 10 million years old."
+    },
+    {
+      "id": "try-ages",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "age-far",
+        "type": "numeric",
+        "skills": ["science.earth.plate-tectonics"],
+        "prompt": "Near another ridge, rock that is 6 million years old lies 120 kilometers away. The speed was always the same. How old, in million years, is the rock 300 kilometers away?",
+        "answer": 15,
+        "unit": "million years",
+        "hints": [
+          {
+            "text": "How many kilometers did the floor move in 1 million years?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "120 ÷ 6 = 20 kilometers in each million years. 300 ÷ 20 = 15.",
+        "difficulty": 1,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "That is how many kilometers it moves in 1 million years."
+          },
+          {
+            "answer": 186,
+            "feedback": "You added 180. Divide to find the distance for 1 million years."
+          },
+          {
+            "answer": 2.5,
+            "feedback": "That is 300 ÷ 120. So it is 2.5 times as old as 6 million years."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "youngest-where",
+          "type": "choice",
+          "skills": ["science.earth.plate-tectonics"],
+          "prompt": "Where is the youngest rock of the sea floor?",
+          "options": [
+            {
+              "id": "a",
+              "text": "at the coast",
+              "feedback": "There, the floor is far from the ridge."
+            },
+            {
+              "id": "b",
+              "text": "at the ridge"
+            },
+            {
+              "id": "c",
+              "text": "in the trench",
+              "feedback": "There, old floor sinks."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where does new floor form?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "New rock forms at the ridge all the time.",
+          "difficulty": 0.45
+        },
+        {
+          "id": "which-pattern",
+          "type": "choice",
+          "skills": ["science.earth.plate-tectonics"],
+          "prompt": "Suppose the sea floor did *not* move, and lava just came out in the middle now and then. Which finding would then be a surprise?",
+          "options": [
+            {
+              "id": "a",
+              "text": "young rock at the ridge",
+              "feedback": "That would fit with lava in the middle."
+            },
+            {
+              "id": "b",
+              "text": "a long chain of mountains in the middle",
+              "feedback": "Lava could pile up there."
+            },
+            {
+              "id": "c",
+              "text": "rock that gets older step by step on both sides"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which finding needs a floor that moves?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This even pattern on both sides needs a floor that moves away like two moving belts.",
+          "difficulty": 1.4
+        }
+      ]
+    },
+    {
+      "id": "try-trench",
+      "type": "check",
+      "title": "Old floor",
+      "item": {
+        "id": "why-young",
+        "type": "choice",
+        "skills": ["science.earth.plate-tectonics"],
+        "prompt": "Why is there no sea floor as old as the oldest rocks on land?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The oceans are younger than all the land.",
+            "feedback": "There have been oceans for a very long time."
+          },
+          {
+            "id": "b",
+            "text": "Old floor sinks in trenches."
+          },
+          {
+            "id": "c",
+            "text": "Salt water makes rocks young again.",
+            "feedback": "Water does not change the age of a rock."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens to old floor?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The sea floor is made at ridges and lost in trenches, again and again.",
+        "difficulty": 0.85
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Build a model",
+      "body": "Think of two moving belts that start side by side and run apart. How would you use them as a model of the sea floor? What does your model *not* show?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Plates on the move”. Now all the pieces come together."
+    }
+  ]
+}

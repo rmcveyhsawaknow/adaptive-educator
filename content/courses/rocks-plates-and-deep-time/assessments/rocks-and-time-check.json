@@ -1,0 +1,794 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "rocks-and-time-check",
+  "minutes": 30,
+  "title": "Show what you can do",
+  "summary": "Twenty-four questions about rocks, moving plates and the history of the Earth.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-crystals",
+      "type": "choice",
+      "skills": ["science.earth.rock-cycle"],
+      "prompt": "Obsidian is a black, glassy rock without crystals. It forms when lava cools very fast. What kind of rock is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "igneous"
+        },
+        {
+          "id": "b",
+          "text": "sedimentary",
+          "feedback": "It is not made of pieces."
+        },
+        {
+          "id": "c",
+          "text": "metamorphic",
+          "feedback": "It was melted, not changed while solid."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What was it before?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "All rock from lava or magma is igneous. It cooled so fast that no crystals could grow.",
+      "difficulty": 0.45,
+      "sources": ["usgs-igneous"]
+    },
+    {
+      "id": "check-bands",
+      "type": "choice",
+      "skills": ["science.earth.rock-cycle"],
+      "prompt": "A rock has wavy bands of light and dark crystals. It was once granite. Since then, it has never melted. What happened to it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It was broken into sand and glued.",
+          "feedback": "Then you would see grains."
+        },
+        {
+          "id": "b",
+          "text": "Heat and pressure changed it deep below."
+        },
+        {
+          "id": "c",
+          "text": "Lava flowed into the sea and cooled down fast.",
+          "feedback": "It never melted. So there was nothing to cool."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "It was changed while it was solid. What does that?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is a metamorphic rock. The pressure lined up its minerals in bands.",
+      "difficulty": 0.85
+    },
+    {
+      "id": "check-story",
+      "type": "order",
+      "skills": ["science.earth.rock-cycle"],
+      "prompt": "Shale becomes a volcanic rock. Put the steps in order.",
+      "entries": [
+        {
+          "id": "a",
+          "text": "Shale is buried deeper and deeper."
+        },
+        {
+          "id": "b",
+          "text": "Heat and pressure change it into slate."
+        },
+        {
+          "id": "c",
+          "text": "It gets even hotter and melts into magma."
+        },
+        {
+          "id": "d",
+          "text": "The magma comes out as lava and gets hard."
+        }
+      ],
+      "hints": [
+        {
+          "text": "What must happen before there can be lava?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Buried, changed, melted, cooled.",
+      "difficulty": 1.05
+    },
+    {
+      "id": "check-shortcut",
+      "type": "choice",
+      "skills": ["science.earth.rock-cycle"],
+      "prompt": "Which sentence about rocks is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only igneous rock can ever turn into metamorphic rock.",
+          "feedback": "Any rock can be changed by heat and pressure."
+        },
+        {
+          "id": "b",
+          "text": "Sedimentary rock can never melt, not even deep down.",
+          "feedback": "Any rock melts if it gets hot enough."
+        },
+        {
+          "id": "c",
+          "text": "Old sandstone can wear down and become new sandstone."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Think of the shortcuts in the rock cycle.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It wears down to sand, and the sand is buried again. There are many paths through the rock cycle.",
+      "difficulty": 1.15
+    },
+    {
+      "id": "check-sun",
+      "type": "choice",
+      "skills": ["science.earth.rock-cycle"],
+      "prompt": "Which step gets its energy from the *Sun*?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shale turns into slate deep down.",
+          "feedback": "That needs heat from inside the Earth."
+        },
+        {
+          "id": "b",
+          "text": "Melting snow carries gravel into a lake."
+        },
+        {
+          "id": "c",
+          "text": "Lava comes out of a volcano.",
+          "feedback": "That needs heat from inside the Earth."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which step happens at the surface, with water or wind?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The Sun lifts water into the air and melts the snow. Then gravity pulls the water down.",
+      "difficulty": 0.65
+    },
+    {
+      "id": "check-model",
+      "type": "match",
+      "skills": ["science.earth.rock-cycle"],
+      "prompt": "You use wax crayons as a model of rocks. Match what you do with a step of the rock cycle.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "You scrape crayons into tiny chips.",
+          "right": "rock wears down"
+        },
+        {
+          "id": "p2",
+          "left": "You press the chips together by hand.",
+          "right": "sedimentary rock forms"
+        },
+        {
+          "id": "p3",
+          "left": "You warm them a little and press hard, but they do not melt.",
+          "right": "metamorphic rock forms"
+        },
+        {
+          "id": "p4",
+          "left": "You melt them and let them cool.",
+          "right": "igneous rock forms"
+        }
+      ],
+      "hints": [
+        {
+          "text": "Which step melts the wax? Which one only warms it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Each step in the model stands for a step in nature. But nature needs far more time.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-fossil",
+      "type": "choice",
+      "skills": ["science.earth.rock-cycle"],
+      "prompt": "Where would you look for fossils of fish?",
+      "options": [
+        {
+          "id": "a",
+          "text": "in shale, made from mud"
+        },
+        {
+          "id": "b",
+          "text": "in granite, made from magma",
+          "feedback": "A fish would burn in magma."
+        },
+        {
+          "id": "c",
+          "text": "in fresh lava",
+          "feedback": "A fish would burn in lava."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "In which rock could a dead fish be buried?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Mud buries dead animals gently. Magma would destroy them.",
+      "difficulty": 0.55
+    },
+    {
+      "id": "check-heat-out",
+      "type": "choice",
+      "skills": ["science.earth.rock-cycle"],
+      "prompt": "Imagine a planet that has been cold inside for billions of years. It still has wind. What would you expect to see there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "high, young mountains with sharp peaks",
+          "feedback": "What pushes up new mountains?"
+        },
+        {
+          "id": "b",
+          "text": "many volcanoes",
+          "feedback": "What melts rock?"
+        },
+        {
+          "id": "c",
+          "text": "old, worn hills and a lot of dust"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which of the two engines still runs?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Without inner heat, no new mountains rise. But the wind goes on wearing down the old ones.",
+      "difficulty": 1.3
+    },
+    {
+      "id": "check-fit",
+      "type": "choice",
+      "skills": ["science.earth.plate-tectonics"],
+      "prompt": "A table compares three pairs of coasts.\n\n- Pair 1: The shapes fit, the rock layers match, and the same land fossils are found.\n- Pair 2: The shapes fit, but the rocks and the fossils differ.\n- Pair 3: The same whales swim at both coasts, but the shapes and the rocks differ.\n\nWhich pair was most likely once joined?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pair 1"
+        },
+        {
+          "id": "b",
+          "text": "Pair 2",
+          "feedback": "Shape alone could be chance. Do the rocks and fossils match?"
+        },
+        {
+          "id": "c",
+          "text": "Pair 3",
+          "feedback": "Whales can cross an ocean."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Which pair has the most kinds of evidence?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "For pair 1, three kinds of evidence point the same way.",
+      "difficulty": 0.85
+    },
+    {
+      "id": "check-table",
+      "type": "numeric",
+      "skills": ["science.earth.plate-tectonics"],
+      "prompt": "The table shows rock near a ridge. The floor always moved at the same speed. How old, in million years, is the rock 150 km away?",
+      "image": {
+        "src": "media/test-ridge.svg",
+        "alt": "A table. 30 km from the ridge: 2 million years. 60 km: 4 million years. 150 km: a question mark."
+      },
+      "answer": 10,
+      "unit": "million years",
+      "hints": [
+        {
+          "text": "How many times as far as 30 km is it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "30 km take 2 million years. 150 km are five times as far, so it is 10 million years.",
+      "difficulty": 0.95,
+      "mistakes": [
+        {
+          "answer": 6,
+          "feedback": "That is the next number in the row. But 150 km is five times as far as 30 km."
+        },
+        {
+          "answer": 8,
+          "feedback": "You doubled again. Look at the kilometers."
+        },
+        {
+          "answer": 15,
+          "feedback": "That is how many kilometers it moves in 1 million years."
+        }
+      ]
+    },
+    {
+      "id": "check-both-sides",
+      "type": "choice",
+      "skills": ["science.earth.plate-tectonics"],
+      "prompt": "You find rock that is 5 million years old, 60 kilometers *east* of a ridge. The floor moves at the same speed on both sides. Where would you look for more rock of this age?",
+      "options": [
+        {
+          "id": "a",
+          "text": "60 kilometers west of the ridge"
+        },
+        {
+          "id": "b",
+          "text": "at the ridge itself",
+          "feedback": "The rock there is brand new."
+        },
+        {
+          "id": "c",
+          "text": "120 kilometers east of the ridge",
+          "feedback": "That rock is older."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens on the other side of the ridge?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The floor moves away on both sides alike.",
+      "difficulty": 1.1
+    },
+    {
+      "id": "check-himalaya",
+      "type": "choice",
+      "skills": ["science.earth.plate-tectonics"],
+      "prompt": "Two continents push into each other. What will you find there after a long time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a new and deep ocean",
+          "feedback": "That forms where plates move apart."
+        },
+        {
+          "id": "b",
+          "text": "high mountains"
+        },
+        {
+          "id": "c",
+          "text": "a flat plain",
+          "feedback": "The rock crumples and piles up."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What happens to a rug when you push it from both sides?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Neither of them sinks easily, so the rock crumples and rises.",
+      "difficulty": 0.45,
+      "sources": ["usgs-understanding"]
+    },
+    {
+      "id": "check-apart",
+      "type": "choice",
+      "skills": ["science.earth.plate-tectonics"],
+      "prompt": "In Iceland, long cracks in the ground slowly get wider, and lava sometimes comes up. What are the two plates doing there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They push together.",
+          "feedback": "Then the ground would crumple."
+        },
+        {
+          "id": "b",
+          "text": "They slide past each other.",
+          "feedback": "Then the cracks would not get wider."
+        },
+        {
+          "id": "c",
+          "text": "They move apart."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What happens to the cracks?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Iceland lies on the ridge in the middle of the Atlantic.",
+      "difficulty": 0.65,
+      "sources": ["usgs-understanding"]
+    },
+    {
+      "id": "check-speed",
+      "type": "numeric",
+      "skills": ["science.earth.plate-tectonics"],
+      "prompt": "A plate moves 8 centimeters a year. How many *kilometers* does it move in 5 million years?",
+      "answer": 400,
+      "unit": "kilometers",
+      "hints": [
+        {
+          "text": "How far does it move in 1 million years? 100,000 centimeters is 1 kilometer.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "8 × 5,000,000 = 40,000,000 centimeters. 100,000 centimeters is 1 kilometer. So it is 400 kilometers.",
+      "difficulty": 1.35,
+      "mistakes": [
+        {
+          "answer": 40,
+          "feedback": "Check the units: 8 centimeters a year is 80 kilometers in 1 million years."
+        },
+        {
+          "answer": 80,
+          "feedback": "That is for 1 million years."
+        },
+        {
+          "answer": 40000000,
+          "feedback": "That is in centimeters."
+        },
+        {
+          "answer": 4000,
+          "feedback": "Check the units: 100,000 centimeters is 1 kilometer."
+        }
+      ]
+    },
+    {
+      "id": "check-earth-size",
+      "type": "choice",
+      "skills": ["science.earth.plate-tectonics"],
+      "prompt": "Suppose that all trenches stopped working, but the ridges went on making new floor. What would have to happen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Earth would have to get larger."
+        },
+        {
+          "id": "b",
+          "text": "The sea floor would get younger everywhere.",
+          "feedback": "Floor far from the ridge would go on getting older."
+        },
+        {
+          "id": "c",
+          "text": "Nothing at all would change on the Earth.",
+          "feedback": "New floor needs room. Where would it go?"
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happens to old floor today?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Today, about as much floor sinks in trenches as is made at ridges. So the Earth stays the same size.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-evidence-map",
+      "type": "choice",
+      "skills": ["science.earth.plate-tectonics"],
+      "prompt": "You have a map of earthquakes, a map of volcanoes and a table. The table shows the age of the sea floor at different distances from a ridge. What can you find out *only* from the table?",
+      "options": [
+        {
+          "id": "a",
+          "text": "how fast the floor has moved"
+        },
+        {
+          "id": "b",
+          "text": "where the edges of the plates are",
+          "feedback": "The two maps show this, too."
+        },
+        {
+          "id": "c",
+          "text": "where plates get stuck",
+          "feedback": "The map with earthquakes shows this."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "For a speed, you need a distance and a time.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Age and distance together give the speed. The maps show only where the edges are.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-lowest",
+      "type": "choice",
+      "skills": ["science.earth.geologic-time"],
+      "prompt": "No layer in the picture has been turned over. Which *layer* is the oldest?",
+      "image": {
+        "src": "media/test-cut.svg",
+        "alt": "Four flat layers: A on top, then B, C and D. A dark band, E, cuts through D and C and stops at the bottom of B."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "feedback": "It lies on top. So it came last."
+        },
+        {
+          "id": "b",
+          "text": "B",
+          "feedback": "Two layers lie below it."
+        },
+        {
+          "id": "c",
+          "text": "C",
+          "feedback": "One layer lies below it."
+        },
+        {
+          "id": "d",
+          "text": "D"
+        }
+      ],
+      "answer": "d",
+      "hints": [
+        {
+          "text": "Which layer had to be there first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "New layers are laid down on top of old ones. So the lowest is the oldest.",
+      "difficulty": 0.9
+    },
+    {
+      "id": "check-band",
+      "type": "choice",
+      "skills": ["science.earth.geologic-time"],
+      "prompt": "When did the dark band E form?",
+      "image": {
+        "src": "media/test-cut.svg",
+        "alt": "Four flat layers: A on top, then B, C and D. A dark band, E, cuts through D and C and stops at the bottom of B."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "before layer D",
+          "feedback": "It cuts through D. So D was already there."
+        },
+        {
+          "id": "b",
+          "text": "after C, but before B"
+        },
+        {
+          "id": "c",
+          "text": "after the top layer, A",
+          "feedback": "It does not cut B or A."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does the band cut? What covers it?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It cuts D and C. B covers it.",
+      "difficulty": 1.3
+    },
+    {
+      "id": "check-correlate",
+      "type": "choice",
+      "skills": ["science.earth.geologic-time"],
+      "prompt": "Look at the valley and the hill. Which layer is most likely the same age as Y, the layer just below the fish in the hill?",
+      "image": {
+        "src": "media/test-cliffs.svg",
+        "alt": "Two places. Valley from the top: W, curled shell, fish, X. Hill from the top: fish, Y, trilobite, Z."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "X"
+        },
+        {
+          "id": "b",
+          "text": "W",
+          "feedback": "W lies above the fish. So it is younger."
+        },
+        {
+          "id": "c",
+          "text": "Z",
+          "feedback": "Z lies in the same hill, below Y. So it is older."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Find the layer with the fish in both places first.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "In both places, the layer lies just below the layer with the fish.",
+      "difficulty": 1.55
+    },
+    {
+      "id": "check-index",
+      "type": "choice",
+      "skills": ["science.earth.geologic-time"],
+      "prompt": "Which one would be the best index fossil?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a kind of shark that has lived everywhere for 400 million years",
+          "feedback": "It does not tell which part of this long time you see."
+        },
+        {
+          "id": "b",
+          "text": "a snail that lived on one island for a short time",
+          "feedback": "You find it in only one place."
+        },
+        {
+          "id": "c",
+          "text": "a shellfish found on all coasts for 2 million years"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What two things does an index fossil need?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It must have lived for a short time and in many places.",
+      "difficulty": 1.2
+    },
+    {
+      "id": "check-half-life",
+      "type": "numeric",
+      "skills": ["science.earth.geologic-time"],
+      "prompt": "A radioactive atom has a half-life of 50 million years. A crystal started with 800 of these atoms. Now there are 100. How old is the crystal, in million years?",
+      "answer": 150,
+      "unit": "million years",
+      "hints": [
+        {
+          "text": "How many times must you take half of 800 to get to 100?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "800, 400, 200, 100. That is three half-lives: 3 × 50 = 150.",
+      "difficulty": 1.6,
+      "mistakes": [
+        {
+          "answer": 400,
+          "feedback": "800 ÷ 100 = 8, but the atoms do not change evenly. Take half again and again."
+        },
+        {
+          "answer": 100,
+          "feedback": "After two half-lives, 200 are left."
+        },
+        {
+          "answer": 200,
+          "feedback": "That is four half-lives. Then only 50 are left."
+        }
+      ]
+    },
+    {
+      "id": "check-ash",
+      "type": "choice",
+      "skills": ["science.earth.geologic-time"],
+      "prompt": "The table shows three layers of a cliff. What can you say about the age of the fossil?",
+      "image": {
+        "src": "media/ash.svg",
+        "alt": "A table from top to bottom. Ash above: 120 million years. Mudstone with a fossil: a question mark. Ash below: 131 million years."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It is exactly 125.5 million years old, in the middle.",
+          "feedback": "It is somewhere in between. You cannot tell where."
+        },
+        {
+          "id": "b",
+          "text": "It is older than 131 million years.",
+          "feedback": "It lies above the lower ash."
+        },
+        {
+          "id": "c",
+          "text": "It is between 120 and 131 million years old."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which layer came first? Which came last?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is younger than the ash below and older than the ash above.",
+      "difficulty": 1.4
+    },
+    {
+      "id": "check-long",
+      "type": "choice",
+      "skills": ["science.earth.geologic-time"],
+      "prompt": "The Earth is 4,600 million years old. Dinosaurs lived from about 230 to 66 million years ago. For about what part of the Earth’s history was that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "less than one twentieth"
+        },
+        {
+          "id": "b",
+          "text": "about half",
+          "feedback": "Half would be 2,300 million years."
+        },
+        {
+          "id": "c",
+          "text": "about one fourth",
+          "feedback": "A quarter would be 1,150 million years."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "First find how long the dinosaurs lived.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "230 − 66 = 164 million years. 4,600 ÷ 164 is about 28. So it is about 1/28 of the time.",
+      "difficulty": 1.1,
+      "sources": ["kgs-dates"]
+    },
+    {
+      "id": "check-era",
+      "type": "choice",
+      "skills": ["science.earth.geologic-time"],
+      "prompt": "In many cliffs, the same thing is seen. Below a certain level, there are many kinds of fossils. Above it, most of them are gone, and new kinds appear. Ash at this level is 252 million years old. How would scientists use this for the geologic time scale?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They would end one era there and start a new one."
+        },
+        {
+          "id": "b",
+          "text": "They would leave this level out, because fossils are missing.",
+          "feedback": "A big change in fossils is just what they look for."
+        },
+        {
+          "id": "c",
+          "text": "They would put it at the start of the Earth.",
+          "feedback": "The Earth formed 4,600 million years ago."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Where does a new era start?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The fossils show a great change, and the ash gives its date. The Mesozoic era begins there.",
+      "difficulty": 1.85,
+      "sources": ["nps-mesozoic"]
+    }
+  ]
+}

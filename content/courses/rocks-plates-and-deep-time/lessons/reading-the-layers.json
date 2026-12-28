@@ -1,0 +1,254 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "reading-the-layers",
+  "title": "Reading the layers",
+  "summary": "Use rock layers to tell what is older and what is younger.",
+  "skills": ["science.earth.geologic-time"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-plates",
+        "type": "choice",
+        "skills": ["science.earth.plate-tectonics"],
+        "prompt": "How can shells of sea animals get onto the top of a high mountain?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The sea was once as high as the mountain.",
+            "feedback": "There is not enough water on Earth for that."
+          },
+          {
+            "id": "b",
+            "text": "Plates pushed the old sea floor up."
+          },
+          {
+            "id": "c",
+            "text": "People or birds carried all of them there.",
+            "feedback": "They are *inside* the rock."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What happens when two plates push together?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The rock formed below the sea. Then plates pushed together, and it rose.",
+        "difficulty": 0.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A pile of papers",
+      "body": "You throw a newspaper onto a pile every day. After a month, you want the one from last week. Where do you look? And where is the oldest one? You can read a cliff in the same way."
+    },
+    {
+      "id": "layers",
+      "type": "image",
+      "title": "The lowest is the oldest",
+      "image": {
+        "src": "media/layers.svg",
+        "alt": "A cliff of five layers. From the top, the youngest: a leaf, a curled shell, a fish, no fossil. At the bottom, the oldest: trilobites."
+      },
+      "body": "Sand and mud sink down and make flat layers. Each new layer lies on top of the older ones. So if nothing has turned them over, the *lowest* layer is the *oldest*. Here, it holds **trilobites**, sea animals with a hard shell that died out long ago. Layers of rock are also called **strata**.",
+      "sources": ["nps-geotime", "bgs-trilobites"]
+    },
+    {
+      "id": "relative",
+      "type": "text",
+      "title": "Older or younger",
+      "body": "Now you can tell which came first. But you cannot tell how many years ago. This is called **relative age**: older or younger *than* something else. For many questions, this is enough.",
+      "sources": ["nps-geotime"]
+    },
+    {
+      "id": "cut",
+      "type": "image",
+      "title": "What cuts is younger",
+      "image": {
+        "src": "media/cut-layers.svg",
+        "alt": "Four flat layers, numbered 1 below to 4 on top. A dark band, 5, cuts up through layers 1, 2 and 3 and stops at the bottom of 4."
+      },
+      "body": "Sometimes magma pushes up through a crack and gets hard. It *cuts through* the layers. You can only cut what is already there! So the band 5 is younger than layers 1, 2 and 3. But layer 4 is not cut. So it came later.",
+      "sources": ["nps-cross"]
+    },
+    {
+      "id": "disturbed",
+      "type": "text",
+      "title": "Torn pages",
+      "body": "Plates can tilt and fold layers, and even turn them over. A layer can also be missing. Then the rock was worn away before the next layer came, or none was laid down. It is like a book with some pages torn out."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A crack runs through layers of shale and limestone. The sandstone on top is not cracked. Put the events in order.",
+      "work": [
+        "The shale and the limestone were there first, because they are cracked.",
+        "The crack came next. It does not go through the sandstone, so that came last."
+      ],
+      "answer": "Shale and limestone, then the crack, then the sandstone."
+    },
+    {
+      "id": "try-order",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "order-events",
+        "type": "choice",
+        "skills": ["science.earth.geologic-time"],
+        "prompt": "In a cliff, granite cuts through a layer of limestone. Mudstone lies on top. It holds pebbles of this granite. What came last?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the limestone",
+            "feedback": "The granite cuts it, so it was there before."
+          },
+          {
+            "id": "b",
+            "text": "the granite",
+            "feedback": "Its pebbles lie in the mudstone. So it is older than the mudstone."
+          },
+          {
+            "id": "c",
+            "text": "the mudstone"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What must be there before it can be cut? What must be there before it can become a pebble?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "First limestone, then granite. Then the granite wore down, and its pebbles got into the mud.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "which-oldest",
+          "type": "choice",
+          "skills": ["science.earth.geologic-time"],
+          "prompt": "Look at the cliff. No layer has been turned over. Which is true for the curled shell?",
+          "image": {
+            "src": "media/layers.svg",
+            "alt": "A cliff of five layers. From the top: a leaf, a curled shell, a fish, no fossil, and at the bottom trilobites."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "It is younger than the fish below it."
+            },
+            {
+              "id": "b",
+              "text": "It is older than the fish below it.",
+              "feedback": "Lower layers are older."
+            },
+            {
+              "id": "c",
+              "text": "It is the same age as the leaf above it.",
+              "feedback": "Each layer has its own time."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which layer was laid down first?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The curled shell lies above the fish. So its layer came later.",
+          "difficulty": 0.9
+        },
+        {
+          "id": "turned-over",
+          "type": "choice",
+          "skills": ["science.earth.geologic-time"],
+          "prompt": "Raindrops leave small *dents* in the top of soft mud. In a steep rock wall, all layers have bumps on top and dents on the bottom side. What can you conclude?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The rain fell from below.",
+              "feedback": "Rain always falls from above."
+            },
+            {
+              "id": "b",
+              "text": "The lowest layer is the oldest.",
+              "feedback": "Are these layers still the right way up?"
+            },
+            {
+              "id": "c",
+              "text": "The layers were turned over."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "On which side of a layer should the dents be?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Dents belong on the top side. So the layers are upside down, and now the lowest is the *youngest*.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "try-cut",
+      "type": "check",
+      "title": "Put it in order",
+      "item": {
+        "id": "when-cut",
+        "type": "choice",
+        "skills": ["science.earth.geologic-time"],
+        "prompt": "Look at the picture with the dark band. Which order is right?",
+        "image": {
+          "src": "media/cut-layers.svg",
+          "alt": "Four flat layers, numbered 1 below to 4 on top. A dark band, 5, cuts through layers 1, 2 and 3 and stops at the bottom of 4."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "5, 1, 2, 3, 4",
+            "feedback": "The band cuts through 1, 2 and 3. So these were there before."
+          },
+          {
+            "id": "b",
+            "text": "1, 2, 3, 5, 4"
+          },
+          {
+            "id": "c",
+            "text": "1, 2, 3, 4, 5",
+            "feedback": "The band does not cut 4."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the band cut, and what covers it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The band is younger than all that it cuts, and older than the layer that covers it.",
+        "difficulty": 1.1
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Layers near you",
+      "body": "Look at a place that you know: a wall with many coats of paint, or a street with patches. What came first? How can you tell?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Fossils and clocks”. How do you compare two cliffs that are far apart?"
+    }
+  ]
+}
