@@ -260,8 +260,7 @@ export function effectOf(world: World, { deed, done, unsafe }: Outcome): EffectI
     case 'mark':
       return 'pencil'
     case 'use':
-      if (Number(world.value(deed.target, 'fizz') ?? 0) > 0 && kind(deed.with ?? '') === 'baking-soda')
-        return 'fizz'
+      if (world.value(deed.target, 'foaming') === true) return 'fizz'
       return TOOLS[kind(deed.with ?? '')]
     default:
       return undefined

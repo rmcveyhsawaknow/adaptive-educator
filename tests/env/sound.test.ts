@@ -48,6 +48,9 @@ describe('the sound of the rooms', () => {
     expect(effectOf(world, world.perform(`use:${beaker}`))).toBe('pour')
     world.perform('pick-up:baking-soda')
     expect(effectOf(world, world.perform(`use:${beaker}`))).toBe('fizz')
+    // Once the vinegar is used up, more of it is quiet.
+    world.perform(`use:${beaker}`)
+    expect(effectOf(world, world.perform(`use:${beaker}`))).toBeUndefined()
   })
 
   it('is silent while a slider moves', () => {

@@ -49,10 +49,20 @@ export interface Mixture {
   acid: number
   /** Baking soda that was added, whether or not it has reacted since. */
   soda: number
+  /** Grams of salt and of cornstarch. Neither reacts with anything on the bench. */
+  salt: number
+  starch: number
   temperature: number
 }
 
-export const EMPTY: Mixture = { volume: 0, acid: 0, soda: 0, temperature: ROOM_TEMPERATURE }
+export const EMPTY: Mixture = {
+  volume: 0,
+  acid: 0,
+  soda: 0,
+  salt: 0,
+  starch: 0,
+  temperature: ROOM_TEMPERATURE,
+}
 
 /** Household vinegar is 5 % acetic acid: 50 g in a liter, at 60.05 g/mol. */
 const VINEGAR_MOLARITY = 50 / 60.05
@@ -65,9 +75,9 @@ const HEAT_CAPACITY = 4.184
 export function pour(mixture: Mixture, volume: number, { vinegar = false } = {}): Mixture {
   const total = mixture.volume + volume
   return {
+    ...mixture,
     volume: total,
     acid: mixture.acid + (vinegar ? (volume / 1000) * VINEGAR_MOLARITY : 0),
-    soda: mixture.soda,
     temperature: (mixture.temperature * mixture.volume + ROOM_TEMPERATURE * volume) / total,
   }
 }
@@ -83,7 +93,13 @@ export function gasReleased({ acid, soda }: Mixture): number {
 
 /** Grams of everything still in the beaker. */
 export function contentsMass(mixture: Mixture): number {
-  return mixture.volume + mixture.soda * SODA_GRAMS_PER_MOLE - gasReleased(mixture)
+  return (
+    mixture.volume +
+    mixture.salt +
+    mixture.starch +
+    mixture.soda * SODA_GRAMS_PER_MOLE -
+    gasReleased(mixture)
+  )
 }
 
 const ACETIC = 10 ** -4.76
@@ -91,7 +107,7 @@ const CARBONIC = [10 ** -6.35, 10 ** -10.33] as const
 const WATER = 1e-14
 
 /** Finds the pH at which the charges in the liquid balance. */
-export function ph({ volume, acid, soda }: Mixture): number {
+export function ph({ volume, acid, soda }: Pick<Mixture, 'volume' | 'acid' | 'soda'>): number {
   const liters = volume / 1000
   const acetate = acid / liters
   const sodium = soda / liters
@@ -116,9 +132,36 @@ export function ph({ volume, acid, soda }: Mixture): number {
 const PLATE_WATTS = 100
 const LOSS = 0.5
 
+/** What goes on a beaker to keep heat in. `mass` is in grams. */
+export const COVERS = {
+  'beaker-lid': { mass: 15 },
+  'foam-wrap': { mass: 4 },
+  'wool-wrap': { mass: 12 },
+  'foil-wrap': { mass: 3 },
+} as const
+export type Cover = keyof typeof COVERS
+/** Watts for each degree that leave an open beaker at the top, with the steam, through the bottom and by its side. */
+const TOP = 0.25
+const TOP_WITH_LID = 0.08
+const BOTTOM = 0.05
+const SIDE = 0.2
+/** How much each wrap holds the heat back, in degrees for each watt. Foil keeps in only what the glass radiates. */
+const HOLDS_BACK: Partial<Record<Cover, number>> = { 'foam-wrap': 11.4, 'wool-wrap': 5, 'foil-wrap': 3.3 }
+
+/** Watts that a beaker loses for each degree above the room. Wraps over each other add up. */
+export function heatLoss(covers: readonly Cover[]): number {
+  const kept = [...new Set(covers)].reduce((sum, cover) => sum + (HOLDS_BACK[cover] ?? 0), 1 / SIDE)
+  return (covers.includes('beaker-lid') ? TOP_WITH_LID : TOP) + BOTTOM + 1 / kept
+}
+
 /** The temperature after some time on the hot plate, or off it. Water does not get hotter than it boils. */
-export function warm({ volume, temperature }: Mixture, seconds: number, heated: boolean): number {
-  const end = ROOM_TEMPERATURE + (heated ? PLATE_WATTS / LOSS : 0)
-  const change = Math.exp((-LOSS * seconds) / (volume * HEAT_CAPACITY))
+export function warm(
+  { volume, temperature }: Pick<Mixture, 'volume' | 'temperature'>,
+  seconds: number,
+  heated: boolean,
+  loss = LOSS,
+): number {
+  const end = ROOM_TEMPERATURE + (heated ? PLATE_WATTS / loss : 0)
+  const change = Math.exp((-loss * seconds) / (volume * HEAT_CAPACITY))
   return Math.min(100, end + (temperature - end) * change)
 }

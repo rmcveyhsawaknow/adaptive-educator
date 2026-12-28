@@ -861,6 +861,19 @@ describe('journeys', () => {
     expect(withPins(undefined, pin)[0]).toContain('Only a geography course')
   })
 
+  it('wants to know what an unknown powder is', () => {
+    const withPowder = (values?: Record<string, number>) => {
+      const files = travel(undefined, undefined, true)
+      const lab = JSON.parse(files.get(labFile)!)
+      lab.materials.push({ id: 'jar', name: 'Jar', equipment: 'white-powder', values })
+      files.set(labFile, JSON.stringify(lab))
+      return problems(files).join()
+    }
+    expect(withPowder({ powder: 3 })).toBe('')
+    for (const values of [undefined, { powder: 4 }])
+      expect(withPowder(values)).toContain('Say which powder it is')
+  })
+
   it('refuses a place that is not on the journey', () => {
     expect(problems(travel(undefined, { journey: 'amazon' }))).toEqual([
       `${courseFile} environment.journey: There is no journeys/amazon.json`,

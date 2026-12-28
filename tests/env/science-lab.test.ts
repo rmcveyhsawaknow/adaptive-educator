@@ -139,6 +139,81 @@ describe('experiments', () => {
     expect(world.perform('take-off:heat-gloves').done).toBe(false)
   })
 
+  it('has powders that only tests tell apart', () => {
+    const bring = [
+      ...['safety-goggles', 'water', 'vinegar', 'cabbage-juice', 'ph-meter'].map((id) => material(id, id)),
+      ...['a', 'b'].map((id) => material(id, 'beaker')),
+    ]
+    const tested = [1, 2, 3].map((powder) => {
+      const world = createWorld({
+        bay: 'chemistry-bench',
+        materials: [...bring, { ...material('jar', 'white-powder'), values: { powder } }],
+      })
+      const { name, about } = world.thing('jar')
+      expect(`${name} ${about}`).not.toMatch(/soda|salt|starch/)
+      expect(world.perform('pick-up:jar').message).toMatch(
+        /^Put on the safety-goggles first\. Powder can get/,
+      )
+      run(world, 'travel:safety-station', 'wear:safety-goggles', 'travel:chemistry-bench')
+      run(world, 'pick-up:water', 'use:a', 'pick-up:vinegar', 'use:b')
+      const message = run(world, 'pick-up:jar', 'use:a', 'use:b').message
+      run(world, 'pick-up:cabbage-juice', 'use:a')
+      return [message.includes('foams'), world.value('a', 'cloudy'), world.value('a', 'color')]
+    })
+    expect(tested).toEqual([
+      [true, false, 'blue'],
+      [false, false, 'purple'],
+      [false, true, 'purple'],
+    ])
+  })
+
+  it('cools slower under a lid and in wraps', () => {
+    // Worked by hand: 100 mL from 80 °C for ten minutes. 20 + 60 e^(-loss * 600 / 418.4)
+    expect(physics.warm({ volume: 100, temperature: 80 }, 600, false)).toBeCloseTo(49.29, 1)
+    const lidAndFoam = physics.heatLoss(['foam-wrap', 'beaker-lid'])
+    expect(lidAndFoam).toBeCloseTo(0.08 + 0.05 + 1 / 16.4)
+    expect(physics.warm({ volume: 100, temperature: 80 }, 600, false, lidAndFoam)).toBeCloseTo(65.62, 1)
+    expect(physics.heatLoss(['wool-wrap', 'wool-wrap'])).toBeCloseTo(0.4)
+    const world = createWorld({
+      bay: 'chemistry-bench',
+      materials: [
+        ...['safety-goggles', 'heat-gloves', 'water', 'timer', 'beaker-lid', 'foam-wrap'].map((id) =>
+          material(id, id),
+        ),
+        ...['bare', 'warm'].map((id) => material(id, 'beaker')),
+      ],
+    })
+    run(world, 'travel:safety-station', 'wear:safety-goggles', 'travel:chemistry-bench')
+    run(world, 'pick-up:water', 'use:bare', 'use:bare', 'use:warm', 'use:warm', 'put-back:water')
+    for (const id of ['bare', 'warm']) {
+      run(world, `pick-up:${id}`, 'receive:hot-plate')
+      if (!world.value('hot-plate', 'on')) run(world, 'switch.on:hot-plate')
+      run(world, 'pick-up:timer', ...Array<string>(8).fill(`use:${id}`), 'pick-up:foam-wrap')
+      expect(world.perform('receive:warm').done).toBe(id === 'bare') // the hot one needs gloves
+      if (id === 'bare') run(world, 'pick-up:foam-wrap', 'put-back:foam-wrap')
+      run(world, 'travel:safety-station')
+      if (world.placeOf('heat-gloves').at !== 'worn') run(world, 'wear:heat-gloves')
+      run(world, 'travel:chemistry-bench')
+      if (id === 'warm') expect(world.perform('receive:warm').message).toContain('off the hot plate first')
+      run(world, `pick-up:${id}`, `put-back:${id}`)
+      if (id === 'bare')
+        run(world, 'travel:safety-station', 'take-off:heat-gloves', 'travel:chemistry-bench')
+    }
+    run(world, 'pick-up:foam-wrap', 'receive:warm', 'pick-up:beaker-lid', 'receive:warm')
+    expect(world.value('warm', 'cover-mass')).toBe(19)
+    expect(world.value('warm', 'mass')).toBe(219)
+    const start = ['bare', 'warm'].map((id) => Number(world.value(id, 'temperature')))
+    run(world, 'pick-up:timer', ...Array<string>(10).fill('use:warm'))
+    const [bare, warm] = ['bare', 'warm'].map((id, i) => Number(world.value(id, 'temperature')) / start[i]!)
+    expect(warm).toBeGreaterThan(bare! + 0.15)
+    // The covers come off before anything is poured in, or before it goes back on the plate.
+    run(world, 'pick-up:water')
+    expect(world.perform('use:warm').message).toContain('Take off the lid first.')
+    run(world, 'pick-up:warm')
+    expect(world.perform('receive:hot-plate').message).toContain('Take off the lid and the wraps first.')
+    expect(world.perform('use:sink').done).toBe(false)
+  })
+
   it('refuses what makes no sense, and says what to do', () => {
     const world = chemistry('pick-up:thermometer')
     expect(world.perform('measure:beaker').message).toBe('Pour some liquid into the beaker first.')
@@ -274,8 +349,16 @@ describe('the equipment list', () => {
       ]
       expect(known, id).toEqual(expect.arrayContaining(named))
     }
-    // The collision track would hide the boards behind it, so it only comes with a lab.
-    expect([...world.things.map(({ equipment }) => equipment), 'collision-track'].sort()).toEqual(
+    // The collision track would hide the boards behind it. The powder and the covers belong to one kind of lab.
+    const onlyWithLabs = [
+      'collision-track',
+      'white-powder',
+      'beaker-lid',
+      'foam-wrap',
+      'wool-wrap',
+      'foil-wrap',
+    ]
+    expect([...world.things.map(({ equipment }) => equipment), ...onlyWithLabs].sort()).toEqual(
       known.sort(),
     )
   })

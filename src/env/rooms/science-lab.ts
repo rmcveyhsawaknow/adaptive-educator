@@ -16,6 +16,7 @@ import { buildShop, placed, WALL, type Bay } from '../equipment/shop'
 import { COLOR, Kit, SAFETY, SIZE, type Vec3 } from '../look'
 import type { SceneModule } from '../registry'
 import { table } from './furniture'
+import { COVERS } from '../lab/physics'
 import { BRING_FORCES } from '../lab/forces-models'
 import { lyingOn } from '../lab/model-table'
 import { BRING } from '../lab/nature-models'
@@ -28,6 +29,7 @@ const CLOSE: Bay['view'] = { eye: [0, 1.7, 0.75], target: [0, 1.08, -1.9] }
 
 const LIQUID: Record<string, number> = {
   clear: 0xc4e4ee,
+  white: 0xf4f1ea,
   red: 0xc8455a,
   pink: 0xd9789a,
   purple: 0x86536f,
@@ -35,6 +37,8 @@ const LIQUID: Record<string, number> = {
   green: 0x3c8f8c,
   yellow: 0xd6a03a,
 }
+
+const MILK = new Color(LIQUID.white)
 
 /** Drawers under a dark bench top, as in every bay. */
 function counter(kit: Kit, width: number) {
@@ -374,11 +378,23 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
   for (const { id, object } of all('beaker')) {
     const liquid = liquidIn(object, BEAKER.radius * 0.93, 0.007)
     let fizz = number(id, 'fizz')
+    const seats = Array.from({ length: world.thing(id).holds?.capacity ?? 0 }, () => new Object3D())
+    object.add(...seats)
+    slots[id] = seats
     follow.push((_delta, reducedMotion) => {
+      for (const { id: cover, equipment } of world.things) {
+        const place = world.placeOf(cover)
+        if (place.at === 'on' && place.id === id)
+          seats[place.slot]!.position.y = equipment === 'beaker-lid' ? BEAKER.height : 0.002
+      }
       const volume = number(id, 'volume')
       liquid.visible = volume > 0
       liquid.scale.y = Math.max(0.001, (volume / 250) * (BEAKER.height - 0.012))
-      liquid.material.color.setHex(LIQUID[world.value(id, 'color') as string])
+      const color = world.value(id, 'color') as string
+      const cloudy = world.value(id, 'cloudy') === true
+      liquid.material.color.setHex(LIQUID[cloudy && color === 'clear' ? 'white' : color]!)
+      // Cornstarch makes any color paler.
+      if (cloudy) liquid.material.color.lerp(MILK, 0.45)
       const now = number(id, 'fizz')
       if (now > fizz && !reducedMotion) {
         object.getWorldPosition(point)
@@ -523,6 +539,13 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
       foam.update(delta)
       if (reducedMotion) foam.object.visible = false
     },
-    interaction: { world, objects, views, slots, closeUps: ['discovery-table', 'physics-table'] },
+    interaction: {
+      world,
+      objects,
+      views,
+      slots,
+      closeUps: ['discovery-table', 'physics-table'],
+      covers: Object.keys(COVERS).flatMap((cover) => all(cover).map(({ id }) => id)),
+    },
   }
 }

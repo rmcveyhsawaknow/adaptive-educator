@@ -104,6 +104,38 @@ const MODELS: Partial<Record<keyof typeof LAB_EQUIPMENT, Model>> = {
         .box([0.09, 0.006, 0.014], COLOR.steel, { at: [0.09, 0.004, 0.06], finish: 'metal' })
         .ball(0.016, COLOR.paper, { at: [0.045, 0.01, 0.06] }),
   },
+  'white-powder': {
+    pose: 'standing',
+    draw: (kit) =>
+      kit
+        .cylinder(0.044, 0.07, COLOR.paper, { at: [0, 0.04, 0] })
+        .cylinder(0.05, 0.12, COLOR.daylight, { at: [0, 0.06, 0], finish: 'glass' })
+        .cylinder(0.052, 0.02, COLOR.iron, { at: [0, 0.128, 0] })
+        .box([0.09, 0.006, 0.014], COLOR.steel, { at: [0.09, 0.004, 0.05], finish: 'metal' })
+        .ball(0.016, COLOR.paper, { at: [0.045, 0.01, 0.05] }),
+  },
+  'beaker-lid': {
+    pose: 'standing',
+    draw: (kit) =>
+      kit
+        .cylinder(BEAKER.radius + 0.006, 0.016, COLOR.oak, { at: [0, 0.008, 0] }, 20)
+        .cylinder(0.006, 0.002, COLOR.iron, { at: [0.022, 0.0165, 0] }, 8),
+  },
+  // Each is a little lower and wider than the one before, so wraps over each other can all be seen.
+  'foil-wrap': { pose: 'standing', draw: (kit) => sleeve(kit, 0.002, 0.004, 0.128, COLOR.steel, 'metal') },
+  'wool-wrap': {
+    pose: 'standing',
+    draw(kit) {
+      sleeve(kit, 0.004, 0.01, 0.11, COLOR.coral)
+      for (let i = 1; i < 5; i++)
+        kit.ring(BEAKER.radius + 0.0105, 0.0022, COLOR.cream, {
+          at: [0, i * 0.022, 0],
+          turn: [PI / 2, 0, 0],
+        })
+      return kit
+    },
+  },
+  'foam-wrap': { pose: 'standing', draw: (kit) => sleeve(kit, 0.013, 0.024, 0.09, COLOR.denim) },
   thermometer: {
     pose: 'flat',
     draw: (kit) =>
@@ -195,5 +227,29 @@ const MODELS: Partial<Record<keyof typeof LAB_EQUIPMENT, Model>> = {
 
 /** The inside of the beaker, which the liquid fills. */
 export const BEAKER = { radius: 0.055, height: 0.14 }
+
+/** An open tube around a beaker. `inside` and `outside` are how far it is from the glass. */
+function sleeve(
+  kit: Kit,
+  inside: number,
+  outside: number,
+  height: number,
+  color: number,
+  finish?: 'metal',
+): Kit {
+  const [from, to] = [BEAKER.radius + inside, BEAKER.radius + outside]
+  return kit.spin(
+    [
+      [from, height],
+      [from, 0],
+      [to, 0],
+      [to, height],
+      [from, height],
+    ],
+    color,
+    { finish: finish ?? 'matte' },
+    20,
+  )
+}
 
 export const LAB_MODELS = new ModelSet({ ...MODELS, ...NATURE_MODELS, ...FORCE_MODELS })

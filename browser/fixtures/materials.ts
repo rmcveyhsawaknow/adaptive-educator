@@ -120,3 +120,13 @@ export const TOWN: Lab['materials'] = [
     'station',
   ].map((kind) => material(`town-${kind}`)),
 ]
+
+/** Three unknown powders, and all that keeps a beaker warm. */
+export const WARMTH: Lab['materials'] = [
+  material('beaker', 2),
+  material('water'),
+  material('timer'),
+  material('thermometer'),
+  ...[1, 2, 3].map((powder) => material('white-powder', 1, { powder }, `powder-${powder}`)),
+  ...['beaker-lid', 'foam-wrap', 'wool-wrap', 'foil-wrap'].map((id) => material(id)),
+]
