@@ -1,0 +1,327 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "on-the-wall",
+  "title": "On the wall",
+  "summary": "Judge how a show is presented, find the height of a nail, and write a label.",
+  "skills": ["arts.visual.body-of-work"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "variant": "one-idea-many-works",
+    "bay": "again"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-choose",
+        "type": "choice",
+        "skills": ["arts.visual.body-of-work"],
+        "prompt": "For “Doors of my town”, you have two sharp photos of the same blue door. One is sharper. What do you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep only the sharper one."
+          },
+          {
+            "id": "b",
+            "text": "Keep both, because both are sharp.",
+            "feedback": "They say the same thing twice."
+          },
+          {
+            "id": "c",
+            "text": "Keep neither, because they are too much alike.",
+            "feedback": "One of them adds a blue door to the set."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which of the four questions does the second one fail?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They are twins. Keep the stronger one, and use the place for something new.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "walls",
+      "type": "image",
+      "title": "Two walls",
+      "image": {
+        "src": "media/two-walls.svg",
+        "alt": "Two walls with the same four pictures. Wall 1: they hang high and low, with no order. Wall 2: the middle of each one is on one line."
+      },
+      "body": "The same four pictures hang on both walls. Which wall helps you to look? On wall 2, the *middle* of each picture is at the same height. Your eyes can walk along the line and do not have to climb."
+    },
+    {
+      "id": "ways",
+      "type": "text",
+      "title": "Read a show like a text",
+      "body": "Every show is built with reasons. Look for these:\n\n- *Order:* by time, by theme, or from quiet to loud?\n- *Neighbors:* what do two works say side by side?\n- *Space:* does each one have room to breathe?\n- *Height and light:* can everyone see it, also from a wheelchair?\n\nThen judge: does each choice help the idea and the visitors?",
+      "sources": ["si-access"]
+    },
+    {
+      "id": "one-room",
+      "type": "scene",
+      "title": "Fifteen in one small room",
+      "cue": "focus",
+      "target": "wheat-stacks",
+      "body": "In 1891, Monet hung 15 stacks next to each other in one small room. Why does this work so well? The theme is the *change* of the light, and you see it best when you compare. So the way of hanging fits the idea.",
+      "sources": ["aic-stacks", "aic-series"]
+    },
+    {
+      "id": "nail",
+      "type": "image",
+      "title": "Where does the nail go?",
+      "image": {
+        "src": "media/nail.svg",
+        "alt": "A framed picture, 40 cm high, above a floor. Its center is 147 cm above the floor. The wire hangs 6 cm below the top edge. Where is the nail?"
+      },
+      "body": "Many galleries hang the middle of a picture at about 58 inches, which is 147 cm. Where does the nail go? Start at the middle. Go up half the height of the picture. Then go down by the drop of the wire, pulled tight.\n\nHere: 147 + 20 − 6 = 161 cm.",
+      "sources": ["purdue-hang"]
+    },
+    {
+      "id": "label",
+      "type": "text",
+      "title": "Sixty words",
+      "body": "A **label** tells visitors what they need, and no more. The Victoria and Albert Museum in London asks for about 50 to 60 words. Start with something that people can *see*. Keep the first sentence short. Explain hard words, or leave them out. Then read it aloud. Hang it where people can read it standing and sitting: its middle at about 137 cm (54 inches).",
+      "sources": ["va-text", "si-access"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Improve this label for Lina’s photo: “This work explores the liminality of quotidian temporality.” (This example is made up.)",
+      "work": [
+        "Hard words: “liminality” and “temporality”. Hardly anyone knows them.",
+        "What can people see? A paper boat, folded from a bus ticket.",
+        "What do they want to know? Who, where and why."
+      ],
+      "answer": "“A bus ticket becomes a boat. This man waited 50 minutes in Lagos. He said that his daughter collects them.” It is short, it starts with what you see, and it makes you look again."
+    },
+    {
+      "id": "try-nail",
+      "type": "check",
+      "title": "Find the nail",
+      "item": {
+        "id": "nail-height",
+        "type": "numeric",
+        "skills": ["arts.visual.body-of-work"],
+        "prompt": "A picture is 50 cm high. Its middle should be at 147 cm. The wire hangs 8 cm below the top edge. How high is the nail?",
+        "answer": 164,
+        "unit": "cm",
+        "hints": [
+          {
+            "text": "Start at the middle. Go up half the height, and then down by the drop of the wire.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "147 + 25 − 8 = 164.",
+        "difficulty": 2.0,
+        "sources": ["purdue-hang"],
+        "mistakes": [
+          {
+            "answer": 189,
+            "feedback": "Go up only *half* the height of the picture."
+          },
+          {
+            "answer": 172,
+            "feedback": "Do not forget the drop of the wire."
+          },
+          {
+            "answer": 180,
+            "feedback": "The nail is below the top edge. So take the drop away."
+          },
+          {
+            "answer": 139,
+            "feedback": "Do not forget half of the height."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "same-line",
+          "type": "choice",
+          "skills": ["arts.visual.body-of-work"],
+          "prompt": "Five pictures have different sizes. What do you put on one line, so that the eye can walk easily?",
+          "options": [
+            {
+              "id": "a",
+              "text": "their top edges",
+              "feedback": "Then the small ones hang too high to look at."
+            },
+            {
+              "id": "b",
+              "text": "their middles"
+            },
+            {
+              "id": "c",
+              "text": "their lower edges",
+              "feedback": "Then the middle of a large one is far too high."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Where do your eyes rest in a picture?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The middle is where people look. So it should be at one height.",
+          "difficulty": 1.55,
+          "sources": ["purdue-hang"]
+        },
+        {
+          "id": "nail-large",
+          "type": "numeric",
+          "skills": ["arts.visual.body-of-work"],
+          "prompt": "A school for small children hangs the middle of all works at 110 cm. A painting is 36 cm high, and its wire hangs 5 cm below the top. How high is the nail?",
+          "answer": 123,
+          "unit": "cm",
+          "hints": [
+            {
+              "text": "Use the same steps, but start at 110.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "110 + 18 − 5 = 123.",
+          "difficulty": 2.45,
+          "mistakes": [
+            {
+              "answer": 160,
+              "feedback": "This is for 147 cm. Here, the middle is at 110 cm."
+            },
+            {
+              "answer": 141,
+              "feedback": "Go up only half the height."
+            },
+            {
+              "answer": 128,
+              "feedback": "Do not forget the drop of the wire."
+            },
+            {
+              "answer": 133,
+              "feedback": "The nail is below the top edge. So take the drop away."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-judge",
+      "type": "check",
+      "title": "Judge the show",
+      "item": {
+        "id": "judge-show",
+        "type": "choice",
+        "skills": ["arts.visual.body-of-work"],
+        "prompt": "A show is about how one street changed from 1900 to today. The photos hang by *color*, from red to blue. What is your judgment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is good, because the colors look nice together.",
+            "feedback": "It may look nice. But does it help the idea?"
+          },
+          {
+            "id": "b",
+            "text": "It is bad, because photos of a street should never hang by color.",
+            "feedback": "For another idea, this could be perfect."
+          },
+          {
+            "id": "c",
+            "text": "It hides the change. An order by time would fit the idea."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does the show want to tell? Can you see it in this order?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The way of hanging should help visitors to see what the show is about.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "label-start",
+          "type": "choice",
+          "skills": ["arts.visual.body-of-work"],
+          "prompt": "Which label has the best start?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“Look at the crack in this cup.”"
+            },
+            {
+              "id": "b",
+              "text": "“Ceramic discourse and its many contexts.”",
+              "feedback": "Hardly anyone knows what this means."
+            },
+            {
+              "id": "c",
+              "text": "“The artist was born, and later went to school.”",
+              "feedback": "This is true for most people."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which one makes you look at the object?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It starts with something that visitors can see.",
+          "difficulty": 1.55,
+          "sources": ["va-text"]
+        },
+        {
+          "id": "neighbors",
+          "type": "choice",
+          "skills": ["arts.visual.body-of-work"],
+          "prompt": "A curator hangs a photo of a full stadium beside a photo of one empty chair. Neither is about sports. What is the most likely reason?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both photos have the same size.",
+              "feedback": "They may have. But why these two?"
+            },
+            {
+              "id": "b",
+              "text": "Side by side, they make you think about being alone in a crowd."
+            },
+            {
+              "id": "c",
+              "text": "There was no other place left.",
+              "feedback": "Curators choose neighbors with care."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do you feel when you look from one to the other?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each picture changes how you see the other one.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Judge a real wall",
+      "body": "Find a wall with several pictures: at home, at school or in a store. What is the order? Would you change anything, and why?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A set for the ears”. Now the works are pieces of music."
+    }
+  ]
+}

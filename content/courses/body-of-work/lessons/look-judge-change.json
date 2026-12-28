@@ -1,0 +1,313 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "look-judge-change",
+  "title": "Look, judge, change",
+  "summary": "Judge a work in progress with criteria from old traditions and from today, and plan the next change.",
+  "skills": ["arts.visual.body-of-work"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "place": {
+    "variant": "one-idea-many-works",
+    "bay": "sixty"
+  },
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-idea",
+        "type": "choice",
+        "skills": ["arts.visual.body-of-work"],
+        "prompt": "Mei paints the same bridge 15 times, always from the same bench. Each picture has a different kind of weather. Which question does her set ask?",
+        "options": [
+          {
+            "id": "a",
+            "text": "How old is this bridge?",
+            "feedback": "The pictures do not tell its age."
+          },
+          {
+            "id": "b",
+            "text": "What does weather do to a place?"
+          },
+          {
+            "id": "c",
+            "text": "Which people like to sit on this bench?",
+            "feedback": "The bench is only her place to stand."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What changes from picture to picture?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The bridge and the bench are fixed. The weather changes.",
+        "difficulty": 2.0
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "“Something is wrong”",
+      "body": "Eight students plan a mural about the river in their town. After one day, the sketch is on the wall. One of them says: “It’s fine.” Another one says: “Something is wrong.” Both are right, and neither helps. What do they need?"
+    },
+    {
+      "id": "mural",
+      "type": "image",
+      "title": "Day 1",
+      "image": {
+        "src": "media/mural.svg",
+        "alt": "Sketch of a mural. Four people stand stiffly in a row on the right, above a boat. A bridge is behind them. The left half is empty except for water."
+      },
+      "body": "Here is the sketch. (The mural is made up.) A work that is not finished is a **work in progress**. This is the best time to judge it, because a line is easy to move. To judge, you need **criteria**: rules that say what a good result must do. But whose rules?"
+    },
+    {
+      "id": "old",
+      "type": "text",
+      "title": "Old rules: China",
+      "body": "Every culture has asked what makes a picture good. In China, Xie He wrote down six principles about 1,500 years ago. They became a base for judging art there. Two of them, as questions:\n\n- *Spirit:* does it feel alive, as if the figures could move?\n- *Division and planning:* are all parts placed so that the whole works?\n\nYou do not have to paint in a Chinese style to ask this.",
+      "sources": ["hku-six", "jaanus"]
+    },
+    {
+      "id": "new",
+      "type": "text",
+      "title": "New rules: a mural in Los Angeles",
+      "body": "Rules of today can ask other things. In Los Angeles, Judith Baca has led a mural of about half a mile since the 1970s. It tells the history of California. More than 400 people have worked on it, and many of them were young. Her work gives us three questions: *Whose* story is told? Do the people it is about take part? Will it bring respect?",
+      "sources": ["npr-greatwall"]
+    },
+    {
+      "id": "loop",
+      "type": "text",
+      "title": "Look, think, plan",
+      "body": "Now use the criteria in three steps.\n\n1. **Examine:** look for one thing in the work that fits the question, or does not. Say what you see.\n2. **Reflect:** why is it so? What did you want?\n3. **Plan a revision:** say what you will change, and how you will know if it helped.\n\nChange one thing at a time. Keep a photo of the old version."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Use “Does it feel alive?” for the sketch of the mural.",
+      "work": [
+        "Examine: four people stand in a row, all in the same pose. Their arms are straight.",
+        "Reflect: we wanted people who work on the river. But these only stand there.",
+        "Plan: one pulls in a net and leans back. One bends down to the boat. We draw both on paper first.",
+        "Test: we show it to three people and ask what the figures are doing."
+      ],
+      "answer": "“All four stand stiffly. We will show two of them at work, and ask three people if they can tell what they do.” Now everyone knows what happens tomorrow."
+    },
+    {
+      "id": "try-criterion",
+      "type": "check",
+      "title": "Which question?",
+      "item": {
+        "id": "which-question",
+        "type": "match",
+        "skills": ["arts.visual.body-of-work"],
+        "prompt": "These notes are about the mural. Match each one with the question behind it.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "The left half is empty, and all people crowd on the right.",
+            "right": "Is it planned as a whole?"
+          },
+          {
+            "id": "p2",
+            "left": "Nobody has asked the families who fish here.",
+            "right": "Do the people it is about take part?"
+          },
+          {
+            "id": "p3",
+            "left": "The water looks like a flat wall.",
+            "right": "Does it feel alive?"
+          }
+        ],
+        "hints": [
+          {
+            "text": "Is it about the places of things, about movement, or about people?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Each note names something that you can see or find out, and each belongs to one question.",
+        "difficulty": 2.0,
+        "sources": ["hku-six", "npr-greatwall"]
+      },
+      "others": [
+        {
+          "id": "what-criteria",
+          "type": "choice",
+          "skills": ["arts.visual.body-of-work"],
+          "prompt": "What are *criteria*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the colors that a painter likes best and uses most often",
+              "feedback": "This is taste. Criteria are for judging."
+            },
+            {
+              "id": "b",
+              "text": "rules that say what a good result must do"
+            },
+            {
+              "id": "c",
+              "text": "the names of the people who paint",
+              "feedback": "They do the work, but they are not a rule."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do you need to judge a work?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With criteria, “something is wrong” becomes a clear note.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "two-clash",
+          "type": "choice",
+          "skills": ["arts.visual.body-of-work"],
+          "prompt": "The families want their boat in the middle of the mural. For the plan of the picture, the bridge would be better there. What is the best next step?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Leave both out, so that nobody is angry.",
+              "feedback": "Then the mural loses two important things."
+            },
+            {
+              "id": "b",
+              "text": "Do what the older rule says, because it is older.",
+              "feedback": "Age does not make a rule fit better."
+            },
+            {
+              "id": "c",
+              "text": "Sketch both ideas small, and look at them together with the families."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How can you find out, before anyone paints?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two criteria can pull in different directions. A quick sketch shows if one picture can meet both.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "try-plan",
+      "type": "check",
+      "title": "Plan the change",
+      "item": {
+        "id": "best-plan",
+        "type": "choice",
+        "skills": ["arts.visual.body-of-work"],
+        "prompt": "Criterion: “Is it planned as a whole?” The left half of the mural is empty. Which plan is best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Make the colors on the right side stronger.",
+            "feedback": "Then the right side gets even heavier."
+          },
+          {
+            "id": "b",
+            "text": "Move the bridge to the left, and compare two small sketches."
+          },
+          {
+            "id": "c",
+            "text": "Try harder tomorrow, and look at everything again with fresh eyes and more time.",
+            "feedback": "What exactly will be different tomorrow?"
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one says what will change, and how to check it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It names one change that fits the criterion, and a way to see if it helped.",
+        "difficulty": 2.0
+      },
+      "others": [
+        {
+          "id": "three-steps",
+          "type": "order",
+          "skills": ["arts.visual.body-of-work"],
+          "prompt": "Put the steps of a revision in order.",
+          "entries": [
+            {
+              "id": "a",
+              "text": "Say what you see in the work."
+            },
+            {
+              "id": "b",
+              "text": "Think about why it is so."
+            },
+            {
+              "id": "c",
+              "text": "Plan one change."
+            },
+            {
+              "id": "d",
+              "text": "Check if the change helped."
+            }
+          ],
+          "hints": [
+            {
+              "text": "What must you know before you can plan?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "First examine, then reflect, then plan, and then test.",
+          "difficulty": 1.55
+        },
+        {
+          "id": "early-late",
+          "type": "choice",
+          "skills": ["arts.visual.body-of-work"],
+          "prompt": "Why do these students judge the mural after *one* day, and not at the end?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A line in a sketch is easy to move, but a painted wall is not."
+            },
+            {
+              "id": "b",
+              "text": "At the end, nobody is allowed to look at it.",
+              "feedback": "Everyone looks at it then."
+            },
+            {
+              "id": "c",
+              "text": "On the first day, all people in a team still have the same taste.",
+              "feedback": "They already disagree."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What would they have to do if they found it in the last week?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The earlier you find a problem, the less it costs to change it.",
+          "difficulty": 2.45
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your work in progress",
+      "body": "Take something that you are making now. Ask one old question and one new question about it. What will you change first?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Layer by layer”. You take a painting apart, down to the wood."
+    }
+  ]
+}

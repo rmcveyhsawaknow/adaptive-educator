@@ -125,7 +125,7 @@ function layRow(world: World, row: string, check: ProcedureStep['check']) {
   if (!('property' in check) || !('value' in check)) return
   const { property, value } = check
   const fits = world.things.filter(({ equipment = '' }) =>
-    /^(letter-tile|word-card|event-card|museum-.+)$/.test(equipment),
+    /^(letter-tile|word-card|event-card|museum-.+|art-.+)$/.test(equipment),
   )
   const wanted =
     property === 'pieces'
@@ -198,7 +198,8 @@ function doStep(world: World, session: ProcedureSession, step: ProcedureStep, pi
   if (PROGRAMS[step.id] && world.thing(target).equipment === 'program-board')
     layProgram(world, target, PROGRAMS[step.id]!)
   if (action === 'set' && world.thing(target).equipment === 'gallery-wall') {
-    hangBalanced(world, target)
+    if ('property' in check && check.property === 'order') layRow(world, target, check)
+    else hangBalanced(world, target)
     if (session.step?.id === step.id) session.check()
     return
   }
