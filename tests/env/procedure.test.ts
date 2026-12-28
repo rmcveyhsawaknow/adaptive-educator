@@ -851,6 +851,36 @@ describe('real work, which is not always straight', () => {
     expect(session.result).toBeDefined()
   })
 
+  it('can ask for a loaded cart, which takes as long as an empty one', () => {
+    const things = ['ramp', 'cart', 'weight', 'stopwatch'].map((id) => ({ id, name: id, equipment: id }))
+    const { session, world } = run('demonstration-table', things, [
+      step('time', 'measure', 'ramp', {
+        with: 'stopwatch',
+        given: [
+          {
+            target: 'ramp',
+            check: { type: 'range', property: 'load', min: 1, max: 1 },
+            feedback: 'The weight is not on the cart.',
+          },
+        ],
+      }),
+    ])
+    const act = (...ids: string[]) => {
+      for (const id of ids) expect(world.perform(id), id).toMatchObject({ done: true })
+    }
+    act('pick-up:cart', 'receive:ramp', 'pick-up:weight', 'receive:cart')
+    expect(world.value('ramp', 'load')).toBe(1)
+    act('pick-up:weight')
+    expect(world.value('ramp', 'load')).toBe(0)
+    act('put-back:weight', 'pick-up:stopwatch', 'measure:ramp')
+    expect(session.feedback).toEqual({ kind: 'miss', text: 'The weight is not on the cart.' })
+    act('pick-up:weight', 'receive:cart', 'pick-up:cart')
+    expect([world.value('ramp', 'load'), world.value('cart', 'load')]).toEqual([0, 1])
+    act('receive:ramp', 'pick-up:stopwatch', 'measure:ramp')
+    expect(world.value('ramp', 'load')).toBe(1)
+    expect(session.result).toBeDefined()
+  })
+
   it('keeps the feedback of a setting to itself when the learner jumps ahead', () => {
     const { session, world } = run('circuit-bench', CIRCUIT, [
       step('volts', 'set', 'power-supply', {

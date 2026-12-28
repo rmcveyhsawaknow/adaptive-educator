@@ -24,6 +24,7 @@ import {
 //   measuring-cylinder: volume (mL)      balance: mass (g)
 //   circuit-board and its parts: voltage (V), current (mA)
 //   ramp and pendulum: time (s), runs (how often it was timed)
+//   cart, and ramp for the cart on it: load (how many weights lie on it)
 
 /** Grams, and milliliters. The rods are 2 cm thick and 6.4 cm long. */
 const SAMPLES: Record<string, { mass: number; volume: number; rod: boolean }> = {
@@ -295,6 +296,14 @@ export function simulate(world: World): void {
     return { message: `The ${cart.name} reaches the end after ${reading.text}.`, readings: [reading] }
   }
 
+  const loads = () => {
+    for (const { id } of all('cart')) world.setValue(id, 'load', on(id).length)
+    for (const { id } of all('ramp')) {
+      const cart = cartOn(id)
+      world.setValue(id, 'load', cart ? on(cart.id).length : 0)
+    }
+  }
+
   world.addGuard(({ action, target }) =>
     action === 'measure' && kind(target) === 'ramp' && !cartOn(target)
       ? 'Place a cart on the ramp first.'
@@ -311,13 +320,19 @@ export function simulate(world: World): void {
   for (const { id } of all('balance')) world.setValue(id, 'mass', 0)
   for (const { id } of all('measuring-cylinder')) world.setValue(id, 'volume', CYLINDER_FILL)
   for (const { id } of [...all('ramp'), ...all('pendulum')]) world.setValue(id, 'runs', 0)
+  loads()
   wire()
   time()
 
   // A lesson can hide or show a part without a deed.
-  world.subscribe((outcome) => outcome ?? wire())
+  world.subscribe((outcome) => {
+    if (outcome) return
+    wire()
+    loads()
+  })
   world.addEffect((deed) => {
     if (deed.action === 'travel') return
+    loads()
     const parts = [mix(deed), measureSample(deed), probe(deed), run(deed), weigh()]
     const said = parts.filter((part) => part !== undefined)
     return {
