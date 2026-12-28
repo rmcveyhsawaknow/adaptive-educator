@@ -270,10 +270,15 @@ test('a hidden room is not drawn', async ({ page }) => {
   expect(await draws()).toBeGreaterThan(0)
   await page.goto(`${DEV_URL}/#plan`)
   await expect(heading(page)).toHaveText('Today')
-  await page.waitForTimeout(100)
-  const before = await draws()
-  await page.waitForTimeout(300)
-  expect(await draws()).toBe(before)
+  // On a busy runner a last frame can still finish after the screen has changed. Then the drawing stops for good.
+  let before = 0
+  await expect
+    .poll(async () => {
+      before = await draws()
+      await page.waitForTimeout(300)
+      return (await draws()) - before
+    })
+    .toBe(0)
   await page.goBack()
   await expect.poll(draws).toBeGreaterThan(before)
 })

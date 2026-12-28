@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "which-runs-out",
+  "title": "How much soap does the batch give?",
+  "industry": "chemicals-materials",
+  "skills": ["science.matter.stoichiometry"],
+  "scenario": "A small company makes soap from oil and lye. In its recipe, 7 kg of oil need 1 kg of lye. Today there are 70 kg of oil in the tank.",
+  "input": {
+    "ask": "How much lye goes in?",
+    "options": [
+      {
+        "label": "4 kg",
+        "result": 32,
+        "familiar": 80,
+        "says": "The lye runs out first. Much of the oil stays oil."
+      },
+      {
+        "label": "8 kg",
+        "result": 64,
+        "familiar": 80,
+        "says": "There is more soap now, but the bar still feels greasy."
+      },
+      {
+        "label": "10 kg",
+        "result": 80,
+        "familiar": 80,
+        "says": "Both are used up together."
+      },
+      {
+        "label": "14 kg",
+        "result": 80,
+        "familiar": 80,
+        "says": "There is no more soap from this, and the lye that is left would burn the skin. The batch is ruined."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Soap that can form, at most",
+    "unit": "kg"
+  },
+  "method": {
+    "name": "Find what runs out",
+    "about": "Compare both amounts with the recipe. The one that runs out sets the result."
+  },
+  "familiar": {
+    "name": "Go by the oil",
+    "about": "Count only the oil, because it is the larger part."
+  },
+  "leavesOut": [
+    "Real soap holds water and glycerin too.",
+    "Lye burns skin and eyes. This is work for trained people."
+  ],
+  "numbers": "made-up"
+}

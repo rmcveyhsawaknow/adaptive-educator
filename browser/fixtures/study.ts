@@ -26,6 +26,8 @@ const KIND = {
   'study-nook': 'book',
   'world-location': 'geography',
   'field-station': 'science',
+  'test-hall': 'science',
+  'research-lab': 'science',
 } as const
 const NAMED: readonly string[] = NAMED_ROOMS
 const guide = new EnvironmentGuide(
@@ -36,7 +38,10 @@ const guide = new EnvironmentGuide(
 )
 await guide.enter({
   course: {
-    environment: { kind: KIND[room], ...(NAMED.includes(room) && { room: room as 'field-station' }) },
+    environment: {
+      kind: KIND[room],
+      ...(NAMED.includes(room) && { room: room as (typeof NAMED_ROOMS)[number] }),
+    },
   },
   ...(room === 'museum' && { wing: WING, media }),
   ...(room === 'world-location' && { journey: JOURNEY }),

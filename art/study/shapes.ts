@@ -1,5 +1,6 @@
 // Shapes that several study models share: closed limbs along a line, sheets with an uneven top and bottom, and balls.
-import { BufferAttribute, BufferGeometry, SphereGeometry, Vector3 } from 'three'
+import { BufferAttribute, BufferGeometry, LatheGeometry, SphereGeometry, Vector2, Vector3 } from 'three'
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js'
 import type { Place } from './bean-plant-motion.ts'
 
 export { along, smooth, type Place } from './bean-plant-motion.ts'
@@ -71,6 +72,51 @@ export function limb(
     index.push(last * sides, last * sides + k, last * sides + k + 1)
   }
   return solidOf(places, index)
+}
+
+/** A pipe along a line: a wall between two radii, open at both ends. */
+export function hose(
+  line: readonly Place[],
+  outer: number | ((share: number) => number),
+  inner: number | ((share: number) => number),
+  sides: number,
+): BufferGeometry {
+  const [a, b] = [limb(line, outer, sides), limb(line, inner, sides)]
+  const count = line.length * sides
+  const caps = (sides - 2) * 6
+  const index = (g: BufferGeometry) => [...g.index!.array].slice(0, -caps)
+  const inside = index(b)
+    .map((n) => n + count)
+    .reverse()
+  const ends: number[] = []
+  for (let k = 0; k < sides; k++) {
+    const next = (k + 1) % sides
+    ends.push(k, k + count, next, next, k + count, next + count)
+    const last = count - sides
+    ends.push(last + k, last + next, last + k + count, last + next, last + next + count, last + k + count)
+  }
+  return solidOf(
+    [...a.attributes.position!.array, ...b.attributes.position!.array],
+    [...index(a), ...inside, ...ends],
+  )
+}
+
+/** A turned part around the y axis. The outline is a closed line of radius and height, counterclockwise. */
+export const turned = (outline: readonly (readonly [number, number])[], sides: number) =>
+  new LatheGeometry(
+    [...outline, outline[0]!].map(([r, y]) => new Vector2(r, y)),
+    sides,
+  )
+
+/**
+ * Sharp edges and smooth rounds for a small part. three.js rounds places to a centimeter when it looks for neighbors, so
+ * the part is made large for that moment. Use it with `smooth: true`.
+ */
+export function crisp(geometry: BufferGeometry, degrees = 35): BufferGeometry {
+  geometry.scale(1000, 1000, 1000)
+  const made = toCreasedNormals(geometry, (degrees * PI) / 180).scale(0.001, 0.001, 0.001)
+  made.setIndex(Array.from({ length: made.attributes.position!.count }, (_, i) => i))
+  return made
 }
 
 /** A closed sheet over a rectangle, with a height for each place at its top and its bottom. */

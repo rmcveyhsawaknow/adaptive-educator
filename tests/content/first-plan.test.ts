@@ -51,8 +51,9 @@ describe.each([5, 8, 11])('a new grade %i learner', (grade) => {
     let state = startAt(grade)
     for (let day = 0; day < 30; day++) {
       const time = NOW + day * DAY
-      const swap = planner.plan(state, time).items.filter(({ kind }) => kind === 'check')
-      const records = { ...state.records, plan: planner.plan(state, time) }
+      const first = planner.plan(state, time)
+      const swap = first.items.filter(({ kind }) => kind === 'check')
+      const records = { ...state.records, plan: first }
       const plan = planner.plan({ ...state, records }, time, { swap: swap.map(({ id }) => id) })
       const today = plan.items.filter((item) => item.day === plan.day)
       expect(today.length, `day ${day}`).toBeGreaterThan(0)

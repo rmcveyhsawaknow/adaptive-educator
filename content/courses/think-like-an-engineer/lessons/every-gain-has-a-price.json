@@ -1,0 +1,306 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "every-gain-has-a-price",
+  "title": "Every gain has a price",
+  "summary": "Separate musts from wishes, and compare designs with a table of weights.",
+  "skills": ["engineering.core.requirements"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-test",
+        "type": "choice",
+        "skills": ["engineering.core.requirements"],
+        "prompt": "A hospital writes: “The bed shall be quiet.” What does this sentence need most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the name of a maker who sells such beds",
+            "feedback": "A maker is a solution and not a need."
+          },
+          {
+            "id": "b",
+            "text": "a number, a unit, and where to measure"
+          },
+          {
+            "id": "c",
+            "text": "the word “very”",
+            "feedback": "Then it is still a matter of taste."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "How would two people agree on “quiet”?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "For example: at most 35 decibels, measured one meter away. Then a test can decide.",
+        "difficulty": 2.9
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Pick two",
+      "body": "“Light, strong, cheap: pick two.” People say this about bicycles. It is often true for other things that people build."
+    },
+    {
+      "id": "tradeoff",
+      "type": "text",
+      "title": "Give and take",
+      "body": "A **trade-off** means that you give up some of one good thing to get more of another. A thicker beam is stronger, but it is heavier and costs more. So the honest question is not “Which design is best?” It is “Best for whom, and for what?”"
+    },
+    {
+      "id": "musts",
+      "type": "text",
+      "title": "Musts, then wishes",
+      "body": "Work in two steps.\n\n1. **Musts first.** Check every design against every “shall”. A design that fails one of them is out, no matter how cheap or beautiful it is.\n2. **Then the wishes.** Compare only the designs that are left.\n\nIf you mix the two steps, a high total can hide a design that does not work."
+    },
+    {
+      "id": "matrix",
+      "type": "image",
+      "title": "A table that decides, almost",
+      "image": {
+        "src": "media/lamp-matrix.svg",
+        "alt": "Table. Hours of light, weight 3: lamp A 4 points, B 2. Low price, weight 2: A 2, B 5. Easy to repair, weight 1: A 5, B 3. Totals: A 21, B 19."
+      },
+      "body": "A **decision matrix** compares the wishes. Give each wish a weight: how much does it count? Give each design points from 1 to 5. Multiply, and add up the column.\n\nLamp A: $3 \\times 4 + 2 \\times 2 + 1 \\times 5 = 21$. Lamp B: $3 \\times 2 + 2 \\times 5 + 1 \\times 3 = 19$. (The numbers are made up.)"
+    },
+    {
+      "id": "honest",
+      "type": "text",
+      "title": "Use it honestly",
+      "body": "The table does not decide for you. It shows *why* you decide. Set the weights with the people who will use the thing, and do it *before* you see the totals. If a small change of one weight makes the other design win, say so. Then the designs are nearly equal, and another reason may decide."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What if price counted more than light? Give “low price” the weight 3 and “hours of light” the weight 2. (The numbers are made up.)",
+      "work": [
+        "Lamp A: $2 \\times 4 + 3 \\times 2 + 1 \\times 5 = 19$.",
+        "Lamp B: $2 \\times 2 + 3 \\times 5 + 1 \\times 3 = 22$.",
+        "Now B is ahead. Nothing about the lamps has changed. Only the opinion of what matters has changed."
+      ],
+      "answer": "The choice depends on the weights. So ask the people who will live with the lamp."
+    },
+    {
+      "id": "try-total",
+      "type": "check",
+      "title": "Add it up",
+      "item": {
+        "id": "cart-total",
+        "type": "numeric",
+        "skills": ["engineering.core.requirements"],
+        "prompt": "A hospital compares two carts. What is the total of cart A?",
+        "image": {
+          "src": "media/cart-matrix.svg",
+          "alt": "Table. Easy to push, weight 3: cart A 3 points, B 5. Strong, weight 2: A 5, B 1. Low price, weight 1: A 4, B 3."
+        },
+        "answer": 23,
+        "unit": "points",
+        "hints": [
+          {
+            "text": "Multiply each number of points by its weight. Then add.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$3 \\times 3 + 2 \\times 5 + 1 \\times 4 = 9 + 10 + 4 = 23$. Cart B gets 20.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 12,
+            "feedback": "You added the points without the weights."
+          },
+          {
+            "answer": 20,
+            "feedback": "This is cart B."
+          },
+          {
+            "answer": 18,
+            "feedback": "Did you add the weights to the points? Multiply them."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "must-first",
+          "type": "choice",
+          "skills": ["engineering.core.requirements"],
+          "prompt": "A ladder must carry 150 kg. Ladder X carries 120 kg and has the highest total for price, weight and looks. What now?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Buy X, because its total is highest.",
+              "feedback": "The total counts wishes only."
+            },
+            {
+              "id": "b",
+              "text": "X is out, because it fails a must."
+            },
+            {
+              "id": "c",
+              "text": "Give the strength a higher weight in the table and add up again.",
+              "feedback": "A must is not a wish. No total can make up for it."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Is 150 kg a must or a wish?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Musts come first. A design that fails one is never compared.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "flip",
+          "type": "choice",
+          "skills": ["engineering.core.requirements"],
+          "prompt": "In a matrix, design P has 31 points and design Q has 30. If one weight changes from 3 to 2, Q wins. What should the report say?",
+          "options": [
+            {
+              "id": "a",
+              "text": "P wins with 31 points, and nothing else, to keep the report clear.",
+              "feedback": "The reader would believe that the case is clear."
+            },
+            {
+              "id": "b",
+              "text": "The matrix is useless and should be left out.",
+              "feedback": "It shows something useful: how close they are."
+            },
+            {
+              "id": "c",
+              "text": "P and Q are nearly equal, and the result depends on that weight."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What would you want to know if it were your money?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A close result is a finding. The reader can then decide with all the facts.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "try-weights",
+      "type": "check",
+      "title": "Who sets the weights?",
+      "item": {
+        "id": "who-weights",
+        "type": "choice",
+        "skills": ["engineering.core.requirements"],
+        "prompt": "A city plans a playground. When should the weights for cost, fun and upkeep be set?",
+        "options": [
+          {
+            "id": "a",
+            "text": "before the designs are scored, together with families and the city"
+          },
+          {
+            "id": "b",
+            "text": "after the scores are known, so that the best-looking design can win",
+            "feedback": "Then the table only repeats what somebody wanted anyway."
+          },
+          {
+            "id": "c",
+            "text": "never, because all wishes always count the same",
+            "feedback": "Then “fun” and “color of the fence” would weigh the same."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "When could somebody bend the result?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Weights that are set first cannot be bent to fit a favorite.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "cart-b",
+          "type": "numeric",
+          "skills": ["engineering.core.requirements"],
+          "prompt": "What is the total of cart B?",
+          "image": {
+            "src": "media/cart-matrix.svg",
+            "alt": "Table. Easy to push, weight 3: cart A 3 points, B 5. Strong, weight 2: A 5, B 1. Low price, weight 1: A 4, B 3."
+          },
+          "answer": 20,
+          "unit": "points",
+          "hints": [
+            {
+              "text": "Multiply first, then add.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$3 \\times 5 + 2 \\times 1 + 1 \\times 3 = 15 + 2 + 3 = 20$.",
+          "difficulty": 2.4,
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "You added the points without the weights."
+            },
+            {
+              "answer": 23,
+              "feedback": "This is cart A."
+            }
+          ]
+        },
+        {
+          "id": "hidden-price",
+          "type": "choice",
+          "skills": ["engineering.core.requirements"],
+          "prompt": "A team makes a phone case thinner to save weight. Tests then show more broken screens. What has the team met?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a mistake in the weighing scales",
+              "feedback": "The scales show the weight. The screens show something else."
+            },
+            {
+              "id": "b",
+              "text": "a trade-off: less weight has cost some protection"
+            },
+            {
+              "id": "c",
+              "text": "a requirement that holds two thoughts in one sentence",
+              "feedback": "No sentence was split here."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What got better, and what got worse?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "One good thing was paid for with another. Now the team must decide how much of each the users need.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your own trade-offs",
+      "body": "Think of the last thing you bought. Which must did it have to meet? Which wish did you give up?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “About how much?” A rough number, found in two minutes, can save weeks."
+    }
+  ]
+}

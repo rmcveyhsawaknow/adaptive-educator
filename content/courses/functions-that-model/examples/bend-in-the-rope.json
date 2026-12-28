@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "bend-in-the-rope",
+  "title": "How much can this rope carry?",
+  "industry": "sports-recreation",
+  "skills": ["math.algebra.rearrange-formulas", "math.algebra.model-equations"],
+  "scenario": "A sports hall has a rule for ropes that lift bags of equipment, never people. A rope may carry 40 times the square of its thickness in millimeters, in newtons. The hall knows the load and needs the thickness.",
+  "input": {
+    "ask": "How large is the load?",
+    "options": [
+      {
+        "label": "1,000 newtons",
+        "result": 5,
+        "familiar": 5,
+        "says": "A light bag needs only a thin line. The guess is right here."
+      },
+      {
+        "label": "4,000 newtons",
+        "result": 10,
+        "familiar": 20,
+        "says": "Four times the load needs only twice the thickness."
+      },
+      {
+        "label": "9,000 newtons",
+        "result": 15,
+        "familiar": 45,
+        "says": "The guess would give a rope that nobody can hold or tie."
+      },
+      {
+        "label": "16,000 newtons",
+        "result": 20,
+        "familiar": 80,
+        "says": "Solving for the thickness once gives an answer for every load."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Thickness of the rope",
+    "unit": "mm"
+  },
+  "method": {
+    "name": "Solve for the thickness",
+    "about": "Divide the load by 40, and take the square root."
+  },
+  "familiar": {
+    "name": "Grow in step",
+    "about": "For twice the load, take twice the thickness."
+  },
+  "leavesOut": [
+    "Knots, edges and age make a rope weaker.",
+    "The rule here is invented. Never use it for a rope that holds a person."
+  ],
+  "numbers": "made-up"
+}

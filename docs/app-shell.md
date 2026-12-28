@@ -64,6 +64,8 @@ Return `studies`, the place that events get, to show the words about the [study 
 
 Learners up to grade 5 see names and things to try. Their grown-ups open the same page with progress from "For grown-ups" (`#fields=grown.ups`, and `grown.` before the id of a field or industry). Nothing links to the page while no course or path belongs to a field.
 
+The view "Need" reads [the need model](adaptive/need.md) and has two more switches: US or World, and Now, 10 years or Later. `need-words.ts` puts every number in words, and a tile without a number says "No figure". `need.ts` draws "Is it needed?" on the page of a field or industry. Build every number there with `figure()`, which adds its years, its kind and its sources, so that none can stand alone. `age.ts` works out "My working years" by [the rules for age](privacy.md#age-and-working-years). Nothing about need is shown to learners up to grade 5. "Print or save as PDF" opens all sources and writes their addresses out.
+
 ## Content
 
 Three files are made by the build: `index.json` with all courses, `fields.json` with [fields, industries and the need for people](content/fields.md), and `states.json` with [the facts about each state](content/states.md).

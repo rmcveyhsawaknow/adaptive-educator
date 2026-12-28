@@ -6,7 +6,13 @@ const content = readContentFolder('content')
 const { library, problems } = validateContent(content)
 const skills = [...library.skills.values()].flatMap((file) => file.skills)
 
-const BANDS = { 'K-2': [0, 2], '3-5': [3, 5], '6-8': [6, 8], '9-12': [9, 12], '13-16': [13, 16] } as const
+const BANDS = {
+  'K-2': [0, 2],
+  '3-5': [3, 5],
+  '6-8': [6, 8],
+  '9-12': [9, 12],
+  'College and career': [13, 16],
+} as const
 const CORE = ['math', 'ela', 'science', 'social-studies', 'geography']
 
 interface CodeList {
@@ -23,8 +29,9 @@ const lists = new Map(
 const subjectOf = (id: string) => id.split('.')[0]!
 const inBand = (grade: number, [from, to]: readonly [number, number]) => grade >= from && grade <= to
 
-/** Lists for college and career. Their codes name no grade. */
-const AFTER_GRADE_12 = /^(abet|onet|qis-key-concepts|qt-competence)$/
+/** Lists of fields, jobs and literacy guides for college and career. Their codes name no grade. */
+const AFTER_GRADE_12 =
+  /^(abet|cip|onet|earth-science-literacy|climate-literacy|energy-literacy|qis-key-concepts|qt-competence)$/
 
 /** The grades a code covers, such as 3 to 5 for `D2.Geo.1.3-5` and 9 to 12 for `HSA.CED.A.1`. */
 function gradesOf(code: string, framework: string): [number, number] {

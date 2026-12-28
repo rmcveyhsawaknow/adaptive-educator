@@ -1,0 +1,275 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-wish-is-not-a-requirement",
+  "title": "A wish is not a requirement",
+  "summary": "Turn what people ask for into sentences that can be tested.",
+  "skills": ["engineering.core.requirements"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A good, strong table",
+      "body": "A clinic asks for “a good, strong table for the new machine”. Two teams build one. The first table holds 500 kg, but it does not fit through the door. The second fits, but it shakes. Both teams say that they did what was asked. Who is right?\n\n(This example is made up.)"
+    },
+    {
+      "id": "licence",
+      "type": "text",
+      "title": "What this course can do",
+      "body": "This course prepares you for study and for exams. It does not make anyone a licensed engineer. For real work that people depend on, a qualified engineer checks and signs."
+    },
+    {
+      "id": "chain",
+      "type": "image",
+      "title": "From need to test",
+      "image": {
+        "src": "media/need-to-test.svg",
+        "alt": "Three boxes with arrows: Need, whose? Then Requirement, how much? Then Test, did it?"
+      },
+      "body": "Engineering starts with a **need**: somebody has a problem. The engineer turns it into **requirements**. A requirement is a sentence that says what the finished thing must do, in a way that can be tested. At the end, a test shows whether it was met."
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "title": "Shall, should, will",
+      "body": "In many projects, one small word marks a requirement: *shall*. NASA uses three words with care.\n\n- *Shall* marks a requirement. It must be met, and it will be tested.\n- *Should* marks a goal. It would be good to have.\n- *Will* states a fact or a plan.",
+      "sources": ["nasa-req"]
+    },
+    {
+      "id": "test",
+      "type": "text",
+      "title": "Three questions",
+      "body": "Three questions find most weak requirements.\n\n1. *Can two people test it and agree?* “Easy”, “safe” and “enough” fail here, because each person means something else.\n2. *Does it say what is needed, and not how?* “Shall be made of steel” is a solution. It closes the door on better ideas.\n3. *Is it one thought?* If a sentence asks for two things, half of it can fail.",
+      "sources": ["nasa-req"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The clinic says: “The table must be strong and easy to move.” Turn it into requirements. (This example is made up.)",
+      "work": [
+        "There are two thoughts, so write two sentences.",
+        "Strong enough for what? Ask. The machine weighs 180 kg, and people lean on the table. The clinic agrees on 250 kg.",
+        "Easy to move for whom? Ask again. Two nurses move it between two rooms, through a door that is 90 cm wide."
+      ],
+      "answer": "The table shall carry 250 kg without lasting damage. Two people shall be able to push it through a door 90 cm wide."
+    },
+    {
+      "id": "try-vague",
+      "type": "check",
+      "title": "Which one can be tested?",
+      "item": {
+        "id": "which-testable",
+        "type": "choice",
+        "skills": ["engineering.core.requirements"],
+        "prompt": "A town wants a water tank. Which sentence can be tested as it stands?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The tank shall be large enough for the town.",
+            "feedback": "How large is that? Two people would not agree."
+          },
+          {
+            "id": "b",
+            "text": "The tank shall hold 40 cubic meters."
+          },
+          {
+            "id": "c",
+            "text": "The tank shall be of high quality.",
+            "feedback": "Quality is a word, not a measurement."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Which one could two people check and get the same answer?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It gives a number and a unit. Anyone can measure the tank and say yes or no.",
+        "difficulty": 2.9,
+        "sources": ["nasa-req"]
+      },
+      "others": [
+        {
+          "id": "which-solution",
+          "type": "choice",
+          "skills": ["engineering.core.requirements"],
+          "prompt": "Which sentence tells *how* to build it, and not what is needed?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The door shall open with a push of at most 20 N.",
+              "feedback": "This says what the door must do."
+            },
+            {
+              "id": "b",
+              "text": "The lamp shall burn for 8 hours on one charge.",
+              "feedback": "This says what the lamp must do."
+            },
+            {
+              "id": "c",
+              "text": "The lid shall be made of aluminum."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which one names a solution?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It names a material. The need behind it may be low weight, and other materials are light too.",
+          "difficulty": 2.4,
+          "sources": ["nasa-req"]
+        },
+        {
+          "id": "one-thought",
+          "type": "choice",
+          "skills": ["engineering.core.requirements"],
+          "prompt": "“The gate shall close in 5 seconds and shall not trap a hand.” What is the best repair?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Write “quickly” in place of 5 seconds, so that the sentence gets shorter.",
+              "feedback": "Then nobody can test it."
+            },
+            {
+              "id": "b",
+              "text": "Leave it as it is, because both of these things matter to the people there.",
+              "feedback": "They do. But if one half fails, what do you report?"
+            },
+            {
+              "id": "c",
+              "text": "Split it into two requirements, and say with how much force it may close."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many things does it ask for? Can each one be tested?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Two thoughts need two sentences. “Not trap” also needs a number, such as the largest force.",
+          "difficulty": 3.4,
+          "sources": ["nasa-req"]
+        }
+      ]
+    },
+    {
+      "id": "try-ask",
+      "type": "check",
+      "title": "Ask before you draw",
+      "item": {
+        "id": "best-question",
+        "type": "choice",
+        "skills": ["engineering.core.requirements"],
+        "prompt": "A farmer asks for “a pump that is powerful enough”. What should you ask first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "How much water do you need in a day, and how high must it go?"
+          },
+          {
+            "id": "b",
+            "text": "Which color and which brand would you like it to be?",
+            "feedback": "This matters later, if at all."
+          },
+          {
+            "id": "c",
+            "text": "Would you like an electric pump or one with a diesel engine?",
+            "feedback": "This jumps to a solution. What is the need?"
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which question leads to numbers for the need?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The amount of water and the height decide the size of the pump. The solution comes later.",
+        "difficulty": 2.9
+      },
+      "others": [
+        {
+          "id": "shall-should",
+          "type": "choice",
+          "skills": ["engineering.core.requirements"],
+          "prompt": "A plan says: “The bus shelter *should* have a place for a bicycle.” What does this mean in NASA’s way of writing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It must be there, or the shelter fails.",
+              "feedback": "That would be “shall”."
+            },
+            {
+              "id": "b",
+              "text": "It is a goal, and good to have."
+            },
+            {
+              "id": "c",
+              "text": "It is a fact about the shelter.",
+              "feedback": "That would be “will”."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which of the three words is it?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "“Should” marks a goal. “Shall” marks a requirement.",
+          "difficulty": 2.4,
+          "sources": ["nasa-req"]
+        },
+        {
+          "id": "fix-each",
+          "type": "match",
+          "skills": ["engineering.core.requirements"],
+          "prompt": "Match each weak requirement with what is wrong with it.",
+          "pairs": [
+            {
+              "id": "p1",
+              "left": "The seat shall be comfortable.",
+              "right": "cannot be tested"
+            },
+            {
+              "id": "p2",
+              "left": "The frame shall be welded.",
+              "right": "tells how, not what"
+            },
+            {
+              "id": "p3",
+              "left": "The cart shall carry 90 kg and fold flat.",
+              "right": "holds two thoughts"
+            }
+          ],
+          "hints": [
+            {
+              "text": "Try the three questions on each sentence.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Each weakness has its own repair: add a number, go back to the need, or split the sentence.",
+          "difficulty": 3.4,
+          "sources": ["nasa-req"]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Look around you",
+      "body": "Think of something at home that annoys you each time you use it. Which requirement did nobody write down?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Every gain has a price”. Two designs meet every requirement. Which one do you build?"
+    }
+  ]
+}

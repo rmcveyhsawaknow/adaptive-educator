@@ -87,6 +87,33 @@ const PLACES: Record<EnvironmentId, { wall: number; shapes: Shape[] }> = {
       ...room(COLOR.leaf, COLOR.oak),
     ],
   },
+  'test-hall': {
+    wall: COLOR.concrete,
+    shapes: [
+      [
+        COLOR.slate,
+        rect(0, 0, 400, 14) + rect(40, 14, 6, 100) + rect(200, 14, 6, 100) + rect(354, 14, 6, 100),
+      ],
+      [COLOR.teal, rect(66, 40, 12, 110) + rect(118, 40, 12, 110) + rect(60, 34, 76, 12)],
+      [COLOR.steel, rect(92, 46, 12, 34) + rect(92, 104, 12, 46) + rect(96, 80, 4, 24)],
+      [COLOR.daylight, rect(230, 76, 110, 36)],
+      [COLOR.denim, `M222 70h126v8h-126zM222 110h126v8h-126zM240 118h8v32h-8zM322 118h8v32h-8z`],
+      ...room(COLOR.slate, COLOR.concrete),
+    ],
+  },
+  'research-lab': {
+    wall: COLOR.paper,
+    shapes: [
+      [COLOR.denim, rect(40, 26, 210, 34) + rect(40, 112, 210, 38)],
+      [COLOR.daylight, rect(48, 32, 60, 22) + rect(115, 32, 60, 22) + rect(182, 32, 60, 22)],
+      [COLOR.slate, rect(34, 104, 222, 8) + rect(64, 74, 52, 30)],
+      [COLOR.leaf, rect(70, 80, 26, 14)],
+      [COLOR.coral, `M206 66h8v20l12 18h-32l12-18z`],
+      [COLOR.steel, rect(290, 30, 80, 120)],
+      [COLOR.daylight, rect(298, 40, 64, 62)],
+      ...room(COLOR.concrete, COLOR.slate),
+    ],
+  },
   museum: {
     wall: COLOR.aubergine,
     shapes: [
