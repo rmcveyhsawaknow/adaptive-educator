@@ -1,0 +1,223 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "room-for-every-pair",
+  "title": "Room for every pair",
+  "summary": "Count electron groups to predict the shape of a molecule.",
+  "skills": ["science.chemistry.molecular-shape"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 20,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-pull",
+        "type": "choice",
+        "skills": ["science.chemistry.electron-structure"],
+        "prompt": "What happens to ionization energy from left to right in a row?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It mostly falls, because the atoms get heavier.",
+            "feedback": "Mass does not hold electrons. What does?"
+          },
+          {
+            "id": "b",
+            "text": "It stays the same, because the shell is the same.",
+            "feedback": "The shell is the same, but the nucleus is not."
+          },
+          {
+            "id": "c",
+            "text": "It mostly rises, because the nucleus has more protons."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What does each step to the right add to the nucleus?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "More protons pull on electrons in the same shell.",
+        "difficulty": 2.4,
+        "sources": ["nist-table"]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Four balloons",
+      "body": "Tie two balloons together at their knots, and they point away from each other. Tie three together, and they lie flat in a star. What will four do? Electron pairs around an atom do much the same."
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "title": "Count the groups",
+      "body": "An **electron group** is one of these: a single bond, a double bond, a triple bond, or a **lone pair**. A lone pair is two valence electrons that belong to one atom alone. All of them are negative, so they repel each other. They go as far apart as they can. This idea is called the **VSEPR model**, for valence-shell electron-pair repulsion. Note that a double bond counts as *one* group, because its electrons stay together.",
+      "sources": ["vsepr"]
+    },
+    {
+      "id": "no-lone",
+      "type": "image",
+      "title": "Shapes without lone pairs",
+      "image": {
+        "src": "media/no-lone.svg",
+        "alt": "Three shapes. Two groups: linear, 180 degrees. Three groups: trigonal planar, a flat star, 120 degrees. Four groups: tetrahedral, 109.5 degrees."
+      },
+      "body": "If each group is a bond, the shape is easy. Two groups make a line, as in CO₂. Three make a flat triangle, as in BF₃. Four make a **tetrahedron**, as in methane, CH₄. A tetrahedron is a pyramid with four equal corners. In the drawing, a solid wedge comes toward you, and a dashed bond goes away from you.",
+      "sources": ["vsepr"]
+    },
+    {
+      "id": "with-lone",
+      "type": "image",
+      "title": "Shapes with lone pairs",
+      "image": {
+        "src": "media/with-lone.svg",
+        "alt": "Three shapes with lone pairs. Three groups with one lone pair: bent. Four groups with one lone pair: pyramid. Four groups with two lone pairs: bent."
+      },
+      "body": "A lone pair takes up room like a bond. But the name of a shape tells only where the *atoms* are. So ammonia, NH₃, is a low pyramid, and water is **bent**. In the VSEPR model, a lone pair takes up a little more room than a bond. This fits what is measured: the angle is 109.5° in methane, 106.7° in ammonia and 104.5° in water.",
+      "sources": ["vsepr", "rsc-shapes", "nist-ammonia", "nist-water"]
+    },
+    {
+      "id": "see-pairs",
+      "type": "scene",
+      "title": "Look inside a water molecule",
+      "cue": "show",
+      "target": "water-and-ice",
+      "model": "water-and-ice",
+      "view": "transparent",
+      "step": "one-molecule",
+      "body": "Here is a water molecule, made about 150 million times larger. It stands in the middle of a piece of ice. Oxygen is red, and the two hydrogens are white. The two yellow lobes stand for the lone pairs. Four groups surround the oxygen, almost in a tetrahedron. Leave out the two lone pairs, and a bent molecule remains. In a real one, the lone pairs are not separate lobes, but a part of the cloud.",
+      "sources": ["nist-water"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What shape has sulfur dioxide, SO₂? Sulfur is in the middle, and each oxygen is bound to it.",
+      "work": [
+        "Count the valence electrons: 6 from sulfur and 2 × 6 from the oxygens. That makes 18, or 9 pairs.",
+        "Two pairs join the atoms. Each oxygen gets three more pairs, so that is 6. One pair is left, and it goes to sulfur.",
+        "Sulfur has three groups: two bonds and one lone pair. (A second line in a bond would not change this.)",
+        "Three groups lie in a flat triangle. One corner is a lone pair."
+      ],
+      "answer": "It is bent, with an angle near 120°. The measured angle is 119.5°.",
+      "sources": ["nist-so2", "vsepr"]
+    },
+    {
+      "id": "try-shape",
+      "type": "check",
+      "title": "Predict the shape",
+      "item": {
+        "id": "shape-pcl3",
+        "type": "choice",
+        "skills": ["science.chemistry.molecular-shape"],
+        "prompt": "Phosphorus trichloride, PCl₃, has three single bonds. Phosphorus has 5 valence electrons. What shape is it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "trigonal planar, a flat triangle",
+            "feedback": "Three bonds use only three of the five electrons. Where are the other two?"
+          },
+          {
+            "id": "b",
+            "text": "a low pyramid"
+          },
+          {
+            "id": "c",
+            "text": "tetrahedral, with four equal corners",
+            "feedback": "There are four groups, but only three of them end in an atom."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Three electrons go into bonds. How many are left?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Three bonds and one lone pair make four groups. The atoms form a low pyramid, as in ammonia.",
+        "difficulty": 2.9,
+        "sources": ["vsepr"]
+      },
+      "others": [
+        {
+          "id": "groups-ch2o",
+          "type": "numeric",
+          "skills": ["science.chemistry.molecular-shape"],
+          "prompt": "In formaldehyde, H₂CO, carbon has a double bond to oxygen and a single bond to each hydrogen. How many electron groups surround the carbon?",
+          "answer": 3,
+          "hints": [
+            {
+              "text": "How many groups does a double bond make?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A double bond counts as one group: 1 + 2 = 3. So the molecule is flat.",
+          "difficulty": 2.4,
+          "sources": ["vsepr"],
+          "mistakes": [
+            {
+              "answer": 4,
+              "feedback": "A double bond is one group, because its electrons stay together."
+            },
+            {
+              "answer": 2,
+              "feedback": "Count the oxygen, too."
+            }
+          ]
+        },
+        {
+          "id": "angle-order",
+          "type": "choice",
+          "skills": ["science.chemistry.molecular-shape"],
+          "prompt": "Which list goes from the *smallest* bond angle to the largest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "H₂O, CH₄, BF₃, CO₂"
+            },
+            {
+              "id": "b",
+              "text": "CO₂, BF₃, CH₄, H₂O",
+              "feedback": "This starts with 180°, the largest."
+            },
+            {
+              "id": "c",
+              "text": "CH₄, H₂O, CO₂, BF₃",
+              "feedback": "What do the two lone pairs of water do to its angle?"
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Count the groups of each one first.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "104.5°, 109.5°, 120° and 180°. Fewer groups mean more room, and lone pairs make the angle smaller.",
+          "difficulty": 3.4,
+          "sources": ["vsepr", "nist-water"]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "type": "text",
+      "title": "Where the model ends",
+      "body": "VSEPR is a simple model. It works well for small molecules whose middle atom is in groups 13 to 18. It is less reliable for metals such as iron, with their d electrons. Chemists then calculate the shape, or measure it."
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it in your mind",
+      "body": "Take the molecule CF₄. Count its groups, and name its shape. Then cover one fluorine in your mind and put a lone pair there. What changes?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A lopsided molecule”. The shape decides if a molecule has a positive side and a negative side."
+    }
+  ]
+}
