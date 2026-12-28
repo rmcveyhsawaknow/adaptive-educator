@@ -69,4 +69,15 @@ export const BOARDS: Lab['materials'] = [
   material('block-repeat'),
   material('block-end'),
 ]
+/** For a learner who cannot read yet. */
+export const PICTURES: Lab['materials'] = [
+  material('row'),
+  material('picture-seed'),
+  material('picture-sprout'),
+  material('picture-flower'),
+  material('letter-tile', 1, { letter: 2 }),
+  material('number-card', 1, { number: 3 }),
+  material('counter', 4),
+  material('tray'),
+]
 export const NETWORK: Lab['materials'] = [material('network-board')]

@@ -113,6 +113,38 @@ Any setting can start somewhere else with `start-` and its name, such as `start-
 
 A `bar-chart` has `bars` in its `values`, from 1 to 8 and 4 unless set, `most` for the highest number and `step`. The learner sets `bar-1`, `bar-2` and so on. It gives `total` and `mean`. The bars have numbers, so say in the instruction what each one is.
 
+### Pictures, letters and words
+
+For learners who cannot read yet. The screen of a lab reads its goal, steps, hints and feedback aloud for them (grades K to 2, or when it is switched on in the settings).
+
+| `equipment` | |
+| --- | --- |
+| `picture-…` | A card with a drawing, from the list below |
+| `letter-tile` | A wooden tile. `"values": { "letter": 2 }` is a b, up to 26 for z. `"capital": 1` makes it a capital |
+| `word-card` | A card that shows the part of its name in quotation marks, or else its whole name: `"name": "Word “dog”"` shows dog |
+| `row` | A long rack for up to 10 of these. A new one goes to the right end, and the learner moves it with its setting `position` |
+| `number-card` | A card with a `number` from 0 to 20, and a field for up to 20 pieces of `counter` |
+| `tray` | For sorting. Give each tray a name such as "Begins with b" |
+
+Pictures: `picture-apple`, `picture-ball`, `picture-banana`, `picture-bed`, `picture-bee`, `picture-bell`, `picture-bird`, `picture-boat`, `picture-book`, `picture-box`, `picture-bread`, `picture-bus`, `picture-car`, `picture-carrot`, `picture-cat`, `picture-cloud`, `picture-cup`, `picture-dog`, `picture-drum`, `picture-duck`, `picture-egg`, `picture-fish`, `picture-flower`, `picture-frog`, `picture-hat`, `picture-house`, `picture-key`, `picture-kite`, `picture-leaf`, `picture-moon`, `picture-nest`, `picture-pig`, `picture-rain`, `picture-rainbow`, `picture-rock`, `picture-seed`, `picture-snake`, `picture-snow`, `picture-sock`, `picture-sprout`, `picture-star`, `picture-sun`, `picture-tree`, `picture-umbrella`.
+
+A check can read these:
+
+| Property | |
+| --- | --- |
+| `order` of a `row` | The ids of the materials from left to right, such as `"seed-sprout-tree"`, or `"none"` |
+| `spells` of a `row` | What its letters and words say, in small letters: `"cat"`, or `"the-dog-runs"` for word cards |
+| `pieces` of a `row` or a `number-card` | How many lie on it |
+| `matches` of a `number-card` | True when there are as many counters as its number says |
+| `placed` | How many pieces of one material lie on a tray |
+
+- Name a picture by what it shows, such as "cat". The learner hears "Pick up the cat". When naming it is the task, call it "mystery picture" and set `"values": { "unnamed": 1 }`, because names and descriptions are read aloud. Then a learner who can't see the picture needs another way to do the task.
+- **Use a `set` step for anything that takes several cards or counters**: `"action": "set"`, `"target"` the row or the number card, and a check on `order`, `spells`, `pieces` or `matches`. The learner lays and moves things freely, and it counts when they press Check. A `place` step with such a check counts the cards before the last as wrong tries, or ends by itself when the last counter lands.
+- A tray that a later step uses should not be needed as a parking place in the step before.
+- Don't check the `position` of a card. Check the `order` of the row.
+- About 6 pictures lie side by side on a tray. More are laid on top.
+- A drawing that is missing can be asked for in an issue. The drawings are code, so they need no license entry.
+
 ### Programs
 
 A `program-board` has a grid with a robot and a row of places for blocks. The learner puts blocks on it and switches the robot on.

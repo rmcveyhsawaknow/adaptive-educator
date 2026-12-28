@@ -631,3 +631,24 @@ test('a robot follows a program of blocks, and a network shows the way of a mess
   await page.evaluate(() => void window.room.world.perform('choose.north-east.cut:my-network-board'))
   expect((await picture()) === whole).toBe(false)
 })
+
+test('pictures and letters go into a row, and the learner moves them', async ({ page }) => {
+  await openFixture(page, 'room.html?room=classroom&materials=pictures')
+  await page.waitForFunction(() => window.room)
+  await page.evaluate(() => {
+    const { world } = window.room
+    for (const id of ['picture-sprout', 'picture-seed', 'letter-tile']) {
+      world.perform(`pick-up:my-${id}`)
+      world.perform('receive:my-row')
+    }
+    world.setFocus('my-picture-seed')
+    window.room.stage.step(16)
+  })
+  await page.locator('.env-bubble button', { hasText: 'Move it to the left, to place 1' }).click()
+  await expect(
+    page.getByText(/From left to right: the lab picture seed, the lab picture sprout/).first(),
+  ).toBeAttached()
+  expect(await page.evaluate(() => window.room.world.value('my-row', 'order'))).toBe(
+    'my-picture-seed-my-picture-sprout-my-letter-tile',
+  )
+})
