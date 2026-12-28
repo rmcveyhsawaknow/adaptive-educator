@@ -1,0 +1,189 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "cover-the-floor",
+  "title": "Cover the floor",
+  "summary": "Find out what area is, and how to count it fast.",
+  "skills": ["math.measurement.area"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A room of mats",
+      "body": "How big is a room? In Japan, people usually answer with a number of *tatami*. Those are mats that cover the floor. One mat covers around 1.7 square meters.",
+      "sources": ["tatami-size"]
+    },
+    {
+      "id": "squares",
+      "type": "image",
+      "title": "Cover it all",
+      "image": {
+        "src": "media/gaps-or-not.svg",
+        "alt": "Left: squares on a floor, with gaps between them. Right: squares side by side, with no gaps."
+      },
+      "body": "To measure a floor, cover it with squares of one size. Leave no gaps, and do not let the squares lie on top of each other. The number of squares is the **area**."
+    },
+    {
+      "id": "units",
+      "type": "text",
+      "title": "How big is one square?",
+      "body": "A square with sides of 1 meter is one **square meter**. A square with sides of 1 foot is one *square foot*. For small things, use square centimeters or square inches."
+    },
+    {
+      "id": "rows",
+      "type": "image",
+      "title": "Count it fast",
+      "image": {
+        "src": "media/three-by-eight.svg",
+        "alt": "A floor of squares: 3 rows with 8 squares in each. It is 8 meters long and 3 meters wide."
+      },
+      "body": "You do not have to count each square. Here are 3 rows of 8. That makes 3 × 8 = 24 square meters. The sides tell you the same numbers. So multiply the *length* by the *width*."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A wall is 9 feet long and 6 feet high. What is its area?",
+      "work": [
+        "Think of squares with sides of 1 foot. 9 of them fit in a row.",
+        "There are 6 rows.",
+        "6 × 9 = 54."
+      ],
+      "answer": "The area is 54 square feet."
+    },
+    {
+      "id": "try-area",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "classroom",
+        "type": "numeric",
+        "skills": ["math.measurement.area"],
+        "prompt": "A classroom is 9 meters long and 8 meters wide. What is its area in square meters?",
+        "answer": 72,
+        "hints": [
+          {
+            "text": "How many squares fit in one row? How many rows are there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "8 rows of 9 squares: 8 × 9 = 72.",
+        "difficulty": -1.3,
+        "mistakes": [
+          {
+            "answer": 17,
+            "feedback": "You added. You need 8 rows *of* 9 squares."
+          },
+          {
+            "answer": 34,
+            "feedback": "That is the way around the room. How many squares cover the floor?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "count-tiles",
+          "type": "numeric",
+          "skills": ["math.measurement.area"],
+          "prompt": "Each square is 1 square foot. What is the area of the whole shape in square feet?",
+          "image": {
+            "src": "media/four-by-five.svg",
+            "alt": "A rectangle of squares, with 4 rows and 5 squares in each row."
+          },
+          "answer": 20,
+          "hints": [
+            {
+              "text": "Count the squares in one row. Then count the rows.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "4 rows of 5 squares: 4 × 5 = 20.",
+          "difficulty": -1.8,
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "You added 4 and 5. There are 4 rows *of* 5."
+            },
+            {
+              "answer": 18,
+              "feedback": "That is the way around the edge. Count the squares inside."
+            }
+          ]
+        },
+        {
+          "id": "stage-boards",
+          "type": "numeric",
+          "skills": ["math.measurement.area"],
+          "prompt": "A stage is 8 feet long and 5 feet wide. One box of boards covers 4 square feet. How many boxes cover the stage?",
+          "answer": 10,
+          "hints": [
+            {
+              "text": "Find the area first. Then see how many times 4 fits into it.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "8 × 5 = 40 square feet. 40 ÷ 4 = 10 boxes.",
+          "difficulty": -0.8,
+          "mistakes": [
+            {
+              "answer": 40,
+              "feedback": "That is the area. How many square feet does one box cover?"
+            },
+            {
+              "answer": 160,
+              "feedback": "You multiplied by 4. One box covers 4 squares, so you need fewer boxes than squares."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-cover",
+      "type": "check",
+      "title": "Who does it right?",
+      "item": {
+        "id": "right-way",
+        "type": "choice",
+        "skills": ["math.measurement.area"],
+        "prompt": "Three people measure the same table top with paper squares. All the squares have one size. Who finds the area?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Kofi leaves some space between the squares.",
+            "feedback": "Then part of the table is not counted."
+          },
+          {
+            "id": "b",
+            "text": "Mei lets some squares lie on top of others.",
+            "feedback": "Then some parts are counted twice."
+          },
+          {
+            "id": "c",
+            "text": "Rosa lays the squares side by side until the table is covered."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Is each part of the table covered once?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The squares must cover all of it, with no gaps, and must not lie on top of each other.",
+        "difficulty": -1.6
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why must all the squares have the same size?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find the area of a floor that is not a rectangle."
+    }
+  ]
+}

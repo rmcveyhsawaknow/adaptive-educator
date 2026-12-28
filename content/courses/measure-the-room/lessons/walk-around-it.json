@@ -1,0 +1,262 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "walk-around-it",
+  "title": "Walk around it",
+  "summary": "Add up all the sides, and find one that is missing.",
+  "skills": ["math.measurement.perimeter"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-window",
+        "type": "numeric",
+        "skills": ["math.measurement.area"],
+        "prompt": "A window has an area of 28 square feet. It is 7 feet wide. How many feet high is it?",
+        "answer": 4,
+        "hints": [
+          {
+            "text": "7 times what is 28?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "7 × 4 = 28.",
+        "difficulty": -1,
+        "mistakes": [
+          {
+            "answer": 21,
+            "feedback": "You took away 7. Ask: 7 *times* what is 28?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A new fence",
+      "body": "Amina wants to put a fence around her yard. She knows the area. Does that tell her how much fence to buy?"
+    },
+    {
+      "id": "around",
+      "type": "image",
+      "title": "Once around",
+      "image": {
+        "src": "media/around.svg",
+        "alt": "A rectangle. The long sides are 8, and the short sides are 3. Arrows go around it."
+      },
+      "body": "Not really. She has to go once around the yard and add all the sides: 8 + 3 + 8 + 3 = 22 meters. The way around a shape is its **perimeter**. It is a length. So its unit is meters, not square meters. Here is a faster way: 8 + 3 = 11, and 2 × 11 = 22."
+    },
+    {
+      "id": "any-shape",
+      "type": "image",
+      "title": "Any number of sides",
+      "image": {
+        "src": "media/five-sides.svg",
+        "alt": "A shape with five sides: 5 meters, 4 meters, 6 meters, 4 meters and 5 meters."
+      },
+      "body": "This works for every shape with straight sides. Add them all: 5 + 4 + 6 + 4 + 5 = 24 meters. Is just one side missing? Add the sides that you know. Take that away from the whole way around."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A picture is 11 inches long and 8 inches wide. How long is the frame around it?",
+      "work": [
+        "A rectangle has two long sides and two short ones.",
+        "One long and one short side: 11 + 8 = 19.",
+        "Take that twice: 2 × 19 = 38."
+      ],
+      "answer": "The perimeter is 38 inches."
+    },
+    {
+      "id": "try-around",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "play-field",
+        "type": "numeric",
+        "skills": ["math.measurement.perimeter"],
+        "prompt": "A play field is 40 meters long and 30 meters wide. How many meters is it once around the field?",
+        "answer": 140,
+        "hints": [
+          {
+            "text": "A rectangle has four sides. How long is each one?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "40 + 30 + 40 + 30 = 140.",
+        "difficulty": -1.3,
+        "mistakes": [
+          {
+            "answer": 70,
+            "feedback": "That is one long and one short side. How many sides are there?"
+          },
+          {
+            "answer": 1200,
+            "feedback": "That is the area. How long is the way *around*?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "five-side-sign",
+          "type": "numeric",
+          "skills": ["math.measurement.perimeter"],
+          "prompt": "A sign has 5 sides. Each side is 9 inches long. What is its perimeter in inches?",
+          "answer": 45,
+          "hints": [
+            {
+              "text": "Add all five sides.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "9 + 9 + 9 + 9 + 9 = 45, or 5 × 9.",
+          "difficulty": -1.8,
+          "mistakes": [
+            {
+              "answer": 14,
+              "feedback": "You added 5 and 9. There are 5 sides *of* 9 inches."
+            }
+          ]
+        },
+        {
+          "id": "yard-gate",
+          "type": "numeric",
+          "skills": ["math.measurement.perimeter"],
+          "prompt": "A yard is 15 meters long and 10 meters wide. The gate is 3 meters wide, and it needs no fence. How many meters of fence go around the rest of the yard?",
+          "answer": 47,
+          "hints": [
+            {
+              "text": "How long is the way around? What do you take away for the gate?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "15 + 10 + 15 + 10 = 50. 50 − 3 = 47.",
+          "difficulty": -0.8,
+          "mistakes": [
+            {
+              "answer": 50,
+              "feedback": "That is the whole way around. What about the gate?"
+            },
+            {
+              "answer": 150,
+              "feedback": "That is the area. How long is the way *around*?"
+            },
+            {
+              "answer": 22,
+              "feedback": "You added only two sides."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "type": "example",
+      "title": "A side is missing",
+      "problem": "A rectangle has a perimeter of 26 meters. It is 9 meters long. How wide is it?",
+      "work": [
+        "The two long sides take 9 + 9 = 18 meters.",
+        "26 − 18 = 8 meters are left for two short sides.",
+        "8 ÷ 2 = 4. Check: 9 + 4 + 9 + 4 = 26."
+      ],
+      "answer": "It is 4 meters wide."
+    },
+    {
+      "id": "try-missing",
+      "type": "check",
+      "title": "One more",
+      "item": {
+        "id": "goat-pen",
+        "type": "numeric",
+        "skills": ["math.measurement.perimeter"],
+        "prompt": "The fence around a goat pen is 34 meters long. The pen is a rectangle and 12 meters long. How many meters wide is it?",
+        "answer": 5,
+        "hints": [
+          {
+            "text": "How much fence do the two long sides take?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The two long sides take 24 meters. 34 − 24 = 10 are left for two short sides. So each one is 5.",
+        "difficulty": -1.2,
+        "mistakes": [
+          {
+            "answer": 22,
+            "feedback": "You took away one long side. There are two."
+          },
+          {
+            "answer": 10,
+            "feedback": "That is left for *both* short sides."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "square-cloth",
+          "type": "numeric",
+          "skills": ["math.measurement.perimeter"],
+          "prompt": "All four sides of a cloth are the same. It is 20 inches once around. How many inches long is one side?",
+          "answer": 5,
+          "hints": [
+            {
+              "text": "Share 20 among four sides.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "20 ÷ 4 = 5.",
+          "difficulty": -1.8,
+          "mistakes": [
+            {
+              "answer": 80,
+              "feedback": "20 is already all four sides together."
+            },
+            {
+              "answer": 10,
+              "feedback": "That is two sides together."
+            }
+          ]
+        },
+        {
+          "id": "three-side-park",
+          "type": "numeric",
+          "skills": ["math.measurement.perimeter"],
+          "prompt": "A park has three sides. It is 90 meters once around. Two of the sides are 35 meters and 25 meters long. How many meters long is the third side?",
+          "answer": 30,
+          "hints": [
+            {
+              "text": "How long are the two sides together?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "35 + 25 = 60. 90 − 60 = 30.",
+          "difficulty": -0.8,
+          "mistakes": [
+            {
+              "answer": 60,
+              "feedback": "That is how long the two sides are together. How much more makes 90?"
+            },
+            {
+              "answer": 150,
+              "feedback": "90 is already the way around. Take the two sides away from it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Why is there no *square* in the unit of a perimeter?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you find out if a longer fence always means a bigger garden."
+    }
+  ]
+}

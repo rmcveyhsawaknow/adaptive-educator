@@ -1,0 +1,232 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "same-fence",
+  "title": "One fence, many gardens",
+  "summary": "See that area and perimeter are not the same thing.",
+  "skills": ["math.measurement.perimeter", "math.measurement.area"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 10,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-desk",
+        "type": "numeric",
+        "skills": ["math.measurement.perimeter"],
+        "prompt": "A desk is 5 feet long and 2 feet wide. What is its perimeter in feet?",
+        "answer": 14,
+        "hints": [
+          {
+            "text": "Go around the desk. How many sides are there?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "5 + 2 + 5 + 2 = 14.",
+        "difficulty": -1.3,
+        "mistakes": [
+          {
+            "answer": 7,
+            "feedback": "That is only half of the way around."
+          },
+          {
+            "answer": 10,
+            "feedback": "That is the area. How long is the way around?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Twelve meters of fence",
+      "body": "You have 12 meters of fence for a garden. You could build a long, thin one, or a short, wide one. Does it matter?"
+    },
+    {
+      "id": "twelve",
+      "type": "image",
+      "title": "Same fence",
+      "image": {
+        "src": "media/twelve-meters.svg",
+        "alt": "Three gardens made of squares: 1 row of 5, 2 rows of 4, and 3 rows of 3. They have 5, 8 and 9 squares."
+      },
+      "body": "Go around each garden and count: it is 12 meters each time. But the areas are 5, 8 and 9 square meters. So shapes with the *same* perimeter can have *different* areas. The square has the most room. A square is a rectangle, too: one with four equal sides."
+    },
+    {
+      "id": "twenty",
+      "type": "image",
+      "title": "Same area",
+      "image": {
+        "src": "media/twenty-tiles.svg",
+        "alt": "Two rectangles made of 20 squares: 2 rows of 10, and 4 rows of 5."
+      },
+      "body": "It works the other way, too. Both shapes have an area of 20 squares. But the way around is 24 for the long one, and only 18 for the other one."
+    },
+    {
+      "id": "which",
+      "type": "text",
+      "title": "Cover it, or go around it?",
+      "body": "How do you know which one you need? To *cover* something, such as a floor or a wall, you need the area. To go *around* something, such as a yard, you need the perimeter."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "You have 20 meters of fence. Which rectangle gives you the most room? Use only whole meters.",
+      "work": [
+        "One long and one short side make half of the fence: 10 meters.",
+        "Try them all: 9 × 1 = 9, 8 × 2 = 16, 7 × 3 = 21, 6 × 4 = 24 and 5 × 5 = 25.",
+        "25 is the most."
+      ],
+      "answer": "The square with sides of 5 meters gives the most room: 25 square meters."
+    },
+    {
+      "id": "try-most-room",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "rabbit-run",
+        "type": "numeric",
+        "skills": ["math.measurement.perimeter"],
+        "prompt": "You have 14 meters of fence for a rabbit run. It is a rectangle, and each side is a whole number of meters. What is the largest area in square meters that it can have?",
+        "answer": 12,
+        "hints": [
+          {
+            "text": "One long and one short side make half of the fence. Try them all.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Two sides make 7 meters. 6 × 1 = 6, 5 × 2 = 10 and 4 × 3 = 12. The most is 12.",
+        "difficulty": -1,
+        "mistakes": [
+          {
+            "answer": 10,
+            "feedback": "That is 5 by 2. Can you find one with more room?"
+          },
+          {
+            "answer": 6,
+            "feedback": "That is 6 by 1. Can you find one with more room?"
+          },
+          {
+            "answer": 49,
+            "feedback": "7 by 7 needs 28 meters of fence."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "same-edge",
+          "type": "choice",
+          "skills": ["math.measurement.perimeter"],
+          "prompt": "A rectangle is 6 meters long and 2 meters wide. Which one has the same perimeter?",
+          "options": [
+            {
+              "id": "a",
+              "text": "4 meters by 3 meters",
+              "feedback": "Its *area* is the same, 12. But the way around is only 14 meters."
+            },
+            {
+              "id": "b",
+              "text": "5 meters by 3 meters"
+            },
+            {
+              "id": "c",
+              "text": "6 meters by 3 meters",
+              "feedback": "One side is the same, and the other one is longer. So the way around is longer, too."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How long is the way around each one?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "6 + 2 = 8 and 5 + 3 = 8. Twice that is 16 meters for both.",
+          "difficulty": -1.6
+        },
+        {
+          "id": "how-much-longer",
+          "type": "numeric",
+          "skills": ["math.measurement.perimeter"],
+          "prompt": "Two rectangles have an area of 36 square feet. One is 9 feet by 4 feet. The other one is 18 feet by 2 feet. How many feet longer is the perimeter of the second one?",
+          "answer": 14,
+          "hints": [
+            {
+              "text": "Find both perimeters. Then compare.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "9 + 4 + 9 + 4 = 26, and 18 + 2 + 18 + 2 = 40. 40 − 26 = 14.",
+          "difficulty": -0.8,
+          "mistakes": [
+            {
+              "answer": 0,
+              "feedback": "The areas are the same. What about the way around?"
+            },
+            {
+              "answer": 40,
+              "feedback": "That is the perimeter of the second one. How much *longer* is it?"
+            },
+            {
+              "answer": 7,
+              "feedback": "That is the difference for one long and one short side. There are two of each."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "which-jobs",
+      "type": "check",
+      "title": "Which one do you need?",
+      "item": {
+        "id": "jobs",
+        "type": "multi",
+        "skills": ["math.measurement.perimeter"],
+        "prompt": "For which jobs do you need the *perimeter*?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sew a ribbon around a quilt"
+          },
+          {
+            "id": "b",
+            "text": "Cover a hall with carpet",
+            "feedback": "To cover something, you need the area."
+          },
+          {
+            "id": "c",
+            "text": "Put a string of lights around a window"
+          },
+          {
+            "id": "d",
+            "text": "Paint a wall",
+            "feedback": "Paint covers the wall. For that you need the area."
+          }
+        ],
+        "answers": ["a", "c"],
+        "hints": [
+          {
+            "text": "Do you cover something, or do you go around it?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A ribbon and a string of lights go *around* something. Carpet and paint cover it.",
+        "difficulty": -1.3
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Think about it",
+      "body": "Draw two shapes that do not look the same. Can they have the same area *and* the same perimeter? Try it with small squares."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, you go from flat floors to boxes."
+    }
+  ]
+}
