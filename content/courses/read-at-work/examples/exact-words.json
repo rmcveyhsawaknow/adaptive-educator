@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "exact-words",
+  "title": "How often does the repair team have to come back?",
+  "industry": "it-software",
+  "skills": ["ela.vocabulary.precise-vocabulary", "ela.writing.technical-report"],
+  "scenario": "People report problems to a help desk. \"It does not work\" tells little. \"The printer on floor 2 shows error 50 since Monday\" tells a lot.",
+  "input": {
+    "ask": "How many of 40 reports are vague?",
+    "options": [
+      {
+        "label": "0 reports",
+        "result": 0,
+        "familiar": 0,
+        "says": "All reports are clear already."
+      },
+      {
+        "label": "10 reports",
+        "result": 2,
+        "familiar": 10,
+        "says": "For each vague one, someone has to call back first."
+      },
+      {
+        "label": "20 reports",
+        "result": 4,
+        "familiar": 20,
+        "says": "A lot of time goes into asking what was meant."
+      },
+      {
+        "label": "35 reports",
+        "result": 7,
+        "familiar": 35,
+        "says": "A short form that asks what, where and since when would save most of these calls."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Calls to ask again",
+    "better": "less"
+  },
+  "method": {
+    "name": "Exact words",
+    "about": "Ask for the thing, the place, the time and the message on the screen."
+  },
+  "familiar": {
+    "name": "Free text",
+    "about": "Let people write what they like."
+  },
+  "leavesOut": [
+    "A long form can keep people from reporting at all.",
+    "Some problems are hard to put in words."
+  ],
+  "numbers": "made-up"
+}
