@@ -34,6 +34,6 @@ There are no dates on the board, because the project promises none.
 - **A new milestone:** add a line to `MILESTONES`. Until then its issues say Later, and the workflow warns.
 - **A new course:** name it `Course: Title (grades 6-8)`, or `(college and career)`. Give it an industry in `INDUSTRIES` if its milestone has none.
 - **The order of work:** change `docs/wiki/Roadmap.md` and `MILESTONES` together.
-- **A view:** add it to `VIEWS`. The script makes missing views and never changes one that exists. To replace a view, delete its tab first.
+- **A view:** add it to `VIEWS`. The script makes missing views, and replaces one that has another grouping than `VIEWS` says. To renew a view after a change of its filter or fields, delete its tab. Tabs with other names are left alone.
 
-Fields changed by hand on the board are overwritten. The name, text, visibility and views of the board are not.
+Fields changed by hand on the board are overwritten. The name, text and visibility of the board are not.

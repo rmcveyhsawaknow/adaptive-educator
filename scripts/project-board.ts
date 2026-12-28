@@ -1,7 +1,7 @@
 // Makes the community board, a GitHub project with a view for each audience, and keeps it current:
 // node scripts/project-board.ts. It can run again at any time and changes only what differs. docs/community-board.md
 // says how it is set up. It uses only Node, because .github/workflows/board.yml runs it without installing packages.
-import { FIELDS, newMilestones, sortIssue, VIEWS, type Sorted } from './board-rules.ts'
+import { FIELDS, newMilestones, sortIssue, VIEWS, type Sorted, type View } from './board-rules.ts'
 import { loadIssues, readStatus, REPOSITORY } from './wiki-status.ts'
 
 const TITLE = 'Adaptive Educator: community board'
@@ -61,6 +61,15 @@ export function changesFor(
   })
 }
 
+/** Whether a tab on the board is this view, grouped as planned. */
+export function hasGroups(
+  view: View,
+  seen: { name: string; rows: { nodes: { name: string }[] }; columns: { nodes: { name: string }[] } },
+): boolean {
+  const { nodes } = view.layout === 'board' ? seen.columns : seen.rows
+  return seen.name === view.name && nodes.some(({ name }) => name === view.group)
+}
+
 /** A string as GraphQL writes it, which is how JSON writes it. */
 const text = (value: string) => JSON.stringify(value)
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
@@ -103,13 +112,12 @@ async function syncBoard(token: string): Promise<string> {
   const { user, repository } = await ask<{
     user: {
       id: string
-      databaseId: number
       projectsV2: { nodes: { id: string; title: string; number: number; url: string }[] }
     }
     repository: { id: string }
   }>(
     `query ($login: String!, $name: String!) {
-      user(login: $login) { id databaseId projectsV2(first: 100) { nodes { id title number url } } }
+      user(login: $login) { id projectsV2(first: 100) { nodes { id title number url } } }
       repository(owner: $login, name: $name) { id }
     }`,
     { login, name },
@@ -223,54 +231,47 @@ async function syncBoard(token: string): Promise<string> {
   await change(changes)
 
   // Last, so that a problem with a view never leaves the board without its issues.
-  const { node: seen } = await ask<{ node: { views: { nodes: { id: string; name: string }[] } } }>(
-    `query ($id: ID!) { node(id: $id) { ... on ProjectV2 { views(first: 50) { nodes { id name } } } } }`,
+  interface SeenView {
+    id: string
+    name: string
+    rows: { nodes: { name: string }[] }
+    columns: { nodes: { name: string }[] }
+  }
+  const { node: seen } = await ask<{ node: { views: { nodes: SeenView[] } } }>(
+    `query ($id: ID!) { node(id: $id) { ... on ProjectV2 { views(first: 50) { nodes {
+      id name
+      rows: groupByFields(first: 5) { nodes { ... on ProjectV2FieldCommon { name } } }
+      columns: verticalGroupByFields(first: 5) { nodes { ... on ProjectV2FieldCommon { name } } }
+    } } } } }`,
     { id: projectId },
   )
-  const newViews = VIEWS.filter(({ name }) => !seen.views.nodes.some((each) => each.name === name))
-  for (const view of newViews) {
-    const shown = view.show.flatMap((field) => fields.get(field) ?? [])
-    const group = view.group && [fields.get(view.group)!.databaseId]
-    const body = {
+  const missingViews = VIEWS.filter((view) => !seen.views.nodes.some((each) => hasGroups(view, each)))
+  for (const view of missingViews) {
+    const group = [fields.get(view.group)!.databaseId]
+    // GitHub documents the number of the user here, and answers 404 to it. The name works.
+    await request(token, `/users/${login}/projectsV2/${number}/views`, {
       name: view.name,
       layout: view.layout,
       filter: view.filter,
-      visible_fields: shown.map(({ databaseId }) => databaseId),
-      ...(group && (view.layout === 'board' ? { vertical_group_by: group } : { group_by: group })),
-    }
-    try {
-      await request(token, `/users/${user.databaseId}/projectsV2/${number}/views`, body)
-    } catch (error) {
-      // GraphQL makes the same view, but it cannot group it. That takes one click on the board.
-      console.log(
-        `::warning::"${view.name}" has no groups (${(error as Error).message}). On the board, group it by ${view.group}.`,
-      )
-      const { createProjectV2View } = await ask<{ createProjectV2View: { projectV2View: { id: string } } }>(
-        `mutation ($input: CreateProjectV2ViewInput!) { createProjectV2View(input: $input) { projectV2View { id } } }`,
-        {
-          input: {
-            projectId,
-            name: view.name,
-            layout: `${view.layout.toUpperCase()}_LAYOUT`,
-            configuration: { visibleFieldIds: shown.map(({ id }) => id) },
-          },
-        },
-      )
-      await ask(
-        `mutation ($input: UpdateProjectV2ViewInput!) { updateProjectV2View(input: $input) { clientMutationId } }`,
-        { input: { viewId: createProjectV2View.projectV2View.id, filter: view.filter } },
-      )
-    }
+      visible_fields: view.show.flatMap((field) => fields.get(field)?.databaseId ?? []),
+      ...(view.layout === 'board' ? { vertical_group_by: group } : { group_by: group }),
+    })
   }
-  // The empty tab that GitHub puts first in a new project. Later it could be a tab that the owner made.
-  const first = newViews.length === VIEWS.length && seen.views.nodes.find(({ name }) => name === 'View 1')
-  if (first)
-    await change([`deleteProjectV2View(input: { viewId: ${text(first.id)} }) { clientMutationId }`])
+  // The tabs that were replaced, because the groups of a view cannot be changed from here. In a new board also the
+  // empty tab that GitHub puts first. Later it could be one that the owner made.
+  const old = seen.views.nodes.filter(
+    ({ name }) =>
+      missingViews.some((view) => view.name === name) ||
+      (name === 'View 1' && missingViews.length === VIEWS.length),
+  )
+  await change(
+    old.map(({ id }) => `deleteProjectV2View(input: { viewId: ${text(id)} }) { clientMutationId }`),
+  )
   for (const milestone of newMilestones(all))
     console.log(
       `::warning::Milestone "${milestone}" is not in scripts/board-rules.ts, so its issues say Later.`,
     )
-  return `${url}: ${issues.size} issues, ${missing.length} added, ${changes.length} values changed.`
+  return `${url}: ${issues.size} issues, ${missing.length} added, ${changes.length} values changed, ${missingViews.length} tabs made.`
 }
 
 interface ItemPage {
