@@ -211,6 +211,13 @@ export const AMBIENCE: Record<EnvironmentId, Ambience> = {
       { type: 'hum', hz: 180, gain: 0.006 },
     ],
   },
+  'field-station': {
+    layers: [
+      { type: 'noise', hz: 600, gain: 0.1, swell: { seconds: 10, depth: 0.6 } },
+      { type: 'noise', hz: 1500, gain: 0.025 },
+    ],
+    sometimes: { effect: 'bird', gain: 0.35, every: [6, 16] },
+  },
   museum: {
     layers: [{ type: 'noise', hz: 240, gain: 0.12, swell: { seconds: 17, depth: 0.2 } }],
     sometimes: { effect: 'steps', gain: 0.12, every: [18, 40] },
