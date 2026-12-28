@@ -1,0 +1,266 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "earn-and-save",
+  "minutes": 9,
+  "title": "Earn and save",
+  "summary": "Sort jobs. Then save for a kite.",
+  "skills": [
+    "social-studies.economics.earn-income",
+    "social-studies.economics.saving",
+    "social-studies.economics.wants-choices"
+  ],
+  "goal": "The job cards lie on the right trays. The mat has enough money for the kite. The card with what you do now lies on its tray.",
+  "difficulty": -2.1,
+  "materials": [
+    {
+      "id": "thing-tray",
+      "name": "Tray “Makes or grows a thing”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "help-tray",
+      "name": "Tray “Does a thing for people”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "bakes-bread",
+      "name": "Bakes bread",
+      "equipment": "word-card"
+    },
+    {
+      "id": "drives-bus",
+      "name": "Drives a bus",
+      "equipment": "word-card"
+    },
+    {
+      "id": "grows-corn",
+      "name": "Grows corn",
+      "equipment": "word-card"
+    },
+    {
+      "id": "cuts-hair",
+      "name": "Cuts hair",
+      "equipment": "word-card"
+    },
+    {
+      "id": "sews-shirts",
+      "name": "Sews shirts",
+      "equipment": "word-card"
+    },
+    {
+      "id": "jar-mat",
+      "name": "Savings mat",
+      "equipment": "mat"
+    },
+    {
+      "id": "dime",
+      "name": "Dime",
+      "equipment": "coin",
+      "quantity": 3,
+      "values": {
+        "cents": 10
+      }
+    },
+    {
+      "id": "nickel",
+      "name": "Nickel",
+      "equipment": "coin",
+      "quantity": 2,
+      "values": {
+        "cents": 5
+      }
+    },
+    {
+      "id": "now-tray",
+      "name": "Tray “What I do now”",
+      "equipment": "tray",
+      "only": true
+    },
+    {
+      "id": "buy-kite",
+      "name": "Buy the kite",
+      "equipment": "word-card"
+    },
+    {
+      "id": "save-more",
+      "name": "Save more",
+      "equipment": "word-card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "jobs",
+      "title": "Two kinds of work",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "put-bakes-bread",
+          "instruction": "Bakes bread. Does this person make a thing or help people?",
+          "action": "place",
+          "target": "bakes-bread",
+          "to": "thing-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you put it in a bag? Then it is a thing.",
+          "feedback": "Can you buy it and take it home?"
+        },
+        {
+          "id": "put-drives-bus",
+          "instruction": "Drives a bus. Does this person make a thing or help people?",
+          "action": "place",
+          "target": "drives-bus",
+          "to": "help-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you put it in a bag? Then it is a thing.",
+          "feedback": "What do you pay for: the bus, or the ride?"
+        },
+        {
+          "id": "put-grows-corn",
+          "instruction": "Grows corn. Does this person make a thing or help people?",
+          "action": "place",
+          "target": "grows-corn",
+          "to": "thing-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you put it in a bag? Then it is a thing.",
+          "feedback": "Can you buy it and eat it?"
+        },
+        {
+          "id": "put-cuts-hair",
+          "instruction": "Cuts hair. Does this person make a thing or help people?",
+          "action": "place",
+          "target": "cuts-hair",
+          "to": "help-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you put it in a bag? Then it is a thing.",
+          "feedback": "What do you get: a thing, or help?"
+        },
+        {
+          "id": "put-sews-shirts",
+          "instruction": "Sews shirts. Does this person make a thing or help people?",
+          "action": "place",
+          "target": "sews-shirts",
+          "to": "thing-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Can you put it in a bag? Then it is a thing.",
+          "feedback": "Can you buy it and put it on?"
+        }
+      ]
+    },
+    {
+      "id": "save",
+      "title": "Save for a kite",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "week-one",
+          "instruction": "A kite costs 30 cents. In week 1, you earn one dime. Save it on the mat.",
+          "action": "place",
+          "target": "dime",
+          "to": "jar-mat",
+          "check": {
+            "type": "range",
+            "property": "cents",
+            "min": 10,
+            "max": 10
+          },
+          "hint": "A dime is 10 cents.",
+          "feedback": "Put just one dime on the mat."
+        },
+        {
+          "id": "week-two",
+          "instruction": "In week 2, you earn one more dime. Save it, too.",
+          "action": "place",
+          "target": "dime",
+          "to": "jar-mat",
+          "check": {
+            "type": "range",
+            "property": "cents",
+            "min": 20,
+            "max": 20
+          },
+          "hint": "10, and 10 more.",
+          "feedback": "You need two dimes on the mat now."
+        },
+        {
+          "id": "week-three",
+          "instruction": "In week 3, you earn one nickel. Save it, too.",
+          "action": "place",
+          "target": "nickel",
+          "to": "jar-mat",
+          "check": {
+            "type": "range",
+            "property": "cents",
+            "min": 25,
+            "max": 25
+          },
+          "hint": "20, and 5 more.",
+          "feedback": "You need two dimes and one nickel now."
+        },
+        {
+          "id": "week-four",
+          "instruction": "You have 25 cents. The kite costs 30 cents. Which coin do you still need? Put it on.",
+          "action": "place",
+          "target": "nickel",
+          "to": "jar-mat",
+          "check": {
+            "type": "range",
+            "property": "cents",
+            "min": 30,
+            "max": 30
+          },
+          "hint": "You need 5 more cents.",
+          "feedback": "25, and 5 more. Take off what is too much."
+        },
+        {
+          "id": "what-now",
+          "instruction": "You want the kite most of all. Do you save more, or buy the kite? Put the right card on the last tray.",
+          "action": "place",
+          "target": "buy-kite",
+          "to": "now-tray",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "How much does the kite cost? How much do you have?",
+          "feedback": "You have 30 cents. Is that enough for the kite?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "guidance": ["guided", "hinted"],
+  "rubric": {
+    "weights": {
+      "accuracy": 0.8,
+      "order": 0.2,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 8,
+    "passScore": 0.6
+  },
+  "sources": ["kc-words", "cfpb-saving"]
+}
