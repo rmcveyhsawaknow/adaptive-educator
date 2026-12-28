@@ -1,0 +1,279 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "multiply-and-solve",
+  "title": "Multiply and solve",
+  "summary": "Multiply complex numbers, and solve every quadratic equation.",
+  "skills": ["math.numbers.complex-numbers"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-root",
+        "type": "numeric",
+        "skills": ["math.numbers.complex-numbers"],
+        "prompt": "$\\sqrt{-81} = bi$. Which positive number is b?",
+        "answer": 9,
+        "hints": [
+          {
+            "text": "Which number times itself is 81?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "(9i)² = −81.",
+        "difficulty": 2.3,
+        "mistakes": [
+          {
+            "answer": -9,
+            "feedback": "The question asks for a positive number."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "image",
+      "title": "A number that turns things",
+      "image": {
+        "src": "media/turns.svg",
+        "alt": "Four arrows from the same point. The arrow 3 points right, 3i points up, −3 points left, and −3i points down."
+      },
+      "body": "Start with 3 and multiply by i, again and again: 3, then 3i, then 3i² = −3, then −3i, then 3 again. Each time, the arrow makes a quarter turn. After four steps, you are back."
+    },
+    {
+      "id": "multiply",
+      "type": "text",
+      "title": "Each part times each part",
+      "body": "Multiply complex numbers like (a + b)(c + d): each part times each part. Then replace i² with −1.\n\n(2 + 3i)(4 − 5i) = 8 − 10i + 12i − 15i²\n\nBecause i² = −1, the last part is +15. So the result is 23 + 2i.",
+      "sources": ["os-complex"]
+    },
+    {
+      "id": "try-multiply",
+      "type": "check",
+      "title": "Multiply",
+      "item": {
+        "id": "multiply-complex",
+        "type": "choice",
+        "skills": ["math.numbers.complex-numbers"],
+        "prompt": "What is (3 + 2i)(1 + 4i)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "−5 + 14i"
+          },
+          {
+            "id": "b",
+            "text": "11 + 14i",
+            "feedback": "You used i² = 1. It is −1."
+          },
+          {
+            "id": "c",
+            "text": "3 + 8i",
+            "feedback": "You left out 3 × 4i and 2i × 1. And 2i × 4i is 8i², not 8i."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "There are four products. What is 8i²?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "3 + 12i + 2i + 8i² = 3 + 14i − 8.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "two-imaginary",
+          "type": "numeric",
+          "skills": ["math.numbers.complex-numbers"],
+          "prompt": "What is 2i × 5i?",
+          "answer": -10,
+          "hints": [
+            {
+              "text": "What is i × i?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "10i² = 10 × (−1) = −10.",
+          "difficulty": 1.85,
+          "mistakes": [
+            {
+              "answer": 10,
+              "feedback": "i² is −1, and not 1."
+            },
+            {
+              "answer": 7,
+              "feedback": "Multiply. Do not add."
+            }
+          ]
+        },
+        {
+          "id": "square-complex",
+          "type": "choice",
+          "skills": ["math.numbers.complex-numbers"],
+          "prompt": "What is $(4 - 3i)^2$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "25 − 24i",
+              "feedback": "(−3i)² is −9, and not 9."
+            },
+            {
+              "id": "b",
+              "text": "16 − 9i",
+              "feedback": "Write it as (4 − 3i)(4 − 3i). There are four products."
+            },
+            {
+              "id": "c",
+              "text": "7 − 24i"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Write it as a product of two equal factors.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "16 − 12i − 12i + 9i² = 16 − 24i − 9.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "solve",
+      "type": "text",
+      "title": "No solution? Look again",
+      "body": "For $x^2 - 4x + 13 = 0$, the quadratic formula gives\n\n$x = \\frac{4 \\pm \\sqrt{16 - 52}}{2} = \\frac{4 \\pm \\sqrt{-36}}{2} = \\frac{4 \\pm 6i}{2} = 2 \\pm 3i$\n\nThe sign ± means “plus or minus”. There is no *real* solution, but there are two complex ones: 2 + 3i and 2 − 3i. Two numbers like these, a + bi and a − bi, are called **conjugates**. When the numbers in the equation are real, solutions that are not real always come as such a pair.",
+      "sources": ["os-complex"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Solve $x^2 + 6x + 25 = 0$, and test one solution.",
+      "work": [
+        "Under the root: 36 − 4 × 25 = −64. The root is 8i.",
+        "x = (−6 ± 8i) ÷ 2 = −3 ± 4i.",
+        "Test −3 + 4i. Its square is 9 − 24i − 16 = −7 − 24i.",
+        "Then −7 − 24i + 6 × (−3 + 4i) + 25 = −7 − 24i − 18 + 24i + 25 = 0."
+      ],
+      "answer": "x = −3 + 4i or x = −3 − 4i."
+    },
+    {
+      "id": "try-solve",
+      "type": "check",
+      "title": "Solve it",
+      "item": {
+        "id": "solve-quadratic",
+        "type": "choice",
+        "skills": ["math.numbers.complex-numbers"],
+        "prompt": "What are the solutions of $x^2 - 2x + 5 = 0$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2 ± 4i",
+            "feedback": "Divide by 2 in the last step."
+          },
+          {
+            "id": "b",
+            "text": "1 ± 2i"
+          },
+          {
+            "id": "c",
+            "text": "1 ± 4i",
+            "feedback": "Divide *both* parts by 2."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What stands under the root in the formula?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Under the root: 4 − 20 = −16. So x = (2 ± 4i) ÷ 2.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "solve-square",
+          "type": "choice",
+          "skills": ["math.numbers.complex-numbers"],
+          "prompt": "What are the solutions of $x^2 + 49 = 0$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "7i and −7i"
+            },
+            {
+              "id": "b",
+              "text": "7 and −7",
+              "feedback": "Their square is 49. You need −49."
+            },
+            {
+              "id": "c",
+              "text": "There are none at all.",
+              "feedback": "There are no *real* ones. But you know i now."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Subtract 49. Whose square is −49?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "x² = −49. Both (7i)² and (−7i)² are −49.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "solve-with-two",
+          "type": "choice",
+          "skills": ["math.numbers.complex-numbers"],
+          "prompt": "What are the solutions of $2x^2 - 6x + 5 = 0$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3 ± i",
+              "feedback": "Divide by 2a. Here it is 4."
+            },
+            {
+              "id": "b",
+              "text": "$\\frac{3}{2} \\pm 2i$",
+              "feedback": "Divide the imaginary part by 4 as well."
+            },
+            {
+              "id": "c",
+              "text": "$\\frac{3}{2} \\pm \\frac{1}{2}i$"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What are a, b and c? You divide by 2a.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "36 − 40 = −4. So x = (6 ± 2i) ÷ 4.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "What the graph shows",
+      "body": "The graph of $y = x^2 - 4x + 13$ never touches the x-axis. How could you know this from its solutions, without drawing it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “How far and which way”. An arrow also carries two facts."
+    }
+  ]
+}

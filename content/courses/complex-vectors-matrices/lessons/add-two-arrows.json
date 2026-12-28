@@ -1,0 +1,293 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "add-two-arrows",
+  "title": "Add two arrows",
+  "summary": "Add and subtract vectors, and find how fast something really moves.",
+  "skills": ["math.numbers.vectors"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-length",
+        "type": "numeric",
+        "skills": ["math.numbers.vectors"],
+        "prompt": "What is the magnitude of ⟨−9, 12⟩?",
+        "answer": 15,
+        "hints": [
+          {
+            "text": "Square both components first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "81 + 144 = 225, and 15² = 225.",
+        "difficulty": 2.6,
+        "mistakes": [
+          {
+            "answer": 3,
+            "feedback": "You added −9 and 12."
+          },
+          {
+            "answer": 21,
+            "feedback": "You added the two lengths."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "The plane that drifts",
+      "body": "The nose of a plane points north. But an hour later, the plane is north and *east* of where it started. The wind has pushed it to the side. The velocity over the ground is the vector sum of two velocities: the plane through the air, and the wind.",
+      "sources": ["nasa-crosswind"]
+    },
+    {
+      "id": "tip-to-tail",
+      "type": "image",
+      "title": "Tip to tail",
+      "image": {
+        "src": "media/tip-to-tail.svg",
+        "alt": "Arrow u goes 4 right and 1 up. From its tip, w goes 2 right and 4 up. The arrow u + w goes from the start to the end. Dashed lines complete a parallelogram."
+      },
+      "body": "Put the second arrow at the tip of the first one. The sum goes from the start to the end. The other way around, you get the same point. Together, both ways make a parallelogram, and the sum is its diagonal.\n\nWith components, just add: ⟨4, 1⟩ + ⟨2, 4⟩ = ⟨6, 5⟩.",
+      "sources": ["os-vectors"]
+    },
+    {
+      "id": "shorter",
+      "type": "text",
+      "title": "Do not add the lengths",
+      "body": "How long is the sum? Here |u| ≈ 4.1 and |w| ≈ 4.5. Together, that is 8.6. But |u + w| = $\\sqrt{61}$ ≈ 7.8. The sum is shorter, because the direct way is shorter. Only when both arrows point the same way can you add the lengths."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "The numbers are made up. A small plane flies through the air at 120 miles per hour, straight north. The wind blows it east at 35 miles per hour. How fast does it move over the ground, and in which direction?",
+      "work": [
+        "Let east be across and north be up. The plane is ⟨0, 120⟩, and the wind is ⟨35, 0⟩.",
+        "The sum is ⟨35, 120⟩.",
+        "$\\sqrt{35^2 + 120^2} = \\sqrt{15{,}625} = 125$.",
+        "$\\tan^{-1}(35 \\div 120)$ ≈ 16.3°. This is the angle from north to the east."
+      ],
+      "answer": "It moves at 125 miles per hour, about 16.3° east of north."
+    },
+    {
+      "id": "try-sum",
+      "type": "check",
+      "title": "Add two vectors",
+      "item": {
+        "id": "length-of-sum",
+        "type": "numeric",
+        "skills": ["math.numbers.vectors"],
+        "prompt": "u = ⟨5, −2⟩ and w = ⟨−8, 6⟩. How long is u + w?",
+        "answer": 5,
+        "hints": [
+          {
+            "text": "Add the components first. Then find the length.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "u + w = ⟨−3, 4⟩, and its length is $\\sqrt{9 + 16}$ = 5.",
+        "difficulty": 2.6,
+        "mistakes": [
+          {
+            "answer": 1,
+            "feedback": "You added −3 and 4. Use the Pythagorean theorem."
+          },
+          {
+            "answer": 7,
+            "feedback": "You added the lengths 3 and 4."
+          },
+          {
+            "answer": 15.4,
+            "feedback": "You added the two lengths. Add the vectors first."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "add-components",
+          "type": "choice",
+          "skills": ["math.numbers.vectors"],
+          "prompt": "What is ⟨3, 1⟩ + ⟨2, 6⟩?",
+          "options": [
+            {
+              "id": "a",
+              "text": "⟨4, 8⟩",
+              "feedback": "Add the first numbers. Then add the second numbers."
+            },
+            {
+              "id": "b",
+              "text": "⟨5, 7⟩"
+            },
+            {
+              "id": "c",
+              "text": "⟨6, 6⟩",
+              "feedback": "Add. Do not multiply."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Add part by part.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "3 + 2 = 5, and 1 + 6 = 7.",
+          "difficulty": 2.15
+        },
+        {
+          "id": "swimmer-drift",
+          "type": "numeric",
+          "skills": ["math.numbers.vectors"],
+          "prompt": "A river is 60 meters wide and flows east at 1.5 meters per second. You swim straight north at 2 meters per second, measured in the water. How many meters are you carried east before you reach the other side?",
+          "answer": 45,
+          "unit": "m",
+          "hints": [
+            {
+              "text": "How long do you need to get across?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "You need 60 ÷ 2 = 30 seconds. In this time, the river carries you 1.5 × 30 = 45 meters.",
+          "difficulty": 3.1,
+          "mistakes": [
+            {
+              "answer": 30,
+              "feedback": "This is the time in seconds."
+            },
+            {
+              "answer": 90,
+              "feedback": "This is 1.5 × 60. You need 30 seconds, and not 60."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subtract",
+      "type": "image",
+      "title": "Subtract an arrow",
+      "image": {
+        "src": "media/minus.svg",
+        "alt": "Two arrows start at one point: u goes 4 right and 1 up, w goes 2 right and 4 up. A third arrow, u − w, goes from the tip of w to the tip of u."
+      },
+      "body": "The vector −w is as long as w, but it points the other way. To subtract, add the opposite: u − w = u + (−w). Here that is ⟨4, 1⟩ + ⟨−2, −4⟩ = ⟨2, −3⟩.\n\nIn a drawing, let both arrows start at one point. Then u − w goes from the tip of w to the tip of u.",
+      "sources": ["os-vectors"]
+    },
+    {
+      "id": "try-subtract",
+      "type": "check",
+      "title": "Subtract",
+      "item": {
+        "id": "subtract-components",
+        "type": "choice",
+        "skills": ["math.numbers.vectors"],
+        "prompt": "What is ⟨2, 7⟩ − ⟨6, −1⟩?",
+        "options": [
+          {
+            "id": "a",
+            "text": "⟨−4, 6⟩",
+            "feedback": "7 − (−1) is 7 + 1."
+          },
+          {
+            "id": "b",
+            "text": "⟨8, 6⟩",
+            "feedback": "This is the sum."
+          },
+          {
+            "id": "c",
+            "text": "⟨−4, 8⟩"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Add the opposite: ⟨−6, 1⟩.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "2 − 6 = −4, and 7 + 1 = 8.",
+        "difficulty": 2.6
+      },
+      "others": [
+        {
+          "id": "opposite-vector",
+          "type": "choice",
+          "skills": ["math.numbers.vectors"],
+          "prompt": "Which vector is as long as ⟨3, −5⟩, but points exactly the other way?",
+          "options": [
+            {
+              "id": "a",
+              "text": "⟨−3, 5⟩"
+            },
+            {
+              "id": "b",
+              "text": "⟨3, 5⟩",
+              "feedback": "Both components change their sign."
+            },
+            {
+              "id": "c",
+              "text": "⟨−5, 3⟩",
+              "feedback": "The two numbers do not trade places."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What is the opposite of 3 to the right?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both signs change.",
+          "difficulty": 2.15
+        },
+        {
+          "id": "from-tip-to-tip",
+          "type": "choice",
+          "skills": ["math.numbers.vectors"],
+          "prompt": "The vectors a and b start at the same point. Which vector goes from the tip of a to the tip of b?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a − b",
+              "feedback": "This one goes from the tip of b to the tip of a."
+            },
+            {
+              "id": "b",
+              "text": "b − a"
+            },
+            {
+              "id": "c",
+              "text": "a + b",
+              "feedback": "This one starts where a and b start."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What must you add to a, to get b?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It is “end minus start”: b − a. Test it: a + (b − a) = b.",
+          "difficulty": 3.1
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Across the river",
+      "body": "You row across a river that flows to the right. You want to land at the point straight across from your start. Where do you have to point the boat?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Stretch an arrow”. What is twice a vector? And what is −1.5 times a vector?"
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "move-every-corner",
+  "title": "Move every corner",
+  "summary": "Multiply a vector by a matrix to turn, flip or stretch a figure.",
+  "skills": ["math.numbers.matrices"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-row",
+        "type": "numeric",
+        "skills": ["math.numbers.matrices"],
+        "prompt": "What is $\\begin{bmatrix} 4 & -3 \\end{bmatrix} \\times \\begin{bmatrix} 6 \\\\ 5 \\end{bmatrix}$?",
+        "answer": 9,
+        "hints": [
+          {
+            "text": "First with first, second with second.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "4 × 6 − 3 × 5 = 24 − 15.",
+        "difficulty": 2.6,
+        "mistakes": [
+          {
+            "answer": 39,
+            "feedback": "−3 × 5 is −15."
+          },
+          {
+            "answer": 2,
+            "feedback": "You used 4 × 5 − 3 × 6."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Thousands of corners",
+      "body": "In a game, you tilt the controller, and a spaceship turns. It has thousands of corners. The computer does the same small calculation for each corner: a matrix times a vector.",
+      "sources": ["uic-graphics"]
+    },
+    {
+      "id": "times-vector",
+      "type": "text",
+      "title": "A matrix moves a point",
+      "body": "Write a point as a vector with one column. Multiply it by a 2 × 2 matrix. You get a new point.\n\n$\\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix} \\times \\begin{bmatrix} 4 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} -1 \\\\ 4 \\end{bmatrix}$\n\nThe point (4, 1) moves to (−1, 4). This move of all points is a **transformation**."
+    },
+    {
+      "id": "turn",
+      "type": "image",
+      "title": "A quarter turn",
+      "image": {
+        "src": "media/turn-figure.svg",
+        "alt": "Triangle 1 has corners (1, 1), (4, 1) and (1, 3). Triangle 2 has corners (−1, 1), (−1, 4) and (−3, 1). Corner B at (4, 1) goes to B′ at (−1, 4)."
+      },
+      "body": "Do this with each corner of triangle 1, and you get triangle 2. This matrix makes a quarter turn to the left around (0, 0).\n\nHow can you see what a matrix does? Look at its columns. The first column shows where (1, 0) goes. The second column shows where (0, 1) goes.",
+      "sources": ["uic-graphics"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "What does $\\begin{bmatrix} -2 & 0 \\\\ 0 & 2 \\end{bmatrix}$ do to the points (1, 0), (0, 1) and (3, 5)?",
+      "work": [
+        "The columns say: (1, 0) goes to (−2, 0), and (0, 1) goes to (0, 2).",
+        "(3, 5) goes to (−2 × 3 + 0 × 5, 0 × 3 + 2 × 5) = (−6, 10).",
+        "Left and right trade places, and each length is doubled."
+      ],
+      "answer": "It flips the figure across the y-axis, and makes it twice as wide and twice as high."
+    },
+    {
+      "id": "try-move",
+      "type": "check",
+      "title": "Move a point",
+      "item": {
+        "id": "move-point",
+        "type": "choice",
+        "skills": ["math.numbers.matrices"],
+        "prompt": "What is $\\begin{bmatrix} 1 & 3 \\\\ -2 & 1 \\end{bmatrix} \\times \\begin{bmatrix} 2 \\\\ -1 \\end{bmatrix}$?",
+        "options": [
+          {
+            "id": "a",
+            "text": "$\\begin{bmatrix} 5 \\\\ -3 \\end{bmatrix}$",
+            "feedback": "3 × (−1) is −3, and 1 × (−1) is −1."
+          },
+          {
+            "id": "b",
+            "text": "$\\begin{bmatrix} -1 \\\\ -5 \\end{bmatrix}$"
+          },
+          {
+            "id": "c",
+            "text": "$\\begin{bmatrix} 4 \\\\ 5 \\end{bmatrix}$",
+            "feedback": "Take the rows of the matrix, and not the columns."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Row 1 times the column gives the first number.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "1 × 2 + 3 × (−1) = −1, and −2 × 2 + 1 × (−1) = −5.",
+        "difficulty": 2.6
+      },
+      "others": [
+        {
+          "id": "mirror-point",
+          "type": "choice",
+          "skills": ["math.numbers.matrices"],
+          "prompt": "Where does $\\begin{bmatrix} -1 & 0 \\\\ 0 & 1 \\end{bmatrix}$ move the point (5, 2)?",
+          "options": [
+            {
+              "id": "a",
+              "text": "(5, −2)",
+              "feedback": "The −1 is in the first row. So the first number changes."
+            },
+            {
+              "id": "b",
+              "text": "(2, 5)",
+              "feedback": "The two numbers do not trade places."
+            },
+            {
+              "id": "c",
+              "text": "(−5, 2)"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Multiply each row by the column 5, 2.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "−1 × 5 + 0 × 2 = −5, and 0 × 5 + 1 × 2 = 2.",
+          "difficulty": 2.15
+        },
+        {
+          "id": "from-columns",
+          "type": "choice",
+          "skills": ["math.numbers.matrices"],
+          "prompt": "A matrix moves (1, 0) to (2, 3), and (0, 1) to (−1, 4). Which matrix is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\begin{bmatrix} 2 & -1 \\\\ 3 & 4 \\end{bmatrix}$"
+            },
+            {
+              "id": "b",
+              "text": "$\\begin{bmatrix} 2 & 3 \\\\ -1 & 4 \\end{bmatrix}$",
+              "feedback": "Here, the points stand in the rows."
+            },
+            {
+              "id": "c",
+              "text": "$\\begin{bmatrix} -1 & 2 \\\\ 4 & 3 \\end{bmatrix}$",
+              "feedback": "The first column belongs to (1, 0)."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Test each matrix with (1, 0).",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The new points are the columns.",
+          "difficulty": 3.1
+        }
+      ]
+    },
+    {
+      "id": "determinant",
+      "type": "image",
+      "title": "What happens to the area?",
+      "image": {
+        "src": "media/area.svg",
+        "alt": "A square with corners (0, 0), (1, 0), (1, 1) and (0, 1). Over it lies a larger parallelogram with corners (0, 0), (3, 0), (4, 2) and (1, 2)."
+      },
+      "body": "The matrix $\\begin{bmatrix} 3 & 1 \\\\ 0 & 2 \\end{bmatrix}$ turns the small square into the parallelogram. The square has area 1. The parallelogram has base 3 and height 2, so its area is 6.\n\nThere is a short way. For $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$, calculate ad − bc. This is the **determinant**. Here it is 3 × 2 − 1 × 0 = 6. Its absolute value tells you how many times as large *every* area becomes. A negative determinant means that the figure is flipped over."
+    },
+    {
+      "id": "try-area",
+      "type": "check",
+      "title": "Find the area",
+      "item": {
+        "id": "new-area",
+        "type": "numeric",
+        "skills": ["math.numbers.matrices"],
+        "prompt": "A triangle has area 5. Each corner is multiplied by $\\begin{bmatrix} 4 & 1 \\\\ 2 & 3 \\end{bmatrix}$. What is the new area?",
+        "answer": 50,
+        "hints": [
+          {
+            "text": "Find ad − bc first.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The determinant is 4 × 3 − 1 × 2 = 10. And 10 × 5 = 50.",
+        "difficulty": 2.6,
+        "mistakes": [
+          {
+            "answer": 10,
+            "feedback": "This is the determinant. Multiply the old area by it."
+          },
+          {
+            "answer": 70,
+            "feedback": "Subtract 1 × 2. Do not add it."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "determinant",
+          "type": "numeric",
+          "skills": ["math.numbers.matrices"],
+          "prompt": "What is the determinant of $\\begin{bmatrix} 5 & 2 \\\\ 1 & 3 \\end{bmatrix}$?",
+          "answer": 13,
+          "hints": [
+            {
+              "text": "Use ad − bc.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "5 × 3 − 2 × 1 = 13.",
+          "difficulty": 2.15,
+          "mistakes": [
+            {
+              "answer": 17,
+              "feedback": "Subtract 2 × 1. Do not add it."
+            },
+            {
+              "answer": -1,
+              "feedback": "You used 5 × 1 − 2 × 3."
+            }
+          ]
+        },
+        {
+          "id": "find-entry-k",
+          "type": "numeric",
+          "skills": ["math.numbers.matrices"],
+          "prompt": "The matrix $\\begin{bmatrix} k & 2 \\\\ 3 & 1 \\end{bmatrix}$ makes each area 4 times as large, and it does not flip the figure. What is k?",
+          "answer": 10,
+          "hints": [
+            {
+              "text": "What must ad − bc be?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The determinant is k − 6. It must be 4, so k = 10.",
+          "difficulty": 3.1,
+          "mistakes": [
+            {
+              "answer": 2,
+              "feedback": "Then the determinant is −4, and the figure is flipped."
+            },
+            {
+              "answer": 4,
+              "feedback": "Do not forget 2 × 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "When the area is gone",
+      "body": "The matrix $\\begin{bmatrix} 1 & 2 \\\\ 2 & 4 \\end{bmatrix}$ has the determinant 0. What happens to a figure then? Try the points (1, 0) and (0, 1)."
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, the lab: “Move a figure with a matrix”. Then show what you can do in the final test."
+    }
+  ]
+}
