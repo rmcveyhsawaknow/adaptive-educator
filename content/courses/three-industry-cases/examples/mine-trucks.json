@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "mine-trucks",
+  "title": "Charging in the mine",
+  "industry": "mining-metals",
+  "skills": ["science.quantum.plan-schedules"],
+  "scenario": "A mine has two chargers for its electric trucks. Work starts again when all five are full. On the list, the ore truck comes last. The other four take 2, 4, 2 and 2 hours, in this order.",
+  "input": {
+    "ask": "How long does the ore truck take?",
+    "options": [
+      {
+        "label": "1 hour",
+        "result": 6,
+        "familiar": 6,
+        "says": "The ore truck fits into a gap, so the order costs nothing."
+      },
+      {
+        "label": "3 hours",
+        "result": 7,
+        "familiar": 7,
+        "says": "Even now, the ore truck can wait its turn without any loss."
+      },
+      {
+        "label": "5 hours",
+        "result": 8,
+        "familiar": 9,
+        "says": "In order, the ore truck starts last and runs on while the rest stands still."
+      },
+      {
+        "label": "8 hours",
+        "result": 10,
+        "familiar": 12,
+        "says": "In a best plan, the ore truck starts right away and has a charger of its own."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Time until all is done",
+    "unit": "hours",
+    "better": "less"
+  },
+  "method": {
+    "name": "Compare all plans",
+    "about": "Try every way to share out the jobs, and keep the one that ends first. For a quantum method, this end time takes the place of the clashes."
+  },
+  "familiar": {
+    "name": "Follow the list",
+    "about": "Each job goes to whoever is free first."
+  },
+  "leavesOut": [
+    "A laptop compares all plans of this size at once. Taking the longest job first finds the best plan here, too.",
+    "Batteries take longer when they are cold."
+  ],
+  "numbers": "made-up"
+}

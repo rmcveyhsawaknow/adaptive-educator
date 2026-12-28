@@ -1,0 +1,578 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "evidence-check",
+  "minutes": 35,
+  "title": "Show what you can do",
+  "summary": "Eighteen questions about index numbers, causes and official statistics.",
+  "passScore": 0.7,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-build",
+      "type": "numeric",
+      "skills": ["social-studies.economics.index-numbers"],
+      "prompt": "A liter of milk cost \\$0.80 in the base year and costs \\$1.00 now. What is the index now?",
+      "answer": 125,
+      "hints": [
+        {
+          "text": "Divide by the base year.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "1.00 ÷ 0.80 × 100 = 125.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 80,
+          "feedback": "Turn the division around."
+        },
+        {
+          "answer": 120,
+          "feedback": "You added cents to 100. Divide first."
+        },
+        {
+          "answer": 25,
+          "feedback": "This is the rise in percent. The base year counts as 100."
+        },
+        {
+          "answer": 1.25,
+          "feedback": "Multiply by 100."
+        }
+      ]
+    },
+    {
+      "id": "check-between",
+      "type": "numeric",
+      "skills": ["social-studies.economics.index-numbers"],
+      "prompt": "An index goes from 160 to 184. By how many percent do prices rise?",
+      "answer": 15,
+      "unit": "%",
+      "hints": [
+        {
+          "text": "Divide by the old value.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "24 ÷ 160 = 15%.",
+      "difficulty": 2.9,
+      "sources": ["bls-cpi"],
+      "mistakes": [
+        {
+          "answer": 24,
+          "feedback": "These are points."
+        },
+        {
+          "answer": 13,
+          "feedback": "Divide by the old value, and not by the new one."
+        },
+        {
+          "answer": 13.04,
+          "feedback": "Divide by the old value, and not by the new one."
+        }
+      ]
+    },
+    {
+      "id": "check-move",
+      "type": "numeric",
+      "skills": ["social-studies.economics.index-numbers"],
+      "prompt": "A prize of \\$500 was paid when the index was 125. Now it is 325. How many dollars would buy as much today?",
+      "answer": 1300,
+      "unit": "dollars",
+      "hints": [
+        {
+          "text": "New index on top, old index below.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "500 × 325 ÷ 125 = 1,300.",
+      "difficulty": 2.9,
+      "sources": ["cpi-years"],
+      "mistakes": [
+        {
+          "answer": 192.31,
+          "feedback": "You went backward in time."
+        },
+        {
+          "answer": 192,
+          "feedback": "You went backward in time."
+        },
+        {
+          "answer": 1500,
+          "feedback": "Do not add the points as percent."
+        },
+        {
+          "answer": 700,
+          "feedback": "Do not add the points as dollars."
+        }
+      ]
+    },
+    {
+      "id": "check-real",
+      "type": "choice",
+      "skills": ["social-studies.economics.index-numbers"],
+      "prompt": "Pay rises by 3% a year for ten years, and prices rise by 3% a year as well. A union says: “Our members got 34% more.” What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "34% more dollars, but no more goods"
+        },
+        {
+          "id": "b",
+          "text": "34% more of everything they buy",
+          "feedback": "Prices rose by 34%, too."
+        },
+        {
+          "id": "c",
+          "text": "30% more dollars, and so 4% less to buy",
+          "feedback": "3% on 3% adds up to 34% in ten years, for pay and for prices."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What happened to prices in the same ten years?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The number of dollars is right. In real terms, nothing changed.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-median",
+      "type": "choice",
+      "skills": ["social-studies.economics.index-numbers"],
+      "prompt": "A report wants to show what a *typical* family has. Which number fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the mean",
+          "feedback": "A few very rich families pull it up."
+        },
+        {
+          "id": "b",
+          "text": "the median"
+        },
+        {
+          "id": "c",
+          "text": "the highest",
+          "feedback": "This is one family only."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Which one stands in the middle?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Half of all families have more, and half have less.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-did",
+      "type": "numeric",
+      "skills": ["social-studies.economics.cause-or-coincidence"],
+      "prompt": "A town gives out free bike helmets. Head injuries fall from 50 to 35. In a similar town without free helmets, they fall from 44 to 38. How many injuries fewer came from the helmets, by difference in differences?",
+      "answer": 9,
+      "unit": "injuries",
+      "hints": [
+        {
+          "text": "How far would injuries have fallen anyway?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "15 − 6 = 9.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 15,
+          "feedback": "They fell in the other town as well."
+        },
+        {
+          "answer": 3,
+          "feedback": "You compared only the end."
+        },
+        {
+          "answer": 21,
+          "feedback": "Subtract the other change."
+        }
+      ]
+    },
+    {
+      "id": "check-group",
+      "type": "choice",
+      "skills": ["social-studies.economics.cause-or-coincidence"],
+      "prompt": "A chain plays music in all its stores, and sales rise by 6%. What is missing to say that the music did it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a longer list of songs",
+          "feedback": "This does not show what would have happened without music."
+        },
+        {
+          "id": "b",
+          "text": "the names of the customers",
+          "feedback": "You need a comparison, and not names."
+        },
+        {
+          "id": "c",
+          "text": "some stores without music"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What would have happened anyway?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Sales may have risen everywhere.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-confounder",
+      "type": "choice",
+      "skills": ["social-studies.economics.cause-or-coincidence"],
+      "prompt": "On days when more ice cream is sold, more people drown. What is the confounder?",
+      "options": [
+        {
+          "id": "a",
+          "text": "hot weather"
+        },
+        {
+          "id": "b",
+          "text": "the ice cream",
+          "feedback": "This is one of the two things that go together."
+        },
+        {
+          "id": "c",
+          "text": "the lifeguards",
+          "feedback": "They do not sell more ice cream."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "What makes both numbers go up?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Heat brings people to the ice cream stand and into the water.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-reverse",
+      "type": "choice",
+      "skills": ["social-studies.economics.cause-or-coincidence"],
+      "prompt": "Companies that advertise more sell more. “So ads raise sales,” says an agency. Which story turns the cause around?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ads are seen by many people who never buy.",
+          "feedback": "This makes ads weaker. It does not turn the cause around."
+        },
+        {
+          "id": "b",
+          "text": "Firms that sell a lot can pay for ads."
+        },
+        {
+          "id": "c",
+          "text": "Large cities have more ads and more buyers.",
+          "feedback": "This is a third thing."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What if the sales came first?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The sales may come first, and the ads after them.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-lot",
+      "type": "choice",
+      "skills": ["social-studies.economics.cause-or-coincidence"],
+      "prompt": "A city has money for 500 of 2,000 families who asked for help with rent. How can it help, and also learn the most about what the help does?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give it to the 500 who asked first.",
+          "feedback": "They may be better organized than the rest."
+        },
+        {
+          "id": "b",
+          "text": "Give it to the 500 with the best plans.",
+          "feedback": "Then the groups differ from the start."
+        },
+        {
+          "id": "c",
+          "text": "Draw 500 at random, and follow them all."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How do you get two groups that are alike?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A draw is fair when there is not enough for all. And it makes two groups that are alike on average.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-parallel",
+      "type": "choice",
+      "skills": ["social-studies.economics.cause-or-coincidence"],
+      "prompt": "For difference in differences, which picture of the years *before* the change is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The two lines run side by side."
+        },
+        {
+          "id": "b",
+          "text": "The two lines cross just before the change.",
+          "feedback": "Then they were moving in different ways."
+        },
+        {
+          "id": "c",
+          "text": "Only one of the lines is known.",
+          "feedback": "Then you can’t tell whether they moved alike."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Must the two be equal, or must they *move* alike?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The level may differ. What counts is that both moved alike.",
+      "difficulty": 3.4
+    },
+    {
+      "id": "check-studies",
+      "type": "choice",
+      "skills": ["social-studies.economics.cause-or-coincidence"],
+      "prompt": "One study finds that a law cost jobs, and another finds that it did not. A politician quotes only one. What should you ask first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Which study is longer?",
+          "feedback": "Pages are no proof."
+        },
+        {
+          "id": "b",
+          "text": "What do all the studies show?"
+        },
+        {
+          "id": "c",
+          "text": "Which party do the authors vote for?",
+          "feedback": "Look at the data and the method first."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What is left out here?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One study can be picked. The whole pile is harder to pick from.",
+      "difficulty": 2.9,
+      "sources": ["ck-1993", "nw-1995"]
+    },
+    {
+      "id": "check-two-counts",
+      "type": "choice",
+      "skills": ["social-studies.economics.official-statistics"],
+      "prompt": "A nurse has two jobs in two hospitals. How often do the two US job surveys count this person?",
+      "options": [
+        {
+          "id": "a",
+          "text": "once in both the home and the business survey",
+          "feedback": "One of them counts jobs."
+        },
+        {
+          "id": "b",
+          "text": "twice in both the home and the business survey",
+          "feedback": "One of them counts people."
+        },
+        {
+          "id": "c",
+          "text": "once in the home survey, twice in the other one"
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "What does each survey count?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "One counts people, and the other counts jobs.",
+      "difficulty": 2.9,
+      "sources": ["bls-note"]
+    },
+    {
+      "id": "check-season",
+      "type": "numeric",
+      "skills": ["social-studies.economics.official-statistics"],
+      "prompt": "In a town, 900 summer jobs end in September. In a usual year, it is 860. How many of the 900 are news, after taking out the season?",
+      "answer": 40,
+      "unit": "jobs",
+      "hints": [
+        {
+          "text": "What happens every September?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "900 − 860 = 40.",
+      "difficulty": 2.4,
+      "mistakes": [
+        {
+          "answer": 900,
+          "feedback": "Most of them end every year."
+        },
+        {
+          "answer": 860,
+          "feedback": "This is the usual part."
+        }
+      ]
+    },
+    {
+      "id": "check-noise",
+      "type": "choice",
+      "skills": ["social-studies.economics.official-statistics"],
+      "prompt": "A survey says that rents rose by 1%, give or take 2 points. What can you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rents may not have risen."
+        },
+        {
+          "id": "b",
+          "text": "Rents rose by 1% for sure.",
+          "feedback": "This is the best guess. How sure is it?"
+        },
+        {
+          "id": "c",
+          "text": "Rents rose by 3%, or even more.",
+          "feedback": "This is only the upper end of the range."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Is zero inside the range?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The range goes from −1 to +3.",
+      "difficulty": 2.4
+    },
+    {
+      "id": "check-margin",
+      "type": "numeric",
+      "skills": ["social-studies.economics.official-statistics"],
+      "prompt": "Two estimates have margins of 6 and 8 points. By how many points must they differ, so that the difference is just as large as its margin?",
+      "answer": 10,
+      "unit": "points",
+      "hints": [
+        {
+          "text": "Square both, add them, and take the root.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "√(6² + 8²) = √100 = 10.",
+      "difficulty": 3.4,
+      "sources": ["census-compare"],
+      "mistakes": [
+        {
+          "answer": 14,
+          "feedback": "Do not add the margins."
+        },
+        {
+          "answer": 2,
+          "feedback": "Do not subtract the margins."
+        },
+        {
+          "answer": 100,
+          "feedback": "Now take the root."
+        },
+        {
+          "answer": 7,
+          "feedback": "The margin of a difference is larger than each of the two."
+        }
+      ]
+    },
+    {
+      "id": "check-significant",
+      "type": "choice",
+      "skills": ["social-studies.economics.official-statistics"],
+      "prompt": "What does it mean when an office calls a change “statistically significant”?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is large and important.",
+          "feedback": "It may be tiny."
+        },
+        {
+          "id": "b",
+          "text": "Noise alone would seldom make a change that large."
+        },
+        {
+          "id": "c",
+          "text": "It is certain, and will not be revised.",
+          "feedback": "No sample gives certainty."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What could produce a change where there is none?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "It is about noise. How much the change matters is another question.",
+      "difficulty": 2.9,
+      "sources": ["bls-sig"]
+    },
+    {
+      "id": "check-claim",
+      "type": "choice",
+      "skills": ["social-studies.economics.official-statistics"],
+      "prompt": "“Crime doubled!” says a post about a small town. The table shows 2 burglaries last year and 4 this year. The state as a whole shows no change. What is the best comment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The post is false, because crime did not double.",
+          "feedback": "4 is twice 2."
+        },
+        {
+          "id": "b",
+          "text": "The post is right, so the town has become dangerous.",
+          "feedback": "How much do such small numbers jump from year to year?"
+        },
+        {
+          "id": "c",
+          "text": "It is true, but with such small numbers it says little."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "How large would the change be if one burglar did both?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Two more cases can be chance. Look at several years.",
+      "difficulty": 3.4
+    }
+  ]
+}

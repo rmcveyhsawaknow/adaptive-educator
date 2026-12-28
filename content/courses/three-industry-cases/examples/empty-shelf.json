@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "empty-shelf",
+  "title": "Keep more stock?",
+  "industry": "retail",
+  "skills": ["science.quantum.average-risk"],
+  "scenario": "When a shelf is empty, a store loses \\$320 of sales that day. Extra stock costs \\$24 a day and keeps the shelf full.",
+  "input": {
+    "ask": "How likely is an empty shelf?",
+    "options": [
+      {
+        "label": "3%",
+        "result": 9.6,
+        "familiar": 9.6,
+        "says": "The loss is so rare that it is cheaper to bear it yourself."
+      },
+      {
+        "label": "7.5%",
+        "result": 24,
+        "familiar": 24,
+        "says": "At this point, it makes no difference."
+      },
+      {
+        "label": "15%",
+        "result": 24,
+        "familiar": 48,
+        "says": "The loss is common enough that the protection pays."
+      },
+      {
+        "label": "20%",
+        "result": 24,
+        "familiar": 64,
+        "says": "The loss is common enough that the protection pays."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Cost a day, on average",
+    "unit": "$",
+    "better": "less"
+  },
+  "method": {
+    "name": "Compare with the expected loss",
+    "about": "Multiply the chance by the cost, and take the cheaper way."
+  },
+  "familiar": {
+    "name": "Never keep extra stock",
+    "about": "The store loses the sales when the shelf is empty."
+  },
+  "leavesOut": [
+    "One multiplication is enough here. Sampling or a quantum method is needed only when many losses depend on each other.",
+    "Customers who find an empty shelf may not come back.",
+    "Fresh food can’t be stored for long."
+  ],
+  "numbers": "made-up"
+}
