@@ -1,0 +1,304 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "what-floats-and-why",
+  "title": "What floats, and why",
+  "summary": "Find the push of water on a body, and tell how deep it floats.",
+  "skills": ["engineering.fluids.pressure-buoyancy"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 18,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-depth",
+        "type": "numeric",
+        "skills": ["engineering.fluids.pressure-buoyancy"],
+        "prompt": "How large is the pressure of the water at the bottom of a pool 5 m deep, in kilopascals?",
+        "answer": 49,
+        "unit": "kPa",
+        "hints": [
+          {
+            "text": "Water adds 9.81 kPa for each meter.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "$9.81 \\times 5 = 49$ kPa.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 5,
+            "feedback": "This is the depth."
+          },
+          {
+            "answer": 149,
+            "feedback": "Here the air is added. We asked for the water."
+          }
+        ],
+        "tolerance": 0.3
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A nail and a ship",
+      "body": "A steel nail sinks. A steel ship of 50,000 tonnes floats. How can that be?"
+    },
+    {
+      "id": "push",
+      "type": "image",
+      "title": "Where the push comes from",
+      "image": {
+        "src": "media/block.svg",
+        "alt": "A block under water. The water pushes down on its top a little and up on its bottom more. The pushes on its sides are equal."
+      },
+      "body": "Pressure grows with depth. So the water pushes harder on the bottom of a block than on its top. What is left over points up. It is called **buoyancy**. The pushes from the sides cancel.",
+      "sources": ["cont"]
+    },
+    {
+      "id": "archimedes",
+      "type": "math",
+      "title": "How large is it?",
+      "tex": "F_b = \\rho \\, g \\, V",
+      "spoken": "The buoyancy F b equals the density rho of the fluid times gravity times the volume V under water.",
+      "body": "$V$ is the volume that is *under water*, and $\\rho$ is the density of the *fluid*, not of the body. In words: the push up is as large as the weight of the water that the body pushes away. This is **Archimedes’ principle**.\n\nIt does not matter what the body is made of, or how deep it is.",
+      "sources": ["cont"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A stone has a volume of 0.02 m³ and a mass of 50 kg. It lies in a lake. With which force must you pull to lift it off the ground, while it is still under water?",
+      "work": [
+        "Weight: $50 \\times 9.81 = 490$ N.",
+        "Buoyancy: $1000 \\times 9.81 \\times 0.02 = 196$ N.",
+        "You pull: $490 - 196 = 294$ N."
+      ],
+      "answer": "294 N instead of 490 N. As soon as it leaves the water, it gets heavy."
+    },
+    {
+      "id": "floating",
+      "type": "image",
+      "title": "How deep does it float?",
+      "image": {
+        "src": "media/float.svg",
+        "alt": "A wooden block floats. Its lower part is under water. An arrow for its weight points down, and an equal arrow for the push of the water points up."
+      },
+      "body": "A body that is lighter than the water it can push away rises. Then it floats. It sinks in just so far that the water it pushes away weighs as much as the whole body.\n\nA nail pushes away only a little water. A ship is a large hollow shape. It has pushed away 50,000 tonnes of water long before the water reaches its deck."
+    },
+    {
+      "id": "try-raft",
+      "type": "check",
+      "title": "A raft",
+      "item": {
+        "id": "raft-depth",
+        "type": "numeric",
+        "skills": ["engineering.fluids.pressure-buoyancy"],
+        "prompt": "A flat raft is 3 m long and 2 m wide. With its load, it has a mass of 1,200 kg. How deep does it sit in the water, in *centimeters*?",
+        "answer": 20,
+        "unit": "cm",
+        "hints": [
+          {
+            "text": "How many cubic meters of water weigh as much as the raft?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It must push away 1,200 kg of water, which is 1.2 m³. $1.2 \\div 6 = 0.2$ m, or 20 cm.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 0.2,
+            "feedback": "This is in meters."
+          },
+          {
+            "answer": 500,
+            "feedback": "You divided the area by the volume."
+          },
+          {
+            "answer": 2,
+            "feedback": "Check the zeros: 0.2 m is how many centimeters?"
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "two-balls",
+          "type": "choice",
+          "skills": ["engineering.fluids.pressure-buoyancy"],
+          "prompt": "A steel ball and a glass ball have the same size. Both lie at the bottom of a pool. On which one does the water push up more?",
+          "options": [
+            {
+              "id": "a",
+              "text": "on the glass ball, because it is lighter",
+              "feedback": "The weight of the ball is not in the formula."
+            },
+            {
+              "id": "b",
+              "text": "on the steel ball, because it is heavier",
+              "feedback": "The weight of the ball is not in the formula."
+            },
+            {
+              "id": "c",
+              "text": "on both equally"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which volume and which density stand in the formula?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Both push away the same amount of water.",
+          "difficulty": 2.4,
+          "sources": ["cont"]
+        },
+        {
+          "id": "ice-part",
+          "type": "numeric",
+          "skills": ["engineering.fluids.pressure-buoyancy"],
+          "prompt": "A block of ice has a density of 920 kg/m³. It floats in sea water with 1,025 kg/m³. What part of its volume lies under water, in percent?",
+          "answer": 89.8,
+          "unit": "%",
+          "hints": [
+            {
+              "text": "The water pushed away weighs as much as the whole block.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "$920 \\div 1025 = 0.898$, or 89.8%. Only about a tenth shows.",
+          "difficulty": 3.4,
+          "mistakes": [
+            {
+              "answer": 10.2,
+              "feedback": "This part shows above the water."
+            },
+            {
+              "answer": 111.4,
+              "feedback": "You divided the wrong way around."
+            },
+            {
+              "answer": 92,
+              "feedback": "This would be right in fresh water."
+            }
+          ],
+          "tolerance": 0.3
+        }
+      ]
+    },
+    {
+      "id": "tank-story",
+      "type": "text",
+      "title": "A tank that wants to float",
+      "body": "Buoyancy is also a danger on land. After long rain, water can stand high in the ground. An empty tank in wet ground then acts like a ship. It can rise and tear off its pipes. So builders hold such tanks down with concrete, and they check the sum for an *empty* tank."
+    },
+    {
+      "id": "try-tank",
+      "type": "check",
+      "title": "Hold it down",
+      "item": {
+        "id": "buried-tank",
+        "type": "numeric",
+        "skills": ["engineering.fluids.pressure-buoyancy"],
+        "prompt": "An empty tank and the concrete that is fixed to it take up 20 m³ in the ground. The ground water stands above them. What is the smallest mass that they must have together, so that they stay down? Leave out the help of the soil.",
+        "answer": 20000,
+        "unit": "kg",
+        "hints": [
+          {
+            "text": "How much water do they push away?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "They push away 20 m³ of water, which is 20,000 kg.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 20,
+            "feedback": "This is in tonnes, or in cubic meters."
+          },
+          {
+            "answer": 196200,
+            "feedback": "This is a force in newtons."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "empty-pool",
+          "type": "choice",
+          "skills": ["engineering.fluids.pressure-buoyancy"],
+          "prompt": "After a flood, water still stands high in the ground around a concrete pool. The owner wants to pump the pool empty at once. What can go wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The empty pool can rise out of the ground."
+            },
+            {
+              "id": "b",
+              "text": "The pool gets too heavy.",
+              "feedback": "It gets lighter without its water."
+            },
+            {
+              "id": "c",
+              "text": "Nothing. Concrete does not float.",
+              "feedback": "A hollow shape can float, like a steel ship."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What holds the pool down while it is full?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without its water, the pool may weigh less than the water that it pushes away.",
+          "difficulty": 2.4,
+          "sources": ["cont"]
+        },
+        {
+          "id": "stone-in-boat",
+          "type": "choice",
+          "skills": ["engineering.fluids.pressure-buoyancy"],
+          "prompt": "You sit in a boat on a small pond, with a large stone. You drop the stone into the water, and it sinks. What happens to the level of the pond?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It rises, because the stone is now in the water.",
+              "feedback": "The stone also pushed water away while it was in the boat. How much was it?"
+            },
+            {
+              "id": "b",
+              "text": "It falls a little."
+            },
+            {
+              "id": "c",
+              "text": "It stays the same.",
+              "feedback": "In the boat and on the ground, the stone pushes away different amounts."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "How much water does the stone push away in the boat, and how much on the ground?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "In the boat, the stone pushed away its own *weight* in water. On the ground, it pushes away only its own *volume*, which is less.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Try it in a sink",
+      "body": "Hold a ball or a closed, empty plastic bottle under water, in a sink. Which way do you feel the push? Does it change when the bottle is deeper, once it is fully under?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “What goes in must come out”. Now the water starts to move."
+    }
+  ]
+}

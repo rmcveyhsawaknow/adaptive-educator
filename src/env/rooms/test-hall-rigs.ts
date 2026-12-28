@@ -3,7 +3,9 @@ import { isOn, panel, remade, show, type Panel } from '../equipment/rig-parts'
 import type { Bring, Rig } from '../equipment/site-scene'
 import { arrow, blob, line, screen, text } from '../lab/drawing'
 import { COLOR, Kit, SAFETY, type Vec3 } from '../look'
-import { TRIAL, trialOf, type Trial } from '../rigs/control'
+import { lineWords, TRIAL, trialOf, type Trial } from '../rigs/control'
+import { alternate, loopOf, outputAt, stageOf, SUPPLY } from '../rigs/electronics'
+import { chipsOn, inputsOf, KINDS, letterOf, outputsOn, PLACES, switchesOn } from '../rigs/logic'
 import { patternAt, wingAt } from '../rigs/fluids'
 import { pull, sampleOf, STRAINS, stuffOf, type BeamShape } from '../rigs/materials'
 import { graph, readout } from '../rigs/screens'
@@ -61,6 +63,17 @@ export const TANK = {
   rack: 1.1,
   screen: { at: [-0.2, 1.5, -0.2], size: [1.5, 0.9] } as Panel,
 }
+
+export const BRAIN = { width: 0.62, top: 1.98, step: 0.14 }
+export const AC = { screen: { at: [0, 1.62, -0.2], size: [1.05, 0.56] } as Panel }
+export const AMP = { screen: { at: [0, 1.62, -0.2], size: [1.05, 0.56] } as Panel }
+export const LOGIC_BOARD = {
+  size: [1.62, 0.9] as Size,
+  y: 1.36,
+  /** The middle of each place for a chip, from the middle of the board */
+  places: Array.from({ length: PLACES }, (_, i): Size => [-0.42 + (i % 4) * 0.3, i < 4 ? 0.2 : -0.18]),
+}
+const CHIP: Size = [0.17, 0.11]
 
 /** Where a tool is: on a rig of this kind, or somewhere else */
 function rigUnder({ world, id }: Rig, equipment: string) {
@@ -819,6 +832,212 @@ export const BRING: Record<string, Bring> = {
       },
     }
   },
+  'program-line'(object, rig) {
+    const card = screen(
+      object,
+      [0.54, 0.105],
+      [0, 0.0095, 0],
+      (context, scale) => {
+        const [, first, second] = /^(.*), (.*)$/.exec(lineWords(rig.world, rig.id))!
+        ;[first!, second!].forEach((words, i) =>
+          text(context, words, 0, (i - 0.5) * 0.046 * scale, 0.036 * scale, COLOR.iron),
+        )
+      },
+      false,
+      0,
+    )
+    return () => card.write()
+  },
+
+  // --- Electronics ---
+  'ac-bench'(object, rig) {
+    const { at, size } = AC.screen
+    const curve = screen(object, size, at, (context, scale) => {
+      const loop = loopOf(rig.world, rig.id)
+      const { current, phase } = alternate(loop)
+      const line = (height: number, lag: number) =>
+        Array.from({ length: 160 }, (_, i) => {
+          const turn = i / 80
+          return [turn, height * Math.sin(2 * PI * turn - lag)] as const
+        })
+      graph(context, scale, size, {
+        x: [0, 2],
+        y: [-1.15, 1.15],
+        across: loop.volts ? `two turns, ${Number((2000 / loop.hertz).toPrecision(3))} ms` : 'no voltage',
+        up: loop.volts
+          ? `${show(rig, 'current', 'mA')}, ${Math.abs(rig.number('phase'))}° ${phase < 0 ? 'ahead' : 'behind'}`
+          : 'voltage yellow, current blue',
+        lines: loop.volts
+          ? [
+              { points: line(1, 0), color: SAFETY.caution },
+              // Its height shows how close it is to the most this resistor lets through.
+              {
+                points: line(
+                  Math.max(
+                    0.12,
+                    (current * (loop.resistor + (loop.coil ? loop.wire : 0))) / 1000 / loop.volts,
+                  ),
+                  (phase * PI) / 180,
+                ),
+                color: 0x8fc3e8,
+              },
+            ]
+          : [],
+        marks: [{ y: 0, color: COLOR.steel }],
+      })
+    })
+    const parts = remade(object)
+    return () => {
+      const [coil, capacitor] = [rig.number('coil'), rig.number('capacitor')]
+      parts(`${coil > 0} ${capacitor > 0}`, (kit) => {
+        if (coil)
+          kit
+            .cylinder(0.05, 0.2, COLOR.copper, { at: [0.02, 0.98, 0.1], turn: [0, 0, PI / 2] })
+            .cylinder(0.03, 0.26, COLOR.iron, { at: [0.02, 0.98, 0.1], turn: [0, 0, PI / 2] })
+        else kit.box([0.3, 0.012, 0.012], COLOR.copper, { at: [0.02, 0.94, 0.1] })
+        if (capacitor)
+          kit
+            .cylinder(0.045, 0.14, COLOR.denim, { at: [0.36, 1, 0.1] })
+            .box([0.012, 0.14, 0.012], COLOR.paper, {
+              at: [0.36, 1, 0.145],
+            })
+        else kit.box([0.2, 0.012, 0.012], COLOR.copper, { at: [0.36, 0.94, 0.1] })
+      })
+      curve.write()
+    }
+  },
+  'amplifier-board'(object, rig) {
+    const { at, size } = AMP.screen
+    const curve = screen(object, size, at, (context, scale) => {
+      const stage = stageOf(rig.world, rig.id)
+      const signal = rig.number('signal')
+      const line = (height: (turn: number) => number) =>
+        Array.from({ length: 161 }, (_, i) => [i / 80, height(i / 80)] as const)
+      graph(context, scale, size, {
+        x: [0, 2],
+        y: [-SUPPLY - 1, SUPPLY + 1],
+        across: `signal blue, ${signal} mV, drawn 10 times higher`,
+        up: `output yellow, ${show(rig, 'output', 'V')} in all`,
+        lines: stage
+          ? [
+              // The signal is drawn 10 times higher, and the screen says so. Without that it would be a flat line.
+              {
+                points: line((turn) => Math.min(12, signal / 100) * Math.sin(2 * PI * turn)),
+                color: 0x8fc3e8,
+                width: 2,
+              },
+              { points: line((turn) => outputAt(stage, signal, turn)), color: SAFETY.caution },
+            ]
+          : [],
+        marks: [{ y: 0, color: COLOR.steel }],
+      })
+    })
+    return () => curve.write()
+  },
+  'logic-board'(object, rig) {
+    const [wide, high] = LOGIC_BOARD.size
+    const inputs = inputsOf(rig.values)
+    const picture = screen(object, LOGIC_BOARD.size, [0, LOGIC_BOARD.y, 0.012], (context, scale) => {
+      const { world, id } = rig
+      const [chips, switches] = [chipsOn(world, id), switchesOn(world, id)]
+      const outputs = outputsOn(world, id)
+      context.fillStyle = '#23483d'
+      context.fillRect((-wide / 2) * scale, (-high / 2) * scale, wide * scale, high * scale)
+      const switchAt = (i: number): Size => [-0.7, 0.3 - i * 0.2]
+      const lampAt = (i: number): Size => [0.72, i ? -0.18 : 0.2]
+      const put = ([x, y]: Size): Size => [x * scale, -y * scale]
+      const from = (source: number): Size => {
+        const [x, y] = source <= 4 ? switchAt(source - 1) : LOGIC_BOARD.places[source - 5]!
+        return [x + (source <= 4 ? 0.03 : CHIP[0] / 2), y]
+      }
+      const isHigh = (source: number) => (source <= 4 ? switches[source - 1] : outputs[source - 5]) === true
+      const wire = (source: number, to: Size) => {
+        if (!source || (source <= 4 && source > inputs)) return
+        const [[x1, y1], [x2, y2]] = [put(from(source)), put(to)]
+        const bow = Math.max(0.08 * scale, Math.abs(x2 - x1) * 0.4)
+        context.strokeStyle = isHigh(source) ? '#ffd34d' : '#8fb0a4'
+        context.lineWidth = isHigh(source) ? 5 : 3
+        context.lineJoin = 'round'
+        context.beginPath()
+        context.moveTo(x1, y1)
+        const far = (x2 - x1) / scale
+        if (far > 0 && far < 0.25) context.bezierCurveTo(x1 + bow, y1, x2 - bow, y2, x2, y2)
+        else {
+          // A longer way runs between the two rows of chips, with a lane for each source.
+          const [lane, side] = [(0.045 - source * 0.007) * -scale, (0.018 + source * 0.003) * scale]
+          for (const [x, y] of [
+            [x1 + side, y1],
+            [x1 + side, lane],
+            [x2 - side, lane],
+            [x2 - side, y2],
+            [x2, y2],
+          ] as const)
+            context.lineTo(x, y)
+        }
+        context.stroke()
+      }
+      LOGIC_BOARD.places.forEach((place, i) => {
+        const [x, y] = put(place)
+        context.fillStyle = '#1a352d'
+        context.fillRect(x - 0.095 * scale, y - 0.065 * scale, 0.19 * scale, 0.13 * scale)
+        text(context, `${i + 1}`, x, y - 0.09 * scale, 0.04 * scale, '#d5e6df')
+      })
+      chips.forEach((chip, i) =>
+        chip?.inputs.forEach((source, n) => {
+          const [x, y] = LOGIC_BOARD.places[i]!
+          const isAlone = chip.kind === 'chip-not' || chip.kind === 'chip-flip-flop'
+          wire(source, [x - CHIP[0] / 2, isAlone ? y : y + (n ? -0.03 : 0.03)])
+        }),
+      )
+      for (let i = 0; i < inputs; i++) {
+        const [x, y] = put(switchAt(i))
+        blob(context, [x, y, 0.035 * scale, 0.035 * scale], switches[i] ? '#ffd34d' : '#8fb0a4')
+        text(
+          context,
+          `${letterOf(i)} ${switches[i] ? 1 : 0}`,
+          x,
+          y - 0.065 * scale,
+          0.045 * scale,
+          '#f3f7f5',
+        )
+      }
+      for (const [i, lamp] of ['x', 'y'].entries()) {
+        const place = rig.number(lamp)
+        const [x, y] = lampAt(i)
+        if (place && chips[place - 1]) wire(4 + place, [x - 0.04, y])
+        const [px, py] = put([x, y])
+        blob(
+          context,
+          [px, py, 0.045 * scale, 0.045 * scale],
+          rig.read(`${lamp}-lit`) === true ? '#ffe680' : '#40584f',
+        )
+        text(context, lamp.toUpperCase(), px, py - 0.08 * scale, 0.05 * scale, '#f3f7f5')
+      }
+      text(context, `clock pulses ${rig.number('pulses')}`, 0, 0.41 * scale, 0.045 * scale, '#d5e6df')
+    })
+    return () => picture.write()
+  },
+  ...Object.fromEntries(
+    Object.keys(KINDS).map((kind): [string, Bring] => [
+      kind,
+      (object) => {
+        const words = kind === 'chip-flip-flop' ? 'FLIP-FLOP' : kind.replace('chip-', '').toUpperCase()
+        screen(
+          object,
+          [0.15, 0.07],
+          [0, 0.0265, 0],
+          (context, scale) => {
+            context.fillStyle = '#25282c'
+            context.fillRect(-0.075 * scale, -0.035 * scale, 0.15 * scale, 0.07 * scale)
+            text(context, words, 0, 0, (words.length > 4 ? 0.024 : 0.038) * scale, '#f3f7f5')
+          },
+          false,
+          0,
+        )
+        return {}
+      },
+    ]),
+  ),
   'rule-card'(object, rig) {
     const size: Size = [0.38, 0.12]
     const card = screen(
