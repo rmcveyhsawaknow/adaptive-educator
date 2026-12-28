@@ -19,11 +19,19 @@ async function loadGraph(content: Content): Promise<SkillGraph> {
   return new SkillGraph(files.flatMap(({ skills }) => skills))
 }
 
+/** Checks come in this order. The other subjects follow in the order of the content. */
+const FIRST_CHECKS = ['ela', 'math']
+const checkOrder = (subject: string) => {
+  const at = FIRST_CHECKS.indexOf(subject)
+  return at < 0 ? FIRST_CHECKS.length : at
+}
+
 /** What the engine can plan with. See docs/adaptive/plan.md. */
 export const catalogOf = ({ subjects, placements, courses, pathways }: ContentIndex): Catalog => ({
-  // Reading is checked first, because every other check has text to read. The rest keep their order.
+  // Reading is checked first, because every other check has text to read. Math is
+  // second, because most of the baseline is math, so the plan learns most from that check.
   subjects: [...subjects]
-    .sort((a, b) => +(b.id === 'ela') - +(a.id === 'ela'))
+    .sort((a, b) => checkOrder(a.id) - checkOrder(b.id))
     .map(({ id, title, interests }) => ({
       id,
       // Inside a sentence, but English is always written with a capital.
