@@ -1,0 +1,244 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "a-blanket-of-gases",
+  "title": "A blanket of gases",
+  "summary": "Explain how gases keep Earth warm, and read how they have changed.",
+  "skills": ["science.earth.climate-change"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-trend",
+        "type": "choice",
+        "skills": ["science.earth.climate-change"],
+        "prompt": "What do you need to show that the climate of Earth has changed?",
+        "options": [
+          {
+            "id": "a",
+            "text": "one very hot summer in your state",
+            "feedback": "That is weather at one place."
+          },
+          {
+            "id": "b",
+            "text": "one long chart from a single town",
+            "feedback": "A town is only one place."
+          },
+          {
+            "id": "c",
+            "text": "many places over many years"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many places, and how many years?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Climate is an average over a long time.",
+        "difficulty": 1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Hot day, icy night",
+      "body": "The Moon is about as far from the Sun as Earth is. But at night, it gets far colder there than anywhere on Earth. What does Earth have that the Moon does not?",
+      "sources": ["nasa-moon"]
+    },
+    {
+      "id": "blanket",
+      "type": "image",
+      "title": "How it works",
+      "image": {
+        "src": "media/blanket.svg",
+        "alt": "Sunlight passes through the air and warms the ground. Heat goes up. A layer of gases takes up some of it and sends part of it back down. Some heat gets out."
+      },
+      "body": "Sunlight goes through the air and warms the ground. The warm ground sends out heat. Some gases in the air take up this heat and send part of it back down. So Earth cools more slowly. This is the **greenhouse effect**. Without it, Earth would be frozen.",
+      "sources": ["nasa-causes", "noaa-co2"]
+    },
+    {
+      "id": "gases",
+      "type": "text",
+      "title": "The gases",
+      "body": "The gases that do this are **greenhouse gases**. Water vapor, **carbon dioxide** and methane, the main part of natural gas, are examples. They are only a tiny part of the air, but they matter a lot. The greenhouse effect is natural, and we need it. The question is: what happens if there is *more* of these gases?",
+      "sources": ["nasa-causes"]
+    },
+    {
+      "id": "co2",
+      "type": "image",
+      "title": "Measured in Hawaii",
+      "image": {
+        "src": "media/co2.svg",
+        "alt": "A line that rises. Carbon dioxide in parts per million. 1960: 317. 1980: 339. 2000: 370. 2020: 414."
+      },
+      "body": "Since 1958, people have measured carbon dioxide on a high mountain in Hawaii, far away from cities. The unit is **parts per million**. 414 parts per million means: 414 out of each million tiny particles of air are carbon dioxide. Look at the line. It goes up, and it gets steeper. (The scale starts at 300, not at 0.)",
+      "sources": ["noaa-numbers", "noaa-co2"]
+    },
+    {
+      "id": "ice",
+      "type": "text",
+      "title": "Air from long ago",
+      "body": "What about earlier times? Old ice holds tiny bubbles of old air. In Antarctica, people drilled up ice that is 800,000 years old. In all that time, carbon dioxide never went above 300 parts per million. Around 1750, it was about 280. Now it is about 427.",
+      "sources": ["noaa-co2", "noaa-numbers", "nasa-co2"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "By what percent did carbon dioxide rise from 280 to 427 parts per million?",
+      "work": ["427 − 280 = 147.", "147 ÷ 280 = 0.525."],
+      "answer": "By about 53%. There is now about one and a half times as much as around 1750."
+    },
+    {
+      "id": "try-percent",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "percent-rise",
+        "type": "numeric",
+        "skills": ["science.earth.climate-change"],
+        "prompt": "Suppose that carbon dioxide rises from 320 to 416 parts per million. By what percent does it rise?",
+        "answer": 30,
+        "unit": "percent",
+        "hints": [
+          {
+            "text": "First find how much it rose. Then compare that with the start.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "416 − 320 = 96. 96 ÷ 320 = 0.30 = 30%.",
+        "difficulty": 1.4,
+        "mistakes": [
+          {
+            "answer": 96,
+            "feedback": "That is the rise in parts per million. Now compare it with 320."
+          },
+          {
+            "answer": 130,
+            "feedback": "That is what percent the new value is of the old one. How much is the *rise*?"
+          },
+          {
+            "answer": 23,
+            "feedback": "You divided by 416. Compare the rise with the start, 320."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "no-gases",
+          "type": "choice",
+          "skills": ["science.earth.climate-change"],
+          "prompt": "What would Earth be like without any greenhouse effect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "just as it is now",
+              "feedback": "What slows down the loss of heat?"
+            },
+            {
+              "id": "b",
+              "text": "far too cold for us"
+            },
+            {
+              "id": "c",
+              "text": "much hotter than today",
+              "feedback": "The gases keep heat in."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What do the gases do with the heat from the ground?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "All of the heat would leave at once. The ocean would freeze.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "ice-record",
+          "type": "choice",
+          "skills": ["science.earth.climate-change"],
+          "prompt": "“Carbon dioxide has always gone up and down. So today is nothing special.” Which fact answers this best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Carbon dioxide is a gas without any smell or color.",
+              "feedback": "That says nothing about the change."
+            },
+            {
+              "id": "b",
+              "text": "Plants use carbon dioxide to grow.",
+              "feedback": "True, but it does not answer the claim."
+            },
+            {
+              "id": "c",
+              "text": "For 800,000 years, it never went above 300."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which fact compares today with the past?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It did go up and down, but between lower limits. 427 is far above them.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "try-model",
+      "type": "check",
+      "title": "What a model leaves out",
+      "item": {
+        "id": "car-window",
+        "type": "choice",
+        "skills": ["science.earth.climate-change"],
+        "prompt": "A closed car in the sun gets hot inside. How is Earth *different* from this model?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Earth has no glass. Gases take up the heat."
+          },
+          {
+            "id": "b",
+            "text": "Earth gets no heat from the Sun at all.",
+            "feedback": "Sunlight warms both of them."
+          },
+          {
+            "id": "c",
+            "text": "Earth has no air above the ground.",
+            "feedback": "It has air, and that is what matters."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "What takes the place of the glass?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "In a car, the glass mostly keeps the warm air from leaving. In the air above us, gases take up heat and send part of it back.",
+        "difficulty": 1.2
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Choose a picture",
+      "body": "A greenhouse is one picture for this. A blanket is another one. Which picture is better? What does each one get wrong?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Find the cause”. You will test three suspects."
+    }
+  ]
+}

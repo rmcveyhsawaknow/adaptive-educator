@@ -1,0 +1,252 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "find-the-cause",
+  "title": "Find the cause",
+  "summary": "Test possible causes of the warming against the evidence.",
+  "skills": ["science.earth.climate-change"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-gas",
+        "type": "choice",
+        "skills": ["science.earth.climate-change"],
+        "prompt": "How does more carbon dioxide make Earth warmer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It makes the sunlight stronger.",
+            "feedback": "The gas does not change the Sun."
+          },
+          {
+            "id": "b",
+            "text": "Less heat gets out into space."
+          },
+          {
+            "id": "c",
+            "text": "It burns in the air and gives off heat.",
+            "feedback": "Carbon dioxide does not burn."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "What does the gas do with heat from the ground?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The gas takes up heat from the ground and sends part of it back down.",
+        "difficulty": 1.1
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Three suspects",
+      "body": "Earth is getting warmer. Like a detective, a scientist lists all suspects: the Sun, volcanoes, and gases from human activities. Then each one is tested. What would you *expect* to find if it did it?"
+    },
+    {
+      "id": "sun",
+      "type": "image",
+      "title": "Suspect 1: the Sun",
+      "image": {
+        "src": "media/test-sun.svg",
+        "alt": "A table. If the Sun were stronger: lower and upper air warmer. If gases trap more heat: lower air warmer, upper air cooler. Measured: the second."
+      },
+      "body": "Suspect 1 is the Sun. If it got stronger, *all* of the air would warm, up to the top. But measurements show that the upper air has *cooled*. Only the lower air is warmer. That is just what you expect if gases hold back heat below. Satellites also show no matching rise of sunlight.",
+      "sources": ["nasa-causes"]
+    },
+    {
+      "id": "volcano",
+      "type": "text",
+      "title": "Suspect 2: volcanoes",
+      "body": "Suspect 2 is volcanoes. They do give off carbon dioxide. But each year, people give off at least 60 times as much. And large eruptions make Earth *cooler* for a few years. Their fine drops high in the air reflect sunlight. So volcanoes do not fit.",
+      "sources": ["noaa-volcano", "usgs-volcano"]
+    },
+    {
+      "id": "people",
+      "type": "text",
+      "title": "Suspect 3: people",
+      "body": "Suspect 3 is human activities. People burn **fossil fuels**: coal, oil and natural gas. This gives off carbon dioxide. Carbon from such old fuel has a mark of its own in its atoms. Scientists find this mark in the air. And the rise began when people started to burn a lot of coal. All of this fits. Making cement and raising cattle also add greenhouse gases.",
+      "sources": ["nasa-causes", "noaa-humans", "epa-sources"]
+    },
+    {
+      "id": "sure",
+      "type": "text",
+      "title": "What we know, and what we ask",
+      "body": "Scientists from all over the world have checked this for many years, with different methods. The result: human activities are the main cause of the warming since the middle of the 1900s. Other things, such as volcanoes and the Sun, play a small part. In the middle of the 1900s, tiny particles from factories and cars reflected sunlight. For some years, they hid part of the warming. There are still open questions, for example how fast the ice will melt.",
+      "sources": ["nasa-causes", "nasa-world"]
+    },
+    {
+      "id": "act",
+      "type": "text",
+      "title": "What can be done?",
+      "body": "If people are the cause, people can also change it. They can use less energy, make power from wind, sunlight and water, use trains and bikes, and protect forests. They can also get ready for more heat and a higher ocean. Which way is best? For that, you need science *and* you need to talk about costs and what people care about.",
+      "sources": ["epa-sources"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Priya asks: “Did the warming come first, or the carbon dioxide?” Why is this a good question? How could you answer it?",
+      "work": [
+        "It is about cause and effect. A cause cannot come after its effect.",
+        "You need two long records: temperature and carbon dioxide."
+      ],
+      "answer": "It is good, because data can answer it. Carbon dioxide has been rising since about 1750. Most of the warming came after 1975.",
+      "sources": ["nasa-causes", "nasa-world"]
+    },
+    {
+      "id": "try-suspect",
+      "type": "check",
+      "title": "Your turn",
+      "item": {
+        "id": "expect-sun",
+        "type": "choice",
+        "skills": ["science.earth.climate-change"],
+        "prompt": "Imagine that satellites had found this: all layers of the air got warmer, and so did the top. Which suspect would this point to?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a stronger Sun"
+          },
+          {
+            "id": "b",
+            "text": "greenhouse gases",
+            "feedback": "Then the upper air would get cooler."
+          },
+          {
+            "id": "c",
+            "text": "volcanoes",
+            "feedback": "Large eruptions make Earth cooler for some years."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which suspect warms all of the air?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "More sunlight would warm the air from top to bottom. But that is not what was measured.",
+        "difficulty": 1.35
+      },
+      "others": [
+        {
+          "id": "good-question",
+          "type": "choice",
+          "skills": ["science.earth.climate-change"],
+          "prompt": "Which question can be answered with *data*?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Is a day with snow nicer than a sunny day?",
+              "feedback": "People can like different things."
+            },
+            {
+              "id": "b",
+              "text": "Who should pay for wind power?",
+              "feedback": "That is a question of what people think is fair."
+            },
+            {
+              "id": "c",
+              "text": "Has the Sun become brighter since 1980?"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "For which one could you measure something?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Satellites measure the sunlight. So this can be tested.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "volcano-cool",
+          "type": "choice",
+          "skills": ["science.earth.climate-change"],
+          "prompt": "In 1991, a very large volcano erupted. For a few years, Earth was a little cooler. Then the warming went on. What does this show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The warming had stopped for good in 1991.",
+              "feedback": "It went on after a few years."
+            },
+            {
+              "id": "b",
+              "text": "An eruption can hide the trend for a short time."
+            },
+            {
+              "id": "c",
+              "text": "Volcanoes are the main cause of the warming.",
+              "feedback": "This one made Earth cooler."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happened after those years?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Natural causes make small ups and downs. The long trend goes on below them.",
+          "difficulty": 1.8,
+          "sources": ["usgs-volcano"]
+        }
+      ]
+    },
+    {
+      "id": "try-clues",
+      "type": "check",
+      "title": "Why so sure?",
+      "item": {
+        "id": "why-sure",
+        "type": "choice",
+        "skills": ["science.earth.climate-change"],
+        "prompt": "Why do scientists trust the answer “gases from human activities”?",
+        "options": [
+          {
+            "id": "a",
+            "text": "One famous scientist said so in a book.",
+            "feedback": "Science does not rest on one person."
+          },
+          {
+            "id": "b",
+            "text": "It is the only idea that was ever tested.",
+            "feedback": "The Sun and volcanoes were tested, too."
+          },
+          {
+            "id": "c",
+            "text": "Many tests agree. No other cause fits."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "How many kinds of evidence did you see?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The upper air, the mark in the carbon and the timing all point the same way.",
+        "difficulty": 1.5
+      }
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Your question",
+      "body": "Write one question about climate that you would like to have answered. Which data would you need? Who could have measured them?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Air, sand and evidence”. Now you go to the lab."
+    }
+  ]
+}
