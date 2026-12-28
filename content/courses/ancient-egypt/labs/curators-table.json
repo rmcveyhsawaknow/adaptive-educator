@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../src/schema/json/lab.schema.json",
   "id": "curators-table",
-  "minutes": 18,
+  "minutes": 22,
   "title": "At the curator’s table",
-  "summary": "Date three finds from a practice dig and give them labels that say no more than the evidence shows.",
+  "summary": "Date three finds from a practice dig, and look for a trace in the Great Pyramid. Choose labels that say no more than the evidence shows.",
   "place": {
     "variant": "ancient-egypt",
     "bay": "workroom"
@@ -11,7 +11,7 @@
   "guidance": ["hinted", "independent"],
   "skills": ["social-studies.history.sources-kinds", "social-studies.history.change-continuity"],
   "difficulty": 1.1,
-  "goal": "Three finds lie on the time shelf, in the order they were buried. Each has one label that its evidence supports. Two labels are left over.",
+  "goal": "Three finds lie on the time shelf, in the order they were buried. Each has one label that its evidence supports.\n\nThen go to the pyramid of Khufu, the Great Pyramid, on its own stand. Cut it open, and look closely at the words that the workers left. Lay a label that these words support on the sheet “Label for the pyramid”. In the end, three labels are left over.",
   "materials": [
     {
       "id": "dig-drawing",
@@ -72,6 +72,27 @@
       "id": "label-name",
       "name": "Label: Made in the time of Hatshepsut.",
       "equipment": "card"
+    },
+    {
+      "id": "pyramid-sheet",
+      "name": "Label for the pyramid",
+      "equipment": "chart"
+    },
+    {
+      "id": "label-crews",
+      "name": "Label: The workers were organized in crews with names.",
+      "equipment": "card"
+    },
+    {
+      "id": "label-happy",
+      "name": "Label: All the workers were friends of the king.",
+      "equipment": "card"
+    },
+    {
+      "id": "cut-pyramid",
+      "name": "Pyramid of Khufu",
+      "equipment": "study-model",
+      "model": "khufu-pyramid"
     }
   ],
   "stages": [
@@ -204,6 +225,49 @@
           "feedback": "The stone shows which languages were written. It does not show how many people could read."
         }
       ]
+    },
+    {
+      "id": "crew-stage",
+      "title": "A trace inside the pyramid",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "pyramid-open",
+          "instruction": "Cut the pyramid open.",
+          "action": "set",
+          "target": "cut-pyramid",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of its settings.",
+          "feedback": "Set the view to cut open."
+        },
+        {
+          "id": "pyramid-trace",
+          "instruction": "Look closely at the words that the workers left.",
+          "action": "inspect",
+          "target": "cut-pyramid-crew-names",
+          "check": {
+            "type": "done"
+          },
+          "hint": "They are red, and they lie above the King’s Chamber.",
+          "find": true
+        },
+        {
+          "id": "label-the-crew",
+          "instruction": "Lay a label that these words support on the sheet “Label for the pyramid”.",
+          "action": "place",
+          "target": "label-crews",
+          "to": "pyramid-sheet",
+          "check": {
+            "type": "done"
+          },
+          "hint": "What does a name such as “Friends of Khufu” show? What does it not show?",
+          "feedback": "A name on a wall can’t show that. What does it tell you for sure?"
+        }
+      ]
     }
   ],
   "hazards": [],
@@ -214,7 +278,8 @@
       "safety": 0,
       "time": 0
     },
-    "targetMinutes": 18,
+    "targetMinutes": 22,
     "passScore": 0.7
-  }
+  },
+  "sources": ["smart-khufu", "nova-builders", "natgeo-ramps"]
 }
