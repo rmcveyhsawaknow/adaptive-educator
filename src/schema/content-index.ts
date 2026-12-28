@@ -1,5 +1,6 @@
 import type { Course, Pathway, Subject } from './content.ts'
-import type { StateCode } from './state-names.ts'
+import type { Coverage } from './coverage.ts'
+import type { StateCode, StateSubject } from './state-names.ts'
 import type { StateFacts } from './states.ts'
 
 /** What the app knows about every course before it opens one. */
@@ -56,5 +57,17 @@ export interface ContentIndex {
   pathways: PathwayCard[]
 }
 
+type CoverageEntry = NonNullable<Coverage['subjects'][StateSubject]>[number]
+/** The page counts what is covered and names what is missing. */
+export type CoverageCount = Omit<CoverageEntry, 'covered' | 'part' | 'courses'> & {
+  covered: number
+  part: number
+  courses: { id: string; title: string }[]
+}
+export interface StateCoverage {
+  updated: string
+  subjects: Partial<Record<StateSubject, CoverageCount[]>>
+}
+
 /** The facts about each state, by postal code, with the shared standards by name. */
-export type StateList = Partial<Record<StateCode, StateFacts>>
+export type StateList = Partial<Record<StateCode, StateFacts & { coverage?: StateCoverage }>>

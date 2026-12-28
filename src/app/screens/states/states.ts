@@ -1,26 +1,34 @@
 import './states.css'
-import { button, card, el, icon, loading, note, uniqueId, type Child } from '../../../ui'
+import { button, card, el, icon, loading, note, uniqueId, type Child, type IconName } from '../../../ui'
 import { STATE_SUBJECTS, STATES, type StateCode, type StateSubject } from '../../../schema/state-names.ts'
 import type { StateFacts } from '../../../schema/states.ts'
-import type { StateList } from '../../../schema/content-index.ts'
+import type { CoverageCount, StateCoverage, StateList } from '../../../schema/content-index.ts'
 import { OldVersionError } from '../../content.ts'
+import { hrefTo } from '../../router.ts'
 import type { ShowScreen } from '../../screen.ts'
 import {
   aboutDocument,
   amountInWords,
   AREA_NAMES,
+  capital,
+  COVERAGE_WORDS,
+  coverageInWords,
+  coverageWord,
   dayInWords,
   fitsGrades,
   GRADE_BANDS,
+  gradesInWords,
   groupTests,
   isOld,
   listed,
   endOfTest,
   notFoundInWords,
   notSetInWords,
+  sumCoverage,
   testRule,
   whoGraduates,
   whoTakes,
+  type CoverageWord,
   type Diploma,
   type GradeChoice,
   type StateDocument,
@@ -54,8 +62,89 @@ const proof = ({ link, source, checked }: Read, label: string, about?: string): 
   ),
 ]
 
+const WORD_ICONS: Record<CoverageWord, IconName> = {
+  covered: 'check',
+  part: 'half',
+  missing: 'minus',
+  unchecked: 'help',
+}
+const wordOf = (entries: readonly CoverageCount[]) => {
+  const word = coverageWord(sumCoverage(entries))
+  return el('span', { class: 'state-word' }, icon(WORD_ICONS[word]), COVERAGE_WORDS[word])
+}
+const fitting = (entries: readonly CoverageCount[] | undefined, grades: GradeChoice) =>
+  (entries ?? []).filter((entry) => fitsGrades(entry.grades, grades))
+
+/** How one subject is covered: grade by grade with what is missing, then the courses, then what was compared. */
+function coveragePart(entries: readonly CoverageCount[]): Child[] {
+  if (entries.length === 0) return []
+  const byId = new Map(entries.flatMap(({ courses }) => courses).map((course) => [course.id, course.title]))
+  const documents = new Map(entries.map(({ document, older }) => [document.title, { ...document, older }]))
+  return [
+    ...entries.map((entry) =>
+      el(
+        'div',
+        { class: 'state-grade' },
+        el('h4', {}, capital(gradesInWords(entry.grades))),
+        wordOf([entry]),
+        el('p', {}, coverageInWords(sumCoverage([entry]))),
+        entry.missing.length > 0 && el('p', {}, `Not covered yet: ${entry.missing.join(', ')}`),
+        text(entry.note),
+      ),
+    ),
+    byId.size > 0 && el('h4', {}, 'Courses that cover these'),
+    bullets(
+      [...byId].map(([id, title]) => el('a', { href: hrefTo({ name: 'course', course: id }) }, title)),
+    ),
+    el('h4', {}, 'What we compared with'),
+    ...[...documents.values()].flatMap(({ title, link, older }) => [
+      link ? officialLink(link, title) : el('p', {}, title),
+      !!older &&
+        el('p', {}, 'The state has a newer version of this document. We have not compared with it yet.'),
+    ]),
+    el('h4', {}, 'What the state says'),
+  ]
+}
+
+/** All subjects by grade band, for wide screens. The cards below it say the same, with more. */
+function coverageTable({ subjects }: StateCoverage, state: string): HTMLElement {
+  const bands = Object.keys(GRADE_BANDS) as (keyof typeof GRADE_BANDS)[]
+  const head = (words: string, scope: 'col' | 'row') => el('th', { scope }, words)
+  return el(
+    'table',
+    { class: 'state-table' },
+    el('caption', { class: 'only-read' }, `How our courses fit ${state}, by subject and grades`),
+    el('thead', {}, el('tr', {}, head('Subject', 'col'), ...bands.map((band) => head(band, 'col')))),
+    el(
+      'tbody',
+      {},
+      ...STATE_SUBJECTS.map((subject) =>
+        el(
+          'tr',
+          {},
+          head(AREA_NAMES[subject], 'row'),
+          ...bands.map((band) => el('td', {}, wordOf(fitting(subjects[subject], band)))),
+        ),
+      ),
+    ),
+  )
+}
+
+const whatWordsMean = () =>
+  opening(
+    'What the four words mean',
+    'And who compared the courses',
+    bullets([
+      'Covered: our courses teach, practice and test every state standard counted here.',
+      'Partly: some are not covered yet or not checked, or only part of a standard is taught.',
+      'Not covered yet: we compared, and no course teaches it.',
+      'Not checked: we do not know yet.',
+      'AI reviewers in four roles read the courses. They are not licensed teachers.',
+    ]),
+  )
+
 /** A heading that opens what is below it. On paper everything is open (states.css). */
-function opening(title: string, detail: string, ...content: Child[]): HTMLElement {
+function opening(title: string, detail: string | Child[], ...content: Child[]): HTMLElement {
   const id = uniqueId('state')
   const panel = el('div', { id, class: 'state-panel closed' }, ...content)
   const handle = el(
@@ -68,7 +157,13 @@ function opening(title: string, detail: string, ...content: Child[]): HTMLElemen
     const closed = panel.classList.toggle('closed')
     handle.setAttribute('aria-expanded', String(!closed))
   })
-  return el('div', { class: 'card state-opening' }, el('h3', {}, handle), small(detail), panel)
+  return el(
+    'div',
+    { class: 'card state-opening' },
+    el('h3', {}, handle),
+    ...(typeof detail === 'string' ? [small(detail)] : detail),
+    panel,
+  )
 }
 
 type NotFound = Extract<StateFacts['tests'], { status: 'not-found' }>
@@ -96,9 +191,11 @@ function subjectCard(
   subject: StateSubject,
   facts: StateFacts,
   grades: GradeChoice,
+  coverage: StateCoverage | undefined,
 ): HTMLElement {
   const entry = facts.standards[subject]
   const title = AREA_NAMES[subject]
+  const counts = fitting(coverage?.subjects[subject], grades)
   if (entry.status === 'not-found') return opening(title, 'Not found', ...notFound(entry))
   if (entry.status === 'none')
     return opening(
@@ -113,7 +210,12 @@ function subjectCard(
     return opening(title, 'None for these grades', el('p', {}, 'We found standards for other grades only.'))
   return opening(
     title,
-    documents.length === 1 ? documents[0].title : `${documents.length} documents`,
+    coverage
+      ? [wordOf(counts), small(coverageInWords(sumCoverage(counts)))]
+      : documents.length === 1
+        ? documents[0].title
+        : `${documents.length} documents`,
+    ...coveragePart(counts),
     ...documents.map(documentPart),
   )
 }
@@ -190,20 +292,28 @@ function graduation({ graduation: entry }: StateFacts, state: string): Child[] {
   return entry.diplomas.map(diplomaCard)
 }
 
-const factsOf = (facts: StateFacts, grades: GradeChoice): Child[] => [
+const factsOf = (facts: StateFacts & { coverage?: StateCoverage }, grades: GradeChoice): Child[] => [
   el('h2', {}, facts.name),
-  note(
-    'info',
-    'We have not compared our courses with this state yet. You can read what the state asks for.',
-  ),
+  !facts.coverage &&
+    note(
+      'info',
+      'We have not compared our courses with this state yet. You can read what the state asks for.',
+    ),
   grades !== 'all' &&
     el(
       'p',
       {},
       `Shown for grades ${grades}. Tests at the end of a course are always shown, because they have no fixed grade.`,
     ),
-  el('h2', {}, `What ${facts.name} asks students to learn`),
-  ...STATE_SUBJECTS.map((subject) => subjectCard(facts.name, subject, facts, grades)),
+  el(
+    'h2',
+    {},
+    facts.coverage ? `How our courses fit ${facts.name}` : `What ${facts.name} asks students to learn`,
+  ),
+  !!facts.coverage && grades === 'all' && coverageTable(facts.coverage, facts.name),
+  ...STATE_SUBJECTS.map((subject) => subjectCard(facts.name, subject, facts, grades, facts.coverage)),
+  !!facts.coverage && whatWordsMean(),
+  !!facts.coverage && small(`Compared on ${dayInWords(facts.coverage.updated)}.`),
   el('h2', {}, `What ${facts.name} tests`),
   ...testCards(facts, facts.name, grades),
   el('h2', {}, 'To graduate'),

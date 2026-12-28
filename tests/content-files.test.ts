@@ -62,3 +62,33 @@ it('puts the facts of all states in one file, with shared standards by name', ()
   ])
   expect(math.status === 'found' && math.documents[0].source).toMatch(/^https:/)
 })
+
+it('counts what is covered and names what is missing and the courses', () => {
+  const { course } = [...library.courses.values()].find(({ course }) => course.status === 'published')!
+  const entry = {
+    grades: [4],
+    document: { title: 'Math' },
+    total: 5,
+    covered: ['a', 'b'],
+    part: ['c'],
+    missing: ['d'],
+  }
+  const coverage = new Map([
+    [
+      'ca',
+      {
+        id: 'ca' as const,
+        updated: '2026-12-28',
+        subjects: { math: [{ ...entry, courses: [course.id] }] },
+      },
+    ],
+  ])
+  const list = buildStates({ ...library, coverage })
+  expect(list.ca!.coverage).toEqual({
+    updated: '2026-12-28',
+    subjects: {
+      math: [{ ...entry, covered: 2, part: 1, courses: [{ id: course.id, title: course.title }] }],
+    },
+  })
+  expect(list.tx).not.toHaveProperty('coverage')
+})

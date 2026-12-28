@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
   aboutDocument,
+  coverageInWords,
+  coverageWord,
   fitsGrades,
   endOfTest,
   gradesInWords,
@@ -134,4 +136,26 @@ it('puts tests together only when everything said about them is the same', () =>
     test({ id: 'd', until: 2027 }),
   ])
   expect(groups.map((group) => group.map(({ id }) => id))).toEqual([['a', 'c'], ['b'], ['d']])
+})
+
+describe('coverage', () => {
+  const sum = (total: number, covered = 0, part = 0, missing = 0) => ({ total, covered, part, missing })
+  it.each([
+    ['covered', sum(3, 3)],
+    ['missing', sum(3, 0, 0, 3)],
+    ['part', sum(3, 2)],
+    ['part', sum(3, 0, 1, 2)],
+    ['part', sum(3, 1, 0, 2)],
+    ['unchecked', sum(3)],
+    ['unchecked', sum(3, 0, 0, 2)],
+    ['unchecked', sum(0)],
+  ])('is "%s" for %j', (word, counts) => expect(coverageWord(counts)).toBe(word))
+
+  it('never counts what nobody compared as missing', () => {
+    expect(coverageInWords(sum(10, 3, 2, 1))).toBe(
+      '3 of 10 state standards covered, 2 in part, 1 not covered yet, 4 not checked yet.',
+    )
+    expect(coverageInWords(sum(2, 2))).toBe('2 of 2 state standards covered.')
+    expect(coverageInWords(sum(0))).toBe('We have not compared this yet.')
+  })
 })

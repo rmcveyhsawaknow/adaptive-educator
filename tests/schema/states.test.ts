@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { readContentFolder } from '../../scripts/content-files'
 import { gapsOf, linkProblems, statesWithoutFacts } from '../../scripts/states'
 import { STATE_SUBJECTS, STATES } from '../../src/schema/states'
 import { validateContent } from '../../src/schema/validate'
@@ -275,6 +276,57 @@ describe('links to a state', () => {
     expect(linkProblems(states, { 'education.example.gov': 'A test.' })).toEqual([])
     expect(linkProblems(states, {})).toEqual([
       { file, path: 'agency.link', message: expect.stringContaining('Add education.example.gov') },
+    ])
+  })
+})
+
+describe('coverage of a state', () => {
+  const COVERAGE = 'standards/coverage/tx.json'
+  const entry = () => ({
+    grades: [4],
+    document: { title: 'Math standards' },
+    total: 4,
+    covered: ['a'] as string[],
+    part: ['b'],
+    missing: ['c'],
+    courses: ['fractions'],
+  })
+  const courseText = (status: string) =>
+    readContentFolder('content')
+      .get('courses/fractions/course.json')!
+      .replace('"status": "published"', `"status": "${status}"`)
+  const problemsOf = (over: object, status = 'published', state = true) => {
+    const files = readContentFolder('content')
+    files.set('courses/fractions/course.json', courseText(status))
+    if (!state) files.delete('standards/states/tx.json')
+    const file = { id: 'tx', updated: '2026-12-28', subjects: { math: [{ ...entry(), ...over }] } }
+    files.set(COVERAGE, JSON.stringify(file))
+    return validateContent(files)
+      .problems.filter((problem) => problem.file === COVERAGE)
+      .map(({ path, message }) => `${path}: ${message}`)
+  }
+
+  it('passes with counts that fit', () => {
+    expect(problemsOf({})).toEqual([])
+    expect(problemsOf({ covered: [], part: [], courses: undefined, older: true })).toEqual([])
+  })
+
+  it.each<[string, object, string]>([
+    ['a code in two lists', { missing: ['a'] }, 'more than one of the lists'],
+    ['more codes than the total', { total: 2 }, 'more than the total'],
+    ['covered codes without a course', { courses: undefined }, 'Name the courses'],
+    ['a course that does not exist', { courses: ['nope'] }, 'no published course "nope"'],
+    ['an entry without a document', { document: undefined }, 'math[0].document'],
+  ])('refuses %s', (_, over, expected) => {
+    const found = problemsOf(over)
+    expect(found).toHaveLength(1)
+    expect(found[0]).toContain(expected)
+  })
+
+  it('refuses a draft course and a state without facts', () => {
+    expect(problemsOf({}, 'draft')).toEqual([expect.stringContaining('no published course')])
+    expect(problemsOf({}, 'published', false)).toEqual([
+      expect.stringContaining('no standards/states/tx.json'),
     ])
   })
 })

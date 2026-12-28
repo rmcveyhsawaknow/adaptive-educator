@@ -28,6 +28,7 @@ import {
   type Subject,
   type Wing,
 } from './content.ts'
+import { coverageSchema, type Coverage } from './coverage.ts'
 import { stateSchema, type StateFacts } from './states.ts'
 import { checkSkills } from '../engine/skill-graph.ts'
 
@@ -60,6 +61,8 @@ export interface ContentLibrary {
   models: Map<string, StudyModel>
   /** What each US state asks for, by postal code. */
   states: Map<string, StateFacts>
+  /** How much of it the courses cover, by postal code. */
+  coverage: Map<string, Coverage>
 }
 
 export interface ContentResult {
@@ -107,6 +110,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     pathways: new Map(),
     models: new Map(),
     states: new Map(),
+    coverage: new Map(),
   }
   const problems: ContentProblem[] = []
   const report: Report = (file, path, message) => problems.push({ file, path: formatPath(path), message })
@@ -150,6 +154,12 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     if (state) {
       const facts = read(file, stateSchema, state[1])
       if (facts) library.states.set(state[1], facts)
+      continue
+    }
+    const coverage = /^standards\/coverage\/([^/]+)\.json$/.exec(file)
+    if (coverage) {
+      const counts = read(file, coverageSchema, coverage[1])
+      if (counts) library.coverage.set(coverage[1], counts)
       continue
     }
     // Reference lists of standards codes. They have their own format and owner (#44).
@@ -214,6 +224,7 @@ export function validateContent(files: ReadonlyMap<string, string>): ContentResu
     if (!files.has(`subjects/${id}.json`)) report(file, ['subject'], `There is no subjects/${id}.json`)
   }
 
+  checkCoverage(library, report)
   checkStates(library.states, files.get('standards/sources.json'), report)
   checkSkillFiles(library.skills, skillsBroken, checkSubject, report)
   const knownSkills = new Set([...library.skills.values()].flatMap((file) => file.skills.map((s) => s.id)))
@@ -346,6 +357,21 @@ function checkStates(states: ReadonlyMap<string, StateFacts>, sources: string | 
               `There is no "${id}" in standards/sources.json`,
             )
         })
+}
+
+/** The page shows coverage beside the facts, and links to courses that learners can open. */
+function checkCoverage({ states, coverage, courses }: ContentLibrary, report: Report) {
+  for (const [code, { subjects }] of coverage) {
+    const file = `standards/coverage/${code}.json`
+    if (!states.has(code)) report(file, ['id'], `There is no standards/states/${code}.json`)
+    for (const [subject, entries] of Object.entries(subjects))
+      entries.forEach(({ courses: named = [] }, i) =>
+        named.forEach((id, j) => {
+          if (courses.get(id)?.course.status !== 'published')
+            report(file, ['subjects', subject, i, 'courses', j], `There is no published course "${id}"`)
+        }),
+      )
+  }
 }
 
 function checkSkillFiles(

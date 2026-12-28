@@ -88,3 +88,23 @@ The standard one comes first. Add others that the state offers to everyone, and 
 | `note` | Optional, for example that the total is our sum |
 
 May be open: `classOf`, `unit`, `total`, `subjects`, `test`.
+
+## How much our courses cover
+
+One file for each state in `content/standards/coverage/`, such as `tx.json`. A script writes them from the course evaluations ([#350](https://github.com/rmcveyhsawaknow/adaptive-educator/issues/350)), so do not edit them by hand. The content check tests the form. A state without a file, or a subject that is not in it, is shown as not compared.
+
+`updated` is the day the script ran. `subjects` has a list for each subject, with one entry for each grade or group of grades:
+
+| Field | Meaning |
+| --- | --- |
+| `grades` | Grades as numbers, such as `[6, 7, 8]` |
+| `document` | The `title` of the state document that was compared, and its `link` when we have one |
+| `older` | `true` when the state has a newer version than this document |
+| `total` | How many different codes the document has for these grades |
+| `covered`, `part`, `missing` | Lists of the state's codes. Each code stands in one list only |
+| `courses` | Ids of the published courses behind `covered` and `part` |
+| `note` | Optional, in plain words for parents. For example that one code stands for several standards |
+
+`missing` holds only codes that were compared and that no published course teaches. What is in no list is shown as not checked yet. A code that stands for several standards is `covered` only when all of them are.
+
+The page uses one word: Covered when every code is covered, Not covered yet when every code is missing, Partly when any code is covered or partly covered, and otherwise Not checked.

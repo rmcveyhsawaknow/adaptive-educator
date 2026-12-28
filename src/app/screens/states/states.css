@@ -64,6 +64,35 @@
 .state-opening h3 [aria-expanded='true'] .icon {
   rotate: 90deg;
 }
+.state-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-weight: 700;
+}
+.state-word > .icon {
+  flex: none;
+}
+.state-grade {
+  display: grid;
+  gap: var(--gap-small);
+}
+.state-table {
+  display: none;
+  width: 100%;
+  border-collapse: collapse;
+}
+.state-table :is(th, td) {
+  padding: var(--gap-small);
+  border-block-end: 1px solid var(--hairline);
+  text-align: start;
+  vertical-align: top;
+}
+@media (min-width: 56.25rem) {
+  .state-table {
+    display: table;
+  }
+}
 @media screen {
   .state-panel.closed {
     display: none;

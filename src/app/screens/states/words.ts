@@ -1,4 +1,5 @@
 // Puts the facts about a state into words. Pure, so it runs in tests.
+import type { CoverageCount } from '../../../schema/content-index.ts'
 import type { StateFacts } from '../../../schema/states.ts'
 import type { DiplomaArea, StateSubject } from '../../../schema/state-names.ts'
 
@@ -61,7 +62,7 @@ const fall = (year: number) => new Date(year, 7, 1)
 const spring = (year: number) => new Date(year, 6, 1)
 const isAhead = (day: Date, now: Date) => day > now
 
-const capital = (text: string) => text[0].toUpperCase() + text.slice(1)
+export const capital = (text: string) => text[0].toUpperCase() + text.slice(1)
 
 /** What a document says about itself, one sentence for each fact. */
 export function aboutDocument(facts: StateDocument, now = new Date()): string[] {
@@ -164,4 +165,48 @@ export function groupTests(tests: readonly StateTest[]): StateTest[][] {
     groups.set(key, [...(groups.get(key) ?? []), test])
   }
   return [...groups.values()]
+}
+
+export type CoverageWord = 'covered' | 'part' | 'missing' | 'unchecked'
+export const COVERAGE_WORDS: Record<CoverageWord, string> = {
+  covered: 'Covered',
+  part: 'Partly',
+  missing: 'Not covered yet',
+  unchecked: 'Not checked',
+}
+
+export interface CoverageSum {
+  total: number
+  covered: number
+  part: number
+  missing: number
+}
+export const sumCoverage = (entries: readonly CoverageCount[]): CoverageSum =>
+  entries.reduce(
+    (sum, { total, covered, part, missing }) => ({
+      total: sum.total + total,
+      covered: sum.covered + covered,
+      part: sum.part + part,
+      missing: sum.missing + missing.length,
+    }),
+    { total: 0, covered: 0, part: 0, missing: 0 },
+  )
+
+/** One word for some standards. A code nobody compared never counts as missing. */
+export function coverageWord({ total, covered, part, missing }: CoverageSum): CoverageWord {
+  if (total > 0 && covered === total) return 'covered'
+  if (total > 0 && missing === total) return 'missing'
+  return covered + part > 0 ? 'part' : 'unchecked'
+}
+
+export function coverageInWords({ total, covered, part, missing }: CoverageSum): string {
+  if (total === 0) return 'We have not compared this yet.'
+  const rest = total - covered - part - missing
+  const parts = [
+    `${covered} of ${total} state standards covered`,
+    part > 0 && `${part} in part`,
+    missing > 0 && `${missing} not covered yet`,
+    rest > 0 && `${rest} not checked yet`,
+  ].filter((text) => typeof text === 'string')
+  return `${parts.join(', ')}.`
 }
