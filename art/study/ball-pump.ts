@@ -13,15 +13,14 @@ import type { Pose, StudySource, Tier } from './kit.ts'
 import {
   DOTS,
   flapsAt,
+  freshAt,
   flatAt,
   FLOOR,
   heightAt,
   leavesAt,
   pistonAt,
   PISTON,
-  PULL,
   PUSH,
-  restAt,
   SPREAD,
   TRAVEL,
   UP,
@@ -268,13 +267,10 @@ export function build(tier: Tier): StudySource {
       made[`air-${i}`] = { position, scale: new Vector3(gone, gone, gone).max(HIDDEN.scale!) }
 
       // New air falls in through the cap once the piston is below its place. Then the piston goes up past it.
-      const room = i === 0 ? restAt(0) + 0.0135 : restAt(i)
       const start = PUSH[1] - 0.05 - 0.036 * i
-      const fall = between(phase, start, start + 0.08)
-      const last = i === 0 ? between(phase, PULL[0] + 0.05, PULL[0] + 0.09) * 0.0135 : 0
       const grown = between(phase, start - 0.02, start)
       made[`next-${i}`] = {
-        position: new Vector3(xOf(i), UP + 0.038 - (UP + 0.038 - room) * fall - last, 0),
+        position: new Vector3(xOf(i), freshAt(i, phase, UP + 0.038), 0),
         scale: new Vector3(grown, grown, grown).max(HIDDEN.scale!),
       }
     }
