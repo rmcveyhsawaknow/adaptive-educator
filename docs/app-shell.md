@@ -14,6 +14,7 @@ The shell (`src/app/shell.ts`) opens the store, follows the address, and draws t
 | `#course`                                               | All courses                              |
 | `#course=<id>`                                          | One course                               |
 | `#course=<id>&lesson=<id>`, also `lab` and `assessment` | One activity                             |
+| `#course=<id>&example=<id>` | An industry example of the course |
 | `#strengths`                                            | Strengths                                |
 | `#pathway`, `#pathway=<id>`                             | Pathways                                 |
 | `#settings` | Settings |
