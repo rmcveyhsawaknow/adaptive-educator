@@ -1,0 +1,308 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "who-gets-in",
+  "title": "Who gets in?",
+  "summary": "Find out what decides whether a person can use a technology at all.",
+  "skills": ["computing.design.who-it-helps"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 11,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-user",
+        "type": "choice",
+        "skills": ["computing.design.user-needs"],
+        "prompt": "A team tests its app with five people. Four can’t find the start button. What comes first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "new colors",
+            "feedback": "Did the colors stop anyone?"
+          },
+          {
+            "id": "b",
+            "text": "a longer guide",
+            "feedback": "People should find the start without a guide."
+          },
+          {
+            "id": "c",
+            "text": "the start button"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What stopped the four?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Fix first what stops people.",
+        "difficulty": 1.4
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "It works. For whom?",
+      "body": "“Please hand in your homework online.” For most of the class, this takes a minute. Ivy lives in a valley without internet. Tom shares one phone with two brothers. Hana has a good laptop, but the website exists only in English, and she is still learning it. The website itself works perfectly. Does it?"
+    },
+    {
+      "id": "factors",
+      "type": "text",
+      "title": "Six things that decide",
+      "body": "*Access* means that you can get to a thing and use it. It depends on more than design.\n\n- **Price:** Can people pay for it, each month?\n- **Network:** Is there internet or power?\n- **Device:** Is an old phone enough? Is it shared?\n- **Language:** Can they read it?\n- **Skills:** Has anyone shown them how?\n- **Design:** Can people with a disability use it?",
+      "sources": ["itu-2025", "w3c-principles"]
+    },
+    {
+      "id": "online",
+      "type": "image",
+      "title": "Who is online?",
+      "image": {
+        "src": "media/online.svg",
+        "alt": "A bar chart of people who use the internet. High-income countries 94%, low-income countries 23%, cities 85%, rural areas 58%."
+      },
+      "body": "In 2025, about 6 billion people used the internet. About 2.2 billion did not. It depends a lot on where you live and on the income of your country. In about 6 of 10 low- and middle-income countries, being online still costs too much, says the ITU. This is an agency of the United Nations.",
+      "sources": ["itu-2025"]
+    },
+    {
+      "id": "cash",
+      "type": "text",
+      "title": "No cash, please",
+      "body": "It is not only about the internet. Some stores take no cash. Many shops like this: it is quick, and there is no cash to steal. But in 2023, about 5.6 million homes in the United States had no bank account. That is about 4 of 100. Many of them use only cash, and they can’t buy in such a store. Some states, such as Massachusetts and New Jersey, have a rule that stores must take cash.",
+      "sources": ["fdic-2023", "komo-cash"]
+    },
+    {
+      "id": "second",
+      "type": "text",
+      "title": "A second way in",
+      "body": "What can designers do? Keep a *second way in*. A phone number beside the website. A paper form. A page that also loads on an old phone. Free computers in the library, and someone there who helps. A second way costs money. But without it, the people who need help most often stay outside."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Think of a bus company in Nairobi, the capital of Kenya. (The story is made up.) It wants to sell passes only in an app. Go through the six points. Who would stay outside?",
+      "work": [
+        "Device and price: people without a smartphone, and children.",
+        "Skills and design: people who have never used an app, and blind people if it does not work with a screen reader.",
+        "Language: visitors and new neighbors."
+      ],
+      "answer": "The company can keep the app, because it is handy for many. It also sells passes at the bus station, for cash. That is the second way in."
+    },
+    {
+      "id": "try-factor",
+      "type": "check",
+      "title": "What is missing?",
+      "item": {
+        "id": "which-factor",
+        "type": "match",
+        "skills": ["computing.design.who-it-helps"],
+        "prompt": "Match each story with what keeps the person out.",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "The plan costs more than the family can pay.",
+            "right": "price"
+          },
+          {
+            "id": "p2",
+            "left": "The app needs a phone from this year.",
+            "right": "device"
+          },
+          {
+            "id": "p3",
+            "left": "No one has shown Omar how it works.",
+            "right": "skills"
+          },
+          {
+            "id": "p4",
+            "left": "The nearest cable ends 20 miles away.",
+            "right": "network"
+          }
+        ],
+        "hints": [
+          {
+            "text": "What would each person need to get in?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "To help, you first have to know what is missing.",
+        "difficulty": 1.35,
+        "sources": ["itu-2025"]
+      },
+      "others": [
+        {
+          "id": "rural-offline",
+          "type": "numeric",
+          "skills": ["computing.design.who-it-helps"],
+          "prompt": "In rural areas, 58 of 100 people in the world are online. How many of 100 are *not*?",
+          "answer": 42,
+          "hints": [
+            {
+              "text": "All people are 100.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "100 − 58 = 42. In cities, it is only 15.",
+          "difficulty": 0.9,
+          "sources": ["itu-2025"],
+          "mistakes": [
+            {
+              "answer": 58,
+              "feedback": "These are the people who are online."
+            },
+            {
+              "answer": 15,
+              "feedback": "This is the number for cities."
+            }
+          ]
+        },
+        {
+          "id": "still-out",
+          "type": "choice",
+          "skills": ["computing.design.who-it-helps"],
+          "prompt": "A health app is free, it comes in twelve languages, and it works with a screen reader. It needs the newest phone. Who is still left out?",
+          "options": [
+            {
+              "id": "a",
+              "text": "people with older phones"
+            },
+            {
+              "id": "b",
+              "text": "people who speak Spanish",
+              "feedback": "It comes in twelve languages."
+            },
+            {
+              "id": "c",
+              "text": "people who are blind",
+              "feedback": "It works with a screen reader."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Which of the six points is not solved?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Good design does not help if the device is missing.",
+          "difficulty": 1.8
+        }
+      ]
+    },
+    {
+      "id": "try-second",
+      "type": "check",
+      "title": "A second way",
+      "item": {
+        "id": "clinic",
+        "type": "choice",
+        "skills": ["computing.design.who-it-helps"],
+        "prompt": "A clinic lets people make appointments only on its website. Which change opens the door for the most people?",
+        "options": [
+          {
+            "id": "a",
+            "text": "a nicer website",
+            "feedback": "It is still only a website."
+          },
+          {
+            "id": "b",
+            "text": "a phone number as well"
+          },
+          {
+            "id": "c",
+            "text": "longer opening hours",
+            "feedback": "People still need the website to get in."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Who can’t use a website at all?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "A second way helps people without internet or a computer. A desk for people who walk in would help even more.",
+        "difficulty": 1.4
+      },
+      "others": [
+        {
+          "id": "homework-online",
+          "type": "choice",
+          "skills": ["computing.design.who-it-helps"],
+          "prompt": "Ivy has no internet at home. Which change helps her with online homework?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a longer text on the website",
+              "feedback": "She can’t open it at home."
+            },
+            {
+              "id": "b",
+              "text": "a new password",
+              "feedback": "She can’t get to the website."
+            },
+            {
+              "id": "c",
+              "text": "pages she can take home"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What works without internet?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Files on a USB drive or on paper work without a network.",
+          "difficulty": 0.95
+        },
+        {
+          "id": "free-tablets",
+          "type": "choice",
+          "skills": ["computing.design.who-it-helps"],
+          "prompt": "A town gives a free tablet with internet to each family that has none. After a month, most of them lie in a drawer. What was most likely forgotten?",
+          "options": [
+            {
+              "id": "a",
+              "text": "help to learn it"
+            },
+            {
+              "id": "b",
+              "text": "the price",
+              "feedback": "They were free."
+            },
+            {
+              "id": "c",
+              "text": "the network",
+              "feedback": "Internet came with them."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Price, network and device are solved. What is left?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A device is only a part of access. People also need the skills, and a reason to use it.",
+          "difficulty": 1.85
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Who is outside?",
+      "body": "Think of something you do online each week. Who in your family or your street could not do it? What keeps them out?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, in “New machines, new questions”, a robot drives down the sidewalk."
+    }
+  ]
+}
