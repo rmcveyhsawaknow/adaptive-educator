@@ -13,7 +13,7 @@
       "id": "check-iv",
       "type": "numeric",
       "skills": ["science.chemistry.solution-amounts"],
-      "prompt": "A bag for a drip holds 500 mL of salt water with 0.154 mol/L. How many mmol of salt are in it?",
+      "prompt": "An IV bag holds 500 mL of salt water with 0.154 mol/L. How many mmol of salt are in it?",
       "answer": 77,
       "unit": "mmol",
       "hints": [
@@ -32,6 +32,10 @@
         },
         {
           "answer": 3247,
+          "feedback": "Multiply the volume by the concentration."
+        },
+        {
+          "answer": 3246.75,
           "feedback": "Multiply the volume by the concentration."
         }
       ]
@@ -94,31 +98,31 @@
       "id": "check-yield-high",
       "type": "choice",
       "skills": ["science.chemistry.solution-amounts"],
-      "prompt": "A student filters and weighs a product, and finds a yield of 112%. What is the most likely reason?",
+      "prompt": "A student filters and weighs a product, and finds a yield of 112%. What should the student do next?",
       "options": [
         {
           "id": "a",
-          "text": "The limiting reactant was used up completely.",
-          "feedback": "That gives 100% at most."
+          "text": "Dry the product longer, and weigh it again."
         },
         {
           "id": "b",
-          "text": "A part of the product stayed on the filter.",
-          "feedback": "Then the yield would be too low."
+          "text": "Report 112%, because the reaction went very well.",
+          "feedback": "No more can form than the limiting reactant allows."
         },
         {
           "id": "c",
-          "text": "The product is still wet."
+          "text": "Add more of the limiting reactant to the beaker.",
+          "feedback": "This makes more product. It does not explain the extra mass."
         }
       ],
-      "answer": "c",
+      "answer": "a",
       "hints": [
         {
           "text": "What could add mass without being product?",
           "cost": 0.25
         }
       ],
-      "explanation": "No more can form than the limiting reactant allows. So something else is on the scale, such as water.",
+      "explanation": "More than 100% cannot form. So something else is on the scale, and most often it is water.",
       "difficulty": 2.4,
       "sources": ["yield"]
     },
@@ -130,12 +134,12 @@
       "options": [
         {
           "id": "a",
-          "text": "M is faster than N.",
+          "text": "M reaches its equilibrium faster than N does.",
           "feedback": "K says where a reaction ends, not how fast it gets there."
         },
         {
           "id": "b",
-          "text": "At equilibrium, M has mostly products, and N has mostly reactants."
+          "text": "M ends with mostly products, and N does not."
         },
         {
           "id": "c",
@@ -293,7 +297,7 @@
       "mistakes": [
         {
           "answer": 2,
-          "feedback": "The pH is a logarithm. One step is not a factor of 1."
+          "feedback": "This is the number of steps. Each step is a factor of 10."
         },
         {
           "answer": 20,
@@ -391,7 +395,7 @@
       "id": "check-curve",
       "type": "choice",
       "skills": ["science.chemistry.acids-buffers"],
-      "prompt": "A titration curve starts at pH 3.4. It is flat around pH 5.0 at 8 mL, and jumps at 16 mL. The jump is centered at pH 8.8. What can you tell about the acid?",
+      "prompt": "A titration curve starts at pH 3.0. It is flat around pH 5.0 at 8 mL, and jumps at 16 mL. The jump is centered at pH 8.8. What can you tell about the acid?",
       "options": [
         {
           "id": "a",
