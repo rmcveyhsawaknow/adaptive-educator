@@ -1,0 +1,365 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "grams-milligrams-micrograms",
+  "title": "Grams, milligrams, micrograms",
+  "summary": "Change units safely, and write a number so that nobody can misread it.",
+  "skills": ["health.dosage.care-units"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One dot",
+      "body": "A worker in a hospital finds a note: “Medicine A, 1.0 mg.” There is a crease in the paper, right through the dot. Is it 1 milligram, or 10?\n\nThis course teaches the arithmetic behind a dose, and how to notice an answer that cannot be right. **It teaches ideas and checks. It does not replace training with a qualified teacher, and nothing in it is a dose for a real person.** All orders and medicines are made up, and they have letters for names.",
+      "sources": ["ismp-list"]
+    },
+    {
+      "id": "ladder",
+      "type": "image",
+      "title": "Two steps of 1,000",
+      "image": {
+        "src": "media/ladder.svg",
+        "alt": "Three boxes in a row: gram, milligram, microgram. Each step to the right multiplies the number by 1,000. Each step to the left divides it by 1,000."
+      },
+      "body": "Medicines are weighed in grams (g), milligrams (mg) and **micrograms** (mcg). Each unit is 1,000 times smaller than the one before. When the unit gets smaller, the number gets larger, because you need more small pieces for the same amount.",
+      "sources": ["openrn"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "An order says 0.15 mg. The tablets are marked in micrograms. How many micrograms is it?",
+      "work": [
+        "From milligrams to micrograms, the unit gets smaller. So the number gets larger: multiply by 1,000.",
+        "0.15 × 1,000 = 150.",
+        "Check: 150 is larger than 0.15, and mcg is smaller than mg. That fits."
+      ],
+      "answer": "0.15 mg = 150 mcg.",
+      "sources": ["openrn"]
+    },
+    {
+      "id": "try-units",
+      "type": "check",
+      "title": "Change the unit",
+      "item": {
+        "id": "mg-to-mcg",
+        "type": "numeric",
+        "skills": ["health.dosage.care-units"],
+        "prompt": "An order says 0.4 mg. How many micrograms is it?",
+        "answer": 400,
+        "unit": "mcg",
+        "hints": [
+          {
+            "text": "Is a microgram larger or smaller than a milligram?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "0.4 × 1,000 = 400.",
+        "difficulty": 2.9,
+        "sources": ["openrn"],
+        "mistakes": [
+          {
+            "answer": 0.0004,
+            "feedback": "You divided. The unit gets smaller, so the number has to get larger."
+          },
+          {
+            "answer": 4,
+            "feedback": "You moved the decimal point one place. It takes three."
+          },
+          {
+            "answer": 40,
+            "feedback": "You moved the decimal point two places. It takes three."
+          },
+          {
+            "answer": 4000,
+            "feedback": "You moved the decimal point four places. It takes three."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "g-to-mg",
+          "type": "numeric",
+          "skills": ["health.dosage.care-units"],
+          "prompt": "How many milligrams are 1.5 grams?",
+          "answer": 1500,
+          "unit": "mg",
+          "hints": [
+            {
+              "text": "A milligram is smaller than a gram.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1.5 × 1,000 = 1,500.",
+          "difficulty": 2.4,
+          "sources": ["openrn"],
+          "mistakes": [
+            {
+              "answer": 0.0015,
+              "feedback": "You divided. The number has to get larger."
+            },
+            {
+              "answer": 15,
+              "feedback": "You moved the decimal point one place. It takes three."
+            },
+            {
+              "answer": 150,
+              "feedback": "You moved the decimal point two places. It takes three."
+            }
+          ]
+        },
+        {
+          "id": "mcg-to-g",
+          "type": "numeric",
+          "skills": ["health.dosage.care-units"],
+          "prompt": "How many grams are 250,000 micrograms?",
+          "answer": 0.25,
+          "unit": "g",
+          "hints": [
+            {
+              "text": "Go over milligrams. That makes two steps.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "250,000 mcg = 250 mg, and 250 mg = 0.25 g.",
+          "difficulty": 3.4,
+          "sources": ["openrn"],
+          "mistakes": [
+            {
+              "answer": 250,
+              "feedback": "This is the number of milligrams. One more step."
+            },
+            {
+              "answer": 2.5,
+              "feedback": "Divide by 1,000 twice."
+            },
+            {
+              "answer": 25,
+              "feedback": "Divide by 1,000 twice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zeros",
+      "type": "image",
+      "title": "Write it so that nobody can misread it",
+      "image": {
+        "src": "media/zeros.svg",
+        "alt": "Table. 1.0 mg can be misread as 10 mg: write 1 mg. .5 mg as 5 mg: write 0.5 mg. µg as mg: write mcg. 100000 units: write 100,000 units."
+      },
+      "body": "Even a right number can hurt someone when it is misread. The Institute for Safe Medication Practices collects such cases. Its advice, in short: a zero *before* the decimal point always, a zero *after* a whole number never. Write *mcg* and *units* in full view, and use a comma in large numbers.",
+      "sources": ["ismp-list"]
+    },
+    {
+      "id": "try-write",
+      "type": "check",
+      "title": "Which note is safest?",
+      "item": {
+        "id": "safest-note",
+        "type": "choice",
+        "skills": ["health.dosage.care-units"],
+        "prompt": "The dose is half a milligram. Which note is safest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.5 mg"
+          },
+          {
+            "id": "b",
+            "text": ".5 mg",
+            "feedback": "If the point is overlooked, this turns into 5 mg."
+          },
+          {
+            "id": "c",
+            "text": "0.50 mg",
+            "feedback": "The zero at the end adds nothing, and it can be misread as 50."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Which zeros protect, and which are a risk?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "One zero in front protects the decimal point. A zero at the end only adds a risk.",
+        "difficulty": 2.9,
+        "sources": ["ismp-list", "openrn"]
+      },
+      "others": [
+        {
+          "id": "why-not-1-0",
+          "type": "choice",
+          "skills": ["health.dosage.care-units"],
+          "prompt": "Why should nobody write “5.0 mg” for 5 milligrams?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It takes longer to read aloud and to write.",
+              "feedback": "That is no danger. What could someone see here?"
+            },
+            {
+              "id": "b",
+              "text": "Without the point, it reads “50 mg”."
+            },
+            {
+              "id": "c",
+              "text": "It means a different amount.",
+              "feedback": "The amount is the same. The danger is in how it can be read."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Cover the point with your finger. What is left?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "A faint point, a crease or a line on the paper is enough.",
+          "difficulty": 2.4,
+          "sources": ["ismp-list"]
+        },
+        {
+          "id": "mixed-mcg",
+          "type": "choice",
+          "skills": ["health.dosage.care-units"],
+          "prompt": "Someone reads “µg” as “mg”. How far is the dose off?",
+          "options": [
+            {
+              "id": "a",
+              "text": "10 times too large",
+              "feedback": "One decimal place is a factor of 10. Here a whole unit was skipped."
+            },
+            {
+              "id": "b",
+              "text": "1,000 times too small",
+              "feedback": "A milligram is the larger unit."
+            },
+            {
+              "id": "c",
+              "text": "1,000 times too large"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "How many micrograms are in one milligram?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "1 mg is 1,000 mcg, so the same number with mg means 1,000 times as much.",
+          "difficulty": 3.4,
+          "sources": ["ismp-list"]
+        }
+      ]
+    },
+    {
+      "id": "pounds",
+      "type": "text",
+      "title": "Pounds and kilograms",
+      "body": "People are weighed, too, and here the trap is the **pound** (lb). Outside the United States, scales mostly show kilograms (kg). In the United States, many people know their weight in pounds. Doses go by kilograms:\n\n*1 kg = 2.2 lb*\n\nSo divide pounds by 2.2. A person of 110 lb weighs 110 ÷ 2.2 = 50 kg. The number of kilograms is a bit less than half the number of pounds. Use that as a quick check.",
+      "sources": ["openrn"]
+    },
+    {
+      "id": "try-pounds",
+      "type": "check",
+      "title": "Now you",
+      "item": {
+        "id": "lb-to-kg",
+        "type": "numeric",
+        "skills": ["health.dosage.care-units"],
+        "prompt": "A child weighs 44 lb. How many kilograms is that?",
+        "answer": 20,
+        "unit": "kg",
+        "hints": [
+          {
+            "text": "One kilogram is 2.2 pounds. Will the number get larger or smaller?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "44 ÷ 2.2 = 20. Check: a bit less than half of 44.",
+        "difficulty": 2.9,
+        "sources": ["openrn"],
+        "mistakes": [
+          {
+            "answer": 96.8,
+            "feedback": "You multiplied. A kilogram is heavier than a pound, so there are fewer of them."
+          },
+          {
+            "answer": 22,
+            "feedback": "Half is only the quick check. Divide by 2.2."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "lb-to-kg-2",
+          "type": "numeric",
+          "skills": ["health.dosage.care-units"],
+          "prompt": "A person weighs 132 lb. How many kilograms is that?",
+          "answer": 60,
+          "unit": "kg",
+          "hints": [
+            {
+              "text": "Divide by 2.2.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "132 ÷ 2.2 = 60.",
+          "difficulty": 2.4,
+          "sources": ["openrn"],
+          "mistakes": [
+            {
+              "answer": 290.4,
+              "feedback": "You multiplied. Divide by 2.2."
+            },
+            {
+              "answer": 66,
+              "feedback": "Half is only the quick check. Divide by 2.2."
+            }
+          ]
+        },
+        {
+          "id": "kg-too-large",
+          "type": "choice",
+          "skills": ["health.dosage.care-units"],
+          "prompt": "A form shows “88 lb = 193.6 kg”. How can you see at once that it is wrong?",
+          "options": [
+            {
+              "id": "a",
+              "text": "193.6 has a decimal point, but every weight on a form is a whole number.",
+              "feedback": "Weights often have decimals."
+            },
+            {
+              "id": "b",
+              "text": "88 is too light for any person.",
+              "feedback": "A child or a small adult can weigh 88 lb."
+            },
+            {
+              "id": "c",
+              "text": "The number of kilograms has to be less than half of 88."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Which is heavier, one kilogram or one pound?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "88 ÷ 2.2 = 40. Someone multiplied instead of dividing.",
+          "difficulty": 3.4,
+          "sources": ["openrn"]
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "type": "text",
+      "title": "Next",
+      "body": "You can now change a unit and check its direction. Next, you will use this to turn an order into tablets and milliliters."
+    }
+  ]
+}

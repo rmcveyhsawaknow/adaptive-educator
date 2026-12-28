@@ -1,0 +1,514 @@
+{
+  "$schema": "../../../../src/schema/json/assessment.schema.json",
+  "id": "dose-check",
+  "minutes": 32,
+  "title": "Show what you can do",
+  "summary": "Sixteen questions about units, doses and orders that cannot be right. Paper and a calculator are welcome.",
+  "passScore": 0.8,
+  "delivery": {
+    "mode": "fixed"
+  },
+  "items": [
+    {
+      "id": "check-mcg",
+      "type": "numeric",
+      "skills": ["health.dosage.care-units"],
+      "prompt": "How many micrograms are 0.05 mg?",
+      "answer": 50,
+      "unit": "mcg",
+      "hints": [
+        {
+          "text": "The unit gets smaller. What happens to the number?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.05 × 1,000 = 50.",
+      "difficulty": 2.4,
+      "sources": ["openrn"],
+      "mistakes": [
+        {
+          "answer": 5e-5,
+          "feedback": "You divided. The number has to get larger."
+        },
+        {
+          "answer": 5,
+          "feedback": "You moved the decimal point two places. It takes three."
+        },
+        {
+          "answer": 500,
+          "feedback": "You moved the decimal point four places. It takes three."
+        }
+      ]
+    },
+    {
+      "id": "check-kg",
+      "type": "numeric",
+      "skills": ["health.dosage.care-units"],
+      "prompt": "A person weighs 154 lb. How many kilograms is that?",
+      "answer": 70,
+      "unit": "kg",
+      "hints": [
+        {
+          "text": "One kilogram is 2.2 pounds.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "154 ÷ 2.2 = 70.",
+      "difficulty": 2.4,
+      "sources": ["openrn"],
+      "mistakes": [
+        {
+          "answer": 338.8,
+          "feedback": "You multiplied. Divide by 2.2."
+        },
+        {
+          "answer": 77,
+          "feedback": "Half is only the quick check. Divide by 2.2."
+        }
+      ]
+    },
+    {
+      "id": "check-write",
+      "type": "choice",
+      "skills": ["health.dosage.care-units"],
+      "prompt": "The dose is two milligrams. Which note is safest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2.0 mg",
+          "feedback": "Without its point, it reads 20 mg."
+        },
+        {
+          "id": "b",
+          "text": "2 mg"
+        },
+        {
+          "id": "c",
+          "text": "02 mg",
+          "feedback": "A zero in front helps only before a decimal point."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Cover the decimal point. What is left?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "A whole number needs no point and no extra zero.",
+      "difficulty": 2.9,
+      "sources": ["ismp-list"]
+    },
+    {
+      "id": "check-two-steps",
+      "type": "numeric",
+      "skills": ["health.dosage.care-units"],
+      "prompt": "A bag holds 0.002 g of a medicine. How many micrograms is that?",
+      "answer": 2000,
+      "unit": "mcg",
+      "hints": [
+        {
+          "text": "Go over milligrams.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.002 g = 2 mg, and 2 mg = 2,000 mcg.",
+      "difficulty": 3.4,
+      "sources": ["openrn"],
+      "mistakes": [
+        {
+          "answer": 2,
+          "feedback": "This is the number of milligrams. One more step."
+        },
+        {
+          "answer": 200,
+          "feedback": "Each of the two steps is a factor of 1,000."
+        },
+        {
+          "answer": 20,
+          "feedback": "Each of the two steps is a factor of 1,000."
+        }
+      ]
+    },
+    {
+      "id": "check-tablets",
+      "type": "numeric",
+      "skills": ["health.dosage.by-weight-and-time"],
+      "prompt": "The order is 60 mg. Each tablet holds 15 mg. How many tablets is that?",
+      "answer": 4,
+      "unit": "tablets",
+      "hints": [
+        {
+          "text": "How many times does 15 fit into 60?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "60 ÷ 15 = 4.",
+      "difficulty": 2.4,
+      "sources": ["openrn"],
+      "mistakes": [
+        {
+          "answer": 0.25,
+          "feedback": "Turn the division around."
+        },
+        {
+          "answer": 45,
+          "feedback": "Divide, and do not subtract."
+        }
+      ]
+    },
+    {
+      "id": "check-liquid",
+      "type": "numeric",
+      "skills": ["health.dosage.by-weight-and-time"],
+      "prompt": "The order is 180 mg. The label says 120 mg in 5 mL. How many milliliters is that?",
+      "answer": 7.5,
+      "unit": "mL",
+      "hints": [
+        {
+          "text": "How many times does the strength fit into the order?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "180 ÷ 120 = 1.5, and 1.5 × 5 mL = 7.5 mL.",
+      "difficulty": 2.9,
+      "sources": ["openrn"],
+      "mistakes": [
+        {
+          "answer": 1.5,
+          "feedback": "This is how many times the strength fits. Each time is 5 mL."
+        },
+        {
+          "answer": 3.33,
+          "feedback": "Turn the division around."
+        },
+        {
+          "answer": 3.3,
+          "feedback": "Turn the division around."
+        },
+        {
+          "answer": 36,
+          "feedback": "You divided the order by the volume."
+        }
+      ]
+    },
+    {
+      "id": "check-day",
+      "type": "numeric",
+      "skills": ["health.dosage.by-weight-and-time"],
+      "prompt": "Medicine L: 24 mg/kg per day, in 3 equal doses. The person weighs 40 kg. How many milligrams is one dose?",
+      "answer": 320,
+      "unit": "mg",
+      "hints": [
+        {
+          "text": "First the whole day, then one dose.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "24 × 40 = 960 mg a day. 960 ÷ 3 = 320 mg.",
+      "difficulty": 2.9,
+      "mistakes": [
+        {
+          "answer": 960,
+          "feedback": "This is for the whole day."
+        },
+        {
+          "answer": 2880,
+          "feedback": "Divide by the number of doses, and do not multiply."
+        },
+        {
+          "answer": 8,
+          "feedback": "This is for one kilogram."
+        }
+      ]
+    },
+    {
+      "id": "check-pump",
+      "type": "numeric",
+      "skills": ["health.dosage.by-weight-and-time"],
+      "prompt": "100 mL should run in over 40 minutes. How many milliliters each hour is that?",
+      "answer": 150,
+      "unit": "mL/h",
+      "hints": [
+        {
+          "text": "How much runs in each minute?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "100 ÷ 40 = 2.5 mL each minute, and 2.5 × 60 = 150 mL each hour.",
+      "difficulty": 2.9,
+      "sources": ["openrn"],
+      "mistakes": [
+        {
+          "answer": 2.5,
+          "feedback": "This is for each minute."
+        },
+        {
+          "answer": 250,
+          "feedback": "40 minutes are not 0.4 hours. Divide them by 60."
+        },
+        {
+          "answer": 66.7,
+          "feedback": "You multiplied by the part of an hour. Divide by it."
+        },
+        {
+          "answer": 67,
+          "feedback": "You multiplied by the part of an hour. Divide by it."
+        }
+      ]
+    },
+    {
+      "id": "check-drops",
+      "type": "numeric",
+      "skills": ["health.dosage.by-weight-and-time"],
+      "prompt": "500 mL should run in over 6 hours. The tubing gives 20 drops for each mL. How many drops a minute is that? Round to a whole drop.",
+      "answer": 28,
+      "unit": "drops a minute",
+      "hints": [
+        {
+          "text": "Drops in all, divided by minutes in all.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "10,000 drops ÷ 360 minutes = 27.8, so 28.",
+      "difficulty": 3.4,
+      "sources": ["openrn"],
+      "mistakes": [
+        {
+          "answer": 27,
+          "feedback": "27.8 is closer to 28."
+        },
+        {
+          "answer": 27.8,
+          "feedback": "Nobody can count a part of a drop. Round."
+        },
+        {
+          "answer": 1667,
+          "feedback": "You divided by hours. Drops are counted by the minute."
+        },
+        {
+          "answer": 83,
+          "feedback": "This is mL each hour."
+        }
+      ]
+    },
+    {
+      "id": "check-lb-dose",
+      "type": "numeric",
+      "skills": ["health.dosage.by-weight-and-time"],
+      "prompt": "An order says 8 mg/kg for one dose. The child weighs 66 lb. How many milligrams is that?",
+      "answer": 240,
+      "unit": "mg",
+      "hints": [
+        {
+          "text": "Which unit does the order go by?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "66 ÷ 2.2 = 30 kg, and 8 × 30 = 240 mg.",
+      "difficulty": 3.4,
+      "sources": ["openrn"],
+      "mistakes": [
+        {
+          "answer": 528,
+          "feedback": "You used pounds. Change them to kilograms first."
+        },
+        {
+          "answer": 1161.6,
+          "feedback": "You multiplied by 2.2. Divide pounds by 2.2."
+        }
+      ]
+    },
+    {
+      "id": "check-size",
+      "type": "choice",
+      "skills": ["health.dosage.catch-errors"],
+      "prompt": "The order is 0.2 g, and each tablet holds 100 mg. Three people work it out. Whose answer is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ana: 20 tablets",
+          "feedback": "0.2 g is 200 mg, not 2,000 mg."
+        },
+        {
+          "id": "b",
+          "text": "Bo: 2 tablets"
+        },
+        {
+          "id": "c",
+          "text": "Chidi: 0.002 tablets",
+          "feedback": "Grams were divided by milligrams."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "Put both amounts in the same unit.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "0.2 g = 200 mg, and 200 ÷ 100 = 2.",
+      "difficulty": 2.4,
+      "sources": ["openrn"]
+    },
+    {
+      "id": "check-stop-which",
+      "type": "choice",
+      "skills": ["health.dosage.catch-errors"],
+      "prompt": "A child weighs 25 kg. The range is 4 to 6 mg/kg for one dose. Which order do you stop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "15 mg"
+        },
+        {
+          "id": "b",
+          "text": "125 mg",
+          "feedback": "The range is 100 to 150 mg. This lies inside."
+        },
+        {
+          "id": "c",
+          "text": "0.14 g",
+          "feedback": "This is 140 mg. It lies in the range."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "An order can be too low as well.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "The range is 100 to 150 mg. 15 mg is far too low, and a dose that is too small can also do harm.",
+      "difficulty": 2.9,
+      "sources": ["openrn"]
+    },
+    {
+      "id": "check-slip",
+      "type": "choice",
+      "skills": ["health.dosage.catch-errors"],
+      "prompt": "An order for a person of 50 kg says 2,200 mg. The dose is 20 mg/kg. Which slip explains it best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A zero too many was written.",
+          "feedback": "220 mg does not fit 50 kg either."
+        },
+        {
+          "id": "b",
+          "text": "The dose for a day was given at once.",
+          "feedback": "Nothing here speaks of several doses."
+        },
+        {
+          "id": "c",
+          "text": "Kilograms were turned into pounds."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Divide 2,200 by 20.",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "50 kg are 110 lb, and 20 × 110 = 2,200. The right dose is 20 × 50 = 1,000 mg.",
+      "difficulty": 3.4,
+      "sources": ["openrn"]
+    },
+    {
+      "id": "check-amount",
+      "type": "choice",
+      "skills": ["health.dosage.catch-errors"],
+      "prompt": "You work out that one dose is 14 tablets. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give them one after another, with a glass of water.",
+          "feedback": "The amount itself is a warning."
+        },
+        {
+          "id": "b",
+          "text": "Stop, and go through the order and the units again."
+        },
+        {
+          "id": "c",
+          "text": "Give half of them, to be safe.",
+          "feedback": "Half of a wrong dose is still a guess."
+        }
+      ],
+      "answer": "b",
+      "hints": [
+        {
+          "text": "What does this amount tell you?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "Doses of many tablets are unusual. Often a unit or a decimal place slipped.",
+      "difficulty": 2.9
+    },
+    {
+      "id": "check-phone",
+      "type": "choice",
+      "skills": ["health.dosage.catch-errors"],
+      "prompt": "An order lies outside the range. Whom do you ask?",
+      "options": [
+        {
+          "id": "a",
+          "text": "the pharmacist or the person who wrote the order"
+        },
+        {
+          "id": "b",
+          "text": "another patient who has taken the same medicine for years",
+          "feedback": "They don’t know what was meant for this person."
+        },
+        {
+          "id": "c",
+          "text": "nobody, if you can see what was meant",
+          "feedback": "Then you would be guessing."
+        }
+      ],
+      "answer": "a",
+      "hints": [
+        {
+          "text": "Who may change an order?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "They can check what was meant, and change the order.",
+      "difficulty": 2.4,
+      "sources": ["rights"]
+    },
+    {
+      "id": "check-weight-fit",
+      "type": "choice",
+      "skills": ["health.dosage.catch-errors"],
+      "prompt": "A form for a two-year-old says “weight: 29 kg”. All later sums are right. What should make you stop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The sums, because someone should do them once more.",
+          "feedback": "They would come out the same."
+        },
+        {
+          "id": "b",
+          "text": "The age, because no child of two may get any medicine at all.",
+          "feedback": "That is not so, and it does not touch the number."
+        },
+        {
+          "id": "c",
+          "text": "The weight, which is about twice what children of this age weigh."
+        }
+      ],
+      "answer": "c",
+      "hints": [
+        {
+          "text": "Which number does everything else rest on?",
+          "cost": 0.25
+        }
+      ],
+      "explanation": "29 lb is about 13 kg, which fits a two-year-old. The unit was mixed up.",
+      "difficulty": 3.4,
+      "sources": ["psnet-weight"]
+    }
+  ]
+}
