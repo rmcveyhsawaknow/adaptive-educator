@@ -1,0 +1,296 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "one-seller-or-a-thousand",
+  "title": "One seller or a thousand",
+  "summary": "See how the number of rivals changes price, output and profit.",
+  "skills": ["social-studies.economics.costs-and-competition"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 15,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-cost",
+        "type": "numeric",
+        "skills": ["social-studies.economics.costs-and-competition"],
+        "prompt": "A printer makes 100 posters for \\$250 in all, and 120 posters for \\$280 in all. What does each of the last 20 cost, in dollars?",
+        "answer": 1.5,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "What did the last 20 add?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "30 ÷ 20 = 1.50.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 30,
+            "feedback": "This is for all 20 together."
+          },
+          {
+            "answer": 2.3,
+            "feedback": "This is the average of all posters. Look only at the last 20."
+          },
+          {
+            "answer": 2.33,
+            "feedback": "This is the average of all posters. Look only at the last 20."
+          },
+          {
+            "answer": 2.5,
+            "feedback": "This is the average of the first 100."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One town, one seller",
+      "body": "Two towns are the same in every way. In one, a single company sells bottled gas. In the other, twelve do. In which town is the price higher? And what stops the single company from asking for a thousand dollars?"
+    },
+    {
+      "id": "competition",
+      "type": "text",
+      "title": "Many sellers",
+      "body": "Think of many wheat farms. Each one is so small that it can’t move the price. If one asks for more, buyers go to the next. So each takes the market price and grows wheat until one more ton costs as much as it brings. This is close to **perfect competition**.\n\nIf the price is high enough for a good profit, new farms start. More wheat pushes the price down again. *Free entry eats up extra profit.*"
+    },
+    {
+      "id": "monopoly",
+      "type": "text",
+      "title": "One seller",
+      "body": "A **monopoly** is a single seller without close rivals. It can choose its price, but not the price *and* the amount. If it charges everyone the same price, it can sell more only by going down with the price for *all* pieces. So one more sale brings in less than the price. That is why a monopoly stops earlier: it sells less and charges more.\n\nSometimes one seller is the cheapest way, such as one network of water pipes. This is a **natural monopoly**. Then people need another way to keep the price fair, such as a public body that checks it."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A ferry is the only one to an island. At \\$10, 100 people ride. At \\$9, 120 people ride. One more rider costs \\$1. Should it lower the fare to \\$9? (The numbers are made up.)",
+      "work": [
+        "Revenue at \\$10: 1,000 dollars.",
+        "Revenue at \\$9: 1,080 dollars.",
+        "The 20 new riders bring only 80 dollars more, and not 180. The first 100 now pay a dollar less each.",
+        "The new riders cost 20 dollars. 80 − 20 = 60."
+      ],
+      "answer": "Yes, it earns \\$60 more. But each new rider brings in only \\$4, although the fare is \\$9. When that falls below \\$1, the ferry stops. A market with many ferries would go on until the *fare* is close to \\$1."
+    },
+    {
+      "id": "try-mr",
+      "type": "check",
+      "title": "The only cinema",
+      "item": {
+        "id": "marginal-revenue",
+        "type": "numeric",
+        "skills": ["social-studies.economics.costs-and-competition"],
+        "prompt": "The only cinema in a valley sells 200 tickets at \\$12. At \\$11, it would sell 230. How much *more* revenue would the lower price bring in all, in dollars?",
+        "answer": 130,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "Work out the revenue at each price.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "230 × 11 = 2,530, and 200 × 12 = 2,400.",
+        "difficulty": 2.9,
+        "mistakes": [
+          {
+            "answer": 330,
+            "feedback": "The first 200 guests also pay a dollar less."
+          },
+          {
+            "answer": -200,
+            "feedback": "This is the loss on the first 200 only. The new guests pay, too."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "price-taker",
+          "type": "choice",
+          "skills": ["social-studies.economics.costs-and-competition"],
+          "prompt": "A small farm raises the price of its plain wheat by 5% above the market. What happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It earns 5% more.",
+              "feedback": "Buyers can get the same wheat next door."
+            },
+            {
+              "id": "b",
+              "text": "All other farms follow.",
+              "feedback": "They have no reason to. They win its buyers."
+            },
+            {
+              "id": "c",
+              "text": "It sells almost nothing."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Why should a buyer pay more for the same wheat?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "With many equal sellers, buyers switch at once.",
+          "difficulty": 2.4
+        },
+        {
+          "id": "entry-story",
+          "type": "choice",
+          "skills": ["social-studies.economics.costs-and-competition"],
+          "prompt": "Bubble tea shops in a city earn very well. Anyone can open one. What do you expect after a few years?",
+          "options": [
+            {
+              "id": "a",
+              "text": "more shops, lower prices and ordinary profits"
+            },
+            {
+              "id": "b",
+              "text": "the same shops, with even higher profits",
+              "feedback": "What keeps new shops out?"
+            },
+            {
+              "id": "c",
+              "text": "fewer shops, because the best ones push out the rest and then charge more",
+              "feedback": "If they charge much more, new ones open again."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What will people do who see those profits?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Entry goes on until a new shop earns no more than elsewhere.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "law",
+      "type": "text",
+      "title": "What the law says",
+      "body": "In the United States, it is legal to get a monopoly by being better. It is illegal to get or keep one by shutting others out. Courts seldom see monopoly power in a firm with less than half of the sales in its market. **Price fixing**, where rivals agree on a price, is illegal as well.",
+      "sources": ["ftc-mono", "ftc-counts"]
+    },
+    {
+      "id": "try-law",
+      "type": "check",
+      "title": "Fair or not?",
+      "item": {
+        "id": "legal-or-not",
+        "type": "choice",
+        "skills": ["social-studies.economics.costs-and-competition"],
+        "prompt": "Which of these is illegal in the United States?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A firm invents a better battery and wins 80% of the market.",
+            "feedback": "Winning with a better product is legal."
+          },
+          {
+            "id": "b",
+            "text": "A shop looks at a rival’s price tag and copies the price.",
+            "feedback": "It decides alone. There is no agreement."
+          },
+          {
+            "id": "c",
+            "text": "Three gravel companies agree to sell at \\$20 a ton."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Where do rivals decide *together*?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Rivals must not agree on prices.",
+        "difficulty": 2.9,
+        "sources": ["ftc-mono", "ftc-counts"]
+      },
+      "others": [
+        {
+          "id": "why-competition",
+          "type": "choice",
+          "skills": ["social-studies.economics.costs-and-competition"],
+          "prompt": "How does competition help buyers, even those who never compare prices?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes sure that all firms earn the same.",
+              "feedback": "Better firms may earn more."
+            },
+            {
+              "id": "b",
+              "text": "Each firm must stay good, or it loses."
+            },
+            {
+              "id": "c",
+              "text": "It forces firms to sell below their costs.",
+              "feedback": "No firm can do this for long."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What happens to a firm that gets lazy?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The buyers who do compare keep prices low for all.",
+          "difficulty": 2.4,
+          "sources": ["ftc-counts"]
+        },
+        {
+          "id": "grid-monopoly",
+          "type": "choice",
+          "skills": ["social-studies.economics.costs-and-competition"],
+          "prompt": "One network of water pipes in a city is far cheaper than five side by side. What is a sensible answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Allow one network, and let a public body check its prices."
+            },
+            {
+              "id": "b",
+              "text": "Force five companies to dig five networks.",
+              "feedback": "Each would have the full fixed cost. Water would be dearer."
+            },
+            {
+              "id": "c",
+              "text": "Leave one company alone, because large firms have low costs.",
+              "feedback": "Low costs do not mean low prices if nobody can switch."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "How can people get the low cost *and* a fair price?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "This is a natural monopoly: fixed costs are huge, and one more home costs little.",
+          "difficulty": 3.4
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Between the ends",
+      "body": "Most markets lie between the two ends: phones, airlines, shampoo, streaming. Choose one. Can a new firm start easily? What could stop it?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “When the price leaves something out”. Even with a thousand sellers, a market can get it wrong."
+    }
+  ]
+}
