@@ -5,7 +5,7 @@
   "summary": "Why ice melts, water boils and puddles dry up.",
   "skills": ["science.matter.states"],
   "modalities": ["read", "watch", "interact"],
-  "minutes": 13,
+  "minutes": 15,
   "steps": [
     {
       "id": "recall",
@@ -58,14 +58,39 @@
     },
     {
       "id": "states",
-      "type": "image",
-      "title": "Three states",
-      "image": {
-        "src": "media/three-states.svg",
-        "alt": "Solid: particles in neat rows, touching. Liquid: particles close together, no order. Gas: a few particles far apart, with arrows for motion."
-      },
-      "body": "- Solid: the particles stay in place and only shake.\n\n- Liquid: they stay close, but slide past each other.\n\n- Gas: they are far apart and fly in all directions. Between them there is nothing.\n\nThe particles in the picture are the same in all three.",
+      "type": "scene",
+      "title": "A solid",
+      "cue": "focus",
+      "target": "water-beaker",
+      "model": "water-beaker",
+      "view": "cutaway",
+      "step": "solid",
+      "body": "Here is a beaker with ice, cut open. Each red ball with two white ones is a molecule of water. The model draws them many millions of times too large.\n\nIn a solid, the particles stay in their places and only shake.",
       "sources": ["acs-ch1"]
+    },
+    {
+      "id": "state-liquid",
+      "type": "scene",
+      "title": "A liquid",
+      "cue": "focus",
+      "target": "water-beaker",
+      "model": "water-beaker",
+      "view": "cutaway",
+      "step": "liquid",
+      "body": "Now the ice has melted. In a liquid, the particles stay close to each other, but they slide past each other. So a liquid takes the shape of the beaker.",
+      "sources": ["acs-ch1"]
+    },
+    {
+      "id": "state-gas",
+      "type": "scene",
+      "title": "A gas",
+      "cue": "focus",
+      "target": "water-beaker",
+      "model": "water-beaker",
+      "view": "cutaway",
+      "step": "boiling",
+      "body": "The water boils. Look above the water, and into the bubbles. That is water as a gas. Its particles are far apart and fly in all directions. Between them there is nothing. In the bubbles there is no air, only water vapor.\n\nCompare the molecules in all three. They are the same. Only their motion and their places are different.",
+      "sources": ["acs-ch1", "ill-bubbles"]
     },
     {
       "id": "temperature",
@@ -90,6 +115,18 @@
         "alt": "A graph over 14 minutes. Ice warms from −20 to 0 °C, stays at 0 °C while melting, rises to 100 °C, then stays there while boiling."
       },
       "body": "A block of ice gets the same heat every minute. Why does the line go flat two times? While ice melts, the heat goes into pulling the particles out of their places. They do not get faster. So the temperature stays the same until all the ice is gone. The same happens when water boils. It also works the other way. While a liquid **freezes**, it gives off heat. Its temperature stays the same until all of it is solid.",
+      "sources": ["openstax-10-3"]
+    },
+    {
+      "id": "flat-part",
+      "type": "scene",
+      "title": "Inside the flat part",
+      "cue": "focus",
+      "target": "water-beaker",
+      "model": "water-beaker",
+      "view": "cutaway",
+      "step": "melting",
+      "body": "This is the first flat part, seen from the inside. The orange arrows show that heat goes in. But the red column of the thermometer stays at 0 °C. Some molecules have left their places already. The others still sit in the ice.",
       "sources": ["openstax-10-3"]
     },
     {
@@ -227,7 +264,7 @@
       "id": "next",
       "type": "text",
       "title": "What comes next",
-      "body": "So far, the molecules stayed what they were. Next, they will not."
+      "body": "In the lab “Ice, water, vapor”, you open the beaker yourself. After that, we look at changes in which the molecules do *not* stay what they were."
     }
   ]
 }
