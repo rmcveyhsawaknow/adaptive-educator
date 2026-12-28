@@ -1,7 +1,7 @@
 # Review of Measurement and hand tools
 
 - Verdict: passed
-- Fingerprint: 6ad291d869117df5
+- Fingerprint: d6d1237ff78bf6f9
 - Reviewed: 2026-12-27
 - Reviewer: [Improvements and quality team](https://claude.ai/code/session_012bX6k4vJF9875LQ2vSroma). Not the author
 - Owner sign-off: https://github.com/rmcveyhsawaknow/adaptive-educator/issues/53#issuecomment-8132781334
@@ -40,4 +40,4 @@
 
 ## Later changes
 
-None.
+- 2026-12-28: two industry examples. Nothing else has changed. Every number was worked out again, and each was tried with the keyboard on a phone screen. No safety sentence has changed, so the sign-off of the owner still holds.
