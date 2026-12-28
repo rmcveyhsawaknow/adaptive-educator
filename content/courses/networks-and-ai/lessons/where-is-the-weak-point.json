@@ -1,0 +1,302 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "where-is-the-weak-point",
+  "title": "Where is the weak point?",
+  "summary": "Find the one part whose failure stops everything, and decide if a second one is worth it.",
+  "skills": ["computing.systems.network-map"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-map",
+        "type": "choice",
+        "skills": ["computing.systems.network-map"],
+        "prompt": "Which note on a network map helps you most to see that a device is out of date?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the color of its box",
+            "feedback": "This says nothing about its software."
+          },
+          {
+            "id": "b",
+            "text": "the name of the person who uses the device each day",
+            "feedback": "This tells you whom to ask, but not how old the software is."
+          },
+          {
+            "id": "c",
+            "text": "its software and the date of the last update"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which note has to do with time?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "So you see at one glance which device needs an update.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "One cable for a country",
+      "body": "On January 15, 2022, a volcano erupted near the island nation of Tonga. The eruption and its tsunami broke the undersea cable to the rest of the world. For more than five weeks, most people there had hardly any internet. How can a whole country depend on one cable?",
+      "sources": ["npr-tonga"]
+    },
+    {
+      "id": "spof",
+      "type": "text",
+      "title": "The finger test",
+      "body": "A part is a **single point of failure** if other devices lose their connection when it fails, and nothing can take over. To find it, look at your map. Cover one box or one line with your finger. Does each device still have a way to where it must go? If not, you have found one."
+    },
+    {
+      "id": "clinic",
+      "type": "image",
+      "title": "Try the finger test",
+      "image": {
+        "src": "media/clinic-map.svg",
+        "alt": "Map of a clinic. Internet to one router with firmware from 2021. Switch 1: front desk, server with records. Switch 2: printer, office."
+      },
+      "body": "Try it here. Cover switch 2: the printer and the office are cut off, but the front desk still reaches the records. So switch 2 is a single point of failure for two devices. Now cover the router. Nobody has internet any more, and the two halves are cut off from each other."
+    },
+    {
+      "id": "second",
+      "type": "text",
+      "title": "A second way",
+      "body": "The remedy is a second way. This is called **redundancy**: a spare router, a second cable, or a phone line as a backup. But it must be *really* separate. Two cables in the same ditch break together when someone digs there. In Tonga, satellites helped until a ship had repaired about 90 kilometers of cable.",
+      "sources": ["npr-tonga"]
+    },
+    {
+      "id": "worth",
+      "type": "text",
+      "title": "Is it worth it?",
+      "body": "A second way costs money. Is it worth it? Ask three things:\n\n- How likely is it that the part fails?\n- What happens then, and to whom?\n- What does a second one cost?\n\nA hospital needs a second line. For a home, a spare cable in a drawer may be enough."
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "A small hospital in Bolivia has one internet line. It fails about twice a year, for five hours each time. In each of these hours, the hospital loses about \\$300, and lab results come late. A second line costs \\$1,200 a year. Is it worth it? (The numbers are made up.)",
+      "work": [
+        "Hours without internet: 2 × 5 = 10 hours a year.",
+        "Cost: 10 × \\$300 = \\$3,000 a year.",
+        "The second line costs \\$1,200, so it saves \\$1,800. And patients get their results on time.",
+        "But check: does the second line come from another company, through another street?"
+      ],
+      "answer": "Yes, if it is really separate. The money speaks for it, and the patients even more."
+    },
+    {
+      "id": "try-spof",
+      "type": "check",
+      "title": "Find it",
+      "item": {
+        "id": "find-spof",
+        "type": "choice",
+        "skills": ["computing.systems.network-map"],
+        "prompt": "An office has two internet lines from two companies. Both end in the same router. Which part is still a single point of failure for the *whole* office?",
+        "options": [
+          {
+            "id": "a",
+            "text": "the router"
+          },
+          {
+            "id": "b",
+            "text": "the first line",
+            "feedback": "The second line still works."
+          },
+          {
+            "id": "c",
+            "text": "the second line",
+            "feedback": "The first line still works."
+          }
+        ],
+        "answer": "a",
+        "hints": [
+          {
+            "text": "Cover each part with your finger. When does nobody in the office have internet?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "If the router fails, neither line helps.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "what-second",
+          "type": "choice",
+          "skills": ["computing.systems.network-map"],
+          "prompt": "What does redundancy mean in a network?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a faster line than you need",
+              "feedback": "Speed is not the point here."
+            },
+            {
+              "id": "b",
+              "text": "a spare way or part that can take over"
+            },
+            {
+              "id": "c",
+              "text": "a longer password",
+              "feedback": "This protects against strangers, and not against a broken cable."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "What helps when a cable breaks?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "When one part fails, the other one does its work.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "same-ditch",
+          "type": "choice",
+          "skills": ["computing.systems.network-map"],
+          "prompt": "A town has two internet cables. Both run over the same bridge. The mayor says: “We have no weak point.” What do you answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Right, because one cable is enough.",
+              "feedback": "What if the bridge is closed or breaks?"
+            },
+            {
+              "id": "b",
+              "text": "Wrong, because each town needs three cables.",
+              "feedback": "A third one over the same bridge would not help."
+            },
+            {
+              "id": "c",
+              "text": "Wrong, because the bridge is one."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What do both cables have in common?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "If the bridge breaks, both cables go with it. The second way must be really separate.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "try-worth",
+      "type": "check",
+      "title": "Is it worth it?",
+      "item": {
+        "id": "cost-of-failure",
+        "type": "numeric",
+        "skills": ["computing.systems.network-map"],
+        "prompt": "A web shop loses \\$140 for each hour without internet. It is offline for about 12 hours a year. (The numbers are made up.) How much does it lose in a year?",
+        "answer": 1680,
+        "unit": "dollars",
+        "hints": [
+          {
+            "text": "How many hours, and how much for each?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "12 × 140 = 1,680.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 152,
+            "feedback": "Multiply the two numbers."
+          },
+          {
+            "answer": 140,
+            "feedback": "This is for one hour only."
+          }
+        ]
+      },
+      "others": [
+        {
+          "id": "who-needs",
+          "type": "choice",
+          "skills": ["computing.systems.network-map"],
+          "prompt": "Who needs a second internet line most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "a family that watches movies in the evening",
+              "feedback": "This is annoying, but nobody is in danger."
+            },
+            {
+              "id": "b",
+              "text": "a snack bar with a radio",
+              "feedback": "It can go on selling."
+            },
+            {
+              "id": "c",
+              "text": "a center for emergency calls"
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "Where does a failure hurt people?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "People can be in danger if calls do not arrive.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "spare-cheap",
+          "type": "choice",
+          "skills": ["computing.systems.network-map"],
+          "prompt": "A school loses about \\$200 a year because its old switch fails. A second switch costs \\$90 and lasts for years. A second internet line costs \\$900 a year, and the line has never failed. (The numbers are made up.) What would you buy?",
+          "options": [
+            {
+              "id": "a",
+              "text": "the line only",
+              "feedback": "It costs a lot and helps against something that has never happened."
+            },
+            {
+              "id": "b",
+              "text": "the switch only"
+            },
+            {
+              "id": "c",
+              "text": "both, to be on the safe side",
+              "feedback": "The money for the line could do more elsewhere."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which part fails? What does the remedy cost?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The switch costs little and stops a loss that really happens.",
+          "difficulty": 2.2
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "type": "text",
+      "title": "Not only cables",
+      "body": "Where in your life does everything depend on one thing: one key, one road, one person who knows the password? What would a second way look like?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “Find it and fix it”. This time, someone wants to get in."
+    }
+  ]
+}

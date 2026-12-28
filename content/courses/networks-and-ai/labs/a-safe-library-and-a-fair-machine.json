@@ -1,0 +1,478 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "a-safe-library-and-a-fair-machine",
+  "minutes": 28,
+  "title": "A safe library and a fair machine",
+  "summary": "Open a router, map and split a network, choose fixes, and test an AI tool group by group.",
+  "sources": ["cf-router", "cisa-home", "mit-shades"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["computing.systems.network-map", "computing.data.judge-ai"],
+  "difficulty": 1.7,
+  "goal": "A town library asks for your advice. (The library and its numbers are made up.) The router stands on its own stand, and all else is on the table. Do parts 1 to 5 in order.\n\n1. *The router.* Cut it open. Find the chip that keeps the firmware. An update is written there. Then set the number of HD videos so that 40 megabits per second stay free for the staff.\n2. *Draw the map.* All desks have cables. Put each device on the chart that says what it is connected to. Then add the two notes on software.\n3. *Two networks.* Put each device on the chart “Main network” or “Guest network”.\n4. *Weak points.* Put each weak point on the chart of the fix that fits.\n5. *The AI tool.* The library tests a tool that turns speech into text. With 100 younger people, 4 results were wrong. With 50 people over 70, 11 were wrong. Set the bars to the error rates in percent. Bar 1 is for the younger people, bar 2 for the older people, and bar 3 for all 150. Then put the sentence that is fair and true on the chart “Our report”.",
+  "materials": [
+    {
+      "id": "router",
+      "name": "Home router",
+      "equipment": "study-model",
+      "model": "wifi-router"
+    },
+    {
+      "id": "c-line",
+      "name": "Chart “Joined to the internet line”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-modem",
+      "name": "Chart “Joined to the modem”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "c-router",
+      "name": "Chart “Joined to the router by cable”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "n-router",
+      "name": "Chart “Note beside the router”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "n-server",
+      "name": "Chart “Note beside the server”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "d-modem",
+      "name": "Card “Modem”",
+      "equipment": "card"
+    },
+    {
+      "id": "d-router",
+      "name": "Card “Router”",
+      "equipment": "card"
+    },
+    {
+      "id": "d-switch",
+      "name": "Card “Switch for the desks”",
+      "equipment": "card"
+    },
+    {
+      "id": "d-firm",
+      "name": "Card “Firmware, updated in May”",
+      "equipment": "card"
+    },
+    {
+      "id": "d-linux",
+      "name": "Card “Linux, stores the list of books”",
+      "equipment": "card"
+    },
+    {
+      "id": "main",
+      "name": "Chart “Main network”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "guest",
+      "name": "Chart “Guest network”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "z-visitors",
+      "name": "Card “Phones of visitors”",
+      "equipment": "card"
+    },
+    {
+      "id": "z-loans",
+      "name": "Card “Computer with the names of readers”",
+      "equipment": "card"
+    },
+    {
+      "id": "z-tv",
+      "name": "Card “Smart TV in the hall”",
+      "equipment": "card"
+    },
+    {
+      "id": "z-printer",
+      "name": "Card “Printer for staff letters”",
+      "equipment": "card"
+    },
+    {
+      "id": "f-pass",
+      "name": "Chart “Set a new password”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "f-update",
+      "name": "Chart “Install an update”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "f-second",
+      "name": "Chart “Add a second way”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "w-factory",
+      "name": "Card “The router has the password from the factory”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-line",
+      "name": "Card “There is only one internet line”",
+      "equipment": "card"
+    },
+    {
+      "id": "w-old",
+      "name": "Card “The maker has newer firmware”",
+      "equipment": "card"
+    },
+    {
+      "id": "bars",
+      "name": "Error rate in percent",
+      "equipment": "bar-chart",
+      "values": {
+        "bars": 3,
+        "most": 30,
+        "step": 1
+      }
+    },
+    {
+      "id": "report",
+      "name": "Chart “Our report”",
+      "equipment": "chart",
+      "only": true
+    },
+    {
+      "id": "r-good",
+      "name": "Card “Only 10 percent wrong: good for all”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-fair",
+      "name": "Card “It fails older people far more often”",
+      "equipment": "card"
+    },
+    {
+      "id": "r-both",
+      "name": "Card “It works equally well for both groups”",
+      "equipment": "card"
+    }
+  ],
+  "stages": [
+    {
+      "id": "router-stage",
+      "title": "Open the router",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Set the view to cut open.",
+          "action": "set",
+          "target": "router",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is one of the settings of the router.",
+          "feedback": "Choose the view “cut open”."
+        },
+        {
+          "id": "find-storage",
+          "instruction": "Look closely at the chip that keeps the firmware, even without power.",
+          "action": "inspect",
+          "target": "router-storage",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is a small chip near the bottom of the board, below the processor.",
+          "feedback": "The working memory forgets everything without power. Look for the other chip.",
+          "find": true
+        },
+        {
+          "id": "set-videos",
+          "instruction": "Set the number of HD videos so that exactly 40 megabits per second stay free.",
+          "action": "set",
+          "target": "router",
+          "check": {
+            "type": "equals",
+            "property": "videos",
+            "value": 12
+          },
+          "hint": "The line carries 100. How much may the videos use together? Each one takes 5.",
+          "feedback": "Read how much is left for all others. It must be 40."
+        }
+      ]
+    },
+    {
+      "id": "map-stage",
+      "title": "Draw the map",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "map-modem",
+          "instruction": "Put the card “Modem” on the right chart of the map.",
+          "action": "place",
+          "target": "d-modem",
+          "to": "c-line",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What comes first on the way from the internet?",
+          "feedback": "Go from the internet line inward: modem, router, switch. The software notes belong beside the device that runs it."
+        },
+        {
+          "id": "map-router",
+          "instruction": "Put the card “Router” on the right chart of the map.",
+          "action": "place",
+          "target": "d-router",
+          "to": "c-modem",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "What reads the signal of the modem?",
+          "feedback": "Go from the internet line inward: modem, router, switch. The software notes belong beside the device that runs it."
+        },
+        {
+          "id": "map-switch",
+          "instruction": "Put the card “Switch for the desks” on the right chart of the map.",
+          "action": "place",
+          "target": "d-switch",
+          "to": "c-router",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which box gives more ports for devices inside?",
+          "feedback": "Go from the internet line inward: modem, router, switch. The software notes belong beside the device that runs it."
+        },
+        {
+          "id": "map-firm",
+          "instruction": "Put the card “Firmware, updated in May” on the right chart of the map.",
+          "action": "place",
+          "target": "d-firm",
+          "to": "n-router",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which device runs firmware and passes packets on?",
+          "feedback": "Go from the internet line inward: modem, router, switch. The software notes belong beside the device that runs it."
+        },
+        {
+          "id": "map-linux",
+          "instruction": "Put the card “Linux, stores the list of books” on the right chart of the map.",
+          "action": "place",
+          "target": "d-linux",
+          "to": "n-server",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which device gives something to others when they ask?",
+          "feedback": "Go from the internet line inward: modem, router, switch. The software notes belong beside the device that runs it."
+        }
+      ]
+    },
+    {
+      "id": "zone-stage",
+      "title": "Split the network",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "zone-visitors",
+          "instruction": "Put the card “Phones of visitors” on the chart of its network.",
+          "action": "place",
+          "target": "z-visitors",
+          "to": "guest",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the staff need it for private work? Or do strangers use it, or is it a smart device?",
+          "feedback": "Private data and staff devices belong in the main network. Visitors and smart devices belong in the guest network."
+        },
+        {
+          "id": "zone-loans",
+          "instruction": "Put the card “Computer with the names of readers” on the chart of its network.",
+          "action": "place",
+          "target": "z-loans",
+          "to": "main",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the staff need it for private work? Or do strangers use it, or is it a smart device?",
+          "feedback": "Private data and staff devices belong in the main network. Visitors and smart devices belong in the guest network."
+        },
+        {
+          "id": "zone-tv",
+          "instruction": "Put the card “Smart TV in the hall” on the chart of its network.",
+          "action": "place",
+          "target": "z-tv",
+          "to": "guest",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the staff need it for private work? Or do strangers use it, or is it a smart device?",
+          "feedback": "Private data and staff devices belong in the main network. Visitors and smart devices belong in the guest network."
+        },
+        {
+          "id": "zone-printer",
+          "instruction": "Put the card “Printer for staff letters” on the chart of its network.",
+          "action": "place",
+          "target": "z-printer",
+          "to": "main",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Does the staff need it for private work? Or do strangers use it, or is it a smart device?",
+          "feedback": "Private data and staff devices belong in the main network. Visitors and smart devices belong in the guest network."
+        }
+      ]
+    },
+    {
+      "id": "fix-stage",
+      "title": "Choose the fixes",
+      "ordered": false,
+      "steps": [
+        {
+          "id": "fix-factory",
+          "instruction": "Put the card “The router has the password from the factory” on the chart of the fix that fits.",
+          "action": "place",
+          "target": "w-factory",
+          "to": "f-pass",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which fix closes exactly this door?",
+          "feedback": "A known password, an old program and a single line need three different fixes."
+        },
+        {
+          "id": "fix-line",
+          "instruction": "Put the card “There is only one internet line” on the chart of the fix that fits.",
+          "action": "place",
+          "target": "w-line",
+          "to": "f-second",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which fix closes exactly this door?",
+          "feedback": "A known password, an old program and a single line need three different fixes."
+        },
+        {
+          "id": "fix-old",
+          "instruction": "Put the card “The maker has newer firmware” on the chart of the fix that fits.",
+          "action": "place",
+          "target": "w-old",
+          "to": "f-update",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Which fix closes exactly this door?",
+          "feedback": "A known password, an old program and a single line need three different fixes."
+        }
+      ]
+    },
+    {
+      "id": "bias-stage",
+      "title": "Test the AI tool",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "rate-young",
+          "instruction": "Set bar 1 to the error rate of the younger people, in percent.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-1",
+            "value": 4
+          },
+          "hint": "4 of 100 were wrong.",
+          "feedback": "Divide the mistakes by the number of people in this group."
+        },
+        {
+          "id": "rate-old",
+          "instruction": "Set bar 2 to the error rate of the people over 70, in percent.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-2",
+            "value": 22
+          },
+          "hint": "11 of 50 were wrong. How many would it be out of 100?",
+          "feedback": "There were only 50 people in this group. Divide 11 by 50."
+        },
+        {
+          "id": "rate-all",
+          "instruction": "Set bar 3 to the error rate of all 150 people, in percent.",
+          "action": "set",
+          "target": "bars",
+          "check": {
+            "type": "equals",
+            "property": "bar-3",
+            "value": 10
+          },
+          "hint": "How many mistakes are there in all?",
+          "feedback": "Divide all 15 mistakes by all 150 people."
+        },
+        {
+          "id": "write-report",
+          "instruction": "Put the sentence that is fair and true on the chart “Our report”.",
+          "action": "place",
+          "target": "r-fair",
+          "to": "report",
+          "check": {
+            "type": "equals",
+            "property": "placed",
+            "value": 1
+          },
+          "hint": "Compare bars 1 and 2. What does bar 3 hide?",
+          "feedback": "Look at bars 1 and 2 again. Which sentence tells the library about the gap between them?"
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 28,
+    "passScore": 0.7
+  }
+}
