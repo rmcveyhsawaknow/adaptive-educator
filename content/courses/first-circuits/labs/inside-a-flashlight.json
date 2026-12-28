@@ -1,0 +1,120 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "inside-a-flashlight",
+  "minutes": 7,
+  "title": "Inside a flashlight",
+  "summary": "Cut a flashlight open, find the gap in its loop and follow the current.",
+  "place": {
+    "bay": "circuit-bench"
+  },
+  "sources": ["te-flashlight", "ui-circuit", "ui-bulb"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["science.electricity.simple-circuit"],
+  "difficulty": -0.6,
+  "goal": "You have a model of a flashlight. Work from 1 to 3.\n\n1. Cut the flashlight open. Find the part that slides across the gap and closes the loop.\n2. Go through the steps. Stop when the current goes all the way around the loop.\n3. Stop at the step in which the energy changes into light and heat. Then find the small part that gets so hot that it glows.",
+  "materials": [
+    {
+      "id": "flashlight",
+      "name": "Flashlight",
+      "equipment": "study-model",
+      "model": "flashlight"
+    }
+  ],
+  "stages": [
+    {
+      "id": "open-stage",
+      "title": "Find the gap",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Set the view to cut open.",
+          "action": "set",
+          "target": "flashlight",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the flashlight. Choose “cut open”.",
+          "feedback": "The flashlight is still closed. Set the view to cut open."
+        },
+        {
+          "id": "find-piece",
+          "instruction": "Something slides across the gap in the metal strip, and closes the loop. Find it, and look closely at it.",
+          "action": "inspect",
+          "target": "flashlight-metal-piece",
+          "check": {
+            "type": "done"
+          },
+          "hint": "Your thumb never touches this part. It is inside, right below the part that your thumb pushes.",
+          "feedback": "That is another part. What lies across the gap when the light is on?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "loop-stage",
+      "title": "Follow the current",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "go-around",
+          "instruction": "Go through the steps and read them. Stop when the current goes all the way around the loop.",
+          "action": "set",
+          "target": "flashlight",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "First the gap must be closed. Then the current can go around.",
+          "feedback": "Not this step. In which one does the current come back to the batteries?"
+        }
+      ]
+    },
+    {
+      "id": "light-stage",
+      "title": "Where light is made",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "energy-changes",
+          "instruction": "Now stop at the step in which the energy changes into light and heat.",
+          "action": "set",
+          "target": "flashlight",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "Where does something get hot?",
+          "feedback": "Not this step. Where does the energy from the batteries change?"
+        },
+        {
+          "id": "find-wire",
+          "instruction": "Which small part gets so hot that it glows? Look closely at that part, and not at the whole bulb.",
+          "action": "inspect",
+          "target": "flashlight-thin-wire",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is inside the glass of the bulb.",
+          "feedback": "That is another part. What is inside the glass?",
+          "find": true
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 7,
+    "passScore": 0.7
+  }
+}
