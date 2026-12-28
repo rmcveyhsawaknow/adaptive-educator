@@ -227,6 +227,7 @@ describe('fields, industries, need and examples', () => {
     ])
     expect(withPeople(baker, baker).problems).toHaveLength(1)
     expect(withPeople({ ...baker, does: 'x'.repeat(141) }).problems).toHaveLength(1)
+    expect(withPeople({ ...baker, does: 'Counts the poles' }).problems).toHaveLength(1)
     expect(withPeople().problems).toHaveLength(1)
   })
 

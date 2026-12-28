@@ -570,7 +570,9 @@ const courseKind = z.enum([
 const personSchema = z.strictObject({
   industry: id.describe('Id of a file in industries/'),
   who: text(40).describe('For example "A baker"'),
-  does: text(140).describe('One short sentence, for example "Counts eggs in tens to fill the boxes."'),
+  does: text(140)
+    .regex(/[.!?]$/, 'End with a full stop, because it is read aloud')
+    .describe('One short sentence, for example "Counts eggs in tens to fill the boxes."'),
 })
 
 export const courseSchema = z

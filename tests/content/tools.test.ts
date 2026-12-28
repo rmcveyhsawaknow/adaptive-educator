@@ -188,6 +188,15 @@ describe('advice', () => {
       'far over 12 words',
     ],
     [
+      'a long sentence about somebody at work',
+      (text) =>
+        text.replace(
+          '"units":',
+          `"people":[{"industry":"construction","who":"A tiler","does":"${'so '.repeat(30)}on."}],"units":`,
+        ),
+      'far over 12 words',
+    ],
+    [
       'too many new words',
       (text) => text.replace('"body":"Why is it so?', '"body":"**a** **b** **c** **d** **e**?'),
       '5 words in bold',
