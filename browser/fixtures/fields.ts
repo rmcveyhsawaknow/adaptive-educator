@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import type { FieldList } from '../../src/schema/content-index.ts'
-import type { Field, Industry } from '../../src/schema/fields.ts'
+import { needRecords, type Field, type Industry } from '../../src/schema/fields.ts'
 
 const days = {
   technician: 'Checks lines and mends them after a storm.',
@@ -54,9 +54,94 @@ export const FIELDS: FieldList = {
     industry('energy', 'Energy', 'build', 'sun'),
     industry('construction', 'Construction', 'build', 'tool'),
   ],
-  need: [],
-  drivers: [],
-  sources: {},
+  need: [
+    ...needRecords({
+      id: 'sample',
+      title: 'Sample',
+      sources: [],
+      tables: [
+        {
+          id: 'jobs',
+          about: 'occupation',
+          place: 'us',
+          from: 2025,
+          to: 2035,
+          payYear: 2025,
+          sources: ['sample/office'],
+          rows: [
+            {
+              code: '49-9051',
+              name: 'Line workers',
+              employed: 120000,
+              projected: 130800,
+              changePercent: 9,
+              openings: 10700,
+              pay: 92560,
+              education: 'high-school',
+            },
+            {
+              code: '17-2071',
+              name: 'Electrical engineers',
+              employed: 180000,
+              projected: 194400,
+              changePercent: 8,
+              openings: 11000,
+            },
+          ],
+        },
+      ],
+      records: [
+        {
+          id: 'all',
+          name: 'All jobs',
+          about: { group: 'all-work' },
+          measure: 'change-percent',
+          value: 3.1,
+          place: 'us',
+          when: { from: 2025, to: 2035 },
+          kind: 'projection',
+          sources: ['sample/totals'],
+        },
+        {
+          id: 'energy-world',
+          name: 'Energy workers',
+          about: { industry: 'energy' },
+          measure: 'employed',
+          value: 78_200_000,
+          place: 'world',
+          when: { year: 2025 },
+          kind: 'industry-study',
+          sources: ['sample/study'],
+        },
+      ],
+    }),
+  ],
+  drivers: [
+    {
+      id: 'old-lines',
+      title: 'Old lines are replaced',
+      body: 'Many lines are older than they were built for.',
+      direction: 'rising',
+      place: 'us',
+      until: 2050,
+      fields: ['building-trades', 'physics'],
+      industries: ['energy'],
+      sources: ['sample/study'],
+    },
+  ],
+  sources: Object.fromEntries(
+    ['office', 'totals', 'study'].map((id) => [
+      `sample/${id}`,
+      {
+        id,
+        title: `The ${id} page`,
+        publisher: 'Sample Office',
+        url: `https://example.org/${id}`,
+        accessed: '2026-12-28',
+        use: 'reference' as const,
+      },
+    ]),
+  ),
 }
 
 /** Puts courses and a path of the app into the made-up fields, and an example into one course. */
