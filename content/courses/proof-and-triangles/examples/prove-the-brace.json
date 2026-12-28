@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "prove-the-brace",
+  "title": "How many gates must the shop measure?",
+  "industry": "manufacturing",
+  "skills": ["math.geometry.proofs", "math.geometry.model-shapes"],
+  "scenario": "A shop builds gates from four boards with one long brace. A proof says: if all four sides and one diagonal match the plan, all corners match too. The shop decides how to check a batch.",
+  "input": {
+    "ask": "How many gates are in the batch?",
+    "options": [
+      {
+        "label": "1 gate",
+        "result": 5,
+        "familiar": 9,
+        "says": "For one gate, a few more measurements do not matter."
+      },
+      {
+        "label": "10 gates",
+        "result": 50,
+        "familiar": 90,
+        "says": "The proof saves four measurements on each gate."
+      },
+      {
+        "label": "50 gates",
+        "result": 250,
+        "familiar": 450,
+        "says": "What is proved once holds for every gate. That is the use of a proof."
+      },
+      {
+        "label": "200 gates",
+        "result": 1000,
+        "familiar": 1800,
+        "says": "Measuring all corners would take days and would tell nothing new."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Measurements",
+    "better": "less"
+  },
+  "method": {
+    "name": "Use the proof",
+    "about": "Measure four sides and one diagonal. Three equal sides fix each triangle."
+  },
+  "familiar": {
+    "name": "Measure it all",
+    "about": "Measure four sides, one diagonal and all four corners."
+  },
+  "leavesOut": [
+    "Boards can be warped, and the proof is about flat figures.",
+    "A tape has a small error every time."
+  ],
+  "numbers": "made-up"
+}

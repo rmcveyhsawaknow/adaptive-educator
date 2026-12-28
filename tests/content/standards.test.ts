@@ -26,6 +26,12 @@ const shapes: Record<string, RegExp> = {
   ngss: /^(K|[1-5]|K-2|3-5|MS|HS)-(PS[1-4]|LS[1-4]|ESS[1-3]|ETS1)-\d$/,
   c3: /^D[1-4](\.(Civ|Eco|Geo|His))?\.\d{1,2}\.(K-2|3-5|6-8|9-12)$/,
   csta: /^(E[3-5]|MS|HS)-[A-Z]{3}-[A-Z]{2}-\d{2}$/,
+  cip: /^\d{2}\.\d{4}$/,
+  onet: /^\d{2}-\d{4}\.\d{2}$/,
+  'earth-science-literacy': /^BI-[1-9]$/,
+  'climate-literacy': /^CL-[1-8]$/,
+  'qis-key-concepts': /^KC-[1-9]$/,
+  'qt-competence': /^[1-8]\.\d{1,2}$/,
   abet: /^EAC\.3\.[1-7]$/,
   ncas: /^(VA:(Cr|Pr|Re|Cn)\d{1,2}\.\d\.([258]|I)a|MU:(Cr|Pr)\d\.\d\.8[a-c])$/,
 }
@@ -39,6 +45,12 @@ const totals: Record<string, number> = {
   csta: 148,
   abet: 7,
   ncas: 73,
+  cip: 20,
+  onet: 5,
+  'earth-science-literacy': 9,
+  'climate-literacy': 8,
+  'qis-key-concepts': 9,
+  'qt-competence': 42,
 }
 
 describe('standards sources', () => {

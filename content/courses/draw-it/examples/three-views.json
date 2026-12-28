@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "three-views",
+  "title": "Will the part come back right?",
+  "industry": "manufacturing",
+  "skills": ["practical.drawings.views"],
+  "scenario": "A shop orders metal parts from a drawing. A part has 6 details, such as holes and steps. Each view from a new side shows more of them.",
+  "input": {
+    "ask": "How many views does the drawing have?",
+    "options": [
+      {
+        "label": "1 view",
+        "result": 2,
+        "familiar": 2,
+        "says": "A single view leaves out everything on the other sides. A quick photo says as much."
+      },
+      {
+        "label": "2 views",
+        "result": 4,
+        "familiar": 2,
+        "says": "Front and top together show more. The side is still a guess."
+      },
+      {
+        "label": "3 views",
+        "result": 6,
+        "familiar": 2,
+        "says": "From the front, from above and from the side: nothing is hidden on this part."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Details the maker can see",
+    "unit": "of 6",
+    "better": "more"
+  },
+  "method": {
+    "name": "Draw the views",
+    "about": "Draw the part from the front, from above and from the side, all to one scale."
+  },
+  "familiar": {
+    "name": "Send one photo",
+    "about": "Send a photo from the front."
+  },
+  "leavesOut": [
+    "A hole inside the part may need a cut view.",
+    "The maker also needs sizes and the material."
+  ],
+  "numbers": "made-up"
+}

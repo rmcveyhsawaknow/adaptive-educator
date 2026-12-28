@@ -71,6 +71,392 @@ const LABS: Record<string, { environment: Parameters<typeof play>[0]['environmen
   },
 }
 
+const outdoors = (bay: string) => ({
+  environment: { kind: 'science' as const, room: 'field-station' as const, bay },
+})
+Object.assign(LABS, {
+  'counting plants in a meadow': {
+    ...outdoors('meadow'),
+    lab: lab(
+      [
+        material('plot', 'meadow-plot', { values: { meadow: 2 } }),
+        material('frame', 'quadrat'),
+        material('numbers', 'random-numbers'),
+        material('book', 'field-notebook'),
+        material('traps', 'beetle-traps', { values: { beetles: 200 } }),
+      ],
+      [
+        step('lay-frame', 'place', 'frame', { to: 'plot' }),
+        step('first-place', 'use', 'frame', { with: 'numbers' }),
+        step('first-count', 'measure', 'frame', {
+          with: 'book',
+          given: [{ target: 'plot', feedback: 'Not yet.', check: range('random-samples', 0, 200) }],
+        }),
+        step('set-place', 'set', 'frame', { check: equals('along', 12) }),
+        step('second-count', 'measure', 'frame', {
+          with: 'book',
+          given: [{ target: 'plot', feedback: 'Not yet.', check: equals('samples', 2) }],
+        }),
+        step('two-nights', 'set', 'traps', { check: equals('night', 2) }),
+        step('see-marks', 'inspect', 'traps', { check: range('marked-again', 5, 60) }),
+      ],
+    ),
+  },
+  'finding what makes a stream unhealthy': {
+    ...outdoors('stream-bank'),
+    lab: lab(
+      [
+        material('stream', 'stream', { values: { cause: 1 } }),
+        material('bottle', 'sample-bottle'),
+        material('kit', 'water-test-kit'),
+        material('net', 'kick-net'),
+        material('boots', 'rubber-boots'),
+      ],
+      [
+        step('put-on-boots', 'wear', 'boots'),
+        step('go-below', 'set', 'stream', { check: equals('place', 'below-the-drain') }),
+        step('fill', 'use', 'stream', { with: 'bottle' }),
+        step('choose-test', 'set', 'kit', { check: equals('test', 'oxygen') }),
+        step('test-oxygen', 'measure', 'bottle', { with: 'kit', check: range('oxygen', 3, 4) }),
+        step('catch', 'use', 'stream', { with: 'net', check: equals('mayflies', 0) }),
+      ],
+    ),
+  },
+  'reading soil and corners at the field edge': {
+    ...outdoors('field-edge'),
+    lab: lab(
+      [
+        material('plot', 'soil-plot', { values: { soil: 3 } }),
+        material('auger', 'soil-auger'),
+        material('corner', 'survey-peg', { values: { east: 30, north: 40, up: -1.2 } }),
+        material('pole', 'prism-pole'),
+      ],
+      [
+        step('set-depth', 'set', 'auger', { check: equals('depth', 50) }),
+        step('drill', 'measure', 'plot', {
+          with: 'auger',
+          check: equals('clay', 55),
+          given: [{ target: 'plot', feedback: 'Too high.', check: equals('horizon', 'b') }],
+        }),
+        step('sight', 'measure', 'corner', { with: 'pole', check: equals('distance', 50) }),
+      ],
+    ),
+  },
+  'reading a rock face': {
+    ...outdoors('outcrop'),
+    lab: lab(
+      [
+        material('face', 'rock-face'),
+        ...[
+          'hand-lens',
+          'compass-clinometer',
+          'long-tape',
+          'acid-dropper',
+          'hard-hat',
+          'safety-goggles',
+        ].map((id) => material(id)),
+      ],
+      [
+        step('hat', 'wear', 'hard-hat'),
+        step('goggles', 'wear', 'safety-goggles'),
+        step('go-up', 'set', 'face', { check: equals('layer', 4) }),
+        step('look', 'measure', 'face', { with: 'hand-lens', check: equals('grain', 1) }),
+        step('acid', 'use', 'face', { with: 'acid-dropper', check: equals('fizzes', true) }),
+        step('dip', 'measure', 'face', { with: 'compass-clinometer', check: range('dip', 17, 19) }),
+        step('thick', 'measure', 'face', { with: 'long-tape', check: range('thickness', 1, 1.2) }),
+      ],
+    ),
+  },
+} satisfies typeof LABS)
+
+const hall = (bay: string) => ({
+  environment: { kind: 'science' as const, room: 'test-hall' as const, bay },
+})
+const logger = material('logger', 'data-logger')
+const goggles = material('goggles', 'safety-goggles')
+const read = (id: string, target: string, check: Parameters<typeof step>[3]) =>
+  step(id, 'measure', target, { with: 'logger', ...check })
+Object.assign(LABS, {
+  'pulling a sample and loading a beam': {
+    ...hall('materials'),
+    lab: lab(
+      [
+        goggles,
+        logger,
+        material('frame', 'load-frame'),
+        material('bar', 'test-sample', { values: { sample: 1 } }),
+        material('supports', 'beam-rig'),
+        material('beam', 'test-beam', { values: { material: 1 } }),
+        material('press', 'column-rig'),
+      ],
+      [
+        step('eyes', 'wear', 'goggles'),
+        step('grip', 'place', 'bar', { to: 'frame' }),
+        step('stretch', 'set', 'frame', { check: equals('stretch', 5) }),
+        read('elastic', 'frame', { check: range('stress', 199, 201) }),
+        step('to-the-end', 'set', 'frame', { check: equals('stretch', 22) }),
+        step('look', 'inspect', 'frame', { check: equals('broken', true) }),
+        step('lay', 'place', 'beam', { to: 'supports' }),
+        step('size', 'set', 'beam', { check: equals('depth', 200) }),
+        step('load', 'set', 'supports', { check: equals('load', 40) }),
+        read('sag', 'supports', { check: range('factor', 1.5, 10) }),
+        step('push', 'set', 'press', { check: equals('load', 1000) }),
+        step('buckles', 'inspect', 'press', { check: equals('buckled', true) }),
+      ],
+    ),
+  },
+  'reading a truss and mending a wall': {
+    ...hall('structures'),
+    lab: lab(
+      [
+        logger,
+        material('truss', 'truss-rig'),
+        material('box', 'soil-box', { values: { 'blocked-drain': 1 } }),
+        material('rod', 'drain-rod'),
+      ],
+      [
+        step('kind', 'set', 'truss', { check: equals('truss', 'bridge-truss') }),
+        step('middle', 'set', 'truss', { check: equals('joint', 'd') }),
+        read('forces', 'truss', { check: range('ce', -75.1, -74.9) }),
+        step('why', 'inspect', 'box', { check: equals('stands', false) }),
+        step('clear', 'use', 'box', { with: 'rod' }),
+        read('safe', 'box', { check: range('sliding', 1.5, 5) }),
+      ],
+    ),
+  },
+  'measuring a flow and finding where it turns rough': {
+    ...hall('fluids'),
+    lab: lab(
+      [logger, material('bench', 'flow-bench'), material('tube', 'dye-tube')],
+      [
+        step('start', 'switch-on', 'bench', {}),
+        step('pump', 'set', 'bench', { check: equals('pump', 'medium') }),
+        read('flow', 'bench', { check: range('fill-time', 19, 20) }),
+        step('faster', 'set', 'tube', { check: equals('speed', 25) }),
+        step('see', 'inspect', 'tube', { check: equals('pattern', 'rough') }),
+      ],
+    ),
+  },
+  'finding where a wing stalls': {
+    ...hall('wind'),
+    lab: lab(
+      [logger, material('tunnel', 'wind-tunnel'), material('wing', 'wing-section')],
+      [
+        step('mount', 'place', 'wing', { to: 'tunnel' }),
+        step('blow', 'set', 'tunnel', { check: equals('speed', 20) }),
+        step('angle', 'set', 'wing', { check: equals('angle', 15) }),
+        read('lift', 'tunnel', {
+          check: range('lift', 17, 18),
+          given: [{ target: 'tunnel', feedback: 'It still flies.', check: equals('stalled', true) }],
+        }),
+      ],
+    ),
+  },
+  'balancing a rotor and sizing a heat exchanger': {
+    ...hall('machines'),
+    lab: lab(
+      [goggles, logger, material('rotor', 'rotor-rig'), material('exchanger', 'heat-exchanger')],
+      [
+        step('eyes', 'wear', 'goggles'),
+        step('weight', 'set', 'rotor', { check: equals('mass', 12) }),
+        step('across', 'set', 'rotor', { check: equals('angle', 300) }),
+        step('spin', 'switch-on', 'rotor', {}),
+        read('still', 'rotor', { check: range('vibration', 0, 0.5) }),
+        step('bigger', 'set', 'exchanger', { check: equals('tubes', 60) }),
+        read('heat', 'exchanger', { check: range('cold-out', 25, 45) }),
+      ],
+    ),
+  },
+  'loading a motor and feeding a transformer': {
+    ...hall('drives'),
+    lab: lab(
+      [goggles, logger, material('motor', 'motor-brake'), material('windings', 'transformer')],
+      [
+        step('eyes', 'wear', 'goggles'),
+        step('start', 'switch-on', 'motor', {}),
+        step('brake', 'set', 'motor', { check: equals('torque', 8) }),
+        read('curve', 'motor', { check: range('speed', 1700, 1760) }),
+        step('turns', 'set', 'windings', { check: equals('turns', 400) }),
+        step('volts', 'set', 'windings', { check: equals('voltage', 120) }),
+        read('double', 'windings', { check: range('output-voltage', 225, 240) }),
+      ],
+    ),
+  },
+  'holding a level with settings and with rules': {
+    ...hall('control'),
+    lab: lab(
+      [logger, material('tank', 'tank-rig'), material('fill', 'rule-card'), material('stop', 'rule-card')],
+      [
+        step('gain', 'set', 'tank', { check: equals('gain', 5) }),
+        step('integral', 'set', 'tank', { check: equals('integral', 0.1) }),
+        step('run', 'switch-on', 'tank', {}),
+        read('settled', 'tank', { check: range('settling-time', 1, 100) }),
+        step('fill-below', 'set', 'fill', { check: equals('pump', 100) }),
+        step('fill-card', 'place', 'fill', { to: 'tank' }),
+        step('stop-above', 'set', 'stop', { check: equals('when', 'above') }),
+        step('stop-level', 'set', 'stop', { check: equals('level', 65) }),
+        step('stop-card', 'place', 'stop', { to: 'tank' }),
+        step('by-rules', 'set', 'tank', { check: equals('controlled-by', 'rules') }),
+        read('starts', 'tank', { check: range('starts', 3, 30) }),
+      ],
+    ),
+  },
+} satisfies typeof LABS)
+
+const research = (bay: string) => ({
+  environment: { kind: 'science' as const, room: 'research-lab' as const, bay },
+})
+const gloves = material('gloves', 'lab-gloves')
+Object.assign(LABS, {
+  'a titration, a heat of solution and a cell': {
+    ...research('chemistry'),
+    lab: lab(
+      [
+        goggles,
+        gloves,
+        logger,
+        material('burette', 'titrator', { values: { acid: 1, concentration: 80 } }),
+        material('cup', 'calorimeter'),
+        material('salt', 'salt-jar', { values: { salt: 2 } }),
+        material('cells', 'half-cells'),
+      ],
+      [
+        step('eyes', 'wear', 'goggles'),
+        step('hands', 'wear', 'gloves'),
+        step('drops', 'set', 'burette', { check: equals('indicator', 'phenolphthalein') }),
+        step('end', 'set', 'burette', { check: range('added', 20, 20.1) }),
+        read('note-end', 'burette', { check: range('added', 20, 20.1) }),
+        step('weigh', 'set', 'salt', { check: equals('grams', 10) }),
+        step('hang', 'place', 'salt', { to: 'cup' }),
+        step('wait', 'set', 'cup', { check: equals('minutes', 3) }),
+        read('warm', 'cup', { check: range('temperature', 34, 37) }),
+        step('zinc', 'set', 'cells', { check: equals('left', 2) }),
+        step('join', 'set', 'cells', { check: equals('bridge', 'over-the-beakers') }),
+        read('volts', 'cells', { check: range('voltage', 1.09, 1.11) }),
+      ],
+    ),
+  },
+  'an unknown strength and an unknown lamp': {
+    ...research('light'),
+    lab: lab(
+      [
+        logger,
+        material('box', 'spectrophotometer'),
+        material('water', 'cuvette'),
+        material('unknown', 'cuvette', { values: { dye: 1, concentration: 200 } }),
+        material('bench', 'optical-bench'),
+        material('lamp', 'light-source', { values: { source: 1 } }),
+      ],
+      [
+        step('color', 'set', 'box', { check: equals('wavelength', 525) }),
+        step('blank', 'place', 'water', { to: 'box' }),
+        step('zero', 'set', 'box', { check: equals('zero', 'set') }),
+        step('out', 'pick-up', 'water'),
+        step('in', 'place', 'unknown', { to: 'box' }),
+        read('dark', 'box', { check: range('absorbance', 0.46, 0.48) }),
+        step('light', 'place', 'lamp', { to: 'bench' }),
+        read('red', 'bench', { check: range('line-4', 20, 20.2) }),
+      ],
+    ),
+  },
+  'a crash on the air track and a tone on the scope': {
+    ...research('motion'),
+    lab: lab(
+      [
+        logger,
+        material('track', 'air-track'),
+        material('scope', 'oscilloscope'),
+        material('microphone', 'sensor', { values: { signal: 1, hertz: 440, millivolts: 500 } }),
+      ],
+      [
+        step('air', 'switch-on', 'track'),
+        step('clay', 'set', 'track', { check: equals('bumpers', 'clay') }),
+        step('push', 'set', 'track', { check: equals('push-1', 6) }),
+        read('times', 'track', { check: range('after-2', 330, 350) }),
+        step('plug', 'connect', 'microphone', { to: 'scope' }),
+        step('up', 'set', 'scope', { check: equals('volts', 3) }),
+        step('across', 'set', 'scope', { check: equals('time', 2) }),
+        read('tone', 'scope', { check: range('period', 2.2, 2.3) }),
+      ],
+    ),
+  },
+  'timing a pendulum and moving a magnet': {
+    ...research('fields'),
+    lab: lab(
+      [logger, material('swing', 'pendulum-timer'), material('coil', 'magnet-coil')],
+      [
+        step('many', 'set', 'swing', { check: equals('swings', 10) }),
+        read('first', 'swing', { check: range('time', 19.7, 20.4) }),
+        step('again', 'set', 'swing', { check: equals('attempt', 2) }),
+        read('second', 'swing', { check: range('time', 19.7, 20.4) }),
+        step('fast', 'set', 'coil', { check: equals('speed', 1) }),
+        read('volts', 'coil', { check: range('peak-voltage', 0.55, 0.6) }),
+        step('sign', 'inspect', 'coil', { check: equals('first-peak', 'up') }),
+      ],
+    ),
+  },
+  'copying DNA and reading a gel': {
+    ...research('dna'),
+    lab: lab(
+      [
+        gloves,
+        logger,
+        material('cycler', 'thermal-cycler'),
+        material('gel', 'gel-box'),
+        material('tube', 'sample-tube', { values: { size: 500 } }),
+        material('ladder', 'dna-ladder'),
+      ],
+      [
+        step('hands', 'wear', 'gloves'),
+        step('load', 'place', 'tube', { to: 'cycler' }),
+        step('hot', 'set', 'cycler', { check: equals('hot', 95) }),
+        step('cool', 'set', 'cycler', { check: equals('anneal', 56) }),
+        step('build', 'set', 'cycler', { check: equals('extend', 30) }),
+        step('count', 'set', 'cycler', { check: equals('cycles', 30) }),
+        step('run', 'switch-on', 'cycler'),
+        step('open', 'switch-off', 'cycler'),
+        read('much', 'tube', { check: range('nanograms', 100, 5000) }),
+        step('known', 'place', 'ladder', { to: 'gel' }),
+        step('sample', 'place', 'tube', { to: 'gel' }),
+        step('pull', 'set', 'gel', { check: equals('minutes', 60) }),
+        read('bands', 'gel', { check: range('lane-2', 50, 54) }),
+      ],
+    ),
+  },
+  'streaking and counting plates': {
+    ...research('microbes'),
+    lab: lab(
+      [
+        goggles,
+        logger,
+        material('burner', 'gas-burner'),
+        material('warm', 'incubator'),
+        material('loop', 'wire-loop'),
+        material('dropper', 'pipette'),
+        material('culture', 'culture-bottle'),
+        material('streaks', 'culture-plate'),
+        material('count', 'culture-plate'),
+      ],
+      [
+        step('eyes', 'wear', 'goggles'),
+        step('flame', 'switch-on', 'burner'),
+        step('burn', 'use', 'burner', { with: 'loop' }),
+        step('dip', 'use', 'culture', { with: 'loop' }),
+        step('streak', 'use', 'streaks', { with: 'loop' }),
+        step('thin', 'set', 'dropper', { check: equals('dilution', 3) }),
+        step('take', 'use', 'culture', { with: 'dropper' }),
+        step('spread', 'use', 'count', { with: 'dropper' }),
+        step('first', 'place', 'streaks', { to: 'warm' }),
+        step('second', 'place', 'count', { to: 'warm' }),
+        step('degrees', 'set', 'warm', { check: equals('temperature', 37) }),
+        step('day', 'set', 'warm', { check: equals('hours', 24) }),
+        read('colonies', 'count', { check: range('colonies', 180, 220) }),
+        step('look', 'inspect', 'streaks', { check: equals('other-colonies', 0) }),
+      ],
+    ),
+  },
+} satisfies typeof LABS)
+
 describe('equipment in a lab', () => {
   it.each(Object.entries(LABS))('%s can be done from start to end', async (_, { environment, lab }) => {
     const { problems } = await play({ id: 'sample', environment }, lab, undefined, 'shared')

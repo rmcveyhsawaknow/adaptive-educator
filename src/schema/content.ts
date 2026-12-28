@@ -3,7 +3,7 @@
 // App code should use `import type` from here so the validator stays out of the bundle. For that reason no
 // field has a schema default: the types describe the JSON exactly as it is written.
 import { z } from 'zod'
-import type { CourseKind } from '../engine/environment.ts'
+import { NAMED_ROOMS, type CourseKind } from '../engine/environment.ts'
 import { inlineMath } from './text.ts'
 import { INTERESTS, type Interest } from '../engine/interests.ts'
 import { DIMENSIONS, type Dimension } from '../engine/skill-graph.ts'
@@ -117,6 +117,10 @@ export const audioSchema = z.strictObject({
 
 /** Where in the environment an activity happens. The environment registry gives these ids meaning. */
 const placeSchema = z.strictObject({
+  room: z
+    .enum(['workshop', 'science-lab', ...NAMED_ROOMS])
+    .optional()
+    .describe('A room by name, when the kind of the course does not lead there, such as "field-station"'),
   variant: id.optional().describe('Themed variant. In a history course, the id of a museum wing in wings/'),
   bay: id
     .optional()
@@ -566,6 +570,15 @@ const courseKind = z.enum([
   'geography',
 ] as const satisfies readonly CourseKind[])
 
+/** Who uses what a course teaches. For learners who are too young for an industry example. */
+const personSchema = z.strictObject({
+  industry: id.describe('Id of a file in industries/'),
+  who: text(40).describe('For example "A baker"'),
+  does: text(140)
+    .regex(/[.!?]$/, 'End with a full stop, because it is read aloud')
+    .describe('One short sentence, for example "Counts eggs in tens to fill the boxes."'),
+})
+
 export const courseSchema = z
   .strictObject({
     ...editorSchema,
@@ -579,6 +592,13 @@ export const courseSchema = z
       kind: courseKind.describe('Chooses the environment. Book work follows the learner preference'),
     }),
     interests: interestsSchema.optional().describe('Only when it differs from the subject'),
+    people: z
+      .array(personSchema)
+      .min(1)
+      .max(3)
+      .refine((people) => uniqueValues(people.map(({ who }) => who)), 'The same person is listed twice')
+      .optional()
+      .describe('People who use this at work, shown on the page of the course'),
     skills: skills.describe('Skills the course teaches'),
     prerequisites: z.array(skillId).optional().describe('Skills the learner should already have'),
     standards: standards.min(1),

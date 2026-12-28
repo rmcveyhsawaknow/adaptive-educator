@@ -375,7 +375,15 @@ function checkFields(library: ContentLibrary, files: ReadonlyMap<string, string>
     if (from.length < 2 && allRead)
       report(`industries/${id}.json`, [], 'At least two fields have to name it in their industries')
   }
-  for (const [id, { examples }] of library.courses)
+  for (const [id, { course, examples }] of library.courses) {
+    course.people?.forEach(({ industry }, i) => {
+      if (!files.has(`industries/${industry}.json`))
+        report(
+          `courses/${id}/course.json`,
+          ['people', i, 'industry'],
+          `There is no industries/${industry}.json`,
+        )
+    })
     for (const [name, { industry }] of examples)
       if (!files.has(`industries/${industry}.json`))
         report(
@@ -383,6 +391,7 @@ function checkFields(library: ContentLibrary, files: ReadonlyMap<string, string>
           ['industry'],
           `There is no industries/${industry}.json`,
         )
+  }
   /** A number is found by its id, so one id stands for one number in all files. */
   const seen = new Map<string, string>()
   for (const [id, need] of library.need) {
@@ -674,7 +683,7 @@ function checkWings(
   const check = (file: string, path: Path, place: Lesson['place']) => {
     const { variant, bay, journey } = { ...course.environment, ...place }
     // On a journey the learner is not in the museum. checkJourneys looks at the bay.
-    if (variant === undefined || journey !== undefined) return
+    if (variant === undefined || journey !== undefined || place?.room !== undefined) return
     // A wing that did not parse has its own problems listed.
     if (!files.has(`wings/${variant}.json`)) {
       // A wing the lesson takes from its course is reported there.
@@ -711,6 +720,11 @@ function checkJourneys(
   report: Report,
 ) {
   const check = (file: string, path: Path, place: NonNullable<Lesson['place']>) => {
+    if (place.room !== undefined) {
+      if (place.journey !== undefined)
+        report(file, [...path, 'journey'], 'A journey happens at the globe, so name a room or a journey')
+      return
+    }
     const id = place.journey ?? course.environment.journey
     if (id === undefined) {
       if (course.environment.kind === 'geography' && place.bay !== undefined)
@@ -1053,8 +1067,8 @@ function checkGlobe(
     report(file, at, 'A route needs two pins, or a journey with places and no pins')
   if (globes.length > 1 || globes.some(({ quantity }) => quantity > 1))
     report(file, at, 'The room has only one globe')
-  const { kind, journey } = { ...course.environment, ...place }
-  if (kind !== 'geography' && journey === undefined)
+  const { kind, journey, room } = { ...course.environment, ...place }
+  if (place?.room !== undefined || (journey === undefined && (kind !== 'geography' || room !== undefined)))
     report(file, at, 'Only a geography course and a place with a journey have the globe')
 }
 

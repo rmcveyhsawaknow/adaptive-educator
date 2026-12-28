@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../src/schema/json/example.schema.json",
+  "id": "savings-that-grow",
+  "title": "What will the savings be worth?",
+  "industry": "banking-finance",
+  "skills": ["math.functions.exponential"],
+  "scenario": "Someone puts $1,000 in the bank and leaves it there. The bank adds 5% each year. The interest stays in the account and earns interest too.",
+  "input": {
+    "ask": "How many years does it stay?",
+    "options": [
+      {
+        "label": "1 year",
+        "result": 1050,
+        "familiar": 1050,
+        "says": "After one year, there is no interest on interest yet."
+      },
+      {
+        "label": "10 years",
+        "result": 1629,
+        "familiar": 1500,
+        "says": "Now the two ways differ by more than a year of interest."
+      },
+      {
+        "label": "30 years",
+        "result": 4322,
+        "familiar": 2500,
+        "says": "The curve bends up. Counting the same amount each year misses a large part."
+      },
+      {
+        "label": "45 years",
+        "result": 8985,
+        "familiar": 3250,
+        "says": "Over a whole working life, most of the money is interest on interest."
+      }
+    ]
+  },
+  "outcome": {
+    "name": "Money in the account",
+    "unit": "dollars"
+  },
+  "method": {
+    "name": "Multiply each year",
+    "about": "Multiply by 1.05 for each year."
+  },
+  "familiar": {
+    "name": "Add each year",
+    "about": "Add $50 for each year."
+  },
+  "leavesOut": [
+    "Prices rise too, so the money buys less.",
+    "Interest rates change, and many accounts pay less."
+  ],
+  "numbers": "made-up"
+}
