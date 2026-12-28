@@ -45,7 +45,7 @@ export interface InteractionSetup {
   /** Empty objects that mark where placed things go, one per slot. Without them, things go on top. */
   slots?: Record<string, Object3D[]>
   /** Steps up to what the learner looks at closely or works on. For rooms where the work is small and far away. */
-  closeUps?: boolean
+  closeUps?: boolean | readonly string[]
 }
 
 interface Pose {
@@ -382,7 +382,9 @@ export class InteractionView {
       } else if (tool) {
         this.#gesture = { tool, target, time: 0 }
       }
-      if (this.#setup.closeUps && !STILL.has(action)) {
+      const { closeUps } = this.#setup
+      const near = Array.isArray(closeUps) ? closeUps.includes(this.#world.station) : closeUps
+      if (near && !STILL.has(action)) {
         if (!WORK.has(action)) this.#stepBack()
         else if (this.#near?.id !== target) {
           const pose = this.#closePose(target)

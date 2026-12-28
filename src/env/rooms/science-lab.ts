@@ -16,6 +16,7 @@ import { buildShop, placed, WALL, type Bay } from '../equipment/shop'
 import { COLOR, Kit, SAFETY, SIZE, type Vec3 } from '../look'
 import type { SceneModule } from '../registry'
 import { table } from './furniture'
+import { BRING } from '../lab/nature-models'
 import { BEAKER, LAB_MODELS } from './science-lab-tools'
 
 const BENCH = SIZE.benchHeight
@@ -262,12 +263,35 @@ function demonstrationTable(): Bay {
   }
 }
 
+function discoveryTable(): Bay {
+  return {
+    wall: COLOR.mint,
+    build(kit) {
+      table(kit, [0, 0, -1.8], [3.4, BENCH, 1.1], COLOR.oak, COLOR.iron)
+      // A poster of a hill, a tree and the sun
+      const flat = [PI / 2, 0, 0] as const
+      kit
+        .box([1.7, 0.8, 0.03], COLOR.sky, { at: [0, 1.95, WALL + 0.02] })
+        .box([1.7, 0.2, 0.02], COLOR.leaf, { at: [0, 1.65, WALL + 0.04] })
+        .cylinder(0.11, 0.02, COLOR.lamplight, { at: [0.55, 2.15, WALL + 0.045], turn: flat }, 20)
+        .box([0.06, 0.28, 0.02], COLOR.walnut, { at: [-0.45, 1.85, WALL + 0.05] })
+        .cylinder(0.17, 0.02, COLOR.spruce, { at: [-0.45, 2.07, WALL + 0.055], turn: flat }, 9)
+    },
+    fixed: {},
+    bench: { at: [0, BENCH, -1.8], width: 2.15, depth: 0.95 },
+    shadows: [{ at: [0, 0, -1.8], size: [3.6, 1.3] }],
+    lamp: [0, 2.2, -1.1],
+    view: { eye: [0, 1.72, 0.12], target: [0, 1.02, -1.8] },
+  }
+}
+
 const BAYS: Record<string, () => Bay> = {
   'chemistry-bench': chemistryBench,
   'measuring-bench': measuringBench,
   'safety-station': safetyStation,
   'circuit-bench': circuitBench,
   'demonstration-table': demonstrationTable,
+  'discovery-table': discoveryTable,
 }
 
 const INDICATORS: Record<string, Vec3> = {
@@ -430,6 +454,34 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
     })
   }
 
+  for (const [equipment, bring] of Object.entries(BRING)) {
+    for (const { id, object } of all(equipment)) {
+      const read = (property: string) => world.value(id, property)
+      const slide = () => {
+        const on = world.things.find((thing) => {
+          const place = world.placeOf(thing.id)
+          return place.at === 'on' && place.id === id
+        })
+        return on && (on.values ?? {})
+      }
+      if (equipment === 'microscope') {
+        const seat = new Object3D()
+        seat.position.set(-0.13, 0.107, 0.02)
+        object.add(seat)
+        slots[id] = [seat]
+      }
+      const draw = bring(object, { read, slide })
+      const { controls = [] } = world.thing(id)
+      let seen = ''
+      follow.push(() => {
+        const now = [...controls.map(({ property }) => read(property)), JSON.stringify(slide())].join()
+        if (now === seen) return
+        seen = now
+        draw()
+      })
+    }
+  }
+
   const update = (delta: number, reducedMotion: boolean) => {
     for (const step of follow) step(delta, reducedMotion)
   }
@@ -443,6 +495,6 @@ export const create: SceneModule['create'] = (_context, _request, world) => {
       foam.update(delta)
       if (reducedMotion) foam.object.visible = false
     },
-    interaction: { world, objects, views, slots },
+    interaction: { world, objects, views, slots, closeUps: ['discovery-table'] },
   }
 }
