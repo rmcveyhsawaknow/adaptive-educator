@@ -1,4 +1,5 @@
 import type { LabAction } from '../../schema/content'
+import { isOrAre, isPlural } from './words'
 
 // What the learner can do, with no three.js and no DOM. The 3D view, the action list and the 2D mode all read
 // from this one model and act through it, so none of them can offer something the others cannot.
@@ -618,19 +619,21 @@ export class World {
         if (to) {
           this.#places.set(target, { at: 'on', id: to, slot: this.#freeSlot(to) })
           const joined = action === 'connect' ? 'connected to' : 'on'
-          return `The ${thing.name} is ${joined} the ${this.thing(to).name}.`
+          return `The ${thing.name} ${isOrAre(thing.name)} ${joined} the ${this.thing(to).name}.`
         }
         // Home, and not onto what it was taken from, or that could never be freed for something else.
         this.#places.set(target, HOME)
-        return `The ${thing.name} is back in its place.`
+        return `The ${thing.name} ${isPlural(thing.name) ? 'are back in their' : 'is back in its'} place.`
       }
       case 'switch-on':
       case 'switch-off':
       case 'set': {
         this.#values.set(`${target}.${property}`, value!)
         const control = thing.controls!.find((candidate) => candidate.property === property)!
-        if (control.type === 'switch')
-          return `The ${control.name ?? thing.name} is ${value ? 'on' : 'off'}.`
+        if (control.type === 'switch') {
+          const name = control.name ?? thing.name
+          return `The ${name} ${isOrAre(name)} ${value ? 'on' : 'off'}.`
+        }
         if (control.type === 'choice') {
           const { label } = control.options.find((option) => option.value === value)!
           return `${sentence(control.name)}: ${label}.`
