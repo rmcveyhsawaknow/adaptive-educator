@@ -1,6 +1,15 @@
-// A block cut out of a hill, as a small display model. One side is bare, and grass grows on the other one. The cut
+// A block cut out of a hill, as a small display model. One side is bare (-x here, +x in the file), and
+// grass grows on the other one. The cut
 // takes away the front half, so that soil, roots and rock show. What the rain does is in hillside-motion.ts.
-import { BoxGeometry, ConeGeometry, SphereGeometry, Vector3 } from 'three'
+import {
+  BoxGeometry,
+  ConeGeometry,
+  SphereGeometry,
+  Vector3,
+  type BufferAttribute,
+  type BufferGeometry,
+  type Color,
+} from 'three'
 import type { Pose, StudySource, Tier } from './kit.ts'
 import {
   againAt,
@@ -38,6 +47,48 @@ const COLORS = {
 const HALF = 0.06
 /** Each half has a face of its own here, a little behind the cut, so that the cut shows the real colors. */
 const FACE = 0.0004
+
+/**
+ * The same model with its left and right side swapped. The learner looks from the front right, so the side at +x is
+ * the one whose ground can be seen.
+ */
+function swapped({ bodies, pose, ...rest }: StudySource): StudySource {
+  const other = (point: Vector3) => {
+    point.x = -point.x
+    return point
+  }
+  const flip = (geometry: BufferGeometry) => {
+    const made = geometry.index ? geometry.toNonIndexed() : geometry
+    made.scale(-1, 1, 1)
+    // A mirrored triangle has its inside out, so its first and last corner change places
+    for (const { array, itemSize } of Object.values(made.attributes) as BufferAttribute[])
+      for (let i = 0; i < array.length; i += itemSize * 3)
+        for (let n = 0; n < itemSize; n++) {
+          const [a, b] = [i + n, i + 2 * itemSize + n]
+          ;[array[a], array[b]] = [array[b]!, array[a]!]
+        }
+    return made
+  }
+  return {
+    ...rest,
+    bodies: bodies.map((body) => ({
+      ...body,
+      pieces: body.pieces.map(({ geometry, tint, ...piece }) => ({
+        ...piece,
+        geometry: flip(geometry),
+        ...(tint && { tint: (point: Vector3, target: Color) => tint(other(point), target) }),
+      })),
+      ...(body.morphs && {
+        morphs: body.morphs.map((morph) => (point: Vector3) => other(morph(other(point)))),
+      }),
+    })),
+    pose: (phase) => {
+      const made = pose!(phase)
+      for (const { position } of Object.values(made)) if (position) other(position)
+      return made
+    },
+  }
+}
 
 export function build(tier: Tier): StudySource {
   const { by, bodies, body, tube, block } = workshop(tier)
@@ -208,8 +259,8 @@ export function build(tier: Tier): StudySource {
     const bare = body('water', `bare-${i}`, true)
     for (const line of [0, 1])
       bare(
-        new SphereGeometry(0.0034, by(8, 14, 20), by(6, 10, 14))
-          .scale(1.7, 0.55, 1)
+        new SphereGeometry(0.0042, by(8, 14, 20), by(6, 10, 14))
+          .scale(2.3, 0.5, 1)
           .translate(0, 0, line * 0.04),
         'spark',
         COLORS.muddy,
@@ -279,5 +330,5 @@ export function build(tier: Tier): StudySource {
       made[`grain-${i}`] = down(-1, againAt(phase, WATER.bare, (i + 0.5) / grains, 0.1, 0.54), phase)
     return made
   }
-  return { bodies, pose, frames: 320 }
+  return swapped({ bodies, pose, frames: 320 })
 }

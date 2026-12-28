@@ -193,7 +193,7 @@ export function build(tier: Tier): StudySource {
   stove(block(0.03, 0.02, 0.024, 0.0015).translate(0, 0.0155, 0.002), 'cast', COLORS.stove)
   for (const x of [-0.011, 0.011])
     for (const z of [-0.006, 0.01]) stove(bar([x, 0.001, z], [x, 0.006, z], 0.0013), 'cast', COLORS.stove)
-  stove(bar([0.006, 0.025, -0.002], [0.006, 0.155, -0.002], 0.0032), 'machined', COLORS.pipe)
+  stove(bar([0.006, 0.025, -0.002], [0.006, 0.146, -0.002], 0.0032), 'machined', COLORS.pipe)
   body('stove', 'fire', true)(
     block(0.014, 0.008, 0.0012, 0.001).translate(-0.003, 0.015, 0.0145),
     'spark',
@@ -264,7 +264,7 @@ export function build(tier: Tier): StudySource {
       by(32, 60, 90),
     )
   body('floor')(disc(R - 0.004, 0, 0.002), 'wood', COLORS.floor)
-  body('grass')(disc(0.2, -0.007, -0.0002), 'skin', COLORS.grass)
+  body('grass')(disc(0.172, -0.007, -0.0002), 'skin', COLORS.grass)
   const puffs = 4
   for (let i = 0; i < puffs; i++)
     body('smoke', `puff-${i}`, true)(
@@ -274,12 +274,8 @@ export function build(tier: Tier): StudySource {
     )
 
   const pose = (phase: number): Record<string, Pose> => {
-    /** Goes from its place to a pack and gets small on the way. */
+    /** Gets small toward a point, where it turns into a pack, or a pack grows out of it. */
     const packed = (amount: number, x: number, y: number, z: number): Pose => ({
-      position: new Vector3(x, y, z).multiplyScalar(1 - amount),
-      scale: amount < 0.02 ? HIDDEN.scale! : new Vector3(amount, amount, amount),
-    })
-    const grown = (amount: number, x: number, y: number, z: number): Pose => ({
       position: new Vector3(x, y, z).multiplyScalar(1 - amount),
       scale: amount < 0.02 ? HIDDEN.scale! : new Vector3(amount, amount, amount),
     })
@@ -288,9 +284,9 @@ export function build(tier: Tier): StudySource {
       'wall-felt': packed(felt, 0, 0.0125, -0.0415),
       'roof-felt': packed(roofFeltAt(phase), 0, 0.0335, -0.0415),
       ropes: packed(felt, 0, 0.0125, -0.0415),
-      'felt-rolls': grown(1 - felt, 0, 0.0125, -0.0415),
+      'felt-rolls': packed(1 - felt, 0, 0.0125, -0.0415),
       poles: packed(poles, 0, 0.0115, -0.085),
-      'pole-bundle': grown(1 - poles, 0, 0.0115, -0.085),
+      'pole-bundle': packed(1 - poles, 0, 0.0115, -0.085),
       posts: packed(crown, 0, 0.0115, -0.085),
       crown: {
         position: new Vector3(
@@ -300,7 +296,7 @@ export function build(tier: Tier): StudySource {
         ),
       },
       wall: packed(wall, 0, 0.045, -0.118),
-      'wall-folded': grown(1 - wall, 0, 0.045, -0.118),
+      'wall-folded': packed(1 - wall, 0, 0.045, -0.118),
       door: {
         position: new Vector3(
           (R + 0.004) * wall - 0.092 * (1 - wall),
@@ -316,7 +312,7 @@ export function build(tier: Tier): StudySource {
       const along = (i / puffs + phase * 20) % 1
       const size = Math.min(1, along * 6, (1 - along) * 4) * (0.6 + 0.6 * along) * smokeAt(phase) + 1e-4
       made[`puff-${i}`] = {
-        position: new Vector3(0.006 + 0.022 * along * along, 0.158 + 0.04 * along, -0.002),
+        position: new Vector3(0.006 + 0.022 * along * along, 0.15 + 0.024 * along, -0.002),
         scale: new Vector3(size, size, size),
       }
     }

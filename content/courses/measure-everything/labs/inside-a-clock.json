@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../../src/schema/json/lab.schema.json",
+  "id": "inside-a-clock",
+  "minutes": 6,
+  "title": "Inside a clock",
+  "summary": "Open an old clock, find what keeps the beat, and see how seconds become a minute.",
+  "sources": ["hsw-clock", "sciam-time"],
+  "guidance": ["guided", "hinted", "independent"],
+  "skills": ["math.measurement.convert-units"],
+  "difficulty": -0.8,
+  "goal": "You have a clock that ticks once in each second. Work from 1 to 4.\n\n1. Cut the clock open. Find the part that swings and keeps the beat.\n2. How many ticks are 1 minute? Set the step with that many ticks.\n3. Find the hand that goes on by one small mark in a minute.\n4. How many ticks are half a minute? Set that step.",
+  "materials": [
+    {
+      "id": "clock",
+      "name": "Pendulum clock",
+      "equipment": "study-model",
+      "model": "pendulum-clock"
+    }
+  ],
+  "stages": [
+    {
+      "id": "beat-stage",
+      "title": "What keeps the beat",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "cut-open",
+          "instruction": "Set the view to cut open.",
+          "action": "set",
+          "target": "clock",
+          "check": {
+            "type": "equals",
+            "property": "view",
+            "value": "cutaway"
+          },
+          "hint": "The view is a setting of the clock. Choose “cut open”.",
+          "feedback": "The clock is still closed. Set the view to cut open."
+        },
+        {
+          "id": "find-pendulum",
+          "instruction": "Which part swings from side to side and keeps the beat? Look closely at it.",
+          "action": "inspect",
+          "target": "clock-pendulum",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is a long rod with a heavy, round piece at its end.",
+          "feedback": "That is another part. Which one hangs down and swings?",
+          "find": true
+        }
+      ]
+    },
+    {
+      "id": "minute-stage",
+      "title": "Seconds and minutes",
+      "ordered": true,
+      "steps": [
+        {
+          "id": "one-minute",
+          "instruction": "How many ticks are 1 minute? Set the step with that many ticks.",
+          "action": "set",
+          "target": "clock",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 4
+          },
+          "hint": "One tick is one second. How many seconds are in a minute?",
+          "feedback": "That is not 1 minute yet. A minute has as many seconds as an hour has minutes."
+        },
+        {
+          "id": "find-hand",
+          "instruction": "Which hand goes on by one small mark in a minute? Look closely at it.",
+          "action": "inspect",
+          "target": "clock-minute-hand",
+          "check": {
+            "type": "done"
+          },
+          "hint": "It is the long, dark one.",
+          "feedback": "That is another part. Look for the longest hand.",
+          "find": true
+        },
+        {
+          "id": "half-minute",
+          "instruction": "How many ticks are half a minute? Set that step.",
+          "action": "set",
+          "target": "clock",
+          "check": {
+            "type": "equals",
+            "property": "step",
+            "value": 3
+          },
+          "hint": "Half of 60 is how many?",
+          "feedback": "That is not half a minute. Cut 60 seconds into two equal parts."
+        }
+      ]
+    }
+  ],
+  "hazards": [],
+  "rubric": {
+    "weights": {
+      "accuracy": 1,
+      "order": 0,
+      "safety": 0,
+      "time": 0
+    },
+    "targetMinutes": 6,
+    "passScore": 0.7
+  }
+}

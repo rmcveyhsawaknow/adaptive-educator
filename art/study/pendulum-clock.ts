@@ -152,14 +152,14 @@ export function build(tier: Tier): StudySource {
   }
   rim.closePath()
   rim.holes.push(new Path().absarc(0, 0, E.r * 0.68, 0, 2 * PI, true))
-  escape(extruded(rim, 0.003, 0, by(16, 34, 50)).translate(0, 0, Z.escape), 'brass', COLORS.escape)
+  escape(extruded(rim, 0.003, 0, by(16, 34, 50)).translate(0, 0, Z.escape), 'paint', COLORS.escape)
   for (let i = 0; i < 4; i++)
     escape(
       new BoxGeometry(E.r * 0.72, 0.003, 0.0024)
         .translate(E.r * 0.36, 0, 0)
         .rotateZ((i * PI) / 2 + 0.4)
         .translate(0, 0, Z.escape),
-      'brass',
+      'paint',
       COLORS.escape,
     )
   escape(
@@ -185,7 +185,7 @@ export function build(tier: Tier): StudySource {
     arm.lineTo(side * 0.0128, -0.0052)
     arm.lineTo(0, -0.0034)
     arm.closePath()
-    anchor(extruded(arm, 0.0034, 0, 1).translate(0, 0, Z.escape), 'dark-steel', COLORS.anchor)
+    anchor(extruded(arm, 0.0034, 0, 1).translate(0, 0, Z.escape), 'paint', COLORS.anchor)
   }
   anchor(axle(-0.088, -0.008, 0.002), 'machined', COLORS.steel)
   const pendulum = body('pendulum')
@@ -264,13 +264,13 @@ export function build(tier: Tier): StudySource {
     }
   }
   marks(0, 0, OUT - 0.002, 0.0055, 0.0012, 1)
-  ring(flatRing(0.0275, 0.0345, 0.0014).translate(E.x, E.y, 0), 'ceramic', COLORS.dial)
-  marks(E.x, E.y, 0.0338, 0.0024, 0.0006, 1)
-  // Two thin bars hold the small ring in the large one
+  ring(flatRing(0.0165, 0.0228, 0.0014).translate(E.x, E.y, 0), 'ceramic', COLORS.dial)
+  marks(E.x, E.y, 0.0224, 0.002, 0.0005, 1)
+  // Two thin bars hold the small ring in the large one. It is small, so that the anchor shows around it
   for (const turn of [0.35, PI - 0.35])
     ring(
       bar(
-        [E.x + 0.034 * cos(turn), E.y + 0.034 * sin(turn), -0.0006],
+        [E.x + 0.0222 * cos(turn), E.y + 0.0222 * sin(turn), -0.0006],
         [E.x + 0.06 * cos(turn), E.y + 0.06 * sin(turn), -0.0006],
         0.0011,
       ),
@@ -295,7 +295,7 @@ export function build(tier: Tier): StudySource {
   }
   body('hour-hand')(pointer(0.054, 0.0062, 0.0012).translate(0, 0, 0.0034), 'paint', COLORS.hand)
   body('minute-hand')(pointer(0.0995, 0.0042, 0.0012).translate(0, 0, 0.0052), 'paint', COLORS.hand)
-  body('second-hand')(pointer(0.0305, 0.0016, 0.001).translate(0, 0, 0.0046), 'paint', COLORS.second)
+  body('second-hand')(pointer(0.02, 0.0016, 0.001).translate(0, 0, 0.0046), 'paint', COLORS.second)
 
   // --- Case, with a round window for the dial and a long one for the pendulum ---
   const [WIDE, TOP, FOOT] = [0.128, 0.132, -0.25]

@@ -1,5 +1,6 @@
 // What rain does to a bare slope and to a green one. No three.js. Lengths in meters. The parts, steps and texts are
 // in content/models/hillside.json. The top of the hill is at x = 0. The bare side is -x, and the green one is +x.
+// The finished model has them the other way round (see `swapped` in hillside.ts).
 
 const { PI, cos, exp, sin } = Math
 
