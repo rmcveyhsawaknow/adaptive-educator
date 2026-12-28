@@ -1,0 +1,300 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "so-that-someone-can-act",
+  "title": "So that someone can act",
+  "summary": "Link your ideas, keep a formal tone, and write instructions that work.",
+  "skills": ["ela.writing.technical-report"],
+  "modalities": ["read", "interact"],
+  "minutes": 14,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-sort-note",
+        "type": "choice",
+        "skills": ["ela.writing.technical-report"],
+        "prompt": "Where does this sentence belong? “The night team should lock the gate at 9 p.m.”",
+        "options": [
+          {
+            "id": "a",
+            "text": "Findings",
+            "feedback": "It does not say what happened."
+          },
+          {
+            "id": "b",
+            "text": "Recommendation"
+          },
+          {
+            "id": "c",
+            "text": "Conclusion",
+            "feedback": "It does not say what the facts mean."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "Does it tell you what was, what it means, or what to do?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It says what should happen, and who should do it.",
+        "difficulty": 1.7
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "Right, and still no help",
+      "body": "“Hey guys, the ladder thing is super dangerous lol, someone should do something.” The writer is right. A step is broken. But nothing happens for three weeks. Why?"
+    },
+    {
+      "id": "tone",
+      "type": "text",
+      "title": "Formal and objective",
+      "body": "At work, use a **formal tone**. That does not mean long words. It means whole sentences, exact words, no slang and no jokes. And stay **objective**: say what is so, not how you feel about it.\n\n“The third step of the ladder in hall 2 is cracked. Nobody should use the ladder until it is repaired.” Now everybody knows what to do."
+    },
+    {
+      "id": "links",
+      "type": "text",
+      "title": "Show the way",
+      "body": "Links show the reader how your ideas belong together:\n\n- Time: *first*, *then*, *meanwhile*, *after that*\n- Cause: *because*, *therefore*, *as a result*\n- Contrast: *however*, *although*, *in contrast*\n- Example: *for example*, *such as*"
+    },
+    {
+      "id": "try-tone",
+      "type": "check",
+      "title": "Tone and links",
+      "item": {
+        "id": "formal-sentence",
+        "type": "choice",
+        "skills": ["ela.writing.technical-report"],
+        "prompt": "Which sentence fits best in a report to the city?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The bridge is a total nightmare, believe me!",
+            "feedback": "How do you feel, and what is the fact?"
+          },
+          {
+            "id": "b",
+            "text": "The bridge is kind of broken or whatever.",
+            "feedback": "What exactly is broken?"
+          },
+          {
+            "id": "c",
+            "text": "Two boards of the bridge are missing."
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "Which one tells the city what to repair?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "It gives a fact in exact words, without slang.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "pick-link",
+          "type": "choice",
+          "skills": ["ela.writing.technical-report"],
+          "prompt": "“The road was closed. ▢, the bus took a longer way.” Which link fits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "As a result"
+            },
+            {
+              "id": "b",
+              "text": "For example",
+              "feedback": "The longer way is not an example of a closed road."
+            },
+            {
+              "id": "c",
+              "text": "In contrast",
+              "feedback": "The two facts do not stand against each other."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "Is it a cause, a contrast or an example?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The closed road is the cause of the longer way.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "link-with-sense",
+          "type": "choice",
+          "skills": ["ela.writing.technical-report"],
+          "prompt": "Which text links its ideas correctly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The new filter costs more. Therefore, it is cheaper in the long run.",
+              "feedback": "A higher price is not the reason for being cheaper."
+            },
+            {
+              "id": "b",
+              "text": "The new filter costs more. However, it lasts four times as long."
+            },
+            {
+              "id": "c",
+              "text": "The new filter costs more. For example, it lasts four times as long.",
+              "feedback": "Lasting long is not an example of a price."
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Do the two facts point the same way?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The price speaks against the filter, and the long life speaks for it. That is a contrast.",
+          "difficulty": 2.15
+        }
+      ]
+    },
+    {
+      "id": "instructions",
+      "type": "text",
+      "title": "Instructions that work",
+      "body": "Sometimes the best recommendation is a set of instructions. Write them like this:\n\n- One action in each step, with a number.\n- Start with the verb: *Close*, *Check*, *Remove*. This is called the **imperative**.\n- Put a warning *in front of* the step, not after it.\n- Put a condition first: “If the lamp blinks, press STOP.”\n- Say how the reader can see that it worked.\n- Let someone else try your steps while you watch, and say nothing.",
+      "sources": ["oo-instructions"]
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Improve: “The lid should be opened and then you put in the paper, but it is hot in there, so be careful, and close it.”",
+      "work": [
+        "There are three actions: open, put in, close. Give each its own number.",
+        "The warning must come first.",
+        "Start each step with a verb."
+      ],
+      "answer": "“Warning: The inside is hot. Do not touch the metal. 1. Open the lid. 2. Put in the paper. 3. Close the lid until it clicks.”"
+    },
+    {
+      "id": "try-steps",
+      "type": "check",
+      "title": "Write steps",
+      "item": {
+        "id": "order-instructions",
+        "type": "order",
+        "skills": ["ela.writing.technical-report"],
+        "prompt": "Put the parts of these instructions in the best order.",
+        "entries": [
+          {
+            "id": "title",
+            "text": "How to change the lamp in the sign"
+          },
+          {
+            "id": "turn-off",
+            "text": "1. Turn off the sign."
+          },
+          {
+            "id": "warning",
+            "text": "Warning: The lamp is still hot now. Wait 10 minutes before you touch it."
+          },
+          {
+            "id": "change",
+            "text": "2. Take out the old lamp and put in the new one."
+          },
+          {
+            "id": "test",
+            "text": "3. Turn on the sign. The lamp should light up at once."
+          }
+        ],
+        "hints": [
+          {
+            "text": "In which step could the reader get burned?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "The title says what it is for. The warning comes right before the step in which it is needed. The test comes last.",
+        "difficulty": 1.7
+      },
+      "others": [
+        {
+          "id": "start-with-verb",
+          "type": "choice",
+          "skills": ["ela.writing.technical-report"],
+          "prompt": "Which step is written best?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The door should be closed at some point.",
+              "feedback": "Who should do it, and when?"
+            },
+            {
+              "id": "b",
+              "text": "Close the door."
+            },
+            {
+              "id": "c",
+              "text": "You could now perhaps close the door.",
+              "feedback": "Is it a step or an idea?"
+            }
+          ],
+          "answer": "b",
+          "hints": [
+            {
+              "text": "Which one tells you clearly what to do?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "It starts with the verb, and says one thing.",
+          "difficulty": 1.25
+        },
+        {
+          "id": "condition-first",
+          "type": "choice",
+          "skills": ["ela.writing.technical-report"],
+          "prompt": "Which step is the safest to follow?",
+          "options": [
+            {
+              "id": "a",
+              "text": "If the red lamp is on, do not open the lid."
+            },
+            {
+              "id": "b",
+              "text": "Do not open the lid if the red lamp is on.",
+              "feedback": "A fast reader may stop too early. What must they know first?"
+            },
+            {
+              "id": "c",
+              "text": "Open the lid, but not if the red lamp is on.",
+              "feedback": "The action comes first. Some readers will have done it already."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What must the reader know before touching the lid?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "The condition comes first. So the reader knows it before acting.",
+          "difficulty": 2.15
+        }
+      ]
+    },
+    {
+      "id": "try",
+      "type": "text",
+      "title": "Your own report",
+      "body": "Now do it on paper. 1. Choose something at home or at school that does not work well. It could be a door, a bike or a line in the cafeteria. 2. Watch and measure for a few days. 3. Write one page with the four parts and headings. 4. End with a recommendation and three to five steps. This app cannot read your text. So ask someone: Do you know what to do now? Where did you stumble?"
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next, the lab: “Find a fault with a manual”. Then show what you can do in the final test."
+    }
+  ]
+}
