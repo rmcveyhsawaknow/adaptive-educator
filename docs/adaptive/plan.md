@@ -14,6 +14,7 @@ const planner = new Planner(graph, catalog)
 
 - `subjects` run in the order they should be checked, so reading comes first. `name` is the subject inside a sentence, such as "math". `placement` names its placement assessment and how long it takes. Until its result is saved, core work in that subject stays within two grades of the learner's grade, so give it only when the learner can take it.
 - `courses` are the published ones. `trade` is true for courses in the `trade` environment. `activities` keep the order of the course, and `skills` start with the main one. A lesson is planned for its other skills only when the learner is ready for its main skill.
+- `fields` are the fields of study and industries, from `fieldProfiles` ([fit.md](fit.md)). Without them a chosen field does not lead the plan.
 - Leave a course out when it cannot run on this device.
 - Name every tool skill an activity uses in its `skills`. The plan holds an activity back until the learner has shown the safety skills beneath all of them. A trade with tool work therefore needs a lesson or lab with at least 4 answers or steps for each of those safety skills. Do not make a tool lesson the only way to learn a baseline skill.
 
@@ -27,6 +28,7 @@ The event log makes a new plan after every session, in the same step as the save
 | The learner says how much time there is today | `makePlan(planner, state, now, { minutes: 45 })` |
 | The day is done and the learner wants one more | `makePlan(planner, state, now, { more: true })` |
 | The learner swaps an item | `makePlan(planner, state, now, { swap: [item.id] })` |
+| The learner chooses a field or industry, or takes that back | `chooseField(planner, state, id, 'followed', now)`. Its result has the choice and the plan |
 | A saved plan cannot be used | `makePlan` with a state without `plan` |
 
 `start.minutes` in the learner's records is the usual time a day. Always save `start.grade`, also for adults. Without it, every baseline skill from kindergarten up is required.
