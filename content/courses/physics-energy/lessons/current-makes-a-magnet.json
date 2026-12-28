@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../../src/schema/json/lesson.schema.json",
+  "id": "current-makes-a-magnet",
+  "title": "Current makes a magnet",
+  "summary": "Plan a fair test, and show with data that a current makes a magnetic field.",
+  "skills": ["science.electricity.generate-electricity"],
+  "modalities": ["read", "watch", "interact"],
+  "minutes": 13,
+  "steps": [
+    {
+      "id": "recall",
+      "type": "check",
+      "title": "Before you start",
+      "item": {
+        "id": "recall-loss",
+        "type": "numeric",
+        "skills": ["science.electricity.electric-power"],
+        "prompt": "A wire has 0.2 Ω. A current of 10 A flows. How many watts turn into heat?",
+        "answer": 20,
+        "unit": "W",
+        "hints": [
+          {
+            "text": "P = I² × R.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "10 × 10 × 0.2 = 20.",
+        "difficulty": 1.7,
+        "mistakes": [
+          {
+            "answer": 2,
+            "feedback": "Use the current twice."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hook",
+      "type": "text",
+      "title": "A needle that turns",
+      "body": "In 1820, Hans Christian Oersted in Denmark had a compass near a wire. He switched on a current, and the needle turned. There was no magnet near it. What had turned the needle?",
+      "sources": ["os-field"]
+    },
+    {
+      "id": "field",
+      "type": "text",
+      "title": "Current makes a field",
+      "body": "A compass needle turns only in a **magnetic field**, the space around a magnet in which it pulls and pushes. So the *current* had made a field. When the current stops, the field is gone.\n\nIf you wind the wire into a coil, the fields of all turns add up. With iron inside, the field gets much stronger. This is an **electromagnet**. Loudspeakers, door locks and scrap yard cranes use it.",
+      "sources": ["os-field"]
+    },
+    {
+      "id": "fair",
+      "type": "text",
+      "title": "Plan it",
+      "body": "How could *you* show this? Plan a *fair test*:\n\n- Change **one** thing, such as the current.\n- Measure what happens, such as the paper clips that the coil holds.\n- Keep all else the same: the turns, the iron, the clips.\n- Include a test with *zero* current. If the coil still holds clips, something else is pulling them."
+    },
+    {
+      "id": "table",
+      "type": "image",
+      "title": "Read the evidence",
+      "image": {
+        "src": "media/coil-table.svg",
+        "alt": "Table. 50 turns, 1 A: 3 clips. 100 turns, 1 A: 6. 200 turns, 1 A: 12. 100 turns, 0 A: 0. 100 turns, 2 A: 12."
+      },
+      "body": "A team wrote down these results for a coil with an iron core. (The data are made up.)"
+    },
+    {
+      "id": "worked",
+      "type": "example",
+      "problem": "Which rows show what the *current* does? What do they say?",
+      "work": [
+        "The turns must stay the same. So take the rows with 100 turns.",
+        "0 A: 0 clips. 1 A: 6 clips. 2 A: 12 clips."
+      ],
+      "answer": "No current, no magnet. Twice the current holds twice as many clips."
+    },
+    {
+      "id": "try-rows",
+      "type": "check",
+      "title": "One thing at a time",
+      "item": {
+        "id": "rows-for-turns",
+        "type": "choice",
+        "skills": ["science.electricity.generate-electricity"],
+        "prompt": "Which rows show what the *number of turns* does?",
+        "image": {
+          "src": "media/coil-table.svg",
+          "alt": "Table. 50 turns, 1 A: 3 clips. 100 turns, 1 A: 6. 200 turns, 1 A: 12. 100 turns, 0 A: 0. 100 turns, 2 A: 12."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "all five rows",
+            "feedback": "In some rows the current changes, too."
+          },
+          {
+            "id": "b",
+            "text": "100 turns with 0 A, 1 A and 2 A",
+            "feedback": "Here the turns stay the same."
+          },
+          {
+            "id": "c",
+            "text": "50, 100 and 200 turns with 1 A"
+          }
+        ],
+        "answer": "c",
+        "hints": [
+          {
+            "text": "What must stay the same?",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "Only the turns change, and the current is always 1 A.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "why-zero",
+          "type": "choice",
+          "skills": ["science.electricity.generate-electricity"],
+          "prompt": "Why did the team test 0 A?",
+          "image": {
+            "src": "media/coil-table.svg",
+            "alt": "Table. 50 turns, 1 A: 3 clips. 100 turns, 1 A: 6. 200 turns, 1 A: 12. 100 turns, 0 A: 0. 100 turns, 2 A: 12."
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "to show that the current makes the magnet"
+            },
+            {
+              "id": "b",
+              "text": "to save energy between two tests",
+              "feedback": "Think about what this row proves."
+            },
+            {
+              "id": "c",
+              "text": "to let the paper clips cool down",
+              "feedback": "They do not need this."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What if it had held 6 clips with 0 A, too?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Without current, the coil holds nothing. So neither the iron nor the wire alone does it.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "predict-clips",
+          "type": "numeric",
+          "skills": ["science.electricity.generate-electricity"],
+          "prompt": "The pattern goes on. How many clips would you expect with 200 turns and 1.5 A?",
+          "image": {
+            "src": "media/coil-table.svg",
+            "alt": "Table. 50 turns, 1 A: 3 clips. 100 turns, 1 A: 6. 200 turns, 1 A: 12. 100 turns, 0 A: 0. 100 turns, 2 A: 12."
+          },
+          "answer": 18,
+          "unit": "clips",
+          "hints": [
+            {
+              "text": "Start with the row for 200 turns.",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "200 turns with 1 A hold 12 clips. With 1.5 times the current: 12 × 1.5 = 18.",
+          "difficulty": 2.8,
+          "mistakes": [
+            {
+              "answer": 9,
+              "feedback": "This would be for 100 turns."
+            },
+            {
+              "answer": 24,
+              "feedback": "This would be for 2 A."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-flaw",
+      "type": "check",
+      "title": "Find the flaw",
+      "item": {
+        "id": "find-the-flaw",
+        "type": "choice",
+        "skills": ["science.electricity.generate-electricity"],
+        "prompt": "A student tests 50 turns with a new battery and 100 turns with an old one. Both coils hold 5 clips. “So turns do not matter.” What went wrong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. The data show that turns do not matter.",
+            "feedback": "What else was different?"
+          },
+          {
+            "id": "b",
+            "text": "The old battery may have given less current."
+          },
+          {
+            "id": "c",
+            "text": "Paper clips are the wrong thing to use with a coil.",
+            "feedback": "They work well, because they contain iron."
+          }
+        ],
+        "answer": "b",
+        "hints": [
+          {
+            "text": "List everything that was different between the two tests.",
+            "cost": 0.25
+          }
+        ],
+        "explanation": "More turns and less current can cancel. The current must be measured and kept the same.",
+        "difficulty": 2.3
+      },
+      "others": [
+        {
+          "id": "switch-off-crane",
+          "type": "choice",
+          "skills": ["science.electricity.generate-electricity"],
+          "prompt": "A crane lifts old cars with an electromagnet. How does it let go of a car?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The worker switches off the current."
+            },
+            {
+              "id": "b",
+              "text": "The worker heats the magnet.",
+              "feedback": "There is a much simpler way."
+            },
+            {
+              "id": "c",
+              "text": "The car falls off when it gets too heavy.",
+              "feedback": "That would be dangerous."
+            }
+          ],
+          "answer": "a",
+          "hints": [
+            {
+              "text": "What makes the field?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "No current, no field.",
+          "difficulty": 1.85
+        },
+        {
+          "id": "compass-turn",
+          "type": "choice",
+          "skills": ["science.electricity.generate-electricity"],
+          "prompt": "A compass lies beside a wire. With the current on, its needle points east. Then the battery is turned around. The needle points west. What does this show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The current got stronger.",
+              "feedback": "Then the needle would not turn to the other side."
+            },
+            {
+              "id": "b",
+              "text": "The needle has lost its magnetism.",
+              "feedback": "It still turns."
+            },
+            {
+              "id": "c",
+              "text": "The current sets the direction of the field."
+            }
+          ],
+          "answer": "c",
+          "hints": [
+            {
+              "text": "What does turning a battery around change?",
+              "cost": 0.25
+            }
+          ],
+          "explanation": "Only the direction of the current has changed, and the field followed.",
+          "difficulty": 2.8
+        }
+      ]
+    },
+    {
+      "id": "safe",
+      "type": "text",
+      "title": "Try it safely",
+      "body": "You can try it, with an adult near you. Wind about 3 meters (10 feet) of insulated copper wire (22 gauge) around an iron nail. Join the bare ends to *one* alkaline D battery for only a few seconds. Then take the wire off, and let it cool. The wire and the battery can quickly get too hot to touch. If they feel warm, stop. *Never* use a wall outlet, a car battery, a rechargeable battery or a lithium battery.",
+      "sources": ["jlab"]
+    },
+    {
+      "id": "next",
+      "type": "text",
+      "title": "What comes next",
+      "body": "Next: “A magnet makes a current”. If current makes a magnet, does it work the other way around?"
+    }
+  ]
+}
